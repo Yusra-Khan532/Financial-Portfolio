@@ -345,7 +345,19 @@ async def named_in(gw: Gateway, question: str, limit: int = 2, skip: Optional[st
         return []
     if group_word(question, names) or find(question, names, symbols, 1):          # a name that reads as a company: a fund's, if the fund list has it
         await fundnames.settle(gw, question)
-    return [s for s in find(question, names, symbols, limit + (1 if skip else 0)) if s != skip][:limit]
+    most = limit + (1 if skip else 0)
+    found = find(question, names, symbols, most)
+    if any(_exchange(question, s) for s in found):         # an exchange took a company's place: read on for the companies
+        found = [s for s in find(question, names, symbols, most + 3) if not _exchange(question, s)]
+    return [s for s in found if s != skip][:limit]
+
+
+def _exchange(question: str, symbol: str) -> bool:
+    """Whether the question means a listed exchange as the exchange ("futures on MCX"), not as the company: ladder.exchange_as_exchange is the one
+    rule for it (CMD-21, 28 Dec 2026). Until that rule is in ladder.py the company stands, as before."""
+    from . import ladder
+    rule = getattr(ladder, "exchange_as_exchange", None)
+    return bool(rule and rule(question, symbol))
 
 
 # Task #279: the business groups people name with one word ("adani group debt", "tata results", "icici"): several listed companies start with it, so
