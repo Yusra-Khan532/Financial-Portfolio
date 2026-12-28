@@ -1299,7 +1299,7 @@ def _bad_loans_said(cells: Mapping[str, Any], ends: Sequence[str], year_ago: Opt
         turned = (now < prev) == (now > then) and now != prev and now != then
         if turned:
             plain += f", {'though less' if now < prev else 'but more'} than in {_month_end(ends[1])}"
-        items.append({"claim": f"Since {_month_end(ends[1])} it has {'eased' if now < prev else 'risen' if now > prev else 'not moved'}.",
+        items.append({"claim": f"Since {_month_end(ends[1])} the part long overdue has {'eased' if now < prev else 'risen' if now > prev else 'not moved'}.",
                       "meaning": "The gross figure was {gnpa.1} then. One quarter doesn't show a new direction by itself."})
     return plain, items
 
@@ -1376,12 +1376,13 @@ def bank_kpis(who: Mapping[str, Any], ask: str, question: str = "") -> Optional[
     names = [label[k] for k in ids]
     table = {"kind": "table", "title": f"{F.whose(short)} {', '.join(names[:-1]) + ' and ' + names[-1] if len(names) > 1 else names[0]}, quarter by quarter", "rows": rows,
              "columns": [{"key": "q", "label": "Quarter", "type": "text", "priority": 1},
-                         *[{"key": k, "label": head[k], "type": "percent", "priority": 1} for k in ids]]}
+                         *[{"key": k, "label": head[k], "type": "percent", "priority": n} for n, k in enumerate(ids, 1)]]}          # a phone moves the last one below, never the first asked
     blocks: List[Optional[Dict[str, Any]]] = [table]
     if ask == "casa":
         v = f"{F.whose(short)} CASA ratio was {{casa.0}} at the end of {when}" + (f", against {{casa.{year_ago}}} a year earlier." if year_ago is not None else ".")
         if any(t["id"] and "pay little interest" in t["why"] + t["meaning"] for t in gloss):          # why it matters, asked in the same question: the Glossary's reason
             v += " These deposits pay little interest, so a bank with more of them pays less for the money it lends."
+            how = {**(how or {}), "text": spelled(" ".join(f"{t['term']}: {t['meaning']}" for t in gloss))}          # why it matters is in line one: said once
         blocks.append(how)
     elif ask == "npa":                                     # BNK-06: gross and net NPA from the results filing, the PCR as the bank states it
         has_net = "nnpa.0" in doc.cells

@@ -777,7 +777,9 @@ def test_bnk08_the_casa_ratio_from_its_own_filings_and_how_it_is_read():
     assert "| Quarter to Jun 2026 | 35.0% |\n| Quarter to Mar 2026 | not read |\n| Quarter to Dec 2025 | 36.2% |" in text
     row = next(r for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"] if r["cells"]["q"].get("text") == "Quarter to Mar 2026")
     assert row["cells"]["casa"] == {"blank": "not read"} and not any("Mar 2026" in str(c.get("period")) for c in doc["cells"].values())
-    assert "CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits. These deposits pay little interest" in text
+    # the coordinator, 28 Dec 2026, points 9 and "fix what repeats": why it matters is said in line one, once; the definition stays below
+    assert "CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits." in text and text.count("These deposits pay little interest") == 1
+    assert "These deposits pay little interest" in text.split("\n")[0]
     src = {s["id"]: s for b in doc["blocks"] if b["kind"] == "sources" for s in b["items"]}
     first = src[doc["cells"]["casa.0"]["source"]]
     assert first["link"] == f"/filing/{filing_id('https://example.org/investo-2026-09-30.pdf')}/12" and first["page"] == 12 and first["name"] == "HDFC Bank, Investor presentation"

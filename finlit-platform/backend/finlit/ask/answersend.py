@@ -392,7 +392,8 @@ async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[st
         num = lambda k: (latest.get(k) or {}).get("value") if isinstance((latest.get(k) or {}).get("value"), (int, float)) else None   # noqa: E731
         said = (await asyncio.to_thread(_words, sym, ("free", "paid"))).get("does") or {}
         c = cls if isinstance(cls, dict) and cls.get("sector") else await _placed(gw, sym, str(said.get("report") or ""))
-        does = (await asyncio.to_thread(_words, sym, levels)).get("does")
+        words = await asyncio.to_thread(_words, sym, levels)
+        does = words.get("does") or words.get("makes") or await asyncio.to_thread(companywords.one_of_several, sym, levels)
         return {"symbol": sym, "name": _name(None, sym, await _listed(gw, sym)), "does": does, "sector": c.get("sector"), "industry": c.get("industry"),
                 "basic_industry": c.get("basic_industry"), "market_cap": num("market_cap"), "roe": num("roe"), "debt_to_equity": num("debt_to_equity"),
                 "report": str((rat.get("meta") or {}).get("generatedAt") or "")[:10] or None}

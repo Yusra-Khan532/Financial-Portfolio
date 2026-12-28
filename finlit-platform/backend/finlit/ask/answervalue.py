@@ -19,7 +19,7 @@ OTHERS = (("ev_ebitda", "EV/EBITDA", "an EV/EBITDA of", re.compile(r"\bev\s*(?:/
           ("pb", "Price to book", "a price-to-book ratio of", re.compile(r"\bprice[- ]?to[- ]+book\b|\bp\s*/\s*b\b", re.I), "The market value over the shareholders' own money in the company."))
 _OWN = re.compile(r"\b(?:own|its|their) (?:\d+[- ]year |five[- ]year |ten[- ]year |past |historical )?(?:history|average|past|p/?e)\b|\bhistor\w+", re.I)
 _BESIDE = re.compile(r"\b(?:peers?|rivals?|competitors?|sector|industry)\b", re.I)
-COLUMNS = (("pe", "x", "P/E, 12 months"), ("sales_cagr", "pct", "Sales growth a year, up to 5 years"), ("roe", "pct", "Return on equity"))
+COLUMNS = (("pe", "x", "P/E"), ("sales_cagr", "pct", "Sales growth a year, up to 5 years"), ("roe", "pct", "Return on equity"))
 HOW = "P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side."
 
 

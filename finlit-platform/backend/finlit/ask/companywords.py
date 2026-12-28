@@ -285,6 +285,31 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     return {"does": does, "said": said, "beside": beside, "facts": facts, **({"makes": makes} if makes and does is None else {})}
 
 
+_OF_SEVERAL = re.compile(r"(?:\((?P<a>[^()]{3,160})\)|\u2014 (?P<b>[^\u2014.;]{3,160}) \u2014)(?: and [^.;()]{3,40} \([^()]{3,160}\),?)? (?P<verb>lend|earn|sell|make|run|build) (?P<rest>[a-z][^.;:()\u20b9\d\u27e6]{15,140})(?=[.;])")
+
+
+def one_of_several(symbol: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
+    """What a report says of the company and a few others together, told of this one: "The largest \u2014 HDFC Bank, ICICI Bank, Kotak and Axis \u2014 lend
+    across homes, cars ..." is "HDFC Bank lends across homes, cars ...". Only a sentence that lists them by name and says one thing of them all."""
+    for doc_id in reports_of(symbol):
+        for view in ("quick", "full"):
+            d = pack.doc(doc_id, view)
+            if not d or not re.fullmatch(r"/learn/[\w/-]+", str(d.get("path") or "")):
+                continue
+            names = sorted(_names(pack.doc(doc_id, "full") or d, symbol, ""), key=len, reverse=True)
+            for s in d.get("sections") or []:
+                if s.get("key") not in ("what", "overview") or s.get("held") or s.get("access") not in levels:
+                    continue
+                for x in _split(_flat(str(s.get("body_html") or ""))):
+                    m = _OF_SEVERAL.search(x)
+                    listed = [t.strip() for t in re.split(r", | and ", (m["a"] or m["b"]))] if m else []
+                    name = next((n for n in names if n in listed), "")
+                    if m and name and len(listed) >= 2 and not re.search(r"^up\b|\b(?:some|others?|each|both|they|their)\b", m["rest"]):          # one thing said of them all, or nothing
+                        return {"text": f"{name} {m['verb']}s {m['rest']}.", "name": name, "section": s["key"], "title": str(s.get("title") or ""), "report": str(d.get("title") or ""),
+                                "date": str(d.get("as_of") or "")[:10], "link": d["path"] + ("?view=full" if view == "full" else "")}
+    return None
+
+
 # ------------------------------------------------------------------------------------------------ into an answer document
 _SPAN = {"03": "Jan\u2013Mar", "06": "Apr\u2013Jun", "09": "Jul\u2013Sep", "12": "Oct\u2013Dec"}
 _CUE = re.compile(r"\b(?:after (?:a|an|the|\u20b9|smaller|larger|higher|lower|its)|because|due to|owing to|as (?:its|the|higher|lower)|on (?:higher|lower|weaker|stronger|refining|better)|cited|named|linked to|"

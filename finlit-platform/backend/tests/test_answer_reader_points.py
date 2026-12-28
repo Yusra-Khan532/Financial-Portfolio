@@ -14,6 +14,7 @@ from finlit.ask import answerfill as F
 from finlit.ask import answergate as G
 from finlit.ask import answerholders as H
 from finlit.ask import answermeasure as M
+from finlit.ask import answermix as X
 from finlit.ask import answernone as N
 from finlit.ask import answersend as S
 from finlit.ask import answersplit, companies
@@ -260,3 +261,26 @@ def test_a_market_share_not_held_comes_with_its_growth_beside_its_peers():
     assert D.validate(doc) == [] and first(doc).startswith("FinLit doesn't hold Aa's market share") and "Its sales grew 12.0% a year" in first(doc) and "| Cc | 14.0% |" in D.to_text(doc)
     assert "it is not a market share" in D.to_text(doc)
     assert "grew" not in D.to_text(AF.market_share({**who, "peers": None}, "What is Aa's market share?"))
+
+
+# ---------------------------------------------------------------------------------- 27 on Free: what is said of several by name, told of each
+def test_what_a_report_says_of_several_companies_is_told_of_one():
+    assert W.one_of_several("HDFCBANK")["text"] == "HDFC Bank lends across homes, cars, cards, businesses and companies."
+    assert W.one_of_several("INFY")["text"] == "Infosys earns from multi-year contracts, mostly with US and European clients."
+    assert W.one_of_several("AVANTIFEED") is None and W.one_of_several("GRWRHITECH") is None          # "some export ...", "make up most of the value": not said of each
+
+
+def _held(sym, name, sector, industry, does):
+    return {"symbol": sym, "name": name, "sector": sector, "industry": industry, "basic_industry": industry, "does": does, "market_cap": 400000.0, "roe": 10.0, "debt_to_equity": 0.0, "report": "2026-12-26"}
+
+
+def test_a_mix_on_free_says_what_each_company_does_when_all_are_known():
+    does = [W.one_of_several("HDFCBANK"), W.one_of_several("INFY"), W.company_words("ITC", ("free",))["makes"]]
+    held = [_held(*a, d) for a, d in zip((("HDFCBANK", "HDFC Bank", "Financial Services", "Banks"), ("INFY", "Infosys", "Information Technology", "IT - Software"),
+                                          ("ITC", "ITC", "Fast Moving Consumer Goods", "Diversified FMCG")), does)]
+    q = "I hold HDFC Bank, Infosys and ITC. What are the main risks in this mix?"
+    text = D.to_text(X.mix(q, held, ("free",)))
+    assert "- Infosys earns from multi-year contracts" in text and "- ITC earns most of its profit on cigarettes" in text and "HDFC Bank: Banks." not in text
+    assert "What it leans on" not in text                  # no box that says only that it is empty
+    held[1]["does"] = None                                 # one not known: the industries, as before
+    assert "HDFC Bank: Banks." in D.to_text(X.mix(q, held, ("free",)))

@@ -118,7 +118,7 @@ def _quarter(b: A._Base) -> List[_Point]:
     elif m is not None and was is not None and was - m >= 0.5:          # a smaller fall stands lower, and is still a fall
         out.append(_Point(False, 4.2, "margin", w(f"Its operating margin was {x.c('opm')} in the {when} quarter, against {x.c('opm', main)} {ago}."), w(f"its operating margin: {x.c('opm')} in the {when} quarter, down from {x.c('opm', main)} {ago}")))
     elif op is not None and rev is not None and op >= 10 and m is not None and was is not None:
-        out.append(_Point(True, 6.5 if op > rev + 5 else 5, "margin", w(f"Operating profit rose {x.by('op', main)} in the {when} quarter, on sales that {F._moved(rev)} {x.by('rev', main)}. It kept {x.c('opm')} of its sales, {_against(x, 'opm', main, ago)}."),
+        out.append(_Point(True, 6.5 if op > rev + 5 else 5, "margin", w(f"Operating profit rose {x.by('op', main)} in the {when} quarter, on sales that {F._moved(rev)} {x.by('rev', main)}. {b.short} kept {x.c('opm')} of its sales, {_against(x, 'opm', main, ago)}."),
                           w(f"operating profit rose {x.by('op', main)} in the latest quarter")))
     share, pbt = x.v("ois"), x.v("pbt")
     if share is not None and pbt and pbt > 0 and share >= 20:

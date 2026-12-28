@@ -216,6 +216,9 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
             came = "the last 12 months' come to {yield} of the price" if "yield" in doc.cells else ""
             tail = f"{took}, and {came}" if took and came else took or came
             verdict = f"{name} declared a dividend for every year from {a[0]} to {b[0]}: {{d.{end}}} a share for {b[0]}, {went_} {{d.{a[0].lower()}}} for {a[0]}, {how}." + (f" {tail[0].upper()}{tail[1:]}." if tail else "")
+            for p in points:                               # both ends are in line one: not told again below
+                if str(p.get("meaning")).startswith("It went from "):
+                    p.pop("meaning")
     now = next(((p, v) for p, v in got if p in open_ and v), None)
     if now:
         doc.put("d.open", D.cell(now[1], "inr", f"{now[0]}, so far", src))
