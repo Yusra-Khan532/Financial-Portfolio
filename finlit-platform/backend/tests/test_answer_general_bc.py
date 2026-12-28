@@ -488,8 +488,8 @@ def test_the_fastest_growing_economy_and_the_gst_council_name_their_learn_pages(
     # the sweep (the coordinator, 28 Dec 2026, point 2): CTY-IN-01's comparison and FIS-14's last GST Council meeting are held on Learn pages,
     # so line one names the page, never "not held", and never says a dated Learn page is "kept up to date"
     line = D.to_text(G.honest("Is India the fastest-growing large economy this year, and on whose numbers?", [])).split("\n")[0]
-    assert line == ("The IMF's growth forecasts for the world, China and India, with where India stands among the major economies in its table, are on "
-                    "FinLit Learn's page \"Global growth and China\": finlitventures.com/learn/economy/global-growth-and-china.")
+    assert line == ("Where India stands among the fastest-growing large economies this year, on the IMF's numbers (its growth forecasts for the world, "
+                    "China and India), is on FinLit Learn's page \"Global growth and China\": finlitventures.com/learn/economy/global-growth-and-china.")
     line = D.to_text(G.honest("How does the GST council change rates, and what changed at the last meeting?", [])).split("\n")[0]
     assert line.startswith("How the GST Council changes rates, and the changes from the latest meeting FinLit records, are on FinLit Learn's page")
     assert "doesn't hold" not in line and "kept up to date" not in line and line.endswith("finlitventures.com/learn/economy/gst-rates-and-council.")

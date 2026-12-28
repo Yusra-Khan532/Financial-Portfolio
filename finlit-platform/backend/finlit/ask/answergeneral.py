@@ -2033,7 +2033,8 @@ _PAGE_HOLDS = (
     # CTY-IN-01: the sweep (the coordinator, 28 Dec 2026, point 2) found the comparison held: FinLit Learn's "Global growth and China" page
     # gives the IMF's forecasts and India's place among the major economies in its table, so that page is named, never "not held"
     ("learn_docs", r"\bfastest[- ]growing (?:large |major |big )?econom(?:y|ies)\b",
-     "The IMF's growth forecasts for the world, China and India, with where India stands among the major economies in its table, are",
+     "Where India stands among the fastest-growing large economies this year, on the IMF's numbers (its growth forecasts for the world, China and "
+     "India), is",
      "Global growth and China", "/learn/economy/global-growth-and-china", "", ""),
     # FIS-14 (the same sweep): how the GST Council changes rates, and its latest meeting's changes FinLit records, are on Learn
     ("learn_docs", r"\bGST council\b[^?]{0,80}\b(?:last|latest|recent|previous) meeting\b|\b(?:last|latest|recent) GST council meeting\b",
