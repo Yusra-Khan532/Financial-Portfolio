@@ -200,6 +200,27 @@ F_N = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 NAMED = {"promoters": "Promoters", "fii": "Foreign institutions", "dii": "Indian institutions", "public": "Retail and others", "government": "Government", "others": "Other holders"}
 
 
+def from_series(own: Any, broke: bool = False) -> Optional[Dict[str, Any]]:
+    """The ownership record's table made from the shareholding pattern itself (/ownership), where the record (/ownership-insights) isn't there:
+    each holder's part in the newest quarter and its change on the same quarter a year before. What is pledged isn't in that pattern; `broke`: the
+    record could not be read, so nothing is said of it being held or not. None without a newest quarter."""
+    d = own if isinstance(own, dict) else {}
+    periods, series = [str(p) for p in d.get("periods") or []], d.get("series") if isinstance(d.get("series"), dict) else {}
+    if not periods or not series:
+        return None
+    now = periods[-1]
+    ago = f"{now[:3]} {int(now[-4:]) - 1}" if re.fullmatch(r"[A-Z][a-z]{2} \d{4}", now) else ""
+    at = periods.index(ago) if ago in periods else None
+    table = []
+    for k in NAMED:
+        vals = series.get(k) or []                                                                                   # type: ignore[union-attr]
+        v = _num(vals[-1]) if len(vals) == len(periods) else None
+        if v is not None:
+            was = _num(vals[at]) if at is not None else None
+            table.append({"key": k, "now": v, "change_1y": round(v - was, 2) if was is not None else None})
+    return {"as_of": now, "facts": {"as_of": now, "compared_with": ago if at is not None else "", **({"pledge_unread": True} if broke else {})}, "table": table} if table else None
+
+
 def holders(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     """Who owns the company now and a year ago, and what part of the promoters' shares is pledged. A pledge that is not held is said."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
@@ -240,7 +261,7 @@ def holders(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
         moved = f", {'up' if doc.cells['promoters.chg']['value'] > 0 else 'down'} from {{promoters.then}} a year earlier" if doc.cells.get("promoters.chg", {}).get("value") else ", the same as a year earlier" if "promoters.chg" in doc.cells else ""
         stake = f"{F.whose(name)} promoters hold {{promoters.now}} of its shares{moved}."
         if pl is None:
-            said = "FinLit doesn't hold how much of that is pledged."
+            said = "FinLit couldn't read how much of that is pledged just now." if facts.get("pledge_unread") else "FinLit doesn't hold how much of that is pledged."          # type: ignore[union-attr]
         elif pl == 0:
             said = "None of those shares are pledged for loans."
         else:

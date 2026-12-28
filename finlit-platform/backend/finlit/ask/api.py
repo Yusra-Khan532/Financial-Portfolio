@@ -343,10 +343,23 @@ def with_document(handler):
     @functools.wraps(handler)
     async def answered(request: Request, body: AskIn, ctx: Ctx):
         resp = await handler(request, body, ctx)
+        reads: Dict[str, str] = {}                          # what became of each read while the document was made
+        plain = body.question.strip()
 
-        async def make() -> Optional[Dict[str, Any]]:
+        async def instead() -> Optional[Dict[str, Any]]:   # FinLit's data says only that nothing answers it: what is not held, named
             if body.kind != "question":
                 return None
+            gw = gateway_of(request, request.app.state.settings, ctx)
+            try:
+                return await answersend.honest(gw, plain, body.symbol, reads)
+            finally:
+                await gw.aclose()
+
+        async def make() -> Optional[Dict[str, Any]]:
+            nonlocal plain
+            if body.kind != "question":
+                return None
+            answersend.READS.set(reads)
             from ..learn.access import doc_plan
             from ..learn.search import access_levels
             gw = gateway_of(request, request.app.state.settings, ctx)
@@ -356,12 +369,13 @@ def with_document(handler):
                 asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
+                plain = asked
                 return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
                                                                         tier="all" if sees_all(ctx) else ctx.plan, showcase=request.app.state.settings.showcase_symbols,
                                                                         page=body.page)
             finally:
                 await gw.aclose()
-        return answersend.with_doc(resp, make)
+        return answersend.with_doc(resp, make, instead)
     return answered
 
 

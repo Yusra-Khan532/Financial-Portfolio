@@ -7,6 +7,7 @@ WAIT_SECONDS, and a document that cannot be filled or has a fault is simply not 
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import copy
 import json
 import logging
@@ -43,6 +44,7 @@ from . import (
     answermeasure,
     answermix,
     answermove,
+    answernone,
     answerpass,
     answerpeers,
     answerplan,
@@ -200,7 +202,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     if plan is None or len(named) > answercompare.MOST or plan["type"] not in FILLED or (plan["type"] == "move" and not (MOVE_ON and named)):
         return None
     page = ""
-    if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and (beside or _PAGE_S.search(question) or not routing.off_company(question)):
+    if page_symbol and not (named and plan["type"] != "comparison") and len(named) < 2 and (beside or _PAGE_S.search(question) or _THE_ONE.search(question) or not routing.off_company(question)):
         # the page's company as FinLit's own list writes it: what the browser sent never becomes part of an address
         page = await _page_company(gw, page_symbol)
     syms = [page] * bool(page and page not in named) + named
@@ -268,6 +270,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
 
 
 _PAGE_S = re.compile(r"^what (?:is|are) the (?:dividend yield|dividend history|payout history)\b(?!.*\b(?:companies|stocks|index|nifty|average|good)\b)", re.I)          # on a company's page, that company's
+_THE_ONE = re.compile(r"\bthe (?:bank|company|lender|insurer|firm|stock)(?:'s|\u2019s)\s", re.I)          # "the bank's credit cost trend": the page's bank
 _PEERS = re.compile(r"\b(?:peers?|rivals?|competitors?|its (?:sector|industry))\b", re.I)
 
 
@@ -348,11 +351,31 @@ def _today() -> Any:
     return today_ist()
 
 
+# what became of each read while this answer was made: "held", "none" (FinLit has nothing there, or the plan closes it) or "broke". "Doesn't hold"
+# and "couldn't read" are said only of what was looked for (answernone)
+READS: "contextvars.ContextVar[Optional[Dict[str, str]]]" = contextvars.ContextVar("ask_answer_reads", default=None)
+_FOUND_NOTHING = re.compile(r"was not found in FinLit's data|not included in this member's plan|part of a paid FinLit plan|not accepted", re.I)
+
+
+def _note(what: str, got: Any) -> None:
+    """`got`: what the read gave, or the exception that ended it."""
+    held = READS.get()
+    if held is not None:
+        held[what] = ("none" if _FOUND_NOTHING.search(str(got)) else "broke") if isinstance(got, BaseException) else "held" if got else "none"
+
+
+def _broke(what: str) -> bool:
+    return (READS.get() or {}).get(what) == "broke"
+
+
 async def _read(gw: Any, path: str, subject: str, params: Optional[Dict[str, Any]] = None) -> Any:
     """One of FinLit's own reads, or None: a part not read is left out."""
     try:
-        return await (gw.json(path, params, subject=subject) if params else gw.json(path, subject=subject))
-    except Exception:                                      # noqa: BLE001
+        got = await (gw.json(path, params, subject=subject) if params else gw.json(path, subject=subject))
+        _note(path, got)
+        return got
+    except Exception as e:                                 # noqa: BLE001
+        _note(path, e)
         return None
 
 
@@ -366,8 +389,14 @@ async def _kpi_block(pool: Any, sym: str) -> Optional[Dict[str, Any]]:
         return None
     try:
         async with pool.acquire() as conn:
-            return await KS.company_table(conn, sym)
-    except Exception:                                      # noqa: BLE001 (the plain path answers)
+            got = await KS.company_table(conn, sym)
+            _note("kpi", None)                             # looked for; each measure it holds is noted by its own name
+            for k, cells in (((got or {}).get("company") or {}).get("kpis") or {}).items():
+                if cells:
+                    _note(f"kpi:{k}", cells)
+            return got
+    except Exception as e:                                 # noqa: BLE001 (the plain path answers)
+        _note("kpi", e)
         log.warning("ask: the KPI registry block of %s is not read", sym, exc_info=True)
         return None
 
@@ -403,7 +432,9 @@ async def _facts_store(pool: Any, sym: str, fact: str) -> Optional[Dict[str, Any
                                                                               "AND source = $2 AND item_date >= $3", sym, SOURCE_RESULTS, today - timedelta(days=400))]
     except Exception as e:                                 # noqa: BLE001 (the question then keeps its plain answer)
         log.info("ask: the documents of %s are not read (%s)", sym, type(e).__name__)
+        _note("documents", e)
         return None
+    _note("documents", out)
     return out
 
 
@@ -720,6 +751,8 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
         read(f"/api/stocks/{sym}/price-1Y", "The price history") if more == "lately" else nothing(),
         read(f"/api/stocks/{sym}/peers", "The peers") if more in ("advice", "valuation", "peers") else nothing(),
         read(f"/api/stocks/{sym}/ownership-insights", "The ownership record") if more == "holders" else nothing())
+    if more == "holders" and not insights:                 # the pattern itself, where the record made from it isn't there
+        insights = answerholders.from_series(own, _broke(f"/api/stocks/{sym}/ownership-insights"))
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote), sym) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     words = await asyncio.to_thread(_words, sym, levels)
@@ -740,10 +773,11 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
 INTERNAL = frozenset({"reason"})          # kept on a document for the word writer (answerfill.results), never sent to the page
 
 
-def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Any:
+def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]], instead: Optional[Callable[[], Awaitable[Optional[Dict[str, Any]]]]] = None) -> Any:
     """The answer's stream with its document before `done`, and the document's own words as its text: one answer, never two. The text the old
-    path writes is held back until it is known whether a document comes; without one it goes out as it was written. Any response that is no
-    stream, and every response with the switch off, as it is."""
+    path writes is held back until it is known whether a document comes; without one it goes out as it was written. `instead`: the honest document
+    for a FinLit-data reply that says only that nothing answers the question (answernone.said_so); a written answer is never held for it. Any
+    response that is no stream, and every response with the switch off, as it is."""
     if not explainswitch.on() or not isinstance(resp, StreamingResponse) or resp.media_type != "text/event-stream":
         return resp
     inner = resp.body_iterator
@@ -755,10 +789,15 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
         task = asyncio.ensure_future(filled())
         held: List[Any] = []
         sent = False                                       # the document went out while the old path was still writing
+        out = False                                        # some of the old text is already with the reader
         try:
             async for chunk in inner:
                 raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
-                if raw.startswith((b"event: text\n", b"event: replace\n")) and not (task.done() and _none(task)):
+                words = raw.startswith((b"event: text\n", b"event: replace\n"))
+                if words and instead and not held and not sent and task.done() and _none(task) and answernone.said_so(_words_of(raw)):
+                    held.append(chunk)                     # one fixed reply, then `done`: kept until then
+                    continue
+                if words and not (task.done() and _none(task)):
                     # a second piece of text means a writer at work (a fixed reply is one piece, then `done`): a ready document need not wait for it
                     if held and not sent and task.done():
                         doc = task.result()
@@ -777,18 +816,22 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
                     continue
                 if raw.startswith(b"event: done\n"):
                     doc = await _ready(task, raw)
+                    if doc is None and instead and _of_data(raw) and any(answernone.said_so(_words_of(h)) for h in held):
+                        doc = await _instead(instead)
                     text = _text(doc)
                     if text:
-                        held, chunk = [f"event: text\ndata: {json.dumps({'text': text}, ensure_ascii=False)}\n\n".encode()], _of_document(raw)
+                        held, chunk = [f"event: {'replace' if out else 'text'}\ndata: {json.dumps({'text': text}, ensure_ascii=False)}\n\n".encode()], _of_document(raw)
                     for h in held:
                         yield h
                     held = []
                     if doc is not None:
                         yield f"event: doc\ndata: {json.dumps(doc, ensure_ascii=False)}\n\n".encode()
-                elif held and (raw.startswith(b"event: error\n") or (task.done() and _none(task))):
+                elif held and (raw.startswith(b"event: error\n") or words or (task.done() and _none(task) and not (instead and any(answernone.said_so(_words_of(h)) for h in held)))):
                     for h in held:
                         yield h
                     held = []
+                    out = True
+                out = out or words
                 yield chunk
             for h in held:                                 # a stream that ended with no `done`: what was written is not lost
                 yield h
@@ -800,6 +843,43 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]])
                 await close()
     resp.body_iterator = stream()
     return resp
+
+
+def _words_of(chunk: Any) -> str:
+    """The words of a text event, "" for anything else."""
+    raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+    try:
+        return str(json.loads(raw.split(b"data: ", 1)[1]).get("text") or "") if raw.startswith((b"event: text\n", b"event: replace\n")) else ""
+    except (ValueError, IndexError, AttributeError):
+        return ""
+
+
+def _of_data(done: bytes) -> bool:
+    """Whether an answer came from FinLit's own data without a writer."""
+    try:
+        said = json.loads(done.split(b"data: ", 1)[1])
+        return said.get("engine") == "finlit-data" and not (said.get("refusal") or said.get("error"))
+    except (ValueError, IndexError, AttributeError):
+        return False
+
+
+async def _instead(make: Callable[[], Awaitable[Optional[Dict[str, Any]]]]) -> Optional[Dict[str, Any]]:
+    try:
+        return await asyncio.wait_for(make(), WAIT_SECONDS)
+    except Exception as e:                                 # noqa: BLE001 (the old text stands)
+        log.info("ask: no honest document with this answer (%s)", type(e).__name__)
+        return None
+
+
+async def honest(gw: Any, question: str, page_symbol: Optional[str], reads: Optional[Dict[str, str]] = None) -> Optional[Dict[str, Any]]:
+    """The document that says what FinLit doesn't hold about the one company a question is about, named or the page's; None for any other question."""
+    named = [s.upper() for s in await companies.named_in(gw, question, 2)]
+    if len(named) > 1 or (not named and not (page_symbol and answerfacts.page_meant(question) and (answernone.subject(question) or not routing.off_company(question)))):
+        return None
+    sym = named[0] if named else await _page_company(gw, page_symbol)
+    if not sym:
+        return None
+    return _sent(answernone.nothing(sym, _name(None, sym, await _listed(gw, sym)), question, reads or {}), f"honest document for {sym}")
 
 
 def _none(task: "asyncio.Future[Any]") -> bool:

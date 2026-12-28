@@ -1096,6 +1096,7 @@ async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any
     value is not shown: fund sizes are a quarter's average, the holdings a month's end."""
     if pool is None or not re.fullmatch(r"[A-Z0-9&-]{1,20}", symbol or ""):
         return None
+    from .answersend import _listed, _name, _note          # the company's name as every answer writes it
     try:
         async with pool.acquire() as conn:
             rows = await conn.fetch(
@@ -1107,8 +1108,9 @@ async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any
                                         WHERE s.active GROUP BY s.amc, s.family""")
     except Exception as e:                                 # noqa: BLE001 (the text answer stands alone)
         log.info("ask: the fund holders are not read (%s)", type(e).__name__)
+        _note("funds", e)
         return None
-    from .answersend import _listed, _name                 # the company's name as every answer writes it
+    _note("funds", rows)
     name = _name(None, symbol, await _listed(gw, symbol))
     return holders_from(symbol, name, [dict(r) for r in rows], int(n or 0), houses_missing([dict(f) for f in funds]))
 
