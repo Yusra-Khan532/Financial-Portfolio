@@ -65,3 +65,23 @@ def test_what_is_missing_is_named_and_an_unread_registry_is_not_called_empty():
     doc = lenders(BANKS, registry_broke=True)
     assert D.validate(doc) == [] and "FinLit couldn't read their net interest margins and bad loans just now." in verdict(doc)
     assert "Margins" not in {r.get("group", "").split(",")[0] for b in doc["blocks"] if b["kind"] == "table" for r in b["rows"]}
+
+
+FOUR = "Compare Maruti Suzuki and Tata Motors: business, growth, profitability and debt."
+
+
+def test_debt_and_the_business_have_their_part_too():
+    """OWN-6: each part asked is answered, one company named once for two of them; five years that are not like for like give way to the quarter."""
+    doc = C.compare([who("MARUTI"), who("TMPV")], FOUR)
+    v = verdict(doc)
+    assert D.validate(doc) == [] and D.words_in(v, {}) <= 45 and v.startswith("Both are listed under Automobiles; ")
+    assert "sales grew faster" in v and "Maruti Suzuki keeps more of each rupee of sales (10.0%) and owes less for each rupee of its owners' money." in v
+
+
+def test_nobody_is_said_to_grow_faster_where_none_grew():
+    ones = [who("MARUTI"), who("TMPV")]
+    ones = copy.deepcopy(ones)
+    for w, v in zip(ones, (-1.0, -4.0)):
+        w["ratios"]["latest"]["revenue_cagr_5y"]["value"] = v
+        w["fin"]["quarterly"]["pl"]["rows"]["revenue"][-1] /= 10
+    assert "grew faster" not in verdict(C.compare(ones, "Compare them on growth and debt."))

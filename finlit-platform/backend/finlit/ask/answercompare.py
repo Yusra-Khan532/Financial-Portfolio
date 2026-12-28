@@ -552,8 +552,9 @@ _ASKS = (
     (re.compile(r"\bgr[eo]w\w*", re.I), GROUPS[0], "company", ("revenue_cagr_5y",), "{whose} sales grew the fastest over five years", "{whose} sales grew faster over five years", False),
     (re.compile(r"\bgr[eo]w\w*", re.I), GROUPS[0], "lender", ("profit_cagr_5y",), "{whose} profit grew the fastest over five years", "{whose} profit grew faster over five years", False),
     (re.compile(r"\b(?:roa|returns? on assets)\b", re.I), GROUPS[1], "lender", ("roa",), "{who} earns the most on its assets", "{who} earns more on its assets", False),
+    (re.compile(r"\bprofitab\w*", re.I), GROUPS[1], "lender", ("roe",), "{who} earns the most on its shareholders' money", "{who} earns more on its shareholders' money", False),
     (re.compile(r"\b(?:roe|returns? on equity)\b", re.I), GROUPS[1], "", ("roe",), "{who} earns the most on its shareholders' money", "{who} earns more on its shareholders' money", False),
-    (re.compile(r"\b(?:operating )?margins?\b", re.I), GROUPS[1], "company", ("opm.y",), "{who} keeps the most of each rupee of sales", "{who} keeps more of each rupee of sales", False),
+    (re.compile(r"\bprofitab\w*|\b(?:operating )?margins?\b", re.I), GROUPS[1], "company", ("opm.y",), "{who} keeps the most of each rupee of sales", "{who} keeps more of each rupee of sales", False),
     (re.compile(r"\b(?:asset quality|bad loans?|npas?)\b", re.I), GROUPS[2], "lender", F.BAD_LOANS, "{who} has the smallest share of bad loans", "{who} has the smaller share of bad loans", True),
     (re.compile(r"\b(?:debt|borrow\w*|leverage)\b", re.I), GROUPS[2], "company", ("debt_to_equity",), "{who} owes the least for each rupee of its owners' money", "{who} owes less for each rupee of its owners' money", True),
     (re.compile(r"\b(?:valuations?|p/?e|expensive|cheap\w*)\b", re.I), GROUPS[3], "", ("pe",), "{who} costs the most against a year's profit", "{who} costs more against a year's profit", False),
@@ -571,14 +572,26 @@ def _asked_line(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]
     found: List[Tuple[int, str]] = []
     gone: List[Tuple[int, str]] = []
     unread = any(s.unread for s in sides)
-    for rx, _, of, keys, most, more, low in _ASKS:
+    told: List[Any] = []
+    for rx, g, of, keys, most, more, low in _ASKS:
         m = rx.search(question)
         if not m or (of == "lender") != lender and of:
             continue
         r = next((by[k] for k in keys if k in by), None)
+        if any(r is t for t in told):                      # "profitability and return on equity": one clause for one row
+            continue
         hit = _far(sides, [_value(s, c) for s, c in zip(sides, r["cells"])]) if r else None
+        if not hit and keys[0] == "revenue_cagr_5y" and "rev.chg" in by:          # five years that can't be set side by side: the newest quarter's growth is
+            r, most, more = by["rev.chg"], "{whose} sales grew the fastest in the latest quarter", "{whose} sales grew faster in the latest quarter"
+            hit = _far(sides, [_value(s, c) for s, c in zip(sides, r["cells"])])
+        told.append(r)
         if r and hit and not (r["key"] == "opm.y" and _duty(sides)):
             w = hit[1 if low else 0]
+            if g == GROUPS[0] and (_value(w, next(c for s, c in zip(sides, r["cells"]) if s is w)) or 0) <= 0:
+                return ""                                  # none of them grew: "grew faster" would be untrue
+            if r["key"] == "rev.chg":
+                found.append((m.start(), f"{(more if two else most).format(whose=F.whose(w.short))} ({w.by('rev')})"))
+                continue
             cid = next((c.get("cell") for s, c in zip(sides, r["cells"]) if s is w), None)
             found.append((m.start(), (more if two else most).format(who=w.short, whose=F.whose(w.short)) + (f" ({{{cid}}})" if cid else "")))
         elif rx.pattern == _LOANS.pattern and not r:
@@ -594,7 +607,18 @@ def _asked_line(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]
             gone.append((m.start(), "net interest margins"))
     if len(found) + len(gone) < 2 or not found:
         return ""
-    said = "; ".join(t for _, t in sorted(found))
+    m = re.search(r"\bbusiness(?:es)?\b", question, re.I)
+    if m and sides[0].industry and sides[0].industry == sides[-1].industry:
+        found.append((m.start(), f"{'both' if two else 'all three'} are listed under {sides[0].industry}"))
+    names = [s.short for s in sides]
+    parts: List[str] = []
+    for t in (t for _, t in sorted(found)):                # one company twice running is named once
+        same = next((n for n in names if t.startswith(n + " ") and parts and parts[-1].startswith(n + " ")), "")
+        if same and " and " not in parts[-1].removeprefix(same):
+            parts[-1] += " and" + t.removeprefix(same)
+        else:
+            parts.append(t)
+    said = "; ".join(parts)
     lost = _and([t for _, t in sorted(gone)])
     return said[:1].upper() + said[1:] + "." + ("" if not gone else f" FinLit couldn't read their {lost} just now." if unread else f" FinLit doesn't hold {'both' if two else 'all three'} companies' {lost} for this quarter.")
 

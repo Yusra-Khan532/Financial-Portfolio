@@ -86,3 +86,14 @@ async def test_each_plan_gets_a_document_and_free_is_told_what_gold_adds(monkeyp
 async def test_the_split_asked_reaches_line_one_on_every_plan(plan, monkeypatch):
     doc = await asked("What does Titan do, and where does most of its revenue come from?", plan, monkeypatch)
     assert "how its revenue splits by business" in first(doc)
+
+
+def test_line_one_says_how_it_earns_and_names_the_plan_for_the_rest(monkeypatch):
+    line = {"text": "The firms sell directly to the client's technology or business heads, either for the hours worked or for an agreed outcome, and many contracts run for several years.", "section": "overview", "title": "t",
+            "quarters": [], "report": "Software", "date": "2026-12-20", "link": "/learn/x?view=full"}
+    monkeypatch.setattr(H, "paid", lambda sym, levels: [line])
+    w = {**cedar(), "words": {"does": None, "said": [], "beside": []}, "industry": "IT - Software", "more": True}
+    doc = H.model(w, ("free",))
+    assert D.validate(D.with_sources(doc)) == [] and first(doc).startswith("Cedar is listed under IT - Software. The firms sell directly to the client's technology or business heads, either for the hours worked or for an agreed outcome.")
+    assert first(doc).endswith("part of the Gold and Platinum plans.") and "many contracts run" in D.to_text(doc)          # the whole sentence stands below
+    assert H._how_paid("A " + "very " * 40 + "long one.") == ""

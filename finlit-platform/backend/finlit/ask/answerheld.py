@@ -10,6 +10,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 from ..learn import pack
 from . import answerdoc as D
 from . import answerfill as F
+from . import answergate
 from . import companywords as W
 
 YEARS = 6
@@ -106,6 +107,16 @@ class _Held:
         told = {c["source"] for c in cells.values()} | {b.get("source") for b in blocks} | set(keep)
         return {"v": D.VERSION, "type": typ, "subject": {"kind": "company", "id": self.sym, "name": self.name}, "private": False, "cells": cells, "blocks": [
             *blocks, {"kind": "sources", "items": [s for s in self.doc.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": t} for t in follow]}]}
+
+
+def _how_paid(line: str) -> str:
+    """The first sentence of how companies of its kind are paid, short enough for line one ("The firms sell ... for the hours worked or for an
+    agreed outcome"): cut at a clause, never inside one."""
+    t = line.rstrip(".")
+    for cut in (t, *(t[:m.start()] for m in reversed(list(re.finditer(r"; |, and many |, and most |, and some ", t))))):
+        if len(cut.split()) <= 24:
+            return cut + "."
+    return ""
 
 
 def _went(now: float, then: float, unit: str, cell: str, when: str) -> str:
@@ -443,6 +454,10 @@ def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional
     lender = bool(who.get("lender"))
     z = len(h.ends) - 1
     rev, np = (h.v("pl", "revenue", h.ends[z]), h.v("pl", "net_profit", h.ends[z])) if h.ends else (None, None)
+    if not does and lines and (paid_ := _how_paid(lines[0]["text"])):          # its own part is closed to this plan: how its line of work earns is the answer
+        what = f"{h.name} is listed under {who['industry']}. {paid_}" if who.get("industry") else paid_
+        rest = f" What {h.name} itself does is told in FinLit's reports, part of {answergate.PLANS}."
+        what += rest if D.words_in(what + rest, h.doc.cells) <= F.VERDICT_WORDS else ""
     lead = what
     if rev and rev > 0 and np is not None and np > 0:
         r, p = h.c("pl", "revenue", z), h.c("pl", "net_profit", z)
