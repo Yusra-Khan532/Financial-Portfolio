@@ -43,6 +43,7 @@ from . import (
     answermeasure,
     answermix,
     answermove,
+    answerpass,
     answerpeers,
     answerplan,
     answerrank,
@@ -171,6 +172,14 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
             name = _name(stock, sym, await _listed(gw, sym))
             doc = answerrsi.rsi_of(sym, name, prices) or (answerrsi.shut(sym, name, prices) if not whole and sym not in showcase else None)
             return _sent(doc, f"RSI document for {sym}", listed=False)
+    if len(named) < 2 and (named or page_symbol) and answerpass.asked(question) and (named or answerfacts.page_meant(question)):          # how a metal's price reaches its margin
+        sym = named[0] if named else await _page_company(gw, page_symbol)
+        if sym:
+            c, macro, parts = await asyncio.gather(one(gw, sym, pool, levels=levels), _read(gw, "/api/macro", "The India economy page"), _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}"))
+            doc = answerpass.tell(c, question, macro, answerfacts.main_part(parts))
+            doc = answergate.closed(answersplit.told(doc, sym), answergate.parts("measure", seen)) if doc else None
+            if doc:
+                return _sent(doc, f"material price document for {sym}")
     beside = answerpeers.asked(question) if len(named) < 2 and (named or page_symbol) else None
     if beside:                                             # the growth its price counts on; whether it gains on its peers
         plan = {"type": "peers", "blocks": (), "sides": ("", "")}
