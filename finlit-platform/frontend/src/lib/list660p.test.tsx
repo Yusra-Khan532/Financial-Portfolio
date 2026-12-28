@@ -37,7 +37,7 @@ describe("the rest of the phone list", () => {
     expect(src("styles/site.css")).toMatch(/^input\[type="date"\] \{ -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; min-width: 0; max-width: 100%;/m);
   });
   it("P4: the sector search box has 16 px text on a phone, and its list opens below it", () => {
-    expect(src("sectorPages/sector-pages-site.css")).toMatch(/\(max-width:760px\),\(pointer:coarse\) \{[^}]*\.find input \{\s*font-size: 16px !important;\s*\}[^}]*\.find \.flist \{\s*top: calc\(100% \+ 6px\);/);
+    expect(src("sectorPages/sector-pages-site.css")).toMatch(/\(max-width:760px\),\(pointer:coarse\) \{[^}]*\.find input \{\s*font-size: var\(--fs-16\) !important;\s*\}[^}]*\.find \.flist \{\s*top: calc\(100% \+ 6px\);/);
   });
   it("P8: the chosen companies are listed once, with a drawn cross, and one Prism number", () => {
     const p = src("pages/Compare.tsx");
