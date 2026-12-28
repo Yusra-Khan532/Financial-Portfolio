@@ -172,3 +172,25 @@ def test_two_shares_over_the_same_year():
     assert len(y["d"]) == 53 and y["d"][-1] == days[-1] and y["a"][0] == y["b"][0] == 100.0
     assert y["b"][-1] == 150.0 and y["a"][-1] == round(159 / 107 * 100, 2)
     assert L.year_of_two(mine, {"dates": days[:40], "stock": [1.0] * 40}) is None and L.year_of_two(None, other) is None
+
+
+# ---------------------------------------------------------------- a sale of units added without a buy date (task #929)
+
+def test_a_dated_sale_of_an_undated_buy_counts_everywhere():
+    """Most holdings files give no buy date. A sale of such a holding was left out as "larger than what was held"; now the undated buy counts as held
+    before the sale, dated buys are used first, and a sale larger than everything held is still left out. The same rule in all three places."""
+    import datetime as dt
+    from decimal import Decimal as D
+    from finlit.etfportfolio import book as eb
+    from finlit.mfportfolio import book as mb
+    from finlit.swot.data import open_lots
+    d1, d2, d3 = dt.date(2026, 1, 5), dt.date(2026, 6, 1), dt.date(2026, 7, 1)
+    e = lambda i, side, q, p, d: {"id": i, "symbol": "AAA", "pf": "main", "side": side, "qty": D(q), "price": p, "date": d}   # noqa: E731
+    rows = [e("a", "buy", 10, D(100), None), e("b", "buy", 5, D(50), d1), e("s", "sell", 7, D(120), d2)]
+    assert eb.open_units(rows) == {"AAA": D(8)} and eb.open_cost(rows) == {"AAA": D(800)}
+    assert eb.open_units(rows + [e("t", "sell", 9, D(120), d3)]) == {"AAA": D(8)}          # more than is left: still left out
+    m = lambda i, side, u, inv, d: {"id": i, "side": side, "units": D(u), "invested": inv, "bought_on": d, "pos": i}   # noqa: E731
+    left, applied = mb._fifo([m(0, "buy", 10, D(1000), None), m(1, "buy", 5, D(250), d1), m(2, "sell", 7, D(840), d2)], None)
+    assert [(x["id"], x["units"], x["invested"]) for x in left] == [(0, D(8), D("800.00"))] and [x["id"] for x in applied] == [2]
+    s = lambda q, p, d, side=None: {"symbol": "AAA", "owned": True, "qty": q, "price": p, "date": d, **({"side": side} if side else {})}   # noqa: E731
+    assert open_lots([s(10, 100, None), s(5, 50, "2026-01-05"), s(7, 120, "2026-06-01", "sell")]) == {"AAA": [{"qty": 8.0, "price": 100.0, "date": None}]}

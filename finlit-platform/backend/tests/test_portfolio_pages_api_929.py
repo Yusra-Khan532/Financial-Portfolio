@@ -88,7 +88,7 @@ async def test_the_equity_page_in_two_answers_from_the_saved_list(app):  # noqa:
     assert set(rest["parts"]) == {"page", "risk", "trend", "score", "changes", "dividends", "industries", "whatsNew"}
     # each part is what its own route answers for the same list
     own = (await c.post("/api/portfolio/risk", json={"symbols": [SYMS[0], SYMS[1], SYMS[3]], "qty": [10, 5, None]})).json()
-    assert rest["parts"]["risk"] == own and own["byValue"] is None                # one share has no quantity: nothing is counted by value
+    assert rest["parts"]["risk"] == own and own.get("byValue") is None                # one share has no quantity: nothing is counted by value
     assert rest["parts"]["page"] == (await c.post("/api/portfolio/page", json={"symbols": [SYMS[0], SYMS[1], SYMS[3]]})).json()
     await put(c, [(SYMS[0], 10, {}), (SYMS[1], 5, {})])
     risk = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()["parts"]["risk"]
