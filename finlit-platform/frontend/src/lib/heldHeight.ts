@@ -30,5 +30,5 @@ export function useHeldHeight(ref: RefObject<HTMLElement | null>, id: string, on
     }, HOLD_MS);
     return () => { clearTimeout(t); el.style.minHeight = ""; };
   // the first show only: a section folded and opened again has its content
-  }, [id, on]);
+  }, [ref, id, on]);
 }
