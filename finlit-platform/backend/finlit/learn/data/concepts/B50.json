@@ -31,7 +31,8 @@
  },
  "questions": [
   "What share of world reserves is held in dollars, and is it falling?",
-  "Which currencies are gaining share in central bank reserves?"
+  "Which currencies are gaining share in central bank reserves?",
+  "Why are central banks buying so much gold?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "Which currencies are gaining share in central bank reserves?",
    "a": "In Jul–Sep 2026 the yen rose to 5.50% from 5.20% and the euro eased to 20.60% from 20.65% (IMF, 21 Dec 2026).",
    "src": "From The dollar's share of world reserves › What changed · IMF"
+  },
+  {
+   "q": "Why are central banks buying so much gold?",
+   "a": "Central banks add gold to spread their reserves beyond any one currency: gold is no country's debt, so it cannot default, and gold kept at home is beyond the reach of foreign sanctions; FinLit has no world total of central-bank gold purchases.",
+   "src": "From The dollar's share of world reserves › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -138,11 +144,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about the dollar's share of world reserves.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What share of world reserves is held in dollars, and is it falling?</summary><div><p>56.33% of the world's foreign exchange reserves were in US dollars at the end of September 2026 (Jul–Sep), down from 56.82% in Apr–Jun, according to the IMF's COFER brief of 21 Dec 2026; of the 0.49 point fall, the IMF puts 0.10 point down to exchange-rate moves. (The September brief had given 56.70% for June.) The IMF describes a gradual decline over two decades, with the share moving mostly to smaller currencies such as the Australian and Canadian dollars and the renminbi rather than to the euro, yen or pound; the dollar remains by far the largest.</p></div></details><details class=\"kd-dd\"><summary>Which currencies are gaining share in central bank reserves?</summary><div><p>In Jul–Sep 2026 the yen's share rose to 5.50% from 5.20%, while the euro's eased to 20.60% from 20.65% (IMF, 21 Dec 2026). In Apr–Jun the euro had gained most, mostly through purchases, and the renminbi rose to 2.11% (IMF, 30 Sep 2026).</p></div></details><details class=\"kd-dd\"><summary>How big are world foreign exchange reserves?</summary><div><p>$13.22 trillion in Apr–Jun 2026, up from $13.10 trillion in Jan–Mar (IMF COFER). India's were $698.59 billion on 4 Dec 2026, of which gold $95.93 billion (RBI).</p></div></details><details class=\"kd-dd\"><summary>Do exchange rates change the dollar's share?</summary><div><p>Yes. COFER shares are measured in dollars, so a stronger euro raises the euro's share without any central bank trading. In Apr–Jun 2026 exchange rates moved within about 2%, so the IMF says the changes mostly reflected other price moves and portfolio choices. In Jul–Sep 2026 the IMF put 0.10 point of the dollar's 0.49 point fall down to exchange-rate valuation effects.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What share of world reserves is held in dollars, and is it falling?</summary><div><p>56.33% of the world's foreign exchange reserves were in US dollars at the end of September 2026 (Jul–Sep), down from 56.82% in Apr–Jun, according to the IMF's COFER brief of 21 Dec 2026; of the 0.49 point fall, the IMF puts 0.10 point down to exchange-rate moves. (The September brief had given 56.70% for June.) The IMF describes a gradual decline over two decades, with the share moving mostly to smaller currencies such as the Australian and Canadian dollars and the renminbi rather than to the euro, yen or pound; the dollar remains by far the largest.</p></div></details><details class=\"kd-dd\"><summary>Which currencies are gaining share in central bank reserves?</summary><div><p>In Jul–Sep 2026 the yen's share rose to 5.50% from 5.20%, while the euro's eased to 20.60% from 20.65% (IMF, 21 Dec 2026). In Apr–Jun the euro had gained most, mostly through purchases, and the renminbi rose to 2.11% (IMF, 30 Sep 2026).</p></div></details><details class=\"kd-dd\"><summary>How big are world foreign exchange reserves?</summary><div><p>$13.22 trillion in Apr–Jun 2026, up from $13.10 trillion in Jan–Mar (IMF COFER). India's were $698.59 billion on 4 Dec 2026, of which gold $95.93 billion (RBI).</p></div></details><details class=\"kd-dd\"><summary>Do exchange rates change the dollar's share?</summary><div><p>Yes. COFER shares are measured in dollars, so a stronger euro raises the euro's share without any central bank trading. In Apr–Jun 2026 exchange rates moved within about 2%, so the IMF says the changes mostly reflected other price moves and portfolio choices. In Jul–Sep 2026 the IMF put 0.10 point of the dollar's 0.49 point fall down to exchange-rate valuation effects.</p></div></details><details class=\"kd-dd\"><summary>Why are central banks buying so much gold?</summary><div><p>Central banks add gold to spread their reserves beyond any one currency: gold is no country's debt, so it cannot default, and gold kept at home is beyond the reach of foreign sanctions; FinLit has no world total of central-bank gold purchases. Reserves kept in another country's currency carry that country's interest-rate, inflation and policy risk, and gold pays no interest, so the choice is a trade-off. A rising gold price also lifts gold's value in reserves without any purchase: India's reserves were $698.59 billion on 4 Dec 2026, of which gold was $95.93 billion, up $4.74 billion in a week (RBI data, via All India Radio), and a weekly change like that comes largely from price. The IMF's currency shares of world reserves are in the answer on the dollar's share. What to watch: the RBI's weekly gold figure and the IMF's quarterly COFER release.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 265
+   "words": 419
   },
   {
    "no": 8,
