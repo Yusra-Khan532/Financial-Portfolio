@@ -1104,19 +1104,22 @@ def _eco(*keys, what=""):
 
 
 @pytest.mark.parametrize("q, keys, first", [
-    ("What is the dollar-rupee rate today?", ("usdinr",), "Rupee per US dollar stood at ₹93.57 (FBIL reference rate, 17 Nov 2026)"),          # CUR-01
-    ("What was India's industrial production (IIP) growth last month?", ("iip",), "Industrial production stood at 6.70% (Sep 2026)"),      # ECO-05
-    ("What is India's unemployment rate in the latest labour force survey?", ("unemp",), "Unemployment rate stood at 4.90% (Oct 2026)"),   # ECO-13
-    ("What is India's GDP growth rate?", ("gdp",), "GDP growth stood at 7.82%, Q1 FY27 (Apr-Jun 2026)"),
-    ("What is India's CPI inflation?", ("cpi",), "CPI inflation stood at 6.09% (Oct 2026)"),
-    ("What is the dollar-rupee rate today?", ("gdp", "usdinr"), "Rupee per US dollar stood at ₹93.57"),     # near miss: the asked part leads
+    ("What is the dollar-rupee rate today?", ("usdinr",), "The rupee per US dollar was ₹93.57 (FBIL reference rate, 17 Nov 2026)"),          # CUR-01
+    ("What was India's industrial production (IIP) growth last month?", ("iip",), "India's industrial production was 6.7% in Sep 2026; 7.8% in Aug "
+                                                                                  "2026; 6.1% a year earlier"),                         # ECO-05
+    ("What is India's unemployment rate in the latest labour force survey?", ("unemp",), "India's unemployment rate was 4.9% in Oct 2026; 5.0% in "
+                                                                                         "Sep 2026; 5.2% a year earlier"),               # ECO-13
+    ("What is India's GDP growth rate?", ("gdp",), "India's GDP growth was 7.8% in Q1 FY27 (Apr-Jun 2026); 8.6% in Q4 FY26"),   # one decimal
+    ("What is India's CPI inflation?", ("cpi",), "India's CPI inflation was 6.09% in Oct 2026"),            # CPI: two decimals, as published
+    ("What is the dollar-rupee rate today?", ("gdp", "usdinr"), "The rupee per US dollar was ₹93.57"),     # near miss: the asked part leads
 ])
 def test_a_card_header_never_stands_in_line_one(q, keys, first):
     # the coordinator's point 2 (28 Dec 2026): the point that answers leads as a sentence; the header follows as the scope line
     from finlit.ask.answergeneral import card_line_one
     out = card_line_one(_eco(*keys, what="Reference rate."), q)["text"].split("\n")
     assert out[0].startswith(first) and out[0].endswith("updated 17 Nov 2026].") and out[1] == "" and out[2] == "From FinLit's India economy page."
-    assert out[3:] and all(x.startswith("- ") for x in out[3:]) and not any(first.split(" stood at")[0] + ":" in x for x in out[3:])
+    assert out[3:] and all(x.startswith("- ") for x in out[3:]) and not any(x.startswith("- " + first.split(" was ")[0][-12:]) for x in out[3:])
+    assert not any(re.search(r"(?:GDP growth|Industrial production|Unemployment rate): \d+\.\d\d%", x) for x in out)   # as published, everywhere
 
 
 def test_a_versus_card_leads_with_the_comparison_and_a_card_with_no_answering_point_stays():

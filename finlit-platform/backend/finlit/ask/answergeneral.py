@@ -1517,11 +1517,33 @@ _CARD_MEANING = re.compile(r"^- (?:What it measures|What it means|How to read it
 _CARD_POINT = re.compile(r"^- ([^:\[\]]{2,80}):\s(.+)$")
 
 
-def _card_sentence(point: str) -> str:
-    """A card point as a sentence with its subject: "- Unemployment rate: 4.90% (Oct 2026); ... [PLFS / MoSPI]" is "Unemployment rate stood at
-    4.90% (Oct 2026); ... [PLFS / MoSPI]."; a point that is a sentence already keeps its words. Pure."""
+_INDIA_OWN = ("gdp growth", "industrial production", "unemployment rate", "cpi inflation", "wpi inflation")
+_ONE_DECIMAL = ("GDP growth", "Industrial production", "Unemployment rate")     # published to one decimal (NSO, MoSPI, PLFS)
+
+
+def _as_published(point: str) -> str:
+    """GDP growth, industrial production and unemployment with one decimal, as published ("4.90%" -> "4.9%"); other points as they are."""
     m = _CARD_POINT.match(point)
-    said = f"{m.group(1)} stood at {m.group(2)}" if m and re.match(r"[-+−]?[₹$€£]?\s?\d", m.group(2)) else point[2:]
+    if not m or m.group(1) not in _ONE_DECIMAL:
+        return point
+    return re.sub(r"(?<![\d.])(-?\d+\.\d)\d%", lambda x: f"{round(float(x.group(0)[:-1]), 1):.1f}%", point)
+
+
+def _card_sentence(point: str) -> str:
+    """A card point as a sentence with its subject (the coordinator, 28 Dec 2026, point 8): "- Unemployment rate: 4.90% (Oct 2026); ...
+    [PLFS / MoSPI]" is "India's unemployment rate was 4.9% in Oct 2026; ... [PLFS / MoSPI]."; a point that is a sentence already keeps its
+    words. Pure."""
+    point = _as_published(point)
+    m = _CARD_POINT.match(point)
+    if m and re.match(r"[-+−]?[₹$€£]?\s?\d", m.group(2)):
+        label, value = m.group(1), m.group(2)
+        value = re.sub(r"^([-+−]?[₹$€£]?\s?[\d.,]+%?)(?:,\s|\s\()((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}|Q\d FY\d{2}(?: \([^()]{3,30}\))?)\)?",
+                       r"\1 in \2", value, count=1)                   # "4.9% (Oct 2026)" -> "4.9% in Oct 2026"
+        low = label[:1].lower() + label[1:] if label[1:2].islower() else label       # "GDP growth" keeps its capitals
+        subject = f"India's {low}" if label.lower() in _INDIA_OWN else f"The {low}"
+        said = f"{subject} was {value}"
+    else:
+        said = point[2:]
     core = re.sub(r"\s\[[^\]]{1,300}\]$", "", said.rstrip())          # "... +32.0%. [FinLit price history]" ends a sentence already
     return said if core.rstrip().endswith((".", "!", "?")) else said.rstrip() + "."
 
@@ -1555,7 +1577,7 @@ def card_line_one(card: Optional[Dict[str, Any]], question: str) -> Optional[Dic
     if not pick:
         return card
     scope = header[:-1].rstrip() + "."
-    rest = [x for x in points if x is not pick]
+    rest = [_as_published(x) for x in points if x is not pick]
     text = "\n".join(lines[:at] + [_card_sentence(pick), "", scope] + rest + lines[end:])
     return {**card, "text": text}
 
