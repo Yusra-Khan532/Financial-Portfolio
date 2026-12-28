@@ -224,9 +224,10 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
 
 
 def open_part(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
-    """What stands open to every plan where the reports' own part on the subject is not (OWN-20 on Free): that this answer doesn't have it, the
+    """What stands open to every plan where the reports' own part on the subject is not (OWN-20 on Free): that it is part of another plan, the
     company's sales and profit for its newest quarter, and why such a part matters. The line on the plan is added by answergate."""
     from .answercompare import _Side
+    from .answergate import PLANS
     t = topic(question)
     if t is None:
         return None
@@ -244,7 +245,7 @@ def open_part(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     rows = [{"good": "none", "cells": {"name": {"text": label}, "now": side.cell(key), "chg": side.chg(key)}} for key, label in ((top, "All sales" if top == "rev" else "Income from lending"), ("np", "Net profit"))]
     move = f"{F._moved(side.pct(top) or 0)} {side.by(top)}" if side.pct(top) is not None else ""
     side.close()
-    verdict = f"This answer doesn't have figures for {F.whose(short)} {heading}. " + \
+    verdict = f"Figures on {F.whose(short)} {heading} are part of {PLANS}. " + \
         f"{'All its sales' if top == 'rev' else 'All its income from lending'} came to {{{rows[0]['cells']['now']['cell']}}} in the {x.period('now')} quarter" + (f"; that {move} on a year earlier." if move else ".")
     end = D.day(side.q["ends"][side.q["i"]])
     blocks = [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": f"{name}: the whole company, quarter ended {end}; {x.basis or side.q['basis']}."},

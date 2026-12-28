@@ -375,7 +375,7 @@ def with_document(handler):
                                                                         page=body.page)
             finally:
                 await gw.aclose()
-        return answersend.with_doc(resp, make, instead)
+        return answersend.with_doc(resp, make, instead, body.question if body.kind == "question" else "")
     return answered
 
 

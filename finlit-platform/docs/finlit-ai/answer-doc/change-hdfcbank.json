@@ -254,16 +254,6 @@
     ]
    }
   },
-  "y.np.then": {
-   "value": 31833.21,
-   "unit": "inr_cr",
-   "period": "FY21",
-   "basis": "consolidated",
-   "source": "s4",
-   "loss": true,
-   "display": "₹31,833 crore",
-   "short": "31,833"
-  },
   "y.np.now": {
    "value": 76025.97,
    "unit": "inr_cr",
@@ -273,6 +263,16 @@
    "loss": true,
    "display": "₹76,026 crore",
    "short": "76,026"
+  },
+  "y.np.then": {
+   "value": 31833.21,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s4",
+   "loss": true,
+   "display": "₹31,833 crore",
+   "short": "31,833"
   },
   "y.oi.then": {
    "value": 27332.88,

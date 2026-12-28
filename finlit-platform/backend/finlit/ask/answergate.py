@@ -12,6 +12,7 @@ What is bound to the Gold and Platinum plans and used by an answer (everything e
   * the paid sections of the reports a sector or market answer is written from."""
 from __future__ import annotations
 
+import re
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
 PLANS = "the Gold and Platinum plans"          # auth/entitlements.part_of("gold")
@@ -47,6 +48,31 @@ def parts(kind: str, who: Sequence[Mapping[str, Any]], dividends: bool = False) 
     if more:
         out.append(f"more on {_and(more)} from FinLit's industry reports")
     return out
+
+
+_NO_REASON = re.compile(r"(?:;| and| but)? ?FinLit's figures don't show why(?=[.;])|(?<=\.) FinLit's figures don't show why\.")
+
+
+def unsaid(doc: Optional[Dict[str, Any]], who: Sequence[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The document without "FinLit's figures don't show why" where another plan's report gives the reason: the line on the plan covers it, and the
+    words would be untrue. Among several companies, only in what is told of the one whose reason is held."""
+    names = [str(w.get("short") or w.get("name")) for w in who if w.get("reasoned")]
+    if not doc or not names:
+        return doc
+    whole = len(who) == 1
+
+    def cut(text: Any) -> Any:
+        return _NO_REASON.sub("", text).replace("..", ".") if isinstance(text, str) else text
+
+    def one(b: Dict[str, Any]) -> Dict[str, Any]:
+        b = {**b, **({"text": cut(b["text"])} if "text" in b and (whole or any(n in str(b["text"]) for n in names)) else {})}
+        if isinstance(b.get("items"), list):
+            b["items"] = [{**i, **{k: cut(i[k]) for k in ("claim", "meaning", "text") if k in i}} if isinstance(i, dict) and (whole or any(n in f"{i.get('claim')} {i.get('meaning')}" for n in names)) else i for i in b["items"]]
+        for side in ("left", "right"):
+            if isinstance(b.get(side), dict) and isinstance(b[side].get("points"), list):
+                b[side] = {**b[side], "points": [cut(p) if whole or any(n in str(p) for n in names) else p for p in b[side]["points"]]}
+        return b
+    return {**doc, "blocks": [one(b) if isinstance(b, dict) else b for b in doc.get("blocks") or []]}
 
 
 def payout_shown(doc: Optional[Mapping[str, Any]]) -> bool:

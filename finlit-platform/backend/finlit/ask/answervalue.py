@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import re
 from statistics import median
-from typing import Any, Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import answerdoc as D
 from . import answerfill as F
@@ -53,6 +53,26 @@ def _place(mine: float, theirs: List[float], all_: str) -> str:
     return f"below all {n} {all_}" if mine < min(theirs) else ""
 
 
+TINY = 100.0            # sales that doubled every year for years started from next to nothing: no growth to set beside another company's
+STEEP = 50.0
+
+
+def compared(f: Mapping[str, Any]) -> Optional[float]:
+    """A company's sales growth where it may stand beside others', None when it is not held or began from a very small base."""
+    v = _num(f.get("sales_cagr"))
+    return v if v is not None and v < TINY else None
+
+
+def steep_note(held: Sequence[Tuple[str, Mapping[str, Any]]], names: Mapping[str, str]) -> str:
+    """The note under a table whose growth column holds a rate that needs one: a base too small to compare, or growth above half a year. ''."""
+    tiny = [names[s] for s, f in held if (_num(f.get("sales_cagr")) or 0) >= TINY]
+    steep = [names[s] for s, f in held if STEEP < (compared(f) or 0)]
+    said = [f"{F.whose(' and '.join(tiny))} sales grew from a very small base, so {'its growth is' if len(tiny) == 1 else 'their growth is'} not set beside the others' or counted in the middle."] if tiny else []
+    if steep:
+        said.append(f"Growth as fast as {F.whose(' and '.join(steep))} often starts from a small base, or counts businesses bought; these figures don't say which.")
+    return " ".join(said)
+
+
 F_NUM = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven"}
 
 
@@ -91,6 +111,8 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
                 v = _num(f.get(key))
                 if key == "sales_cagr" and s in answersplit.SPLITS:          # its earlier years hold a business that is not in it now, or are not whole
                     row[key] = {"blank": "not like for like"}
+                elif key == "sales_cagr" and v is not None and compared(f) is None:
+                    row[key] = {"blank": "not comparable"}
                 elif v is None or (key == "pe" and v <= 0):
                     row[key] = {"blank": "none, a loss" if key == "pe" and v is not None else "not held"}
                 else:
@@ -99,7 +121,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         middle: Dict[str, Any] = {"name": {"text": "Middle of the peers"}}
         mids: Dict[str, float] = {}
         for key, unit, _ in COLUMNS:
-            vals = [round(v, 1) for s, f in held[1:] if key != "sales_cagr" or s not in answersplit.SPLITS for v in [_num(f.get(key))] if v is not None and (key != "pe" or v > 0)]
+            vals = [round(v, 1) for s, f in held[1:] if key != "sales_cagr" or s not in answersplit.SPLITS for v in [compared(f) if key == "sales_cagr" else _num(f.get(key))] if v is not None and (key != "pe" or v > 0)]
             if len(vals) >= 3:
                 mids[key] = round(median(vals), 1)
                 middle[key] = {"cell": doc.put(f"mid.{key}", D.cell(mids[key], unit, when, src))}
@@ -108,6 +130,9 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         rows.append({"good": "none", "cells": middle})
         blocks["table"] = {"kind": "table", "title": f"What is paid for each company, {when}", "columns": [{"key": "name", "label": "Company", "type": "text", "priority": 1}, *(
             {"key": k, "label": lab, "type": "number", "priority": 1 if k == "pe" else 2} for k, _, lab in COLUMNS)], "rows": rows}
+        note = steep_note([h for h in held if h[0] not in answersplit.SPLITS], names)
+        if note:
+            blocks["table"]["note"] = note
         theirs = [round(float(f["pe"]), 1) for _, f in peers]
         lo, hi = min(peers, key=lambda t: t[1]["pe"])[0], max(peers, key=lambda t: t[1]["pe"])[0]
         F.short_table(rows, (names[lo], names[hi]), {names[s]: _num(f.get("pe")) if (_num(f.get("pe")) or 0) > 0 else None for s, f in held[1:]}, mids["pe"])
@@ -119,11 +144,11 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
         span = len(kept) - 1 if kept else 5                # the years its own growth is taken over: a company listed lately has fewer than five
         for key, what, plain in (("sales_cagr", "sales growth", "Growth is the usual reason for paying more for each rupee of profit."), ("roe", "return on equity", "It is the yearly profit made on the shareholders' own money.")):
             mine = _num(held[0][1].get(key))
-            if mine is None or key not in mids or (key == "sales_cagr" and (span < 2 or sym in answersplit.SPLITS)):          # one year's change is no growth over the years
+            if mine is None or key not in mids or (key == "sales_cagr" and compared(held[0][1]) is None) or (key == "sales_cagr" and (span < 2 or sym in answersplit.SPLITS)):          # one year's change is no growth over the years
                 continue
             mine, mid = round(mine, 1), mids[key]
             side = "above" if mine > mid else "below" if mine < mid else "level with"
-            rank = 1 + sum(1 for _, f in held[1:] if (_num(f.get(key)) or -1e9) > mine)
+            rank = 1 + sum(1 for _, f in held[1:] if ((compared(f) if key == "sales_cagr" else _num(f.get(key))) or -1e9) > mine)
             top = " It is the highest of those shown." if rank == 1 and mine > mid else ""
             points.append({"claim": f"Its {what} of {{{sym.lower()}.{key}}} {'a year ' if key == 'sales_cagr' else ''}is {side} the peers' middle of {{mid.{key}}}.", "meaning": plain + top})
             if key == "sales_cagr":
@@ -185,7 +210,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     elif len(past) < 3 and near and _OWN.search(question):   # asked against its own past, and too few of its years are here: said first, then its peers
         why = "This answer can't set that beside its own past years." if who.get("shut") else "FinLit doesn't hold its P/E of past years to set that against."
         first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit. {why}"
-        second = f"It is {where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else "The middle of its peers is {mid.pe}."
+        second = f"That P/E is {where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else "The middle of its peers is {mid.pe}."
         told_first = True
     verdict = f"{first} {second}".strip()
     if D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:

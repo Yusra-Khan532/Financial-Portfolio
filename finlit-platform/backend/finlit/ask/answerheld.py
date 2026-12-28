@@ -389,6 +389,9 @@ def returns(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
     lead = f"{F.whose(h.name)} {long} was {at(p1)} in {p1}, {_went(v1, v0, 'pct', f'r.{p0.lower()}', f'in {p0}')}. " if D.show(v1, "pct") != D.show(v0, "pct") else f"{F.whose(h.name)} {long} was {at(p1)} in {p1}, the same as in {p0}. "
     if D.show(top[1], "pct") != D.show(low[1], "pct"):
         lead += f"Its highest year was {top[0]}, at {at(top[0])}, and its lowest {low[0]}, at {at(low[0])}."
+    asked_for = re.search(r"\b(?:10|ten)\b", question)
+    if asked_for and len(years) < 10:
+        lead = f"FinLit holds {F.NUMBERS[len(years)] if len(years) < len(F.NUMBERS) else 'nine'} years of this, not ten. {lead}"
     rows = []
     for n, (p, _) in enumerate(years):
         c: Dict[str, Any] = {"when": {"text": p}, "v": {"cell": f"r.{p.lower()}"}, "chg": {"blank": "first year shown"}}
@@ -397,13 +400,12 @@ def returns(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
             h.doc.put(cid, D.derive("difference", "this year less the year before", [f"r.{p.lower()}", f"r.{years[n - 1][0].lower()}"], h.doc.cells, "pp", p, signed=True))
             c["chg"] = {"cell": cid}
         rows.append({"good": "none", "cells": c})
-    asked_for = re.search(r"\b(?:10|ten)\b", question)
     return h.finish("measure", lead, f"{h.name}, years {p0} to {p1}" + (f"; {basis}" if basis else "") + ".", [
         {"kind": "chart", "form": "line", "unit": "pct", "title": F.ran(f"{F.whose(h.name)} {name}", years[0][1], years[-1][1], f"{{r.{years[0][0].lower()}}}", f"{{r.{years[-1][0].lower()}}}", f", {p0} to {p1}"), "x": [p for p, _ in years], "series": [{"name": name, "values": [round(v, 1) for _, v in years]}], "source": src},
         {"kind": "table", "title": f"{F.whose(h.name)} {name}, {p0} to {p1}", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "v", "label": name, "type": "percent", "priority": 1}, {"key": "chg", "label": "Change on the year before", "type": "number", "priority": 2}], "rows": rows},
         {"kind": "points", "title": "How to read it", "items": [{"claim": f"What {name} counts.", "meaning": means},
                                                                 {"claim": "Look at the run of years, not one.", "meaning": "One year can be bent by a one-off item, a large purchase or a weak market. Compare it with companies in the same business."}]},
-        {"kind": "nothold", "text": f"FinLit holds {F.NUMBERS[len(years)] if len(years) < len(F.NUMBERS) else 'nine'} years on end of this figure for {h.name}, not ten."} if asked_for and len(years) < 10 else None],
+        None],
         [f"How has {h.name} changed over the last five years?", f"What went well and what did not in {F.whose(h.name)} latest results?"])
 
 

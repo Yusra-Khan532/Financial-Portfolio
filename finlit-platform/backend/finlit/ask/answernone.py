@@ -82,6 +82,7 @@ def _means(term: str, doc: Any) -> Optional[Dict[str, Any]]:
 def nothing(sym: str, name: str, question: str, reads: Optional[Mapping[str, str]] = None) -> Dict[str, Any]:
     """The document. `reads`: what became of each read while the answer was made (answersend.READS). "Doesn't hold" stands where FinLit has no
     such figure at all, or looked and found none; "couldn't read" where the read of it broke; else only that this answer doesn't have it."""
+    from ..calendars import today_ist
     s, doc = subject(question), F._Doc(sym)
     xs = F.whose(name)
     page = doc.source(f"FinLit company page, {name}", link=f"/stocks/{sym}{s.page if s else ''}")
@@ -96,13 +97,68 @@ def nothing(sym: str, name: str, question: str, reads: Optional[Mapping[str, str
     where = s.where if s and not broke else ""
     blocks: List[Optional[Dict[str, Any]]] = [_means(s.term, doc) if s else None,
                                               {"kind": "nothold", "text": f"{where} {xs} page on FinLit has its results, ratios, owners and filings.".strip(), "source": page}]
-    return _finish("figure", sym, name, doc, verdict, f"This is about {name}.", blocks,
+    return _finish("figure", sym, name, doc, verdict, f"As FinLit's data on {name} stood on {D.day(today_ist().isoformat())}.", blocks,
                    (f"How were {xs} latest results?", f"How has {name} changed over the last five years?", f"Who owns {name}?"))
+
+
+BEAT = SUBJECTS[2].asks                                    # "did it beat or miss estimates"
+_GUIDED = re.compile(r"\bguid(?:ance|ed|es)\b", re.I)
+
+
+def asks_estimates(question: str) -> bool:
+    """A question on analysts' estimates or ratings of a company: the fixed reply's own rule (ask/nodata.py), or whether results beat them. Pure."""
+    from .nodata import MACRO, asks_estimates as asked
+    return asked(question) or bool(BEAT.search(question or "") and not MACRO.search(question or ""))
+
+
+def estimates(who: Mapping[str, Any], question: str) -> Optional[Dict[str, Any]]:
+    """Analysts' estimates are not held, in one line; then what is: the newest quarter against a year earlier, and the company's own guidance where a
+    FinLit report the member may read gives it. None without the quarter, so the plain reply answers."""
+    from . import companywords as W
+    from .answercompare import _Side
+    name, short, doc = who["name"], who.get("short") or who["name"], F._Doc(who["symbol"])
+    side = _Side(doc, "q", dict(who), None)
+    if side.q is None:
+        return None
+    side.open()
+    x = side.x
+    top, label = ("rev", "Sales") if x.kind == "company" else ("nii", "Income from lending")
+    if x.v("np") is None or x.v(top) is None:
+        return None
+    rows = [{"good": "none", "cells": {"name": {"text": t}, "now": side.cell(k), "chg": side.chg(k)}} for k, t in ((top, label), ("np", "Net profit"))]
+    beat = bool(BEAT.search(question or ""))
+    p = side.pct("np")
+    made = f"net profit {F._moved(p)} {side.by('np')} to {side.ref('np')}" if p is not None and p else f"it {'made a net profit' if (x.v('np') or 0) > 0 else 'made a net loss'} of {side.words(x.size('np'))}"
+    verdict = f"FinLit doesn't hold analysts' estimates for {name}, so it can't say whether its results beat them." if beat else f"FinLit doesn't hold analysts' estimates or ratings for {name}."
+    if beat:
+        verdict += f" {'Against a year earlier' if p is not None and p else 'For the quarter'}, {made} in the {x.period('now')} quarter."
+    side.close()
+    words = who.get("words") or {}
+    told = next((line for n, s in enumerate(s for s in words.get("said") or [] if _GUIDED.search(s["text"])) for line in [W.carried(doc, s, f"g{n}.")] if line), "")
+    items = [{**D.claimed(told, doc.cells, f"What {short} itself expects"), "about": "report"}] if told else []
+    items.append({"claim": "Estimates come from brokers and data firms.", "meaning": "A company doesn't file them, so FinLit has none to show."})
+    items.append({"claim": "What management promised on its calls is on its page.", "meaning": "The promise tracker sets each promise FinLit has read beside what the company reported next."})
+    return _finish("figure", who["symbol"], name, doc, verdict, f"{name}, quarter ended {D.day(side.q['ends'][side.q['i']])}, against a year earlier; {x.basis or side.q['basis']}.",
+                   [{"kind": "table", "title": "What FinLit holds: the newest quarter", "columns": [{"key": "name", "label": "Line", "type": "text", "priority": 1}, {"key": "now", "label": x.period("now"), "type": "money", "priority": 1},
+                                                                                                    {"key": "chg", "label": "Change on the year", "type": "percent", "priority": 1}], "rows": rows},
+                    {"kind": "points", "title": "What to use in their place", "items": items}],
+                   (f"What went well and what did not in {F.whose(short)} latest results?", f"What did {F.whose(short)} management say about the coming quarters?", f"How has {short} changed over the last five years?"))
 
 
 # how FinLit's fixed replies open before a list: a card's heading, the intro of a reply made without a writer. Each names FinLit as where it is from,
 # or the filing or the quarters it was worked out from
 _OPENS = re.compile(r"\A((?:Written answers from FinLit AI [^\n]*\n+)?(?![-|])[^\n]*(?:FinLit|shareholding pattern|over those quarters)[^\n]*?):[ \t]*(?=\n)")
+
+
+_WHY_MOVED = re.compile(r"\bwhy (?:did|is|has|are|were|was)\b.{0,60}\b(?:stock|shares?|share price)\b.{0,40}?\b(?:fall\w*|fell|drop\w*|crash\w*|down|slip\w*|rise|rising|rose|jump\w*|up|surg\w*|gain\w*|mov\w*)\b", re.I)
+_CARD = "Here is what FinLit's own data shows on this"
+
+
+def unexplained(text: str, question: str) -> str:
+    """The data card shown for "why did the stock fall today?" says first that the reason for the move is not held; any other text as it is."""
+    if not (text or "").startswith(_CARD) or not _WHY_MOVED.search(question or ""):
+        return text
+    return "FinLit doesn't hold a reason for this move in the share price. " + text
 
 
 def opened(text: str) -> str:

@@ -58,6 +58,7 @@ from . import (
     answertopic,
     answervalue,
     companies,
+    nodata,
     companywords,
     explainswitch,
     reasons,
@@ -99,6 +100,36 @@ async def next_results(pool: Any, sym: str) -> Optional[str]:
 
 async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None, levels: Sequence[str] = ("free",),
                 tier: str = "gold", showcase: Sequence[str] = (), page: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The question's document (_build), with an old name the question uses named once beside the company's own."""
+    return _renamed(await _build(gw, question, page_symbol, pool, levels, tier, showcase, page), question)
+
+
+def _renamed(doc: Optional[Dict[str, Any]], question: str) -> Optional[Dict[str, Any]]:
+    """"Eternal, the former Zomato, trades at ...": the old name asked about stands in line one, once; before a possessive as a sentence of its own,
+    and in the scope where line one has no room or uses the old name for something it still means (its app)."""
+    olds = companies.former(question)
+    if not doc or not olds:
+        return doc
+    blocks, sym = [dict(b) for b in doc.get("blocks") or []], next(iter(olds))
+    line = next((b for b in blocks if b.get("kind") == "verdict"), None)
+    scope = next((b for b in blocks if b.get("kind") == "scope"), None)
+    now, old = _name(None, sym, sym), olds[sym]
+    if not line or not scope or now not in str(line.get("text")):
+        return doc
+    text = str(line["text"])
+    if old not in text:
+        put = re.sub(rf"\b{now}(?= [a-z])", f"{now}, the former {old},", text, count=1) if re.search(rf"\b{now}(?= [a-z])", text) else f"{old} is now called {now}. {text}"
+        if answerdoc.words_in(put, doc.get("cells") or {}) <= answerfill.VERDICT_WORDS:
+            line["text"] = put
+            return {**doc, "blocks": blocks}
+    told = f"{now} is the company that was called {old}. {scope['text']}"
+    if answerdoc.words_in(told, doc.get("cells") or {}) <= answerfill.VERDICT_WORDS:
+        scope["text"] = told
+    return {**doc, "blocks": blocks}
+
+
+async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool: Any = None, levels: Sequence[str] = ("free",),
+                 tier: str = "gold", showcase: Sequence[str] = (), page: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The question's document, or None: its type has no filler yet, it names no company on FinLit's list or more than three, or a read failed.
     `tier`, `showcase`: the member's access tier and the companies open to everyone, for the line on what the plan leaves out (answergate); what the
     plan leaves out is already gone from every read."""
@@ -108,6 +139,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     async def one(*a: Any, **k: Any) -> Dict[str, Any]:
         c = await _company(*a, **k)
         c["shut"], c["more"] = not whole and c["symbol"] not in showcase, not whole and bool(c.get("more"))
+        c["reasoned"] = c["more"] and bool(c.get("reasoned"))          # the words go only where the line on the plan stands in their place
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
@@ -137,7 +169,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         doc = answercalc.document(question, _name(None, named[0], await _listed(gw, named[0])))
         return _sent(doc, "worked document")
     if len(named) >= 2 and answermix.kind(question):        # the member's own mix (C3.1 to C3.3, B3): a private document, never to the word writer
-        doc = await _mix(gw, named, question, levels)
+        doc = await _mix(gw, named, question, levels, whole)
         return _sent(doc, "mix document")
     # the one company named may be a REIT itself, on the list like any other: "what is a REIT, and how do Embassy's payouts compare?"
     trust = len(named) == 1 and answertopic.asked(question) == "reit" and re.search(r"\bREIT\b|\btrust\b", str(await _listed(gw, named[0]) or ""), re.I)
@@ -165,6 +197,10 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         plan = {"type": "holders", "blocks": (), "sides": ("", "")}
     if plan and plan["type"] == "comparison" and len(named) == 1 and _PEERS.search(question) and answercompare.asked_topics(question) == [answercompare.GROUPS[3]]:
         plan = {**plan, "type": "valuation"}               # "is it expensive beside its peers": one company, its price
+    if len(named) < 2 and answernone.asks_estimates(question) and (named or (page_symbol and answerfacts.page_meant(question))):          # not held, with what is: the newest quarter and its own guidance
+        sym = named[0] if named else await _page_company(gw, page_symbol)
+        doc = answernone.estimates(await one(gw, sym, pool, levels=levels), question) if sym else None
+        return _sent(answergate.closed(answersplit.told(doc, sym), answergate.parts("figure", seen)), f"estimates document for {sym}")
     if (named or page_symbol) and answerplan.not_held(question, len(named)):
         return None
     if len(named) < 2 and (named or page_symbol) and answerrsi.asked(question) and (named or answerfacts.page_meant(question)):          # "what is the RSI of X": the figure its report holds
@@ -271,7 +307,7 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
         return None
     if doc and len(syms) == 1:
         doc = answersplit.told(doc, syms[0])
-    doc = answergate.closed(doc, answergate.parts(plan["type"], sorted(seen, key=lambda w: syms.index(w["symbol"]) if w["symbol"] in syms else len(syms)),          # the question's order, whichever was read first
+    doc = answergate.closed(answergate.unsaid(doc, [w for w in seen if w["symbol"] in syms]), answergate.parts(plan["type"], sorted(seen, key=lambda w: syms.index(w["symbol"]) if w["symbol"] in syms else len(syms)),          # the question's order, whichever was read first
                                                dividends=held == "dividends" and plan["type"] == "holders" and not answergate.payout_shown(doc)))
     return _sent(doc, f"{plan['type']} document for {', '.join(syms)}")
 
@@ -334,9 +370,18 @@ async def _ranked(gw: Any, pool: Any, question: str) -> Optional[Dict[str, Any]]
     return _sent(doc, "ranked document", listed=False)
 
 
-async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[str]) -> Optional[Dict[str, Any]]:
+async def _placed(gw: Any, sym: str, report: str) -> Dict[str, Any]:
+    """The NSE levels of a company whose classification was not read: from its page's profile, then from NSE's own list by symbol, with the industry
+    report FinLit lists it in as the finest level where that sits inside its NSE industry (finlit/taxonomy.py checks that)."""
+    from ..taxonomy import classify
+    p = ((await _read(gw, f"/api/stocks/{sym}", f"The company {sym}")) or {}).get("profile") or {}
+    got = classify(sym, p.get("subIndustry"), p.get("industry"), p.get("sector"))
+    return got if got.get("basic_industry") or not report else classify(sym, report, p.get("industry"), p.get("sector"))
+
+
+async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[str], whole: bool = True) -> Optional[Dict[str, Any]]:
     """Each company of the member's mix as answermix reads it: its name on FinLit's list, its NSE classification and its ratios (market value,
-    return on equity, debt against equity); a company whose ratios are not read is left out."""
+    return on equity, debt against equity); a company whose ratios are not read is left out. `whole`: whether the plan opens every section."""
     await companies.load(gw)
 
     async def one(sym: str) -> Optional[Dict[str, Any]]:
@@ -345,12 +390,15 @@ async def _mix(gw: Any, named: Sequence[str], question: str, levels: Sequence[st
             return None
         latest = rat.get("latest") or {}
         num = lambda k: (latest.get(k) or {}).get("value") if isinstance((latest.get(k) or {}).get("value"), (int, float)) else None   # noqa: E731
-        c = cls if isinstance(cls, dict) else {}
-        return {"symbol": sym, "name": _name(None, sym, await _listed(gw, sym)), "sector": c.get("sector"), "industry": c.get("industry"),
+        said = (await asyncio.to_thread(_words, sym, ("free", "paid"))).get("does") or {}
+        c = cls if isinstance(cls, dict) and cls.get("sector") else await _placed(gw, sym, str(said.get("report") or ""))
+        does = (await asyncio.to_thread(_words, sym, levels)).get("does")
+        return {"symbol": sym, "name": _name(None, sym, await _listed(gw, sym)), "does": does, "sector": c.get("sector"), "industry": c.get("industry"),
                 "basic_industry": c.get("basic_industry"), "market_cap": num("market_cap"), "roe": num("roe"), "debt_to_equity": num("debt_to_equity"),
                 "report": str((rat.get("meta") or {}).get("generatedAt") or "")[:10] or None}
     held = [h for h in await asyncio.gather(*(one(s) for s in named[:answermix.MOST])) if h]
-    return answermix.mix(question, held, levels)
+    doc = answermix.mix(question, held, levels)
+    return answergate.beside(doc, answermix.mix(question, held, ("free", "paid"))) if doc and not whole and "paid" not in levels else doc
 
 
 def _today() -> Any:
@@ -549,7 +597,7 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
         sym = next((s for s in known if s.upper() == str(page_symbol).upper()), "")
     if not sym:
         return None
-    c = await one(gw, sym, pool, more={"institutions": "holders", "dates": "dividends"}.get(fact, ""), levels=levels)
+    c = await one(gw, sym, pool, more={"institutions": "holders", "dates": "dividends", "share": "peers"}.get(fact, ""), levels=levels)
     who: Dict[str, Any] = dict(c)
     # whether it is a group: the statements FinLit holds for it (the provider's own basis, not the one asked for) are consolidated only when the
     # company files them, so it has subsidiaries or associates; standalone alone, it has none; unknown otherwise
@@ -566,6 +614,7 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
             return None
         who.update({k: v for k, v in ((await _facts_store(pool, sym, fact)) or {}).items() if k in ("results", "call")})
     elif fact == "share":
+        who["names"] = await _near(gw, who["peers"]) if who.get("peers") else {}
         who["main"] = answerfacts.main_part(await _read(gw, f"/api/company-mix/{sym}", f"The revenue mix of {sym}"))
         who["group"] = await _peer_group(gw, pool, sym) if not (who["main"].get("held") and (who["main"].get("share") or 0) < answerfacts.MAIN_MIN) else None
     elif fact == "insiders":
@@ -763,10 +812,13 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     q = answerfill.quarter_of(fin, answerfill.asked_quarter(quote), sym) if quote is not None else None
     said = await reasons.reasons(pool, sym, q["ends"][q["i"]], answerfill.REASON_TOPICS) if q and QUOTES_ON else []          # never raises: [] when none is held
     words = await asyncio.to_thread(_words, sym, levels)
-    more = False                                           # whether the reports' paid sections, closed to this member, say more of the company
+    more = reasoned = False                                # whether the reports' paid sections, closed to this member, say more of the company
     if "paid" not in levels:
         whole = await asyncio.to_thread(_words, sym, ("free", "paid"))
         more = {w["text"] for w in [*whole["said"], *whole["beside"]]} > {w["text"] for w in [*words["said"], *words["beside"]]}
+        last = q or answerfill.quarter_of(fin, None, sym)          # whether they give the reason for this quarter, which this member's sections don't
+        end = last["ends"][last["i"]] if last else None
+        reasoned = bool(end and companywords.behind(whole, end) and not companywords.behind(words, end))
     industry = _industry(sector, sym)
     fin = _framed(fin, industry)
     name = _name(stock, sym, "" if ((stock or {}).get("profile") or {}).get("name") else await _listed(gw, sym))
@@ -774,14 +826,14 @@ async def _company(gw: Any, sym: str, pool: Any, ratios: bool = False, quote: Op
     if re.fullmatch(r"\w+ \w+ India", short):               # "Maruti Suzuki India" is known without its last word; "Coal India" is not
         short = short.removesuffix(" India")
     return {"symbol": sym, "name": name, "short": short, "fin": fin, "registry": answerlenders.checked(sym, registry) if industry in KIND_OF else registry, "lender": KIND_OF.get(industry, False), "industry": industry, "next": nxt,
-            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers, "insights": insights, "more": more,
+            "ratios": rat, "said": said, "words": words, "stock": stock, "ownership": own, "events": events, "prices": prices, "peers": peers, "insights": insights, "more": more, "reasoned": reasoned,
             "registry_broke": _broke(f"/api/kpi-registry/company/{sym}")}
 
 
 INTERNAL = frozenset({"reason"})          # kept on a document for the word writer (answerfill.results), never sent to the page
 
 
-def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]], instead: Optional[Callable[[], Awaitable[Optional[Dict[str, Any]]]]] = None) -> Any:
+def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]], instead: Optional[Callable[[], Awaitable[Optional[Dict[str, Any]]]]] = None, question: str = "") -> Any:
     """The answer's stream with its document before `done`, and the document's own words as its text: one answer, never two. The text the old
     path writes is held back until it is known whether a document comes; without one it goes out as it was written. `instead`: the honest document
     for a FinLit-data reply that says only that nothing answers the question (answernone.said_so); a written answer is never held for it. Any
@@ -804,7 +856,7 @@ def with_doc(resp: Any, make: Callable[[], Awaitable[Optional[Dict[str, Any]]]],
                 words = raw.startswith((b"event: text\n", b"event: replace\n"))
                 if words:
                     was = _words_of(raw)
-                    now = answernone.opened(was)
+                    now = answernone.unexplained(answernone.opened(was), question) if not out else answernone.opened(was)
                     if now != was:                         # a card or a fixed reply with no document: its first line ends as a sentence
                         chunk = _with_words(raw, now)
                         raw = chunk
@@ -926,7 +978,7 @@ def _of_document(done: bytes) -> bytes:
 async def _ready(task: "asyncio.Future[Any]", done: bytes) -> Optional[Dict[str, Any]]:
     try:
         said = json.loads(done.split(b"data: ", 1)[1])
-        if said.get("engine") in NO_DOC or said.get("refusal") or said.get("error"):
+        if (said.get("engine") in NO_DOC and said.get("fixed") != nodata.FIXED) or said.get("refusal") or said.get("error"):
             return None
         return await asyncio.wait_for(asyncio.shield(task), WAIT_SECONDS)
     except Exception as e:                                 # noqa: BLE001 (late, unread or refused: the text stands alone)

@@ -225,6 +225,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     beside: List[Dict[str, Any]] = []                 # sentences that name it with others: "Contract manufacturers such as Dixon, Amber and PG ..."
     facts: List[Dict[str, Any]] = []                  # what the report's opening says of it by name: read for its figures, never told as a sentence
     makes: Optional[Dict[str, Any]] = None
+    brands: Optional[Dict[str, Any]] = None
     seen: set = set()
     for doc_id in reports_of(symbol):
         d = pack.doc(doc_id, "full")
@@ -243,10 +244,13 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
                     facts.append({"text": x, "section": s["key"], "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
         for s in [s for s in d.get("sections") or [] if s.get("key") in ("overview", "faq") and not s.get("held") and s.get("access") in levels] if not makes else ():               # its line stands in a section this plan doesn't open: what an open one says it makes
             for name in sorted(names, key=len, reverse=True):
-                m = re.search(rf"(?:^|[.:;] ){re.escape(name)}(?: \(India\))? ((?:makes|sells|runs|builds) [a-z][^.;:\u20b9\d\u27e6]{{12,120}}?)(?=, and [A-Z]|[.;])", _flat(str(s.get("body_html") or "")))
+                m = re.search(rf"(?:^|[.:;] |\?\s*){re.escape(name)}(?: \(India\))? ((?:(?:makes|sells|runs|builds) [a-z]|owns the [A-Z]|earns most of its )[^.;:\u20b9\d\u27e6]{{12,140}}?)(?=, and [A-Z]|[.;])", _flat(str(s.get("body_html") or "")))
                 if m:
                     makes = {"text": f"{name} {m[1]}.", "section": s["key"], "title": str(s.get("title") or ""), "name": name, **base}
                     break
+                m = re.search(rf"(?<!\w){re.escape(name)} \(([A-Z][a-z]+(?:, [A-Z][a-z]+)* and [A-Z][a-z]+)\)", _flat(str(s.get("body_html") or ""))) if not brands else None
+                if m:                                      # "Eternal (Zomato and Blinkit)": the names it is known by, when no sentence says what it does
+                    brands = {"text": f"{name} is the company behind {m[1]}.", "section": s["key"], "title": str(s.get("title") or ""), "name": name, **base}
         for s in parts:
             key = s["key"]
             if key == "cos":
@@ -271,6 +275,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
                         not re.search(r"\bthe team's\b|\bhere\b|\b(?:this|the) group\b|\bthis report\b|\b(?:above|below)[.,]|\bFinLit's report of\b", x):
                     seen.add(x)
                     beside.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
+    makes = makes or brands
     pair = re.fullmatch(r"([A-Z])\w+ (?:&|and) ([A-Z])\w+", does["name"]) if does else None
     if pair and does:                                 # one name for one company: "L&T" is told as "Larsen & Toubro"
         for s in said + beside + facts:

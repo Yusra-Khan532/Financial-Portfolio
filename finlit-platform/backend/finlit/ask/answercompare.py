@@ -620,7 +620,7 @@ def _asked_line(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]
             parts.append(t)
     said = "; ".join(parts)
     lost = _and([t for _, t in sorted(gone)])
-    return said[:1].upper() + said[1:] + "." + ("" if not gone else f" FinLit couldn't read their {lost} just now." if unread else f" FinLit doesn't hold {'both' if two else 'all three'} companies' {lost} for this quarter.")
+    return said[:1].upper() + said[1:] + "." + ("" if not gone else f" FinLit couldn't read their {lost} just now." if unread else f" FinLit doesn't hold {'both' if two else 'all three'} {'banks' if all(s.kind == 'bank' for s in sides) else 'companies'}' {lost} for this quarter.")
 
 
 def _and(items: Sequence[str]) -> str:

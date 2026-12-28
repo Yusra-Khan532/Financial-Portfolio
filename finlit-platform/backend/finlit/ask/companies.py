@@ -112,6 +112,16 @@ ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs mo
            # Vehicles (NSE: TMPV), whose results and calls report it
            "jaguar land rover": "TMPV", "land rover": "TMPV", "jlr": "TMPV"}
 
+# A name a listed company no longer carries, which people still use: the answer says once that it is the same company (the coordinator, 28 Dec 2026)
+FORMER = {"zomato": ("ETERNAL", "Zomato")}
+
+
+def former(question: str) -> Dict[str, str]:
+    """{symbol: the old name the question uses}, for a company that has changed its name. Pure: tested."""
+    q = f" {norm(question)} "
+    return {sym: old for name, (sym, old) in FORMER.items() if re.search(rf" {re.escape(name)}(?:'?s)? ", q)}
+
+
 # Task #867 (the owner's signed-in check of 21 Dec 2026): "What changed for Tata Motors this quarter?" was answered for Tata Motors Commercial
 # Vehicles alone, without saying so, because "tata motors" pointed at TMCV only. A name that the market now uses for two listed companies after a
 # demerger reads both (ALIASES gives both symbols), and the note asks the answer to say which company each figure is for, or to cover both.

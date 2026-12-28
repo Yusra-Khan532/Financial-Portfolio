@@ -33,8 +33,11 @@ def _num(v: Any) -> Optional[float]:
 def _finish(kind: str, sym: str, name: str, doc: Any, verdict: str, scope: str, blocks: Sequence[Optional[Dict[str, Any]]], follow: Sequence[str]) -> Dict[str, Any]:
     held = [b for b in blocks if b]
     used = {i for b in held for i in D._cell_ids(b)} | set(D.refs(verdict)) | set(D.refs(scope))
-    for i in list(used):                                   # what a figure is worked out from stays with it
-        used.update((doc.cells[i].get("derived") or {}).get("inputs", []))
+    todo = list(used)
+    while todo:                                            # what a figure is worked out from stays with it, all the way down
+        new = [i for i in (doc.cells[todo.pop()].get("derived") or {}).get("inputs", []) if i not in used]
+        used.update(new)
+        todo += new
     cells = {k: c for k, c in doc.cells.items() if k in used}
     told = {c["source"] for c in cells.values()} | {b["source"] for b in held if b.get("source")}
     return D.with_sources({"v": D.VERSION, "type": kind, "subject": {"kind": "company", "id": sym, "name": name}, "private": False, "cells": cells, "blocks": [

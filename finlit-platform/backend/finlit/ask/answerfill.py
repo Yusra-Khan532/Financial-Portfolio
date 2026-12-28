@@ -479,7 +479,7 @@ def findings(x: _Lines, when: str) -> List[Finding]:
     if e is not None and n is not None and abs(e - n) >= 2 and not v("disc") and not then("disc"):
         out.append(Finding(e > n, abs(e - n) / 100 * abs(v("np") or 0), f"Profit for each share {'outran' if e > n else 'lagged'} the total. "
                            f"{_pair(x, 'eps', 'npc' if v('npc') is not None else 'np', when)}{since}.",
-                           f"profit for each share {'outran' if e > n else 'lagged'} the total", "The number of shares, and profit for each one.", "What is earnings per share?"))
+                           f"profit for each share {'outran' if e > n else 'lagged'} the total", "Whether the number of shares keeps changing, since profit for each share turns on it.", "What is earnings per share?"))
     if any(f.about == "costs" and not f.good for f in out):           # expenses outran income: whether net interest income outruns them is the same question
         for f in out:
             if f.watch.startswith("Whether net interest income keeps"):
