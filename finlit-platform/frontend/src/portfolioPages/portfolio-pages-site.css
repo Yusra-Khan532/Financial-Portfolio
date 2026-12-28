@@ -47,4 +47,13 @@
 #content.pf-pages .pf-w70 { width: 70%; }
 #content.pf-pages .pf-w90 { width: 90%; }
 #content.pf-pages .pf-skt { min-height: 460px; }
-.pf-broken { margin: 16px; padding: 20px; }
+/* the pack's ring round a faint dot of the link scale: the pack finds these dots by "--heat" in their style, here they are named --pf-lk1 to --pf-lk4 */
+:is(#content.pf-pages, #pf-layer) .dot[style*="--pf-lk"] {
+  --pf-ring: inset 0 0 0 1px rgb(var(--heat) / .85);
+  box-shadow: var(--pf-ring);
+}
+/* the site's own .cmp (a dark comparison card) gives these colours new values on that class: the section bar, which has the same class name in the pack, keeps the page's */
+:is(#content.pf-pages, #pf-layer) .cmp {
+  --faint: inherit; --s1: inherit; --s2: inherit; --s3: inherit; --gold: inherit; --gold-soft: inherit; --gain: inherit; --loss: inherit; --line: inherit; --btn-fg: inherit;
+  --k1: inherit; --k2: inherit; --k3: inherit; --k4: inherit; --c1: inherit; --c2: inherit; --c3: inherit; --c4: inherit; --c5: inherit;
+}

@@ -168,7 +168,7 @@ export function PortfolioPages({ page }: { page: PageKey }) {
   useEffect(() => { void document.fonts?.ready?.then(() => dispatchEvent(new Event("resize"))); }, []);
 
   return <>
-    {broken && <div className="card pf-broken" role="alert"><h1 className="ui-title">{TITLE[page]}</h1><p>This page could not be drawn just now. Your list is safe. Please reload the page.</p></div>}
+    {broken && <div className="card" role="alert" style={{ margin: 16, padding: 20 }}><h1 className="ui-title">{TITLE[page]}</h1><p>This page could not be drawn just now. Your list is safe. Please reload the page.</p></div>}
     <div className="pf-pages" id="content" ref={root} tabIndex={-1} />
     {linking && broker.data && <BrokerConsent status={broker.data} onClose={() => setLinking(false)} />}
   </>;

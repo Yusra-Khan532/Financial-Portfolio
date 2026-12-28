@@ -151,5 +151,5 @@ export function throughRows(x: Parameters<typeof filings>[0], a: AllFirst["all"]
     const c = by.get(r.s), t = c ? c.d + c.m + c.e : null;
     return { ...r, w: t == null ? "" : `${t.toFixed(2)}% of your money`, wt: c?.via ? `Held ${c.via.replace(/^Through/, "through")}` : "" };
   };
-  return { wc: rows.filter((r) => direct.has(r.s)), inw: rows.filter((r) => !direct.has(r.s)).map(inside), wcn: direct.size, wcDays: x?.days ?? 90 };
+  return { wc: rows.filter((r) => direct.has(r.s)), inw: rows.filter((r) => !direct.has(r.s)).map(inside), wcn: new Set([...direct, ...(a?.changes?.through ?? [])]).size, wcDays: x?.days ?? 90 };
 }

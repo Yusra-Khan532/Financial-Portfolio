@@ -1,0 +1,132 @@
+// @vitest-environment jsdom
+// Task #929: All my investments, Equity, MF and ETF portfolio are the approved design of 25 Dec 2026, drawn from the member's own lists and the server's answers.
+// Every company, fund and ETF here is invented (__fixtures__/made.ts).
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
+import { made, type Made } from "./__fixtures__/made";
+import { addressOf, goalOf, goalWords, movedTo, queryOf } from "./PortfolioPages";
+import type { PageKey } from "./types";
+
+const HERE = __dirname, FRONTEND = join(HERE, "../.."), PAGES: PageKey[] = ["all", "equity", "mf", "etf"];
+const VIEWS: Record<PageKey, string[]> = { all: [""], equity: ["portfolio", "diversification", "risk"], mf: ["funds", "mix", "risk"], etf: ["etfs", "inside", "risk"] };
+
+beforeAll(() => {
+  window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
+  window.scrollTo = (() => {}) as typeof window.scrollTo;
+  const w = window as unknown as Record<string, unknown> & { CSS?: { escape?: (s: string) => string } };
+  w.CSS = { ...w.CSS, escape: (v: string) => v.replace(/[^\w-]/g, (c) => "\\" + c) };
+  w.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+  w.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+  // jsdom measures nothing and draws no canvas
+  Range.prototype.getBoundingClientRect = () => ({ x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0, toJSON() {} });
+  const pen = new Proxy({} as Record<string, unknown>, { get: (t, k) => t[k as string] ?? (k === "measureText" ? () => ({ width: 0 }) : () => {}), set: (t, k, v) => { t[k as string] = v; return true; } });
+  HTMLCanvasElement.prototype.getContext = (() => pen) as never;
+});
+let last: Drawn | null = null;
+const show = (page: PageKey, m: Made, view = "", step = "all") => { last?.engine.destroy(); last = draw(page, dataOf(page, made(m)), { view: view || null, step }); return last; };
+afterEach(() => { last?.engine.destroy(); last = null; document.body.innerHTML = ""; localStorage.clear(); });
+
+const MEMBERS: [string, Made][] = [
+  ["nothing yet", { n: 0 }], ["1 holding of each", { n: 1, funds: 1, etfs: 1 }], ["5", { n: 5, funds: 3, etfs: 3 }], ["30", { n: 30, funds: 6, etfs: 6 }], ["100", { n: 100, funds: 12, etfs: 12 }],
+  ["two accounts", { n: 12, funds: 4, etfs: 4, accounts: 2 }], ["no buy prices", { n: 8, funds: 3, etfs: 3, bare: "price" }], ["no quantities", { n: 8, funds: 3, etfs: 3, bare: "qty" }],
+  ["one sector", { n: 6, oneSector: true }], ["little known yet", { n: 5, funds: 3, etfs: 3, thin: true }],
+];
+
+describe("every section draws for every kind of member", () => {
+  for (const [name, m] of MEMBERS) it(name, () => {
+    for (const page of PAGES) for (const view of VIEWS[page]) {
+      const d = show(page, m, view), t = d.text();
+      expect(d.errors, `${page} ${view}`).toEqual([]);
+      expect(t.length, `${page} ${view}`).toBeGreaterThan(80);
+      expect(t, `${page} ${view}`).not.toMatch(/undefined|NaN|\[object|Infinity|\bnull\b/);
+    }
+  }, 60_000);
+});
+
+describe("the words follow the figures", () => {
+  it("counts and grammar follow the number", () => {
+    for (const n of [1, 2, 5]) for (const page of PAGES) expect(show(page, { n, funds: n, etfs: n }, VIEWS[page][0]).text(), `${page} ${n}`).not.toMatch(/\b1 (shares|funds|ETFs|sizes|companies|industries|sectors|weeks|days|years)\b/);
+  });
+  it("the short section says how many lines it has, and the pairs section how many pairs", () => {
+    const t = show("equity", { n: 8 }, "diversification").text();
+    expect(t).toContain("All 28 pairs");
+    expect(t).toMatch(/The whole view in (one line|(two|three|four|five|six|seven|eight) lines)/);
+    expect(t).not.toContain("in a few lines");
+  });
+  it("no sentence of the design's sample member is in the page's code", () => {
+    const code = readFileSync(join(HERE, "engine.js"), "utf8");
+    for (const s of ["7.6 of 41 shares", "Fairly spread, but big swings", "All 820 pairs", "7th of 28", "1.33× in another", "Yours on 17 Dec", "363 companies"]) expect(code).not.toContain(s);
+  });
+  it("a list with no quantities shows no money and says what to add", () => {
+    for (const page of PAGES) for (const view of VIEWS[page]) { const t = show(page, { n: 6, funds: 3, etfs: 3, bare: "qty" }, view).text(); expect(t, `${page} ${view}`).not.toMatch(/₹0\b(?!\.)/); }
+    expect(show("equity", { n: 6, bare: "qty" }, "risk").text()).toContain("Add quantities to see it in rupees");
+  });
+  it("every page carries the one disclaimer and no advice", () => {
+    for (const page of PAGES) { const t = show(page, { n: 8, funds: 4, etfs: 4 }, VIEWS[page][0]).text(); expect(t, page).toMatch(/not (investment )?advice|not a recommendation/i); expect(t, page).not.toMatch(/\b(you should|we recommend|buy now|sell now)\b/i); }
+  });
+});
+
+describe("one header and one set of tabs (S1, A6)", () => {
+  it("every page has the four tabs with All my investments among them", () => {
+    for (const page of PAGES) { const tabs = [...show(page, { n: 5, funds: 3, etfs: 3 }).root.querySelectorAll("nav.tabs button")].map((b) => b.textContent ?? ""); expect(tabs.length, page).toBe(4); expect(tabs[0], page).toMatch(/^All my investments/); }
+  });
+});
+
+describe("a part that did not come (failed, locked, waiting)", () => {
+  it("fails with its reason and Try again, and the rest of the page stays", () => {
+    const m = made({ n: 6 }), d0 = dataOf("equity", m);
+    last = draw("equity", { ...d0, st: { ...d0.st, risk: { s: "fail", why: "It could not be loaded just now." } } }, { view: "risk", step: "all" });
+    expect(last.text()).toContain("Try again");
+    const b = [...last.root.querySelectorAll<HTMLElement>("button")].find((x) => x.textContent?.includes("Try again"))!; b.click();
+    expect(last.calls.some(([k]) => k === "retry")).toBe(true);
+    expect(last.root.querySelector("nav.tabs")).toBeTruthy();
+  });
+  it("a part another plan has keeps its place and names the plan", () => {
+    const d0 = dataOf("equity", made({ n: 6 }));
+    last = draw("equity", { ...d0, st: { ...d0.st, tilt: { s: "lock", title: "This part comes with Gold", why: "Style tilt is part of Gold." } } }, { view: "diversification", step: "all" });
+    expect(last.text()).toContain("This part comes with Gold");
+    expect(last.text()).toContain("Style tilt");
+  });
+});
+
+describe("addresses", () => {
+  it("saved links keep working", () => {
+    expect(queryOf("equity", "?view=risk&step=build&pf=two", "")).toEqual({ pf: "two", view: "risk", step: "build", open: null });
+    expect(queryOf("equity", "?tab=risk", "")).toMatchObject({ view: "risk" });
+    expect(queryOf("equity", "", "#dividends")).toMatchObject({ open: "divd" });
+    expect(movedTo("all", "?tab=mf&step=over")).toBe("/mf-portfolio?step=over");
+    expect(movedTo("all", "?tab=equity")).toBe("/holdings");
+    expect(movedTo("all", "?tab=other")).toBeNull();
+    expect(movedTo("mf", "?tab=mf")).toBeNull();
+  });
+  it("the page writes the address the packs name", () => {
+    expect(addressOf("equity", "d", "tilt")).toBe("/holdings?view=diversification&step=tilt");
+    expect(addressOf("equity", "p", "shares", "all")).toMatch(/^\/holdings\?/);
+  });
+  it("opens the section an address names", () => {
+    const d = show("equity", { n: 6 }, "risk", "build");
+    expect(d.root.querySelector(".sec")?.getAttribute("data-s") ?? d.text()).toMatch(/build|How it is built/);
+  });
+  it("the goal and comfort words go there and back", () => {
+    for (const [g, c] of [["Under 3 years", "Low"], ["5 to 7 years", "High"]]) expect(goalWords(goalOf(g, c))).toEqual({ goal: g, comf: c });
+    expect(goalWords(goalOf())).toEqual({ goal: undefined, comf: undefined });
+  });
+});
+
+describe("the stylesheet is the packs' own", () => {
+  const css = readFileSync(join(HERE, "portfolio-pages.css"), "utf8"), SRC = join(FRONTEND, "../docs/design/portfolio-pages-929/source/styles.css");
+  it.runIf(existsSync(SRC))("equals what the port script makes from the pack", () => {
+    expect(() => execFileSync("node", ["scripts/port-portfolio-pack-css.mjs", "--check"], { cwd: FRONTEND, stdio: "pipe" })).not.toThrow();
+  });
+  it("no rule reaches outside the four pages", () => {
+    for (const f of ["portfolio-pages.css", "portfolio-pages-site.css"]) {
+      const text = readFileSync(join(HERE, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""), out: string[] = [];
+      for (const m of text.matchAll(/([^{}]+)\{/g)) { const s = m[1].trim(); if (!s || s.startsWith("@") || /^(from|to|[\d.]+%)/.test(s)) continue; if (!/#content\.pf-pages|#pf-layer|body\.pf-bigo/.test(s)) out.push(s); }
+      expect(out, f).toEqual([]);
+    }
+    expect(css.length).toBeGreaterThan(100_000);
+  });
+});
