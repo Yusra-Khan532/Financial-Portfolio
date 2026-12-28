@@ -880,6 +880,7 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     sid = made.source(lead)
     line, rest = _line_one(lead, question)
     rest = _own_pair(rest)
+    line, rest = _figures_in_line_one(line, rest)
     worked = None
     if line and _formula_like(line) and _calculation_asked(question):  # a calculation: the result leads, the formula follows under "How it's worked out" (the coordinator)
         worked = _worked(rest, [p for p in pieces if p is not lead and _same_page(p, lead)])
@@ -1684,6 +1685,11 @@ def on_subject(question: str, piece: Dict[str, Any]) -> bool:
 _WHEN_WORDS = re.compile(r"\s(?:last|this|next|in the (?:last|latest)|over the last)\s(?:month|week|year|quarter|meeting)s?\b.*$", re.I)
 
 
+# a line that already says FinLit can't answer (CTY-IN-05: "... do not split sales into rural and urban, so it cannot say") is never told so twice
+_SAYS_NOT_HELD = re.compile(r"\b(?:cannot|can't|can not)\s(?:say|tell|give|compare|name|measure)|\b(?:doesn't|does not)\shold\b|\bholds no\b|"
+                            r"\bnot held\b|\bno figure is given\b", re.I)
+
+
 def _neighbour_named(line: str, question: str, held: str, said: str, page: str = "") -> str:
     """The coordinator's ruling 4 (27 Dec 2026, 12:12) for a closest question's line one: it names the pair's own subject when the pair asks
     of one group the line leaves unnamed ("In FMCG, ...": M6-20), and what was asked and isn't held ("Taiwan's exports grew ...; FinLit
@@ -1698,7 +1704,7 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
         subject = ""                                              # "the CPI basket changed": no subject that reads as one
     plain = lambda t: _stems(re.sub(r"(?:'s|\u2019s)\b", "", t))                                     # noqa: E731
     missing = plain(subject) - _GENERAL - plain(f"{said} {line}") - _stems("India Indian the")
-    if subject and missing and len(missing) < len(_stems(subject) - _GENERAL):
+    if subject and missing and len(missing) < len(_stems(subject) - _GENERAL) and not _SAYS_NOT_HELD.search(line):
         longer = line.rstrip(".") + f"; FinLit doesn't hold {subject}."
         if len(longer.split()) <= LINE_ONE:
             line = longer
@@ -1842,6 +1848,23 @@ def _short(term: str) -> str:
         return m.group(1)
     t = re.sub(r"\s*\([^()]*\)", "", str(term or "")).strip()
     return "the " + t[:1].lower() + t[1:] if t[:1].isupper() and t[1:2].islower() else t
+
+
+def _figures_in_line_one(line: str, rest: List[str]) -> Tuple[str, List[str]]:
+    """A short line one with no figure and no subject matter ("The US figures point in different directions.") takes the figures that
+    follow it (the coordinator's read of run 8, CTY-US-01): joined as one sentence within 45 words, else the next sentence leads and the
+    short one follows it; words unchanged. Pure: tested."""
+    if not line or not rest or re.search(r"\d", line) or len(line.split()) > 10 or not line.rstrip().endswith("."):
+        return line, rest
+    nxt = str(rest[0] or "")
+    if not re.search(r"\d", nxt) or not nxt[:1].isupper():
+        return line, rest
+    joined = f"{line.rstrip().rstrip('.')}: {_lower_first(nxt)}"
+    if D.words_in(joined, {}) <= LINE_ONE:
+        return joined, list(rest[1:])
+    if D.words_in(nxt, {}) <= LINE_ONE:
+        return nxt, [line, *rest[1:]]
+    return line, rest
 
 
 def _lower_first(text: str) -> str:

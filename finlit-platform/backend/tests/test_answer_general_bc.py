@@ -914,3 +914,28 @@ def test_a_rules_question_in_plain_words_gets_the_name_s_glossary_meaning():
     assert L._glossary_or_name("Nifty 50 rebalancing schedule") is None
     assert L._glossary_or_name("SEBI margin rules") is None
     assert (L._glossary_or_name("working capital") or {}).get("term") == "Working capital"
+
+
+def test_a_line_one_with_no_figure_takes_the_figures_that_follow():
+    # the coordinator's read of run 8 (CTY-US-01): "The US figures point in different directions." led and the figures followed
+    from finlit.ask.answergeneral import _figures_in_line_one
+    nxt = ("Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially "
+           "unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together.")
+    line, rest = _figures_in_line_one("The US figures point in different directions.", [nxt, "More."])
+    assert line == nxt and rest == ["The US figures point in different directions.", "More."]          # too long joined: the figures lead
+    line, rest = _figures_in_line_one("Both moved.", ["Real GDP grew 4.3% in Jul–Sep 2026.", "More."])
+    assert line == "Both moved: real GDP grew 4.3% in Jul–Sep 2026." and rest == ["More."]
+    # near misses: a line one with a figure, or one followed by no figure, stays
+    assert _figures_in_line_one("GDP grew 4.3%.", ["Payrolls fell 6,000."])[0] == "GDP grew 4.3%."
+    assert _figures_in_line_one("The figures differ.", ["They point both ways."])[0] == "The figures differ."
+
+
+def test_a_line_that_says_it_cannot_answer_is_never_told_so_twice():
+    # the coordinator's read of run 8 (CTY-IN-05): "... so it cannot say; FinLit doesn't hold rural and urban consumption data."
+    from finlit.ask.answergeneral import general
+    p = {"role": "lead", "kind": "faq", "source": "FinLit Learn: Diversified FMCG › Questions people ask › Is rural or urban demand stronger?",
+         "link": "finlitventures.com/learn/sectors/x#faq", "date": "28 Dec 2026", "doc": "x", "shown": True,
+         "text": "**Is rural or urban demand stronger?** FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales "
+                 "into rural and urban, so it cannot say."}
+    first = D.to_text(general("What do rural and urban consumption data show?", [p])).split("\n")[0]
+    assert first.endswith("so it cannot say.") and "doesn't hold" not in first
