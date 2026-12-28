@@ -29,7 +29,7 @@ SYMS = SAMPLE[:4]
 async def tables(app):  # noqa: F811
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DROP TABLE IF EXISTS whats_new_read, swot_feedback, etf_holdings, etf_books CASCADE")
-        for f in ("104_etf_portfolio.sql", "109_etf_holdings_isin.sql", "172_swot_feedback.sql", "350_portfolio_pages_929.sql"):
+        for f in ("104_etf_portfolio.sql", "109_etf_holdings_isin.sql", "172_swot_feedback.sql", "352_portfolio_pages_929.sql"):
             await conn.execute((MIG / f).read_text())
         for f in MIG.glob("*etf_book*.sql"):
             await conn.execute(f.read_text())
