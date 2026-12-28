@@ -83,6 +83,9 @@ DUE_KEY_TTL_S = 2 * 86400
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# 28 Dec 2026 (for #899, the coordinator): a live-price job past its slower interval takes the run-alone turn in market hours, but lets a late job
+# with a promise that waits for memory go first until its prices are this many slower intervals old (quotes: 2 x 15 = 30 minutes)
+LIVE_STALE_CAP_TIMES = 2.0
 # The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
@@ -471,6 +474,15 @@ class Supervisor:
             # interval (quotes) takes the turn itself, unless another job already has it this tick. So does listing past its market hour: at 12:38
             # IST it had not run since 10:15 (190 MB, 220 the most free with nothing running, about 40 to 70 free between runs) while brsr, prism,
             # world-entities, ai-never-dead-end and learn-facts ran or took the turn, one after another
+            # 28 Dec 2026 (for #899, the coordinator: quotes waited at the open with no job running): the turn above has a limit, so that a one-minute
+            # job never starves a late job with a promise. A live-price job past its slower interval (market_stale_min) lets a late job that waits only
+            # for memory go first, until its own prices are LIVE_STALE_CAP_TIMES its slower interval old (quotes: 30 minutes); then it takes the turn
+            # whatever waits. The day's closing prices and listing keep the turn as before.
+            live_giving = self._live_gives_way(job, plan, now) if job.name in plan.live else None
+            if live_giving:
+                self._alone_since.pop(job.name, None)
+                return (f"waiting for memory: {int(avail)} MB free, needs about {need} MB; {live_giving} is late and waits for memory, so it goes first "
+                        f"(prices {self.market_stale_min(job, plan.states.get(job.name), now):.0f} min old, under {self._live_cap_min(job):.0f})")
             raised = raised or (plan.alone in (None, job.name) and job.name in plan.live)
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
@@ -559,6 +571,38 @@ class Supervisor:
         if st.last_success_at is not None and job.sla.kind != "none" and not sla_status(job, st, now).breached and waited < DAILY_TURN_H:
             return None
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
+
+    @staticmethod
+    def _live_cap_min(job: Job) -> float:
+        """How old a live-price job's prices may get while it lets late jobs go first: LIVE_STALE_CAP_TIMES its slower interval (quotes: 30 min)."""
+        return LIVE_STALE_CAP_TIMES * float(job.interval_idle_min or 0)
+
+    def _live_gives_way(self, job: Job, plan: Plan, now: datetime) -> Optional[str]:
+        """The late job a stale live-price job lets go first, or None (28 Dec 2026, for #899). Only for a job stale by market_stale_min (not the
+        closing prices, not listing) whose prices are younger than _live_cap_min. The late job: due and past a promise (plan.late_due), not a live
+        job itself, not running or starting, and waiting only for memory (looked at this tick: its reason says so; not yet: its lane is free), or the
+        job that held the run-alone claim last tick while late."""
+        st = plan.states.get(job.name)
+        stale = self.market_stale_min(job, st, now)
+        if stale is None or job.name in plan.close_owed or stale >= self._live_cap_min(job):
+            return None
+        busy = [r.job for r in self.running.values()] + list(plan.start)
+        started = {j.name for j in busy}
+        for n in plan.late_due:
+            j = self.jobs.get(n)
+            if j is None or n == job.name or n in plan.live or n in started or j.sla.kind == "none":
+                continue
+            if n in plan.blocked:
+                if plan.blocked[n].startswith("waiting for memory") or (n == self._alone_claim):
+                    return n
+                continue
+            lane_busy = ((j.cls == "bulk" and sum(1 for b in busy if b.cls == "bulk") >= self.cfg.bulk_concurrency)
+                         or (j.cls == "audit" and sum(1 for b in busy if b.cls == "audit") >= self.cfg.audit_cap)
+                         or (j.cls == "light" and sum(1 for b in busy if b.cls == "light") >= self.cfg.light_cap)
+                         or (j.group and any(b.group == j.group for b in busy)))
+            if not lane_busy:
+                return n
+        return None
 
     @staticmethod
     def market_stale_min(job: Job, st: Optional[JobState], now: datetime) -> Optional[float]:
