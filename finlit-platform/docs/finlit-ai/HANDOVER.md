@@ -22,7 +22,23 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
-## 28 Dec 2026, 06:55 UTC (12:25 IST): company answers and the design are live, four updates ready for this afternoon (read first)
+## 28 Dec 2026, 11:50 UTC (17:20 IST): the afternoon's four are live; Tuesday's heads (read first)
+
+Newer than the sections below where they differ.
+- **Main and live are 42717bc6e** (tree 31782a2d7), live since 17:07 IST: #2888, #2886, #2893, #2895. The 20 single row PRs they contain are closed. `ask_explain` is still off.
+- **The owner said yes (28 Dec, 17:05 IST): the search team's seven today, five tomorrow** (workspace notes 7781 and 7786). It lands them itself, last merge 18:30 IST. Nothing of ours lands today.
+- **#2598 (price change): today 21:30 IST**, as below. Expected trees: f535368d6 before and 4b92eabf9 after (with the seven); 31782a2d7 before and 9e9cfd336 after (without them).
+- **Tue 29 Dec after 15:30 IST, ours:** #2897 ff7d397b8 (squash, green); #2899 f89554565b (merge commit, approved, last checks running); then #2873, #2889, #2890, #2896 when ready.
+- **#2873 (general answers, 574d5131a) is green but NOT approved.** 55 new questions through the whole chain, on main and on it, switch off and on, showed: (1) general questions asked back ("Which IPO do you mean?"),
+  live for members on deploy; (2) "doesn't hold" said about held things (forex reserves, ELSS lock-in, STT, buyback), sometimes in place of a good answer; (3) neighbours that answer another question; (4) broken
+  English when a subject is cut mid-phrase; (5) small points. WRITER has them. Check its next head with a NEW question set, not those 55.
+- **#2900 (89374956d)** is claude/answer-held-local as a PR, stacked on #2873: read it once it has taken the fixed #2873.
+- **#2899's follow-up, a small PR later:** `answerfacts.market_share` and `nodata.reply_for` say things are not held, or on the page, without looking.
+- **AI-CONTENT:** batch 14, about 23 beginner questions no Learn row asks yet (the IPO process, options, a balance sheet ...), its own PR from main.
+- **Prism's extra runs froze live prices three times on 28 Dec** (10:25 to 11:22, 11:57 to 12:54, 14:33 to about 15:30 IST). The proposal on workspace #899 still waits for a decision.
+- **finedge-capture still runs daily** and starts again as soon as it ends; about 45 jobs waited behind it on 28 Dec. Only the founder may change a job.
+
+## 28 Dec 2026, 06:55 UTC (12:25 IST): company answers and the design are live, four updates ready for this afternoon
 
 Newer than the sections below where they differ.
 - **Main and live are 613ccf715**: #2732 (company answers) and #2756 (the drawing). `ask_explain` is still off, so members do not see the new answers.
