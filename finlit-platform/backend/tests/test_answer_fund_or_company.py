@@ -1,10 +1,13 @@
 """A fund of a group, or a company of it: the company list, the question back, the page's company, the conversation and the fund document agree."""
+import asyncio
 import json
+import re
 import time
 from pathlib import Path
 
 import pytest
 
+from finlit import mf
 from finlit.ask import answerfund, answersend, api, carryover, clarify, companies, fundnames
 from finlit.mcp.gateway import ToolError
 
@@ -38,7 +41,9 @@ class GW:
 @pytest.fixture(autouse=True)
 def _list():
     companies._cache.update(at=time.monotonic(), names=NAMES, symbols=SYMBOLS)
+    fundnames._said.clear()
     yield
+    fundnames._said.clear()
     companies._cache.update(at=0.0, names=[], symbols=set(), codes={})
 
 
@@ -88,11 +93,12 @@ async def test_a_scheme_in_the_fund_list_settles_a_name_the_words_do_not():
     gw = GW("Tata Ethical Fund")
     assert await clarify.ask_back(gw, None, "Tata Ethical returns", None) is None and gw.asked
     assert (await clarify.ask_back(GW("Tata Ethical Fund"), None, "Tata overseas orders", None))["kind"] == "company"
+    fundnames._said.clear()
     assert (await clarify.ask_back(GW(fails=True), None, "Tata Ethical returns", None))["kind"] == "company"          # the list unread: asked, as before
 
 
 def test_the_house_alone_is_no_scheme():
-    assert not fundnames.listed("Bajaj Finserv", {"items": [{"name": "Bajaj Finserv Flexi Cap Fund", "amc": "Bajaj Finserv Mutual Fund"}]})
+    assert not fundnames._schemes("Bajaj Finserv", {"items": [{"name": "Bajaj Finserv Flexi Cap Fund", "amc": "Bajaj Finserv Mutual Fund"}]})
 
 
 class Body:
@@ -208,7 +214,7 @@ def test_a_question_s_length_costs_no_more_than_its_length(text):
         s, best = (text * (n // len(text) + 1))[:n], 9.0
         for _ in range(3):
             began = time.perf_counter()
-            fundnames.spans(s), fundnames.maybe(s), fundnames.about_company(s, 0, 20)
+            fundnames._tries(s), fundnames.spans(s), fundnames.about_company(s, 0, 20)
             best = min(best, time.perf_counter() - began)
         return best
     assert cost(1000) < 0.25                               # the longest question the box takes
@@ -225,5 +231,85 @@ def test_a_name_with_brackets_is_read_at_once():
 def test_a_long_question_is_read_at_once():
     began = time.monotonic()
     for s in ("hdfc " + "digital india " * 5000, "hdfc " * 8000, "hdfc nifty 50 " * 3000, "hdfc" + " " * 20000):
-        fundnames.spans(s), fundnames.maybe(s)
+        fundnames.spans(s), fundnames._tries(s)
     assert time.monotonic() - began < 3
+
+
+_HOUSE = re.compile(r"ICICI Prudential|ICICI Pru|Aditya Birla Sun Life|Bajaj Finserv|Mahindra Manulife|\w+")
+
+
+class Listed(GW):
+    index = mf.SearchIndex([(i, n, _HOUSE.match(n).group(0) + " Mutual Fund") for i, n in enumerate(SCHEMES)])
+
+    async def json(self, path, params=None, subject=""):
+        if path != "/api/mf/search" or self.fails:
+            return await super().json(path, params, subject)
+        assert 1 <= params["limit"] <= mf.SEARCH_FUNDS_MAX and 2 <= len(params["q"]) <= 80          # what the route takes
+        self.asked.append(params["q"])
+        return {"items": [{"name": SCHEMES[c], "amc": _HOUSE.match(SCHEMES[c]).group(0) + " Mutual Fund", "variants": []}
+                          for c in (self.index.search(params["q"]) or [])[:params["limit"]]]}
+
+
+def _short(name):
+    return re.sub(r"\s+Fund$", "", name)
+
+
+@pytest.mark.parametrize("write", (str, _short, lambda n: f"What are the returns of {n}?", lambda n: _short(n) + " returns", lambda n: _short(n).lower() + " nav"),
+                         ids=("whole", "no fund", "asked", "returns", "lower"))
+async def test_no_scheme_of_a_group_is_read_as_its_company(write):
+    wrong = [write(n) for n in SCHEMES if await companies.named_in(Listed(), write(n), 3) or companies.group_word(write(n), NAMES)]
+    assert len(SCHEMES) > 160 and wrong == []
+
+
+@pytest.mark.parametrize("q,found", (
+    ("SBI index weight", ["SBIN"]), ("HDFC Bank fund cost", ["HDFCBANK"]), ("Did Kotak fund Paytm?", ["KOTAKBANK"]), ("SBI funds from deposits", ["SBIN"]), ("HDFC Nifty weight", ["HDFCBANK"]), ("SBI weight in Nifty Bank ETF", ["SBIN"]), ("HDFC Bank", ["HDFCBANK"]), ("HDFC dividend returns", ["HDFCBANK"]),
+    ("SBI five year returns", ["SBIN"]), ("What are SBI long term borrowings?", ["SBIN"]), ("HDFC housing loans", ["HDFCBANK"]), ("HDFC defence lending", ["HDFCBANK"]),
+    ("Kotak pioneer branches", ["KOTAKBANK"]), ("ICICI Prudential Life", ["ICICIPRULI"]), ("Tata Power returns", ["TATAPOWER"]), ("Kotak results", ["KOTAKBANK"]),
+    ("Is HDFC a large cap?", ["HDFCBANK"]), ("SBI fund raising plan", ["SBIN"]), ("Compare HDFC Bank with Kotak Emerging Equity", ["HDFCBANK"])))
+async def test_with_the_fund_list_read_the_company_stays_the_company(q, found):
+    assert await companies.named_in(Listed(), q, 3) == found
+
+
+async def test_a_group_s_company_question_still_asks_back_with_the_list_read():
+    for q in ("Tata Consumer", "Tata Consumer returns", "Tata share price"):
+        assert (await clarify.ask_back(Listed(), None, q, None))["kind"] == "company", q
+
+
+async def test_the_list_unread_or_slow_reads_as_before(monkeypatch):
+    assert await companies.named_in(Listed(fails=True), "Kotak Emerging Equity", 3) == ["KOTAKBANK"] and not fundnames._said
+    monkeypatch.setattr(fundnames, "SECONDS", 0.01)
+
+    class Slow(Listed):
+        async def json(self, path, params=None, subject=""):
+            if path == "/api/mf/search":
+                await asyncio.sleep(1)
+            return await super().json(path, params, subject)
+    assert await companies.named_in(Slow(), "Kotak Emerging Equity", 3) == ["KOTAKBANK"] and not fundnames._said
+
+
+async def test_a_name_is_looked_up_once_and_only_where_a_company_would_be_read():
+    gw = Listed()
+    await companies.named_in(gw, "Kotak Emerging Equity", 3)
+    n = len(gw.asked)
+    await companies.named_in(gw, "What is Kotak Emerging Equity's cost?", 3)
+    assert n and len(gw.asked) == n
+    for q in ("HDFC Flexi Cap returns", "What is an expense ratio?", "HDFC results"):
+        await companies.named_in(gw, q, 3)
+    assert len(gw.asked) == n
+
+
+async def test_a_settled_name_reaches_the_fund_document_and_the_conversation():
+    await fundnames.settle(Listed(), "Kotak Emerging Equity returns")
+    assert answerfund.names_in("Kotak Emerging Equity returns") == ["Kotak Emerging Equity"]
+    assert carryover.carry("And its cost?", ["Kotak Emerging Equity returns"], NAMES, SYMBOLS)[0] == "And its cost? (about Kotak Emerging Equity)"
+
+
+@pytest.mark.parametrize("q", COMPANY)
+async def test_the_fund_list_never_takes_a_company_s_question(q):
+    await fundnames.settle(Listed(), q)
+    assert fundnames.named(q) == [] and answerfund.names_in(q) == []
+
+
+def test_another_house_s_scheme_settles_nothing():
+    found = {"items": [{"name": "Tata Ethical Fund", "amc": "Tata Mutual Fund"}]}
+    assert fundnames._schemes("tata ethical", found) and not fundnames._schemes("kotak ethical", found) and not fundnames._schemes("tata mutual fund", found)

@@ -109,6 +109,9 @@ def names_in(question: str) -> List[str]:
             continue                                       # "Is HDFC a large cap?", "SBI fund raising plan": the company, not a fund
         if name.lower() not in (n.lower() for n in out):
             out.append(name)
+    for name in fundnames.from_list(question):             # "Kotak Emerging Equity"
+        if not any(name.lower() in n.lower() or n.lower() in name.lower() for n in out):
+            out.append(name)
     for m in _BEES.finditer(question or ""):
         if not any("bees" in n.lower() for n in out):
             out.append(m.group(1) + " BeES")

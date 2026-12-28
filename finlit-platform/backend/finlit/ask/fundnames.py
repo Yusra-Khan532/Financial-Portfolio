@@ -4,12 +4,16 @@ followed by a scheme's own words names a fund. Where the words may as well speak
 Kotak fund Paytm?" (a verb), "SBI funds from deposits" (money), "Angel One SIP registrations" (its business), "SBI blue chip status". The one reading
 for the company list (companies.py), the question back (clarify.py), the conversation (carryover.py) and the fund documents (answerfund.py).
 
-Read word by word, in one pass: no pattern here can run slow on a long question. Pure: tested."""
+Read word by word, in one pass: no pattern here can run slow on a long question. A name the words do not settle ("Kotak Emerging Equity", "HDFC
+Defence") is looked up in FinLit's own fund list (settle), only where the house's name would otherwise be read as a company; what the list says is
+kept for an hour, so every reader of the same question agrees. No list, no change."""
 
 from __future__ import annotations
 
+import asyncio
 import re
-from typing import Any, List, NamedTuple, Sequence, Tuple
+import time
+from typing import Any, Dict, FrozenSet, List, NamedTuple, Sequence, Tuple
 
 
 def _set(words: str) -> frozenset:
@@ -199,9 +203,66 @@ def _all(question: str) -> List[Tuple[int, int, int]]:
     return out
 
 
+def _tries(q: str) -> List[Tuple[int, List[Tuple[int, str]]]]:
+    """[(start, [(end, name), ...])]: each house's name that the words do not make a fund, with what may be the rest of a scheme's name, worth
+    looking up: up to a fund's own last word; the exact name, right before a word only a fund has or as the whole question; and, where the words say
+    nothing at all, its next two words, then the next one."""
+    w, out = _words(q), []
+    at = {x.start: n for n, x in enumerate(w)}
+    for start, end, what in _all(q):
+        i = at[start]
+        h = next(n for n in range(i, len(w)) if w[n].end == end) + 1 if what != 1 else 0
+        if what == 1 or w[h - 1].owned or (h < len(w) and w[h].low in _COMPANY):         # "HDFC Bank fund cost": that company's
+            continue
+        low = _after(w, h, MOST)
+        tries: List[Tuple[int, str]] = []
+
+        def add(n: int, mark: str = "") -> None:
+            tries.append((w[h + n - 1].end, mark + " ".join(q[start:w[h + n - 1].end].split())))
+        to_fund = next((n + 1 for n, x in enumerate(low) if n and x in _FUND), 0)
+        if to_fund:
+            add(to_fund)
+        whole = next((n for n, x in enumerate(low) if n and (x in _NAV or tuple(low[n:n + 2]) in _NAV_TWO)), 0)
+        if not whole and i == 0 and low and h + len(low) == len(w) and len(low) < MOST and not any(x in _SAID for x in low):
+            whole = len(low)
+        if whole:
+            add(whole, EXACT)
+        for n in (2, 1) if what == -1 else ():
+            if len(low) < n or any(x in _SAID for x in low[:n]) or all(x in _GENERIC for x in low[:n]) or (n == 1 and len(low) > 1 and low[1] not in _NEXT):
+                continue
+            add(n)
+        if tries:
+            out.append((start, tries))
+    return out
+
+
+def _settled(q: str) -> List[Tuple[int, int]]:
+    """The names only the fund list has settled."""
+    if not _said:
+        return []
+    out = []
+    for start, tries in _tries(q):
+        for end, name in tries:
+            words = _kept(name)
+            if words:
+                w = _words(q[end:])
+                n = 0
+                while n < len(w) and w[n].low in words and not q[end:][(w[n - 1].end if n else 0):w[n].start].strip(" -"):
+                    n += 1                                 # the rest of the scheme's own name: "Kotak Emerging Equity" + "Fund"
+                out.append((start, end + w[n - 1].end if n else end))
+                break
+    return out
+
+
 def spans(question: str) -> List[Tuple[int, int]]:
-    """Where the question names a fund, as (start, end)."""
-    return [(a, b) for a, b, what in _all(question) if what == 1]
+    """Where the question names a fund, as (start, end): by a fund's own words, or by a name the fund list has settled."""
+    q = question or ""
+    return sorted([(a, b) for a, b, what in _all(q) if what == 1] + _settled(q))
+
+
+def from_list(question: str) -> List[str]:
+    """The names only the fund list settled, as written."""
+    return [" ".join((question or "")[a:b].split()) for a, b in _settled(question or "")]
 
 
 def named(question: str) -> List[str]:
@@ -221,6 +282,8 @@ def without(question: str) -> str:
 def about_company(question: str, start: int, end: int) -> bool:
     """The stretch question[start:end], read loosely as a fund's name, speaks of the company by the words in it or around it."""
     q = question or ""
+    if any(a == start for a, _ in _settled(q)):
+        return False
     here = [what for a, _, what in _all(q) if a == start]
     if here and here[0] >= 0:
         return here[0] == 0
@@ -236,29 +299,77 @@ def about_company(question: str, start: int, end: int) -> bool:
 
 # "HDFC doing against its large cap" is a sentence about HDFC
 _SAID = _set("a an the its it is are was were has have does do did doing done against versus vs than with to for on by from how what which result results share shares stock price")
-_PLAIN = _set("""equity value gold silver index debt income credit growth energy infrastructure bank banking power steel motors results profit price share shares
-stock group company companies loan loans sales revenue margin margins dividend capital technology insurance finance q1 q2 q3 q4 quarter year and or vs""")
+# words a company's question uses as readily as a scheme's name: a name of these alone is never looked up ("SBI long term borrowings")
+_GENERIC = _set("""equity value gold silver index debt income credit growth energy infrastructure bank banking power steel motors results profit price share shares
+stock group company companies loan loans sales revenue margin margins dividend capital technology insurance finance financial services housing business long short medium term
+low high corporate bond bonds risk savings money market international global india digital quality liquid securities life general prudential mutual q1 q2 q3 q4 quarter year
+and or vs new assets asset deposits branches ceo chairman management pharma consumer""")
+_NAV = _set("nav return returns sip")                      # words only a fund has, right after its name ("HDFC Liquid returns")
+_NAV_TWO = frozenset((("expense", "ratio"), ("exit", "load")))
+EXACT = "="                                                # before a name that must be a scheme's whole name
+KEEP, MOST_KEPT, SECONDS = 3600.0, 2000, 0.6               # what the list said, for an hour; a lookup is a help, never a wait
+_said: Dict[str, Tuple[float, FrozenSet[str]]] = {}        # a name as asked -> when, and the words of the schemes that hold it (none: no scheme)
 
 
-def maybe(question: str) -> List[str]:
-    """Names FinLit's fund list has to settle: a house's name with the next two words, then the next one, where the words above say nothing
-    ("Kotak Emerging Equity returns"). At most two."""
-    q = question or ""
-    w = _words(q)
-    for a, b, what in _all(q):
-        if what != -1:
-            continue
-        at = next((n for n, x in enumerate(w) if x.start >= b), len(w))
-        nxt = _after(w, at, 2)
-        if at and w[at - 1].owned:
-            continue
-        return [" ".join(q[a:w[at + n - 1].end].split()) for n in (2, 1) if len(nxt) >= n and not any(x in _SAID for x in nxt[:n]) and nxt[0] not in _PLAIN]
-    return []
+def _key(name: str) -> str:
+    return re.sub(r"['’]s$", "", name.lower())
 
 
-def listed(name: str, found: Any) -> bool:
-    """Whether the fund search's answer holds a scheme with every word of `name`."""
-    from .answerfund import _tokens, pick
-    items: Sequence[Any] = (found or {}).get("items") or [] if isinstance(found, dict) else []
-    own = set(_tokens(name))
-    return pick(name, [g for g in items if own - set(_tokens(g.get("amc")))])[0] != "none"          # a word of the scheme's own, not the house alone
+def _kept(name: str) -> Any:
+    got = _said.get(_key(name))
+    return got[1] if got and time.monotonic() - got[0] < KEEP else None
+
+
+def _whole(name: Any) -> List[str]:
+    """A scheme's name word by word, but for "fund" or "scheme" at its end; "Pru" as the house writes it in full."""
+    w = re.findall(r"[a-z0-9]+", str(name or "").lower().replace("&", " and ").replace("’", "").replace("'", ""))
+    while w and w[-1] in ("fund", "scheme", "plan"):
+        w.pop()
+    return ["prudential" if x == "pru" else x for x in w]
+
+
+def _schemes(name: str, found: Any) -> FrozenSet[str]:
+    """The words of the schemes in the fund search's answer that hold every word of `name`, at least one of them not the house's. Pure: tested."""
+    from .answerfund import _tokens
+    exact, name = name.startswith(EXACT), name.lstrip(EXACT)
+    full = lambda x: ["prudential" if t == "pru" else t for t in _tokens(x)]             # noqa: E731
+    asked, out = full(name), set()
+    want = set(asked)
+    for g in (found or {}).get("items") or [] if isinstance(found, dict) else []:
+        house, theirs = set(full(g.get("amc"))), full(g.get("name"))
+        own, rest = set(theirs), iter(theirs)
+        if not asked or theirs[:1] != asked[:1] or asked[0] not in house:
+            continue                                       # another house's scheme
+        in_order = all(w in rest for w in asked if w not in house)      # "SBI index weight" is not "SBI Nifty50 Equal Weight Index"
+        if exact:
+            holds = _whole(name) == _whole(g.get("name")) and bool(set(_whole(name)) - set(_whole(g.get("amc"))))
+        else:
+            holds = bool(want - house) and want <= own | house and in_order
+        if holds:
+            out |= {w.lower() for w in str(g.get("name") or "").split()} | own | {"fund"}
+    return frozenset(out)
+
+
+LIMIT = 50                                                 # the most the fund search gives; the exact name may stand behind larger funds
+
+
+async def settle(gw: Any, question: str) -> None:
+    """Looks the names the words leave open up in FinLit's fund list and keeps what it says; at most three names. A list that cannot be read, or
+    not in time, keeps nothing: the question is then read as before."""
+    async def look() -> None:
+        q = question or ""
+        for _, tries in _tries(q)[:3]:
+            for _, name in tries:
+                bare = _key(name).lstrip(EXACT)
+                if _kept(name) is None:
+                    found = await gw.json("/api/mf/search", {"q": bare[:80], "limit": LIMIT}, subject="Fund search")
+                    if len(_said) >= MOST_KEPT:
+                        _said.clear()
+                    for as_asked in (bare, EXACT + bare):
+                        _said[as_asked] = (time.monotonic(), _schemes(as_asked, found))
+                if _kept(name):
+                    break
+    try:
+        await asyncio.wait_for(look(), SECONDS)
+    except Exception:                                      # noqa: BLE001 (not read, or not in time: as before)
+        return

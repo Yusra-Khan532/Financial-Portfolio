@@ -173,6 +173,8 @@ async def carry_in(gw: Any, question: str, history: Sequence[Any]) -> Tuple[str,
         return question, None
     try:
         names, symbols = await asyncio.wait_for(companies.load(gw), LOAD_SECONDS)
+        for text in [question, *turns[:3]]:                # a scheme the words alone do not settle ("Kotak Emerging Equity")
+            await companies.named_in(gw, text, 1)
         return carry(question, turns, names, symbols)
     except Exception:
         return question, None

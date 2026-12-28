@@ -343,6 +343,8 @@ async def named_in(gw: Gateway, question: str, limit: int = 2, skip: Optional[st
         names, symbols = await load(gw)
     except ToolError:
         return []
+    if group_word(question, names) or find(question, names, symbols, 1):          # a name that reads as a company: a fund's, if the fund list has it
+        await fundnames.settle(gw, question)
     return [s for s in find(question, names, symbols, limit + (1 if skip else 0)) if s != skip][:limit]
 
 
