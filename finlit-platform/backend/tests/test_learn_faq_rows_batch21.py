@@ -173,7 +173,7 @@ def test_the_moved_wordings_left_their_old_row_for_the_new_one():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     byid = {r["id"]: r for r in SPEC["rows"]}
     for page, old, wording, rid in MOVES:
-        assert wording not in asked[page][old] and 8 <= len(asked[page][old]) <= 12, (page, old)
+        assert wording not in asked[page][old] and 8 <= len(asked[page][old]) <= 20, (page, old)
         assert wording in asked[byid[rid]["home"]][byid[rid]["q"]], (rid, wording)
 
 
@@ -181,7 +181,7 @@ def test_each_row_has_its_asked_as_wordings():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     for r in SPEC["rows"]:
         ws = asked[r["home"]][r["q"]]
-        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 12, r["id"]
+        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 20, r["id"]   # 20 since 29 Dec 2026 (the coordinator: more wordings for every row)
 
 
 def test_the_texts_file_lists_every_row_and_every_question_in_its_group():
