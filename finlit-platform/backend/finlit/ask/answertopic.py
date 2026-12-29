@@ -801,9 +801,16 @@ def _pledge(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
 MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "invit": _trusts, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
 
 
+# a market-cap band in everyday words: "small company shares", "smaller companies' stocks", "mid-sized companies" (explained answers on)
+_CAP_PLAIN = re.compile(r"\b(small|mid|large)(?:er|-sized| sized)? compan(?:y|ies)(?:'s|')?(?: (?:shares|stocks))?\b", re.I)
+
+
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
+    from .ladder import branch_rules
+    if branch_rules():
+        q = _CAP_PLAIN.sub(lambda m: m.group(1).lower() + " cap stocks", q)   # "small company shares" is small caps (#2923, the coordinator)
     hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
     if hit == ["invit", "reit"]:                            # both trusts asked: _reit sets one beside the other
         hit = ["reit"]

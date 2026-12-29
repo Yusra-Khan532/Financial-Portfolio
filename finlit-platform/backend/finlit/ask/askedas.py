@@ -26,9 +26,10 @@ import html
 import json
 import math
 import re
+import functools
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, FrozenSet, List, Optional, Tuple
+from typing import Any, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 DATA = Path(__file__).resolve().parents[1] / "learn" / "data"
 ACCEPT = 0.65          # held out, each wording asked of the index without itself (3,890): 1,352 right, 7 wrong (rows that sit close,
@@ -78,6 +79,13 @@ def _equal() -> Tuple[Tuple[Tuple[str, str], ...], Dict[str, str]]:
     return tuple(_EQUAL_PHRASES), dict(_EQUAL_OF)
 
 
+# The coordinator (29 Dec 2026, 16:27 IST): close, shut, wind up, go out of business, go under and fold are one word when a fund house,
+# broker, company or lender is the subject ("What happens if my fund house closes?"), never "the market closes" or a closing price.
+_SHUT = re.compile(r"\b(fund houses?|amcs?|asset management compan(?:y|ies)|brokers?|stockbrokers?|broking firms?|compan(?:y|ies)|banks?|nbfcs?|"
+                   r"insurers?|platforms?|apps?) (?:closes|closed|close|shuts|shut|shut down|winds up|wound up|wind up|goes out of business|"
+                   r"go out of business|went out of business|goes under|go under|went under|folds|fold|goes bust|go bust|collapses|collapse)\b")
+
+
 @lru_cache(maxsize=8192)
 def stems(text: str) -> FrozenSet[str]:
     """A text's content stems under the table of equal words. Pure."""
@@ -86,6 +94,7 @@ def stems(text: str) -> FrozenSet[str]:
     t = " " + " ".join(_raw_tokens(text)) + " "
     for said, same in phrases:
         t = t.replace(" " + said + " ", " " + same + " ")              # the table's fixed words: string work
+    t = _SHUT.sub(r"\1 shuts down", t)
     out = set()
     for w in t.split():
         w = w.strip(".-")
@@ -175,6 +184,19 @@ def _listed(question: str, got: Optional[Tuple[str, str]]) -> bool:
     """Whether the asked-as file lists this very question under the row found: its choice stands over another page's row asking the same
     ("What is the difference between an NBFC and a bank?", listed under B49 and a sector page's own question too)."""
     return bool(got) and _listed_wordings().get(_norm(question).lower()) == tuple(got)
+
+
+def _qualified_only(term: str) -> bool:
+    """Whether the Glossary names this term only by an entry with a qualifier ("Short selling (reported)"): cards.qualified_bare."""
+    from .cards import _gkey, glossary_index, qualified_bare
+    hit = glossary_index().get(_gkey(term))
+    return bool(hit) and qualified_bare(term, hit)
+
+
+def _whole_rows(question: str) -> List[str]:
+    """The asked-as file's rows one of whose texts holds every stem the question has."""
+    q = stems(question)
+    return sorted({row for page, row, text, st in index()[0] if (page, row) not in _SECOND and q and q <= st})
 
 
 def _alias_kept(alias: str) -> bool:
@@ -330,7 +352,7 @@ _TERM_ALONE = re.compile(r"^what (?:is|are|does) (?:a |an |the )?([a-z0-9][a-z0-
                          r"investing|the stock market|mutual funds))?(?: mean)?\?$", re.I)
 
 
-def asked_as(question: str) -> str:
+def asked_as(question: str, found: Optional[Tuple[str, str]] = None) -> str:
     """The row's own question for a general question asked in other words, so it goes out exactly as that question does; a term asked
     alone ("What is a demat account?") keeps the Glossary's meaning as today, and any other question is as it is. Never raises."""
     q = str(question or "")
@@ -340,19 +362,149 @@ def asked_as(question: str) -> str:
         alone = _TERM_ALONE.match(" ".join(q.split()))
         if define_term(q) is not None or (alone and term_of(alone.group(1)) is not None):
             return q                                  # a term asked alone ("What is NPA in banking?"): the Glossary's meaning, as today
+        if alone and _qualified_only(alone.group(1)):
+            whole = _whole_rows(q)
+            return whole[0] if len(whole) == 1 else q  # "What is short selling?": the one row that holds the term (the coordinator, 16:27)
+        from .ladder import economy_docs
+        if economy_docs(q):
+            return q                                  # an economy page answers it (MFD-23, the income tax page's rates): as today
         if _NEXT_ASKED.search(q) or _ADVICE.search(q) or _POINTS.search(q):
             return q                                  # a next date (#2900 o), advice (the advice guard's) or a page pointed at: as today
-        got = find(q)
+        got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
         held = row_answer(q)
         from .ladder import faq_question_of
         if held and (not got or faq_question_of(next((x for x in held if x.startswith("- ")), "")) != got[1]) and not _listed(q, got):
             return q                                  # #2900's own rules reach another held row for this wording: it stands
         if got and any(_norm(x).lower().rstrip("?") == _norm(q).lower().rstrip("?") for x in _parts(got[1])):
             return q                                  # the question is one part of the row, word for word: the part rules answer it
-        if got and got[0] != GLOSSARY:
+        if got and got[0] != GLOSSARY and not got[0].startswith(GLOSSARY + ":"):
             from .ladder import _faq_rows
             if not _faq_rows(lambda x, r=" ".join(got[1].split()).lower(): " ".join(x.split()).lower() == r):
                 return q                              # the row must be one the pack serves
     except Exception:
         return q
     return got[1] if got else q
+
+
+# The coordinator (29 Dec 2026, 17:01 IST): a nearest row whose own question has another verb or event ("locked in" for an IPO refund,
+# "missed" for a SIP when the market falls) is not the answer: every word the question asks must be in the row's question, its wordings or
+# its first sentence; and a row asking under a condition the question does not ("... fall after good results") is not it either.
+_GENERIC = frozenset("""long much many take takes taking happen happens happened mean means work works way thing things get make need know
+people india indian time often usually really actually exactly""".split())
+_CONDITION = re.compile(r"\b(?:after|if|before|during|once|while)\b([^?,]{1,80})", re.I)
+
+
+@lru_cache(maxsize=4096)
+def _row_wordings(row: str) -> FrozenSet[str]:
+    out: set = set()
+    for page, r, text, st in index()[0]:
+        if _norm(r).lower() == _norm(row).lower():
+            out |= st
+    return frozenset(out)
+
+
+def event_unasked(question: str, row: str, lead_text: str) -> bool:
+    """Whether a nearest row leaves a word the question asks unsaid, or asks under a condition the question does not. Pure apart from the
+    index: tested."""
+    question = _parts(question)[0]                    # two things asked: the row answers the first; the second-part rules take the rest
+    q = stems(question) - stems(" ".join(_GENERIC))
+    first = re.split(r"(?<=[.!?])\s+", re.sub(r"^\*\*[^*]{1,300}\*\*\s*", "", str(lead_text or "")).strip(), maxsplit=1)[0]
+    held = stems(row) | _row_wordings(row) | stems(first)
+    return bool(q - held) or condition_unasked(question, row)
+
+
+def condition_unasked(question: str, row: str) -> bool:
+    """Whether a row asks under a condition ("after good results", "if the broker shuts down") whose words the question never says."""
+    m = _CONDITION.search(_norm(row))
+    return bool(m and stems(m.group(1)) - stems(question))
+
+
+
+# ------------------------------------------------------------------------------------------------ the meaning search (#2925), after the words
+# The coordinator (29 Dec 2026, 16:51 and 17:01 IST, point 1): when word matching takes no row, meaning.nearest's best row is taken at a score of
+# MEANING_SCORE or more and MEANING_GAP above the next row of another meaning, and only if the left-over check passes both ways. A Glossary row
+# ("What is <term>?") counts only for a question of meaning, and only when what the question has beyond the term is a setting the entry's own
+# meaning, aliases or category carry ("in an IPO", "on a balance sheet"); a company, year or number left over refuses. Measured on the
+# asked-as file's wordings, each without itself, and on the test files' questions (see the PR).
+MEANING_SCORE = 0.85
+MEANING_GAP = 0.04                                # 0.02 took 29 wrong rows of 1,571 held-out wordings; 0.04 takes 12 of 1,501
+
+
+def _entry_said(row: str) -> Tuple[FrozenSet[str], Optional[Dict[str, Any]]]:
+    from .cards import term_of
+    term = re.sub(r"^What is (.+)\?$", r"\1", _norm(row))
+    entry = term_of(term)
+    if not entry:
+        return frozenset(), None
+    words = " ".join([str(entry.get(k) or "") for k in ("term", "topic", "meaning", "why", "how")] + [str(a) for a in entry.get("aliases") or []])
+    return stems(words), entry
+
+
+_HINGLISH = re.compile(r"\b(?:kya|hai|hain|hota|hoti|hote|kaise|kitna|kitni|kaun|kab|kyun|kyon|mein|matlab|batao|samjhao)\b", re.I)
+
+
+@functools.lru_cache(maxsize=1)
+def _known_words() -> FrozenSet[str]:
+    """Every word of FinLit's own questions (the asked-as file, the pack's FAQ, the Glossary): the words the meaning search was built on."""
+    from . import meaning
+    words: Set[str] = set()
+    for _kind, _page, _row, text in meaning.index_texts():
+        words.update(re.findall(r"[a-z]{2,40}", text.lower()))
+    return frozenset(words)
+
+
+def _meaning_unseen(question: str) -> bool:
+    """A word FinLit's questions never use ("stablecoin kya hota hai": kya, hota, hai): the nearest meaning is then a guess; words stand."""
+    if _HINGLISH.search(str(question or "")):
+        return True                                   # asked in Hinglish: the model reads English only; the file's own wordings match by words
+    known = _known_words()
+    return bool(known) and any(w not in known for w in re.findall(r"[a-z]{2,40}", str(question or "").lower()))
+
+
+_MEANING_NOW = re.compile(r"\b(?:now|today|currently|current|latest|this (?:week|month|year|quarter)|last (?:week|month|quarter)|at)\s*\??$|"
+                          r"\b(?:now|today|currently|latest|last month|this month)\b", re.I)
+_MEANING_MINE = re.compile(r"\b(?:my|mine|our|i own|i hold)\b", re.I)
+_MEANING_JUDGE = re.compile(r"\b(?:should|better|good|worth|best)\b", re.I)   # a judgement asked: never a general row's answer
+
+
+_STOP_NAME = frozenset("a an the of and or in on to for".split())
+
+
+def meaning_pick(question: str, rows: Sequence[Tuple[str, str, str, float]], same=None) -> Optional[Tuple[str, str]]:
+    """(page, row question) from the meaning search's rows [(kind, page, row question, score)], best first, or None. `same(a, b)`: whether
+    two rows are one question in two kinds (meaning.same_meaning). Pure apart from the indexes: tested."""
+    if len(_parts(question)) > 1 or re.search(r"\?\s*\S|\b(?:and|but) (?:why|how|what|when|where|which|who|is|are|does|do|can|should)\b", str(question or ""), re.I):
+        return None                                   # two things asked: the part rules answer each, as today
+    glossary_ok = _meaning_asked(question) and not re.search(r"\b(?:why|how)\b", str(question or ""), re.I)
+    rows = [r for r in rows or [] if r[0] != "glossary" or glossary_ok]
+    if not rows or rows[0][3] < MEANING_SCORE or _meaning_unseen(question):
+        return None
+    top = rows[0]
+    nxt = next((r for r in rows[1:] if not (same and same(top, r))), None)
+    if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
+        return None
+    kind, page, row = top[0], top[1], top[2]
+    for words in (_MEANING_NOW, _MEANING_MINE, _MEANING_JUDGE):
+        if words.search(question) and not words.search(row):
+            return None                               # a level now, or the member's own, asked; the row is general: words stand
+    if kind == "glossary":
+        said, entry = _entry_said(row)
+        if entry is None:
+            return None
+        from .cards import qualified_bare
+        bare = re.sub(r"\s*\([^()]*\)\s*$", "", str(entry.get("term") or ""))
+        if bare != entry.get("term") and qualified_bare(bare, entry):
+            return None                               # "Short selling (reported)" is never the bare term's meaning (16:27)
+        qs = stems(question)
+        names = [str(entry.get("term") or ""), bare] + [str(a) for a in entry.get("aliases") or [] if _alias_kept(str(a))]
+        ql = set(re.findall(r"[a-z0-9]+", str(question or "").lower()))
+        if not any(stems(n) and stems(n) <= qs and _whole(n) and not (qs - stems(n) - said)
+                   and set(re.findall(r"[a-z0-9]+", n.lower())) <= ql | _STOP_NAME for n in names):
+            return None                               # the question names neither the term nor an alias ("What is a PSU bank?": not Debt fund)
+        left = qs - stems(row)
+        if left - said or _meaning_words(left, _caps(question)) - said:
+            return None                               # a company, year, number or another thing left over: refused
+        return GLOSSARY + ":" + page, row
+    if _left_over(question, page, row, row):
+        return None
+    return page, row

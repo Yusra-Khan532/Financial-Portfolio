@@ -119,3 +119,103 @@ def test_switch_off_my_shares_stays_as_main(monkeypatch):
     from finlit.ask import ladder
     monkeypatch.setenv("ASK_EXPLAIN", "off")
     assert ladder.my_ask("How are my shares taxed?") == "portfolio"
+
+
+# ---------------------------------------------------------------- the coordinator, 29 Dec 2026, 16:27, 16:51 and 17:01 IST (explained answers on)
+@pytest.fixture
+def explain_on(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+
+@pytest.mark.parametrize("q, asks", [("What is its dividend yield?", True), ("What is its P/E?", True), ("How much debt does it have?", True),
+                                     ("Who are its promoters?", True), ("What is the P/E of the Nifty 50, and is it high?", False),
+                                     ("Is it a good time to buy gold?", False), ("What does it mean?", False)])
+def test_a_pronoun_with_no_company_asks_which_one(q, asks, explain_on):
+    from finlit.ask import ladder
+    assert ladder.pronoun_unnamed(q, []) is asks
+    assert ladder.pronoun_unnamed(q, ["INFY"]) is False
+
+
+@pytest.mark.parametrize("q, row, lead, unasked", [
+    ("How long does an IPO refund take?", "How long are shares locked in after an IPO?", "After an IPO, SEBI's rules lock in ...", True),
+    ("What happens to my SIP when the market falls?", "What happens if I miss a SIP instalment?", "A missed SIP instalment buys no units.", True),
+    ("Why do share prices fall?", "Why do some good companies' shares fall after good results?", "Shares of a company can still fall.", True),
+    ("What happens to bonds when interest rates rise?", "Why do bond prices fall when yields rise?", "Bond prices fall when rates rise.", False),
+])
+def test_a_nearest_row_of_another_verb_event_or_condition_is_not_the_answer(q, row, lead, unasked):
+    assert askedas.event_unasked(q, row, lead) is unasked
+
+
+def test_a_qualified_glossary_entry_is_not_the_bare_term_s_meaning(explain_on):
+    from finlit.ask import cards
+    assert cards.define_term("What is short selling?") is None
+    assert askedas.asked_as("What is short selling?") == "What is the short-selling and pledge-margin framework in India?"
+    assert cards.define_term("What is reported short selling?")["term"] == "Short selling (reported)"
+    assert cards.define_term("What is accounts receivable?")["term"] == "Accounts receivable (debtors)"
+
+
+def test_switch_off_the_qualified_entry_stays_as_main(monkeypatch):
+    from finlit.ask import cards
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert cards.define_term("What is short selling?")["term"] == "Short selling (reported)"
+
+
+@pytest.mark.parametrize("q, row", [("What happens if my fund house closes?", "What happens to my mutual fund if the fund house shuts down?"),
+                                    ("What happens if my broker goes out of business?", "What happens to my shares if my broker shuts down?")])
+def test_close_shut_and_wind_up_are_one_word_for_a_fund_house_or_broker(q, row):
+    assert askedas.asked_as(q) == row
+
+
+def test_the_market_closing_is_never_a_shutdown():
+    assert askedas.stems("What time does the market close?") == askedas.stems("What time does the market close?")
+    assert "shut" not in " ".join(askedas.stems("What time does the market close?"))
+
+
+def test_small_company_shares_are_small_caps_and_depend_on_is_drivers(explain_on):
+    from finlit.ask import answertopic, ladder
+    assert answertopic.asked("What are the risks of buying small company shares?") == "small"
+    assert ladder.depends_plain("What does the auto sector depend on?") == "What drives the auto sector?"
+    assert ladder.depends_plain("What does the RBI do?") == "What does the RBI do?"
+
+
+def test_a_how_to_read_line_never_leads_its_figure_does():
+    from finlit.ask import ladder
+    t = ("GST rates and the GST Council, how to read it: Read monthly collections against a year earlier; November 2026 growth of 27.2% came "
+         "against a weak base. (FinLit Learn: GST rates and the GST Council › How to read it · 13 Dec 2026)")
+    assert ladder.read_line_figure(t).startswith("November 2026 growth of 27.2% came against a weak base. (FinLit Learn:")
+    assert ladder.read_line_figure("X, how to read it: Read it against a year earlier. (FinLit Learn: X)").startswith("X, how to read it")
+
+
+# ---------------------------------------------------------------- the meaning search's row (askedas.meaning_pick, the coordinator, point 1)
+def test_a_meaning_row_needs_the_score_and_the_gap():
+    row = ("asked_as", "B99", "What are the risks of small caps?")
+    assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.90), ("asked_as", "B93", "Another row?", 0.80)]) == row[1:]
+    assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.84), ("asked_as", "B93", "Another row?", 0.70)]) is None
+    assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.90), ("asked_as", "B93", "Another row?", 0.89)]) is None
+
+
+def test_a_meaning_row_is_held_to_the_left_over_check():
+    rows = [("asked_as", "B42", "What is the 10-year bond yield in India?", 0.93), ("asked_as", "B50", "Another?", 0.70)]
+    assert askedas.meaning_pick("What is the US 10-year bond yield?", rows) is None             # a country left over
+
+
+def test_a_glossary_row_counts_only_for_a_meaning_asked_and_never_a_qualified_entry(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    g = ("glossary", "exit-load", "What is Exit load?", 0.95)
+    assert askedas.meaning_pick("What is exit load?", [g, ("asked_as", "B91", "Another?", 0.70)]) == ("glossary:exit-load", "What is Exit load?")
+    assert askedas.meaning_pick("Why did my fund charge an exit load in 2025?", [g, ("asked_as", "B91", "Another?", 0.70)]) is None
+    q = ("glossary", "short-selling-reported", "What is Short selling (reported)?", 0.95)
+    assert askedas.meaning_pick("What is short selling?", [q, ("asked_as", "B93", "Another?", 0.70)]) is None
+
+
+@pytest.mark.parametrize("q, row", [
+    ("What is the repo rate and why does the RBI change it?", ("glossary", "repo-rate", "What is Repo rate?", 0.95)),     # two things asked
+    ("What is India VIX now?", ("asked_as", "B88", "How often does India VIX spike?", 0.95)),                               # a level now
+    ("How are my mutual funds performing?", ("asked_as", "B91", "How do I choose a mutual fund, and what should I compare?", 0.95)),  # mine
+    ("Should beginners buy small caps?", ("asked_as", "B99", "Are small caps expensive?", 0.95)),                           # a judgement
+    ("What is an offer?", ("glossary", "ask-price", "What is Ask price?", 0.95)),                                          # one everyday alias
+    ("what is the pre-open session", ("glossary", "special-pre-open-session", "What is Special pre-open session?", 0.95)),  # not the whole name
+    ("stablecoin kya hota hai", ("asked_as", "B95", "What is a penny stock, and why is it risky?", 0.95)),                 # words never used
+])
+def test_the_meaning_search_never_answers_these(q, row, explain_on):
+    assert askedas.meaning_pick(q, [row, ("asked_as", "B1", "Another?", 0.60)]) is None

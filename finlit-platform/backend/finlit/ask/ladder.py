@@ -1447,10 +1447,26 @@ def economy_docs(question: str) -> List[Tuple[str, Tuple[str, ...]]]:
 def section_topics(question: str) -> List[str]:
     """The Learn section keys the question's topic names, in the order of the topics (empty: none). Pure: tested."""
     out: List[str] = []
+    if branch_rules() and _DEPENDS_ASKED.search(question or ""):
+        out.append("drivers")                     # "What does the auto sector depend on?": the page's drivers, not what it covers (#2923)
     for keys, rx in SECTION_TOPICS:
         if rx.search(question or ""):
             out += [k for k in keys if k not in out]
     return out
+
+
+_DEPENDS_PLAIN = re.compile(r"^what (?:does|do) (?:the |india(?:'s|\u2019s) )?([a-z][a-z &-]{1,40}?) (sector|industry|companies|stocks) "
+                            r"(?:mainly |mostly )?depends? on\??$", re.I)
+
+
+def depends_plain(question: str) -> str:
+    """"What does the auto sector depend on?" is "What drives the auto sector?": its page's drivers (the coordinator, 29 Dec 2026, 16:51 IST,
+    4). Any other question as it is. Pure: tested."""
+    m = _DEPENDS_PLAIN.match(" ".join(str(question or "").split()))
+    return f"What drives the {m.group(1)} {m.group(2)}?" if m else question
+
+
+_DEPENDS_ASKED = re.compile(r"\bdepends? on\b|\bdriv(?:e|es|ers?)\b|\bwhat (?:moves|affects|influences|shapes)\b", re.I)
 
 
 def _name_words(name: str) -> List[str]:
@@ -6603,7 +6619,11 @@ def subject_gate(lines: Sequence[str], question: str) -> Tuple[List[str], List[s
         return any(n and n not in (question or "") and n.split()[0] not in _PUBLIC_NAMES and n.split()[0].lower() not in _subject_nouns(question)
                    for n in names)
 
-    holding = [i for i in facts if _holds_noun(opens(out[i]), nouns) and not another_name(out[i])
+    def own_doc(x: str) -> bool:                                            # the industry's own page the question names ("the auto sector":
+        title = re.match(r"\(FinLit Learn: ([^›()]{2,120}?) ›", x[_cite_at(x):].lstrip())   # Automobiles): its companies are its own (#2923)
+        return bool(branch_rules() and title and industry and " ".join(re.findall(r"[a-z]+", title.group(1).lower())) == industry)
+
+    holding = [i for i in facts if _holds_noun(opens(out[i]), nouns) and (own_doc(out[i]) or not another_name(out[i]))
                and not re.search(r"›\s(?:Company snapshots|Companies)\s›", out[i][_cite_at(out[i]):])]   # one company's line never leads a general ask
     if not holding:
         gone = [out[i] for i in facts]
@@ -7646,6 +7666,30 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
     return not who and bool(_ONE_UNNAMED.search(question or ""))
 
 
+# The coordinator (29 Dec 2026, 17:01 IST): "What is its dividend yield?" with no company in the question, the page or the chat asks which
+# company; a pronoun is never answered by a row (switch on).
+_PRONOUN_ASKED = re.compile(r"\b(?:its|it|their|they|them)\b", re.I)
+
+
+def pronoun_unnamed(question: str, who: Sequence[str]) -> bool:
+    """A company's thing asked of "it", "its" or "they" with no company in the question, the page or the chat. Pure: tested."""
+    q = " ".join(str(question or "").split())
+    m = _PRONOUN_ASKED.search(q)
+    if who or not m or not company_thing_asked(q) or meaning_asked(q) or _ANTECEDENT.search(" ".join(q.split()[1:])):
+        return False
+    if re.search(r"\b(?:does|did|do) it mean\b|\bit means\b", q, re.I):
+        return False                                  # "What does it mean when ...": no company meant
+    before = re.findall(r"[A-Za-z']+", q[:m.start()].lower())
+    return not any(w in ("a", "an", "the") or (w.endswith("s") and len(w) > 3 and w not in _BEFORE_PRONOUN) for w in before)
+    # nothing named before it ("What is its P/E?", "How much debt does it have?"), not "What does a bank earn on its loans?"
+
+
+_BEFORE_PRONOUN = frozenset("does has was is sales assets earnings results".split())
+
+
+_ANTECEDENT = re.compile(r"\b[A-Z][a-z][\w&.-]*|,| and | of (?:the|a|an) ")   # "the P/E of the Nifty 50, and is it high?": "it" is named
+
+
 def _bare_card(lines: Sequence[str], reads: Sequence[Tuple[str, Dict[str, Any], Any]], who: Sequence[str]) -> Optional[str]:
     """The symbol when the reply would show one named company's card and nothing else (the bare price card), else None. OWN-AI's review: judged
     on what is shown, not on what was read (a document search whose every line the gates dropped stays in `used`), and only when exactly one
@@ -7669,18 +7713,81 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     from . import explain
     if explain.on() and not named and not symbol:
         from .askedas import asked_as             # the asked-as layer (the coordinator, 29 Dec 2026, A): another wording of a held row is
-        plain = doing_plain(latest_plain(question))   # that row's own question, asked first; company and data paths are ahead
+        plain = depends_plain(doing_plain(latest_plain(question)))   # that row's own question, asked first; company and data paths are ahead
         row = asked_as(plain)
         question, row = row, (row if row != plain else "")
+        if not row and branch_rules() and not pronoun_unnamed(plain, []):
+            question, row = await _meaning_row(plain, question)   # words took no row: the meaning search's (#2925), same gates
     else:
         row = ""
     got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
     if row and isinstance(got, dict):
         got["asked_as"] = row                     # the document is made for the row's own question too (api), as word for word
+    elif branch_rules() and not named and not symbol and isinstance(got, dict) and nearest_unasked(question, got):
+        text, links = have_text(question, [], written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
+        got = {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}   # a nearest row of another verb or event: honest
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
         got["text"] = plain_unheld(cap_line_one(no_fragment_lead(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question))))
+        if branch_rules():
+            got["text"] = read_line_figure(got["text"])
     return got
+
+
+_READ_LEAD = re.compile(r"^[^:\n]{1,160}, how to read it: ", re.I)
+
+
+def read_line_figure(text: str) -> str:
+    """The coordinator (29 Dec 2026, 16:51 IST, 3): a how-to-read line never leads ("GST ..., how to read it: Read monthly collections against
+    a year earlier ...; November 2026 growth of 27.2% came against ..."); the figure in it does, as a sentence. A line with no figure, and any
+    other text, as it is. Pure: tested."""
+    first, sep, rest = str(text or "").partition("\n")
+    m = _READ_LEAD.match(first)
+    if not m:
+        return str(text or "")
+    body = first[m.end():]
+    cut = _cite_at("- " + body) - 2
+    said, cite = body[:cut].rstrip(), body[cut:]
+    clause = next((c.strip() for c in re.split(r";\s+", said.rstrip(".")) if re.search(r"\d", c)), "")
+    if not clause:
+        return str(text or "")
+    clause = clause[0].upper() + clause[1:]
+    return clause + ("" if clause.endswith((".", "!", "?")) else ".") + cite + sep + rest
+
+
+async def _meaning_row(plain: str, question: str) -> Tuple[str, str]:
+    """(question, row): the meaning search's row (askedas.meaning_pick, through asked_as's gates) when word matching took none; else the
+    question as it is and no row. Never raises: no meaning search, nothing changes."""
+    try:
+        from . import meaning
+        from .askedas import asked_as, meaning_pick
+        if not meaning.available():
+            return question, ""
+        rows = await meaning.nearest(plain, 8)
+        found = meaning_pick(plain, rows, meaning.same_meaning)
+        if not found:
+            return question, ""
+        row = asked_as(plain, found)
+        return (row, row) if row != plain else (question, "")
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the meaning search could not be read; the words stand", exc_info=True)
+        return question, ""
+
+
+def nearest_unasked(question: str, got: Dict[str, Any]) -> bool:
+    """Whether the reply leads with a nearest Learn row (framed as the closest question) that leaves the asked verb or event unsaid, or asks
+    under a condition the question does not (askedas.event_unasked; the coordinator, 29 Dec 2026, 17:01 IST)."""
+    pieces = got.get("pieces") or []
+    lead = pieces[0] if pieces and isinstance(pieces[0], dict) else {}
+    if got.get("rung") != "data" or lead.get("kind") != "faq":
+        return False
+    from .askedas import condition_unasked, event_unasked
+    row = str(lead.get("source") or "").split(" › ")[-1]
+    if " ".join(row.lower().split()) == " ".join(str(question).lower().split()):
+        return False                              # the row asked word for word
+    if lead.get("framed") == "closest_question":
+        return event_unasked(question, row, str(lead.get("text") or ""))
+    return condition_unasked(question, row)       # a row found otherwise: only a condition it adds ("... after good results")
 
 
 _WHICH_ASKED = re.compile(r"^(?:which|what) (?:countries|nations|states|cities|ports|regions)\b", re.I)   # places: sectors, companies and funds have
@@ -7924,6 +8031,8 @@ async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol
     the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
     from . import explain, general
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    if branch_rules() and pronoun_unnamed(question, who):
+        return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
     if explain.on() and len(set(who)) == 1 and hasattr(gw, "json"):
         # one company's held items (its rating, people, legal matters, meetings, dates, corporate actions, insider trades, news): from what
         # FinLit holds, before the rungs (ask/held.py, OWN-AI, 27 Dec 2026); None leaves the rungs to answer as before
