@@ -16,7 +16,7 @@ import { SignalCards } from "./Signals";
 import { apiGet, useQuotesFor, type Financials } from "../../lib/api";
 import { useAlerts } from "../../lib/alerts";
 import { quoteMap } from "../../lib/globalSearch";
-import { PLAN_FOR_PORTFOLIO } from "../../lib/planGates";
+import { PLAN_FOR_FUND_PORTFOLIO } from "../../lib/planGates";
 import { MINUS, nf } from "../../lib/format";
 import { dayMonth, quarterEndLabel, yoyLabel } from "../../lib/dashboard";
 import { Card, Rows, ShowMoreButton, tone, useShowMore } from "./parts";
@@ -101,11 +101,11 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
   const { has } = useUI();
   const lists = useMemo(() => stockLists(followed, watch, held), [followed, watch, held]);
   // task #135: the member's mutual funds (MF portfolio, Silver and up) with each fund's last NAV move from its own page's answer (cached, shared)
-  const mfq = useMfPortfolio(has(PLAN_FOR_PORTFOLIO), mfPf);
+  const mfq = useMfPortfolio(has(PLAN_FOR_FUND_PORTFOLIO), mfPf);
   const funds = mfq.data?.holdings ?? [];
   const fundDetail = useQueries({ queries: funds.map((h) => ({ queryKey: ["mf", "detail", h.code], queryFn: () => apiGet<FundDetail>(`/api/mf/${h.code}`), staleTime: 300_000, retry: false })) });
   // task #223 (D1): the member's ETFs from the ETF portfolio (Mutual Fund + ETF, combined, Gold and Platinum), the same answer the ETF page and "Your ETFs at a glance" read
-  const etfq = useEtfPortfolio(has(PLAN_FOR_PORTFOLIO), etfPf);
+  const etfq = useEtfPortfolio(has(PLAN_FOR_FUND_PORTFOLIO), etfPf);
   const etfItems = etfq.data?.items ?? [];
   const allSyms = followed.map((f) => f.symbol);
   // the cards count every followed stock, so prices, results and peer labels are read for all of them (each call is cached and shared with the rows)
@@ -199,10 +199,10 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
           })}
         </div>
       )) : !invList.length ? (
-        tab === "mf" ? (has(PLAN_FOR_PORTFOLIO)
+        tab === "mf" ? (has(PLAN_FOR_FUND_PORTFOLIO)
           ? <div className="dsh-empty"><b>No mutual funds added yet</b><p>Add your mutual funds to see their NAV and Mutual Fund Score here.</p><Link className="dsh-btn" to="/mf-portfolio">Add a fund</Link></div>
           : <div className="dsh-empty"><b>Track your mutual funds</b><p>The MF portfolio is part of the Mutual Fund + ETF, combined, Gold and Platinum plans: add your funds to see their NAV and their Mutual Fund Score here.</p><Link className="dsh-btn" to="/plans">See plans</Link></div>)
-        : has(PLAN_FOR_PORTFOLIO)
+        : has(PLAN_FOR_FUND_PORTFOLIO)
           ? <div className="dsh-empty"><b>No ETFs added yet</b><p>Add the ETFs you hold on the ETF portfolio page to see their price, today's move and their price against NAV here.</p><Link className="dsh-btn" to="/etf-portfolio">Add your ETFs</Link></div>
           : <div className="dsh-empty"><b>Track your ETFs</b><p>The ETF portfolio is part of the Mutual Fund + ETF, combined, Gold and Platinum plans: add your ETFs to see their price against NAV here. Every ETF on the NSE is on the ETFs page.</p><Link className="dsh-btn" to="/etfs">See ETFs</Link></div>
       ) : (
