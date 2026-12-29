@@ -20,8 +20,10 @@ def _funds():
         z *= 1 + 0.0002
         v1.append(x); v2.append(y); v3.append(z); v4.append(100 * (1 + 0.004 * math.sin(i / 2 + 1)))
 
+    # 27 Dec 2026 (the coordinator, one overlap matching rule): the stand-in stocks carry valid ISINs (INE000A01011 ... for A ...). The shared rule
+    # matches shares by issuer and never by a value that is not an ISIN, so "A" as an ISIN would stay each fund's own; every assertion is unchanged
     def H(rows):
-        return [{"isin": i, "stockSymbol": i, "name": i, "pct": p, "industry": s, "assetClass": "equity"} for i, p, s in rows]
+        return [{"isin": f"INE000{i}01011", "stockSymbol": i, "name": i, "pct": p, "industry": s, "assetClass": "equity"} for i, p, s in rows]
     return [
         {"code": 1, "name": "Alpha MNC Fund", "amc": "Alpha Mutual Fund", "category": "Sectoral / Thematic", "holdings": H([("A", 10, "Banks"), ("B", 5, "Auto"), ("C", 85, "IT - Software")]),
          "assetSplit": {"equity": 100}, "series": {"t": t, "v": v1}},
@@ -33,7 +35,7 @@ def _funds():
 
 
 def test_readings_match_the_design_package_check():
-    out = spread(_funds(), lambda isin, sym: {"A": "Large", "B": "Mid", "C": "Small", "D": "Small"}.get(isin))
+    out = spread(_funds(), lambda isin, sym: {"A": "Large", "B": "Mid", "C": "Small", "D": "Small"}.get(sym))   # keyed by the stand-in symbol (27 Dec 2026, see H)
     assert out["basis"] == "equal"
     assert len(out["overlap"]) == 1 and abs(out["overlap"][0]["pct"] - 10) < 1e-9 and out["overlap"][0]["n"] == 1   # min(10, 20) on stock A
     assert out["readings"]["theme"]["theme"] == "MNC"

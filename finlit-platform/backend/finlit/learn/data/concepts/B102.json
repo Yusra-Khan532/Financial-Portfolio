@@ -1,0 +1,130 @@
+{
+ "doc_id": "B102",
+ "path": "/learn/economy/reit-payouts-and-tax",
+ "title": "REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "What SEBI requires a REIT to pay out, the parts a payout is made of, how each part is taxed under the Income-tax Act, 2025, and why a payout is not like interest on a deposit.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>SEBI REIT Regulations</b> as amended to 15 Oct 2026; Income-tax Act, 2025</span><span>Next release <b>Rules change only by notification</b></span><span>Source: SEBI; Income-tax Act, 2025; DICGC</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-27",
+ "reviewed": "2026-12-27",
+ "glossary": {
+  "Net distributable cash flows": "The cash a REIT works out as available to pay unit holders under SEBI's REIT rules; at least 90% of it must be paid out.",
+  "Special purpose vehicle": "An Indian company in which the REIT holds a controlling interest, through which it owns property.",
+  "Issue price": "The price at which the REIT first issued a unit; the tax on repayments of capital is counted against it, not against what a later buyer paid."
+ },
+ "questions": [
+  "What is a REIT payout made of?",
+  "How is a REIT payout taxed?",
+  "What is a return of capital in a REIT payout?",
+  "How is a REIT payout different from fixed deposit interest?",
+  "Is a REIT insured like a bank deposit?",
+  "How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is a REIT payout made of?",
+   "a": "A payout, called a distribution, can be made of interest and dividends from the companies that hold the REIT's property, rent from property the REIT owns directly, and repayment of loans or capital those companies had from it.",
+   "src": "From REIT payouts › Questions people ask · FinLit"
+  },
+  {
+   "q": "How is a REIT payout taxed?",
+   "a": "Each part is taxed as what it is. Interest from the companies holding the property and rent from property the REIT owns directly are taxed as the holder's income, and the REIT deducts tax at 10% on them for resident holders; a dividend from such a company is exempt for the holder from 1 April 2026. This is for a resident individual, under the Income-tax Act, 2025 (21 Aug 2025) as amended by Act No. 21 of 2026.",
+   "src": "From REIT payouts › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is a return of capital in a REIT payout?",
+   "a": "A return of capital is what the Income-tax Act, 2025 calls a repayment of debt or capital: cash the REIT passes on when the companies holding its property repay its loans or capital, rather than income they earned.",
+   "src": "From REIT payouts › Questions people ask · FinLit"
+  },
+  {
+   "q": "How is a REIT payout different from fixed deposit interest?",
+   "a": "A deposit's rate is fixed when it is opened and the bank owes it. A REIT payout depends on the cash the REIT's property earns, so no amount is promised and it can fall if rents fall or space stands empty.",
+   "src": "From REIT payouts › Questions people ask · FinLit"
+  },
+  {
+   "q": "Is a REIT insured like a bank deposit?",
+   "a": "No. DICGC insures bank deposits up to ₹5 lakh per depositor in each bank, for principal and interest together; REIT units are not deposits and have no such cover.",
+   "src": "From REIT payouts › Questions people ask · FinLit"
+  },
+  {
+   "q": "How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?",
+   "a": "FinLit does not yet hold Embassy Office Parks REIT's distribution filings, so this page cannot give its payouts. They can be worked out from its filings on the exchanges: add up the distributions per unit it declared over a year, divide by the unit's price at the start of that year, and set that figure, and the change in the unit's price, beside a deposit's rate for the same year.",
+   "src": "From REIT payouts › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A REIT payout depends on the cash its property earns, so no amount is promised, unlike a deposit's fixed rate; SEBI requires at least 90% of its net distributable cash flows to be paid out, at least every six months.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Share of cash paid out</small><b>At least 90%</b><span>Of net distributable cash flows</span></div><div class=\"kd-tile\"><small>How often</small><b>At least every 6 months</b><span>Paid within 5 working days of the record date</span></div><div class=\"kd-tile\"><small>Completed, rent-earning property</small><b>At least 80%</b><span>Of the value of its assets</span></div><div class=\"kd-tile\"><small>Borrowing, net of cash</small><b>At most 49%</b><span>Of the value of its assets</span></div><div class=\"kd-tile\"><small>Tax deducted on interest and rent</small><b>10%</b><span>Resident unit holders, section 393 of the Income-tax Act, 2025</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 71
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What a payout is made of, and how each part is taxed",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "No amount is promised; a REIT passes on interest, dividends, rent and repayments from the companies holding its property, and each part keeps its nature for tax.",
+   "body_html": "<p>A deposit's rate is fixed when it is opened and the bank owes it. A REIT payout depends on the cash the REIT's property earns, so no amount is promised and it can fall if rents fall or space stands empty. Part of a payout can be capital returned rather than income, and the unit's price moves on the exchange, while a deposit's balance does not.</p><p>SEBI's REIT Regulations, 2014 (as amended to 15 Oct 2026) require at least 90% of a REIT's <span class=\"kd-term\">net distributable cash flows</span><button type=\"button\" class=\"kd-i\" data-g=\"Net distributable cash flows\" aria-label=\"What is Net distributable cash flows?\">i</button> to be paid to unit holders, declared at least once every six months and paid within five working days of the record date. At least 80% of the value of its assets must be in completed, rent-earning property.</p><p>A REIT usually holds its property through <span class=\"kd-term\">companies it controls</span><button type=\"button\" class=\"kd-i\" data-g=\"Special purpose vehicle\" aria-label=\"What is Special purpose vehicle?\">i</button>. What it receives from them as interest and dividends, the rent from property it owns directly, and the repayment of loans or capital it made to them, it passes on to unit holders, and each part keeps its nature in their hands (Income-tax Act, 2025 (21 Aug 2025), as amended by Act No. 21 of 2026, section 223).</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Part of the payout</th><th>Where it comes from</th><th>For a resident individual (Income-tax Act, 2025 (21 Aug 2025), as amended by Act No. 21 of 2026)</th></tr></thead><tbody><tr><td>Interest</td><td>Loans the REIT made to the companies holding its property</td><td>Taxed as income; 10% deducted at source (s.223, Sch. V, s.393)</td></tr><tr><td>Dividend</td><td>Profits of those companies</td><td>Exempt from 1 Apr 2026 (Sch. V, as amended by Act No. 21 of 2026)</td></tr><tr><td>Rent</td><td>Property the REIT owns directly</td><td>Taxed as income; 10% deducted at source (s.223, Sch. V, s.393)</td></tr><tr><td>Repayment of debt or capital</td><td>Those companies repaying the REIT</td><td>Lowers the unit's cost (s.72(4)); taxed only on the part above the unit's <span class=\"kd-term\">issue price</span><button type=\"button\" class=\"kd-i\" data-g=\"Issue price\" aria-label=\"What is Issue price?\">i</button> (s.92(2)(k))</td></tr></tbody></table></div><p>Each listed REIT publishes its distributions on the exchanges.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 317
+  },
+  {
+   "no": 3,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers about REIT payouts, their tax and how they differ from deposit interest.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is a REIT payout made of?</summary><div><p>A payout, called a distribution, can be made of interest and dividends from the companies that hold the REIT's property, rent from property the REIT owns directly, and repayment of loans or capital those companies had from it. SEBI's REIT Regulations require at least 90% of the REIT's net distributable cash flows to be paid out, declared at least once every six months and paid within five working days of the record date.</p></div></details><details class=\"kd-dd\"><summary>How is a REIT payout taxed?</summary><div><p>Each part is taxed as what it is. Interest from the companies holding the property and rent from property the REIT owns directly are taxed as the holder's income, and the REIT deducts tax at 10% on them for resident holders; a dividend from such a company is exempt for the holder from 1 April 2026. This is for a resident individual, under the Income-tax Act, 2025 (21 Aug 2025) as amended by Act No. 21 of 2026. Each part keeps its nature in the unit holder's hands (section 223), the 10% is deducted under section 393, and the dividend is exempt since Act No. 21 of 2026 removed a condition. This page doesn't cover tax deducted at source on the dividend part.</p></div></details><details class=\"kd-dd\"><summary>What is a return of capital in a REIT payout?</summary><div><p>A return of capital is what the Income-tax Act, 2025 calls a repayment of debt or capital: cash the REIT passes on when the companies holding its property repay its loans or capital, rather than income they earned. For a resident individual, under that Act as amended by Act No. 21 of 2026: until such sums, counted over the unit's life and including those paid to earlier holders, exceed the price at which the REIT issued the unit, they are not taxed when received but lower the cost of the unit for capital gains (section 72(4)); the part above that issue price is taxed as income (section 92(2)(k)).</p></div></details><details class=\"kd-dd\"><summary>How is a REIT payout different from fixed deposit interest?</summary><div><p>A deposit's rate is fixed when it is opened and the bank owes it. A REIT payout depends on the cash the REIT's property earns, so no amount is promised and it can fall if rents fall or space stands empty. Part of a payout can be capital returned rather than income, and the unit's price moves on the exchange, while a deposit's balance does not.</p></div></details><details class=\"kd-dd\"><summary>Is a REIT insured like a bank deposit?</summary><div><p>No. DICGC insures bank deposits up to ₹5 lakh per depositor in each bank, for principal and interest together; REIT units are not deposits and have no such cover. SEBI regulates REITs: at least 80% of a REIT's assets must be completed, rent-earning property, and its borrowing, net of cash, may never exceed 49% of the value of its assets.</p></div></details><details class=\"kd-dd\"><summary>How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?</summary><div><p>FinLit does not yet hold Embassy Office Parks REIT's distribution filings, so this page cannot give its payouts. They can be worked out from its filings on the exchanges: add up the distributions per unit it declared over a year, divide by the unit's price at the start of that year, and set that figure, and the change in the unit's price, beside a deposit's rate for the same year. The deposit's rate was fixed when it was opened and the bank owed it; neither the REIT's distributions nor its unit price was fixed, so the two are not alike, and part of the distributions can be a return of capital rather than income.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 598
+  },
+  {
+   "no": 4,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The payout rules come from SEBI's REIT Regulations, the tax from the Income-tax Act, 2025 as amended in 2026, and deposit cover from DICGC.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/legal/regulations/oct-2026/securities-and-exchange-board-of-india-real-estate-investment-trusts-regulations-2014-last-amended-on-october-15-2026-_105376.html\" target=\"_blank\" rel=\"noopener\">SEBI (Real Estate Investment Trusts) Regulations, 2014, last amended 15 Oct 2026</a>: regulation 18(4), 18(16)(b) and (c), 20(2)</li><li><a class=\"kd-lk2\" href=\"https://egazette.gov.in/WriteReadData/2025/265620.pdf\" target=\"_blank\" rel=\"noopener\">Income-tax Act, 2025 (No. 30 of 2025), Gazette of 21 Aug 2025</a>: sections 72(4), 92(2)(k), 223 and 393; Schedule V, serial numbers 3 to 5</li><li><a class=\"kd-lk2\" href=\"https://indiacode.gov.in/server/api/core/bitstreams/86723d62-11db-47af-ac08-46dd6a635dd1/content\" target=\"_blank\" rel=\"noopener\">Act No. 21 of 2026, section 5</a>: omits the special purpose vehicle condition on dividends, from 1 Apr 2026</li><li><a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/FAQs\" target=\"_blank\" rel=\"noopener\">DICGC, Frequently asked questions</a>: the ₹5 lakh cover, read 27 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 78
+  }
+ ]
+}

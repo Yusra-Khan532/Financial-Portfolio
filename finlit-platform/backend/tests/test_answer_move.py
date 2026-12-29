@@ -3,6 +3,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+import jsonschema
 import pytest
 from test_answer_fill import block
 
@@ -37,7 +38,6 @@ def test_the_move_is_measured_between_two_final_closes_with_the_market_beside_it
     assert (then["value"], then["period"]) == (1287.0, "28 Aug 2026") and doc["cells"]["px.chg"]["value"] == pytest.approx(-6.9)
     assert said(doc, "verdict").startswith("Reliance Industries' share price fell 6.9% in the month to 28 Sep 2026, while the Nifty 50 rose")
     assert [s["values"][0] for s in block(doc, "chart")["series"]] == [100.0, 100.0]
-    jsonschema = pytest.importorskip("jsonschema")
     jsonschema.Draft202012Validator(D.schema()).validate(json.loads(json.dumps(doc)))
 
 

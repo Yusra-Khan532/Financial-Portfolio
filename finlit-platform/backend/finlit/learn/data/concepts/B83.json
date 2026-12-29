@@ -31,7 +31,8 @@
  },
  "questions": [
   "What does the Atlanta Fed GDPNow estimate say for this quarter?",
-  "How accurate is GDPNow?"
+  "How accurate is GDPNow?",
+  "What is US core PCE inflation, and why does the Fed prefer it to CPI?"
  ],
  "ai_answers": [
   {
@@ -43,6 +44,11 @@
    "q": "How accurate is GDPNow?",
    "a": "Root-mean-squared error 1.15 points, average absolute error 0.76 points against the BEA's advance estimate (Atlanta Fed).",
    "src": "From The Atlanta Fed's GDPNow › How accurate it has been · FinLit"
+  },
+  {
+   "q": "What is US core PCE inflation, and why does the Fed prefer it to CPI?",
+   "a": "Core PCE inflation is the yearly rise in the price index for personal consumption expenditures, leaving out food and energy; the Fed's 2% inflation goal is set in terms of PCE inflation, not CPI.",
+   "src": "From The Atlanta Fed's GDPNow › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -124,11 +130,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on GDPNow.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What does the Atlanta Fed GDPNow estimate say for this quarter?</summary><div><p>The Atlanta Fed's GDPNow estimate for this quarter, October–December 2026, is 0.8% US real GDP growth at an annual rate, as of 23 Dec 2026; its next update is on 4 Jan 2027. That compares with 4.3% in July–September, the BEA's third estimate. GDPNow is a model's running estimate from data already released, not an official forecast of the Atlanta Fed; its average miss against the BEA's first estimate has been 0.76 percentage points (Atlanta Fed).</p></div></details><details class=\"kd-dd\"><summary>How accurate is GDPNow?</summary><div><p>The Atlanta Fed puts its track record at a root-mean-squared error of 1.15 percentage points and an average absolute error of 0.76 points against the BEA's advance estimate of GDP growth. Estimates early in a quarter rest on little data and move most; they settle as the quarter's data come in.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What does the Atlanta Fed GDPNow estimate say for this quarter?</summary><div><p>The Atlanta Fed's GDPNow estimate for this quarter, October–December 2026, is 0.8% US real GDP growth at an annual rate, as of 23 Dec 2026; its next update is on 4 Jan 2027. That compares with 4.3% in July–September, the BEA's third estimate. GDPNow is a model's running estimate from data already released, not an official forecast of the Atlanta Fed; its average miss against the BEA's first estimate has been 0.76 percentage points (Atlanta Fed).</p></div></details><details class=\"kd-dd\"><summary>How accurate is GDPNow?</summary><div><p>The Atlanta Fed puts its track record at a root-mean-squared error of 1.15 percentage points and an average absolute error of 0.76 points against the BEA's advance estimate of GDP growth. Estimates early in a quarter rest on little data and move most; they settle as the quarter's data come in.</p></div></details><details class=\"kd-dd\"><summary>What is US core PCE inflation, and why does the Fed prefer it to CPI?</summary><div><p>Core PCE inflation is the yearly rise in the price index for personal consumption expenditures, leaving out food and energy; the Fed's 2% inflation goal is set in terms of PCE inflation, not CPI. The FOMC's Statement on Longer-Run Goals, reaffirmed effective 27 Jan 2026, says inflation of 2% \"as measured by the annual change in the price index for personal consumption expenditures\" is most consistent with its mandate. The two indexes differ in coverage and weights: PCE, from the Bureau of Economic Analysis, also counts spending made on people's behalf, such as employer-paid health insurance, and its weights change as spending shifts; CPI, from the Bureau of Labor Statistics, covers what urban households pay themselves. Core measures leave out food and energy because their prices swing most, to show the underlying trend. FinLit's world calendar lists each US PCE release with its published figure. What to watch: core PCE against the 2% goal in each FOMC statement.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 142
+   "words": 315
   },
   {
    "no": 7,
@@ -138,11 +144,11 @@
    "access": "free",
    "layer": "live",
    "lead": "The estimate and its track record are the Atlanta Fed's, updated 23 Dec 2026; the BEA's quarters are from FinLit's US economy doc.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.atlantafed.org/cqer/research/gdpnow\" target=\"_blank\" rel=\"noopener\">Federal Reserve Bank of Atlanta, GDPNow</a>: estimate for 2026:Q4 and forecast accuracy, updated 23 Dec 2026, next update 4 Jan 2027, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/us-economy-growth-jobs-and-housing\">FinLit: The US economy</a>: BEA GDP for Apr–Jun and Jul–Sep 2026 (third estimate, 23 Dec 2026)</li></ol>",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.atlantafed.org/cqer/research/gdpnow\" target=\"_blank\" rel=\"noopener\">Federal Reserve Bank of Atlanta, GDPNow</a>: estimate for 2026:Q4 and forecast accuracy, updated 23 Dec 2026, next update 4 Jan 2027, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/us-economy-growth-jobs-and-housing\">FinLit: The US economy</a>: BEA GDP for Apr–Jun and Jul–Sep 2026 (third estimate, 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/monetarypolicy/files/FOMC_LongerRunGoals.pdf\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Statement on Longer-Run Goals and Monetary Policy Strategy, reaffirmed effective 27 Jan 2026, read 27 Dec 2026</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 43
+   "words": 63
   }
  ]
 }
