@@ -523,3 +523,15 @@ def test_a_company_question_runs_main_s_rules_and_none_of_this_branch_s_whicheve
         return len(calls)
     assert [asyncio.run(asked_when(*s)) for s in ((False, False), (False, True), (True, False), (True, True))] == [0, 1, 1, 1]
 
+
+
+def test_a_company_name_that_is_only_the_place_is_no_full_name_of_it(monkeypatch):
+    """s218/s289 (30 Dec 2026): "Tamil Nadu" is a loose key of Tamil Nadu Newsprint; in an economy question it stays the state, so the question is
+    a general one (#2923's gate), while the company's full name keeps the company."""
+    from finlit.ask import ladder
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    names = ["tamil nadu", "tamil nadu newsprint", "tamil nadu newsprint & papers"]
+    assert ladder.place_as_place("What is the inflation in Tamil Nadu?", "TNPL", names)
+    assert ladder.place_as_place("What is Tamil Nadu's GDP growth?", "TNPL", names)
+    assert not ladder.place_as_place("What is Tamil Nadu Newsprint's debt?", "TNPL", names)
+    assert not ladder.place_as_place("What is the inflation in Tamil Nadu? And TNPL's?", "TNPL", names)

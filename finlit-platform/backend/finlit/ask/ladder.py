@@ -7568,7 +7568,8 @@ def place_as_place(question: str, symbol: str, names: Sequence[str] = ()) -> boo
     if symbol and re.search(r"\b" + re.escape(str(symbol)) + r"\b", q):
         return False
     low = " " + " ".join(re.findall(r"[a-z0-9&]+", q.lower())) + " "
-    return not any(len(n.split()) >= 2 and f" {n.lower()} " in low for n in names if n)
+    # a name of the company's that is only the place ("Tamil Nadu", a loose key of Tamil Nadu Newsprint) is no full name of it
+    return not any(len(n.split()) >= 2 and " ".join(n.lower().split()) not in PLACES and f" {n.lower()} " in low for n in names if n)
 
 
 def _at_words(text: str, name: str) -> List[int]:

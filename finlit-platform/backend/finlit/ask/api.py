@@ -478,10 +478,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return await explainswitch.about_company(gw, question, body.symbol, body.history or ())
         finally:
             await gw.aclose()
+    ladder._RULES.set(None)            # #2923's gate is read from this request's switch: a value left by an earlier answer never stays
     await explainswitch.enter(store.pool, company_question)
     await explainswitch.note_company(company_question)   # #2923's rules are for general questions only (the coordinator, 30 Dec 2026)
-    ladder._RULES.set(None)            # #2923's gate, read once for this request from the switch just read (a value from an earlier answer never stays)
-    branch = _branch_rules()
+    branch = _branch_rules()           # read once for this request's two card checks
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
