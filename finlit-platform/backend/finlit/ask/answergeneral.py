@@ -2460,6 +2460,10 @@ def _tidy_not_held(line: str) -> str:
     if m:                                                          # "which bank has the lowest NPA": a ranking of banks by NPA
         noun = m.group(1).lower()
         return f"FinLit doesn't hold a ranking of {noun if noun.endswith('s') else noun + 's'} by {m.group(2)}."
+    if _branch_on() and re.match(r"(?:which|whose|whom|who|is|are|was|were|can|could|should|would|will|does|do|did|has|have|better|best|worse|worst|safer|riskier|cheaper|costlier)\s", x, re.I) \
+            and not re.search(r"\bmy\b", x, re.I):
+        return "FinLit doesn't hold an answer to this question."   # the subject is no noun phrase ("which is better for tax, ELSS or PPF";
+                                                                   # the coordinator, 30 Dec 2026, point 9); a ranking is said as one above
     if re.search(r"\bmy\b", x, re.I):
         x = re.sub(r"\bif the\b", "if its", x)
         x = re.sub(r"\b[Mm]y\s(?=[aeiouAEIOU])", "an ", x)

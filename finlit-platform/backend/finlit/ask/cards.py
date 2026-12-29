@@ -317,12 +317,33 @@ _IN_CONTEXT = re.compile(r"^((?:what|wat)(?:'s|\s(?:is|are))\s(?:an?\s|the\s)?[^
                          r"\s?\?$", re.I)
 
 
+def inside_term(text: str) -> Optional[Dict[str, Any]]:
+    """For a word not held as a term ("futures"): the held entry whose name is that word and one more ("Futures contract"); of several
+    ("Futures contract", "Futures price"), the one whose meaning names none of the others (a futures price is defined through the contract).
+    With the explained answers on (the coordinator, 30 Dec 2026, point 8). Pure over the data file: tested."""
+    from .ladder import branch_rules
+    t = re.sub(r"^(?:an?|the)\s+", "", (text or "").strip().strip("?.!\"' ").lower())
+    if not branch_rules() or not re.fullmatch(r"[a-z][a-z-]{2,30}", t):
+        return None
+    heads = {t, t[:-1] if t.endswith("s") else t + "s"}
+    found: Dict[str, Dict[str, Any]] = {}
+    for e in glossary_index().values():
+        bare = re.sub(r"\s*\([^()]*\)\s*$", "", str(e.get("term") or "")).lower()
+        words = bare.split()
+        if len(words) == 2 and words[0] in heads:
+            found[bare] = e
+    plain = [e for name, e in found.items() if not any(other in str(e.get("meaning") or "").lower() for other in found if other != name)]
+    return plain[0] if len(plain) == 1 else None
+
+
 def two_terms(question: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
     q = " ".join((question or "").split())
     for rx in _TERMS:
         m = rx.match(q)
         if m:
             a, b = term_of(m.group("a")), term_of(m.group("b"))
+            if bool(a) != bool(b):                      # one side held only inside a held entry's name ("futures": Futures contract)
+                a, b = a or inside_term(m.group("a")), b or inside_term(m.group("b"))
             if not a and " " in m.group("b").strip():   # a shared last word: "growth and IDCW options" = growth option, IDCW option
                 words = m.group("b").strip().split()
                 tail = words[-1]

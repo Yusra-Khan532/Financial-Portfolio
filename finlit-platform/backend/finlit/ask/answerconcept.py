@@ -369,7 +369,32 @@ def about(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict
     if t is None:
         m = _ASKS.search(q)
         t = cards.term_of(m.group("t")) if m and _READS.match(m.group("rest")) else None
+    if t is None:
+        return _first_part(q, real)
     return term(t, q, real) if t else None
+
+
+def _first_part(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """"What is a T-bill and who can buy it?": the term's meaning leads, and the later part, which the Glossary does not answer, is named
+    not held under it (the coordinator, 30 Dec 2026, point 5). Explained answers on (ladder.meaning_first); None for any other question."""
+    from . import cards
+    from .answergeneral import part_line
+    from .ladder import meaning_first
+    split = meaning_first(question)
+    if split:
+        from .askedas import asked_as
+        from .ladder import row_answer
+        if asked_as(split[0]) != split[0] or row_answer(split[0]):
+            return None                                    # a Learn row asks the first part: its answer leads, as today
+    t = cards.define_term(split[0]) if split else None
+    doc = term(t, split[0], real) if t else None
+    if not doc or not split:
+        return None
+    blocks = doc.get("blocks")
+    if not isinstance(blocks, list) or not blocks:
+        return None
+    blocks.insert(1, {"kind": "scope", "text": part_line(split[1], question)})
+    return doc
 
 
 # ------------------------------------------------------------------------------------------------ one company's results on both bases

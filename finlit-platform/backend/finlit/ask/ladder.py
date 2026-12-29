@@ -6112,6 +6112,73 @@ def listed_equal(question: str, faq_question: str) -> bool:
 
 _NOTE_ONLY = re.compile(r"^(?:weights|data|figures|prices|values?|holdings) (?:at|as at|as of|on) [^.]{4,40}\.(?: (?:sources?|note):[^()]{0,300})?$|"
                         r"^(?:sources?|note):", re.I)
+# a page's working note on its own figures (the coordinator, 30 Dec 2026, point 3): a bold label ("Statements.", "Official sources.") or a
+# sentence on how FinLit treats what it shows ("as reported by each company ...; FinLit reports them and makes no forecast"); never a lead
+_WORKING_LABEL = re.compile(r"^(?:statements|official sources|sources and dates|unlisted companies|methodology|how finlit (?:counts|reads) [a-z ]{1,30})\.\s", re.I)
+_WORKING_SAID = re.compile(r"\bFinLit reports (?:them|it|these|this)\b|\bmakes no forecast\b|\bas reported by each company\b|"
+                           r"\b(?:is|are) not in FinLit's data\b", re.I)
+
+
+_AMOUNT_SAID = re.compile(r"₹|\d\s?%|\d\s?(?:cr|crore|lakh|billion|million|bps)\b", re.I)
+
+
+def working_note(text: str) -> bool:
+    """Whether a line is a page's working note: a working label first, or every sentence on how FinLit treats its figures. Pure: tested."""
+    t = " ".join(str(text or "").split())
+    if _WORKING_LABEL.match(t):
+        return True
+    parts = [p for p in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t) if p.strip()]
+    return bool(parts) and all(_WORKING_SAID.search(p) and not _AMOUNT_SAID.search(p) for p in parts)   # a figure held: no note
+
+
+# directions that must agree between what is asked and the line that leads (the coordinator, 30 Dec 2026, point 4): "Why does a weak rupee
+# hurt some companies?" is never led by "A weak rupee usually helps IT"
+_DIRECTIONS = (
+    (re.compile(r"\b(?:hurts?|hurting|harms?|harming|hits?|damages?|bad for|worse)\b", re.I),
+     re.compile(r"\b(?:helps?|helping|helped|benefits?|benefiting|boosts?|good for|better)\b", re.I)),
+    (re.compile(r"\b(?:gains?|gaining|gained|profits? from)\b", re.I), re.compile(r"\b(?:lose|loses|losing|lost|losses)\b", re.I)),
+    (re.compile(r"\b(?:rise|rises|rising|rose|go up|goes up|went up|climbs?)\b", re.I),
+     re.compile(r"\b(?:fall|falls|falling|fell|go down|goes down|went down|drops?|dropping|dropped)\b", re.I)),
+)
+
+
+def _asked_direction(question: str, text: str) -> Optional[bool]:
+    """None when the question asks no direction of a pair or the text says it; False when the text says only the opposite one."""
+    q, t = str(question or ""), str(text or "")
+    for a, b in _DIRECTIONS:
+        for asked, other in ((a, b), (b, a)):
+            if asked.search(q) and not other.search(q):
+                if asked.search(t):
+                    return None
+                if other.search(t):
+                    return False
+    return None
+
+
+def direction_agrees(lines: Sequence[str], question: str) -> List[str]:
+    """The lines with a lead that says the asked direction or none of its pair: a lead saying only the opposite goes, and so does every line
+    saying only the opposite; nothing left, nothing (the honest reply follows). With the explained answers on (branch_rules). Pure: tested."""
+    facts = [x for x in lines if x.startswith("- ")]
+    if not facts or not branch_rules():
+        return list(lines)
+    def said(x: str) -> str:
+        return re.sub(r"^- \*\*[^*]{1,300}\*\*\s", "- ", x)[2:_cite_at(x)]
+    if _asked_direction(question, said(facts[0])) is not False:
+        return list(lines)
+    kept = [x for x in facts if _asked_direction(question, said(x)) is None and _DIRECTION_SAID(question, said(x))]
+    head = [x for x in lines if not x.startswith("- ")][:1] or ["From FinLit Learn:"]
+    return head + kept if kept else []
+
+
+def _DIRECTION_SAID(question: str, text: str) -> bool:
+    """Whether the text says the direction the question asks (one of its pair's words)."""
+    for a, b in _DIRECTIONS:
+        for asked, other in ((a, b), (b, a)):
+            if asked.search(question or "") and not other.search(question or "") and asked.search(text or ""):
+                return True
+    return False
+
+
 _INDEX_PAGE = re.compile(r"\(FinLit Learn: ((?:Nifty|BSE|S&P BSE|India VIX)[A-Za-z0-9 &-]{0,40}?) ›")
 
 
@@ -6128,7 +6195,7 @@ def no_note_lead(lines: Sequence[str], question: str) -> List[str]:
         if named and page and page.group(1).strip().lower() != named.lower():
             continue                                                        # another index's page
         facts.append(x)
-    notes = [x for x in facts if _NOTE_ONLY.match(x[2:_cite_at(x)].strip())]
+    notes = [x for x in facts if _NOTE_ONLY.match(x[2:_cite_at(x)].strip()) or (branch_rules() and working_note(x[2:_cite_at(x)]))]
     held = [x for x in facts if x not in notes]
     if facts == [x for x in lines if x.startswith("- ")] and (not notes or (held and facts[0] in held)):
         return list(lines)
@@ -7739,7 +7806,21 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         question, row = row, (row if row != plain else "")
         if not row and not pronoun_unnamed(plain, []):
             question, row = await _meaning_row(plain, question)   # words took no row: the meaning search's (#2925), same gates
+    asked, rest = question, ""
+    if own and not row:
+        split = meaning_first(plain)
+        if split:                                          # "What is a T-bill and who can buy it?": the meaning leads, the rest is named
+            first, later = split                           # (the coordinator, 30 Dec 2026, point 5)
+            from .askedas import asked_as as _asked_as
+            took = _asked_as(first)
+            q1, r1 = (took, took) if took != first else await _meaning_row(first, first)
+            if r1:                                         # a held row asks the first part (a Glossary term is the designed answer's)
+                question, row, rest = q1, r1, later
     got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    if rest and isinstance(got, dict) and isinstance(got.get("text"), str) and not str(got["text"]).startswith("FinLit doesn't hold"):
+        from .answergeneral import part_line
+        head, sep, tail = str(got["text"]).partition("\n")
+        got["text"] = head.rstrip() + " " + part_line(rest, asked) + sep + tail      # the part not held, named on line one
     if (not row and own and isinstance(got, dict)
             and (got.get("rung") == "have" or str(got.get("text") or "").startswith("FinLit doesn't hold an answer"))):
         again = await _row_last_try(plain, question)   # "doesn't hold an answer" only after the asked-as row and the row's own words were tried
@@ -8034,6 +8115,25 @@ def doing_plain(question: str) -> str:
     return f"How is the {q[m.start(1):m.end(1)]} {m.group(2)} doing?"
 
 
+_FIRST_MEANING = re.compile(r"^\s{0,3}(what (?:is|are) (?:an? |the )?[A-Za-z][A-Za-z0-9/&().-]{0,30}(?: [A-Za-z0-9/&().-]{1,30}){0,4}?),?"
+                            r" and ((?:who|when|where|can|is|are|does|do|how (?:does|do|can|is|are))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
+_OF_IT = re.compile(r"\b(?:it|its|they|them|their)\b", re.I)
+
+
+def meaning_first(question: str) -> Optional[Tuple[str, str]]:
+    """("What is <X>?", the later part) for a question whose first part asks a meaning and whose later part asks something more of it
+    ("what is a recession and how does it affect stocks", "who can buy it"); None otherwise: a "why" or "what" part (second_part and
+    part_not_held answer those), a part of another thing or a judgement ("how big should it be"). With the explained answers on
+    (branch_rules). Pure: tested."""
+    if not branch_rules():
+        return None
+    m = _FIRST_MEANING.match(" ".join(str(question or "").split()))
+    if not m or re.search(r"\b(?:and|or|vs|versus|between)\b", m.group(1), re.I) or not _OF_IT.search(m.group(2)) \
+            or re.search(r"\bshould\b", m.group(2), re.I):
+        return None                                       # the later part asks of the same thing ("who can buy it"), never a judgement
+    return m.group(1)[:1].upper() + m.group(1)[1:] + "?", m.group(2)
+
+
 _BACK_PART = re.compile(r"^(.{5,160}?),? and (?:is|are|was|were|does|do|can|should|will) (?:it|they|this|these|that)\b[^?]{0,80}\?$", re.I)
 
 
@@ -8176,6 +8276,7 @@ def own_row_reply(question: str, said: str = "") -> Optional[Dict[str, Any]]:
         lines = pack_answer(question)
         lines = count_needed(figure_needed(sentence_leads(lines), question), question) if lines else lines
         lines = second_part(lines, question) if lines else lines          # both parts asked: both answered, or the second named (point 5)
+        lines = direction_agrees(lines, question) if lines else lines     # hurt / helps agree (30 Dec 2026, point 4)
         lines = which_kept(lines, question)[0] if lines else lines        # "Which countries ...?": a row naming none is no answer (B3)
         facts = [x for x in lines if x.startswith("- ")]
         if not facts:
@@ -8389,6 +8490,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
             lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
             lines = no_bare_header(after_failed_read(no_note_lead(x_on_y_gate(lines, question), question)))
+            lines = direction_agrees(lines, question)                                # hurt / helps must agree (30 Dec 2026, point 4)
             if branch_rules():
                 lines = no_bare_header(tool_text_unasked(lines, question))
             equal = meaning_in_context_leads(formula_leads(equal_faq_leads(lines, question), question), question)   # a listed equal (#2900);
@@ -8462,6 +8564,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                 kept = people_needed(count_needed(kept, question), question) if kept and not who else kept
                 kept = own_sector_only(kept, question) if kept and not who else kept
                 kept = second_part(kept, question) if kept and not who else kept   # both parts asked, here too
+                kept = direction_agrees(kept, question) if kept else kept          # hurt / helps agree, here too (point 4)
                 if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
                     lines, not_asked, held_kept = kept, [], True
             if not_asked and not any(x.startswith("- ") for x in lines):

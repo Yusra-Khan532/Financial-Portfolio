@@ -57,7 +57,6 @@ def main() -> int:
     rows = concept_rows()
     keys = list(rows)
     asked = json.loads(Path(args.asked or DATA / "asked_as.json").read_text(encoding="utf-8"))
-    glossary = asked.pop("glossary", None) or {}    # a Glossary term's wordings (30 Dec 2026): reported against the term's own name below
     # one sentence at a time: in a padded batch the int8 model's vectors move a little with the batch's other sentences, so a check made
     # in batches could pass for one file and fail for the same wordings in another; singly the result is the same on every run
     def vecs(texts):
@@ -88,16 +87,6 @@ def main() -> int:
         print(f"  MISS {x['page']} \"{x['wording']}\" -> {x['nearest_page']} \"{x['nearest_row']}\" ({x['nearest']} against {x['own']})")
     for x in close[:40]:
         print(f"  CLOSE {x['cosine']}: {x['a'][0]} \"{x['a'][1]}\" / {x['b'][0]} \"{x['b'][1]}\"")
-    if glossary:                                  # each term's wordings against "What is <term>?" and the rows: a wording nearer a row is shown
-        names = [f"What is {t}?" for t in glossary]
-        nv = vecs(names)
-        for i, (t, ws) in enumerate(glossary.items()):
-            for w in ws:
-                v = vecs([w])[0]
-                own, near = float(v @ nv[i]), v @ rv.T
-                j = int(near.argmax())
-                if float(near[j]) > own:
-                    print(f"  TERM {t} \"{w}\" -> {keys[j][0]} \"{keys[j][1]}\" ({float(near[j]):.3f} against {own:.3f})")
     if args.json:
         Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return 1 if misses else 0
