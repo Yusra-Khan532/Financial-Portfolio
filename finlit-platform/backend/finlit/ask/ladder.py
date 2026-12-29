@@ -7667,7 +7667,7 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
 
 
 # The coordinator (29 Dec 2026, 17:01 IST): "What is its dividend yield?" with no company in the question, the page or the chat asks which
-# company; a pronoun is never answered by a row (switch on).
+# company; a pronoun is never answered by a row (either switch).
 _PRONOUN_ASKED = re.compile(r"\b(?:[Ii]ts|[Tt]heir|[Tt]hem|(?:[Ii]t|[Tt]hey) (?:have|has|had|pay|pays|paid|earn|earns|own|owns|report|reports|"
                             r"make|makes|sell|sells|trade|trades|doing|owe|owes|borrow|borrowed|grow|grew))\b")
 # case kept: "IT company shares" is the sector (BHA-141); "it" only as a company's subject ("How much debt does it have?"), never the dummy
@@ -7682,6 +7682,8 @@ def pronoun_unnamed(question: str, who: Sequence[str]) -> bool:
         return False
     if re.search(r"\b(?:does|did|do) it mean\b|\bit means\b", q, re.I):
         return False                                  # "What does it mean when ...": no company meant
+    if any(len(w) > 1 and w.isupper() for w in re.findall(r"[A-Za-z]+", q[:m.start()])):
+        return False                                  # "What did SEBI change at its latest board meeting?": SEBI is named (NEW-10)
     before = re.findall(r"[A-Za-z']+", q[:m.start()].lower())
     return not any(w in ("a", "an", "the") or (w.endswith("s") and len(w) > 3 and w not in _BEFORE_PRONOUN) for w in before)
     # nothing named before it ("What is its P/E?", "How much debt does it have?"), not "What does a bank earn on its loans?"
@@ -7744,10 +7746,39 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if _BARE_UNHELD.match(got["text"].strip()):
                 text, links = have_text(question, [], written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
                 got = {**got, "rung": "have", "text": text, "pages": links}   # never "FinLit doesn't hold the risk." alone (19:35 IST)
+            if str(got.get("text") or "").startswith("FinLit doesn't hold") and not named and not symbol:
+                got["text"] = academy_pointer(question, got["text"])
     return got
 
 
 _READ_LEAD = re.compile(r"^[^:\n]{1,160}, how to read it: ", re.I)
+
+
+_FNO_ASKED = re.compile(r"\b(?:futures?|f ?& ?o|derivatives?|(?:call|put|stock|index|nifty) options?|options? (?:trading|contracts?|premiums?|"
+                        r"expiry|buyers?|sellers?|writers?|buying|selling|writing))\b", re.I)   # never "what are my options"
+_RISK_ASKED = re.compile(r"\b(?:risks?|risky|loss|losses|lose|losing|dangerous|safe)\b", re.I)
+ACADEMY = "finlitventures.com/learn/fno-academy"
+
+
+def academy_pointer(question: str, text: str) -> str:
+    """The honest reply to a futures-and-options question, with what FinLit's F&O Academy holds (the coordinator, 29 Dec 2026: check that
+    the Academy does not answer it before "doesn't hold" goes out): a question on the risk leads with the Academy's own risk line, cited, in
+    place of the "doesn't hold" line; any other keeps the honest line and names the Academy's lessons. Any other question: the text as it is."""
+    q = " ".join(str(question or "").split())
+    if not _FNO_ASKED.search(q):
+        return text
+    first, sep, rest = str(text or "").partition("\n")
+    pointer = f"FinLit's F&O Academy explains futures and options lesson by lesson, with quizzes: {ACADEMY}"
+    if _RISK_ASKED.search(q):
+        try:
+            from ..seo import _data_file
+            risk = str(_data_file("fno_academy.json").get("risk") or "")
+        except Exception:  # noqa: BLE001
+            risk = ""
+        line = re.split(r"(?<=\.)\s(?=This lesson\b)", risk, maxsplit=1)[0].strip()
+        if line:
+            return f"{line} (FinLit F&O Academy · {ACADEMY})\n\n{pointer}"
+    return first + "\n" + pointer + (sep + rest if rest else "")
 
 
 _BARE_UNHELD = re.compile(r"^FinLit doesn't hold (?!an answer)[^.\n]{1,80}\.$")
@@ -8104,7 +8135,7 @@ async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol
     the Glossary (ask/general.py, OWN-AI, 26 Dec 2026), behind ASK_EXPLAIN, for a question naming no company."""
     from . import explain, general
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
-    if branch_rules() and pronoun_unnamed(question, who):
+    if pronoun_unnamed(question, who):   # either switch: "which one do you mean?" was never behind ASK_EXPLAIN (the coordinator, 29 Dec, 19:10 IST)
         return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
     if explain.on() and len(set(who)) == 1 and hasattr(gw, "json"):
         # one company's held items (its rating, people, legal matters, meetings, dates, corporate actions, insider trades, news): from what

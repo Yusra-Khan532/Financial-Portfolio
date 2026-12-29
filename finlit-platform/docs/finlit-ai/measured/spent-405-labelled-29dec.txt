@@ -1,0 +1,409 @@
+# The coordinator's 405 spent questions (29 Dec 2026), each labelled by reading, measured on #2923 with the explained answers on and #2929's rows at 4060c3fae.
+# Columns: n | question | the right row (or "none": no held row answers it) | what goes out now (words: the asked-as row; meaning: the meaning search's row; card / page / next: a data card, an economy page or a next date; - : no row) | result.
+# Results: right 194, wrong 3, refused though held 34, none held 174.
+
+1 | What is the IPO process in India? | What is the IPO process in India, from filing to listing? | words: What is the IPO process in India, from filing to listing? | right
+2 | How is the IPO price band decided? | How is an IPO's price band decided? | words: How is an IPO's price band decided? | right
+3 | Can the bank seize my house if I default on the loan? | none | - | none held (score 0.71)
+4 | What is the scheme information document? | none | - | none held (score 0.80)
+5 | What is the stock split ratio? | What is Stock split? | card: What is Stock split? | right
+6 | How does the fund manager decide what to buy? | none | - | none held (left 0.89)
+7 | Who regulates the bank deposits in India? | What does the RBI do as India's central bank? | meaning: What does the RBI do as India's central bank? | right
+8 | What does the company secretary do? | none | - | none held (score 0.68)
+9 | Is the IPO market slowing? | none | - | none held (score 0.81)
+10 | How do I choose the fund that suits me? | How do I choose a mutual fund, and what should I compare? | meaning: How do I choose a mutual fund, and what should I compare? | right
+11 | What is the auditor's role in fraud detection? | none | - | none held (score 0.74)
+12 | What happens to my mutual fund if the fund house shuts down? | What happens to my mutual fund if the fund house shuts down? | words: What happens to my mutual fund if the fund house shuts down? | right
+13 | What is the expense ratio cap set by SEBI? | none | - | none held (score 0.79)
+14 | What is the repo rate now and when is the next RBI meeting? | none | - | none held (score 0.87)
+15 | How do rising bond yields hurt bank profits? | How do rising bond yields hurt bank profits? | words: How do rising bond yields hurt bank profits? | right
+16 | What is a debt fund's modified duration? | What is modified duration in a debt fund? | words: What is modified duration in a debt fund? | right
+17 | Why does the rupee fall when crude oil rises? | Why does the rupee fall when crude oil prices rise? | meaning: Why does the rupee fall when crude oil prices rise? | right
+18 | How much tax do I pay on gold ETFs? | none | - | none held (score 0.80)
+19 | What is the difference between CRR and SLR? | none | - | none held (score 0.85)
+20 | What is the lock-in for ELSS funds? | What is the lock-in for ELSS funds? | words: What is the lock-in for ELSS funds? | right
+21 | How large are India's foreign exchange reserves? | How do India's reserves today compare with 1991? | meaning: How do India's reserves today compare with 1991? | right
+22 | Which sectors do foreign investors own the most? | none | - | none held (score 0.77)
+23 | What is a rights issue and how does it differ from an FPO? | none | - | none held (score 0.86)
+24 | What does an inverted yield curve mean? | What does an inverted yield curve mean? | words: What does an inverted yield curve mean? | right
+25 | How is GDP measured in India? | none | words: How is GDP measured in India? | right
+26 | What are green bonds? | What are green bonds and sovereign green bonds, and do they pay less ( | words: What are green bonds and sovereign green bonds, and do they pay less (greenium)? | right
+27 | Why did gold prices rise in 2026? | none | - | none held (score 0.81)
+28 | What is the current account deficit and why does it matter for the rupee? | none | - | none held (score 0.80)
+29 | How do I read a balance sheet? | How do I read a balance sheet? | words: How do I read a balance sheet? | right
+30 | What is the STT on futures and options? | none | - | none held (score 0.84)
+31 | Is it better to prepay a home loan or invest? | none | - | none held (score 0.80)
+32 | What does SEBI say about finfluencers? | What does SEBI say about finfluencers? | words: What does SEBI say about finfluencers? | right
+33 | How big is India's insurance industry? | none | - | none held (score 0.75)
+34 | What is free cash flow, with an example? | What is free cash flow, with a worked example? | words: What is free cash flow, with a worked example? | right
+35 | What happens at F&O expiry? | What happens at F&O expiry? | words: What happens at F&O expiry? | right
+36 | What are the risks of investing in small cap stocks? | What are the risks of small caps? | words: What are the risks of small caps? | right
+37 | How do pharma companies earn from US generics? | none | - | none held (score 0.68)
+38 | What drives cement prices? | none | - | none held (score 0.79)
+39 | What is the outlook for Indian IT services? | none | - | none held (score 0.74)
+40 | How are dividends taxed in India? | How are dividends, interest and F&O profits taxed? | meaning: How are dividends, interest and F&O profits taxed? | right
+41 | What is India VIX now? | none | - | none held (score 0.95)
+42 | What is the Nifty's P/E now? | none | - | none held (score 0.93)
+43 | How has the Nifty done over the last 5 years? | none | - | none held (score 0.77)
+44 | What is ROCE and how is it different from ROE? | What is ROE, and what is ROCE? | meaning: What is ROE, and what is ROCE? | right
+45 | What are anchor investors? | What is Anchor book? ; What is Anchor investor? | card: What is Anchor book? | right
+46 | Why do banks need capital? | Why do banks need capital? | words: Why do banks need capital? | right
+47 | What is a credit rating downgrade? | What does a credit rating downgrade from AA to A mean for a bond? | words: What does a credit rating downgrade from AA to A mean for a bond? | right
+48 | Explain put and call options simply | What are call and put options, explained simply? ; What is Option (call and put)? | words: What are call and put options, explained simply? | right
+49 | How does UPI make money? | none | - | none held (score 0.82)
+50 | What is the minimum public shareholding rule? | What is the minimum public shareholding rule, and who is exempt? | words: What is the minimum public shareholding rule, and who is exempt? | right
+51 | What is India's fiscal deficit target for this year? | none | - | none held (score 0.86)
+52 | How fast is China growing? | Which major economies are growing fastest this year? ; How is China's economy doing now? | words: How fast is China growing? | right
+53 | What are AT1 bonds and what is the risk? | How do perpetual bonds (AT1) work, and what happened in past write-dow | meaning: How do perpetual bonds (AT1) work, and what happened in past write-downs? | right
+54 | What is a stock buyback and why do companies do it? | What is a stock buyback, and why do companies do it? | words: What is a stock buyback, and why do companies do it? | right
+55 | How do I check if a company is in debt trouble? | How do I check if a company is in debt trouble? | words: How do I check if a company is in debt trouble? | right
+56 | How much forex reserves does India have? | How do India's reserves today compare with 1991? | - | refused though held (left 0.89)
+57 | What is the STT on option selling? | none | - | none held (score 0.83)
+58 | How long is ELSS money locked? | What is the lock-in for ELSS funds? | - | refused though held (left 0.89)
+59 | What is the maximum expense ratio a mutual fund can charge? | none | - | none held (score 0.83)
+60 | What happens to a bond when its credit rating is cut? | What does a credit rating downgrade from AA to A mean for a bond? | meaning: What does a credit rating downgrade from AA to A mean for a bond? | right
+61 | How many UPI payments happen every month? | none | - | none held (score 0.72)
+62 | What is the price of a cement bag in India? | none | - | none held (score 0.70)
+63 | Why did the company buy back its shares? | What is a stock buyback, and why do companies do it? | meaning: What is a stock buyback, and why do companies do it? | right
+64 | What is the promoter pledge limit? | What is a promoter pledge, and is there a limit? | words: What is a promoter pledge, and is there a limit? | right
+65 | Is the fund manager important when choosing a fund? | Is the fund manager important when choosing a fund? | words: Is the fund manager important when choosing a fund? | right
+66 | How do I read a profit and loss account? | How do I read a profit and loss account? | words: How do I read a profit and loss account? | right
+67 | What is modified duration in a debt fund? | What is modified duration in a debt fund? | words: What is modified duration in a debt fund? | right
+68 | What is the life insurance premium collected in India this year? | none | - | none held (score 0.78)
+69 | What does a rate cut do to my home loan EMI? | How does a floating home-loan rate change when the repo rate moves? | - | refused though held (gap 0.87)
+70 | What is the difference between a rights issue and a bonus issue? | What is the difference between a rights issue and a bonus issue? | words: What is the difference between a rights issue and a bonus issue? | right
+71 | What is Nifty Bank's P/B ratio? | none | - | none held (score 0.81)
+72 | How expensive is Nifty IT right now? | none | - | none held (score 0.82)
+73 | What is GMP in an IPO? | What is the grey market premium in an IPO? | words: What is the grey market premium in an IPO? | right
+74 | What is the record date and the ex-date? | What is the record date, and what is the ex-date? | words: What is the record date, and what is the ex-date? | right
+75 | What does the merger of two banks mean for shareholders? | What does a bank merger mean for its shareholders? | words: What does a bank merger mean for its shareholders? | right
+76 | How big is India's current account deficit? | none | - | none held (score 0.84)
+77 | What is the India VIX today? | none | - | none held (score 0.92)
+78 | Why do small caps fall more than large caps? | Why do small-cap shares fall more? | words: Why do small-cap shares fall more? | right
+79 | What is an anchor investor? | What is Anchor investor? ; What is Anchor book? | card: What is Anchor investor? | right
+80 | How does a SIP work with an example? | What is a SIP? | meaning: What is a SIP? | right
+81 | What is XIRR, with an example? | What is XIRR? | words: What is XIRR? | right
+82 | What is the bank's CASA ratio? | What is CASA ratio? | - | refused though held (score 0.90)
+83 | What is a good debt to equity ratio? | What should a company's debt-to-equity be, and how do CFOs decide? | meaning: What should a company's debt-to-equity be, and how do CFOs decide? | right
+84 | When does the stock market close on Muhurat day? | none | - | none held (score 0.77)
+85 | What is circuit filter in stocks? | What are circuit limits (price bands) in stocks? | - | refused though held (score 0.85)
+86 | Who regulates mutual funds in India? | Who regulates mutual funds in India? | words: Who regulates mutual funds in India? | right
+87 | What is the 52-week high of the stock? | none | - | none held (unnamed 0.89)
+88 | What is the inflation rate in India right now? | none | - | none held (score 0.84)
+89 | Why is gold rising? | none | - | none held (direction 0.89)
+90 | How many companies are listed on NSE? | none | - | none held (score 0.77)
+91 | What is the difference between NBFC and bank? | How is an NBFC different from a bank? | words: How is an NBFC different from a bank? | right
+92 | What is the tax on F&O profit? | How are dividends, interest and F&O profits taxed? | words: How are dividends, interest and F&O profits taxed? | right
+93 | What is T+0 settlement? | What is T+0 settlement? | words: What is T+0 settlement? | right
+94 | Which sector did mutual funds buy last month? | none | - | none held (score 0.77)
+95 | What is the coupon of a bond? | What is the coupon of a bond? | words: What is the coupon of a bond? | right
+96 | Tell me about the IPO market this year | none | - | none held (score 0.82)
+97 | How do I start investing with 5000 rupees? | How do I start investing with a small amount? | - | refused though held (score 0.85)
+98 | Is a high PE bad? | Is a high P/E bad? | meaning: Is a high P/E bad? | right
+99 | What did the RBI say about growth? | none | - | none held (score 0.77)
+100 | What is the market cap of all listed companies? | none | - | none held (score 0.84)
+101 | What is a demat account and why do I need it? | What is Demat account? | card: What is Demat account? | right
+102 | Will my home loan get cheaper when the RBI cuts the repo rate? | How does a floating home-loan rate change when the repo rate moves? | meaning: How does a floating home-loan rate change when the repo rate moves? | right
+103 | How much STT do I pay when I sell shares? | What charges are deducted when selling shares? | - | refused though held (left 0.87)
+104 | What are upper circuit and lower circuit? | What are circuit limits (price bands) in stocks? ; What is Circuit limit? | words: What are circuit limits (price bands) in stocks? | right
+105 | What does grey market premium mean? | What is Grey market premium (GMP)? ; What is the grey market premium in an IPO? | card: What is Grey market premium (GMP)? | right
+106 | What is an ex-date? | What is Ex-dividend date? ; What is the record date, and what is the ex-date? | card: What is Ex-dividend date? | right
+107 | What growth does the RBI expect this year? | none | - | none held (score 0.84)
+108 | Tell me the difference between a cooperative bank and a commercial bank | What is the difference between a cooperative bank and a commercial ban | words: What is the difference between a cooperative bank and a commercial bank? | right
+109 | How is a debenture different from a bond? | none | - | none held (score 0.78)
+110 | Where should a beginner start with 1000 rupees a month? | How do I start investing with a small amount? | - | refused though held (score 0.78)
+111 | How is the primary market doing this year? | none | - | none held (score 0.82)
+112 | What is a trading account and how is it different from a demat account? | How do I buy my first share: demat, trading account and broker? | meaning: How do I buy my first share: demat, trading account and broker? | right
+113 | How much is India's inflation today? | none | - | none held (score 0.80)
+114 | What is wholesale inflation at the moment? | none | - | none held (unnamed 0.94)
+115 | What is India's unemployment rate now? | none | - | none held (score 0.84)
+116 | How fast is India's economy growing? | How fast is India's economy growing? | words: How fast is India's economy growing? | right
+117 | What is the 10-year government bond yield in India? | none | - | none held (left 0.86)
+118 | What is the rupee at against the dollar? | none | - | none held (score 0.86)
+119 | Why does the rupee fall? | none | - | none held (direction 0.91)
+120 | How many mutual fund folios are there in India? | How many mutual fund folios are there in India? | words: How many mutual fund folios are there in India? | right
+121 | What is the total AUM of Indian mutual funds? | none | - | none held (score 0.84)
+122 | What is NAV and how is it worked out? | What is Net asset value (NAV)? ; What is NAV, and does a low NAV make a fund cheap? | card: What is Net asset value (NAV)? | right
+123 | Difference between direct and regular mutual fund plans | What is the difference between direct and regular plans? | words: What is the difference between direct and regular plans? | right
+124 | What is an index fund? | What is Index fund? | card: What is Index fund? | right
+125 | What is exit load? | What is Exit load? | words: What is Exit load? | right
+126 | How is long-term capital gain on shares taxed? | What is long-term capital gains tax on shares? | page: economy page | right
+127 | What is a stop-loss order? | What is Stop-loss order? | card: What is Stop-loss order? | right
+128 | What is delta in options? | What do delta, gamma, theta and vega tell me about an option? | words: What do delta, gamma, theta and vega tell me about an option? | right
+129 | What is open interest? | What is Open interest (OI)? | words: What is Open interest (OI)? | right
+130 | What does lot size mean in futures? | What is a lot size in futures and options? | words: What is a lot size in futures and options? | right
+131 | What is book building in an IPO? | What is book building in an IPO? | words: What is book building in an IPO? | right
+132 | What is a QIB? | What is QIB (qualified institutional buyer)? | card: What is QIB (qualified institutional buyer)? | right
+133 | What does promoter holding tell me? | What is Promoter holding and promoter pledge? | - | refused though held (direction 0.94)
+134 | What is the ROE of the company? | none | - | none held (score 0.84)
+135 | Who is the CEO of the bank? | none | - | none held (score 0.68)
+136 | What is ROCE and why does it matter? | What is Return on capital employed (ROCE)? | card: What is Return on capital employed (ROCE)? | right
+137 | How do banks make money? | none | - | none held (score 0.76)
+138 | What is NPA in banking? | What is an NPA? ; What is Non-performing asset (NPA)? | card: What is Non-performing asset (NPA)? | right
+139 | What is the CRR now? | What is the CRR now? | words: What is the CRR now? | right
+140 | Why did crude oil fall? | none | - | none held (event 0.92)
+141 | How much gold does India import? | none | - | none held (score 0.78)
+142 | What are India's biggest exports? | Which are India's top 10 export products and destinations? | meaning: Which are India's top 10 export products and destinations? | right
+143 | What is the US Fed rate now? | none | words: What is the US Fed rate now? | right
+144 | What is a share split? | What is Stock split? ; Why does a company split its shares? | words: What is Stock split? | right
+145 | What is EBITDA, with an example? | What is EBITDA? | words: What is EBITDA? | right
+146 | How do I calculate CAGR? | What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years? | words: What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years? | right
+147 | What is GST on gold? | none | - | none held (score 0.76)
+148 | Is it better to invest a lump sum or by SIP? | SIP or lump sum: which works better when markets are high? | meaning: SIP or lump sum: which works better when markets are high? | right
+149 | What is a sovereign gold bond? | What is a sovereign gold bond? | words: What is a sovereign gold bond? | right
+150 | Which sectors have the highest weight in the Nifty 50? | Why do bank shares matter so much in the Nifty 50? | words: Which sectors have the highest weight in the Nifty 50? | right
+151 | What happens to my shares if a company is delisted? | What happens to my shares if the company delists? | words: What happens to my shares if the company delists? | right
+152 | What is a dividend yield and how is it worked out? | What is Dividend yield? | card: What is Dividend yield? | right
+153 | What is the current reverse repo rate? | none | - | none held (unnamed 0.96)
+154 | How has gold done over the last year? | none | - | none held (score 0.76)
+155 | What is rural inflation right now? | none | - | none held (score 0.79)
+156 | What is WPI inflation now? | none | words: What is WPI inflation now? | right
+157 | What is a mutual fund? | What is a mutual fund, and how is it different from buying stocks dire ; What is Mutual fund? | words: What is a mutual fund, and how is it different from buying stocks directly? | right
+158 | How do interest rates affect bank shares? | none | - | none held (gap 0.89)
+159 | How many companies are listed on the NSE? | none | - | none held (score 0.77)
+160 | What is the difference between equity and debt? | What is the difference between equity and debt? | words: What is the difference between equity and debt? | right
+161 | What is free cash flow? | What is Free cash flow (FCF)? ; What is free cash flow, with a worked example? | words: What is free cash flow, with a worked example? | right
+162 | Why do bond prices fall when rates rise? | Why do bond prices fall when yields rise? | meaning: Why do bond prices fall when yields rise? | right
+163 | What does market capitalisation mean? | What is market capitalisation, and how is it different from enterprise ; What is Market capitalisation (market cap)? | card: What is Market capitalisation (market cap)? | right
+164 | What is the Sensex? | What are the Nifty 50 and the Sensex? ; What is Nifty 50 and Sensex? | card: What is Nifty 50 and Sensex? | right
+165 | How big is India's economy? | none | - | none held (score 0.83)
+166 | What is India's current account deficit? | none | words: What is India's current account deficit? | right
+167 | How much have foreign investors sold this month? | none | - | none held (score 0.74)
+168 | What is a bonus issue? | What is Bonus issue? ; What is the difference between a rights issue and a bonus issue? | card: What is Bonus issue? | right
+169 | What is a rights issue? | What is Rights issue? ; What is the difference between a rights issue and a bonus issue? | card: What is Rights issue? | right
+170 | What is a buyback and why do companies do it? | What is a stock buyback, and why do companies do it? | meaning: What is a stock buyback, and why do companies do it? | right
+171 | How is the auto sector doing? | none | - | none held (score 0.74)
+172 | What does the management say about margins? | none | - | none held (score 0.81)
+173 | Is this fund good? | none | - | none held (score 0.79)
+174 | What is margin funding? | none | - | none held (score 0.84)
+175 | What is an ETF and how is it different from an index fund? | none | - | none held (score 0.86)
+176 | What is the fiscal deficit target this year? | none | - | none held (score 0.93)
+177 | What is short selling? | What is the short-selling and pledge-margin framework in India? | words: What is the short-selling and pledge-margin framework in India? | right
+178 | When is the next RBI policy? | When is the next RBI MPC, FOMC and ECB meeting? | next: next date | right
+179 | What is India's forex reserve? | none | - | none held (gap 0.86)
+180 | What is the savings rate in India? | none | - | none held (score 0.78)
+181 | Which sector grew the fastest last quarter? | none | - | none held (score 0.76)
+182 | What is a multibagger? | none | - | none held (score 0.71)
+183 | What is working capital, with an example? | What is Working capital? | words: What is working capital? | right
+184 | What happens at a stock exchange when trading is halted? | none | - | none held (score 0.83)
+185 | What is portfolio diversification? | What is Portfolio diversification? ; Why should I diversify, and how does it lower risk? | card: What is Portfolio diversification? | right
+186 | What is the PMI now? | none | - | none held (score 0.74)
+187 | What is face value of a share? | What is Face value? | card: What is Face value? | right
+188 | What is a debenture and how is it different from a bond? | none | - | none held (score 0.85)
+189 | What is the inflation rate in India at present? | none | - | none held (score 0.85)
+190 | How is the banking sector doing this year? | none | - | none held (score 0.80)
+191 | Which are the biggest IT companies in India? | none | - | none held (score 0.71)
+192 | What does a negative cash flow mean? | none | - | none held (unnamed 0.93)
+193 | What is the lock-in for ELSS? | What is the lock-in for ELSS funds? | words: What is the lock-in for ELSS funds? | right
+194 | How much tax do I pay on short-term gains from shares? | none | page: economy page | right
+195 | What is the STT on options? | none | - | none held (score 0.83)
+196 | How do I know if a share is overvalued? | How do I tell if a share is costly or cheap? ; How do I tell if a share is costly compared with others in its sector? | words: How do I tell if a share is costly or cheap? | right
+197 | What is the repo rate now and when was it last changed? | none | - | none held (score 0.88)
+198 | What is a demat account? | What is Demat account? | card: What is Demat account? | right
+199 | Why did the rupee fall? | none | - | none held (event 0.89)
+200 | How are silver prices doing? | none | - | none held (score 0.79)
+201 | What is the services PMI? | none | - | none held (score 0.72)
+202 | What is the current CRR? | What is the CRR now? | meaning: What is the CRR now? | right
+203 | How much did FIIs buy last month? | none | - | none held (score 0.77)
+204 | What is an SIP and how does it work? | What is a SIP? ; What is SIP (systematic investment plan)? | words: What is a SIP? | right
+205 | What is the interest coverage ratio and how is it calculated? | What is Interest coverage ratio? | card: What is Interest coverage ratio? | right
+206 | What does promoter pledging mean? | What is a promoter pledge, and is there a limit? ; What is Promoter holding and promoter pledge? | words: What is a promoter pledge, and is there a limit? | right
+207 | What is the P/E of the Nifty now? | none | - | none held (score 0.93)
+208 | Is the pharma sector growing? | none | - | none held (score 0.68)
+209 | What is GDP per capita of India? | none | - | none held (score 0.84)
+210 | When is the next Budget? | none | words: When is the next Budget? | right
+211 | What happens to my mutual fund if the AMC shuts down? | What happens to my mutual fund if the fund house shuts down? | words: What happens to my mutual fund if the fund house shuts down? | right
+212 | What is a circuit breaker in the stock market? | What are circuit limits (price bands) in stocks? ; What is Circuit breaker? | card: What is Circuit breaker? | right
+213 | What does the auditor say? | none | - | none held (score 0.84)
+214 | Should I sell my shares before the Budget? | none | - | none held (score 0.81)
+215 | What is unemployment in India? | none | card: What is Unemployment rate? | wrong
+216 | What is a small-cap fund? | none | - | none held (score 0.85)
+217 | How is EBITDA different from net profit? | none | - | none held (score 0.82)
+218 | What is the inflation in Tamil Nadu? | none | - | none held (score 0.73)
+219 | Is a low P/B ratio good? | none | - | none held (score 0.80)
+220 | What is grey market premium? | What is Grey market premium (GMP)? ; What is the grey market premium in an IPO? | words: What is Grey market premium (GMP)? | right
+221 | How long does an IPO refund take? | none | - | none held (score 0.84)
+222 | What is India's trade deficit? | none | - | none held (score 0.78)
+223 | What is an NFO? | none | - | none held (score 0.77)
+224 | How much gold does the RBI hold? | none | words: How much gold does the RBI hold? | right
+225 | What is free float? | What is Free float? | words: What is Free float? | right
+226 | What are the risks of investing in bonds? | none | - | none held (gap 0.87)
+227 | How do I read a cash flow statement? | What is a cash flow statement, and why is cash different from profit? | words: What is a cash flow statement, and why is cash different from profit? | right
+228 | How long does it take to settle a share trade? | none | - | none held (score 0.82)
+229 | How many mutual fund houses are there in India? | none | - | none held (left 0.89)
+230 | What is a trading account? | What is Broker and trading account? | card: What is Broker and trading account? | right
+231 | How is copper doing? | none | - | none held (score 0.75)
+232 | What are oil prices now? | none | - | none held (score 0.81)
+233 | Why do companies split their shares? | Why does a company split its shares? | meaning: Why does a company split its shares? | right
+234 | What is a stock split? | What is Stock split? ; What does the bonus issue or stock split mean for my holding? | card: What is Stock split? | right
+235 | When do quarterly results come out? | What is Results calendar and results season? | - | refused though held (score 0.90)
+236 | How do I transfer shares from one demat to another? | How do I transfer shares from one demat account to another? | words: How do I transfer shares from one demat account to another? | right
+237 | What is the dividend of the company? | none | card: What is Dividend? | wrong
+238 | Who owns the largest cement companies? | none | - | none held (score 0.68)
+239 | How is the steel industry doing? | none | - | none held (score 0.75)
+240 | What is the debt of the government of India? | What is India's general government debt to GDP? | - | refused though held (left 0.90)
+241 | Which bank has the lowest NPA? | none | - | none held (score 0.75)
+242 | How much tax is there on dividends? | How are dividends, interest and F&O profits taxed? | meaning: How are dividends, interest and F&O profits taxed? | right
+243 | What is a preference share? | What is Preference shares and preference dividends? | words: What is Preference shares and preference dividends? | right
+244 | How many people invest in shares in India? | none | - | none held (score 0.81)
+245 | Why is the market falling? | none | - | none held (score 0.84)
+246 | What is the margin on futures? | none | - | none held (score 0.84)
+247 | How profitable are Indian banks? | none | - | none held (score 0.75)
+248 | What are the results season dates? | What is Results calendar and results season? | meaning: What is Results calendar and results season? | right
+249 | What is the SEBI limit on intraday leverage? | none | - | none held (score 0.82)
+250 | Who are the promoters? | none | - | none held (score 0.87)
+251 | What is a nominee in a demat account? | What is a nominee in a demat account, and why add one? | words: What is a nominee in a demat account, and why add one? | right
+252 | How do rights issues work? | What is Rights issue? ; What is the difference between a rights issue and a bonus issue? | words: What is the difference between a rights issue and a bonus issue? | right
+253 | What is the price of gold per gram? | none | - | none held (score 0.74)
+254 | How long should I hold a mutual fund? | none | - | none held (gap 0.87)
+255 | What sales did the auto industry report in November? | none | - | none held (score 0.68)
+256 | Is India's debt high? | What is India's general government debt to GDP? | - | refused though held (left 0.90)
+257 | How do I start investing in shares? | How do I buy my first share: demat, trading account and broker? | words: How do I buy my first share: demat, trading account and broker? | right
+258 | What is the difference between NSE and BSE? | What is the difference between NSE and BSE? | words: What is the difference between NSE and BSE? | right
+259 | What is a bull market? | What is Bull market and bear market? ; What is a bull market and a bear market? | words: What is a bull market and a bear market? | right
+260 | Is gold a good hedge against inflation? | Is gold a good hedge against inflation? | words: Is gold a good hedge against inflation? | right
+261 | How much did gold rise this year? | none | - | none held (score 0.80)
+262 | What is India's fiscal deficit? | none | - | none held (score 0.86)
+263 | What is the CRR and why does the RBI use it? | none | - | none held (two 0.87)
+264 | Why are bank stocks important in the Nifty? | Why do bank shares matter so much in the Nifty 50? | meaning: Why do bank shares matter so much in the Nifty 50? | right
+265 | What is the unemployment rate in India? | none | card: What is Unemployment rate? | wrong
+266 | Which sectors are growing fastest? | none | - | none held (score 0.80)
+267 | What is a REIT? | What is Real estate investment trust (REIT)? | card: What is Real estate investment trust (REIT)? | right
+268 | What is the difference between a stock and a bond? | none | - | none held (near 0.87)
+269 | What are FII flows this month? | none | - | none held (score 0.85)
+270 | How much are DIIs buying? | Are DIIs net buyers or net sellers now? | - | refused though held (score 0.84)
+271 | What is the India VIX? | What is India VIX? | card: What is India VIX? | right
+272 | How does the RBI control inflation? | How does the RBI control inflation? | words: How does the RBI control inflation? | right
+273 | What is the current account deficit? | What is Current account? | - | refused though held (score 0.86)
+274 | What is a good ROE? | What is a good ROE? | words: What is a good ROE? | right
+275 | Why do IT companies depend on the dollar? | none | - | none held (score 0.78)
+276 | What happens to bonds when interest rates rise? | Why do bond prices fall when yields rise? | meaning: Why do bond prices fall when yields rise? | right
+277 | How big is India's mutual fund industry? | none | - | none held (score 0.83)
+278 | How many companies are listed in India? | none | - | none held (score 0.76)
+279 | What is market capitalisation? | What is market capitalisation, and how is it different from enterprise ; What is Market capitalisation (market cap)? | words: What is market capitalisation, and how is it different from enterprise value? | right
+280 | Is the Nifty overvalued? | none | - | none held (score 0.78)
+281 | What is the minimum amount to invest in an SIP? | What is the minimum amount for a SIP? | meaning: What is the minimum amount for a SIP? | right
+282 | What is a dividend payout ratio? | What is Dividend payout ratio? | card: What is Dividend payout ratio? | right
+283 | How are oil prices affecting India? | Why do crude oil prices matter for Indian companies? | - | refused though held (gap 0.87)
+284 | What is the 10-year bond yield now? | none | - | none held (country 0.93)
+285 | When is the next RBI policy meeting? | When is the next RBI MPC, FOMC and ECB meeting? | next: next date | right
+286 | What did the RBI decide in its last meeting? | none | - | none held (score 0.76)
+287 | What is a cyclical stock? | What is Defensive and cyclical sectors? ; What makes an industry cyclical? | card: What is Defensive and cyclical sectors? | right
+288 | What is NIM in banking? | What is Net interest income and NIM? ; What is Net interest margin (NIM)? | card: What is Net interest income and NIM? | right
+289 | What is Tamil Nadu's GDP growth? | none | - | none held (score 0.80)
+290 | What are the largest pharma companies in India? | none | - | none held (score 0.74)
+291 | Why do share prices fall after a dividend? | Why does a share price fall after a dividend? | meaning: Why does a share price fall after a dividend? | right
+292 | What is the difference between a demat account and a trading account? | How do I buy my first share: demat, trading account and broker? | meaning: How do I buy my first share: demat, trading account and broker? | right
+293 | How much is the RBI's repo rate today? | none | - | none held (direction 0.94)
+294 | What do rising crude prices do to Indian companies? | Why do crude oil prices matter for Indian companies? | meaning: Why do crude oil prices matter for Indian companies? | right
+295 | Is it a bad time for IT stocks? | none | - | none held (score 0.79)
+296 | Which are the biggest private banks in India? | none | - | none held (score 0.76)
+297 | How has the cement sector performed lately? | none | - | none held (score 0.74)
+298 | What is the difference between NIFTY 50 and SENSEX? | What is Nifty 50 and Sensex? ; What are the Nifty 50 and the Sensex? | words: What are the Nifty 50 and the Sensex? | right
+299 | How are gains from selling shares taxed? | What is long-term capital gains tax on shares? | page: economy page | right
+300 | What is a stop loss order? | What is Stop-loss order? | card: What is Stop-loss order? | right
+301 | Why do companies buy back their shares? | What is a stock buyback, and why do companies do it? | meaning: What is a stock buyback, and why do companies do it? | right
+302 | What is short selling and is it allowed in India? | What is the short-selling and pledge-margin framework in India? | words: What is the short-selling and pledge-margin framework in India? | right
+303 | How is the P/E ratio calculated? | How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each usefu | meaning: How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful? | right
+304 | What are the charges when I sell shares? | What charges are deducted when selling shares? | words: What charges are deducted when selling shares? | right
+305 | Why is the rupee falling? | none | - | none held (direction 0.91)
+306 | What is India's unemployment rate? | none | - | none held (country 0.87)
+307 | How many people invest in mutual funds in India? | How many mutual fund folios are there in India? | - | refused though held (score 0.84)
+308 | What is an ELSS fund? | What is ELSS (equity-linked savings scheme)? | - | refused though held (score 0.85)
+309 | What is the difference between NBFCs and banks? | How is an NBFC different from a bank? | words: How is an NBFC different from a bank? | right
+310 | What are bad loans in Indian banks right now? | none | - | none held (score 0.79)
+311 | Does a high dividend yield mean a good stock? | Does a high dividend yield make a share a sound purchase? | words: Does a high dividend yield make a share a sound purchase? | right
+312 | When will the next GDP numbers come out? | none | next: next date | right
+313 | What did inflation do last month? | none | - | none held (gap 0.95)
+314 | Which countries does India import oil from? | none | - | none held (score 0.79)
+315 | What is an upper circuit? | What is Circuit limit? ; What are circuit limits (price bands) in stocks? | card: What is Circuit limit? | right
+316 | How do I check if a company is financially healthy? | How can I tell if a company is financially sound? | words: How can I tell if a company is financially sound? | right
+317 | What is the lock-in period in an IPO? | How long are shares locked in after an IPO? | words: How long are shares locked in after an IPO? | right
+318 | What is book value and why does it matter for banks? | none | - | none held (gap 0.89)
+319 | What does the government's divestment mean for PSU shares? | What does disinvestment mean for a PSU's shareholders? | - | refused though held (score 0.85)
+320 | Are government bonds safer than company bonds? | Are government bonds safer than company bonds? | words: Are government bonds safer than company bonds? | right
+321 | What is the difference between CAGR and absolute return? | none | - | none held (score 0.85)
+322 | How big is India's pharma export business? | none | - | none held (score 0.81)
+323 | What happens to my mutual fund if the fund house closes? | What happens to my mutual fund if the fund house shuts down? | words: What happens to my mutual fund if the fund house shuts down? | right
+324 | What is a circuit filter and who sets it? | none | - | none held (score 0.78)
+325 | What is India's GDP per person? | none | - | none held (score 0.84)
+326 | How does GST affect companies? | What does GST mean for a company's prices and costs? | meaning: What does GST mean for a company's prices and costs? | right
+327 | Which sector has the highest margins? | none | - | none held (score 0.75)
+328 | how do i know if a share is costly or cheap | How do I tell if a share is costly or cheap? | words: How do I tell if a share is costly or cheap? | right
+329 | what happens to my money if my broker shuts down | What happens to my shares if my broker shuts down? | words: What happens to my shares if my broker shuts down? | right
+330 | is it safe to keep all my savings in one mutual fund | Is it risky to put all my savings in one mutual fund? | words: Is it risky to put all my savings in one mutual fund? | right
+331 | why did my mutual fund go down when the market went up | Why is my mutual fund falling when the market is rising? | meaning: Why is my mutual fund falling when the market is rising? | right
+332 | what does it mean when promoters sell their shares | What does it mean when promoters reduce their stake? | meaning: What does it mean when promoters reduce their stake? | right
+333 | how much money do i need to start investing | How do I start investing with a small amount? | words: How do I start investing with a small amount? | right
+334 | what is the difference between nse and bse | What is the difference between NSE and BSE? | words: What is the difference between NSE and BSE? | right
+335 | why do companies split their shares | Why does a company split its shares? | meaning: Why does a company split its shares? | right
+336 | what is a good roe for a company | What is a good ROE? | words: What is a good ROE? | right
+337 | does a falling rupee help it companies | What does a falling rupee mean for exporters and importers? | - | refused though held (score 0.86)
+338 | why does gold go up when there is war | Why does gold rise during wars and scares? | words: Why does gold rise during wars and scares? | right
+339 | what is the repo rate right now | none | - | none held (direction 0.92)
+340 | how does the rbi rate cut affect my home loan | How does a floating home-loan rate change when the repo rate moves? | - | refused though held (left 0.88)
+341 | when is the next rbi meeting | When is the next RBI MPC, FOMC and ECB meeting? | next: next date | right
+342 | how fast is india growing | How fast is India's economy growing? | meaning: How fast is India's economy growing? | right
+343 | which state has the biggest economy in india | none | - | none held (score 0.80)
+344 | what is gst collection last month | none | page: economy page | right
+345 | are foreign investors buying or selling indian shares these days | none | - | none held (score 0.86)
+346 | what is a bear market | What is Bull market and bear market? ; What is a bull market and a bear market? | words: What is a bull market and a bear market? | right
+347 | how long should i stay invested in equity | How long should money stay in shares? | words: How long should money stay in shares? | right
+348 | what are the charges when i buy a share | What charges are added when purchasing shares? | words: What charges are added when purchasing shares? | right
+349 | do i have to pay tax on dividends | How are dividends, interest and F&O profits taxed? | - | refused though held (gap 0.88)
+350 | how much tax do i pay if i sell shares after two years | What is long-term capital gains tax on shares? | page: economy page | right
+351 | what is the difference between growth and dividend option in a fund | What is the difference between growth and IDCW options? | words: What is the difference between growth and IDCW options? | right
+352 | is a direct plan better than a regular plan | What is the difference between direct and regular plans? | meaning: What is the difference between direct and regular plans? | right
+353 | what is expense ratio and why should i care | What is Expense ratio? | - | refused though held (glossary 0.91)
+354 | what is an index fund | What is Index fund? | card: What is Index fund? | right
+355 | can i lose money in a debt fund | Can I lose money in a debt fund? | words: Can I lose money in a debt fund? | right
+356 | what is a credit rating and who gives it | What is Credit rating? | - | refused though held (score 0.91)
+357 | why do bond prices fall when interest rates go up | Why do bond prices fall when yields rise? | meaning: Why do bond prices fall when yields rise? | right
+358 | what is a t bill | What is Treasury bill (T-bill)? | card: What is Treasury bill (T-bill)? | right
+359 | how do banks make money | none | - | none held (score 0.78)
+360 | what is casa ratio | What is CASA ratio? | words: What is CASA ratio? | right
+361 | why are bank npas important | What is an NPA? | - | refused though held (score 0.83)
+362 | how is the pharma sector doing | none | - | none held (score 0.71)
+363 | what does the auto sector depend on | none | - | none held (score 0.75)
+364 | what is oil price today and why does it matter to india | none | - | none held (now 0.86)
+365 | what is a reit and how does it pay me | What is a REIT payout made of? | - | refused though held (gap 0.87)
+366 | what are the risks of buying small company shares | What are the risks of small caps? | - | refused though held (left 0.90)
+367 | what is a stop loss | What is Stop-loss order? | card: What is Stop-loss order? | right
+368 | How do I choose a mutual fund? | How do I choose a mutual fund, and what should I compare? | words: How do I choose a mutual fund, and what should I compare? | right
+369 | what happens if i stop my sip halfway | Can I stop my SIP anytime? | meaning: Can I stop my SIP anytime? | right
+370 | is it a good time to buy gold | none | - | none held (score 0.81)
+371 | why is my fund's nav lower than my friend's fund | What is NAV, and does a low NAV make a fund cheap? | - | refused though held (score 0.85)
+372 | how do i find out how much debt a company has | How do I check if a company is in debt trouble? | - | refused though held (left 0.88)
+373 | can a company refuse to pay a dividend | none | - | none held (score 0.85)
+374 | how is the banking sector doing | none | - | none held (score 0.84)
+375 | what is inflation right now | none | - | none held (country 0.92)
+376 | do i pay tax if i sell my mutual fund at a loss | How are mutual funds taxed? | page: economy page | right
+377 | why does the share price drop after a dividend is paid | Why does a share price fall after a dividend? | words: Why does a share price fall after a dividend? | right
+378 | how do i know my broker is genuine | none | - | none held (score 0.80)
+379 | what makes the rupee weak | none | - | none held (gap 0.86)
+380 | is a high dividend yield always good | Does a high dividend yield make a share a sound purchase? | words: Does a high dividend yield make a share a sound purchase? | right
+381 | can foreigners buy indian shares | none | - | none held (gap 0.87)
+382 | what is the 52 week high and why do people look at it | What is 52-week high and low? | - | refused though held (unnamed 0.90)
+383 | how many shares should i own to be diversified | How many stocks do I need for diversification? | words: How many stocks do I need for diversification? | right
+384 | what happens to my fund when interest rates go up | none | - | none held (left 0.89)
+385 | why do people buy government bonds | Are government bonds safer than company bonds? | - | refused though held (score 0.81)
+386 | how long does it take to get money after selling shares | What is T+1 settlement, and how does it affect when I get my money? | - | refused though held (gap 0.87)
+387 | what is a rights issue in simple words | What is Rights issue? ; What is the difference between a rights issue and a bonus issue? | words: what is a rights issue? | right
+388 | which sectors do well when the economy is slow | none | - | none held (score 0.84)
+389 | what is the minimum money needed for an ipo | What is the retail quota in an IPO? | - | refused though held (gap 0.87)
+390 | can i sell my shares on a holiday | none | - | none held (score 0.84)
+391 | why is the nifty falling | none | - | none held (score 0.84)
+392 | what is the fiscal deficit and should i worry about it | none | - | none held (score 0.87)
+393 | how are etfs different from mutual funds | none | - | none held (gap 0.86)
+394 | what is the cement industry growth depending on | none | - | none held (score 0.74)
+395 | what does book value tell me | What is Book value? ; What is book value, and what is price-to-book? | words: What is book value, and what is price-to-book? | right
+396 | what is the risk in futures trading | none | - | none held (score 0.83)
+397 | how much gold does the rbi have | none | - | none held (score 0.84)
+398 | why do some companies never pay dividends | none | - | none held (score 0.81)
+399 | what does it mean if a company's profit goes up but cash does not | Why is free cash flow more important than accounting profit for valuat | - | refused though held (score 0.81)
+400 | is the indian economy growing faster than china | Which major economies are growing fastest this year? ; How fast is India's economy growing? | meaning: Which major economies are growing fastest this year? | right
+401 | what is a multicap fund | none | - | none held (score 0.80)
+402 | how do i read a balance sheet | How do I read a balance sheet? | words: How do I read a balance sheet? | right
+403 | what if i lose my demat account password | none | - | none held (score 0.79)
+404 | why do ipo shares jump on the first day | none | - | none held (left 0.87)
+405 | what are the signs of a weak company | How can I tell if a company is financially sound? ; How do I check if a company is in debt trouble? | - | refused though held (score 0.83)

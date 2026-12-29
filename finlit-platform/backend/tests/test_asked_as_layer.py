@@ -237,6 +237,7 @@ def test_it_in_capitals_is_the_sector_never_a_pronoun(explain_on):
     ("how long does it take to get money after selling shares", False),   # the dummy "it": a general question (the T+1 row)
     ("Is it safe to keep money in a bank?", False),
     ("How much debt does it have?", True),                                 # "it" as a company's subject
+    ("What did SEBI change at its latest board meeting?", False),          # SEBI named before "its" (NEW-10)
     ("What is its dividend yield?", True),
 ])
 def test_only_a_company_s_it_asks_which_company(q, unnamed):
@@ -293,3 +294,25 @@ def test_a_rule_s_text_is_no_reason_for_a_member_s_own_why():
                                        "source": "FinLit Learn: Mutual fund basics › What SEBI's rules say"}]}
     assert ladder.nearest_unasked("why is my fund's nav lower than my friend's fund", got)
     assert not ladder.nearest_unasked("How is NAV worked out?", got)
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_a_pronoun_with_no_company_asks_which_one_with_either_switch(monkeypatch, on):
+    import asyncio
+    from finlit.ask import explain, ladder
+    monkeypatch.setattr(explain, "on", lambda: on)
+    token = ladder._RULES.set(on)
+    try:
+        got = asyncio.run(ladder._no_model(object(), "What is its dividend yield?"))
+    finally:
+        ladder._RULES.reset(token)
+    assert got["rung"] == "clarify" and got["text"] == ladder.WHICH_COMPANY
+
+
+def test_a_futures_risk_question_is_answered_from_the_f_and_o_academy_never_not_held():
+    from finlit.ask import ladder
+    got = ladder.academy_pointer("what is the risk in futures trading", "FinLit doesn't hold the risk in futures trading.\nAsk again.")
+    assert got.startswith("F&O carries a high risk of loss") and "doesn't hold" not in got and ladder.ACADEMY in got
+    got = ladder.academy_pointer("how is the margin on nifty options worked out", "FinLit doesn't hold an answer to this question.")
+    assert got.startswith("FinLit doesn't hold an answer to this question.\nFinLit's F&O Academy")
+    assert ladder.academy_pointer("what are my options for saving tax", "FinLit doesn't hold x.") == "FinLit doesn't hold x."

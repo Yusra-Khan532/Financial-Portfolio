@@ -600,8 +600,11 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
     pairs = [{"q": str(x["q"]).strip(), "a": str(x["a"]).strip()} for x in _pairs(piece)]
     if not pairs:
         return "", None
-    hit = next((x for x in pairs if straight(question, x["q"], x["a"]) and not names_lacking(question, x["q"])
-                and not names_lacking(x["q"], question)), None)
+    said_q = " ".join(str(question or "").lower().split())
+    hit = next((x for x in pairs if " ".join(x["q"].lower().split()) == said_q), None)   # the pair asked word for word first, before another
+    hit = hit or next((x for x in pairs if straight(question, x["q"], x["a"]) and not names_lacking(question, x["q"])   # that asks the
+                       and not names_lacking(x["q"], question)), None)                                                  # same ("Are bonds
+                                                                                      # safer than shares?" is not "... government bonds ...")
     if hit is not None:
         return "straight", hit                                      # a name on one side only is never straight (COM-07)
     want = _stems(question) - _GENERAL                              # the pair nearest the question, the first on a tie; a pair that names
