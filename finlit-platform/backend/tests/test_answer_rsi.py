@@ -59,3 +59,42 @@ async def test_it_is_sent_for_a_named_company(monkeypatch):
     monkeypatch.setattr(answersend.companies, "named_in", named)
     doc = await answersend.build(Gw(), ASK, tier="all")
     assert doc["type"] == "measure" and first(doc).startswith("Reliance Industries' RSI was 27.8")
+
+
+# ------------------------------------------------------------------------------------------------ TRD-04, 28 Dec 2026: every plan gets a document
+def test_the_last_five_sessions_are_told():
+    text = D.to_text(of())
+    assert "Five trading days earlier, on " in text and any(w in text for w in ("risen since", "fallen since", "hardly moved since"))
+    assert "so " not in first(of()).lower()          # the band is named, nothing is drawn from it
+
+
+def free():
+    prices = copy.deepcopy(PRICES)
+    prices["technical"] = {k: prices["technical"][k] for k in ("price", "ema50", "vsEma200Pct")}
+    return prices
+
+
+def test_a_plan_without_it_is_told_what_it_is_and_which_plan_holds_it():
+    doc = R.shut("RELIANCE", "Reliance Industries", free())
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and "27.8" not in text and "overbought" in first(doc) and "50-day average" in text and "200-day average" in text
+    assert [b["text"] for b in doc["blocks"] if b["kind"] == "plan"] == ["Reliance Industries' RSI, today and over the past months, is part of the Gold and Platinum plans."]
+    assert R.shut("RELIANCE", "Reliance Industries", PRICES) is None and R.shut("RELIANCE", "x", None) is None          # held, or not read: another matter
+
+
+@pytest.mark.parametrize("tier,showcase,held", [("free", (), False), ("silver", (), False), ("gold", (), True), ("all", (), True), ("free", ("RELIANCE",), True)])
+@pytest.mark.parametrize("q,page", [(ASK, None), ("What is the RSI of this stock, and is it overbought?", "reliance")])
+async def test_each_plan_s_document(monkeypatch, tier, showcase, held, q, page):
+    class Gw:
+        async def json(self, path, params=None, **k):
+            return (PRICES if held else free()) if path.endswith("/price-1Y") else {"profile": {"name": "Reliance Industries Ltd"}}
+
+    async def named(gw, q, limit=2):
+        return ["RELIANCE"] if "Reliance" in q else []
+
+    async def load(gw):
+        return [], {"RELIANCE"}
+    monkeypatch.setattr(answersend.companies, "named_in", named)
+    monkeypatch.setattr(answersend.companies, "load", load)
+    doc = await answersend.build(Gw(), q, page, tier=tier, showcase=showcase)
+    assert D.validate(doc) == [] and ("27.8" in D.to_text(doc)) is held and any(b["kind"] == "plan" for b in doc["blocks"]) is not held
