@@ -44,7 +44,7 @@ describe("01-1 the Results and IPO tile never stays on Loading with no end", () 
     const fetch = vi.fn((_u: RequestInfo | URL) => new Promise<Response>(() => undefined));   // every answer held, as in the hang test
     vi.stubGlobal("fetch", fetch);
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-    render(<QueryClientProvider client={qc}><MemoryRouter><FiveFigures money={M} alerts={{ nNew: 0, own: 0, month: 0, ready: true }} follow={["TCS"]} shown={() => true} onGo={() => undefined} /></MemoryRouter></QueryClientProvider>);
+    render(<QueryClientProvider client={qc}><MemoryRouter><FiveFigures money={M} alerts={{ unread: 0, own: 0, month: 0, ready: true }} follow={["TCS"]} shown={() => true} onGo={() => undefined} /></MemoryRouter></QueryClientProvider>);
     const tile = () => screen.getByText("Results and IPO").closest(".fd-bt") as HTMLElement;
     expect(tile().textContent).toContain("Loading results…");
     expect(tile().textContent).not.toContain("Taking longer");

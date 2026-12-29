@@ -616,3 +616,31 @@ async def test_the_provider_answer_is_kept_for_the_next_look_when_it_is_not_200(
     assert await premium._refresh(app, "k", "/p", {}, 900, timeout=110.0) is None
     note, ttl = r.writes["k:err"]
     assert note.startswith("provider answered 502:") and ttl == premium.ERR_SECONDS
+
+
+# ---------------------------------------------------------------------------------------------------------------- task #660 (W5): the company report's market value
+async def test_the_page_shows_the_market_value_of_the_company_report(monkeypatch):
+    """TCS on 28 Dec 2026: 9.64 lakh crore on Stress Lab (the report it was built from) beside 9.02 on the company report."""
+    from types import SimpleNamespace as N
+    from finlit import livequote
+    held = {"price": 2500.0, "marketCapCr": 900000.0, "asOf": "2026-12-28T12:00:00+05:30", "previousClose": 2490.0}
+
+    class Store:
+        redis = None
+        async def get_section(self, sym, statement, name):
+            return (json.dumps({"quote": held}).encode(), "e") if sym == "TCS" else None
+
+    async def live(redis, syms):
+        return {"TCS": {"price": 2492.4, "asOf": "2026-12-28T15:30:00+05:30", "previousClose": 2490.0}}
+
+    async def stored(request, sym):
+        return {"payload": {"company": {"symbol": sym, "market_cap_cr": 964000.0, "price": 2492.4}}, "pack": {}}
+    monkeypatch.setattr(livequote, "read", live)
+    monkeypatch.setattr(R, "_stored_or_live", stored)
+    req = N(app=N(state=N(store=Store())))
+    co = (await R._page(req, "TCS"))["company"]
+    assert co["market_cap_cr"] == round(900000.0 * 2492.4 / 2500.0, 2) and co["market_cap_as_of"] == "2026-12-28" and co["price"] == 2492.4
+    held["capHold"] = {"since": "2026-12-28", "cap": 1, "shares": 1, "why": "jump"}
+    held["marketCapCr"] = None
+    assert (await R._page(req, "TCS"))["company"]["market_cap_cr"] is None            # being checked there: not shown here either
+    assert (await R._page(req, "INFY"))["company"]["market_cap_cr"] == 964000.0       # no stored report to read: the page's own stays

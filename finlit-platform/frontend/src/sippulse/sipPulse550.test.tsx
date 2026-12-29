@@ -125,3 +125,20 @@ describe("task #550: the page draws AMFI's real figures", () => {
     expect(h.classList.contains("spl")).toBe(false);
   });
 });
+
+describe("task #660 (W11, 28 Dec 2026): a fall is never called a rise, and the page says which funds it counts", () => {
+  const tile = (h: HTMLElement) => [...h.querySelectorAll(".spl-kpi")].find((k) => k.textContent!.startsWith("Largest rise"))!.textContent!;
+  it("when every category took in less than the month before, the tile says so and names the smallest fall", () => {
+    const d = structuredClone(data) as unknown as { flows: { cats: { id: string; g: string; v: (number | null)[] }[]; metrics: Record<string, unknown> } };
+    for (const c of d.flows.cats) if (c.g === "eq") { const n = c.v.length; c.v[n - 2] = 500; c.v[n - 1] = c.id === "dy" ? 419.27 : 100; }
+    d.flows.metrics.gainer = "dy";
+    const t = tile(mount(d as unknown as SipPulseData));
+    expect(t).toContain("None rose this month");
+    expect(t).toMatch(/smallest fall: Dividend Yield, \u2212₹81/);
+  });
+  it("when one did rise it is named as before", () => { const t = tile(mount()); expect(t).not.toContain("None rose"); expect(t).toContain("+₹"); });
+  it("both pages say which funds the equity figure counts", () => {
+    expect(mount().textContent).toContain("counts open-ended equity funds only");
+    expect(readFileSync(resolve(root, "src/pages/FundInsights.tsx"), "utf8")).toContain("close-ended and interval schemes too");
+  });
+});
