@@ -1,0 +1,1273 @@
+{
+ "rows": [
+  {
+   "id": "BHA-003",
+   "home": "B91",
+   "q": "Is it risky to put all my savings in one mutual fund?",
+   "alt": [
+    "Can I put all my savings in a single fund?",
+    "Is it safe to keep all my money in one mutual fund?",
+    "What happens if all my savings are in one fund?"
+   ],
+   "facts": [
+    "one category's risk",
+    "trustees keep each scheme's assets in trust",
+    "same companies twice"
+   ],
+   "first": "Putting all savings in one mutual fund spreads them across the companies or bonds that fund owns, but leaves them on one fund's style, one category's risk and one kind of asset, so a fall in that category hits the whole of the savings."
+  },
+  {
+   "id": "BHA-004",
+   "home": "B99",
+   "q": "How long should money stay in shares?",
+   "alt": [
+    "How long should I keep my money in shares?",
+    "For how many years should money be kept in shares?",
+    "How many years should money stay in the stock market?"
+   ],
+   "facts": [
+    "No rule fixes how long",
+    "about 43%",
+    "equity at age 30"
+   ],
+   "first": "No rule fixes how long money stays in shares; the longer it can stay, the more time it has to wait out falls, which is why money needed within a few years is usually kept out of shares."
+  },
+  {
+   "id": "BHA-009",
+   "home": "B98",
+   "q": "Why do share prices fall on bad news?",
+   "alt": [
+    "stock market falls on bad news why",
+    "Why does the stock market fall on bad news?",
+    "Why do shares fall when there is war news?"
+   ],
+   "facts": [
+    "future profits",
+    "already be in the price",
+    "what a rate rise does to share prices"
+   ],
+   "first": "Share prices fall on bad news because a price is what buyers will pay today for a company's future profits, and news that lowers those expected profits, or makes them less certain, lowers what buyers will pay."
+  },
+  {
+   "id": "BHA-015",
+   "home": "B99",
+   "q": "Why don't past returns show what future returns will be?",
+   "alt": [
+    "Why does a fund with high past returns not always do well later?",
+    "Do past returns mean the same returns ahead?",
+    "Will past returns repeat in future?"
+   ],
+   "facts": [
+    "none of which repeats on a schedule",
+    "about 26% a year",
+    "point-to-point and rolling returns"
+   ],
+   "first": "Past returns do not show what future returns will be because they came from conditions that change: the prices paid at the start, the profits companies went on to earn, interest rates and the market's mood, none of which repeats on a schedule."
+  },
+  {
+   "id": "BHA-021",
+   "home": "B91",
+   "q": "Why is my mutual fund falling when the market is rising?",
+   "alt": [
+    "Why is my fund falling when the Nifty is rising?",
+    "Why does my mutual fund fall on days the market goes up?",
+    "Why is my fund not rising with the market?"
+   ],
+   "facts": [
+    "different weights",
+    "benchmark its scheme names",
+    "growth and IDCW options"
+   ],
+   "first": "A mutual fund can fall while the market rises because \"the market\" usually means an index such as the Nifty 50, and the fund owns different companies, in different weights."
+  },
+  {
+   "id": "BHA-027",
+   "home": "B91",
+   "q": "Why does my SIP show a loss?",
+   "alt": [
+    "Why is my SIP in loss even after paying in every month?",
+    "Why does my SIP show a loss after one year?",
+    "What happens to my SIP if the market falls a lot?"
+   ],
+   "facts": [
+    "average price of the units",
+    "about ₹35.29",
+    "XIRR"
+   ],
+   "first": "A SIP shows a loss when the fund's NAV today is below the average price of the units its instalments purchased, which can happen after a fall in the market, especially early on, when most of the money went in recently."
+  },
+  {
+   "id": "BHA-041",
+   "home": "B77",
+   "q": "How do I tell if a share is costly or cheap?",
+   "alt": [
+    "How do I know whether a share is expensive or cheap?",
+    "How do I judge whether a share is cheap?",
+    "Is a share with a low price cheap?"
+   ],
+   "facts": [
+    "P/E of 20",
+    "is still 20",
+    "a ₹50 share",
+    "FinLit gives no verdict"
+   ],
+   "first": "Whether a share is costly or cheap is read from its price against what the company earns, not its price alone: mainly its P/E compared with its own past P/Es and with similar companies', alongside how fast its profits grow."
+  },
+  {
+   "id": "BHA-044",
+   "home": "B77",
+   "q": "How do I tell if a share is costly compared with others in its sector?",
+   "alt": [
+    "How do I compare a share with its peers?",
+    "How do I compare a share's P/E with other companies in its sector?",
+    "How are shares compared with their peers?"
+   ],
+   "facts": [
+    "P/B against ROE",
+    "P/E of 30 among peers",
+    "FinLit gives no verdict"
+   ],
+   "first": "A share is compared with others in its sector by setting its P/E, and for banks its P/B, beside the same ratio for companies that do the same business, and asking whether its growth, returns and debt differ enough to explain the gap."
+  },
+  {
+   "id": "BHA-045",
+   "home": "B93",
+   "q": "Why does a company split its shares?",
+   "alt": [
+    "Why do companies split shares?",
+    "Why do companies split their shares to lower the price?",
+    "Why do companies split their shares into smaller ones?"
+   ],
+   "facts": [
+    "bring down the price of each share",
+    "ten shares at about ₹600",
+    "pays out no cash"
+   ],
+   "first": "A company splits its shares mainly to bring down the price of each share, so that small investors can purchase a share more easily and more shares change hands; a split changes nothing in the business or in the value of a shareholder's holding."
+  },
+  {
+   "id": "BHA-047",
+   "home": "B98",
+   "q": "What charges are added when purchasing shares?",
+   "alt": [
+    "Are there charges on purchasing shares?",
+    "What charges do I pay when I purchase a share?",
+    "What is the total cost of purchasing a share with charges?"
+   ],
+   "facts": [
+    "trading charges",
+    "contract note",
+    "₹10,035",
+    "held nowhere on FinLit"
+   ],
+   "first": "The charges on a purchase of shares come from the list FinLit's Glossary entry on trading charges gives: brokerage, securities transaction tax (STT), the exchange's transaction charge, SEBI's turnover fee, stamp duty and GST on the brokerage and charges."
+  },
+  {
+   "id": "BHA-081",
+   "home": "B58",
+   "q": "Why does gold rise during wars and scares?",
+   "alt": [
+    "Why does gold rise when there is fear in markets?",
+    "Why does gold rise in a crisis?",
+    "Why do people purchase gold when they are scared?"
+   ],
+   "facts": [
+    "cannot default",
+    "pays no income",
+    "held nowhere on FinLit"
+   ],
+   "first": "Gold often rises in wars and scares because buyers turn to it when they fear for other assets: it is not anyone's debt, so it cannot default, it is held all over the world, and it can be traded in any country."
+  },
+  {
+   "id": "BHA-101",
+   "home": "B92",
+   "q": "Can I lose money in a debt fund?",
+   "alt": [
+    "Why did my debt fund lose money?",
+    "Can a debt fund lose value?",
+    "Can I lose money in a liquid fund?"
+   ],
+   "facts": [
+    "modified duration of 3",
+    "no deposit insurance",
+    "units bought from 1 Apr 2023"
+   ],
+   "first": "Yes: a debt fund's NAV can fall, for a day or for longer, because the bonds it owns lose value when interest rates rise or when a borrower's credit weakens or it fails to pay."
+  },
+  {
+   "id": "BHA-103",
+   "home": "B92",
+   "q": "Are bonds safer than shares?",
+   "alt": [
+    "Is it safer to put money in bonds than in shares?",
+    "What is the difference in risk between bonds and shares?",
+    "Is a bond less risky than a share?"
+   ],
+   "facts": [
+    "no promised payment",
+    "government bonds are seen as safer",
+    "risk and return"
+   ],
+   "first": "Bonds are usually less risky than shares because a bond is a loan the issuer must repay with interest on set dates, while a share is part ownership of a company with no promised payment."
+  },
+  {
+   "id": "BHA-121",
+   "home": "B49",
+   "q": "Why do bad loans hurt a bank's profit and capital?",
+   "alt": [
+    "Why do bad loans eat into a bank's capital?",
+    "Why do bank shares fall when bad loans rise?",
+    "Why do banks set aside money for bad loans?"
+   ],
+   "facts": [
+    "provisions are an expense",
+    "₹200 crore loss",
+    "risk-weighted assets"
+   ],
+   "first": "Bad loans hurt a bank's profit because it stops earning interest on them and sets money aside, as provisions, for the part it may not recover; provisions are an expense, so they cut profit, and whatever exceeds profit comes out of the bank's capital."
+  },
+  {
+   "id": "BHA-141",
+   "home": "B85",
+   "q": "Why do IT company shares fall when the US economy slows?",
+   "alt": [
+    "Why do IT shares fall when America slows down?",
+    "Why do Indian IT shares fall in a US slowdown?",
+    "Why do Indian IT shares depend on the US economy?"
+   ],
+   "facts": [
+    "one of their main markets",
+    "fewer new deals",
+    "falling rupee"
+   ],
+   "first": "Indian IT services companies' shares tend to fall when the US economy slows because the US is one of their main markets: clients there cut technology spending and delay projects when their own business weakens."
+  },
+  {
+   "id": "BHA-142",
+   "home": "B80",
+   "q": "Why do crude oil prices matter for Indian companies?",
+   "alt": [
+    "How do crude oil prices affect Indian companies?",
+    "Why do oil prices matter for Indian shares?",
+    "Why does a rise in crude oil prices matter for companies?"
+   ],
+   "facts": [
+    "imports most of its crude",
+    "margins narrow",
+    "$10 rise in crude"
+   ],
+   "first": "Crude oil prices matter for Indian companies because oil is a cost for many of them, from airlines' fuel to the raw materials of paints, chemicals and tyres, and India imports most of its crude, so a rise also weakens the rupee."
+  },
+  {
+   "id": "BHA-149",
+   "home": "B85",
+   "q": "Why do FMCG shares have higher P/Es than other shares?",
+   "alt": [
+    "Why are FMCG shares so expensive?",
+    "Why do FMCG shares trade at high P/Es?",
+    "Why is the P/E of FMCG companies high?"
+   ],
+   "facts": [
+    "steadier",
+    "builds in expectations",
+    "costly or cheap"
+   ],
+   "first": "FMCG companies' shares tend to trade on higher P/Es than most because their profits are steadier: people keep purchasing soap, toothpaste and food in good years and bad, so their earnings swing less, and many need little new capital to grow."
+  },
+  {
+   "id": "BHA-158",
+   "home": "B85",
+   "q": "Why do defence company shares rise on government orders?",
+   "alt": [
+    "Why do defence stocks go up on new orders?",
+    "What does an order book mean for defence companies?",
+    "Why do defence shares depend on the government?"
+   ],
+   "facts": [
+    "main customer",
+    "three years of work",
+    "PSU stocks"
+   ],
+   "first": "Defence company shares tend to rise on government orders because in India the government is their main customer, so a large order fills their factories for years and shows what revenue is coming; an order book is read as revenue still to be earned."
+  },
+  {
+   "id": "BHA-161",
+   "home": "B98",
+   "q": "What is the closing auction, and how does it set a share's closing price?",
+   "alt": [
+    "How is a share's closing price calculated?",
+    "how is the closing price of a share decided",
+    "What is the closing auction session?"
+   ],
+   "facts": [
+    "3:30 pm to 3:40 pm",
+    "last 30 minutes of continuous trading",
+    "15 Oct 2026",
+    "3:00 pm to 3:30 pm"
+   ],
+   "first": "At the end of a trading day the exchange sets the closing price: for shares with futures and options, by a closing auction from 3:30 pm to 3:40 pm, and for others as the volume-weighted average price of the last 30 minutes of continuous trading."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "how much money do i need to start investing",
+   "held_not_reached",
+   "B99 \"How do I start investing with a small amount?\""
+  ],
+  [
+   2,
+   "can i start investing with 500 rupees",
+   "held_not_reached",
+   "B99 \"How do I start investing with a small amount?\""
+  ],
+  [
+   3,
+   "is it ok to put all my savings in one fund",
+   "not_held_written",
+   "BHA-003"
+  ],
+  [
+   4,
+   "how long should i stay in shares",
+   "not_held_written",
+   "BHA-004"
+  ],
+  [
+   5,
+   "why do people say invest for the long term",
+   "not_held_written",
+   "BHA-004"
+  ],
+  [
+   6,
+   "is investing in shares like gambling",
+   "held_not_reached",
+   "B99 \"What is the difference between trading and investing?\""
+  ],
+  [
+   7,
+   "why do some people lose money in shares while others make money",
+   "not_held_left_out",
+   "too broad to answer from facts: it turns on each person's choices; the answers on risk and on trading and investing (B99) describe the parts"
+  ],
+  [
+   8,
+   "how do i tell if an investment is a scam",
+   "held_reached",
+   "B84 \"Where do I report a fake stock tip or investment scheme?\""
+  ],
+  [
+   9,
+   "why does my portfolio go down when the news is bad",
+   "not_held_written",
+   "BHA-009"
+  ],
+  [
+   10,
+   "is it too late to start investing at 40",
+   "held_not_reached",
+   "B63 \"How much of my money should be in equity at age 30, 45 and 60?\""
+  ],
+  [
+   11,
+   "what happens to my money if the market crashes",
+   "held_not_reached",
+   "B99 \"Can I lose all my money in shares?\""
+  ],
+  [
+   12,
+   "how do i know how much risk i can take",
+   "held_not_reached",
+   "Glossary \"Risk profile\""
+  ],
+  [
+   13,
+   "why is inflation bad for my savings",
+   "held_reached",
+   "B90 \"What is inflation, and why does it eat into savings?\""
+  ],
+  [
+   14,
+   "how often should i check my investments",
+   "held_not_reached",
+   "B91 \"How often should I rebalance, and what does it cost in tax?\""
+  ],
+  [
+   15,
+   "why do returns from past years not mean the same returns ahead",
+   "not_held_written",
+   "BHA-015"
+  ],
+  [
+   16,
+   "is a guaranteed 3 percent monthly return real",
+   "held_not_reached",
+   "B84 \"Is a stock tip or \"guaranteed return\" message genuine?\""
+  ],
+  [
+   17,
+   "what is the difference between saving and investing",
+   "held_reached",
+   "B99 \"What is the difference between saving and investing?\""
+  ],
+  [
+   18,
+   "why does everyone talk about compounding",
+   "held_reached",
+   "B90 \"What is compounding, explained with a simple example?\""
+  ],
+  [
+   19,
+   "how do i tell if a tip on whatsapp is genuine",
+   "held_reached",
+   "B84 \"Is a stock tip or \"guaranteed return\" message genuine?\""
+  ],
+  [
+   20,
+   "why do markets fall when interest rates go up",
+   "held_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   21,
+   "why is my mutual fund falling when the market is going up",
+   "not_held_written",
+   "BHA-021"
+  ],
+  [
+   22,
+   "is it safe to keep all my money in one mutual fund",
+   "not_held_written",
+   "BHA-003"
+  ],
+  [
+   23,
+   "how many mutual funds is too many",
+   "not_held_written",
+   "BHA-003"
+  ],
+  [
+   24,
+   "why did my fund's nav drop after the dividend",
+   "held_not_reached",
+   "B91 \"What is the difference between growth and IDCW options?\""
+  ],
+  [
+   25,
+   "can a mutual fund company run away with my money",
+   "held_reached",
+   "B91 \"What happens to my mutual fund if the fund house shuts down?\""
+  ],
+  [
+   26,
+   "how do i tell if my fund is doing badly",
+   "held_not_reached",
+   "B91 \"How do I choose a mutual fund, and what should I compare?\""
+  ],
+  [
+   27,
+   "why does my sip show a loss after one year",
+   "not_held_written",
+   "BHA-027"
+  ],
+  [
+   28,
+   "how long does it take to get money after redeeming a fund",
+   "held_reached",
+   "B91 \"How do I redeem my mutual fund units?\""
+  ],
+  [
+   29,
+   "is an index fund safer than a normal fund",
+   "held_not_reached",
+   "B91 \"Is an index fund better than an active large-cap fund over 10 years?\""
+  ],
+  [
+   30,
+   "why do two funds of the same type give different returns",
+   "held_not_reached",
+   "B91 \"How do I choose a mutual fund, and what should I compare?\""
+  ],
+  [
+   31,
+   "what happens to my fund if the fund manager leaves",
+   "held_not_reached",
+   "B91 \"Is the fund manager important when choosing a fund?\""
+  ],
+  [
+   32,
+   "can i lose money in a liquid fund",
+   "not_held_written",
+   "BHA-101"
+  ],
+  [
+   33,
+   "why does a fund with high past returns not always do well later",
+   "not_held_written",
+   "BHA-015"
+  ],
+  [
+   34,
+   "how do i know what my fund actually owns",
+   "not_held_left_out",
+   "a fund's holdings are in its fund house's disclosures; the rule on how often they are published is held as open official text nowhere on FinLit"
+  ],
+  [
+   35,
+   "why does my fund charge an expense ratio every year",
+   "held_not_reached",
+   "Glossary \"Expense ratio\""
+  ],
+  [
+   36,
+   "is a fund with a low nav cheaper to buy into",
+   "held_reached",
+   "B91 \"What is NAV, and does a low NAV make a fund cheap?\""
+  ],
+  [
+   37,
+   "how do i tell if a fund is high risk",
+   "held_reached",
+   "B91 \"What does the riskometer mean?\""
+  ],
+  [
+   38,
+   "why are there so many types of mutual funds",
+   "held_not_reached",
+   "B91 \"How do I choose a mutual fund, and what should I compare?\""
+  ],
+  [
+   39,
+   "what happens to my sip if the market falls a lot",
+   "not_held_written",
+   "BHA-027"
+  ],
+  [
+   40,
+   "do i pay tax every year on my mutual fund",
+   "held_reached",
+   "B91 \"How are mutual funds taxed?\""
+  ],
+  [
+   41,
+   "how do i tell if a share is costly or cheap",
+   "not_held_written",
+   "BHA-041"
+  ],
+  [
+   42,
+   "is a share cheap if its price fell a lot",
+   "not_held_written",
+   "BHA-041"
+  ],
+  [
+   43,
+   "how do i compare a share's pe with its own past",
+   "not_held_written",
+   "BHA-041"
+  ],
+  [
+   44,
+   "how do i tell if a share is expensive compared with others in its sector",
+   "not_held_written",
+   "BHA-044"
+  ],
+  [
+   45,
+   "why does a company split its shares",
+   "not_held_written",
+   "BHA-045"
+  ],
+  [
+   46,
+   "why would a company give bonus shares",
+   "not_held_written",
+   "BHA-045"
+  ],
+  [
+   47,
+   "what charges do i pay when i buy a share",
+   "not_held_written",
+   "BHA-047"
+  ],
+  [
+   48,
+   "why did my share price drop on the ex dividend date",
+   "held_reached",
+   "B93 \"Why does a share price fall after a dividend?\""
+  ],
+  [
+   49,
+   "why does a share sometimes rise on the day a company reports a loss",
+   "held_not_reached",
+   "B98 \"Why do some good companies' shares fall after good results?\""
+  ],
+  [
+   50,
+   "is a share with a low price a better deal",
+   "not_held_written",
+   "BHA-041"
+  ],
+  [
+   51,
+   "who gets paid first if a company goes bust",
+   "not_held_left_out",
+   "the order in which creditors and shareholders are paid in an insolvency is set in law FinLit holds no open text of"
+  ],
+  [
+   52,
+   "why is a share's price slightly different on nse and bse",
+   "held_not_reached",
+   "B98 \"What is the difference between NSE and BSE?\""
+  ],
+  [
+   53,
+   "how do i tell if a company has too much debt",
+   "held_reached",
+   "B100 \"How do I check if a company is in debt trouble?\""
+  ],
+  [
+   54,
+   "why does a company buy back its own shares",
+   "held_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   55,
+   "why does a share suddenly stop trading",
+   "not_held_left_out",
+   "the exchanges' rules for suspending a share are held as open official text nowhere on FinLit"
+  ],
+  [
+   56,
+   "how do i tell if a company is making real profits",
+   "held_not_reached",
+   "B100 \"What is the difference between profit and cash flow?\""
+  ],
+  [
+   57,
+   "why do promoters pledge their shares and why does it matter",
+   "held_reached",
+   "B93 \"What is a promoter pledge, and is there a limit?\""
+  ],
+  [
+   58,
+   "can a share price go to zero",
+   "held_reached",
+   "B99 \"Can I lose all my money in shares?\""
+  ],
+  [
+   59,
+   "why does a share hit the upper circuit",
+   "held_reached",
+   "B98 \"What are circuit limits (price bands) in stocks?\""
+  ],
+  [
+   60,
+   "what does it mean when a share is in the f&o ban",
+   "not_held_left_out",
+   "the F&O ban rests on the exchanges' market-wide position limit, which FinLit holds no open text of"
+  ],
+  [
+   61,
+   "do i pay tax if i sell shares at a loss",
+   "held_not_reached",
+   "B82 \"What is tax-loss harvesting, and is it allowed in India?\""
+  ],
+  [
+   62,
+   "how is tax worked out when i sell shares after a year",
+   "held_reached",
+   "B82 \"What is long-term capital gains tax on shares?\""
+  ],
+  [
+   63,
+   "is dividend income taxed",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   64,
+   "how do i choose between the old and new tax regime",
+   "held_reached",
+   "B82 \"Old or new tax regime: which is better for my salary and deductions?\""
+  ],
+  [
+   65,
+   "do i pay tax on profit from shares sold within a year",
+   "held_reached",
+   "B82 \"What is long-term capital gains tax on shares?\""
+  ],
+  [
+   66,
+   "is there tax on f&o profits",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   67,
+   "can i save tax by selling losing shares",
+   "held_reached",
+   "B82 \"What is tax-loss harvesting, and is it allowed in India?\""
+  ],
+  [
+   68,
+   "is tax on shares different from tax on salary",
+   "held_not_reached",
+   "B82 \"What is long-term capital gains tax on shares?\""
+  ],
+  [
+   69,
+   "do i pay tax on interest from a fixed deposit",
+   "held_reached",
+   "B92 \"Compare a bank fixed deposit, a corporate bond and a debt fund after tax.\""
+  ],
+  [
+   70,
+   "how much profit from shares is tax free in a year",
+   "held_reached",
+   "B82 \"What is long-term capital gains tax on shares?\""
+  ],
+  [
+   71,
+   "do i pay tax on bonus shares",
+   "not_held_left_out",
+   "the cost of bonus shares for capital gains is set in the Income-tax Act, held on B82 only for the rates"
+  ],
+  [
+   72,
+   "is tax cut from my dividend before i get it",
+   "not_held_left_out",
+   "tax deducted at source on dividends needs the Act's TDS sections, which FinLit holds no open text of"
+  ],
+  [
+   73,
+   "what is the 1.25 lakh limit on share gains",
+   "held_reached",
+   "B82 \"What is long-term capital gains tax on shares?\""
+  ],
+  [
+   74,
+   "how is tax on mutual fund gains different from shares",
+   "held_reached",
+   "B91 \"How are mutual funds taxed?\""
+  ],
+  [
+   75,
+   "do i need to show share losses in my return",
+   "not_held_left_out",
+   "reporting losses in an income tax return needs the return forms, which FinLit holds no open text of"
+  ],
+  [
+   76,
+   "is gold taxed when i sell it",
+   "not_held_left_out",
+   "the tax on gains from physical gold is held as open official text nowhere on FinLit"
+  ],
+  [
+   77,
+   "is tax on intraday trading different",
+   "not_held_left_out",
+   "whether intraday profit is business income needs the Act, which FinLit holds only for the rates on B82"
+  ],
+  [
+   78,
+   "do i pay tax on money in my demat account if i don't sell",
+   "not_held_left_out",
+   "when a gain becomes taxable on shares not sold needs the Act's rule on transfer, which FinLit does not hold as open text"
+  ],
+  [
+   79,
+   "which tax regime is better if i have a home loan",
+   "held_reached",
+   "B82 \"Old or new tax regime: which is better for my salary and deductions?\""
+  ],
+  [
+   80,
+   "is interest on savings account taxed",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   81,
+   "why does gold go up during wars",
+   "not_held_written",
+   "BHA-081"
+  ],
+  [
+   82,
+   "is gold safe when the stock market crashes",
+   "not_held_written",
+   "BHA-081"
+  ],
+  [
+   83,
+   "why do people buy gold when they are scared",
+   "not_held_written",
+   "BHA-081"
+  ],
+  [
+   84,
+   "does gold always go up in a crisis",
+   "not_held_written",
+   "BHA-081"
+  ],
+  [
+   85,
+   "why did gold prices rise so much this year",
+   "held_not_reached",
+   "B27 (pack) \"Why does the price of gold rise?\""
+  ],
+  [
+   86,
+   "is gold better than shares over the long run",
+   "not_held_left_out",
+   "a record of gold against Indian shares over decades is held nowhere on FinLit"
+  ],
+  [
+   87,
+   "why do indians buy so much gold",
+   "not_held_left_out",
+   "why Indian households favour gold is a question of custom with no held official text"
+  ],
+  [
+   88,
+   "how is the price of gold decided in india",
+   "held_not_reached",
+   "B58 \"Is gold a good hedge against inflation?\""
+  ],
+  [
+   89,
+   "why does gold price change with the dollar",
+   "held_not_reached",
+   "B58 \"Is gold a good hedge against inflation?\""
+  ],
+  [
+   90,
+   "is buying gold jewellery a good investment",
+   "not_held_left_out",
+   "jewellery making charges and purity rules are held as open official text nowhere on FinLit"
+  ],
+  [
+   91,
+   "can gold prices fall a lot",
+   "held_not_reached",
+   "B58 \"Is gold a good hedge against inflation?\""
+  ],
+  [
+   92,
+   "why is gold price different from city to city",
+   "not_held_left_out",
+   "local gold prices differ by local taxes and dealers' costs, which FinLit holds no source for"
+  ],
+  [
+   93,
+   "what is the difference between gold etf and physical gold",
+   "held_reached",
+   "B58 \"Compare gold ETFs, gold funds and sovereign gold bonds.\""
+  ],
+  [
+   94,
+   "why does gold fall when interest rates go up",
+   "held_not_reached",
+   "B85 \"How do stocks, bonds and gold usually behave in a slowdown?\""
+  ],
+  [
+   95,
+   "is silver like gold for investing",
+   "held_not_reached",
+   "B85 \"What drives the gold-silver ratio, and where is it now?\""
+  ],
+  [
+   96,
+   "what happens to gold prices when the rupee falls",
+   "held_not_reached",
+   "B58 \"Is gold a good hedge against inflation?\""
+  ],
+  [
+   97,
+   "how much gold does india import",
+   "not_held_left_out",
+   "India's gold import figures are held as open official text nowhere on FinLit"
+  ],
+  [
+   98,
+   "why does gold not pay any interest",
+   "held_not_reached",
+   "B58 \"Is gold a good hedge against inflation?\""
+  ],
+  [
+   99,
+   "why is gold called a safe haven",
+   "not_held_written",
+   "BHA-081"
+  ],
+  [
+   100,
+   "can i get gold back from a gold etf",
+   "not_held_left_out",
+   "whether a gold ETF unit can be exchanged for gold needs each scheme's documents, held nowhere on FinLit"
+  ],
+  [
+   101,
+   "can i lose money in a debt fund",
+   "not_held_written",
+   "BHA-101"
+  ],
+  [
+   102,
+   "why did my debt fund give negative returns",
+   "not_held_written",
+   "BHA-101"
+  ],
+  [
+   103,
+   "are bonds safer than shares",
+   "not_held_written",
+   "BHA-103"
+  ],
+  [
+   104,
+   "why does a bond's price change if its interest is fixed",
+   "held_reached",
+   "B92 \"Why do bond prices fall when yields rise?\""
+  ],
+  [
+   105,
+   "what happens if a company can't repay its bond",
+   "held_not_reached",
+   "B92 \"What are the risks of buying bonds on online bond platforms?\""
+  ],
+  [
+   106,
+   "is a government bond risk free",
+   "held_reached",
+   "B92 \"Are government bonds safer than company bonds?\""
+  ],
+  [
+   107,
+   "why does a debt fund's nav go down sometimes",
+   "not_held_written",
+   "BHA-101"
+  ],
+  [
+   108,
+   "how do i tell if a bond is risky",
+   "held_not_reached",
+   "B92 \"What does a credit rating downgrade from AA to A mean for a bond?\""
+  ],
+  [
+   109,
+   "what does a bond's credit rating mean for me",
+   "held_reached",
+   "B92 \"What does a credit rating downgrade from AA to A mean for a bond?\""
+  ],
+  [
+   110,
+   "why do long bonds move more than short ones",
+   "held_not_reached",
+   "B92 \"If yields fall 1%, how much does a bond with a duration of 7 years gain?\""
+  ],
+  [
+   111,
+   "is a debt fund better than an fd",
+   "held_reached",
+   "B92 \"Compare a bank fixed deposit, a corporate bond and a debt fund after tax.\""
+  ],
+  [
+   112,
+   "what is yield and why does it change",
+   "held_not_reached",
+   "B92 \"Why do bond prices fall when yields rise?\""
+  ],
+  [
+   113,
+   "can i sell a bond before it matures",
+   "held_not_reached",
+   "B92 \"What are the risks of buying bonds on online bond platforms?\""
+  ],
+  [
+   114,
+   "what is a credit risk fund",
+   "not_held_left_out",
+   "the credit risk fund category's limits are in SEBI's categorisation circular, of which FinLit holds the debt durations only"
+  ],
+  [
+   115,
+   "why did some debt funds lose money in 2020",
+   "not_held_left_out",
+   "the 2020 debt fund closures need official texts FinLit does not hold"
+  ],
+  [
+   116,
+   "how are bond fund returns taxed",
+   "held_reached",
+   "B91 \"How are mutual funds taxed?\""
+  ],
+  [
+   117,
+   "what is the difference between coupon and yield",
+   "held_reached",
+   "B92 \"What is the coupon of a bond?\""
+  ],
+  [
+   118,
+   "why do rate cuts help bond funds",
+   "held_not_reached",
+   "B92 \"What is modified duration in a debt fund?\""
+  ],
+  [
+   119,
+   "is a corporate bond safe",
+   "held_reached",
+   "B92 \"Are government bonds safer than company bonds?\""
+  ],
+  [
+   120,
+   "how do i buy government bonds directly",
+   "held_reached",
+   "B43 \"How can I buy government bonds through RBI Retail Direct?\""
+  ],
+  [
+   121,
+   "why do bad loans hurt a bank's profit",
+   "not_held_written",
+   "BHA-121"
+  ],
+  [
+   122,
+   "why do bad loans eat into a bank's capital",
+   "not_held_written",
+   "BHA-121"
+  ],
+  [
+   123,
+   "is my money safe in a bank",
+   "held_not_reached",
+   "B49 \"Is my bank deposit insured, and up to how much?\""
+  ],
+  [
+   124,
+   "is money in the post office safer than in a bank",
+   "not_held_left_out",
+   "the government backing of post office schemes is held as open official text nowhere on FinLit"
+  ],
+  [
+   125,
+   "what happens to my money if my bank fails",
+   "held_not_reached",
+   "B49 \"Is my bank deposit insured, and up to how much?\""
+  ],
+  [
+   126,
+   "why do bank shares fall when bad loans rise",
+   "not_held_written",
+   "BHA-121"
+  ],
+  [
+   127,
+   "how does a bank make money",
+   "held_not_reached",
+   "Glossary \"Bank\""
+  ],
+  [
+   128,
+   "what happens to a bank when many people take out money at once",
+   "held_not_reached",
+   "Glossary \"Bank run\""
+  ],
+  [
+   129,
+   "what does npa mean for a bank",
+   "held_reached",
+   "B49 \"What is an NPA?\""
+  ],
+  [
+   130,
+   "why do banks set aside money for bad loans",
+   "not_held_written",
+   "BHA-121"
+  ],
+  [
+   131,
+   "is a small finance bank safe for an fd",
+   "held_not_reached",
+   "B49 \"Is my bank deposit insured, and up to how much?\""
+  ],
+  [
+   132,
+   "why do fd rates change",
+   "held_not_reached",
+   "B90 \"How quickly do repo rate cuts reach home-loan and deposit rates?\""
+  ],
+  [
+   133,
+   "how do i tell if a bank is in trouble",
+   "not_held_left_out",
+   "the RBI's prompt corrective action rules for weak banks are held as open official text nowhere on FinLit"
+  ],
+  [
+   134,
+   "what is net interest margin in simple words",
+   "held_not_reached",
+   "Glossary \"Net interest margin (NIM)\""
+  ],
+  [
+   135,
+   "why does rbi put restrictions on some banks",
+   "not_held_left_out",
+   "the RBI's orders restricting banks are held as open official text nowhere on FinLit"
+  ],
+  [
+   136,
+   "is a cooperative bank as safe as a big bank",
+   "held_reached",
+   "B49 \"What is the difference between a cooperative bank and a commercial bank?\""
+  ],
+  [
+   137,
+   "why do bank deposit rates go down after a rate cut",
+   "held_reached",
+   "B90 \"How quickly do repo rate cuts reach home-loan and deposit rates?\""
+  ],
+  [
+   138,
+   "how do banks decide loan interest rates",
+   "held_not_reached",
+   "B90 \"How quickly do repo rate cuts reach home-loan and deposit rates?\""
+  ],
+  [
+   139,
+   "what is casa and why do banks want it",
+   "held_not_reached",
+   "Glossary \"CASA ratio\""
+  ],
+  [
+   140,
+   "why did yes bank's depositors get stuck",
+   "not_held_left_out",
+   "the 2020 Yes Bank moratorium needs the RBI's orders, which FinLit does not hold"
+  ],
+  [
+   141,
+   "why do it company shares fall when the us slows down",
+   "not_held_written",
+   "BHA-141"
+  ],
+  [
+   142,
+   "why do oil prices matter for indian companies",
+   "not_held_written",
+   "BHA-142"
+  ],
+  [
+   143,
+   "why do pharma shares rise when the rupee falls",
+   "held_not_reached",
+   "B87 \"What does a falling rupee mean for exporters and importers?\""
+  ],
+  [
+   144,
+   "why do car company shares depend on monsoon",
+   "held_reached",
+   "B64 \"How does the monsoon affect the market?\""
+  ],
+  [
+   145,
+   "why are some sectors called defensive",
+   "held_not_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   146,
+   "why do metal shares move with china",
+   "held_not_reached",
+   "B85 \"How do Chinese steel exports affect Indian steel prices and companies?\""
+  ],
+  [
+   147,
+   "why do cement shares rise before elections",
+   "not_held_left_out",
+   "no held text links elections and cement demand"
+  ],
+  [
+   148,
+   "what is a cyclical sector",
+   "held_reached",
+   "B85 \"What makes an industry cyclical?\""
+  ],
+  [
+   149,
+   "why do fmcg shares cost more than others",
+   "not_held_written",
+   "BHA-149"
+  ],
+  [
+   150,
+   "why do real estate shares fall when rates rise",
+   "held_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   151,
+   "why do power companies depend on government",
+   "not_held_left_out",
+   "power tariffs are set under electricity regulation FinLit holds no open text of"
+  ],
+  [
+   152,
+   "why do airline shares fall when oil rises",
+   "not_held_written",
+   "BHA-142"
+  ],
+  [
+   153,
+   "how do i tell which sector is doing well",
+   "not_held_left_out",
+   "which sector is doing well changes daily; FinLit's sector pages give each one's figures, not a ranking to read here"
+  ],
+  [
+   154,
+   "why do bank shares lead the market",
+   "held_reached",
+   "B98 \"Why do bank shares matter so much in the Nifty 50?\""
+  ],
+  [
+   155,
+   "why do telecom companies need so much money",
+   "not_held_left_out",
+   "telecom spectrum payments rest on auction rules FinLit holds no open text of"
+  ],
+  [
+   156,
+   "why do sugar shares depend on the government",
+   "held_not_reached",
+   "B85 \"Why did India restrict sugar and rice exports?\""
+  ],
+  [
+   157,
+   "what is a sector fund",
+   "held_not_reached",
+   "Glossary \"Sectoral and thematic funds\""
+  ],
+  [
+   158,
+   "why do defence shares rise on government orders",
+   "not_held_written",
+   "BHA-158"
+  ],
+  [
+   159,
+   "why do psu shares move together",
+   "held_not_reached",
+   "B81 \"What are PSU stocks?\""
+  ],
+  [
+   160,
+   "why do chemical shares depend on china",
+   "not_held_left_out",
+   "no held text on China's place in Indian chemical makers' costs and competition"
+  ]
+ ]
+}

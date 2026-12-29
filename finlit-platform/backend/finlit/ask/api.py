@@ -53,6 +53,12 @@ from . import answermeasure, answermix, answersend, answertopic, companyblock, e
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+def _branch_rules() -> bool:
+    """#2923's rules: the explained answers on, never through ask_explain_company alone (ladder.branch_rules)."""
+    from .ladder import branch_rules
+    return branch_rules()
+
+
 from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
@@ -472,7 +478,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return await explainswitch.about_company(gw, question, body.symbol, body.history or ())
         finally:
             await gw.aclose()
+    ladder._RULES.set(None)            # #2923's gate is read from this request's switch: a value left by an earlier answer never stays
     await explainswitch.enter(store.pool, company_question)
+    await explainswitch.note_company(company_question)   # #2923's rules are for general questions only (the coordinator, 30 Dec 2026)
+    branch = _branch_rules()           # read once for this request's two card checks
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
@@ -674,6 +683,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if answergeneral.card_gives_way(cd, question):              # WRITER (the coordinator, 27 Dec 2026, 16:01): the designed answer wins
             log.info("ask: the %s card gives way to the designed answer", cd.get("kind"))
             cd = None
+    if cd is not None and branch:                                     # WRITER (the coordinator, 28 Dec 2026): a header never stands in line one
+        from . import answergeneral
+        cd = answergeneral.card_line_one(cd, question)
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -1272,6 +1284,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             except Exception:
                 log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
                 cd_late = None
+            if cd_late is not None and branch:
+                from . import answergeneral
+                cd_late = answergeneral.card_line_one(cd_late, question)
             if cd_late is not None:
                 await gw.aclose()
                 await ladder.count(store.redis, why, "card", checking=checking)
@@ -1685,7 +1700,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                     fb = {"rung": "clarify", **clarify.which_one(asked_on_page, question), "tools": []}
                 if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
                     # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
-                    request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}
+                    request.state.general_reply = {"question": fb.get("asked_as") or asked, "pieces": fb["pieces"],   # asked-as: the row's
+                                                   "followups": fb.get("followups") or []}                          # own question (#2900 A)
                 elif kind == "question" and fb.get("rung") == "have" and not named and explain_on():     # the honest reply: its document
                     request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or [])}
         finally:

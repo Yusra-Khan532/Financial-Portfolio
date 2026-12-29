@@ -731,7 +731,9 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
             {"claim": "A share can fall without selling.", "meaning": "These are parts of the whole, so a price move or new shares can shift them too."},
             {"claim": "In state-owned banks the government holds most.", "meaning": "That leaves less for either group, so small changes there matter more than they look."},
             {"claim": "Mutual funds are not shown apart.", "meaning": "They are counted with insurers and other Indian institutions here."}]},
-        {"kind": "nothold", "text": "FinLit doesn't hold the money that flowed into or out of bank shares each month, for foreign investors or for mutual funds."}],
+        {"kind": "nothold", "text": "FinLit doesn't hold the money that flowed into or out of bank shares alone: NSDL reports foreign investors' "    # the sweep (28 Dec 2026)
+                                    "flows for financial services as a whole each fortnight (finlitventures.com/fii-dii), and mutual funds' flows are not published "
+                                    "by sector."}],
         ["Who owns HDFC Bank?", "What is a foreign institutional investor?"])
 
 
@@ -905,9 +907,16 @@ _NOT_THIS = {
     "mcx": re.compile(r"\bMCX(?:'s|\u2019s)|\b(?:volumes?|turnover|results?|revenue|profits?|earnings|shares?|stock|market share|growth|open interest)\b", re.I)}
 
 
+# a market-cap band in everyday words: "small company shares", "smaller companies' stocks", "mid-sized companies" (explained answers on)
+_CAP_PLAIN = re.compile(r"\b(small|mid|large)(?:er|-sized| sized)? compan(?:y|ies)(?:'s|')?(?: (?:shares|stocks))?\b", re.I)
+
+
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
+    from .ladder import branch_rules
+    if branch_rules():
+        q = _CAP_PLAIN.sub(lambda m: m.group(1).lower() + " cap stocks", q)   # "small company shares" is small caps (#2923, the coordinator)
     hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q) and not (k in _NOT_THIS and _NOT_THIS[k].search(q))]
     if hit == ["invit", "reit"]:                            # both trusts asked: _reit sets one beside the other
         hit = ["reit"]

@@ -776,6 +776,40 @@ def leads_with_its_faq(question: str, text: str) -> bool:
     return any(_q_words(h) == asked for h in held)
 
 
+def _term_fits_context(question: str, t: Dict[str, Any]) -> bool:
+    """With the explained answers on: for "What is X on/in Y?" a Glossary meaning of X is given only when it speaks of Y (ladder's
+    _term_in_context rule); any other term, question, or the switch off, passes as before. Pure apart from the switch: tested."""
+    from .ladder import _CONTEXT_WORDS, asked_x_on_y, branch_rules
+    if not branch_rules():
+        return True
+    got = asked_x_on_y(question)
+    if not got:
+        return True
+    x, y = got
+    term = str(t.get("term") or "").lower()
+    if not all(w[:5] in term for w in re.findall(r"[a-z/&]{2,}", x.lower())):
+        return True                                                    # a term that is not X itself
+    stems = _CONTEXT_WORDS.get(y.lower()) or tuple(w[:5] for w in re.findall(r"[a-z]{3,}", y.lower()))
+    said = (term + " " + str(t.get("meaning") or "")).lower()
+    return any(s_ in said for s_ in stems)
+
+
+def _page_holds_context(question: str, page: Dict[str, Any]) -> bool:
+    """With the explained answers on: for "What is X on/in Y?" (ladder.asked_x_on_y) the page picked must name Y in its name or forms ("GST on
+    gold": the GST collections page does not); any other question, or the switch off, passes as before. Pure apart from the switch: tested."""
+    from .ladder import _CONTEXT_WORDS, asked_x_on_y, branch_rules
+    if not branch_rules():
+        return True
+    got = asked_x_on_y(question)
+    if not got:
+        return True
+    y = got[1].lower()
+    stems = _CONTEXT_WORDS.get(y) or tuple(w[:5] for w in re.findall(r"[a-z]{3,}", y))
+    said = " ".join([str(page.get("name") or ""), *_forms_of(page)]).lower()
+    xs = [w[:5] for w in re.findall(r"[a-z/&]{2,}", got[0].lower())]
+    return any(x in said for x in stems) and all(x in said for x in xs)     # the page names both: "lot size" and futures
+
+
 async def instead(gw: Any, question: str, res: Dict[str, Any], until: Optional[float] = None) -> Dict[str, Any]:
     """The rungs' reply, or the explanation in its place when that reply leaves a general question unanswered. Never raises."""
     try:
@@ -785,6 +819,8 @@ async def instead(gw: Any, question: str, res: Dict[str, Any], until: Optional[f
         page = pick_page(question, kind=kind)
         if not replaceable({**res, "question": question}, page):
             return res
+        if page is not None and not _page_holds_context(question, page):
+            return res                     # #2900 i (with the explained answers on): "GST on gold" is never the GST collections page
         gen = await answer(gw, question, (), until)
         if gen is None:
             return res
@@ -808,6 +844,7 @@ async def answer(gw: Any, question: str, who: Sequence[str] = (), until: Optiona
         page = pick_page(question, kind=kind)
         subj = " ; ".join(subjects_of(question, kind))
         terms = terms_in(subj)            # the meanings of what the question is about, never of a word elsewhere in it
+        terms = [t for t in terms if _term_fits_context(question, t)]       # #2900 i: "lot size in futures" is never the IPO's lot
         names = sides_of(question) if kind in ("diff", "choice") else None
         sides = side_meanings(names)
         if page is None and not (sides and all(sides)):

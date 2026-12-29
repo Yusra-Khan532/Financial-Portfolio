@@ -211,8 +211,23 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
     for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
         hit = idx.get(_gkey(cand))
         if hit:
-            return hit
+            return None if qualified_bare(cand, hit) else hit
     return None
+
+
+def qualified_bare(asked: str, entry: Dict[str, Any]) -> bool:
+    """The coordinator (29 Dec 2026, 16:27 IST): an entry whose name carries a qualifier in brackets ("Short selling (reported)", "Leverage
+    ratio (banking)") is not the plain meaning of the bare term, unless the bare term is one of its aliases. With the explained answers on
+    only. Pure over the data file: tested."""
+    from .ladder import branch_rules
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", str(entry.get("term") or ""))
+    if not m or not branch_rules():
+        return False
+    bare, qual = m.group(1), m.group(2)
+    aliases = {_gkey(a) for a in entry.get("aliases") or []}
+    if _gkey(qual) in aliases or len(qual.split()) > 2 or any(c.isupper() for c in qual) or _gkey(bare) in aliases:
+        return False                                  # a short form, an expansion or a synonym in the brackets: the plain meaning
+    return _gkey(asked) == _gkey(bare)
 
 
 _DEFINE = [re.compile(p, re.I) for p in (
@@ -515,9 +530,13 @@ def faq_match(question: str, lib: Library, levels: Sequence[str]) -> Optional[Pa
     q = {w for w in content(question) if w not in SOFT}
     if len(q) < 2:
         return None
-    best: List[Tuple[int, int, Pair]] = []
+    from .ladder import _WHICH_ASKED, _WHICH_ROW, branch_rules
+    which = bool(branch_rules() and _WHICH_ASKED.match(" ".join((question or "").split())))   # #2900 B3, switch on only: "Which countries
+    best: List[Tuple[int, int, Pair]] = []                                                  # ...?" is never a "How much ...?" pair
     for p in lib.pairs:
         if p.access not in levels:
+            continue
+        if which and not _WHICH_ROW.match(p.question.strip()):
             continue
         d = lib.docs.get(p.doc_id)
         if d is None:
