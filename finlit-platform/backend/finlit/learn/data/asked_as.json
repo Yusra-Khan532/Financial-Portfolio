@@ -236,6 +236,17 @@
    "Which sectors benefit when interest rates fall?",
    "Do property and car makers gain when rates fall?",
    "Which sectors gain from lower interest rates?"
+  ],
+  "What does the RBI do as India's central bank?": [
+   "What is the RBI's role as India's central bank?",
+   "What are the functions of the RBI, India's central bank?",
+   "What does India's central bank, the RBI, do?",
+   "What powers does the Reserve Bank of India have?",
+   "Who regulates banks and sets interest rates in India?",
+   "What is the Reserve Bank of India responsible for?",
+   "central bank of India role",
+   "Why is the RBI important?",
+   "What is a central bank's job in India?"
   ]
  },
  "B43": {
@@ -270,9 +281,10 @@
    "Are there any hidden charges on RBI Retail Direct?",
    "Is the markup on an RBI Retail Direct bid a fee?",
    "Who pays payment gateway charges on RBI Retail Direct?",
-   "RBI retail direct annual maintenance charge",
    "Does RBI Retail Direct have account fees?",
-   "RBI Retail Direct fee kitna hai"
+   "RBI Retail Direct fee kitna hai",
+   "Do I pay anything to use RBI Retail Direct?",
+   "RBI Retail Direct charges for investors"
   ],
   "How much can one person put into a state development loan auction?": [
    "maximum bid in an SDL auction for retail investors",
@@ -763,13 +775,15 @@
   ],
   "What does a bank merger mean for its shareholders?": [
    "What happens to my shares when two banks merge?",
-   "What is a share swap ratio in a merger?",
    "Do shareholders lose money in a bank amalgamation?",
    "bank merger effect on shareholders",
    "How many shares do I get when my bank is merged?",
    "What happens to acquiring bank shareholders in a merger?",
    "How does a bank merger swap ratio work?",
-   "Is a bank merger good or bad for shareholders?"
+   "Is a bank merger good or bad for shareholders?",
+   "What happens to my bank shares when two banks merge?",
+   "bank amalgamation effect on shares",
+   "swap ratio in a bank merger"
   ],
   "What is an NPA?": [
    "What does NPA stand for?",
@@ -1447,9 +1461,11 @@
    "What interest do sovereign gold bonds pay?",
    "sovereign gold bond meaning",
    "Who issues sovereign gold bonds?",
-   "How are SGBs redeemed?",
    "Is an SGB counted in grams of gold?",
-   "SGB kya hai"
+   "SGB kya hai",
+   "SGB meaning",
+   "How does a sovereign gold bond pay interest?",
+   "What are SGBs?"
   ],
   "Is gold a good hedge against inflation?": [
    "Does gold protect against inflation?",
@@ -1460,6 +1476,19 @@
    "Is the gold price linked to inflation?",
    "Can gold keep its value when inflation rises?",
    "Does gold always rise with inflation?"
+  ],
+  "What is digital gold?": [
+   "What is digital gold, and how does it work?",
+   "Is digital gold the same as a gold ETF?",
+   "How does buying gold online in an app work?",
+   "digital gold meaning",
+   "Who holds the gold when I buy digital gold?",
+   "Can I take delivery of digital gold?",
+   "digital gold kya hai",
+   "Is digital gold safe?",
+   "buying gold online in small amounts",
+   "digital gold app meaning",
+   "Where is my digital gold stored?"
   ]
  },
  "B59": {
@@ -2139,7 +2168,6 @@
    "SAFE vs convertible note",
    "How does a SAFE convert into equity?",
    "simple agreement for future equity explained",
-   "How does a convertible note turn into shares?",
    "Does a convertible note carry interest?",
    "When does a SAFE convert to shares?",
    "convertible note kya hota hai",
@@ -2557,6 +2585,16 @@
    "What P/B should a bank trade at for its ROE?",
    "Why are banks valued on P/B and ROE, not EV/EBITDA?",
    "Bank valuation using P/B against ROE"
+  ],
+  "What does it mean when a share trades at a premium?": [
+   "What does trading at a premium mean?",
+   "What does a premium to peers mean for a share?",
+   "Why does a share trade at a premium to others?",
+   "trading at a premium meaning",
+   "Why do some shares trade above their book value?",
+   "stock at a premium to its sector meaning",
+   "trades at a premium to peers",
+   "trading at a premium to similar companies"
   ]
  },
  "B78": {
@@ -2805,8 +2843,7 @@
    "Who gets the money from PSU disinvestment?",
    "What is an OFS in a PSU disinvestment?",
    "What happens when the government sells its stake in a PSU?",
-   "strategic sale of a PSU meaning",
-   "government stake sale effect on PSU stock"
+   "strategic sale of a PSU meaning"
   ],
   "What does GST mean for a company's prices and costs?": [
    "What does GST mean for a company's profit?",
@@ -2817,6 +2854,28 @@
    "Who really pays GST: the company or the customer?",
    "GST effect on company profit",
    "How does a GST rate change move share prices of companies?"
+  ],
+  "What is the Union Budget of the Indian government?": [
+   "What is the Union Budget of the government of India?",
+   "What happens in the Union Budget of the Indian government?",
+   "Why does the Indian government's Union Budget matter?",
+   "Union Budget meaning",
+   "When is the Budget presented?",
+   "What does the Finance Minister announce in the Budget?",
+   "annual financial statement of the government",
+   "Why is the Budget presented every year?",
+   "Union Budget explained",
+   "What does the government present on 1 February?"
+  ],
+  "What are PSU stocks?": [
+   "What is a PSU stock?",
+   "Which companies count as PSU stocks?",
+   "What does PSU mean in the share market?",
+   "PSU meaning in stocks",
+   "public sector undertaking shares",
+   "government company shares",
+   "What is a PSU bank?",
+   "PSU share kya hota hai"
   ]
  },
  "B82": {
@@ -3110,7 +3169,6 @@
    "How much capex has the government spent so far this year?",
    "Union Budget capital expenditure target",
    "Centre capex spent till October",
-   "What is the government's capex budget this year?",
    "How much of the capex budget has the government used?",
    "India capital expenditure budget and spending so far",
    "How much capex has the Centre spent out of ₹12.22 lakh crore?"
@@ -3673,11 +3731,11 @@
    "SIP meaning",
    "What is a systematic investment plan?",
    "How does a SIP work?",
-   "SIP full form",
    "SIP kya hai?",
    "What is SIP in mutual funds?",
    "How does a monthly SIP work in mutual funds?",
-   "Is SIP a mutual fund?"
+   "Is SIP a mutual fund?",
+   "What does SIP stand for?"
   ],
   "What happens to my mutual fund if the fund house shuts down?": [
    "Is my money safe if a mutual fund company closes?",
@@ -3748,7 +3806,6 @@
   ],
   "What is the minimum amount for a SIP?": [
    "What is the lowest SIP amount allowed?",
-   "Can I start a SIP with a small amount?",
    "SIP minimum amount",
    "Minimum monthly SIP amount",
    "Is ₹500 the minimum SIP?",
@@ -3778,6 +3835,51 @@
    "Is an ETF a passive fund?",
    "Difference between actively managed and passive funds",
    "Difference between active and passive funds"
+  ],
+  "Can I stop my SIP anytime?": [
+   "How do I stop a SIP?",
+   "Is there a penalty for stopping a SIP?",
+   "What happens to my units if I stop my SIP?",
+   "stop SIP meaning",
+   "cancel SIP online",
+   "Can I pause my SIP?",
+   "Does stopping a SIP cost anything?",
+   "How can I cancel my SIP?",
+   "Will I lose money if I stop my SIP?",
+   "stopping a SIP midway"
+  ],
+  "What happens if I miss a SIP instalment?": [
+   "What if my SIP instalment fails?",
+   "What happens if a SIP payment bounces?",
+   "Is there a penalty for a missed SIP?",
+   "SIP missed payment",
+   "insufficient balance on SIP date",
+   "Does a missed SIP cancel the SIP?",
+   "What if there is no money in my account on SIP date?",
+   "SIP instalment failed",
+   "missed SIP debit"
+  ],
+  "What are STP and SWP in mutual funds?": [
+   "What is an STP in mutual funds?",
+   "What is an SWP in mutual funds?",
+   "STP vs SWP: what is the difference?",
+   "systematic transfer plan meaning",
+   "How does an SWP give a monthly income?",
+   "STP from liquid fund to equity fund",
+   "How does an STP work?",
+   "SWP for monthly income from mutual funds",
+   "STP and SWP meaning"
+  ],
+  "How do I redeem my mutual fund units?": [
+   "How do I redeem a mutual fund?",
+   "How do I withdraw money from a mutual fund?",
+   "How do I take money out of my mutual fund?",
+   "mutual fund redemption process",
+   "How long does a mutual fund redemption take?",
+   "redeem mutual fund online",
+   "How do I sell my mutual fund units?",
+   "redeem mutual fund units",
+   "How do I cash out a mutual fund?"
   ]
  },
  "B92": {
@@ -3944,19 +4046,29 @@
    "Is my money safer in G-secs than in company bonds?",
    "credit risk in corporate bonds vs government bonds",
    "What does risk-free gilt-edged mean for a G-sec?"
+  ],
+  "What is a corporate FD (fixed deposit)?": [
+   "What is a corporate fixed deposit?",
+   "Corporate FD vs bank FD: what is the difference?",
+   "Is a corporate FD safe?",
+   "corporate fixed deposit meaning",
+   "company FD risk",
+   "NBFC fixed deposit meaning",
+   "company fixed deposit risks",
+   "What is a company deposit?",
+   "corporate FD meaning"
   ]
  },
  "B93": {
   "How do I apply for an IPO through UPI, and how is allotment decided?": [
    "How to apply for IPO using UPI",
-   "How is IPO allotment done for retail investors?",
    "How do I accept the UPI mandate for an IPO?",
    "Why didn't I get IPO allotment?",
    "Can I apply for an IPO from my broker app with UPI?",
    "IPO application via UPI step by step",
    "IPO allotment kaise hota hai?",
-   "How is allotment decided when an IPO is oversubscribed?",
-   "How is IPO allotment decided for retail applicants?"
+   "How is IPO allotment decided for retail applicants?",
+   "UPI mandate for IPO application"
   ],
   "What is an open offer, and when must an acquirer make one in India?": [
    "open offer meaning",
@@ -3994,7 +4106,6 @@
    "QIP matlab kya hai shares mein?"
   ],
   "What does the bonus issue or stock split mean for my holding?": [
-   "What happens to my shares in a stock split?",
    "What happens to my holding after a bonus issue?",
    "bonus vs split effect on my shares",
    "Does a stock split change the value of my holding?",
@@ -4030,7 +4141,6 @@
    "How is the buyback acceptance ratio calculated?",
    "How many of my shares will be accepted in a buyback?",
    "small shareholder reservation in buyback",
-   "What is the 15% retail quota in a buyback?",
    "What is the likely acceptance ratio in a buyback?",
    "How does a tender buyback acceptance ratio work?",
    "buyback acceptance ratio for small shareholders",
@@ -4050,7 +4160,6 @@
   "What is the difference between a stock exchange, a broker and a depository?": [
    "stock exchange vs broker vs depository",
    "Who holds my shares: broker, exchange or depository?",
-   "What is a depository participant?",
    "How do the exchange, broker and depository work together?",
    "difference between exchange, broker and depository",
    "What does a depository do compared with a broker and an exchange?",
@@ -4060,7 +4169,6 @@
   ],
   "What does the red herring prospectus say about the use of proceeds and risks?": [
    "red herring prospectus meaning",
-   "Where can I find the objects of the issue in an IPO?",
    "use of IPO proceeds in the prospectus",
    "What does objects of the issue mean?",
    "What should I look for in a red herring prospectus?",
@@ -4096,7 +4204,6 @@
    "How does an IPO work in India?",
    "How long does an IPO take from filing with SEBI to listing?",
    "IPO process in India step by step",
-   "IPO timeline from DRHP to listing day",
    "How does a company go public in India?",
    "IPO process kya hai India mein",
    "IPO stages: DRHP, RHP, bidding, allotment and listing",
@@ -4236,6 +4343,51 @@
    "What is the lock-in period after an IPO?",
    "SEBI lock-in rules for promoters",
    "lock-in for pre-IPO shareholders"
+  ],
+  "What happens to shareholders in a merger?": [
+   "What is a swap ratio in a merger?",
+   "What happens to my shares in a merger?",
+   "How does a swap ratio work in a merger?",
+   "merger effect on shareholders",
+   "share swap ratio meaning",
+   "What happens to my shares when two companies merge?",
+   "Do I get new shares in a merger?",
+   "How is the share exchange ratio decided in a merger?",
+   "merger share exchange"
+  ],
+  "How do I check IPO allotment status?": [
+   "How can I check my IPO allotment?",
+   "Where do I check IPO allotment status?",
+   "When is IPO allotment status out?",
+   "IPO allotment status check",
+   "IPO allotment kaise check kare",
+   "Did I get the IPO: how do I know?",
+   "registrar website IPO allotment",
+   "How to know if I got IPO shares?",
+   "Where is the IPO allotment result?",
+   "IPO allotment result check"
+  ],
+  "What is the retail quota in an IPO?": [
+   "What is the retail portion in an IPO?",
+   "How much of an IPO is reserved for retail investors?",
+   "What is the IPO quota for small investors?",
+   "IPO retail quota meaning",
+   "retail investor category in IPO",
+   "What are the RII, NII and QIB quotas in an IPO?",
+   "35% retail quota IPO",
+   "Who counts as a retail investor in an IPO?"
+  ],
+  "Can allotted IPO shares be sold on their first trading day?": [
+   "Can I exit IPO shares on the first day of trading?",
+   "Can allotted IPO shares be sold on the first day?",
+   "Can I make a sale of IPO shares on listing day?",
+   "IPO listing day sale",
+   "Can I sell IPO shares on listing day?",
+   "listing day exit from an IPO",
+   "When do IPO shares start trading?",
+   "Can I exit an IPO on the first day of listing?",
+   "When can I sell my IPO shares?",
+   "IPO shares sale on day one"
   ]
  },
  "B94": {
@@ -4428,12 +4580,12 @@
    "limit order meaning",
    "Difference between market and limit order",
    "When should I use a limit order?",
-   "Is a limit order filled only at my price or better?",
-   "Does a market order fill at the lowest price on offer?"
+   "Does a market order fill at the lowest price on offer?",
+   "market order vs limit order meaning",
+   "What is a limit price in an order?"
   ],
   "What are circuit limits (price bands) in stocks?": [
    "What is upper circuit and lower circuit?",
-   "Why can't I trade a stock that hit its circuit?",
    "circuit limit meaning",
    "What are circuit limits in stocks?",
    "What are price bands in stocks?",
@@ -4506,6 +4658,85 @@
    "What does the contract note show for a sale of shares?",
    "selling shares charges in India",
    "Kitna charge lagta hai shares bechne par?"
+  ],
+  "What is a DP ID and client ID?": [
+   "What is a DP ID?",
+   "What is a client ID in a demat account?",
+   "Where do I find my DP ID and client ID?",
+   "DP ID meaning",
+   "What is the BO ID of a demat account?",
+   "client ID vs DP ID",
+   "Where is the demat account number shown?",
+   "client ID meaning in a demat account",
+   "DP ID and client ID difference",
+   "What is a beneficiary owner ID?"
+  ],
+  "What is a nominee in a demat account, and why add one?": [
+   "What is a nominee in a demat account?",
+   "Why should I add a nominee to my demat account?",
+   "How do I add a nominee to my demat account?",
+   "demat nominee meaning",
+   "Can I change the nominee on my demat account?",
+   "Is adding a nominee to a demat account needed?",
+   "nominee kya hota hai demat mein",
+   "Should I add a nominee to my demat account?",
+   "Who is a nominee for shares?",
+   "nomination in a demat account"
+  ],
+  "What is a discount broker?": [
+   "What is a discount stockbroker?",
+   "Discount broker vs full-service broker: what is the difference?",
+   "What is a full-service broker?",
+   "discount broker meaning",
+   "Is a discount broker safe?",
+   "flat fee broker meaning",
+   "Why are discount brokers cheaper?",
+   "low-cost broker meaning",
+   "Discount broker or full-service broker: which charges less?",
+   "What does a full-service broker offer?"
+  ],
+  "How do I transfer shares from one demat account to another?": [
+   "How do I move shares to another demat account?",
+   "How do I transfer shares between demat accounts?",
+   "How do I move shares to my new broker's demat account?",
+   "transfer shares demat to demat",
+   "Can I move shares from one broker to another?",
+   "How do I shift my shares to a new broker?",
+   "shift shares between demat accounts",
+   "transfer of shares to a family member's demat account",
+   "How do I close one demat account and move the shares?"
+  ],
+  "Why didn't my order get executed?": [
+   "Why was my order not executed?",
+   "Why is my share order not executed?",
+   "Why did my limit order not get filled?",
+   "order not executed reason",
+   "Why was my share order rejected?",
+   "Why didn't my limit order go through?",
+   "order executed kyun nahi hua",
+   "Why was my buy order not filled?",
+   "order not filled reason",
+   "Why did my order lapse at the close?"
+  ],
+  "What is an after market order (AMO)?": [
+   "What is an AMO order?",
+   "Can I place an order after market hours?",
+   "What is an AMO in the share market?",
+   "AMO meaning",
+   "after market order meaning",
+   "When does an AMO get executed?",
+   "AMO order kya hai",
+   "order after 3:30 pm meaning"
+  ],
+  "What are the annual charges on a demat account?": [
+   "What is the annual maintenance charge on a demat account?",
+   "How much does a demat account cost a year?",
+   "What is the AMC on a demat account?",
+   "demat AMC charges",
+   "demat account yearly fee",
+   "Why was money deducted from my demat account every year?",
+   "Is there a free demat account?",
+   "annual maintenance charge meaning"
   ]
  },
  "B99": {
