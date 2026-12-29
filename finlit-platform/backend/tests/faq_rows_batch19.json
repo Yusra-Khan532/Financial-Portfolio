@@ -91,7 +91,8 @@
    ],
    "facts": [
     "outside trading hours",
-    "9:15 am to 3:30 pm IST",
+    "in force from 7 Dec 2026",
+    "3:30 pm to 3:40 pm",
     "A limit price keeps an AMO"
    ],
    "first": "An after market order (AMO) is an order placed with a broker outside trading hours, which the broker sends to the exchange when the next session opens; it is then treated like any other order placed at that time."
@@ -272,6 +273,7 @@
    "facts": [
     "vault on the buyer's behalf",
     "contract with a private seller",
+    "SEBI said on 8 Nov 2025",
     "held nowhere on FinLit"
    ],
    "first": "Digital gold is gold bought online in small amounts through an app or website, with the seller holding the matching physical gold in a vault on the buyer's behalf."

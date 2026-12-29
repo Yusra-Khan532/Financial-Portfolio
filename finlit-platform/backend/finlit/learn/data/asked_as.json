@@ -848,11 +848,11 @@
    "total world forex reserves",
    "How much foreign exchange reserves does the world hold?",
    "global foreign exchange reserves size",
-   "How big are India's foreign exchange reserves?",
-   "How much gold is in India's forex reserves?",
    "world forex reserves in trillion dollars",
    "How big are global forex reserves?",
-   "How large are world foreign exchange reserves in dollars?"
+   "How large are world foreign exchange reserves in dollars?",
+   "What is the total size of global foreign exchange reserves?",
+   "How much do central banks hold in reserves worldwide?"
   ],
   "Do exchange rates change the dollar's share?": [
    "exchange rate effect on dollar reserve share",
@@ -910,7 +910,8 @@
    "India current account deficit today vs 1991",
    "How much bigger are India's reserves now than in 1991?",
    "India's reserves today compared with $5.8 billion in 1991",
-   "forex reserves today vs 1991 kitna farak hai?"
+   "forex reserves today vs 1991 kitna farak hai?",
+   "How large are India's reserves now?"
   ],
   "What signs show a country's external position is weakening?": [
    "How can I tell if India's external position is getting weaker?",
