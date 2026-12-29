@@ -273,7 +273,8 @@
    "How to buy G-secs through RBI Retail Direct portal?",
    "Steps to buy government bonds on RBI Retail Direct",
    "Can I buy T-bills through RBI Retail Direct?",
-   "Buying government securities on rbiretaildirect.org.in"
+   "Buying government securities on rbiretaildirect.org.in",
+   "What is the minimum to invest in RBI Retail Direct?"
   ],
   "Is there a fee for RBI Retail Direct?": [
    "RBI Retail Direct charges",
@@ -876,6 +877,17 @@
    "Why do provisions cut a bank's profit?",
    "bad loans and bank capital",
    "How do bad loans affect a bank's results?"
+  ],
+  "Why do smaller banks often pay higher FD rates?": [
+   "Why do small finance banks give higher interest on FDs?",
+   "Why is the FD rate higher at small banks?",
+   "Are higher FD rates at small banks risky?",
+   "small finance bank fd rate high why",
+   "Why do some banks offer much higher deposit rates?",
+   "Is an FD in a small bank safe?",
+   "Why do new banks pay more interest on deposits?",
+   "higher fd interest small bank",
+   "Why do big banks pay less on FDs?"
   ]
  },
  "B50": {
@@ -1462,7 +1474,8 @@
    "FPI investor group limit",
    "What is the FPI framework in India?",
    "What is the FPI investment limit per investor under SEBI rules?",
-   "What is the 10% limit per FPI under SEBI FPI Regulations 2019?"
+   "What is the 10% limit per FPI under SEBI FPI Regulations 2019?",
+   "What is the limit on a foreign investor's stake in a listed company?"
   ],
   "What can a company do at GIFT City that it cannot do onshore?": [
    "What is GIFT City IFSC?",
@@ -1559,6 +1572,18 @@
    "Why do people turn to gold in bad times?",
    "Why does gold rise when markets fall?",
    "Does gold go up in a recession?"
+  ],
+  "Why do gold and shares often move differently?": [
+   "Why does gold go up when shares fall?",
+   "Why are gold and equity not linked?",
+   "Do gold and shares rise together?",
+   "gold vs stock market relation",
+   "Why does gold fall when shares rise?",
+   "gold aur share market ka relation",
+   "Can gold and shares fall together?",
+   "Why does gold behave differently from shares?",
+   "Does gold move opposite to shares?",
+   "How are gold prices and share prices related?"
   ]
  },
  "B59": {
@@ -2566,6 +2591,28 @@
    "Is there a recession in India now?",
    "two quarters of negative GDP growth meaning",
    "Is India heading for a recession?"
+  ],
+  "Does India export more than it imports?": [
+   "Does India import more than it exports?",
+   "Does India earn more from exports than it pays for imports?",
+   "Why does India import more goods than it exports?",
+   "How much more does India import than it exports?",
+   "Does India import more goods than it exports?",
+   "Is India a net importer of goods?",
+   "What is the gap between India's exports and imports?",
+   "India's exports versus imports",
+   "How do services reduce India's trade gap?"
+  ],
+  "What is a debt trap for a country?": [
+   "What does it mean when a country is in a debt trap?",
+   "How does a country fall into a debt trap?",
+   "What is a sovereign debt trap?",
+   "debt trap meaning country",
+   "What happens when a country cannot repay its debt?",
+   "Why do countries keep borrowing to repay debt?",
+   "debt trap kya hota hai",
+   "How do countries get stuck in debt?",
+   "When does a country's debt become a trap?"
   ]
  },
  "B73": {
@@ -3168,6 +3215,28 @@
    "What is the LTCG tax on listed shares held over 12 months?",
    "long term capital gains tax on equity above ₹1.25 lakh",
    "Is tax on shares different from tax on salary?"
+  ],
+  "Is tax due on shares sold at a loss?": [
+   "Is there tax on selling shares at a loss?",
+   "Is capital gains tax due on a loss?",
+   "Is tax due if I make a sale at a loss?",
+   "loss on shares tax",
+   "capital loss carry forward",
+   "Is there tax on a loss from shares?",
+   "How is a loss on shares treated in tax?",
+   "Can a share loss reduce my tax?"
+  ],
+  "How are units from a systematic investment plan taxed?": [
+   "When is tax paid on a SIP?",
+   "Is tax due on SIP units every year?",
+   "How is tax on a SIP worked out?",
+   "Is SIP return taxed every year?",
+   "How are SIP gains taxed?",
+   "sip tax every year",
+   "sip capital gains tax",
+   "sip pe tax kab lagta hai",
+   "Is SIP tax free?",
+   "tax on sip redemption"
   ]
  },
  "B83": {
@@ -3435,6 +3504,19 @@
    "defence shares kyun badhte hain",
    "government defence orders effect on shares",
    "defence order inflow meaning"
+  ],
+  "What does a weak rupee do to IT companies?": [
+   "Do IT companies gain from a weak rupee?",
+   "Why do IT exporters like a weak rupee?",
+   "How does a weak rupee help IT companies?",
+   "rupee depreciation it sector",
+   "Does a strong rupee hurt IT companies?",
+   "rupee girne se it company ko fayda",
+   "How do IT companies gain when the rupee weakens?",
+   "Why does a weaker rupee help IT firms?",
+   "Does rupee depreciation help Infosys and TCS?",
+   "How does the rupee affect IT company profits?",
+   "Do Indian IT firms earn more when the rupee falls?"
   ]
  },
  "B86": {
@@ -3596,6 +3678,17 @@
    "weak rupee effect on exporters and importers",
    "Who loses when the rupee depreciates?",
    "Does a falling rupee hurt importers?"
+  ],
+  "What drags the rupee down?": [
+   "What drags the Indian rupee down?",
+   "Which things drag the rupee down?",
+   "What pulls the rupee lower?",
+   "What brings the rupee down?",
+   "Which factors drag the rupee down?",
+   "What pulls the rupee down?",
+   "What drags down the value of the rupee?",
+   "Which forces push the rupee lower?",
+   "rupee down kyun jata hai"
   ]
  },
  "B88": {
@@ -3801,6 +3894,17 @@
    "Why does my credit score matter to lenders?",
    "What is a CIBIL score and why does it matter?",
    "What is a credit score and why do lenders check it?"
+  ],
+  "How is inflation measured in India?": [
+   "Who publishes India's inflation figure?",
+   "How does India measure inflation?",
+   "Who measures inflation in India?",
+   "how is inflation calculated in india",
+   "What does the consumer price index measure?",
+   "What is the base year of India's CPI?",
+   "cpi kaise calculate hota hai",
+   "What does India's inflation figure measure?",
+   "Who calculates inflation in India?"
   ]
  },
  "B91": {
@@ -4173,6 +4277,144 @@
    "mera SIP loss mein kyun hai",
    "Does a SIP lose money in a falling market?",
    "Why is my SIP worth less than I paid in?"
+  ],
+  "What are multi cap and flexi cap funds?": [
+   "What is a multi cap fund?",
+   "What is a flexi cap fund?",
+   "What is the difference between multi cap and flexi cap funds?",
+   "multi cap vs flexi cap",
+   "flexi cap fund meaning",
+   "Is a multi cap fund riskier than a flexi cap fund?",
+   "How is a flexi cap fund different from a multi cap fund?",
+   "What does a flexi cap fund invest in?",
+   "What does a multi cap fund invest in?",
+   "How is a large-cap fund different from a flexi-cap fund?",
+   "large cap vs flexi cap fund"
+  ],
+  "What do large cap, mid cap and smaller company mutual funds invest in?": [
+   "What is a large cap fund?",
+   "What is a small cap mutual fund?",
+   "What is a mid cap fund?",
+   "large cap vs mid cap vs small cap fund",
+   "Is a mid cap fund risky?",
+   "Which is safer, a large cap or small cap fund?",
+   "What does a small cap fund invest in?",
+   "What does a mid cap fund invest in?",
+   "Are small cap funds riskier than large cap funds?",
+   "How much does a large cap fund keep in large caps?"
+  ],
+  "What is a balanced advantage fund?": [
+   "What is a dynamic asset allocation fund?",
+   "How does a balanced advantage fund work?",
+   "Why does a balanced advantage fund move between equity and debt?",
+   "balanced advantage fund meaning",
+   "Is a balanced advantage fund safe?",
+   "balanced advantage vs hybrid fund",
+   "What is a balanced advantage fund in simple words?",
+   "Is a balanced advantage fund a hybrid fund?"
+  ],
+  "How are ETFs different from mutual funds?": [
+   "What is the difference between an ETF and a mutual fund?",
+   "ETF or index fund, what is the difference?",
+   "How is an ETF bought?",
+   "etf vs mutual fund",
+   "etf vs index fund",
+   "Is an ETF a mutual fund?",
+   "Is an index fund the same as an ETF?",
+   "Is an ETF better than a mutual fund?",
+   "How does an ETF trade on the exchange?"
+  ],
+  "Why is my fund's NAV different from another fund's NAV?": [
+   "Why are NAVs of two funds different?",
+   "Is a fund with a higher NAV more expensive?",
+   "Why is one fund's NAV ₹20 and another's ₹500?",
+   "nav difference between funds",
+   "Why is a new fund's NAV ₹10?",
+   "Does NAV matter when choosing a fund?",
+   "Why do funds have different NAVs?",
+   "Does a higher NAV mean a better fund?"
+  ],
+  "What is an international fund?": [
+   "What is an overseas fund?",
+   "What is an international mutual fund?",
+   "international mutual fund meaning",
+   "international fund meaning",
+   "What is a global fund in India?",
+   "What is a fund that invests outside India?",
+   "What is a foreign equity fund?",
+   "How is an international fund taxed?",
+   "What does an overseas fund invest in?",
+   "Does the rupee affect international funds?"
+  ],
+  "Can I top up or step up a systematic investment plan?": [
+   "How do I top up my SIP?",
+   "What is a step-up SIP?",
+   "How do I step up my SIP?",
+   "Can I increase my SIP amount?",
+   "Can I top up my SIP?",
+   "How do I increase my SIP?",
+   "sip amount increase",
+   "step up sip how it works",
+   "Can I raise my SIP every year?",
+   "Can I add more money to my SIP?"
+  ],
+  "Does a fund's size matter?": [
+   "Does fund size affect returns?",
+   "Does the size of a mutual fund matter?",
+   "Why does fund size matter?",
+   "Is a bigger fund better?",
+   "Does fund size matter?",
+   "big fund vs small fund",
+   "large aum good or bad",
+   "Does a large fund perform better?",
+   "Is a very large small cap fund a problem?",
+   "Is fund size important when picking a fund?"
+  ],
+  "What do alpha, beta and standard deviation say about a fund?": [
+   "What is alpha in mutual funds?",
+   "What is standard deviation of a fund?",
+   "What does standard deviation show for a fund?",
+   "alpha beta mutual fund meaning",
+   "Is a high beta fund risky?",
+   "sharpe alpha beta explained",
+   "What is alpha in a mutual fund?",
+   "What is a good alpha for a fund?",
+   "What does beta mean for a fund?",
+   "How do I read a fund's risk ratios?"
+  ],
+  "What is an NFO in mutual funds?": [
+   "What is a new fund offer?",
+   "Is an NFO cheaper than an existing fund?",
+   "How does an NFO work?",
+   "nfo meaning",
+   "new fund offer kya hai",
+   "nfo at 10 rupees",
+   "nfo vs existing fund",
+   "Why do fund houses launch NFOs?",
+   "Is an NFO better than an existing fund?",
+   "What is the NFO price of a fund?"
+  ],
+  "How do I see all my mutual funds in one place?": [
+   "How do I track all my mutual funds?",
+   "What is a CAS statement?",
+   "Where can I see all my investments together?",
+   "all mutual funds one statement",
+   "cas statement meaning",
+   "consolidated account statement how to get",
+   "Where can I see all my investments?",
+   "How can I see every fund I own?",
+   "How do I get my consolidated account statement?"
+  ],
+  "Can a diversified mutual fund become worthless?": [
+   "Can I lose all my money in a mutual fund?",
+   "Can a mutual fund become zero?",
+   "Can my mutual fund lose all its value?",
+   "Has any mutual fund gone to zero?",
+   "Can a mutual fund go to zero?",
+   "Is it possible to lose everything in a mutual fund?",
+   "Can an equity mutual fund become worthless?",
+   "What is the most a diversified fund can lose?",
+   "Is it possible for a mutual fund to lose all its money?"
   ]
  },
  "B92": {
@@ -4361,7 +4603,8 @@
    "debt fund mein loss ho sakta hai?",
    "Can a debt fund fall in value?",
    "Why did my bond fund fall?",
-   "Why did my debt fund give negative returns?"
+   "Why did my debt fund give negative returns?",
+   "What happens to a debt fund when interest rates rise?"
   ],
   "Are bonds safer than shares?": [
    "Is it safer to put money in bonds than in shares?",
@@ -4372,6 +4615,16 @@
    "Why are bonds considered less risky than equity?",
    "bond or share, which is less risky",
    "Why is a bond less risky than equity?"
+  ],
+  "Why do people invest in government bonds?": [
+   "Why do people put money in government bonds?",
+   "Why do people prefer government bonds?",
+   "Why do pension funds invest in government bonds?",
+   "Who invests in government bonds and why?",
+   "Why do banks keep government bonds?",
+   "Why do investors choose government bonds?",
+   "What makes people invest in G-secs?",
+   "What do government bonds offer an investor?"
   ]
  },
  "B93": {
@@ -4713,6 +4966,61 @@
    "share split ka reason",
    "Is a stock split good for shareholders?",
    "What is the benefit of a share split?"
+  ],
+  "How much money is needed to apply for an IPO?": [
+   "What is the minimum money needed to apply for an IPO?",
+   "What is the minimum lot in an IPO?",
+   "How much do I need to apply for an IPO?",
+   "how much money for one ipo lot",
+   "What is the smallest bid in an IPO?",
+   "What is the minimum amount to apply in an IPO?",
+   "How many lots can a retail investor apply for in an IPO?",
+   "How is the IPO lot size decided?",
+   "Can I apply for just one share in an IPO?",
+   "How much money do I need for an IPO?"
+  ],
+  "Why do some IPOs open far above their issue price?": [
+   "Why do some IPOs list at a big premium?",
+   "Why did the IPO open so much higher than its price?",
+   "Why do some IPO shares rise sharply when they list?",
+   "ipo listing gain reason",
+   "why ipo price goes up on listing",
+   "Why do some IPOs list below the issue price?",
+   "Why do IPO prices rise after listing?",
+   "What causes a big listing gain in an IPO?",
+   "Why do IPOs list above the issue price?"
+  ],
+  "Why didn't my dividend arrive in my bank account?": [
+   "Why didn't I get the dividend?",
+   "How do I get a dividend in my bank account?",
+   "When is a dividend paid into the bank?",
+   "dividend not received what to do",
+   "dividend credited to which account",
+   "dividend kab milta hai",
+   "I purchased the share before the record date but got no dividend",
+   "I did not receive my dividend",
+   "How long does a dividend take to reach my account?",
+   "Where is my dividend money?"
+  ],
+  "Why are small company shares on the SME platform riskier?": [
+   "Are SME IPOs risky?",
+   "What is the difference between an SME IPO and a main board IPO?",
+   "How are SME shares different from main board shares?",
+   "sme ipo risk",
+   "sme ipo vs mainboard ipo",
+   "What is risky about SME stocks?",
+   "Are SME shares harder to trade?",
+   "Why are SME stocks so volatile?"
+  ],
+  "What happens to shareholders if a company goes bankrupt?": [
+   "What happens if I own a share and the company goes bankrupt?",
+   "Do shareholders get anything if a company goes bust?",
+   "What happens to shares under insolvency?",
+   "company bankrupt share value",
+   "What happens to my shares if the company goes bankrupt?",
+   "Are shares worthless after bankruptcy?",
+   "What happens to shares of a company in insolvency?",
+   "Do shareholders lose everything in insolvency?"
   ]
  },
  "B94": {
@@ -4860,7 +5168,6 @@
    "futures loss more than margin",
    "margin call in futures meaning",
    "Can I lose more than my margin in futures?",
-   "What is a margin call?",
    "Why does my broker ask for more margin?",
    "Can futures losses exceed the margin?"
   ],
@@ -5152,7 +5459,8 @@
    "demat account yearly fee",
    "Why was money deducted from my demat account every year?",
    "Is there a free demat account?",
-   "annual maintenance charge meaning"
+   "annual maintenance charge meaning",
+   "Why does my broker charge an annual fee?"
   ],
   "Why do share prices fall on bad news?": [
    "stock market falls on bad news why",
@@ -5185,6 +5493,104 @@
    "What decides the closing price on NSE?",
    "closing auction session meaning",
    "Who decides the closing price of a stock?"
+  ],
+  "When is the Indian share market open for trading?": [
+   "When does the stock market open?",
+   "When does the stock market open in India?",
+   "What days is the share market open?",
+   "What are market timings in India?",
+   "nse bse trading hours",
+   "share market opening time",
+   "pre open session time",
+   "F&O trading hours India",
+   "At what time does the share market open in India?",
+   "What time does trading start in India?"
+  ],
+  "Can I trade shares on a Saturday or a market holiday?": [
+   "Is the stock market open on Saturday?",
+   "Can I trade on a market holiday?",
+   "What is a trading holiday?",
+   "stock market holiday trading",
+   "saturday share market open",
+   "Can I place an order on Sunday?",
+   "Are there trading sessions on holidays?",
+   "Is the market open on weekends?",
+   "Does the stock market open on public holidays?",
+   "Is the share market open on Sunday?"
+  ],
+  "What do I do if I forget my broker app's password?": [
+   "I forgot my demat password, what do I do?",
+   "How do I reset my trading account password?",
+   "How do I reset my broker login?",
+   "demat password reset",
+   "trading account login problem",
+   "forgot broker app password",
+   "I am locked out of my broker app",
+   "Forgot my trading PIN, what should I do?",
+   "How do I recover my trading account login?",
+   "My trading account is locked, what now?"
+  ],
+  "Who gets a person's shares after they die?": [
+   "What happens to my demat account if I die?",
+   "How are shares passed on after death?",
+   "How are shares transferred to a nominee after death?",
+   "shares after death of holder",
+   "demat account death claim",
+   "What happens to shares when the holder dies?",
+   "Who gets my shares when I die?",
+   "What documents are needed to claim a dead person's shares?",
+   "How does a nominee get the shares after death?",
+   "How do legal heirs claim shares?"
+  ],
+  "Why does a share's price on a website differ from my broker's app?": [
+   "Why is the share price different on my app and on Google?",
+   "Why do two apps show different share prices?",
+   "Why is the price on a website delayed?",
+   "share price different on different apps",
+   "live price vs website price",
+   "delayed share price meaning",
+   "Why does my broker app show a different price?",
+   "Why is the share price delayed on some sites?",
+   "Why does Google show a different share price?",
+   "Why do prices differ between my app and the news?"
+  ],
+  "Why can't I get out of a share that is stuck falling every day?": [
+   "Why can't I exit a share stuck in lower circuit?",
+   "Why can't I exit a falling stock?",
+   "Why is my order to make a sale stuck in a falling share?",
+   "Why can't I get rid of a share that keeps falling?",
+   "Why does a lower circuit share not get sold?",
+   "What do I do if a share is stuck at the lower circuit?",
+   "What happens when a share keeps hitting its lower limit?",
+   "Why can't I exit a share that falls every day?",
+   "Why is it hard to exit a share in free fall?",
+   "Why does nobody purchase a share that keeps falling?"
+  ],
+  "How do I check a stockbroker's registration?": [
+   "How can I tell if a stockbroker is fake?",
+   "How do I check a broker's registration number?",
+   "How do I check if a broker is SEBI registered?",
+   "How to check if a broker is registered with SEBI?",
+   "Where can I check a broker's SEBI registration?",
+   "sebi registered broker check",
+   "How to verify a stockbroker?",
+   "Is my broker SEBI registered?",
+   "How do I know if a broker is real?",
+   "How do I check that a broker or adviser is registered with SEBI?",
+   "Is my broker or adviser registered with SEBI?"
+  ],
+  "What is the margin trading facility (MTF), and what is a margin call?": [
+   "What is MTF in trading?",
+   "What is a margin call?",
+   "How does MTF work?",
+   "What is margin funding for shares?",
+   "mtf meaning share market",
+   "margin trading facility interest",
+   "margin call meaning",
+   "How does margin funding work when purchasing shares?",
+   "margin funding meaning",
+   "How much interest is charged on MTF?",
+   "Is MTF risky?"
   ]
  },
  "B99": {
@@ -5292,6 +5698,50 @@
    "Does a good past record mean good returns ahead?",
    "Why can't I count on past returns?",
    "Is a past return a guarantee?"
+  ],
+  "What is the safest investment in India?": [
+   "Which investment has no risk?",
+   "Where is money safest in India?",
+   "Which investment is safest?",
+   "What is a risk-free investment?",
+   "safest investment india",
+   "risk free investment",
+   "sabse safe investment",
+   "Is an FD the safest investment?",
+   "What is the least risky investment?",
+   "What is the safest place to keep savings?"
+  ],
+  "Is it better to repay a loan or invest the money?": [
+   "Should I pay off my loan or invest?",
+   "Repay home loan early or invest?",
+   "Is it smart to invest while I have a loan?",
+   "prepay loan or invest",
+   "loan vs investment",
+   "credit card debt or invest",
+   "Repay loan early or invest money?",
+   "Should I prepay my home loan or invest?"
+  ],
+  "How do I plan for a goal like retirement or a child's education?": [
+   "How do I plan for retirement?",
+   "What is financial planning?",
+   "How much should I save for my child's education?",
+   "financial goal planning",
+   "retirement planning steps",
+   "child education planning",
+   "goal based investing",
+   "How do I set a financial goal?",
+   "How do I plan for a big expense years away?",
+   "How do I save for my child's education?"
+  ],
+  "What is averaging down, and what are its risks?": [
+   "What is averaging down?",
+   "What does averaging down mean in stocks?",
+   "How does averaging lower my cost?",
+   "averaging down meaning",
+   "average down shares risk",
+   "Is averaging down a good idea?",
+   "What is averaging in shares?",
+   "What happens if I keep averaging a falling share?"
   ]
  },
  "B100": {
@@ -5521,15 +5971,15 @@
    "Why do some companies never pay a dividend?",
    "Why do some firms never pay dividends?",
    "Why do certain companies never pay dividends?",
-   "why no dividend from profitable company",
-   "companies that don't pay dividends why",
    "why do some shares never give dividend",
    "why do companies skip dividends",
-   "company never paid dividend why",
    "why don't growth companies pay dividends",
    "Why don't some companies pay dividends?",
    "Why do some profitable companies pay no dividend?",
-   "Why does a profitable company not pay a dividend?"
+   "Why does a profitable company not pay a dividend?",
+   "Why do young companies pay no dividend?",
+   "Why would a profitable company skip its dividend?",
+   "Do all companies pay dividends?"
   ],
   "Why do some companies pay high dividends?": [
    "Why do companies pay high dividends?",

@@ -1,0 +1,1126 @@
+{
+ "rows": [
+  {
+   "id": "BHB-002",
+   "home": "B93",
+   "q": "How much money is needed to apply for an IPO?",
+   "alt": [
+    "What is the minimum money needed to apply for an IPO?",
+    "What is the minimum lot in an IPO?",
+    "How much do I need to apply for an IPO?"
+   ],
+   "facts": [
+    "top of the price band",
+    "₹15,000",
+    "₹2 lakh"
+   ],
+   "first": "An IPO's lot is the smallest number of shares a bid can be for, set for each issue, so the least amount needed to apply is the price of one lot at the top of the price band."
+  },
+  {
+   "id": "BHB-003",
+   "home": "B93",
+   "q": "Why do some IPOs open far above their issue price?",
+   "alt": [
+    "Why do some IPOs list at a big premium?",
+    "Why did the IPO open so much higher than its price?",
+    "Why do some IPO shares rise sharply when they list?"
+   ],
+   "facts": [
+    "special pre-open session",
+    "unofficial"
+   ],
+   "first": "Some IPOs open far above their issue price when demand for the shares is larger than the shares on offer: many bidders get few or no shares in the allotment, and some of them, along with new buyers, bid for the shares once trading opens."
+  },
+  {
+   "id": "BHB-004",
+   "home": "B93",
+   "q": "Why didn't my dividend arrive in my bank account?",
+   "alt": [
+    "Why didn't I get the dividend?",
+    "How do I get a dividend in my bank account?",
+    "When is a dividend paid into the bank?"
+   ],
+   "facts": [
+    "record date",
+    "ex-date is the record date itself",
+    "registrar"
+   ],
+   "first": "A dividend that does not arrive has usually gone astray in one of two ways: the share was purchased too late to be on the company's list of shareholders, or the bank details linked to the demat account are wrong."
+  },
+  {
+   "id": "BHB-005",
+   "home": "B93",
+   "q": "Why are small company shares on the SME platform riskier?",
+   "alt": [
+    "Are SME IPOs risky?",
+    "What is the difference between an SME IPO and a main board IPO?",
+    "How are SME shares different from main board shares?"
+   ],
+   "facts": [
+    "NSE Emerge and BSE SME",
+    "three years after listing"
+   ],
+   "first": "Shares of small and medium companies on the SME platforms usually carry more risk than main board shares because the companies are smaller and their shares trade far less, as FinLit's Glossary entry on SME IPOs explains, which also notes the lighter rules for them."
+  },
+  {
+   "id": "BHB-006",
+   "home": "B93",
+   "q": "What happens to shareholders if a company goes bankrupt?",
+   "alt": [
+    "What happens if I own a share and the company goes bankrupt?",
+    "Do shareholders get anything if a company goes bust?",
+    "What happens to shares under insolvency?"
+   ],
+   "facts": [
+    "paid last",
+    "Insolvency and Bankruptcy Code"
+   ],
+   "first": "When a company goes bankrupt its shareholders are paid last, after lenders and other creditors, so they usually lose most or all of their money and the shares can become nearly worthless."
+  },
+  {
+   "id": "BHB-007",
+   "home": "B98",
+   "q": "When is the Indian share market open for trading?",
+   "alt": [
+    "When does the stock market open?",
+    "When does the stock market open in India?",
+    "What days is the share market open?"
+   ],
+   "facts": [
+    "until 3:30 pm",
+    "3:45 pm",
+    "15 Oct 2026"
+   ],
+   "first": "NSE and BSE are open for shares on weekdays that are not exchange holidays, from 9:00 am IST: a pre-open session until 9:15 am, then orders match continuously until 3:30 pm."
+  },
+  {
+   "id": "BHB-008",
+   "home": "B98",
+   "q": "Can I trade shares on a Saturday or a market holiday?",
+   "alt": [
+    "Is the stock market open on Saturday?",
+    "Can I trade on a market holiday?",
+    "What is a trading holiday?"
+   ],
+   "facts": [
+    "after market order",
+    "trading days"
+   ],
+   "first": "Shares cannot be traded on Saturdays, Sundays or exchange holidays, because NSE and BSE run sessions only on trading days; an order placed then can go in as an after market order, which reaches the exchange when the next session opens."
+  },
+  {
+   "id": "BHB-009",
+   "home": "B98",
+   "q": "What do I do if I forget my broker app's password?",
+   "alt": [
+    "I forgot my demat password, what do I do?",
+    "How do I reset my trading account password?",
+    "How do I reset my broker login?"
+   ],
+   "facts": [
+    "one-time password",
+    "CDSL or NSDL"
+   ],
+   "first": "A forgotten password for a broker's app is reset through the broker, usually from the app or its website with the registered mobile number or email and a one-time password; the shares stay where they are meanwhile."
+  },
+  {
+   "id": "BHB-011",
+   "home": "B98",
+   "q": "Who gets a person's shares after they die?",
+   "alt": [
+    "What happens to my demat account if I die?",
+    "How are shares passed on after death?",
+    "How are shares transferred to a nominee after death?"
+   ],
+   "facts": [
+    "transmission",
+    "death certificate"
+   ],
+   "first": "When a demat account's owner dies, the shares pass to the nominee, or to the legal heirs if there is no nominee, through a process called transmission."
+  },
+  {
+   "id": "BHB-012",
+   "home": "B98",
+   "q": "Why does a share's price on a website differ from my broker's app?",
+   "alt": [
+    "Why is the share price different on my app and on Google?",
+    "Why do two apps show different share prices?",
+    "Why is the price on a website delayed?"
+   ],
+   "facts": [
+    "minutes late",
+    "closing price"
+   ],
+   "first": "Two screens show different prices for a share mainly because of delay and exchange: many free websites show prices some minutes late, and a share trades on two exchanges, each with its own last price, so two screens can show two different last trades."
+  },
+  {
+   "id": "BHB-013",
+   "home": "B98",
+   "q": "Why can't I get out of a share that is stuck falling every day?",
+   "alt": [
+    "Why can't I exit a share stuck in lower circuit?",
+    "Why can't I exit a falling stock?",
+    "Why is my order to make a sale stuck in a falling share?"
+   ],
+   "facts": [
+    "queue up",
+    "circuit limits"
+   ],
+   "first": "A share that falls to the lowest price the exchange allows, day after day, finds few buyers: most traders want out, so orders to make a sale queue up at that price with almost no purchase orders against them."
+  },
+  {
+   "id": "BHB-014",
+   "home": "B98",
+   "q": "How do I check a stockbroker's registration?",
+   "alt": [
+    "How can I tell if a stockbroker is fake?",
+    "How do I check a broker's registration number?",
+    "How do I check if a broker is SEBI registered?"
+   ],
+   "facts": [
+    "registration number",
+    "SEBI Check",
+    "SCORES"
+   ],
+   "first": "A stockbroker is checked on SEBI's own website, which lists registered stock brokers and other intermediaries by name and registration number, and through SEBI Check, as the answer on who is allowed to give stock tips or investment advice explains."
+  },
+  {
+   "id": "BHB-015",
+   "home": "B98",
+   "q": "What is the margin trading facility (MTF), and what is a margin call?",
+   "alt": [
+    "What is MTF in trading?",
+    "What is a margin call?",
+    "How does MTF work?"
+   ],
+   "facts": [
+    "pledged",
+    "margin call",
+    "40% of the money"
+   ],
+   "first": "Under the margin trading facility (MTF) a broker lends part of the price of shares purchased, and the shares are pledged to it; interest is charged daily, and a margin call is the broker's demand for more money when the shares fall."
+  },
+  {
+   "id": "BHB-016",
+   "home": "B91",
+   "q": "What are multi cap and flexi cap funds?",
+   "alt": [
+    "What is a multi cap fund?",
+    "What is a flexi cap fund?",
+    "What is the difference between multi cap and flexi cap funds?"
+   ],
+   "facts": [
+    "25% each",
+    "65% in equity",
+    "26 Feb 2026"
+   ],
+   "first": "Multi cap and flexi cap funds both invest across large, mid and small companies: a multi cap fund keeps at least 25% each in large, mid and small caps, while a flexi cap fund keeps at least 65% in equity in any mix."
+  },
+  {
+   "id": "BHB-017",
+   "home": "B91",
+   "q": "What do large cap, mid cap and smaller company mutual funds invest in?",
+   "alt": [
+    "What is a large cap fund?",
+    "What is a small cap mutual fund?",
+    "What is a mid cap fund?"
+   ],
+   "facts": [
+    "at least 80%",
+    "at least 65%",
+    "first 100"
+   ],
+   "first": "Large cap, mid cap and small cap mutual funds each put most of their money into companies of one size: a large cap fund keeps at least 80% in large caps, and mid cap and small cap funds at least 65% in their own size."
+  },
+  {
+   "id": "BHB-018",
+   "home": "B91",
+   "q": "What is a balanced advantage fund?",
+   "alt": [
+    "What is a dynamic asset allocation fund?",
+    "How does a balanced advantage fund work?",
+    "Why does a balanced advantage fund move between equity and debt?"
+   ],
+   "facts": [
+    "dynamic asset allocation",
+    "26 Feb 2026"
+   ],
+   "first": "A balanced advantage fund moves its money between equity and debt as markets change, by its own model, instead of keeping a fixed mix; SEBI's circular of 26 Feb 2026 calls this category dynamic asset allocation, and FinLit's fund pages group the two names together."
+  },
+  {
+   "id": "BHB-019",
+   "home": "B91",
+   "q": "How are ETFs different from mutual funds?",
+   "alt": [
+    "What is the difference between an ETF and a mutual fund?",
+    "ETF or index fund, what is the difference?",
+    "How is an ETF bought?"
+   ],
+   "facts": [
+    "demat account",
+    "that day's NAV"
+   ],
+   "first": "An ETF is a fund whose units trade on the stock exchange at prices that move through the day, purchased through a demat account like a share, while an ordinary mutual fund's units are bought from the fund house at that day's NAV."
+  },
+  {
+   "id": "BHB-020",
+   "home": "B91",
+   "q": "Why is my fund's NAV different from another fund's NAV?",
+   "alt": [
+    "Why are NAVs of two funds different?",
+    "Is a fund with a higher NAV more expensive?",
+    "Why is one fund's NAV ₹20 and another's ₹500?"
+   ],
+   "facts": [
+    "₹10 a unit",
+    "10% on a ₹100 NAV"
+   ],
+   "first": "Two funds' NAVs differ mainly because they started on different dates and have earned different returns since: most funds begin at ₹10 a unit, so an older fund that has grown for years shows a much higher NAV."
+  },
+  {
+   "id": "BHB-021",
+   "home": "B91",
+   "q": "What is an international fund?",
+   "alt": [
+    "What is an overseas fund?",
+    "What is an international mutual fund?",
+    "international mutual fund meaning"
+   ],
+   "facts": [
+    "exchange rate",
+    "limits set by SEBI and the RBI"
+   ],
+   "first": "An international fund is an Indian mutual fund that invests in shares abroad, directly or through a foreign fund, so its value moves with those markets and with the rupee's exchange rate."
+  },
+  {
+   "id": "BHB-022",
+   "home": "B91",
+   "q": "Can I top up or step up a systematic investment plan?",
+   "alt": [
+    "How do I top up my SIP?",
+    "What is a step-up SIP?",
+    "How do I step up my SIP?"
+   ],
+   "facts": [
+    "step-up",
+    "₹6,050"
+   ],
+   "first": "Yes: a SIP's monthly amount can be topped up by starting a second SIP in the same fund or by choosing a step-up option, which raises the instalment by a set amount or percentage each year, as FinLit's Glossary entry on the step-up SIP explains."
+  },
+  {
+   "id": "BHB-023",
+   "home": "B91",
+   "q": "Does a fund's size matter?",
+   "alt": [
+    "Does fund size affect returns?",
+    "Does the size of a mutual fund matter?",
+    "Why does fund size matter?"
+   ],
+   "facts": [
+    "expense ratio",
+    "benchmark"
+   ],
+   "first": "A fund's size, its assets under management, does not decide how it performs: a large fund can do well or badly, and so can a small one."
+  },
+  {
+   "id": "BHB-024",
+   "home": "B91",
+   "q": "What do alpha, beta and standard deviation say about a fund?",
+   "alt": [
+    "What is alpha in mutual funds?",
+    "What is standard deviation of a fund?",
+    "What does standard deviation show for a fund?"
+   ],
+   "facts": [
+    "beta of 1.2",
+    "past returns"
+   ],
+   "first": "Alpha, beta and standard deviation describe a fund's return and risk: alpha is its return above or below what its benchmark and risk would predict, beta how much it tends to move when the market moves 1%, and standard deviation how widely its returns swing."
+  },
+  {
+   "id": "BHB-025",
+   "home": "B91",
+   "q": "What is an NFO in mutual funds?",
+   "alt": [
+    "What is a new fund offer?",
+    "Is an NFO cheaper than an existing fund?",
+    "How does an NFO work?"
+   ],
+   "facts": [
+    "new fund offer",
+    "₹10 a unit"
+   ],
+   "first": "An NFO, a new fund offer, is the period when a new mutual fund scheme first takes money, usually at ₹10 a unit, before it opens for daily purchases at its NAV."
+  },
+  {
+   "id": "BHB-026",
+   "home": "B91",
+   "q": "How do I see all my mutual funds in one place?",
+   "alt": [
+    "How do I track all my mutual funds?",
+    "What is a CAS statement?",
+    "Where can I see all my investments together?"
+   ],
+   "facts": [
+    "consolidated account statement",
+    "PAN"
+   ],
+   "first": "All of a person's mutual funds, across fund houses, appear together in the consolidated account statement (CAS), which the depositories and the funds' registrars send each month in which there is a transaction, as FinLit's Glossary entry on the CAS explains."
+  },
+  {
+   "id": "BHB-027",
+   "home": "B91",
+   "q": "Can a diversified mutual fund become worthless?",
+   "alt": [
+    "Can I lose all my money in a mutual fund?",
+    "Can a mutual fund become zero?",
+    "Can my mutual fund lose all its value?"
+   ],
+   "facts": [
+    "worthless at once",
+    "in trust"
+   ],
+   "first": "A diversified mutual fund becoming worthless is very unlikely, because everything it owns would have to become worthless at once; a fund can still lose a large part of its value, and a one-sector or risky-bond fund can fall further."
+  },
+  {
+   "id": "BHB-028",
+   "home": "B82",
+   "q": "Is tax due on shares sold at a loss?",
+   "alt": [
+    "Is there tax on selling shares at a loss?",
+    "Is capital gains tax due on a loss?",
+    "Is tax due if I make a sale at a loss?"
+   ],
+   "facts": [
+    "no gain to tax",
+    "are held nowhere on FinLit"
+   ],
+   "first": "No capital gains tax is due on a sale made at a loss, because there is no gain to tax; the Income-tax Act's rules on setting such a loss against other gains or carrying it forward are held nowhere on FinLit."
+  },
+  {
+   "id": "BHB-029",
+   "home": "B82",
+   "q": "How are units from a systematic investment plan taxed?",
+   "alt": [
+    "When is tax paid on a SIP?",
+    "Is tax due on SIP units every year?",
+    "How is tax on a SIP worked out?"
+   ],
+   "facts": [
+    "not taxed while it runs",
+    "more than 12 months"
+   ],
+   "first": "A SIP is not taxed while it runs: tax falls only when units are redeemed, on the gain, as the answer on how mutual funds are taxed explains."
+  },
+  {
+   "id": "BHB-030",
+   "home": "B99",
+   "q": "What is the safest investment in India?",
+   "alt": [
+    "Which investment has no risk?",
+    "Where is money safest in India?",
+    "Which investment is safest?"
+   ],
+   "facts": [
+    "₹5 lakh per depositor",
+    "treasury bills"
+   ],
+   "first": "No investment is free of every risk; the least risk of loss comes with those the government stands behind, such as treasury bills and small savings schemes, and bank deposits, which DICGC insures up to ₹5 lakh per depositor in each bank."
+  },
+  {
+   "id": "BHB-031",
+   "home": "B99",
+   "q": "Is it better to repay a loan or invest the money?",
+   "alt": [
+    "Should I pay off my loan or invest?",
+    "Repay home loan early or invest?",
+    "Is it smart to invest while I have a loan?"
+   ],
+   "facts": [
+    "₹14,000",
+    "with no risk"
+   ],
+   "first": "Repaying a loan earns, in effect, its interest rate with no risk, while investing earns an uncertain return, so the comparison is between the loan's rate after any tax benefit and what an investment might return after tax and its risk."
+  },
+  {
+   "id": "BHB-032",
+   "home": "B99",
+   "q": "How do I plan for a goal like retirement or a child's education?",
+   "alt": [
+    "How do I plan for retirement?",
+    "What is financial planning?",
+    "How much should I save for my child's education?"
+   ],
+   "facts": [
+    "₹17.9 lakh",
+    "6% inflation"
+   ],
+   "first": "Financial planning for a goal starts with three numbers: how much it will cost in today's money, how many years away it is, and the inflation that will raise that cost; from them follows how much to put aside each month at an assumed return."
+  },
+  {
+   "id": "BHB-033",
+   "home": "B99",
+   "q": "What is averaging down, and what are its risks?",
+   "alt": [
+    "What is averaging down?",
+    "What does averaging down mean in stocks?",
+    "How does averaging lower my cost?"
+   ],
+   "facts": [
+    "₹150",
+    "100% gain"
+   ],
+   "first": "Averaging a falling share means purchasing more of it after its price has fallen, which lowers the average cost; it helps only if the price recovers, and adds to the loss if the fall reflects a lasting problem in the business."
+  },
+  {
+   "id": "BHB-034",
+   "home": "B90",
+   "q": "How is inflation measured in India?",
+   "alt": [
+    "Who publishes India's inflation figure?",
+    "How does India measure inflation?",
+    "Who measures inflation in India?"
+   ],
+   "facts": [
+    "National Statistics Office",
+    "12th of each month",
+    "36.75%",
+    "4% within a band of 2% to 6%"
+   ],
+   "first": "India measures retail inflation with the Consumer Price Index (CPI), which tracks the prices households pay for a fixed basket of goods and services; MoSPI's National Statistics Office publishes it on the 12th of each month, or the next working day."
+  },
+  {
+   "id": "BHB-035",
+   "home": "B72",
+   "q": "Does India export more than it imports?",
+   "alt": [
+    "Does India import more than it exports?",
+    "Does India earn more from exports than it pays for imports?",
+    "Why does India import more goods than it exports?"
+   ],
+   "facts": [
+    "$39.88 billion",
+    "$20.09 billion",
+    "13 Nov 2026"
+   ],
+   "first": "No: India imports more goods than it exports, and earns more from services than it pays, which narrows the gap without closing it."
+  },
+  {
+   "id": "BHB-036",
+   "home": "B49",
+   "q": "Why do smaller banks often pay higher FD rates?",
+   "alt": [
+    "Why do small finance banks give higher interest on FDs?",
+    "Why is the FD rate higher at small banks?",
+    "Are higher FD rates at small banks risky?"
+   ],
+   "facts": [
+    "₹5 lakh per depositor",
+    "not a promise of safety"
+   ],
+   "first": "Smaller banks often pay higher fixed deposit rates because they have fewer branches and less-known names, so they offer more to draw the deposits they lend out, and their loans often carry more risk and earn more."
+  },
+  {
+   "id": "BHB-037",
+   "home": "B58",
+   "q": "Why do gold and shares often move differently?",
+   "alt": [
+    "Why does gold go up when shares fall?",
+    "Why are gold and equity not linked?",
+    "Do gold and shares rise together?"
+   ],
+   "facts": [
+    "store of value",
+    "not a rule"
+   ],
+   "first": "Gold and shares often move differently because they answer to different things: shares rise and fall with company profits and the economy's prospects, while gold earns no profit and is bought as a store of value when people fear for other assets."
+  },
+  {
+   "id": "BHB-038",
+   "home": "B72",
+   "q": "What is a debt trap for a country?",
+   "alt": [
+    "What does it mean when a country is in a debt trap?",
+    "How does a country fall into a debt trap?",
+    "What is a sovereign debt trap?"
+   ],
+   "facts": [
+    "borrow more just to pay the interest",
+    "default and restructuring"
+   ],
+   "first": "A country is in a debt trap when it has to borrow more just to pay the interest and repayments on what it already owes, so its debt keeps growing faster than its economy and the income it can tax."
+  },
+  {
+   "id": "BHB-039",
+   "home": "B85",
+   "q": "What does a weak rupee do to IT companies?",
+   "alt": [
+    "Do IT companies gain from a weak rupee?",
+    "Why do IT exporters like a weak rupee?",
+    "How does a weak rupee help IT companies?"
+   ],
+   "facts": [
+    "salaries, are paid in rupees",
+    "forward contracts"
+   ],
+   "first": "A weak rupee usually helps Indian IT services companies, because they earn much of their revenue in dollars and other foreign currencies while most of their costs, chiefly salaries, are paid in rupees, so each dollar earned turns into more rupees."
+  },
+  {
+   "id": "BHB-040",
+   "home": "B87",
+   "q": "What drags the rupee down?",
+   "alt": [
+    "What drags the Indian rupee down?",
+    "Which things drag the rupee down?",
+    "What pulls the rupee lower?"
+   ],
+   "facts": [
+    "foreign investors taking money out of India",
+    "does not fix the rate"
+   ],
+   "first": "Five things usually drag the rupee down: a wide trade deficit, foreign investors taking money out of India, higher interest rates in the US, dearer crude oil, and faster inflation in India than abroad."
+  },
+  {
+   "id": "BHB-041",
+   "home": "B92",
+   "q": "Why do people invest in government bonds?",
+   "alt": [
+    "Why do people put money in government bonds?",
+    "Why do people prefer government bonds?",
+    "Why do pension funds invest in government bonds?"
+   ],
+   "facts": [
+    "the government stands behind them",
+    "fixed rate of interest"
+   ],
+   "first": "People put money into government bonds because the government stands behind them, which gives them the lowest risk among rupee bonds of not being repaid, and because they pay a fixed rate of interest on set dates until they mature."
+  }
+ ],
+ "gaps": [
+  {
+   "row": null,
+   "qs": [
+    "what happens if a company never pays a dividend",
+    "why did my company stop paying dividend",
+    "is a company bad if it pays no dividend"
+   ],
+   "why": "C2's BCO-031 (B100, \"Why do some companies never pay dividends?\") answers it; this batch's row on the same subject was dropped and its wordings moved there"
+  },
+  {
+   "row": "BHB-002",
+   "qs": [
+    "what is the minimum money needed to apply for an ipo",
+    "how many shares do i get in one ipo lot"
+   ]
+  },
+  {
+   "row": "BHB-003",
+   "qs": [
+    "why do ipo shares jump on the first day"
+   ]
+  },
+  {
+   "row": "BHB-004",
+   "qs": [
+    "how do i get dividend in my bank account",
+    "why didn't i get the dividend"
+   ]
+  },
+  {
+   "row": "BHB-005",
+   "qs": [
+    "are sme ipos risky"
+   ]
+  },
+  {
+   "row": "BHB-006",
+   "qs": [
+    "what happens if i buy a share and the company goes bankrupt"
+   ]
+  },
+  {
+   "row": "BHB-007",
+   "qs": [
+    "what are market timings in india"
+   ]
+  },
+  {
+   "row": "BHB-008",
+   "qs": [
+    "can i sell shares on a market holiday",
+    "is the stock market open on saturday",
+    "what is a trading holiday"
+   ]
+  },
+  {
+   "row": "BHB-009",
+   "qs": [
+    "i forgot my demat password what do i do",
+    "who do i contact if my demat account is locked"
+   ]
+  },
+  {
+   "row": null,
+   "qs": [
+    "can i have two demat accounts"
+   ],
+   "why": "a row on several demat accounts takes B98's \"Is there a free demat account?\" from the demat charges row in the wording check; the transfer and charges rows cover most of it"
+  },
+  {
+   "row": "BHB-011",
+   "qs": [
+    "what happens to my demat account if i die"
+   ]
+  },
+  {
+   "row": "BHB-012",
+   "qs": [
+    "why is the share price different on my app and on google"
+   ]
+  },
+  {
+   "row": "BHB-013",
+   "qs": [
+    "why can't i sell a share stuck in lower circuit"
+   ]
+  },
+  {
+   "row": "BHB-014",
+   "qs": [
+    "how do i know my broker is genuine",
+    "how to check if a broker is registered with sebi"
+   ]
+  },
+  {
+   "row": "BHB-015",
+   "qs": [
+    "what is margin trading",
+    "what is mtf",
+    "what is a margin call"
+   ]
+  },
+  {
+   "row": "BHB-016",
+   "qs": [
+    "what is a multi cap fund",
+    "what is a flexi cap fund"
+   ]
+  },
+  {
+   "row": "BHB-017",
+   "qs": [
+    "what is a large cap fund",
+    "what is a small cap fund",
+    "what is a mid cap fund"
+   ]
+  },
+  {
+   "row": "BHB-018",
+   "qs": [
+    "what is a balanced advantage fund"
+   ]
+  },
+  {
+   "row": "BHB-019",
+   "qs": [
+    "how are etfs different from mutual funds",
+    "how do i buy an etf"
+   ]
+  },
+  {
+   "row": "BHB-020",
+   "qs": [
+    "why is my fund's nav different from another fund's nav"
+   ]
+  },
+  {
+   "row": "BHB-021",
+   "qs": [
+    "what is an international fund"
+   ]
+  },
+  {
+   "row": "BHB-022",
+   "qs": [
+    "can i increase my sip amount"
+   ]
+  },
+  {
+   "row": "BHB-023",
+   "qs": [
+    "does a bigger fund give better returns"
+   ]
+  },
+  {
+   "row": "BHB-024",
+   "qs": [
+    "what is alpha in mutual funds",
+    "what is beta of a fund",
+    "what is standard deviation of a fund"
+   ]
+  },
+  {
+   "row": "BHB-025",
+   "qs": [
+    "what is a nfo",
+    "should i invest in an nfo"
+   ]
+  },
+  {
+   "row": "BHB-026",
+   "qs": [
+    "how do i track all my mutual funds"
+   ]
+  },
+  {
+   "row": "BHB-027",
+   "qs": [
+    "can a mutual fund go to zero"
+   ]
+  },
+  {
+   "row": "BHB-028",
+   "qs": [
+    "do i pay tax if i sell shares at a loss",
+    "can i set off a share loss against my salary",
+    "how long can i carry forward a loss on shares"
+   ]
+  },
+  {
+   "row": "BHB-029",
+   "qs": [
+    "is sip return taxed every year"
+   ]
+  },
+  {
+   "row": "BHB-030",
+   "qs": [
+    "what is the safest investment in india"
+   ]
+  },
+  {
+   "row": "BHB-031",
+   "qs": [
+    "should i pay off loan or invest"
+   ]
+  },
+  {
+   "row": "BHB-032",
+   "qs": [
+    "what is financial planning",
+    "what is a financial goal",
+    "how to plan for retirement",
+    "what is a sip for child education"
+   ]
+  },
+  {
+   "row": "BHB-033",
+   "qs": [
+    "what is average buying price",
+    "what is averaging down",
+    "is it good to average down a falling stock"
+   ]
+  },
+  {
+   "row": null,
+   "qs": [
+    "how long does it take to get shares after buying"
+   ],
+   "why": "B93's T+1 row answers it; a wording for it was nearer another row in the wording check, so none was added"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is a good pe ratio"
+   ],
+   "why": "B77's BHA-041 answers it; a wording for it was nearer another row in the wording check, so none was added"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what happens to a debt fund when rates rise"
+   ],
+   "why": "added as a wording of B92's BHA-101 (\"Can I lose money in a debt fund?\")"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why does my broker charge an annual fee"
+   ],
+   "why": "added as a wording of B98's demat charges row"
+  },
+  {
+   "row": null,
+   "qs": [
+    "can foreigners buy indian shares",
+    "can an nri invest in indian stocks"
+   ],
+   "why": "foreign and NRI investment rules (FEMA, the RBI's portfolio scheme) are held nowhere on FinLit"
+  },
+  {
+   "row": null,
+   "qs": [
+    "is ltcg exemption 1.25 lakh per year",
+    "what is stt on shares"
+   ],
+   "why": "held on B82 and in the Glossary (STT, the ₹1.25 lakh allowance); the scores are close, and B82 is the page"
+  },
+  {
+   "row": null,
+   "qs": [
+    "can a minor have a demat account"
+   ],
+   "why": "rules for minors' demat accounts are held nowhere on FinLit"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is the difference between intraday and delivery",
+    "what is a blue chip share",
+    "how is market cap calculated",
+    "what does face value of a share mean",
+    "what is a bonus share",
+    "should i apply for a rights issue",
+    "what is cut off price in ipo",
+    "what is ofs in ipo",
+    "what is an elss fund",
+    "what is a benchmark of a fund",
+    "what is kyc for mutual funds",
+    "who are fiis and diis",
+    "what is unrealised profit",
+    "what is a candlestick chart",
+    "what is a moat in business",
+    "what is a defensive stock",
+    "what is a value stock"
+   ],
+   "why": "a Glossary term holds it; asked_as.json cannot carry Glossary wordings"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is pe ratio in simple words"
+   ],
+   "why": "B100's P/E rows hold it; B100 is not in my pages"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how do i apply for an ipo"
+   ],
+   "why": "B93's UPI application row holds it (0.879)"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is a gold fund",
+    "what is a nifty bees"
+   ],
+   "why": "B58's gold fund comparison and the Glossary's index ETFs hold it; B58 is in the money field, next batch"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what happens if an amc shuts down"
+   ],
+   "why": "B91's fund house row holds it (0.876)"
+  },
+  {
+   "row": null,
+   "qs": [
+    "can i invest in mutual funds without pan"
+   ],
+   "why": "PAN and KYC for funds: the Glossary's KYC entry holds the general rule; no exception for funds is held"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why does an etf trade at a premium"
+   ],
+   "why": "the Glossary's premium and discount to NAV and B79 hold it"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why does the nifty go up and down",
+    "how long does the market take to recover after a crash",
+    "why does the market fall when fii sell"
+   ],
+   "why": "why the market moves, recovery after crashes, FII selling: the money field (B67), next batch"
+  },
+  {
+   "row": null,
+   "qs": [
+    "can i short sell for more than a day",
+    "are futures and options risky for beginners",
+    "what is a power of attorney in demat",
+    "what is ddpi",
+    "what is delivery percentage"
+   ],
+   "why": "short selling beyond a day (SLB), F&O for beginners, the DDPI and delivery percentage: derivatives and market plumbing are C2's or not held"
+  },
+  {
+   "row": null,
+   "qs": [
+    "ppf or elss which is better for tax saving",
+    "what is section 80c"
+   ],
+   "why": "section 80C and the tax-saving comparison: the old-regime deductions are not held as rules"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how do i read my portfolio"
+   ],
+   "why": "reading a portfolio: FinLit's portfolio page, not a Learn row"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is a stock tip",
+    "how to spot a stock market scam",
+    "what is pump and dump",
+    "what is a ponzi scheme",
+    "what is a research analyst",
+    "what is scores",
+    "what is an investor protection fund",
+    "what happens if my broker misuses my money"
+   ],
+   "why": "scams, research analysts, SCORES and investor protection: B84, not in my pages"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how do i start investing at 25",
+    "is it too late to invest at 50"
+   ],
+   "why": "held on B99 and B63 (start small; equity at each age)"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is revenue and profit"
+   ],
+   "why": "revenue and profit: B100's rows hold it; B100 is not in my pages"
+  },
+  {
+   "row": null,
+   "qs": [
+    "are ncds safe",
+    "what is a tax free bond"
+   ],
+   "why": "NCD safety and tax-free bonds: bonds, the money field, next batch"
+  },
+  {
+   "row": "BHB-034",
+   "qs": [
+    "how is inflation measured in india"
+   ],
+   "coord": true
+  },
+  {
+   "row": "BHB-035",
+   "qs": [
+    "does india export more than it imports"
+   ],
+   "coord": true
+  },
+  {
+   "row": null,
+   "qs": [
+    "what happens to my bank deposit if a bank fails"
+   ],
+   "coord": true,
+   "why": "B49's \"Is my bank deposit insured, and up to how much?\" answers it (DICGC, ₹5 lakh per depositor in each bank); every wording of it tried was nearer B49's bank-failure rows in the wording check, so none was added"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how do i check that a broker or adviser is registered with sebi"
+   ],
+   "coord": true,
+   "why": "added as a wording of BHB-014; B84 holds the SEBI register check for advisers"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how much of a listed company can foreigners own"
+   ],
+   "coord": true,
+   "why": "B58's FPI row holds SEBI's per-investor limit (below 10%) and gets the wording \"What is the limit on a foreign investor's stake in a listed company?\"; sector limits for foreign ownership are held nowhere on FinLit"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how is a large-cap fund different from a flexi-cap fund"
+   ],
+   "coord": true,
+   "why": "added as a wording of BHB-016; BHB-017 sets out large cap funds' 80% rule from the same SEBI circular of 26 Feb 2026; index and active, growth and IDCW, and direct and regular already have rows on B91"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how is the nifty 50 different from the nifty next 50"
+   ],
+   "coord": true,
+   "why": "the Nifty Next 50's method is held nowhere on FinLit"
+  },
+  {
+   "row": null,
+   "qs": [
+    "can i purchase a bond with a small amount"
+   ],
+   "coord": true,
+   "why": "B43's \"How can I buy government bonds through RBI Retail Direct?\" holds the ₹10,000 minimum and gets the wording \"What is the minimum to invest in RBI Retail Direct?\""
+  },
+  {
+   "row": "BHB-037",
+   "qs": [
+    "why do gold and shares often move differently"
+   ],
+   "coord": true
+  },
+  {
+   "row": null,
+   "qs": [
+    "how often does the rbi set the repo rate"
+   ],
+   "coord": true,
+   "why": "the RBI Act's rule on how often the MPC meets is not held (the RBI's and India Code's sites are closed to FinLit's fetcher); B42 holds the next meeting's dates"
+  },
+  {
+   "row": "BHB-039",
+   "qs": [
+    "what does a weak rupee do to it companies"
+   ],
+   "coord": true
+  },
+  {
+   "row": "BHB-038",
+   "qs": [
+    "what is a debt trap for a country"
+   ],
+   "coord": true
+  },
+  {
+   "row": "BHB-036",
+   "qs": [
+    "why do smaller banks often pay higher fd rates"
+   ],
+   "coord": true
+  },
+  {
+   "row": "BHB-040",
+   "qs": [
+    "what makes the rupee weak"
+   ],
+   "coord": true
+  },
+  {
+   "row": "BHB-041",
+   "qs": [
+    "why do people invest in government bonds"
+   ],
+   "coord": true
+  }
+ ]
+}
