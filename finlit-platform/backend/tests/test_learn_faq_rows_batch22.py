@@ -1,13 +1,13 @@
-"""FAQ rows, batch 21 (the coordinator, 29 Dec 2026): 296 questions as a first-time investor types them, over this session's pages
-(investing, funds, shares, orders, IPOs, demat and the tax B82 holds), were run through FinLit AI's meaning search
-(finlit/ask/meaning.py); each whose best match was under 0.88, or was about something else, was read; so were the coordinator's 13
-questions of 29 Dec 2026 and two money-field gaps. The gaps are grouped in the texts file, each with the row written for it or the reason
-none was. 40 rows answer them (a company that pays no dividend, the IPO lot and least amount, market hours and holidays, a forgotten
-broker password, a stockbroker's registration, fund categories under SEBI's circular of 26 Feb 2026, ETFs and mutual funds, NAVs, tax on a
-loss, how inflation is measured, India's trade gap, FD rates at smaller banks, gold and shares, a country's debt trap, the rupee and IT
+"""FAQ rows, batch 22 (the coordinator, 29 Dec 2026; written as batch 21 beside C2's, renamed so the two do not clash): 296 questions as a
+first-time investor types them, over this session's pages (investing, funds, shares, orders, IPOs, demat and the tax B82 holds), were run
+through FinLit AI's meaning search (finlit/ask/meaning.py); each whose best match was under 0.88, or was about something else, was read;
+so were the coordinator's 13 questions of 29 Dec 2026 and two money-field gaps. The gaps are grouped in the texts file, each with the row
+written for it or the reason none was. 39 rows answer them (the IPO lot and least amount, market hours and holidays, a forgotten broker
+password, a stockbroker's registration, fund categories under SEBI's circular of 26 Feb 2026, ETFs and mutual funds, NAVs, tax on a loss,
+how inflation is measured, India's trade gap, FD rates at smaller banks, gold and shares, a country's debt trap, the rupee and IT
 companies, what weakens the rupee, why people invest in government bonds, and others). Each answers in its first sentence within 45 words,
 leads Learn search for its own question, and for three other ways a member asks it is among the first three results;
-test_learn_faq_rows_batch21_ask.py sends each through FinLit AI."""
+test_learn_faq_rows_batch22_ask.py sends each through FinLit AI."""
 import html
 import json
 import lzma
@@ -20,15 +20,14 @@ from test_learn_concepts import _seed, pg, store  # noqa: F401
 
 DATA = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data"
 GLOSSARY = Path(__file__).resolve().parents[1] / "finlit" / "normalize" / "glossary_data.json"
-TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-21.md"
-SPEC = json.loads((Path(__file__).resolve().parent / "faq_rows_batch21.json").read_text(encoding="utf-8"))
+TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-22.md"
+SPEC = json.loads((Path(__file__).resolve().parent / "faq_rows_batch22.json").read_text(encoding="utf-8"))
 ADVICE = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should invest|recommend)\b", re.I)
 POINTER = re.compile(r"\b(this page|here)\b|\b(see|shown|listed|mentioned|as) (above|below)\b|\b(above|below)\.", re.I)
 CALL_WORDS = re.compile(r"over-?valued|under-?valued|fairly valued|attractively valued", re.I)
 
 # the concept rows, as the form test reads every batch's rows
 ROWS = [
-    ("BHB-001", "B93", "Why do some companies pay nothing to shareholders?"),
     ("BHB-002", "B93", "How much money is needed to apply for an IPO?"),
     ("BHB-003", "B93", "Why do some IPOs open far above their issue price?"),
     ("BHB-004", "B93", "Why didn't my dividend arrive in my bank account?"),
@@ -107,7 +106,7 @@ def _first(row):
 
 
 def test_the_concept_rows_are_the_spec_rows_and_every_gap_has_a_row_or_a_reason():
-    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 40
+    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 39
     ids = {r["id"] for r in SPEC["rows"]}
     gaps = SPEC["gaps"]
     assert all(g["qs"] for g in gaps) and len({q.lower() for g in gaps for q in g["qs"]}) == sum(len(g["qs"]) for g in gaps)

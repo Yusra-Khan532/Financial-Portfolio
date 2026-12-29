@@ -1,8 +1,8 @@
-# FAQ rows, batch 21 (29 Dec 2026)
+# FAQ rows, batch 22 (29 Dec 2026)
 
 296 questions as a first-time investor types them, over investing, funds, shares, orders, IPOs, demat and the tax B82 holds, were run through FinLit AI's meaning search (finlit/ask/meaning.py, branch claude/ask-meaning) against the rows, their wordings, the Learn questions and the Glossary. 112 had their best match under 0.88; each was read, with the ones at 0.88 or more whose best match was about something else. The gaps found are below, grouped, with the row written for each group or the reason none was. The last 15 groups are the coordinator's 13 questions of 29 Dec 2026 and two gaps of the money field, read the same way.
 
-- BHB-001: "what happens if a company never pays a dividend"; "why did my company stop paying dividend"; "is a company bad if it pays no dividend"
+- no row: "what happens if a company never pays a dividend"; "why did my company stop paying dividend"; "is a company bad if it pays no dividend" (C2's BCO-031 (B100, "Why do some companies never pay dividends?") answers it; this batch's row on the same subject was dropped and its wordings moved there)
 - BHB-002: "what is the minimum money needed to apply for an ipo"; "how many shares do i get in one ipo lot"
 - BHB-003: "why do ipo shares jump on the first day"
 - BHB-004: "how do i get dividend in my bank account"; "why didn't i get the dividend"
@@ -106,13 +106,6 @@ Each row's own question and its first other wording were sent through FinLit AI 
 
 ## The rows
 
-### BHB-001: Why do some companies pay nothing to shareholders?
-Page: B93, /learn/economy/ipo-open-offer-delisting-qip-bonus
-
-Companies that pay nothing out put their profit back into the business instead of paying a dividend, so shareholders gain only if the share price rises; one that stops paying usually needs the cash for debt, growth or losses. A dividend is paid only when the board decides on one, so it can rise, fall or stop from year to year. Many fast-growing companies pay little or nothing because they put the cash back into the business. A cut by a company that used to pay is often read as a sign of strain, and its share price can fall when it is announced, though the reason matters: cash kept to repay debt differs from cash lost to falling profits. What a dividend does to the share price is in the answer on why a share price falls after a dividend, and how it is taxed in the answer on how dividends, interest and F&O profits are taxed.
-
-Also asked as: What does it mean if a company pays nothing to shareholders? / Why does a company pay nothing to its shareholders? / Why do companies put profit back instead of paying out?
-
 ### BHB-002: How much money is needed to apply for an IPO?
 Page: B93, /learn/economy/ipo-open-offer-delisting-qip-bonus
 
@@ -172,7 +165,7 @@ Also asked as: I forgot my demat password, what do I do? / How do I reset my tra
 ### BHB-011: Who gets a person's shares after they die?
 Page: B98, /learn/economy/shares-and-the-stock-market
 
-When a demat account's owner dies, the shares pass to the nominee, or to the legal heirs if there is no nominee, through a process called transmission. The claimant gives the depository participant the death certificate and its forms, and the shares move to the claimant's own demat account. A nominee on the account makes this simpler, as the answer on adding a nominee explains. Where an account has joint holders, the shares go to the surviving holder. Transmission moves the shares without a sale, so the claimant takes them over at their original cost for tax.
+When a demat account's owner dies, the shares pass to the nominee, or to the legal heirs if there is no nominee, through a process called transmission. The claimant gives the depository participant the death certificate and its forms, and the shares move to the claimant's own demat account. A nominee on the account makes this simpler, as the answer on adding a nominee explains. Where an account has joint holders, the shares go to the surviving holder.
 
 Also asked as: What happens to my demat account if I die? / How are shares passed on after death? / How are shares transferred to a nominee after death?
 
@@ -242,14 +235,14 @@ Also asked as: Why are NAVs of two funds different? / Is a fund with a higher NA
 ### BHB-021: What is an international fund?
 Page: B91, /learn/economy/mutual-fund-basics
 
-An international fund is an Indian mutual fund that invests in shares abroad, directly or through a foreign fund, so its value moves with those markets and with the rupee's exchange rate. A fall in the rupee raises the fund's value in rupees, and a rise lowers it. Indian funds' overseas investment is capped by limits set by SEBI and the RBI, which is why some international funds have at times stopped taking new money, as the answers on the limits for Indian funds investing abroad explain. Such funds are taxed like debt funds unless they keep enough in Indian shares, as the answer on how mutual funds are taxed explains.
+An international fund is an Indian mutual fund that invests in shares abroad, directly or through a foreign fund, so its value moves with those markets and with the rupee's exchange rate. A fall in the rupee raises the fund's value in rupees, and a rise lowers it. Indian funds' overseas investment is capped by limits set by SEBI and the RBI, which is why some international funds have at times stopped taking new money, as the answers on the limits for Indian funds investing abroad explain. How such funds are taxed is held nowhere on FinLit.
 
 Also asked as: What is an overseas fund? / What is an international mutual fund? / international mutual fund meaning
 
 ### BHB-022: Can I top up or step up a systematic investment plan?
 Page: B91, /learn/economy/mutual-fund-basics
 
-Yes: a SIP's monthly amount can be topped up by starting a second SIP in the same fund or by choosing a step-up option, which raises the instalment by a set amount or percentage each year, as FinLit's Glossary entry on the step-up SIP explains. Most fund houses do not change the amount of a running SIP in place; a new mandate is set up for the extra. As a worked example on assumed figures, a ₹5,000 SIP stepped up 10% a year pays ₹5,500 a month in its second year and about ₹6,050 in its third. A SIP can also be cut or stopped, as the answer on stopping a SIP explains.
+Yes: a SIP's monthly amount can be topped up by starting a second SIP in the same fund or by choosing a step-up option, which raises the instalment by a set amount or percentage each year, as FinLit's Glossary entry on the step-up SIP explains. Whether a running SIP's amount can be changed in place depends on the fund house. As a worked example on assumed figures, a ₹5,000 SIP stepped up 10% a year pays ₹5,500 a month in its second year and about ₹6,050 in its third. A SIP can also be cut or stopped, as the answer on stopping a SIP explains.
 
 Also asked as: How do I top up my SIP? / What is a step-up SIP? / How do I step up my SIP?
 

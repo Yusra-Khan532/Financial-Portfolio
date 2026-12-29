@@ -1,21 +1,6 @@
 {
  "rows": [
   {
-   "id": "BHB-001",
-   "home": "B93",
-   "q": "Why do some companies pay nothing to shareholders?",
-   "alt": [
-    "What does it mean if a company pays nothing to shareholders?",
-    "Why does a company pay nothing to its shareholders?",
-    "Why do companies put profit back instead of paying out?"
-   ],
-   "facts": [
-    "put their profit back into the business",
-    "only when the board decides"
-   ],
-   "first": "Companies that pay nothing out put their profit back into the business instead of paying a dividend, so shareholders gain only if the share price rises; one that stops paying usually needs the cash for debt, growth or losses."
-  },
-  {
    "id": "BHB-002",
    "home": "B93",
    "q": "How much money is needed to apply for an IPO?",
@@ -613,12 +598,13 @@
  ],
  "gaps": [
   {
-   "row": "BHB-001",
+   "row": null,
    "qs": [
     "what happens if a company never pays a dividend",
     "why did my company stop paying dividend",
     "is a company bad if it pays no dividend"
-   ]
+   ],
+   "why": "C2's BCO-031 (B100, \"Why do some companies never pay dividends?\") answers it; this batch's row on the same subject was dropped and its wordings moved there"
   },
   {
    "row": "BHB-002",
