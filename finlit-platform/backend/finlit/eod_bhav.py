@@ -54,7 +54,8 @@ def _f(x: Any) -> Optional[float]:
 
 
 def parse(body: bytes, exch: str, day: date) -> Dict[str, dict]:
-    """The file's share rows: {NSE symbol | BSE scrip code: {"open", "high", "low", "close", "volume", "series"}}. Only rows dated `day` with a close
+    """The file's share rows: {NSE symbol | BSE scrip code: {"open", "high", "low", "close", "volume", "series", "last"}} ("last": the
+    last trade of the day, which is not the official close). Only rows dated `day` with a close
     above zero; for NSE the best series of each symbol. A file of another day raises ValueError (an exchange sometimes serves yesterday's file)."""
     if body[:2] == b"PK":
         with zipfile.ZipFile(io.BytesIO(body)) as z:
@@ -88,7 +89,8 @@ def parse(body: bytes, exch: str, day: date) -> Dict[str, dict]:
             continue
         vol = _f(r.get("TtlTradgVol"))
         out[key] = {"open": _f(r.get("OpnPric")), "high": _f(r.get("HghPric")), "low": _f(r.get("LwPric")), "close": close,
-                    "volume": int(vol) if vol is not None and vol >= 0 else None, "series": series}
+                    "volume": int(vol) if vol is not None and vol >= 0 else None, "series": series,
+                    "last": _f(r.get("LastPric"))}
     if not out and seen_day and seen_day != day.isoformat():
         raise ValueError(f"the {exch} file is for {seen_day}, not {day.isoformat()}")
     return out
@@ -126,6 +128,27 @@ def make_getter(relay: Optional[Tuple[str, str]] = None, transport: Optional[htt
         return r.status_code, r.content
 
     return get, client.aclose
+
+
+async def last_trades(day: date, get: Optional[Getter] = None) -> Dict[str, Dict[str, float]]:
+    """{"NSE": {symbol: last trade}, "BSE": {scrip code: last trade}} of one day, from the same two files; an exchange that does not answer is left
+    out. Nothing is stored. Never raises for an exchange's answer."""
+    closer = None
+    if get is None:
+        get, closer = make_getter()
+    out: Dict[str, Dict[str, float]] = {}
+    try:
+        for exch, url in urls(day).items():
+            try:
+                code, body = await get(url, REFERER[exch])
+                if code == 200 and body:
+                    out[exch] = {k: r["last"] for k, r in parse(body, exch, day).items() if r["last"]}
+            except Exception:      # noqa: BLE001 - only an explanation is lost
+                log.warning("no last trades from %s for %s", exch, day, exc_info=True)
+    finally:
+        if closer is not None:
+            await closer()
+    return out
 
 
 async def load(store, day: date, get: Optional[Getter] = None, only: Optional[List[str]] = None) -> Dict[str, Any]:

@@ -585,7 +585,9 @@
     "source_kind": "regulator_table",
     "link": "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=65",
     "page": null,
-    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929"
+    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929",
+    "display": "2,547 crore",
+    "display_note": "the same figure in crore (÷ 100), rounded"
    },
    {
     "measure": "upi_volume",
@@ -596,7 +598,9 @@
     "source_kind": "regulator_table",
     "link": "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=65",
     "page": null,
-    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929"
+    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929",
+    "display": "2,070 crore",
+    "display_note": "the same figure in crore (÷ 100), rounded"
    },
    {
     "measure": "upi_volume",
@@ -618,7 +622,9 @@
     "source_kind": "regulator_table",
     "link": "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=65",
     "page": null,
-    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929"
+    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929",
+    "display": "₹31.53 lakh crore",
+    "display_note": "the same figure in lakh crore (÷ 1,00,000), rounded to two places"
    },
    {
     "measure": "upi_value",
@@ -629,7 +635,9 @@
     "source_kind": "regulator_table",
     "link": "https://rbi.org.in/Scripts/PSIUserView.aspx?Id=65",
     "page": null,
-    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929"
+    "quote": "2.6 UPI @ 2416168.86 207009.21 240683.80 254666.92 31423250 2727791 2937397 3152929",
+    "display": "₹27.28 lakh crore",
+    "display_note": "the same figure in lakh crore (÷ 1,00,000), rounded to two places"
    },
    {
     "measure": "upi_value",

@@ -173,6 +173,8 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
                                   "ORDER BY symbol, (statement = 'consolidated') DESC, generated_at DESC", symbols):
             out[r["symbol"]]["prism_final"] = round(float(r["final"]), 2) if r["final"] is not None and r["status"] != "NOT RATED" else None
     if needed & TECH:
+        from .capmove import jumped
+        from .settled_shares import covers
         bars: Dict[str, List[Any]] = {}
         for r in await conn.fetch("SELECT symbol, close, high, low, volume FROM price_daily WHERE symbol = ANY($1::text[]) AND day > current_date - 420 ORDER BY symbol, day", symbols):
             bars.setdefault(r["symbol"], []).append(r)
@@ -184,6 +186,8 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
             year = rows[-252:]
             hi = max(float(r["high"] if r["high"] is not None else r["close"]) for r in year)
             lo = min(float(r["low"] if r["low"] is not None else r["close"]) for r in year)
+            if covers(s) and any(jumped(a, b) for a, b in zip(closes[-252:], closes[-252:][1:])):       # task #935: a bonus or split these stored prices do not have yet
+                hi = None
             vols = [r["volume"] for r in rows[-21:-1] if r["volume"]]
             out[s].update({
                 "rsi14": round(r14, 2) if r14 is not None else None,
