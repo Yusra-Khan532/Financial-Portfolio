@@ -1233,7 +1233,8 @@ def _have_said(question: str, subject_said: bool = False) -> str:
         whole = subject_of(" ".join((question or "").split()))
         stems = lambda t: {w.lower()[:5] for w in re.findall(r"[A-Za-z]{3,}", t)} - {"the"}      # noqa: E731
         phrase = whole if whole and stems(whole) > stems(re.sub(r"\([^)]{0,300}\)", "", phrase)) and "," not in whole else ""
-    if phrase and re.match(r"[A-Z][a-z]+\b", phrase) and not re.match(r"(?:India|Indian|Nifty|Sensex|Basel|SEBI|RBI)\b", phrase):
+    if phrase and re.match(r"[A-Z][a-z]+\b", phrase) and not re.match(r"(?:India|Indian|Nifty|Sensex|Basel|SEBI|RBI)\b", phrase) \
+            and not (branch_rules() and re.match(r"[A-Z][a-z]+(?:(?:'s|\u2019s)\b|\s[A-Z])", phrase)):   # a place's own name ("Tamil Nadu's") keeps its capitals
         phrase = phrase[:1].lower() + phrase[1:]                    # a Glossary term is a common noun: "implied volatility (IV)"
     if not phrase and not subject_said and not re.match(r"\s{0,3}what\b", question or "", re.I):
         try:                                                        # "What ...": the old line stands (test_ask_771, test_relevance_gate_own); a ruling is asked
@@ -5225,6 +5226,50 @@ def _glossary_line(side: str) -> List[str]:
     term, meaning = str(t.get("term") or side).strip(), " ".join(str(t.get("meaning") or "").split())
     slug = str(t.get("id") or "").strip()
     return [f"- {term}: {meaning} (FinLit Glossary: {term}, finlitventures.com/glossary/{slug})"] if slug and meaning else []
+
+
+_TWO_PARTS = re.compile(r"^\s{0,3}what (?:is|are) (?:an? |the )?([A-Za-z][A-Za-z0-9/&() -]{1,40}?),? and (why|how) (.{3,80}?)\s{0,2}\?$", re.I)
+_PART_SKIP = {"it", "they", "them", "its", "does", "do", "did", "is", "are", "the", "a", "an", "rbi", "use", "uses", "used", "matter", "matters",
+              "work", "works", "important", "need", "needs", "banks", "bank", "government", "india", "sebi", "change", "changes"}
+
+
+def second_part(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 (the coordinator, 29 Dec 2026, point 5): "What is the CRR and why does the RBI use it?" answers both parts or names the second as
+    not held. When no line speaks of the second part, the Glossary's own "why it matters" (or "how it works") for the term asked is added under
+    it, cited; with none, the first line says which part is not held ("FinLit doesn't hold an answer on why the RBI uses the CRR."). Any
+    other question, or a second part a line already answers: as it is. Pure apart from the Glossary: tested."""
+    m = _TWO_PARTS.match(" ".join(str(question or "").split()))
+    facts = [x for x in lines if x.startswith("- ")]
+    if not m or not facts:
+        return list(lines)
+    from .general import meaning_of
+    from .asksubject import stem
+    term, wh, rest = m.group(1).strip(), m.group(2).lower(), m.group(3)
+    want = {stem(w) for w in re.findall(r"[a-z]{3,}", rest.lower()) if w not in _PART_SKIP}
+    said = lambda x: {stem(w) for w in re.findall(r"[a-z]{3,}", x.lower())}     # noqa: E731
+    because = re.compile(r"\b(?:because|so that|in order to|to (?:control|cut|raise|keep|manage|curb|absorb|release)|alters?|helps?|lets?)\b", re.I) \
+        if wh == "why" else re.compile(r"\b(?:by|through|works?|when|each|for example)\b", re.I)
+    t = meaning_of(term)
+    names = [n.lower() for n in [term, re.sub(r"\s?\([^)]{1,40}\)", "", str((t or {}).get("term") or "")), *((t or {}).get("aliases") or [])] if n.strip()]
+    holds = lambda x: any(_at_words(x, n) for n in names)    # noqa: E731  (the term itself, as words: no pattern built from it)
+    if any(because.search(x[2:_cite_at(x)]) and holds(x[2:_cite_at(x)]) and (not want or want & said(x[2:_cite_at(x)])) for x in facts[1:]) or \
+            any((faq_question_of(x) or "").lower().startswith(wh + " ") for x in facts):
+        return list(lines)
+    reason = " ".join(str((t or {}).get("why" if wh == "why" else "how") or "").split())
+    if t and reason and t.get("id") and wh == "why":
+        return list(lines)                         # the composer adds the Glossary's meaning with its "why it matters": the second part
+    if t and reason and t.get("id"):
+        name = str(t.get("term") or term)
+        head = "Why it matters" if wh == "why" else "How it works"
+        return list(lines) + [f"- {head}: {reason} (FinLit Glossary: {name}, finlitventures.com/glossary/{t['id']})"]
+    from .answergeneral import part_line
+    gap = part_line(f"{wh} {rest}", question)
+    first = facts[0]
+    cut = _cite_at(first)
+    body = first[:cut].rstrip()
+    return [(body + ("" if body.endswith((".", "?", "!")) else ".") + " " + gap + first[cut:]) if x == first else x for x in lines]
+
+
 _ENTITLED = re.compile(r"\b(?:buy|own|hold)\b[^?.]{0,40}\b(?:get|receive|qualify for|be eligible for|be entitled to)\b[^?.]{0,15}"
                        r"\b(?:dividends?|bonus(?: shares?)?|rights)\b", re.I)
 _FOREIGN_FLOW = re.compile(r"\b(?:FIIs?|FPIs?|foreign (?:portfolio |institutional )?investors?)\b[^?]{0,30}\b(?:buy|bought|sell|sold|invest(?:ed)?)\b", re.I)
@@ -5274,8 +5319,8 @@ def asked_clause_first(lines: Sequence[str], question: str) -> List[str]:
     lead, body, cite = x[:bold.end()], x[bold.end():at].strip(), x[at:]
     parts = body.split("; ")
     asked = {w[:5] for w in asked_words_of(question) if len(w) > 2}
-    if len(parts) < 2 or not asked:
-        return out
+    if len(parts) < 2 or not asked or re.search(r"[.!?]\s[A-Z0-9₹]", parts[0]) or re.search(r"\bdoing\b", str(question or ""), re.I):
+        return out                                 # within the first sentence only; "How is X doing?" keeps its page's order
     holds = lambda t: bool(asked & {w[:5] for w in re.findall(r"[a-z]{3,}", t.lower())})       # noqa: E731
     if holds(parts[0]):
         return out
@@ -5374,6 +5419,79 @@ def silver_lines(question: str) -> Optional[Tuple[Optional[str], List[str]]]:
     return "FinLit doesn't hold a silver price.", []
 
 
+_CHART_READ = re.compile(r"^(?:\*\*[^*]{1,300}\*\*\s)?(?:an?|the) (?:rising|falling|higher|lower|steeper|flat(?:ter)?|upward|downward)\s(?:[a-z-]{1,15}\s){0,3}"
+                         r"(?:line|bar|bars|curve|chart|slope)s?\s(?:means|shows|tells)\b|^(?:\*\*[^*]{1,300}\*\*\s)?(?:read|how to read) (?:the|this) chart\b", re.I)
+_SERIES_MEASURES = re.compile(r"^(?:\*\*[^*]{1,300}\*\*\s)?(?:this|the) (?:series|index|indicator|measure|chart|table)\s(?:measures|tracks|shows how)\b", re.I)
+_LABEL_FRAGMENT = re.compile(r"^(?:\*\*[^*]{1,300}\*\*\s)?(?:what to (?:compare|watch|read|check|look for)|how to read|watch|note|read|why it matters)\s?:\s", re.I)
+_NEXT_LABEL = re.compile(r"^- Next: the next ([a-z]{2,20}(?: [a-z]{2,20})?) on ", re.I)
+_CONTROL_ASKED = re.compile(r"^\s{0,3}how (?:does|do|can|will) (?:the |an? )?([A-Za-z][A-Za-z' ]{1,30}?) (?:control|manage|fight|curb|tame|bring down|"
+                            r"keep (?:down|in check)|stabili[sz]e|defend)\b", re.I)
+_MECHANISM = re.compile(r"\b(?:by|through|using|uses|use of|raises?|raising|cuts?|cutting|sets?|setting|changes?|changing|buys?|sells?|lends?|"
+                        r"tools?|levers?|operations)\b", re.I)
+
+
+def never_leads(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """#2900 (the coordinator, 29 Dec 2026, point 3): some lines never lead a reply: how to read a chart ("A rising cumulative line means ..."),
+    what a series measures, a label's fragment ("What to compare: ..."), and, for "How does X control Y?", a line that is not X doing it (a
+    country's position). Such a line moves behind the first one that can lead; with none, (the lines kept, those taken), so the honest
+    reply follows with their pages. "Next: the next meeting on ..." reads "The next meeting is on ...". Pure: tested."""
+    out = [_NEXT_LABEL.sub(lambda m: f"- The next {m.group(1)} is on ", x) if x.startswith("- ") else x for x in lines]
+    ctl = _CONTROL_ASKED.match(" ".join(str(question or "").split()))
+    doer = {w.lower() for w in re.findall(r"[A-Za-z]{2,}", ctl.group(1))} - {"the", "an"} if ctl else set()
+
+    def cannot(x: str) -> bool:
+        body = x[2:_cite_at(x)].strip()
+        if _CHART_READ.match(body) or _LABEL_FRAGMENT.match(body) or _SERIES_MEASURES.match(body):
+            return True
+        if doer:                                   # "How does the RBI control inflation?": the RBI doing it, by a means
+            said = {w.lower() for w in re.findall(r"[A-Za-z]{2,}", re.sub(r"^\*\*[^*]{1,300}\*\*\s", "", body))}
+            return not (doer & said and _MECHANISM.search(body))
+        return False
+    facts = [x for x in out if x.startswith("- ")]
+    good = [x for x in facts if not cannot(x)]
+    if not facts or (facts and facts[0] in good):
+        return out, []
+    if not good:
+        return [x for x in out if not x.startswith("- ")], facts
+    first = out.index(good[0])
+    lead = out.index(facts[0])
+    return out[:lead] + [good[0]] + [x for i, x in enumerate(out[lead:], lead) if i != first], []
+
+
+def sector_largest_line(question: str) -> Optional[str]:
+    """#2900 (the coordinator, 29 Dec 2026, point 1): "What are the largest pharma companies in India?" is answered by the sector page's own
+    table by market value: its Companies section's lead ("Sun Pharmaceutical Industries is the largest at ₹4.63 lakh Cr, 15% of the group's
+    value; the top five hold 40%."), which every plan is shown, cited to it. The page is found as page_lead_line finds a sector's page; the
+    same for every sector. None for any other question or no such page. Pure over the pack: tested."""
+    m = _SECTOR_RANKED.match(" ".join(str(question or "").split()))
+    if not m:
+        return None
+    words = [w for w in re.findall(r"[A-Za-z&]{2,}", m.group(1)) if w.lower() not in _NOT_SECTOR]
+    said = " ".join({"it": "information technology", "fmcg": "moving consumer goods"}.get(w.lower(), w) for w in words)
+    if not words or not re.search(r"[a-z]{3,}", said.lower()):
+        return None
+    line = page_lead_line(f"How is the {said} sector doing?")
+    url = re.search(r"finlitventures\.com(/learn/sectors/[a-z0-9/-]{2,200})", line or "")
+    if not url:
+        return None
+    from ..learn import pack
+    for doc_id, view in pack.keys():
+        d = pack.doc(doc_id, view) or {} if view == "quick" else {}
+        if str(d.get("path") or "") != url.group(1):
+            continue
+        cos = next((x for x in d.get("sections") or [] if x.get("key") == "cos" and str(x.get("lead") or "").strip()), None)
+        if cos is None:
+            return None
+        lead = " ".join(re.sub(r"<[^>]+>", "", str(cos["lead"])).split())
+        try:
+            day = _dt.date.fromisoformat(str(d.get("as_of") or "")[:10])
+            when = f" · {day.day} {day:%b %Y}"
+        except ValueError:
+            when = ""
+        return f"- {lead} (FinLit Learn: {d.get('title')} › {cos.get('title') or 'Companies'}{when}, finlitventures.com{url.group(1)}#cos)"
+    return None
+
+
 def _learn_page_of(line: str) -> str:
     """The Learn page a line cites ("Union Budget"), or "". Pure."""
     m = re.search(r"\(FinLit Learn: ([^›()]{2,80}?) (?:›|·)", str(line or ""))
@@ -5397,11 +5515,106 @@ def said_with_subject(own: str, sent: str) -> str:
     if m and re.match(r"^worth\b", sent, re.I):
         whose = m.group(2) + ("'" if m.group(2).endswith("s") else "'s")
         return f"{whose[:1].upper() + whose[1:]} {m.group(1)} was {sent[:1].lower() + sent[1:]}"
+    m = re.match(r"^what (?:is|are) (the [a-z0-9][a-z0-9' -]{1,40}?) (now|so far this year)\?$", own, re.I)
+    if m and re.match(r"^[\d₹$]", sent):            # "What is the repo rate now?" answered "6.00%, from 4 Dec 2026, ..." (#2900, 29 Dec)
+        return f"{m.group(1)[:1].upper() + m.group(1)[1:]} {'is' if m.group(2).lower() == 'now' else 'was'} {sent}"
     m = re.match(r"^when (?:is|are) ((?:the |an? )?[a-z0-9][a-z0-9' -]{1,40}?)\?$", own, re.I)
     if m and re.match(r"^(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\s)?\d{1,2}\s[A-Z][a-z]{2,8}\s(?:19|20)\d{2}\b", sent):
         what = m.group(1)
         return f"{what[:1].upper() + what[1:]} {'are' if own.lower().startswith('when are') else 'is'} on {sent}"
     return sent
+
+
+_POLICY_RATE = ((r"\brbi\b|\breserve bank\b|\bmpc\b|\bmonetary policy committee\b", "repo rate"),)   # a central bank and its policy rate
+
+
+_HAPPENS_WHEN = re.compile(r"^\s{0,3}(?:what happens to|how do(?:es)? [a-z ]{0,20}?change for|what do(?:es)? [a-z]{1,12} do to) (?:my |the |a |an )?"
+                           r"([a-z][a-z' -]{1,40}?) (?:when|if) (?:the |a |an )?([a-z][a-z' -]{1,40}?) "
+                           r"(rise|rises|go up|goes up|increase|increases|climb|climbs|fall|falls|go down|goes down|drop|drops|decline|declines)\s{0,2}\?$", re.I)
+_UP_SAID = {"rise", "rises", "go", "goes", "increase", "increases", "climb", "climbs", "up"}
+_HAPPENS_SKIP = {"the", "a", "an", "my", "of", "in", "and", "us", "india", "indian", "prices", "price", "rate", "rates", "value"}
+_RATE_IS_YIELD = {"interest rates", "interest rate", "rates", "rate"}   # beside a bond, its rate is its yield (the coordinator, 29 Dec 2026)
+
+
+def happens_row(thing: str, cause: str, move: str) -> List[str]:
+    """#2900 (the coordinator, 29 Dec 2026, point 1): "What happens to bonds when interest rates rise?" is the row "Why do bond prices fall
+    when yields rise?": a row whose part before "when" names the thing asked and whose part after it names the cause moving the same way;
+    beside a bond, interest rates are its yields. Word sets only: no pattern is built from the question's words. [] for none. Pure: tested."""
+    from .asksubject import stem
+    up = move.split()[0].lower() in _UP_SAID
+    cause = cause.strip().lower()
+    if re.search(r"\bbonds?\b", thing, re.I) and cause in _RATE_IS_YIELD:
+        cause = "yields"
+    want = {stem(w) for w in re.findall(r"[a-z]{3,}", thing.lower()) if w not in _HAPPENS_SKIP}
+    why = {stem(w) for w in re.findall(r"[a-z]{3,}", cause) if w not in _HAPPENS_SKIP}
+    if not want or not why:
+        return []
+
+    def fits(x: str) -> bool:
+        low = " ".join(x.split()).lower().rstrip("?")
+        if " when " not in low:
+            return False
+        before, after = low.split(" when ", 1)
+        said = after.split()[-1] if after.split() else ""
+        if (said in _UP_SAID or said == "up") != up or said not in _UP_SAID | {"fall", "falls", "drop", "drops", "decline", "declines", "down"}:
+            return False
+        return want <= {stem(w) for w in re.findall(r"[a-z]{3,}", before)} and why <= {stem(w) for w in re.findall(r"[a-z]{3,}", after)}
+    rows = _faq_rows(fits)
+    return _row_line(rows[0]) if rows else []
+
+
+_LEVEL_ASKED = re.compile(r"^\s{0,3}what (?:is|are) (india(?:'s|\u2019s) |the (?:country(?:'s|\u2019s) |indian )?)?([a-z][a-z /&-]{2,40}?)"
+                          r"( now| today| currently| at present| right now)?\s{0,2}\?$", re.I)
+
+
+def level_row(question: str) -> List[str]:
+    """#2900 (the coordinator, 29 Dec 2026, point 2): "What is India's fiscal deficit?" (a country or "now" in it) asks the level: the held
+    row giving it, dated ("The fiscal deficit was ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target."), leads, and the meaning
+    follows it. A row asking "What is the X now?" first, then "so far this year" or "latest", a target last. [] for no country or time asked,
+    or no such row. Word comparison only. Pure apart from the pack: tested."""
+    m = _LEVEL_ASKED.match(" ".join(str(question or "").split()))
+    if not m or not (re.match(r"(?i)india|the (?:country|indian)", m.group(1) or "") or m.group(3)):
+        return []
+    what = " ".join(m.group(2).lower().split())
+    heads = (f"what is the {what} ", f"what is india's {what} ", f"what was the {what} ")
+
+    def own(x: str) -> bool:
+        low = " ".join(x.split()).lower()
+        return low.startswith(heads) or low.rstrip("?") in (h.strip() for h in heads)
+    rows = [f for f in _faq_rows(own) if re.match(r"^[\d₹$]", f[4].strip())]
+    if not rows:
+        return []
+    rank = lambda f: (0 if " now?" in f[3].lower() else 1 if re.search(r"\b(?:so far|latest|this year)\b", f[3], re.I) else 3 if "target" in f[3].lower() else 2)  # noqa: E731
+    f = min(rows, key=rank)
+    sent = next(iter(sentences(f[4], "A-Z₹0-9$", ".!?")), "")
+    return _row_line(f, said_with_subject(f[3], sent))      # the meaning follows it: the composer adds the Glossary's, with why it matters
+
+
+_MOVED_ASKED = re.compile(r"^\s{0,3}how much (?:did|has|have) (?:the )?(?:price of )?([a-z][a-z ]{1,25}?)(?: prices?)? (rise|risen|rose|gain|gained|go up|gone up|"
+                          r"fall|fallen|fell|drop|dropped|lose|lost|go down|gone down|move|moved)\b ?([a-z0-9 ]{0,30}?)\s{0,2}\?$", re.I)
+
+
+def moved_lines(lines: Sequence[str], question: str) -> Optional[Tuple[str, List[str]]]:
+    """#2900 (the coordinator, 29 Dec 2026, point 2): "How much did gold rise this year?" asks a move: never "why gold rises". The lines
+    that give a move of that thing with a figure stay; when none does, (the honest line, that thing's page under it). None for any other
+    question or when a move is held. Pure apart from the pack: tested."""
+    m = _MOVED_ASKED.match(" ".join(str(question or "").split()))
+    if not m:
+        return None
+    what, when = m.group(1).strip(), m.group(3).strip()
+    if not when or not re.search(r"\b(?:this|last|past|the) (?:year|month|week|quarter)\b|\b(?:in|since) (?:19|20)\d{2}\b", when, re.I):
+        return None
+    def moved(x: str) -> bool:
+        body = x[2:_cite_at(x)]
+        return x.startswith("- ") and not re.match(r"(?i)^why\b", faq_question_of(x) or "") and what.lower() in body.lower() and \
+            bool(re.search(r"\b(?:rose|fell|gained|lost|up|down)\b[^.;]{0,40}?\d{1,3}(?:\.\d{1,2})?%", body))
+    asked_year = bool(re.search(r"\byear\b|\b(?:19|20)\d{2}\b", when or "year", re.I))
+    kept = [x for x in lines if moved(x) and (not asked_year or re.search(r"\b(?:year|12 months|20\d{2}[^.;]{0,30}\b20\d{2})\b", x[2:_cite_at(x)], re.I))]
+    if kept:
+        return None if kept == [x for x in lines if x.startswith("- ")] else ("", ["From FinLit Learn:", *kept])
+    page = page_lead_line(f"How is {what} doing?")
+    gap = f"FinLit doesn't hold {what.lower() if not what[:1].isupper() else what}'s price change {when}."
+    return gap, (["From FinLit Learn:", page] if page else [])
 
 
 def row_answer(question: str) -> List[str]:
@@ -5425,6 +5638,20 @@ def row_answer(question: str) -> List[str]:
             return bool(r) and r.group(1).strip().lower() == what and (r.group(2).lower() in _DOWN_WORDS) == down
         rows = _faq_rows(reason)
         return _row_line(rows[0]) if rows else []
+    got = level_row(q)
+    if got:                                                   # a country or "now" asked: the held level leads, the meaning after it
+        return ["From FinLit Learn:", *[x for x in got if x.startswith("- ")]]
+    rate = next((r for rx, r in _POLICY_RATE if re.search(rx, q, re.I)), None)
+    if rate and _POLICY_LAST.search(q) and not _POLICY_NEXT.search(q) and not _POLICY_NOT.search(q):
+        rows = _faq_rows(lambda x, w=f"what is the {rate} now?": " ".join(x.split()).lower() == w)
+        if rows:                                              # "What did the RBI decide in its last meeting?": its policy rate's own row,
+            sent = next(iter(sentences(rows[0][4], "A-Z₹0-9", ".!?")), "")     # dated, the decision it holds (#2900, 29 Dec)
+            return _row_line(rows[0], said_with_subject(rows[0][3], sent))
+    m = _HAPPENS_WHEN.match(q)
+    if m:                                                     # "What happens to bonds when interest rates rise?": the row on that thing
+        got = happens_row(m.group(1), m.group(2), m.group(3))     # when that cause moves that way (#2900, 29 Dec)
+        if got:
+            return got
     m = _FUND_KIND.match(q)
     if m:                                                     # "What is a small-cap fund?": what small cap means, when no row names it
         from .general import meaning_of
@@ -5746,7 +5973,8 @@ _STATE_ASKED = re.compile(
     r"^what (?:is|are) (?:the |india(?:'s|\u2019s) )?([a-z][a-z&-]{1,30}(?: [a-z][a-z&-]{1,30}){0,2}?) (?:now|today|right now)\s{0,2}\?$|"
     r"^what (?:is|are) india(?:'s|\u2019s) ([a-z][a-z&-]{1,30}(?: [a-z][a-z&-]{1,30}){0,2}?)\s{0,2}\?$", re.I)
 _STATE_SKIP = {"the", "india", "indian", "sector", "industry", "market", "rate", "level", "size", "growth"}
-_PAGE_ALIAS = {"auto": "automobile", "autos": "automobile", "reserve": "reserves", "forex": "forex"}     # a short form members use
+_PAGE_ALIAS = {"auto": "automobile", "autos": "automobile", "reserve": "reserves", "forex": "forex",     # a short form members use
+               "pharma": "pharmaceuticals", "banking": "banks", "telecom": "telecommunication", "realty": "realty"}
 
 
 @functools.lru_cache(maxsize=1)
@@ -5980,6 +6208,8 @@ def page_lead_line(question: str) -> Optional[str]:
     lead, dated) leads. The page is the one whose title holds every word asked (a word, or the start of one: "auto", Automobile); for "the X
     sector" the sector's own page; on a tie an economy page, then the shortest title. None for any other question or no such page."""
     q = " ".join(str(question or "").split())
+    if branch_rules():                             # "the IT sector": information technology (case kept: "it" is never a sector)
+        q = re.sub(r"\bIT\b", "information technology", q)
     topic = next((doc for rx, doc in _TOPIC_PAGES if rx.search(q)), None)
     m = _STATE_ASKED.match(q)
     if topic:
@@ -6000,8 +6230,28 @@ def page_lead_line(question: str) -> Optional[str]:
     pages = [p for p in _pack_pages() if holds(p[1]) and (p[2].startswith("/learn/economy/") or p[2].startswith("/learn/sectors/"))]
     if not pages:
         return None
-    return _page_line(min(pages, key=lambda p: (
-        not (sector and p[2].startswith("/learn/sectors/") and p[2].count("/") == 3), not exact(p[1]), not p[2].startswith("/learn/economy/"), len(p[1].split()))))
+    page = min(pages, key=lambda p: (
+        not (sector and p[2].startswith("/learn/sectors/") and p[2].count("/") == 3), not exact(p[1]),
+        (p[2].startswith("/learn/economy/") if sector and branch_rules() else not p[2].startswith("/learn/economy/")),   # a sector asked: its page
+        p[2].count("/") if branch_rules() else 0, len(p[1].split())))      # the industry's own page before a part of it (#2900, 29 Dec)
+    if branch_rules() and page[2].startswith("/learn/sectors/") and re.search(r"\bdoing\b", q, re.I):
+        page = (*page[:5], growth_first(page[5]))   # "How is the auto sector doing?": its growth or profit first, its size after it
+    return _page_line(page)
+
+
+_GROWTH_SAID = re.compile(r"\b(?:revenue|sales|profits?|income|loans?|credit|deposits?|volumes?|registrations?|exports?)\b[^.;]{0,80}?"
+                          r"\b(?:rose|fell|grew|growing|jumped|dropped|declined|up|down)\b|\b(?:rose|fell|grew)\b[^.;]{0,20}\d", re.I)
+
+
+def growth_first(lead: str) -> str:
+    """#2900 (the coordinator, 29 Dec 2026, point 1): a sector page's lead with its growth or profit sentence first and its size after it
+    ("Revenue rose 29% in Jul-Sep 2026 and profit 19%, ... 210 listed companies, worth ₹35.96 lakh Cr; ..."). A lead with no such sentence,
+    or one that already opens with it: as it is. Pure: tested."""
+    told = [t for t in re.split(r"(?<=[.!?])\s(?=[A-Z0-9₹])", str(lead or "").strip()) if t]
+    grew = [t for t in told if _GROWTH_SAID.search(t)]
+    if not grew or not told or told[0] in grew:
+        return str(lead or "")
+    return " ".join(grew + [t for t in told if t not in grew])
 
 
 def _page_line(page: Optional[Tuple[str, str, str, str, str, str]]) -> Optional[str]:
@@ -6009,6 +6259,8 @@ def _page_line(page: Optional[Tuple[str, str, str, str, str, str]]) -> Optional[
     if page is None:
         return None
     _id, title, path, as_of, key, lead = page
+    if branch_rules():                             # a Glossary term's marks on the page ("constant currency" with its i button): the words alone
+        lead = " ".join(re.sub(r"<[^>]{1,300}>", "", re.sub(r"<button\b[^>]{0,300}>[^<]{0,40}</button>", "", lead)).split())
     try:
         from datetime import date as _date
         when = f" · {_date.fromisoformat(as_of[:10]).day} {_date.fromisoformat(as_of[:10]):%b %Y}"
@@ -6029,7 +6281,13 @@ def page_leads(lines: Sequence[str], question: str) -> List[str]:
             and page + " › " in first[_cite_at(first):]:
         return list(lines)                         # that page's own FAQ already leads: a question it was written for
     rest = [x for x in lines if x.startswith("- ") and section not in x]
-    return ["From FinLit Learn:", line] + rest
+    own = [line]
+    if branch_rules() and line.startswith("- ") and re.search(r"\bdoing\b", question or "", re.I):
+        at = _cite_at(line)                        # a sector's growth, then its size: each its own line, the same cite (#2900, 29 Dec)
+        told = [t for t in re.split(r"(?<=[.!?])\s(?=[A-Z0-9₹])", line[2:at].strip()) if t]
+        if len(told) > 1:
+            own = [f"- {t}{line[at:]}" for t in told]
+    return ["From FinLit Learn:", *own] + rest
 
 
 def held_over(lines: Sequence[str], searched: Sequence[str], question: str) -> List[str]:
@@ -7056,6 +7314,30 @@ def place_as_place(question: str, symbol: str, names: Sequence[str] = ()) -> boo
     return not any(len(n.split()) >= 2 and f" {n.lower()} " in low for n in names if n)
 
 
+def _at_words(text: str, name: str) -> List[int]:
+    """Where `name` stands in `text` as whole words, case aside: string operations only, no pattern built from it. Pure."""
+    low, want, out, at = text.lower(), name.lower(), [], 0
+    while want:
+        at = low.find(want, at)
+        if at < 0:
+            break
+        end = at + len(want)
+        if (at == 0 or not low[at - 1].isalnum()) and (end >= len(low) or not low[end].isalnum()):
+            out.append(at)
+        at = end
+    return out
+
+
+def _place_said(text: str, name: str) -> bool:
+    """Whether a line speaks of the place itself: its name as whole words, never only as the start of a company's name ("Tamil Nadu
+    Newsprint" is a company; "the Tamil Nadu government" is the place's). Pure."""
+    hits = _at_words(text, name)
+    def company(at: int) -> bool:
+        rest = text[at + len(name):]
+        return len(rest) > 2 and rest[0] == " " and rest[1].isupper() and rest[2].islower()
+    return bool(hits) and not any(company(at) for at in hits)
+
+
 def place_lines(question: str, lines: Sequence[str], searched: Sequence[str] = ()) -> Optional[Tuple[str, List[str]]]:
     """#2900 (the coordinator, 28 Dec 2026): a state's or city's economy asked ("What is Kerala's inflation now?") that no line holds for
     that place: ("FinLit doesn't hold inflation for Kerala.", India's figure after it, named as India's). None when the question names no
@@ -7065,8 +7347,8 @@ def place_lines(question: str, lines: Sequence[str], searched: Sequence[str] = (
     if not place or not measure:
         return None
     name = place.group(1)
-    if any(x.startswith("- ") and re.search(r"\b" + re.escape(name) + r"\b", x[2:_cite_at(x)], re.I) for x in lines):
-        return None
+    if any(x.startswith("- ") and _place_said(x[2:_cite_at(x)], name) for x in lines):
+        return None                                       # (the place itself, never inside a company's name: "Tamil Nadu Newsprint")
     what = measure.group(0)
     what = what if what.isupper() else what.lower()
     gap = f"FinLit doesn't hold {what} for {' '.join(w.capitalize() if w != 'and' else w for w in name.split())}."
@@ -7164,8 +7446,22 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     from . import explain
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
-        got["text"] = cap_line_one(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question))
+        got["text"] = plain_unheld(cap_line_one(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question)))
     return got
+
+
+_UNHELD_ASKING = re.compile(r"^FinLit doesn't hold (?:an answer on |an explanation of |a text on )?(?:what happens|what|why|how|when|where|whether)\b"
+                            r"|^FinLit doesn't hold an explanation of the [^.\n]{1,120}?\b(?:to|for) [a-z]")
+
+
+def plain_unheld(text: str) -> str:
+    """#2900 (the coordinator, 29 Dec 2026, point 6): a "not held" line one that quotes the asking back ("FinLit doesn't hold what happens to
+    ...", "... why share prices fall ...", "... an explanation of the minimum amount to invest ...") reads "FinLit doesn't hold an answer to
+    this question." Any other text: as it is. Pure: tested."""
+    first, sep, rest = str(text or "").partition("\n")
+    if _UNHELD_ASKING.match(first.strip()):
+        return "FinLit doesn't hold an answer to this question." + sep + rest
+    return str(text or "")
 
 
 LINE_ONE_WORDS = 45                 # the coordinator (28 Dec 2026, run 7 A, 2b): line one's cap, its citation left out
@@ -7272,6 +7568,7 @@ def own_row_reply(question: str, said: str = "") -> Optional[Dict[str, Any]]:
         ranked = RANKING.search(question or "") or re.search(r"\b(?:which|what)\b[^?]{0,60}?\b(?:fastest|slowest|quickest)\b", question or "", re.I)
         lines = pack_answer(question)
         lines = count_needed(figure_needed(sentence_leads(lines), question), question) if lines else lines
+        lines = second_part(lines, question) if lines else lines          # both parts asked: both answered, or the second named (point 5)
         facts = [x for x in lines if x.startswith("- ")]
         if not facts:
             return None
@@ -7448,10 +7745,25 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = asked_clause_first(lines, question)                             # the reserves asked come before the rupee (p)
             lines = other_term_off(lines, question)                                 # a meaning asked: another term's meaning goes (d)
             lines = own_sector_only(lines, question) if not who else lines         # a sector's biggest come from its own page (b)
-            placed = place_lines(question, lines, searched) if not who else None      # a state's economy: not held, India's after it
+            lines, never = never_leads(lines, question)                             # a chart reading or a fragment never leads (point 3)
+            not_asked = not_asked + never
+            desk = [x for x in lines if x.startswith("- FinLit doesn't hold ") and x[len("- FinLit doesn't hold "):].startswith(DESK_UNHELD)]
+            if desk and any(x.startswith("- ") and x not in desk for x in lines):     # the desk closed: its "not held" never stands over a
+                lines = [x for x in lines if x not in desk]                           # held Learn line (#2900, 29 Dec, point 4)
+            largest = sector_largest_line(question) if not who else None
+            if largest:                                # the sector page's own table by market value, unless its own FAQ on its largest leads
+                first = next((x for x in lines if x.startswith("- ")), "")
+                own_faq = _learn_page_of(first) == _learn_page_of(largest) and re.search(r"\b(?:largest|biggest)\b", faq_question_of(first) or "", re.I)
+                if not own_faq:
+                    lines = ["From FinLit Learn:", largest] + [x for x in lines if x.startswith("- ") and _learn_page_of(x) == _learn_page_of(largest)]
+                    held_kept, not_asked = True, []
+            a_place = bool(_PLACE_RX.search(question or "") and _ECONOMY_ASKED.search(question or "")   # "Tamil Nadu's GDP" names no company (TNPL);
+                           and re.search(r"(?:'s|\u2019s)\s|\bin\s[A-Z]", question or "")                    # "Kerala Ayurveda share price" does
+                           and not re.search(r"\b(?:shares?|stocks?|ltd|limited|company|ipo)\b", question or "", re.I))
+            placed = place_lines(question, lines, searched) if not who or a_place else None      # a state's economy: not held, India's after it
             if placed is not None:
                 place_gap, lines, held_kept, not_asked = placed[0], placed[1], True, []
-            metal = silver_lines(question) if not who and placed is None else None
+            metal = (silver_lines(question) or moved_lines(lines, question)) if not who and placed is None else None
             if metal is not None:                      # silver's newest held move, named, or "doesn't hold a silver price" (#2900)
                 gap_line, lines = metal
                 if gap_line:
@@ -7466,6 +7778,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                 page = _learn_page_of(next((x for x in row if x.startswith("- ")), ""))     # its own page's other lines stay after it (f)
                 lines = row + [x for x in lines if x.startswith("- ") and page and _learn_page_of(x) == page and x not in row]
                 held_kept, not_asked = True, []
+            lines = second_part(lines, question) if not who else lines             # both parts asked: both answered, or the second named
             not_asked = not_asked + off_subject
             if company_led and meant:                  # the meaning asked, never that company's FAQ: the Glossary's meaning and formula lead
                 lines, held_kept = meaning_formula_leads(lines, question, company_line), True
@@ -7477,6 +7790,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                 kept = figure_needed(sentence_leads(kept), question) if kept else kept   # a sentence; a rate asked is a figure, here too (#2900)
                 kept = count_needed(kept, question) if kept and not who else kept
                 kept = own_sector_only(kept, question) if kept and not who else kept
+                kept = second_part(kept, question) if kept and not who else kept   # both parts asked, here too
                 if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
                     lines, not_asked, held_kept = kept, [], True
             if not_asked and not any(x.startswith("- ") for x in lines):

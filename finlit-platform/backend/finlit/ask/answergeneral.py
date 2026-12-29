@@ -886,9 +886,27 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         return None                       # #2900 i: "What is NPA in banking?": the meaning leads the text, then the figures, never "beyond this meaning"
     if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
         return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
+    if doc is not None and _drops_asked_part(question, doc, pieces):
+        return None                       # #2900 (29 Dec, points 2 and 5): the second part's line, or the meaning after a level, stands in the text
     if doc is not None:
         doc = _shown_not_unheld(question, doc)
     return doc
+
+
+def _drops_asked_part(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
+    """With the explained answers on: "What is the CRR and why does the RBI use it?" whose document leaves out the piece that answers the
+    second part ("Why it matters: ..."), or "What is India's fiscal deficit?" whose document leaves out the meaning after the level: True, so
+    the composed text, which keeps both, stands. Pure apart from the switch."""
+    from .ladder import _TWO_PARTS, branch_rules, level_row
+    if not branch_rules():
+        return False
+    told = " ".join(str(v) for b in doc.get("blocks") or [] for v in (b.get("text"), b.get("term"), b.get("detail")) if v)
+    def shown(p: Dict[str, Any]) -> bool:
+        words = str(p.get("text") or "").split(": ", 1)[-1][:60]
+        return bool(words) and words in told
+    if _TWO_PARTS.match(" ".join(str(question or "").split())) or level_row(question):
+        return any(p.get("kind") == "definition" and not shown(p) for p in pieces if isinstance(p, dict))
+    return False
 
 
 def _meaning_then_figures(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
@@ -2306,7 +2324,14 @@ def explanation_line(question: str, line: str) -> str:
     if not w or w.group(1).strip().lower() != x.strip().lower() or _TIME_WORDS.search(x) or "'s " in x or "\u2019s " in x \
             or re.search(r"\b(?:top|biggest|largest|smallest|main|key|leading|best|worst|highest|lowest|most|least|outlook|forecasts?|prospects?|next \d{1,2}|next (?:year|month|quarter))\b", x, re.I):
         return line
-    return f"FinLit doesn't hold an explanation of {x}."
+    return _asking_plain(f"FinLit doesn't hold an explanation of {x}.")
+
+
+def _asking_plain(line: str) -> str:
+    """With the explained answers on (#2900, 29 Dec 2026, point 6): a "not held" line quoting the asking back reads "FinLit doesn't hold an
+    answer to this question." (ladder.plain_unheld); with them off, the line as it is."""
+    from .ladder import branch_rules, plain_unheld
+    return plain_unheld(line) if branch_rules() else line
 
 
 _CUT_END = frozenset("what why how which who whom when where whether set decide decides decided do does did make makes use uses mean means work "
@@ -2315,6 +2340,11 @@ _NOT_HELD_SAID = re.compile(r"^FinLit doesn't hold (.{2,240}?)\.$")
 
 
 def tidy_not_held(line: str) -> str:
+    """_tidy_not_held, then, with the explained answers on, the asking never quoted back (point 6, #2900)."""
+    return _asking_plain(_tidy_not_held(line))
+
+
+def _tidy_not_held(line: str) -> str:
     """The coordinator (28 Dec 2026, #2873 review, point 4): "FinLit doesn't hold X." only when X is a whole phrase. Cut mid-phrase (it ends
     on a question word, a bare verb, "and why", a preposition or an article: "the fund manager decide what", "the expense ratio cap set", "a
     stock buyback and why") or holding the asker ("I", "me"), the line falls back to "FinLit doesn't hold an answer to this question."; "which
@@ -2361,7 +2391,7 @@ def plain_gap(question: str, line: str) -> str:
     line = str(line or "")
     if plain_gap_asked(question) and line.startswith("FinLit doesn't hold ") and not line.startswith("FinLit doesn't hold an answer"):
         return "FinLit doesn't hold an answer to this question."
-    return line
+    return _asking_plain(line)
 
 
 def held_line(question: str, phrase: str, between: bool = False) -> str:

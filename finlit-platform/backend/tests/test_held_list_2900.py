@@ -520,7 +520,10 @@ def test_a_row_answer_without_its_subject_is_given_it():
     assert ladder.said_with_subject("How much gold does the RBI hold?", "Worth $95.93 bn on 4 Dec 2026.") == \
         "The RBI's gold was worth $95.93 bn on 4 Dec 2026."
     assert ladder.said_with_subject("When is the next Budget?", "Monday 1 Feb 2027.") == "The next Budget is on Monday 1 Feb 2027."
-    assert ladder.said_with_subject("What is the repo rate now?", "6.00%, from 4 Dec 2026.") == "6.00%, from 4 Dec 2026."
+    assert ladder.said_with_subject("What is the repo rate now?", "6.00%, from 4 Dec 2026.") == "The repo rate is 6.00%, from 4 Dec 2026."
+    assert ladder.said_with_subject("What is the fiscal deficit so far this year?", "₹9.54 lakh Cr to October 2026.") == \
+        "The fiscal deficit was ₹9.54 lakh Cr to October 2026."
+    assert ladder.said_with_subject("What is the repo rate now?", "It is 6.00%.") == "It is 6.00%."          # a subject already said
 
 
 def test_a_low_or_high_ratio_judged_reaches_its_row_or_its_meaning(monkeypatch):
@@ -617,3 +620,126 @@ def test_a_difference_reply_puts_both_meanings_side_by_side_with_no_faq_question
     lines = ladder.own_row_reply("What is the difference between T+0 and T+1?")["text"].split("\n")
     assert len(lines) == 2 and lines[0].startswith("- T+0 settlement, or same-day settlement") and lines[1].startswith("- T+1 settlement means")
     assert "**" not in "\n".join(lines)
+
+
+# ---- the coordinator, 29 Dec 2026, 10:05 IST: points 1-6, switch on only, each with its near misses
+
+def test_a_thing_when_a_cause_moves_reaches_its_row_and_rates_beside_a_bond_are_its_yields(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for q in ("What happens to bonds when interest rates rise?", "What happens to bond prices when yields rise?"):
+        assert ladder.faq_question_of(ladder.row_answer(q)[1]) == "Why do bond prices fall when yields rise?", q
+    assert ladder.faq_question_of(ladder.row_answer("What happens to the rupee when oil prices rise?")[1]) == \
+        "Why does the rupee fall when crude oil prices rise?"
+    assert ladder.happens_row("bonds", "interest rates", "fall") == []             # the other way: no row says so
+    assert ladder.happens_row("my SIP", "the market", "falls") == []
+    assert ladder.faq_question_of(ladder.row_answer("What happens to emerging markets when US bond yields rise?")[1]) == \
+        "What happens to emerging markets when US bond yields rise?"               # its own row, never the bond row
+
+
+def test_a_central_bank_s_last_decision_is_its_policy_rate_s_row_with_its_subject(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for q in ("What did the RBI decide in its last meeting?", "What did the RBI decide at its last policy meeting?", "What was the RBI's latest decision?"):
+        got = ladder.row_answer(q)
+        assert "The repo rate is 6.00%, from 4 Dec 2026" in got[1], q
+    assert ladder.row_answer("When is the next RBI meeting?") == []               # the next one: its own rule
+    assert ladder.row_answer("Why did the RBI decide to raise rates?") == []
+
+
+def test_a_sector_s_largest_is_its_page_s_own_companies_lead(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    pharma = ladder.sector_largest_line("What are the largest pharma companies in India?")
+    assert pharma.startswith("- Sun Pharmaceutical Industries is the largest at ₹4.63 lakh Cr") and "Pharmaceuticals & Biotechnology › Companies" in pharma
+    assert ladder.sector_largest_line("Which are the biggest IT companies in India?").startswith("- Tata Consultancy Services is the largest")
+    assert ladder.sector_largest_line("Which are the biggest cement companies?").startswith("- UltraTech Cement is the largest")
+    assert ladder.sector_largest_line("Which are the biggest FMCG companies?").startswith("- Hindustan Unilever is the largest")
+    assert ladder.sector_largest_line("What are the largest companies in India?") is None      # no sector asked
+    assert ladder.sector_largest_line("How is the pharma sector doing?") is None
+
+
+def test_how_a_sector_is_doing_opens_with_its_growth_then_its_size(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    auto = ladder.page_lead_line("How is the auto sector doing?")
+    assert auto.startswith("- Revenue rose 29% in Jul–Sep 2026") and "210 listed companies" in auto
+    assert ladder.page_lead_line("How is the banking sector doing?").startswith("- Combined profit rose 21%")     # Banks, never NBFCs or an economy page
+    assert "Pharmaceuticals & Biotechnology › At a glance" in ladder.page_lead_line("How is the pharma sector doing?")
+    it = ladder.page_lead_line("How is the IT sector doing?")
+    assert "Information Technology › At a glance" in it and "<" not in it                                   # the term's marks gone
+    assert ladder.growth_first("232 listed companies. Revenue rose 15%.") == "Revenue rose 15%. 232 listed companies."
+    assert ladder.growth_first("Revenue rose 15%. 232 listed companies.") == "Revenue rose 15%. 232 listed companies."
+    assert ladder.growth_first("232 listed companies, worth ₹31.45 lakh Cr.") == "232 listed companies, worth ₹31.45 lakh Cr."
+    lines = ladder.page_leads([], "How is the auto sector doing?")
+    assert lines[1].startswith("- Revenue rose 29%") and lines[2].startswith("- 210 listed companies")
+
+
+def test_a_level_asked_with_a_country_or_now_leads_with_the_held_level(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for q in ("What is India's fiscal deficit?", "What is the fiscal deficit now?"):
+        assert "The fiscal deficit was ₹9.54 lakh Cr to October 2026" in ladder.level_row(q)[1], q
+    assert ladder.level_row("What is a fiscal deficit?") == []                    # the meaning asked
+    assert ladder.level_row("What is the fiscal deficit?") == []                   # no country, no time
+
+
+
+def test_a_move_asked_is_never_why_it_moves(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    why = ("- **Why does the price of gold rise?** The price of gold rises when demand outpaces supply. "
+           "(FinLit Learn: Gold and metals › Questions people ask › Why does the price of gold rise? · 13 Dec 2026, z)")
+    gap, lines = ladder.moved_lines(["From FinLit Learn:", why], "How much did gold rise this year?")
+    assert gap == "FinLit doesn't hold gold's price change this year." and why not in lines and "Gold and metals › At a glance" in lines[1]
+    held = "- Gold rose 21.4% in the year to November 2026. (FinLit Learn: Gold and metals › At a glance · 13 Dec 2026, z)"
+    assert ladder.moved_lines(["From FinLit Learn:", held], "How much did gold rise this year?") is None     # a move held stands
+    assert ladder.moved_lines([], "How much did the Nifty rise?") is None                                  # no time asked
+    assert ladder.moved_lines([], "Why does gold rise?") is None
+
+
+def test_a_line_that_cannot_lead_moves_behind_one_that_can(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    c = " (FinLit Learn: X › Y · 1 Dec 2026, z)"
+    chart, fact = "- A rising cumulative line means money came in." + c, "- Foreign investors sold ₹10,000 Cr in November." + c
+    assert ladder.never_leads(["From FinLit Learn:", chart, fact], "How much did FIIs sell?")[0][1:] == [fact, chart]
+    frag = "- What to compare: the yield against the repo rate." + c
+    assert ladder.never_leads(["From FinLit Learn:", frag], "What is the bond yield?") == (["From FinLit Learn:"], [frag])
+    corner = "- India is in the fast-growth, high-inflation corner." + c
+    assert ladder.never_leads(["From FinLit Learn:", corner], "How does the RBI control inflation?") == (["From FinLit Learn:"], [corner])
+    does = "- The RBI controls inflation by raising the repo rate." + c
+    assert ladder.never_leads(["From FinLit Learn:", does], "How does the RBI control inflation?")[0][1] == does
+    meaning = "- Fiscal deficit: The amount the government borrows." + c                    # a term's meaning is no fragment
+    assert ladder.never_leads(["From FinLit Learn:", meaning], "What is a fiscal deficit?")[0][1] == meaning
+    nxt = "- Next: the next meeting on 3–5 Feb 2027, two days after the Union Budget." + c
+    assert ladder.never_leads(["From FinLit Learn:", nxt], "When is the next RBI meeting?")[0][1].startswith("- The next meeting is on 3–5 Feb 2027")
+
+
+def test_two_parts_asked_name_the_second_when_no_line_answers_it(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    c = " (FinLit Learn: X › Y · 1 Dec 2026, z)"
+    crr = ["From FinLit Learn:", "- The cash reserve ratio (CRR) was cut to 3.0%." + c]
+    assert ladder.second_part(crr, "What is the CRR and why does the RBI use it?") == crr      # the composer's meaning carries its "why"
+    odd = ladder.second_part(["From FinLit Learn:", "- A thing." + c], "What is a blorp and why does it matter?")
+    assert "FinLit doesn't hold an answer to the other part asked." in odd[1]
+    assert ladder.second_part(crr, "What is the CRR?") == crr
+
+
+def test_the_asking_is_never_quoted_back_as_a_thing_not_held(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    plain = "FinLit doesn't hold an answer to this question."
+    for line in ("FinLit doesn't hold what happens to bonds when interest rates rise.", "FinLit doesn't hold why share prices fall.",
+                 "FinLit doesn't hold an answer on what happens to a SIP when the market falls.",
+                 "FinLit doesn't hold an explanation of the minimum amount to invest in a mutual fund."):
+        assert ladder.plain_unheld(line) == plain, line
+    for line in ("FinLit doesn't hold GDP for Tamil Nadu.", "FinLit doesn't hold an explanation of beta.",
+                 "FinLit doesn't hold which sector grew the fastest last quarter."):
+        assert ladder.plain_unheld(line) == line, line
+    from finlit.ask.answergeneral import tidy_not_held
+    assert tidy_not_held("FinLit doesn't hold why share prices fall.") == plain
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert ladder.branch_rules() is False
+    from finlit.ask.answergeneral import _asking_plain
+    assert _asking_plain("FinLit doesn't hold why share prices fall.") == "FinLit doesn't hold why share prices fall."   # switch off: as it is
+
+
+def test_a_state_s_economy_named_like_a_company_is_still_the_state(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    tnpl = "- Tamil Nadu Newsprint & Papers, owned by the Tamil Nadu government, makes newsprint. (FinLit Learn: Paper › Companies · 1 Dec 2026, z)"
+    gap, lines = ladder.place_lines("What is Tamil Nadu's GDP growth?", ["From FinLit Learn:", tnpl])
+    assert gap == "FinLit doesn't hold GDP for Tamil Nadu." and "India's real GDP grew" in lines[1]
+    assert ladder._have_said("What is Tamil Nadu's GDP growth?").startswith("FinLit doesn't hold Tamil Nadu")
