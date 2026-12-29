@@ -63,8 +63,21 @@ SUBJECTS: Tuple[Subject, ...] = (
 
 
 def said_so(text: str) -> bool:
-    """Whether a FinLit-data reply is one of the old texts that name no subject and may show figures nobody asked for."""
-    return bool(_OLD.search(text or ""))
+    """Whether a FinLit-data reply is one of the old texts that name no subject and may show figures nobody asked for, or says only that one thing is
+    not held (what the word means and FinLit's pages may follow): the document then says it, with where it is published. A reply with any figure or
+    line of its own is never replaced."""
+    return bool(_OLD.search(text or "")) or _only_not_held(text or "")
+
+
+_LACKS = re.compile(r"FinLit doesn't hold [^.\n]{3,120}\.(?: The nearest figures FinLit has are on these pages\.)?")
+_AROUND = re.compile(r"Written answers from FinLit AI |\d\. What it means$|- [^\n]*\(FinLit Glossary: [^\n]*\)$|The nearest figures FinLit has are on these pages[:.]$|- [^\n:]{1,80}: finlitventures\.com/\S+$|"
+                     r"Ask about one company, one figure or one period, and FinLit answers from the figures it holds\.$")
+
+
+def _only_not_held(text: str) -> bool:
+    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    rest = [x for x in lines if not _AROUND.match(x)]
+    return len(rest) == 1 and bool(_LACKS.fullmatch(rest[0]))
 
 
 def subject(question: str) -> Optional[Subject]:
