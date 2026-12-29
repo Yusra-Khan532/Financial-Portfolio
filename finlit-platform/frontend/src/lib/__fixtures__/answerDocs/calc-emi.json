@@ -1,0 +1,446 @@
+{
+ "v": 1,
+ "type": "howto",
+ "subject": {
+  "kind": "concept",
+  "id": "calculation",
+  "name": "Calculation"
+ },
+ "private": true,
+ "cells": {
+  "p": {
+   "value": 5000000.0,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹50,00,000"
+  },
+  "r": {
+   "value": 8.5,
+   "unit": "pctn",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "8.5%"
+  },
+  "y": {
+   "value": 20,
+   "unit": "count",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "20"
+  },
+  "n": {
+   "value": 240,
+   "unit": "count",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "240"
+  },
+  "e": {
+   "value": 43391.161668,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹43,391"
+  },
+  "all": {
+   "value": 10413878.800386,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹1,04,13,879"
+  },
+  "int": {
+   "value": 5413878.800386,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹54,13,879"
+  },
+  "turn": {
+   "value": 13,
+   "unit": "count",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "13"
+  },
+  "if.0": {
+   "value": 49236.977896,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹49,237"
+  },
+  "if.1": {
+   "value": 46606.559392,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹46,607"
+  },
+  "if.2": {
+   "value": 40261.354173,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹40,261"
+  },
+  "if.3": {
+   "value": 40279.659678,
+   "unit": "inr0",
+   "period": "the figures in the question",
+   "basis": null,
+   "source": "s1",
+   "display": "₹40,280"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The EMI on a loan of {p} at {r} a year for {y} years is about {e} a month. Over the whole term you'd pay {all}, of which {int} is interest.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Worked out from the figures in your question. The rate stays the same for the whole term, with no fees and no early payments."
+  },
+  {
+   "kind": "table",
+   "title": "What goes in",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Figure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Loan"
+      },
+      "v": {
+       "cell": "p"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Interest rate a year"
+      },
+      "v": {
+       "cell": "r"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Years"
+      },
+      "v": {
+       "cell": "y"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "How it is worked out",
+   "text": "The EMI is the equal monthly payment that clears the loan and its interest by the last month.",
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "inr0",
+   "title": "From year {turn}, more of each payment repays the loan than pays interest",
+   "x": [
+    "Year 1",
+    "Year 2",
+    "Year 3",
+    "Year 4",
+    "Year 5",
+    "Year 6",
+    "Year 7",
+    "Year 8",
+    "Year 9",
+    "Year 10",
+    "Year 11",
+    "Year 12",
+    "Year 13",
+    "Year 14",
+    "Year 15",
+    "Year 16",
+    "Year 17",
+    "Year 18",
+    "Year 19",
+    "Year 20"
+   ],
+   "series": [
+    {
+     "name": "Interest",
+     "values": [
+      421182.0,
+      412387.0,
+      402813.0,
+      392394.0,
+      381053.0,
+      368710.0,
+      355276.0,
+      340655.0,
+      324741.0,
+      307420.0,
+      288569.0,
+      268051.0,
+      245720.0,
+      221415.0,
+      194961.0,
+      166169.0,
+      134832.0,
+      100726.0,
+      63604.0,
+      23202.0
+     ]
+    },
+    {
+     "name": "Repays the loan",
+     "values": [
+      99511.0,
+      108307.0,
+      117881.0,
+      128300.0,
+      139641.0,
+      151984.0,
+      165418.0,
+      180039.0,
+      195953.0,
+      213274.0,
+      232125.0,
+      252643.0,
+      274974.0,
+      299279.0,
+      325733.0,
+      354525.0,
+      385862.0,
+      419968.0,
+      457090.0,
+      497492.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Step by step",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Step",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Number of monthly payments"
+      },
+      "v": {
+       "cell": "n"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "EMI"
+      },
+      "v": {
+       "cell": "e"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Paid altogether, worked out before the EMI is rounded"
+      },
+      "v": {
+       "cell": "all"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Interest: paid altogether less the loan"
+      },
+      "v": {
+       "cell": "int"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What changes it most, one change at a time, largest first",
+   "columns": [
+    {
+     "key": "name",
+     "label": "If",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "EMI",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Five fewer years"
+      },
+      "v": {
+       "cell": "if.0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "One point more interest"
+      },
+      "v": {
+       "cell": "if.1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Five more years"
+      },
+      "v": {
+       "cell": "if.2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "One point less interest"
+      },
+      "v": {
+       "cell": "if.3"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "A longer loan has a lower EMI and costs more.",
+     "meaning": "The payments are smaller, but interest runs for more months."
+    },
+    {
+     "claim": "Early payments are mostly interest.",
+     "meaning": "Interest is charged on what is still owed, and that is largest at the start."
+    },
+    {
+     "claim": "Most home loans here have a rate that can change.",
+     "meaning": "When it does, the bank changes the EMI, the number of months, or both."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit tools and calculators",
+     "link": "/tools"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is a floating rate loan?"
+    },
+    {
+     "text": "What is the repo rate?"
+    }
+   ]
+  }
+ ]
+}

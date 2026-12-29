@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
-from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, effective_retry_at, evaluate,
+from .due import (DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, close_owed_since, continues_after_hours, effective_retry_at, evaluate,
                   retry_delay_min, sla_status, RETRY_STEPS_MIN)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
@@ -61,7 +61,11 @@ ALONE_ZERO_STEADY_S = 60.0
 # to ten idle minutes, on a host where nearly every job runs alone. A job's memory is back the moment its process ends, and the swings are the
 # website's, not ours: with nothing of ours running for ALONE_IDLE_START_S (one tick, at least two readings) the run-alone job starts. It
 # subsumes the two rules above, which stay only as names.
-ALONE_IDLE_START_S = 60.0
+# 27 Dec 2026 (for #881, the owner: jobs must not wait so long): 15 s, was 60. The minute was the length of one tick, not a measured need, and nearly
+# every job runs alone, so a 6-second job cost a minute of an empty server. The wait now counts from the moment our last job really ended
+# (_finished), and while it runs the supervisor decides every ALONE_RECHECK_S, so two readings are still taken before the job starts.
+ALONE_IDLE_START_S = 15.0
+ALONE_RECHECK_S = 5.0
 IDLE_WINDOW_S = 6 * 3600.0
 # 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
 # (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
@@ -130,6 +134,18 @@ MEMBER_LIVE_JOBS = ("quotes", "scores-live")   # for #899 (24 Dec 2026): what me
 # with a slower interval_idle_min: quotes) whose last success is older than that slower interval goes first, before the claim and the starved
 # jobs, and a resumable long job with no promise steps aside for it as for any run-alone job. Once it has run it takes its place by the old
 # rules again, so the other jobs keep their turns between its runs; outside market hours nothing changes.
+# 27 Dec 2026 (for #881, the owner: "all job must run without waiting so much of time"): on the live table at 05:04 IST 56 jobs waited, most of them
+# jobs of 5 to 20 seconds. One long job runs at a time (26 to 80 minutes each) and on the 2 GB server nothing fits beside it; when it ended, the
+# next long job was often started first, so a 10-second job waited through three of them in a row (ingest, score-mf, portfolios: 02:12 to 04:04 IST).
+# Now, when no long job runs, every due light job whose measured run time (resources.runtime_s, never a guess) is at most SHORT_JOB_S gets one run
+# before the next long job starts. One run each, and at most SHORT_ROUND_MAX_S in all; then the long job it held back takes the very next turn. Nothing
+# running is stopped, paused or shortened, and no schedule, time limit, weight or memory rule changes (Supervisor._short_first).
+SHORT_JOB_S = 120.0
+SHORT_ROUND_MAX_S = 900.0
+# The round is kept in Redis (its start, the long job it holds back, the short jobs that had their run) and read back once after a start, as DUE_KEY is:
+# a restart of the jobs container in the middle of a round goes on with it and never opens a second one (C2's review, 27 Dec 2026)
+ROUND_KEY = "jobs:short-round"
+ROUND_KEY_TTL_S = 86400
 NOTE_JOBS = {"calendars": "calendars", "results": "results", "results-light": "results-light", "technicals": "technicals"}   # the names /api/results/status reads
 
 
@@ -172,6 +188,10 @@ class LockHeld(RuntimeError):
 # (_blocker). A job's retry does not start while another job's run-alone turn waits for the lane to empty, so the turn comes (_blocker). A running
 # job with a date to finish by, overdue or behind its pace, keeps its slice against a run-alone claimant in market hours; a late job waiting for
 # memory still gets it first (_alone_yields).
+# The same evening the closing run (15:50 IST) waited too: market hours were over, so the rules above no longer held, finedge-capture and ingest had
+# the memory and results-light the next run-alone turn, and the prices stood at 10:31 IST at 17:05. While the day's closing prices are owed
+# (due.close_owed_since) listing (and quotes, whose closing run came with #2601) goes first, takes the run-alone turn itself when it does not fit, and a resumable long job with no promise steps
+# aside for it, overdue or not. It is one run of under a minute a day; once it has succeeded every other rule is as before.
 MARKET_LIVE_OWNS = frozenset({"quotes", "ticker"})
 
 
@@ -217,7 +237,11 @@ class Plan:
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
+    live: List[str] = field(default_factory=list)       # due live-price jobs whose prices are behind now: looked at first, may take the run-alone turn
+    close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
+    starved_first: List[str] = field(default_factory=list)   # jobs starved past the bound (STARVED_FIRST_EXTRA_H): the short jobs never hold them back
+    short_first: List[str] = field(default_factory=list)   # due short light jobs that get their one run before the next long job (_short_first)
     has_work: Dict[str, Optional[bool]] = field(default_factory=dict)   # late jobs' work_probe answers (Job.work_probe; None = unknown)
 
 
@@ -276,6 +300,11 @@ class Supervisor:
         self._last_busy: float = clock.now().timestamp()   # task #881: a start counts as busy, so the steady wait begins after it
         self._due_by_passed: Dict[str, float] = {}  # due_by job -> since when it has been passed over for a market-facing late job, unbroken
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
+        self._short_done: set = set()               # light jobs started since the last long job started or ended: each gets one run a round (_short_first)
+        self._short_since: Optional[float] = None   # since when the present round has held a long job back (SHORT_ROUND_MAX_S)
+        self._short_owed: Optional[str] = None      # the long job it held back first: it takes the next turn once the round is over
+        self._round_loaded = False                  # ROUND_KEY read back once after a start
+        self._round_saved: Optional[Dict[str, Any]] = None
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
 
     # ------------------------------------------------------------------------------------------------ start-up
@@ -382,7 +411,8 @@ class Supervisor:
         claim = self._alone_claim
         # never the sector build inside its start hours (#898) nor a late market-facing job's retry (#2535: candles, price-sections): C2's review
         if (claim and claim != job.name and claim not in self.running and claim in plan.verdicts and plan.verdicts[claim].due
-                and not (market_open(now) and market_live(job)) and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
+                and not (market_open(now) and market_live(job)) and job.name not in plan.close_owed
+                and not self._in_deadline_hours(job, now) and job.name not in plan.deadline
                 and not (job.name in plan.late_due and self._market_facing(job))):
             st = plan.states.get(job.name)
             retry_at = effective_retry_at(st, now) if st is not None else None
@@ -400,6 +430,11 @@ class Supervisor:
         # found a long job running (finedge-capture, re-run every 5 minutes) and held its deploy, and a held deploy starts no bulk job. Restart after restart
         # the audit capture (no time promise) took the gap and prune, late since 3 Dec, never started. Now every long job starts after the same settle,
         # late bulk jobs first by priority, each lane at once
+        if plan.short_first and self._waits_for_short(job, plan, now):
+            if self._short_since is None:
+                self._short_since, self._short_owed = now.timestamp(), job.name      # the first long job in the order: the next turn after the round is its
+            return (f"waiting: {len(plan.short_first)} short jobs go first, one run each ({', '.join(plan.short_first[:3])}"
+                    f"{' and others' if len(plan.short_first) > 3 else ''}); this long job starts after them, at most {int(SHORT_ROUND_MAX_S // 60)} min later")
         if job.cls in LONG_CLASSES or job.group == "funds":
             since = (now - self.started_at).total_seconds()
             if since < self.cfg.boot_delay_s:
@@ -456,12 +491,24 @@ class Supervisor:
             raised = raised or (job.cls in LONG_CLASSES and job.name in plan.late_due and self._market_facing(job))
             # #898: a job inside its own start hours with a hard end (the sector build) takes the run-alone turn itself, as a raised job does
             raised = raised or job.name in plan.deadline
+            # 24 Dec 2026: the day's closing prices are owed (MARKET_LIVE_OWNS): one short run takes the turn itself, the same way
+            raised = raised or job.name in plan.close_owed
+            # 25 Dec 2026, from the live table: with #2573 live, quotes last ran at 09:31 IST and still waited at 10:55 ("-88 MB free, needs about 220
+            # MB"). It was looked at first, but at 220 MB it is lighter than the most the container had free (338 MB), so it waited for that much to
+            # be free at the moment, and at 10:19 score, starved, took the run-alone turn instead. In market hours a live-price job past its slower
+            # interval (quotes) takes the turn itself, unless another job already has it this tick. So does listing past its market hour: at 12:38
+            # IST it had not run since 10:15 (190 MB, 220 the most free with nothing running, about 40 to 70 free between runs) while brsr, prism,
+            # world-entities, ai-never-dead-end and learn-facts ran or took the turn, one after another
+            raised = raised or (plan.alone in (None, job.name) and job.name in plan.live)
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
             # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved
             # job that has been due for STARVED_WAIT_S or more takes the run-alone turn itself when it does not fit, as a raised one does: one job at
             # a time, after the settle, nothing beside it. A job that has only just become due still waits for its memory as before (#1948).
             raised = raised or (job.name in plan.starved and now.timestamp() - self._due_since.get(job.name, now.timestamp()) >= STARVED_WAIT_S)
+            # 27 Dec 2026 (for #881): a short job on its round's one run (_short_first) takes the turn too. kpi-registry, results-reader, fpi-sectors and
+            # company-mix (6 to 20 s each) otherwise waited for their weight to be free at the moment they were looked at, up to DAILY_TURN_H
+            raised = raised or job.name in plan.short_first
             # Task #899: a job with no time promise that has not completed for NO_PROMISE_DUE_H takes the run-alone turn the same way.
             if (most is None or need <= most) and not raised and not overdue:
                 self._alone_since.pop(job.name, None)
@@ -518,6 +565,34 @@ class Supervisor:
         if job.cls == "bulk" and (self.running or plan.start) and load > self.cfg.max_load_per_cpu:
             return f"waiting for the CPU: load {load:.1f} per core is above {self.cfg.max_load_per_cpu:g}"
         return None
+
+    def _short_first(self, plan: Plan, now: datetime) -> List[str]:
+        """The due light jobs that get one run before the next long job starts (SHORT_JOB_S), the one that ran longest ago first; [] while a long job runs (nothing to
+        hold back), once each has had its run, or once the round has held a long job for SHORT_ROUND_MAX_S."""
+        if any(r.job.cls in LONG_CLASSES for r in self.running.values()):
+            return []
+        if self._short_since is not None and now.timestamp() - self._short_since >= SHORT_ROUND_MAX_S:
+            return []
+        out = []
+        for n, j in self.jobs.items():
+            rt = self.runtimes.get(n)
+            if j.cls != "light" or n in self._short_done or n in self.running or not plan.verdicts[n].due or rt is None or rt > SHORT_JOB_S:
+                continue
+            if any(p in self.jobs and self._waits_for_due(j, p, plan, now) for p in j.prerequisites if p in plan.verdicts and plan.verdicts[p].due):
+                continue           # it reads the output of a job that is still due: it could not start now, so it holds nobody back
+            st = plan.states.get(n)
+            out.append((st.last_attempt_at.timestamp() if st is not None and st.last_attempt_at else 0.0, n))
+        return [n for _, n in sorted(out)]
+
+    def _waits_for_short(self, job: Job, plan: Plan, now: datetime) -> bool:
+        """True for a long job that lets the short jobs go first. Not the job that has the lane to itself (first_in), the sector build in its own
+        hours, a late job with a market-facing promise, a job starved past the bound (STARVED_FIRST_EXTRA_H), nor a due_by job on its turn: those keep
+        the places they were given."""
+        if job.cls not in LONG_CLASSES or job.name == plan.first or job.name in plan.deadline or self._in_deadline_hours(job, now):
+            return False
+        if job.name in plan.due_by_first or job.name in plan.night_first or job.name in plan.starved_first or market_live(job):
+            return False
+        return not (job.name in plan.late_due and self._market_facing(job))
 
     @staticmethod
     def period_min(job: Job) -> float:
@@ -689,9 +764,11 @@ class Supervisor:
         # "for lab-rsi"): an overdue no-promise job, or a due_by job behind its pace line, no longer steps aside in market hours for any job that
         # runs alone, only for members' live work (_member_live). Off market hours it keeps the earlier rule (it never steps aside while overdue).
         # An idle one still steps aside.
+        # The day's closing prices (plan.close_owed) are the one thing off market hours an overdue one steps aside for (24 Dec 2026).
         member_live = self._member_live(plan.yield_for, plan, now)
+        closing = plan.yield_for in plan.close_owed
         if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
-                               and not (self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
+                               and not (not closing and self._keeps_slice(r, plan, now, member_live) and r.job.name not in plan.idle) for r in live):
             return []
         return live
 
@@ -833,6 +910,13 @@ class Supervisor:
             claim = None
         # for #881: inside market hours a live-price job past its slower interval goes before the claim and the starved jobs (see the note at the top)
         live = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self.market_stale_min(j, states.get(n), now) is not None}
+        # 24 Dec 2026: and after the close a job that owes the day's closing prices (MARKET_LIVE_OWNS)
+        plan.close_owed = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n in states
+                           and close_owed_since(j, states[n], now) is not None]
+        live |= set(plan.close_owed)
+        if market_open(now):                                          # and listing past its market hour (25 Dec 2026, see _blocker)
+            live |= {n for n in plan.late_due if market_live(self.jobs[n]) and self.jobs[n].sla.market_hours}
+        plan.live = sorted(live)
         # for #881 (21 Dec 2026): a job whose promise runs in active hours (what members see through the day: results, calendars) and is past it
         # goes before the run-alone claim and the starved jobs, right after the live prices
         active_late = {n for n in plan.late_due if self.jobs[n].sla.kind == "active"}
@@ -878,8 +962,15 @@ class Supervisor:
         # a due_by job passed over for DUE_BY_PASSED_MAX_S takes the next turn whatever is late or starved (#2155: never starved itself)
         # inside the capture-first hours the capture also goes before a job starved past the bound (#2160): night holds it only when no
         # market-facing job is late (else it is demoted), and the starved job gets its turn once the capture is done or at 09:00 IST
+        plan.starved_first = sorted(starved_first)
+        await self._load_round(now, verdicts, states)
+        plan.short_first = self._short_first(plan, now)
+        if self._short_owed is not None and not (self._short_owed in verdicts and verdicts[self._short_owed].due):
+            self._short_since, self._short_owed = None, None        # it is not due any more: nothing is held back, the next long job counts afresh
+        owed = self._short_owed if not plan.short_first else None
+        turn = {n: i for i, n in enumerate(plan.short_first)}       # inside a round: the longest since its last run first, after members' late work
         for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
-                                                     j.name not in night, j.name not in market_late_long, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+                                                     j.name not in night, j.name not in market_late_long, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != owed, turn.get(j.name, len(turn)), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
@@ -890,6 +981,7 @@ class Supervisor:
             else:
                 plan.start.append(job)
                 reserved["mb"] += self.weight_mb(job)
+        await self._save_round()
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
         prev = self._alone_info
@@ -985,6 +1077,40 @@ class Supervisor:
             self._due_saved = dict(self._due_since)
         except Exception:                       # nosec B110 - kept for the next start only
             log.info("jobs: the due times were not kept in Redis", exc_info=True)
+
+    async def _load_round(self, now: datetime, verdicts: Mapping[str, Verdict], states: Mapping[str, JobState]) -> None:
+        """Once after a start: the round in progress, as kept in Redis (ROUND_KEY), so a restart never holds the same long job for a second round. Kept only
+        while the long job it held back is still due and has not been started since, with a start not in the future. Any failure (no Redis, a missing
+        or odd value) begins with no round, as a first start does."""
+        if self._round_loaded:
+            return
+        self._round_loaded = True
+        try:
+            kept = await self.signals.get_json(ROUND_KEY)
+        except Exception:                       # nosec B110 - a missing value only means a fresh round
+            log.info("jobs: the short jobs' round was not read back from Redis; starting without one", exc_info=True)
+            return
+        if not isinstance(kept, dict) or self._short_since is not None:
+            return
+        since, owed, done = kept.get("since"), kept.get("owed"), kept.get("done")
+        if isinstance(since, bool) or not isinstance(since, (int, float)) or since > now.timestamp() or not isinstance(owed, str):
+            return
+        v, st = verdicts.get(owed), states.get(owed)
+        if v is None or not v.due or (st is not None and st.last_attempt_at is not None and st.last_attempt_at.timestamp() >= since):
+            return
+        self._short_since, self._short_owed = float(since), owed
+        self._short_done |= {n for n in (done if isinstance(done, list) else []) if n in self.jobs}
+
+    async def _save_round(self) -> None:
+        """The round in progress, kept for the next start (only when it changed). A failure is logged; the supervisor carries on without it."""
+        cur = {"since": self._short_since, "owed": self._short_owed, "done": sorted(self._short_done)} if self._short_since is not None else {}
+        if self._round_saved == cur:
+            return
+        try:
+            await self.signals.set_json(ROUND_KEY, cur, ttl=ROUND_KEY_TTL_S)
+            self._round_saved = cur
+        except Exception:                       # nosec B110 - kept for the next start only
+            log.info("jobs: the short jobs' round was not kept in Redis", exc_info=True)
 
     async def _save_idle(self) -> None:
         try:
@@ -1173,6 +1299,10 @@ class Supervisor:
             return
         run_id = await self.state.start_run(job.name, now, attempt, handle.pid)
         self.running[job.name] = Running(job, run_id, handle, now, attempt, oom_at_start=self._oom_kills())
+        if job.cls in LONG_CLASSES:                # a long job started: the round is over (_short_first)
+            self._short_done, self._short_since, self._short_owed = set(), None, None
+        else:
+            self._short_done.add(job.name)
         st.last_attempt_at, st.last_status, st.retry_at, st.state, st.state_reason, st.running = now, "running", None, "running", verdict.reason, True
         if forced:
             st.forced_attempts += 1
@@ -1268,6 +1398,9 @@ class Supervisor:
 
     async def _finished(self, r: Running, rc: int, now: datetime) -> None:
         del self.running[r.job.name]
+        if r.job.cls in LONG_CLASSES:
+            self._short_done = set()               # a long job ended: every short job may have its one run again before the next (_short_first)
+        self._last_busy = now.timestamp()          # its memory is back from now on (ALONE_IDLE_START_S counts from the real end, not the last tick)
         tail = r.handle.tail()
         duration = (now - r.started).total_seconds()
         detail = await self._detail(r.job, r.started) if (rc not in r.job.ok_exit and not r.kill_status) else None
@@ -1540,7 +1673,9 @@ class Supervisor:
             self.last_error = f"poll: {type(exc).__name__}"
             log.exception("poll failed")
         mono = now.timestamp()
-        if finished or mono - self._last_decide >= self.cfg.tick_s:
+        # nothing of ours runs and a job waits for its run-alone turn: look again at once, not at the next tick (ALONE_RECHECK_S)
+        settling = not self.running and self._alone_claim is not None and mono - self._last_decide >= ALONE_RECHECK_S
+        if finished or settling or mono - self._last_decide >= self.cfg.tick_s:
             self._last_decide = mono
             try:
                 plan = await self.decide()

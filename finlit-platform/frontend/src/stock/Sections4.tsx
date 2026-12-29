@@ -95,6 +95,7 @@ export function QuarterSection({ f }: { f?: Financials }) {
     <section className="block">
       <SectionHead id="quarter" no="Latest quarter" icon="notes" tier="basic" sub={`Quarter ended ${end}. Compared with the previous quarter and the same quarter a year earlier.`} aside={<PlfSlot />} simple={rvY != null && npY != null ? { tone: npY >= 0 ? "good" : "warn", text: <>In the latest quarter, sales {rvY >= 0 ? "grew" : "fell"} {nf(Math.abs(rvY), 1)}% and profit {npY >= 0 ? "rose" : "fell"} {nf(Math.abs(npY), 1)}% compared with the same quarter last year.{opm[last] != null && opm[yoy] != null ? ` The operating margin ${(opm[last] as number) >= (opm[yoy] as number) ? "widened" : "narrowed"} from ${nf(opm[yoy] as number, 1)}% to ${nf(opm[last] as number, 1)}%.` : ""}</> } : null} />
       {blankedNotes(q).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
+      {f.perShareNote && <p className="faint" role="note" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{f.perShareNote}</p>}
       <div className="qk">{tiles.map((t) => (
         <div className={"qt" + (t.k === "Revenue" || t.k === "Net profit" ? " hl" : "")} key={t.k} style={{ "--qc": t.c } as React.CSSProperties}>
           <div className="qt-h"><span className="qt-i"><Icon name={t.ic} /></span><span className="label">{t.k}</span></div>

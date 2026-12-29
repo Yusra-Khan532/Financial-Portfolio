@@ -1,0 +1,58 @@
+# FAQ rows, batch 6 (AI-CONTENT, 27 Dec 2026)
+
+Eleven new rows. Each first sentence answers the question within 45 words. A row explains a definition, a mechanism or arithmetic, worked on assumed figures; where FinLit holds a figure (euro area GDP from Eurostat, Treasury bill yields from the RBI) the row uses it, and what FinLit doesn't have is said once.
+
+## PRT-02: What is a 60/40 portfolio, and how has it performed over time?
+Page: B91, /learn/economy/mutual-fund-basics
+
+A 60/40 portfolio keeps 60% of its money in shares and 40% in bonds, usually reset to those weights once a year, so that bonds soften falls in shares. As a worked example on assumed figures, a ₹10 lakh 60/40 portfolio in a year when shares fall 20% and bonds gain 5% ends at ₹9.0 lakh (₹4.8 lakh + ₹4.2 lakh), a 10% fall against 20% for shares alone; resetting then moves about ₹0.6 lakh from bonds back into shares. The cushion depends on bonds and shares not falling together, which they can when inflation pushes rates up. FinLit holds no official record of a 60/40 portfolio's long-run returns, so FinLit gives none. What to watch: whether shares and bonds move together, and the yearly reset.
+
+## PRT-06: How correlated are Indian stocks with US stocks, gold and bonds?
+Page: B91, /learn/economy/mutual-fund-basics
+
+Correlation measures how closely two assets' returns move together, from +1 (always together) through 0 (unrelated) to −1 (always opposite); FinLit hasn't worked out the figures for Indian stocks against US stocks, gold and bonds, so FinLit can't give them. A correlation depends on the years and the return interval chosen, and it tends to rise in a crash, when many assets fall together. Assets with low correlation spread risk more than those that move together, which is the idea behind diversification. What to watch: the period any quoted correlation covers.
+
+## PEQ-11: How have PE returns compared with public markets over 10 and 20 years?
+Page: B60, /learn/economy/private-fund-fees-hurdle-and-carried-interest
+
+A private fund's return is compared with public markets through a public market equivalent, which replays its cash calls and payouts as index purchases and sales; FinLit holds no official record of that comparison over 10 or 20 years. The two results are set side by side, and such comparisons depend on the index chosen, on how unsold holdings are valued, and on which funds report. What to watch: the index used and whether returns are after fees.
+
+## PEQ-13: What is the spread between top-quartile and median PE funds?
+Page: B60, /learn/economy/private-fund-fees-hurdle-and-carried-interest
+
+The spread is the gap between the return of a top-quartile private equity fund, one better than three in four of its peers started the same year, and the median fund's; FinLit holds no official figure for it. As a worked example on assumed figures, if the top-quartile fund earns 20% a year and the median 12%, the spread is 8 points. Funds are compared within the year they started, because returns differ widely by start year. What to watch: whether the figures are after fees and how many funds report.
+
+## VCS-11: What metrics do investors expect at Series A for a SaaS company?
+Page: B70, /learn/economy/valuing-a-pre-revenue-startup
+
+No rule sets the metrics a software-as-a-service (SaaS) company must show at Series A, but investors commonly look at recurring revenue, its growth, how much of it existing customers keep, and the cash burned for each rupee of new revenue. These are annual recurring revenue (ARR), its growth rate, net revenue retention and the burn multiple. As a worked example on assumed figures, a company that burns ₹6 crore in a year while ARR rises from ₹4 crore to ₹8 crore has a burn multiple of 1.5 (6 ÷ 4). FinLit holds no official survey of the levels expected. What to watch: how ARR is counted, and churn.
+
+## VCS-19: What returns do VC funds earn, and how skewed are they?
+Page: B70, /learn/economy/valuing-a-pre-revenue-startup
+
+Venture capital returns are highly skewed: a few investments that grow many times over usually make up most of a fund's gains, while many others return little or nothing. As a worked example on assumed figures, a ₹100 crore fund in 20 companies, ₹5 crore each, where 12 fail, 7 return their money and one returns 40 times, gets back ₹235 crore, and ₹200 crore of it comes from that one. FinLit holds no official figure for VC funds' returns or how they spread. What to watch: whether a fund's return is realised cash or holdings marked to the last round.
+
+## ALT-18: What are invoice-discounting platforms, and what risks do they carry?
+Page: B92, /learn/economy/bond-arithmetic
+
+Invoice-discounting platforms let investors pay a business now for an invoice its customer will settle later, at less than face value, earning the difference when the customer pays. As a worked example on assumed figures, paying ₹9.8 lakh for a ₹10 lakh invoice due in 90 days earns ₹0.2 lakh, about 8.3% a year before fees. The main risks are that the customer pays late or not at all, that the invoice is disputed or not genuine, and that the money can't be got back before it is due. FinLit holds no regulator's text on these platforms. What to watch: who bears the loss if the customer doesn't pay.
+
+## CUR-13: How do currency futures on NSE work?
+Page: B87, /learn/economy/rupee-against-dollar-euro-yuan
+
+A currency future is an exchange-traded contract to exchange a set amount of a currency, such as dollars, at a price fixed today on a set date, settled in rupees for the difference. As a worked example on assumed figures, a contract for $1,000 traded at ₹90.50 that settles at ₹91.00 gains the holder of the purchase side ₹500 (1,000 × 0.50) and costs the other side the same, with margin collected each day as the price moves. FinLit has no copy of the exchange's contract terms, so FinLit can't give lot sizes or expiry days. What to watch: the margin called as the rate moves.
+
+## ECO-06: Has the euro area entered a technical recession?
+Page: B54, /learn/economy/euro-area-economy-growth-inflation-and-jobs
+
+No, not on the latest figures: the euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). A technical recession is usually taken to mean two quarters in a row in which real GDP falls from the quarter before. The label is a rule of thumb, not an official finding: two small falls count, while a sharp fall in one quarter does not. What to watch: Eurostat's next quarterly GDP release and its revisions to earlier quarters.
+
+## BND-24: Do bond markets expect rates to fall over the next year?
+Page: B42, /learn/economy/central-bank-meetings-and-neutral-rate
+
+Not on FinLit's latest figures: on 4 Dec 2026 Treasury bill yields rose with term, from 6.11% for 91 days to 6.64% for 182 days and 6.75% for 364 days, all above the 6.00% repo rate (RBI weekly statistical supplement, 11 Dec 2026). A market expecting cuts within the year would usually price the longer bills below the shorter ones. Yields also carry a premium for lending longer, so this is a reading, not a measure. As a worked example on assumed figures, a 1-year yield of 6.0% and a 2-year yield of 5.8% imply a 1-year rate a year ahead of about 5.6% (1.058² ÷ 1.06 − 1). The 10-year government bond par yield was 7.34% the same day (FBIL). These rates are on FinLit's page on interest rates and bond yields. What to watch: the T-bill yields against the repo rate.
+
+## ALT-11: What is a central bank digital currency, and how does the e-rupee work?
+Page: B87, /learn/economy/rupee-against-dollar-euro-yuan
+
+A central bank digital currency is money in digital form issued by the central bank itself, so it is a claim on the central bank, as a banknote is, not on a commercial bank, as a deposit is. India's is the e-rupee, issued by the RBI; FinLit holds no RBI text on how it is issued, held or used, so FinLit can't describe its workings. What to watch: the RBI's own notices on the e-rupee.

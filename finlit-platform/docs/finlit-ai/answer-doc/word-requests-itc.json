@@ -1,0 +1,5531 @@
+[
+ {
+  "slot": "blocks.0.text",
+  "block": "verdict",
+  "ask": "The direct answer in one or two sentences, with the weaker side in the same breath.",
+  "limit": 45,
+  "now": "ITC's net profit fell {np.by} to {np.now} in the Sep 2026 quarter, as its cigarette segment profit fell {why.0} after the excise of 1 Feb 2026. Lower operating profit took away the most: {op.effby} of the {pbt.effby} fall in profit before tax.",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "exc.now",
+    "period": "Sep 2026",
+    "display": "−₹25.7 crore",
+    "unit": "inr_cr",
+    "value": -25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.then",
+    "period": "Sep 2025",
+    "display": "₹88.1 crore",
+    "unit": "inr_cr",
+    "value": 88.08,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore",
+    "unit": "inr_cr",
+    "value": 1465.29,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore",
+    "unit": "inr_cr",
+    "value": 1792.13,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%",
+    "unit": "pct",
+    "value": -18.2,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "exc.sizenow",
+    "period": "Sep 2026",
+    "display": "₹25.7 crore",
+    "unit": "inr_cr",
+    "value": 25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%",
+    "unit": "pct",
+    "value": 26.2,
+    "measure": "taxs",
+    "company": "ITC",
+    "direction": "up",
+    "against": "taxs.prev"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore",
+    "unit": "inr_cr",
+    "value": 1352.06,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%",
+    "unit": "pct",
+    "value": 23.4,
+    "measure": "taxs",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore",
+    "unit": "inr_cr",
+    "value": 507.36,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore",
+    "unit": "inr_cr",
+    "value": 655.71,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%",
+    "unit": "pct",
+    "value": -22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%",
+    "unit": "pct",
+    "value": 22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore",
+    "unit": "inr_cr",
+    "value": 405.88,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "ois.now",
+    "period": "Sep 2026",
+    "display": "9.1%",
+    "unit": "pct",
+    "value": 9.1,
+    "measure": "ois",
+    "company": "ITC"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "exc.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹114 crore",
+    "unit": "inr_cr",
+    "value": -113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹114 crore",
+    "unit": "inr_cr",
+    "value": 113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "oi.then",
+    "period": "Sep 2025",
+    "display": "₹584 crore",
+    "unit": "inr_cr",
+    "value": 584.4,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹77 crore",
+    "unit": "inr_cr",
+    "value": -77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹77 crore",
+    "unit": "inr_cr",
+    "value": 77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "dep.now",
+    "period": "Sep 2026",
+    "display": "₹491 crore",
+    "unit": "inr_cr",
+    "value": 490.6,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "up",
+    "against": "dep.then"
+   },
+   {
+    "id": "dep.then",
+    "period": "Sep 2025",
+    "display": "₹435 crore",
+    "unit": "inr_cr",
+    "value": 434.8,
+    "measure": "dep",
+    "company": "ITC"
+   },
+   {
+    "id": "dep.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹56 crore",
+    "unit": "inr_cr",
+    "value": -55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "dep.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹56 crore",
+    "unit": "inr_cr",
+    "value": 55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "fin.now",
+    "period": "Sep 2026",
+    "display": "₹38.3 crore",
+    "unit": "inr_cr",
+    "value": 38.27,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "up",
+    "against": "fin.then"
+   },
+   {
+    "id": "fin.then",
+    "period": "Sep 2025",
+    "display": "₹20.1 crore",
+    "unit": "inr_cr",
+    "value": 20.05,
+    "measure": "fin",
+    "company": "ITC"
+   },
+   {
+    "id": "fin.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹18.2 crore",
+    "unit": "inr_cr",
+    "value": -18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "fin.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹18.2 crore",
+    "unit": "inr_cr",
+    "value": 18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "say0.0",
+    "period": "Jul–Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "text",
+    "value": "₹20,454 crore",
+    "measure": "say0.0"
+   },
+   {
+    "id": "say0.1",
+    "period": "Jul–Sep 2026",
+    "display": "+5.1%",
+    "unit": "text",
+    "value": "+5.1%",
+    "measure": "say0.1"
+   },
+   {
+    "id": "say0.2",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "say0.2"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.2.items.0.says",
+  "block": "keyfigures",
+  "ask": "A few words on what this figure says.",
+  "limit": 14,
+  "now": "the lowest in eight quarters",
+  "cells": [
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.2.items.2.says",
+  "block": "keyfigures",
+  "ask": "A few words on what this figure says.",
+  "limit": 14,
+  "now": "{opm.now} of sales",
+  "cells": [
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.0.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "It counts a duty the company collects and pays on, from 1 Feb 2026: not like for like.",
+  "cells": [
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.1.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left of sales once the duty is taken out: the line to set against last year's sales, as the company gave it.",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.2.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left after running costs, before interest, depreciation and tax.",
+  "cells": [
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.3.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "Not like for like: sales count a duty from 1 Feb 2026, which lowers the margin on paper.",
+  "cells": [
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.4.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "A one-off charge is inside this quarter's result.",
+  "cells": [
+   {
+    "id": "exc.now",
+    "period": "Sep 2026",
+    "display": "−₹25.7 crore",
+    "unit": "inr_cr",
+    "value": -25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.then",
+    "period": "Sep 2025",
+    "display": "₹88.1 crore",
+    "unit": "inr_cr",
+    "value": 88.08,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "exc.sizenow",
+    "period": "Sep 2026",
+    "display": "₹25.7 crore",
+    "unit": "inr_cr",
+    "value": 25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore",
+    "unit": "inr_cr",
+    "value": 405.88,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "exc.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹114 crore",
+    "unit": "inr_cr",
+    "value": -113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹114 crore",
+    "unit": "inr_cr",
+    "value": 113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.5.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left before the tax bill.",
+  "cells": [
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.6.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What the result before tax would be with the one-off items left out.",
+  "cells": [
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.7.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What goes to the government out of the profit.",
+  "cells": [
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore",
+    "unit": "inr_cr",
+    "value": 1465.29,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore",
+    "unit": "inr_cr",
+    "value": 1792.13,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%",
+    "unit": "pct",
+    "value": -18.2,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore",
+    "unit": "inr_cr",
+    "value": 1352.06,
+    "measure": "tax",
+    "company": "ITC"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.3.rows.8.cells.means.text",
+  "block": "table",
+  "ask": "What this row means, in one plain sentence.",
+  "limit": 22,
+  "now": "What is left for shareholders.",
+  "cells": [
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.5.text",
+  "block": "howtoread",
+  "ask": "The method behind the answer in two to four sentences, from the Glossary or FinLit Learn.",
+  "limit": 110,
+  "now": "ITC's revenue includes the cigarette excise from 1 Feb 2026: net revenue was {say0.0} ({say0.1}) and cigarette segment profit fell {say0.2}, the company said.",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "exc.now",
+    "period": "Sep 2026",
+    "display": "−₹25.7 crore",
+    "unit": "inr_cr",
+    "value": -25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.then",
+    "period": "Sep 2025",
+    "display": "₹88.1 crore",
+    "unit": "inr_cr",
+    "value": 88.08,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore",
+    "unit": "inr_cr",
+    "value": 1465.29,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore",
+    "unit": "inr_cr",
+    "value": 1792.13,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%",
+    "unit": "pct",
+    "value": -18.2,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "exc.sizenow",
+    "period": "Sep 2026",
+    "display": "₹25.7 crore",
+    "unit": "inr_cr",
+    "value": 25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%",
+    "unit": "pct",
+    "value": 26.2,
+    "measure": "taxs",
+    "company": "ITC",
+    "direction": "up",
+    "against": "taxs.prev"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore",
+    "unit": "inr_cr",
+    "value": 1352.06,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%",
+    "unit": "pct",
+    "value": 23.4,
+    "measure": "taxs",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore",
+    "unit": "inr_cr",
+    "value": 507.36,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore",
+    "unit": "inr_cr",
+    "value": 655.71,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%",
+    "unit": "pct",
+    "value": -22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%",
+    "unit": "pct",
+    "value": 22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore",
+    "unit": "inr_cr",
+    "value": 405.88,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "ois.now",
+    "period": "Sep 2026",
+    "display": "9.1%",
+    "unit": "pct",
+    "value": 9.1,
+    "measure": "ois",
+    "company": "ITC"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "exc.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹114 crore",
+    "unit": "inr_cr",
+    "value": -113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹114 crore",
+    "unit": "inr_cr",
+    "value": 113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "oi.then",
+    "period": "Sep 2025",
+    "display": "₹584 crore",
+    "unit": "inr_cr",
+    "value": 584.4,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹77 crore",
+    "unit": "inr_cr",
+    "value": -77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹77 crore",
+    "unit": "inr_cr",
+    "value": 77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "dep.now",
+    "period": "Sep 2026",
+    "display": "₹491 crore",
+    "unit": "inr_cr",
+    "value": 490.6,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "up",
+    "against": "dep.then"
+   },
+   {
+    "id": "dep.then",
+    "period": "Sep 2025",
+    "display": "₹435 crore",
+    "unit": "inr_cr",
+    "value": 434.8,
+    "measure": "dep",
+    "company": "ITC"
+   },
+   {
+    "id": "dep.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹56 crore",
+    "unit": "inr_cr",
+    "value": -55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "dep.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹56 crore",
+    "unit": "inr_cr",
+    "value": 55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "fin.now",
+    "period": "Sep 2026",
+    "display": "₹38.3 crore",
+    "unit": "inr_cr",
+    "value": 38.27,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "up",
+    "against": "fin.then"
+   },
+   {
+    "id": "fin.then",
+    "period": "Sep 2025",
+    "display": "₹20.1 crore",
+    "unit": "inr_cr",
+    "value": 20.05,
+    "measure": "fin",
+    "company": "ITC"
+   },
+   {
+    "id": "fin.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹18.2 crore",
+    "unit": "inr_cr",
+    "value": -18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "fin.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹18.2 crore",
+    "unit": "inr_cr",
+    "value": 18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "say0.0",
+    "period": "Jul–Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "text",
+    "value": "₹20,454 crore",
+    "measure": "say0.0"
+   },
+   {
+    "id": "say0.1",
+    "period": "Jul–Sep 2026",
+    "display": "+5.1%",
+    "unit": "text",
+    "value": "+5.1%",
+    "measure": "say0.1"
+   },
+   {
+    "id": "say0.2",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "say0.2"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.6.left.points.0",
+  "block": "twosides",
+  "ask": "One point for this side: the claim, its figure, what it means.",
+  "limit": 28,
+  "now": "Before one-off items, profit before tax rose on the quarter before. Profit before tax rose {pbx.qby} without them and fell {pbt.qby} with them.",
+  "cells": [
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.6.left.points.1",
+  "block": "twosides",
+  "ask": "One point for this side: the claim, its figure, what it means.",
+  "limit": 28,
+  "now": "More of each rupee of sales was kept than in the quarter before. Operating profit rose {op.qby}, while revenue rose {rev.qby}.",
+  "cells": [
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.6.right.points.0",
+  "block": "twosides",
+  "ask": "One point for this side: the claim, its figure, what it means.",
+  "limit": 28,
+  "now": "Sales rose but operating profit fell on a year earlier. It fell {op.by}; sales, up {rev.by}, count a duty from 1 Feb 2026.",
+  "cells": [
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.6.right.points.1",
+  "block": "twosides",
+  "ask": "One point for this side: the claim, its figure, what it means.",
+  "limit": 28,
+  "now": "Profit fell on the year and on the quarter. It was {np.by} lower than a year earlier and {np.qby} lower than in the Jun 2026 quarter.",
+  "cells": [
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.7.title",
+  "block": "chart",
+  "ask": "A heading that states the finding.",
+  "limit": 14,
+  "now": "Net profit was the lowest of the eight quarters shown",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "exc.now",
+    "period": "Sep 2026",
+    "display": "−₹25.7 crore",
+    "unit": "inr_cr",
+    "value": -25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.then",
+    "period": "Sep 2025",
+    "display": "₹88.1 crore",
+    "unit": "inr_cr",
+    "value": 88.08,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore",
+    "unit": "inr_cr",
+    "value": 1465.29,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore",
+    "unit": "inr_cr",
+    "value": 1792.13,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%",
+    "unit": "pct",
+    "value": -18.2,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "exc.sizenow",
+    "period": "Sep 2026",
+    "display": "₹25.7 crore",
+    "unit": "inr_cr",
+    "value": 25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%",
+    "unit": "pct",
+    "value": 26.2,
+    "measure": "taxs",
+    "company": "ITC",
+    "direction": "up",
+    "against": "taxs.prev"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore",
+    "unit": "inr_cr",
+    "value": 1352.06,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%",
+    "unit": "pct",
+    "value": 23.4,
+    "measure": "taxs",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore",
+    "unit": "inr_cr",
+    "value": 507.36,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore",
+    "unit": "inr_cr",
+    "value": 655.71,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%",
+    "unit": "pct",
+    "value": -22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%",
+    "unit": "pct",
+    "value": 22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore",
+    "unit": "inr_cr",
+    "value": 405.88,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "ois.now",
+    "period": "Sep 2026",
+    "display": "9.1%",
+    "unit": "pct",
+    "value": 9.1,
+    "measure": "ois",
+    "company": "ITC"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "exc.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹114 crore",
+    "unit": "inr_cr",
+    "value": -113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹114 crore",
+    "unit": "inr_cr",
+    "value": 113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "oi.then",
+    "period": "Sep 2025",
+    "display": "₹584 crore",
+    "unit": "inr_cr",
+    "value": 584.4,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹77 crore",
+    "unit": "inr_cr",
+    "value": -77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹77 crore",
+    "unit": "inr_cr",
+    "value": 77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "dep.now",
+    "period": "Sep 2026",
+    "display": "₹491 crore",
+    "unit": "inr_cr",
+    "value": 490.6,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "up",
+    "against": "dep.then"
+   },
+   {
+    "id": "dep.then",
+    "period": "Sep 2025",
+    "display": "₹435 crore",
+    "unit": "inr_cr",
+    "value": 434.8,
+    "measure": "dep",
+    "company": "ITC"
+   },
+   {
+    "id": "dep.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹56 crore",
+    "unit": "inr_cr",
+    "value": -55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "dep.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹56 crore",
+    "unit": "inr_cr",
+    "value": 55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "fin.now",
+    "period": "Sep 2026",
+    "display": "₹38.3 crore",
+    "unit": "inr_cr",
+    "value": 38.27,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "up",
+    "against": "fin.then"
+   },
+   {
+    "id": "fin.then",
+    "period": "Sep 2025",
+    "display": "₹20.1 crore",
+    "unit": "inr_cr",
+    "value": 20.05,
+    "measure": "fin",
+    "company": "ITC"
+   },
+   {
+    "id": "fin.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹18.2 crore",
+    "unit": "inr_cr",
+    "value": -18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "fin.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹18.2 crore",
+    "unit": "inr_cr",
+    "value": 18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "say0.0",
+    "period": "Jul–Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "text",
+    "value": "₹20,454 crore",
+    "measure": "say0.0"
+   },
+   {
+    "id": "say0.1",
+    "period": "Jul–Sep 2026",
+    "display": "+5.1%",
+    "unit": "text",
+    "value": "+5.1%",
+    "measure": "say0.1"
+   },
+   {
+    "id": "say0.2",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "say0.2"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.8.text",
+  "block": "howtoread",
+  "ask": "The method behind the answer in two to four sentences, from the Glossary or FinLit Learn.",
+  "limit": 110,
+  "now": "Sales show size, not strength, so see how much of them is kept as operating profit. Interest, depreciation and tax come out after that. Before trusting the last line, check whether a one-off item has bent it.",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "exc.now",
+    "period": "Sep 2026",
+    "display": "−₹25.7 crore",
+    "unit": "inr_cr",
+    "value": -25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.then",
+    "period": "Sep 2025",
+    "display": "₹88.1 crore",
+    "unit": "inr_cr",
+    "value": 88.08,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore",
+    "unit": "inr_cr",
+    "value": 1465.29,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore",
+    "unit": "inr_cr",
+    "value": 1792.13,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%",
+    "unit": "pct",
+    "value": -18.2,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "exc.sizenow",
+    "period": "Sep 2026",
+    "display": "₹25.7 crore",
+    "unit": "inr_cr",
+    "value": 25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%",
+    "unit": "pct",
+    "value": 26.2,
+    "measure": "taxs",
+    "company": "ITC",
+    "direction": "up",
+    "against": "taxs.prev"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore",
+    "unit": "inr_cr",
+    "value": 1352.06,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%",
+    "unit": "pct",
+    "value": 23.4,
+    "measure": "taxs",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore",
+    "unit": "inr_cr",
+    "value": 507.36,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore",
+    "unit": "inr_cr",
+    "value": 655.71,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%",
+    "unit": "pct",
+    "value": -22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%",
+    "unit": "pct",
+    "value": 22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore",
+    "unit": "inr_cr",
+    "value": 405.88,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "ois.now",
+    "period": "Sep 2026",
+    "display": "9.1%",
+    "unit": "pct",
+    "value": 9.1,
+    "measure": "ois",
+    "company": "ITC"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "exc.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹114 crore",
+    "unit": "inr_cr",
+    "value": -113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹114 crore",
+    "unit": "inr_cr",
+    "value": 113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "oi.then",
+    "period": "Sep 2025",
+    "display": "₹584 crore",
+    "unit": "inr_cr",
+    "value": 584.4,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹77 crore",
+    "unit": "inr_cr",
+    "value": -77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹77 crore",
+    "unit": "inr_cr",
+    "value": 77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "dep.now",
+    "period": "Sep 2026",
+    "display": "₹491 crore",
+    "unit": "inr_cr",
+    "value": 490.6,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "up",
+    "against": "dep.then"
+   },
+   {
+    "id": "dep.then",
+    "period": "Sep 2025",
+    "display": "₹435 crore",
+    "unit": "inr_cr",
+    "value": 434.8,
+    "measure": "dep",
+    "company": "ITC"
+   },
+   {
+    "id": "dep.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹56 crore",
+    "unit": "inr_cr",
+    "value": -55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "dep.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹56 crore",
+    "unit": "inr_cr",
+    "value": 55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "fin.now",
+    "period": "Sep 2026",
+    "display": "₹38.3 crore",
+    "unit": "inr_cr",
+    "value": 38.27,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "up",
+    "against": "fin.then"
+   },
+   {
+    "id": "fin.then",
+    "period": "Sep 2025",
+    "display": "₹20.1 crore",
+    "unit": "inr_cr",
+    "value": 20.05,
+    "measure": "fin",
+    "company": "ITC"
+   },
+   {
+    "id": "fin.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹18.2 crore",
+    "unit": "inr_cr",
+    "value": -18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "fin.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹18.2 crore",
+    "unit": "inr_cr",
+    "value": 18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "say0.0",
+    "period": "Jul–Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "text",
+    "value": "₹20,454 crore",
+    "measure": "say0.0"
+   },
+   {
+    "id": "say0.1",
+    "period": "Jul–Sep 2026",
+    "display": "+5.1%",
+    "unit": "text",
+    "value": "+5.1%",
+    "measure": "say0.1"
+   },
+   {
+    "id": "say0.2",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "say0.2"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
+   }
+  ]
+ },
+ {
+  "slot": "blocks.9.items.0.why",
+  "block": "watch",
+  "ask": "Why this measure will show the next change.",
+  "limit": 24,
+  "now": "It was {net.now} this quarter, up {net.by} on a year earlier.",
+  "cells": [
+   {
+    "id": "net.now",
+    "period": "Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "inr_cr",
+    "value": 20454.0,
+    "measure": "net"
+   },
+   {
+    "id": "net.chg",
+    "period": "Sep 2026 against a year earlier",
+    "display": "+5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "net.by",
+    "period": "Sep 2026 against a year earlier",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "net"
+   },
+   {
+    "id": "rev.now",
+    "period": "Sep 2026",
+    "display": "₹30,578 crore",
+    "unit": "inr_cr",
+    "value": 30578.4,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "rev.then",
+    "period": "Sep 2025",
+    "display": "₹21,256 crore",
+    "unit": "inr_cr",
+    "value": 21255.86,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "+43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "op.now",
+    "period": "Sep 2026",
+    "display": "₹5,645 crore",
+    "unit": "inr_cr",
+    "value": 5644.83,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.then",
+    "period": "Sep 2025",
+    "display": "₹6,695 crore",
+    "unit": "inr_cr",
+    "value": 6694.69,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−15.7%",
+    "unit": "pct",
+    "value": -15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "opm.now",
+    "period": "Sep 2026",
+    "display": "18.5%",
+    "unit": "pct",
+    "value": 18.5,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "opm.then",
+    "period": "Sep 2025",
+    "display": "31.5%",
+    "unit": "pct",
+    "value": 31.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "opm.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−13.0 percentage points",
+    "unit": "pp",
+    "value": -13.0,
+    "measure": "opm",
+    "company": "ITC",
+    "direction": "down",
+    "against": "opm.then"
+   },
+   {
+    "id": "exc.now",
+    "period": "Sep 2026",
+    "display": "−₹25.7 crore",
+    "unit": "inr_cr",
+    "value": -25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.then",
+    "period": "Sep 2025",
+    "display": "₹88.1 crore",
+    "unit": "inr_cr",
+    "value": 88.08,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.now",
+    "period": "Sep 2026",
+    "display": "₹5,598 crore",
+    "unit": "inr_cr",
+    "value": 5597.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.then",
+    "period": "Sep 2025",
+    "display": "₹6,912 crore",
+    "unit": "inr_cr",
+    "value": 6912.32,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−19.0%",
+    "unit": "pct",
+    "value": -19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbx.now",
+    "period": "Sep 2026",
+    "display": "₹5,623 crore",
+    "unit": "inr_cr",
+    "value": 5623.32,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbx.then",
+    "period": "Sep 2025",
+    "display": "₹6,824 crore",
+    "unit": "inr_cr",
+    "value": 6824.24,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−17.6%",
+    "unit": "pct",
+    "value": -17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "tax.now",
+    "period": "Sep 2026",
+    "display": "₹1,465 crore",
+    "unit": "inr_cr",
+    "value": 1465.29,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "tax.then",
+    "period": "Sep 2025",
+    "display": "₹1,792 crore",
+    "unit": "inr_cr",
+    "value": 1792.13,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "tax.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.2%",
+    "unit": "pct",
+    "value": -18.2,
+    "measure": "tax",
+    "company": "ITC",
+    "direction": "down",
+    "against": "tax.then"
+   },
+   {
+    "id": "np.now",
+    "period": "Sep 2026",
+    "display": "₹4,168 crore",
+    "unit": "inr_cr",
+    "value": 4168.4,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.then",
+    "period": "Sep 2025",
+    "display": "₹5,126 crore",
+    "unit": "inr_cr",
+    "value": 5126.11,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.chg",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−18.7%",
+    "unit": "pct",
+    "value": -18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "op.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "15.7%",
+    "unit": "pct",
+    "value": 15.7,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "rev.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "43.9%",
+    "unit": "pct",
+    "value": 43.9,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.then"
+   },
+   {
+    "id": "pbx.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "17.6%",
+    "unit": "pct",
+    "value": 17.6,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbx.then"
+   },
+   {
+    "id": "pbt.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "19.0%",
+    "unit": "pct",
+    "value": 19.0,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "exc.sizenow",
+    "period": "Sep 2026",
+    "display": "₹25.7 crore",
+    "unit": "inr_cr",
+    "value": 25.66,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "np.by",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "18.7%",
+    "unit": "pct",
+    "value": 18.7,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.then"
+   },
+   {
+    "id": "np.prev",
+    "period": "Jun 2026",
+    "display": "₹4,394 crore",
+    "unit": "inr_cr",
+    "value": 4394.13,
+    "measure": "np",
+    "company": "ITC"
+   },
+   {
+    "id": "np.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−5.1%",
+    "unit": "pct",
+    "value": -5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "np.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "5.1%",
+    "unit": "pct",
+    "value": 5.1,
+    "measure": "np",
+    "company": "ITC",
+    "direction": "down",
+    "against": "np.prev"
+   },
+   {
+    "id": "op.prev",
+    "period": "Jun 2026",
+    "display": "₹5,181 crore",
+    "unit": "inr_cr",
+    "value": 5180.86,
+    "measure": "op",
+    "company": "ITC"
+   },
+   {
+    "id": "op.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "op.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "9.0%",
+    "unit": "pct",
+    "value": 9.0,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "up",
+    "against": "op.prev"
+   },
+   {
+    "id": "rev.prev",
+    "period": "Jun 2026",
+    "display": "₹29,523 crore",
+    "unit": "inr_cr",
+    "value": 29523.3,
+    "measure": "rev",
+    "company": "ITC"
+   },
+   {
+    "id": "rev.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "rev.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.6%",
+    "unit": "pct",
+    "value": 3.6,
+    "measure": "rev",
+    "company": "ITC",
+    "direction": "up",
+    "against": "rev.prev"
+   },
+   {
+    "id": "opm.prev",
+    "period": "Jun 2026",
+    "display": "17.5%",
+    "unit": "pct",
+    "value": 17.5,
+    "measure": "opm",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.now",
+    "period": "Sep 2026",
+    "display": "26.2%",
+    "unit": "pct",
+    "value": 26.2,
+    "measure": "taxs",
+    "company": "ITC",
+    "direction": "up",
+    "against": "taxs.prev"
+   },
+   {
+    "id": "tax.prev",
+    "period": "Jun 2026",
+    "display": "₹1,352 crore",
+    "unit": "inr_cr",
+    "value": 1352.06,
+    "measure": "tax",
+    "company": "ITC"
+   },
+   {
+    "id": "pbt.prev",
+    "period": "Jun 2026",
+    "display": "₹5,775 crore",
+    "unit": "inr_cr",
+    "value": 5774.94,
+    "measure": "pbt",
+    "company": "ITC"
+   },
+   {
+    "id": "taxs.prev",
+    "period": "Jun 2026",
+    "display": "23.4%",
+    "unit": "pct",
+    "value": 23.4,
+    "measure": "taxs",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.now",
+    "period": "Sep 2026",
+    "display": "₹507 crore",
+    "unit": "inr_cr",
+    "value": 507.36,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.prev",
+    "period": "Jun 2026",
+    "display": "₹656 crore",
+    "unit": "inr_cr",
+    "value": 655.71,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−22.6%",
+    "unit": "pct",
+    "value": -22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "oi.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "22.6%",
+    "unit": "pct",
+    "value": 22.6,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.prev"
+   },
+   {
+    "id": "exc.prev",
+    "period": "Jun 2026",
+    "display": "₹406 crore",
+    "unit": "inr_cr",
+    "value": 405.88,
+    "measure": "exc",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.prev",
+    "period": "Jun 2026",
+    "display": "₹5,369 crore",
+    "unit": "inr_cr",
+    "value": 5369.06,
+    "measure": "pbx",
+    "company": "ITC"
+   },
+   {
+    "id": "pbx.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "+4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbx.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "4.7%",
+    "unit": "pct",
+    "value": 4.7,
+    "measure": "pbx",
+    "company": "ITC",
+    "direction": "up",
+    "against": "pbx.prev"
+   },
+   {
+    "id": "pbt.qchg",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "−3.1%",
+    "unit": "pct",
+    "value": -3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "pbt.qby",
+    "period": "Sep 2026 against Jun 2026",
+    "display": "3.1%",
+    "unit": "pct",
+    "value": 3.1,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.prev"
+   },
+   {
+    "id": "ois.now",
+    "period": "Sep 2026",
+    "display": "9.1%",
+    "unit": "pct",
+    "value": 9.1,
+    "measure": "ois",
+    "company": "ITC"
+   },
+   {
+    "id": "op.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,050 crore",
+    "unit": "inr_cr",
+    "value": -1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "op.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,050 crore",
+    "unit": "inr_cr",
+    "value": 1049.86,
+    "measure": "op",
+    "company": "ITC",
+    "direction": "down",
+    "against": "op.then"
+   },
+   {
+    "id": "exc.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹114 crore",
+    "unit": "inr_cr",
+    "value": -113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "exc.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹114 crore",
+    "unit": "inr_cr",
+    "value": 113.74,
+    "measure": "exc",
+    "company": "ITC",
+    "direction": "down",
+    "against": "exc.then",
+    "loss": "from a profit"
+   },
+   {
+    "id": "oi.then",
+    "period": "Sep 2025",
+    "display": "₹584 crore",
+    "unit": "inr_cr",
+    "value": 584.4,
+    "measure": "oi",
+    "company": "ITC"
+   },
+   {
+    "id": "oi.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹77 crore",
+    "unit": "inr_cr",
+    "value": -77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "oi.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹77 crore",
+    "unit": "inr_cr",
+    "value": 77.04,
+    "measure": "oi",
+    "company": "ITC",
+    "direction": "down",
+    "against": "oi.then"
+   },
+   {
+    "id": "dep.now",
+    "period": "Sep 2026",
+    "display": "₹491 crore",
+    "unit": "inr_cr",
+    "value": 490.6,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "up",
+    "against": "dep.then"
+   },
+   {
+    "id": "dep.then",
+    "period": "Sep 2025",
+    "display": "₹435 crore",
+    "unit": "inr_cr",
+    "value": 434.8,
+    "measure": "dep",
+    "company": "ITC"
+   },
+   {
+    "id": "dep.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹56 crore",
+    "unit": "inr_cr",
+    "value": -55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "dep.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹56 crore",
+    "unit": "inr_cr",
+    "value": 55.8,
+    "measure": "dep",
+    "company": "ITC",
+    "direction": "down",
+    "against": "dep.now"
+   },
+   {
+    "id": "fin.now",
+    "period": "Sep 2026",
+    "display": "₹38.3 crore",
+    "unit": "inr_cr",
+    "value": 38.27,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "up",
+    "against": "fin.then"
+   },
+   {
+    "id": "fin.then",
+    "period": "Sep 2025",
+    "display": "₹20.1 crore",
+    "unit": "inr_cr",
+    "value": 20.05,
+    "measure": "fin",
+    "company": "ITC"
+   },
+   {
+    "id": "fin.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹18.2 crore",
+    "unit": "inr_cr",
+    "value": -18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "fin.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹18.2 crore",
+    "unit": "inr_cr",
+    "value": 18.22,
+    "measure": "fin",
+    "company": "ITC",
+    "direction": "down",
+    "against": "fin.now"
+   },
+   {
+    "id": "pbt.eff",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "−₹1,314 crore",
+    "unit": "inr_cr",
+    "value": -1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "pbt.effby",
+    "period": "Sep 2026 against Sep 2025",
+    "display": "₹1,314 crore",
+    "unit": "inr_cr",
+    "value": 1314.66,
+    "measure": "pbt",
+    "company": "ITC",
+    "direction": "down",
+    "against": "pbt.then"
+   },
+   {
+    "id": "say0.0",
+    "period": "Jul–Sep 2026",
+    "display": "₹20,454 crore",
+    "unit": "text",
+    "value": "₹20,454 crore",
+    "measure": "say0.0"
+   },
+   {
+    "id": "say0.1",
+    "period": "Jul–Sep 2026",
+    "display": "+5.1%",
+    "unit": "text",
+    "value": "+5.1%",
+    "measure": "say0.1"
+   },
+   {
+    "id": "say0.2",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "say0.2"
+   },
+   {
+    "id": "why.0",
+    "period": "Jul–Sep 2026",
+    "display": "27%",
+    "unit": "text",
+    "value": "27%",
+    "measure": "why.0"
+   }
+  ]
+ }
+]

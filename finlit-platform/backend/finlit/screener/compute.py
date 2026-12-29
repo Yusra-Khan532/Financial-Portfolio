@@ -83,6 +83,9 @@ def _pct_diff(now: Num, avg: Num) -> Num:
     return None if now is None or avg is None or avg <= 0 else (now - avg) / avg * 100
 
 
+# task #935: figures per share of accounts from before a bonus or split (settled_shares.per_share_old)
+OLD_PER_SHARE = ("eps", "q_eps", "book_value_ps", "sales_ps", "fcf_ps", "cash_ps", "net_cash_ps", "graham_value", "graham_upside", "dividend_yield")
+AGAINST_HIGH = ("high_52w", "pct_from_high", "near_high", "range_pos")
 QUARTER_KEYS = ("q_revenue", "q_net_profit", "q_operating_profit", "q_eps", "q_sales_yoy", "q_profit_yoy", "q_sales_qoq", "q_profit_qoq", "q_opm", "q_npm", "q_period_end")
 
 
@@ -436,6 +439,10 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
             out.update({k: v for k, v in price_fields([_n(x) for x in hs], [_n(x) for x in ls_], cs, vols).items() if v is not None})
     except Exception:   # one odd series must never stop the screener build
         logging.getLogger("finlit.screener").exception("setup price fields not computed")
+    if settled_shares.per_share_old(profile.get("symbol"), _n(profile.get("accountsShares"))):       # task #935: figures per old share beside a new price, and no room here to say so
+        out.update({k: None for k in OLD_PER_SHARE})
+    if not settled_shares.high_fits(profile.get("symbol"), out.get("high_52w"), price):
+        out.update({k: None for k in AGAINST_HIGH})
     out["volatility"] = _n((stats.get("volatility") or {}).get("current"))
     # task #660 (09-s10, Worst fall on Low-risk compounders): the snapshot's stats keep the worst fall as {"pct": -45.2, "date": ...}
     # (analytics/pricestats.drawdown), which read as no number at all; a bare number (an older stored section) still counts. No METRICS_VERSION

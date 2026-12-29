@@ -58,7 +58,7 @@ _SNAP_SQL = (
     "CASE s.section "
     "WHEN 'summary' THEN jsonb_build_object('quote', j #> '{quote}', "
     "'profile', jsonb_build_object('name', j #> '{profile,name}', 'sector', j #> '{profile,sector}', 'industry', j #> '{profile,industry}', "
-    "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}'), "
+    "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}', 'marketCapShares', j #> '{profile,marketCapShares}', 'accountsShares', j #> '{profile,accountsShares}'), "
     "'isBank', j #> '{dataQuality,isBank}', 'chosen', j #> '{dataQuality,basis,chosen}', 'statement', j #> '{meta,statement}', "
     "'generatedAt', j #> '{meta,generatedAt}', 'providerAsOf', j #> '{meta,providerAsOf}') "
     "WHEN 'ratios' THEN jsonb_build_object('latest', " + _obj(list(RATIO_KEYS), "latest") + ", 'blanks', j #> '{blanks}') "
@@ -183,7 +183,8 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     provider_end.results_mark, SEBI Reg 33), as the stock page's financials do."""
     s, r, f = parts.get("summary") or {}, parts.get("ratios") or {}, parts.get("financials") or {}
     prof, quote = dict(s.get("profile") or {}), dict(s.get("quote") or {})
-    settled_shares.on_summary({"profile": prof, "quote": quote}, sym)       # task #935: read straight from the table, so the settled count is laid here
+    r = dict(r)
+    old_share = settled_shares.on_parts(prof, quote, r, sym)       # task #935: read straight from the table, so the settled count is laid here
     quote = livequote.overlay(quote, latest) or quote
     lender = bool(s.get("isBank"))
     yearly = f.get("yearly") or {}
@@ -208,6 +209,10 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     def last_end(table: Dict[str, Any]):
         ends = [e for e in (table.get("ends") or []) if e]
         return provider_end._iso_day(ends[-1]) if ends else None
+    if old_share:        # task #935: earnings per old share beside a new price, and no room here for the words
+        for col in out["financials"].values():
+            if isinstance(col.get("eps"), dict):
+                col["eps"] = {"value": None, "why": settled_shares.EPS_OUT.format(old_share)}
     mark = provider_end.results_mark(last_end(f.get("quarterly") or {}), last_end(yearly), today or provider_end.today_ist(),
                                      provider_end.served_day(s))
     if mark:
