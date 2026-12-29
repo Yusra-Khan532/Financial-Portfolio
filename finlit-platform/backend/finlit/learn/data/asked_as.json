@@ -214,7 +214,8 @@
    "Why does RBI raise the repo rate when inflation is high?",
    "RBI tools to control inflation",
    "How does monetary policy control inflation in India?",
-   "RBI inflation control kaise karta hai"
+   "RBI inflation control kaise karta hai",
+   "Why does the RBI raise or cut rates?"
   ],
   "What does a rate rise do to share prices?": [
    "Do share prices fall when interest rates rise?",
@@ -777,7 +778,8 @@
    "Is my bank deposit insured by DICGC, and up to what amount?",
    "Is my bank deposit insured, and up to what limit?",
    "Are my bank deposits insured up to ₹5 lakh?",
-   "Is my money in the bank insured, and how much of it?"
+   "Is my money in the bank insured, and how much of it?",
+   "Is my FD covered by deposit insurance?"
   ],
   "Is unsecured retail lending (personal loans, credit cards) a risk?": [
    "Are personal loans risky for banks?",
@@ -1547,7 +1549,8 @@
    "Why is gold called a hedge against inflation?",
    "Is the gold price linked to inflation?",
    "Can gold keep its value when inflation rises?",
-   "Does gold always rise with inflation?"
+   "Does gold always rise with inflation?",
+   "Is gold a good investment?"
   ],
   "What is digital gold?": [
    "What is digital gold, and how does it work?",
@@ -3317,6 +3320,16 @@
    "PSU share kya hota hai",
    "What does PSU stand for in shares?",
    "Why do PSU shares move together?"
+  ],
+  "How do share prices react to the Union Budget?": [
+   "How do shares react to the Budget?",
+   "How do share prices react to the Budget?",
+   "Why do shares react to the Budget?",
+   "How does the budget affect the stock market?",
+   "budget impact on stock market",
+   "How does the Budget affect share prices?",
+   "What does the Union Budget mean for shares?",
+   "Which shares does the Budget affect?"
   ]
  },
  "B82": {
@@ -4260,12 +4273,12 @@
   "What is a fixed deposit, and how is it different from a debt fund?": [
    "What is a fixed deposit?",
    "Fixed deposit vs debt mutual fund",
-   "What is the difference between bank FD and debt funds?",
    "Fixed deposit vs debt fund: what is the difference?",
    "Difference between a fixed deposit and a debt fund",
    "How is a fixed deposit different from a debt fund?",
    "Fixed deposit or debt fund: how do they differ?",
-   "Is a debt fund like a fixed deposit?"
+   "Is a debt fund like a fixed deposit?",
+   "Is a debt fund the same as a fixed deposit?"
   ],
   "What is a SIP?": [
    "SIP meaning",
@@ -4588,6 +4601,39 @@
    "Can an equity mutual fund become worthless?",
    "What is the most a diversified fund can lose?",
    "Is it possible for a mutual fund to lose all its money?"
+  ],
+  "How is PPF different from ELSS?": [
+   "What is the difference between PPF and ELSS?",
+   "PPF or ELSS: how do they differ?",
+   "Is PPF the same as ELSS?",
+   "ppf vs elss",
+   "difference between ppf and elss mutual fund",
+   "How is ELSS different from PPF?",
+   "Is ELSS riskier than PPF?",
+   "PPF and ELSS compared",
+   "Does ELSS or PPF have a lock-in?"
+  ],
+  "How is a mutual fund different from an FD?": [
+   "What is the difference between a mutual fund and an FD?",
+   "Mutual fund vs FD: how do they differ?",
+   "How is an FD different from a mutual fund?",
+   "mutual fund vs fd",
+   "Is a mutual fund better than an FD?",
+   "Is a mutual fund safer than an FD?",
+   "Does an FD rise and fall like a mutual fund?",
+   "mutual fund or FD",
+   "Which is riskier, a mutual fund or an FD?"
+  ],
+  "Can an NRI invest in Indian mutual funds?": [
+   "Can NRIs invest in mutual funds in India?",
+   "Can a non-resident Indian put money in Indian mutual funds?",
+   "How does an NRI invest in mutual funds?",
+   "nri mutual fund investment",
+   "mutual fund for nri",
+   "Can I invest in Indian mutual funds as an NRI?",
+   "Can NRIs start a SIP in India?",
+   "What account does an NRI need to invest in India?",
+   "NRE or NRO account for mutual funds"
   ]
  },
  "B92": {
@@ -4855,7 +4901,8 @@
    "split ya bonus ke baad mera holding kitna hoga?",
    "bonus issue vs stock split difference",
    "Does a stock split or bonus change my holding value?",
-   "What does a stock split mean for my holding?"
+   "What does a stock split mean for my holding?",
+   "What are bonus shares?"
   ],
   "Why do PE-backed IPOs often see large block sales after the lock-in ends?": [
    "IPO lock-in expiry block deals",
@@ -5862,7 +5909,8 @@
    "How do I start investing as a student?",
    "How do I start investing in mutual funds with small amounts?",
    "How much money do I need to start investing?",
-   "minimum money needed to start investing"
+   "minimum money needed to start investing",
+   "How do I start investing with 5,000 rupees?"
   ],
   "What is the difference between trading and investing?": [
    "Is trading different from investing?",
