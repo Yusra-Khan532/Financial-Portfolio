@@ -235,6 +235,19 @@ def swapped(asked: str, held: str) -> bool:
 _NOT = re.compile(r"\b(?:not|no|never|without|none|nor)\b|n't\b", re.I)
 
 
+_SHAPES = (("count", re.compile(r"^\s{0,3}how many\b", re.I)), ("when", re.compile(r"^\s{0,3}(?:when\b|how long\b|how soon\b)", re.I)),
+           ("who", re.compile(r"^\s{0,3}(?:who|whom|whose)\b", re.I)), ("why", re.compile(r"^\s{0,3}why\b", re.I)))
+
+
+def asking_shape(text: str) -> str:
+    """How a question asks (the coordinator, 28 Dec 2026, #2873): "count", "when", "who" or "why"; "" for any other ("what", "how much",
+    "which", "how do"), which all ask the thing itself. Pure: tested."""
+    shape = next((name for name, rx in _SHAPES if rx.search(str(text or ""))), "")
+    if shape == "when" and re.match(r"^\s{0,3}how long\b", str(text or ""), re.I) and _LOCK_WORDS.search(str(text or "")):
+        return ""                                                   # how long a lock-in is asks the lock-in itself
+    return shape
+
+
 def straight(asked: str, held: str, answer: str = "") -> bool:
     """The page's own question is the one asked: word for word (case and punctuation aside: "What is 112?"); else no word swapped (one
     question's content words all stand in the other's), "not" on both sides or neither, every asked word the FAQ's question lacks standing in
@@ -242,6 +255,8 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
     or strict_match, never across India and the world."""
     if _said(asked) and _said(asked) == _said(held):
         return True
+    if asking_shape(asked) != asking_shape(held):
+        return False                                                # "What is a demat account?" is never "How many demat accounts are there?"
     if bool(_NOT.search(asked)) == bool(_NOT.search(held)) and _places(asked) == _places(held) and _ways(asked) == _ways(held) and \
             set(re.findall(r"\d+(?:\.\d+)?", asked)) <= set(re.findall(r"\d+(?:\.\d+)?", held)):    # a figure asked the FAQ does not name: never
         from .ladder import part_not_held                           # B7 (the coordinator, 27 Dec 2026): the FAQ asks a part of the question
