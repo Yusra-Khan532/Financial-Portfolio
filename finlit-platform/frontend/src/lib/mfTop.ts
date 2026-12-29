@@ -8,6 +8,9 @@ import { dateFormat } from "./format";
 import { afterDot, capFirst } from "./dots";
 
 
+/** 27 Dec 2026 (the coordinator): "together" is known only with a pair of funds compared; "Not known" is never shown as a default word or figure. */
+const known = <T extends { of: number; word: string }>(t?: T | null): t is T => !!t && t.of > 0 && t.word !== "Not known";
+
 export type MfTab = "funds" | "mix" | "risk";
 export type MfTile = { id: MfTab; k: string; v: string; sub: string; link: string; tone: "good" | "info" | "watch"; help: string; how: string };
 
@@ -55,9 +58,9 @@ export function mfTiles(all: Holding[], sp: MfSpread | undefined, rk: MfRisk | u
     { id: "funds", k: "Your funds", v: avg == null ? "Not scored yet" : `Average · ${capFirst(avg)}`, tone: "good", link: "Open Your funds",
       sub: avg == null ? "None of your funds has a Mutual Fund Score yet" : `${ORDER.filter((w) => words.get(w)).map((w) => `${words.get(w)} ${w}`).map(afterDot).join(" · ")}${hs.length - scored.length ? ` · ${capFirst(hs.length - scored.length)} not scored` : ""}${left ? ` · ${capFirst(left)} with no units left out` : ""} · Each fund counted equally`,
       help: "The plain average of your funds' Mutual Fund Scores, from 0 to 100 (each fund counted equally), and how many read Strong, Healthy, Average, Weak or Poor.", how: "Higher reads healthier. Each fund's own score and its four Score parts are in the Your funds view." },
-    { id: "mix", k: "Mix & overlap", v: t && t.of ? `Moves like ${t.independent.toFixed(1)} of ${t.of}` : "–", tone: "info", link: "Open Mix & overlap",
+    { id: "mix", k: "Mix & overlap", v: known(t) ? `Moves like ${t.independent.toFixed(1)} of ${t.of}` : "–", tone: "info", link: "Open Mix & overlap",
       // task #389 (file 32, Mix 10, W16, fault 11): "the most two share is 61%" → "Equity-type funds move almost as one; the closest pair shares 61%"
-      sub: t && t.of ? `Equity-type funds ${t.word === "Move as one" ? "move almost as one" : t.word === "Move partly together" ? "move partly together" : "move on their own"}${top ? `; the closest pair shares ${pct(top.pct)}` : ""}` : "Needs two or more equity-type funds with a year of NAVs",
+      sub: known(t) ? `Equity-type funds ${t.word === "Move as one" ? "move almost as one" : t.word === "Move partly together" ? "move partly together" : "move on their own"}${top ? `; the closest pair shares ${pct(top.pct)}` : ""}` : "Needs two or more equity-type funds with a year of NAVs",
       help: "How many truly separate funds your equity-type funds behave like, from their weekly NAV changes over the past year, and how much of their money the closest pair keeps in the same stocks.",
       how: "Moves like 1.3 of 4: the four rise and fall almost as one. Closer to the count of funds: they move more on their own." },
     { id: "risk", k: "Risk analytics", v: own?.betaOwn != null ? `${word} · Moves ${b2(own.betaOwn)}×` : "–", tone: "watch", link: "Open Risk analytics",
@@ -99,13 +102,14 @@ export function fundsCards(hs: Holding[], sp: MfSpread | undefined): KeyCard[] {
 export function mixCards(sp: MfSpread | undefined): KeyCard[] {
   if (!sp || !sp.count) return [];
   const r = sp.readings, out: KeyCard[] = [];
-  if (r.together.of) out.push({ tone: r.together.word === "Move as one" ? "warn" : "info", k: r.together.word === "Move as one" ? "Move almost as one" : r.together.word === "Move partly together" ? "Move partly together" : "Move on their own",
+  if (known(r.together)) out.push({ tone: r.together.word === "Move as one" ? "warn" : "info", k: r.together.word === "Move as one" ? "Move almost as one" : r.together.word === "Move partly together" ? "Move partly together" : "Move on their own",
     v: `${r.together.independent.toFixed(1)} of ${r.together.of}`, text: `${num(r.together.of).replace(/^./, (c) => c.toUpperCase())} equity-type funds with different labels behave like ${r.together.independent.toFixed(1)} independent funds.`, go: "See how they move", to: "mfp-move" });
   if (r.overlap.top) out.push({ tone: r.overlap.word === "Low" ? "good" : "watch", k: r.overlap.word === "Low" ? "Little overlap in stocks" : r.overlap.word === "Moderate" ? "Some overlap in stocks" : "Much overlap in stocks",
     v: `${pct(r.overlap.top.pct)} at most`, text: `The closest pair shares ${pct(r.overlap.top.pct)} of their money.`, go: "See shared stocks", to: "mfp-shared" });
   // task #262: "below ₹10,000 Cr" was the old Small; it is the Micro size now, so the figure reads Micro and keeps its meaning
   const small = (sp.size.Micro ?? 0) * 100;
-  out.push({ tone: "info", k: "Stocks underneath", v: String(r.underneath.stocks), text: `${r.underneath.inTwoOrMore} are held through two or more funds; ${pct(small)} of the shares sit in companies below ₹10,000 Cr.`, go: "See the biggest", to: "mfp-biggest" });
+  out.push(r.underneath.stocks ? { tone: "info", k: "Stocks underneath", v: String(r.underneath.stocks), text: `${r.underneath.inTwoOrMore} are held through two or more funds; ${pct(small)} of the shares sit in companies below ₹10,000 Cr.`, go: "See the biggest", to: "mfp-biggest" }
+    : { tone: "info", k: "Stocks underneath", v: "–", text: "Not known: no fund's holdings are loaded yet.", go: "See the biggest", to: "mfp-biggest" });   // 27 Dec 2026: never a 0 for "not loaded"
   return out;
 }
 

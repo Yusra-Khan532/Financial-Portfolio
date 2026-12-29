@@ -22,7 +22,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .. import livequote
+from .. import bsefilings, livequote
 from . import memory, mine
 
 MAX = 300                                   # companies compared at most: a guard only (the Equity portfolio and watchlists hold fewer)
@@ -188,8 +188,10 @@ async def lookup(pool, user_id: str, now: Optional[dt.datetime] = None, redis=No
     start = {c["symbol"]: memory._ist_day(c["since"]) for c in cos}
     before, last = await prices(pool, start, redis)
     feed = await filings(pool, start, memory._ist_day(now))
+    bse = await bsefilings.for_symbols(pool, list(start))      # task #946: a quiet BSE-only company is not "no new filing" when its filings are not held
     for c in cos:
         c["before"], c["now"], c["items"] = before.get(c["symbol"]), last.get(c["symbol"]), feed.get(c["symbol"], [])
+        c["bse"] = bse.get(c["symbol"])
     return {"companies": cos}
 
 
@@ -248,7 +250,8 @@ def build(plan: Dict[str, Any], results: Sequence[Tuple[str, Dict[str, Any], Opt
         when = memory.moment_of(c["since"]) if row else memory.day_of(c["since"])
         since_text = f"since your question of {when}" if row else f"last 7 days, since {when}"
         out.append({"symbol": s, "how": c["how"], "link": c["link"], "since": c["since"], "sinceText": since_text, "facts": facts, "items": items,
-                    "move": move, "size": (abs(move) if move is not None else 0.0, events), "hasPrice": bool(np_), "now": np_ or None})
+                    "move": move, "size": (abs(move) if move is not None else 0.0, events), "hasPrice": bool(np_), "now": np_ or None,
+                    "bse": c.get("bse")})
         if now_fig:
             keep[s] = now_fig
     out.sort(key=lambda e: (-e["size"][0], -e["size"][1]))           # fix A: the biggest price move first; new results, Prism and filings break ties
@@ -260,6 +263,11 @@ def _lines(e: Dict[str, Any]) -> List[str]:
     lines += [f"New {'results filing' if i['kind'] == 'results' else 'filing'}: {i['title']} ({memory.day_of(i['date'])})" for i in e["items"]]
     if not lines:
         lines = [memory.NO_CHANGE] if e["hasPrice"] else ["No stored close to compare (FinLit holds no daily price for it yet), and no new filing"]
+    b = e.get("bse")
+    if b and b.get("missing") and not e["items"]:
+        if not e["hasPrice"] and not e["facts"]:
+            lines = ["No stored close to compare (FinLit holds no daily price for it yet)"]
+        lines.append(b["text"])
     return lines
 
 

@@ -1,0 +1,1032 @@
+{
+ "MFD-07": {
+  "question": "Which flexi-cap funds have beaten their benchmark over 5 years on rolling returns?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What is the difference between point-to-point and rolling returns?** A point-to-point return runs from one start date to one end date: Parag Parikh Flexi Cap Fund's direct plan returned 11.39% a year over the three years to 22 Dec 2026.",
+    "source": "FinLit Learn: Mutual fund basics: direct and regular plans, NAV, IDCW, rolling returns and the riskometer › Questions people ask › What is the difference between point-to-point and rolling returns?",
+    "link": "finlitventures.com/learn/economy/mutual-fund-basics#faq",
+    "date": "27 Dec 2026",
+    "doc": "mutual-fund-basics",
+    "qa": [
+     {
+      "q": "What is the difference between point-to-point and rolling returns?",
+      "a": "A point-to-point return runs from one start date to one end date: Parag Parikh Flexi Cap Fund's direct plan returned 11.39% a year over the three years to 22 Dec 2026."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "definition",
+    "text": "Rolling returns: Returns measured over every window of a fixed length, for example every one-year period ending on each day, instead of over a single start and end date. A single period can flatter or punish a fund depending on the start date; rolling returns show the range of results.",
+    "source": "FinLit Glossary: Rolling returns",
+    "link": "finlitventures.com/glossary#rolling-returns",
+    "date": null,
+    "doc": null,
+    "shown": true
+   }
+  ]
+ },
+ "ALT-02": {
+  "question": "Compare the distribution yields of India's listed REITs.",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What is a REIT payout made of?** A payout, called a distribution, can be made of interest and dividends from the companies that hold the REIT's property, rent from property the REIT owns directly, and repayment of loans or capital those companies had from it. SEBI's REIT Regulations require at least 90% of the REIT's net distributable cash flows to be paid out, declared at least once every six months and paid within five working days of the record date.",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › Questions people ask › What is a REIT payout made of?",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#faq",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "qa": [
+     {
+      "q": "What is a REIT payout made of?",
+      "a": "A payout, called a distribution, can be made of interest and dividends from the companies that hold the REIT's property, rent from property the REIT owns directly, and repayment of loans or capital those companies had from it. SEBI's REIT Regulations require at least 90% of the REIT's net distributable cash flows to be paid out, declared at least once every six months and paid within five working days of the record date."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "faq",
+    "text": "**How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?** FinLit does not yet hold Embassy Office Parks REIT's distribution filings, so this page cannot give its payouts. They can be worked out from its filings on the exchanges: add up the distributions per unit it declared over a year, divide by the unit's price at the start of that year, and set that figure, and the change in the unit's price, beside a deposit's rate for the same year.….",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › Questions people ask › How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#faq",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "framed": "closest_question",
+    "qa": [
+     {
+      "q": "How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?",
+      "a": "FinLit does not yet hold Embassy Office Parks REIT's distribution filings, so this page cannot give its payouts. They can be worked out from its filings on the exchanges: add up the distributions per unit it declared over a year, divide by the unit's price at the start of that year, and set that figure, and the change in the unit's price, beside a deposit's rate for the same year.…."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "Each listed REIT publishes its distributions on the exchanges.",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › What a payout is made of, and how each part is taxed › What a payout is made of, and how each part is taxed (part 2)",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#what",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "What a payout is made of, and how each part is taxed",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › What a payout is made of, and how each part is taxed",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#what",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "rows": [
+     [
+      "Part of the payout",
+      "Where it comes from",
+      "For a resident individual (Income-tax Act, 2025 (21 Aug 2025), as amended by Act No. 21 of 2026)"
+     ],
+     [
+      "Interest",
+      "Loans the REIT made to the companies holding its property",
+      "Taxed as income; 10% deducted at source (s.223, Sch. V, s.393)"
+     ],
+     [
+      "Dividend",
+      "Profits of those companies",
+      "Exempt from 1 Apr 2026 (Sch. V, as amended by Act No. 21 of 2026)"
+     ],
+     [
+      "Rent",
+      "Property the REIT owns directly",
+      "Taxed as income; 10% deducted at source (s.223, Sch. V, s.393)"
+     ],
+     [
+      "Repayment of debt or capital",
+      "Those companies repaying the REIT",
+      "Lowers the unit's cost (s.72(4)); taxed only on the part above the unit's issue price (s.92(2)(k))"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "REG-06": {
+  "question": "What is the difference between a SEBI-registered investment adviser and a research analyst?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "fact",
+    "text": "In India only SEBI-registered investment advisers and research analysts may give investment advice, and SEBI lists a promise of guaranteed returns as a sign of fraud. Registered investment advisers 1,119 SEBI list, as on 23 Dec 2026 Registered research analysts 2,510 SEBI list, as on 23 Dec 2026 Guaranteed returns A red flag SEBI cautions, 11 Apr 2025 and 23 Nov 2026 Check an account or UPI ID SEBI Check…",
+    "source": "FinLit Learn: Stock tips and 'guaranteed return' messages: how to check one against SEBI's rules › At a glance",
+    "link": "finlitventures.com/learn/economy/stock-tips-and-guaranteed-returns#glance",
+    "date": "27 Dec 2026",
+    "doc": "stock-tips-and-guaranteed-returns",
+    "shown": true
+   }
+  ]
+ },
+ "REG-12": {
+  "question": "What are the FDI caps for insurance, defence and banking?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What are the FDI caps for insurance, defence and banking?** Foreign ownership of insurers of up to 100% is allowed since the Sabka Bima Sabki Raksha Act (December 2025, notified in February 2026, DPIIT), as FinLit's analyst-written report records it. Foreign partners already hold large stakes, such as AIG's 25.98% of Tata AIG and ERGO International's 49.6% of HDFC ERGO (ICRA).",
+    "source": "FinLit Learn: General Insurance › Questions people ask › What are the FDI caps for insurance, defence and banking?",
+    "link": "finlitventures.com/learn/sectors/financial-services/insurance/general-insurance?view=full#faq",
+    "date": "27 Dec 2026",
+    "doc": "general-insurance",
+    "qa": [
+     {
+      "q": "What are the FDI caps for insurance, defence and banking?",
+      "a": "Foreign ownership of insurers of up to 100% is allowed since the Sabka Bima Sabki Raksha Act (December 2025, notified in February 2026, DPIIT), as FinLit's analyst-written report records it. Foreign partners already hold large stakes, such as AIG's 25.98% of Tata AIG and ERGO International's 49.6% of HDFC ERGO (ICRA)."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "faq",
+    "text": "**What are the FDI caps for insurance, defence and banking?** This report does not state the foreign direct investment cap for defence: the sources FinLit holds for it do not give the limit, so no figure is quoted. The caps for insurance and banking are not covered here either; they belong to those industries' reports. For scale, foreign institutions held 11.2% of the listed defence companies, weighted by value, at…",
+    "source": "FinLit Learn: Aerospace & Defense › Questions people ask › What are the FDI caps for insurance, defence and banking?",
+    "link": "finlitventures.com/learn/sectors/capital-goods/aerospace-defense?view=full#faq",
+    "date": "27 Dec 2026",
+    "doc": "aerospace-defense",
+    "qa": [
+     {
+      "q": "What are the FDI caps for insurance, defence and banking?",
+      "a": "This report does not state the foreign direct investment cap for defence: the sources FinLit holds for it do not give the limit, so no figure is quoted. The caps for insurance and banking are not covered here either; they belong to those industries' reports. For scale, foreign institutions held 11.2% of the listed defence companies, weighted by value, at…"
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "faq",
+    "text": "**What is the FDI cap for insurance?** Foreign ownership of insurers of up to 100% is allowed since the Sabka Bima Sabki Raksha Act, passed in December 2025 and notified in February 2026 (DPIIT). Foreign insurers already hold large stakes, such as Dai-ichi Life Holdings' 47.4% of Star Union Dai-ichi Life. The sources of this report do not give the caps for defence or banking.",
+    "source": "FinLit Learn: Life Insurance › Questions people ask › What is the FDI cap for insurance?",
+    "link": "finlitventures.com/learn/sectors/financial-services/insurance/life-insurance?view=full#faq",
+    "date": "27 Dec 2026",
+    "doc": "life-insurance",
+    "qa": [
+     {
+      "q": "What is the FDI cap for insurance?",
+      "a": "Foreign ownership of insurers of up to 100% is allowed since the Sabka Bima Sabki Raksha Act, passed in December 2025 and notified in February 2026 (DPIIT). Foreign insurers already hold large stakes, such as Dai-ichi Life Holdings' 47.4% of Star Union Dai-ichi Life. The sources of this report do not give the caps for defence or banking."
+     }
+    ],
+    "shown": true
+   }
+  ]
+ },
+ "MFD-27": {
+  "question": "How big is the Indian mutual fund industry, and how fast is it growing?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "fact",
+    "text": "SEBI caps Indian mutual funds' overseas investment at US$7 billion together and US$1 billion per fund house, with a separate US$1 billion for overseas ETFs. A fund house's own limit sits inside the industry's: a scheme document filed with SEBI notes that a fund may not be able to use its US$1 billion when the US$7 billion is used up.",
+    "source": "FinLit Learn: Investing outside India: the routes and the limits › Mutual fund limits",
+    "link": "finlitventures.com/learn/economy/investing-outside-india-routes-and-limits#mf",
+    "date": "27 Dec 2026",
+    "doc": "investing-outside-india-routes-and-limits",
+    "shown": true
+   },
+   {
+    "role": "lead",
+    "kind": "table",
+    "text": "Mutual fund limits",
+    "source": "FinLit Learn: Investing outside India: the routes and the limits › Mutual fund limits",
+    "link": "finlitventures.com/learn/economy/investing-outside-india-routes-and-limits#mf",
+    "date": "27 Dec 2026",
+    "doc": "investing-outside-india-routes-and-limits",
+    "rows": [
+     [
+      "Limit (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19)",
+      "All funds together",
+      "Per fund house"
+     ],
+     [
+      "Overseas investments",
+      "US$7 billion",
+      "US$1 billion"
+     ],
+     [
+      "Overseas ETFs",
+      "US$1 billion",
+      "US$300 million"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "BNK-01": {
+  "question": "How fast are bank loans and deposits growing in India?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**Are bank loans growing faster than deposits?** Bank loans: 8 answers: loans grew 19.3% against deposits at 16.4%, and the 24 largest banks grew profit 22.0% in Jul–Sep 2026. Yes. Bank credit grew 19.3% to ₹231.12 lakh crore in the year to 15 Nov 2026, against deposits at 16.4% to ₹280.47 lakh crore, the RBI reports. Loans now equal about 82% of deposits, so banks compete harder for funds.",
+    "source": "FinLit Learn: Banks › Questions people ask › Are bank loans growing faster than deposits?",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks?view=full#faq",
+    "date": "27 Dec 2026",
+    "doc": "banks",
+    "framed": "closest_question",
+    "qa": [
+     {
+      "q": "Are bank loans growing faster than deposits?",
+      "a": "Bank loans: 8 answers: loans grew 19.3% against deposits at 16.4%, and the 24 largest banks grew profit 22.0% in Jul–Sep 2026. Yes. Bank credit grew 19.3% to ₹231.12 lakh crore in the year to 15 Nov 2026, against deposits at 16.4% to ₹280.47 lakh crore, the RBI reports. Loans now equal about 82% of deposits, so banks compete harder for funds."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "fact",
+    "text": "Banks, Risks and who is most exposed: 1. Deposits falling further behind loans. Loans grew 19.3% and deposits 16.4% in the year to 15 Nov 2026. If the gap widens, banks pay more for term deposits or borrow at higher cost, and margins narrow. Mid-sized private banks with smaller deposit franchises are most exposed, because they rely more on costly term deposits.",
+    "source": "FinLit Learn: Banks › Risks and who is most exposed › 1. Deposits falling further behind loans",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks?view=full#risk",
+    "date": "27 Dec 2026",
+    "doc": "banks",
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "table",
+    "text": "Risks and shocks",
+    "source": "FinLit Learn: Banks › Risks and shocks",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks?view=full#risk",
+    "date": "27 Dec 2026",
+    "doc": "banks",
+    "rows": [
+     [
+      "Risk",
+      "The number that would show it early"
+     ],
+     [
+      "Deposits fall further behind loans",
+      "RBI fortnightly data"
+     ],
+     [
+      "Unsecured and microfinance loans",
+      "Credit costs at small finance banks"
+     ]
+    ],
+    "shown": false
+   },
+   {
+    "role": "context",
+    "kind": "faq",
+    "text": "**Does the 4 Dec rate rise help banks?** Loans linked to the repo rate reprice within weeks; deposits reprice as they mature, so margins can widen first.",
+    "source": "FinLit Learn: Banks › Questions people ask › How fast are bank loans growing?",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks#faq",
+    "date": "27 Dec 2026",
+    "doc": "banks",
+    "qa": [
+     {
+      "q": "Does the 4 Dec rate rise help banks?",
+      "a": "Loans linked to the repo rate reprice within weeks; deposits reprice as they mature, so margins can widen first."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "Banks, demand and market size: Bank credit grew 19.3% to ₹231.12 lakh crore in the year to 15 Nov 2026, led by services at 24.3%, while deposits grew 16.4%.",
+    "source": "FinLit Learn: Banks › Demand and market size",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks#demand",
+    "date": "17 Dec 2026",
+    "doc": "banks",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "Market size and demand",
+    "source": "FinLit Learn: Banks › Market size and demand",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks#demand",
+    "date": "17 Dec 2026",
+    "doc": "banks",
+    "rows": [
+     [
+      "Measure",
+      "Latest",
+      "Period",
+      "What it tells you"
+     ],
+     [
+      "Bank credit",
+      "₹231.12 lakh crore +19.3%",
+      "Year to 15 Nov 2026",
+      "Loan demand: industry, services, retail"
+     ],
+     [
+      "Aggregate deposits",
+      "₹280.47 lakh crore +16.4%",
+      "Year to 15 Nov 2026",
+      "Funding; growing more slowly than loans"
+     ]
+    ],
+    "shown": false
+   },
+   {
+    "role": "watch",
+    "kind": "table",
+    "text": "What to watch next",
+    "source": "FinLit Learn: Banks › What to watch next",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks#watch",
+    "date": "17 Dec 2026",
+    "doc": "banks",
+    "rows": [
+     [
+      "Indicator",
+      "Why it matters",
+      "When"
+     ],
+     [
+      "Bank credit and deposit growth (RBI)",
+      "Whether deposits catch up with loans (19.3% against 16.4% to 15 Nov 2026)",
+      "Every fortnight"
+     ],
+     [
+      "Oct–Dec 2026 bank results",
+      "Margins and deposit costs after the 4 Dec rate rise",
+      "By 14 Feb 2027"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "FIS-12": {
+  "question": "What changed in income tax slabs and capital- gains tax in the latest budget?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "fact",
+    "text": "Income tax and capital gains tax, at a glance: Income tax slabs are unchanged for 2026-27: no tax up to ₹12 lakh of taxable income under the new regime, and 30% above ₹24 lakh.",
+    "source": "FinLit Learn: Income tax and capital gains tax › At a glance",
+    "link": "finlitventures.com/learn/economy/income-tax-and-capital-gains#glance",
+    "date": "13 Dec 2026",
+    "doc": "income-tax-and-capital-gains",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "Income tax and capital gains tax, slab rates, 2026-27: Under the new regime the rate rises by 5 points every ₹4 lakh, from nil up to ₹4 lakh to 30% above ₹24 lakh.",
+    "source": "FinLit Learn: Income tax and capital gains tax › Slab rates, 2026-27",
+    "link": "finlitventures.com/learn/economy/income-tax-and-capital-gains#slabs",
+    "date": "13 Dec 2026",
+    "doc": "income-tax-and-capital-gains",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "Slab rates, 2026-27",
+    "source": "FinLit Learn: Income tax and capital gains tax › Slab rates, 2026-27",
+    "link": "finlitventures.com/learn/economy/income-tax-and-capital-gains#slabs",
+    "date": "13 Dec 2026",
+    "doc": "income-tax-and-capital-gains",
+    "rows": [
+     [
+      "Taxable income",
+      "New regime",
+      "Old regime"
+     ],
+     [
+      "Up to ₹2.5 lakh",
+      "Nil",
+      "Nil"
+     ],
+     [
+      "₹2.5–4 lakh",
+      "Nil",
+      "5%"
+     ],
+     [
+      "₹4–5 lakh",
+      "5%",
+      "5%"
+     ],
+     [
+      "₹5–8 lakh",
+      "5%",
+      "20%"
+     ],
+     [
+      "₹8–10 lakh",
+      "10%",
+      "20%"
+     ],
+     [
+      "₹10–12 lakh",
+      "10%",
+      "30%"
+     ],
+     [
+      "₹12–16 lakh",
+      "15%",
+      "30%"
+     ],
+     [
+      "₹16–20 lakh",
+      "20%",
+      "30%"
+     ],
+     [
+      "₹20–24 lakh",
+      "25%",
+      "30%"
+     ],
+     [
+      "Above ₹24 lakh",
+      "30%",
+      "30%"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "FIS-14": {
+  "question": "How does the GST council change rates, and what changed at the last meeting?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "fact",
+    "text": "GST rates and the GST Council, rates on everyday items: Soaps, shampoo and dairy spreads fell to 5%; ACs, TVs, small cars and cement fell to 18%; colas and big cars rose to 40%.",
+    "source": "FinLit Learn: GST rates and the GST Council › Rates on everyday items",
+    "link": "finlitventures.com/learn/economy/gst-rates-and-council#rates",
+    "date": "13 Dec 2026",
+    "doc": "gst-rates-and-council",
+    "shown": true
+   },
+   {
+    "role": "lead",
+    "kind": "table",
+    "text": "Rates on everyday items",
+    "source": "FinLit Learn: GST rates and the GST Council › Rates on everyday items",
+    "link": "finlitventures.com/learn/economy/gst-rates-and-council#rates",
+    "date": "13 Dec 2026",
+    "doc": "gst-rates-and-council",
+    "rows": [
+     [
+      "Item",
+      "Before 22 Sep 2025",
+      "Now"
+     ],
+     [
+      "Hair oil, shampoo, toothpaste, soap",
+      "18%",
+      "5%"
+     ],
+     [
+      "Butter, ghee, cheese",
+      "12%",
+      "5%"
+     ],
+     [
+      "Tractors",
+      "12%",
+      "5%"
+     ],
+     [
+      "ACs, TVs, dishwashers",
+      "28%",
+      "18%"
+     ],
+     [
+      "Small cars, motorcycles up to 350cc",
+      "28%",
+      "18%"
+     ],
+     [
+      "Cement",
+      "28%",
+      "18%"
+     ],
+     [
+      "Individual life and health insurance",
+      "18%",
+      "Nil"
+     ],
+     [
+      "Electric vehicles",
+      "5%",
+      "5%"
+     ],
+     [
+      "Bigger cars, aerated drinks",
+      "28% plus cess",
+      "40%"
+     ]
+    ],
+    "shown": false
+   },
+   {
+    "role": "meaning",
+    "kind": "fact",
+    "text": "GST rates and the GST Council, what changed: 4 dated changes recorded; the latest is from 8 Oct 2026.",
+    "source": "FinLit Learn: GST rates and the GST Council › What changed",
+    "link": "finlitventures.com/learn/economy/gst-rates-and-council#changed",
+    "date": "13 Dec 2026",
+    "doc": "gst-rates-and-council",
+    "shown": true
+   }
+  ]
+ },
+ "ALT-03": {
+  "question": "How are REIT distributions taxed (interest, dividend, repayment of capital)?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What is a return of capital in a REIT payout?** A return of capital is what the Income-tax Act, 2025 calls a repayment of debt or capital: cash the REIT passes on when the companies holding its property repay its loans or capital, rather than income they earned. For a resident individual, under that Act as amended by Act No. 21 of 2026: until such sums, counted over the unit's life and including those paid to earlier holders, exceed the….",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › Questions people ask › What is a return of capital in a REIT payout?",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#faq",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "framed": "closest_question",
+    "qa": [
+     {
+      "q": "What is a return of capital in a REIT payout?",
+      "a": "A return of capital is what the Income-tax Act, 2025 calls a repayment of debt or capital: cash the REIT passes on when the companies holding its property repay its loans or capital, rather than income they earned. For a resident individual, under that Act as amended by Act No. 21 of 2026: until such sums, counted over the unit's life and including those paid to earlier holders, exceed the…."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "fact",
+    "text": "No amount is promised; a REIT passes on interest, dividends, rent and repayments from the companies holding its property, and each part keeps its nature for tax. A deposit's rate is fixed when it is opened and the bank owes it. A REIT payout depends on the cash the REIT's property earns, so no amount is promised and it can fall if rents fall or space stands empty. Part of…",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › What a payout is made of, and how each part is taxed › What a payout is made of, and how each part is taxed (part 1)",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#what",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "table",
+    "text": "What a payout is made of, and how each part is taxed",
+    "source": "FinLit Learn: REIT payouts: what a distribution is made of, how it is taxed, and how it differs from deposit interest › What a payout is made of, and how each part is taxed",
+    "link": "finlitventures.com/learn/economy/reit-payouts-and-tax#what",
+    "date": "27 Dec 2026",
+    "doc": "reit-payouts-and-tax",
+    "rows": [
+     [
+      "Part of the payout",
+      "Where it comes from",
+      "For a resident individual (Income-tax Act, 2025 (21 Aug 2025), as amended by Act No. 21 of 2026)"
+     ],
+     [
+      "Interest",
+      "Loans the REIT made to the companies holding its property",
+      "Taxed as income; 10% deducted at source (s.223, Sch. V, s.393)"
+     ],
+     [
+      "Rent",
+      "Property the REIT owns directly",
+      "Taxed as income; 10% deducted at source (s.223, Sch. V, s.393)"
+     ],
+     [
+      "Repayment of debt or capital",
+      "Those companies repaying the REIT",
+      "Lowers the unit's cost (s.72(4)); taxed only on the part above the unit's issue price (s.92(2)(k))"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "CUR-17": {
+  "question": "What is purchasing power parity, and does it predict exchange rates?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What is purchasing power parity, and does it predict exchange rates?** Purchasing power parity (PPP) is the exchange rate at which one currency would purchase the same goods and services as another (IMF). The World Bank puts India's at ₹19.95 per international dollar for 2025, against a market rate of ₹87.16 per US dollar, 4.37 times as many rupees.",
+    "source": "FinLit Learn: Purchasing power parity: what it measures and whether it has predicted the rupee › Questions people ask › What is purchasing power parity, and does it predict exchange rates?",
+    "link": "finlitventures.com/learn/economy/purchasing-power-parity#faq",
+    "date": "27 Dec 2026",
+    "doc": "purchasing-power-parity",
+    "qa": [
+     {
+      "q": "What is purchasing power parity, and does it predict exchange rates?",
+      "a": "Purchasing power parity (PPP) is the exchange rate at which one currency would purchase the same goods and services as another (IMF). The World Bank puts India's at ₹19.95 per international dollar for 2025, against a market rate of ₹87.16 per US dollar, 4.37 times as many rupees."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "definition",
+    "text": "Purchasing power parity is the exchange rate at which one currency would purchase the same goods and services as another; it compares what money buys, not what currencies trade at. The IMF defines the PPP exchange rate as the rate at which one country's currency would have to be converted into another's to purchase the same amount of goods and services in each country.",
+    "source": "FinLit Learn: Purchasing power parity: what it measures and whether it has predicted the rupee › What PPP is",
+    "link": "finlitventures.com/learn/economy/purchasing-power-parity#what",
+    "date": "27 Dec 2026",
+    "doc": "purchasing-power-parity",
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "table",
+    "text": "What PPP is",
+    "source": "FinLit Learn: Purchasing power parity: what it measures and whether it has predicted the rupee › What PPP is",
+    "link": "finlitventures.com/learn/economy/purchasing-power-parity#what",
+    "date": "27 Dec 2026",
+    "doc": "purchasing-power-parity",
+    "rows": [
+     [
+      "Worked example, 2025",
+      "Rupees"
+     ],
+     [
+      "What $100 buys in the United States costs in India, at the PPP rate",
+      "₹1,995"
+     ],
+     [
+      "$100 changed at the market rate",
+      "₹8,716"
+     ],
+     [
+      "So $100 changed at market buys, in India",
+      "about 4.4 times what it buys in the United States"
+     ]
+    ],
+    "shown": false
+   },
+   {
+    "role": "context",
+    "kind": "faq",
+    "text": "Not over these ten years: the rupee's market rate moved far more than its PPP rate. The IMF notes PPP rates are relatively stable while market rates are more volatile.",
+    "source": "FinLit Learn: Purchasing power parity: what it measures and whether it has predicted the rupee › Does it predict exchange rates?",
+    "link": "finlitventures.com/learn/economy/purchasing-power-parity#predict",
+    "date": "27 Dec 2026",
+    "doc": "purchasing-power-parity",
+    "qa": [
+     {
+      "q": "Does it predict exchange rates?",
+      "a": "Not over these ten years: the rupee's market rate moved far more than its PPP rate. The IMF notes PPP rates are relatively stable while market rates are more volatile."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "Does it predict exchange rates?",
+    "source": "FinLit Learn: Purchasing power parity: what it measures and whether it has predicted the rupee › Does it predict exchange rates?",
+    "link": "finlitventures.com/learn/economy/purchasing-power-parity#predict",
+    "date": "27 Dec 2026",
+    "doc": "purchasing-power-parity",
+    "rows": [
+     [
+      "What the figures show",
+      "Detail"
+     ],
+     [
+      "The gap did not close",
+      "The market rate ÷ PPP rate went from 3.36 in 2015 to 4.37 in 2025 (World Bank)"
+     ],
+     [
+      "PPP moves slowly",
+      "India's PPP rate stayed between ₹19.1 and ₹20.7 per international dollar in 2015–25 (World Bank)"
+     ],
+     [
+      "Market rates move more",
+      "The IMF notes PPP rates are relatively stable over time and market rates more volatile"
+     ],
+     [
+      "PPP is not a forecast",
+      "It compares price levels at a point in time; FinLit makes no exchange-rate forecast"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "CTY-JP-01": {
+  "question": "Why did Japanese stocks rally, and what are the F Tokyo Stock Exchange reforms?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?** The Tokyo Stock Exchange's reforms ask every company on its Prime and Standard markets, since 31 Mar 2023, to take action to implement management that is conscious of its cost of capital and stock price, and to disclose its plans; the request was updated on 28 Apr 2026. By the end of November 2026, 94% of Prime Market companies (1,456) and 57% of Standard Market companies (884) had disclosed (TSE, 15 Dec 2026). FinLit does not hold Japanese share prices, so it does not measure how much of any rally came from the reforms.",
+    "source": "FinLit Learn: Japan: prices, the Bank of Japan and market reforms › Questions people ask › Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
+    "link": "finlitventures.com/learn/economy/japan-prices-boj-and-market-reforms#faq",
+    "date": "27 Dec 2026",
+    "doc": "japan-prices-boj-and-market-reforms",
+    "qa": [
+     {
+      "q": "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
+      "a": "The Tokyo Stock Exchange's reforms ask every company on its Prime and Standard markets, since 31 Mar 2023, to take action to implement management that is conscious of its cost of capital and stock price, and to disclose its plans; the request was updated on 28 Apr 2026. By the end of November 2026, 94% of Prime Market companies (1,456) and 57% of Standard Market companies (884) had disclosed (TSE, 15 Dec 2026). FinLit does not hold Japanese share prices, so it does not measure how much of any rally came from the reforms."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "fact",
+    "text": "Since March 2023 the TSE has asked Prime and Standard market companies to manage with their cost of capital and share price in mind, and lists who has disclosed. The request, published on 31 Mar 2023, asks companies to measure their Cost of capital and returns, set plans to improve them and disclose those plans.",
+    "source": "FinLit Learn: Japan: prices, the Bank of Japan and market reforms › The Tokyo Stock Exchange's reforms",
+    "link": "finlitventures.com/learn/economy/japan-prices-boj-and-market-reforms#tse",
+    "date": "27 Dec 2026",
+    "doc": "japan-prices-boj-and-market-reforms",
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "table",
+    "text": "The Tokyo Stock Exchange's reforms",
+    "source": "FinLit Learn: Japan: prices, the Bank of Japan and market reforms › The Tokyo Stock Exchange's reforms",
+    "link": "finlitventures.com/learn/economy/japan-prices-boj-and-market-reforms#tse",
+    "date": "27 Dec 2026",
+    "doc": "japan-prices-boj-and-market-reforms",
+    "rows": [
+     [
+      "Market (end-Nov 2026)",
+      "Companies",
+      "Disclosed",
+      "Of which updated"
+     ],
+     [
+      "Prime Market",
+      "1,544",
+      "94% (1,456)",
+      "1,270"
+     ],
+     [
+      "Standard Market",
+      "",
+      "57% (884)",
+      "549"
+     ]
+    ],
+    "shown": false
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "Prices and rates are the Bank of Japan's, the reforms the Tokyo Stock Exchange's, and the carry-trade episode the BIS's, each dated.",
+    "source": "FinLit Learn: Japan: prices, the Bank of Japan and market reforms › Sources and dates",
+    "link": "finlitventures.com/learn/economy/japan-prices-boj-and-market-reforms#src",
+    "date": "27 Dec 2026",
+    "doc": "japan-prices-boj-and-market-reforms",
+    "shown": true
+   }
+  ]
+ },
+ "CTY-US-03": {
+  "question": "What are the Magnificent Seven, and how much of the index's return came from them?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What are the Magnificent Seven, and how much of the index's return came from them?** The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising.",
+    "source": "FinLit Learn: The Magnificent Seven: index concentration, and how a group's share of the return is worked out › Questions people ask › What are the Magnificent Seven, and how much of the index's return came from them?",
+    "link": "finlitventures.com/learn/economy/magnificent-seven-index-concentration#faq",
+    "date": "27 Dec 2026",
+    "doc": "magnificent-seven-index-concentration",
+    "qa": [
+     {
+      "q": "What are the Magnificent Seven, and how much of the index's return came from them?",
+      "a": "The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "A large share of the return from a few companies means the index's result depends on them; it says nothing on its own about what comes next. FinLit holds no S&P 500 constituent weights, so it does not give the seven's actual share, and it gives no view on any of them.",
+    "source": "FinLit Learn: The Magnificent Seven: index concentration, and how a group's share of the return is worked out › What to read",
+    "link": "finlitventures.com/learn/economy/magnificent-seven-index-concentration#read",
+    "date": "27 Dec 2026",
+    "doc": "magnificent-seven-index-concentration",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "What to read",
+    "source": "FinLit Learn: The Magnificent Seven: index concentration, and how a group's share of the return is worked out › What to read",
+    "link": "finlitventures.com/learn/economy/magnificent-seven-index-concentration#read",
+    "date": "27 Dec 2026",
+    "doc": "magnificent-seven-index-concentration",
+    "rows": [
+     [
+      "Check",
+      "Why it matters"
+     ],
+     [
+      "Which index",
+      "Each index gives the seven its own weights"
+     ],
+     [
+      "Which period",
+      "The share swings from year to year"
+     ],
+     [
+      "Equal weighting",
+      "An equal-weighted version of the same index shows how the average member did"
+     ],
+     [
+      "Valuations",
+      "European and US share valuations"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "CTY-EU-01": {
+  "question": "Is the euro area growing, and which countries are weakest?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**Is the euro area growing, and which countries are weakest?** The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year, while Germany and Italy grew 0.1% on the quarter and Spain 0.6%; Lithuania fell 0.8%.",
+    "source": "FinLit Learn: The euro area economy: growth, inflation and jobs › Questions people ask › Is the euro area growing, and which countries are weakest?",
+    "link": "finlitventures.com/learn/economy/euro-area-economy-growth-inflation-and-jobs#faq",
+    "date": "27 Dec 2026",
+    "doc": "euro-area-economy-growth-inflation-and-jobs",
+    "qa": [
+     {
+      "q": "Is the euro area growing, and which countries are weakest?",
+      "a": "The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year, while Germany and Italy grew 0.1% on the quarter and Spain 0.6%; Lithuania fell 0.8%."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "definition",
+    "text": "Eurostat, the EU's statistical office, publishes the euro area's GDP each quarter and its inflation and unemployment each month, country by country. The Euro area reports GDP as Quarter-on-quarter growth, unlike the US annual rate and India's growth on a year earlier, so compare like with like. Inflation is the HICP, which the European Central Bank aims to keep at 2% over the medium term.",
+    "source": "FinLit Learn: The euro area economy: growth, inflation and jobs › What it measures",
+    "link": "finlitventures.com/learn/economy/euro-area-economy-growth-inflation-and-jobs#what",
+    "date": "27 Dec 2026",
+    "doc": "euro-area-economy-growth-inflation-and-jobs",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "Growth, inflation and jobs by country",
+    "source": "FinLit Learn: The euro area economy: growth, inflation and jobs › Growth, inflation and jobs by country",
+    "link": "finlitventures.com/learn/economy/euro-area-economy-growth-inflation-and-jobs#brk",
+    "date": "27 Dec 2026",
+    "doc": "euro-area-economy-growth-inflation-and-jobs",
+    "rows": [
+     [
+      "Country",
+      "GDP, on the quarter (Jul–Sep 2026)",
+      "GDP, on a year",
+      "Inflation (Nov 2026)",
+      "Unemployment (Oct 2026)"
+     ],
+     [
+      "Euro area",
+      "0.4%",
+      "1.3%",
+      "3.7%",
+      "6.6%"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ },
+ "MKT-10": {
+  "question": "What is the equity risk premium, and what does it say about valuations now?",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "faq",
+    "text": "**What is the equity risk premium, and what does it say about valuations now?** The equity risk premium is the extra yearly return investors expect from shares over a safe government bond. It cannot be seen directly, only estimated, and FinLit makes no estimate. One measure that can be seen is the earnings-yield gap: the Nifty 50's earnings yield was 4.80% on 22 Dec 2026 (P/E 20.82), against a 10-year government bond yield of 7.34% on 4 Dec 2026 (FBIL), a gap of −2.54 percentage points. That says the index's current earnings return less than the bond's yield; it does not say what shares will return.",
+    "source": "FinLit Learn: The equity risk premium, and the earnings-yield gap FinLit can show › Questions people ask › What is the equity risk premium, and what does it say about valuations now?",
+    "link": "finlitventures.com/learn/economy/equity-risk-premium#faq",
+    "date": "27 Dec 2026",
+    "doc": "equity-risk-premium",
+    "qa": [
+     {
+      "q": "What is the equity risk premium, and what does it say about valuations now?",
+      "a": "The equity risk premium is the extra yearly return investors expect from shares over a safe government bond. It cannot be seen directly, only estimated, and FinLit makes no estimate. One measure that can be seen is the earnings-yield gap: the Nifty 50's earnings yield was 4.80% on 22 Dec 2026 (P/E 20.82), against a 10-year government bond yield of 7.34% on 4 Dec 2026 (FBIL), a gap of −2.54 percentage points. That says the index's current earnings return less than the bond's yield; it does not say what shares will return."
+     }
+    ],
+    "shown": true
+   },
+   {
+    "role": "meaning",
+    "kind": "definition",
+    "text": "The Equity risk premium is the extra return investors expect from shares over a safe bond; it can only be estimated, never observed. Expected returns are not published anywhere: each estimate rests on a forecast of earnings or dividends, or on past returns, and estimates differ. FinLit does not make one. What can be observed is how the market's current earnings compare with a bond's yield: the Earnings-yield gap.",
+    "source": "FinLit Learn: The equity risk premium, and the earnings-yield gap FinLit can show › What the premium is",
+    "link": "finlitventures.com/learn/economy/equity-risk-premium#what",
+    "date": "27 Dec 2026",
+    "doc": "equity-risk-premium",
+    "shown": true
+   }
+  ]
+ },
+ "M6-6": {
+  "question": "Compare gross and net NPA of the five largest public sector banks over the last five quarters.",
+  "pieces": [
+   {
+    "role": "lead",
+    "kind": "series",
+    "text": "Public Sector Bank, balance sheet and quality: Gross NPA at the public sector banks fell from 3.5% at end-March 2024 to 2.6% a year later and 1.69% on 30 Sep 2026; their capital adequacy was 16.1% at end-March 2025.",
+    "source": "FinLit Learn: Public Sector Bank › Balance sheet and quality",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks/public-sector-bank#bs",
+    "date": "18 Dec 2026",
+    "doc": "public-sector-bank",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "Banks, balance sheet and quality: Gross NPA at public sector banks was 1.69% and net NPA 0.33% in Sep 2026, while loans grew 19.3% against deposits at 16.4%.",
+    "source": "FinLit Learn: Banks › Balance sheet and quality",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks#bs",
+    "date": "17 Dec 2026",
+    "doc": "banks",
+    "shown": true
+   },
+   {
+    "role": "context",
+    "kind": "table",
+    "text": "Balance sheet and quality",
+    "source": "FinLit Learn: Banks › Balance sheet and quality",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks#bs",
+    "date": "17 Dec 2026",
+    "doc": "banks",
+    "rows": [
+     [
+      "Measure",
+      "Figure",
+      "Date",
+      "Source"
+     ],
+     [
+      "Gross NPA, public sector banks",
+      "1.69%",
+      "30 Sep 2026",
+      "Ministry of Finance"
+     ],
+     [
+      "Net NPA, public sector banks",
+      "0.33%",
+      "30 Sep 2026",
+      "Ministry of Finance"
+     ],
+     [
+      "HDFC Bank gross NPA",
+      "1.11%",
+      "30 Sep 2026",
+      "HDFC Bank, 17 Oct 2026"
+     ]
+    ],
+    "shown": false
+   },
+   {
+    "role": "context",
+    "kind": "fact",
+    "text": "Public Sector Bank, growth drivers: Credit growth of 19.3% in the year to October 2026, gross NPA down to 1.69%, the 4 Dec 2026 rate rise and the government's choices as owner drive the state banks' earnings.",
+    "source": "FinLit Learn: Public Sector Bank › Growth drivers",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks/public-sector-bank#drivers",
+    "date": "18 Dec 2026",
+    "doc": "public-sector-bank",
+    "shown": true
+   },
+   {
+    "role": "watch",
+    "kind": "table",
+    "text": "What to watch next",
+    "source": "FinLit Learn: Public Sector Bank › What to watch next",
+    "link": "finlitventures.com/learn/sectors/financial-services/banks/public-sector-bank#watch",
+    "date": "18 Dec 2026",
+    "doc": "public-sector-bank",
+    "rows": [
+     [
+      "Indicator",
+      "Why it matters",
+      "When"
+     ],
+     [
+      "Ministry of Finance release on the public sector banks",
+      "The owner's own figures on profit and gross NPA (1.69% in Sep 2026)",
+      "after each half-year"
+     ]
+    ],
+    "shown": false
+   }
+  ]
+ }
+}

@@ -87,7 +87,9 @@ describe("matching by ISIN, share classes and duplicates", () => {
     expect(o.stocks.find((s) => s.key === "IN:397D")!.name).toBe("Bharti Airtel Ltd");   // the ordinary share's name, not the partly paid line's
   });
   it("names alone never match: two share lines with the same name and no ISIN stay each fund's own", () => {
-    const o = computeOverlap([fund(1, [line("equity", 5, "Mystery Co")]), fund(2, [line("equity", 5, "Mystery Co")])]);
+    // 27 Dec 2026 (the coordinator, the no-ISIN weight rule): a fund that is all no-ISIN lines is now left out of the pairs, never shown as 0%; each
+    // fund here also holds one company of its own with an ISIN, so "Mystery Co" is 5% of its share part (not above 5%) and stays; every assertion is unchanged
+    const o = computeOverlap([fund(1, [line("equity", 5, "Mystery Co"), sh("040A", 95, "HDFC Bank Limited")]), fund(2, [line("equity", 5, "Mystery Co"), sh("009A", 95, "Infosys Limited")])]);
     expect(o.pairs[0].pct).toBe(0);
     expect(o.funds[0].noIsinLines).toBe(1);
   });

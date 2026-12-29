@@ -14,6 +14,8 @@ import math
 from datetime import date
 from typing import Any, Dict, List, Optional
 
+from .normalize import sanity
+
 DEAD_BAND = 0.5       # per cent: smaller moves count as flat
 RATIO = 3             # case 1: profit growth more than 3x revenue growth
 MIN_PROFIT_JUMP = 10  # case 1: ...and profit up at least this much
@@ -102,7 +104,8 @@ def move(cur: Optional[float], prev: Optional[float]) -> Optional[Move]:
 
 
 def _rev_move(cur: Optional[float], prev: Optional[float]) -> Optional[Move]:
-    return move(cur, prev) if prev is not None and prev > 0 else None
+    """None on a zero or negative revenue, now or before (tasks #789 and #940): no growth is worked out from it."""
+    return move(cur, prev) if prev is not None and prev > 0 and cur is not None and cur > 0 else None
 
 
 def _pct_pos(m: Optional[Move]) -> Optional[float]:
@@ -230,12 +233,12 @@ def divergence_run(q: Table) -> List[Dict[str, Any]]:
 
 
 def prepare(t: Optional[Table], lender: bool) -> Optional[Table]:
-    """For a lender (bank or NBFC) revenue is the same Revenue line the statements and the results table show; total income is used only when a company has no Revenue line. Operating profit is not a meaningful line for a lender, so it is dropped."""
+    """For a lender (bank or NBFC) revenue is the same Revenue line the statements and the results table show; total income is used only when a company has no Revenue line, and never when only total income is known (task #944: its source states no revenue, so nothing is called revenue). Operating profit is not a meaningful line for a lender, so it is dropped."""
     if not t or not lender:
         return t
     rows = dict(t.get("rows") or {})
     has = lambda xs: isinstance(xs, list) and any(_num(v) is not None for v in xs)
-    if not has(rows.get("revenue")) and has(rows.get("total_income")):
+    if not has(rows.get("revenue")) and has(rows.get("total_income")) and not sanity.total_only_of(t):
         rows["revenue"] = rows["total_income"]
     rows.pop("operating_profit", None)
     return {**t, "rows": rows}

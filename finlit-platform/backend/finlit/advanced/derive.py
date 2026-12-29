@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .catalog import FY_IDS, HIST_KEYS, LENDER_DROP
+from ..normalize.sanity import no_sales_of, total_only_of
 
 Num = Optional[float]
 Val = Tuple[Num, Optional[str]]      # (value, reason code when the value is None)
@@ -93,6 +94,8 @@ class _Stmt:
         self.periods: List[str] = list(t.get("periods") or [])
         self.ends: List[Optional[date]] = [_d(e) for e in (t.get("periodEnds") or [])]
         self.rows: Dict[str, list] = t.get("rows") or {}
+        self.no_sales = {_d(e.get("periodEnd")) for e in no_sales_of(t).values()}   # task #940: the periods that hold no revenue from operations
+        self.total_only = {_d(e.get("periodEnd")) for e in total_only_of(t).values()}   # task #944: only its total income is known
         self.pos = {e: i for i, e in enumerate(self.ends) if e is not None}
 
     def has(self, key: str) -> bool:
@@ -106,6 +109,8 @@ class _Stmt:
             return None, "no_data"
         i = self.pos[end]
         v = _n(row[i]) if i < len(row) else None
+        if v is None and key == "revenue" and end in self.total_only:
+            return None, "total_only"
         return (v, None) if v is not None else (None, "no_data")
 
     def prev_end(self, end: Optional[date]) -> Tuple[Optional[date], Optional[str]]:
@@ -457,7 +462,8 @@ class Company:
         eps = self.eps(i)
         v["revenue"], v["np"], v["ebitda"], v["cfo"], v["fcf"], v["capex"], v["cur_liab"] = rev, np_, op, cfo, fcf, capex, cl
         # task #789: revenue (and a lender's total income) is shown as reported, but no margin or growth is worked out from a negative one
-        neg = lambda x: (None, "neg_revenue") if x[0] is not None and x[0] < 0 else x   # noqa: E731
+        zero = "no_sales" if end in self.pl.no_sales else "tiny_revenue"   # a zero without the flag is a real revenue below 0.01 crore (#940)
+        neg = lambda x: (None, "neg_revenue" if x[0] < 0 else zero) if x[0] is not None and x[0] <= 0 else x   # noqa: E731
         base, rev_m = neg(self.base(i)), neg(rev)
         v["opm"] = _div(op, base, 100)
         v["npm"] = _div(np_, base, 100)
@@ -499,8 +505,8 @@ class Company:
         v["bvps"] = _div(eq, shares)
         # growth
         v["g_rev"] = self.pl_growth("revenue", i)
-        if v["g_rev"][1] is None and rev_m[1] == "neg_revenue":   # this year's revenue is negative (a negative base already says base_le0)
-            v["g_rev"] = (None, "neg_revenue")
+        if v["g_rev"][1] is None and rev_m[1] in ("neg_revenue", "no_sales", "tiny_revenue"):   # this year's (a negative or zero base already says base_le0)
+            v["g_rev"] = (None, rev_m[1])
         v["g_np"] = self.pl_growth(self.np_key, i)
         prev_ok = self.prev_reason(i)
         guard = self.share_guard(i) if prev_ok is None else None

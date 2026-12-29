@@ -14,6 +14,7 @@ from datetime import date
 from typing import Dict, List, Optional
 
 from .normalize.common import parse_date
+from .normalize.sanity import total_only_of
 
 CRITICAL, WARNING = "critical", "warning"
 
@@ -106,6 +107,12 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
               f"{period}: EPS × shares differs from net profit by {gap:.1f}%.", value=round(gap, 2), period=period)
 
     shares = _latest(pl, "diluted_shares_cr")
+    # task #935: a company whose count was settled from its filing after a bonus or split is held against THAT count: its accounts keep the old one until
+    # the provider restates them (Bosch 2.95 against 58.99 crore: 95% apart), and every rebuild of its report would be refused until then
+    from . import settled_shares
+    profile = summary.get("profile") or {}
+    if settled_shares.built(profile, (summary.get("meta") or {}).get("symbol") or profile.get("symbol")):
+        shares = profile["marketCapShares"] / 1e7
     market_cap = quote.get("marketCapCr")
     if price and shares and market_cap:
         gap = _gap(price * shares, market_cap)
@@ -115,7 +122,8 @@ def run(sections: Dict[str, dict], today: Optional[date] = None) -> dict:
 
     # ---- statements present and plausible
     revenue = _latest(pl, "revenue")
-    check("has_revenue", revenue is not None and (revenue > 0 or is_bank), WARNING, "No positive revenue in the latest year.")
+    only = bool(total_only_of(pl)) and revenue is None     # task #944: its total income is known and its revenue is not; that is no company without one
+    check("has_revenue", only or (revenue is not None and (revenue > 0 or is_bank)), WARNING, "No positive revenue in the latest year.")
     profit, income = _latest(pl, "net_profit"), _latest(pl, "total_income")
     if profit is not None and income:
         check("profit_below_income", profit <= income * 1.05 or profit < 0, WARNING,

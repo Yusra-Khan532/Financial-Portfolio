@@ -50,11 +50,11 @@ def test_empty_finedge_filled_from_upstox_with_right_units():
     b = run(upstox.supplement(empty_bundle(), cl, {"name": "Spicy Entertainment & Media", "bse_code": "540084"}))
     assert b["_source"]["pl_annual"] == "upstox" and b["_source"]["quote"] == "upstox"
     r = b["pl_annual"]["financials"][-1]
-    assert r["revenueFromOperations"] == 150.0 * 1e7 and r["profitLossForPeriod"] == 23.0 * 1e7 and r["eps"] == 2.3
+    assert r["income"] == 150.0 * 1e7 and r["revenueFromOperations"] == 148.0 * 1e7 and r["profitLossForPeriod"] == 23.0 * 1e7 and r["eps"] == 2.3
     sec = snapshot.build(b)
     fin = sec["financials"]["yearly"]["pl"]
     assert fin["periods"] == ["FY23", "FY24", "FY25"]
-    assert fin["rows"]["revenue"][-1] == 150.0 and fin["rows"]["net_profit"][-1] == 23.0
+    assert fin["rows"]["total_income"][-1] == 150.0 and fin["rows"]["revenue"][-1] == 148.0 and fin["rows"]["expenses"][-1] == 120.0 and fin["rows"]["net_profit"][-1] == 23.0
     assert fin["rows"]["operating_profit"][-1] == pytest.approx(30 + 1 + 3 - 2)   # pbt + interest + depreciation - other income
     assert sec["summary"]["quote"]["price"] == 58.4
     dq = sec["summary"]["dataQuality"]
@@ -145,10 +145,10 @@ def test_period_and_units():
     assert upstox.balance_rows(BS)[0]["assets"] == 90.0 * 1e7
 
 def test_reconcile_flags_but_keeps_finedge():
-    b = {"symbol": "X", "pl_annual": {"financials": [{"period_end": "2025-03-31", "revenueFromOperations": 100e7, "profitLossForPeriod": 20e7}]}, "quote": {"X": {"current_price": 100}}}
-    up = [{"period_end": "2025-03-31", "revenueFromOperations": 120e7, "profitLossForPeriod": 20.5e7}]
+    b = {"symbol": "X", "pl_annual": {"financials": [{"period_end": "2025-03-31", "revenueFromOperations": 80e7, "income": 100e7, "profitLossForPeriod": 20e7}]}, "quote": {"X": {"current_price": 100}}}
+    up = [{"period_end": "2025-03-31", "income": 120e7, "profitLossForPeriod": 20.5e7}]
     out = upstox.reconcile(b, up, 100.5)
-    assert [o["item"] for o in out] == ["revenue"] and out[0]["finedge"] == 100.0 and out[0]["secondary"] == 120.0
+    assert [o["item"] for o in out] == ["total income"] and out[0]["finedge"] == 100.0 and out[0]["secondary"] == 120.0
 
 
 # ---- older years from the second source, only where it agrees with the provider on the years both hold

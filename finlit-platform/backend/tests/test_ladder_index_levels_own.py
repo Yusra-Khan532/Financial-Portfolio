@@ -99,3 +99,28 @@ async def test_the_ladder_reads_the_index_route_and_answers_from_it(monkeypatch,
     got = await ladder.no_model(gw, q)
     assert got["rung"] == "data" and want in got["text"], got["text"][:1500]
     assert route in gw.paths
+
+
+
+async def test_ten_years_asked_reads_eleven_with_the_explained_answers_on(monkeypatch):
+    # ten years asked: eleven read, the reach the route and the series document have (MKT-02); with the switch off, main's five (the ruling, 28 Dec 2026)
+    monkeypatch.setattr(ladder, "card_hook", None)
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    gw = _Gw()
+    got = await ladder.no_model(gw, MKT02)
+    assert got["rung"] == "data" and "- 5 years (from the 10,000.00 close of " in got["text"], got["text"][:1500]
+    assert ("/api/indices/NIF50/history", {"years": 11}) in gw.paths
+
+
+def test_the_years_read_follow_the_longest_span_asked():
+    # the coordinator, 27 Dec 2026: the reply asks for what the route can give, and says a span is not held only when the closes stop short
+    from finlit.indices import MAX_YEARS
+    assert ladder.history_years({"years": [3, 5, 10]}) == 11
+    assert ladder.history_years({"years": [1], "ytd": True}) == 5 and ladder.history_years({"years": [], "ytd": True}) == 5
+    assert ladder.history_years({"years": [40]}) == MAX_YEARS
+
+
+def test_a_span_the_closes_do_not_reach_names_the_first_close_held():
+    rows = [{"d": "2017-12-12", "c": 10000.0}, {"d": "2026-12-23", "c": 26000.0}]
+    got = ladder.index_return_lines({"code": "NIF50", "years": [5, 10], "ytd": False}, {"rows": rows})
+    assert got[-1] == "- 10 years: FinLit's index history starts on 12 Dec 2017, so it holds no close 10 years back; nothing is guessed."

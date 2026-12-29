@@ -65,7 +65,7 @@ describe("#267: Earnings calls and Results filings in Discover", () => {
   it("a bucket's page: each company with its keywords, the sentence with a figure, the date, the exchange link and what to verify", async () => {
     await show("/discover/calls/capex-capacity-and-execution");
     expect(within(await screen.findByRole("navigation", { name: "Breadcrumb" })).getByRole("link", { name: "Earnings calls" }).getAttribute("href")).toBe("/discover/calls");
-    expect(screen.getByRole("heading", { level: 2, name: "Capex, Capacity & Execution" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Capex, Capacity & Execution" })).toBeTruthy();
     await screen.findAllByRole("row", { name: (_n, el) => el.hasAttribute("data-src-co") });
     const rows = () => [...document.querySelectorAll<HTMLElement>("tr[data-src-co]")];
     expect(rows().map((r) => r.getAttribute("data-src-co"))).toEqual(["ACME", "QUIETCO"]);
