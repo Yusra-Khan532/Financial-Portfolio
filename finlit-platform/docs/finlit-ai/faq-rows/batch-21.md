@@ -586,7 +586,7 @@ Page: B94, /learn/economy/options-payoffs-greeks-and-sebi-fo-rules
 
 The main risk in futures trading is leverage: the margin is a fraction of the contract's value, but gains and losses count on the whole value, so a small move is large against the money put in, and a big one exceeds the margin. In the example FinLit's F&O Academy uses in its lesson on leverage, a Nifty futures lot of 65 at 24,000 is worth ₹15.6 lakh; with an illustrative margin of 12%, about ₹1.87 lakh, a 2% move against the position costs ₹31,200, about 16.7% of the margin, and a 10% move ₹1.56 lakh, about 83%. Losses are settled every day, so a trader must add money on bad days or have the position closed, and a price that gaps overnight cannot be escaped. Losses beyond the margin are covered in the answer on whether losses on a futures trade can exceed the margin paid.
 
-Also asked as: What is the risk in futures? / Is futures trading risky? / Why is futures trading risky?
+Also asked as: What is the risk of trading futures? / What risk does futures trading carry? / What are the risks in futures trading?
 
 ### BCO-309: What does a credit rating agency do?
 Page: B46, /learn/economy/credit-ratings-and-independent-directors

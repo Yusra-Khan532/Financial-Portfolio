@@ -289,6 +289,23 @@
     "PSU stocks"
    ],
    "first": "Defence company shares tend to rise on government orders because in India the government is their main customer, so a large order fills their factories for years and shows what revenue is coming; an order book is read as revenue still to be earned."
+  },
+  {
+   "id": "BHA-161",
+   "home": "B98",
+   "q": "What is the closing auction, and how does it set a share's closing price?",
+   "alt": [
+    "How is a share's closing price calculated?",
+    "how is the closing price of a share decided",
+    "What is the closing auction session?"
+   ],
+   "facts": [
+    "3:30 pm to 3:40 pm",
+    "last 30 minutes of continuous trading",
+    "15 Oct 2026",
+    "3:00 pm to 3:30 pm"
+   ],
+   "first": "At the end of a trading day the exchange sets the closing price: for shares with futures and options, by a closing auction from 3:30 pm to 3:40 pm, and for others as the volume-weighted average price of the last 30 minutes of continuous trading."
   }
  ],
  "groups": [

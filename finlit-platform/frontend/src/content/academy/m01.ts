@@ -140,7 +140,7 @@ export const M1: Module = {
       body: [
         { p: "NSE lists futures and options on a few indices, such as the Nifty 50 and Nifty Bank, and on shares that meet SEBI's eligibility rules. The list of shares changes as NSE adds and removes names." },
         { p: "Expiry days: SEBI's circular of 26 May 2025 (SEBI/HO/MRD/MRD-TPD-1/P/CIR/2025/76) asked each exchange to set its equity derivatives expiry on either a Tuesday or a Thursday. NSE chose Tuesday for contracts expiring from 1 September 2025: monthly contracts expire on the last Tuesday of the month. After SEBI's measures of 1 October 2024, each exchange offers weekly expiries on one benchmark index only; on NSE that is the Nifty 50. When an expiry day is a holiday, the contract expires on the trading day before it." },
-        { p: "Trading runs from 9:15 to 15:30 IST on trading days. Index futures and options are settled in cash. Stock futures and options are settled by delivery of the shares (physical settlement)." },
+        { p: "Trading runs from 9:15 am to 3:45 pm IST on trading days, except that expiring index contracts close at 3:30 pm on their expiry day (SEBI circular of 15 October 2026, in force from 7 December 2026; until then trading closed at 3:30 pm). Index futures and options are settled in cash. Stock futures and options are settled by delivery of the shares (physical settlement)." },
         { note: CHECK },
       ],
       example: { title: "Finding a monthly expiry", steps: [
@@ -169,6 +169,7 @@ export const M1: Module = {
       sources: [
         SRC.oct2024,
         { label: "SEBI circular SEBI/HO/MRD/MRD-TPD-1/P/CIR/2025/76, 26 May 2025: expiry days (in SEBI's circulars list)", url: SRC.circulars.url },
+        SRC.cas2026oct,
       ],
     },
   ],

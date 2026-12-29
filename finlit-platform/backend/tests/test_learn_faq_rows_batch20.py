@@ -1,9 +1,10 @@
 """FAQ rows, batch 20 (the coordinator, 29 Dec 2026): 160 questions as a first-time investor types them, twenty in each of eight areas
 (investing, funds, shares, tax, gold, bonds, banks, sectors), none from the question bank or an earlier list. Each was checked against the
 rows, their asked_as wordings, the pack and the Glossary, by scripts/asked_as_check.py's model and by reading the nearest hit, and put in one
-of four groups in the texts file. The 19 rows written answer the not-held kinds (whether a share is costly or cheap, all savings in one fund,
+of four groups in the texts file. 18 rows answer the not-held kinds (whether a share is costly or cheap, all savings in one fund,
 a fund falling while the market rises, why a company splits its shares, gold in wars and scares, how long money stays in shares, charges on a
-purchase, losing money in a debt fund, bad loans and a bank's profit and capital, how much money is needed to start, and others); each answers
+purchase, losing money in a debt fund, bad loans and a bank's profit and capital, and others; how much money is needed to start is held on B99 and B91). A 19th row, BHA-161, answers
+the coordinator's own question on how a share's closing price is decided. Each answers
 in its first sentence within 45 words, leads Learn search for its own question, and for three other ways a member asks it is among the first
 three results; test_learn_faq_rows_batch20_ask.py sends each through FinLit AI."""
 import html
@@ -44,8 +45,9 @@ ROWS = [
     ("BHA-142", "B80", "Why do crude oil prices matter for Indian companies?"),
     ("BHA-149", "B85", "Why do FMCG shares have higher P/Es than other shares?"),
     ("BHA-158", "B85", "Why do defence company shares rise on government orders?"),
+    ("BHA-161", "B98", "What is the closing auction, and how does it set a share's closing price?"),
 ]
-SOURCES = {}
+SOURCES = {"BHA-161": ["2765/2026", "23843/2026"]}
 COUNTS = {"held_reached": 45, "held_not_reached": 49, "not_held_written": 38, "not_held_left_out": 28}
 
 
@@ -75,13 +77,16 @@ def _first(row):
     return re.split(r"(?<=[.?!])\s+(?=[A-Z₹])", row, maxsplit=1)[0]
 
 
+EXTRA = {"BHA-161"}   # the coordinator's own question (how a share's closing price is decided), outside the 160
+
+
 def test_the_concept_rows_are_the_spec_rows_and_the_groups_add_up():
-    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 18
+    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 19
     groups = SPEC["groups"]
     assert [g[0] for g in groups] == list(range(1, 161)) and len({g[1].lower() for g in groups}) == 160
     assert {k: sum(g[2] == k for g in groups) for k in COUNTS} == COUNTS
     # each written question names the row that answers it, and every row answers its own question number at least
-    ids = {r["id"] for r in SPEC["rows"]}
+    ids = {r["id"] for r in SPEC["rows"]} - EXTRA
     written = [g for g in groups if g[2] == "not_held_written"]
     assert {g[3] for g in written} == ids and all(f"BHA-{g[0]:03d}" in ids or g[3] in ids for g in written)
     assert all(f"BHA-{n:03d}" in {g[3] for g in written if g[0] == n} for n in (int(i[4:]) for i in ids))
@@ -163,3 +168,17 @@ async def test_each_question_and_its_other_wordings_find_the_row(store):  # noqa
                 top = await search.search(conn, q, "free", limit=6)
                 pos = [k for k, p in enumerate(top) if p["doc_id"] == r["home"] and html.unescape(p["heading"]) == r["q"]]
                 assert pos and pos[0] <= (0 if i == 0 else 2), (r["id"], q, [p["piece"] for p in top])
+
+
+def test_older_text_follows_sebis_october_2026_circular():
+    """SEBI's circular of 15 Oct 2026 (in force from 7 Dec 2026): equity derivatives trade to 3:45 pm, expiring index contracts to 3:30 pm
+    on their expiry day (paras 4.2.4, 4.2.5), and expiring contracts settle on volume-weighted prices of the last 30 minutes of continuous
+    trading (para 4.9.1). B94's TRD-23 and the F&O Academy follow it."""
+    d = _concept("B94")
+    _, rows = _rows_of(d)
+    row = rows["How do US options and futures trading hours and settlement differ from India's?"]
+    assert "9:15 am to 3:45 pm IST" in row and "close at 3:30 pm on their expiry day" in row and "15:30" not in row
+    assert "23843/2026" in next(s for s in d["sections"] if s["key"] == "src")["body_html"]
+    academy = (Path(__file__).resolve().parents[1] / "finlit/data/fno_academy.json").read_text(encoding="utf-8")
+    assert "9:15 am to 3:45 pm IST" in academy and "15:30" not in academy and "closing value of the index" not in academy
+    assert "last 30 minutes of continuous trading in the cash market" in academy
