@@ -13,7 +13,7 @@ from . import answerfill as F
 from .answerholders import _finish
 
 # the old texts this replaces: they quote the question's words back, or show figures nobody asked for
-_OLD = re.compile(r"didn't find a figure that answers|does not hold a figure that answers this directly|nothing is guessed|hasn't checked that claim: this answer can't check", re.I)
+_OLD = re.compile(r"didn't find a figure that answers|does not hold a figure that answers this directly|nothing is guessed|\A(?:Written answers from FinLit AI [^\n]*\n+)?FinLit doesn't hold an answer to this question\.|hasn't checked that claim: this answer can't check", re.I)
 
 
 class Subject(NamedTuple):

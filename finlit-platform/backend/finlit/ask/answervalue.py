@@ -80,6 +80,8 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     """The valuation of one company, or None: no P/E of its own (a loss), or neither three peers nor three past years to set it beside."""
     held, past = _held(who), _past(who)
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    # closed by the plan, unless the stored report was looked in and has none either: then every plan is told the same
+    closed_ = bool(who.get("shut")) and (who.get("kept") or {}).get("pe") is not False
     pe = _num(held[0][1].get("pe")) if held else None
     if pe is None:
         got = ((who.get("ratios") or {}).get("latest") or {}).get("pe") or {}
@@ -208,7 +210,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     elif len(past) >= 3 and _OWN.search(question) and not _BESIDE.search(question):          # asked against its own past: that first, the peers in the table
         first = f"{name} trades at {{{F.cell_key(sym)}.pe}} its yearly profit, against {{own.mid}} in the middle of its past year ends."
     elif len(past) < 3 and near and _OWN.search(question):   # asked against its own past, and too few of its years are here: said first, then its peers
-        why = "This answer can't set that beside its own past years." if who.get("shut") else "FinLit doesn't hold its P/E of past years to set that against."
+        why = "This answer can't set that beside its own past years." if closed_ else "FinLit doesn't hold its P/E of past years to set that against."
         first = f"{name} trades at {{{F.cell_key(sym)}.pe}} its yearly profit. {why}"
         second = f"That P/E is {where} ({{{F.cell_key(lo)}.pe}} to {{{F.cell_key(hi)}.pe}})." if where else "The middle of its peers is {mid.pe}."
         told_first = True
@@ -218,7 +220,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
     scope = f"P/E on the profit of the last 12 months{', ' + f'as of {D.day(day)}' if day else ''}" + ("; the peers are the ones its FinLit report lists." if near else ".")
     if told_first:
         pass
-    elif len(past) < 3 and who.get("shut"):                  # the years are in the member's report, closed by the plan: the last line says so
+    elif len(past) < 3 and closed_:                  # the years are in the member's report, closed by the plan: the last line says so
         scope += " This answers for its peers and not for its own history."
     elif len(past) < 3:
         scope += " FinLit doesn't hold its own P/E of past years, so this answers for its peers and not for its own history."

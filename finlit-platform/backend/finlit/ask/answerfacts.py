@@ -369,6 +369,7 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
     from ..myinvest.week import record_event
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
     doc = F._Doc(sym)
+    unread, heads = _feed_unread(who), "the headings of " if who.get("headings") else ""          # its page lists the notices by heading
     filings = sorted([f for f in who.get("filings") or [] if f.get("item_date")], key=lambda f: f["item_date"], reverse=True)
     notices = [(f, n) for f in filings for n in [meeting_notice(f.get("category") or "", f.get("title") or "", f.get("lead") or "", f["item_date"])] if n]
     # the newest notice decides: a later one re-schedules an earlier
@@ -393,7 +394,8 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
         srcs.append(sid)
     else:
         upto = who.get("filed_to") or today
-        verdict = f"FinLit has no date for the next results yet: it found none in {F.whose(short)} notices to the exchange up to {_when(upto)}."
+        verdict = (f"FinLit couldn't read {F.whose(short)} notices to the exchange just now, so it has no date for the next results." if unread else
+                   f"FinLit has no date for the next results yet: it found none in {heads}{F.whose(short)} notices to the exchange up to {_when(upto)}.")
     if past:
         verdict += f" Its last results came on {_when(past[0])}."
         by_notice = next((f for f, n in notices if n["on"] == past[0]), None)
@@ -419,7 +421,7 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
                                                 "from": {"text": f"Its filing of {_when(f['item_date'])}"}}}
             said_rd = f" The {what.lower()} is {_when(on)}." if ahead else f" No {what.lower()} is announced; the last was {_when(on)}."
         else:
-            said_rd = f" No {what.lower()} is announced in its filings."
+            said_rd = f" No {what.lower()} is announced in its filings." if not unread else " Nor can it say whether a record date is announced."
     div = _last_dividend(who.get("events"), today)
     said_div, rd, looked = "", None, ""
     if div:
@@ -432,26 +434,28 @@ def dates(who: Mapping[str, Any], question: str, today: Any) -> Optional[Dict[st
         srcs.append(sid)
     if asks_rd and not re.search(r"\bresults?\b|\bboard meeting\b", question or "", re.I):
         if rd and not said_rd:                             # none to come: say so first, then the last, with its dividend
-            said_rd, said_div = " No record date for a dividend is announced;", said_div.replace(" Its last", " its last")
+            said_rd, said_div = (" No record date for a dividend is announced;", said_div.replace(" Its last", " its last")) if not unread else (f" FinLit couldn't read {F.whose(short)} notices to the exchange just now.", said_div)
+        if unread and said_rd.startswith(" Nor"):
+            said_rd = f" FinLit couldn't read {F.whose(short)} notices to the exchange just now, so it can't say whether a record date is announced."
         verdict = (said_rd + said_div).strip() or verdict  # the question is the record date: line one answers it; the results dates stay in the table
     else:
         verdict += said_rd + said_div
         if not own and not cal and D.words_in(verdict, doc.cells) > F.VERDICT_WORDS:          # both parts asked stay in line one: where it looked goes to the scope
-            verdict = f"FinLit has no date for the next results yet.{said_rd}{said_div}"
-            looked = f" It looked in {F.whose(short)} notices to the exchange up to {_when(who.get('filed_to') or today)}."
+            verdict = f"FinLit has no date for the next results yet.{said_rd}{said_div}" if not unread else f"FinLit couldn't read {F.whose(short)} notices to the exchange just now, so it has no date for its next results or a record date.{said_div}"
+            looked = "" if unread else f" It looked in {heads}{F.whose(short)} notices to the exchange up to {_when(who.get('filed_to') or today)}."
     if rd_row:
         rows.append(rd_row)
     if div:
         same = bool(rd and rd.isoformat() == div["ex"])
         rows.append({"good": "none", "cells": {"what": {"text": "Last dividend, ex-date" + (" and record date" if same else "")},
                                                "on": {"text": _when(div["ex"])}, "from": {"text": "Corporate actions" + (" and its record-date filing" if rd else "")}}})
-    scope = f"Dates as {short} announced them to the exchange, read on {_when(today)}. A date not yet announced is never guessed.{looked}"
+    scope = (f"Dates as {short} announced them to the exchange, read on {_when(today)}." if not unread else "Dates as FinLit's results calendar and company page give them.") + f" A date not yet announced is never guessed.{looked}"
     table = {"kind": "table", "title": f"{F.whose(short)} dates", "columns": [{"key": "what", "label": "Event", "type": "text", "priority": 1},
              {"key": "on", "label": "Date", "type": "date", "priority": 1}, {"key": "from", "label": "Where it is from", "type": "text", "priority": 2}],
              "rows": rows, "sources": srcs} if len(rows) >= 2 and srcs else None
     blocks: List[Optional[Dict[str, Any]]] = [table]
     if not srcs:                                           # nothing announced: line one says so already (the coordinator, 27 Dec); where it will appear, with what was read
-        blocks.append({"kind": "nothold", "text": f"The date appears among {F.whose(short)} exchange filings once the company files it.",
+        blocks.append({"kind": "nothold", "text": ("Please ask again in a few minutes. " if unread else "") + f"The date appears among {F.whose(short)} exchange filings once the company files it.",
                        "source": doc.source(f"{name}, exchange filings", link=f"/stocks/{sym}#filings")})
     if srcs:
         meets = own[1]["on"] if own else (cal[0] if cal else None)
@@ -691,11 +695,22 @@ def _industry_table(who: Mapping[str, Any], doc: Any) -> Optional[Dict[str, Any]
         "sources": [sid]}
 
 
+def _feed_unread(who: Mapping[str, Any]) -> bool:
+    """Whether the company's exchange filings were not read this time (answersend._facts), which is never "FinLit holds none"."""
+    return who.get("feed") == "unread" and not who.get("filings") and not who.get("filings_since")
+
+
+def _no_filings(who: Mapping[str, Any]) -> str:
+    """What stands where no filing of the company is there to say whether its auditor changed."""
+    return (" FinLit couldn't read its exchange filings just now, so it can't say whether its auditor changed." if _feed_unread(who) else
+            " FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.")
+
+
 def _looked(who: Mapping[str, Any]) -> str:
     """What was looked through when the page itself was not read: the exchange filings, and up to which day."""
     days = [str(f["item_date"])[:10] for f in who.get("filings") or [] if f.get("item_date")]
     since = _when(who.get("filings_since")) if who.get("filings_since") else ""
-    return "FinLit looked in the annual reports it has read" + (f" and in the notices to the exchange {f'from {since} ' if since else ''}up to {_when(max(days))}." if days else ".")
+    return "FinLit looked in the annual reports it has read" + (f" and in the {'headings of its ' if who.get('headings') else ''}notices to the exchange {f'from {since} ' if since else ''}up to {_when(max(days))}." if days else ".")
 
 
 def _named_on_call(who: Mapping[str, Any]) -> str:
@@ -762,7 +777,7 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
         held = f"since {_when(since)}" if since else "that FinLit holds"
         verdict += (f" Its exchange filings show an auditor's change, the latest on {changes[0]['date']}." if changes else
                     f" No auditor's resignation or change is among its exchange filings {held}." if since or who.get("filings") else
-                    " FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.")
+                    _no_filings(who))
     elif quotes:
         lead = {"contingent": f"{F.whose(short)} annual report of {when} lists these contingent liabilities, in its own words.",
                 "related_parties": f"{F.whose(short)} annual report of {when} describes its related-party transactions in these words.",
@@ -798,9 +813,10 @@ def words(who: Mapping[str, Any], ask: str, question: str = "", plain: bool = Fa
                     f"FinLit hasn't read the {SECTION[ask]} of {F.whose(short)} newest annual report yet.") +
                    (f" Its exchange filing of {one['date']} records: {one['what'][0].lower() + one['what'][1:]}." if one else ""))
         if ask == "auditor":
-            verdict += (f" Its exchange filings show an auditor's change, the latest on {changes[0]['date']}." if changes else
+            verdict += ("" if changes and len(events) == 1 and who.get("headings") else          # the one filing named above is that change
+                        f" Its exchange filings show an auditor's change, the latest on {changes[0]['date']}." if changes else
                         f" No auditor's resignation or change is among its exchange filings {held}." if who.get("filings_since") or who.get("filings") else
-                        " FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.")
+                        _no_filings(who))
         src = one["source"] if one else doc.source(f"{name}, filings", link=(ar or {}).get("link") or f"/stocks/{sym}#filings")
         listed = listed_report(who)
         return _finish("report", sym, name, doc, verdict, _looked(who),
@@ -1044,6 +1060,13 @@ def _years_between(a: Any, b: Any) -> str:
     return _WORD_NO.get(round((d1 - d0).days / 365.25), "")
 
 
+def _offered(who: Mapping[str, Any], part: str) -> bool:
+    """Whether a part closed by the plan may be named as another plan's: only where FinLit holds it for this company (answersend._kept says so in
+    who["kept"]; what it could not find out is no promise). Without that word from the builder, as the page names it."""
+    kept = who.get("kept")
+    return kept.get(part) is True if isinstance(kept, dict) else True
+
+
 def upsell(what: str, gate: str, many: bool = False) -> str:
     """One line for a figure the asker's plan doesn't show: the page's own words for the plans that open it, never the figure or a hint of it."""
     from ..auth.entitlements import part_of
@@ -1053,6 +1076,51 @@ def upsell(what: str, gate: str, many: bool = False) -> str:
 # ------------------------------------------------------------------------------------------------ COM-43: how much the price swings
 VOLATILE = re.compile(r"\bvolatil\w*\b|\bbeta\b|\b52[- ]?(?:week|wk)s?\b|\bswings?\b|\bdrawdown\b|\b(?:1|one)[- ]year (?:high|low|range)\b", re.I)
 STATS_GATE, BETA_GATE = "silver", "gold"          # /stats: redact_section("stats"); Prism's beta: prism._access
+
+
+def _beta_gap(who: Mapping[str, Any], question: str, tier: str) -> str:
+    """Why no beta stands in an answer that was asked for one, where a plan is not the reason; "" when that is not known."""
+    if not re.search(r"\bbeta\b", question or "", re.I):
+        return ""
+    short, became = who.get("short") or who["name"], (who.get("became") or {}).get("beta") if opens(tier, BETA_GATE) else None
+    if became == "broke":
+        return f"FinLit couldn't read a beta for {short} just now."
+    return f"FinLit holds no beta for {short}." if became == "none" or (not opens(tier, BETA_GATE) and isinstance(who.get("kept"), dict) and who["kept"].get("beta") is False) else ""
+
+
+def no_range(who: Mapping[str, Any], question: str, tier: str) -> Dict[str, Any]:
+    """COM-43 without a 52-week range: the company report always carries its quote, so a report without one was not read ("couldn't read"); a quote
+    with no range is a company FinLit holds none for (a new listing, or a break in its prices). What else the plan shows still answers."""
+    sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
+    held = who.get("stock") if isinstance(who.get("stock"), dict) else {}
+    unread = not (held.get("quote") or {}).get("price")                                                              # type: ignore[union-attr]
+    doc, rows, parts = F._Doc(sym), [], []                                                                                  # type: ignore[var-annotated]
+    st = who.get("stats") if isinstance(who.get("stats"), dict) else {}
+    vol = _num((st.get("volatility") or {}).get("current")) if st.get("available") and not st.get("locked") else None     # type: ignore[union-attr]
+    pr = who.get("prism") if isinstance(who.get("prism"), dict) else {}
+    obs, tech = (pr.get("observations") or {}), (pr.get("technical") or {})                                             # type: ignore[union-attr]
+    lost = f"FinLit couldn't read {F.whose(short)} share price and its 52-week range just now" if unread else f"FinLit doesn't hold a 52-week range for {short}"
+    if opens(tier, STATS_GATE) and vol is not None:
+        doc.put("vol", D.cell(vol, "pct", f"to {_when(str(st.get('to'))[:10])}", doc.source(f"FinLit price statistics, {name}", date=str(st.get("to") or "")[:10], link=f"/stocks/{sym}#stats")))   # type: ignore[union-attr]
+        rows.append({"good": "none", "cells": {"m": {"text": "Volatility, yearly"}, "v": {"cell": "vol"}}})
+        parts.append(f"{F.whose(short)} yearly volatility is {{vol}}.")
+    if opens(tier, BETA_GATE) and _num(obs.get("beta")) is not None and obs.get("benchmark") and tech.get("asOf"):
+        bs = doc.source(f"FinLit Prism report, {name}, technical", date=str(tech["asOf"])[:10], link=f"/prism/{sym}")
+        doc.put("beta", D.cell(float(obs["beta"]), "num", f"about six months to {_when(str(tech['asOf'])[:10])}", bs))
+        rows.append({"good": "none", "cells": {"m": {"text": f"Beta against the {obs['benchmark']}"}, "v": {"cell": "beta"}}})
+        parts.append(f"{'Its' if parts else F.whose(short)} beta against the {obs['benchmark']} is {{beta}}; one means moving with it.")
+    gap = _beta_gap(who, question, tier) if "beta" not in doc.cells else ""
+    blocks: List[Optional[Dict[str, Any]]] = [{"kind": "table", "title": f"How {F.whose(short)} share price moves", "columns": [{"key": "m", "label": "Measure", "type": "text", "priority": 1},
+                                               {"key": "v", "label": "Figure", "type": "number", "priority": 1}], "rows": rows} if len(rows) >= 2 else None]
+    if not opens(tier, STATS_GATE) and _offered(who, "stats"):
+        blocks.append({"kind": "nothold", "text": upsell("FinLit's price statistics (how much the price swings, and its deepest fall)", STATS_GATE, many=True)})
+    if not opens(tier, BETA_GATE) and _offered(who, "beta") and re.search(r"\bbeta\b|\bmarket\b|\bvolatil", question or "", re.I):
+        blocks.append({"kind": "plan", "plan": BETA_GATE, "text": upsell("FinLit's beta", BETA_GATE)})
+    blocks.append({"kind": "nothold", "text": f"{gap} {F.whose(short)} page on FinLit shows its price and its 52-week range where they are held.".strip(), "source": doc.source(f"FinLit company page, {name}", link=f"/stocks/{sym}#price")})
+    out = _finish("measure", sym, name, doc, " ".join([*parts, lost + "."]) + (" Please ask again in a few minutes." if unread and not parts else ""),
+                  "From FinLit's price figures for the company.", blocks, (f"How were {F.whose(short)} latest results?", f"Who owns {short}?", "What is beta?"))
+    out["private"] = True
+    return out
 
 
 def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[str, Any]]:
@@ -1066,7 +1134,7 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
     hi, lo, closes = range_of(who.get("stock"))
     px = _num(q.get("price"))
     if hi is None or lo is None:
-        return None
+        return None                                        # no_range() answers then (answersend._facts)
     on = _when(str(q.get("asOf") or "")[:10]) or "latest"
     doc = F._Doc(sym)
     qs = doc.source(f"FinLit quote, {name}", date=str(q.get("asOf") or "")[:10], link=f"/stocks/{sym}")
@@ -1095,7 +1163,7 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
             yrs = _years_between(st.get("from"), st.get("to"))                                                         # type: ignore[union-attr]
             rows.append({"good": "none", "cells": {"m": {"text": "Deepest fall from a high" + (f", over the last {yrs}" if yrs else ", over the years FinLit holds")},
                                                    "v": {"cell": "dd"}}})
-    elif not opens(tier, STATS_GATE):
+    elif not opens(tier, STATS_GATE) and _offered(who, "stats"):
         locked.append((upsell("FinLit's price statistics (how much the price swings, and its deepest fall)", STATS_GATE, many=True), STATS_GATE))
     pr = who.get("prism") if isinstance(who.get("prism"), dict) else {}
     obs, tech = (pr.get("observations") or {}), (pr.get("technical") or {})                                             # type: ignore[union-attr]
@@ -1107,13 +1175,19 @@ def volatility(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dic
         verdict += f" Its beta against the {obs['benchmark']} is {{beta}}: " + (
             "it moved more than the index; one means moving with it." if b > 1.05 else
             "it moved less than the index; one means moving with it." if b < 0.95 else "it moved about with the index.")
-    elif not opens(tier, BETA_GATE) and re.search(r"\bbeta\b|\bmarket\b|\bvolatil", question or "", re.I):
+    elif not opens(tier, BETA_GATE) and re.search(r"\bbeta\b|\bmarket\b|\bvolatil", question or "", re.I) and _offered(who, "beta"):
         locked.append((upsell("FinLit's beta", BETA_GATE), BETA_GATE))
+    gap = _beta_gap(who, question, tier) if "beta" not in doc.cells else ""
+    if gap:
+        locked.append((gap, ""))
     q = question or ""
     range_ = verdict.replace(f"{F.whose(short)} share price ranged", "Its share price ranged")
     if re.search(r"\bbeta\b", q, re.I) and not re.search(r"\bvolatil|\bswings?\b|\b52[- ]?(?:week|wk)", q, re.I):
         if "beta" in doc.cells:                            # the figure asked comes first
             verdict = verdict[verdict.index(" Its beta"):].strip().replace("Its beta", f"{F.whose(short)} beta", 1) + " " + verdict[:verdict.index(" Its beta")]
+        elif gap or not _offered(who, "beta") or opens(tier, BETA_GATE):          # no plan shows one, or that isn't known: the range, and what became of the beta
+            verdict = (gap or f"This answer doesn't have a beta for {short}.") + " " + range_ if gap or isinstance(who.get("kept"), dict) else verdict
+            locked = [x for x in locked if x[0] != gap]
         else:                                              # a plan without it: said first, then what the plan shows
             verdict = f"FinLit's beta for {short} is part of {_part_of(BETA_GATE)}. " + range_
             locked = [x for x in locked if x[1] != BETA_GATE]
@@ -1184,7 +1258,7 @@ def redflags(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[
                 {"key": "m", "label": "What it measures", "type": "text", "priority": 2}], "rows": rows})
             blocks.append({"kind": "howtoread", "text": "These scores are worked out by formula from the reported statements. They point to figures worth "
                            "reading in the annual report; they don't show that anything is wrong, and the auditor's report is the company's own check."})
-    elif not opens(tier, CHECKS_GATE) and who.get("checks") is not False:          # False: the page's switch is off, so the page shows nothing
+    elif not opens(tier, CHECKS_GATE) and who.get("checks") is not False and _offered(who, "checks"):          # False: the page's switch is off, so the page shows nothing
         blocks.append({"kind": "plan", "plan": CHECKS_GATE, "text": upsell("FinLit's accounting checks (the Piotroski, Beneish and Altman scores)", CHECKS_GATE, many=True)})
     # line one answers the question asked: FinLit finds no red flags itself, then what the auditor's report says
     verdict = ("FinLit doesn't call accounts clean or find red flags itself, and it " + verdict[len("FinLit "):] if verdict.startswith("FinLit hasn't")
@@ -1193,9 +1267,10 @@ def redflags(who: Mapping[str, Any], question: str, tier: str) -> Optional[Dict[
         first, _, rest = verdict.partition(". ")
         verdict = first + "."
         blocks.append({"kind": "howtoread", "text": rest.strip()})
-    if not doc.sources:                                    # nothing read: the answer stands on where FinLit looked
+    if not doc.sources:                                    # nothing read: the answer stands on where FinLit looked, or on the one filing it names
+        named_ = next((z for b in (base or {}).get("blocks") or [] if b["kind"] == "sources" for z in b["items"] if str(z.get("link")).startswith("https://")), None)
         blocks.append({"kind": "nothold", "text": "A company prints the auditor's report in its annual report, before the accounts.",
-                       "source": doc.source(f"{name}, filings", link=f"/stocks/{sym}#filings")})
+                       "source": doc.source(named_["name"], date=named_.get("date"), link=named_["link"]) if named_ else doc.source(f"{name}, filings", link=f"/stocks/{sym}#filings")})
     scope = (f"From {F.whose(short)} newest annual report FinLit has read and its exchange filings" if base and doc.sources and any(b and b.get("kind") == "quote" for b in blocks)
              else f"From the documents FinLit holds for {short}") + (", and FinLit's scores on its reported statements." if "sc.f" in doc.cells or "sc.m" in doc.cells else ".")
     out = _finish("report", sym, name, doc, verdict, scope, blocks, (f"Has {F.whose(short)} auditor qualified its accounts?", f"What are {F.whose(short)} contingent liabilities?",

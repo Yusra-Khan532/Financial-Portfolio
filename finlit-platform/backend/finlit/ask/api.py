@@ -400,9 +400,10 @@ def with_document(handler):
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
                 plain = asked
-                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
+                doc = None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
                                                                         tier="all" if sees_all(ctx) else ctx.plan, showcase=request.app.state.settings.showcase_symbols,
                                                                         page=body.page)
+                return doc if doc is not None or back else await answersend.why_moved(gw, asked, body.symbol)          # what a share did, and that no reason for it is held
             finally:
                 await gw.aclose()
         return answersend.with_doc(resp, make, instead, body.question if body.kind == "question" else "")

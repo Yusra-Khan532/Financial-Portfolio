@@ -18,6 +18,7 @@ from typing import (
     Awaitable,
     Callable,
     Dict,
+    FrozenSet,
     List,
     Optional,
     Sequence,
@@ -58,6 +59,7 @@ from . import (
     answersplit,
     answertopic,
     answervalue,
+    answerwhy,
     companies,
     nodata,
     companywords,
@@ -141,6 +143,8 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         c = await _company(*a, **k)
         c["shut"], c["more"] = not whole and c["symbol"] not in showcase, not whole and bool(c.get("more"))
         c["reasoned"] = c["more"] and bool(c.get("reasoned"))          # the words go only where the line on the plan stands in their place
+        if c["shut"] and _store(gw) is not None and k.get("ratios") and k.get("more") in ("valuation", "advice", "dividends"):          # what a plan line may promise of this company
+            c["kept"], c["paid_years"] = await _kept_ratios(gw, c)
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
@@ -218,7 +222,9 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         if sym:
             prices, stock = await asyncio.gather(_read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{sym}", f"The company {sym}"))
             name = _name(stock, sym, await _listed(gw, sym))
-            doc = answerrsi.rsi_of(sym, name, prices) or (answerrsi.shut(sym, name, prices) if not whole and sym not in showcase else None)
+            doc = answerrsi.rsi_of(sym, name, prices)
+            if doc is None and not whole and sym not in showcase and (_store(gw) is None or await _kept_rsi(gw, sym)):          # another plan's only where its report has one
+                doc = answerrsi.shut(sym, name, prices)
             return _sent(doc, f"RSI document for {sym}", listed=False)
     if len(named) < 2 and (named or page_symbol) and answerpass.asked(question) and (named or answerfacts.page_meant(question)):          # how a metal's price reaches its margin
         sym = named[0] if named else await _page_company(gw, page_symbol)
@@ -510,8 +516,109 @@ GROUP_KEEP_S = 86400                                       # the group's figures
 GROUP_KEY = "ask:facts:group:v2:"                         # public figures only: no person and no plan in it (the financials route is the same for every plan)
 
 
+def _from_page(events: Any) -> Dict[str, Any]:
+    """The company's notices to the exchange as its own page lists them (`announcements`), in the shape of the filings feed: with the oldest day in the
+    list and the day the page's report was made, up to which they are known. {} when it lists none, or that day is not given."""
+    from datetime import date
+
+    from ..filing_lines import line_of, subject_of
+    from .answerwhy import moment
+    body = events if isinstance(events, dict) else {}
+    made, _ = moment((body.get("meta") or {}).get("generatedAt"))
+    rows = []
+    for f in body.get("announcements") or []:
+        day = str((f or {}).get("date") or "")[:10]
+        if not answerdoc.day(day) or not str(f.get("link") or "").startswith("https://"):
+            continue
+        cat, title = str(f.get("category") or ""), str(f.get("description") or f.get("category") or "")
+        rows.append({"item_date": date.fromisoformat(day), "title": subject_of(title, cat) or cat, "category": cat, "lead": None, "link": f["link"], "line": line_of(cat, title)[0]})
+    if not rows or made is None:
+        return {}
+    rows.sort(key=lambda r: r["item_date"], reverse=True)
+    return {"filings": rows, "filings_since": rows[-1]["item_date"], "filed_to": max(made, rows[0]["item_date"]), "headings": True}
+
+
 def _redis(gw: Any) -> Any:
     return getattr(getattr(getattr(getattr(gw, "app", None), "state", None), "store", None), "redis", None)
+
+
+def _store(gw: Any) -> Any:
+    return getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+
+
+# What a plan line may promise (the coordinator, 29 Dec 2026): the server looks in the stored report itself, on the basis the page reads, and says
+# only whether the part is there; no figure of it reaches the answer. The website's app always has its store; a reader made without one leaves
+# the line as the page names it. True: held. False: looked, and it is not there. None: could not be found out.
+async def _stored_part(gw: Any, sym: str, section: str) -> Optional[Dict[str, Any]]:
+    store = _store(gw)
+    if store is None:
+        return None
+    try:
+        hit = await store.get_section(sym, "consolidated", section)
+        got = json.loads(bytes(hit[0]) if not isinstance(hit[0], str) else hit[0]) if hit else None
+        return got if isinstance(got, dict) else None
+    except Exception as e:                                 # noqa: BLE001 (nothing is promised then)
+        log.info("ask: whether %s of %s is held is not known (%s)", section, sym, type(e).__name__)
+        return None
+
+
+async def _kept_ratios(gw: Any, c: Dict[str, Any]) -> Tuple[Dict[str, Optional[bool]], Optional[FrozenSet[str]]]:
+    """Whether the past years' P/E and parts of the profit paid out are held, and the years that have the latter: by the very answers a plan that
+    opens them would get."""
+    whole = await _stored_part(gw, c["symbol"], "ratios")
+    if whole is None:
+        return {"pe": None, "payout": None}, None
+    open_ = {**c, "ratios": whole, "shut": False}
+    paid = answerholders.dividends({k: v for k, v in open_.items() if k != "paid_years"}) if c.get("events") else None
+    mine = answerholders.dividends({**c, "paid_years": None}) if paid else None
+    years = frozenset(k[2:].upper() for k in (paid or {}).get("cells") or {} if re.fullmatch(r"p\.fy\d\d", k) and k not in ((mine or {}).get("cells") or {}))
+    return {"pe": len(answervalue._past(open_)) >= 3, "payout": bool(years)}, years
+
+
+async def _kept_rsi(gw: Any, sym: str) -> bool:
+    got = await _stored_part(gw, sym, "price-1Y")
+    return isinstance(((got or {}).get("technical") or {}).get("rsi14"), (int, float))
+
+
+async def _kept_stats(gw: Any, sym: str) -> Optional[bool]:
+    got = await _stored_part(gw, sym, "stats")
+    return None if got is None else bool(got.get("available") and (got.get("volatility") or {}).get("current") is not None)
+
+
+async def _kept_beta(gw: Any, sym: str) -> Optional[bool]:
+    """Whether the newest Prism report the page would show has a beta."""
+    store = _store(gw)
+    if store is None:
+        return None
+    from .. import prism
+    try:
+        row = await prism._stored(store, sym, "consolidated")
+        if row is None or prism.hidden_model(row["report"]):
+            return False
+        got = prism._shape(row, cached=True)
+        return isinstance((got.get("observations") or {}).get("beta"), (int, float)) and bool((got.get("technical") or {}).get("asOf"))
+    except Exception as e:                                 # noqa: BLE001
+        log.info("ask: whether a beta of %s is held is not known (%s)", sym, type(e).__name__)
+        return None
+
+
+async def _kept_checks(gw: Any, sym: str) -> Optional[bool]:
+    """Whether the page shows the accounting checks at all, and at least two of the scores can be worked out for this company."""
+    store = _store(gw)
+    if store is None:
+        return None
+    from .. import acc_checks, p2a_flags
+    try:
+        if not await p2a_flags.public_now(store, p2a_flags.CHECKS):
+            return False
+        parts = {n: await _stored_part(gw, sym, n) for n in ("summary", "financials", "price")}
+        if not (parts["summary"] and parts["financials"]):
+            return None
+        got = await asyncio.to_thread(acc_checks.from_sections, {k: v for k, v in parts.items() if v})
+        return bool(got.get("fy")) and sum((got.get(k) or {}).get("score") is not None for k in ("f", "m", "z")) >= 2
+    except Exception as e:                                 # noqa: BLE001
+        log.info("ask: whether the checks of %s are held is not known (%s)", sym, type(e).__name__)
+        return None
 
 
 async def _peer_group(gw: Any, pool: Any, sym: str) -> Optional[Dict[str, Any]]:
@@ -650,6 +757,12 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
         if store is None:
             return None
         who.update(store)
+        if fact in ("dates", "auditor", "redflags") and not who.get("filings") and not who.get("filings_since"):
+            # none of this company's is there: FinLit holds none only where the filings were read for others and its page shows none either
+            ev = await _read(gw, f"/api/stocks/{sym}/events", "The filings")
+            who.update(_from_page(ev))                     # the notices its own page lists stand in for it: one company, one story
+            if not who.get("filings"):
+                who["feed"] = "none" if who.get("filed_to") and isinstance(ev, dict) else "unread"
     if fact == "management":
         who["claims"] = await _claims(gw, sym)
     if fact == "mix":
@@ -675,13 +788,21 @@ async def _facts(gw: Any, pool: Any, named: Sequence[str], page_symbol: Optional
             who["stats"] = await _read(gw, f"/api/stocks/{sym}/stats", "The price statistics")
         if answerfacts.opens(tier, answerfacts.BETA_GATE):
             who["prism"] = await _read(gw, "/api/prism/reports/latest", f"FinLit Prism for {sym}", {"symbol": sym})
+            if not who["prism"]:
+                who["became"] = {"beta": (READS.get() or {}).get("/api/prism/reports/latest")}
+        if c["shut"] and _store(gw) is not None:
+            who["kept"] = {"stats": await _kept_stats(gw, sym), "beta": await _kept_beta(gw, sym)}
     elif fact == "redflags" and answerfacts.opens(tier, answerfacts.CHECKS_GATE):
         who["checks"] = await _read(gw, f"/api/stocks/{sym}/checks", "The accounting checks")
+    elif fact == "redflags" and c["shut"] and _store(gw) is not None:
+        who["kept"] = {"checks": await _kept_checks(gw, sym)}
     elif fact in answerfacts.BANK_KPIS:                    # a bank's own CASA, CRAR and CET1, from the KPI registry (public, the company page's figures)
         who["kpi"] = await _kpi_block(pool, sym)
         if not who["kpi"]:
             return None
     doc = await asyncio.to_thread(answerfacts.answer, who, fact, question, tier, today_ist())
+    if doc is None and fact == "volatility":               # no 52-week range came with its page: said as not read, or not held, with what else there is
+        doc = answerfacts.no_range(who, question, tier)
     doc = answersplit.told(doc, sym)                       # a company split from another says so in one line, as every answer does
     return _sent(doc, "facts document")
 
@@ -829,6 +950,23 @@ async def _moved(gw: Any, sym: str, question: str) -> Optional[Dict[str, Any]]:
         _read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"), _read(gw, f"/api/stocks/{sym}/events", "The filings"),
         _read(gw, "/api/indices/NIF50/history", "FinLit's index history", {"years": 2}), _read(gw, f"/api/stocks/{sym}", f"The company {sym}"))
     return answermove.move(sym, _name(stock, sym), prices, index, events, question, _today())
+
+
+async def why_moved(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The answer to "why did this share fall": the move FinLit holds with its time, that no reason for it is held, and what the company filed; for the
+    one company named or the page's. None for any other question."""
+    if not answerwhy.asked(question):
+        return None
+    named = [s.upper() for s in await companies.named_in(gw, question, 2)]
+    if len(named) > 1 or (not named and not (page_symbol and answerwhy.asked(question, named=False))):
+        return None
+    sym = named[0] if named else await _page_company(gw, page_symbol)
+    if not sym:
+        return None
+    stock, prices, events = await asyncio.gather(_read(gw, f"/api/stocks/{sym}", f"The company {sym}"), _read(gw, f"/api/stocks/{sym}/price-1Y", "The price history"),
+                                                 _read(gw, f"/api/stocks/{sym}/events", "The filings"))
+    doc = answerwhy.why(sym, _name(stock, sym, await _listed(gw, sym)), stock, prices, events, question, _today())
+    return _sent(answersplit.told(doc, sym), f"document on a move of {sym}")
 
 
 def _words(sym: str, levels: Sequence[str]) -> Dict[str, Any]:
