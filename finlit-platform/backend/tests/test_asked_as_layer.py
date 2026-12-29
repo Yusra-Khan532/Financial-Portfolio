@@ -219,3 +219,14 @@ def test_a_glossary_row_counts_only_for_a_meaning_asked_and_never_a_qualified_en
 ])
 def test_the_meaning_search_never_answers_these(q, row, explain_on):
     assert askedas.meaning_pick(q, [row, ("asked_as", "B1", "Another?", 0.60)]) is None
+
+
+def test_a_row_that_itself_asks_should_is_reached_and_advice_still_is_not(explain_on):
+    assert askedas.asked_as("How long should I keep my money in shares?") == "How long should money stay in shares?"   # batch 20 BHA-004
+    assert askedas.asked_as("Which stock should I buy?") == "Which stock should I buy?"
+
+
+def test_it_in_capitals_is_the_sector_never_a_pronoun(explain_on):
+    from finlit.ask import ladder
+    assert ladder.pronoun_unnamed("Why do IT company shares fall when the US economy slows?", []) is False   # batch 20 BHA-141
+    assert ladder.pronoun_unnamed("What is its P/E?", []) is True

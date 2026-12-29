@@ -7668,7 +7668,7 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
 
 # The coordinator (29 Dec 2026, 17:01 IST): "What is its dividend yield?" with no company in the question, the page or the chat asks which
 # company; a pronoun is never answered by a row (switch on).
-_PRONOUN_ASKED = re.compile(r"\b(?:its|it|their|they|them)\b", re.I)
+_PRONOUN_ASKED = re.compile(r"\b(?:[Ii]ts|[Ii]t|[Tt]heir|[Tt]hey|[Tt]hem)\b")   # case kept: "IT company shares" is the sector (BHA-141)
 
 
 def pronoun_unnamed(question: str, who: Sequence[str]) -> bool:

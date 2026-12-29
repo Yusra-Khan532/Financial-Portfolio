@@ -345,6 +345,7 @@ def _parts(question: str) -> List[str]:
 
 _ADVICE = re.compile(r"\bshould (?:i|we|you)\b|\bis (?:it|now) (?:a )?(?:good|right|wise|the right) time\b|\bworth (?:buying|investing)\b|"
                      r"\b(?:which|what) (?:stock|share|fund|ipo|mf)s? (?:to|should)\b|\b(?:best|top) (?:stocks?|shares?|funds?)\b|\btarget price\b", re.I)
+_ROW_ASKS_SHOULD = re.compile(r"\b(?:should|worth|good time|right time)\b", re.I)
 _POINTS = re.compile(r"\b(?:this|these|here|its|their)\b", re.I)          # a question pointing at a page: that page answers it
 
 
@@ -368,9 +369,12 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None) -> str:
         from .ladder import economy_docs
         if economy_docs(q):
             return q                                  # an economy page answers it (MFD-23, the income tax page's rates): as today
-        if _NEXT_ASKED.search(q) or _ADVICE.search(q) or _POINTS.search(q):
-            return q                                  # a next date (#2900 o), advice (the advice guard's) or a page pointed at: as today
+        if _NEXT_ASKED.search(q) or _POINTS.search(q):
+            return q                                  # a next date (#2900 o) or a page pointed at: as today
         got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
+        if _ADVICE.search(q) and not (got and _ROW_ASKS_SHOULD.search(got[1])):
+            return q                                  # advice (the advice guard's), unless the row itself asks it ("How long should money
+                                                      # stay in shares?": its answer describes, batch 20 BHA-004)
         held = row_answer(q)
         from .ladder import faq_question_of
         if held and (not got or faq_question_of(next((x for x in held if x.startswith("- ")), "")) != got[1]) and not _listed(q, got):
