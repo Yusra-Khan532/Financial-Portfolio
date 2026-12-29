@@ -19,6 +19,8 @@ export type Profile = {
   employees: number | null; marketCapCr: number | null; hasConsolidated: boolean;
   /** task #935: the words beside a market value whose share count was settled from the company's filing, or why there is none */
   marketCapNote?: string;
+  /** task #935: why there is no 52-week high: the accounts and prices held are from before a bonus or split */
+  perShareNote?: string;
 };
 export type Quote = {
   price: number | null; changePct: number | null; change: number | null; previousClose: number | null; open: number | null;
@@ -46,7 +48,7 @@ export type Summary = {
   score?: { overall: number | null; band: Band; model: string; pillars: PillarSummary[] };
   thesis?: string | null; strengths: Note[]; watchouts: Note[]; keyMetrics: KeyMetric[]; returns: Return[]; dataQuality: DataQuality;
 };
-export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; provider?: ProviderMark };   // task #923: results due and missing after the feed ended
+export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; perShareNote?: string; provider?: ProviderMark };   // perShareNote: task #935, earnings per old share; provider: task #923: results due and missing after the feed ended
 export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };

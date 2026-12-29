@@ -146,6 +146,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     # task #812 follow-up: no average, RSI or 52-week figure across a one-day break nothing explains (blank with its reason, as returns)
     technical = indicators.technical_snapshot(history["c"], history["t"], actions)
     dividend_yield = returns.dividend_yield_ttm(actions, price, as_of)
+    accounts_count = settled_shares.accounts_count({"quarterly": {"pl": pl_q}, "yearly": {"pl": pl}}) if settled else None
+    old_share = settled_shares.per_share_old(symbol, accounts_count)      # task #935: the accounts are still per share of before a bonus or split
+    if old_share:
+        dividend_yield = None
     trailing = returns.trailing_returns(history, actions)
     holding = ownership.shareholding(bundle.get("shareholding"))
 
@@ -168,6 +172,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         prof["marketCapSource"] = cap_source
     if settled:
         _, prof["marketCapSource"], prof["marketCapNote"] = settled_shares.value(symbol, live.get("price"))
+        prof["accountsShares"] = accounts_count
         prof["marketCapShares"] = settled_shares.ROWS[symbol.upper()].full      # this report is built on that count (settled_shares.built)
     if hold:
         capmove.on_profile(prof, hold)
@@ -217,7 +222,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
-    settled_shares.on_ratios(ratio_view, symbol, live.get("price"))     # task #935
+    settled_shares.on_ratios(ratio_view, symbol, live.get("price"), count=accounts_count)     # task #935
     if hold:                          # the provider's own multiples may rest on the old count and the new price: blank as well
         for k in ("market_cap", *settled_shares.MULTIPLES):
             ratio_view["latest"].pop(k, None)
@@ -303,6 +308,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] and not year_cut else None),
     }
 
+    if old_share:
+        range52["high"], live["high52"] = None, None
+        prof["perShareNote"] = settled_shares.HIGH_OUT.format(old_share)
+
     key_metrics = []
     for key in KEY_METRICS:
         entry = ratio_view["latest"].get(key)
@@ -331,6 +340,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     }
 
     financials = {"meta": meta, "unit": "Cr", "yearly": {"pl": pl, "bs": bs, "cf": cf}, "quarterly": {"pl": pl_q}}
+    settled_shares.on_financials(financials, symbol)
+    if financials.get("perShareNote"):
+        quality["notes"] = [*quality["notes"], financials["perShareNote"]]
 
     ratio_section = {
         "meta": meta,
