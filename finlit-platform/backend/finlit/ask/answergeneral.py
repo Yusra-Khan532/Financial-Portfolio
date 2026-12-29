@@ -259,7 +259,8 @@ _CONDITION = re.compile(r"^(?:but|except|unless|if|only|provided|subject to|up t
 
 _CITED = re.compile(r"\s?\(([^()]{3,90}?(?:\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* 20\d\d|\bread\b|\bprovisional\b)[^()]{0,40})\)"
                     r"(?=\.?$)")
-_CLAUSE_AT = re.compile(r"(?:,\s(?=(?:while|with|and|though|which|as|so|after|before|but)\b)|:\s|\s\u2014\s)")
+_CLAUSE_AT = re.compile(r"(?:,\s(?=(?:while|with|and|though|which|as|so|after|before|but)\b)|:\s|\s\u2014\s|"
+                        r"\s(?=(?:while|whereas)\s(?:the|its|their|his|her)\s))")     # M6-13: "... rose 12.7% while their net profit fell 8.6%"
 
 
 _STRONG_IF = re.compile(r"^(?:except|unless|only if|but only|provided|subject to|as long as|so long as|if)\b", re.I)
@@ -285,8 +286,15 @@ def _cut(sentence: str, question: str = "") -> Tuple[str, str]:
         head, tail = sentence[:at].rstrip(",:;— "), sentence[at:].lstrip(",:;— ").strip()
         if not head or not tail or len(head.split()) > LINE_ONE or re.search(r"\b(?:before|after) tax\b", tail, re.I):
             continue
-        if _CONDITION.match(tail) or any(_STRONG_IF.match(x.strip()) for x in re.split(r";\s|,\s|:\s", tail)):
+        contrast = re.match(r"(?:while|whereas)\s(?=(?:the|its|their|his|her)\s)", tail)
+        if not contrast and (_CONDITION.match(tail) or any(_STRONG_IF.match(x.strip()) for x in re.split(r";\s|,\s|:\s", tail))):
             continue                                              # a condition in the rest belongs to the claim: never cut before it
+        if re.search(r"\bwhat it holds$", head) or re.match(r"what it holds:", tail, re.I):
+            continue                                              # ladder.share_lead's "...; what it holds: <figure>" stays whole
+        if contrast:
+            tail = tail[contrast.end():]                          # "while their net profit fell 8.6%" -> "Their net profit fell 8.6%"
+        elif re.match(r"(?:as|because|since|though|although|after|before)\s", tail, re.I) and not sentence[at:at + 2].startswith(";"):
+            continue                                              # M6-13: "as one-time items ... offset growth" is no sentence alone
         if question and _answering(question, head) < want:
             continue                                              # the cut would leave a part asked in the rest
         if _COUNTED.search(head) and not _COUNTED.search(tail):
@@ -305,6 +313,9 @@ def _line_one(lead: Dict[str, Any], question: str = "") -> Tuple[str, List[str]]
     ss = _sentences(_plain(lead))
     if not ss:
         return "", ss
+    from .ladder import _LEAD_FRAGMENT, branch_rules
+    if len(ss) > 1 and branch_rules() and _LEAD_FRAGMENT.match(ss[0] + " " + ss[1][:1]):   # #2900 B3: "Most of it." answers the row's own
+        ss = ss[1:]                                                                       # wording, not the member's: the full sentence
     if len(ss[0].split()) > LINE_ONE:
         line, more = _cut(ss[0], question)
         return line, ([more] if more else []) + ss[1:] if line else ss
@@ -861,14 +872,65 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     """The answer document (_general), never one that says "not held" over a piece of the reply that holds the asked subject with a figure or
     a date (the coordinator, 28 Dec 2026, #2873 review, point 2, rule i): then None, and the composed text, which leads with it, stands."""
     doc = _general(question, pieces, followups, other_company, _second)
+    if doc is not None and _example_of_another(question, pieces) and not _meaning_leads(doc, pieces):
+        return None                       # rule F: the Glossary's meaning leads the text; another question's worked figure is no example of it
+    if doc is not None and _two_compared(question) and not _lead_names_both(question, pieces):
+        side = meanings_document(question)
+        if side is not None and any(b.get("kind") == "nothold" for b in side.get("blocks") or []):
+            return None                   # "Rights issue vs bonus issue?": both meanings side by side (meanings_instead), never a line on one side (#2900)
+    if doc is not None and _lead_is_another_thing(question, pieces):
+        made = meanings_document(question)
+        if made is not None:
+            return made                   # "What is the coupon of a bond?": the Glossary's meaning, never a yield sum (#2900)
     if (doc is not None and _NOW_LEVEL.search(question or "") and not re.search(r",\s|;\s|\band\s(?:what|how|why|which|is|are|does|do|did)\b", question or "", re.I)
             and not _line_one_figure(doc) and held_piece(question, pieces)):
         return None                       # rule iv: "What is X now?" takes the held level before the meaning (#2873 point F)
+    if doc is not None and _meaning_then_figures(question, doc, pieces):
+        return None                       # #2900 i: "What is NPA in banking?": the meaning leads the text, then the figures, never "beyond this meaning"
     if doc is not None and _says_not_held(doc) and not RANKING.search(question) and held_piece(question, pieces):
         return None                       # a ranking asked is held only as a ranking: its own rule (ranking_line) stands
+    if doc is not None and _drops_asked_part(question, doc, pieces):
+        return None                       # #2900 (29 Dec, points 2 and 5): the second part's line, or the meaning after a level, stands in the text
     if doc is not None:
         doc = _shown_not_unheld(question, doc)
     return doc
+
+
+def _drops_asked_part(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
+    """With the explained answers on: "What is the CRR and why does the RBI use it?" whose document leaves out the piece that answers the
+    second part ("Why it matters: ..."), "What is India's fiscal deficit?" whose document leaves out the meaning after the level, or a
+    question whose own row was found under everyday equal words (ladder.equal_row) whose document leaves that row out: True, so the composed
+    text, which keeps them, stands. Pure apart from the switch and the pack."""
+    from .ladder import _TWO_PARTS, branch_rules, level_row
+    if not branch_rules():
+        return False
+    told = " ".join(str(v) for b in doc.get("blocks") or [] for v in (b.get("text"), b.get("term"), b.get("detail")) if v)
+    def shown(p: Dict[str, Any]) -> bool:
+        words = str(p.get("text") or "").split(": ", 1)[-1][:60]
+        return bool(words) and words in told
+    if _TWO_PARTS.match(" ".join(str(question or "").split())) or level_row(question):
+        if any(p.get("kind") == "definition" and not shown(p) for p in pieces if isinstance(p, dict)):
+            return True
+    from .ladder import equal_row, faq_question_of
+    row = faq_question_of(next(iter(equal_row(question)[1:]), "")) or ""
+    if row:                       # the row asked under everyday equal words ("Is the Nifty overvalued?"), left out: the composed text stands
+        lead = f"**{row}**"
+        return any(p.get("kind") == "faq" and str(p.get("text") or "").startswith(lead) and not shown(p) for p in pieces if isinstance(p, dict))
+    return False
+
+
+def _meaning_then_figures(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
+    """For "What is X in Y?" whose meaning the Glossary gives in that context (ladder.meaning_in_context_leads), a document that says a part
+    is not held while a piece of the reply holds a figure on X: the text, meaning then figures, stands instead. Pure apart from the Glossary."""
+    from .ladder import _term_in_context, asked_x_on_y
+    xy = asked_x_on_y(question)
+    if not xy or _term_in_context(f"{xy[0]} in {xy[1]}") is None:
+        return False
+    if not (_says_not_held(doc) or any(b.get("kind") == "nothold" for b in doc.get("blocks") or [])):
+        return False
+    x = xy[0].lower()
+    return any(isinstance(p, dict) and p.get("kind") != "definition" and x in str(p.get("text") or "").lower()
+               and re.search(r"\d", str(p.get("text") or "")) for p in pieces)
 
 
 def _shown_not_unheld(question: str, doc: Dict[str, Any]) -> Dict[str, Any]:
@@ -922,6 +984,82 @@ def _measure_leads(question: str, pieces: Sequence[Dict[str, Any]]) -> List[Dict
         instead["role"] = "lead"
         out = [instead] + [p for p in out if p is not instead]
     return out
+
+
+_EXAMPLE_ASKED = re.compile(r"^\s{0,3}(?:what\s(?:is|are)|explain|define)\s(?:an?\s|the\s)?([^?,]{2,60}?),?\s(?:explained\s)?with\s(?:an?\s)"
+                            r"(?:[a-z]{2,20}\s){0,2}example\b", re.I)
+
+
+def _example_of_another(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """Rule F (the coordinator, 28 Dec 2026, #2900): "What is free cash flow, with an example?" asks what the term is. When the Glossary's
+    meaning is among the pieces and the lead is an FAQ written for another question ("How does a discounted cash flow model work?"), that
+    FAQ's worked figure is a growth path of its own, never an example of the term: the meaning leads (the composed text), not the FAQ. Pure."""
+    if not _EXAMPLE_ASKED.match(question or ""):
+        return False
+    meaning = any(isinstance(p, dict) and (p.get("role") == "meaning" or p.get("kind") == "definition") for p in pieces or [])
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
+    return bool(meaning and lead is not None and lead.get("kind") == "faq" and faq_lead(question, lead)[0] != "straight")
+
+
+def _two_compared(question: str) -> bool:
+    """Whether the question sets two Glossary terms side by side (the card's own finder). Pure apart from the Glossary."""
+    try:
+        from . import cards as _cards
+        return bool(_cards.two_terms(question or ""))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _lead_names_both(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """Whether the lead piece's first sentence names both things compared (a comparison in its own words stands). Pure apart from the
+    Glossary."""
+    from . import cards as _cards
+    pair = _cards.two_terms(question or "") or ()
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
+    if lead is None or len(pair) < 2:
+        return True
+    first = re.sub(r"^\*\*[^*]{1,300}\*\*\s*", "", str(lead.get("text") or ""))
+    first = (_sentences(first) or [""])[0].lower()
+    return all(_bare_name(str(t.get("term") or "")).lower() in first or str(t.get("term") or "").lower() in first for t in pair)
+
+
+def _lead_is_another_thing(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """A plain "What is X?" whose X is a Glossary term (the card's own finder), when the lead piece is no Glossary meaning and neither its
+    first sentence nor its own question's head names X: the lead is about another thing ("What is the yield to maturity of a bond priced
+    at 98 with a 7% coupon?" for "What is the coupon of a bond?"). Pure apart from the Glossary: tested."""
+    if not re.match(r"^\s{0,3}(?:what\s(?:is|are)|what\sdoes\s.{1,60}\smean\b)", question or "", re.I) or RANKING.search(question or ""):
+        return False
+    try:
+        from . import cards as _cards
+        from .asksubject import head_noun
+        term = _cards.define_term(question or "")
+    except Exception:  # noqa: BLE001
+        return False
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead"), None)
+    if not term or lead is None or lead.get("role") == "meaning" or lead.get("kind") == "definition":
+        return False
+    names = [str(term.get("term") or "")] + [str(a) for a in term.get("aliases") or []]
+    stems = {w.lower().rstrip("s")[:5] for n in names for w in re.findall(r"[A-Za-z][A-Za-z&/-]{1,30}", re.sub(r"\([^)]{0,80}\)", " ", n))
+             if w.lower() not in _GENERAL and len(w) >= 3 or w.isupper()}
+    text = str(lead.get("text") or "")
+    first = (_sentences(text) or [""])[0]
+    has = lambda t: bool(stems & {w.lower().rstrip("s")[:5] for w in re.findall(r"[A-Za-z][A-Za-z&/-]{1,30}", t)})   # noqa: E731
+    own = re.search(r"›\s([^›]{3,300}\?)\s{0,2}$", str(lead.get("source") or ""))     # "… › Questions people ask › What is …?"
+    asks = str(lead.get("question") or lead.get("heading") or (own.group(1) if own else ""))
+    head = head_noun(asks) if asks.endswith("?") else ""
+    return not has(first) and not (head and has(head))
+
+
+def _meaning_leads(doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
+    """Whether the document's line one already gives the Glossary's meaning (its term's words), so rule F has nothing to undo. Pure."""
+    blocks = doc.get("blocks") or []
+    first = D.said(blocks[0].get("text") or "", doc.get("cells") or {}) if blocks else ""
+    for p in pieces or []:
+        if isinstance(p, dict) and (p.get("role") == "meaning" or p.get("kind") == "definition"):
+            words = re.findall(r"[a-z]{4,}", str(p.get("text") or "").lower())[:6]
+            if words and sum(w in first.lower() for w in words) >= max(1, len(words) - 1):
+                return True
+    return False
 
 
 _NOW_LEVEL = re.compile(r"\b(?:now|right now|currently|current|latest|today|at present)\b", re.I)
@@ -1050,6 +1188,9 @@ def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequenc
         asked = _asked_pair(question, lead)
         pieces = [asked if p is lead else p for p in pieces] if asked else pieces
         lead = asked
+    from .ladder import branch_rules as _rules, which_unanswered
+    if lead is not None and _rules() and which_unanswered(question, str(lead.get("text") or "")):
+        return honest(question, [])                               # #2900 B3: "Which countries ...?" and no row names them: not held
     if lead is None or not _answers(question, lead):
         # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
         return closest(question, pieces) or (None if other_company else
@@ -1560,6 +1701,18 @@ def _meanings_listed(question: str, terms: Sequence[str]) -> bool:
     return len(extra) <= 1
 
 
+_EXAMPLE_TAIL = re.compile(r",?\s{0,3}(?:with|and give|giving|using) (?:an |a simple |one )?examples?\b|,?\s{0,3}for example\b", re.I)
+
+
+def _only_meaning(question: str, term: str) -> bool:
+    """#2900 c: the question asks the term's meaning and nothing else ("What is exit load?", "What is EBITDA, with an example?"): its
+    meaning is the answer, so no "beyond this meaning" line follows. Pure: tested."""
+    q = _EXAMPLE_TAIL.sub("", " ".join(str(question or "").split())).strip()
+    if not re.match(r"^(?:what\s(?:is|are)|define|explain)\s(?:an?\s|the\s)?[^,;?]{2,80}\??$", q, re.I):
+        return False
+    return _meaning_asked(q, term)
+
+
 def _meaning_asked(question: str, term: str) -> bool:
     """The meaning is asked ("What is X", "explain X", "How does X work", "What is X, and ..."): only then does the meaning lead."""
     if not term:
@@ -1567,6 +1720,13 @@ def _meaning_asked(question: str, term: str) -> bool:
     names = [term, _bare_name(term)] + [a.strip() for x in re.findall(r"\(([^)]*)\)", term) for a in x.split("/")]
     if _asks_meaning(question, names):
         return True
+    try:                                                        # the card's own finder reads it as this term's meaning ("What is the
+        from . import cards as _cards                           # coupon of a bond?": Coupon rate; "What is GMP in an IPO?") (#2900)
+        found = _cards.define_term(question)
+        if found and str(found.get("term") or "").strip() == term.strip() and re.match(r"^\s{0,3}what\s(?:is|are)\s", question, re.I):
+            return True
+    except Exception:  # noqa: BLE001
+        pass
     plain = re.sub(r"\s(?:in\s(?:plain|simple)\s(?:words|terms|english)|simply|explained|for\sa\sbeginner)\b", "", question, flags=re.I)
     m = re.match(r"^\s{0,3}(?:what\s(?:is|are)|explain|define)\s(?:an?\s|the\s)?([^,?]{2,80})", plain, re.I)
     if m:                                                       # "What are the Basel III capital rules in plain words?": the meaning, in other words
@@ -1658,6 +1818,23 @@ def reported_line(question: str) -> str:
     return tidy_not_held(f"FinLit doesn't hold {said}.")
 
 
+def _difference_row_held(question: str) -> bool:
+    """With the explained answers on: whether the Learn pack holds the row that asks this very difference ("FD vs debt fund": "What is a
+    fixed deposit, and how is it different from a debt fund?"); that row answers, never the two meanings with "no text compares them"."""
+    from .ladder import branch_rules, diff_row
+    return bool(branch_rules() and diff_row(question))
+
+
+def _equal_row_led(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """With the explained answers on: whether a piece is the row found for the question under everyday equal words (ladder.equal_row: "Are
+    domestic institutional investors net buyers?": "Are DIIs net buyers or net sellers now?"). Pure apart from the switch and the pack."""
+    from .ladder import branch_rules, equal_row, faq_question_of
+    if not branch_rules():
+        return False
+    row = faq_question_of(next(iter(equal_row(question)[1:]), "")) or ""
+    return bool(row) and any(isinstance(p, dict) and str(p.get("text") or "").startswith(f"**{row}**") for p in pieces or [])
+
+
 def meanings_document(question: str) -> Optional[Dict[str, Any]]:
     """The honest document when it leads with what the Glossary holds (a meaning, or the meanings side by side), never with what is not held:
     the designed answer for a meaning asked when the FinLit-data pieces make none (EDU-02: no Learn line on the subject). None otherwise."""
@@ -1672,8 +1849,15 @@ def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optiona
     """The meanings document in place of a reply whose lead pieces never speak of the term asked (BNK-19: Basel III asked, an Automobiles
     risk line led; EDU-02); None when a lead piece names the term (that reply stands) or the Glossary holds no meaning asked. Pure: tested."""
     doc = meanings_document(question)
-    if doc is None:
-        return None
+    if doc is None or _difference_row_held(question) or _equal_row_led(question, pieces):
+        return None                                                 # (the row asking this very difference, or the row found under everyday
+                                                                    # equal words, stands: explained answers on)
+    if _meaning_then_figures(question, doc, pieces):
+        return None                                                 # "What is NPA in banking?": meaning, then the figures, as the text (#2900 i)
+    if _lead_is_another_thing(question, pieces):
+        return doc                                                  # "What is the coupon of a bond?" led by a yield sum (#2900)
+    if _two_compared(question) and not _lead_names_both(question, pieces) and any(b.get("kind") == "nothold" for b in doc["blocks"]):
+        return doc                                                  # two compared, the lead on one side only: both meanings (#2900)
     terms = [str(b.get("term") or "") for b in doc["blocks"] if b.get("kind") == "definition"]
     terms += [str(b["text"]).split(":", 1)[0] for b in doc["blocks"][:1] if ":" in str(b.get("text") or "")]
     lead = " ".join(str(p.get("text") or "") for p in pieces if p.get("role") == "lead" or p.get("kind") in ("faq", "definition")
@@ -1690,6 +1874,95 @@ _CARD_HEADING = re.compile(r"^(?:key highlights|highlights|summary|overview)\b[^
                            r"\bside by side from the FinLit Glossary\b", re.I)
 
 
+_CARD_MEANING = re.compile(r"^- (?:What it measures|What it means|How to read it|Basis|Note|Source)s?:", re.I)
+_CARD_POINT = re.compile(r"^- ([^:\[\]]{2,80}):\s(.+)$")
+
+
+_INDIA_OWN = ("gdp growth", "industrial production", "unemployment rate", "cpi inflation", "wpi inflation")
+_ONE_DECIMAL = ("GDP growth", "Industrial production", "Unemployment rate")     # published to one decimal (NSO, MoSPI, PLFS)
+
+
+def _as_published(point: str) -> str:
+    """GDP growth, industrial production and unemployment with one decimal, as published ("4.90%" -> "4.9%"); other points as they are."""
+    m = _CARD_POINT.match(point)
+    if not m or m.group(1) not in _ONE_DECIMAL:
+        return point
+    return re.sub(r"(?<![\d.])(-?\d+\.\d)\d%", lambda x: f"{round(float(x.group(0)[:-1]), 1):.1f}%", point)
+
+
+def _card_sentence(point: str) -> str:
+    """A card point as a sentence with its subject (the coordinator, 28 Dec 2026, point 8): "- Unemployment rate: 4.90% (Oct 2026); ...
+    [PLFS / MoSPI]" is "India's unemployment rate was 4.9% in Oct 2026; ... [PLFS / MoSPI]."; a point that is a sentence already keeps its
+    words. Pure."""
+    point = _as_published(point)
+    m = _CARD_POINT.match(point)
+    if m and re.match(r"[-+−]?[₹$€£]?\s?\d", m.group(2)):
+        label, value = m.group(1), m.group(2)
+        value = re.sub(r"^([-+−]?[₹$€£]?\s?[\d.,]+%?)(?:,\s|\s\()((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}|Q\d FY\d{2}(?: \([^()]{3,30}\))?)\)?",
+                       r"\1 in \2", value, count=1)                   # "4.9% (Oct 2026)" -> "4.9% in Oct 2026"
+        low = label[:1].lower() + label[1:] if label[1:2].islower() else label       # "GDP growth" keeps its capitals
+        subject = f"India's {low}" if label.lower() in _INDIA_OWN else f"The {low}"
+        said = f"{subject} was {value}"
+    else:
+        said = point[2:]
+    core = re.sub(r"\s\[[^\]]{1,300}\]$", "", said.rstrip())          # "... +32.0%. [FinLit price history]" ends a sentence already
+    return said if core.rstrip().endswith((".", "!", "?")) else said.rstrip() + "."
+
+
+def card_line_one(card: Optional[Dict[str, Any]], question: str) -> Optional[Dict[str, Any]]:
+    """The coordinator (28 Dec 2026, point 2): a card's header ending in ":" ("From FinLit's India economy page:") never stands in line one.
+    The card's first point that answers the question leads, as a sentence with its subject and date, and the header follows as the scope line;
+    a versus card leads with the point that compares both sides, never one side alone; when no point answers, the card stays as it was.
+    Applied by the answer layer (api), behind ASK_EXPLAIN. Pure: tested."""
+    if not isinstance(card, dict) or not isinstance(card.get("text"), str):
+        return card
+    lines = card["text"].split("\n")
+    at = next((k for k, x in enumerate(lines) if x.strip()), None)
+    if at is None or not lines[at].rstrip().endswith(":") or lines[at].startswith("- "):
+        return card
+    end = at + 1
+    while end < len(lines) and lines[end].startswith("- "):
+        end += 1
+    points = lines[at + 1:end]
+    header = lines[at].rstrip()
+    sides = re.match(r"^(.{2,60}?) (?:against|versus|vs\.?) (?:the )?(.{2,60}?)(?:,|:)", header, re.I)
+    if card.get("kind") == "versus" or sides:
+        names = [re.sub(r"^the\s", "", x.strip().lower()) for x in sides.groups()] if sides else []
+        pick = next((x for x in points if names and all(n in x.lower() for n in names) and x.count("%") >= 2), None)
+    else:
+        asked = _stems(question) - _GENERAL
+        scored = [(len(asked & _stems((_CARD_POINT.match(x) or re.match(r"(.*)", x)).group(1))), k) for k, x in enumerate(points)
+                  if not _CARD_MEANING.match(x)]
+        best = max(scored, default=(0, -1))
+        pick = points[best[1]] if best[0] > 0 else None
+    if not pick:
+        return card
+    scope = header[:-1].rstrip() + "."
+    rest = [_as_published(x) for x in points if x is not pick]
+    text = "\n".join(lines[:at] + [_card_sentence(pick), "", scope] + rest + lines[end:])
+    return {**card, "text": text}
+
+
+_LEARN_ASKS: Optional[frozenset] = None
+
+
+def _learn_asks() -> frozenset:
+    """The questions FinLit Learn's pages list as the ones they answer (the pack's concept pages, "questions"), in plain words; read once.
+    The coordinator (28 Dec 2026, PFT-17): with the explained answers on, such a page's own answer leads and a card never beats it."""
+    global _LEARN_ASKS
+    if _LEARN_ASKS is None:
+        from pathlib import Path
+        found = set()
+        for f in sorted((Path(__file__).resolve().parent.parent / "learn" / "data" / "concepts").glob("*.json")):
+            try:
+                qs = json.loads(f.read_text(encoding="utf-8")).get("questions") or []
+            except (OSError, ValueError, AttributeError):
+                continue
+            found.update(" ".join(re.findall(r"[a-z0-9]+", str(q).lower())) for q in qs if isinstance(q, str))
+        _LEARN_ASKS = frozenset(x for x in found if x)
+    return _LEARN_ASKS
+
+
 def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
     """With the explained answers on, a designed answer wins over a plain card (the coordinator, 27 Dec 2026, 16:01): a Glossary card (one
     meaning, or meanings side by side) gives way, and so does any card whose line one repeats the question, is a heading ("Key highlights:
@@ -1704,6 +1977,8 @@ def card_gives_way(card: Optional[Dict[str, Any]], question: str) -> bool:
     norm = lambda t: " ".join(re.findall(r"[a-z0-9]+", t.lower()))   # noqa: E731
     if norm(first) and norm(first) == norm(question):
         return True                                                 # CUR-10, ECO-10, REG-03, ALT-17: the question said back
+    if norm(question) in _learn_asks():
+        return True                                                 # PFT-17: a Learn page asks this question word for word (B82)
     return bool(_CARD_HEADING.search(first))                        # DEEP-banks, M6-7; EDU-07, FIS-04
 
 
@@ -1955,6 +2230,8 @@ def refused(question: str, pieces: Sequence[Dict[str, Any]] = ()) -> Optional[Di
                "private": False, "cells": {}, "blocks": [{"kind": "verdict", "text": ranking_line(question)}]}
         return None if D.validate(doc) else doc
     if re.search(r"\bdifference between\b", question or "", re.I):
+        if _difference_row_held(question):
+            return None                                           # explained answers on: the row asking this very difference stands
         return honest(question, [])                               # REG-06: the meanings side by side, or no text on the difference
     what = _what_asked(question)
     return honest(question, [], what=what) if what else None
@@ -2050,6 +2327,10 @@ def _figures_in_line_one(line: str, rest: List[str]) -> Tuple[str, List[str]]:
     joined = f"{line.rstrip().rstrip('.')}: {_lower_first(nxt)}"
     if D.words_in(joined, {}) <= LINE_ONE:
         return joined, list(rest[1:])
+    late = re.search(r"\s(?:after|when)\s(?=[A-Z][a-z]+(?:\s(?:and|or)\s[A-Z][a-z]+)?\s(?:were|was|had|have|has)\s)(.{8,400}[.!?])$", joined)
+    if late and D.words_in(joined[:late.start()], {}) <= LINE_ONE:       # the coordinator (28 Dec 2026, point 5): the verdict keeps its figures;
+        return joined[:late.start()] + ".", [late.group(1), *rest[1:]]   # "... after X were revised ..." follows as "X were revised ..."
+    #                                                                     follows as "X were revised ..."
     if D.words_in(nxt, {}) <= LINE_ONE:
         return nxt, [line, *rest[1:]]
     return line, rest
@@ -2076,7 +2357,14 @@ def explanation_line(question: str, line: str) -> str:
     if not w or w.group(1).strip().lower() != x.strip().lower() or _TIME_WORDS.search(x) or "'s " in x or "\u2019s " in x \
             or re.search(r"\b(?:top|biggest|largest|smallest|main|key|leading|best|worst|highest|lowest|most|least|outlook|forecasts?|prospects?|next \d{1,2}|next (?:year|month|quarter))\b", x, re.I):
         return line
-    return f"FinLit doesn't hold an explanation of {x}."
+    return _asking_plain(f"FinLit doesn't hold an explanation of {x}.")
+
+
+def _asking_plain(line: str) -> str:
+    """With the explained answers on (#2900, 29 Dec 2026, point 6): a "not held" line quoting the asking back reads "FinLit doesn't hold an
+    answer to this question." (ladder.plain_unheld); with them off, the line as it is."""
+    from .ladder import branch_rules, plain_unheld
+    return plain_unheld(line) if branch_rules() else line
 
 
 _CUT_END = frozenset("what why how which who whom when where whether set decide decides decided do does did make makes use uses mean means work "
@@ -2085,6 +2373,11 @@ _NOT_HELD_SAID = re.compile(r"^FinLit doesn't hold (.{2,240}?)\.$")
 
 
 def tidy_not_held(line: str) -> str:
+    """_tidy_not_held, then, with the explained answers on, the asking never quoted back (point 6, #2900)."""
+    return _asking_plain(_tidy_not_held(line))
+
+
+def _tidy_not_held(line: str) -> str:
     """The coordinator (28 Dec 2026, #2873 review, point 4): "FinLit doesn't hold X." only when X is a whole phrase. Cut mid-phrase (it ends
     on a question word, a bare verb, "and why", a preposition or an article: "the fund manager decide what", "the expense ratio cap set", "a
     stock buyback and why") or holding the asker ("I", "me"), the line falls back to "FinLit doesn't hold an answer to this question."; "which
@@ -2131,7 +2424,7 @@ def plain_gap(question: str, line: str) -> str:
     line = str(line or "")
     if plain_gap_asked(question) and line.startswith("FinLit doesn't hold ") and not line.startswith("FinLit doesn't hold an answer"):
         return "FinLit doesn't hold an answer to this question."
-    return line
+    return _asking_plain(line)
 
 
 def held_line(question: str, phrase: str, between: bool = False) -> str:
@@ -2170,11 +2463,16 @@ _PAGE_HOLDS = (
     ("sector_map", r"\bsectors?\b[^?]{0,40}\b(?:relative strength|outperform\w*|underperform\w*|beat(?:ing)?)\b[^?]{0,30}\b(?:nifty|market|index)\b",
      "Which industries lead and lag the average industry group are", "Sector Rotation",   # MKT-16: the page's yardstick, never the Nifty
      "/sectors/rotation", "Gold and Platinum plans", "FinLit doesn't hold each sector's strength against the Nifty; "),
-    # CTY-IN-01 (the coordinator, 27 Dec 2026, 20:17): no comparison of the large economies' growth is held, so the line stays honest, and
-    # names what FinLit does hold on India's growth: its GDP growth each quarter on the India macro insights page
-    ("macro_outlook", r"\bfastest[- ]growing (?:large |major |big )?econom(?:y|ies)\b",
-     "India's GDP growth each quarter, real and nominal, is", "India macro insights", "/macro", "",
-     "FinLit doesn't hold a comparison of the large economies' growth; "),
+    # CTY-IN-01: the sweep (the coordinator, 28 Dec 2026, point 2) found the comparison held: FinLit Learn's "Global growth and China" page
+    # gives the IMF's forecasts and India's place among the major economies in its table, so that page is named, never "not held"
+    ("learn_docs", r"\bfastest[- ]growing (?:large |major |big )?econom(?:y|ies)\b",
+     "Where India stands among the fastest-growing large economies this year, on the IMF's numbers (its growth forecasts for the world, China and "
+     "India), is",
+     "Global growth and China", "/learn/economy/global-growth-and-china", "", ""),
+    # FIS-14 (the same sweep): how the GST Council changes rates, and its latest meeting's changes FinLit records, are on Learn
+    ("learn_docs", r"\bGST council\b[^?]{0,80}\b(?:last|latest|recent|previous) meeting\b|\b(?:last|latest|recent) GST council meeting\b",
+     "How the GST Council changes rates, and the changes from the latest meeting FinLit records, are", "GST rates and the GST Council",
+     "/learn/economy/gst-rates-and-council", "", ""),
 )
 
 
@@ -2214,6 +2512,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     phrase = subject
     m = re.search(r"\bdifference between ([^?;]{3,160}?)(?:,? and (?=why|how|what|which|when|who|where|is|are|do|does)|,\s{0,2}(?=why|how|what|which)|\?|$)",
                   q, re.I)
+    if not m:                                                       # "Rights issue vs bonus issue?", "How is A different from B?" (#2900)
+        vs = re.match(r"^\s{0,3}(?:(?:what\sis\s)?(?:an?\s|the\s)?([a-z][\w/&-]{0,30}(?:\s[\w/&-]{1,30}){0,3})\s(?:vs\.?|versus)\s"
+                      r"(?:an?\s|the\s)?([\w/&-]{1,30}(?:\s[\w/&-]{1,30}){0,3})|how\s(?:is|are)\s(?:an?\s|the\s)?([\w/&-]{1,30}(?:\s[\w/&-]{1,30}){0,3})"
+                      r"\sdifferent\sfrom\s(?:an?\s|the\s)?([\w/&-]{1,30}(?:\s[\w/&-]{1,30}){0,3}))\s{0,2}\??$", q, re.I)
+        if vs:
+            a, b = (vs.group(1), vs.group(2)) if vs.group(1) else (vs.group(3), vs.group(4))
+            m = re.search(r"\bdifference between (.{3,160})$", f"the difference between {a.lower()} and {b.lower()}")
     between = f"the difference between {m.group(1).strip()}" if m and len(m.group(1).split()) <= 12 else ""
     if several or between:                                          # a difference asked is the subject, never one of its terms (GDP / GVA)
         terms = [t for _, t, _ in named[:3]]
@@ -2222,8 +2527,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             alt = (_cards.many_terms(q) or _cards.two_terms(q) or []) if between else []
         except Exception:  # noqa: BLE001
             alt = []
-        if len(alt) > len(terms):
-            terms = list(alt)
+        if len(alt) > len(terms) or (between and len(alt) >= 2 and len(alt) == len(terms)):
+            terms = list(alt)                                       # the card's sides are the two compared (rights v bonus issue, #2900)
         if between and not len(alt) == len(terms) > 0:                                                 # REG-06: a term that only qualifies a thing compared ("SEBI-registered") is no thing
             sides = [x.strip().lower() for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()]
             terms = [t for t in terms if any(_bare_name(str(t.get("term") or "")) and x.endswith(_bare_name(str(t.get("term") or ""))) or
@@ -2233,6 +2538,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         phrase = what                                               # B: the size asked or the measure compared is the subject, never a term in it
     else:
         term = glossary_term(q) if subject else None
+        if term is None and subject:
+            try:                                                    # "What is the coupon of a bond?": the card's own finder (#2900)
+                from . import cards as _cards
+                term = _cards.define_term(q)
+                subject = phrase = str(term.get("term") or "").strip() if term else subject
+            except Exception:  # noqa: BLE001
+                term = None
         if not subject and re.match(r"^(?:what|who)\s(?:is|are)\s(?:an?\s)?[^,?]{2,60}(?:,|\?|$)", q, re.I):
             term = glossary_term(q)                                 # DEA-20: "What is a demerger, and ...": the Glossary's term is the subject
             subject = str((term or {}).get("term") or "").strip() if term and _meaning_asked(q, str(term.get("term") or "")) else subject
@@ -2273,12 +2585,13 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     kind, name = "concept", subject
     page = page_holding(q)
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
-        sid = made.source({"source": f"FinLit: {page['label']}", "link": page["to"]})
+        learn = page["to"].startswith("/learn/")                       # a dated Learn page: named as Learn's, never "kept up to date"
+        sid = made.source({"source": f"FinLit {'Learn' if learn else ''}: {page['label']}".replace(" :", ":"), "link": page["to"]})
         plan = f" (on the {page['plan']})" if page.get("plan") else ""
         named = re.match(r"(?:India|FinLit|SEBI|RBI|NSE|BSE)\b", page["what"])         # a name keeps its capital after "; " (CTY-IN-01)
         what = page["what"] if not page.get("before") or named else page["what"][:1].lower() + page["what"][1:]
-        blocks = [{"kind": "verdict", "text": f"{page.get('before') or ''}{what} on FinLit's {page['label']} page{plan}, kept up to date: "
-                                              f"finlitventures.com{page['to']}.", "sources": [sid]}]
+        where = f"on FinLit Learn's page \"{page['label']}\"" if learn else f"on FinLit's {page['label']} page{plan}, kept up to date"
+        blocks = [{"kind": "verdict", "text": f"{page.get('before') or ''}{what} {where}: finlitventures.com{page['to']}.", "sources": [sid]}]
         terms = []
     for term in terms:
         if not (str(term.get("term") or "").strip() and str(term.get("meaning") or "").strip() and term.get("id")):
@@ -2289,8 +2602,9 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         sid = made.source({"source": f"FinLit Glossary › {term['term']}", "link": f"/glossary#{term['id']}"})
         if D.typed_figure(str(term["term"])) and not _meaning_asked(q, str(term["term"])):
             continue                                                # TRD-03: "Moving average (50-day, 200-day)" as a term name stands only in line one
-        if D.typed_figure(meaning) and len(terms) > 1:
-            continue                                                # several terms (M5-Q9): a meaning with figures is not shown, as before
+        if D.typed_figure(meaning) and len(terms) > 1 and not between:
+            continue                                                # several terms (M5-Q9): a meaning with figures is not shown, as before;
+                                                                    # two compared are side by side, each figure a Glossary cell (#2900)
         if sid and D.typed_figure(meaning):
             meaning = made.named(meaning, sid, "")                  # PFT-05: "about 50% for needs": each figure a cell of the Glossary entry
             if D.typed_figure(meaning):
@@ -2351,12 +2665,12 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             asked = _figure_asked(q, str(b["term"]), later)          # MKT-07: "the Nifty's P/E now" is what isn't held, named
             if asked:
                 rest = asked[:-1] + (", or on " + rest[len(_ON):] if rest.startswith(_ON) else ".")
-            if not rest:
+            if not rest and not _only_meaning(q, str(b["term"])):    # #2900 c: the meaning that was asked is the whole answer
                 rest = "Beyond this meaning, FinLit doesn't hold an answer to this question."
             more = _sentences(b["text"])[1:]
             blocks = [{"kind": "verdict", "text": line, "sources": [b["source"]]},
                       *([{**b, "text": " ".join(more)}] if more else []),
-                      {"kind": "nothold", "text": rest}]
+                      *([{"kind": "nothold", "text": rest}] if rest else [])]
     for b in blocks:                                                # PFT-05: "50/30/20" in a Glossary name is the entry's own figure, named by it
         sid = b.get("source") or (b.get("sources") or [None])[0]
         if sid and isinstance(b.get("text"), str) and D.typed_figure(b["text"]):

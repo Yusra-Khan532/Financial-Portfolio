@@ -724,7 +724,9 @@ def _owners(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
             {"claim": "A share can fall without selling.", "meaning": "These are parts of the whole, so a price move or new shares can shift them too."},
             {"claim": "In state-owned banks the government holds most.", "meaning": "That leaves less for either group, so small changes there matter more than they look."},
             {"claim": "Mutual funds are not shown apart.", "meaning": "They are counted with insurers and other Indian institutions here."}]},
-        {"kind": "nothold", "text": "FinLit doesn't hold the money that flowed into or out of bank shares each month, for foreign investors or for mutual funds."}],
+        {"kind": "nothold", "text": "FinLit doesn't hold the money that flowed into or out of bank shares alone: NSDL reports foreign investors' "    # the sweep (28 Dec 2026)
+                                    "flows for financial services as a whole each fortnight (finlitventures.com/fii-dii), and mutual funds' flows are not published "
+                                    "by sector."}],
         ["Who owns HDFC Bank?", "What is a foreign institutional investor?"])
 
 

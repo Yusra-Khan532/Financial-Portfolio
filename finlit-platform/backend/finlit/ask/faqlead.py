@@ -255,6 +255,9 @@ def straight(asked: str, held: str, answer: str = "") -> bool:
     or strict_match, never across India and the world."""
     if _said(asked) and _said(asked) == _said(held):
         return True
+    from .ladder import listed_equal
+    if listed_equal(asked, held):                                   # a wording listed as the FAQ's equal (#2900: ladder.ASKED_AS)
+        return True
     if asking_shape(asked) != asking_shape(held):
         return False                                                # "What is a demat account?" is never "How many demat accounts are there?"
     if bool(_NOT.search(asked)) == bool(_NOT.search(held)) and _places(asked) == _places(held) and _ways(asked) == _ways(held) and \
@@ -289,7 +292,8 @@ def unframed(text: str) -> str:
     return _FRAMED.sub("", str(text or ""), count=1)
 
 
-_PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b\s*", re.I)
+_PRONOUN = re.compile(r"^(They|It|This|These|Both|Its|Their|He|She|His|Her)\b(?!\s(?:depends|varies|turns\son|differs|is\shard\sto\ssay)\b)\s{0,3}",
+                      re.I)                                 # "It depends on ..." (PFT-17, B82): no subject stands for that "It"
 _AUX = r"(?:did|do|does|has|have|had|is|are|was|were|will|can|could|should|would)"
 _VERBS = set("buy buys sell sells rise rises fall falls grow grows do does report reports pay pays cost costs earn earns make makes lose loses "
             "gain gains run runs change changes charge charges apply applies get gets hold holds own owns trade trades move moves cut cuts "
@@ -314,6 +318,9 @@ def subject_of(held: str) -> str:
     if not m:
         return ""
     words = m.group(1).split()
+    from .ladder import branch_rules
+    if branch_rules() and any(w.lower() in ("if", "when", "whether", "once") for w in words[1:]):
+        words = words[:next(i for i, w in enumerate(words) if i and w.lower() in ("if", "when", "whether", "once"))]   # #2900 d: "the CAGR"
     out: List[str] = []
     progressive = re.match(r"^(?:is|are|was|were)\s", q, re.I) is not None
     for w in words:

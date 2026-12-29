@@ -359,6 +359,11 @@ async def named_in(gw: Gateway, question: str, limit: int = 2, skip: Optional[st
     found = find(question, names, symbols, most)
     if any(_exchange(question, s) for s in found):         # an exchange took a company's place: read on for the companies
         found = [s for s in find(question, names, symbols, most + 3) if not _exchange(question, s)]
+    if found:                                              # a state or city in an economy question is a place (#2900, switch on only)
+        from . import ladder
+        rule = getattr(ladder, "place_as_place", None)
+        if rule:
+            found = [s for s in found if not rule(question, s, [k for k, sym, *_ in names if sym == s])]
     return [s for s in found if s != skip][:limit]
 
 
