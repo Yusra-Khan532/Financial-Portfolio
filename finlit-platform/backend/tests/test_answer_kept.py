@@ -214,3 +214,22 @@ async def test_the_old_reply_that_names_nothing_gives_way_to_the_one_that_does()
     assert N.said_so("FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.")
     assert N.said_so("Written answers from FinLit AI are part of the paid plans.\n\nFinLit doesn't hold an answer to this question.")
     assert not N.said_so("Titan's sales rose. FinLit doesn't hold an answer to this question.")          # an answer that has something is not replaced
+
+
+IV = """FinLit doesn't hold the implied volatility of Infosys options.
+
+1. What it means
+- Implied volatility (IV): The volatility that gives the option's current market price. (FinLit Glossary: Implied volatility (IV), finlitventures.com/glossary/implied-volatility-iv)
+
+The nearest figures FinLit has are on these pages:
+- INFY company report: finlitventures.com/stocks/INFY
+Ask about one company, one figure or one period, and FinLit answers from the figures it holds."""
+
+
+def test_a_reply_with_only_a_gap_gives_way_and_one_with_a_figure_never():
+    from finlit.ask import answernone as N
+    assert N.said_so(IV) and N.said_so("Written answers from FinLit AI are part of the paid plans.\n\n" + IV)
+    for more in ("- Infosys: \u20b91,500 on 29 Dec 2026", "Infosys rose 2% today.", "FinLit doesn't hold its beta."):
+        assert not N.said_so(IV + "\n" + more), more
+    doc = N.nothing("INFY", "Infosys", "What is the implied volatility of Infosys options before results?", {})
+    assert D.validate(doc) == [] and line(doc) == "This answer doesn't have the implied volatility of Infosys' options."
