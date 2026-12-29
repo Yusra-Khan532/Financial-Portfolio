@@ -243,7 +243,6 @@
    "What is an SDL bond?",
    "why do SDLs yield more than G-secs",
    "SDL vs G-sec yield difference",
-   "Why are state government bonds giving higher yield than central government bonds?",
    "What is the spread between SDL and G-sec yields?",
    "Why is SDL yield higher than central govt securities?",
    "What are SDLs and why is their yield above G-secs?",
@@ -700,12 +699,12 @@
   "How are NBFCs funded, and what happens when funding markets tighten?": [
    "How do NBFCs raise money?",
    "NBFC funding sources",
-   "Where do NBFCs get money to lend?",
    "What happens to NBFCs when credit markets tighten?",
    "Why do NBFCs suffer when funding markets dry up?",
    "Do NBFCs borrow through commercial paper and bonds?",
    "How does a liquidity squeeze hurt NBFCs?",
-   "NBFC borrowing costs when funding tightens"
+   "NBFC borrowing costs when funding tightens",
+   "What happens to NBFCs when commercial paper markets dry up?"
   ],
   "Is my bank deposit insured, and up to how much?": [
    "Is my savings account insured in India?",
@@ -793,6 +792,18 @@
    "Difference between co-op bank and commercial bank",
    "Is a cooperative bank owned by its customers, unlike a commercial bank?",
    "Cooperative bank vs commercial bank: who owns and regulates them?"
+  ],
+  "How is an NBFC different from a bank?": [
+   "What is the difference between an NBFC and a bank?",
+   "Is an NBFC a bank?",
+   "Is an NBFC the same as a bank?",
+   "NBFC vs bank",
+   "NBFC meaning",
+   "Is my FD with an NBFC insured?",
+   "How does an NBFC raise money compared with a bank?",
+   "Is an NBFC FD as safe as a bank FD?",
+   "Where does an NBFC get its money?",
+   "NBFC aur bank mein kya fark hai"
   ]
  },
  "B50": {
@@ -2780,11 +2791,32 @@
    "How much has India raised from disinvestment this year?",
    "disinvestment receipts 2026-27",
    "What is the disinvestment target for 2026-27?",
-   "How much has the government raised from disinvestment of PSUs this year?",
    "DIPAM disinvestment collection so far",
    "How much disinvestment has the Centre done this year?",
    "India's disinvestment target vs achieved",
    "disinvestment money raised so far this year vs target"
+  ],
+  "What does disinvestment mean for a PSU's shareholders?": [
+   "How does disinvestment affect PSU shareholders?",
+   "What happens to PSU shares in a disinvestment?",
+   "What is PSU disinvestment?",
+   "disinvestment meaning for shareholders",
+   "Does disinvestment change a PSU's share count?",
+   "Who gets the money from PSU disinvestment?",
+   "What is an OFS in a PSU disinvestment?",
+   "What happens when the government sells its stake in a PSU?",
+   "strategic sale of a PSU meaning",
+   "government stake sale effect on PSU stock"
+  ],
+  "What does GST mean for a company's prices and costs?": [
+   "What does GST mean for a company's profit?",
+   "What is input tax credit under GST for a company?",
+   "How do companies pay GST?",
+   "GST impact on companies",
+   "Does a GST cut help a company's sales?",
+   "Who really pays GST: the company or the customer?",
+   "GST effect on company profit",
+   "How does a GST rate change move share prices of companies?"
   ]
  },
  "B82": {
@@ -3867,7 +3899,6 @@
    "rising government debt effect on bond yields",
    "Is high public debt pushing up long-term yields?",
    "What do the IMF and ECB say about government debt and bonds?",
-   "Are bond markets worried about government debt?",
    "Is high government debt raising long-term bond yields worldwide?",
    "Are IMF and ECB worried that government debt is pushing up bond yields?",
    "Are governments borrowing too much for bond markets?",
@@ -3902,6 +3933,17 @@
    "debt fund modified duration explained",
    "What does a modified duration of 5 years mean for a debt fund?",
    "modified duration vs Macaulay duration in mutual funds"
+  ],
+  "Are government bonds safer than company bonds?": [
+   "Is a government bond safer than a corporate bond?",
+   "Government bonds vs corporate bonds: which is riskier?",
+   "Can a government bond default like a company bond?",
+   "G-sec vs corporate bond risk",
+   "Are government securities risk-free?",
+   "Why do company bonds pay more interest than G-secs?",
+   "Is my money safer in G-secs than in company bonds?",
+   "credit risk in corporate bonds vs government bonds",
+   "What does risk-free gilt-edged mean for a G-sec?"
   ]
  },
  "B93": {
@@ -3966,13 +4008,12 @@
   "Why do PE-backed IPOs often see large block sales after the lock-in ends?": [
    "IPO lock-in expiry block deals",
    "Why do shares fall after the IPO lock-in ends?",
-   "What is the lock-in period after an IPO?",
    "Why do private equity investors sell after lock-in?",
-   "IPO lock-in period ending: what happens?",
    "Why are there big block deals after anchor lock-in expiry?",
    "PE funds selling stake after IPO lock-in",
    "IPO lock-in ke baad PE funds kyun bechte hain?",
-   "private equity block sales after IPO lock-in expiry"
+   "private equity block sales after IPO lock-in expiry",
+   "Why do private equity funds sell big blocks after IPO lock-in?"
   ],
   "What is the minimum public shareholding rule, and who is exempt?": [
    "minimum public shareholding meaning",
@@ -4182,6 +4223,19 @@
    "What does a promoter stake reduction mean?",
    "promoter stake reduction ka matlab kya hai?",
    "What does it mean if promoters cut their stake?"
+  ],
+  "How long are shares locked in after an IPO?": [
+   "What is the IPO lock-in period?",
+   "How long are promoters' shares locked in after an IPO?",
+   "When does the anchor investor lock-in end?",
+   "IPO lock in period India",
+   "promoter lock-in after IPO",
+   "anchor investor lock-in 30 days and 90 days",
+   "Do ESOP shares have an IPO lock-in?",
+   "How long can pre-IPO investors not sell after listing?",
+   "What is the lock-in period after an IPO?",
+   "SEBI lock-in rules for promoters",
+   "lock-in for pre-IPO shareholders"
   ]
  },
  "B94": {
@@ -4440,6 +4494,18 @@
    "Good results but share price down: reason?",
    "Why do share prices fall on good news?",
    "Why do good companies' shares fall after good results?"
+  ],
+  "What charges are deducted when selling shares?": [
+   "What charges do I pay when selling shares?",
+   "What is deducted from the money when selling shares?",
+   "Which charges are deducted from a share sale?",
+   "charges deducted on selling shares",
+   "What fees are taken when I sell a share?",
+   "brokerage and STT on a share sale",
+   "What is the DP charge when selling shares?",
+   "What does the contract note show for a sale of shares?",
+   "selling shares charges in India",
+   "Kitna charge lagta hai shares bechne par?"
   ]
  },
  "B99": {
@@ -4659,6 +4725,31 @@
    "Why does the stock market go up in the long term?",
    "Why do stock prices increase over the long term?",
    "Why do shares rise over the long run with earnings?"
+  ],
+  "How can I tell if a company is financially sound?": [
+   "How do I check a company's financial health?",
+   "How do I know if a company is financially healthy?",
+   "How can I tell if a company's finances are sound?",
+   "company financial health check",
+   "Is this company financially strong or weak: how do I check?",
+   "signs of a financially healthy company",
+   "Which numbers show a company is financially sound?",
+   "How do I judge a company's finances as a beginner?",
+   "financial strength of a company explained",
+   "What should I look at to see if a company's finances are healthy?",
+   "company ki financial health kaise check karein"
+  ],
+  "Does a high dividend yield make a share a sound purchase?": [
+   "Is a high dividend yield stock a sound purchase?",
+   "Is a high dividend yield always a plus?",
+   "Why can a high dividend yield be a warning sign?",
+   "high dividend yield meaning",
+   "Is a high dividend yield share safe?",
+   "dividend yield trap",
+   "Why is the dividend yield high when the share price falls?",
+   "Can a company keep paying a high dividend?",
+   "high dividend yield stocks risk",
+   "Does a high dividend mean a strong company?"
   ]
  },
  "B101": {
