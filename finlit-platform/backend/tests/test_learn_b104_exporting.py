@@ -48,9 +48,10 @@ def test_smartphones_to_the_us_are_the_hs_851713_line_with_units_and_hs_8517_is_
     assert "47.09 million units, up 86.3% by value from US$10.56 bn and 23.74 million units" in ans
     top = next(x["a"] for x in DOC["ai_answers"] if x["q"].startswith("Which are India's top 10"))
     # one home per question (the coordinator, 28 Dec 2026): the row opens on the products and the buyers, the total after
-    assert top.startswith("India's largest goods exports in 2025-26 were mineral fuels and oils at US$55.87 bn (12.7%)") and "by DGCI&S's figures" in top
-    assert "US$441.45 bn" not in top and len(top.split()) <= 45          # the total comes after, in the row (batch 11's check)
-    assert "US$55.87 bn (12.7%)" in top and "US$53.98 bn (12.2%)" in top and "US$87.31 bn, 19.8% of the total" in top
+    # batch 13 (the coordinator, 28 Dec 2026): "billion" in the row, as member text writes it; the page's tables keep "bn"
+    assert top.startswith("India's largest goods exports in 2025-26 were mineral fuels and oils at US$55.87 billion (12.7%)") and "by DGCI&S's figures" in top
+    assert "US$441.45" not in top and " bn" not in top and len(top.split()) <= 45          # the total comes after, in the row (batch 11's check)
+    assert "US$55.87 billion (12.7%)" in top and "US$53.98 billion (12.2%)" in top and "US$87.31 billion, 19.8% of the total" in top
 
 
 def test_the_iec_answer_is_the_dgfts_own_requirements_and_says_what_finlit_does_not_hold():

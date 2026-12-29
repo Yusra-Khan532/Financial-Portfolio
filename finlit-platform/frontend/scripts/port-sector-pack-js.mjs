@@ -49,7 +49,7 @@ const EDITS = [
   ["app3", "4 weeks ago (20 Nov)", "4 weeks ago (${dm(TAILD[TAILD.length-5])})"],
   ["app3", "Now (15 Dec), coloured", "Now (${dm(TAILD[TAILD.length-1])}), coloured"],
   ["app4", "'Places gained or lost since 20 Nov.'", "'Places gained or lost since '+dm(TAILD[TAILD.length-5])+'.'"],
-  ["app4", "${isP?'15 Dec 2026 close · updated daily':'15 Dec 2026 weekly close'}", "${isP?dmyY(LAST)+' close · updated daily':dmyY(TAILD[TAILD.length-1])+' weekly close'}"],
+  ["app4", "${isP?'15 Dec 2026 close · updated daily':'15 Dec 2026 weekly close'}", "${isP?dmyY(LAST)+' close · updated every morning, with the last close':dmyY(TAILD[TAILD.length-1])+' weekly close · updated every morning, with the last close'}"],
   ["app4", "Sectors: the 19 NSE sectors.", "Sectors: the '+SEC.length+' NSE sectors."],
   ["app4", "Data as of Tue 15 Dec 2026, after the close.", "Data as of ${dW(LAST)} ${dmyY(LAST)}, after the close."],
   ["app4", "at the close of Tue 15 Dec 2026.", "at the close of ${dW(LAST)} ${dmyY(LAST)}."],
@@ -83,7 +83,9 @@ const EDITS = [
   ["app4", "if(t&&!S.all)p.set('tab',t);try{history.replaceState(null,'','#'+p.toString());}catch(e){}}", "if(t&&!S.all)p.set('tab',t);return p.toString();}\nfunction writeHash(){if(S.page!==H.page)return;const q=query();if(location.search.slice(1)!==q)try{history.replaceState(history.state,'',location.pathname+'?'+q+location.hash);}catch(e){}}"],
   ["app4", "function readHash(){try{const p=new URLSearchParams(location.hash.slice(1));if(p.get('page')==='rot')S.page='rot';", "function readHash(){try{const p=new URLSearchParams(location.search);S.page=H.page;"],
   // ---------- actions ----------
-  ["app4", " if(d.co){toast(`Opens the company report for <b>${esc(d.co)}</b> in a new tab.`);return;}", " if(d.co){const sym=D7[d.co];if(sym)H.openCompany(sym);else toast(`<b>${esc(d.co)}</b> has no company report yet.`);return;}"],
+  // task #660 (X8): a company name carries its sector too, so it is read before the sector (the tap used to open nothing)
+  ["app4", "\n if(d.co){toast(`Opens the company report for <b>${esc(d.co)}</b> in a new tab.`);return;}", ""],
+  ["app4", " if(d.sec){goSec(+d.sec);return;}", " // task #660 (X8): a company name carries its sector too, so it is read before the sector (the tap used to open nothing)\n if(d.co){const sym=D7[d.co];if(sym)H.openCompany(sym);else toast(`<b>${esc(d.co)}</b> has no company report yet.`);return;}\n if(d.sec){goSec(+d.sec);return;}"],
   ["app4", " if(d.fullpage){toast(`Opens the full <b>${esc(d.fullpage)}</b> page: a year of its readings, every stock and its industries.`);return;}", " if(d.fullpage){const o=[...SEC,...IND].find(x=>x.name===d.fullpage);if(o){closeDrawer();H.openGroup(o.kind,o.slug);}return;}"],
   ["app4", " if(d.bell){const k='s'+d.bell.replace(':','');S.alerts[k]=!S.alerts[k];const[kk,ii]=d.bell.split(':');const o=kk==='industry'?IND[+ii]:SEC[+ii];toast(S.alerts[k]?`Alert on: you will hear when <b>${esc(o.name)}</b> changes state.`:`Alert off for <b>${esc(o.name)}</b>.`);renderSec();return;}",
     " if(d.bell){const k='s'+d.bell.replace(':','');const[kk,ii]=d.bell.split(':');const o=kk==='industry'?IND[+ii]:SEC[+ii];const on=!S.alerts[k];H.alerts.bell(o.kind,o.slug,on).then(()=>{S.alerts[k]=on;toast(on?`Alert on: you will hear when <b>${esc(o.name)}</b> changes state.`:`Alert off for <b>${esc(o.name)}</b>.`);renderSec();},err=>toast(esc(err&&err.message||'The alert could not be saved. Please try again.')));return;}"],

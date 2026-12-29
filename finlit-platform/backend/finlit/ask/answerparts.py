@@ -214,7 +214,10 @@ def us(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     now, then = _registry(who, doc, "us_revenue")
     if now and W.quarter_name(now["periodEnd"]) != quarter:
         now = then = None
+    yearly = bool(re.search(r"\byear\b|\bFY ?\d\d\b|\bannual", question, re.I))
     first = f"{F.whose(called)} US sales {'fell' if down else 'rose'} {d_by} in dollars, to {d_now}, in {quarter}"
+    if yearly:                                             # the year was asked: that it isn't held comes first, then the newest quarter
+        first = f"FinLit doesn't hold {F.whose(called)} US sales for the full year. In {quarter} they {'fell' if down else 'rose'} {d_by} in dollars, to {d_now}"
     items: List[Dict[str, Any]] = []
     if now and then:
         def put(cid: str, c: Dict[str, Any], period: str) -> None:
@@ -258,14 +261,16 @@ def us(who: Dict[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     fine = facts.one(rf"({AMOUNT}) of one-time charges, including a US antitrust settlement")
     if fine:
         items.append({"claim": "US law can cost it too.", "meaning": f"A US antitrust settlement was part of {facts.put('once', crore(fine[0][0]), 'inr_cr', quarter, fine[1])} of one-time charges in the quarter.", "about": "law"})
-    yearly = bool(re.search(r"\byear\b|\bFY ?\d\d\b|\bannual", question, re.I))
     if "inr" not in doc.cells:                             # what stands beside it, and that no reason is held, belong in line one
         first += (f"; its sales of medicines in India {india[0][0]} {facts.put('india.by', number(india[0][1]), 'pct', f'{quarter} against a year earlier', india[1])}" if india else "") + (". FinLit holds no reason for the fall" if down else "")
+    if brands and re.search(r"\bmatters?\b|\bimportan", question, re.I):          # why it matters, asked in the same question
+        why = f"{first}. The US matters: its specialty brands there earn more than plain generics"
+        first = why if D.words_in(why, doc.cells) < F.VERDICT_WORDS else first
     return _close(who, doc, [
         {"kind": "verdict", "text": first + "."}, {"kind": "scope", "text": f"{name}, {quarter} against the same quarter a year earlier."},
         {"kind": "table", "title": "The US beside the rest", "columns": [{"key": "name", "label": "Sales", "type": "text", "priority": 1}, {"key": "now", "label": quarter, "type": "money", "priority": 1},
                                                                          {"key": "chg", "label": "Change on the year", "type": "percent", "priority": 1}], "rows": rows} if len(rows) >= 2 else None,
         {"kind": "points", "title": "Why the US business matters", "items": items[:5]} if len(items) >= 2 else None,
         {"kind": "watch", "title": "What to watch next", "items": [{"measure": f"Next quarter's US sales in dollars, against {d_now}, and the part that comes from specialty brands if it is reported.", **({"date": who["next"]} if D.day(who.get("next")) else {})}]},
-        {"kind": "nothold", "text": "FinLit doesn't hold a US sales figure for the full year; the latest quarter is used."} if yearly else None],
+        None],
         [f"What went well and what did not in {F.whose(short)} latest results?", f"What are {F.whose(short)} strengths and risks?", f"How has {short} changed over the last five years?"])

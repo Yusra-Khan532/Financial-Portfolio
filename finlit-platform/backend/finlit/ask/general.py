@@ -751,7 +751,29 @@ def replaceable(res: Dict[str, Any], page: Optional[Dict[str, Any]]) -> bool:
     calls = list(res.get("calls") or [])
     learn_only = bool(calls) and all(isinstance(c, (list, tuple)) and c and c[0] == "search_documents" and not (c[1] or {}).get("industry_doc")
                                      for c in calls)
-    return learn_only and not _lead_from(str(res.get("text") or ""), page)
+    return learn_only and not _lead_from(str(res.get("text") or ""), page) and not leads_with_its_faq(str(res.get("question") or ""),
+                                                                                                   str(res.get("text") or ""))
+
+
+def _q_words(text: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", html.unescape(str(text or "")).lower()))
+
+
+def leads_with_its_faq(question: str, text: str) -> bool:
+    """Whether a reply's first line is a Learn FAQ that asks this very question, word for word (case and punctuation aside), from any page: its
+    bold question ("- **Q?** ...") or the question its cite names. Run 7 (CUR-18): the rupee page's own FAQ "What is the carry trade, and why
+    does it unwind suddenly?" led, and the Japan page, picked as the page the question names, put its yen-carry FAQ in its place. Pure: tested."""
+    asked = _q_words(question)
+    first = next((x for x in str(text or "").split("\n") if x.strip()), "")
+    if not asked or not first:
+        return False
+    from .ladder import faq_question_of
+    bold = re.match(r"-? ?\*\*([^*\n]{3,300}?)\*\*", first)
+    held = [bold.group(1)] if bold else []
+    cited = faq_question_of(first if first.startswith("- ") else "- " + first)
+    if cited:
+        held.append(cited)
+    return any(_q_words(h) == asked for h in held)
 
 
 async def instead(gw: Any, question: str, res: Dict[str, Any], until: Optional[float] = None) -> Dict[str, Any]:
@@ -761,7 +783,7 @@ async def instead(gw: Any, question: str, res: Dict[str, Any], until: Optional[f
         if kind is None or res.get("rung") not in ("have", "data"):
             return res
         page = pick_page(question, kind=kind)
-        if not replaceable(res, page):
+        if not replaceable({**res, "question": question}, page):
             return res
         gen = await answer(gw, question, (), until)
         if gen is None:

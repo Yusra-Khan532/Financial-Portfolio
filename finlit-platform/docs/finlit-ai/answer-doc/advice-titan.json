@@ -390,7 +390,7 @@
    "left": {
     "title": "What stands for it",
     "points": [
-     "Operating profit rose {q.op.by} in the Sep 2026 quarter, on sales that rose {q.rev.by}. It kept {q.opm.now} of its sales, against {q.opm.then} a year earlier.",
+     "Operating profit rose {q.op.by} in the Sep 2026 quarter, on sales that rose {q.rev.by}. Titan Company kept {q.opm.now} of its sales, against {q.opm.then} a year earlier.",
      "Titan said profit excluding a non-operating fair-value gain rose {r11.0} to {r11.1}.",
      "Sales in FY26 were {y.rev.times} the FY21 figure, and grew every year."
     ]

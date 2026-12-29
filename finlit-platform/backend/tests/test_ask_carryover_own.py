@@ -90,7 +90,7 @@ def _spy(monkeypatch):
 
     async def no_model(gw, question, **kw):
         seen.append(question)
-        return {"rung": "have", "text": "FinLit does not hold a figure that answers this directly.", "calls": [], "tools": [], "pages": []}
+        return {"rung": "have", "text": "FinLit doesn't hold an answer to this question.", "calls": [], "tools": [], "pages": []}
     monkeypatch.setattr(ladder, "no_model", no_model)
     monkeypatch.setattr(C, "load", lambda gw: _index())
     return seen

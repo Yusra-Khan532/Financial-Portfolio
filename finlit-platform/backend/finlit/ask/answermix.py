@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from ..learn import pack
 from . import answerdoc as D
 from . import answerfill as F
+from . import companywords as W
 
 HOLD = re.compile(r"\b(?:i (?:hold|own|have)|my (?:portfolio|holdings?|shares|stocks)|i(?:'ve| have) (?:bought|invested in))\b", re.I)
 RISKS = re.compile(r"\b(?:risks?|risky|lean\w*|depend\w*|exposed|exposure|concentrat\w*)\b", re.I)
@@ -170,6 +171,11 @@ def mix(question: str, held: Sequence[Dict[str, Any]], levels: Sequence[str] = (
     return {"risks": _risks, "diversify": _diversify, "missing": _missing}[k](held, levels)
 
 
+def _open(levels: Sequence[str]) -> str:
+    """" open to your plan", only on a plan with something closed: a member who sees every section is never told of one."""
+    return "" if "paid" in levels else " open to your plan"
+
+
 def _scope(held: Sequence[Dict[str, Any]], extra: str) -> Dict[str, Any]:
     return {"kind": "scope", "text": f"{_and([h['name'] for h in held])}, read as equal amounts, since none were given; {extra}"}
 
@@ -232,12 +238,12 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
                   f"{'sector' if len(sectors) == 1 else 'sectors'}; {unc}")
     big = ""
     if len(caps) == n and min(caps) >= 100000:          # every one worth ₹1 lakh crore or more: a fall in the whole market reaches them all
+        big = f", but all {word} are large companies, so a fall in the whole market would touch them all"
+    first = _leading(held, levels)
+    if first and big:
         least = min(held, key=lambda h: h["market_cap"])
-        low = doc.put("mix.smallest", D.cell(least["market_cap"], "inr_cr", "today",
-                                             doc.source(f"FinLit company report, ratios: {least['name']}", date=least.get("report"),
-                                                        link=f"/stocks/{least['symbol']}")))
-        big = f", but all {word} are large companies, each worth {{{low}}} or more, so a fall in the whole market would touch them all"
-    first = _leading(held, levels)                       # the question asks for the risks: they come before where the companies are filed
+        doc.put("mix.smallest", D.cell(least["market_cap"], "inr_cr", "today", doc.source(f"FinLit company report, ratios: {least['name']}", date=least.get("report"), link=f"/stocks/{least['symbol']}")))
+    # the question asks for the risks: they come before where the companies are filed
     verdict = {"kind": "verdict", "text": first or f"{spread}{big}."}
     table = _table("The companies in this mix", (("name", "Company", "text"), ("ind", "Industry (NSE)", "text"), ("cap", "Market value", "money"),
                                                  ("roe", "Return on equity", "percent"), ("de", "Debt against equity", "multiple")), rows)
@@ -258,15 +264,25 @@ def _risks(held: Sequence[Dict[str, Any]], levels: Sequence[str]) -> Optional[Di
     sides: Optional[Dict[str, Any]] = {"kind": "twosides", "title": "What this mix spreads, and what it leans on",
              "left": {"title": "What this mix spreads", "points": spread_points[:4], **({} if spread_points else {"emptyWhy": "All the companies are in one sector."})},
              "right": {"title": "What it leans on", "points": leans[:4],
-                       **({} if leans else {"emptyWhy": "FinLit's reports on these industries hold no risk line open to your plan."})}}
+                       **({} if leans else {"emptyWhy": "FinLit's reports on these industries hold no risk line" + _open(levels) + "."})}}
+    does = [(h, h["does"]) for h in held if (h.get("does") or {}).get("text") and not D.typed_figure(h["does"]["text"])]
+    what = []
+    if len(does) == n:                                     # what each one is, in its report's words: how the three differ
+        for h, d in does:
+            W.sourced(doc, d)
+            what.append(d["text"])
+    if what and not first and spread_points:               # what each one does says more than the name of its industry, which stands in the table
+        sides["left"]["points"] = [spread_points[0], *what][:4]          # type: ignore[index]
+        if not leans:                                      # no box that only says it is empty: the line on the plan stands below
+            sides = {"kind": "points", "title": "What this mix spreads", "items": [{"claim": spread_points[0]}, *({"claim": f"What {h['name']} does.", "meaning": t} for (h, _), t in zip(does, what))][:4]}
     if first:                                              # the industries' risks are in line one and the industries in the table: neither is told again
-        sides = {**(sides or {}), "left": {"title": "What this mix spreads", "points": [f"{spread}."]}, "right": {"title": "What it leans on", "points": [
+        sides = {**(sides or {}), "left": {"title": "What this mix spreads", "points": [f"{spread}.", *what[:3]]}, "right": {"title": "What it leans on", "points": [
             f"All {word} are large companies, each worth {{mix.smallest}} or more, so a fall in the whole market would touch them all."]}} if big else \
             {"kind": "howtoread", "title": "What this mix spreads", "text": f"{spread}."}
-    gap = {"kind": "nothold", "text": f"FinLit Learn holds no risk line on the industry of {_and(missing)} open to your plan."} if missing and leans else None
+    gap = {"kind": "nothold", "text": f"FinLit Learn holds no risk line on the industry of {_and(missing)}{_open(levels)}."} if missing and leans else None
     if not spread_points and not leans:            # nothing to set on either side: no empty block, one line says why
         sides = None
-        gap = {"kind": "nothold", "text": "FinLit holds no sector or risk line open to your plan for these companies to set side by side."}
+        gap = {"kind": "nothold", "text": f"FinLit holds no sector or risk line{_open(levels)} for these companies to set side by side."}
     return _close([verdict, _scope(held, "each one's FinLit company report and FinLit Learn's report on its industry."), table, sides, gap], doc,
                   [h["name"] for h in held], ["Tell me the amounts", "Which sectors am I missing?", "What would make it more diversified?"])
 

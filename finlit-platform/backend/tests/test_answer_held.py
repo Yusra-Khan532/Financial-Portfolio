@@ -216,8 +216,10 @@ def test_profit_beside_its_cash_is_added_up_over_the_years():
 def test_roce_by_year_is_the_run_of_years_held_and_says_how_many():
     doc = H.returns(who(), "What is the company's ROCE trend over 10 years?")
     assert D.validate(doc) == [], D.validate(doc)
-    assert first(doc) == ("Cedar's return on capital employed (ROCE) was 26.0% in FY26, up from 25.0% in FY23. Its highest year was FY26, at 26.0%, and its lowest FY24, at 20.0%.")          # FY21 stands before a gap
-    assert "FinLit holds four years on end of this figure for Cedar, not ten." in D.to_text(doc)
+    # the coordinator, 28 Dec 2026, point 11: that fewer years are held than were asked is said in line one, once
+    assert first(doc) == ("FinLit holds four years of this, not ten. Cedar's return on capital employed (ROCE) was 26.0% in FY26, up from 25.0% in FY23. Its highest year was FY26, at 26.0%, and its lowest FY24, at 20.0%.")          # FY21 stands before a gap
+    assert D.to_text(doc).count("not ten") == 1 and "FY21" not in D.to_text(doc) and "FY22" not in D.to_text(doc)          # and no figure stands for a year that is not held
+    assert {str(c["period"]) for c in doc["cells"].values() if str(c["period"]).startswith("FY")} == {"FY23", "FY24", "FY25", "FY26"}
     assert first(H.returns(who(), "How has Cedar's ROE changed over five years?")).startswith("Cedar's return on equity (ROE) was 20.0% in FY26, up from 15.0% in FY21.")
     assert H.returns(who(lender="bank"), "ROCE trend") is None and H.returns(who(ratios=False), "ROCE trend") is None
 
