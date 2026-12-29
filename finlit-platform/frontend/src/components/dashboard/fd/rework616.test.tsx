@@ -27,7 +27,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const read = (f: string) => readFileSync(join(__dirname, "..", "..", "..", f), "utf8");
 const M: TileMoney = { today: -57081, todayPct: -0.4, rose: 52, shares: 114, known: 113, loading: false };
 
-function drawTiles(money: TileMoney, alerts = { nNew: 0, own: 3, month: 0, ready: true, failed: false }) {
+function drawTiles(money: TileMoney, alerts = { unread: 0, own: 3, month: 0, ready: true, failed: false }) {
   vi.stubGlobal("fetch", vi.fn(() => new Promise(() => undefined)));    // the other tiles stay on their own loading line
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={qc}><MemoryRouter><FiveFigures money={money} alerts={alerts} follow={[]} shown={() => true} onGo={() => undefined} /></MemoryRouter></QueryClientProvider>);
@@ -88,14 +88,14 @@ describe("(3) the alerts tile and section 03 count the same alerts", () => {
     const lib = read("lib/alerts.ts"), sec = read("components/dashboard/fd/Alerts.tsx");
     expect(lib).toMatch(/\/api\/notifications\?limit=50&kind=alert/);
     expect(sec).toMatch(/const notes = useAlertNotices\(\)/);
-    expect(read("pages/Dashboard.tsx")).toMatch(/alerts=\{\{ nNew: al\.nNew, own: al\.own, month: alMonth, ready: al\.ready, failed: al\.failed \}\}/);
+    expect(read("pages/Dashboard.tsx")).toMatch(/alerts=\{\{ unread: bell\.unread, own: al\.own, month: alMonth, ready: al\.ready && \(bell\.ready \|\| bell\.failed\), failed: al\.failed \|\| bell\.failed \}\}/);
   });
-  it("shows section 03's number on the tile and says when it could not be loaded", () => {
-    drawTiles(M, { nNew: 0, own: 3, month: 4, ready: true, failed: false });
-    expect(screen.getByText("Alerts").closest("a, button, div")!.textContent).toContain("0 new");
+  it("shows the unread count (the bell's and the Alerts page's, task #660 W7) on the tile and says when it could not be loaded", () => {
+    drawTiles(M, { unread: 0, own: 3, month: 4, ready: true, failed: false });
+    expect(screen.getByText("Alerts").closest("a, button, div")!.textContent).toContain("0 unread");
     expect(screen.getByText("4 this month · 3 set by you")).toBeTruthy();   // task #748 (pack 01 §1.4): this month's alert groups, and the alerts the member set
     cleanup();
-    drawTiles(M, { nNew: 0, own: 3, month: 4, ready: true, failed: true });
+    drawTiles(M, { unread: 0, own: 3, month: 4, ready: true, failed: true });
     expect(screen.getByText("Could not be loaded")).toBeTruthy();
   });
   it("says so in the section when the triggered alerts could not be loaded", () => {

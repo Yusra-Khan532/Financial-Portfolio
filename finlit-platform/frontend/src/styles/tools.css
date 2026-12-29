@@ -304,6 +304,7 @@ main#main { min-height: 90vh; }
 .tr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
 section.block .tr-grid > .tr-c { display: flex; flex-direction: column; gap: 0; min-width: 0; padding: 14px 14px 12px !important; border-radius: var(--r-card); }
 section.block .tr-c.big { grid-column: 1 / -1; order: -1; }
+@media (max-width: 760px) { section.block .tr-c.big { order: 0; } }   /* task #660 (X9): on a phone the open chart stays where it was; moved first, it went about 1,600 px up */
 .tr-h { display: flex; align-items: center; gap: 6px; min-height: 28px; margin: 0 0 8px; }
 section.block .tr-c .tr-h h3 { margin: 0; flex: 1; min-width: 0; font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); letter-spacing: 0; color: var(--text-primary); }
 .tr-h .chip { height: 22px; padding: 0 9px; font-size: var(--fs-12); min-height: 0; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary); }

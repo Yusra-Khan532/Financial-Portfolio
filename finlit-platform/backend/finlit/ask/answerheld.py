@@ -10,6 +10,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence
 from ..learn import pack
 from . import answerdoc as D
 from . import answerfill as F
+from . import answergate
 from . import companywords as W
 
 YEARS = 6
@@ -85,10 +86,12 @@ class _Held:
 
     def once(self, n: int, *only: str) -> Optional[tuple[str, str]]:
         """A one-off item, or a business since sold or separated, large in that year's profit: its cell, and what it was."""
-        np = abs(self.v("pl", "net_profit", self.ends[n]) or 0)
+        at = {"net_profit": [self.v("pl", "net_profit", self.ends[n])], "profit_before_tax": [self.v("pl", "profit_before_tax", self.ends[n])],
+              **{k: [self.v("pl", k, self.ends[n])] for k in ("discontinued_profit", "exceptional_items")}}
+        big = dict(F.large(at, 0)) if at["net_profit"][0] else {}
         for key in only or ("discontinued_profit", "exceptional_items"):
-            v = self.v("pl", key, self.ends[n]) or 0
-            if np and abs(v) >= F.MATERIAL * np:
+            v = big.get(key) or 0
+            if v:
                 cid = self.made(f"once.y{n}", "size", "the size of the amount", [self.c("pl", key, n)], "inr_cr", n)
                 word = "gain" if v > 0 else "loss" if key == "discontinued_profit" else "charge"
                 return cid, f"a one-off {word} of {{{cid}}} before tax" if key == "exceptional_items" else f"a {word} of {{{cid}}} from a business it has since sold or separated"
@@ -106,6 +109,16 @@ class _Held:
         told = {c["source"] for c in cells.values()} | {b.get("source") for b in blocks} | set(keep)
         return {"v": D.VERSION, "type": typ, "subject": {"kind": "company", "id": self.sym, "name": self.name}, "private": False, "cells": cells, "blocks": [
             *blocks, {"kind": "sources", "items": [s for s in self.doc.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": t} for t in follow]}]}
+
+
+def _how_paid(line: str) -> str:
+    """The first sentence of how companies of its kind are paid, short enough for line one ("The firms sell ... for the hours worked or for an
+    agreed outcome"): cut at a clause, never inside one."""
+    t = line.rstrip(".")
+    for cut in (t, *(t[:m.start()] for m in reversed(list(re.finditer(r"; |, and many |, and most |, and some ", t))))):
+        if len(cut.split()) <= 24:
+            return cut + "."
+    return ""
 
 
 def _went(now: float, then: float, unit: str, cell: str, when: str) -> str:
@@ -376,6 +389,9 @@ def returns(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
     lead = f"{F.whose(h.name)} {long} was {at(p1)} in {p1}, {_went(v1, v0, 'pct', f'r.{p0.lower()}', f'in {p0}')}. " if D.show(v1, "pct") != D.show(v0, "pct") else f"{F.whose(h.name)} {long} was {at(p1)} in {p1}, the same as in {p0}. "
     if D.show(top[1], "pct") != D.show(low[1], "pct"):
         lead += f"Its highest year was {top[0]}, at {at(top[0])}, and its lowest {low[0]}, at {at(low[0])}."
+    asked_for = re.search(r"\b(?:10|ten)\b", question)
+    if asked_for and len(years) < 10:
+        lead = f"FinLit holds {F.NUMBERS[len(years)] if len(years) < len(F.NUMBERS) else 'nine'} years of this, not ten. {lead}"
     rows = []
     for n, (p, _) in enumerate(years):
         c: Dict[str, Any] = {"when": {"text": p}, "v": {"cell": f"r.{p.lower()}"}, "chg": {"blank": "first year shown"}}
@@ -384,13 +400,12 @@ def returns(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, An
             h.doc.put(cid, D.derive("difference", "this year less the year before", [f"r.{p.lower()}", f"r.{years[n - 1][0].lower()}"], h.doc.cells, "pp", p, signed=True))
             c["chg"] = {"cell": cid}
         rows.append({"good": "none", "cells": c})
-    asked_for = re.search(r"\b(?:10|ten)\b", question)
     return h.finish("measure", lead, f"{h.name}, years {p0} to {p1}" + (f"; {basis}" if basis else "") + ".", [
         {"kind": "chart", "form": "line", "unit": "pct", "title": F.ran(f"{F.whose(h.name)} {name}", years[0][1], years[-1][1], f"{{r.{years[0][0].lower()}}}", f"{{r.{years[-1][0].lower()}}}", f", {p0} to {p1}"), "x": [p for p, _ in years], "series": [{"name": name, "values": [round(v, 1) for _, v in years]}], "source": src},
         {"kind": "table", "title": f"{F.whose(h.name)} {name}, {p0} to {p1}", "columns": [{"key": "when", "label": "Year", "type": "text", "priority": 1}, {"key": "v", "label": name, "type": "percent", "priority": 1}, {"key": "chg", "label": "Change on the year before", "type": "number", "priority": 2}], "rows": rows},
         {"kind": "points", "title": "How to read it", "items": [{"claim": f"What {name} counts.", "meaning": means},
                                                                 {"claim": "Look at the run of years, not one.", "meaning": "One year can be bent by a one-off item, a large purchase or a weak market. Compare it with companies in the same business."}]},
-        {"kind": "nothold", "text": f"FinLit holds {F.NUMBERS[len(years)] if len(years) < len(F.NUMBERS) else 'nine'} years on end of this figure for {h.name}, not ten."} if asked_for and len(years) < 10 else None],
+        None],
         [f"How has {h.name} changed over the last five years?", f"What went well and what did not in {F.whose(h.name)} latest results?"])
 
 
@@ -416,7 +431,7 @@ def paid(symbol: str, levels: Sequence[str]) -> List[Dict[str, Any]]:
                 continue
             out: List[Dict[str, Any]] = []
             for t in lines[first:first + most]:
-                if _NOT.search(t) or D.CAUSAL.search(t) or len(t.split()) < 5 or sum(len(o["text"].split()) for o in out) + len(t.split()) > PAID_WORDS:
+                if _NOT.search(t) or D.CAUSAL.search(t) or "for example" in t or len(t.split()) < 5 or sum(len(o["text"].split()) for o in out) + len(t.split()) > PAID_WORDS:
                     break
                 out.append({"text": t, "section": key, "title": str((s or {}).get("title") or ""), "quarters": [], "report": str(d.get("title") or ""), "date": str(d.get("as_of") or "")[:10], "link": f"{d['path']}?view=full"})
             if sum(len(o["text"].split()) for o in out) >= 15:
@@ -426,21 +441,27 @@ def paid(symbol: str, levels: Sequence[str]) -> List[Dict[str, Any]]:
 
 @D.finished
 def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
-    """How a company makes its money: what it does, how companies of its kind are paid, and what it kept of its sales. None when FinLit's reports do not
-    say both of the first two."""
+    """How a company makes its money: what it does, how companies of its kind are paid, and what it kept of its sales. Where FinLit's reports open to
+    the member do not say both of the first two but a report closed to their plan says more (COM-04 on Free), what it kept of its sales, and what this
+    answer doesn't have; None otherwise."""
     h = _Held(who)
     words = who.get("words") or {}
     does = words.get("does") or words.get("makes")
     lines = paid(h.sym, levels)
-    if not does or not lines:
+    if not (does and lines) and not who.get("more"):
         return None
-    what = h.name + does["text"][len(does["name"]):] if does["text"].startswith(does["name"]) else does["text"]
-    keep = [W.sourced(h.doc, does), W.sourced(h.doc, lines[0])]
+    what = (h.name + does["text"][len(does["name"]):] if does["text"].startswith(does["name"]) else does["text"]) if does else \
+        f"{h.name} is listed under {who['industry']}." if who.get("industry") else ""
+    keep = [W.sourced(h.doc, w) for w in ([does] if does else []) + lines[:1]]
     text = " ".join(t for w in lines if (t := W.carried(h.doc, w, "how.")))
-    body: List[Optional[Dict[str, Any]]] = [{"kind": "howtoread", "title": f"How this industry earns: {lines[0]['report']}", "text": text, "source": keep[1]}]
+    body: List[Optional[Dict[str, Any]]] = [{"kind": "howtoread", "title": f"How this industry earns: {lines[0]['report']}", "text": text, "source": keep[-1]}] if lines else []
     lender = bool(who.get("lender"))
     z = len(h.ends) - 1
     rev, np = (h.v("pl", "revenue", h.ends[z]), h.v("pl", "net_profit", h.ends[z])) if h.ends else (None, None)
+    if not does and lines and (paid_ := _how_paid(lines[0]["text"])):          # its own part is closed to this plan: how its line of work earns is the answer
+        what = f"{h.name} is listed under {who['industry']}. {paid_}" if who.get("industry") else paid_
+        rest = f" What {h.name} itself does is told in FinLit's reports, part of {answergate.PLANS}."
+        what += rest if D.words_in(what + rest, h.doc.cells) <= F.VERDICT_WORDS else ""
     lead = what
     if rev and rev > 0 and np is not None and np > 0:
         r, p = h.c("pl", "revenue", z), h.c("pl", "net_profit", z)
@@ -448,6 +469,8 @@ def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional
         sold = f" In {h.names[z]} it had {'revenue' if lender else 'sales'} of {{{r}}}"
         one = h.once(z)
         tails = (f"{sold}, and {{kept}} of that was left as net profit, which held {one[1]}.", f"{sold}.") if one else (f"{sold}, and {{kept}} of that was left as net profit.",)          # a profit bent by a one-off never stands without it
+        if not what:
+            tails = tuple(t.replace(f" In {h.names[z]} it had", f"In {h.names[z]} {h.name} had", 1) for t in tails)
         lead = next((what + t for t in tails if D.words_in(what + t, h.doc.cells) <= F.VERDICT_WORDS), what)
         rows = []
         for key, label, means in (("revenue", "Revenue" if lender else "Sales", "What came in from customers." if not lender else "Mostly interest on the loans it has given." if who.get("lender") in ("bank", "nbfc") else "What came in, mostly premiums and returns on investments."),
@@ -459,11 +482,15 @@ def model(who: Mapping[str, Any], levels: Sequence[str] = ("free",)) -> Optional
             body.append({"kind": "table", "title": f"From {'revenue' if lender else 'sales'} to profit, {h.names[z]}", "columns": [{"key": "name", "label": "Line", "type": "text", "priority": 1}, {"key": "now", "label": h.names[z], "type": "money", "priority": 1},
                          {"key": "of", "label": f"Share of {'revenue' if lender else 'sales'}", "type": "percent", "priority": 1}, {"key": "means", "label": "What it means", "type": "text", "priority": 3}], "rows": rows,
                          **({"note": f"{h.names[z]}'s net profit held {one[1]}."} if one else {})})
+    if not lines:
+        if len(body) < 1:                                  # no year to show: nothing of the question is answered
+            return None
+        body.append({"kind": "nothold", "text": f"This answer has what {h.name} kept of its {'revenue' if lender else 'sales'}. It doesn't have how a business of its kind is paid."})
     risk = [t for n, w in enumerate(W.risks(words)) if (t := W.carried(h.doc, w, f"risk{n}."))]
     if len(risk) > 1:
         body.append({"kind": "points", "title": "What could hurt it", "items": [{**D.claimed(t, h.doc.cells), "about": "report"} for t in risk]})
         keep += [W.sourced(h.doc, w) for w in W.risks(words)]
-    return h.finish("overview", lead, f"{h.name}" + (f"; year {h.names[z]}" + (f", {h.basis}" if h.basis else "") if len(h.doc.cells) else "") + ". How it earns is told of its industry, from FinLit's report on it.", body,
+    return h.finish("overview", lead, f"{h.name}" + (f"; year {h.names[z]}" + (f", {h.basis}" if h.basis else "") if len(h.doc.cells) else "") + (". How it earns is told of its industry, from FinLit's report on it." if lines else "."), body,
                     [f"How has {h.name} changed over the last five years?", f"What went well and what did not in {F.whose(h.name)} latest results?"], keep)
 
 

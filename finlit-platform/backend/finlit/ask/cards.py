@@ -217,7 +217,7 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
 _DEFINE = [re.compile(p, re.I) for p in (
     r"^(?:what|wat|wht)(?:'s|\s+is|\s+are)\s+(?:an?\s+|the\s+)?(?:meaning\s+of\s+|term\s+(?!deposits?\b|loans?\b|insurance\b|plans?\b|sheets?\b|structure\b|life\b|premium\b)|concept\s+of\s+)?(?P<t>[^?]{2,60}?)"
     r"(?:\s*,?\s*(?:and\s+)?(?:how\s+(?:is\s+it|are\s+they|is\s+this)\s+(?:calculated|measured|computed|worked\s+out|read)|how\s+does\s+it\s+work|"
-    r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
+    r"why\s+(?:does\s+it|do\s+they|is\s+it)\s+(?:matter|important)|why\s+(?:do|would|should)\s+(?:i|you|we|one)\s+need\s+(?:it|one|them|this)|explained\s+(?:simply|in\s+plain\s+words)|in\s+plain\s+words|"
     r"(?:explained\s+)?with\s+an?\s+(?:simple\s+|investing\s+|real\s+|everyday\s+)?example))?\s*\??$",
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
     # the qualitative shape's follow-up (24 Dec 2026): "How is P/E worked out?" is the entry's formula, read on its definition card
@@ -280,7 +280,25 @@ def define_term(question: str) -> Optional[Dict[str, Any]]:
                 t = term_of(m.group("t")) or term_written_otherwise(m.group("t"))
                 if t and (t.get("example") or not re.search(r"\bexample\b", q, re.I)):   # an example asked for and none kept: no card
                     return t
+    plain = _IN_CONTEXT.sub(r"\1", q)               # "What is GMP in an IPO?" is "What is GMP?" (the coordinator, 28 Dec 2026, #2873 point B)
+    if plain != q and not re.search(r"\b(?:[A-Z][a-z]+|US|UK|EU|USA)\b|\b(?:now|today|currently|this|last|next)\b", _IN_CONTEXT.match(q).group(2)):
+        t = define_term(plain)                       # a place or a time asks the level ("the repo rate in India"), never the meaning
+        if t and _context_is_its_own(_IN_CONTEXT.match(q).group(2), t):
+            return t                                 # "in an IPO": GMP's own meaning names IPOs; never "the lock-in period for ELSS funds"
     return None
+
+
+def _context_is_its_own(context: str, t: Dict[str, Any]) -> bool:
+    """Whether every word of a question's context ("in an IPO", "of a stock") is in the term's own Glossary meaning, so the context asks
+    nothing the meaning does not already say. Pure."""
+    said = {w.lower().rstrip("s")[:5] for w in re.findall(r"[A-Za-z]{2,}", " ".join(str(t.get(k) or "") for k in ("term", "meaning")))}
+    words = [w for w in re.findall(r"[A-Za-z&]{2,}", context) if w.lower() not in ("in", "for", "of", "during", "when", "on", "an", "the")]
+    return bool(words) and all(w.lower().rstrip("s")[:5] in said for w in words)
+
+
+_IN_CONTEXT = re.compile(r"^((?:what|wat)(?:'s|\s(?:is|are))\s(?:an?\s|the\s)?[^?\s]{2,30}(?:\s[^?\s]{2,30})?|what\sdoes\s(?:an?\s|the\s)?"
+                         r"[^?\s]{2,30}(?:\s[^?\s]{2,30})?\smean)\s((?:in|for|of|during|when|on)\s(?:an?\s|the\s)?[^?\s]{2,30}(?:\s[^?\s]{2,30}){0,2})"
+                         r"\s?\?$", re.I)
 
 
 def two_terms(question: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:

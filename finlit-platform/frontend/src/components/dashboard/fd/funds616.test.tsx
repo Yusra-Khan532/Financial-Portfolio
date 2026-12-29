@@ -131,7 +131,7 @@ describe("task #616 pack 06 · wiring and styles", () => {
     expect((FD_BY as Record<string, unknown>).funds).toBeUndefined();
     expect(fdRows(fdPreset("funds"), () => true).map((r) => r.id)).not.toContain("funds");
     const dash = read("pages/Dashboard.tsx");
-    expect(dash).toContain("strip={has(PLAN_FOR_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined}");
+    expect(dash).toContain("strip={has(PLAN_FOR_FUND_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined}");
   });
   it("its rules sit under .fd and its classes are fd- prefixed", () => {
     const css = read("components/dashboard/fd/fd.css"), block = css.slice(css.indexOf("(pack 06): Your funds this week"));

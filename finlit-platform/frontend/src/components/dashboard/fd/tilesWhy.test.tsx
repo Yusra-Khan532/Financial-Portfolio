@@ -12,7 +12,7 @@ const M: TileMoney = { today: 1200, todayPct: 0.1, rose: 3, shares: 4, known: 4,
 const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
 const no = (status: number, wait?: number) => new Response("{}", { status, headers: wait ? { "Retry-After": String(wait) } : {} });
 let feed: () => Response | Promise<Response>, asked = 0;
-const show = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><FiveFigures money={M} alerts={{ nNew: 0, own: 0, month: 0, ready: true }} follow={["TCS"]} shown={() => true} onGo={() => undefined} /></MemoryRouter></QueryClientProvider>);
+const show = () => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><FiveFigures money={M} alerts={{ unread: 0, own: 0, month: 0, ready: true }} follow={["TCS"]} shown={() => true} onGo={() => undefined} /></MemoryRouter></QueryClientProvider>);
 const tile = () => screen.getByText("Results and IPO").closest(".fd-bt") as HTMLElement;
 const pass = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
 
