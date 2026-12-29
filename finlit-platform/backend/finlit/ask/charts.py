@@ -82,7 +82,7 @@ def financials(env: Dict[str, Any], args: Dict[str, Any]) -> Optional[Dict[str, 
         if key:
             vals = [_num(v) for v in rows[key]][-len(periods):]
             if len(vals) == len(periods) and _enough(vals):
-                series.append({"name": name, "values": vals})
+                series.append({"name": "Total income" if key == "total_income" else name, "values": vals})
     if not series:
         return None
     sym, period = _sym(d, args), "quarterly" if d.get("period") == "quarterly" else "yearly"

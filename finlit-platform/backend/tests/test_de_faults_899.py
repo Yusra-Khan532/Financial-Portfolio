@@ -21,6 +21,7 @@ def _t(period, periods, ends, rows):
 
 
 def _section(bs_rows, pl_rows, q=None):
+    pl_rows = {"tax": [0.0] * 3, **pl_rows}   # a line more, as every full report holds (a table with revenue and net profit alone is the second source's, whose figure is total income: task #944)
     return {"yearly": {"bs": _t("yearly", Y3, E3, bs_rows), "pl": _t("yearly", Y3, E3, pl_rows)}, "quarterly": {"pl": q} if q else {}}
 
 

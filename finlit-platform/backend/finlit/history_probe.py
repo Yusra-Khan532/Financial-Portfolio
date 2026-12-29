@@ -86,8 +86,9 @@ async def probe(client, store, settings, symbols: Optional[List[str]] = None) ->
                                                    "periods": [pt.get("period") for pt in ((cf.get("cash_flow") or [{}])[0].get("history") or [])] if isinstance(cf, dict) else []}
                     if inst:
                         for basis in ("consolidated", "standalone"):
-                            rows = upstox.income_rows(await up.statement(inst["isin"], "income-statement", basis, "yearly"))
+                            rows = upstox.income_rows(await up.statement(inst["isin"], "income-statement", basis, "yearly"), yearly=True)
                             row[f"upstox {basis} income"] = _span(rows)
+                            row[f"upstox {basis} years with revenue"] = [r["period_end"][:4] for r in rows if "revenueFromOperations" in r]   # task #944: read from the full statement
                             row[f"upstox {basis} net profit (Cr)"] = {r["period_end"][:4]: round(r.get("profitLossForPeriod", 0) / upstox.CRORE) for r in rows[-5:]}
                 except Exception as exc:
                     row["upstox error"] = str(exc)[:60]

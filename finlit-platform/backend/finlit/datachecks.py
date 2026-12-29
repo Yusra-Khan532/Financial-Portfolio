@@ -503,8 +503,8 @@ async def upstox_quarter(client: Any, sym: str, name: Optional[str], isin: Optio
         if not rows:
             return {"why": "the second source sent no quarterly results"}
         r = rows[-1]
-        rev, np_ = _f(r.get("revenueFromOperations")), _f(r.get("profitLossForPeriod"))
-        return {"periodEnd": str(r["period_end"])[:10], "totalIncome": rev / CRORE if rev is not None else None, "netProfit": np_ / CRORE if np_ is not None else None}
+        total, np_ = _f(r.get("income")), _f(r.get("profitLossForPeriod"))   # upstox.income_rows stores its "revenue" as what it is (#944)
+        return {"periodEnd": str(r["period_end"])[:10], "totalIncome": total / CRORE if total is not None else None, "netProfit": np_ / CRORE if np_ is not None else None}
     except Exception as exc:   # a refused token or a timeout: this company's quarter is not checked tonight, and the line says why
         return {"why": f"the second source did not answer ({type(exc).__name__})"}
 

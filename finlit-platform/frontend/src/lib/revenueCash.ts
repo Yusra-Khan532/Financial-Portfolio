@@ -124,7 +124,7 @@ export function buildYears(pl: Table | undefined, bs: Table | undefined, cf: Tab
   const rec = col(bs, "receivables"), inv = col(bs, "inventories"), fa = col(bs, "fixed_assets"), cw = col(bs, "cwip");
   return P.map((period, i): Year => {
     const revenue = rev[i], prev = i > 0 ? rev[i - 1] : null;
-    const revG = revenue != null && prev != null && prev > 0 ? (revenue / prev - 1) * 100 : null;
+    const revG = revenue != null && revenue > 0 && prev != null && prev > 0 ? (revenue / prev - 1) * 100 : null;
     const margin = revenue != null && revenue > 0 && ocf[i] != null ? ((ocf[i] as number) / revenue) * 100 : null;
     const fcf = fcfR[i] ?? (ocf[i] != null && capexR[i] != null ? (ocf[i] as number) + (capexR[i] as number) : null);   // capex is stored negative
     const rg = balanceGrowth(rec, i), ig = balanceGrowth(inv, i);

@@ -234,7 +234,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _days_bound(ratio_view)   # 22 Dec 2026: a days figure over ten years (receivables of 1,620 Cr on revenue of 12 Cr) is not shown, with its reason
     ratio_view.pop("_pe_loss", None)
     ratio_view.pop("_pe_loss_year", None)
-    sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
+    sanity.blank_ratio_view(ratio_view, pl, pl_q)   # task #940 (no revenue from operations) and task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
     _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
     groups_follow_latest(ratio_view)           # 27 Dec 2026: a group lists only ratios with a figure, whatever took one out (days bound, insurer, loss)
 

@@ -9,6 +9,7 @@ import { Link } from "react-router";
 import type { Events } from "../lib/api";
 import { Icon, ExtMark } from "../lib/icons";
 import { Plain } from "../components/Plain";
+import { BseLine, useBseHeld, type BseFilings } from "./BseHeld";
 import { ChartHelp } from "../components/ChartHelp";
 import { SectionHead } from "./Sections";
 import { buttonClass } from "../components/ui/Button";
@@ -28,16 +29,17 @@ export const timelineHref = (symbol: string) => `/news?co=${encodeURIComponent(s
 
 /** Task #470: the report's News and filings section is now a pointer: how many filings are held and the newest one's date, and a button that opens the
  *  Company timeline for the same company, where the filings, their filters, the presentations and the Sentiment analysis are. */
-export function NewsSection({ e, name, symbol }: { e?: Events; name: string; symbol: string }) {
+export function NewsSection({ e, name, symbol, bse }: { e?: Events; name: string; symbol: string; /** task #946: set for a company listed only on BSE (the page reads it) */ bse?: BseFilings | null }) {
   const fs = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
   const co = shortName(name);
+  const ex = bse ? "BSE" : "NSE";   // task #946: a company listed only on BSE files with BSE
   const nRoutine = fs.filter((f) => f.routine).length;
   const latest = fs.filter((f) => !f.routine).slice(0, 3);
   return (
     <section className="block nf-block nf-moved">
       {/* task #725 (change 57): the count line is a grey dot at the end of the section description, no longer a two-line note above the list */}
       <SectionHead id="news" no="News & filings" icon="notes" tier="basic" sub="Now on the News & filings page, under Results, IPO & news." noteTitle="What is held"
-        note={<>{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with NSE in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
+        note={<>{e ? (fs.length ? <>{fs.length} filing{fs.length === 1 ? "" : "s"} with {ex} in the feed{nRoutine > 0 ? ` (${nRoutine} routine)` : ""}, the newest on {dayMon(fs[0].date)}. </> : "No filings in the feed for this company yet. ") : null}
           The list with its filters, the investor presentations and the Sentiment analysis are on one page.</>} />
       <div className="card nf-go-card" id="announcements">
         <div className="nf-go-t">
@@ -49,15 +51,16 @@ export function NewsSection({ e, name, symbol }: { e?: Events; name: string; sym
             (no extra request), each with its date, its group and a link to the filing on NSE; the full list stays on the Company timeline */}
         {latest.length > 0 && (
           <>{/* task #725 (change 38): date, category and title in fixed columns under a header row; the category a small label */}
-          <div className="fx-fil-h" aria-hidden="true"><span>Date</span><span>Category</span><span>Filing (opens the document on NSE)</span></div>
+          <div className="fx-fil-h" aria-hidden="true"><span>Date</span><span>Category</span><span>Filing (opens the document on {ex})</span></div>
           <ol className="nf-latest3 fx-fil" aria-label={`The ${latest.length} latest filings of ${co}`}>
             {latest.map((f) => { const href = safe(f.link); return (
               <li key={f.date + (f.time || "") + f.description.slice(0, 40)}>
                 <time dateTime={f.date}>{dayMon(f.date)}</time><span className="nf-l3-g">{GROUP[f.group]?.short ?? GROUP[f.group]?.label}</span>
-                <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on NSE)`}>{f.title}<ExtMark /></a> : <span title={f.title}>{f.title}</span>}</span>
+                <span className="nf-l3-t">{href ? <a href={href} target="_blank" rel="noopener noreferrer" title={`${f.title} (the filing on ${ex})`}>{f.title}<ExtMark /></a> : <span title={f.title}>{f.title}</span>}</span>
               </li>); })}
           </ol></>)}
-        {latest.length > 0 && <p className="faint nf-l3-src">Source: the company's filings with NSE, newest first; routine filings are left out here.</p>}
+        {latest.length > 0 && <p className="faint nf-l3-src">Source: the company's filings with {ex}, newest first; routine filings are left out here.</p>}
+        <BseLine b={bse} />
       </div>
     </section>
   );
@@ -80,6 +83,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup, Chip =
   const [open, setOpen] = useState<Set<string>>(() => new Set());   // the filings whose whole text is open
   const card = useRef<HTMLDivElement>(null);
   const sentOf = useSymbolSentiment(symbol);   // task #365: each filing's sentiment score, matched by its link, else its date and title
+  const bse = useBseHeld(symbol);   // task #946
   const held = useMemo(() => sortFilings(e?.announcements ?? []), [e]);
   if (!e) return null;
   // the timeline's filters first; `i` (the first six) is counted again over what is left, so "Show all" opens the rest of the narrowed list
@@ -96,7 +100,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup, Chip =
   const months = [...new Set(rowsAll.map((f) => f.date.slice(0, 7)))];
   const keyOf = (f: Filing) => f.date + (f.time || "") + f.description.slice(0, 40);
   const flip = (k: string) => setOpen((o) => { const n = new Set(o); if (n.has(k)) n.delete(k); else n.add(k); return n; });
-  const plain = filingsPlain(shortName(name), held, e.actions);   // the summary describes every filing held, whatever the filters
+  const plain = filingsPlain(shortName(name), held, e.actions, !!bse);   // the summary describes every filing held, whatever the filters
   const tiles = highlights(fs, e.actions);
   const nInView = rows.length;   // as the pack: the filings on screen now ("8 filings" before Show all, "9" for Shares & fund raising)
   const toggleAll = () => {
@@ -105,6 +109,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup, Chip =
   };
   return (
     <div className="nf-block nf-body">
+      <BseLine b={bse} />
       {plain && <Plain>{plain}</Plain>}
       {tiles.length > 0 && <>
         <p className="nf-cap label">Latest in each group</p>
@@ -136,7 +141,7 @@ export function CompanyFilings({ e, name, symbol, filter, group, onGroup, Chip =
           {held.length > 0 && !rowsAll.length && <p className="muted nf-none">No filing of this company matches these filters. Widen the dates, the sentiment or the type{nRoutine > 0 && !routine ? ", or show the routine filings" : ""}.</p>}
         </div>
         {g === "all" && live.length > FIRST && <button type="button" className="nf-all" aria-expanded={all} onClick={toggleAll}>{all ? "Show fewer" : `Show all ${live.length}`}</button>}
-        <p className="faint nf-foot">Source: NSE corporate announcements, as filed by the company. FinLit sorts them into groups; the exchange's own category is under each title. Times are IST.</p>
+        <p className="faint nf-foot">Source: {bse ? "BSE" : "NSE"} corporate announcements, as filed by the company. FinLit sorts them into groups; the exchange's own category is under each title. Times are IST.</p>
       </div>
       {symbol && <FilingScores symbol={symbol} name={shortName(name)} />}
     </div>
