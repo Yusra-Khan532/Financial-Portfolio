@@ -93,6 +93,10 @@ describe("ETF portfolio", () => {
     const T = F.reduce((a, r) => a + r.q * r.p, 0), v = (F.reduce((a, r) => a + r.q * r.p * r.ter, 0) / T).toFixed(2);
     expect(d.text()).toContain(`${v}%`);
   });
+  it("a gold ETF whose file lists only its cash still reads as gold, as the server counts it", () => {
+    const rows = dataOf("etf", made({ n: 1, etfs: 5 })).eti!.rows, gold = rows.find((r) => r.ty === "Gold")!;
+    expect(gold.mix).toEqual([["Gold", 100]]); expect(rows.find((r) => r.ty === "Indian shares")!.mix).toEqual([["Indian shares", 99], ["Overnight lending and debt", 1]]);
+  });
   it("T3: an ETF the Nifty 500 hardly explains reads Own market, not calm", () => {
     const d = show("etf", { n: 1, etfs: 2 }, "risk"), gold = [...d.root.querySelectorAll("tr")].find((r) => /Gold/.test(r.textContent ?? "") && /Own market/.test(r.textContent ?? ""));
     expect(gold, "gold row").toBeTruthy(); expect(gold!.textContent).not.toMatch(/sensitive/);
@@ -100,6 +104,18 @@ describe("ETF portfolio", () => {
 });
 
 describe("all four pages", () => {
+  it("every bar and dot has its colour: nothing is drawn with a colour that is not there", () => {
+    for (const [p, V] of [["all", [""]], ["equity", ["portfolio", "diversification", "risk"]], ["mf", ["funds", "mix", "risk"]], ["etf", ["etfs", "inside", "risk"]]] as const)
+      for (const v of V) expect(show(p, { n: 12, funds: 4, etfs: 5 }, v).root.innerHTML.match(/(background|color|fill|stroke)[:=]"?(undefined|null|NaN)|var\(undefined/g), `${p} ${v}`).toBeNull();
+  });
+  it("a very small holding says under 0.1%, short enough for its column", () => {
+    const d = show("equity", { n: 3 }, "portfolio", "shares", (m) => { any(m.state).portfolio.holdings.forEach((h: { qty: number }, i: number) => { h.qty = i ? 100000 : 1; }); });
+    expect(d.text()).toContain("under 0.1%"); expect(d.text()).not.toContain("under 0.1% of list");
+  });
+  it("six funds and their index are drawn so that a phone can lie them on their side", () => {
+    expect(show("mf", { n: 1, funds: 9 }, "risk", "fall").root.querySelector(".ff.many .fallbars")!.children.length).toBe(8);
+    expect(show("mf", { n: 1, funds: 3 }, "risk", "fall").root.querySelector(".ff.many")).toBeNull();
+  });
   it("S6: counts and grammar follow the number", () => {
     for (const n of [1, 2]) for (const p of ["all", "equity", "mf", "etf"] as const) { const t = show(p, { n, funds: n, etfs: n }).text(); expect(t, p).not.toMatch(/(?<![\d.,])1 (shares|funds|ETFs|sizes|sectors|companies|holdings|things)\b(?! (hold|to))|same than|(?<![\d.,])[2-9] (share|fund|ETF|company)\b(?![- ’'])/); }
   });

@@ -52,7 +52,7 @@ export function made(o: Made) {
     rest: ans<EqRest>("equity", "rest", o.n ? {
       page: { week: "2026-12-24", symbols: syms, unknown: [], noPrices: [], meta: Object.fromEntries(S.map((x) => [x.s, { name: x.n, sector: x.sec, size: SIZE[x.z], mcap_cr: 1000, nse: { macro_sector: x.sec, sector: x.sec, industry: x.ind } }])),
         page: thin || o.n < 2 ? null : { order: syms, corr, score: spread, avg_with_rest: Object.fromEntries(S.map((x, i) => [x.s, r2(0.35 + wave(i, 16) * 0.2)])) },
-        styleTilt: { parts: ["Growth & Profitability", "Valuation", "Quality", "Risk", "Short-term technical view", "Long-term technical view"].map((part, i) => ({ part, avgPercentile: 40 + i * 6, wording: "Near the middle of all companies" })) } } as unknown as EqRest["page"],
+        styleTilt: { parts: ["Growth & Profitability", "Valuation", "Quality", "Risk", "Short-term technical view", "Long-term technical view"].map((part, i) => ({ part, avgPercentile: 40 + i * 6, wording: ["faster-growing, more profitable companies", null, "lower-quality companies", "higher-risk companies", "stocks in short-term downtrends", null][i] })) } } as unknown as EqRest["page"],
       risk: { ...riskView(() => 100 / o.n), byValue: o.bare === "qty" ? null : riskView(listShare) } as EqRest["risk"],
       trend: { locked: false, perShare: {} },
       score: { locked: false, needsQuantities: o.bare === "qty", basis: o.bare === "qty" ? "equal" : "value", valued: o.n, of: o.n, total: un(63), totalWhy: thin ? "Too few shares have a score yet." : null, benchmark: "NIFTY 50", band: "Average", unknown: [],

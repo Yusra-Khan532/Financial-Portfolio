@@ -57,3 +57,16 @@
   --faint: inherit; --s1: inherit; --s2: inherit; --s3: inherit; --gold: inherit; --gold-soft: inherit; --gain: inherit; --loss: inherit; --line: inherit; --btn-fg: inherit;
   --k1: inherit; --k2: inherit; --k3: inherit; --k4: inherit; --c1: inherit; --c2: inherit; --c3: inherit; --c4: inherit; --c5: inherit;
 }
+/* the size names in a heading: Firefox breaks the line only between boxes, and without this they ran over the next heading on a tablet */
+:is(#content.pf-pages, #pf-layer) .mxh em { display: inline-block; }
+/* figures the design's own list does not have: seven or more falls on a phone lie on their side, as the design draws two of them on a wide screen; the ETF table keeps the width it has at 1280 (it scrolls); a long risk word goes on two lines */
+@media (max-width: 700px) {
+  :is(#content.pf-pages, #pf-layer) .ff.many .fallbars { grid-auto-flow: row; grid-auto-columns: auto; border-top: 0; gap: 12px; }
+  :is(#content.pf-pages, #pf-layer) .ff.many .fallbars > div { grid-template-columns: 116px minmax(0, 1fr); justify-items: start; text-align: left !important; gap: 0 12px; align-items: center; }
+  :is(#content.pf-pages, #pf-layer) .ff.many .fallbars > div > b { grid-area: 1 / 1; }
+  :is(#content.pf-pages, #pf-layer) .ff.many .fallbars > div > span { grid-area: 2 / 1; }
+  :is(#content.pf-pages, #pf-layer) .ff.many .fallbars .hb { grid-area: 1 / 2 / 3 / 3; display: flex; align-items: center; gap: 8px; width: calc(100% - 52px); height: auto; }
+  :is(#content.pf-pages, #pf-layer) .ff.many .fallbars .hb i { height: 22px !important; width: var(--w); --r-ctl: 0 8px 8px 0; flex: none; }
+}
+@media (min-width: 701px) and (max-width: 1279px) { #content.pf-pages .tw[data-tw="etf"] table { min-width: 1180px !important; } #content.pf-pages .tw[data-tw="etf"] .ppc { padding-inline: 5px !important; } }
+#content.pf-pages .tw[data-tw="er"] td .rc.rk1 { white-space: normal; max-width: 100%; }

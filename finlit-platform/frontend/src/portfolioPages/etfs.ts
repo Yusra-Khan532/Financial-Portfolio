@@ -44,7 +44,7 @@ export function insideEtfs(x: Inside | undefined, nameOf: (s: string) => string,
   for (const [k, c] of Object.entries(look ?? {})) { const [a, z] = k.split("|"); c.stocks.forEach((s) => { place.set(s.symbol ?? s.name, [a, z === "Unsized" ? "" : z]); }); }
   const row = (e: NonNullable<Inside["etfs"]>[number]): MixRow => {
     const k = e.type.key, t = TYPE[k], sp = e.split, eq = (sp?.equity ?? 0) + (sp?.other ?? 0), low = (sp?.debt ?? 0) + (sp?.cash ?? 0), per = x.perEtf?.[e.symbol], mac = ownMacro(per?.macro), shares = Object.values(per?.size ?? {}).reduce((a, b) => a + b, 0), rest = Math.max(0, 1 - shares);
-    const main = k === "debt" || k === "liquid" ? LOW : t, loaded = !!filed.get(e.symbol) || !holdsShares(e.symbol), p = main !== LOW && eq + low > 0 ? parts([eq, low], 100, 0) : [100, 0];
+    const main = k === "debt" || k === "liquid" ? LOW : t, loaded = !!filed.get(e.symbol) || !holdsShares(e.symbol), metal = k === "gold" || k === "silver", p = main !== LOW && eq + low > 0 && !(metal && low > eq) ? parts([eq, low], 100, 0) : [100, 0]; // a metal ETF whose file shows mostly cash was misread: it counts wholly as its metal, as on the server (calc.asset_mix)
     const mix = loaded ? ([[main, p[0]], [LOW, p[1]]] as [string, number][]).filter((r, i) => r[1] > 0 && (i === 0 || main !== LOW)) : null;
     return { n: nameOf(e.symbol), w: nr(weightOf(e.symbol), 1) ?? 0, ty: t, mac, mix, sz: !loaded ? null : k === "abroad" ? "Listed abroad" : per && shares > 0 ? sizeParts(per.size, rest > 0.004 ? [["Cash", rest]] : []) : k === "indian" ? "Not read yet" : "No companies", big: biggest(mac) };
   };
