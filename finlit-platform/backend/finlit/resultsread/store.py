@@ -21,7 +21,7 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .. import finedge_end as FE
+from .. import finedge_end as FE, share_classes
 from ..kpireg import bank_pl as BPL
 from ..kpireg import insurer_pl as IPL
 from ..kpireg import nbfc_pl as NPL
@@ -228,7 +228,10 @@ async def supplement(store: Any, symbol: str, bundle: Dict[str, Any], today: Opt
         part = bundle.get(STATEMENT)
         provider = list(part.get("financials") or []) if isinstance(part, dict) else []
         async with store.pool.acquire() as conn:
-            frows = await rows_for(conn, symbol, basis)
+            for sym in share_classes.same_company(symbol):       # task #956: a company with two share classes may have filed under either
+                frows = await rows_for(conn, sym, basis)
+                if frows:
+                    break
         merged, done = merge(provider, frows) if frows else (provider, {"filled": [], "changed": []})
         mark = provider_mark(provider, done, today)
         if mark:

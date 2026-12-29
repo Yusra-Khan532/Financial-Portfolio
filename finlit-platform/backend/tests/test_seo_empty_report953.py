@@ -100,3 +100,51 @@ async def test_a_company_with_a_settled_share_count_keeps_its_figures_held_back(
     assert not {"pe", "pb"} & {k for k, m in f["metrics"].items() if m.get("v") is not None}
     if source != "stored report":
         assert "high52" not in f and f["metrics"]["market_cap"] == {"v": round(f["price"] * 10_00_00_000 / 1e7, 2), "p": "Today"}
+
+
+@pytest.mark.parametrize("source", ["stored report", "kept record", "score row", "kept record beside an empty report"])
+async def test_a_company_with_two_share_classes_keeps_its_multiples_held_back(monkeypatch, source):
+    """The same for task #956: P/B and EV/EBITDA rest on one class only, on whichever way the facts are read."""
+    from datetime import date
+    from finlit import share_classes as SC
+    monkeypatch.setitem(SC._OF, "EMPTY", SC.Classes("Example Dress", {"EMPTY": 10_00_00_000, "EMPTYDVR": 1_00_00_000}, date(2026, 12, 28), date(2999, 1, 1)))
+    report = copy.deepcopy(sections())
+    have = {m["key"] for m in report["summary"]["keyMetrics"]}
+    report["summary"]["keyMetrics"] += [{"key": k, "value": v, "period": "TTM"} for k, v in (("pb", 2.5), ("ev_ebitda", 11.0)) if k not in have]
+    full = seofacts.build(report)
+    full["metrics"].setdefault("ev_ebitda", {"v": 11.0, "p": "TTM"})
+    assert full["metrics"]["pb"]["v"] and full["metrics"]["ev_ebitda"]["v"] and score_row()["pb"], "the figures are there to hold back"
+    kw = {"stored report": {"reports": {"consolidated": report}}, "kept record": {"kept": {"consolidated": full}}, "score row": {"score": score_row()},
+          "kept record beside an empty report": {"reports": {"consolidated": empty()}, "kept": {"consolidated": full}}}[source]
+    f = await facts(**kw)
+    assert f["metrics"], "the other figures stay"
+    assert not {"pb", "ev_ebitda"} & {k for k, m in f["metrics"].items() if m.get("v") is not None}
+
+
+@pytest.mark.parametrize("added,robots", [(True, "noindex"), (False, "index")])
+async def test_an_added_share_with_an_empty_report_is_noindex_and_says_why(added, robots):
+    """Task #955 lays "waiting" over the record that holds this task's reason: both reach the page."""
+    class Page(Conn):
+        async def fetchrow(self, q, *a):
+            if "FROM companies" in q:
+                return {"name": "Example Dress Ltd", "sector": "Garments", "has_consolidated": True, "added": added}
+            return await super().fetchrow(q, *a)
+
+    class Acquired:
+        async def __aenter__(self):
+            return Page(reports={"consolidated": empty()})
+
+        async def __aexit__(self, *_a):
+            return False
+
+    pool = type("Pool", (), {"acquire": lambda _s: Acquired()})()
+    app = type("App", (), {"state": type("State", (), {"store": type("Store", (), {"pool": pool})()})()})()
+    seo._cache.pop("EMPTY", None)
+    try:
+        name, sector, f, group = await seofacts.page(app, "EMPTY")
+    finally:
+        seo._cache.pop("EMPTY", None)
+    assert f == {"missing": "its last load, on 27 Dec 2026, brought no figures that this page can show.", **({"waiting": True} if added else {})}
+    page = seo.render_company(BASE, "EMPTY", name, sector, f, group)
+    assert page.robots == robots and ("noindex" in page.head) is added
+    assert "No figures are shown for Example Dress yet: its last load, on 27 Dec 2026" in page.body

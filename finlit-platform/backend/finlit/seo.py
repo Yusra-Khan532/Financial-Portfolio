@@ -1056,7 +1056,7 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     meta, prof, quote_ = s.get("meta") or {}, s.get("profile") or {}, s.get("quote") or {}
     dq = s.get("dataQuality") or {}
-    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
+    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("legalName") or prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
                            "basic": prof.get("subIndustry") or prof.get("sector"), "macro": prof.get("macroSector"), "website": prof.get("website"),
                            "statement": meta.get("statement") or dq.get("statement"), "built": str(meta.get("generatedAt") or "")[:10] or None,
                            "priceAsOf": dq.get("priceAsOf"), "fundamentalsAsOf": dq.get("fundamentalsAsOf"), "isBank": bool(dq.get("isBank"))}
@@ -1307,6 +1307,7 @@ DESC_MAX_COMPANY = 155
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
+    waiting = bool(f.get("waiting"))           # task #955: a share FinLit added itself, without statements yet: noindex until it has them
     missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
     if missing:
         f = {}
@@ -1385,7 +1386,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
     card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
-    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
+    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, not waiting, ld, "article", share_pictures.address(card), follow=waiting), body,
+                    "noindex" if waiting else "index", title, card=card, follow=waiting)
 
 
 NEAR_TERMS = 6
