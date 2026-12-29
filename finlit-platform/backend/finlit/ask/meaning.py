@@ -393,6 +393,56 @@ def _executor():
     return _pool["x"]
 
 
+def _turn_run(fn):
+    """Run fn on the search's one thread while holding the one-at-a-time turn, which the caller has taken (_busy.acquire). The turn is
+    released exactly once on every path: when fn ends, when submit() fails (raised here), or when the future is cancelled before fn starts
+    (a done callback), whoever cancels it. Returns the concurrent future."""
+    once = threading.Lock()
+    done = [False]
+
+    def release() -> None:
+        with once:
+            if not done[0]:
+                done[0] = True
+                _busy.release()
+
+    def work():
+        try:
+            return fn()
+        finally:
+            release()
+    try:
+        fut = _executor().submit(work)
+    except BaseException:
+        release()
+        raise
+    fut.add_done_callback(lambda f: release() if f.cancelled() else None)
+    return fut
+
+
+async def turn_call(fn, default=None):
+    """fn() on the search's one thread, its result awaited; `default` when the turn is taken (another question is worked out) or fn fails.
+    A cancel is passed on; the turn is released on every path (_turn_run)."""
+    try:
+        if not _busy.acquire(blocking=False):
+            return default
+    except Exception:  # noqa: BLE001
+        return default
+    try:
+        fut = _turn_run(fn)
+    except Exception:  # noqa: BLE001
+        log.exception("meaning work could not start")
+        return default
+    try:
+        return await asyncio.wrap_future(fut)
+    except asyncio.CancelledError:
+        fut.cancel()                               # not started: the done callback releases the turn; running: fn releases it when it ends
+        raise
+    except Exception:  # noqa: BLE001
+        log.exception("meaning work failed")
+        return default
+
+
 async def nearest(question: str, n: int = 5, kinds: Optional[Iterable[str]] = None) -> List[Row]:
     """[(kind, page, row question, score)], one best score per row, best first; only rows of `kinds` when given (filtered before the best n
     are chosen; default all kinds). [] on anything that goes wrong. Never raises (a cancel is passed on).
@@ -402,33 +452,11 @@ async def nearest(question: str, n: int = 5, kinds: Optional[Iterable[str]] = No
     try:
         if not available():
             return []
-        if not _busy.acquire(blocking=False):      # another question is being worked out: word matching goes on
-            return []
     except Exception:
         log.exception("meaning search failed for one question")
         return []
     kinds = list(kinds) if kinds is not None else None
-
-    def work() -> List[Row]:
-        try:
-            return search(question, n, kinds=kinds)
-        finally:
-            _busy.release()
-    try:
-        fut = _executor().submit(work)
-    except Exception:
-        _busy.release()
-        log.exception("meaning search could not start")
-        return []
-    try:
-        return await asyncio.wrap_future(fut)
-    except asyncio.CancelledError:
-        if fut.cancel():                           # it never started: work() will not run, so the turn is released here
-            _busy.release()
-        raise
-    except Exception:
-        log.exception("meaning search failed for one question")
-        return []
+    return await turn_call(lambda: search(question, n, kinds=kinds), [])
 
 
 def same_meaning(a: Row, b: Row) -> bool:

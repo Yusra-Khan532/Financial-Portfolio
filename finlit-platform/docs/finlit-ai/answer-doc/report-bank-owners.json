@@ -678,7 +678,7 @@
   },
   {
    "kind": "nothold",
-   "text": "FinLit doesn't hold the money that flowed into or out of bank shares each month, for foreign investors or for mutual funds."
+   "text": "FinLit doesn't hold the money that flowed into or out of bank shares alone: NSDL reports foreign investors' flows for financial services as a whole each fortnight (finlitventures.com/fii-dii), and mutual funds' flows are not published by sector."
   },
   {
    "kind": "sources",
