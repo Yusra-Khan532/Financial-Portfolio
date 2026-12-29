@@ -1146,8 +1146,8 @@ def _have_line(question: str, subject_said: bool = False) -> str:
     (answergeneral.tidy_not_held, the coordinator's #2873 review, point 4). "FinLit doesn't hold X." only when a search of the Glossary
     (terms and aliases) and of every Learn FAQ question finds nothing on X (found_on_pages); else the plain sentence, with that page linked
     by have_text (the coordinator, 28 Dec 2026, #2873 point B)."""
-    from .answergeneral import tidy_not_held
-    return tidy_not_held(_have_said(question, subject_said))
+    from .answergeneral import plain_gap, tidy_not_held
+    return plain_gap(question, tidy_not_held(_have_said(question, subject_said)))
 
 
 def _have_reply_line(question: str, subject_said: bool = False) -> str:
@@ -6663,6 +6663,22 @@ def meaning_formula_leads(lines: Sequence[str], question: str, company_line: str
     return ["From FinLit Learn:", line] + [x for x in rest if "(FinLit Glossary: " + str(t["term"]) not in x]
 
 
+_COMPANY_THING = re.compile(
+    r"\b(?:owners?|owns|owned|promoters?|shareholders?|shareholding|management|managers?|ceo|cfo|md|chairman|board|directors?|"
+    r"results?|earnings|sales|revenues?|profits?|margins?|ebitda|debt|borrowings?|plants?|factor(?:y|ies)|capacity|orders?|order book|"
+    r"backlog|dividends?|p/?e|valuation|market cap\w{0,12}|share price|stock price|shares?|stock|guidance|capex|subsidiar(?:y|ies)|"
+    r"auditors?|ratings?|customers?|clients?|casa|crar|cet1|capital adequacy|roce|roe|roa|npas?|liabilit(?:y|ies)|related-party|"
+    r"annual report|brsr|accounts|track record|insiders?|peers?|estimates|analysts?|brokers?|filings?)\b|"
+    r"\b(?:the|this|that|its|a) (?:company|bank|stock|firm|business|lender|insurer)(?:'s|’s)?\b|\bcompany(?:'s|’s)\b", re.I)
+
+
+def company_thing_asked(question: str) -> bool:
+    """Whether the question asks for a thing a company has (the coordinator, 28 Dec 2026, #2873): its owners, promoters, management,
+    results, sales, profit, margin, debt, plants, orders, dividend, P/E, share price. A commodity's price, a sector, the economy, a market
+    or a rule is never such a thing: "How are silver prices doing?" is never asked which company. Pure: tested."""
+    return bool(_COMPANY_THING.search(str(question or "")))
+
+
 async def company_faq_lead(gw: Any, lines: Sequence[str], question: str, until: float) -> bool:
     """Whether the line that would lead is a Learn FAQ whose own question names a company the question asked does not (the coordinator, 27 Dec
     2026: a company's FAQ never leads a question that names no company; COM-30 got La Opala's promoters). An unreadable company list means
@@ -7055,7 +7071,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         company_line = next((x for x in lines if x.startswith("- ")), "")
         company_led = not who and await company_faq_lead(gw, lines, question, until)
         meant = bool(meaning_asked(question))     # a question for a meaning is never asked back (the coordinator, 28 Dec 2026)
-        if company_led and not meant:              # another company's FAQ: ask which company, never answer with it
+        thing = company_thing_asked(question)      # only a thing a company has is asked back; a commodity, a sector, a rule never
+        if company_led and not meant and thing:    # another company's FAQ: ask which company, never answer with it
             return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
         place_gap = None
         rules = branch_rules()                     # the coordinator's ruling (28 Dec 2026, #2873): with the explained answers off the reply is
@@ -7120,6 +7137,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             not_asked = not_asked + off_subject
             if company_led and meant:                  # the meaning asked, never that company's FAQ: the Glossary's meaning and formula lead
                 lines, held_kept = meaning_formula_leads(lines, question, company_line), True
+            elif company_led and not thing:            # "How are silver prices doing?": that company's lines go (#2873)
+                lines = [x for x in lines if x != company_line]
             if not any(x.startswith("- ") for x in lines) and (not_asked or (not who and pack_answer(question))):
                 kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
                 kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept

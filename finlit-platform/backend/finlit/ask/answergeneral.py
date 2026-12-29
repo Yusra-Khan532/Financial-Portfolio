@@ -2344,6 +2344,26 @@ def tidy_not_held(line: str) -> str:
     return f"FinLit doesn't hold {x}."
 
 
+_HOW_ASKED = re.compile(r"^\s{0,3}(?:how\s(?:long|soon|do|does|did)|when|why)\b", re.I)
+_LOCK_ASKED = re.compile(r"\block-?\s?in\b|\blocked\b", re.I)
+
+
+def plain_gap_asked(question: str) -> bool:
+    """The coordinator (28 Dec 2026, #2873, point 3): a "how long / how do / when / why" question not held gets "FinLit doesn't hold an
+    answer to this question."; "FinLit doesn't hold <subject>." is only for a figure or a thing asked with what / how much / how many ("How
+    long does an IPO refund take?" never "FinLit doesn't hold an IPO refund."). How long a lock-in is asks a figure. Pure: tested."""
+    q = str(question or "")
+    return bool(_HOW_ASKED.search(q)) and not (re.match(r"^\s{0,3}how long\b", q, re.I) and _LOCK_ASKED.search(q))
+
+
+def plain_gap(question: str, line: str) -> str:
+    """The line, or the plain sentence where plain_gap_asked holds and the line names a subject not held. Pure: tested."""
+    line = str(line or "")
+    if plain_gap_asked(question) and line.startswith("FinLit doesn't hold ") and not line.startswith("FinLit doesn't hold an answer"):
+        return "FinLit doesn't hold an answer to this question."
+    return line
+
+
 def held_line(question: str, phrase: str, between: bool = False) -> str:
     """Line one of the honest document (the coordinator, 27 Dec 2026, 12:12): "FinLit doesn't hold <subject>.", never the old "does not
     hold a figure that answers this directly ...; nothing is guessed."; a difference: "FinLit doesn't hold a text on <it>."; no subject read:
@@ -2354,7 +2374,7 @@ def held_line(question: str, phrase: str, between: bool = False) -> str:
         return f"FinLit couldn't read {phrase or 'this figure'} just now; ask again in a few minutes."
     if not phrase:
         return "FinLit doesn't hold an answer to this question."
-    return f"FinLit doesn't hold a text on {phrase}." if between else tidy_not_held(f"FinLit doesn't hold {phrase}.")
+    return f"FinLit doesn't hold a text on {phrase}." if between else plain_gap(question, tidy_not_held(f"FinLit doesn't hold {phrase}."))
 
 
 # The coordinator's A4 (27 Dec 2026, 12:33): where a live FinLit page holds what is asked, the honest document gives that page and says so.

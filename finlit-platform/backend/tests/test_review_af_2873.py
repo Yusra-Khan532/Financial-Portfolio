@@ -218,3 +218,44 @@ def test_the_splitter_keeps_the_old_sentences():
     from finlit.ask.sentsplit import sentences
     assert sentences("One. Two!  Three\n4 x | five", lines=True, bars=True) == ["One.", "Two!", "Three", "4 x", "five"]
     assert sentences("6.17% in Nov. Prices rose.", "A-Z₹0-9", ".!?") == ["6.17% in Nov.", "Prices rose."]
+
+
+# The coordinator's third #2873 review (28 Dec 2026, 40 new questions): three replies worse.
+
+@pytest.mark.parametrize("asked,held,same", [
+    ("What is a demat account?", "How many demat accounts are there?", False),       # what X is never how many X
+    ("What is an IPO refund?", "How long does an IPO refund take?", False),
+    ("What is a promoter?", "Who are the promoters?", False),
+    ("What is a buyback?", "Why do companies buy back shares?", False),
+    ("What is the STT on F&O?", "How much is the STT on F&O?", True),                 # a rate or an amount, asked both ways
+    ("What is the CRR now?", "How much is the CRR?", True),
+])
+def test_the_shape_of_the_asking_must_agree_for_a_straight_faq(asked, held, same):
+    from finlit.ask import faqlead
+    assert faqlead.straight(asked, held) is same
+
+
+@pytest.mark.parametrize("q,thing", [
+    ("How are silver prices doing?", False), ("How is the steel sector doing?", False), ("What are the rules for F&O?", False),
+    ("How is the economy doing?", False), ("Who are the promoters?", True), ("What is the dividend?", True),
+    ("What is the share price?", True), ("How much debt does it carry?", True), ("What is its operating margin?", True),
+])
+def test_only_a_company_s_thing_is_asked_back(q, thing):
+    assert ladder.company_thing_asked(q) is thing
+
+
+@pytest.mark.parametrize("q,plain", [
+    ("How long does an IPO refund take?", True), ("When is the next Budget?", True), ("Why did the rupee fall?", True),
+    ("How do I know if a share is overvalued?", True), ("What is an IPO refund?", False), ("How much is the IPO refund fee?", False),
+    ("How many demat accounts are there?", False), ("How long is the ELSS lock-in?", False),
+])
+def test_a_how_when_or_why_question_gets_the_plain_honest_sentence(q, plain):
+    assert G.plain_gap_asked(q) is plain
+    line = G.plain_gap(q, "FinLit doesn't hold an IPO refund.")
+    assert (line == "FinLit doesn't hold an answer to this question.") is plain
+    assert G.plain_gap(q, "Demat account: an account.") == "Demat account: an account."       # an answer is never touched
+
+
+def test_how_long_an_ipo_refund_takes_is_never_said_as_an_ipo_refund_not_held(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder._have_line("How long does an IPO refund take?") == "FinLit doesn't hold an answer to this question."
