@@ -85,6 +85,10 @@ class TimeRule:
     # from this IST time until continue_until (due.catches_up_after_hours). The sector job: its 03:30 to 07:30 start fell in a night the server spent
     # out of memory, so the board would have stayed on the older session until the next morning. None: a missed morning waits for the next hours.
     catch_up_from: Optional[tuple[int, int]] = None
+    # 27 Dec 2026 (for #899, the coordinator: deep-auto's Saturday run of 26 Dec never started): the only start of the week. Inside these hours a due
+    # job of this rule takes the run-alone turn itself when it does not fit (Supervisor plan.weekly), as the sector build does in its own hours, so it
+    # gets its one weekly chance; never ahead of a job past its promise or one inside its own deadline hours. SATURDAY_NIGHT only.
+    weekly_chance: bool = False
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -271,7 +275,7 @@ def _saturday_night_next(t: datetime) -> datetime:
 
 
 SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
-                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)")
+                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)", weekly_chance=True)
 
 
 # Task #951 (27 Dec 2026, the owner's admin strip: "world-gdelt is overdue ... waiting: lab-flow needs the memory to itself"). Dhan's market feed
@@ -352,6 +356,10 @@ class Job:
     # members' daily-data jobs past its promise (rule (a) and CAPTURE_YIELDS_TO, with the two-hour guard), data-shadow when due, the sector job's
     # own hours (first_in), and the memory gate. 09:00-15:45 keeps the usual rules every day. It ends by date: after due_by nothing changes.
     first_off_market: bool = False
+    # 27 Dec 2026 (for #899, the coordinator's R1: doc-history read 0 files for days): a job that ends its own run at once for a waiting job that is
+    # late or near its promise (dochistory.waiting_for_me). Before it starts, every due light job that would be that urgent within its run
+    # (max_runtime_min) starts first and may take the run-alone turn itself (Supervisor: plan.first_before); then the run has its time.
+    steps_aside_for_urgent: bool = False
     # 22 Dec 2026 (for #899, the coordinator: price-sections 64.7 hours late, waiting to run alone while finedge-capture held the memory and sent
     # no request): a Redis key the job sets to the time of its latest provider request (epoch seconds). A due_by job's overdue standing (it is not
     # stopped for a run-alone job at night) holds only while it works: once it has run IDLE_YIELD_S and sent nothing for IDLE_YIELD_S, it steps
@@ -827,7 +835,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # weight_mb 110 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 97 MB over 20 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
         Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=110,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=DOC_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True,
-            max_attempts=5, probe="doc-history", min_gap_min=10,
+            max_attempts=5, probe="doc-history", min_gap_min=10, steps_aside_for_urgent=True,
             what="FinLit AI's filing history (task #560): the last 8 quarters of results filings, investor presentations and call transcripts, plus annual "
                  "reports and investor-day / analyst-meet decks, of the 500 largest companies, found in the filings FinLit stores (and NSE's list for older "
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "

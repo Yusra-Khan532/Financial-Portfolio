@@ -542,10 +542,15 @@ def _story(b: _Base) -> str:
         return f"A business was sold or separated after {y.first}, so the years are not like for like. In {y.last} {b.short} had {word} of {x.c(top)} and {y.profit()}."
     p = x.pct(top)
     t = y.times(top)
-    if y.joined:                        # a rise with a merger in it is told as two amounts, never as growth
+    if y.joined:                        # a rise with a merger in it is never called growth
         if (x.v("np") or 0) > 0 and (x.v("np", "then") or 0) > 0 and not y.bent and NOT_ALIKE.search(y.joined):          # both amounts in line one; the years that differ go to the scope
-            return (f"{F.whose(b.name)} {word} went from {x.c(top, 'then')} in {y.first} to {x.c(top)} in {y.last}, and its net profit from {x.c('np', 'then')} to {x.c('np')}. "
-                    f"{NOT_ALIKE.sub(', so not all of the rise is growth.', y.joined)}")
+            tn = y.times("np")
+            tail = NOT_ALIKE.sub(", so not all of the rise is growth.", y.joined)
+            if t and tn:                    # how many times as much, both lines: the growth asked for, with the merger beside it; the first year's amounts stand in the table
+                short = f"{F.whose(b.name)} {word} in {y.last} was {t} the {y.first} figure, at {x.c(top)}, and its net profit {tn}, at {x.c('np')}. {tail}"
+                if D.words_in(short, y.own.cells) <= F.VERDICT_WORDS:
+                    return short
+            return f"{F.whose(b.name)} {word} went from {x.c(top, 'then')} in {y.first} to {x.c(top)} in {y.last}, and its net profit from {x.c('np', 'then')} to {x.c('np')}. {tail}"
         return f"{F.whose(b.name)} {word} {'were' if word == 'sales' else 'was'} {x.c(top)} in {y.last} and {x.c(top, 'then')} in {y.first}. {y.joined}"
     lead = f"{F.whose(b.name)} {word} in {y.last} were {t} the {y.first} figure" if t and word == "sales" else f"{F.whose(b.name)} {word} in {y.last} was {t} the {y.first} figure" if t else \
         (f"{F.whose(b.name)} {word} {y.moved(top, True)}" if p >= 100 * (MANY - 1) else f"{F.whose(b.name)} {word} {F._moved(p)} {x.by(top)} from {y.first} to {y.last}") if p is not None else f"{b.name} had {word} of {x.c(top)} in {y.last}"
@@ -627,6 +632,29 @@ def change(who: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     return b.finish("change", verdict, f"{b.name}, {y.last} against {y.first}; {x.q['basis']}.{less}{alike}", blocks, follow)
 
 
+_COMES_FROM = re.compile(r"\bwhere\b.{0,50}\b(?:revenue|sales|money|income)\b.{0,20}\b(?:comes? from|made|earned)\b|\b(?:most|bulk|largest (?:part|share)) of (?:its|their|the company's) (?:revenue|sales|income)\b", re.I)
+
+
+_OTHER_SPLIT = re.compile(r"\b(?:abroad|overseas|exports?|countr(?:y|ies)|regions?|customers?|clients?)\b", re.I)          # a split a segment table doesn't answer
+
+
+def asks_source(question: str) -> bool:
+    """Whether a question about what a company does also asks where its revenue comes from (COM-01)."""
+    return bool(_COMES_FROM.search(question or "")) and not _OTHER_SPLIT.search(question or "")
+
+
+def _comes_from(b: "_Base", main: Dict[str, Any]) -> str:
+    """The largest segment and its part of the segments' revenue, from the company's own table; else that it isn't read. `main`:
+    answerfacts.main_part, with "broke" when the read failed."""
+    if main.get("broke"):
+        return "FinLit couldn't read how its revenue splits by business just now."
+    if not main.get("held") or not main.get("share") or not main.get("segment"):
+        return "FinLit hasn't read how its revenue splits by business."
+    src = b.doc.source(f"{b.name}, revenue by segment, from its own filing", link=f"/stocks/{b.who['symbol']}")
+    b.doc.put("main", D.cell(float(main["share"]), "pct", str(main.get("label") or ""), src))
+    return f"Its largest segment is {main['segment']}, with {{main}} of its segments' revenue in {main.get('label')}."
+
+
 def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks")) -> Optional[Dict[str, Any]]:
     """The company on one page: what it does, its size, how it has grown, its latest quarter, its two sides. None without its years."""
     b = _Base(who, whole=True)
@@ -652,6 +680,10 @@ def overview(who: Dict[str, Any], sides: Tuple[str, str] = ("Strengths", "Risks"
         ([f"{lead} {size}{tail}.", *([f"{b.name} {size}{short}.", f"{b.name} {less}{short}."] if short != tail and lead == b.name else []), f"{lead} {size}. {now}.", f"{b.name} {size}. {now}.", f"{b.short} {size}. {now}."] if now else []) + [f"{b.name} {size}.", f"{b.name} {less}."]
     if cause:                                              # the reason is worth more than the year's size
         tries = [t for t in tries if cause in t and does in t] + ([f"{does} {now}{cause}."] if does else [t for t in tries if cause in t]) + [f"{b.name} {less}. {now}{cause}.", f"{b.name}: {now[0].lower()}{now[1:]}{cause}."] + tries
+    if isinstance(who.get("main"), dict):                  # where its revenue comes from was asked too: that part stands in line one, the quarter below
+        part = _comes_from(b, who["main"])
+        room = {**room, **b.doc.cells}
+        tries = ([f"{does} {part} It {size}.", f"{does} {part} It {less}.", f"{does} {part}"] if does else []) + [f"{lead} {size}. {part}", f"{b.name} {less}. {part}", f"{b.short} {less}. {part}"]
     verdict = next((t for t in tries if D.words_in(t, room) <= F.VERDICT_WORDS), f"{b.name} {less}.")
     points: List[Dict[str, Any]] = []
     if does and does not in verdict:

@@ -89,7 +89,7 @@ def test_what_finlit_has_names_what_was_asked_about():
     assert ladder.asked_about("What share of pharma revenue comes from US generics?") == ' on "What share of pharma revenue comes from US generics?"'
     assert ladder.asked_about("") == ""
     text, _ = ladder.have_text("What share of pharma revenue comes from US generics?", [])
-    assert text.startswith(ladder.HAVE_INTRO + ' on "What share of pharma revenue') and "Nothing is guessed" in text
+    assert text.startswith(ladder.HAVE_INTRO + ".") and "Nothing is guessed" in text  # wording changed on the coordinator's ruling (27 Dec 2026): no subject reads, no question quoted
 
 
 async def test_with_no_model_what_finlit_has_never_promises_a_written_answer():

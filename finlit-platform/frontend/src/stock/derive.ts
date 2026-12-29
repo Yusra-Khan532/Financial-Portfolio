@@ -1,5 +1,5 @@
 import type { Financials, Ratios, Summary } from "../lib/api";
-import { revenueForRatios } from "./sanityNotes789";   // task #789: a negative revenue gives no growth rate
+import { revenueForRatios, totalOnly } from "./sanityNotes789";   // task #789: a negative revenue gives no growth rate
 
 export const PILLAR_COLOR: Record<string, string> = { quality: "--p-quality", growth: "--p-growth", profitability: "--p-profit", balance: "--p-balance", technical: "--p-tech" };
 export const PILLAR_ICON: Record<string, string> = { quality: "quality", growth: "growth", profitability: "profit", balance: "balance", technical: "tech" };
@@ -20,8 +20,9 @@ export function finTiles(f: Financials) {
   const rev = pl.rows.revenue || [], np = pl.rows.net_profit || [], op = cf.rows.operating || [];
   const margin = rev.map((r, i) => (r && r > 0 && np[i] != null ? ((np[i] as number) / r) * 100 : null));   // task #789: no margin over a negative revenue
   const last = <T,>(a: T[]) => a[a.length - 1];
+  const ti = pl.rows.total_income || [], only = totalOnly(pl).has(fy);   // task #944: the latest year's total income under its own name
   return [
-    { k: "Revenue", fy, value: last(rev), unit: "cr" as const, delta: yoy(revenueForRatios(rev)), series: rev, color: "--c1", icon: "rupee", suffix: "%" },
+    { k: only ? "Total income" : "Revenue", fy, value: last(only ? ti : rev), unit: "cr" as const, delta: yoy(only ? ti : revenueForRatios(rev)), series: only ? ti : rev, color: "--c1", icon: "rupee", suffix: "%" },
     { k: "Net profit", fy, value: last(np), unit: "cr" as const, delta: yoy(np), series: np, color: "--c1", icon: "growth", suffix: "%" },
     { k: "Operating cash", fy: cf.periods[cf.periods.length - 1], value: last(op), unit: "cr" as const, delta: yoy(op), series: op, color: "--c1", icon: "wallet", suffix: "%" },
     { k: "Net margin", fy, value: last(margin), unit: "pct" as const, delta: margin.length > 1 && last(margin) != null && margin[margin.length - 2] != null ? (last(margin) as number) - (margin[margin.length - 2] as number) : null, series: margin, color: "--c1", icon: "percent", suffix: " pts" },

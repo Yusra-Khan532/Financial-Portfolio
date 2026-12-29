@@ -9,6 +9,7 @@ import pytest
 
 from finlit.ask import explain, ladder
 
+# the "data" case lost its no-model intro line on 27 Dec 2026 by the coordinator's ruling (the owner's 35 answers); nothing else moved
 GOLDEN = json.loads((Path(__file__).parent / "fixtures" / "explain_off_golden.json").read_text(encoding="utf-8"))["cases"]
 CEMENT = "/learn/sectors/construction-materials/cement-cement-products"
 PIECE = {"doc": "Cement & Cement Products", "heading": "Key highlights", "section": "Key highlights", "as_of": "2026-12-18",
