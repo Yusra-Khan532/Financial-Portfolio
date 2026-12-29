@@ -8,6 +8,17 @@ workspace task **#796**: read its newest updates after this file.
 Kept by the coordinating session; it is rewritten at least once a day and after any big change, and every hourly check-in posts the live
 state to #796. The newest version on `main` wins.
 
+## 29 Dec 2026, 16:20 IST: tonight's group is on main; the order from here
+
+- **Main 5df1210ab** (tree 7d0306c454): the search side's twelve, then ours: #2904, #2889, #2890, #2762, #2873 (carries #2897, #2901, #2899, #2903, #2905) and last #2894 (carries #2896). Whole suite on that tree: 23,542 passed. No migration. The website switches when main's checks are green and the host is calm. ask_explain stays OFF.
+- **GitHub trap:** two merges 14 seconds apart started their checks in the reverse order and the newest commit's Platform CI was cancelled. Wait a minute or more before the last merge of a group, and look at the newest commit's own runs.
+- **Live prices (#2894):** the price round now runs in the website's API process (`quotes_live.py`), in market hours with a visitor on the site; off switch `QUOTES_LIVE_IN_APP=0`. Old code on 29 Dec: about 12 updates from 09:15 to 15:30 IST, longest gaps 61, 54, 44, 34 minutes. Measure again on 30 Dec from 09:15 IST, and watch the API's memory (limit 600 MB). #2913 (catch-up runs after the close) stays a draft: the owner left the choice to the coordinator; it is used only if long gaps remain.
+- **Next on main:** the team's #2911 and worker 7's draft, the landing page's #2787, #2760, #2675; then ours: #2914 (squash), the Learn rows #2912, #2915, #2916, #2922 (merge commits, in that order, each retargeted to main), #2921 (squash). Last merge of a day 18:30 IST, none in market hours.
+- **General answers:** #2900 (WRITER) holds the found-row rules; on it comes `ask/askedas.py`, which matches a question with everyday wordings (`learn/data/asked_as.json`, 474 rows, 4,154 wordings) before any routing rule. One-case-at-a-time routing rules had stopped helping: 22 of 40 new questions were good. Then 40 new questions; only if they read well does the owner get the switch-on steps, and the Multibagg comparison right after.
+- **Company answers:** 67 of 70 with #2921; three stay as they are.
+- **Paused until the weekly limit resets (2 Jan 2027, 20:30 IST, on the owner's word):** KC-PLAN, KC-1 to 3, A3-odd-2, D16, A12b, B3, MEM, A13, data-even, OWN-AI, RESULTS-READER, B7.
+- **Pillow:** the audit exception runs to 4 Jan 2027 (#2904); recheck by 3 Jan.
+
 ## Start here (a new coordinator, in this order)
 1. Read the repo's `CLAUDE.md`, `finlit-platform/CLAUDE.md` (working rules), `finlit-platform/docs/MAINTAINER-MAP.md`,
    `finlit-platform/docs/TASK-PROMPT.md`.
