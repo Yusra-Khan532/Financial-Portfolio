@@ -170,7 +170,7 @@ const ABOUT: NavGroup = { title: "About FinLit", items: [
   i("/about", "About FinLit", "Who we are and how we work", "users"),
   i("/why-we-exist", "Why we exist", "The problem we set out to fix", "quality"),
   // Services (/services) is off every menu by the owner's decision of 27 Dec 2026 (task #660 H, "leave it out of the #937 menus too") until the legal
-  // adviser has read the page. To bring it back: i("/services", "Services", "Portfolio reviews and financial planning", "wallet"), here, before Contact
+  // adviser has read the page. Its row goes back here, before Contact
   i("/contact", "Contact", "Talk to the team", "notes"),
 ] };
 const FEEDBACK: NavItem = i("/feedback", "Share feedback", "Help us build a smarter FinLit", "spark");
