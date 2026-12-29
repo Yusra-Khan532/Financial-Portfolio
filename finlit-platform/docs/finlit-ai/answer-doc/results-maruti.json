@@ -1094,7 +1094,7 @@
   {
    "kind": "howtoread",
    "title": "What lies behind the quarter",
-   "text": "Maruti Suzuki India sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict and losses on its investments.",
+   "text": "Maruti Suzuki India sold a record {say0.0} vehicles in the quarter, but its operating margin fell from {say0.1}; the company named commodity costs linked to the West Asia conflict, and losses on its investments, which are not part of that margin.",
    "source": "s2",
    "sources": [
     "s2",

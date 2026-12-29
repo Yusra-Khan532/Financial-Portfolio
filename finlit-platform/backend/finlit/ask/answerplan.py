@@ -95,7 +95,8 @@ def measure_asked(question: str) -> Optional[str]:
     return "debt" if debt else "net margin" if _NET.search(q) else "margin"
 
 
-# what analysts expect, option prices and a share's own swings: FinLit holds none of it, and a results document beside such a question answers another one
+# what analysts expect (FinLit holds none of it) and option prices (held in the option chain, which no document reads): a results document beside
+# such a question answers another one
 _NOT_HELD = re.compile(r"\b(?:implied volatility|put-?call|open interest|options? (?:chain|pric\w+|market|premiums?)|consensus|(?:beat|miss(?:ed)?|met) (?:or (?:beat|miss) )?(?:the )?(?:estimates?|expectations?|street)|"
                        r"earnings (?:surprises?|estimates?)|(?:eps|analysts?'?|earnings|revenue) estimates?|estimate revisions?|target prices?|price targets?|analysts?)\b", re.I)
 

@@ -116,14 +116,14 @@ def _duty(sym: str) -> str:
 
 def gaining(who: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     """Its sales growth beside its peers': what the figures held can say of ground gained or lost. None without three peers' growth."""
-    from .answervalue import _held
+    from .answervalue import _held, compared
     held = _held(who)
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
-    if not held or _num(held[0][1].get("sales_cagr")) is None or sym in answersplit.SPLITS:
+    if not held or compared(held[0][1]) is None or sym in answersplit.SPLITS:
         return None
     pl = (((who.get("fin") or {}).get("yearly") or {}).get("pl") or {}) if isinstance(who.get("fin"), dict) else {}
     span = min(len(pl.get("periods") or []) - 1, 5) if pl.get("periods") else 5
-    peers = [(s, f) for s, f in held[1:] if _num(f.get("sales_cagr")) is not None and s not in answersplit.SPLITS]
+    peers = [(s, f) for s, f in held[1:] if compared(f) is not None and s not in answersplit.SPLITS]
     day = max((str(f.get("as_of"))[:10] for _, f in held if D.day(str(f.get("as_of"))[:10])), default="")
     if len(peers) < 3 or span < 2 or not day:
         return None
@@ -176,7 +176,7 @@ def margins(doc: Any, who: Mapping[str, Any], near: Mapping[str, Tuple[str, Any]
     for s, (n, ratios) in list(near.items())[:MOST]:
         r = ((ratios or {}).get("latest") or {}).get(key) or {}
         w = _num(r.get("value"))
-        if w is not None and str(r.get("period")) == year and s not in answersplit.SPLITS:
+        if w is not None and str(r.get("period")) == year and answersplit.one_year(s, year):
             got.append((s, n, w, year))
     if len(got) < 2:
         return None
