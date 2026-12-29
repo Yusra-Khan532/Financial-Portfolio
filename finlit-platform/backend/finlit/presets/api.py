@@ -450,7 +450,7 @@ async def listing(request: Request):
 
 async def _build_menu(store, tab: str, gold: bool) -> dict:
     by_group = {g: [] for g, _ in GROUPS}
-    as_of = None
+    as_of = trend = None
     found = []
     for p in ALL:
         if p.tab != tab or p.status == "blocked":      # task #243 (pack L12): a screen that cannot run yet is not listed; its card comes back once it runs
@@ -466,6 +466,9 @@ async def _build_menu(store, tab: str, gold: bool) -> dict:
         elif gold and p.status == "live" and p.kind != "quickview":
             cached = await service.read_cached(store, p.id, engine.chip_key([c.id for c in p.chips if c.default]))
             as_of = max(filter(None, [as_of, (cached or {}).get("asOf")]), default=as_of)
+            # task #659, fault 8 (29 Dec 2026): the day of the trend scores, from the newest list; the header names it when it is behind the prices
+            if cached and cached.get("asOf") == as_of and (cached.get("dataDates") or {}).get("trend"):
+                trend = str(cached["dataDates"]["trend"])[:10]
         card = _card(p, gold, cached)
         found.append((p, card, cached))
         by_group[p.group].append(card)
@@ -502,7 +505,7 @@ async def _build_menu(store, tab: str, gold: bool) -> dict:
                 else:
                     card["joined"] = j
     market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
-    return {"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+    return {"tab": tab, "asOf": as_of, "trendAsOf": trend, "market": market if isinstance(market, dict) else None,
             "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
                         "isNew": _new_since(GROUP_ADDED.get(g))}
                        for g, n in GROUPS if by_group[g]]}

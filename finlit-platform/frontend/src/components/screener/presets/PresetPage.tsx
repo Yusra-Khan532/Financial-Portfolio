@@ -10,11 +10,19 @@ import "../../../styles/screener659p7.css";
 import type { PresetRoute } from "./usePresetRoute";
 import { PLAN_FOR_PRISM } from "../../../lib/planGates";
 import { useScreenerDateLine } from "../../../lib/proscreen";
+import { dateIN } from "../../../lib/format";
 import "../../../styles/presets.css";
 import { useFeature } from "../../../lib/features";
 
+/** Task #659 (fault 8, 29 Dec 2026): the header's dates with the trend scores' own day when it is behind the lists' prices: trends of 23 Dec stood beside
+ *  prices of 28 Dec and the page did not say so. Nothing is added when they are of the same day, or when either day is not known. */
+export function withTrendDate(line: string | null, trend: string | null | undefined, lists: string | null | undefined): string | null {
+  if (!trend || !lists || trend.slice(0, 10) >= lists.slice(0, 10)) return line;
+  return [line, `Trend scores ${dateIN(trend.slice(0, 10))}`].filter(Boolean).join(" · ");
+}
+
 export function PresetPage({ route, basics }: { route: PresetRoute; basics?: ReactNode }) {
-  const date = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
+  const date = withTrendDate(useScreenerDateLine(), route.list.data?.trendAsOf, route.list.data?.asOf);   // task #542 (item 18): the screener family's one date line
   const track = useFeature("p1_track");  // task #621 (pack 01): the Track record and Changes views, and the one-line group hints
   return (
     <div className="wrap scr-wrap sx-root" style={{ paddingTop: 22 }}>

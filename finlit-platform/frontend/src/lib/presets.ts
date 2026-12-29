@@ -43,7 +43,7 @@ export type PresetGroup = { id: string; name: string; presets: Preset[]; /** Tas
 /** Task #555 (advanced-screener v6, B2): the broad market line above the Sectors and Momentum cards: the median 63-session return (%) of the counted stocks
  *  (NSE, Rs 1.5 Cr a day, price Rs 30 or more, 260+ sessions); strong above `line` (+5.0). Null until the nightly job has worked it out. */
 export type MarketLine = { median63: number; line: number; strong?: boolean; asOf?: string | null; counted?: number };
-export type PresetList = { asOf: string | null; groups: PresetGroup[]; tab?: PresetTab; market?: MarketLine | null };
+export type PresetList = { asOf: string | null; /** task #659 (fault 8): the day of the trend scores the lists read */ trendAsOf?: string | null; groups: PresetGroup[]; tab?: PresetTab; market?: MarketLine | null };
 
 export type ColFormat = "text" | "num0" | "num1" | "num2" | "pct" | "pctu" | "pct_down" | "times" | "score" | "cr" | "label" | "badge" | "date" | "since";   // num0, pctu, times: task #325 (pattern figures as numbers)
 export type PresetColumn = { key: string; label: string; format: ColFormat; align?: "left" | "right" | "center"; band?: string };
@@ -147,7 +147,7 @@ export function usePresetList(enabled = true, tab: PresetTab = "advanced") {
       const d = await apiGet<PresetList>("/api/screener/presets");
       const m = d.market && typeof d.market.median63 === "number" && typeof d.market.line === "number" ? d.market : null;      // task #555 (B1.2)
       const groups = Array.isArray(d.groups) ? d.groups.map((g) => ({ ...g, presets: Array.isArray(g.presets) ? g.presets.map(liftMeta) : [] })) : [];
-      return { asOf: d.asOf ?? null, tab, groups, market: m };
+      return { asOf: d.asOf ?? null, trendAsOf: d.trendAsOf ?? null, tab, groups, market: m };
     },
   });
 }

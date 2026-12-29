@@ -62,3 +62,24 @@ def test_shakeout_needs_a_low_under_an_average():
     assert run(0.012) is None
     hit = run(0.06)
     assert hit and hit["facts"]["Went under"] == "50-day average"
+
+
+async def test_the_menu_carries_the_day_of_the_trend_scores_of_its_newest_list(monkeypatch):
+    """29 Dec 2026 (fault 8): the trend scores were of 23 Dec beside prices of 28 Dec; the header names their day from this field."""
+    from finlit.presets import api, service
+    from finlit.presets.registry import BY_ID
+    lists = {"combined-quality-momentum": ("2026-12-24", "2026-12-22"), "momentum-leaders": ("2026-12-28", "2026-12-23")}
+
+    async def cached(store, pid, ckey):
+        return {"asOf": lists[pid][0], "count": 1, "rows": [], "dataDates": {"trend": lists[pid][1]}} if pid in lists else None
+
+    async def none(*a, **k):
+        return None
+    monkeypatch.setattr(service, "read_cached", cached)
+    monkeypatch.setattr(api, "_kept", none)
+    monkeypatch.setattr(api, "_joined_counts", none)
+    monkeypatch.setattr(api.history, "gainers_for", none)
+    assert set(lists) <= set(BY_ID)
+    m = await api._build_menu(object(), "advanced", True)
+    assert (m["asOf"], m["trendAsOf"]) == ("2026-12-28", "2026-12-23")
+    assert (await api._build_menu(object(), "advanced", False))["trendAsOf"] is None

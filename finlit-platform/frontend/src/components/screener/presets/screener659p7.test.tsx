@@ -30,6 +30,7 @@ import { INFO_BAND_SECTOR } from "./PsxInfo";
 import { ddn, sameReason, shownGap } from "../../../p1/track/data";
 import { NO_BAR, sortPresetRows, type Preset, type PresetGroup, type PresetDetail } from "../../../lib/presets";
 import { LOADING_LIST } from "./LoadingRows";
+import { withTrendDate } from "./PresetPage";
 import { MINUS } from "../../../lib/format";
 import { resetScreenColsCache } from "../../../lib/screenCols";
 import { p1, prismWord1, signed1, cname, unitOf, withUnit, lowBase, oneTerm, sectorName, industryOf, LOW_BASE_WORDS } from "../../../lib/screener659p7";
@@ -360,5 +361,18 @@ describe("faults 23, 26, 35, 36, 63, 66, 67, 09-4: the screener's CSS", () => {
     expect(c).toMatch(/\.fl-perrow\{display:none!important\}/);
     expect(c).toMatch(/\.psx3-seg2\{flex:1 1 auto!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto/);
     expect(c).toMatch(/\.sx-root \.psx-themes\{display:flex!important;flex-wrap:wrap/);
+  });
+});
+
+describe("29 Dec, fault 8: the trend scores' day beside the price day when it is behind", () => {
+  it("names it when older, and adds nothing when it is the same day or not known", async () => {
+    const line = "Prism scores 28 Dec 2026 · Prices of the 28 Dec close";
+    expect(withTrendDate(line, "2026-12-23", "2026-12-28")).toBe(line + " · Trend scores 23 Dec 2026");
+    expect(withTrendDate(line, "2026-12-28", "2026-12-28")).toBe(line);
+    expect(withTrendDate(line, null, "2026-12-28")).toBe(line);
+    expect(withTrendDate(null, "2026-12-23", "2026-12-28")).toBe("Trend scores 23 Dec 2026");
+    LIST = { ...LIST, trendAsOf: "2026-12-11" };
+    await table();
+    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toContain("Trend scores 11 Dec 2026"));
   });
 });
