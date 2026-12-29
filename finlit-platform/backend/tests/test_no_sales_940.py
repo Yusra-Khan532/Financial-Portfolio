@@ -246,6 +246,9 @@ async def test_only_the_reports_that_showed_other_income_are_queued(monkeypatch)
                 return [{"symbol": s, "statement": st, "body": json.dumps(bodies[s])} for s, st in zip(*args)]
             return [{"symbol": s, "statement": "consolidated"} for s in bodies]
 
+        async def fetchrow(self, sql):
+            return {"n": 3, "mid": 4200.0, "slow": 9000.0, "calls": 16}
+
     class Store:
         low = []
 
@@ -259,5 +262,7 @@ async def test_only_the_reports_that_showed_other_income_are_queued(monkeypatch)
             self.low.append((sym, statement))
             return True
     st = Store()
-    assert await nosales_queue.run(st) == {"reports": 2, "queued": 0, "left": 2, "reportList": ["OLDYEAR|consolidated", "OLDQUARTER|consolidated"]} and not st.low, "without --go it only counts"
+    got = await nosales_queue.run(st)
+    assert not st.low and got.pop("pastBuilds") == {"builds": 3, "secondsMiddle": 4.2, "secondsSlowTenth": 9.0, "requestsMiddle": 16}, "without --go it only counts"
+    assert got == {"reports": 2, "newestPeriodWrong": 2, "queued": 0, "left": 2, "reportList": ["OLDYEAR|consolidated", "OLDQUARTER|consolidated"]}
     assert (await nosales_queue.run(st, go=True, most=1))["left"] == 1 and st.low == [("OLDYEAR", "consolidated")]

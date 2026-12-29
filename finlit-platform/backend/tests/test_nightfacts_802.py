@@ -19,7 +19,7 @@ Q = ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"]
 # (22 Dec 2026: the net profit varies from quarter to quarter in the bodies below, so identical quarters are not taken as copies of the first by
 # the run rule, normalize/duplicates.RUN_MIN; the revenue sums the test reads are unchanged)
 def _q(rev, np_, cont=None, disc=None):
-    rows = {"revenue": rev, "net_profit": np_}
+    rows = {"revenue": rev, "net_profit": np_, "tax": [1.0] * len(rev)}   # a line more, as every full report holds (a table with revenue and net profit alone is the second source's, whose figure is total income: task #944)
     if cont:
         rows["net_profit_continuing"] = cont
     if disc:
@@ -96,7 +96,7 @@ async def test_the_night_keeps_every_docs_facts_and_flags_the_one_whose_results_
         assert row["moved_at"] is None and f["aggregate"]["companies"] == 2 and f["split"]["rows"] == {"Private Sector Bank": 1, "Public Sector Bank": 1}
         assert f["quarter_sums"]["revenue"][-1] == 200.0
         await conn.execute("UPDATE snapshots SET body = $1 WHERE symbol = 'SBIN' AND etag = 'e802'",
-                           json.dumps({"quarterly": {"pl": {"periods": Q[1:] + ["Dec 2026"], "rows": {"revenue": [100.0] * 5, "net_profit": [10.0, 11.0, 12.0, 13.0, 14.0]}}}}))
+                           json.dumps({"quarterly": {"pl": {"periods": Q[1:] + ["Dec 2026"], "rows": {"revenue": [100.0] * 5, "net_profit": [10.0, 11.0, 12.0, 13.0, 14.0], "tax": [1.0] * 5}}}}))
     second = await nightfacts.run(st.pool, [d])
     assert second["moved"] == 1
     try:

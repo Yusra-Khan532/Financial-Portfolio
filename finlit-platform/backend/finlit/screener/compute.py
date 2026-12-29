@@ -16,7 +16,7 @@ from ..advanced.derive import latest as ax_latest
 from ..normalize.common import consecutive_quarters, months_apart
 from ..normalize.duplicates import guard_financials
 from .price_fields import price_fields
-from ..normalize.sanity import negative, no_ratio, no_sales_multiple, no_sales_of, no_sales_section, ratio_revenue   # task #789
+from ..normalize.sanity import negative, no_ratio, no_sales_multiple, no_sales_of, no_sales_section, ratio_revenue, total_only_of, unsold_of   # task #789
 
 Num = Optional[float]
 METRICS_VERSION = 3.0   # (the setup-scan price fields, screener/price_fields.py, did NOT bump this: the nightly rebuild adds them, and a bump would put every company's advanced charts into "being prepared"); 3: advanced-chart figures (ax_*); 2: annual operating profit metrics
@@ -83,6 +83,9 @@ def _pct_diff(now: Num, avg: Num) -> Num:
     return None if now is None or avg is None or avg <= 0 else (now - avg) / avg * 100
 
 
+# task #935: figures per share of accounts from before a bonus or split (settled_shares.per_share_old)
+OLD_PER_SHARE = ("eps", "q_eps", "book_value_ps", "sales_ps", "fcf_ps", "cash_ps", "net_cash_ps", "graham_value", "graham_upside", "dividend_yield")
+AGAINST_HIGH = ("high_52w", "pct_from_high", "near_high", "range_pos")
 QUARTER_KEYS = ("q_revenue", "q_net_profit", "q_operating_profit", "q_eps", "q_sales_yoy", "q_profit_yoy", "q_sales_qoq", "q_profit_qoq", "q_opm", "q_npm", "q_period_end")
 
 
@@ -147,6 +150,9 @@ def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days
         end = out.get("q_period_end")
         if any(e.get("periodEnd") and _ymd(e["periodEnd"]) == end for e in no_sales_of(qpl).values()):
             out["q_no_sales"] = 1.0
+        for e in total_only_of(qpl).values():   # task #944: this quarter's total income, whose revenue is not known (for the results page's note only)
+            if e.get("periodEnd") and _ymd(e["periodEnd"]) == end:
+                out["q_total_only"] = _n(e.get("totalIncome"))
     return out
 
 
@@ -282,7 +288,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # so the screener, the report and the score all show the same number
     out["operating_margin"] = latest.get("opm") if latest.get("opm") is not None else latest.get("operating_margin")
     out["net_margin"] = latest.get("npm") if latest.get("npm") is not None else latest.get("net_margin")
-    none = {i for i, p in enumerate(pl.get("periods") or []) if p in no_sales_of(pl)}   # task #940: years without revenue from operations
+    none = {i for i, p in enumerate(pl.get("periods") or []) if p in unsold_of(pl)}   # tasks #940, #944: years without a revenue from operations
     unsold = lambda back: no_ratio(_last(rev, back)) or len(rev) - 1 - back in none   # noqa: E731
     if unsold(0):   # task #789: the latest year's revenue is negative: no margin over it ("not meaningful with negative revenue")
         for k in ("gross_margin", "ebitda_margin", "ebit_margin", "pretax_margin", "operating_margin", "net_margin"):
@@ -331,7 +337,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
 
     # ---------------- quarterly results
     qrev, qnp, qop, qeps = (_row(qpl, k) for k in ("revenue", "net_profit", "operating_profit", "eps"))
-    out.update({k: v for k, v in quarter_block(qpl).items() if k != "q_no_sales"})
+    out.update({k: v for k, v in quarter_block(qpl).items() if k not in ("q_no_sales", "q_total_only")})
     # task #789: the last four quarters make a year only when they follow one another (a skipped quarter is no year: Allcargo, Dec 2025)
     year = consecutive_quarters(qpl.get("periodEnds"))
     out["ttm_revenue"] = sum(qrev[-4:]) if year and len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]
@@ -448,6 +454,10 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
             out.update({k: v for k, v in price_fields([_n(x) for x in hs], [_n(x) for x in ls_], cs, vols).items() if v is not None})
     except Exception:   # one odd series must never stop the screener build
         logging.getLogger("finlit.screener").exception("setup price fields not computed")
+    if settled_shares.per_share_old(profile.get("symbol"), _n(profile.get("accountsShares"))):       # task #935: figures per old share beside a new price, and no room here to say so
+        out.update({k: None for k in OLD_PER_SHARE})
+    if not settled_shares.high_fits(profile.get("symbol"), out.get("high_52w"), price):
+        out.update({k: None for k in AGAINST_HIGH})
     out["volatility"] = _n((stats.get("volatility") or {}).get("current"))
     # task #660 (09-s10, Worst fall on Low-risk compounders): the snapshot's stats keep the worst fall as {"pct": -45.2, "date": ...}
     # (analytics/pricestats.drawdown), which read as no number at all; a bare number (an older stored section) still counts. No METRICS_VERSION

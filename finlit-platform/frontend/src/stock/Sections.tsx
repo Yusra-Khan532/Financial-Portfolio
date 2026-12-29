@@ -28,7 +28,7 @@ import { ForecastCard } from "./ForecastCard";
 import { CfCharts, PlCharts, PriceStats } from "./MoreCharts";
 import { Defer } from "./Defer";
 import { TIP_52W } from "./reportTips";
-import { flaggedNotes, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";   // task #789
+import { flaggedNotes, revenueForRatios, staleNote, totalOnly, withheldNotes } from "./sanityNotes789";   // task #789
 import { yearEndNote, yearEnds } from "../lib/yearEnd";                       // #899: "year to Sep 2026" beside a non-March year
 import { HEADING, sectionNo } from "../lib/sectionNav";
 
@@ -130,6 +130,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
           <div className="stats">
             {[["52W high", s.range52.high == null ? "—" : "₹" + nf(s.range52.high)], ["52W low", s.range52.low == null ? "—" : "₹" + nf(s.range52.low)], [intra ? "Since the open" : "Range change", chg == null ? "—" : signed(chg)], ["vs 200-day average", t?.vsEma200Pct == null ? "—" : signed(t.vsEma200Pct)]].map(([k, v]) => <div className="stat" key={k}><div className="k">{k}{k.startsWith("52W") && <Info g={TIP_52W} />}</div><div className={"v " + (k === "Range change" || k === "Since the open" || k.startsWith("vs") ? (v.includes("▼") ? "neg" : v.includes("▲") ? "pos" : "") : "")}>{v}</div></div>)}
           </div>
+          {s.range52.high == null && s.profile.perShareNote && <p className="faint" role="note" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{s.profile.perShareNote}</p>}
           <ChartZoom label="Price chart" className="cz-r">
           <div className="tools">
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, minWidth: 0, maxWidth: "100%" }}>
@@ -282,6 +283,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
     bs: [["equity_capital", "Equity capital"], ["reserves", "Reserves"], ["total_equity", "Total equity", true], ["borrowings", "Borrowings"], ["other_liabilities", "Other liabilities"], ["total_liabilities", "Total liabilities", true], ["fixed_assets", "Fixed assets"], ["cwip", "Capital WIP"], ["investments", "Investments"], ["inventories", "Inventories"], ["receivables", "Receivables"], ["cash", "Cash"], ["total_assets", "Total assets", true]],
     cf: [["operating", "Cash from operations"], ["investing", "Cash from investing"], ["financing", "Cash from financing"], ["net_cash_flow", "Net cash flow", true], ["capex", "Capital expenditure"], ["free_cash_flow", "Free cash flow", true], ["dividends_paid", "Dividends paid"]],
   };
+  if (totalOnly(tbl).size) ROWS.pl.splice(1, 0, ["total_income", "Total income"]);   // task #944: the figure under its own name
   const rows = ROWS[kind === "q" ? "pl" : kind].filter(([k]) => tbl.rows[k]);
   const last = tbl.periods.length - 1;
   return (
@@ -307,6 +309,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       {!chosen && wasAutomatic(sym) && basis === "standalone" && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Showing standalone accounts ({f.yearly.pl.periods.length} years) because this company's consolidated accounts cover far fewer. Press Consolidated to see the group's accounts.</p>}
       {shownBasis && shownBasis !== basis && chosen && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>This section now shows {shownBasis} accounts; the rest of this page uses {basis} accounts.</p>}
       {f.yearly.pl.periods.length > 0 && f.yearly.pl.periods.length < 5 && (chosen || !wasAutomatic(sym)) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Only {f.yearly.pl.periods.length} year{f.yearly.pl.periods.length === 1 ? "" : "s"} of {shownBasis} statements are available for this company (it may be newly listed, or have started publishing these accounts recently).</p>}
+      {(kind === "pl" || kind === "q") && f.perShareNote && <p className="faint" role="note" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{f.perShareNote}</p>}
       {blankedNotes(tbl).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}
       {kind !== "q" && yearEndNote(tbl.periods, tbl.periodEnds) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{yearEndNote(tbl.periods, tbl.periodEnds)}</p>}
       {kind !== "q" && yearGaps(tbl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>No {shownBasis} figures for {g} in our data sources: the columns on either side are not consecutive years.</p>)}

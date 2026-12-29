@@ -30,6 +30,8 @@ from dataclasses import asdict, dataclass
 from datetime import date, datetime, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from ..normalize.sanity import no_sales_section
+
 RULES = "promises-1"
 SECTIONS = ("guidance", "margins")
 TOLERANCE = 1.0                  # points: a single figure ("about 20%") is in line within this
@@ -282,7 +284,7 @@ async def run(store: Any, max_minutes: float = 10.0) -> Dict[str, Any]:
             if time.monotonic() - started > max_minutes * 60:
                 break
             body = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = $1 AND section = 'financials' ORDER BY (statement = 'consolidated') DESC LIMIT 1", sym)
-            qs = quarters_of(json.loads(body) if isinstance(body, str) else (body or {}))
+            qs = quarters_of(no_sales_section(json.loads(body) if isinstance(body, str) else (body or {})))     # tasks #940 and #944
             out = []
             for r in calls:
                 art = r["article"] if isinstance(r["article"], dict) else json.loads(r["article"] or "{}")

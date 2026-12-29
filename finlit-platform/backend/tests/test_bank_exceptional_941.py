@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from finlit import bank_exceptional as be
+from finlit import bank_exceptional as be, integrity
 from finlit.analytics import derived
 from finlit.normalize import statements
 from finlit.outlook.model import adjust_profit
@@ -145,3 +145,17 @@ def test_the_answer_is_short_enough_to_paste():
         "ZZBANK (standalone) Q 2025-03-31: blank -> blank (sent 60.00)"]
     many = be.text({**out, "figures": [cell] * 200}).split("\n")
     assert len(many) <= 60 and many[-1] == "... and 146 more lines" and many[0].startswith("39 bank reports: 200 figures")
+
+
+def test_the_integrity_check_reads_the_filled_line_as_right_and_a_refused_one_as_not_checked():
+    """main's own check (integrity.read_identities, task #675): a bank's gap is "not checked" while the line is blank, and must add up once it is filled."""
+    def read(r):
+        table = statements.profit_and_loss([r], "yearly")
+        table["rows"].pop("operating_profit", None)          # the made-up rows have no interest paid, so only the profit before tax is read here
+        return integrity.read_identities(table, lender=True)[0]
+    filled = read(bank(106154.75, 72300.00, 2743.75, 18621.18, 12489.82))
+    assert not filled["problems"] and not filled["notChecked"]
+    beside = read(bank(1000, 700, 100, 260, 50, profitOrLossOfAssociates=10 * CR))           # the associates' 10 stay inside the check's tolerance
+    assert not beside["problems"] and not beside["notChecked"]
+    refused = read(bank(1000, 700, 100, 260, 25))
+    assert not refused["problems"] and "is 60.00 crore over its stored lines" in refused["notChecked"]

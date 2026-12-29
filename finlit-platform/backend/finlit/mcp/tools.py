@@ -206,6 +206,10 @@ def sanity_notes(pl: Any, n: int) -> List[str]:
                    "margin worked out from it and every growth rate whose current value or base it is (year on year, quarter on quarter, CAGR) is "
                    "not meaningful with negative revenue: never work one out, and say so if asked.")
     none = [f"{e['period']} ({sanity.no_sales_text(e)})" for e in pl.get("flagged") or [] if isinstance(e, dict) and e.get("period") in shown and e.get("rule") == sanity.NO_SALES]
+    only = [f"{e['period']} ({sanity.total_only_text(e)})" for e in pl.get("flagged") or [] if isinstance(e, dict) and e.get("period") in shown and e.get("rule") == sanity.TOTAL_ONLY]
+    if only:   # task #944
+        out.append("For these periods only total income is known, other income included: " + "; ".join(only) + ". It is in the total_income row. Never call it "
+                   "revenue, never say the company had no revenue, and never compare it with another period's revenue: compare total income with total income.")
     if none:   # task #940
         out.append("These periods have no revenue from operations: " + "; ".join(none) + ". Say so whenever their revenue is asked about, never call "
                    "other income or total income revenue, and never work out a margin, a price to sales or a revenue growth rate from or to them: it is "
@@ -229,6 +233,9 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = _statement(st, n)
     notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
+    if f.get("perShareOld"):       # task #935: a bonus or split the accounts do not have yet
+        notes[1] = f["perShareNote"] + (" Say so beside any EPS, never divide a price by it or work a P/E or a yield from it, and never adjust it yourself: give the P/E "
+                                       "of the company page.")
     if f.get("provider"):   # task #923: the feed has ended and results are due and missing: said first, never the last period as current
         notes.insert(0, f["provider"]["text"] + " Say this before any figure.")
     notes += blanked_notes(out)
@@ -261,7 +268,7 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
         else:
             notes.append(f"These figures are {basis}; the {other} statements are not stored in FinLit.")
     return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": basis,
-                "perShareBasis": "adjusted for every later split, bonus and rights issue", **out, **eps_extra,
+                "perShareBasis": f.get("perShareNote") or "adjusted for every later split, bonus and rights issue", **out, **eps_extra, **({"perShareOld": True} if f.get("perShareOld") else {}),
                 **({"otherBasis": other_basis} if other_basis else {}), **({"provider": f["provider"]} if f.get("provider") else {})},
                as_of=last, routes=routes, notes=notes)
 

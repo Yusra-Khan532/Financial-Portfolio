@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .catalog import FY_IDS, HIST_KEYS, LENDER_DROP
-from ..normalize.sanity import no_sales_of
+from ..normalize.sanity import no_sales_of, total_only_of
 
 Num = Optional[float]
 Val = Tuple[Num, Optional[str]]      # (value, reason code when the value is None)
@@ -95,6 +95,7 @@ class _Stmt:
         self.ends: List[Optional[date]] = [_d(e) for e in (t.get("periodEnds") or [])]
         self.rows: Dict[str, list] = t.get("rows") or {}
         self.no_sales = {_d(e.get("periodEnd")) for e in no_sales_of(t).values()}   # task #940: the periods that hold no revenue from operations
+        self.total_only = {_d(e.get("periodEnd")) for e in total_only_of(t).values()}   # task #944: only its total income is known
         self.pos = {e: i for i, e in enumerate(self.ends) if e is not None}
 
     def has(self, key: str) -> bool:
@@ -108,6 +109,8 @@ class _Stmt:
             return None, "no_data"
         i = self.pos[end]
         v = _n(row[i]) if i < len(row) else None
+        if v is None and key == "revenue" and end in self.total_only:
+            return None, "total_only"
         return (v, None) if v is not None else (None, "no_data")
 
     def prev_end(self, end: Optional[date]) -> Tuple[Optional[date], Optional[str]]:
