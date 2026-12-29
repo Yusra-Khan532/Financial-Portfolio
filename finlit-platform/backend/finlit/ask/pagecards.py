@@ -491,6 +491,13 @@ def record_lines(rows: Sequence[Dict[str, Any]], today: Any, question: str) -> L
     return [none + " [Exchange filings]"]
 
 
+async def bse_line(store: Any, sym: str) -> List[str]:
+    """Task #946: on a company listed only on BSE, up to which day its filings are held, so "none" is never read as "nothing filed"."""
+    from ..bsefilings import for_symbols
+    b = (await for_symbols(store.pool, [sym])).get(sym)
+    return [f"- {b['text']} [Exchange filings]"] if b else []
+
+
 async def dates_lines(store: Any, sym: str, question: str, today: Any = None) -> List[str]:
     """The next results date and, when asked, the record date, read from feed_items (public: the results calendar and exchange filings)."""
     from datetime import timedelta
@@ -512,6 +519,7 @@ async def dates_lines(store: Any, sym: str, question: str, today: Any = None) ->
                                     "AND (category = ANY($5::text[]) OR title ILIKE '%record date%') ORDER BY item_date DESC, id DESC LIMIT 60",
                                     sym, FILING_SOURCE, today - timedelta(days=RECORD_BACK), today, list(RECORD_CATEGORIES))
             lines += record_lines([dict(r) for r in rows], today, question)
+            lines += await bse_line(store, sym)
     return lines
 
 
@@ -693,6 +701,7 @@ async def doc_lines(store: Any, sym: str, section: str, kinds: Sequence[str], wo
                                     sym, FILING_SOURCE, today - timedelta(days=365 * years), today, list(DOC_LINES[section]),
                                     "%auditor%" if section == "auditor" else "%related party%")
             out += filing_lines_of([dict(x) for x in rows], section, years)
+            out += await bse_line(store, sym)
     return out
 
 

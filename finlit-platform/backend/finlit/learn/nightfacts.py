@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import re
 import time
 from datetime import date
 from typing import Any, Dict, List, Optional
@@ -150,6 +151,23 @@ def _off(a: Optional[float], b: Optional[float]) -> bool:
     return abs(a - b) > MATERIAL * max(abs(a), abs(b), 1.0)
 
 
+def companies(n: Any) -> str:
+    """A count with its noun in the right number: "1 company", "3 companies" (#862, 26 Dec 2026: report 235's panel read "(1 companies)")."""
+    return f"{n} company" if n == 1 else f"{n} companies"
+
+
+_OLD_SUMS = re.compile(r"^(the quarter's sums: .*?) \((\d+) companies\) -> (.*?) \((\d+)\)$")
+
+
+def tidy(line: str) -> str:
+    """A moved line the night stored before companies() existed, as moved() writes it now: "Sep 2026 (1 companies) -> Sep 2026 (3)" reads
+    "Sep 2026 (1 company) -> Sep 2026 (3 companies)". Any other line is returned as it was."""
+    m = _OLD_SUMS.match(line or "")
+    if not m:
+        return line
+    return f"{m.group(1)} ({companies(int(m.group(2)))}) -> {m.group(3)} ({companies(int(m.group(4)))})"
+
+
 def moved(old: Optional[Dict[str, Any]], new: Dict[str, Any]) -> List[str]:
     """What moved between the fingerprint kept and tonight's, in plain words; [] when nothing a report writes in words changed."""
     if not old:
@@ -167,7 +185,7 @@ def moved(old: Optional[Dict[str, Any]], new: Dict[str, Any]) -> List[str]:
     os_, ns = old.get("sums") or {}, new.get("sums") or {}
     if os_.get("quarter") != ns.get("quarter") or os_.get("companies") != ns.get("companies") or any(
             _off(os_.get(k), ns.get(k)) for k in ("revenue", "net_profit", "net_profit_continuing")):
-        out.append(f"the quarter's sums: {os_.get('quarter')} ({os_.get('companies')} companies) -> {ns.get('quarter')} ({ns.get('companies')})")
+        out.append(f"the quarter's sums: {os_.get('quarter')} ({companies(os_.get('companies'))}) -> {ns.get('quarter')} ({companies(ns.get('companies'))})")
     if (old.get("split") or {}) != (new.get("split") or {}):
         out.append("the split by the next level down")
     return out

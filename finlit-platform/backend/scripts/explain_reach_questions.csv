@@ -1,0 +1,162 @@
+id,rank,question,planned,source
+R001,1,"What is a share, and what do I own when I buy one?",NEW,beginner
+R002,1,"What is the stock market, and how does a share price move?",NEW,beginner
+R003,1,What is the difference between NSE and BSE?,NEW,beginner
+R004,1,What are the Nifty 50 and the Sensex?,NEW,beginner
+R005,1,What is the difference between saving and investing?,NEW,beginner
+R006,1,"What is risk, and why does a higher return come with more risk?",NEW,beginner
+R007,1,"What is an emergency fund, and how big should it be?",NEW,beginner
+R008,1,"How do I buy my first share: demat, trading account and broker?",K190,beginner
+R009,1,"What is a mutual fund, and how is it different from buying shares?",K039,beginner
+R010,1,What is compounding?,K076,beginner
+R011,1,"What is inflation, and why does it eat into savings?",K002,beginner
+R012,1,Why should I diversify?,K164,beginner
+R013,1,"What is a fixed deposit, and how is it different from a debt fund?",K195,beginner
+R014,1,What is a SIP?,K062,beginner
+R015,1,"What is a dividend, and how is it taxed?",K196,beginner
+R016,2,What is the difference between equity and debt?,NEW,beginner
+R017,2,What is EPS?,NEW,beginner
+R018,2,What is a balance sheet?,NEW,beginner
+R019,2,What is a profit and loss statement?,NEW,beginner
+R020,2,"What is a cash flow statement, and why is cash different from profit?",NEW,beginner
+R021,2,What is the difference between profit and cash flow?,NEW,beginner
+R022,2,"What is ROE, and what is ROCE?",NEW,beginner
+R023,2,"What is book value, and what is price-to-book?",NEW,beginner
+R024,2,"What is a market order, and what is a limit order?",NEW,beginner
+R025,2,What is a stop-loss?,NEW,beginner
+R026,2,What is a bull market and a bear market?,NEW,beginner
+R027,2,What is delisting?,NEW,beginner
+R028,2,"What is a credit score, and why does it matter?",NEW,beginner
+R029,2,"What is an EMI, and how is it worked out?",NEW,beginner
+R030,2,"What are large caps, mid caps and small caps?",K179,beginner
+R031,2,What are the risks of small-cap shares?,K043,beginner
+R032,2,"What is a P/E ratio, and what is a 'good' P/E?",K156,beginner
+R033,2,"What is market capitalisation, and what is free float?",K179,beginner
+R034,2,"What is a bond, and why do bond prices fall when interest rates rise?",K132,beginner
+R035,2,"What is the repo rate, and how does it reach my loan and FD rates?",K003,beginner
+R036,2,How do banks react when the RBI changes rates?,K004,beginner
+R037,2,Why do companies buy back their shares?,K111,beginner
+R038,2,What are a bonus issue and a stock split?,K110,beginner
+R039,2,"What is an IPO, and how do I apply for one?",K084,beginner
+R040,2,What is a record date and an ex-dividend date?,K191,beginner
+R041,2,"What is an ETF, and how is it different from an index fund?",K058,beginner
+R042,2,"What is NAV, and does a low NAV make a fund cheap?",K066,beginner
+R043,2,What is an expense ratio?,K066,beginner
+R044,2,What are direct and regular plans?,K064,beginner
+R045,2,"What is ELSS, and how does it save tax?",K045,beginner
+R046,2,"What is PPF, and how is it different from EPF?",K187,beginner
+R047,2,What is NPS?,K185,beginner
+R048,2,"What is term insurance, and how is it different from a ULIP?",K189,beginner
+R049,3,How does India's carbon credit trading scheme work?,NEW,bank ESG-10
+R050,3,"How do Indian IT companies earn money, and what are their margins over the last five years?",NEW,bank M6-9
+R051,3,What does the new US tariff announcement mean for Indian exporters?,NEW,bank NEW-08
+R052,3,Explain the NISM Series VIII equity derivatives syllabus in simple terms.,NEW,bank EDU-26
+R053,3,"What does a golden cross mean, and how often has it worked on the Nifty?",NEW,bank TRD-07
+R054,3,"What is a promoter, and what does promoter pledging mean?",NEW,beginner
+R055,3,How does a cut in the cash reserve ratio (CRR) affect banks and lending?,K004,bank CBK-14
+R056,3,"How is the People's Bank of China easing policy, and what tools does it use?",K025,bank CBK-19
+R057,3,How do currency futures on NSE work?,K145,bank CUR-13
+R058,3,"What is the grey market premium, and how reliable is it?",K093,bank DEA-05
+R059,3,"What is a mutual fund, and how is it different from buying stocks directly?",K039,bank MFD-01
+R060,3,How does a floating home-loan rate change when the repo rate moves?,K003,bank PFT-13
+R061,3,"What is value at risk, and what are its limits?",K170,bank PRT-12
+R062,3,"How are REIT distributions taxed (interest, dividend, repayment of capital)?",K186,bank ALT-03
+R063,3,How is crypto taxed in India (the flat tax and TDS)?,K193,bank ALT-08
+R064,3,How do Japanese government bond yields affect global markets?,K026,bank BND-06
+R065,3,"How do perpetual bonds (AT1) work, and what happened in past write-downs?",K137,bank BND-16
+R066,3,What are the risks of buying bonds on online bond platforms?,K132,bank BND-19
+R067,3,"How are NBFCs funded, and what happens when funding markets tighten?",K134,bank BNK-12
+R068,3,"How does the buyback work, and what is the acceptance ratio likely to be?",K111,bank COM-39
+R069,3,How do interest-rate differences between India and the US affect the rupee?,K015,bank CUR-19
+R070,3,"How do tender-offer and open-market buybacks differ, and how are they taxed now?",K111,bank DEA-18
+R071,3,"What is a demerger, and what happens to shareholders' cost of acquisition?",K161,bank DEA-20
+R072,3,"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",K156,bank EDU-09
+R073,3,"How does a discounted cash flow model work, step by step?",K155,bank EDU-11
+R074,3,Why is free cash flow more important than accounting profit for valuation?,K155,bank EDU-13
+R075,3,What is the difference between monetary and fiscal policy?,K005,bank EDU-20
+R076,3,How does an ETF keep its price close to its NAV (creation and redemption)?,K058,bank ETF-02
+R077,3,Why is this ETF trading at a 5% premium to its NAV?,K058,bank ETF-07
+R078,3,"How are US ETFs taxed for an Indian resident, including US estate tax?",K022,bank ETF-15
+R079,3,What is the difference between price-return and total-return indices?,K083,bank MKT-27
+R080,3,How does a 401(k) or IRA compare with India's EPF and NPS?,K185,bank PFT-09
+R081,3,How do I calculate tax on selling shares I bought in 2015 (grandfathering)?,K196,bank PFT-16
+R082,3,"How are dividends, interest and F&O profits taxed?",K196,bank PFT-18
+R083,3,Why do correlations rise in a crisis?,K164,bank PRT-09
+R084,3,How do I file a complaint against a broker or company through SCORES?,K194,bank REG-04
+R085,3,How do US options and futures trading hours and settlement differ from India's?,K022,bank TRD-23
+R086,3,What is the difference between futures and options?,K145+K146,beginner
+R087,3,What is a call option and a put option?,K146,beginner
+R088,3,What is short selling?,K183,beginner
+R089,3,What is margin trading?,K183,beginner
+R090,3,What is short-term and long-term capital gains tax on shares?,K196,beginner
+R091,3,"What are FIIs and DIIs, and why do their flows matter?",K181,beginner
+R092,3,What is a REIT?,K186,beginner
+R093,3,What are sovereign gold bonds and gold ETFs?,K188,beginner
+R094,3,What is a rights issue?,K106,beginner
+R095,3,What is beta?,K171,beginner
+R096,3,What is volatility?,K174,beginner
+R097,3,What is rebalancing a portfolio?,K166,beginner
+R098,3,"What is XIRR, and how is it different from CAGR?",K076,beginner
+R099,4,How do Chinese steel exports affect Indian steel prices and companies?,NEW,bank CMD-14
+R100,4,What does the EU's carbon border tax (CBAM) mean for Indian steel exporters?,K029,bank XIM-18
+R101,4,Why are central banks buying so much gold?,K014,bank CMD-09
+R102,4,"Why is copper called a barometer of the economy, and what is it signalling?",K028,bank CMD-13
+R103,4,How do Gulf economies' sovereign wealth funds invest in India and abroad?,K121,bank CTY-EM-04
+R104,4,Why are Indian stocks valued at a premium to other emerging markets?,K036,bank CTY-IN-03
+R105,4,How do chaebol structures affect governance A and valuations?,K024,bank CTY-KR-05
+R106,4,How do US elections and policy changes usually affect markets?,K037,bank CTY-US-04
+R107,4,"How do stocks, bonds and gold usually behave in a slowdown?",K017,bank MAC-11
+R108,4,How does global liquidity affect Indian stocks?,K035,bank MAC-18
+R109,4,"What does deglobalisation or ""friend-shoring"" mean for trade and inflation?",K029,bank MAC-26
+R110,4,What does the energy transition mean for commodity demand?,K028,bank MAC-29
+R111,4,"How does a leveraged buyout create returns (debt, growth, multiple expansion)?",K153,bank PEQ-02
+R112,4,"What are GPs, LPs, capital calls and distributions?",K116,bank PEQ-04
+R113,4,"How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?",K116,bank PEQ-15
+R114,4,Why do PE-backed IPOs often see large block sales after the lock-in ends?,K100,bank PEQ-16
+R115,4,"What is an ESOP pool, and how big should it be?",K112,bank VCS-12
+R116,4,"Why do so many startups ""reverse flip"" their domicile back to India before an IPO?",K085,bank VCS-18
+R117,4,Why do India's reported exports to the UAE differ from the UAE's reported imports from India?,K029,bank XIM-11
+R118,3,How do microfinance lenders' collection problems show up in their results?,DATA,bank BNK-15
+R119,3,"What is the promoter holding, and how much of it is pledged?",DATA,bank COM-30
+R120,3,"How is the automobile industry doing in the latest quarter: revenue, margins and the leaders?",DATA,bank DEEP-autos
+R121,3,"How is the IT services industry doing this quarter: revenue growth, margins and the largest companies?",DATA,bank DEEP-it
+R122,3,"How does the power demand trend in India look this year, and which listed power companies benefit?",DATA,bank M6-26
+R123,3,Why is the stock market down today?,DATA,bank NEW-01
+R124,3,How are FIIs positioned in index futures and options?,DATA,bank TRD-12
+R125,3,How do I compare bank exchange-rate markups when sending money abroad?,DATA,bank CUR-15
+R126,3,How is real wage growth trending in the US and Europe?,DATA,bank ECO-15
+R127,3,How does the India–US tax treaty stop double taxation?,DATA,bank PFT-23
+R128,3,How are US stocks held by an Indian resident reported in the tax return (Schedule FA)?,DATA,bank PFT-25
+R129,4,How are US crude inventories and rig counts trending?,DATA,bank CMD-06
+R130,4,How are commodity funds positioned in oil and gold futures?,DATA,bank CMD-23
+R131,4,"How do production-linked incentive (PLI) schemes work, and which sectors benefit?",DATA,bank FIS-15
+R132,4,"How are Vietnam, Indonesia and Mexico benefiting from supply-chain shifts?",DATA,bank CTY-EM-02
+R133,4,How is private investment (capex) trending in India?,DATA,bank CTY-IN-04
+R134,4,How do Samsung and SK Hynix results reflect the memory-chip cycle?,DATA,bank CTY-KR-02
+R135,4,"Why is the Korean won weak, and what is the F Bank of Korea doing?",DATA,bank CTY-KR-04
+R136,4,How is the US deficit projected to change over 10 years?,DATA,bank FIS-06
+R137,4,How do I get an Importer Exporter Code (IEC) and start exporting?,DATA,bank XIM-26
+R138,4,How do I find the HS code and import duty for a product entering India?,DATA,bank XIM-28
+R139,2,What is the difference between revenue and profit?,GLOSSARY,coordinator pair
+R140,2,What is the difference between profit and cash flow?,GLOSSARY,coordinator pair
+R141,2,What is the difference between an equity fund and a debt fund?,GLOSSARY,coordinator pair
+R142,2,What is the difference between a bonus issue and a stock split?,GLOSSARY,coordinator pair
+R143,2,What is the difference between large cap and mid cap?,GLOSSARY,coordinator pair
+R144,2,What is the difference between a SIP and a lump sum?,GLOSSARY,coordinator pair
+R145,2,What is the difference between saving and investing?,GLOSSARY,coordinator pair
+R146,2,What is the difference between NPS and PPF?,GLOSSARY,coordinator pair
+R147,2,What is the difference between intraday and delivery trades?,GLOSSARY,coordinator pair
+R148,2,What is the difference between a market order and a limit order?,GLOSSARY,coordinator pair
+R149,2,What is the difference between a call option and a put option?,GLOSSARY,coordinator pair
+R150,2,What is the difference between CPI and WPI?,GLOSSARY,coordinator pair
+R151,2,What is the difference between shares and debentures?,GLOSSARY,coordinator pair
+R152,2,What is the difference between the primary market and the secondary market?,GLOSSARY,coordinator pair
+R153,2,What is the difference between spot price and futures price?,GLOSSARY,coordinator pair
+R154,2,What is the difference between LTCG and STCG?,GLOSSARY,coordinator pair
+R155,2,What is the difference between a bull market and a bear market?,GLOSSARY,coordinator pair
+R156,2,What is the difference between a broker and a depository?,GLOSSARY,coordinator pair
+R157,2,What is the difference between an NBFC and a bank?,GLOSSARY,coordinator pair
+R158,2,What is the difference between sales and profit?,GLOSSARY,coordinator pair
+R159,2,What is the difference between gold and silver?,GLOSSARY,coordinator pair
+R160,2,What is the difference between return and yield?,GLOSSARY,coordinator pair
+R161,2,What is the difference between a stock and a bond?,GLOSSARY,coordinator pair

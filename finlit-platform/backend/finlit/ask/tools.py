@@ -8,6 +8,7 @@ import asyncio
 import json
 from typing import Any, Dict, List, Optional
 
+from .. import bsefilings     # task #946: up to which day a BSE-only company's filings are held
 from ..mcp.gateway import Gateway, ToolError
 from ..mcp.schema import SYMBOL_SCHEMA, ArgError, clean_symbol, validate
 from ..mcp.server import envelope
@@ -268,6 +269,10 @@ TOOLS.insert(TOOLS.index(R.TOOLS[0]), __import__("finlit.schemes", fromlist=["to
 TOOLS.insert(TOOLS.index(U.TOOL) + 1, IT.TOOL)        # task #842: insider and SAST trades, with the company tools (after the unlisted companies)
 TOOLS.insert(TOOLS.index(IT.TOOL) + 1, AD.TOOL)       # task #842: official monthly data (GST, vehicles, fund flows), after them
 TOOLS.insert(TOOLS.index(AD.TOOL) + 1, CC.tool())         # task #882: a company's earnings calls and their stored summaries, after the company tools (merged over main: after #842's insider and official-data tools)
+# task #946: a BSE-only company's filings tools say up to which day its BSE filings are held (none of them is on the MCP server's list)
+for _t in TOOLS:
+    if _t.name in bsefilings.AI_TOOLS and not hasattr(_t.handler, "__wrapped__"):
+        _t.handler = bsefilings.noted(_t.handler)
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")

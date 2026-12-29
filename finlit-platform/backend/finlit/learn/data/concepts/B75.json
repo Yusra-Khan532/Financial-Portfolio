@@ -32,7 +32,8 @@
  },
  "questions": [
   "What is purchasing power parity, and does it predict exchange rates?",
-  "Why is India's economy so much bigger at PPP?"
+  "Why is India's economy so much bigger at PPP?",
+  "What is the real effective exchange rate (REER), and what does it say about the rupee?"
  ],
  "ai_answers": [
   {
@@ -44,6 +45,11 @@
    "q": "Why is India's economy so much bigger at PPP?",
    "a": "Prices are lower in India: GDP was $3.909 trillion at market rates and $17.311 trillion at PPP in 2025 (World Bank).",
    "src": "From Purchasing power parity › What PPP is · World Bank"
+  },
+  {
+   "q": "What is the real effective exchange rate (REER), and what does it say about the rupee?",
+   "a": "The real effective exchange rate (REER) is a currency's value against its trading partners' currencies, weighted by trade and adjusted for inflation gaps; FinLit shows no REER index for the rupee, so it can't say where the rupee stands in real terms.",
+   "src": "From Purchasing power parity › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -125,11 +131,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on purchasing power parity and the rupee.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What is purchasing power parity, and does it predict exchange rates?</summary><div><p>Purchasing power parity (PPP) is the exchange rate at which one currency would purchase the same goods and services as another (IMF). The World Bank puts India's at ₹19.95 per international dollar for 2025, against a market rate of ₹87.16 per US dollar, 4.37 times as many rupees. It has not predicted the rupee: from 2015 to 2025 the market rate rose 35.9% while the PPP rate moved 4.4%, so the gap widened from 3.36 times to 4.37 times (World Bank, World Development Indicators, updated 16 Dec 2026). The IMF notes that PPP rates are relatively stable while market rates are more volatile. PPP compares price levels; it is not a forecast, and FinLit makes none.</p></div></details><details class=\"kd-dd\"><summary>Why is India's economy so much bigger at PPP?</summary><div><p>Because many goods and services cost less in India than in the United States, a rupee buys more at home than its market exchange rate suggests. In 2025 India's GDP was $3.909 trillion at market exchange rates and $17.311 trillion at PPP, 12.7% and 56.3% of the US economy (World Bank, World Development Indicators, updated 16 Dec 2026).</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is purchasing power parity, and does it predict exchange rates?</summary><div><p>Purchasing power parity (PPP) is the exchange rate at which one currency would purchase the same goods and services as another (IMF). The World Bank puts India's at ₹19.95 per international dollar for 2025, against a market rate of ₹87.16 per US dollar, 4.37 times as many rupees. It has not predicted the rupee: from 2015 to 2025 the market rate rose 35.9% while the PPP rate moved 4.4%, so the gap widened from 3.36 times to 4.37 times (World Bank, World Development Indicators, updated 16 Dec 2026). The IMF notes that PPP rates are relatively stable while market rates are more volatile. PPP compares price levels; it is not a forecast, and FinLit makes none.</p></div></details><details class=\"kd-dd\"><summary>Why is India's economy so much bigger at PPP?</summary><div><p>Because many goods and services cost less in India than in the United States, a rupee buys more at home than its market exchange rate suggests. In 2025 India's GDP was $3.909 trillion at market exchange rates and $17.311 trillion at PPP, 12.7% and 56.3% of the US economy (World Bank, World Development Indicators, updated 16 Dec 2026).</p></div></details><details class=\"kd-dd\"><summary>What is the real effective exchange rate (REER), and what does it say about the rupee?</summary><div><p>The real effective exchange rate (REER) is a currency's value against its trading partners' currencies, weighted by trade and adjusted for inflation gaps; FinLit shows no REER index for the rupee, so it can't say where the rupee stands in real terms. A REER above its base-year level of 100 means the currency has gained in real terms against the basket since then, so goods priced in it have become dearer abroad; below 100, cheaper. As a worked example on assumed figures, if the rupee falls 3% against the basket in a year while India's inflation runs 3 points above its partners', the REER barely moves: the cheaper rupee is offset by faster-rising Indian prices. A reading above 100 is only a comparison with the base year, which may itself have been out of balance, so it is not proof that the currency is too strong. FinLit's rupee page shows the nominal rate: from 16 Dec 2016 to 18 Dec 2026 a dollar cost 36.1% more rupees (Federal Reserve H.10). What to watch: a published REER index beside the inflation gap with trading partners.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 194
+   "words": 394
   },
   {
    "no": 7,

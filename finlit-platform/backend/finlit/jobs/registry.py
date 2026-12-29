@@ -85,6 +85,10 @@ class TimeRule:
     # from this IST time until continue_until (due.catches_up_after_hours). The sector job: its 03:30 to 07:30 start fell in a night the server spent
     # out of memory, so the board would have stayed on the older session until the next morning. None: a missed morning waits for the next hours.
     catch_up_from: Optional[tuple[int, int]] = None
+    # 27 Dec 2026 (for #899, the coordinator: deep-auto's Saturday run of 26 Dec never started): the only start of the week. Inside these hours a due
+    # job of this rule takes the run-alone turn itself when it does not fit (Supervisor plan.weekly), as the sector build does in its own hours, so it
+    # gets its one weekly chance; never ahead of a job past its promise or one inside its own deadline hours. SATURDAY_NIGHT only.
+    weekly_chance: bool = False
 
 
 # The sector job (owner, 18 Nov 2026): market data changes only on weekdays and the job is heavy (about 2.5 h of one core), so it runs once a week on the
@@ -271,7 +275,32 @@ def _saturday_night_next(t: datetime) -> datetime:
 
 
 SATURDAY_NIGHT = TimeRule(_saturday_night, _saturday_night_next,
-                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)")
+                          "starts only on Saturday night, 23:00 IST to 01:00 on Sunday (once a week; the reports come back for Sunday)", weekly_chance=True)
+
+
+# Task #951 (27 Dec 2026, the owner's admin strip: "world-gdelt is overdue ... waiting: lab-flow needs the memory to itself"). Dhan's market feed
+# (/marketfeed/quote and /marketfeed/ltp) answers HTTP 502 on days without a session: measured on Sunday 27 Dec, to any caller, while its /profile
+# answered normally. lab-flow's closing snapshot fell due on the 25 Dec exchange holiday, failed, and its retries ran all weekend (19 in a row), each
+# taking the run-alone turn (180 MB measured) that light jobs such as world-gdelt wait behind; dhan-check failed the same way on Sunday. The jobs that
+# read the live feed now start only on a trading day (Monday to Friday, not a listed exchange holiday: finedge_capture.exchange_holidays, the one
+# list), retries included; nothing is skipped, since a day without a session has no snapshot to take, and Monday's first run reads the feed again.
+def _session_day(t: datetime) -> bool:
+    from ..finedge_capture import exchange_holidays   # lazy: the registry is imported by every process; the list reads the environment
+    return t.weekday() < 5 and t.date() not in exchange_holidays()
+
+
+def _session_day_next(t: datetime) -> datetime:
+    if _session_day(t):
+        return t
+    for k in range(1, 15):
+        c = (t + timedelta(days=k)).replace(hour=0, minute=0, second=0, microsecond=0)
+        if _session_day(c):
+            return c
+    return t + timedelta(days=1)
+
+
+SESSION_DAYS = TimeRule(_session_day, _session_day_next,
+                        "starts only on trading days, Monday to Friday and not an exchange holiday (Dhan's market feed answers HTTP 502 on other days)")
 
 
 @dataclass(frozen=True)
@@ -327,6 +356,10 @@ class Job:
     # members' daily-data jobs past its promise (rule (a) and CAPTURE_YIELDS_TO, with the two-hour guard), data-shadow when due, the sector job's
     # own hours (first_in), and the memory gate. 09:00-15:45 keeps the usual rules every day. It ends by date: after due_by nothing changes.
     first_off_market: bool = False
+    # 27 Dec 2026 (for #899, the coordinator's R1: doc-history read 0 files for days): a job that ends its own run at once for a waiting job that is
+    # late or near its promise (dochistory.waiting_for_me). Before it starts, every due light job that would be that urgent within its run
+    # (max_runtime_min) starts first and may take the run-alone turn itself (Supervisor: plan.first_before); then the run has its time.
+    steps_aside_for_urgent: bool = False
     # 22 Dec 2026 (for #899, the coordinator: price-sections 64.7 hours late, waiting to run alone while finedge-capture held the memory and sent
     # no request): a Redis key the job sets to the time of its latest provider request (epoch seconds). A due_by job's overdue standing (it is not
     # stopped for a run-alone job at night) holds only while it works: once it has run IDLE_YIELD_S and sent nothing for IDLE_YIELD_S, it steps
@@ -586,7 +619,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("alerts-live", ("check-alerts", "--kind", "live"), priority=5, max_runtime_min=10, weight_mb=160, honours_pause=False, stall_min=10,
             interval_min=15, interval_market=True, visitor_gate="alerts", prerequisites=("quotes",), catchup=False, what="member price alerts during market hours"),
         Job("lab-flow", ("refresh-lab-flow",), priority=6, max_runtime_min=4, weight_mb=90, honours_pause=False, stall_min=4,
-            interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, catchup=False,
+            interval_min=3, interval_market=True, daily_at=(15, 40), day_rule=_weekdays, time_rule=SESSION_DAYS, catchup=False,
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"),
             what="Trading Lab Order Flow: change, futures open interest and build-up, VWAP and pivot zone of every F&O stock, every 3 minutes in market hours plus the closing snapshot (docs/TRADING-LAB.md)"),
         # weight_mb 320 (was 90): the server measured a peak of about 287 MB on 11 Dec 2026 (job_runs.peak_rss_mb), plus 10% for the sampling gap
@@ -802,7 +835,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # weight_mb 110 (was 250): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 97 MB over 20 runs; declared 250, it ran alone above the 426 MB idle max or held the memory others needed)
         Job("doc-history", ("refresh-doc-history", "--max-minutes", "25", "--limit", "300"), cls="bulk", priority=94, max_runtime_min=35, weight_mb=110,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), time_rule=DOC_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True,
-            max_attempts=5, probe="doc-history", min_gap_min=10,
+            max_attempts=5, probe="doc-history", min_gap_min=10, steps_aside_for_urgent=True,
             what="FinLit AI's filing history (task #560): the last 8 quarters of results filings, investor presentations and call transcripts, plus annual "
                  "reports and investor-day / analyst-meet decks, of the 500 largest companies, found in the filings FinLit stores (and NSE's list for older "
                  "quarters) and read once each from the exchange archive, new filings first, then the largest companies; one request at a time with a "
@@ -1021,7 +1054,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "for the EPS the company printed (basic and diluted, consolidated or standalone, with its page), kept only when the filing's own "
                  "profit and share figures bear it out, beside the provider's figure, never over it; then the stored financials section of each "
                  "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
-        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "120", "--batch", "10"), cls="light", priority=63,
+        # --limit 600 (26 Dec 2026, task #923): 120 filings took 16 s and 9.7 s on the server (24 and 26 Dec), the time went on waiting for a turn; one
+        # filing's pages are in memory at a time, so the peak (86 MB measured) does not grow with the limit; --max-minutes 8 still ends a slow run
+        Job("results-reader", ("results-reader", "--max-minutes", "8", "--limit", "600", "--batch", "10"), cls="light", priority=63,
             max_runtime_min=12, weight_mb=170, stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5,
             probe="results-reader", min_gap_min=30,
             what="Results reader (task #923, docs/finlit-ai/RESULTS-READER.md): each kept results filing read by rules, no model, for its "
@@ -1416,7 +1451,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="FPI flows by sector: NSDL's fortnightly sector-wise report, the fortnights not yet read (about 13 months kept), newest first, a few pages a run"),
         Job("history-probe", ("history-probe",), priority=85, max_runtime_min=15, weight_mb=180, windows=(W("NIGHT", 144),), sla=Sla("hours", 400),
             what="read-only count of yearly statements per source"),
-        Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=100, windows=(W("NIGHT", 144), W("MORNING", 144)), sla=Sla("hours", 400),
+        Job("dhan-check", ("dhan-check",), priority=85, max_runtime_min=5, weight_mb=100, windows=(W("NIGHT", 144), W("MORNING", 144)), time_rule=SESSION_DAYS, sla=Sla("hours", 400),
             gate=Gate("DHAN_CLIENT_ID", "Dhan is not set up (DHAN_CLIENT_ID empty)", kind="set"), what="proves the Dhan credentials work"),
         Job("canary", ("canary",), priority=7, max_runtime_min=10, weight_mb=220, honours_pause=False, windows=(W("MORNING", 10), W("AFTER_CLOSE", 10, (19, 0))),
             sla=Sla("hours", 30), owns=("canary",), what="re-fetches a few reference companies from the provider and compares them with what we hold"),

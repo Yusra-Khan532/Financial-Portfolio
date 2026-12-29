@@ -28,6 +28,8 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
+from .normalize.sanity import no_sales_section
+
 log = logging.getLogger("finlit.glossary_examples")
 router = APIRouter()
 
@@ -110,6 +112,7 @@ class Co:
         self.price = _num(quote.get("price"))
         self.price_day = _day(quote.get("asOf") or summary.get("priceAsOf"))
         self.mcap = _num(quote.get("marketCapCr"))
+        fin = no_sales_section(fin)      # tasks #940 and #944: these are the stored bytes
         y = fin.get("yearly") or {}
         self.y = {k: (y.get(k) or {}) for k in ("pl", "bs", "cf")}
         self.periods: List[str] = list((self.y["pl"].get("periods") or []))

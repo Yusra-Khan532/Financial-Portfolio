@@ -38,7 +38,7 @@ CACHE = "private, no-cache"
 
 QUOTES_SQL = """
 SELECT c.symbol, s.price AS sp, s.change_pct AS sc, s.updated_at AS su,
-       q.price AS qp, q.change_pct AS qc, coalesce(q.traded_at, q.updated_at) AS qt, g.sha8, g.width AS lw, g.height AS lh, g.status AS ls
+       q.price AS qp, q.change_pct AS qc, q.traded_at AS qt, q.updated_at AS qw, g.sha8, g.width AS lw, g.height AS lh, g.status AS ls
 FROM companies c
 LEFT JOIN LATERAL (SELECT price, change_pct, updated_at FROM scores
                    WHERE symbol = c.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
@@ -47,7 +47,7 @@ LEFT JOIN logos g ON g.owner_kind = 'stock' AND g.owner_key = c.symbol AND g.sta
 """
 # The rows behind both levels, kept in Redis: a rebuild reads only the companies whose score or listing row changed since the last one (about 5,800 rows
 # of ~80 bytes is half a megabyte, and the minute-by-minute prices would otherwise make every two-minute rebuild read all of it).
-RAW_KEY = "search-quotes:raw:v2"   # v2 (25 Nov 2026): rows carry the logo's size and status
+RAW_KEY = "search-quotes:raw:v3"   # v2 (25 Nov 2026): rows carry the logo's size and status; v3 (27 Dec 2026): the trade time and the write time apart
 FULL_EVERY = 6 * 3600     # all rows again (also catches companies that left or joined and a changed logo)
 MARGIN = 120
 PROBE_SQL = ("SELECT (SELECT count(*) FROM scores WHERE model = 'v1') AS sn, (SELECT max(changed_at) FROM scores WHERE model = 'v1') AS sa, "
@@ -58,14 +58,34 @@ def _num(v):
     return None if v is None else round(float(v), 2)
 
 
-def session_of(at: datetime) -> date:
-    """The trading day a price saved at `at` belongs to: a row written before 15:30 IST or on a weekend carries the previous weekday's close
-    (exchange holidays are not known here, so a holiday is labelled as the day before it)."""
+def session_of(at: datetime, shut: frozenset = frozenset()) -> date:
+    """The trading day a price saved at `at` belongs to: a row written before 15:30 IST, on a weekend or on an exchange holiday carries the close of
+    the trading day before. Holidays: the one list (finedge_capture.exchange_holidays) and `shut`, the days no share traded (closed_days). On
+    27 Dec 2026 search said "Close 25 Dec", Christmas, for 1,066 companies whose report was written after that day's 15:30 (task #720)."""
+    from .finedge_capture import exchange_holidays
+    closed = exchange_holidays() | shut
     t = at.astimezone(IST)
     d = t.date() if (t.hour, t.minute) >= (15, 30) else t.date() - timedelta(days=1)
-    while d.weekday() >= 5:
+    while d.weekday() >= 5 or d in closed:
         d -= timedelta(days=1)
     return d
+
+
+CLOSED_PROOF = 1000
+
+
+def closed_days(rows) -> frozenset:
+    """Weekdays on which the exchange was shut although no list names them: the listing was refreshed after that day's close, for at least CLOSED_PROOF
+    shares with a trade time, and not one share had traded since the day before it began."""
+    held = [(r["qt"].astimezone(IST).date(), r["qw"].astimezone(IST)) for r in rows if r.get("qt") and r.get("qw")]
+    if len(held) < CLOSED_PROOF:
+        return frozenset()
+    newest, out = max(t for t, _ in held), set()
+    d = newest + timedelta(days=1)
+    while sum(w.date() > d or (w.date() == d and (w.hour, w.minute) >= (15, 45)) for _, w in held) >= CLOSED_PROOF:
+        out.add(d)
+        d += timedelta(days=1)
+    return frozenset(out)
 
 
 SHARP_PX = 96   # owner, 25 Nov 2026: logos looked blurry. A company header draws a logo at about 56px (112 real pixels on a phone); a 16-48px favicon
@@ -82,17 +102,20 @@ def sharp_logo(r) -> Optional[str]:
 
 def quote_rows(rows, level: str, showcase: set, cdn: bool = False) -> list:
     """The compact rows above. The score and band positions are always null: they held the retired FinLit IQ (task #283 PR C)."""
-    out = []
+    out, shut = [], closed_days(rows)
     for r in rows:
         # The report's price is a snapshot from whenever it was loaded; the listing row is refreshed after each close. The report wins only when it is from a LATER
         # trading day than the listing row (its write time is not comparable with a trade time: a Saturday write must not beat Friday's closing quote).
-        use_report = r["sp"] is not None and (r["qp"] is None or r["qt"] is None or (r["su"] is not None and session_of(r["su"]) > r["qt"].astimezone(IST).date()))
-        price, chg, at = (r["sp"], r["sc"], r["su"]) if use_report else (r["qp"], r["qc"], r["qt"])
+        traded, written = r["qt"], r.get("qw")
+        listed_on = traded.astimezone(IST).date() if traded else session_of(written, shut) if written else None
+        use_report = r["sp"] is not None and (r["qp"] is None or listed_on is None or (r["su"] is not None and session_of(r["su"], shut) > listed_on))
+        price, chg, at = (r["sp"], r["sc"], r["su"]) if use_report else (r["qp"], r["qc"], traded)
         score, band = None, None
         logo = sharp_logo({**r, "_cdn": cdn}) if cdn else logo_path(r["sha8"])
         if price is None and logo is None:
             continue                                   # nothing to add to the name list
-        when = None if not at or price is None else (session_of(at) if use_report else at.astimezone(IST).date())   # a score row's time is when it was written, not when it traded
+        # a score row's time is when it was written, not when it traded; a listing price whose trade time nobody sent is shown without a day
+        when = None if not at or price is None else (session_of(at, shut) if use_report else at.astimezone(IST).date())
         row = [r["symbol"], _num(price), _num(chg), when.isoformat() if when else None, score, band, logo]
         if cdn and logo is None and r.get("sha8"):
             row.append(logo_path(r["sha8"]))   # the small own logo, kept as the page's backup when Logo.dev has no image for this company
@@ -105,7 +128,7 @@ def _rec(r) -> dict:
 
 
 def _hydrate(rec: dict) -> dict:
-    return {k: (datetime.fromisoformat(v) if k in ("su", "qt") and v else v) for k, v in rec.items()}
+    return {k: (datetime.fromisoformat(v) if k in ("su", "qt", "qw") and v else v) for k, v in rec.items()}
 
 
 async def _raw_rows(store) -> list:
@@ -175,6 +198,8 @@ def latest_change(q: dict, price: Any, chg: Any, on: Optional[str], day: str) ->
     found 113 of a member's 114 shares with a price and no change at 21:40 IST). A row from an earlier day gives no figure: never another day's move."""
     if q.get("changePct") is not None:
         return _num(q["changePct"])
+    if q.get("changeNote"):       # task #935: left out over a bonus or split, never worked out again
+        return None
     p = q.get("previousClose")
     try:
         if p and float(p) > 0:

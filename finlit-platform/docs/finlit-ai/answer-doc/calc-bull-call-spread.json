@@ -1,0 +1,382 @@
+{
+ "v": 1,
+ "type": "howto",
+ "subject": {
+  "kind": "concept",
+  "id": "calculation",
+  "name": "Calculation"
+ },
+ "private": false,
+ "cells": {
+  "k1": {
+   "value": 24000.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹24,000"
+  },
+  "p1": {
+   "value": 300.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹300"
+  },
+  "k2": {
+   "value": 24500.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹24,500"
+  },
+  "p2": {
+   "value": 120.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹120"
+  },
+  "lose": {
+   "value": 180.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹180"
+  },
+  "gain": {
+   "value": 320.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹320"
+  },
+  "be": {
+   "value": 24180.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹24,180"
+  },
+  "if.0": {
+   "value": -180.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "−₹180"
+  },
+  "if.1": {
+   "value": 70.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹70"
+  },
+  "if.2": {
+   "value": 320.0,
+   "unit": "inr0",
+   "period": "a made-up example",
+   "basis": null,
+   "source": "s1",
+   "display": "₹320"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "In a bull call spread the most you can lose and the most you can gain are both fixed at the start. In a made-up example they are {lose} and {gain} for each unit.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "The figures are made up to show the sum; your own will give another result. Both calls have the same expiry, and this is the position on that day."
+  },
+  {
+   "kind": "table",
+   "title": "What goes in",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Figure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Call bought at a strike of"
+      },
+      "v": {
+       "cell": "k1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Premium paid for it"
+      },
+      "v": {
+       "cell": "p1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Call sold at a strike of"
+      },
+      "v": {
+       "cell": "k2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Premium received for it"
+      },
+      "v": {
+       "cell": "p2"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "How it is worked out",
+   "text": "What the bought call pays, less what the sold call costs, less the net premium.",
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "inr0",
+   "title": "Below the lower strike the loss stops growing, and above the higher one the gain does",
+   "x": [
+    "23,600",
+    "23,700",
+    "23,800",
+    "23,900",
+    "24,000",
+    "24,100",
+    "24,200",
+    "24,300",
+    "24,400",
+    "24,500",
+    "24,600",
+    "24,700",
+    "24,800",
+    "24,900"
+   ],
+   "series": [
+    {
+     "name": "Profit or loss",
+     "values": [
+      -180.0,
+      -180.0,
+      -180.0,
+      -180.0,
+      -180.0,
+      -80.0,
+      20.0,
+      120.0,
+      220.0,
+      320.0,
+      320.0,
+      320.0,
+      320.0,
+      320.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Step by step",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Step",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Value",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Most to lose: premium paid less premium received"
+      },
+      "v": {
+       "cell": "lose"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Most to gain: gap between the strikes less that"
+      },
+      "v": {
+       "cell": "gain"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Breaks even at: lower strike plus the cost"
+      },
+      "v": {
+       "cell": "be"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What it pays on the last day",
+   "columns": [
+    {
+     "key": "name",
+     "label": "If",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "v",
+     "label": "Profit for each unit",
+     "type": "number",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "The index ends at the lower strike or below"
+      },
+      "v": {
+       "cell": "if.0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "The index ends at the middle of the two strikes"
+      },
+      "v": {
+       "cell": "if.1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "The index ends at the higher strike or above"
+      },
+      "v": {
+       "cell": "if.2"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "Selling the higher call pays part of the cost.",
+     "meaning": "In return, any rise above that strike brings nothing more."
+    },
+    {
+     "claim": "An order is for a whole lot.",
+     "meaning": "Multiply by the lot size to get the rupees on one trade."
+    },
+    {
+     "claim": "Costs are left out.",
+     "meaning": "Brokerage, taxes and exchange charges lower every figure here."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit tools and calculators",
+     "link": "/tools"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is a call option?"
+    },
+    {
+     "text": "What is implied volatility?"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "company",
+  "id": "LT",
+  "name": "Larsen & Toubro"
+ },
+ "private": false,
+ "cells": {
+  "book": {
+   "value": 853514.0,
+   "unit": "inr_cr",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹8,53,514 crore",
+   "short": "8,53,514"
+  },
+  "sales": {
+   "value": 285874.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "₹2,85,874 crore",
+   "short": "2,85,874"
+  },
+  "margin.now": {
+   "value": 8.7,
+   "unit": "pct",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "8.7%"
+  },
+  "margin.then": {
+   "value": 10.0,
+   "unit": "pct",
+   "period": "a year before Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "10.0%"
+  },
+  "years": {
+   "value": 3.0,
+   "unit": "x",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "3.0 times",
+   "derived": {
+    "formula": "the order book divided by FY26 sales",
+    "op": "times",
+    "inputs": [
+     "book",
+     "sales"
+    ]
+   }
+  },
+  "new": {
+   "value": 147665.0,
+   "unit": "inr_cr",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "₹1,47,665 crore",
+   "short": "1,47,665"
+  },
+  "new.by": {
+   "value": "28%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "28%"
+  },
+  "new.chg": {
+   "value": "+28%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "+28%"
+  },
+  "away": {
+   "value": "54%",
+   "unit": "text",
+   "period": "30 Sep 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "54%"
+  },
+  "guide": {
+   "value": "10–12%",
+   "unit": "text",
+   "period": "FY27",
+   "basis": null,
+   "source": "s7",
+   "display": "10–12%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Larsen & Toubro's order book of {book} is {years} its FY26 sales and new orders rose {new.by}, so much of the next two years' work is won. Margin decides the profit, and it fell: {margin.now} in Jul–Sep 2026, against {margin.then} a year earlier.",
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s5"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Larsen & Toubro: its order book at 30 Sep 2026.",
+   "sources": [
+    "s5"
+   ]
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Order book",
+     "cell": "book",
+     "says": "at 30 Sep 2026",
+     "good": "none"
+    },
+    {
+     "name": "New orders, Jul–Sep 2026",
+     "cell": "new",
+     "change": "new.chg",
+     "good": "up"
+    },
+    {
+     "name": "Share of the book from abroad",
+     "cell": "away",
+     "good": "none"
+    },
+    {
+     "name": "Operating margin, Jul–Sep 2026",
+     "cell": "margin.now",
+     "says": "{margin.then} a year earlier",
+     "good": "up"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What it says about the next two years",
+   "items": [
+    {
+     "claim": "New orders rose {new.by} on a year earlier.",
+     "meaning": "It won {new} of work in Jul–Sep 2026.",
+     "about": "new orders"
+    },
+    {
+     "claim": "The book is {years} the FY26 sales of {sales}.",
+     "meaning": "The sales are the whole group's, its IT services and its finance company included; those have no order book, so the building work alone is covered for longer. An order becomes sales only as the work is done, and it can be delayed or cancelled.",
+     "about": "size"
+    },
+    {
+     "claim": "The company itself expects {guide} growth in revenue and orders in FY27.",
+     "meaning": "That is its own guidance, not FinLit's forecast.",
+     "about": "guidance"
+    },
+    {
+     "claim": "Each rupee of sales leaves less profit than it did.",
+     "meaning": "A large book helps only if the work is done at a good margin; contracts priced before costs rose earn less.",
+     "about": "margin",
+     "source": "s3"
+    },
+    {
+     "claim": "Part of the work is abroad.",
+     "meaning": "It depends on spending in other countries and on the rupee, for reasons the home business does not have.",
+     "about": "abroad",
+     "source": "s6"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "New orders in the next quarter, and how much of the book is turned into sales."
+    },
+    {
+     "measure": "Whether the operating margin moves back towards {margin.then}.",
+     "why": "It decides how much the book is worth in profit."
+    }
+   ],
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Industrials, key highlights",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/industrials?view=full"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Civil Construction, profitability and margins",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/construction/construction/civil-construction?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Construction, company snapshots",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/construction?view=full"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Industrials, the macro sector today",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/industrials?view=full"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit Learn: Construction, growth drivers",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/construction?view=full"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit Learn: Civil Construction, balance sheet and quality",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/construction/construction/civil-construction?view=full"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Civil Construction, how companies here make money",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/construction/construction/civil-construction?view=full"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Larsen & Toubro's latest results?"
+    },
+    {
+     "text": "What are Larsen & Toubro's strengths and risks?"
+    },
+    {
+     "text": "How has Larsen & Toubro changed over the last five years?"
+    }
+   ]
+  }
+ ]
+}
