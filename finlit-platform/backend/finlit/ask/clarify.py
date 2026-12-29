@@ -140,8 +140,12 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
         c = await company_options(gw, pool, question, question, skip_symbol=page_symbol, with_skip=True)
         if c:
             return c
-    p = period(question, today)
     from . import explainswitch
+    if explainswitch.on():                                          # #2900 B5: "How has the cement sector performed lately?" is "How
+        from .ladder import doing_plain                             # is the cement sector doing?": no period is asked back
+        if doing_plain(question) != question:
+            return None
+    p = period(question, today)
     if p and explainswitch.on() and (_THIS_YEAR.search(question or "") or _LAST_YEAR.search(question or "")):
         return None                                                 # the coordinator (27 Dec 2026): "this year" / "last year" name the period
     if p:

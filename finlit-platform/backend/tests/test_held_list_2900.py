@@ -827,3 +827,82 @@ def test_a_difference_asked_reaches_the_row_that_asks_it(monkeypatch):
 def test_a_row_asking_two_things_gives_the_sentence_on_the_part_asked(monkeypatch):
     monkeypatch.setenv("ASK_EXPLAIN", "on")
     assert "The basis of allotment is approved by T+1" in ladder.equal_row("How do IPO shares get allotted?")[1]
+
+
+# ---- the coordinator, 29 Dec 2026, 12:35 IST, B: faults the 40 member questions showed, by general rule (switch on only)
+
+HZ = ("- **What P/E and dividend yield does Hindustan Zinc have?** It trades at 10.9× its profit. (FinLit Learn: Zinc › Questions people ask › "
+      "What P/E and dividend yield does Hindustan Zinc have? · 21 Dec 2026, finlitventures.com/learn/sectors/metals-mining/zinc#faq)")
+
+
+def test_b1_a_sector_page_s_row_on_one_company_never_answers_a_general_question(monkeypatch):
+    assert ladder.names_other_company(HZ, "Does a high dividend yield mean a good stock?")
+    assert not ladder.names_other_company(HZ, "What P/E and dividend yield does Hindustan Zinc have?")   # the company asked
+    ok = ("- **Why did non-ferrous metal profits jump in Jul–Sep 2026?** Prices rose. (FinLit Learn: Zinc › Questions people ask › Why? · "
+          "21 Dec 2026, finlitventures.com/learn/sectors/metals-mining/zinc#faq)")
+    assert not ladder.names_other_company(ok, "Why did metal profits jump?")          # a month, no company
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.pack_answer("Does a high dividend yield mean a good stock?") == []
+
+
+def test_b2_a_headline_measure_asked_for_last_month_asks_its_newest_figure():
+    assert ladder.latest_plain("What did inflation do last month?") == "What is inflation now?"
+    assert ladder.latest_plain("What was inflation last month?") == "What is inflation now?"
+    assert ladder.latest_plain("What was India's GDP growth lately?") == "What is India's GDP growth now?"
+    for q in ("What did Reliance do last month?", "What did gold do last month?", "What is inflation?"):
+        assert ladder.latest_plain(q) == q                                              # near misses: no headline measure
+
+
+def test_b3_which_countries_needs_a_row_that_names_them():
+    row = ("- **How much of India's oil does the country import?** Most of it. India imported 246.6 million tonnes. (FinLit Learn: Oil › "
+           "Questions people ask › How much? · 18 Dec 2026, finlitventures.com/learn/sectors/oil#faq)")
+    named = "- India buys crude from Iraq, Saudi Arabia, Russia and the UAE. (FinLit Learn: Oil › Imports · 18 Dec 2026, finlitventures.com/learn/x)"
+    q = "Which countries does India import oil from?"
+    assert ladder.which_kept(["From FinLit Learn:", row, named], q) == (["From FinLit Learn:", named], [row])
+    assert ladder.which_kept([row], "How much oil does India import?") == ([row], [])       # near miss: no "which" asked
+    assert ladder.no_fragment_lead("Most of it. India imported 246.6 million tonnes.") == "India imported 246.6 million tonnes."
+    assert ladder.no_fragment_lead("No. SEBI bans naked short selling.") == "No. SEBI bans naked short selling."   # a yes/no answer stays
+
+
+def test_b4_how_a_measure_is_calculated_opens_on_its_formula(monkeypatch):
+    from finlit.ask import answerconcept, answerdoc
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert answerdoc.to_text(answerconcept.about("How is P/E calculated?")).startswith("Price-to-earnings ratio (P/E): P/E = Share price ÷ EPS.")
+    assert answerdoc.to_text(answerconcept.about("How is ROE calculated?")).startswith("Return on equity (ROE): ROE % = ")
+    assert not answerdoc.to_text(answerconcept.about("What is P/E?")).startswith("Price-to-earnings ratio (P/E): P/E =")   # a meaning asked
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert not answerdoc.to_text(answerconcept.about("How is P/E calculated?")).startswith("Price-to-earnings ratio (P/E): P/E =")
+
+
+def test_b5_how_a_sector_has_performed_lately_is_how_it_is_doing():
+    assert ladder.doing_plain("How has the cement sector performed lately?") == "How is the cement sector doing?"
+    assert ladder.doing_plain("How has the auto sector fared recently?") == "How is the auto sector doing?"
+    for q in ("How has Reliance performed lately?", "How has the Nifty performed this year?"):
+        assert ladder.doing_plain(q) == q                                                 # near misses: a company, a named period
+
+
+def test_b6_two_names_under_one_glossary_entry_reach_the_row_on_the_two(monkeypatch):
+    from finlit.ask import answerconcept
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for q in ("What is the difference between the Nifty 50 and the Sensex?", "Nifty 50 vs Sensex"):
+        assert ladder.faq_question_of(ladder.diff_row(q)[1]) == "What are the Nifty 50 and the Sensex?", q
+        assert answerconcept.about(q) is None
+    assert answerconcept._after_colon("India's two headline indices.") == "India's two headline indices."
+    assert answerconcept._after_colon("The yearly change in prices.") == "the yearly change in prices."
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert answerconcept._after_colon("India's two headline indices.") == "india's two headline indices."    # switch off: as on main
+
+
+def test_b7_a_second_part_asking_back_about_the_first_is_judged_on_the_first():
+    assert ladder.subject_part("What is short selling and is it allowed?") == "What is short selling?"
+    assert ladder.subject_part("What is a SIP, and is it safe?") == "What is a SIP?"
+    assert ladder.subject_part("What is the repo rate and why does it matter?") == "What is the repo rate and why does it matter?"
+
+
+def test_b8_a_count_of_people_needs_a_line_on_people():
+    limits = "- Indian mutual funds can invest up to US$7 billion overseas. (FinLit Learn: Investing abroad · 1 Dec 2026, finlitventures.com/learn/x)"
+    folios = "- Indian mutual funds had 28.96 crore folios; folios do not count investors. (FinLit Learn: MF basics · 1 Dec 2026, finlitventures.com/learn/y)"
+    q = "How many people invest in mutual funds?"
+    assert ladder.people_needed(["From FinLit Learn:", limits], q) == []
+    assert ladder.people_needed(["From FinLit Learn:", limits, folios], q) == ["From FinLit Learn:", folios]
+    assert ladder.people_needed([limits], "How much can mutual funds invest overseas?") == [limits]    # near miss: no count of people

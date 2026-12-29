@@ -313,6 +313,9 @@ def _line_one(lead: Dict[str, Any], question: str = "") -> Tuple[str, List[str]]
     ss = _sentences(_plain(lead))
     if not ss:
         return "", ss
+    from .ladder import _LEAD_FRAGMENT, branch_rules
+    if len(ss) > 1 and branch_rules() and _LEAD_FRAGMENT.match(ss[0] + " " + ss[1][:1]):   # #2900 B3: "Most of it." answers the row's own
+        ss = ss[1:]                                                                       # wording, not the member's: the full sentence
     if len(ss[0].split()) > LINE_ONE:
         line, more = _cut(ss[0], question)
         return line, ([more] if more else []) + ss[1:] if line else ss
@@ -1185,6 +1188,9 @@ def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequenc
         asked = _asked_pair(question, lead)
         pieces = [asked if p is lead else p for p in pieces] if asked else pieces
         lead = asked
+    from .ladder import branch_rules as _rules, which_unanswered
+    if lead is not None and _rules() and which_unanswered(question, str(lead.get("text") or "")):
+        return honest(question, [])                               # #2900 B3: "Which countries ...?" and no row names them: not held
     if lead is None or not _answers(question, lead):
         # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
         return closest(question, pieces) or (None if other_company else

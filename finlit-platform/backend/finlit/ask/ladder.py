@@ -5769,7 +5769,8 @@ def diff_row(question: str) -> List[str]:
     if not one or not two or one & two:
         return []
     both = [f for f in _pack_faqs() if re.search(r"\bdiffer", f[3], re.I) and one | two <= _row_words(f[3])]
-    return _row_line(both[0]) if both else []
+    both = both or [f for f in _pack_faqs() if re.match(r"(?i)what are\b[^?]{1,80}\band\b", f[3]) and one | two <= _row_words(f[3])]   # B6:
+    return _row_line(both[0]) if both else []          # "What are the Nifty 50 and the Sensex?", the row on the two, side by side
 
 
 def row_answer(question: str) -> List[str]:
@@ -5884,12 +5885,33 @@ def row_sentence(question: str) -> List[str]:
     return []
 
 
+def names_other_company(row_line: str, question: str) -> bool:
+    """Whether a Learn line is a sector page's FAQ whose own question names a company the question does not ("What P/E and dividend yield
+    does Hindustan Zinc have?" for "Does a high dividend yield mean a good stock?"): a capitalised name in it, outside the page's own title,
+    that the question never says. String work only. Pure."""
+    own = faq_question_of(row_line) or ""
+    page = re.match(r"\(?FinLit Learn: ([^›]{1,120})›", row_line[_cite_at(row_line):].strip(" (")) if own else None
+    if not own or not page or "/sectors/" not in row_line:
+        return False
+    said = {w.lower() for w in re.findall(r"[A-Za-z&]{2,30}", question or "")} | {w.lower() for w in re.findall(r"[A-Za-z&]{2,30}", page.group(1))}
+    names = re.findall(r"(?<=[a-z,] )[A-Z][a-z][A-Za-z&]{1,25}", own)        # "Hindustan", "Zinc": a capitalised word inside the question
+    return any(n.lower() not in said and n.lower()[:3] not in _NOT_A_COMPANY_MONTH and n.lower() not in _NOT_A_COMPANY for n in names)
+
+
+_NOT_A_COMPANY_MONTH = frozenset("jan feb mar apr may jun jul aug sep oct nov dec".split())
+_NOT_A_COMPANY = frozenset("india indian indians finlit nifty sensex budget union government centre china chinese us american europe "
+                           "european japan asia world gulf middle east africa monsoon diwali gst fy".split())
+
+
 def pack_answer(question: str) -> List[str]:
-    """_pack_answer, then, with the explained answers on, row_sentence as the last resort (#2900)."""
+    """_pack_answer, then, with the explained answers on, row_sentence as the last resort (#2900); with them on, never a sector page's FAQ
+    on one company for a question that names none (names_other_company)."""
     got = _pack_answer(question)
     if not got and branch_rules():
         short = term_plain(question)
         got = (_pack_answer(short) if short != question else []) or row_sentence(period_plain(question))
+    if got and branch_rules() and names_other_company(next((x for x in got if x.startswith("- ")), ""), question):
+        return []
     if got and branch_rules() and _WHAT_THING_ASKED.match(question or "") and not row_answer(question):
         from .answergeneral import asked_words_of
         from .asksubject import stem
@@ -6341,6 +6363,24 @@ def count_needed(lines: Sequence[str], question: str) -> List[str]:
     if not facts or (good and facts[0] in good):
         return list(lines)
     return (["From FinLit Learn:"] + good + [x for x in facts if x not in good]) if good else []
+
+
+_PEOPLE_ASKED = re.compile(r"^how many (?:people|persons|indians|individuals|investors|households)\b", re.I)
+_PEOPLE_SAID = re.compile(r"\b(?:people|persons|indians|individuals|investors?|households|folios?)\b", re.I)
+
+
+def people_needed(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 (B8): "How many people invest in mutual funds?" asks a count of people: a line with a figure on people, investors or their
+    folios answers; a line on something else (the funds' overseas limits) never leads, and with none left, []. Any other question as it
+    is. Pure: tested."""
+    if not _PEOPLE_ASKED.match(" ".join(str(question or "").split())):
+        return list(lines)
+    def said(x: str) -> bool:
+        body = x[2:_cite_at(x)]
+        return bool(re.search(r"\d", body)) and bool(_PEOPLE_SAID.search(body))
+    facts = [x for x in lines if x.startswith("- ")]
+    good = [x for x in facts if said(x)]
+    return (["From FinLit Learn:"] + good) if good else []
 
 
 def next_date_leads(lines: Sequence[str], question: str) -> List[str]:
@@ -7603,12 +7643,101 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                    read_more: bool = True) -> Dict[str, Any]:
     """Rungs 3 and 4 (_no_model); with the explained answers on, the member's text without FinLit's bookkeeping (the coordinator, 27 Dec
     2026, 17:48, point 4: answergeneral.member_words)."""
-    got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
     from . import explain
+    if explain.on() and not named and not symbol:
+        question = doing_plain(latest_plain(question))
+    got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
-        got["text"] = plain_unheld(cap_line_one(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question)))
+        got["text"] = plain_unheld(cap_line_one(no_fragment_lead(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question))))
     return got
+
+
+_WHICH_ASKED = re.compile(r"^(?:which|what) (?:countries|nations|states|cities|ports|regions)\b", re.I)   # places: sectors, companies and funds have
+                                                                                                        # their own rows and pages
+_WHICH_ROW = re.compile(r"^(?:which|who|where|what|name|list)\b", re.I)
+
+
+def which_kept(lines: Sequence[str], question: str) -> Tuple[List[str], List[str]]:
+    """#2900 (the coordinator, 29 Dec 2026, B3): "Which countries does India import oil from?" asks which ones: a Learn line that names no
+    list of them and is no FAQ asking "which" never answers it (which_unanswered). (kept lines, dropped lines); the lines as they are for
+    any other question. Pure: tested."""
+    if not _WHICH_ASKED.match(" ".join(str(question or "").split())):
+        return list(lines), []
+    out, gone = [], []
+    for x in lines:
+        if x.startswith("- ") and which_unanswered(question, x[2:_cite_at(x)].strip()):
+            gone.append(x)
+        else:
+            out.append(x)
+    return out, gone
+
+
+_LEAD_FRAGMENT = re.compile(r"^(?i:most|much|some|all|none|little|part|half|nearly all|almost all|about half) of (?:it|them)\. (?=[A-Z₹$0-9])")
+_NAMES_LISTED = re.compile(r"\b[A-Z][a-z]{2,20}(?: [A-Z][a-z]{2,20})?(?:, [A-Z][a-z]{2,20}(?: [A-Z][a-z]{2,20})?){1,12},? and (?:the )?[A-Z][A-Za-z]{1,20}")
+
+
+def which_unanswered(question: str, lead_text: str) -> bool:
+    """#2900 (B3): a "Which countries ...?" question whose lead names no list of them ("A, B and C") and asks no "which" of its own is not
+    answered: FinLit doesn't hold it. False for any other question. Pure: tested."""
+    if not _WHICH_ASKED.match(" ".join(str(question or "").split())):
+        return False
+    t = str(lead_text or "")
+    own = faq_question_of("- " + t) if t.startswith("**") else ""
+    return not (own and _WHICH_ROW.match(own)) and not _NAMES_LISTED.search(t)
+
+
+def no_fragment_lead(text: str) -> str:
+    """#2900 (B3): a line one opening on a fragment that answers a "how much" row's own wording ("Most of it. India imported ...") opens on
+    the full sentence after it. Any other text as it is. Pure: tested."""
+    first, sep, rest = str(text or "").partition("\n")
+    m = _LEAD_FRAGMENT.match(first)
+    return first[m.end():] + sep + rest if m else str(text or "")
+
+
+_LATEST_ASKED = re.compile(r"^what (?:did|was|were|has|have) (india(?:'s|\u2019s) |the )?([a-z][a-z ]{2,30}?) (?:do |done |been |doing )?"
+                           r"(?:last month|in the last month|this month|lately|recently|of late)\?$")
+_HEADLINE = frozenset(("inflation", "cpi inflation", "wpi inflation", "retail inflation", "food inflation", "core inflation", "gdp growth",
+                       "growth", "gdp", "unemployment", "the unemployment rate", "unemployment rate", "repo rate", "iip", "industrial output",
+                       "fiscal deficit", "trade deficit", "gst collection", "gst collections", "the repo rate"))
+
+
+_DOING_ASKED = re.compile(r"^how (?:has|have) (?:the )?([a-z][a-z &-]{1,40}?) (sector|industry|sub-industry|stocks|shares|companies) "
+                          r"(?:performed|done|fared|been doing|gone)(?: (?:lately|recently|of late|in recent months|these days))?\?$")
+
+
+def doing_plain(question: str) -> str:
+    """#2900 (the coordinator, 29 Dec 2026, B5): "How has the cement sector performed lately?" is "How is the cement sector doing?"
+    (done, performed, fared; lately, recently): that wording is searched, and no period is asked back. Any other question as it is.
+    Pure: tested."""
+    q = " ".join(str(question or "").split())
+    m = _DOING_ASKED.match(q.lower())
+    if not m:
+        return str(question or "")
+    return f"How is the {q[m.start(1):m.end(1)]} {m.group(2)} doing?"
+
+
+_BACK_PART = re.compile(r"^(.{5,160}?),? and (?:is|are|was|were|does|do|can|should|will) (?:it|they|this|these|that)\b[^?]{0,80}\?$", re.I)
+
+
+def subject_part(question: str) -> str:
+    """#2900 (B7): "What is short selling and is it allowed?": the second part only asks back about the first one's subject ("it"), so the
+    topic is the first part's ("What is short selling?"). Any other question as it is. Pure: tested."""
+    q = " ".join(str(question or "").split())
+    m = _BACK_PART.match(q)
+    return m.group(1).rstrip(" ,") + "?" if m else str(question or "")
+
+
+def latest_plain(question: str) -> str:
+    """#2900 (the coordinator, 29 Dec 2026, B2): a headline measure asked for last month or lately ("What did inflation do last month?",
+    "What was inflation last month?") asks its newest held figure, as "What is inflation now?" does: that wording is searched. Only for the
+    fixed measures in _HEADLINE; any other question as it is. Pure: tested."""
+    q = " ".join(str(question or "").split())
+    m = _LATEST_ASKED.match(q.lower())
+    if not m or m.group(2).strip() not in _HEADLINE:
+        return str(question or "")
+    head = "India's " if (m.group(1) or "").startswith("india") else "the " if m.group(1) else ""
+    return f"What is {head}{q[m.start(2):m.end(2)].strip()} now?"        # the asker's own letters: "GDP" stays "GDP"
 
 
 _UNHELD_ASKING = re.compile(r"^FinLit doesn't hold (?:an answer on |an explanation of |a text on )?(?:what happens|what|why|how|when|where|whether)\b"
@@ -7730,6 +7859,7 @@ def own_row_reply(question: str, said: str = "") -> Optional[Dict[str, Any]]:
         lines = pack_answer(question)
         lines = count_needed(figure_needed(sentence_leads(lines), question), question) if lines else lines
         lines = second_part(lines, question) if lines else lines          # both parts asked: both answered, or the second named (point 5)
+        lines = which_kept(lines, question)[0] if lines else lines        # "Which countries ...?": a row naming none is no answer (B3)
         facts = [x for x in lines if x.startswith("- ")]
         if not facts:
             return None
@@ -7949,7 +8079,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                 kept = (held_answer(searched, question) or pack_answer(question)) if not not_kept(question) else []
                 kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept
                 kept = figure_needed(sentence_leads(kept), question) if kept else kept   # a sentence; a rate asked is a figure, here too (#2900)
-                kept = count_needed(kept, question) if kept and not who else kept
+                kept = people_needed(count_needed(kept, question), question) if kept and not who else kept
                 kept = own_sector_only(kept, question) if kept and not who else kept
                 kept = second_part(kept, question) if kept and not who else kept   # both parts asked, here too
                 if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
@@ -7967,6 +8097,26 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                                 "tools": list(got.get("tools") or []), "pages": list(got.get("pages") or [])}
                 hidden = {"score": 0.0, "pages": learn_pages(not_asked), "gap": unheld(question, not_asked)}   # nothing on what was asked: the honest reply
                 raise _Unnamed()
+            if not who and not held_kept:          # B8: "How many people invest in mutual funds?" asks a count of people: a line counting
+                counted = people_needed(count_needed(lines, question), question)   # none (overseas limits) is another subject's: never leads
+                if not any(x.startswith("- ") for x in counted) and any(x.startswith("- ") for x in lines):
+                    hidden = {"score": 0.0, "pages": learn_pages(lines), "gap": unheld(question, lines)}
+                    raise _Unnamed()
+                lines = counted
+            if not who:                            # "Which countries ...?" asks which: a row answering how much or why is another question's
+                lines, gone_w = which_kept(lines, question)          # (#2900, 29 Dec, B3: "How much of India's oil does the country import?")
+                if gone_w and not any(x.startswith("- ") for x in lines):
+                    hidden = {"score": 0.0, "pages": learn_pages(gone_w), "gap": unheld(question, gone_w)}
+                    raise _Unnamed()
+            if not who and not company_led:        # a line found after the first check (a held row, the pack's) is held to the same rule: a
+                gone = []                          # company's FAQ never leads a question that names no company (#2900, 29 Dec: Hindustan Zinc's
+                while any(x.startswith("- ") for x in lines) and await company_faq_lead(gw, lines, question, until):   # P/E for "Does a high
+                    lead = next(x for x in lines if x.startswith("- "))                    # dividend yield mean a good stock?")
+                    gone.append(lead)
+                    lines = [x for x in lines if x != lead]
+                if gone and not any(x.startswith("- ") for x in lines):
+                    hidden = {"score": 0.0, "pages": learn_pages(gone), "gap": unheld(question, gone)}
+                    raise _Unnamed()
         if rules:                                  # #2900 n, o: never a page's count of its answers, never an item marked passed
             lines = [y for y in ((no_heading_run(no_passed(_COUNT_WORD.sub(r"\1", x))) if x.startswith("- ") else x) for x in lines) if y]
         sym1 = _bare_card(lines, more if quick else reads, who)
@@ -8029,7 +8179,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             # judged on the held lines, never on their layout, nor on a lead this rung wrote itself (a Glossary or registry meaning, the face value):
             # the term's own words would lift the score of off-topic Learn lines (the 623 bank, 26 Dec 2026)
             judged = "\n".join([intro, ""] + lines).strip() if gap and _own_lead(gap) else plain
-            score = (topic_score(question, _framed_first(judged), " ".join(who)) if learn_only and not written and not held_kept else None) if rules \
+            score = (topic_score(subject_part(question), _framed_first(judged), " ".join(who)) if learn_only and not written and not held_kept else None) if rules \
                 else (topic_score(question, judged, " ".join(who)) if learn_only else None)
             if score is None or score >= _on_topic_min():
                 if shaped:                  # judged as read; then the Context and Watch of the doc behind it (ask/nearest, OWN-AI, 24 Dec 2026)

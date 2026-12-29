@@ -514,9 +514,13 @@ def faq_match(question: str, lib: Library, levels: Sequence[str]) -> Optional[Pa
     q = {w for w in content(question) if w not in SOFT}
     if len(q) < 2:
         return None
-    best: List[Tuple[int, int, Pair]] = []
+    from .ladder import _WHICH_ASKED, _WHICH_ROW, branch_rules
+    which = bool(branch_rules() and _WHICH_ASKED.match(" ".join((question or "").split())))   # #2900 B3, switch on only: "Which countries
+    best: List[Tuple[int, int, Pair]] = []                                                  # ...?" is never a "How much ...?" pair
     for p in lib.pairs:
         if p.access not in levels:
+            continue
+        if which and not _WHICH_ROW.match(p.question.strip()):
             continue
         d = lib.docs.get(p.doc_id)
         if d is None:
