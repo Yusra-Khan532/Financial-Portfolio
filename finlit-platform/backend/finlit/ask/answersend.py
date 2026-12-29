@@ -144,8 +144,6 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
-    if answertopic.asked(question) == "mcx":               # how a contract on the exchange works is no question on the company that runs it
-        named = [s for s in named if s != "MCX"]
     split = ""
     if companies.demerger_note(question):                  # one name, two listed companies since a demerger: both, whichever the list matched
         _, listed = await companies.load(gw)

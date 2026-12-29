@@ -60,7 +60,7 @@ async def test_the_tax_and_the_company_of_the_same_letters_are_told_apart(q, com
     assert ("TCS" in await companies.named_in(GW(), q)) is company
 
 
-@pytest.mark.parametrize("q", ["MCX share price", "MCX results", "What is MCX's operating margin?"])
+@pytest.mark.parametrize("q", ["MCX share price", "MCX results"])          # "MCX's operating margin": the exchange rule's own words, #2900
 async def test_the_exchange_s_own_shares_and_results_stay_the_company_s(q):
     assert "MCX" in await companies.named_in(GW(), q) and T.asked(q) is None
 
