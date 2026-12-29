@@ -7,13 +7,16 @@ export const PILLAR_ICON: Record<string, string> = { quality: "quality", growth:
 export const metric = (s: Summary, key: string) => s.keyMetrics.find((m) => m.key === key);
 export const ratio = (r: Ratios | undefined, key: string) => r?.latest[key];
 
-/** Growth of the latest value over the one `lag` periods earlier (1 = the previous year for yearly data, 4 = the same quarter a year ago).
+/** Growth of the latest value over the one `lag` periods earlier (1 = the previous year for yearly data; quarters go by their dates: growthOn).
  *  Positions count, not values: a missing period is not skipped over. Not meaningful (null) when the earlier figure is zero or negative. */
 export function yoy(series: (number | null)[], lag = 1): number | null {
   const a = series[series.length - 1], b = series[series.length - 1 - lag];
   if (a == null || b == null || b <= 0) return null;
   return (a / b - 1) * 100;
 }
+
+/** Growth of the latest value over the one in column `at` (lib/quarterBack.ts); null when there is no such column. */
+export const growthOn = (series: (number | null)[], at: number): number | null => (at < 0 ? null : yoy(series, series.length - 1 - at));
 
 export function finTiles(f: Financials) {
   const pl = f.yearly.pl, cf = f.yearly.cf, fy = pl.periods[pl.periods.length - 1];

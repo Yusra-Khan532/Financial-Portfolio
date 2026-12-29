@@ -10,6 +10,7 @@ import { shareDefined } from "./dupont";
 import { MINUS, nf } from "./format";
 import { DRIVER_NAME, DUPONT_LIMITS as L, INSIGHT_RULES, MEASURE_FORMAT, QUALITY_SCORE, type InsightRule, type Measure } from "./dupontRules";
 import { capFirst } from "./dots";
+import { totalOnly } from "../stock/sanityNotes789";
 
 export type Basis = "year-end" | "average";
 export type View = "reported" | "normalized";
@@ -74,7 +75,9 @@ export function deepYears(pl: Table | undefined, bs: Table | undefined, lender: 
     const five = f5 && Object.values(f5).every((v) => v != null) ? (f5 as FiveFactors) : null;
 
     // reasons for every blank
-    const noRev: Why = { short: "no revenue", long: sales === 0 ? "Revenue is zero for this year, so margins and turnover cannot be worked out." : `${lender ? "Total income" : "Revenue"} is not reported for this year, so margins and turnover cannot be worked out.` };
+    const noRev: Why = !lender && totalOnly(pl).has(p)      // task #944: it has a revenue, only this source does not give it
+      ? { short: "not known", long: "The second source gives only the total income for this year, not the revenue from operations, so margins and turnover cannot be worked out." }
+      : { short: "no revenue", long: sales === 0 ? "Revenue is zero for this year, so margins and turnover cannot be worked out." : `${lender ? "Total income" : "Revenue"} is not reported for this year, so margins and turnover cannot be worked out.` };
     const noProfit: Why = { short: "net profit not available", long: "Net profit is not reported for this year." };
     const noAssets: Why = { short: "assets not available", long: "Total assets are not reported on this year's balance sheet." };
     const hasParts = at(bs, "equity_capital", p) != null || at(bs, "reserves", p) != null;

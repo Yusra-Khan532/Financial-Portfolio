@@ -16,6 +16,7 @@ import { CoLogo } from "../CoLogo";
 import { useExpanded } from "./dx";
 import { QuarterWide } from "./QuarterWide604";
 import { capFirst } from "../../lib/dots";
+import { quarterBack } from "../../lib/quarterBack";
 import { financialsOf } from "../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 
 const sgn = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%");
@@ -45,12 +46,12 @@ function ResultRow({ symbol, name }: { symbol: string; name: string | null }) {
   const q = data?.quarterly.pl;
   if (isError || (data && (!q || q.periods.length < 2))) return null;
   if (!q) return <tr><th scope="row"><i className="skeleton sk-n" /></th><td colSpan={6}><i className="skeleton sk-n" /></td></tr>;
-  const n = q.periods.length, last = n - 1, yoy = n >= 5 ? n - 5 : -1;
+  const last = q.periods.length - 1, yoy = quarterBack(q.periods, q.periodEnds, last), prev = quarterBack(q.periods, q.periodEnds, last, 3);
   const cells = (v: (number | null)[]) => {
-    const y = chg(v[last], yoy >= 0 ? v[yoy] : null), m = chg(v[last], v[last - 1]);
+    const y = chg(v[last], yoy >= 0 ? v[yoy] : null), m = chg(v[last], prev >= 0 ? v[prev] : null);
     return <>
       <td className="n">{crore(v[last])}<span className={"dx-under " + tone(y)}>{sgn(y)} YoY</span></td>
-      <td className={"n dx-hide-s " + tone(y)} title={yoy < 0 ? "Needs five quarters of results" : undefined}>{sgn(y)}</td>
+      <td className={"n dx-hide-s " + tone(y)} title={yoy < 0 ? "The same quarter a year earlier is not on file" : undefined}>{sgn(y)}</td>
       <td className={"n dx-hide-s " + tone(m)}>{sgn(m)}</td>
     </>;
   };

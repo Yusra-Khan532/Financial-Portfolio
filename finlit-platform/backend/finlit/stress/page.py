@@ -21,6 +21,7 @@ from dataclasses import replace
 from datetime import date
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from ..normalize.common import quarter_back
 from . import engine
 
 S = engine()
@@ -207,9 +208,10 @@ def latest_quarter_check(pack: dict, co: S.Company, series: dict, brent: Sequenc
     if len(per) < 5:
         return None
     rev, op = S._row(q, "revenue"), S._row(q, "operating_profit")
-    if not (rev[0] and rev[4]) or op[0] is None or op[4] is None:
+    ago = quarter_back([S._quarter_end(p) for p in per], per, 0)                            # the quarter a year earlier, by its end: never the fifth column
+    if ago is None or not (rev[0] and rev[ago]) or op[0] is None or op[ago] is None:
         return None
-    end_b, end_a = S._quarter_end(per[0]), S._quarter_end(per[4])
+    end_b, end_a = S._quarter_end(per[0]), S._quarter_end(per[ago])
     if not end_b or not end_a:
         return None
     sb, sa = S._shift_month_end(end_b, -3), S._shift_month_end(end_a, -3)
@@ -224,9 +226,9 @@ def latest_quarter_check(pack: dict, co: S.Company, series: dict, brent: Sequenc
     cpi, wpi, agri = level("cpi"), level("wpi_mfg"), level("wpi_primary")
     if not (crude_b and crude_a and fx_b and fx_a) or cpi is None or wpi is None:
         return None
-    base = S.company_from_pack(pack, base=f"q:{per[4]}", calibrate_history=False)
+    base = S.company_from_pack(pack, base=f"q:{per[ago]}", calibrate_history=False)
     base.exposure = replace(co.exposure, notes=[], source=[])
-    volume = ((rev[0] / rev[4]) / (1 + wpi / 100) - 1) * 100
+    volume = ((rev[0] / rev[ago]) / (1 + wpi / 100) - 1) * 100
     sc = S.Scenario(name="Latest quarter as it happened", crude=(crude_b / crude_a - 1) * 100, usdinr=(fx_b / fx_a - 1) * 100, cpi=cpi, wpi=wpi,
                     agri=agri if agri is not None else wpi, demand=volume / base.exposure.demand_beta if base.exposure.demand_beta else 0.0)
     x = S._engine(base, sc)

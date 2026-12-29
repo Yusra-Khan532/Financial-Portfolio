@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
+from .normalize.common import quarter_back
 from .normalize.glossary import TERMS
 from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, unsold_of
 from .report_format import day_text
@@ -1076,10 +1077,12 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     q = (fin.get("quarterly") or {}).get("pl") or {}
     per, rows = q.get("periods") or [], q.get("rows") or {}
     if len(per) >= 5:
+        ago = quarter_back(q.get("periodEnds"), per, len(per) - 1)      # the quarter that ended a year earlier, or no comparison
+
         def pair(key: str) -> Optional[List[Optional[float]]]:
             vals = rows.get(key) or []
-            return [_num(vals[-1]), _num(vals[-5])] if len(vals) == len(per) else None
-        out["quarter"] = {"now": per[-1], "before": per[-5], "revenue": pair("revenue"), "profit": pair("net_profit")}
+            return [_num(vals[-1]), _num(vals[ago]) if ago is not None else None] if len(vals) == len(per) else None
+        out["quarter"] = {"now": per[-1], "before": per[ago] if ago is not None else None, "revenue": pair("revenue"), "profit": pair("net_profit")}
         e = unsold_of(q).get(str(per[-1]))
         if e:   # tasks #940 and #944: said plainly, never other income or total income as revenue
             out["quarter"]["noSales"] = {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
@@ -1229,6 +1232,8 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
 
     # 3. the latest quarter against the same quarter a year before
     qd = f.get("quarter") or {}
+    if qd.get("before") and quarter_back(None, [qd["before"], qd.get("now")], 1) != 0:     # a kept record written before the rule: no year between them
+        qd = {**qd, "before": None, **{k: [qd[k][0], None] for k in ("revenue", "profit") if qd.get(k)}}
     qs = []
     if qd.get("noSales"):
         qs.append(f"it had {_no_sales(qd['noSales'])}")

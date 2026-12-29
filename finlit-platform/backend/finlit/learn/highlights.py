@@ -17,6 +17,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional
 
+from ..normalize.common import quarter_back
 from . import figures, measures, pack
 
 log = logging.getLogger(__name__)
@@ -90,7 +91,7 @@ def build(figs: Optional[Dict[str, Any]], facts: Optional[Dict[str, Any]], lende
         for key, label, series in (("revenue", f"{first} in the latest quarter", qs.get("revenue")), ("profit", "Net profit in the latest quarter", qs.get("net_profit"))):
             v = series or []
             if len(v) == 5 and _n(v[-1]) is not None:
-                yoy = _pct(_n(v[-1]), _n(v[0]))
+                yoy = _pct(_n(v[-1]), _n(v[0])) if quarter_back(None, qp, 4) == 0 else None      # the first of the five is a year earlier only when none is skipped
                 value = f"₹{figures.inr(_n(v[-1]))} Cr" + (f", {_signed(yoy)} on a year earlier" if yoy is not None else "")
                 who = ("its results" if k == 1 else f"the {k} companies with five quarters of results") if small else f"the {k} largest with five quarters of results"
                 add(key, label, value, f"{quarter_words(qp[-1])}, {who}", SRC_RESULTS)
@@ -128,7 +129,7 @@ def nii_line(qs: Dict[str, Any], qp: List[str], k: Any, add) -> None:
     v, n, out = qs.get("net_interest_income") or [], qs.get("nii_companies") or 0, qs.get("nii_left_out") or []
     if len(v) != 5 or not n or _n(v[-1]) is None:
         return
-    yoy = _pct(_n(v[-1]), _n(v[0]))
+    yoy = _pct(_n(v[-1]), _n(v[0])) if quarter_back(None, qp, 4) == 0 else None      # the first of the five is a year earlier only when none is skipped
     value = f"₹{figures.inr(_n(v[-1]))} Cr" + (f", {_signed(yoy)} on a year earlier" if yoy is not None else "")
     period = (f"{quarter_words(qp[-1])}, the same {n} banks as the interest earned line" if not out else
               f"{quarter_words(qp[-1])}, {n} of the {k} banks in the interest earned line (left out, interest expended not filed: {', '.join(out)})")

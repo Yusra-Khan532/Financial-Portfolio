@@ -16,6 +16,7 @@ from .analytics.indicators import ema, rsi
 from . import corrected_alerts, mailpolicy, member_mail
 from .auth.mailer import Mailer
 from .feed import shown_title
+from .normalize.common import quarter_back
 from .normalize.sanity import total_only_of, with_no_sales
 
 log = logging.getLogger("finlit.alertengine")
@@ -119,13 +120,17 @@ def circuit_state(quote: Any) -> Tuple[Optional[float], Optional[Dict[str, float
 GAP_TEXT = "The anticipated difference between revenue and profit is >= {limit} percent thus please check the report thoroughly."
 
 
-def quarter_gap(rows: Dict[str, Any]) -> Optional[Dict[str, float]]:
+def quarter_gap(rows: Dict[str, Any], table: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, float]]:
     """Revenue growth against net-profit growth, latest quarter over the same quarter a year earlier (the newest result is the last entry).
-    Needs five quarters and a positive base for both and a revenue above zero, since a growth rate on a loss or zero is meaningless. gap is the absolute difference in points."""
+    Needs five quarters and a positive base for both and a revenue above zero, since a growth rate on a loss or zero is meaningless. gap is the absolute difference in points.
+    `table` (with the quarters' ends) finds the quarter a year earlier; without it that is the fifth column back, as read before 29 Dec 2026."""
     rev, prof = rows.get("revenue") or [], rows.get("net_profit") or []
     if len(rev) < 5 or len(prof) < 5:
         return None
-    r1, r0, p1, p0 = rev[-1], rev[-5], prof[-1], prof[-5]
+    j = quarter_back(table.get("periodEnds"), table.get("periods"), len(rev) - 1) if table else len(rev) - 5
+    if j is None or table and len(prof) != len(rev):
+        return None
+    r1, r0, p1, p0 = rev[-1], rev[j], prof[-1], prof[j - len(rev)]
     if None in (r1, r0, p1, p0) or r0 <= 0 or p0 <= 0 or r1 <= 0:   # task #940: a quarter without revenue has no growth
         return None
     rg, pg = (r1 / r0 - 1) * 100, (p1 / p0 - 1) * 100
@@ -216,7 +221,7 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
                 if (qpl.get("periods") or [None])[-1] in total_only_of(qpl):     # its revenue is not known: never an older quarter's in its place
                     out[r["symbol"]]["q_revenue"] = None
                 out[r["symbol"]]["_wrong"] = corrected_alerts.wrong_values(qpl, quarter_gap)
-                g = quarter_gap(rows)
+                g = quarter_gap(rows, qpl)
                 if g:
                     g["table"] = qpl
                     g["period"] = (qpl.get("periods") or [None])[-1]

@@ -205,3 +205,32 @@ def months_apart(a: Any, b: Any, months: int) -> bool:
     if da is None or db is None:
         return True
     return (db.year * 12 + db.month) - (da.year * 12 + da.month) == months
+
+
+_QUARTER_LABEL = re.compile(r"^([A-Z][a-z]{2}) (\d{4})$")
+_QUARTER_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def _month_of(end: Any, label: Any) -> Optional[int]:
+    """The month a quarter ended in, counted from year 0: from its end date, else from its label ("Sep 2026"); None when neither says."""
+    d = parse_date(end) if end else None
+    if d is not None:
+        return d.year * 12 + d.month - 1
+    m = _QUARTER_LABEL.match(str(label or ""))
+    return int(m[2]) * 12 + _QUARTER_MONTHS.index(m[1]) if m and m[1] in _QUARTER_MONTHS else None
+
+
+def quarter_back(ends: Any, labels: Any, i: int, months: int = 12) -> Optional[int]:
+    """The column of the quarter that ended `months` calendar months before column `i` (12: a year earlier, 3: the quarter before), or None when that
+    quarter is not in the table. Never "four columns back": State Trading's quarters skip Sep 2025, so four columns back from Sep 2026 is Jun 2025, and its
+    page said "a year earlier" of it (live check of 29 Dec 2026, #940). Oldest or newest first alike. Only where the table does not
+    date one of the two columns (older stored ones) is it still counted by columns, oldest first, as months_apart does."""
+    ends, labels = list(ends or []), list(labels or [])
+    n = max(len(ends), len(labels))
+    if not 0 <= i < n:
+        return None
+    at = [_month_of(ends[k] if k < len(ends) else None, labels[k] if k < len(labels) else None) for k in range(n)]
+    now, j = at[i], i - months // 3
+    if now is not None and now - months in at:
+        return at.index(now - months)
+    return j if j >= 0 and (now is None or at[j] is None) else None
