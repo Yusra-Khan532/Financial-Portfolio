@@ -159,11 +159,14 @@ def test_the_fixed_reply_names_a_company_s_promises_only_where_they_are_held():
     assert "The company's own guidance from its earnings calls" not in not_held and "- Where FinLit has read guidance in a company's earnings calls" in not_held
 
 
-async def test_an_unread_tracker_is_not_taken_for_a_held_promise():
+async def test_an_unread_tracker_is_not_taken_for_a_held_promise(caplog):
     class Down:
         def acquire(self):
             raise RuntimeError("down")
     assert await nodata.has_claims(Down(), "TCS") is False and await nodata.has_claims(None, "TCS") is False and await nodata.has_claims(Down(), None) is False
+    caplog.set_level("INFO", logger="finlit.ask")
+    assert await nodata.has_claims(Down(), "X\nfaked line") is False
+    assert "promises are not read (RuntimeError)" in caplog.text and "faked" not in caplog.text          # what the browser sent is never written to the log
 
 
 # ------------------------------------------------------------------------------------------------ M&M, BAJAJ-AUTO, 360ONE

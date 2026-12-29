@@ -45,7 +45,7 @@ async def has_claims(pool: Any, symbol: Optional[str]) -> bool:
         async with pool.acquire() as conn:
             return bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM promise_claims WHERE symbol = $1)", symbol))
     except Exception as e:                                 # noqa: BLE001 (the reply stands without it)
-        log.info("ask: the promises of %s are not read (%s)", symbol, type(e).__name__)
+        log.info("ask: the company's promises are not read (%s)", type(e).__name__)          # not its code: the page's comes from the browser as sent
         return False
 
 
