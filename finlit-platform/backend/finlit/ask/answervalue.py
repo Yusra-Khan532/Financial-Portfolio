@@ -110,6 +110,7 @@ def value(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]
             {"key": k, "label": lab, "type": "number", "priority": 1 if k == "pe" else 2} for k, _, lab in COLUMNS)], "rows": rows}
         theirs = [round(float(f["pe"]), 1) for _, f in peers]
         lo, hi = min(peers, key=lambda t: t[1]["pe"])[0], max(peers, key=lambda t: t[1]["pe"])[0]
+        F.short_table(rows, (names[lo], names[hi]), {names[s]: _num(f.get("pe")) if (_num(f.get("pe")) or 0) > 0 else None for s, f in held[1:]}, mids["pe"])
         pe = round(pe, 1)
         where = _place(pe, theirs, "peers with a P/E")
         first = f"{name} trades at {{{sym.lower()}.pe}} its yearly profit, " + (f"{where} ({{{lo.lower()}.pe}} to {{{hi.lower()}.pe}})." if where else

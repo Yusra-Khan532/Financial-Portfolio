@@ -32,6 +32,19 @@ no factor is guessed, a doubtful figure is served blank with its reason, and the
    reads the revenue through ratio_revenue() / negative() below: screener/compute.py, analytics/derived.py and the ratio view (snapshot,
    blank_ratio_view), results.py, advanced/derive.py ("neg_revenue" for this year; a negative earlier year keeps its "base_le0"), the company page's latest-quarter card and Trends, and FinLit AI's notes.
    A positive revenue is never touched.
+2b. NO REVENUE FROM OPERATIONS (task #940, 27 Dec 2026): a company whose results state revenue from operations as zero was served its OTHER
+   INCOME as Revenue (STCINDIA FY26: filed revenue 0.00, other income 96.22 Cr, shown as Revenue 96.22). The revenue is 0 when the results state
+   it as zero, and blank when they state none (never for an insurer or a bank, whose income has other names: statements._revenue). The period
+   carries a note in `flagged` (rule "no_sales", with its total income); every margin, price to sales and growth rate that revenue would be part
+   of is blank with NO_SALES_RATIOS. Total income and other income are never touched. A table stored before this rule is judged by its own lines
+   (no_sales_columns): revenue, other income and total income equal, and the operating profit (which was always worked out from the stated
+   revenue) equal to minus the operating costs, so the stated revenue was zero.
+2c. TOTAL INCOME ONLY (task #944, 27 Dec 2026): the second source gives two figures for a period, total income and net profit. The total income was
+   stored as Revenue (Lenskart FY25: 7,009.28 Cr, of which 356.76 is other income), so growth to the first year of the main provider compared two
+   different figures. The figure is now the period's TOTAL INCOME, and its revenue is blank with TOTAL_ONLY_NOTE, unless the company's own results
+   filing gives it (resultsread/store.py). Nothing is worked out from the blank revenue (TOTAL_ONLY_RATIOS). It never means "no revenue". A table
+   stored before is recognised by its shape (total_only_columns): revenue and net profit held, every other line absent. An insurer whose other
+   years show revenue equal to total income keeps it: for insurers the two are one line.
 3. A STALE NEWEST QUARTER: the newest stored quarter ends STALE_MONTHS (9) months or more before the latest quarter end whose results were due by
    today (listed companies file within 45 days of a quarter's end, 60 for the January-March quarter: SEBI LODR regulation 33), i.e. three or more
    quarters' results are missing. Nothing is blanked: the payload says so (`stale` on the quarterly table, dataQuality.staleQuarters in the
@@ -68,6 +81,16 @@ SLIP_REASON = "Figures about 100 times the {kind} beside it; being checked"
 SLIP_REASON_LOW = "Figures about one hundredth of the {kind} beside it; being checked"   # the same slip the other way (IMPAL, Apr-Jun 2026)
 NEGATIVE_NOTE = "negative revenue as reported by the company"
 NOT_MEANINGFUL = "not meaningful with negative revenue"
+NO_SALES = "no_sales"                                                       # rule 2b (task #940)
+NO_SALES_NOTE = "no revenue from operations in the company's results"       # stated as zero: shown as 0
+NO_SALES_ABSENT = "the filing states no revenue from operations"            # not stated at all: shown blank
+NO_SALES_RATIOS = "not meaningful without revenue from operations"
+TOTAL_ONLY = "total_only"                                                   # rule 2c (task #944)
+REVENUE_STATED = "revenueStated"     # on a table built from rows that state a revenue and little else: its shape is not to be guessed from
+TOTAL_ONLY_NOTE = "the second source gives total income only; revenue from operations is not known"
+TOTAL_ONLY_RATIOS = "not worked out, because revenue from operations is not known"
+TINY_NOTE = "revenue below ₹0.01 crore"                                    # a real revenue under about 50,000 rupees is stored as 0.00: never "none"
+TINY_RATIOS = "not meaningful on a revenue below ₹0.01 crore"
 # Ratio-view keys built on revenue (or on total income, which a negative revenue drags with it): blanked for a negative-revenue year
 MARGIN_KEYS = ("opm", "npm", "operating_margin", "net_margin", "pretax_margin", "ebit_margin", "ebitda_margin", "gross_margin", "asset_turnover")
 GROWTH_KEYS = {"sales_growth_latest": 1, "revenue_cagr_3y": 3, "revenue_cagr_5y": 5}   # key -> years back to its base
@@ -79,9 +102,78 @@ def negative(v: Any) -> bool:
     return x is not None and x < 0
 
 
+def no_ratio(v: Any) -> bool:
+    """A revenue no margin or growth rate can be built on: below zero (rule 2) or zero (rule 2b)."""
+    x = _num(v)
+    return x is not None and x <= 0
+
+
 def ratio_revenue(series: Any) -> List[Optional[float]]:
-    """A revenue row as a ratio may use it: a negative revenue becomes None (no margin, no growth), every other value as it is."""
-    return [None if negative(v) else v for v in (series or [])]
+    """A revenue row as a ratio may use it: a negative or zero revenue becomes None (no margin, no growth), every other value as it is."""
+    return [None if no_ratio(v) else v for v in (series or [])]
+
+
+def ratios_why(v: Any, none: Any = False) -> Tuple[str, str]:
+    """(the note, the reason its ratios are blank) of a revenue no ratio can be built on. `none`: the period carries rule 2b's flag; a zero without
+    it is a real revenue too small for two decimals, and is never called "no revenue"."""
+    if negative(v):
+        return NEGATIVE_NOTE, NOT_MEANINGFUL
+    return (NO_SALES_NOTE, NO_SALES_RATIOS) if none else (TINY_NOTE, TINY_RATIOS)
+
+
+def no_sales_of(table: Any) -> Dict[str, Dict[str, Any]]:
+    """{period: its rule 2b note} of a profit and loss table."""
+    return {str(e.get("period")): e for e in (table or {}).get("flagged") or [] if isinstance(e, dict) and e.get("rule") == NO_SALES}
+
+
+def total_only_of(table: Any) -> Dict[str, Dict[str, Any]]:
+    """{period: its rule 2c note} of a profit and loss table."""
+    return {str(e.get("period")): e for e in (table or {}).get("flagged") or [] if isinstance(e, dict) and e.get("rule") == TOTAL_ONLY}
+
+
+def size_line(table: Any) -> List[Optional[float]]:
+    """The line rules 1, 4, 4b and 5 judge a period's size by: its revenue, or its total income where rule 2c knows no more than that (a year in the
+    wrong unit is about 100 times off on either line). Never shown."""
+    rows, periods = (table or {}).get("rows") or {}, (table or {}).get("periods") or []
+    only, total = total_only_of(table), _col(rows, "total_income", len(periods))
+    return [total[i] if v is None and str(periods[i]) in only else v for i, v in enumerate(_col(rows, "revenue", len(periods)))]
+
+
+def _drop_notes(table: Dict[str, Any], withheld: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """The table without the notes of rules 2b and 2c on a period withheld whole: such a note states the very total income that is in doubt."""
+    gone = [(e.get("period"), e.get("periodEnd")) for e in withheld]
+    kept = [e for e in table.get("flagged") or []
+            if not (isinstance(e, dict) and e.get("rule") in (NO_SALES, TOTAL_ONLY) and (e.get("period"), e.get("periodEnd")) in gone)]
+    if len(kept) == len(table.get("flagged") or []):
+        return table
+    out = {k: v for k, v in table.items() if k != "flagged"}
+    return {**out, "flagged": kept} if kept else out
+
+
+def unsold_of(table: Any) -> Dict[str, Dict[str, Any]]:
+    """{period: note}: every period with no revenue to build a ratio on (rules 2b and 2c)."""
+    return {**no_sales_of(table), **total_only_of(table)}
+
+
+def total_only_text(e: Dict[str, Any]) -> str:
+    """"total income was ₹7,009.28 crore; the second source gives total income only; ...": rule 2c's note in plain words."""
+    t = _num(e.get("totalIncome"))
+    return (f"total income was ₹{indian(t)} crore; " if t is not None else "") + TOTAL_ONLY_NOTE
+
+
+def no_sales_text(e: Dict[str, Any]) -> str:
+    """"no revenue from operations in the company's results; total income was ₹96.22 crore": rule 2b's note in plain words."""
+    t = _num(e.get("totalIncome"))
+    return str(e.get("note") or NO_SALES_NOTE) + (f"; total income was ₹{indian(t)} crore" if t is not None and t > 0 else "")
+
+
+def indian(v: float) -> str:
+    """12345.6 -> 12,345.60 with Indian grouping (12,34,567.80)."""
+    whole, dec = f"{abs(v):.2f}".split(".")
+    head, tail = whole[:-3], whole[-3:]
+    while len(head) > 2:
+        tail, head = head[-2:] + "," + tail, head[:-2]
+    return ("-" if v < 0 else "") + (head + "," if head else "") + tail + "." + dec
 
 
 def _num(v: Any) -> Optional[float]:
@@ -137,7 +229,7 @@ def slip_directions(table: Dict[str, Any]) -> List[Tuple[int, bool]]:
     n = len((table or {}).get("periods") or [])
     if n < 3:
         return []
-    cols = {k: _col(rows, k, n) for k in MONEY}
+    cols = {**{k: _col(rows, k, n) for k in MONEY}, "revenue": size_line(table)}
     eps, shares = _col(rows, "eps", n), _col(rows, "diluted_shares_cr", n)
     scale = "revenue" if any(cols["revenue"]) else "total_income"
     out: List[Tuple[int, bool]] = []
@@ -178,6 +270,108 @@ def negative_revenue_columns(table: Dict[str, Any]) -> List[int]:
     return [i for i, v in enumerate(_col(rows, "revenue", n)) if v is not None and v < 0]
 
 
+def no_sales_columns(table: Dict[str, Any]) -> List[Tuple[int, bool]]:
+    """[(index, stated)] of the columns of a table STORED BEFORE rule 2b whose results held no revenue from operations; stated: as zero (else the
+    line was absent). Two proofs, both from the table's own lines: the operating profit equals minus the operating costs (it is worked out from the
+    stated revenue, never from other income), and the Revenue shown is either blank or the very other income that is also the total income.
+    An insurer or a bank never fits: its operating profit is not that figure."""
+    rows = (table or {}).get("rows") or {}
+    n = len((table or {}).get("periods") or [])
+    rev, oth, tot, exp, op, fin, dep = (_col(rows, k, n) for k in ("revenue", "other_income", "total_income", "expenses", "operating_profit",
+                                                                 "finance_costs", "depreciation"))
+    out: List[Tuple[int, bool]] = []
+    for i in range(n):
+        if exp[i] is None or tot[i] is None and rev[i] is not None or not (exp[i] or tot[i]):
+            continue
+        same = (rev[i] is not None and oth[i] is not None and tot[i] > NO_SALES_LEAST and abs(rev[i] - tot[i]) <= NO_SALES_ROUND
+                and abs(oth[i] - tot[i]) <= NO_SALES_ROUND)
+        if not same and rev[i] is not None:
+            continue
+        if op[i] is None:
+            if same:
+                out.append((i, False))
+        elif abs(op[i] + exp[i] - (fin[i] or 0.0) - (dep[i] or 0.0)) <= 2 * NO_SALES_ROUND:
+            out.append((i, True))
+    return out
+
+
+NO_SALES_ROUND = 0.011    # two figures of two decimals
+NO_SALES_LEAST = 0.015    # at 0.01 crore rounding alone can make the three lines equal
+
+
+def set_no_sales(table: Dict[str, Any], cols: List[Tuple[int, bool]]) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """Rule 2b on these columns: the revenue 0 (stated as zero) or blank (not stated), and the note. (table, new notes); columns already noted are left."""
+    ends, periods = table.get("periodEnds") or [], table.get("periods") or []
+    have = {str(e.get("periodEnd")) for e in table.get("flagged") or [] if isinstance(e, dict) and e.get("rule") == NO_SALES}
+    cols = [(i, stated) for i, stated in cols if str(ends[i] if i < len(ends) else None) not in have]
+    if not cols:
+        return table, []
+    n = len(periods)
+    rows = dict(table["rows"])
+    rev = list(rows.get("revenue") or [None] * n)
+    total = _col(rows, "total_income", n)
+    flags = []
+    for i, stated in cols:
+        rev[i] = 0.0 if stated else None
+        flags.append({"period": periods[i], "periodEnd": ends[i] if i < len(ends) else None, "rule": NO_SALES,
+                      "note": NO_SALES_NOTE if stated else NO_SALES_ABSENT, "ratios": NO_SALES_RATIOS, "totalIncome": total[i]})
+    rows = {"revenue": rev, **{k: v for k, v in rows.items() if k != "revenue"}}
+    return {**table, "rows": rows, "flagged": list(table.get("flagged") or []) + flags}, flags
+
+
+ONLY_LINES = ("other_income", "total_income", "expenses", "operating_profit", "finance_costs", "depreciation", "exceptional_items", "profit_before_tax",
+              "tax", "eps", "diluted_shares_cr")
+
+
+def total_only_columns(table: Dict[str, Any]) -> List[int]:
+    """The columns of a table STORED BEFORE rule 2c that came from the second source: revenue and net profit held, every other line absent (the main
+    provider and the filings hardly ever send so few; a table built since says so with REVENUE_STATED). None for an insurer: at least one full year, each with revenue equal to total income."""
+    if (table or {}).get(REVENUE_STATED):
+        return []
+    rows = (table or {}).get("rows") or {}
+    n = len((table or {}).get("periods") or [])
+    rev, np_, tot = _col(rows, "revenue", n), _col(rows, "net_profit", n), _col(rows, "total_income", n)
+    others = [_col(rows, k, n) for k in ONLY_LINES if k in rows]
+    full = [i for i in range(n) if rev[i] is not None and tot[i] is not None]
+    if full and all(abs(rev[i] - tot[i]) <= NO_SALES_ROUND for i in full) and not any((_col(rows, "other_income", n)[i] or 0) for i in full):
+        return []
+    return [i for i in range(n) if rev[i] is not None and np_[i] is not None and all(o[i] is None for o in others)]
+
+
+def set_total_only(table: Dict[str, Any], cols: List[int], values: Optional[List[Optional[float]]] = None) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """Rule 2c on these columns: the figure moves to total income (`values`, else what stood as revenue), the revenue is blank, with the note."""
+    ends, periods = table.get("periodEnds") or [], table.get("periods") or []
+    have = {str(e.get("periodEnd")) for e in table.get("flagged") or [] if isinstance(e, dict) and e.get("rule") == TOTAL_ONLY}
+    cols = [i for i in cols if str(ends[i] if i < len(ends) else None) not in have]
+    if not cols:
+        return table, []
+    n = len(periods)
+    rows = dict(table["rows"])
+    rev, tot = list(rows.get("revenue") or [None] * n), list(rows.get("total_income") or [None] * n)
+    flags = []
+    for i in cols:
+        tot[i] = values[i] if values is not None else rev[i]
+        rev[i] = None
+        flags.append({"period": periods[i], "periodEnd": ends[i] if i < len(ends) else None, "rule": TOTAL_ONLY, "note": TOTAL_ONLY_NOTE,
+                      "ratios": TOTAL_ONLY_RATIOS, "totalIncome": tot[i]})
+    rows = {"revenue": rev, **{k: v for k, v in rows.items() if k not in ("revenue", "total_income")}, "total_income": tot}
+    return {**table, "rows": rows, "flagged": list(table.get("flagged") or []) + flags}, flags
+
+
+def with_no_sales(table: Any) -> Any:
+    """A stored profit and loss table with rules 2b and 2c alone applied (the readers that take the stored bytes as they are); the same object when it holds."""
+    if not isinstance(table, dict) or not table.get("periods") or not isinstance(table.get("rows"), dict):
+        return table
+    table = set_total_only(table, total_only_columns(table))[0]
+    return set_no_sales(table, no_sales_columns(table))[0]
+
+
+def no_sales_section(fin: Dict[str, Any]) -> Dict[str, Any]:
+    """A stored financials section with rules 2b and 2c alone on its yearly and quarterly profit and loss: for every reader that takes the stored
+    bytes from the table itself and not through store.get_section (tests/test_total_only_944.py lists them)."""
+    return {**fin, **{k: {**fin[k], "pl": with_no_sales(fin[k]["pl"])} for k in ("yearly", "quarterly") if isinstance(fin.get(k), dict) and fin[k].get("pl")}}
+
+
 def _entry(table: Dict[str, Any], i: int, rule: str, reason: str, rows: Any) -> Dict[str, Any]:
     periods, ends = table.get("periods") or [], table.get("periodEnds") or []
     return {"period": periods[i] if i < len(periods) else None, "periodEnd": ends[i] if i < len(ends) else None, "rule": rule,
@@ -190,13 +384,16 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     if not isinstance(table, dict) or not table.get("periods") or not isinstance(table.get("rows"), dict):
         return table, []
     kind = "quarters" if table.get("period") == "quarterly" else "years"
+    table, only = set_total_only(table, total_only_columns(table))   # rule 2c: total income is no revenue
+    table, none = set_no_sales(table, no_sales_columns(table))   # rule 2b first: other income is no revenue to compare a period's size by
     found = slip_directions(table)
     slips = [i for i, _ in found]
     have = {str(e.get("periodEnd")) for e in table.get("flagged") or [] if isinstance(e, dict) and e.get("rule") == "negative_revenue"}
     ends = table.get("periodEnds") or []
     negs = [i for i in negative_revenue_columns(table) if i not in slips and str(ends[i] if i < len(ends) else None) not in have]
+    none = only + none
     if not slips and not negs:
-        return table, []
+        return table, none
     rows = {k: (list(v) if isinstance(v, list) else v) for k, v in table["rows"].items()}
     added: List[Dict[str, Any]] = []
     for i, down in found:
@@ -208,11 +405,13 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
               "note": NEGATIVE_NOTE, "ratios": NOT_MEANINGFUL} for i in negs]
     out = {**table, "rows": rows}
     if slips:
-        out["withheld"] = list(table.get("withheld") or []) + added
+        out = _drop_notes({**out, "withheld": list(table.get("withheld") or []) + added}, added)
+        gone = [(e["period"], e["periodEnd"]) for e in added]
+        none = [e for e in none if (e.get("period"), e.get("periodEnd")) not in gone]
     if flags:
-        out["flagged"] = list(table.get("flagged") or []) + flags
+        out["flagged"] = list(out.get("flagged") or []) + flags
     log.warning("%s profit and loss: %s", table.get("period"), "; ".join(describe(added + flags)))
-    return out, added + flags
+    return out, none + added + flags
 
 
 # ------------------------------------------------------------------------------------------------ rule 4: a balance-sheet year in the wrong unit
@@ -242,7 +441,7 @@ def bs_slip_columns(bs: Dict[str, Any], pl: Optional[Dict[str, Any]] = None) -> 
     if len(anchor) < 2:
         return []
     base = sorted(ta[i] for i in anchor)[len(anchor) // 2]
-    revenue = dict(zip((pl or {}).get("periods") or [], _col((pl or {}).get("rows") or {}, "revenue", len((pl or {}).get("periods") or []))))
+    revenue = dict(zip((pl or {}).get("periods") or [], size_line(pl)))
     rev = [revenue.get(p) for p in periods]
     turns = sorted(rev[i] / ta[i] for i in anchor if rev[i] and rev[i] > 0)
     out: List[Tuple[int, int]] = []
@@ -399,7 +598,8 @@ def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     far_ends = {m.get("periodEnd") for m in marks}
     rows_in = table["rows"]
     is_pl = "expenses" in rows_in or "revenue" in rows_in or "total_income" in rows_in
-    scale = "revenue" if any(_col(rows_in, "revenue", n)) else "total_income"
+    size = size_line(table)
+    scale = "revenue" if any(size) else "total_income"
     keep = [j for j in range(n) if (ends[j] if j < len(ends) else None) not in far_ends]
     rows, added = None, []
     for m in marks:
@@ -410,7 +610,7 @@ def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
         if is_pl:
             ok = True
             for key in (scale, "expenses"):
-                col = _col(rows_in, key, n)
+                col = size if key == "revenue" else _col(rows_in, key, n)
                 if _power(_rel(abs(col[i]) if col[i] else None, [abs(v) for v in _nearest(col, keep, i)] or [])) != m["far"]:
                     ok = False
             if not ok:
@@ -423,7 +623,7 @@ def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     if not added:
         return table, []
     log.warning("yearly %s: %s", "profit and loss" if is_pl else "cash flow", "; ".join(describe(added)))
-    return {**table, "rows": rows, "withheld": list(table.get("withheld") or []) + added}, added
+    return _drop_notes({**table, "rows": rows, "withheld": list(table.get("withheld") or []) + added}, added), added
 
 
 def guard_bs(bs: Any, pl: Any = None) -> Tuple[Any, List[Dict[str, Any]]]:
@@ -472,7 +672,7 @@ def guard_latest_pl(pl: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
         return pl, []
     ends = list(pl.get("periodEnds") or [])
     n = len(pl.get("periods") or [])
-    rev = _col(pl["rows"], "revenue", n)
+    rev = size_line(pl)
     rows, added = None, []
     for m in marks:
         if m.get("periodEnd") not in ends:
@@ -492,7 +692,7 @@ def guard_latest_pl(pl: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     if not added:
         return pl, []
     log.warning("yearly profit and loss: %s", "; ".join(describe(added)))
-    return {**pl, "rows": rows, "withheld": list(pl.get("withheld") or []) + added}, added
+    return _drop_notes({**pl, "rows": rows, "withheld": list(pl.get("withheld") or []) + added}, added), added
 
 
 def describe(entries: Sequence[Dict[str, Any]]) -> List[str]:
@@ -621,14 +821,50 @@ def withheld_of(section: Any, key: str = "withheld") -> List[Dict[str, Any]]:
     return out
 
 
-def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any]) -> List[str]:
+def no_sales_multiple(pl: Any, pl_q: Any) -> bool:
+    """Rule 2b: is there no price to sales? True when the four quarters it is measured on (without four quarters: the latest year) hold no
+    revenue from operations."""
+    q = list(((pl_q or {}).get("rows") or {}).get("revenue") or [])[-4:]
+    if len(q) == 4 and None not in q:
+        return sum(q) <= 0 and bool(no_sales_of(pl_q))
+    periods = list((pl or {}).get("periods") or [])
+    return bool(periods) and periods[-1] in unsold_of(pl)
+
+
+def _unsold_why(pl: Any) -> str:
+    """The reason for a blank ratio over the latest of these periods."""
+    e = list(unsold_of(pl).values())
+    return str(max(e, key=lambda x: str(x.get("periodEnd"))).get("ratios")) if e else NO_SALES_RATIOS
+
+
+def _blank_ps(ratio_view: Dict[str, Any], pl: Dict[str, Any], pl_q: Optional[Dict[str, Any]]) -> None:
+    """Rule 2b on the ratio view's price to sales: the latest one, and a year without revenue in the history."""
+    bad = unsold_of(pl)
+    for view in ("history", "valuationHistory"):
+        h = ratio_view.get(view) or {}
+        row = (h.get("rows") or {}).get("ps") if isinstance(h, dict) else None
+        if isinstance(row, list):
+            for j, p in enumerate(h.get("periods") or []):
+                if p in bad and j < len(row):
+                    row[j] = None
+    if no_sales_multiple(pl, pl_q):
+        (ratio_view.get("latest") or {}).pop("ps", None)
+        ratio_view.setdefault("blanks", {})["ps"] = f"P/S is {_unsold_why(pl)}."
+
+
+def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any], pl_q: Optional[Dict[str, Any]] = None) -> List[str]:
     """Rule 2 on the report's ratio view (latest and history): every margin of a negative-revenue year, and every revenue growth rate whose
     current year or base year is one, is taken out with NOT_MEANINGFUL (in ratio_view["notMeaningful"] {key: {"periods", "reason"}} and, for a
-    latest figure, in ratio_view["blanks"]). Returns the keys touched; nothing changes for a company without a negative revenue."""
+    latest figure, in ratio_view["blanks"]). Returns the keys touched; nothing changes for a company without a negative revenue. Rule 2b the same
+    way for a year without revenue from operations, with NO_SALES_RATIOS, and its price to sales (_blank_ps)."""
+    _blank_ps(ratio_view, pl, pl_q)
     periods = list((pl or {}).get("periods") or [])
     rev = list(((pl or {}).get("rows") or {}).get("revenue") or [])
-    bad = {p for p, v in zip(periods, rev) if negative(v)}
-    if not bad:
+    none = unsold_of(pl)
+    only = set(total_only_of(pl))
+    bad = {p for p, v in zip(periods, rev) if negative(v)} | (set(none) - only)   # margins of the history: a total-only year keeps its net margin,
+    off = [p in bad or p in only for p in periods]                                # which the ratio table measures on total income anyway
+    if not any(off):
         return []
     touched: Dict[str, set] = {}
     hist = ratio_view.get("history") or {}
@@ -647,11 +883,11 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any]) -> List[str
         if isinstance(e, dict) and (e.get("period") in bad or (e.get("period") in (None, "Latest", "TTM") and last in bad)):
             latest.pop(key)
             touched.setdefault(key, set()).add(e.get("period") or last)
-    if last in bad:   # FinLit's own margins of the latest year (analytics/derived.py leaves them out): say why, present or not
+    if last in bad or last in only:   # FinLit's own margins of the latest year (analytics/derived.py leaves them out): say why, present or not
         for key in ("opm", "npm"):
             latest.pop(key, None)
             touched.setdefault(key, set()).add(last)
-    n = len(rev)
+    n = len(periods)
     for key, back in list(GROWTH_KEYS.items()) + [("sales_cagr", 5)]:
         e = latest.get(key)
         span = back
@@ -659,7 +895,7 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any]) -> List[str
             span = int(e["period"][:-1])
         if n <= span or (isinstance(e, dict) and str(e.get("period") or "").startswith("Latest quarter")):
             continue     # too short a history, or a growth measured on quarters (derived.py's fallback), which this year's revenue is not part of
-        if negative(rev[-1]) or negative(rev[-1 - span]):   # the current value or the base of this growth rate is a negative revenue
+        if off[-1] or off[-1 - span]:   # the current value or the base of this growth rate is a negative revenue, or none at all
             latest.pop(key, None)
             touched.setdefault(key, set()).add(last)
     if not touched:
@@ -667,9 +903,10 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any]) -> List[str
     nm = ratio_view.setdefault("notMeaningful", {})
     blanks = ratio_view.setdefault("blanks", {})
     for key, ps in touched.items():
-        nm[key] = {"periods": sorted(p for p in ps if p), "reason": NOT_MEANINGFUL}
+        why = _unsold_why(pl) if none and not any(negative(v) for v in rev) else NOT_MEANINGFUL
+        nm[key] = {"periods": sorted(p for p in ps if p), "reason": why}
         if key not in latest:
-            blanks.setdefault(key, NOT_MEANINGFUL)
+            blanks.setdefault(key, why)
     return sorted(touched)
 
 

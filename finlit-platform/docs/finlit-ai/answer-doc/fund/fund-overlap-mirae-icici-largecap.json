@@ -1,0 +1,384 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "general",
+  "id": "118825",
+  "name": "Mirae Asset Large Cap Fund and ICICI Prudential Large Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "ov": {
+   "value": 64.4,
+   "unit": "pct",
+   "period": "portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "64.4%"
+  },
+  "shared": {
+   "value": 39,
+   "unit": "count",
+   "period": "portfolios of 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "39"
+  },
+  "na": {
+   "value": 70,
+   "unit": "count",
+   "period": "stocks held, 30 Nov 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "70"
+  },
+  "nb": {
+   "value": 75,
+   "unit": "count",
+   "period": "stocks held, 30 Nov 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "75"
+  },
+  "sa0": {
+   "value": 10.36,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "10.36%"
+  },
+  "sb0": {
+   "value": 9.96,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "9.96%"
+  },
+  "sa1": {
+   "value": 9.76,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "9.76%"
+  },
+  "sb1": {
+   "value": 10.16,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "10.16%"
+  },
+  "sa2": {
+   "value": 5.94,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "5.94%"
+  },
+  "sb2": {
+   "value": 5.14,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "5.14%"
+  },
+  "sa3": {
+   "value": 3.81,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "3.81%"
+  },
+  "sb3": {
+   "value": 4.28,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "4.28%"
+  },
+  "sa4": {
+   "value": 3.42,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "3.42%"
+  },
+  "sb4": {
+   "value": 3.65,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "3.65%"
+  },
+  "sa5": {
+   "value": 5.37,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "5.37%"
+  },
+  "sb5": {
+   "value": 3.13,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "3.13%"
+  },
+  "sa6": {
+   "value": 2.98,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "2.98%"
+  },
+  "sb6": {
+   "value": 2.65,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "2.65%"
+  },
+  "sa7": {
+   "value": 2.45,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s1",
+   "display": "2.45%"
+  },
+  "sb7": {
+   "value": 2.56,
+   "unit": "pct2",
+   "period": "share of the fund",
+   "basis": null,
+   "source": "s2",
+   "display": "2.56%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Mirae Asset Large Cap Fund and ICICI Prudential Large Cap Fund share {shared} stocks. Counting each at the smaller of its two weights, they overlap by {ov} (30 Nov 2026 portfolios), so about two-thirds of each fund is the same stocks.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Each fund's latest monthly portfolio."
+  },
+  {
+   "kind": "keyfigures",
+   "items": [
+    {
+     "name": "Overlap",
+     "cell": "ov"
+    },
+    {
+     "name": "Stocks in both",
+     "cell": "shared"
+    },
+    {
+     "name": "Stocks in Mirae Asset Large Cap Fund",
+     "cell": "na"
+    },
+    {
+     "name": "Stocks in ICICI Prudential Large Cap Fund",
+     "cell": "nb"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The largest stocks both hold",
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "HDFC Bank"
+      },
+      "a": {
+       "cell": "sa0"
+      },
+      "b": {
+       "cell": "sb0"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "ICICI Bank"
+      },
+      "a": {
+       "cell": "sa1"
+      },
+      "b": {
+       "cell": "sb1"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Reliance Industries"
+      },
+      "a": {
+       "cell": "sa2"
+      },
+      "b": {
+       "cell": "sb2"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Axis Bank"
+      },
+      "a": {
+       "cell": "sa3"
+      },
+      "b": {
+       "cell": "sb3"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Larsen & Toubro"
+      },
+      "a": {
+       "cell": "sa4"
+      },
+      "b": {
+       "cell": "sb4"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Bharti Airtel"
+      },
+      "a": {
+       "cell": "sa5"
+      },
+      "b": {
+       "cell": "sb5"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Mahindra & Mahindra"
+      },
+      "a": {
+       "cell": "sa6"
+      },
+      "b": {
+       "cell": "sb6"
+      }
+     },
+     "detail": true
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Maruti Suzuki India"
+      },
+      "a": {
+       "cell": "sa7"
+      },
+      "b": {
+       "cell": "sb7"
+      }
+     },
+     "detail": true
+    }
+   ],
+   "columns": [
+    {
+     "key": "name",
+     "label": "Stock",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "a",
+     "label": "Mirae Asset Large Cap Fund",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "b",
+     "label": "ICICI Prudential Large Cap Fund",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "Overlap counts each stock both funds hold at the smaller of its two weights and adds them up: the share of each fund that is the same holdings. A stock is matched by its ISIN, so two share classes of one company are one stock.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "Mirae Asset Mutual Fund, monthly portfolio disclosure",
+     "link": "https://www.miraeassetmf.co.in/docs/default-source/portfolios/miiof_nov2026.xlsx",
+     "date": "2026-11-30"
+    },
+    {
+     "id": "s2",
+     "name": "ICICI Prudential Mutual Fund, monthly portfolio disclosure",
+     "link": "https://www.icicipruamc.com/blob/downloads/Files/Monthly%20Portfolio%20Disclosures/2026/Nov/Monthly-Portfolio-Disclosure-November-2026.zip",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are Mirae Asset Large Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "What are ICICI Prudential Large Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "How has Mirae Asset Large Cap Fund done?"
+    }
+   ]
+  }
+ ]
+}

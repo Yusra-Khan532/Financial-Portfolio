@@ -67,7 +67,7 @@ export function profitReality(pl: Table | undefined, bs: Table | undefined, cf: 
     const discNet = disc != null && np ? Math.abs(disc) / Math.abs(np) : null;
     const pg = growth(np, at(pl, "net_profit", prev ?? ""));
     const cg = prev == null ? null : (() => { const c0 = at(cf, "operating", prev); return c0 != null && c0 > 0 && cfo != null ? cfo / c0 - 1 : c0 != null && c0 <= 0 && cfo != null && cfo <= c0 ? -1 : null; })();
-    const rg = growth(revenue, prevRevenue);
+    const rg = revenue != null && revenue > 0 ? growth(revenue, prevRevenue) : null;   // task #940: none to a zero revenue
     const recG = lender || !prev ? null : growth(at(bs, "receivables", p), at(bs, "receivables", prev));
     const invG = lender || !prev ? null : growth(at(bs, "inventories", p), at(bs, "inventories", prev));
     const recGap = recG != null && rg != null ? (recG - rg) * 100 : null, invGap = invG != null && rg != null ? (invG - rg) * 100 : null;

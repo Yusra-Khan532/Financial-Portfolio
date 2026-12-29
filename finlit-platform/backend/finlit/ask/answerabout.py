@@ -84,7 +84,7 @@ class _Years:
         self.x, self.count, self.first, self.last = x, now - int(str(ends[base[0]])[:4]), periods[base[0]], periods[-1]
         gone = [abs(F._at(rows, "discontinued_profit", i) or 0) >= F.MATERIAL * abs(F._at(rows, "net_profit", i) or 1) for i in range(base[0], n)]
         self.short = n == 2 and base[0] == 0 and who["symbol"] in answersplit.SPLITS          # FinLit's own report counts its newest year alone as comparable
-        self.split = any(gone) or self.short                          # a business sold, closed or separated: sales and profit are not like for like
+        self.split = any(gone) or self.short or answersplit.across(who["symbol"], ends[base[0]], ends[-1])                          # a business sold, closed or separated: sales and profit are not like for like
         self.bent = any(abs(x.v("exc", w) or 0) >= F.MATERIAL * abs(x.v("pbt", w) or 1) for w in ("now", "then"))
 
         self.joined = self._joined(ends, rows, base[0], n)

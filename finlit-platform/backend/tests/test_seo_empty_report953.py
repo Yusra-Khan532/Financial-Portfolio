@@ -84,3 +84,19 @@ async def test_one_real_figure_keeps_the_report(name, report):
 
 async def test_a_full_report_is_read_as_before():
     assert await facts(reports={"consolidated": sections(), "standalone": empty("standalone")}) == seofacts.build(sections())
+
+
+@pytest.mark.parametrize("source", ["stored report", "kept record", "score row", "kept record beside an empty report"])
+async def test_a_company_with_a_settled_share_count_keeps_its_figures_held_back(monkeypatch, source):
+    """Task #935 lays its guard on every way the page's facts are read; taking the kept record or the score row for an empty report must not lose it."""
+    from datetime import date
+    from finlit import settled_shares as SS
+    monkeypatch.setattr(SS, "ROWS", {"EMPTY": SS.Settled(full=10_00_00_000, day=date(2026, 12, 4), until=date(2999, 1, 1), link="https://example.com/filing.pdf")})
+    full = seofacts.build(sections())
+    assert full["metrics"].get("pe") and full.get("high52"), "the figures are there to hold back"
+    kw = {"stored report": {"reports": {"consolidated": sections()}}, "kept record": {"kept": {"consolidated": full}}, "score row": {"score": score_row()},
+          "kept record beside an empty report": {"reports": {"consolidated": empty()}, "kept": {"consolidated": full}}}[source]
+    f = await facts(**kw)
+    assert not {"pe", "pb"} & {k for k, m in f["metrics"].items() if m.get("v") is not None}
+    if source != "stored report":
+        assert "high52" not in f and f["metrics"]["market_cap"] == {"v": round(f["price"] * 10_00_00_000 / 1e7, 2), "p": "Today"}

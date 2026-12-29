@@ -1,7 +1,7 @@
 """Old or new income-tax regime (B3, 23 Dec 2026; h2h run 6, PFT-17: "Old or new tax regime: which is better for my salary and deductions?" needs
-the formula and the steps). FinLit holds no income-tax slab table, standard deductions or rebate limits, so this card never works out a tax and
-never names a regime as the better one: it gives the Glossary's formula, the steps that compare the two regimes for the member's own figures,
-what the Glossary says the new regime does not allow, and plainly what FinLit does not hold. Describes; never advises."""
+the formula and the steps). This card never works out a tax and never names a regime as the better one: it gives the Glossary's formula, the
+steps that compare the two regimes for the member's own figures, what the Glossary says the new regime does not allow, and where the 2026-27
+slab rates, standard deductions and rebate limits are held (FinLit Learn's old-or-new-regime page, B82). Describes; never advises."""
 from __future__ import annotations
 
 import re
@@ -41,7 +41,35 @@ def regime_card(question: str) -> Optional[Dict[str, Any]]:
     ]
     if elss:
         lines.append(f"- {elss['term']}: {elss['meaning']} {elss.get('how') or ''}".rstrip() + f" [FinLit Glossary: {elss['term']}]")
-    lines.append("- FinLit does not hold the income-tax slab rates, the standard deductions or the rebate limits, so it works out neither regime's "
-                 "tax; the Income Tax Department's tax calculator works the figures. [FinLit]")
-    return {"kind": "calc", "text": "\n".join(lines), "pages": [{"to": f"/glossary#{ded['id']}", "label": f"Glossary: {ded['term']}"}],
-            "sources": [], "shared": True, "subject": {"kind": "concept", "id": "tax-regime"}}
+    pages = [{"to": f"/glossary#{ded['id']}", "label": f"Glossary: {ded['term']}"}]
+    held = learn_page()
+    if held:                        # the coordinator (28 Dec 2026, PFT-17): the slabs are held, on Learn B82; the card's last line says so
+        lines.append(f"- The {held['year']} income-tax slab rates, standard deductions and rebate limits, with worked break-even figures by salary, "
+                     f"are on FinLit Learn's page \"{held['name']}\" (finlitventures.com{held['path']}); this card works out neither regime's tax "
+                     f"for your own figures. [FinLit Learn: {held['name']}]")
+    else:
+        lines.append("- This card works out neither regime's tax for your own figures; the Income Tax Department's tax calculator works them. "
+                     "[FinLit]")
+    return {"kind": "calc", "text": "\n".join(lines), "pages": pages, "sources": [], "shared": True,
+            "subject": {"kind": "concept", "id": "tax-regime"}}
+
+
+_B82 = None
+
+
+def learn_page() -> Optional[Dict[str, str]]:
+    """FinLit Learn's old-or-new-regime page (B82, in the pack's data): its short name, path and the tax year its slabs are for; None when the
+    page is not in the pack. Read once."""
+    global _B82
+    if _B82 is None:
+        import json
+        from pathlib import Path
+        f = Path(__file__).resolve().parent.parent / "learn" / "data" / "concepts" / "B82.json"
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            year = re.search(r"\b(20\d\d-\d\d)\b", json.dumps(d.get("sections") or [], ensure_ascii=False))
+            _B82 = {"name": str(d["title"]).split(":")[0].strip(), "path": str(d["path"]), "year": year.group(1) if year else ""} \
+                if d.get("path") and d.get("title") and year else {}
+        except (OSError, ValueError, KeyError):
+            _B82 = {}
+    return _B82 or None
