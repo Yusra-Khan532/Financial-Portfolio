@@ -4860,6 +4860,7 @@
    "futures loss more than margin",
    "margin call in futures meaning",
    "Can I lose more than my margin in futures?",
+   "What is a margin call?",
    "Why does my broker ask for more margin?",
    "Can futures losses exceed the margin?"
   ],
@@ -4931,20 +4932,6 @@
    "futures trading risks explained",
    "How risky is trading in futures?",
    "What is the risk in futures?"
-  ],
-  "What is margin funding when purchasing shares?": [
-   "What is margin funding for shares?",
-   "How does margin funding work when purchasing shares?",
-   "Is margin funding a loan?",
-   "how does margin funding work for shares",
-   "margin funding meaning",
-   "what is margin funding for purchasing shares",
-   "is margin funding safe",
-   "margin funding interest meaning",
-   "what is margin funding",
-   "buying shares on margin",
-   "margin funding interest",
-   "risk of margin funding"
   ]
  },
  "B98": {
@@ -5467,7 +5454,6 @@
    "How do I find out how much debt a company has?",
    "How do I find out how much a company has borrowed?",
    "Where do I find a company's borrowings?",
-   "how much debt does this company have",
    "where are borrowings shown in the balance sheet",
    "how to find total borrowings of a company",
    "where is debt shown in balance sheet",
@@ -5584,8 +5570,8 @@
    "raw material cost and profit margin",
    "raw material mehnga hone se margin kyu girta hai",
    "why margins fall when input costs rise",
-   "why do raw material prices hurt profits",
-   "how do material costs change margins"
+   "what is margin pressure",
+   "why do raw material prices hurt profits"
   ],
   "Why do one-time gains matter when reading results?": [
    "Why do one-time gains matter in results?",

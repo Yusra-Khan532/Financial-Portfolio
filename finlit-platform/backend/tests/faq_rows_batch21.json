@@ -12,9 +12,9 @@
    "facts": [
     "borrowings",
     "net debt of ₹500 crore",
-    "cash and borrowings"
+    "Cash and borrowings"
    ],
-   "first": "A company's borrowings are shown on its balance sheet, long-term and short-term, beside its cash; borrowings less cash is net debt, shown year by year on FinLit's company page."
+   "first": "A company's borrowings are shown on its balance sheet, long-term and short-term, beside its cash, which FinLit's company page charts year by year; borrowings less cash is net debt."
   },
   {
    "id": "BCO-008",
@@ -591,22 +591,6 @@
     "earnings before interest, tax, depreciation and amortisation"
    ],
    "first": "EBITDA is a company's earnings before interest, tax, depreciation and amortisation, what its operations earn before the cost of its debt, its taxes and the wear on its assets; net profit is what is left after all of them, the shareholders' part."
-  },
-  {
-   "id": "BCO-314",
-   "home": "B94",
-   "q": "What is margin funding when purchasing shares?",
-   "alt": [
-    "What is margin funding for shares?",
-    "How does margin funding work when purchasing shares?",
-    "Is margin funding a loan?"
-   ],
-   "facts": [
-    "₹40,000",
-    "charges interest",
-    "keeps the shares as security"
-   ],
-   "first": "Margin funding is a loan from a broker that pays for part of a share purchase, so an investor can purchase more shares than their own money covers; the broker charges interest on the loan and keeps the shares as security."
   },
   {
    "id": "BCO-315",
@@ -2523,8 +2507,8 @@
   [
    314,
    "what is margin funding",
-   "not_held_written",
-   "BCO-314"
+   "not_held_left_out",
+   "the margin trading facility and margin calls are answered by a row on B98 in the companion batch on the money field (#2931), not in this batch's pages"
   ],
   [
    315,

@@ -201,7 +201,7 @@ Before: 150 of the first 301 questions had a best row at 0.88 or more (questions
 - 307 "how many shares are in one lot of nifty futures": B94 "What is a lot size in futures and options?"
 - 310 "is a bonus share free money": B93 "What is the difference between a rights issue and a bonus issue?"
 
-## Not held: a row written (97)
+## Not held: a row written (96)
 
 - 1 "how do i find out how much debt a company has": BCO-001
 - 2 "where can i see a company's loans": BCO-001
@@ -297,11 +297,10 @@ Before: 150 of the first 301 questions had a best row at 0.88 or more (questions
 - 311 "what is face value and why does it differ from the price": BCO-311
 - 312 "how do banks make money": BCO-312
 - 313 "how is ebitda different from net profit": BCO-313
-- 314 "what is margin funding": BCO-314
 - 315 "what does an auditor check and can it catch fraud": BCO-315
 - 316 "how do indian pharma companies earn from us generics": BCO-316
 
-## Not held, and not written (28)
+## Not held, and not written (29)
 
 - 40 "how often do companies pay dividends in india": when Indian companies may pay interim and final dividends is set in the Companies Act, which FinLit holds no open text of
 - 84 "what drives real estate company profits": left for the next batch of this field: what drives real estate companies' sales (FinLit's macro outlook links the sector to the repo rate and bank credit)
@@ -331,6 +330,7 @@ Before: 150 of the first 301 questions had a best row at 0.88 or more (questions
 - 290 "what is the f&o ban list": the F&O ban rests on the exchanges' market-wide position limit, which FinLit holds no open text of
 - 291 "why are some stocks not in f&o": the exchanges' and SEBI's criteria for which shares have F&O contracts are held as open official text nowhere on FinLit
 - 294 "what is a straddle": left for the next batch of this field: what a straddle is (B61's illustration uses a short straddle without a row of its own)
+- 314 "what is margin funding": the margin trading facility and margin calls are answered by a row on B98 in the companion batch on the money field (#2931), not in this batch's pages
 
 ## Older wordings moved to a new row
 
@@ -360,7 +360,7 @@ Each was nearer the new row than its own in scripts/asked_as_check.py, and the n
 ### BCO-001: How do I find out how much a company owes its lenders?
 Page: B100, /learn/economy/company-statements-for-beginners
 
-A company's borrowings are shown on its balance sheet, long-term and short-term, beside its cash; borrowings less cash is net debt, shown year by year on FinLit's company page. Borrowings that fall due within a year are shown among current liabilities, so a company can look lightly borrowed on long-term loans and still owe large sums within months. As a worked example on assumed figures, borrowings of ₹800 crore and cash of ₹300 crore leave net debt of ₹500 crore. Net debt is what the company would still owe if it paid off everything it could with its cash at once, and FinLit's charts set the two side by side as cash and borrowings; whether the borrowing is too heavy for the company is read from what it earns, as the answer on checking a company for debt trouble explains.
+A company's borrowings are shown on its balance sheet, long-term and short-term, beside its cash, which FinLit's company page charts year by year; borrowings less cash is net debt. Borrowings that fall due within a year are shown among current liabilities, so a company can look lightly borrowed on long-term loans and still owe large sums within months. As a worked example on assumed figures, borrowings of ₹800 crore and cash of ₹300 crore leave net debt of ₹500 crore. Net debt is what the company would still owe if it paid off everything it could with its cash at once; FinLit's company page shows borrowings and cash, though not net debt itself, in the balance sheet of its Financials section and in the Trends chart Cash and borrowings, both open on the Free plan; whether the borrowing is too heavy for the company is read from what it earns, as the answer on checking a company for debt trouble explains.
 
 Also asked as: How do I find out how much debt a company has? / How do I find out how much a company has borrowed? / Where do I find a company's borrowings?
 
@@ -556,7 +556,7 @@ Also asked as: What does a negative cash flow mean? / Is negative cash flow bad 
 ### BCO-303: How is a company's market value worked out?
 Page: B100, /learn/economy/company-statements-for-beginners
 
-A company's market value, its market capitalisation, is worked out as its share price multiplied by the number of shares it has issued, so it moves every time the share price moves. As a worked example on assumed figures, 50 crore shares at ₹400 each give a market value of ₹20,000 crore; if the price rises to ₹440, the market value rises 10% to ₹22,000 crore. It is the value the share market puts on the shareholders' part of the company, not what the company would fetch if sold, which also depends on its debt and cash, as the answer on market capitalisation and enterprise value explains. Companies are often grouped as large, mid and small caps by this figure, as the answer on what counts as a small cap explains. FinLit's company page shows each company's market capitalisation.
+A company's market value, its market capitalisation, is worked out as its share price multiplied by the number of shares it has issued, so it moves every time the share price moves. As a worked example on assumed figures, 50 crore shares at ₹400 each give a market value of ₹20,000 crore; if the price rises to ₹440, the market value rises 10% to ₹22,000 crore. It is the value the share market puts on the shareholders' part of the company, not what the company would fetch if sold, which also depends on its debt and cash, as the answer on market capitalisation and enterprise value explains. Companies are often grouped as large, mid and small caps by this figure, as the answer on what counts as a small cap explains. FinLit's company page shows each company's market capitalisation in its header.
 
 Also asked as: How is the market value of a company worked out? / How do you work out market value? / How do I work out a company's market value?
 
@@ -615,13 +615,6 @@ Page: B100, /learn/economy/company-statements-for-beginners
 EBITDA is a company's earnings before interest, tax, depreciation and amortisation, what its operations earn before the cost of its debt, its taxes and the wear on its assets; net profit is what is left after all of them, the shareholders' part. As a worked example on assumed figures, EBITDA of ₹500 crore, less ₹100 crore of depreciation, ₹80 crore of interest and ₹80 crore of tax, leaves net profit of ₹240 crore. EBITDA is used to compare businesses with different debt and to set against enterprise value, as in EV/EBITDA, but it leaves out real costs: a company with heavy debt or old plants can show strong EBITDA and little profit. Net profit is what earnings per share and the P/E ratio are built on, as the answer on how to read a profit and loss account explains.
 
 Also asked as: What is the difference between EBITDA and net profit? / Is EBITDA the same as profit? / Why is EBITDA higher than net profit?
-
-### BCO-314: What is margin funding when purchasing shares?
-Page: B94, /learn/economy/options-payoffs-greeks-and-sebi-fo-rules
-
-Margin funding is a loan from a broker that pays for part of a share purchase, so an investor can purchase more shares than their own money covers; the broker charges interest on the loan and keeps the shares as security. Gains and losses are on the whole purchase, so they are larger against the investor's own money, the same leverage that futures carry. As a worked example on assumed figures, ₹1 lakh of the investor's money with ₹1 lakh of margin funding purchases ₹2 lakh of shares; a 20% fall loses ₹40,000, 40% of the investor's own money, before interest. If the shares fall, the broker asks for more money, and if it is not paid, the broker can make a sale of the shares. How pledged shares work as security is in the answer on taking a loan against shares one owns.
-
-Also asked as: What is margin funding for shares? / How does margin funding work when purchasing shares? / Is margin funding a loan?
 
 ### BCO-315: What does a company's auditor check, and can it catch fraud?
 Page: B46, /learn/economy/credit-ratings-and-independent-directors

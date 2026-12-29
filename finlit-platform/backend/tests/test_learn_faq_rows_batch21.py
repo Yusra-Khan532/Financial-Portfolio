@@ -2,11 +2,11 @@
 them, in small letters, on company debt and health, profit and cash, dividends, results, statements, ratios and valuation, governance, sectors
 and futures and options. Each was scored with FinLit AI's question-meaning search (finlit/ask/meaning.py, bge-small over FinLit's own rows,
 their asked_as wordings and the Glossary) and every one whose best row was under 0.88 or about something else was read; they are in four
-groups in the texts file. The 40 rows written answer the not-held kinds (how much debt a company has and whether its profit covers its
+groups in the texts file. The 39 rows written answer the not-held kinds (how much debt a company has and whether its profit covers its
 interest, the warning signs of a weak company, profit up and cash down, why some companies pay no dividends or high ones, an option buyer's
 and seller's risk, losses beyond the margin on futures, why most traders lose in F&O, time decay, options in a scare, hedging shares, how a
 sector is doing and what it depends on, what makes results good or bad, one-time gains, how the statements link, a high ROE from borrowing,
-governance, an auditor resigning, fixed costs and profit, value traps, negative cash flow, market value, a loan against shares, whether a dividend is owed, results-day moves, the risk in futures, rating agencies, face value, how a bank makes money, EBITDA and net profit, margin funding, what an auditor checks, US generics); each answers in its first sentence within 45 words, leads Learn
+governance, an auditor resigning, fixed costs and profit, value traps, negative cash flow, market value, a loan against shares, whether a dividend is owed, results-day moves, the risk in futures, rating agencies, face value, how a bank makes money, EBITDA and net profit, what an auditor checks, US generics); each answers in its first sentence within 45 words, leads Learn
 search for its own question, and for three other ways a member asks it is among the first three results; five older wordings the new rows
 answer more nearly moved to them (MOVES); test_learn_faq_rows_batch21_ask.py sends each through FinLit AI."""
 import html
@@ -66,12 +66,11 @@ ROWS = [
     ("BCO-311", "B100", "What is face value, and why does it differ from the share price?"),
     ("BCO-312", "B78", "How does a bank make money?"),
     ("BCO-313", "B100", "How is EBITDA different from net profit?"),
-    ("BCO-314", "B94", "What is margin funding when purchasing shares?"),
     ("BCO-315", "B46", "What does a company's auditor check, and can it catch fraud?"),
     ("BCO-316", "B65", "How do pharma companies earn from US generics?"),
 ]
 SOURCES = {"BCO-073": ["FinLit: macro outlook by sector"], "BCO-044": ["PR No.50/2026"], "BCO-043": ["PR No.50/2026"], "BCO-041": ["Trading Behaviour of Individual Traders"]}
-COUNTS = {"held_reached": 149, "held_not_reached": 42, "not_held_written": 97, "not_held_left_out": 28}
+COUNTS = {"held_reached": 149, "held_not_reached": 42, "not_held_written": 96, "not_held_left_out": 29}
 MOVES = [
     ("B46", "What governance red flags matter most for Indian companies?", "Are sudden auditor resignations a red flag?", "BCO-016"),
     ("B78", "Why can two companies with the same ROE be very different?", "Why is ROE driven by leverage riskier?", "BCO-135"),
@@ -108,7 +107,7 @@ def _first(row):
 
 
 def test_the_concept_rows_are_the_spec_rows_and_the_groups_add_up():
-    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 40
+    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 39
     groups = SPEC["groups"]
     assert [g[0] for g in groups] == list(range(1, 317)) and len({g[1].lower() for g in groups}) == 316
     assert {k: sum(g[2] == k for g in groups) for k in COUNTS} == COUNTS

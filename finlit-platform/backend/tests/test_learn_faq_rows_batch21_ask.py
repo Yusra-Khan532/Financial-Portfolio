@@ -30,7 +30,7 @@ async def test_each_question_and_one_other_wording_reach_the_row_through_finlit_
     missed = []
     for r in [r for r in SPEC["rows"] if r["id"] not in ROUTED_ELSEWHERE]:
         for q in [r["q"]] + ([] if r["id"] in OTHER_WORDING_ROUTED_ELSEWHERE else r["alt"][:1]):
-            for k in limiter.scan_iter("*ask:min*"):   # the 6-a-minute limit for one member; 80 questions at most here
+            for k in limiter.scan_iter("*ask:min*"):   # the 6-a-minute limit for one member; 78 questions at most here
                 limiter.delete(k)
             resp, ev = await ask(m, q)
             if resp.status_code != 200 or r["first"][:60] not in _text(ev):
