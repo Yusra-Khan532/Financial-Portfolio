@@ -15,7 +15,7 @@ def test_the_organization_says_what_finlit_is_the_same_way_everywhere():
     org, site = seo.organization(BASE, date(2026, 11, 27))
     assert org["name"] == "FinLit" and org["alternateName"] == site["alternateName"] == ["FinLit Ventures", "finlitventures"] and site["name"] == "FinLit"
     assert org["slogan"] == "Indian stock and mutual fund research platform" and org["description"].startswith("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform.")
-    assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"]["name"] == "Nishant Jain"
+    assert org["areaServed"] == {"@type": "Country", "name": "India"} and org["founder"][0]["name"] == "Nishant Jain"
     assert org["contactPoint"]["email"] == "contact@finlitventures.com" and "gmail" not in json.dumps(org)
     # other profiles only once their links are confirmed: Instagram was confirmed by the team in task #549 (6 Dec 2026, the footer's Follow buttons),
     # X, YouTube and Crunchbase by the founder's P5 reports (13 Dec 2026, task #690); Wellfound by the P5-E report (18 Dec 2026, task #765)

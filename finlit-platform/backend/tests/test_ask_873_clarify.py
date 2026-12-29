@@ -30,7 +30,9 @@ def test_a_clarify_to_an_anchored_prompt_fails():
     named = "Have FIIs or mutual funds been buying or selling this stock, Infosys?"         # names its company: answered, never asked back
     assert qbank.entities_of(named) and not irischeck.clarify_is_right(named, qbank.entities_of(named))
     assert _v(named, "clarify", qbank.entities_of(named)) == "fail"
-    for qid in ("M6-01", "COM-10", "BNK-10"):              # no "this stock" at all ("the company's" is generic): nothing to ask back
+    # COM-10 and BNK-10 left this list on the coordinator's ruling (27 Dec 2026, A1): a question about one unnamed company must ask which
+    # one ("the company's", "the bank's"); that was always the rule for "this company"
+    for qid in ("M6-01",):                                  # no company pointed at at all: nothing to ask back
         row = ROWS[qid]
         assert not irischeck.clarify_is_right(row["question"], row["entities"]), qid
         assert _v(row["question"], "clarify", row["entities"]) == "fail", qid
@@ -38,7 +40,9 @@ def test_a_clarify_to_an_anchored_prompt_fails():
 
 def test_the_rule_is_the_serve_paths_on_the_whole_set():
     flagged = sorted(qid for qid, r in ROWS.items() if irischeck.clarify_is_right(r["question"], r["entities"]))
-    assert flagged == ["COM-31", "EST-03", "EST-10", "MFD-10", "NEW-17"]                  # B7's count on iris_h2h.json
+    # B7's count on iris_h2h.json; MFD-17 ("Is there an exit load, and when does it end?") joins by the coordinator's ruling of 27 Dec 2026;
+    # BNK-10, COM-10, COM-17 and DEA-10 ("the bank's", "the company's", "this merger") join by the coordinator's A1 ruling the same day
+    assert flagged == ["BNK-10", "COM-10", "COM-17", "COM-31", "DEA-10", "EST-03", "EST-10", "MFD-10", "MFD-17", "NEW-17"]
 
 
 def test_only_the_clarify_engine_is_judged_this_way():

@@ -1,0 +1,274 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "fund",
+  "id": "120716",
+  "name": "UTI Nifty 50 Index Fund"
+ },
+ "private": false,
+ "cells": {
+  "bench": {
+   "value": "Nifty 50 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s3",
+   "display": "Nifty 50 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s3",
+   "display": "Very High"
+  },
+  "r1y": {
+   "value": -2.5,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "−2.5%"
+  },
+  "m1y": {
+   "value": -2.46,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "−2.5%"
+  },
+  "k1y": {
+   "value": "18th of 32",
+   "unit": "text",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "18th of 32"
+  },
+  "r3y": {
+   "value": 6.76,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.8%"
+  },
+  "m3y": {
+   "value": 6.79,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "6.8%"
+  },
+  "k3y": {
+   "value": "14th of 22",
+   "unit": "text",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "14th of 22"
+  },
+  "r5y": {
+   "value": 9.27,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "9.3%"
+  },
+  "m5y": {
+   "value": 9.27,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "9.3%"
+  },
+  "k5y": {
+   "value": "9th of 19",
+   "unit": "text",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "9th of 19"
+  },
+  "r10y": {
+   "value": 13.26,
+   "unit": "pct",
+   "period": "10 years, a year, 23 Dec 2016 to 24 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "13.3%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "UTI Nifty 50 Index Fund returned {r1y} over one year, {r3y} a year over three years and {r5y} a year over five years, to 24 Dec 2026. Over ten years it returned {r10y} a year, worked out by FinLit from the fund's NAVs.",
+   "sources": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option. Benchmark: {bench}. Risk level {risk}, by the fund house. Compared with other Nifty 50 index funds, Direct plans.",
+   "sources": [
+    "s3"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Returns against the median Nifty 50 index fund",
+   "columns": [
+    {
+     "key": "period",
+     "label": "Period",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "own",
+     "label": "This fund",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "med",
+     "label": "Median Nifty 50 index fund",
+     "type": "percent",
+     "priority": 2
+    },
+    {
+     "key": "rank",
+     "label": "Rank",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "period": {
+       "text": "1 year"
+      },
+      "own": {
+       "cell": "r1y"
+      },
+      "med": {
+       "cell": "m1y"
+      },
+      "rank": {
+       "cell": "k1y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "period": {
+       "text": "3 years, a year"
+      },
+      "own": {
+       "cell": "r3y"
+      },
+      "med": {
+       "cell": "m3y"
+      },
+      "rank": {
+       "cell": "k3y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "period": {
+       "text": "5 years, a year"
+      },
+      "own": {
+       "cell": "r5y"
+      },
+      "med": {
+       "cell": "m5y"
+      },
+      "rank": {
+       "cell": "k5y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "period": {
+       "text": "10 years, a year"
+      },
+      "own": {
+       "cell": "r10y"
+      },
+      "med": {
+       "text": "not worked out"
+      },
+      "rank": {
+       "blank": "no rank"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s5"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "text": "An index fund aims to match its index, so the gap to the index and how steady that gap is say more than the return itself. Its median here is that of the funds that follow the same index.",
+   "sources": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "AMFI NAV file, on FinLit's fund page",
+     "link": "/funds/120716",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit)",
+     "link": "/funds/120716",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s3",
+     "name": "AMFI fund performance",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
+     "name": "Worked out by FinLit from the fund's NAVs",
+     "link": "/funds/120716",
+     "date": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are UTI Nifty 50 Index Fund's top 10 holdings?"
+    },
+    {
+     "text": "What is the expense ratio of UTI Nifty 50 Index Fund?"
+    }
+   ]
+  }
+ ]
+}

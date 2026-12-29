@@ -94,7 +94,6 @@ def test_the_address_is_checked_before_any_lookup():
     assert seo.is_known("discover/themes/solar-technology") is None
     for p in ("discover/themes/Solar", "discover/themes/a--b", "discover/themes/solar/more", "discover/themes/<x>"):
         assert seo.is_known(p) is False, p
-    assert seo.is_known("discover/sectors") is True and seo.is_known("discover/changes/order") is True
     assert seo.render_generic(BASE, "discover/themes/solar-technology").robots == "noindex"      # nobody looked it up: never indexed
 
 

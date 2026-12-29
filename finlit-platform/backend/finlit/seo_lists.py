@@ -142,6 +142,17 @@ def themes_html(pages: Dict[str, Dict[str, Any]]) -> str:
     return "<h2>Themes, A to Z</h2><ul>" + "".join(f'<li><a href="/discover/themes/{_e(s)}">{_e(name)}</a> ({n} companies)</li>' for name, s, n in mine) + "</ul>" if mine else ""
 
 
+def sectors_html(pages: Dict[str, Dict[str, Any]]) -> str:
+    """Discover's NSE macro sectors, A to Z, with how many of its companies are in each; the sectors and industries are on their pages."""
+    from . import seo
+    mine = sorted(((s["name"], key, s["n"]) for key, s in pages.items() if not s["up"] and seo.sector_indexed(s)), key=lambda x: x[0].lower())
+    return "<h2>By NSE sector</h2><ul>" + "".join(f'<li><a href="/discover/{_e(k)}">{_e(name)}</a> ({n} companies)</li>' for name, k, n in mine) + "</ul>" if mine else ""
+
+
+VIEWS_HTML = ('<h2>Other ways in</h2><ul><li><a href="/discover/changes">What changed: filings by kind</a></li><li><a href="/discover/sectors">Every NSE sector and industry</a></li>'
+              '<li><a href="/discover/calls">Earnings calls by topic</a></li></ul>')
+
+
 async def of(app: Any, page: str) -> str:
     """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything. The ETFs
     come from the copy the ETF pages hold (etf.held_rows), the fund houses from their own (fundhouses.held: one read an hour), the IPO years from the copy
@@ -149,10 +160,11 @@ async def of(app: Any, page: str) -> str:
     page = next((x for x in PAGES if x == page), "")      # this module's own word from here on, never the visitor's address (it is logged below)
     if not page:
         return ""
+    also = VIEWS_HTML if page == "discover" else ""      # the same for every reader and never missing, so it is not part of what is kept
     kept: Dict[str, Tuple[float, str]] = getattr(app.state, "seo_lists", None) or {}
     at, text = kept.get(page, (float("-inf"), ""))
     if time.monotonic() - at < KEEP_S:
-        return text
+        return text + also
     try:
         if page == "funds":
             from . import fundhouses
@@ -166,8 +178,8 @@ async def of(app: Any, page: str) -> str:
         elif page == "superinvestors":
             text = investors_html()
         elif page == "discover":
-            from .discovery.api import theme_pages
-            text = themes_html(await theme_pages(app, build=False) or {})
+            from .discovery.api import sector_pages, theme_pages
+            text = themes_html(await theme_pages(app, build=False) or {}) + sectors_html(await sector_pages(app, build=False) or {})
         elif page == "glossary":
             text = glossary_html()
         elif page == "learn/fno-academy":
@@ -178,7 +190,7 @@ async def of(app: Any, page: str) -> str:
             text = learn_html() if await p2a_flags.public_now(app.state.store, FLAG) else ""      # the switch off: each doc answers 404, so none is listed
     except Exception:
         log.warning("the list of /%s is not at hand; the page is served without it", page, exc_info=True)
-        return ""
+        return also
     if text:                                                           # an empty one is asked again: the copy may be there the next time
         app.state.seo_lists = {**kept, page: (time.monotonic(), text)}
-    return text
+    return text + also

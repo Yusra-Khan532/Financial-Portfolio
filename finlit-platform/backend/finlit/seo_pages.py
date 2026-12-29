@@ -25,6 +25,10 @@ class PageText:
     lists: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = ()   # a hub's linked lists: (heading, ((name, address, line), ...))
 
 
+# Task #784: the questions at the foot of the About page; a byte-for-byte copy of frontend/src/content/aboutQuestions.json (tests/test_team_784.py)
+ASKED = json.loads((Path(__file__).resolve().parent / "about_questions.json").read_text(encoding="utf-8"))["questions"]
+
+
 def _e(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -499,13 +503,15 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
-        "The About page introduces FinLit Ventures through the person who leads its research, with their credentials, four cards on what FinLit works on and three working habits, and ends with a link to why FinLit began. It also states that those credentials are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
+        "The About page introduces FinLit Ventures through its founder, who leads the research, and its five co-founders with their roles, then four cards on what FinLit works on and three working habits. It also states that the credentials shown are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
         (
             ("A small team that likes explaining things.", ("Under the About FinLit label, the page says FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English.",)),
-            ("Who leads the research", ("A portrait and profile of the person who leads FinLit's research, an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("Who leads the research", ("A portrait and profile of Nishant Jain, the founder, who leads FinLit's research: an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("The co-founders", ("Pranshu Mishra: co-founder and Chief Technology Officer (CTO) (JEC, AI Engineer). Chinmay Jain: co-founder and Chief Operating Officer (COO) (NIT Allahabad). Rochak Jain: co-founder and Chief Business Officer (CBO) (IIT Roorkee, IIM Bangalore). Vedant Borse: co-founder and Chief Marketing Officer (CMO) (SCMS Pune). Yusra Khan: co-founder, Product & Analytics (IIT Kanpur).",)),
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
             ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
+            *((x["q"], (x["a"],)) for x in ASKED),   # task #784: Questions about FinLit Ventures
         ),
         (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(
@@ -586,8 +592,8 @@ TEXT: Dict[str, PageText] = {
             ("Counting visits", ("Page opens are counted on FinLit's own server without cookies or anything that identifies you; your internet address is used for about a minute and not kept, and administrator and automated visits are not counted.",)),
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
-            ("AI assistant", ("FinLit AI's answers, and Global Desk answers, are built from FinLit's own data, filings and reports, with sources; a question, with what it needs from your account to answer it, is handled on FinLit's own server; the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
+            ("AI assistant", ("If you use the FinLit AI chat, its answers are built from FinLit's own data, filings and reports, with sources. Your question, the recent messages in that chat and the FinLit data needed to answer it may be sent to an outside AI service, which writes the answer for us. Your name, email, phone number, watchlist, portfolio, alerts and the facts you asked FinLit AI to remember are not sent with it; questions about them are answered on FinLit's own server. The same applies to questions you ask on the Global Desk. Do not type personal details or account numbers into the chat.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, an outside AI service, for the FinLit AI chat as described above, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
             ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney." + second_copy_text(SECOND_COPY)[1],)),
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),

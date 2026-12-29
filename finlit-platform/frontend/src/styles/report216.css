@@ -130,6 +130,7 @@ section.block .own-chip:focus-visible { outline: 2px solid var(--focus); }
 .hx-d .hxd-strip > .hx-cap { grid-area: cap; } .hx-d .hxd-strip > .hx-list { grid-area: list; }
 .hx-d .hxd-strip > .hx-cap, .hx-d .hxd-strip > .hx-list { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .hx-d .hxd-strip > .hx-list .tags { margin: 0; }
+.hx-d .hxd-strip > .hx-cap .hx-capn { width: 0; min-width: 100%; font-size: var(--fs-12, 12px); line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }   /* task #935: the words beside a settled share count */
 .hx-d .hxd-strip b { font: 600 var(--fs-14, 14px) var(--sans); }
 .hx-d .hxd-strip .ld-line { margin: 0; padding: 0; border: 0; background: none; }
 .hx-d .hxd-strip .ld-notes .ld-caution { display: none; }   /* the fundamental note stays in the peers section; stale and pending notes stay visible */

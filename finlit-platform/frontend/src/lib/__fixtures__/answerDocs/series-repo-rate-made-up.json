@@ -1,0 +1,480 @@
+{
+ "v": 1,
+ "type": "figure",
+ "subject": {
+  "kind": "concept",
+  "id": "repo",
+  "name": "RBI repo rate"
+ },
+ "private": false,
+ "cells": {
+  "now": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "from 4 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.00%"
+  },
+  "was": {
+   "value": 5.5,
+   "unit": "pct2",
+   "period": "before 4 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.50%"
+  },
+  "r0": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "from 4 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.00%"
+  },
+  "c0": {
+   "value": 0.5,
+   "unit": "pp2",
+   "period": "4 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.50 percentage points"
+  },
+  "r1": {
+   "value": 5.5,
+   "unit": "pct2",
+   "period": "from 7 Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.50%"
+  },
+  "c1": {
+   "value": 0.25,
+   "unit": "pp2",
+   "period": "7 Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.25 percentage points"
+  },
+  "r2": {
+   "value": 5.25,
+   "unit": "pct2",
+   "period": "from 5 Dec 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "5.25%"
+  },
+  "c2": {
+   "value": 0.25,
+   "unit": "pp2",
+   "period": "5 Dec 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "0.25 percentage points"
+  },
+  "r3": {
+   "value": 5.5,
+   "unit": "pct2",
+   "period": "from 6 Jun 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "5.50%"
+  },
+  "c3": {
+   "value": 0.5,
+   "unit": "pp2",
+   "period": "6 Jun 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "0.50 percentage points"
+  },
+  "r4": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "from 9 Apr 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "6.00%"
+  },
+  "c4": {
+   "value": 0.25,
+   "unit": "pp2",
+   "period": "9 Apr 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "0.25 percentage points"
+  },
+  "r5": {
+   "value": 6.25,
+   "unit": "pct2",
+   "period": "from 7 Feb 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "6.25%"
+  },
+  "c5": {
+   "value": 0.25,
+   "unit": "pp2",
+   "period": "7 Feb 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "0.25 percentage points"
+  },
+  "ch.first": {
+   "value": 4.0,
+   "unit": "pct2",
+   "period": "Jan 2022",
+   "basis": null,
+   "source": "s1",
+   "display": "4.00%"
+  },
+  "ch.last": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "6.00%"
+  },
+  "cpi": {
+   "value": 5.54,
+   "unit": "pct2",
+   "period": "Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "5.54%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The RBI's repo rate is {now}. It last changed on 4 Dec 2026, when the RBI raised it from {was}.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "The repo rate is what banks pay to borrow from the RBI for a short time. Many home loan rates move with it."
+  },
+  {
+   "kind": "table",
+   "title": "The latest changes, newest first",
+   "columns": [
+    {
+     "key": "c0",
+     "label": "Date",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "c1",
+     "label": "Rate after it",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "c2",
+     "label": "Size",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "c3",
+     "label": "Which way",
+     "type": "number",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "4 Dec 2026"
+      },
+      "c1": {
+       "cell": "r0"
+      },
+      "c2": {
+       "cell": "c0"
+      },
+      "c3": {
+       "text": "Rise"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "7 Oct 2026"
+      },
+      "c1": {
+       "cell": "r1"
+      },
+      "c2": {
+       "cell": "c1"
+      },
+      "c3": {
+       "text": "Rise"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "5 Dec 2025"
+      },
+      "c1": {
+       "cell": "r2"
+      },
+      "c2": {
+       "cell": "c2"
+      },
+      "c3": {
+       "text": "Cut"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "6 Jun 2025"
+      },
+      "c1": {
+       "cell": "r3"
+      },
+      "c2": {
+       "cell": "c3"
+      },
+      "c3": {
+       "text": "Cut"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "9 Apr 2025"
+      },
+      "c1": {
+       "cell": "r4"
+      },
+      "c2": {
+       "cell": "c4"
+      },
+      "c3": {
+       "text": "Cut"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "7 Feb 2025"
+      },
+      "c1": {
+       "cell": "r5"
+      },
+      "c2": {
+       "cell": "c5"
+      },
+      "c3": {
+       "text": "Cut"
+      }
+     }
+    }
+   ],
+   "note": "Meetings at which the rate stayed the same are not listed.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "pct2",
+   "title": "The repo rate went up from {ch.first} to {ch.last}, Jan 2022 to Dec 2026",
+   "x": [
+    "Jan 2022",
+    "Feb 2022",
+    "Mar 2022",
+    "Apr 2022",
+    "May 2022",
+    "Jun 2022",
+    "Jul 2022",
+    "Aug 2022",
+    "Sep 2022",
+    "Oct 2022",
+    "Nov 2022",
+    "Dec 2022",
+    "Jan 2023",
+    "Feb 2023",
+    "Mar 2023",
+    "Apr 2023",
+    "May 2023",
+    "Jun 2023",
+    "Jul 2023",
+    "Aug 2023",
+    "Sep 2023",
+    "Oct 2023",
+    "Nov 2023",
+    "Dec 2023",
+    "Jan 2024",
+    "Feb 2024",
+    "Mar 2024",
+    "Apr 2024",
+    "May 2024",
+    "Jun 2024",
+    "Jul 2024",
+    "Aug 2024",
+    "Sep 2024",
+    "Oct 2024",
+    "Nov 2024",
+    "Dec 2024",
+    "Jan 2025",
+    "Feb 2025",
+    "Mar 2025",
+    "Apr 2025",
+    "May 2025",
+    "Jun 2025",
+    "Jul 2025",
+    "Aug 2025",
+    "Sep 2025",
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "series": [
+    {
+     "name": "Repo rate",
+     "values": [
+      4.0,
+      4.0,
+      4.0,
+      4.0,
+      4.4,
+      4.9,
+      4.9,
+      5.4,
+      5.9,
+      5.9,
+      5.9,
+      6.25,
+      6.25,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.5,
+      6.25,
+      6.25,
+      6.0,
+      6.0,
+      5.5,
+      5.5,
+      5.5,
+      5.5,
+      5.5,
+      5.5,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.25,
+      5.5,
+      5.5,
+      6.0
+     ]
+    }
+   ],
+   "source": "s1",
+   "note": "Each point is the rate at the month's end; the last is today's.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "A higher repo rate makes loans dearer.",
+     "meaning": "Banks pass it on to borrowers over the following months, and pay savers more on new deposits.",
+     "source": "s1"
+    },
+    {
+     "claim": "Inflation was {cpi} in Sep 2026.",
+     "meaning": "The RBI sets the rate mainly to keep inflation near its target.",
+     "source": "s1"
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "RBI policy statements, on FinLit's India economy page",
+     "link": "/macro",
+     "date": "4 Dec 2026"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What was India's CPI inflation last month?"
+    },
+    {
+     "text": "Chart India's inflation and repo rate since 2014."
+    }
+   ]
+  }
+ ]
+}
