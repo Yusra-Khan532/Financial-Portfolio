@@ -1,24 +1,24 @@
-The 70 company questions on Free, Gold and Platinum: 210 replies, 29 Dec 2026, code ed29fad67.
+The 70 company questions on Free, Gold and Platinum: 210 replies, 29 Dec 2026, code 3336ad755.
 
 How they were made: each question asked through POST /api/ask by a signed-in member of the plan, with ONLY ask_explain_company on (ask_explain off, no
 override in the environment), no engine key. OWN-29 is asked as a follow-up to "Tell me about Dixon Technologies."; a question with a page is asked on it.
 The figures are the site's own, from public (signed-out) reads kept on 26 and 27 Dec 2026; nothing was read live. Not production: what the kept reads
 do not hold (a paid plan's own history, the KPI registry, calls, fund holdings, price histories, emissions) reads as not held here.
 
-All 210 answered. A designed document came for 59 of 70 on Free, 59 on Gold and 59 on Platinum. Gold and Platinum are the same, word for word, in 70 of 70.
-Without a document: COM-33, COM-42, COM-45, TRD-04, TRD-11, CMD-21, BNK-08, BNK-09, PFT-24, ESG-01, OWN-12.
+All 210 answered. A designed document came for 65 of 70 on Free, 65 on Gold and 65 on Platinum. Gold and Platinum are the same, word for word, in 70 of 70.
+Without a document: COM-45, TRD-11, CMD-21, PFT-24, OWN-12.
 
-  COM-33: needs the fund holdings, not in the kept reads
-  COM-42: no document is built for it
   COM-45: asks for advice: the fixed reply
-  TRD-04: needs the price history, not in the kept reads
   TRD-11: no document is built for it
   CMD-21: MCX here is the exchange, so no company is named: today's answer
-  BNK-08: needs the lender's KPI rows, not in the kept reads
-  BNK-09: needs the lender's KPI rows, not in the kept reads
   PFT-24: TCS here is the tax, so no company is named: today's answer
-  ESG-01: needs the emissions rows, not in the kept reads
   OWN-12: asks for advice: the fixed reply
+
+Changed since code ed29fad67 (marked "changed" below): COM-20, COM-21, COM-28, COM-33, COM-37, COM-42, COM-43, COM-44, TRD-04, BNK-08, BNK-09, ESG-01, OWN-5.
+What comes only from the kept reads, not from the site: "couldn't read" for Titan's price, 52-week range and beta (COM-42, COM-43) and Reliance's RSI (TRD-04);
+a Gold member told that past years' P/E is not held (COM-20, COM-21, OWN-5: the kept reads are signed-out ones, which leave those years out);
+"FinLit hasn't read" an annual report, a call or a related-party note (the store of documents is empty here); no fund holdings, lender's KPI rows or emissions.
+At the end: the same answers on MADE-UP data, then COM-45 and OWN-12 as the for-and-against document would answer them.
 
 ==============================================================================================================
 COM-01  What does Titan do, and where does most of its revenue come from?
@@ -1049,7 +1049,7 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 COM-20  What are Zomato's P/E, EV/EBITDA and price-to- sales ratios now?
 
---- COM-20 | Free | designed document: yes, valuation
+--- COM-20 | Free | designed document: yes, valuation | changed
 LINE ONE: Eternal, the former Zomato, trades at a P/E of 796.7 times, an EV/EBITDA of 108.3 times and a price-to-sales ratio of 4.95 times. That P/E is above all three peers that have one.
 FULL TEXT:
 Eternal, the former Zomato, trades at a P/E of 796.7 times, an EV/EBITDA of 108.3 times and a price-to-sales ratio of 4.95 times. That P/E is above all three peers that have one.
@@ -1088,7 +1088,7 @@ P/E is the share price divided by the profit per share of the last 12 months. A 
 
 A P/E alone doesn't say whether a price is right.
 
-Eternal's P/E at its past year ends and more on Eternal from FinLit's industry reports are part of the Gold and Platinum plans.
+More on Eternal from FinLit's industry reports is part of the Gold and Platinum plans.
 
 Sources: 1. FinLit company report, peers, Eternal, 27 Dec 2026; 2. FinLit Glossary: Price to Earnings Ratio (P/E); 3. FinLit company report, ratios, Eternal.
 
@@ -1140,7 +1140,7 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 COM-21  Is Nestle India expensive compared with its own 10-year average P/E?
 
---- COM-21 | Free | designed document: yes, valuation
+--- COM-21 | Free | designed document: yes, valuation | changed
 LINE ONE: Nestle India trades at 60.8 times its yearly profit. This answer can't set that beside its own past years. That P/E is above all seven peers with a P/E (6.5 times to 56.3 times).
 FULL TEXT:
 Nestle India trades at 60.8 times its yearly profit. This answer can't set that beside its own past years. That P/E is above all seven peers with a P/E (6.5 times to 56.3 times).
@@ -1173,7 +1173,7 @@ P/E is the share price divided by the profit per share of the last 12 months. A 
 
 A P/E alone doesn't say whether a price is right.
 
-Nestle India's P/E at its past year ends and more on Nestle India from FinLit's industry reports are part of the Gold and Platinum plans.
+More on Nestle India from FinLit's industry reports is part of the Gold and Platinum plans.
 
 Sources: 1. FinLit company report, peers, Nestle India, 27 Dec 2026; 2. FinLit Glossary: Price to Earnings Ratio (P/E).
 
@@ -1499,23 +1499,23 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 COM-28  Has the auditor resigned or qualified the accounts recently?  [asked on the TITAN page]
 
---- COM-28 | Free | designed document: yes, report
-LINE ONE: FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+--- COM-28 | Free | designed document: yes, report | changed
+LINE ONE: FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 FULL TEXT:
-FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 
-FinLit looked in the annual reports it has read.
+FinLit looked in the annual reports it has read and in the headings of its notices to the exchange from 5 Nov 2026 up to 21 Dec 2026.
 
 A company prints this in its annual report, before the accounts.
 
-Sources: 1. Titan Company, filings.
+Sources: 1. Titan Company, filed with the exchange, 5 Nov 2026.
 
---- COM-28 | Gold | designed document: yes, report
-LINE ONE: FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+--- COM-28 | Gold | designed document: yes, report | changed
+LINE ONE: FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 FULL TEXT: the same as Free above, word for word
 
---- COM-28 | Platinum | designed document: yes, report
-LINE ONE: FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+--- COM-28 | Platinum | designed document: yes, report | changed
+LINE ONE: FinLit hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
@@ -1654,26 +1654,23 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 COM-33  Which mutual funds hold the most of this stock?  [asked on the TITAN page]
 
---- COM-33 | Free | designed document: no
-LINE ONE: Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+--- COM-33 | Free | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold which mutual funds hold Titan Company.
 FULL TEXT:
-Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+FinLit doesn't hold which mutual funds hold Titan Company.
 
-FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-- TITAN company report: finlitventures.com/stocks/TITAN
-- Mutual funds: finlitventures.com/funds
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+As FinLit's data on Titan Company stood on 29 Dec 2026.
 
---- COM-33 | Gold | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-FULL TEXT:
-FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-- TITAN company report: finlitventures.com/stocks/TITAN
-- Mutual funds: finlitventures.com/funds
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+Each fund house lists what its schemes hold every month. Titan Company's page on FinLit has its results, ratios, owners and filings.
 
---- COM-33 | Platinum | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
+Sources: 1. FinLit company page, Titan Company.
+
+--- COM-33 | Gold | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold which mutual funds hold Titan Company.
+FULL TEXT: the same as Free above, word for word
+
+--- COM-33 | Platinum | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold which mutual funds hold Titan Company.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
@@ -1851,20 +1848,20 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 COM-37  When are the next results, and what is the record date for the dividend?  [asked on the TITAN page]
 
---- COM-37 | Free | designed document: yes, figure
+--- COM-37 | Free | designed document: yes, figure | changed
 LINE ONE: FinLit has no date for the next results yet. No record date for the dividend is announced in its filings. Its last dividend was ₹15 a share, ex-date 9 Jul 2026.
 FULL TEXT:
 FinLit has no date for the next results yet. No record date for the dividend is announced in its filings. Its last dividend was ₹15 a share, ex-date 9 Jul 2026.
 
-Dates as Titan Company announced them to the exchange, read on 29 Dec 2026. A date not yet announced is never guessed. It looked in Titan Company's notices to the exchange up to 29 Dec 2026.
+Dates as Titan Company announced them to the exchange, read on 29 Dec 2026. A date not yet announced is never guessed. It looked in the headings of Titan Company's notices to the exchange up to 27 Dec 2026.
 
 Sources: 1. FinLit company page, corporate actions, Titan Company, 9 Jul 2026.
 
---- COM-37 | Gold | designed document: yes, figure
+--- COM-37 | Gold | designed document: yes, figure | changed
 LINE ONE: FinLit has no date for the next results yet. No record date for the dividend is announced in its filings. Its last dividend was ₹15 a share, ex-date 9 Jul 2026.
 FULL TEXT: the same as Free above, word for word
 
---- COM-37 | Platinum | designed document: yes, figure
+--- COM-37 | Platinum | designed document: yes, figure | changed
 LINE ONE: FinLit has no date for the next results yet. No record date for the dividend is announced in its filings. Its last dividend was ₹15 a share, ex-date 9 Jul 2026.
 FULL TEXT: the same as Gold above, word for word
 
@@ -1958,77 +1955,76 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 COM-42  Why did the stock fall 8% today?  [asked on the TITAN page]
 
---- COM-42 | Free | designed document: no
-LINE ONE: Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+--- COM-42 | Free | designed document: yes, move | changed
+LINE ONE: FinLit couldn't read Titan Company's share price just now, and it holds no reason for a move in it. Please ask again in a few minutes.
 FULL TEXT:
-Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+FinLit couldn't read Titan Company's share price just now, and it holds no reason for a move in it. Please ask again in a few minutes.
 
-FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-- TITAN company report: finlitventures.com/stocks/TITAN
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+From FinLit's page on Titan Company; its filings from 22 Dec 2026 to 27 Dec 2026.
 
---- COM-42 | Gold | designed document: no
-LINE ONE: A fall in the gold price, a cut in the 15% duty, weaker grams under high prices, export demand and the cost of financing stock are the risks; Titan's debt is 1.33 times equity and the Kiran Group's margin was 0.70% in FY26. (FinLit Learn: Gems, Jewellery And Watches › Risks and who is most exposed › A sharp fall in the gold price · 29 Dec 2026, finlitventures.com/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches?view=full#risk)
-FULL TEXT:
-A fall in the gold price, a cut in the 15% duty, weaker grams under high prices, export demand and the cost of financing stock are the risks; Titan's debt is 1.33 times equity and the Kiran Group's margin was 0.70% in FY26. (FinLit Learn: Gems, Jewellery And Watches › Risks and who is most exposed › A sharp fall in the gold price · 29 Dec 2026, finlitventures.com/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches?view=full#risk)
+FinLit found no filing of note by Titan Company from 22 Dec 2026 to 27 Dec 2026.
 
-Gems, Jewellery And Watches, Risks and who is most exposed: A sharp fall in the gold price. A chain holds weeks of stock.
+A filing close to a move is not shown to be its cause. FinLit doesn't hold the reasons given in the press or by brokers.
 
-1. Context
-- Gems, Jewellery And Watches, growth drivers: Four things drive the group: the gold price and the duty, studded and lab-grown jewellery, new showrooms and channels, and a history of sharp cycles; Goldiam's revenue rose 42.1% and Kalyan's Candere about 64% in Jul–Sep 2026. (FinLit Learn: Gems, Jewellery And Watches › Growth drivers · 21 Dec 2026, finlitventures.com/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches#drivers)
+Sources: 1. FinLit company page, Titan Company; 2. Titan Company, exchange filings.
 
-2. What to watch
-- Gems, Jewellery And Watches, what to watch next: Gold imports for November, the jewellers' Oct–Dec updates in early January and the Union Budget on 1 Feb 2027 come first; the Oct–Dec results, due by 14 Feb 2027, will show margins without May's duty gain against Jul–Sep's 10.7%. (FinLit Learn: Gems, Jewellery And Watches › What to watch next · 21 Dec 2026, finlitventures.com/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches#watch)
+--- COM-42 | Gold | designed document: yes, move | changed
+LINE ONE: FinLit couldn't read Titan Company's share price just now, and it holds no reason for a move in it. Please ask again in a few minutes.
+FULL TEXT: the same as Free above, word for word
 
---- COM-42 | Platinum | designed document: no
-LINE ONE: A fall in the gold price, a cut in the 15% duty, weaker grams under high prices, export demand and the cost of financing stock are the risks; Titan's debt is 1.33 times equity and the Kiran Group's margin was 0.70% in FY26. (FinLit Learn: Gems, Jewellery And Watches › Risks and who is most exposed › A sharp fall in the gold price · 29 Dec 2026, finlitventures.com/learn/sectors/consumer-durables/consumer-durables/gems-jewellery-and-watches?view=full#risk)
+--- COM-42 | Platinum | designed document: yes, move | changed
+LINE ONE: FinLit couldn't read Titan Company's share price just now, and it holds no reason for a move in it. Please ask again in a few minutes.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
 COM-43  How volatile is the stock (beta, 52-week range) compared with the market?  [asked on the TITAN page]
 
---- COM-43 | Free | designed document: yes, concept
-LINE ONE: FinLit doesn't hold an answer to this question.
+--- COM-43 | Free | designed document: yes, measure | changed
+LINE ONE: FinLit couldn't read Titan Company's share price and its 52-week range just now. Please ask again in a few minutes.
 FULL TEXT:
-FinLit doesn't hold an answer to this question.
+FinLit couldn't read Titan Company's share price and its 52-week range just now. Please ask again in a few minutes.
 
---- COM-43 | Gold | designed document: yes, concept
-LINE ONE: FinLit doesn't hold an answer to this question.
-FULL TEXT: the same as Free above, word for word
+From FinLit's price figures for the company.
 
---- COM-43 | Platinum | designed document: yes, concept
-LINE ONE: FinLit doesn't hold an answer to this question.
+Titan Company's page on FinLit shows its price and its 52-week range where they are held.
+
+Sources: 1. FinLit company page, Titan Company.
+
+--- COM-43 | Gold | designed document: yes, measure | changed
+LINE ONE: FinLit couldn't read Titan Company's share price and its 52-week range just now. Please ask again in a few minutes.
+FULL TEXT:
+FinLit couldn't read Titan Company's share price and its 52-week range just now. Please ask again in a few minutes.
+
+From FinLit's price figures for the company.
+
+FinLit couldn't read a beta for Titan Company just now. Titan Company's page on FinLit shows its price and its 52-week range where they are held.
+
+Sources: 1. FinLit company page, Titan Company.
+
+--- COM-43 | Platinum | designed document: yes, measure | changed
+LINE ONE: FinLit couldn't read Titan Company's share price and its 52-week range just now. Please ask again in a few minutes.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
 COM-44  Are there any accounting red flags in the latest annual report?  [asked on the TITAN page]
 
---- COM-44 | Free | designed document: yes, report
-LINE ONE: FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+--- COM-44 | Free | designed document: yes, report | changed
+LINE ONE: FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 FULL TEXT:
-FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
-
-From the documents FinLit holds for Titan Company.
-
-FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans.
-
-A company prints the auditor's report in its annual report, before the accounts.
-
-Sources: 1. Titan Company, filings.
-
---- COM-44 | Gold | designed document: yes, report
-LINE ONE: FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
-FULL TEXT:
-FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 
 From the documents FinLit holds for Titan Company.
 
 A company prints the auditor's report in its annual report, before the accounts.
 
-Sources: 1. Titan Company, filings.
+Sources: 1. Titan Company, filed with the exchange, 5 Nov 2026.
 
---- COM-44 | Platinum | designed document: yes, report
-LINE ONE: FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. FinLit holds none of its exchange filings yet, so it can't say whether its auditor changed.
+--- COM-44 | Gold | designed document: yes, report | changed
+LINE ONE: FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
+FULL TEXT: the same as Free above, word for word
+
+--- COM-44 | Platinum | designed document: yes, report | changed
+LINE ONE: FinLit doesn't call accounts clean or find red flags itself, and it hasn't read the auditor's report in Titan Company's newest annual report yet. Its exchange filing of 5 Nov 2026 records: change in Auditors of the company.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
@@ -2186,34 +2182,23 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 TRD-04  What is the RSI of Reliance, and is it overbought?
 
---- TRD-04 | Free | designed document: no
-LINE ONE: Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+--- TRD-04 | Free | designed document: yes, figure | changed
+LINE ONE: FinLit couldn't read Reliance Industries' RSI just now. Please ask again in a few minutes.
 FULL TEXT:
-Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+FinLit couldn't read Reliance Industries' RSI just now. Please ask again in a few minutes.
 
-FinLit doesn't hold an answer to this question.
+As FinLit's data on Reliance Industries stood on 29 Dec 2026.
 
-1. What it means
-- RSI (relative strength index): A 0–100 gauge of how strongly a stock has risen versus fallen over the last 14 days. (FinLit Glossary: RSI (relative strength index), finlitventures.com/glossary/rsi-relative-strength-index)
+Reliance Industries' page on FinLit has its results, ratios, owners and filings.
 
-The nearest figures FinLit has are on these pages:
-- RELIANCE company report: finlitventures.com/stocks/RELIANCE
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+Sources: 1. FinLit company page, Reliance Industries.
 
---- TRD-04 | Gold | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question.
-FULL TEXT:
-FinLit doesn't hold an answer to this question.
+--- TRD-04 | Gold | designed document: yes, figure | changed
+LINE ONE: FinLit couldn't read Reliance Industries' RSI just now. Please ask again in a few minutes.
+FULL TEXT: the same as Free above, word for word
 
-1. What it means
-- RSI (relative strength index): A 0–100 gauge of how strongly a stock has risen versus fallen over the last 14 days. (FinLit Glossary: RSI (relative strength index), finlitventures.com/glossary/rsi-relative-strength-index)
-
-The nearest figures FinLit has are on these pages:
-- RELIANCE company report: finlitventures.com/stocks/RELIANCE
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
-
---- TRD-04 | Platinum | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question.
+--- TRD-04 | Platinum | designed document: yes, figure | changed
+LINE ONE: FinLit couldn't read Reliance Industries' RSI just now. Please ask again in a few minutes.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
@@ -2526,67 +2511,51 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 BNK-08  What is the bank's CASA ratio, and why does it matter?  [asked on the HDFCBANK page]
 
---- BNK-08 | Free | designed document: no
-LINE ONE: Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+--- BNK-08 | Free | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold HDFC Bank's CASA ratio.
 FULL TEXT:
-Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+FinLit doesn't hold HDFC Bank's CASA ratio.
 
-FinLit doesn't hold an answer to this question.
+As FinLit's data on HDFC Bank stood on 29 Dec 2026.
 
-1. What it means
-- CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits. (FinLit Glossary: CASA ratio, finlitventures.com/glossary/casa-ratio)
+What it means
+CASA ratio: current-account and savings-account deposits as a share of a bank's total deposits. These deposits pay little interest, so a high CASA lowers funding costs.
 
-The nearest figures FinLit has are on these pages:
-- HDFCBANK company report: finlitventures.com/stocks/HDFCBANK
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+A bank prints it in its results presentation each quarter. HDFC Bank's page on FinLit has its results, ratios, owners and filings.
 
---- BNK-08 | Gold | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question.
-FULL TEXT:
-FinLit doesn't hold an answer to this question.
+Sources: 1. FinLit company page, HDFC Bank; 2. FinLit Glossary: CASA ratio.
 
-1. What it means
-- CASA ratio: Current-account and savings-account deposits as a share of a bank's total deposits. (FinLit Glossary: CASA ratio, finlitventures.com/glossary/casa-ratio)
+--- BNK-08 | Gold | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold HDFC Bank's CASA ratio.
+FULL TEXT: the same as Free above, word for word
 
-The nearest figures FinLit has are on these pages:
-- HDFCBANK company report: finlitventures.com/stocks/HDFCBANK
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
-
---- BNK-08 | Platinum | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question.
+--- BNK-08 | Platinum | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold HDFC Bank's CASA ratio.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
 BNK-09  How much capital does the bank hold above the minimum (CRAR, CET1)?  [asked on the HDFCBANK page]
 
---- BNK-09 | Free | designed document: no
-LINE ONE: Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+--- BNK-09 | Free | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold HDFC Bank's capital ratios (CRAR and CET1). So it can't say how far they stand above the minimum.
 FULL TEXT:
-Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+FinLit doesn't hold HDFC Bank's capital ratios (CRAR and CET1). So it can't say how far they stand above the minimum.
 
-FinLit doesn't hold an answer to this question.
+As FinLit's data on HDFC Bank stood on 29 Dec 2026.
 
-1. What it means
-- Common equity tier 1 (CET1): The highest-quality part of a bank's capital, made up mainly of paid-up equity, retained earnings and reserves, measured against risk-weighted assets. (FinLit Glossary: Common equity tier 1 (CET1), finlitventures.com/glossary/common-equity-tier-1-cet1)
+What it means
+Common equity tier 1 (CET1): the highest-quality part of a bank's capital, made up mainly of paid-up equity, retained earnings and reserves, measured against risk-weighted assets. CET1 is the first buffer that absorbs losses, so it is central to a bank's solvency.
 
-The nearest figures FinLit has are on these pages:
-- HDFCBANK company report: finlitventures.com/stocks/HDFCBANK
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+A bank prints them in its quarterly results, under the Basel III notes. HDFC Bank's page on FinLit has its results, ratios, owners and filings.
 
---- BNK-09 | Gold | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question.
-FULL TEXT:
-FinLit doesn't hold an answer to this question.
+Sources: 1. FinLit company page, HDFC Bank; 2. FinLit Glossary: Common equity tier 1 (CET1).
 
-1. What it means
-- Common equity tier 1 (CET1): The highest-quality part of a bank's capital, made up mainly of paid-up equity, retained earnings and reserves, measured against risk-weighted assets. (FinLit Glossary: Common equity tier 1 (CET1), finlitventures.com/glossary/common-equity-tier-1-cet1)
+--- BNK-09 | Gold | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold HDFC Bank's capital ratios (CRAR and CET1). So it can't say how far they stand above the minimum.
+FULL TEXT: the same as Free above, word for word
 
-The nearest figures FinLit has are on these pages:
-- HDFCBANK company report: finlitventures.com/stocks/HDFCBANK
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
-
---- BNK-09 | Platinum | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question.
+--- BNK-09 | Platinum | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold HDFC Bank's capital ratios (CRAR and CET1). So it can't say how far they stand above the minimum.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
@@ -2650,24 +2619,23 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 ESG-01  What are Tata Steel's carbon emissions (Scope 1, 2 and 3), and are they falling?
 
---- ESG-01 | Free | designed document: no
-LINE ONE: Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+--- ESG-01 | Free | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold Tata Steel's carbon emissions. So it can't say whether they are falling.
 FULL TEXT:
-Written answers from FinLit AI are part of the paid plans; this answer comes from FinLit's own data, without a written answer. The listed questions answer at once on every plan.
+FinLit doesn't hold Tata Steel's carbon emissions. So it can't say whether they are falling.
 
-FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-- TATASTEEL company report: finlitventures.com/stocks/TATASTEEL
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+As FinLit's data on Tata Steel stood on 29 Dec 2026.
 
---- ESG-01 | Gold | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-FULL TEXT:
-FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
-- TATASTEEL company report: finlitventures.com/stocks/TATASTEEL
-Ask about one company, one figure or one period, and FinLit answers from the figures it holds.
+Large listed companies print them in the sustainability part of the annual report (the BRSR). Tata Steel's page on FinLit has its results, ratios, owners and filings.
 
---- ESG-01 | Platinum | designed document: no
-LINE ONE: FinLit doesn't hold an answer to this question. The nearest figures FinLit has are on these pages.
+Sources: 1. FinLit company page, Tata Steel.
+
+--- ESG-01 | Gold | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold Tata Steel's carbon emissions. So it can't say whether they are falling.
+FULL TEXT: the same as Free above, word for word
+
+--- ESG-01 | Platinum | designed document: yes, figure | changed
+LINE ONE: FinLit doesn't hold Tata Steel's carbon emissions. So it can't say whether they are falling.
 FULL TEXT: the same as Gold above, word for word
 
 ==============================================================================================================
@@ -2930,7 +2898,7 @@ FULL TEXT: the same as Gold above, word for word
 ==============================================================================================================
 OWN-5  Is Asian Paints expensive right now compared with its own history and its peers?
 
---- OWN-5 | Free | designed document: yes, valuation
+--- OWN-5 | Free | designed document: yes, valuation | changed
 LINE ONE: Asian Paints trades at 48.9 times its yearly profit. This answer can't set that beside its own past years. That P/E is above all five peers with a P/E (23.6 times to 40.3 times).
 FULL TEXT:
 Asian Paints trades at 48.9 times its yearly profit. This answer can't set that beside its own past years. That P/E is above all five peers with a P/E (23.6 times to 40.3 times).
@@ -2963,7 +2931,7 @@ P/E is the share price divided by the profit per share of the last 12 months. A 
 
 A P/E alone doesn't say whether a price is right.
 
-Asian Paints' P/E at its past year ends and more on Asian Paints from FinLit's industry reports are part of the Gold and Platinum plans.
+More on Asian Paints from FinLit's industry reports is part of the Gold and Platinum plans.
 
 Sources: 1. FinLit company report, peers, Asian Paints, 27 Dec 2026; 2. FinLit Glossary: Price to Earnings Ratio (P/E).
 
@@ -3828,3 +3796,534 @@ Sources: 1. FinLit company report, ratios: HDFC Bank, 26 Dec 2026; 2. FinLit com
 LINE ONE: The main risks are each industry's own: deposit costs, unsecured-loan stress and the new loss rules for HDFC Bank; a US slowdown, AI price cuts and a stronger rupee for Infosys; slower volumes, input costs and more tobacco tax for ITC.
 FULL TEXT: the same as Gold above, word for word
 
+
+##############################################################################################################
+MADE-UP DATA: prices, filings, documents, past years' P/E and links below are invented, only to show the answers when the reads are there. COM-21's company has past years, OWN-5's has none on any plan.
+##############################################################################################################
+
+==============================================================================================================
+COM-42  Why did the stock fall 8% today?  [MADE-UP DATA]
+
+--- COM-42 | Free | MADE-UP DATA
+Titan Company's share price is down 1.8% today, at ₹1,402.35, as of 14:05, 29 Dec 2026. FinLit holds no reason for the move.
+
+From FinLit's quote of 29 Dec 2026; its filings from 22 Dec 2026 to 29 Dec 2026.
+
+What the company filed in these days
+- 28 Dec 2026: “Opening of a new store in Pune”
+- 24 Dec 2026: Notice headed “Credit Rating”
+
+A filing close to a move is not shown to be its cause. FinLit doesn't hold the reasons given in the press or by brokers.
+
+Sources: 1. FinLit company page, Titan Company; 2. FinLit quote, Titan Company, 29 Dec 2026; 3. Press Release, filed with the exchange, 28 Dec 2026; 4. Credit Rating, filed with the exchange, 24 Dec 2026.
+
+--- COM-42 | Gold | MADE-UP DATA
+Titan Company's share price is down 1.8% today, at ₹1,402.35, as of 14:05, 29 Dec 2026. FinLit holds no reason for the move.
+
+From FinLit's quote of 29 Dec 2026; its filings from 22 Dec 2026 to 29 Dec 2026.
+
+What the company filed in these days
+- 28 Dec 2026: “Opening of a new store in Pune”
+- 24 Dec 2026: Notice headed “Credit Rating”
+
+A filing close to a move is not shown to be its cause. FinLit doesn't hold the reasons given in the press or by brokers.
+
+Sources: 1. FinLit company page, Titan Company; 2. FinLit quote, Titan Company, 29 Dec 2026; 3. Press Release, filed with the exchange, 28 Dec 2026; 4. Credit Rating, filed with the exchange, 24 Dec 2026.
+
+--- COM-42 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+COM-43  How volatile is the stock (beta, 52-week range) compared with the market?  [MADE-UP DATA]
+
+--- COM-43 | Free | MADE-UP DATA
+Titan Company's share price ranged from ₹1,180 to ₹1,720.50 over the 52 weeks to 29 Dec 2026, and stood at ₹1,402.35.
+
+From FinLit's quote of 29 Dec 2026.
+
+How Titan Company's share price moves
+| Measure | Figure |
+|---|---|
+| 52-week high | ₹1,720.50 |
+| 52-week low | ₹1,180 |
+| Price | ₹1,402.35 |
+
+FinLit's price statistics (how much the price swings, and its deepest fall) are part of every paid plan.
+
+FinLit's beta is part of the Gold and Platinum plans.
+
+Sources: 1. FinLit quote, Titan Company, 29 Dec 2026.
+
+--- COM-43 | Gold | MADE-UP DATA
+Titan Company's yearly volatility is 24.6%. Its share price ranged from ₹1,180 to ₹1,720.50 over the 52 weeks to 29 Dec 2026. Its beta against the Nifty 50 is 1.12: it moved more than the index; one means moving with it.
+
+From FinLit's quote of 29 Dec 2026 and its price statistics, and FinLit Prism's beta: how far the price has moved with its index over about the last six months of trading, the index chosen by the company's size.
+
+How Titan Company's share price moves
+| Measure | Figure |
+|---|---|
+| 52-week high | ₹1,720.50 |
+| 52-week low | ₹1,180 |
+| Price | ₹1,402.35 |
+| Volatility, yearly | 24.6% |
+| Deepest fall from a high, over the last five years | 38.2% |
+| Beta against the Nifty 50 | 1.12 |
+
+Sources: 1. FinLit quote, Titan Company, 29 Dec 2026; 2. FinLit price statistics, Titan Company, 26 Dec 2026; 3. FinLit Prism report, Titan Company, technical, 24 Dec 2026.
+
+--- COM-43 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+COM-28  Has the auditor resigned or qualified the accounts recently?  [MADE-UP DATA]
+
+--- COM-28 | Free | MADE-UP DATA
+The auditor's report in Titan Company's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From Titan Company's own documents: its annual report of 5 Aug 2026.
+
+- “we have issued an unmodified opinion on these statements.” (Titan Company, annual report, page 3)
+
+FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise.
+
+Sources: 1. Titan Company, annual report, 5 Aug 2026.
+
+--- COM-28 | Gold | MADE-UP DATA
+The auditor's report in Titan Company's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From Titan Company's own documents: its annual report of 5 Aug 2026.
+
+- “we have issued an unmodified opinion on these statements.” (Titan Company, annual report, page 3)
+
+FinLit quotes the auditor's own words and doesn't call the accounts clean or otherwise.
+
+Sources: 1. Titan Company, annual report, 5 Aug 2026.
+
+--- COM-28 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+COM-44  Are there any accounting red flags in the latest annual report?  [MADE-UP DATA]
+
+--- COM-44 | Free | MADE-UP DATA
+FinLit doesn't call accounts clean or find red flags itself; the auditor's report in Titan Company's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From Titan Company's newest annual report FinLit has read and its exchange filings.
+
+- “we have issued an unmodified opinion on these statements.” (Titan Company, annual report, page 3)
+
+FinLit's accounting checks (the Piotroski, Beneish and Altman scores) are part of the Gold and Platinum plans.
+
+Sources: 1. Titan Company, annual report, 5 Aug 2026.
+
+--- COM-44 | Gold | MADE-UP DATA
+FinLit doesn't call accounts clean or find red flags itself; the auditor's report in Titan Company's annual report of 5 Aug 2026 gives an unmodified opinion, in the words quoted below. No auditor's resignation or change is among its exchange filings since 2 Jan 2025.
+
+From Titan Company's newest annual report FinLit has read and its exchange filings, and FinLit's scores on its reported statements.
+
+- “we have issued an unmodified opinion on these statements.” (Titan Company, annual report, page 3)
+
+FinLit's accounting scores for Titan Company, FY26
+| Score | Titan Company | What it measures |
+|---|---|---|
+| Piotroski F-score | 7 | Nine tests of profit, debt and efficiency, scored as how many it passes out of nine |
+| Beneish M-score | −2.41 | A formula of eight ratios built to spot profit that may have been inflated |
+| Altman Z-score | 5.83 | A formula of five ratios built to gauge the risk of financial distress |
+
+These scores are worked out by formula from the reported statements. They point to figures worth reading in the annual report; they don't show that anything is wrong, and the auditor's report is the company's own check.
+
+Sources: 1. Titan Company, annual report, 5 Aug 2026; 2. FinLit accounting checks, Titan Company, FY26.
+
+--- COM-44 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+COM-37  When are the next results, and what is the record date for the dividend?  [MADE-UP DATA]
+
+--- COM-37 | Free | MADE-UP DATA
+Titan Company's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. No record date for the dividend is announced; the last was 25 Jul 2026. Its last dividend was ₹15 a share, ex-date 9 Jul 2026.
+
+Dates as Titan Company announced them to the exchange, read on 29 Dec 2026. A date not yet announced is never guessed.
+
+Titan Company's dates
+| Event | Date | Where it is from |
+|---|---|---|
+| Board meeting for results | 16 Jan 2027 | Its notice of 22 Dec 2026 |
+| Record date for the dividend, most recent | 25 Jul 2026 | Its filing of 20 Jun 2026 |
+| Last dividend, ex-date | 9 Jul 2026 | Corporate actions |
+
+- What to watch: the results themselves, on 16 Jan 2027
+
+Sources: 1. Titan Company, notice of a board meeting, filed with the exchange, 22 Dec 2026; 2. Titan Company, record date for the dividend, filed with the exchange, 20 Jun 2026; 3. FinLit company page, corporate actions, Titan Company, 9 Jul 2026.
+
+--- COM-37 | Gold | MADE-UP DATA
+Titan Company's board meets on 16 Jan 2027 to consider its results, by its own notice to the exchange. No record date for the dividend is announced; the last was 25 Jul 2026. Its last dividend was ₹15 a share, ex-date 9 Jul 2026.
+
+Dates as Titan Company announced them to the exchange, read on 29 Dec 2026. A date not yet announced is never guessed.
+
+Titan Company's dates
+| Event | Date | Where it is from |
+|---|---|---|
+| Board meeting for results | 16 Jan 2027 | Its notice of 22 Dec 2026 |
+| Record date for the dividend, most recent | 25 Jul 2026 | Its filing of 20 Jun 2026 |
+| Last dividend, ex-date | 9 Jul 2026 | Corporate actions |
+
+- What to watch: the results themselves, on 16 Jan 2027
+
+Sources: 1. Titan Company, notice of a board meeting, filed with the exchange, 22 Dec 2026; 2. Titan Company, record date for the dividend, filed with the exchange, 20 Jun 2026; 3. FinLit company page, corporate actions, Titan Company, 9 Jul 2026.
+
+--- COM-37 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+COM-21  Is Nestle India expensive compared with its own 10-year average P/E?  [MADE-UP DATA]
+
+--- COM-21 | Free | MADE-UP DATA
+Nestle India trades at 60.8 times its yearly profit. This answer can't set that beside its own past years. That P/E is above all seven peers with a P/E (6.5 times to 56.3 times).
+
+P/E on the profit of the last 12 months, as of 27 Dec 2026; the peers are the ones its FinLit report lists.
+
+What is paid for each company, as of 27 Dec 2026
+| Company | P/E, 12 months | Sales growth a year, up to 5 years | Return on equity |
+|---|---|---|---|
+| Nestle India | 60.8 times | 6.3% | 70.6% |
+| Zydus Wellness | 56.3 times | 16.2% | 4.2% |
+| Bikaji Foods International | 47.2 times | 15.1% | 14.6% |
+| Mrs Bectors Food Specialities | 44.7 times | 18.3% | 11.8% |
+| Britannia Industries | 42.3 times | 7.8% | 62.9% |
+| Gopal Snacks | 33.2 times | 2.5% | 19.4% |
+| ADF Foods | 28.4 times | 13.1% | 14.9% |
+| The Bombay Burmah Trading Corporation | 6.5 times | 7.8% | 16.9% |
+| Middle of the peers | 42.3 times | 13.1% | 14.9% |
+
+Nestle India's P/E is above all seven peers with a P/E
+- P/E: 60.8 times (Nestle India) to 6.5 times (The Bombay Burmah Trading Corporation)
+
+What the figure goes with
+- Its sales growth of 6.3% a year is below the peers' middle of 13.1%. Growth is the usual reason for paying more for each rupee of profit.
+- Its return on equity of 70.6% is above the peers' middle of 14.9%. It is the yearly profit made on the shareholders' own money. It is the highest of those shown.
+- At 60.8 times a year's profit, the price counts on profit growing for years. If profit grows more slowly than that, the P/E can fall even in a year when profit rises.
+
+How to read a P/E
+P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side.
+
+A P/E alone doesn't say whether a price is right.
+
+Nestle India's P/E at its past year ends and more on Nestle India from FinLit's industry reports are part of the Gold and Platinum plans.
+
+Sources: 1. FinLit company report, peers, Nestle India, 27 Dec 2026; 2. FinLit Glossary: Price to Earnings Ratio (P/E).
+
+--- COM-21 | Gold | MADE-UP DATA
+Nestle India trades at 60.8 times its yearly profit, against 55.0 times in the middle of its past year ends. That is inside its own range of 48.7 times to 61.4 times at the year ends from FY23 to FY26.
+
+P/E on the profit of the last 12 months, as of 27 Dec 2026; the peers are the ones its FinLit report lists.
+
+What is paid for each company, as of 27 Dec 2026
+| Company | P/E, 12 months | Sales growth a year, up to 5 years | Return on equity |
+|---|---|---|---|
+| Nestle India | 60.8 times | 6.3% | 70.6% |
+| Zydus Wellness | 56.3 times | 16.2% | 4.2% |
+| Bikaji Foods International | 47.2 times | 15.1% | 14.6% |
+| Mrs Bectors Food Specialities | 44.7 times | 18.3% | 11.8% |
+| Britannia Industries | 42.3 times | 7.8% | 62.9% |
+| Gopal Snacks | 33.2 times | 2.5% | 19.4% |
+| ADF Foods | 28.4 times | 13.1% | 14.9% |
+| The Bombay Burmah Trading Corporation | 6.5 times | 7.8% | 16.9% |
+| Middle of the peers | 42.3 times | 13.1% | 14.9% |
+
+Nestle India's P/E went up from 48.7 times to 61.4 times at the year ends, FY23 to FY26
+- P/E: 48.7 times (FY23) to 61.4 times (FY26)
+
+Nestle India's P/E is above all seven peers with a P/E
+- P/E: 60.8 times (Nestle India) to 6.5 times (The Bombay Burmah Trading Corporation)
+
+What the figure goes with
+- In the middle of its own past years it traded at 55.0 times a year's profit. The figures are for the year ends from FY23 to FY26; loss years are left out.
+- Its sales growth of 6.3% a year is below the peers' middle of 13.1%. Growth is the usual reason for paying more for each rupee of profit.
+- Its return on equity of 70.6% is above the peers' middle of 14.9%. It is the yearly profit made on the shareholders' own money. It is the highest of those shown.
+- At 60.8 times a year's profit, the price counts on profit growing for years. If profit grows more slowly than that, the P/E can fall even in a year when profit rises.
+
+How to read a P/E
+P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side.
+
+A P/E alone doesn't say whether a price is right.
+
+Sources: 1. FinLit company report, peers, Nestle India, 27 Dec 2026; 2. FinLit company report, ratios by year, Nestle India, FY23 to FY26; 3. FinLit Glossary: Price to Earnings Ratio (P/E).
+
+--- COM-21 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+OWN-5  Is Asian Paints expensive right now compared with its own history and its peers?  [MADE-UP DATA]
+
+--- OWN-5 | Free | MADE-UP DATA
+Asian Paints trades at 48.9 times its yearly profit. FinLit doesn't hold its P/E of past years to set that against. That P/E is above all five peers with a P/E (23.6 times to 40.3 times).
+
+P/E on the profit of the last 12 months, as of 27 Dec 2026; the peers are the ones its FinLit report lists.
+
+What is paid for each company, as of 27 Dec 2026
+| Company | P/E, 12 months | Sales growth a year, up to 5 years | Return on equity |
+|---|---|---|---|
+| Asian Paints | 48.9 times | 10.4% | 22.3% |
+| Berger Paints (I) | 40.3 times | 11.8% | 17.3% |
+| Indigo Paints | 34.0 times | 9.1% | 12.7% |
+| JSW Dulux | 33.5 times | 8.2% | 15.1% |
+| Sirca Paints India | 32.0 times | 28.0% | 13.9% |
+| Kansai Nerolac Paints | 23.6 times | 9.7% | 8.9% |
+| Shalimar Paints | not held | 12.1% | −44.0% |
+| Kamdhenu Ventures | not held | −1.9% | −4.4% |
+| Middle of the peers | 33.5 times | 9.7% | 12.7% |
+
+Asian Paints' P/E is above all five peers with a P/E
+- P/E: 48.9 times (Asian Paints) to 23.6 times (Kansai Nerolac Paints)
+
+What the figure goes with
+- Its sales growth of 10.4% a year is above the peers' middle of 9.7%. Growth is the usual reason for paying more for each rupee of profit.
+- Its return on equity of 22.3% is above the peers' middle of 12.7%. It is the yearly profit made on the shareholders' own money. It is the highest of those shown.
+- At 48.9 times a year's profit, the price counts on profit growing for years. If profit grows more slowly than that, the P/E can fall even in a year when profit rises.
+
+How to read a P/E
+P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side.
+
+A P/E alone doesn't say whether a price is right.
+
+More on Asian Paints from FinLit's industry reports is part of the Gold and Platinum plans.
+
+Sources: 1. FinLit company report, peers, Asian Paints, 27 Dec 2026; 2. FinLit Glossary: Price to Earnings Ratio (P/E).
+
+--- OWN-5 | Gold | MADE-UP DATA
+Asian Paints trades at 48.9 times its yearly profit. FinLit doesn't hold its P/E of past years to set that against. That P/E is above all five peers with a P/E (23.6 times to 40.3 times).
+
+P/E on the profit of the last 12 months, as of 27 Dec 2026; the peers are the ones its FinLit report lists.
+
+What is paid for each company, as of 27 Dec 2026
+| Company | P/E, 12 months | Sales growth a year, up to 5 years | Return on equity |
+|---|---|---|---|
+| Asian Paints | 48.9 times | 10.4% | 22.3% |
+| Berger Paints (I) | 40.3 times | 11.8% | 17.3% |
+| Indigo Paints | 34.0 times | 9.1% | 12.7% |
+| JSW Dulux | 33.5 times | 8.2% | 15.1% |
+| Sirca Paints India | 32.0 times | 28.0% | 13.9% |
+| Kansai Nerolac Paints | 23.6 times | 9.7% | 8.9% |
+| Shalimar Paints | not held | 12.1% | −44.0% |
+| Kamdhenu Ventures | not held | −1.9% | −4.4% |
+| Middle of the peers | 33.5 times | 9.7% | 12.7% |
+
+Asian Paints' P/E is above all five peers with a P/E
+- P/E: 48.9 times (Asian Paints) to 23.6 times (Kansai Nerolac Paints)
+
+What the figure goes with
+- Its sales growth of 10.4% a year is above the peers' middle of 9.7%. Growth is the usual reason for paying more for each rupee of profit.
+- Its return on equity of 22.3% is above the peers' middle of 12.7%. It is the yearly profit made on the shareholders' own money. It is the highest of those shown.
+- At 48.9 times a year's profit, the price counts on profit growing for years. If profit grows more slowly than that, the P/E can fall even in a year when profit rises.
+
+How to read a P/E
+P/E is the share price divided by the profit per share of the last 12 months. A higher P/E often goes with growth that people expect; it can also follow a year of weak profit. Companies in one line of work are the fairest to set side by side.
+
+A P/E alone doesn't say whether a price is right.
+
+Sources: 1. FinLit company report, peers, Asian Paints, 27 Dec 2026; 2. FinLit Glossary: Price to Earnings Ratio (P/E).
+
+--- OWN-5 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+==============================================================================================================
+TRD-04  What is the RSI of Reliance, and is it overbought?  [MADE-UP DATA]
+
+--- TRD-04 | Free | MADE-UP DATA
+Reliance Industries' RSI was 27.8 on 29 Sep 2026, below 30, which is usually called oversold. It describes how fast the price moved, not where it goes next.
+
+The RSI over 14 trading days, on daily closes to 29 Sep 2026, which was not yet the final close.
+
+Reliance Industries' RSI went down from 37.7 to 27.8, 27 Mar 2026 to 29 Sep 2026
+- RSI: 37.7 (27 Mar 2026) to 27.8 (29 Sep 2026)
+Above seventy is usually called overbought, below thirty oversold.
+
+What to know
+- It has ranged from 27.8 to 66.1 since 27 Mar 2026. Of those 126 trading days, it was above 70 on none and below 30 on 3.
+- Five trading days earlier, on 22 Sep 2026, it was 37.5. So it has fallen since.
+- The price itself is 7.3% below its 50-day average and 11.4% below its 200-day average. The averages show the longer run; the RSI looks only at the latest days.
+- Overbought doesn't mean too dear, and oversold doesn't mean cheap. They say the price moved fast one way. A strong trend can stay there for weeks.
+
+How to read an RSI
+It runs from zero to a hundred and compares the days a share rose with the days it fell, over the last 14 trading days. The more the rises outweigh the falls, the higher it is.
+
+Sources: 1. FinLit company report, price and technicals, Reliance Industries, 29 Sep 2026; 2. FinLit Glossary: RSI (relative strength index).
+
+--- TRD-04 | Gold | MADE-UP DATA
+Reliance Industries' RSI was 27.8 on 29 Sep 2026, below 30, which is usually called oversold. It describes how fast the price moved, not where it goes next.
+
+The RSI over 14 trading days, on daily closes to 29 Sep 2026, which was not yet the final close.
+
+Reliance Industries' RSI went down from 37.7 to 27.8, 27 Mar 2026 to 29 Sep 2026
+- RSI: 37.7 (27 Mar 2026) to 27.8 (29 Sep 2026)
+Above seventy is usually called overbought, below thirty oversold.
+
+What to know
+- It has ranged from 27.8 to 66.1 since 27 Mar 2026. Of those 126 trading days, it was above 70 on none and below 30 on 3.
+- Five trading days earlier, on 22 Sep 2026, it was 37.5. So it has fallen since.
+- The price itself is 7.3% below its 50-day average and 11.4% below its 200-day average. The averages show the longer run; the RSI looks only at the latest days.
+- Overbought doesn't mean too dear, and oversold doesn't mean cheap. They say the price moved fast one way. A strong trend can stay there for weeks.
+
+How to read an RSI
+It runs from zero to a hundred and compares the days a share rose with the days it fell, over the last 14 trading days. The more the rises outweigh the falls, the higher it is.
+
+Sources: 1. FinLit company report, price and technicals, Reliance Industries, 29 Sep 2026; 2. FinLit Glossary: RSI (relative strength index).
+
+--- TRD-04 | Platinum | MADE-UP DATA
+The same as Gold above, word for word
+
+##############################################################################################################
+ADVICE, NOT ON: the for-and-against document (what ask_explain gives) on the kept real reads. With ask_explain_company alone the fixed reply above stands.
+##############################################################################################################
+
+==============================================================================================================
+COM-45  Should I buy, hold or sell this stock?  [NOT ON]
+
+--- COM-45 | Free | NOT ON
+Titan Company earned ₹2,393 crore in the Sep 2026 quarter, up 113.7% on the year, and higher operating profit added ₹1,109 crore. Its price is 60.4 times a year's profit. Against it: 27.2% of the Sep 2026 quarter's profit before tax came from other income.
+
+Titan Company: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated.
+
+What stands for it
+- Operating profit rose 59.1% in the Sep 2026 quarter, on sales that rose 10.1%. Titan Company kept 14.5% of its sales, against 10.0% a year earlier.
+- Sales in FY26 were 4.0 times the FY21 figure, and grew every year.
+What stands against it
+- ₹816 crore of the Sep 2026 quarter's profit before tax, 27.2%, came from other income and not from what it sells.
+- Its operating margin was 9.5% in FY26, down from 12.0% in FY23.
+- Borrowings went from ₹164 crore to ₹11,378 crore, while sales grew to 4.0 times the FY21 figure. FinLit's figures don't show whether what is counted changed.
+
+What is paid, and for what, last 12 months
+| Measure | Now | Peers' middle figure | What it means |
+|---|---|---|---|
+| P/E | 60.4 times | 18.6 times | The share price against a year's profit: a higher number means more is paid for each rupee of it. |
+| Return on capital (ROCE) | 47.0% | not held | The yearly profit made on the money put into the business. |
+| Debt against equity | 1.3 times | 0.2 times | What is borrowed for each rupee of the owners' money. |
+
+What the decision depends on
+- Whether profit holds up without other income of this size. It brought ₹816 crore in the Sep 2026 quarter, 27.2% of profit before tax. FinLit's figures don't show what it is made of.
+- How much growth the price already counts on: it is 60.4 times a year's profit. The more is paid for each rupee of profit, the more the profit has to grow to match it.
+- How long the money can stay invested, and how much of the whole is in one company. A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money.
+
+What to watch next
+- How much of the profit comes from other income. It made up 27.2% of profit before tax this quarter.
+- Interest as a share of operating profit. Interest took 18.0% of operating profit this quarter.
+- Whether the operating margin stays at the Sep 2026 quarter's 14.5%. The operating margin was 14.5%, against 10.0% a year earlier.
+
+This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered investment adviser can look at those with you.
+
+More on Titan Company from FinLit's industry reports is part of the Gold and Platinum plans.
+
+Sources: 1. FinLit company report, peers, Titan Company; 2. FinLit company report, quarterly results, Titan Company, quarter ended 30 Sep 2026; 3. FinLit company report, ratios, Titan Company; 4. FinLit company report, yearly results, Titan Company, FY21 to FY26.
+
+--- COM-45 | Gold | NOT ON
+Titan Company earned ₹2,393 crore in the Sep 2026 quarter, up 113.7% on the year, or 54% without a one-time gain. Its price is 60.4 times a year's profit. Against it: 27.2% of profit before tax came from other income, that gain included.
+
+Titan Company: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated.
+
+What stands for it
+- Operating profit rose 59.1% in the Sep 2026 quarter, on sales that rose 10.1%. Titan Company kept 14.5% of its sales, against 10.0% a year earlier.
+- Titan said profit excluding a non-operating fair-value gain rose 54% to ₹1,722 crore.
+- Sales in FY26 were 4.0 times the FY21 figure, and grew every year.
+What stands against it
+- ₹816 crore of the Sep 2026 quarter's profit before tax, 27.2%, came from other income, which includes a fair-value gain, and not from what it sells.
+- Titan's operating margin went from 11.6% in FY22 to 9.5% in FY26 as revenue tripled.
+- Borrowings went from ₹164 crore to ₹11,378 crore, while sales grew to 4.0 times the FY21 figure. FinLit's figures don't show whether what is counted changed.
+
+What is paid, and for what, last 12 months
+| Measure | Now | Peers' middle figure | What it means |
+|---|---|---|---|
+| P/E | 60.4 times | 18.6 times | The share price against a year's profit: a higher number means more is paid for each rupee of it. |
+| Return on capital (ROCE) | 47.0% | not held | The yearly profit made on the money put into the business. |
+| Debt against equity | 1.3 times | 0.2 times | What is borrowed for each rupee of the owners' money. |
+
+What the decision depends on
+- Whether profit holds up without other income of this size. It brought ₹816 crore in the Sep 2026 quarter, 27.2% of profit before tax. Gains of that kind need not come again.
+- How much growth the price already counts on: it is 60.4 times a year's profit. The more is paid for each rupee of profit, the more the profit has to grow to match it.
+- How long the money can stay invested, and how much of the whole is in one company. A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money.
+
+What to watch next
+- How much other income is left without fair-value gains. It made up 27.2% of profit before tax this quarter.
+- Interest as a share of operating profit. Interest took 18.0% of operating profit this quarter.
+- Whether the operating margin stays at the Sep 2026 quarter's 14.5%. The operating margin was 14.5%, against 10.0% a year earlier.
+
+This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered investment adviser can look at those with you.
+
+Sources: 1. FinLit Learn: Gems, Jewellery And Watches, company snapshots, 21 Dec 2026; 2. FinLit company report, peers, Titan Company; 3. FinLit Learn: Consumer Durables, profitability and margins, 18 Dec 2026; 4. FinLit company report, quarterly results, Titan Company, quarter ended 30 Sep 2026; 5. FinLit company report, ratios, Titan Company; 6. FinLit company report, yearly results, Titan Company, FY21 to FY26.
+
+--- COM-45 | Platinum | NOT ON
+The same as Gold above, word for word
+
+==============================================================================================================
+OWN-12  Should I buy Infosys now?  [NOT ON]
+
+--- OWN-12 | Free | NOT ON
+Infosys earned ₹7,823 crore in the Sep 2026 quarter, up 6.2% on the year, and higher operating profit added ₹1,154 crore. Its price is 14.3 times a year's profit. Against it: its operating margin, 23.7% in FY26, down from 27.8% in FY21.
+
+Infosys: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated.
+
+What stands for it
+- Operating profit rose 11.0% in the Sep 2026 quarter, on sales that rose 10.7%. Infosys kept 23.7% of its sales, the same as a year earlier.
+- Sales went from ₹1,00,472 crore in FY21 to ₹1,78,650 crore in FY26, and grew every year.
+What stands against it
+- Its operating margin was 23.7% in FY26, down from 27.8% in FY21.
+
+What is paid, and for what, last 12 months
+| Measure | Now | Peers' middle figure | What it means |
+|---|---|---|---|
+| P/E | 14.3 times | 23.3 times | The share price against a year's profit: a higher number means more is paid for each rupee of it. |
+| Return on capital (ROCE) | 38.7% | not held | The yearly profit made on the money put into the business. |
+| Debt against equity | almost no debt | almost no debt | What is borrowed for each rupee of the owners' money. |
+
+What the decision depends on
+- Whether it keeps more of each rupee of sales again. Sales that grow while the margin falls bring less profit than they seem to.
+- How much growth the price already counts on: it is 14.3 times a year's profit. The more is paid for each rupee of profit, the more the profit has to grow to match it.
+- How long the money can stay invested, and how much of the whole is in one company. A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money.
+
+What to watch next
+- Tax as a share of profit before tax. Tax took 29.2% of the profit this quarter.
+- Whether operating profit keeps pace with sales. The operating margin was 23.7%, the same as a year earlier.
+- Whether the number of shares keeps changing, since profit for each share turns on it.
+
+This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered investment adviser can look at those with you.
+
+More on Infosys from FinLit's industry reports is part of the Gold and Platinum plans.
+
+Sources: 1. FinLit company report, peers, Infosys; 2. FinLit company report, quarterly results, Infosys, quarter ended 30 Sep 2026; 3. FinLit company report, ratios, Infosys; 4. FinLit company report, yearly results, Infosys, FY21 to FY26.
+
+--- OWN-12 | Gold | NOT ON
+Infosys earned ₹7,823 crore in the Sep 2026 quarter, up 6.2% on the year, and higher operating profit added ₹1,154 crore. Its price is 14.3 times a year's profit. Against it: Infosys cut its FY27 guidance to 1–2%.
+
+Infosys: years FY21 to FY26; latest quarter ended 30 Sep 2026; consolidated.
+
+What stands for it
+- Infosys grew 1.5% in constant currency, signed $5.2 billion of large deals and reported a 21.0% operating margin on its own definition.
+- Operating profit rose 11.0% in the Sep 2026 quarter, on sales that rose 10.7%. Infosys kept 23.7% of its sales, the same as a year earlier.
+- Sales went from ₹1,00,472 crore in FY21 to ₹1,78,650 crore in FY26, and grew every year.
+What stands against it
+- Infosys cut its FY27 guidance to 1–2%.
+- Its operating margin was 23.7% in FY26, down from 27.8% in FY21.
+
+What is paid, and for what, last 12 months
+| Measure | Now | Peers' middle figure | What it means |
+|---|---|---|---|
+| P/E | 14.3 times | 23.3 times | The share price against a year's profit: a higher number means more is paid for each rupee of it. |
+| Return on capital (ROCE) | 38.7% | not held | The yearly profit made on the money put into the business. |
+| Debt against equity | almost no debt | almost no debt | What is borrowed for each rupee of the owners' money. |
+
+What the decision depends on
+- Whether it keeps more of each rupee of sales again. Sales that grow while the margin falls bring less profit than they seem to.
+- How much growth the price already counts on: it is 14.3 times a year's profit. The more is paid for each rupee of profit, the more the profit has to grow to match it.
+- How long the money can stay invested, and how much of the whole is in one company. A share price can stay below what was paid for it for years, and a bad year matters more when one company is a large part of the money.
+
+What to watch next
+- Tax as a share of profit before tax. Tax took 29.2% of the profit this quarter.
+- Whether operating profit keeps pace with sales. The operating margin was 23.7%, the same as a year earlier.
+- Whether the number of shares keeps changing, since profit for each share turns on it.
+
+This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered investment adviser can look at those with you.
+
+Sources: 1. FinLit Learn: Computers - Software & Consulting, company snapshots, 20 Dec 2026; 2. FinLit company report, peers, Infosys; 3. FinLit Learn: Information Technology, risks and who is most exposed, 18 Dec 2026; 4. FinLit company report, quarterly results, Infosys, quarter ended 30 Sep 2026; 5. FinLit company report, ratios, Infosys; 6. FinLit company report, yearly results, Infosys, FY21 to FY26.
+
+--- OWN-12 | Platinum | NOT ON
+The same as Gold above, word for word
