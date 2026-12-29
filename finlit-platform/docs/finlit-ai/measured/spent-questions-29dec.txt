@@ -1,0 +1,406 @@
+# The coordinator's own beginner questions, all SPENT (29 Dec 2026). Columns: question | taken by words (W), by the meaning search (M) or by neither (-), measured on #2923 294729b7c with #2929 | the two nearest rows with their scores (as = asked_as row, fa = Learn question, gl = Glossary).
+What is the IPO process in India?|W|0.95 as What is the IPO process in India, from filing to listing? ; 0.83 as How long are shares locked in after an IPO?
+How is the IPO price band decided?|W|0.99 as How is an IPO's price band decided? ; 0.85 as What is the stock market, and how does a share price move?
+Can the bank seize my house if I default on the loan?|-|0.72 as What is the US debt ceiling, and what happens if it is not raised? ; 0.71 as What happens to my mutual fund if the fund house shuts down?
+What is the scheme information document?|-|0.80 gl What is Fund category (SEBI scheme category)? ; 0.79 gl What is Open-ended and closed-ended funds?
+What is the stock split ratio?|-|0.93 gl What is Stock split? ; 0.89 as Why does a company split its shares?
+How does the fund manager decide what to buy?|-|0.89 as Is the fund manager important when choosing a fund? ; 0.82 as What are ESG mutual funds in India, and how do they pick stocks?
+Who regulates the bank deposits in India?|M|0.87 as What does the RBI do as India's central bank? ; 0.83 as Who regulates mutual funds in India?
+What does the company secretary do?|-|0.69 as Who counts as an insider? ; 0.68 as What is a corporate FD (fixed deposit)?
+Is the IPO market slowing?|-|0.80 as What is the US housing market doing (prices, mortgage rates, sales)? ; 0.79 as Why has PE fundraising slowed, and which strategies are still raising?
+How do I choose the fund that suits me?|-|0.89 as How do I choose a mutual fund, and what should I compare? ; 0.81 as Is the fund manager important when choosing a fund?
+What is the auditor's role in fraud detection?|-|0.75 gl What is Auditor? ; 0.73 as Who counts as an insider?
+What happens to my mutual fund if the fund house shuts down?|W|1.00 as What happens to my mutual fund if the fund house shuts down? ; 0.83 as What happens to my shares if my broker shuts down?
+What is the expense ratio cap set by SEBI?|-|0.80 gl What is Expense ratio? ; 0.80 as What does SEBI say about finfluencers?
+What is the repo rate now and when is the next RBI meeting?|-|0.87 gl What is Repo rate? ; 0.86 as Is the repo rate above or below the neutral rate?
+How do rising bond yields hurt bank profits?|W|1.00 as How do rising bond yields hurt bank profits? ; 0.85 as Why do bond prices fall when yields rise?
+What is a debt fund's modified duration?|W|0.99 as What is modified duration in a debt fund? ; 0.84 gl What is Duration (interest-rate sensitivity)?
+Why does the rupee fall when crude oil rises?|-|0.99 as Why does the rupee fall when crude oil prices rise? ; 0.86 as Why is a rise in rupees per dollar a fall in the rupee?
+How much tax do I pay on gold ETFs?|-|0.80 as How can an Indian investor buy US ETFs directly (LRS), and what does i ; 0.80 gl What is Gold ETF and silver ETF?
+What is the difference between CRR and SLR?|-|0.86 gl What is Statutory liquidity ratio (SLR)? ; 0.85 gl What is Cash reserve ratio (CRR)?
+What is the lock-in for ELSS funds?|W|1.00 as What is the lock-in for ELSS funds? ; 0.81 gl What is ELSS (equity-linked savings scheme)?
+How large are India's foreign exchange reserves?|-|0.91 as How do India's reserves today compare with 1991? ; 0.90 as How big are world foreign exchange reserves?
+Which sectors do foreign investors own the most?|-|0.76 gl What is Foreign institutional investors (FII / FPI)? ; 0.75 gl What is Foreign portfolio investor (FPI)?
+What is a rights issue and how does it differ from an FPO?|-|0.85 gl What is Rights issue? ; 0.84 as What is the difference between a rights issue and a bonus issue?
+What does an inverted yield curve mean?|W|1.00 as What does an inverted yield curve mean? ; 0.83 gl What is Yield curve?
+How is GDP measured in India?|W|0.83 as How fast is India's economy growing? ; 0.80 gl What is Gross domestic product (GDP)?
+What are green bonds?|W|0.91 as What are green bonds and sovereign green bonds, and do they pay less ( ; 0.76 gl What is Government security (G-Sec)?
+Why did gold prices rise in 2026?|-|0.81 as Why does gold rise during wars and scares? ; 0.78 as Is gold a good hedge against inflation?
+What is the current account deficit and why does it matter for the rupee?|-|0.82 as How do India's reserves today compare with 1991? ; 0.82 as How do interest-rate differences between India and the US affect the r
+How do I read a balance sheet?|W|1.00 as How do I read a balance sheet? ; 0.86 as What is a cash flow statement, and why is cash different from profit?
+What is the STT on futures and options?|-|0.84 gl What is Derivatives (futures and options, F&O)? ; 0.80 gl What is Futures price?
+Is it better to prepay a home loan or invest?|-|0.82 as What is the difference between saving and investing? ; 0.79 as Rent or buy: compare the cost of owning a home with renting over 10 ye
+What does SEBI say about finfluencers?|W|1.00 as What does SEBI say about finfluencers? ; 0.81 as Who regulates mutual funds in India?
+How big is India's insurance industry?|-|0.72 as Is my bank deposit insured, and up to how much? ; 0.70 as How do India's reserves today compare with 1991?
+What is free cash flow, with an example?|W|0.99 as What is free cash flow, with a worked example? ; 0.97 gl What is Free cash flow (FCF)?
+What happens at F&O expiry?|W|1.00 as What happens at F&O expiry? ; 0.77 gl What is Derivatives (futures and options, F&O)?
+What are the risks of investing in small cap stocks?|W|0.98 as What are the risks of small caps? ; 0.84 as Can a single company's shares do worse than the small-cap index?
+How do pharma companies earn from US generics?|-|0.67 as What does GST mean for a company's prices and costs? ; 0.67 as What does it mean when a share trades at a premium?
+What drives cement prices?|-|0.79 as What is the outlook for lithium and other battery metals? ; 0.76 as What is driving LNG and natural gas prices in Asia?
+What is the outlook for Indian IT services?|-|0.76 as Why do IT company shares fall when the US economy slows? ; 0.69 as What are India's biggest economic strengths and weaknesses right now?
+How are dividends taxed in India?|-|0.92 as How are dividends, interest and F&O profits taxed? ; 0.91 as How can someone in India invest in US stocks, and what are the costs a
+What is India VIX now?|-|0.94 gl What is India VIX? ; 0.85 as How often does India VIX spike?
+What is the Nifty's P/E now?|-|0.90 gl What is Index P/E (index valuation)? ; 0.77 gl What is Price-to-earnings ratio (P/E)?
+How has the Nifty done over the last 5 years?|-|0.78 gl What is Sectoral index (Nifty Bank, Nifty IT and others)? ; 0.72 gl What is Nifty 50 and Sensex?
+What is ROCE and how is it different from ROE?|-|0.95 as What is ROE, and what is ROCE? ; 0.84 gl What is Return on capital employed (ROCE)?
+What are anchor investors?|-|0.99 gl What is Anchor book? ; 0.98 gl What is Anchor investor?
+Why do banks need capital?|W|1.00 as Why do banks need capital? ; 0.80 as Why do bad loans hurt a bank's profit and capital?
+What is a credit rating downgrade?|W|0.89 as What does a credit rating downgrade from AA to A mean for a bond? ; 0.82 gl What is Credit rating?
+Explain put and call options simply|W|0.96 as What are call and put options, explained simply? ; 0.93 gl What is Option (call and put)?
+How does UPI make money?|-|0.84 gl What is UPI? ; 0.75 gl What is UPI mandate?
+What is the minimum public shareholding rule?|W|0.94 as What is the minimum public shareholding rule, and who is exempt? ; 0.84 gl What is Public float?
+What is India's fiscal deficit target for this year?|-|0.87 gl What is Fiscal deficit? ; 0.79 as How much is the government spending on capital expenditure, and how mu
+How fast is China growing?|W|0.85 as Which major economies are growing fastest this year? ; 0.81 as How is China's economy doing now?
+What are AT1 bonds and what is the risk?|-|0.93 as How do perpetual bonds (AT1) work, and what happened in past write-dow ; 0.91 gl What is Perpetual bond?
+What is a stock buyback and why do companies do it?|W|1.00 as What is a stock buyback, and why do companies do it? ; 0.89 gl What is Buyback?
+How do I check if a company is in debt trouble?|W|1.00 as How do I check if a company is in debt trouble? ; 0.85 as Is a company with high debt risky?
+How much forex reserves does India have?|-|0.88 as How do India's reserves today compare with 1991? ; 0.87 as What share of world reserves is held in dollars, and is it falling?
+What is the STT on option selling?|-|0.84 as What charges are deducted when selling shares? ; 0.78 as What do delta, gamma, theta and vega tell me about an option?
+How long is ELSS money locked?|-|0.91 as What is the lock-in for ELSS funds? ; 0.75 gl What is ELSS (equity-linked savings scheme)?
+What is the maximum expense ratio a mutual fund can charge?|-|0.84 gl What is Expense ratio? ; 0.81 as Compare PMS and mutual funds on cost, tax, transparency and minimums.
+What happens to a bond when its credit rating is cut?|W|1.00 as What does a credit rating downgrade from AA to A mean for a bond? ; 0.81 as Why do bond prices fall when yields rise?
+How many UPI payments happen every month?|-|0.71 gl What is EMI (equated monthly instalment)? ; 0.71 gl What is UPI?
+What is the price of a cement bag in India?|-|0.68 as How much is the government spending on capital expenditure, and how mu ; 0.68 as What is the minimum investment for PMS and AIFs in India?
+Why did the company buy back its shares?|M|0.92 as What is a stock buyback, and why do companies do it? ; 0.81 as Why does a company split its shares?
+What is the promoter pledge limit?|W|0.98 as What is a promoter pledge, and is there a limit? ; 0.90 gl What is Promoter holding and promoter pledge?
+Is the fund manager important when choosing a fund?|W|1.00 as Is the fund manager important when choosing a fund? ; 0.87 gl What is Fund manager?
+How do I read a profit and loss account?|W|1.00 as How do I read a profit and loss account? ; 0.82 as What is a cash flow statement, and why is cash different from profit?
+What is modified duration in a debt fund?|W|1.00 as What is modified duration in a debt fund? ; 0.87 gl What is Duration (interest-rate sensitivity)?
+What is the life insurance premium collected in India this year?|-|0.76 as What is the equity risk premium, and what does it say about valuations ; 0.73 as Is my bank deposit insured, and up to how much?
+What does a rate cut do to my home loan EMI?|-|0.87 as How does a floating home-loan rate change when the repo rate moves? ; 0.84 as What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?
+What is the difference between a rights issue and a bonus issue?|W|1.01 as What is the difference between a rights issue and a bonus issue? ; 0.86 gl What is Bonus issue?
+What is Nifty Bank's P/B ratio?|-|0.79 gl What is Sectoral index (Nifty Bank, Nifty IT and others)? ; 0.79 gl What is Index P/E (index valuation)?
+How expensive is Nifty IT right now?|-|0.80 gl What is Sectoral index (Nifty Bank, Nifty IT and others)? ; 0.80 as Are small caps expensive?
+What is GMP in an IPO?|W|1.00 as What is the grey market premium in an IPO? ; 0.83 gl What is Grey market premium (GMP)?
+What is the record date and the ex-date?|W|0.99 as What is the record date, and what is the ex-date? ; 0.89 gl What is Record date?
+What does the merger of two banks mean for shareholders?|W|0.96 as What does a bank merger mean for its shareholders? ; 0.86 as What happens to shareholders in a merger?
+How big is India's current account deficit?|-|0.84 as How do India's reserves today compare with 1991? ; 0.79 as How large a deficit keeps a country's debt from rising?
+What is the India VIX today?|-|0.91 gl What is India VIX? ; 0.83 as How often does India VIX spike?
+Why do small caps fall more than large caps?|W|1.00 as Why do small-cap shares fall more? ; 0.87 as What are the risks of small caps?
+What is an anchor investor?|-|0.99 gl What is Anchor investor? ; 0.98 gl What is Anchor book?
+How does a SIP work with an example?|M|0.91 as What is a SIP? ; 0.82 gl What is SIP (systematic investment plan)?
+What is XIRR, with an example?|-|0.94 gl What is XIRR? ; 0.87 as What is my portfolio's XIRR, given these dated cash flows?
+What is the bank's CASA ratio?|-|0.91 gl What is CASA ratio? ; 0.80 gl What is Credit-deposit ratio?
+What is a good debt to equity ratio?|M|0.99 as What should a company's debt-to-equity be, and how do CFOs decide? ; 0.92 gl What is Debt-to-equity ratio (D/E)?
+When does the stock market close on Muhurat day?|-|0.77 as When is the trading window closed? ; 0.76 as Are the best and worst days in the market close together?
+What is circuit filter in stocks?|-|0.85 as What are circuit limits (price bands) in stocks? ; 0.73 gl What is Screener and filters?
+Who regulates mutual funds in India?|W|1.00 as Who regulates mutual funds in India? ; 0.86 as How are mutual funds taxed?
+What is the 52-week high of the stock?|-|0.90 gl What is 52-week high and low? ; 0.77 gl What is Equal-weighted index?
+What is the inflation rate in India right now?|-|0.84 as What is US inflation now? ; 0.83 as Is China facing deflation, and why?
+Why is gold rising?|-|0.89 as Why does gold rise during wars and scares? ; 0.84 as Is gold a good hedge against inflation?
+How many companies are listed on NSE?|-|0.78 as What must a listed company disclose to the exchange, and how fast (LOD ; 0.76 as What are the Nifty 50 and the Sensex?
+What is the difference between NBFC and bank?|W|0.99 as How is an NBFC different from a bank? ; 0.83 gl What is NBFC (non-banking financial company)?
+What is the tax on F&O profit?|W|0.96 as How are dividends, interest and F&O profits taxed? ; 0.80 gl What is Effective tax rate?
+What is T+0 settlement?|W|1.00 as What is T+0 settlement? ; 0.90 gl What is Settlement cycle?
+Which sector did mutual funds buy last month?|-|0.79 as What is a mutual fund, and how is it different from buying stocks dire ; 0.75 gl What is Months ahead of peers?
+What is the coupon of a bond?|W|1.00 as What is the coupon of a bond? ; 0.86 gl What is Zero-coupon bond?
+Tell me about the IPO market this year|-|0.81 as Can allotted IPO shares be sold on their first trading day? ; 0.81 as How do I check IPO allotment status?
+How do I start investing with 5000 rupees?|-|0.85 as How do I start investing with a small amount? ; 0.75 as How can an individual invest in private equity in India (AIF Category 
+Is a high PE bad?|W|0.99 as Is a high P/E bad? ; 0.75 as Are small caps expensive?
+What did the RBI say about growth?|-|0.76 as How fast is India's economy growing? ; 0.74 gl What is Exchange rate (rupee per US dollar)?
+What is the market cap of all listed companies?|-|0.84 gl What is Market capitalisation (market cap)? ; 0.81 gl What is Price-to-book ratio (P/B)?
+What is a demat account and why do I need it?|-|0.95 gl What is Demat account? ; 0.88 as What are the annual charges on a demat account?
+Will my home loan get cheaper when the RBI cuts the repo rate?|-|0.92 as How does a floating home-loan rate change when the repo rate moves? ; 0.84 as How quickly do repo rate cuts reach home-loan and deposit rates?
+How much STT do I pay when I sell shares?|-|0.88 as What charges are deducted when selling shares? ; 0.83 as What charges are added when purchasing shares?
+What are upper circuit and lower circuit?|W|1.00 as What are circuit limits (price bands) in stocks? ; 0.98 gl What is Circuit limit?
+What does grey market premium mean?|W|0.96 gl What is Grey market premium (GMP)? ; 0.89 as What is the grey market premium in an IPO?
+What is an ex-date?|-|1.00 gl What is Ex-dividend date? ; 0.87 as What is the record date, and what is the ex-date?
+What growth does the RBI expect this year?|-|0.85 as What do inflation expectation surveys show? ; 0.79 as How much does India expect to raise from disinvestment this year?
+Tell me the difference between a cooperative bank and a commercial bank|W|0.98 as What is the difference between a cooperative bank and a commercial ban ; 0.78 as How is an NBFC different from a bank?
+How is a debenture different from a bond?|-|0.77 gl What is Debenture? ; 0.75 gl What is Non-convertible debenture (NCD)?
+Where should a beginner start with 1000 rupees a month?|-|0.78 as How do I start investing with a small amount? ; 0.69 gl What is Exchange rate (rupee per US dollar)?
+How is the primary market doing this year?|-|0.80 as What is a primary market, and what is a secondary market? ; 0.80 as What is the US housing market doing (prices, mortgage rates, sales)?
+What is a trading account and how is it different from a demat account?|-|0.95 as How do I buy my first share: demat, trading account and broker? ; 0.88 gl What is Broker and trading account?
+How much is India's inflation today?|-|0.81 as What is US inflation now? ; 0.81 as What do inflation expectation surveys show?
+What is wholesale inflation at the moment?|-|0.94 gl What is CPI and WPI (consumer and wholesale price indices)? ; 0.82 as What is US inflation now?
+What is India's unemployment rate now?|-|0.84 gl What is Unemployment rate? ; 0.80 as How fast is India's economy growing?
+How fast is India's economy growing?|W|1.00 as How fast is India's economy growing? ; 0.89 as Which major economies are growing fastest this year?
+What is the 10-year government bond yield in India?|-|0.87 as What is the US 10-year Treasury yield, and why has it moved this week? ; 0.80 as What is the present value of ₹10 lakh received in 10 years at 7%?
+What is the rupee at against the dollar?|-|0.88 gl What is Exchange rate (rupee per US dollar)? ; 0.84 as How has the rupee done against the dollar, euro and yuan over 10 years
+Why does the rupee fall?|-|0.92 as Why is a rise in rupees per dollar a fall in the rupee? ; 0.88 as Why does the rupee fall when crude oil prices rise?
+How many mutual fund folios are there in India?|W|1.00 as How many mutual fund folios are there in India? ; 0.81 as Who regulates mutual funds in India?
+What is the total AUM of Indian mutual funds?|-|0.87 gl What is Assets under management (AUM)? ; 0.84 as What limits apply to Indian mutual funds investing abroad?
+What is NAV and how is it worked out?|-|0.91 gl What is Net asset value (NAV)? ; 0.86 as What is NAV, and does a low NAV make a fund cheap?
+Difference between direct and regular mutual fund plans|W|0.99 as What is the difference between direct and regular plans? ; 0.89 as What is a mutual fund, and how is it different from buying stocks dire
+What is an index fund?|W|0.99 gl What is Index fund? ; 0.90 gl What is Passive investing?
+What is exit load?|W|1.00 gl What is Exit load? ; 0.83 gl What is Exit?
+How is long-term capital gain on shares taxed?|W|0.96 as What is long-term capital gains tax on shares? ; 0.82 gl What is Capital gains tax (STCG and LTCG)?
+What is a stop-loss order?|W|0.99 gl What is Stop-loss order? ; 0.77 gl What is Profit and loss statement (P&L)?
+What is delta in options?|W|1.00 as What do delta, gamma, theta and vega tell me about an option? ; 0.78 gl What is Option (call and put)?
+What is open interest?|W|1.00 gl What is Open interest (OI)? ; 0.86 gl What is Put-call ratio (PCR)?
+What does lot size mean in futures?|W|0.97 as What is a lot size in futures and options? ; 0.84 gl What is Lot size (market lot)?
+What is book building in an IPO?|W|1.00 as What is book building in an IPO? ; 0.84 gl What is Book building?
+What is a QIB?|W|1.00 gl What is QIB (qualified institutional buyer)? ; 0.81 gl What is QIP (qualified institutions placement)?
+What does promoter holding tell me?|M|0.95 gl What is Promoter holding and promoter pledge? ; 0.92 gl What is Shareholding pattern?
+What is the ROE of the company?|-|0.84 as What is a good ROE? ; 0.82 gl What is Return on equity (ROE)?
+Who is the CEO of the bank?|-|0.69 as What is the difference between a cooperative bank and a commercial ban ; 0.68 gl What is Bank?
+What is ROCE and why does it matter?|-|0.90 gl What is Return on capital employed (ROCE)? ; 0.85 as What is ROE, and what is ROCE?
+How do banks make money?|-|0.76 as Why do bad loans hurt a bank's profit and capital? ; 0.75 as How does a leveraged buyout create returns (debt, growth, multiple exp
+What is NPA in banking?|W|0.96 as What is an NPA? ; 0.88 gl What is Non-performing asset (NPA)?
+What is the CRR now?|W|1.00 as What is the CRR now? ; 0.91 gl What is Cash reserve ratio (CRR)?
+Why did crude oil fall?|-|0.92 as Why does the price of crude oil fall? ; 0.80 as Why does the rupee fall when crude oil prices rise?
+How much gold does India import?|-|0.79 as How correlated are Indian stocks with US stocks, gold and bonds? ; 0.77 as Is gold a good hedge against inflation?
+What are India's biggest exports?|-|0.91 as Which are India's top 10 export products and destinations? ; 0.82 as Which markets are growing fastest for Indian engineering goods?
+What is the US Fed rate now?|W|0.88 as What is US inflation now? ; 0.87 as What is the US housing market doing (prices, mortgage rates, sales)?
+What is a share split?|W|0.89 gl What is Stock split? ; 0.88 as Why does a company split its shares?
+What is EBITDA, with an example?|-|0.94 gl What is EBITDA? ; 0.87 gl What is Enterprise value to EBITDA (EV/EBITDA)?
+How do I calculate CAGR?|W|1.00 as What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years? ; 0.84 gl What is CAGR (compound annual growth rate)?
+What is GST on gold?|-|0.79 as What does GST mean for a company's prices and costs? ; 0.76 as What is a sovereign gold bond?
+Is it better to invest a lump sum or by SIP?|-|0.95 as SIP or lump sum: which works better when markets are high? ; 0.83 gl What is Lump sum investment?
+What is a sovereign gold bond?|W|1.00 as What is a sovereign gold bond? ; 0.93 gl What is Sovereign bond?
+Which sectors have the highest weight in the Nifty 50?|W|0.79 as Why do bank shares matter so much in the Nifty 50? ; 0.76 gl What is Nifty 50 and Sensex?
+What happens to my shares if a company is delisted?|W|0.94 as What happens to my shares if the company delists? ; 0.89 as What happens to shareholders in a merger?
+What is a dividend yield and how is it worked out?|-|0.94 gl What is Dividend yield? ; 0.88 gl What is Index P/E (index valuation)?
+What is the current reverse repo rate?|-|0.96 gl What is Reverse repo rate? ; 0.89 gl What is Repo rate?
+How has gold done over the last year?|-|0.78 as What drives the gold-silver ratio, and where is it now? ; 0.75 as Is gold a good hedge against inflation?
+What is rural inflation right now?|-|0.78 as What is US inflation now? ; 0.76 as What is euro area inflation now?
+What is WPI inflation now?|W|0.96 gl What is CPI and WPI (consumer and wholesale price indices)? ; 0.77 as What is US inflation now?
+What is a mutual fund?|W|1.00 as What is a mutual fund, and how is it different from buying stocks dire ; 0.99 gl What is Mutual fund?
+How do interest rates affect bank shares?|-|0.90 as What does a rate rise do to share prices? ; 0.84 as How do rising bond yields hurt bank profits?
+How many companies are listed on the NSE?|-|0.78 as What must a listed company disclose to the exchange, and how fast (LOD ; 0.77 as What are the Nifty 50 and the Sensex?
+What is the difference between equity and debt?|W|1.00 as What is the difference between equity and debt? ; 0.90 gl What is Debt-to-equity ratio (D/E)?
+What is free cash flow?|W|1.00 gl What is Free cash flow (FCF)? ; 0.96 as What is free cash flow, with a worked example?
+Why do bond prices fall when rates rise?|-|0.96 as Why do bond prices fall when yields rise? ; 0.89 as What does a rate rise do to share prices?
+What does market capitalisation mean?|W|0.99 as What is market capitalisation, and how is it different from enterprise ; 0.97 gl What is Market capitalisation (market cap)?
+What is the Sensex?|W|1.00 as What are the Nifty 50 and the Sensex? ; 0.99 gl What is Nifty 50 and Sensex?
+How big is India's economy?|-|0.82 as How fast is India's economy growing? ; 0.81 as What are India's biggest economic strengths and weaknesses right now?
+What is India's current account deficit?|W|0.86 as How do India's reserves today compare with 1991? ; 0.78 as How large a deficit keeps a country's debt from rising?
+How much have foreign investors sold this month?|-|0.74 as How much international exposure should an Indian investor have, and wh ; 0.72 as What limits apply to Indian mutual funds investing abroad?
+What is a bonus issue?|W|0.99 gl What is Bonus issue? ; 0.88 as What is the difference between a rights issue and a bonus issue?
+What is a rights issue?|W|0.99 gl What is Rights issue? ; 0.95 as What is the difference between a rights issue and a bonus issue?
+What is a buyback and why do companies do it?|-|0.96 as What is a stock buyback, and why do companies do it? ; 0.93 gl What is Buyback?
+How is the auto sector doing?|-|0.73 as What is the US housing market doing (prices, mortgage rates, sales)? ; 0.71 gl What is Sector and industry?
+What does the management say about margins?|-|0.79 gl What is Operating margin (OPM)? ; 0.77 gl What is OCF margin (operating cash flow margin)?
+Is this fund good?|-|0.82 gl What is Mutual Fund Score? ; 0.80 as Can I lose money in a debt fund?
+What is margin funding?|-|0.84 gl What is Equity financing? ; 0.80 gl What is Contribution margin?
+What is an ETF and how is it different from an index fund?|-|0.86 gl What is ETF (exchange-traded fund)? ; 0.83 gl What is Index fund?
+What is the fiscal deficit target this year?|-|0.93 gl What is Fiscal deficit? ; 0.78 as How does fiscal policy affect inflation and interest rates?
+What is short selling?|M|0.95 gl What is Short selling (reported)? ; 0.82 as What is the short-selling and pledge-margin framework in India?
+When is the next RBI policy?|W|0.95 as When is the next RBI MPC, FOMC and ECB meeting? ; 0.85 gl What is Monetary Policy Committee (MPC)?
+What is India's forex reserve?|-|0.87 gl What is Foreign exchange reserves? ; 0.84 as Does the RBI intervene in the currency market, and how can you tell?
+What is the savings rate in India?|-|0.79 as How much of my bank deposit is insured in India? ; 0.76 as How much do I need to save each month to have ₹2 crore in 20 years?
+Which sector grew the fastest last quarter?|-|0.77 as Which major economies are growing fastest this year? ; 0.76 as Which industries are most cyclical, and how did their profits behave i
+What is a multibagger?|-|0.71 gl What is Leverage multiple? ; 0.69 gl What is Hybrid fund?
+What is working capital, with an example?|-|0.94 gl What is Working capital? ; 0.89 gl What is Working capital finance?
+What happens at a stock exchange when trading is halted?|-|0.84 as What happens to my shares if my broker shuts down? ; 0.83 as How do stocks, bonds and gold usually behave in a slowdown?
+What is portfolio diversification?|W|1.00 gl What is Portfolio diversification? ; 0.94 as Why should I diversify, and how does it lower risk?
+What is the PMI now?|-|0.74 gl What is Management buy-in (MBI)? ; 0.71 gl What is Shareholding pattern?
+What is face value of a share?|-|0.85 gl What is Face value? ; 0.84 gl What is Last traded price (LTP) and closing price?
+What is a debenture and how is it different from a bond?|-|0.85 gl What is Debenture? ; 0.76 gl What is Non-convertible debenture (NCD)?
+What is the inflation rate in India at present?|-|0.85 as What is US inflation now? ; 0.83 as Is China facing deflation, and why?
+How is the banking sector doing this year?|-|0.78 as Which sectors are getting the most new bank credit (retail, industry,  ; 0.74 as What is the US housing market doing (prices, mortgage rates, sales)?
+Which are the biggest IT companies in India?|-|0.69 as Which are India's top 10 export products and destinations? ; 0.68 as Which sectors are getting the most new bank credit (retail, industry, 
+What does a negative cash flow mean?|-|0.93 gl What is Red flags? ; 0.80 as What is a cash flow statement, and why is cash different from profit?
+What is the lock-in for ELSS?|W|0.95 as What is the lock-in for ELSS funds? ; 0.80 gl What is Transfer restriction?
+How much tax do I pay on short-term gains from shares?|W|0.91 as What is long-term capital gains tax on shares? ; 0.81 as What charges are deducted when selling shares?
+What is the STT on options?|-|0.82 gl What is Trading charges (brokerage, STT, stamp duty and others)? ; 0.76 as What do delta, gamma, theta and vega tell me about an option?
+How do I know if a share is overvalued?|W|0.85 as How do I tell if a share is costly or cheap? ; 0.83 as How do I tell if a share is costly compared with others in its sector?
+What is the repo rate now and when was it last changed?|-|0.90 gl What is Repo rate? ; 0.87 as Is the repo rate above or below the neutral rate?
+What is a demat account?|W|1.00 gl What is Demat account? ; 0.90 as How do I buy my first share: demat, trading account and broker?
+Why did the rupee fall?|-|0.90 as Why is a rise in rupees per dollar a fall in the rupee? ; 0.85 as Why does the rupee fall when crude oil prices rise?
+How are silver prices doing?|-|0.77 as What drives the gold-silver ratio, and where is it now? ; 0.75 as Are small caps expensive?
+What is the services PMI?|-|0.74 gl What is Management buy-in (MBI)? ; 0.71 gl What is Product-market fit?
+What is the current CRR?|M|0.96 as What is the CRR now? ; 0.88 gl What is Cash reserve ratio (CRR)?
+How much did FIIs buy last month?|-|0.75 gl What is FII and DII flows? ; 0.71 as Are DIIs net buyers or net sellers now?
+What is an SIP and how does it work?|W|0.97 as What is a SIP? ; 0.94 gl What is SIP (systematic investment plan)?
+What is the interest coverage ratio and how is it calculated?|-|0.96 gl What is Interest coverage ratio? ; 0.87 gl What is Debt service coverage ratio (DSCR)?
+What does promoter pledging mean?|W|0.93 as What is a promoter pledge, and is there a limit? ; 0.91 gl What is Promoter holding and promoter pledge?
+What is the P/E of the Nifty now?|-|0.90 gl What is Index P/E (index valuation)? ; 0.80 gl What is Sectoral index (Nifty Bank, Nifty IT and others)?
+Is the pharma sector growing?|-|0.69 gl What is Inventory (stock)? ; 0.68 as Which sectors are getting the most new bank credit (retail, industry, 
+What is GDP per capita of India?|-|0.84 as How fast is India's economy growing? ; 0.80 as What is India's general government debt to GDP?
+When is the next Budget?|W|0.87 as What is the Union Budget of the Indian government? ; 0.77 as When is the next RBI MPC, FOMC and ECB meeting?
+What happens to my mutual fund if the AMC shuts down?|W|0.98 as What happens to my mutual fund if the fund house shuts down? ; 0.83 as What happens to my shares if my broker shuts down?
+What is a circuit breaker in the stock market?|-|0.86 as What are circuit limits (price bands) in stocks? ; 0.85 gl What is Circuit breaker?
+What does the auditor say?|-|0.85 gl What is Audit opinion? ; 0.79 gl What is Auditor?
+Should I sell my shares before the Budget?|-|0.80 as How long should money stay in shares? ; 0.79 as Can allotted IPO shares be sold on their first trading day?
+What is unemployment in India?|-|0.86 gl What is Unemployment rate? ; 0.78 as What is a recession, and is India in one?
+What is a small-cap fund?|-|0.86 gl What is Large cap, mid cap, small cap and micro cap? ; 0.83 as What are the risks of small caps?
+How is EBITDA different from net profit?|-|0.83 as Why do analysts use enterprise value instead of market cap? ; 0.81 gl What is Debt/EBITDA?
+What is the inflation in Tamil Nadu?|-|0.73 gl What is CPI and WPI (consumer and wholesale price indices)? ; 0.72 as What is euro area inflation now?
+Is a low P/B ratio good?|-|0.80 as Is a high P/E bad? ; 0.80 as How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each usefu
+What is grey market premium?|W|1.00 gl What is Grey market premium (GMP)? ; 0.89 as What is the grey market premium in an IPO?
+How long does an IPO refund take?|-|0.84 as What is the IPO process in India, from filing to listing? ; 0.83 as How long are shares locked in after an IPO?
+What is India's trade deficit?|-|0.78 as What are India's biggest economic strengths and weaknesses right now? ; 0.78 as What does the India–UK trade agreement change for exporters?
+What is an NFO?|-|0.77 gl What is Right of first offer (ROFO)? ; 0.70 gl What is Net stable funding ratio (NSFR)?
+How much gold does the RBI hold?|W|0.84 as Why are central banks buying so much gold? ; 0.78 gl What is Exchange rate (rupee per US dollar)?
+What is free float?|W|1.00 gl What is Free float? ; 0.87 gl What is Free-float factor?
+What are the risks of investing in bonds?|-|0.87 as What are the risks of buying bonds on online bond platforms? ; 0.84 as Are bonds safer than shares?
+How do I read a cash flow statement?|W|1.00 as What is a cash flow statement, and why is cash different from profit? ; 0.89 gl What is Cash flow statement?
+How long does it take to settle a share trade?|-|0.83 as How long should money stay in shares? ; 0.82 as How long are shares locked in after an IPO?
+How many mutual fund houses are there in India?|W|0.87 as How many mutual fund folios are there in India? ; 0.83 gl What is AMFI?
+What is a trading account?|W|1.00 gl What is Broker and trading account? ; 0.85 as How do I buy my first share: demat, trading account and broker?
+How is copper doing?|-|0.74 as Why is copper called a barometer of the economy, and what is it signal ; 0.72 as How is China's economy doing now?
+What are oil prices now?|-|0.81 gl What is Last traded price (LTP) and closing price? ; 0.78 as What is US inflation now?
+Why do companies split their shares?|W|1.00 as Why does a company split its shares? ; 0.85 gl What is Stock split?
+What is a stock split?|W|0.99 gl What is Stock split? ; 0.90 as What does the bonus issue or stock split mean for my holding?
+When do quarterly results come out?|-|0.92 gl What is Quarterly results? ; 0.82 gl What is Results calendar and results season?
+How do I transfer shares from one demat to another?|W|0.98 as How do I transfer shares from one demat account to another? ; 0.83 as How do I buy my first share: demat, trading account and broker?
+What is the dividend of the company?|M|0.90 gl What is Dividend? ; 0.85 gl What is Dividend per share (DPS)?
+Who owns the largest cement companies?|-|0.67 as What is the difference between a cooperative bank and a commercial ban ; 0.66 as Which sectors gain most from higher infrastructure spending?
+How is the steel industry doing?|-|0.76 as How is China's economy doing now? ; 0.73 gl What is Average group (equal-weighted)?
+What is the debt of the government of India?|-|0.89 as What is India's general government debt to GDP? ; 0.78 as What is the Union Budget of the Indian government?
+Which bank has the lowest NPA?|-|0.76 as What is an NPA? ; 0.71 gl What is Small finance bank?
+How much tax is there on dividends?|-|0.92 as How are dividends, interest and F&O profits taxed? ; 0.83 as How can someone in India invest in US stocks, and what are the costs a
+What is a preference share?|W|0.96 gl What is Preference shares and preference dividends? ; 0.88 gl What is Convertible preference share?
+How many people invest in shares in India?|-|0.81 as How much international exposure should an Indian investor have, and wh ; 0.79 as How can someone in India invest in US stocks, and what are the costs a
+Why is the market falling?|-|0.85 as Why do share prices fall on bad news? ; 0.84 as Why do correlations rise in a crisis?
+What is the margin on futures?|-|0.86 gl What is Futures price? ; 0.80 as What is the futures premium (basis) on the Nifty, and what does it sig
+How profitable are Indian banks?|-|0.75 as What caused past bank failures like Silicon Valley Bank, and could it  ; 0.72 as Why do bad loans hurt a bank's profit and capital?
+What are the results season dates?|M|0.91 gl What is Results calendar and results season? ; 0.72 as Which data releases are due this week, and what is expected?
+What is the SEBI limit on intraday leverage?|-|0.82 as What limits apply to Indian mutual funds investing abroad? ; 0.81 as What is the FPI framework, and what are the investment limits per inve
+Who are the promoters?|-|0.88 gl What is Promoter? ; 0.87 gl What is Red flags?
+What is a nominee in a demat account?|W|1.00 as What is a nominee in a demat account, and why add one? ; 0.85 gl What is Demat account?
+How do rights issues work?|W|0.92 gl What is Rights issue? ; 0.89 as What is the difference between a rights issue and a bonus issue?
+What is the price of gold per gram?|-|0.73 as What is a sovereign gold bond? ; 0.73 as What is digital gold?
+How long should I hold a mutual fund?|W|0.86 as How long should money stay in shares? ; 0.84 as How do I choose a mutual fund, and what should I compare?
+What sales did the auto industry report in November?|-|0.67 gl What is TTM (trailing twelve months)? ; 0.66 gl What is Sales growth and profit growth?
+Is India's debt high?|-|0.90 as What is India's general government debt to GDP? ; 0.82 gl What is Red flags?
+How do I start investing in shares?|W|0.89 as How do I buy my first share: demat, trading account and broker? ; 0.84 as How do I start investing with a small amount?
+What is the difference between NSE and BSE?|W|1.00 as What is the difference between NSE and BSE? ; 0.91 gl What is Stock exchange (NSE, BSE)?
+What is a bull market?|W|1.00 gl What is Bull market and bear market? ; 0.94 as What is a bull market and a bear market?
+Is gold a good hedge against inflation?|W|1.00 as Is gold a good hedge against inflation? ; 0.83 as Why are central banks buying so much gold?
+How much did gold rise this year?|-|0.79 as Is gold a good hedge against inflation? ; 0.78 as Why does gold rise during wars and scares?
+What is India's fiscal deficit?|-|0.87 gl What is Fiscal deficit? ; 0.82 as What is India's general government debt to GDP?
+What is the CRR and why does the RBI use it?|-|0.87 as What is the CRR now? ; 0.85 gl What is Cash reserve ratio (CRR)?
+Why are bank stocks important in the Nifty?|-|0.90 as Why do bank shares matter so much in the Nifty 50? ; 0.79 as Why do banks need capital?
+What is the unemployment rate in India?|M|0.86 gl What is Unemployment rate? ; 0.77 as How fast is India's economy growing?
+Which sectors are growing fastest?|-|0.82 as Which major economies are growing fastest this year? ; 0.81 as Which sectors gain most from higher infrastructure spending?
+What is a REIT?|M|0.99 gl What is Real estate investment trust (REIT)? ; 0.82 as What is a REIT payout made of?
+What is the difference between a stock and a bond?|M|0.87 as Are bonds safer than shares? ; 0.80 as Why do bond prices fall when yields rise?
+What are FII flows this month?|-|0.86 as Are DIIs net buyers or net sellers now? ; 0.83 gl What is FII and DII flows?
+How much are DIIs buying?|-|0.85 gl What is FII and DII flows? ; 0.82 as Are DIIs net buyers or net sellers now?
+What is the India VIX?|W|0.99 gl What is India VIX? ; 0.84 gl What is Volatility index?
+How does the RBI control inflation?|W|1.00 as How does the RBI control inflation? ; 0.81 as What does the RBI do as India's central bank?
+What is the current account deficit?|-|0.84 gl What is Current account? ; 0.83 as How do India's reserves today compare with 1991?
+What is a good ROE?|W|1.00 as What is a good ROE? ; 0.87 gl What is Return on equity (ROE)?
+Why do IT companies depend on the dollar?|-|0.79 as Why do IT company shares fall when the US economy slows? ; 0.76 as What is the forward premium on dollar-rupee, and what does it cost to 
+What happens to bonds when interest rates rise?|-|0.95 as Why do bond prices fall when yields rise? ; 0.89 as What does a rate rise do to share prices?
+How big is India's mutual fund industry?|-|0.82 gl What is AMFI? ; 0.81 as How many mutual fund folios are there in India?
+How many companies are listed in India?|-|0.75 as Why isn't this the paint market's share? ; 0.74 as What are the Nifty 50 and the Sensex?
+What is market capitalisation?|W|1.00 as What is market capitalisation, and how is it different from enterprise ; 1.00 gl What is Market capitalisation (market cap)?
+Is the Nifty overvalued?|-|0.81 as Is a high P/E bad? ; 0.78 as Are small caps expensive?
+What is the minimum amount to invest in an SIP?|M|0.94 as What is the minimum amount for a SIP? ; 0.83 gl What is Minimum investment?
+What is a dividend payout ratio?|W|1.00 gl What is Dividend payout ratio? ; 0.84 gl What is Dividend?
+How are oil prices affecting India?|-|0.89 as Why do crude oil prices matter for Indian companies? ; 0.83 as Why does the rupee fall when crude oil prices rise?
+What is the 10-year bond yield now?|-|0.94 as What is the US 10-year Treasury yield, and why has it moved this week? ; 0.82 gl What is Bond yield?
+When is the next RBI policy meeting?|W|1.00 as When is the next RBI MPC, FOMC and ECB meeting? ; 0.78 as How many times will the Fed and the ECB meet in 2027?
+What did the RBI decide in its last meeting?|-|0.79 as When is the next RBI MPC, FOMC and ECB meeting? ; 0.74 as What did SEBI change at its latest board meeting?
+What is a cyclical stock?|W|1.00 gl What is Defensive and cyclical sectors? ; 0.80 as What makes an industry cyclical?
+What is NIM in banking?|-|0.88 gl What is Net interest income and NIM? ; 0.86 gl What is Net interest margin (NIM)?
+What is Tamil Nadu's GDP growth?|-|0.79 as How fast is India's economy growing? ; 0.73 gl What is Gross domestic product (GDP)?
+What are the largest pharma companies in India?|-|0.74 as How dependent is India on China for electronics components and APIs? ; 0.73 as Which Indian pharma companies received USFDA warning letters or import
+Why do share prices fall after a dividend?|W|0.99 as Why does a share price fall after a dividend? ; 0.91 as Does a high dividend yield make a share a sound purchase?
+What is the difference between a demat account and a trading account?|-|0.96 as How do I buy my first share: demat, trading account and broker? ; 0.82 gl What is Demat account?
+How much is the RBI's repo rate today?|-|0.95 gl What is Repo rate? ; 0.88 as Is the repo rate above or below the neutral rate?
+What do rising crude prices do to Indian companies?|-|0.94 as Why do crude oil prices matter for Indian companies? ; 0.82 as Why does the rupee fall when crude oil prices rise?
+Is it a bad time for IT stocks?|-|0.78 as Why do IT company shares fall when the US economy slows? ; 0.76 as How do I tell if a share is costly or cheap?
+Which are the biggest private banks in India?|-|0.76 as Which sectors are getting the most new bank credit (retail, industry,  ; 0.67 as How can an individual invest in private equity in India (AIF Category 
+How has the cement sector performed lately?|-|0.77 as Which sectors gain most from higher infrastructure spending? ; 0.71 as Which industries are most cyclical, and how did their profits behave i
+What is the difference between NIFTY 50 and SENSEX?|W|0.96 gl What is Nifty 50 and Sensex? ; 0.95 as What are the Nifty 50 and the Sensex?
+How are gains from selling shares taxed?|-|0.89 as What charges are deducted when selling shares? ; 0.88 as What is long-term capital gains tax on shares?
+What is a stop loss order?|M|0.98 gl What is Stop-loss order? ; 0.78 gl What is Profit and loss statement (P&L)?
+Why do companies buy back their shares?|W|0.97 as What is a stock buyback, and why do companies do it? ; 0.81 as Why does a company split its shares?
+What is short selling and is it allowed in India?|W|0.93 as What is the short-selling and pledge-margin framework in India? ; 0.86 gl What is Short selling (reported)?
+How is the P/E ratio calculated?|M|0.97 as How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each usefu ; 0.87 gl What is Price-to-earnings ratio (P/E)?
+What are the charges when I sell shares?|W|0.98 as What charges are deducted when selling shares? ; 0.92 as What charges are added when purchasing shares?
+Why is the rupee falling?|-|0.92 as Why is a rise in rupees per dollar a fall in the rupee? ; 0.88 as Why does the rupee fall when crude oil prices rise?
+What is India's unemployment rate?|M|0.87 gl What is Unemployment rate? ; 0.77 as How fast is India's economy growing?
+How many people invest in mutual funds in India?|-|0.83 as How many mutual fund folios are there in India? ; 0.82 as Who regulates mutual funds in India?
+What is an ELSS fund?|M|0.86 gl What is ELSS (equity-linked savings scheme)? ; 0.81 as What is the lock-in for ELSS funds?
+What is the difference between NBFCs and banks?|W|0.96 as How is an NBFC different from a bank? ; 0.81 gl What is NBFC (non-banking financial company)?
+What are bad loans in Indian banks right now?|-|0.78 gl What is Non-performing asset (NPA)? ; 0.75 gl What is Provisioning?
+Does a high dividend yield mean a good stock?|W|0.90 as Does a high dividend yield make a share a sound purchase? ; 0.81 gl What is Dividend yield?
+When will the next GDP numbers come out?|-|0.83 as What does the Atlanta Fed GDPNow estimate say for this quarter? ; 0.81 as What is the global growth outlook for 2027?
+What did inflation do last month?|-|0.80 as What is US inflation now? ; 0.78 as What is inflation, and why does it eat into savings?
+Which countries does India import oil from?|-|0.78 as How does a $10 rise in crude affect India's import bill, inflation and ; 0.75 as Which are India's top 10 export products and destinations?
+What is an upper circuit?|W|0.99 gl What is Circuit limit? ; 0.88 as What are circuit limits (price bands) in stocks?
+How do I check if a company is financially healthy?|W|0.97 as How can I tell if a company is financially sound? ; 0.81 as How do I check if a company is in debt trouble?
+What is the lock-in period in an IPO?|W|0.99 as How long are shares locked in after an IPO? ; 0.85 gl What is Lock-in period?
+What is book value and why does it matter for banks?|-|0.89 gl What is Book value? ; 0.86 as What is book value, and what is price-to-book?
+What does the government's divestment mean for PSU shares?|-|0.85 as What does disinvestment mean for a PSU's shareholders? ; 0.85 as What are PSU stocks?
+Are government bonds safer than company bonds?|W|1.00 as Are government bonds safer than company bonds? ; 0.88 as Are bonds safer than shares?
+What is the difference between CAGR and absolute return?|-|0.85 gl What is Absolute return? ; 0.85 gl What is Absolute and annualised return?
+How big is India's pharma export business?|-|0.80 as Which are India's top 10 export products and destinations? ; 0.75 as How dependent is India on China for electronics components and APIs?
+What happens to my mutual fund if the fund house closes?|W|0.97 as What happens to my mutual fund if the fund house shuts down? ; 0.80 as What happens to my shares if my broker shuts down?
+What is a circuit filter and who sets it?|-|0.77 gl What is Screener and filters? ; 0.75 gl What is Circuit breaker?
+What is India's GDP per person?|-|0.83 as How fast is India's economy growing? ; 0.82 as Why is India's economy so much bigger at PPP?
+How does GST affect companies?|-|0.94 as What does GST mean for a company's prices and costs? ; 0.77 as How do US elections and policy changes usually affect markets?
+Which sector has the highest margins?|-|0.77 as Which sectors gain most from higher infrastructure spending? ; 0.75 gl What is Eight core industries index?
+how do i know if a share is costly or cheap|W|1.00 as How do I tell if a share is costly or cheap? ; 0.92 as How do I tell if a share is costly compared with others in its sector?
+what happens to my money if my broker shuts down|W|0.95 as What happens to my shares if my broker shuts down? ; 0.86 as What happens to my mutual fund if the fund house shuts down?
+is it safe to keep all my savings in one mutual fund|W|0.98 as Is it risky to put all my savings in one mutual fund? ; 0.87 as What happens to my mutual fund if the fund house shuts down?
+why did my mutual fund go down when the market went up|-|0.93 as Why is my mutual fund falling when the market is rising? ; 0.82 as Can I lose money in a debt fund?
+what does it mean when promoters sell their shares|M|0.99 as What does it mean when promoters reduce their stake? ; 0.87 gl What is Red flags?
+how much money do i need to start investing|W|0.98 as How do I start investing with a small amount? ; 0.79 as How much of my money should be in equity at age 30, 45 and 60?
+what is the difference between nse and bse|W|1.00 as What is the difference between NSE and BSE? ; 0.90 gl What is Stock exchange (NSE, BSE)?
+why do companies split their shares|W|0.99 as Why does a company split its shares? ; 0.86 gl What is Stock split?
+what is a good roe for a company|W|0.94 as What is a good ROE? ; 0.80 as How should you value a bank (P/B against ROE) compared with other comp
+does a falling rupee help it companies|M|0.85 as What does a falling rupee mean for exporters and importers? ; 0.78 as Why is a rise in rupees per dollar a fall in the rupee?
+why does gold go up when there is war|W|0.92 as Why does gold rise during wars and scares? ; 0.80 as Is gold a good hedge against inflation?
+what is the repo rate right now|-|0.95 gl What is Repo rate? ; 0.92 gl What is Real interest rate?
+how does the rbi rate cut affect my home loan|-|0.87 as How does a floating home-loan rate change when the repo rate moves? ; 0.81 as How does a Fed rate cut affect the rupee and Indian stocks?
+when is the next rbi meeting|W|0.93 as When is the next RBI MPC, FOMC and ECB meeting? ; 0.80 as How many times will the Fed and the ECB meet in 2027?
+how fast is india growing|-|0.90 as How fast is India's economy growing? ; 0.83 as Which major economies are growing fastest this year?
+which state has the biggest economy in india|-|0.79 as What are India's biggest economic strengths and weaknesses right now? ; 0.77 as Which are India's top 10 export products and destinations?
+what is gst collection last month|-|0.75 as What do high-frequency indicators (GST, e-way bills, power, fuel) say  ; 0.71 gl What is Calendar-year return?
+are foreign investors buying or selling indian shares these days|-|0.85 as What limits apply to Indian mutual funds investing abroad? ; 0.84 as How much international exposure should an Indian investor have, and wh
+what is a bear market|W|0.99 gl What is Bull market and bear market? ; 0.94 as What is a bull market and a bear market?
+how long should i stay invested in equity|W|0.93 as How long should money stay in shares? ; 0.82 as How much of my money should be in equity at age 30, 45 and 60?
+what are the charges when i buy a share|W|0.98 as What charges are added when purchasing shares? ; 0.93 as What charges are deducted when selling shares?
+do i have to pay tax on dividends|-|0.89 as How are dividends, interest and F&O profits taxed? ; 0.83 as How is a REIT payout taxed?
+how much tax do i pay if i sell shares after two years|-|0.89 as What is long-term capital gains tax on shares? ; 0.85 as How long should money stay in shares?
+what is the difference between growth and dividend option in a fund|W|0.94 as What is the difference between growth and IDCW options? ; 0.81 gl What is IDCW (income distribution cum capital withdrawal)?
+is a direct plan better than a regular plan|-|0.97 as What is the difference between direct and regular plans? ; 0.86 gl What is Direct plan?
+what is expense ratio and why should i care|-|0.92 gl What is Expense ratio? ; 0.81 gl What is Effective tax rate?
+what is an index fund|W|0.99 gl What is Index fund? ; 0.89 gl What is Passive investing?
+can i lose money in a debt fund|W|1.00 as Can I lose money in a debt fund? ; 0.84 as What happens to my mutual fund if the fund house shuts down?
+what is a credit rating and who gives it|-|0.91 gl What is Credit rating? ; 0.82 as When must a company get a credit rating or appoint independent directo
+why do bond prices fall when interest rates go up|-|0.97 as Why do bond prices fall when yields rise? ; 0.89 as What does a rate rise do to share prices?
+what is a t bill|-|0.96 gl What is Treasury bill (T-bill)? ; 0.76 gl What is Ledger account?
+how do banks make money|-|0.78 as Why do bad loans hurt a bank's profit and capital? ; 0.77 as How does a leveraged buyout create returns (debt, growth, multiple exp
+what is casa ratio|W|1.00 gl What is CASA ratio? ; 0.74 gl What is Conversion rate?
+why are bank npas important|-|0.85 as What is an NPA? ; 0.77 gl What is Non-performing asset (NPA)?
+how is the pharma sector doing|-|0.71 gl What is Sector and industry? ; 0.69 as How dependent is India on China for electronics components and APIs?
+what does the auto sector depend on|-|0.75 as Which sectors gain when rates fall? ; 0.74 gl What is Sector and industry?
+what is oil price today and why does it matter to india|-|0.87 as Why do crude oil prices matter for Indian companies? ; 0.81 as How does a $10 rise in crude affect India's import bill, inflation and
+what is a reit and how does it pay me|-|0.86 as What is a REIT payout made of? ; 0.86 gl What is Real estate investment trust (REIT)?
+what are the risks of buying small company shares|-|0.89 as What are the risks of small caps? ; 0.80 as How does the buyback work, and what is the acceptance ratio likely to 
+what is a stop loss|W|0.98 gl What is Stop-loss order? ; 0.79 gl What is Profit and loss statement (P&L)?
+How do I choose a mutual fund?|W|0.99 as How do I choose a mutual fund, and what should I compare? ; 0.86 as How do I start investing with a small amount?
+what happens if i stop my sip halfway|-|0.88 as Can I stop my SIP anytime? ; 0.84 as What happens if I miss a SIP instalment?
+is it a good time to buy gold|-|0.81 as Is gold a good hedge against inflation? ; 0.80 as Why are central banks buying so much gold?
+why is my fund's nav lower than my friend's fund|-|0.85 as What is NAV, and does a low NAV make a fund cheap? ; 0.81 as How does an ETF keep its price close to its NAV (creation and redempti
+how do i find out how much debt a company has|-|0.88 as How do I check if a company is in debt trouble? ; 0.81 as Is a company with high debt risky?
+can a company refuse to pay a dividend|-|0.85 as Does a high dividend yield make a share a sound purchase? ; 0.76 gl What is Dividend?
+how is the banking sector doing|-|0.83 as Which sectors are getting the most new bank credit (retail, industry,  ; 0.75 as What is the US housing market doing (prices, mortgage rates, sales)?
+what is inflation right now|-|0.91 as What is US inflation now? ; 0.87 as What is inflation, and why does it eat into savings?
+do i pay tax if i sell my mutual fund at a loss|-|0.92 as How are mutual funds taxed? ; 0.81 as What happens to my mutual fund if the fund house shuts down?
+why does the share price drop after a dividend is paid|W|0.97 as Why does a share price fall after a dividend? ; 0.89 as Does a high dividend yield make a share a sound purchase?
+how do i know my broker is genuine|-|0.81 as Is a stock tip or "guaranteed return" message genuine? ; 0.77 as Is this viral message about a stock tip or a "guaranteed return" schem
+what makes the rupee weak|-|0.86 as Why is a rise in rupees per dollar a fall in the rupee? ; 0.85 as What does a falling rupee mean for exporters and importers?
+is a high dividend yield always good|W|0.95 as Does a high dividend yield make a share a sound purchase? ; 0.81 gl What is Dividend yield?
+can foreigners buy indian shares|-|0.87 as How do I buy my first share: demat, trading account and broker? ; 0.85 as What limits apply to Indian mutual funds investing abroad?
+what is the 52 week high and why do people look at it|-|0.90 gl What is 52-week high and low? ; 0.76 gl What is Equal-weighted index?
+how many shares should i own to be diversified|W|0.92 as How many stocks do I need for diversification? ; 0.84 as Am I over-concentrated if one stock is 30% of my portfolio?
+what happens to my fund when interest rates go up|-|0.89 as What does a rate rise do to share prices? ; 0.83 as Why do bond prices fall when yields rise?
+why do people buy government bonds|-|0.81 gl What is Government security (G-Sec)? ; 0.80 as Are government bonds safer than company bonds?
+how long does it take to get money after selling shares|-|0.87 as What is T+1 settlement, and how does it affect when I get my money? ; 0.87 as How long should money stay in shares?
+what is a rights issue in simple words|-|0.92 gl What is Rights issue? ; 0.92 as What is the difference between a rights issue and a bonus issue?
+which sectors do well when the economy is slow|-|0.85 as Which sectors gain when rates fall? ; 0.84 as Which industries are most cyclical, and how did their profits behave i
+what is the minimum money needed for an ipo|-|0.88 as What is the retail quota in an IPO? ; 0.85 as How do I start investing with a small amount?
+can i sell my shares on a holiday|-|0.84 as Can allotted IPO shares be sold on their first trading day? ; 0.82 as What is long-term capital gains tax on shares?
+why is the nifty falling|-|0.81 as Why is my mutual fund falling when the market is rising? ; 0.79 as Why do bank shares matter so much in the Nifty 50?
+what is the fiscal deficit and should i worry about it|-|0.86 gl What is Fiscal deficit? ; 0.82 as Why do credit rating agencies care about a country's fiscal deficit?
+how are etfs different from mutual funds|-|0.86 as What is a mutual fund, and how is it different from buying stocks dire ; 0.84 as Compare gold ETFs, gold funds and sovereign gold bonds.
+what is the cement industry growth depending on|-|0.75 as Which sectors gain most from higher infrastructure spending? ; 0.72 gl What is IIP (index of industrial production)?
+what does book value tell me|W|0.92 gl What is Book value? ; 0.87 as What is book value, and what is price-to-book?
+what is the risk in futures trading|-|0.84 gl What is Futures price? ; 0.82 as What is risk, and why does a higher return come with more risk?
+how much gold does the rbi have|-|0.85 as Why are central banks buying so much gold? ; 0.77 gl What is Exchange rate (rupee per US dollar)?
+why do some companies never pay dividends|-|0.81 as Does a high dividend yield make a share a sound purchase? ; 0.80 as Why does a share price fall after a dividend?
+what does it mean if a company's profit goes up but cash does not|-|0.82 gl What is Red flags? ; 0.81 as Why is free cash flow more important than accounting profit for valuat
+is the indian economy growing faster than china|M|0.92 as Which major economies are growing fastest this year? ; 0.88 as How fast is India's economy growing?
+what is a multicap fund|-|0.81 gl What is Hybrid fund? ; 0.76 as What is a mutual fund, and how is it different from buying stocks dire
+how do i read a balance sheet|W|1.00 as How do I read a balance sheet? ; 0.86 as What is a cash flow statement, and why is cash different from profit?
+what if i lose my demat account password|-|0.79 as What is a DP ID and client ID? ; 0.79 as What are the annual charges on a demat account?
+why do ipo shares jump on the first day|-|0.88 as Can allotted IPO shares be sold on their first trading day? ; 0.78 as Why do PE-backed IPOs often see large block sales after the lock-in en
+what are the signs of a weak company|-|0.83 as How can I tell if a company is financially sound? ; 0.83 as How do I check if a company is in debt trouble?
