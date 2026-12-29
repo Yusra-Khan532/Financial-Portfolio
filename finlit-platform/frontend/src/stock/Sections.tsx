@@ -28,7 +28,7 @@ import { ForecastCard } from "./ForecastCard";
 import { CfCharts, PlCharts, PriceStats } from "./MoreCharts";
 import { Defer } from "./Defer";
 import { TIP_52W } from "./reportTips";
-import { flaggedNotes, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";   // task #789
+import { flaggedNotes, revenueForRatios, staleNote, totalOnly, withheldNotes } from "./sanityNotes789";   // task #789
 import { yearEndNote, yearEnds } from "../lib/yearEnd";                       // #899: "year to Sep 2026" beside a non-March year
 import { HEADING, sectionNo } from "../lib/sectionNav";
 
@@ -283,6 +283,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
     bs: [["equity_capital", "Equity capital"], ["reserves", "Reserves"], ["total_equity", "Total equity", true], ["borrowings", "Borrowings"], ["other_liabilities", "Other liabilities"], ["total_liabilities", "Total liabilities", true], ["fixed_assets", "Fixed assets"], ["cwip", "Capital WIP"], ["investments", "Investments"], ["inventories", "Inventories"], ["receivables", "Receivables"], ["cash", "Cash"], ["total_assets", "Total assets", true]],
     cf: [["operating", "Cash from operations"], ["investing", "Cash from investing"], ["financing", "Cash from financing"], ["net_cash_flow", "Net cash flow", true], ["capex", "Capital expenditure"], ["free_cash_flow", "Free cash flow", true], ["dividends_paid", "Dividends paid"]],
   };
+  if (totalOnly(tbl).size) ROWS.pl.splice(1, 0, ["total_income", "Total income"]);   // task #944: the figure under its own name
   const rows = ROWS[kind === "q" ? "pl" : kind].filter(([k]) => tbl.rows[k]);
   const last = tbl.periods.length - 1;
   return (

@@ -206,6 +206,10 @@ def sanity_notes(pl: Any, n: int) -> List[str]:
                    "margin worked out from it and every growth rate whose current value or base it is (year on year, quarter on quarter, CAGR) is "
                    "not meaningful with negative revenue: never work one out, and say so if asked.")
     none = [f"{e['period']} ({sanity.no_sales_text(e)})" for e in pl.get("flagged") or [] if isinstance(e, dict) and e.get("period") in shown and e.get("rule") == sanity.NO_SALES]
+    only = [f"{e['period']} ({sanity.total_only_text(e)})" for e in pl.get("flagged") or [] if isinstance(e, dict) and e.get("period") in shown and e.get("rule") == sanity.TOTAL_ONLY]
+    if only:   # task #944
+        out.append("For these periods only total income is known, other income included: " + "; ".join(only) + ". It is in the total_income row. Never call it "
+                   "revenue, never say the company had no revenue, and never compare it with another period's revenue: compare total income with total income.")
     if none:   # task #940
         out.append("These periods have no revenue from operations: " + "; ".join(none) + ". Say so whenever their revenue is asked about, never call "
                    "other income or total income revenue, and never work out a margin, a price to sales or a revenue growth rate from or to them: it is "

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Dict, List, Optional
-from ..normalize.sanity import no_ratio, ratio_revenue   # task #789
+from ..normalize.sanity import no_ratio, ratio_revenue, total_only_of   # task #789
 
 from ..normalize.common import crore, months_apart, to_number
 
@@ -48,10 +48,11 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
             dividend_yield: Optional[float], lender: bool = False, pl_q: Optional[dict] = None) -> Dict[str, Optional[float]]:
     rows = (pl or {}).get("rows", {})
     revenue, profit = rows.get("revenue") or [], rows.get("net_profit") or []
+    only = bool((pl or {}).get("periods")) and pl["periods"][-1] in total_only_of(pl)   # task #944: the latest year states total income only
     base = "total_income" if lender and rows.get("total_income") else "revenue"   # a lender's profit is measured against all its income
     out: Dict[str, Optional[float]] = {
-        "opm": _latest_ratio(pl, "operating_profit", base),
-        "npm": _latest_ratio(pl, "net_profit", base),
+        "opm": None if only else _latest_ratio(pl, "operating_profit", base),
+        "npm": None if only and base == "revenue" else _latest_ratio(pl, "net_profit", base),
         "liabilities_to_assets": None if lender else _latest_ratio(bs, "total_liabilities", "total_assets"),
         "sales_growth_latest": _growth(ratio_revenue(revenue)),   # task #789: none when this year's revenue is negative (the base already needed > 0)
         "profit_growth_latest": _growth(profit),

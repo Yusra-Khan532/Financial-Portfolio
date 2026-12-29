@@ -13,6 +13,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .alertengine import deliver, watchlist_symbols
 from .auth.mailer import Mailer
+from .corrected_alerts import corrected, filing_notes
+from .normalize.sanity import no_sales_section
 from .plflags import CASES, pl_flags, period_views, titled
 
 log = logging.getLogger("finlit.plalerts")
@@ -103,6 +105,7 @@ async def auto_pl_flags(pool, mailer: Mailer, site_url: str, today: Optional[dat
         flags: Dict[str, List[Dict[str, Any]]] = {}
         views: Dict[str, Dict[str, Optional[Dict[str, Any]]]] = {}
         lenders = set()
+        tables: Dict[str, Dict[str, Any]] = {}
         for r in await conn.fetch("SELECT symbol, (body::jsonb #>> '{dataQuality,isBank}') AS b FROM snapshots WHERE symbol = ANY($1::text[]) AND section = 'summary' ORDER BY (statement = 'consolidated') DESC", symbols):
             if r["b"] == "true":
                 lenders.add(r["symbol"])
@@ -115,12 +118,15 @@ async def auto_pl_flags(pool, mailer: Mailer, site_url: str, today: Optional[dat
                 continue
             seen.add(r["symbol"])
             try:
-                data = json.loads(r["body"])
+                data = no_sales_section(json.loads(r["body"]))     # tasks #940 and #944: these are the stored bytes
                 lend = r["symbol"] in lenders
                 flags[r["symbol"]] = fresh_flags(data, today, lend)
+                tables[r["symbol"]] = {"annual": {**((data.get("yearly") or {}).get("pl") or {}), "period": "yearly"},
+                                       "quarterly": {**((data.get("quarterly") or {}).get("pl") or {}), "period": "quarterly"}}
                 views[r["symbol"]] = period_views((data.get("yearly") or {}).get("pl"), (data.get("quarterly") or {}).get("pl"), lend)
             except (ValueError, TypeError, AttributeError):
                 continue
+        notes = await filing_notes(conn, [s for s, f in flags.items() if f])
         for u in users:
             prefs = json.loads(u["prefs"]) if isinstance(u["prefs"], str) else (u["prefs"] or {})
             if prefs.get("profitGap") is False:
@@ -133,8 +139,8 @@ async def auto_pl_flags(pool, mailer: Mailer, site_url: str, today: Optional[dat
                     try:
                         new = await conn.fetchval("INSERT INTO auto_alert_sent (user_id, symbol, kind, period) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING RETURNING 1",
                                                   u["id"], sym, kind_of(f), f["period"])
-                        if not new:
-                            continue
+                        if not new or corrected(tables[sym]["quarterly" if f["scope"] == "quarterly" else "annual"], notes.get(sym)):
+                            continue     # tasks #940, #944: a finding that a correction brought up is marked as told, not sent
                         title, body = message(sym, f, views.get(sym), sym in lenders)
                         await deliver(conn, mailer, site_url, {"id": u["id"], "email": u["email"], "prefs": u["prefs"]},
                                       {"id": None, "symbol": sym, "channels": ["app", "browser"]}, title, body, link_for(sym, f))

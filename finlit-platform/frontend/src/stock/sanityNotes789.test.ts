@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NOT_MEANINGFUL, NO_SALES_RATIOS, flaggedNotes, ratiosWhy, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
+import { NOT_MEANINGFUL, NO_SALES_RATIOS, TOTAL_ONLY_RATIOS, flaggedNotes, ratiosWhy, revenueForRatios, staleNote, totalOnly, withheldNotes } from "./sanityNotes789";
 import { finTiles } from "./derive";
 import type { Financials } from "../lib/api";
 
@@ -48,5 +48,16 @@ describe("sanity notes (#789)", () => {
     expect(ratiosWhy(t, 0, 1)).toBe("not meaningful on a revenue below ₹0.01 crore");
     expect(ratiosWhy(t, 4, 2)).toBe(NOT_MEANINGFUL);
     expect(ratiosWhy(t, 0, -1)).toBe("");
+  });
+  it("shows the second source's total income under its own name, never as revenue or as none (#944)", () => {
+    const note = "the second source gives total income only; revenue from operations is not known";
+    const flagged = ["FY25", "FY26"].map((period) => ({ period, rule: "total_only", note, ratios: TOTAL_ONLY_RATIOS, totalIncome: 1 }));
+    const pl = { unit: "Cr", period: "yearly", periods: ["FY24", "FY25", "FY26"], periodEnds: [], flagged, rows: { revenue: [80, null, null], total_income: [100, 110, 121], net_profit: [8, 9, 10] } };
+    expect(flaggedNotes(pl)).toEqual([`FY25, FY26: ${note}. The figure is in the Total income row. Margins and growth rates in revenue there are ${TOTAL_ONLY_RATIOS}.`]);
+    expect([...totalOnly(pl)]).toEqual(["FY25", "FY26"]);
+    expect(ratiosWhy(pl, 0, 1)).toBe(TOTAL_ONLY_RATIOS);
+    const [ti, , , margin] = finTiles({ yearly: { pl, cf: { unit: "Cr", period: "yearly", periods: [], periodEnds: [], rows: {} } } } as unknown as Financials);
+    expect([ti.k, ti.value, margin.value]).toEqual(["Total income", 121, null]);
+    expect(ti.delta).toBeCloseTo(10, 6);          // total income against total income
   });
 });

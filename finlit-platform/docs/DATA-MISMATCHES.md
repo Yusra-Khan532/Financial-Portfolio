@@ -143,7 +143,7 @@ are left alone (the tests use real stored tables for each).
 ### 3h. One place for every fault (22 Dec 2026)
 
 `backend/finlit/normalize/faults.py` faults_of(financials, ratios) lists every fault class above for one stored report, through the same
-functions that serve each one blank or noted (copy, near_copy, unit_slip, negative_revenue, no_sales, stale_quarters, unit_slip_bs, missing_year,
+functions that serve each one blank or noted (copy, near_copy, unit_slip, negative_revenue, no_sales, total_only, stale_quarters, unit_slip_bs, missing_year,
 days_over_bound, de_not_shown, de_two_periods; since 23 Dec also de_vs_statements and borrowings_negative), so the deep-report audit imports the rules rather than a copy of a list. The lists of the read
 of 22 Dec 2026 (00:50-01:20 UTC, every stored report) are kept as read in `docs/data-faults/2026-12-22-lists.json`. COCKERILL in its
 one_missing_year list is a changed year end (March 2023, then December 2024), not a missing year.
@@ -193,6 +193,19 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
   the stated revenue, so it proves the zero). Its ratios and key figures are worked out when it is built: `python -m finlit.worker queue-no-sales
   --go` puts only the reports concerned on the low queue, once (docs/JOBS.md).
 - Left alone: figures of 0.01 Cr, where rounding alone can make the three lines equal (the next build settles them from the raw rows).
+
+### 3k. The second source's total income shown as Revenue (rule 2c, task #944, 27 Dec 2026)
+
+- What was wrong: Upstox's income statement names its total income "revenue". `upstox.income_rows` stored it as revenue from operations. Read over
+  all 5,135 stored reports: 980 companies with 2,110 years, 188 with 346 quarters; 204 in the latest year. Lenskart FY25: 7,009.28 Cr, of which
+  356.76 is other income.
+- Now, when a report is built: a YEAR takes its revenue, other income and expenses from the `full_statement` of the same answer, if its lines add up
+  and its total is the summary's (`upstox.full_income`; against our own statements on 49 years of 12 companies, from the source's public pages:
+  revenue 49 of 49 equal). The live answer had not been seen: `python -m finlit.worker second-income-proof` looks at it once. A QUARTER takes the
+  company's own results filing when total income and net profit are both equal (`resultsread/store.same_quarter`).
+- Otherwise, and for every report stored before: the figure is the period's total income, in its own row, and the revenue is blank, "the second
+  source gives total income only; revenue from operations is not known". Never "no revenue". No growth between the two kinds.
+- For insurers the two are one line, so their years stay.
 
 ### 3g. Recorded, not changed here
 
