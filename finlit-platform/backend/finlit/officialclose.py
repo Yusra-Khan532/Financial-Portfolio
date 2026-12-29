@@ -17,11 +17,15 @@ split (capmove.day_change): both exchanges give the previous close unadjusted.
 """
 from __future__ import annotations
 
+import asyncio
+import logging
+import os
 import time
 from datetime import date, datetime, timedelta, timezone
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Callable, Dict, Iterable, List, Optional
 
 IST = timezone(timedelta(hours=5, minutes=30))
+log = logging.getLogger("finlit.officialclose")
 FAR = 0.25
 LOOK_BACK = 12            # days: the last two sessions of a share that trades, over the longest exchange holiday
 SQL = ("SELECT symbol, day, open, high, low, close, volume, exch FROM (SELECT c.*, row_number() OVER (PARTITION BY symbol ORDER BY day DESC) AS n FROM daily_candles c "
@@ -86,11 +90,10 @@ async def load(store: Any, symbols: Optional[Iterable[str]] = None, today: Optio
 
 async def load_safe(store: Any, symbols: Optional[Iterable[str]] = None) -> Dict[str, Dict[str, Any]]:
     """load(), or {} when it cannot be read: a price job goes on with the prices it has."""
-    import logging
     try:
         return await load(store, symbols)
     except Exception:
-        logging.getLogger("finlit.officialclose").warning("the official closes could not be read; the prices stay as they are", exc_info=True)
+        log.warning("the official closes could not be read; the prices stay as they are", exc_info=True)
         return {}
 
 
@@ -103,20 +106,56 @@ async def share(store: Any, now: Optional[datetime] = None) -> Dict[str, int]:
     return {"closes": len(closes), "shared": await livequote.save(store.redis, closes), "rows": await listing.at_close(store, closes)}
 
 
-REPORTS_S, REPORTS_AT_ONCE = 240.0, 400
+REPORTS_S, REPORTS_AT_ONCE, REPORTS_PAUSE_S = 240.0, 400, 1.0
+REPORTS_SWITCH = "OFFICIAL_CLOSE_REPORTS"          # "0" switches the step below off (docs/JOBS.md)
+REPORTS_AT_KEY = "close:reports:at"                # the first company of the part not reached; no key: from the start
 
 
-async def lay_on_reports(store, budget_s: float = REPORTS_S) -> dict:
+async def unfinished(store) -> bool:
+    """Did the last run of lay_on_reports stop before the end? A read that fails says no."""
+    try:
+        return bool(await store.redis.get(REPORTS_AT_KEY))
+    except Exception:
+        return False
+
+
+async def lay_on_reports(store, budget_s: float = REPORTS_S, free_mb: Optional[Callable[[], int]] = None) -> dict:
     """The stored reports and the screener's scored companies follow the closes the same evening: the quotes job runs once after the session (15:47 IST),
-    before the files are out. No provider and no Dhan call (refresh_quotes, closes_only). In parts of REPORTS_AT_ONCE, each finished with its screener
-    rows; no new part after `budget_s`, so the job stays inside its time limit. What is left follows with the next quotes run, which reads the closes too."""
+    before the files are out. No provider and no Dhan call (refresh_quotes, closes_only: a company whose close is already there, or whose price is of a
+    later session, is not written). REPORTS_AT_ONCE companies at a time, each part finished with its screener rows and followed by a short pause.
+
+    It stops early, and says so, after `budget_s` or when the jobs' own measure finds no memory free above what is kept for the website
+    (jobs/resources.free_memory_mb). The next run goes on where this one stopped. Never raises: the files are loaded, whatever happens here."""
     from . import worker
-    items = await store.quote_symbols()
-    t0, done, updated = time.monotonic(), 0, 0
-    for i in range(0, len(items), REPORTS_AT_ONCE):
-        if time.monotonic() - t0 > budget_s:
-            break
-        part = items[i:i + REPORTS_AT_ONCE]
-        updated += await worker.refresh_quotes(None, store, part, closes_only=True)      # type: ignore[arg-type]
-        done += len(part)
-    return {"looked": done, "updated": updated, "left": len(items) - done, "seconds": round(time.monotonic() - t0, 1)}
+    if os.getenv(REPORTS_SWITCH, "1").strip() == "0":
+        return {"off": True}
+    if free_mb is None:
+        from .jobs.resources import free_memory_mb
+        free_mb = lambda: free_memory_mb()[0]      # noqa: E731
+    t0, done, updated, why = time.monotonic(), 0, 0, None
+    items: List[Any] = []
+    try:
+        items = sorted(await store.quote_symbols())
+        raw = await store.redis.get(REPORTS_AT_KEY)
+        first = (raw.decode() if isinstance(raw, bytes) else raw) or ""
+        at = next((i for i, x in enumerate(items) if x[0] >= first), 0)
+        items = items[at:] + items[:at]
+        while done < len(items):
+            why = "the time limit" if time.monotonic() - t0 > budget_s else "no memory free" if free_mb() <= 0 else None
+            if why:
+                break
+            part = items[done:done + REPORTS_AT_ONCE]
+            updated += await worker.refresh_quotes(None, store, part, closes_only=True)      # type: ignore[arg-type]
+            done += len(part)
+            if done < len(items):
+                await store.redis.set(REPORTS_AT_KEY, items[done][0], ex=2 * 86400)
+                await asyncio.sleep(REPORTS_PAUSE_S)
+        if items and done >= len(items):
+            await store.redis.delete(REPORTS_AT_KEY)
+    except Exception as exc:
+        log.exception("the official closes were stored; laying them on the reports stopped")
+        why = type(exc).__name__
+    out = {"looked": done, "updated": updated, "left": len(items) - done, "seconds": round(time.monotonic() - t0, 1), **({"stopped": why} if why else {})}
+    if why:
+        log.warning("official closes: %d of %d stored reports not reached this run (%s); the next run goes on there", out["left"], len(items), why)
+    return out

@@ -211,23 +211,69 @@ async def test_a_mixed_share_takes_its_own_close(quiet, monkeypatch):
     assert p.asked == 0 and q["price"] == 73.31 and q["ownShare"] is True and q["marketCapCr"] == 733.1 and "capHold" not in q
 
 
-@pytest.mark.asyncio
-async def test_the_reports_follow_in_parts_and_stop_at_the_limit(monkeypatch):
-    items, parts, clock = [(f"S{i}", "consolidated") for i in range(1000)], [], [0.0]
+class _Redis:
+    def __init__(self):
+        self.d = {}
+
+    async def get(self, k):
+        return self.d.get(k)
+
+    async def set(self, k, v, ex=None):
+        self.d[k] = v.encode()
+
+    async def delete(self, k):
+        self.d.pop(k, None)
+
+
+@pytest.fixture
+def parts(monkeypatch):
+    """1,000 stored reports, each part taking 100 seconds by a made-up clock."""
+    seen, clock = [], [0.0]
 
     class St:
+        redis = _Redis()
+
         async def quote_symbols(self):
-            return items
+            return [(f"S{i:04d}", "consolidated") for i in reversed(range(1000))]
 
     async def part(client, store, symbols, dhan_client=None, budget_s=None, closes_only=False):
         assert client is None and dhan_client is None and closes_only
-        parts.append(len(symbols)); clock[0] += 100.0
+        seen.append((symbols[0][0], len(symbols))); clock[0] += 100.0
         return 7
     monkeypatch.setattr(worker, "refresh_quotes", part)
     monkeypatch.setattr(OC.time, "monotonic", lambda: clock[0])
-    assert await OC.lay_on_reports(St()) == {"looked": 1000, "updated": 21, "left": 0, "seconds": 300.0} and parts == [400, 400, 200]
-    parts.clear(); clock[0] = 0.0
-    assert (await OC.lay_on_reports(St(), budget_s=150))["left"] == 200 and parts == [400, 400]                # no new part after the limit; the next quotes run takes the rest
+    monkeypatch.setattr(OC, "REPORTS_PAUSE_S", 0)
+    return St(), seen
+
+
+@pytest.mark.asyncio
+async def test_the_reports_follow_in_parts_and_a_stopped_run_goes_on_where_it_stopped(parts):
+    st, seen = parts
+    free = lambda: 100      # noqa: E731
+    assert await OC.lay_on_reports(st, free_mb=free) == {"looked": 1000, "updated": 21, "left": 0, "seconds": 300.0}
+    assert seen == [("S0000", 400), ("S0400", 400), ("S0800", 200)] and not await OC.unfinished(st)
+    seen.clear()
+    got = await OC.lay_on_reports(st, budget_s=150, free_mb=free)
+    assert (got["left"], got["stopped"]) == (200, "the time limit") and await OC.unfinished(st)
+    seen.clear()
+    assert (await OC.lay_on_reports(st, free_mb=free))["left"] == 0 and seen[0] == ("S0800", 400) and not await OC.unfinished(st)
+
+
+@pytest.mark.asyncio
+async def test_no_memory_an_error_and_the_switch(parts, monkeypatch):
+    st, seen = parts
+    room = iter([50, 0])
+    got = await OC.lay_on_reports(st, free_mb=lambda: next(room))
+    assert (got["looked"], got["left"], got["stopped"]) == (400, 600, "no memory free") and len(seen) == 1
+
+    async def broken(*a, **k):
+        raise RuntimeError("x")
+    monkeypatch.setattr(worker, "refresh_quotes", broken)
+    assert (await OC.lay_on_reports(st, free_mb=lambda: 50))["stopped"] == "RuntimeError"                      # never raised into the job
+    st.redis.get = broken
+    assert (await OC.lay_on_reports(st, free_mb=lambda: 50))["stopped"] == "RuntimeError" and await OC.unfinished(st) is False
+    monkeypatch.setenv("OFFICIAL_CLOSE_REPORTS", "0")
+    assert await OC.lay_on_reports(st, free_mb=lambda: 50) == {"off": True}
 
 
 # ------------------------------------------------------------------ the database, the job, the nightly list

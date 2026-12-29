@@ -3851,11 +3851,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 else:      # 27 Nov 2026: the previous weekday too, when its files are missing (an evening the job missed), then today's in its hours
                     runs = await eod_bhav.catch_up(store)
                 res = {"days": runs, "written": sum(r.get("written", 0) for r in runs)}
+                from . import officialclose
                 if res["written"]:      # task #942: the pages show the close as soon as it is stored; a failure here leaves the closes stored and the prices as they were
-                    from . import officialclose
                     try:
                         res["shared"] = await officialclose.share(store)
-                        res["reports"] = await officialclose.lay_on_reports(store)
                     except Exception as exc:
                         log.exception("the official closes were stored but not shared with the pages")
                         res.setdefault("shared", {})["error"] = type(exc).__name__
@@ -3864,6 +3863,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 # a file not published yet is the normal evening wait (the job asks again in 10 minutes; the "Closing prices" freshness line says when it is
                 # late); a refusal or a broken file is a fault: recorded partial, so the supervisor shows it degraded and the admins are told
                 await record_run(store, args.cmd, {"status": "partial" if failed else "ok", **({"why": f"{', '.join(failed)} file failed"} if failed else {}), **res})
+                if res["written"] or await officialclose.unfinished(store):      # task #942, after the files are loaded and the run is recorded: nothing here can fail the job
+                    print({"reports": await officialclose.lay_on_reports(store)})
                 if failed:
                     log.warning("refresh-eod: %s", res)
                     return PARTIAL_EXIT
