@@ -4709,10 +4709,10 @@ def main_rules() -> bool:
 
 
 def branch_rules() -> bool:
-    """The rules #2900 and #2923 add: the explained answers on, never through ask_explain_company alone, so a company question with only
-    that switch on is answered as #2921 answers it, word for word (the coordinator, 29 Dec 2026: one gate, one place)."""
+    """The rules #2900 and #2923 add: the explained answers on, for a general question only, so a company question is answered as #2921
+    answers it, word for word, whichever switch is on (the coordinator, 29-30 Dec 2026: one gate, one place)."""
     from . import explainswitch
-    return main_rules() and not explainswitch.company_only()
+    return main_rules() and not explainswitch.company_question()
 
 
 ON_TOPIC_ENV = "ASK_ONTOPIC"      # "off" stops the serve-time on-topic guard (default on)
@@ -7729,17 +7729,17 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     """Rungs 3 and 4 (_no_model); with the explained answers on, the member's text without FinLit's bookkeeping (the coordinator, 27 Dec
     2026, 17:48, point 4: answergeneral.member_words)."""
     from . import explain
-    if branch_rules() and not named and not symbol:
+    own = branch_rules() and not named and not symbol     # read once: _rungs sets the answer's switch on the way (it may differ from a stale one)
+    plain, row = question, ""
+    if own:
         from .askedas import asked_as             # the asked-as layer (the coordinator, 29 Dec 2026, A): another wording of a held row is
         plain = depends_plain(doing_plain(latest_plain(question)))   # that row's own question, asked first; company and data paths are ahead
         row = asked_as(plain)
         question, row = row, (row if row != plain else "")
-        if not row and branch_rules() and not pronoun_unnamed(plain, []):
+        if not row and not pronoun_unnamed(plain, []):
             question, row = await _meaning_row(plain, question)   # words took no row: the meaning search's (#2925), same gates
-    else:
-        row = ""
     got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
-    if (not row and branch_rules() and not named and not symbol and isinstance(got, dict)
+    if (not row and own and isinstance(got, dict)
             and (got.get("rung") == "have" or str(got.get("text") or "").startswith("FinLit doesn't hold an answer"))):
         again = await _row_last_try(plain, question)   # "doesn't hold an answer" only after the asked-as row and the row's own words were tried
         if again:                                      # (the coordinator, 29 Dec 2026, 18:58 IST): the economy pages or #2900's rules found nothing
@@ -7748,7 +7748,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 got, row, question = got2, again, again
     if row and isinstance(got, dict):
         got["asked_as"] = row                     # the document is made for the row's own question too (api), as word for word
-    elif branch_rules() and not named and not symbol and isinstance(got, dict) and (nearest_unasked(question, got) or await _meaning_vetoed(plain, got)):
+    elif own and isinstance(got, dict) and (nearest_unasked(question, got) or await _meaning_vetoed(plain, got)):
         text, links = have_text(question, [], written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
         got = {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}   # a nearest row of another verb or event: honest
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):

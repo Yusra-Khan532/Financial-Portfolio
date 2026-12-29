@@ -479,6 +479,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         finally:
             await gw.aclose()
     await explainswitch.enter(store.pool, company_question)
+    await explainswitch.note_company(company_question)   # #2923's rules are for general questions only (the coordinator, 30 Dec 2026)
+    ladder._RULES.set(None)            # #2923's gate, read once for this request from the switch just read (a value from an earlier answer never stays)
+    branch = _branch_rules()
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
@@ -680,7 +683,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if answergeneral.card_gives_way(cd, question):              # WRITER (the coordinator, 27 Dec 2026, 16:01): the designed answer wins
             log.info("ask: the %s card gives way to the designed answer", cd.get("kind"))
             cd = None
-    if cd is not None and _branch_rules():                            # WRITER (the coordinator, 28 Dec 2026): a header never stands in line one
+    if cd is not None and branch:                                     # WRITER (the coordinator, 28 Dec 2026): a header never stands in line one
         from . import answergeneral
         cd = answergeneral.card_line_one(cd, question)
     if cd is not None:
@@ -1281,7 +1284,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             except Exception:
                 log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
                 cd_late = None
-            if cd_late is not None and _branch_rules():
+            if cd_late is not None and branch:
                 from . import answergeneral
                 cd_late = answergeneral.card_line_one(cd_late, question)
             if cd_late is not None:

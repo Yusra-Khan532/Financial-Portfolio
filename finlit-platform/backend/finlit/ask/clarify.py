@@ -141,7 +141,7 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
         if c:
             return c
     from . import explainswitch
-    if explainswitch.on() and not explainswitch.company_only():   # #2900 B5: "How has the cement sector performed lately?" is "How
+    if explainswitch.on() and not explainswitch.company_question():   # #2900 B5: "How has the cement sector performed lately?" is "How
         from .ladder import doing_plain                             # is the cement sector doing?": no period is asked back
         if doing_plain(question) != question:
             return None

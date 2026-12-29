@@ -31,7 +31,7 @@ ENV = "ASK_EXPLAIN"
 REFRESH_S = 20.0
 DECIDE_SECONDS = 2.0                  # which company a question is about, not known in time: off
 _request: ContextVar[Optional[bool]] = ContextVar("ask_explain", default=None)
-_company_only: ContextVar[bool] = ContextVar("ask_explain_company_only", default=False)   # on through ask_explain_company alone
+_company_q: ContextVar[bool] = ContextVar("ask_explain_company_question", default=False)   # the question is about a listed company
 _cache: Dict[str, Any] = {"at": 0.0, "on": False}
 _company: Dict[str, Any] = {"at": 0.0, "on": False}
 
@@ -74,14 +74,24 @@ async def enter(pool: Any, company: Optional[Callable[[], Awaitable[bool]]] = No
     if not v and company is not None and not env_on() and await company_flag_on(pool):
         v = by_company = await company()
     _request.set(v)
-    _company_only.set(bool(by_company))
+    _company_q.set(bool(by_company))
     return v
 
 
-def company_only() -> bool:
-    """Whether this answer is explained only because ask_explain_company is on and the question is about a company. #2923's rules
-    (ladder.branch_rules) never run then: the company answers are #2921's, word for word (the coordinator, 29 Dec 2026)."""
-    return bool(_company_only.get()) and not env_on()
+async def note_company(company: Optional[Callable[[], Awaitable[bool]]] = None) -> bool:
+    """After enter(), for an answer ask_explain explains (the flag or the environment): whether the question is about a listed company, asked
+    once (about_company: its time limit; a list that can't be read is no company), so #2923's rules stay with general questions
+    (company_question). enter() already knows it when ask_explain_company turned the answers on; off, nothing is asked."""
+    if company is not None and on() and not _company_q.get():
+        _company_q.set(bool(await company()))
+    return bool(_company_q.get())
+
+
+def company_question() -> bool:
+    """Whether this answer's question is about a listed company, as enter() read it (False outside a request). #2923's rules
+    (ladder.branch_rules) are for general questions only: a company question is answered as #2921 answers it, word for word, whichever
+    switch is on (the coordinator's ruling, 30 Dec 2026, 01:00 IST)."""
+    return bool(_company_q.get())
 
 
 # What makes a question that names no company one about the page's (or the chat's) company. Off is the safe answer: a general question asked on a

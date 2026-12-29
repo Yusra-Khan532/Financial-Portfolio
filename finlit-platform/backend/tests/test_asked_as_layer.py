@@ -478,8 +478,9 @@ def test_the_pair_score_releases_the_turn_when_the_thread_cannot_start_or_the_wo
     meaning._busy.release()
 
 
-def test_ask_explain_company_alone_runs_main_s_rules_and_none_of_this_branch_s(monkeypatch):
-    """The coordinator (29 Dec 2026): a company question with only ask_explain_company on is answered as #2921 answers it; one gate."""
+def test_a_company_question_runs_main_s_rules_and_none_of_this_branch_s_whichever_switch_is_on(monkeypatch):
+    """The coordinator (29-30 Dec 2026): a company question is answered as #2921 answers it, with ask_explain_company or ask_explain; #2923's
+    rules are for general questions only; one gate."""
     from finlit.ask import explainswitch, ladder
 
     async def enter(flag, company_flag, about):
@@ -492,10 +493,33 @@ def test_ask_explain_company_alone_runs_main_s_rules_and_none_of_this_branch_s(m
         monkeypatch.setattr(explainswitch, "flag_on", no)
         monkeypatch.setattr(explainswitch, "company_flag_on", co)
         await explainswitch.enter(None, ab)
-        return explainswitch.on(), explainswitch.company_only(), ladder.main_rules(), ladder.branch_rules()
+        await explainswitch.note_company(ab)
+        return explainswitch.on(), explainswitch.company_question(), ladder.main_rules(), ladder.branch_rules()
     monkeypatch.delenv("ASK_EXPLAIN", raising=False)
     assert asyncio.run(enter(False, True, True)) == (True, True, True, False)      # company switch alone: main's rules, not the branch's
-    assert asyncio.run(enter(True, True, True)) == (True, False, True, True)       # ask_explain on: everything
-    assert asyncio.run(enter(False, True, False)) == (False, False, False, False)  # a general question: off, as today
-    monkeypatch.setenv("ASK_EXPLAIN", "on")
-    assert asyncio.run(enter(False, True, True))[1:] == (False, True, True)       # the test and bank override: everything
+    assert asyncio.run(enter(True, False, True)) == (True, True, True, False)      # ask_explain on, a company question: the same
+    assert asyncio.run(enter(True, True, True)) == (True, True, True, False)
+    assert asyncio.run(enter(True, False, False)) == (True, False, True, True)     # ask_explain on, a general question: everything
+    assert asyncio.run(enter(False, True, False)) == (False, False, False, False)  # a general question, company switch alone: off, as today
+    assert asyncio.run(enter(False, False, True)) == (False, False, False, False)  # both off: off
+    monkeypatch.setenv("ASK_EXPLAIN", "on")                                         # the environment behaves as the flag
+    assert asyncio.run(enter(False, False, True))[1:] == (True, True, False)
+    assert asyncio.run(enter(False, False, False))[1:] == (False, True, True)
+    monkeypatch.delenv("ASK_EXPLAIN")
+
+    async def asked_when(flag, company_flag):                                       # what a question is about: asked once, never with both off
+        calls = []
+        async def no(pool):
+            return flag
+        async def co(pool):
+            return company_flag
+        async def ab():
+            calls.append(1)
+            return True
+        monkeypatch.setattr(explainswitch, "flag_on", no)
+        monkeypatch.setattr(explainswitch, "company_flag_on", co)
+        await explainswitch.enter(None, ab)
+        await explainswitch.note_company(ab)
+        return len(calls)
+    assert [asyncio.run(asked_when(*s)) for s in ((False, False), (False, True), (True, False), (True, True))] == [0, 1, 1, 1]
+
