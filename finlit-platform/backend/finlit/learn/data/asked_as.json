@@ -1857,6 +1857,18 @@
    "option premium increase reason",
    "why do options cost more in volatile markets",
    "Why do options get costly when the market falls?"
+  ],
+  "What is a straddle in options?": [
+   "What is a straddle?",
+   "How does a straddle work?",
+   "What is a long straddle?",
+   "long straddle meaning",
+   "short straddle risk",
+   "straddle strategy explained",
+   "straddle breakeven",
+   "straddle vs strangle",
+   "why sell a straddle",
+   "What is a short straddle?"
   ]
  },
  "B62": {
@@ -2052,6 +2064,102 @@
    "factors behind sector growth",
    "What does a sector depend on?",
    "What affects a sector's profits?"
+  ],
+  "Who decides which sector a company is in?": [
+   "Who decides what sector a company is in?",
+   "Who decides the sector of a company?",
+   "Who decides a company's sector?",
+   "how is a company's sector decided",
+   "company sector classification who decides",
+   "how are companies grouped into sectors",
+   "company ka sector kaun decide karta hai",
+   "sector classification of companies",
+   "why is the company in this sector",
+   "how are stocks classified into sectors",
+   "How are companies put into sectors?",
+   "Who classifies companies into sectors?"
+  ],
+  "What drives the cement sector?": [
+   "What drives cement companies?",
+   "What drives the cement industry?",
+   "How does the cement sector make money?",
+   "what drives cement demand",
+   "cement sector depends on what",
+   "what moves the cement industry",
+   "how cement companies earn money",
+   "cement sector kis par depend karta hai",
+   "cement demand drivers",
+   "cement sector outlook factors",
+   "cement industry growth depends on",
+   "What affects cement companies?"
+  ],
+  "What drives real estate companies' business?": [
+   "What drives real estate companies?",
+   "How do real estate companies earn?",
+   "What drives real estate shares?",
+   "real estate company business explained",
+   "how do real estate companies make money",
+   "what moves real estate stocks",
+   "real estate company profits depend on",
+   "real estate developer revenue explained",
+   "realty sector drivers",
+   "What affects real estate companies?",
+   "How do real estate developers make money?"
+  ],
+  "What drives electricity companies' business?": [
+   "What drives electricity companies?",
+   "What drives the electricity business?",
+   "What drives power and electricity companies?",
+   "why power companies depend on coal",
+   "how do electricity companies earn",
+   "power generation company business model",
+   "How do electricity companies earn money?",
+   "How do power companies earn money?",
+   "How do power companies earn?",
+   "How do power companies make money?",
+   "What drives power company profits?",
+   "What affects power sector companies?"
+  ],
+  "What drives telecom companies' business?": [
+   "What drives telecom companies?",
+   "What drives the telecom business?",
+   "What drives the telecom sector?",
+   "telecom company kaise kamati hai",
+   "telecom arpu meaning",
+   "why telecom tariffs rise",
+   "telecom sector drivers",
+   "how do mobile operators earn",
+   "telecom business model",
+   "How do telecom companies make money?",
+   "Why do telecom companies need so much money?",
+   "What affects telecom company profits?"
+  ],
+  "What affects FMCG companies' sales?": [
+   "What affects FMCG demand?",
+   "What drives FMCG sales?",
+   "Why do FMCG sales slow?",
+   "fmcg sales kis par depend",
+   "fmcg volume growth meaning",
+   "rural demand fmcg",
+   "why fmcg companies shrink pack sizes",
+   "fmcg sector drivers",
+   "what drives fmcg growth",
+   "fmcg demand slowdown reasons",
+   "What do FMCG companies depend on?"
+  ],
+  "What drives metal companies' profits?": [
+   "What drives the profits of metal companies?",
+   "What drives metal company profits?",
+   "What drives metal prices?",
+   "what drives metal companies",
+   "metal company profits depend on what",
+   "what moves metal stocks",
+   "how do metal companies make money",
+   "metal stocks drivers",
+   "why do steel company profits swing",
+   "aluminium price impact on companies",
+   "metal company earnings depend on",
+   "What affects metal companies?"
   ]
  },
  "B65": {
@@ -2412,6 +2520,19 @@
    "How big is a Series A round for an Indian startup?",
    "India mein seed round kitna bada hota hai?",
    "What is a typical seed round amount in India?"
+  ],
+  "Why are some loss-making companies valued so highly?": [
+   "Why can a company that makes no profit still have a high value?",
+   "Why do some loss-making companies have high valuations?",
+   "Why can a loss-making company be worth a lot?",
+   "loss making company high valuation why",
+   "bina profit ke company ki value kyu",
+   "why do unprofitable companies have big market caps",
+   "price to sales for loss making companies",
+   "Why can a company with no profit still be worth a lot?",
+   "Why are loss-making companies valued so high?",
+   "How can a company with no profit be valuable?",
+   "Why do loss-making companies have high valuations?"
   ]
  },
  "B71": {
@@ -2921,6 +3042,46 @@
    "How does a bank earn its profit?",
    "What is a bank's main income?",
    "How do banks earn from loans and deposits?"
+  ],
+  "Is a big cash reserve good for a company?": [
+   "Is a large cash pile good for a company?",
+   "Does a big cash reserve make a company safer?",
+   "Is a company with high cash a good sign?",
+   "is a cash rich company good",
+   "is a big cash pile good for a company",
+   "is having lots of cash good for a company",
+   "is a large cash reserve good for shareholders",
+   "does high cash make a company safer",
+   "is too much cash bad for a company",
+   "cash rich company good or bad",
+   "large cash reserves company",
+   "Is having a lot of cash good for a company?"
+  ],
+  "How do ROE and ROA compare?": [
+   "What is ROE vs ROA?",
+   "What is the difference between ROE and ROA?",
+   "How is ROE different from ROA?",
+   "roe vs roa",
+   "roe aur roa mein farak",
+   "return on assets vs return on equity",
+   "what is roa in simple words",
+   "why banks use roa",
+   "difference between roe and roa",
+   "roa meaning for banks",
+   "roe roa difference debt",
+   "What is return on assets compared with return on equity?"
+  ],
+  "What is an asset-light business?": [
+   "What does asset-light mean?",
+   "Why are asset-light companies valued higher?",
+   "What is the difference between asset-light and asset-heavy?",
+   "asset light model meaning",
+   "asset light vs asset heavy",
+   "asset light company kya hai",
+   "why asset light businesses earn high returns",
+   "capital light business meaning",
+   "asset heavy business examples",
+   "asset light companies india"
   ]
  },
  "B79": {
@@ -3736,6 +3897,18 @@
    "Why can't we know total paint market share in India?",
    "Does paint share here include unlisted paint makers?",
    "Is the paint share figure of the whole Indian market or listed companies only?"
+  ],
+  "What is market share, and why does it matter?": [
+   "Why does a company's market share matter?",
+   "Why does market share matter?",
+   "What does gaining market share mean?",
+   "market share meaning",
+   "how to calculate market share",
+   "why is market share important",
+   "company gaining market share meaning",
+   "market share by revenue",
+   "What is market share and why is it important?",
+   "What is market share?"
   ]
  },
  "B90": {
@@ -5239,6 +5412,39 @@
    "futures trading risks explained",
    "How risky is trading in futures?",
    "What is the risk in futures?"
+  ],
+  "Who is on the other side of a futures contract?": [
+   "Who is on the other side of my futures trade?",
+   "Who takes the other side of my futures trade?",
+   "Who guarantees a futures trade?",
+   "who is the other side of a futures trade",
+   "who takes the opposite side in futures",
+   "clearing corporation in futures meaning",
+   "nse clearing role in futures",
+   "Who is the counterparty in a futures trade?",
+   "Who is on the other side of an F&O trade?"
+  ],
+  "How long does a futures or options contract last?": [
+   "How long does a futures contract last?",
+   "How long does an option last?",
+   "When does a futures contract expire?",
+   "when does a futures contract end",
+   "how long do futures and options last",
+   "futures and options contract length",
+   "option expiry how long",
+   "monthly expiry last tuesday",
+   "how long can i hold a futures position",
+   "next month futures contract meaning"
+  ],
+  "What is an option's premium made of?": [
+   "What makes up an option's premium?",
+   "What is option premium made of?",
+   "What are intrinsic value and time value of an option?",
+   "what makes up an option premium",
+   "option premium components explained",
+   "intrinsic value and time value meaning",
+   "option price components",
+   "How is an option's premium split?"
   ]
  },
  "B98": {
@@ -6136,6 +6342,159 @@
    "difference between ebitda and pat",
    "ebitda versus profit after tax",
    "is ebitda profit"
+  ],
+  "What does negative net worth mean for a company?": [
+   "What is negative net worth?",
+   "Is a company with negative net worth safe?",
+   "What does a negative net worth company mean?",
+   "negative net worth meaning",
+   "net worth negative company kya hota hai",
+   "company with negative equity meaning",
+   "what if shareholders equity is negative",
+   "negative book value meaning",
+   "can a company survive with negative net worth",
+   "why is net worth negative"
+  ],
+  "What is the difference between revenue and profit?": [
+   "What is the difference between sales and profit?",
+   "Is revenue the same as profit?",
+   "How is revenue different from profit?",
+   "revenue vs profit",
+   "revenue aur profit mein farak",
+   "is revenue profit",
+   "sales vs net profit meaning",
+   "why is revenue more than profit",
+   "revenue and profit explained simply"
+  ],
+  "How often do listed companies publish their results?": [
+   "How often do companies report results?",
+   "When do companies publish quarterly results?",
+   "How long after the quarter are results published?",
+   "quarterly results deadline india",
+   "results kab aate hai",
+   "when do annual results come out",
+   "45 days results rule",
+   "how many times a year do companies report",
+   "results date for listed companies",
+   "when are q3 results published",
+   "What is the deadline for quarterly results?"
+  ],
+  "How long can a loss-making company survive?": [
+   "How long can a company survive without profit?",
+   "How long can a loss-making company keep going?",
+   "How long can a company keep going while making losses?",
+   "how long can a company keep making losses",
+   "company making losses how long can it last",
+   "how many years can a loss making company run",
+   "loss making company survival time",
+   "how long before a loss making company runs out of cash",
+   "survive on losses how long",
+   "How long can a company keep losing money?",
+   "Can a company survive with losses for years?"
+  ],
+  "How does a company raise money to grow?": [
+   "How does a company raise money to grow its business?",
+   "Where does a company get money to grow?",
+   "How do companies raise money for growth?",
+   "how does a company raise money",
+   "ways a company raises capital",
+   "how do companies fund expansion",
+   "how does a company fund new plants",
+   "company fundraising methods",
+   "How do companies fund their growth?",
+   "Where do companies get money to grow?",
+   "How does a company raise capital?"
+  ],
+  "What is the difference between capital expenditure and operating expenditure?": [
+   "What is the difference between capex and opex?",
+   "What is capex vs opex?",
+   "How is capex different from opex?",
+   "capex vs opex",
+   "capex aur opex mein farak",
+   "capital expenditure vs operating expenditure",
+   "what counts as capex",
+   "is salary capex or opex",
+   "why is capex not an expense",
+   "capex and opex meaning",
+   "difference between capex and opex in accounts",
+   "What is capital expenditure versus operating expenditure?"
+  ],
+  "What happens to a P/E when profits fall?": [
+   "What happens to a company's P/E when its profits fall?",
+   "What happens to the P/E when earnings fall?",
+   "What happens to P/E when profits fall?",
+   "what happens to pe when profits fall",
+   "why pe goes up when earnings drop",
+   "high pe after profit fall meaning",
+   "pe on depressed earnings",
+   "pe and falling profits",
+   "Why does a P/E rise when earnings fall?",
+   "How does a fall in profit change the P/E?"
+  ],
+  "Why does a share's valuation fall when growth slows?": [
+   "What happens to valuation when growth slows?",
+   "Why do shares fall when growth slows?",
+   "Why do growth stocks fall when growth slows?",
+   "growth slow hone par share kyu girta hai",
+   "why high pe stocks fall on slower growth",
+   "valuation drop on slowing growth",
+   "slower growth lower pe why",
+   "Why does a slowdown in growth cut the P/E?"
+  ],
+  "How do analysts work out what a share is worth?": [
+   "How do analysts decide what a share is worth?",
+   "How do analysts work out a share's value?",
+   "How do analysts value a company?",
+   "how do analysts decide a share's worth",
+   "how analysts value shares",
+   "what is a share worth how to find",
+   "how do experts value a stock",
+   "how to value a share",
+   "valuation methods for shares",
+   "how do analysts set a share's value",
+   "How do I work out what a share is worth?"
+  ],
+  "What is the difference between EPS and dividend per share?": [
+   "What is the difference between EPS and dividend?",
+   "Is EPS the same as dividend?",
+   "How is EPS different from dividend per share?",
+   "eps vs dividend",
+   "eps aur dividend mein farak",
+   "earnings per share vs dividend per share",
+   "is eps paid to shareholders",
+   "why is eps more than dividend",
+   "dividend per share meaning",
+   "eps and dividend relation",
+   "eps kept by company meaning",
+   "Why is dividend less than EPS?"
+  ],
+  "What is an earnings call, and why does management's commentary move shares?": [
+   "What is an earnings call and why does it matter?",
+   "Why does management commentary on an earnings call move shares?",
+   "What is a company's earnings call?",
+   "earnings call meaning",
+   "what managers say on earnings calls",
+   "earnings call explained simply",
+   "what is an earnings conference call",
+   "what is an earnings call",
+   "what is said on an earnings call",
+   "conference call results meaning",
+   "management commentary results",
+   "What happens on an earnings call?"
+  ],
+  "Why is net profit smaller than operating profit?": [
+   "Why is net profit less than operating profit?",
+   "Why is a company's net profit smaller than its operating profit?",
+   "What is operating profit vs net profit?",
+   "operating profit vs net profit",
+   "operating profit aur net profit mein farak",
+   "operating profit meaning",
+   "operating vs net margin",
+   "What is the difference between operating and net profit?",
+   "How does operating profit differ from net profit?",
+   "How is operating profit different from net profit?",
+   "Why is net profit lower than operating profit?",
+   "Operating profit or net profit, which matters?"
   ]
  },
  "B101": {
