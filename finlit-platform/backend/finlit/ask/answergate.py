@@ -3,7 +3,8 @@
 Every figure of a document comes through the website's own routes AS THE MEMBER (ask/gateway.py), so the page's gate (auth/entitlements.redact_section,
 learn/access) has already taken out what the plan does not open: a document cannot show it. But a part taken out looks like a part nobody holds,
 and "FinLit doesn't hold it" would then be untrue. This module says which parts a type of answer loses, and closes the document with one line.
-The line never gives the figure and never says that FinLit has none. Pure: tests/test_answer_gate.py.
+The line never gives the figure and never says that FinLit has none, and it names a part only where FinLit holds it for that company (held(); the
+coordinator, 29 Dec 2026). Pure: tests/test_answer_gate.py.
 
 What is bound to the Gold and Platinum plans and used by an answer (everything else an answer reads is open to all):
   * the P/E at each past year's end (ratios.valuationHistory): valuation, advice;
@@ -24,6 +25,13 @@ def shut(who: Mapping[str, Any]) -> bool:
     return bool(who.get("shut"))
 
 
+def held(who: Mapping[str, Any], part: str) -> bool:
+    """Whether a part closed by the plan may be promised: the server looked in the stored report and it is there for this company (answersend._kept, in
+    who["kept"]). False where it is not, and where that could not be found out. A `who` without that word is taken as the page names it."""
+    kept = who.get("kept")
+    return kept.get(part) is True if isinstance(kept, dict) else True
+
+
 def _pe(who: Mapping[str, Any]) -> float:
     r = who.get("ratios")
     v = (((r if isinstance(r, dict) else {}).get("latest") or {}).get("pe") or {}).get("value")
@@ -40,9 +48,9 @@ def parts(kind: str, who: Sequence[Mapping[str, Any]], dividends: bool = False) 
     out: List[str] = []
     if len(who) == 1 and shut(who[0]):
         name = F.whose(str(who[0].get("short") or who[0].get("name")))
-        if kind in ("valuation", "advice") and _pe(who[0]) > 0:
+        if kind in ("valuation", "advice") and _pe(who[0]) > 0 and held(who[0], "pe"):
             out.append(f"{name} P/E at its {PAST}")
-        if dividends:
+        if dividends and held(who[0], "payout"):
             out.append(f"the part of {name} profit paid out in each past year")
     more = list(dict.fromkeys(str(w.get("short") or w.get("name")) for w in who if w.get("more")))          # a company read twice is named once
     if more:

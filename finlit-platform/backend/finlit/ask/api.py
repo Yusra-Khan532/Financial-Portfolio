@@ -400,9 +400,10 @@ def with_document(handler):
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
                 plain = asked
-                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
+                doc = None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
                                                                         tier="all" if sees_all(ctx) else ctx.plan, showcase=request.app.state.settings.showcase_symbols,
                                                                         page=body.page)
+                return doc if doc is not None or back else await answersend.why_moved(gw, asked, body.symbol)          # what a share did, and that no reason for it is held
             finally:
                 await gw.aclose()
         return answersend.with_doc(resp, make, instead, body.question if body.kind == "question" else "")
@@ -462,7 +463,16 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
     checking = bool(body.check and is_admin and kind == "question")
     from . import explainswitch   # the explained answer shape's release switch, read once for this question (Console > Feature switches)
-    await explainswitch.enter(store.pool)
+
+    async def company_question() -> bool:
+        if kind != "question":
+            return False
+        gw = gateway_of(request, st, ctx)
+        try:
+            return await explainswitch.about_company(gw, question, body.symbol, body.history or ())
+        finally:
+            await gw.aclose()
+    await explainswitch.enter(store.pool, company_question)
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
@@ -602,7 +612,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if kind == "question" and nodata.asks_estimates(question):
         n_e = await used_safe(store.pool, ctx.user_id, month, kind)
         sym = await advice_company(request, st, ctx, question, body.symbol)
-        nd = nodata.reply_for(sym)
+        nd = nodata.reply_for(sym, claims=await nodata.has_claims(store.pool, sym))
         await served(store, "refusal", checking)
 
         async def no_estimates() -> AsyncIterator[bytes]:

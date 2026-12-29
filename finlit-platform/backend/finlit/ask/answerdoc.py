@@ -35,9 +35,10 @@ CELL_ID = re.compile(r"^[a-z][a-z0-9_.]*$")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 MINUS = "\u2212"
 RUPEE = "\u20b9"
+# Scope 1, 2 and 3 and CO2 are names, in that exact form only (the emissions answer; the coordinator's ruling, 28 Dec 2026)
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
 _PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:(?:" + "|".join(MONTHS) + r")[a-z]*[\u2013-])?(?:" + "|".join(MONTHS)
-                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12])\b(?![.,]?\d|\s?%)", re.I)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12]|(?-i:Scope [123]|CO2))\b(?![.,]?\d|\s?%)", re.I)
 
 
 def is_private(doc: Any) -> bool:
@@ -235,6 +236,36 @@ def typed_figure(text: Any) -> Optional[str]:
     left = _PERIOD.sub(" ", REF.sub(" ", str(text or "")))
     m = re.search(r"[" + RUPEE + r"]?\d[\d,.]*\s?%?", left)
     return m.group(0).strip() if m else None
+
+
+# FinLit's company list, only its names with a digit in them (360 One Wam, 3M India): {symbol: the full name, as listed and as the page shows it}.
+# companies.load fills it. A document that named such a company was not sent, its name read as a typed figure (the coordinator's ruling, 28 Dec 2026)
+_DIGIT_NAMES: Dict[str, Tuple[str, ...]] = {}
+
+
+def shown_name(name: str) -> str:
+    """A listed name as the page shows it: "3M India Ltd" is 3M India, "Dixon Technologies (India) Limited" is Dixon Technologies."""
+    name = " ".join(str(name).split())
+    for end in (" Limited", " Ltd.", " Ltd", " (India)"):
+        name = name.removesuffix(end)
+    return name
+
+
+def know_names(listed: Dict[str, str]) -> None:
+    """Takes the company list {symbol: name}."""
+    names = {str(s).upper(): tuple(dict.fromkeys((" ".join(str(n).split()), shown_name(n)))) for s, n in listed.items() if re.search(r"\d", str(n))}
+    _DIGIT_NAMES.clear()
+    _DIGIT_NAMES.update(names)
+
+
+def _names_of(doc: Dict[str, Any]) -> Optional[re.Pattern]:
+    """The full names with a digit of the companies in this document (its subject, its links, its sources' pages), or None."""
+    subject = doc.get("subject") or {}
+    syms = set(str(subject.get("id") or "").split(",")) if subject.get("kind") in ("company", "companies") else set()
+    pages = [*(doc.get("links") or {}).values(), *(x.get("link") for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or [] if isinstance(x, dict))]
+    syms |= {m[1] for m in (re.match(r"/stocks/([A-Z0-9&_-]+)", str(p or "")) for p in pages) if m}
+    names = sorted({n for s in syms for n in _DIGIT_NAMES.get(s, ())}, key=len, reverse=True)
+    return re.compile(r"(?<![\w.,])(?:" + "|".join(re.escape(n) for n in names) + r")(?!\w)", re.I) if names else None
 
 
 def words_in(text: Any, cells: Dict[str, Any]) -> int:
@@ -637,12 +668,13 @@ def validate(doc: Any) -> List[str]:
                 p.append(f"{b['kind']}: a figure without its own source among the block's")
     if any(not re.match(r"/stocks/[A-Z0-9&_-]+$", str(v)) for v in (doc.get("links") or {}).values()):
         p.append("a name's link that is no company page")
+    names = _names_of(doc)
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
             if b["kind"] == "verdict":
                 text = _without_said(doc, b, text)
-            fig = typed_figure(text) if not (b["kind"] == "definition" and where == "example") else None
+            fig = typed_figure(names.sub(" ", text) if names else text) if not (b["kind"] == "definition" and where == "example") else None
             if fig:
                 p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
             if re.search(r"https?://|www\.|\u2026|\.\.\.", text):
