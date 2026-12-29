@@ -395,3 +395,21 @@ def test_the_api_starts_and_stops_the_round_s_task():
     from finlit import api
     src = inspect.getsource(api.create_app)
     assert "quotes_live.keeper(app)" in src and "live_round.cancel()" in src and "quotes_dhan.aclose()" in src
+
+
+async def test_the_first_tick_waits_until_the_api_has_been_up_a_minute(monkeypatch):
+    sleeps, ticks = [], []
+
+    async def fake_sleep(s):
+        sleeps.append(s)
+        if len(sleeps) >= 3:
+            raise asyncio.CancelledError
+
+    async def fake_tick(app, now=None):
+        ticks.append(len(sleeps))
+    monkeypatch.setattr(quotes_live.asyncio, "sleep", fake_sleep)
+    monkeypatch.setattr(quotes_live, "tick", fake_tick)
+    with pytest.raises(asyncio.CancelledError):
+        await quotes_live.keeper(object())
+    assert sleeps[0] == quotes_live.START_DELAY_S == 60.0 and ticks[0] == 2          # no tick before the start delay and the minute's turn
+    assert all(0 < s <= quotes_live.TICK_S + 1 for s in sleeps[1:])

@@ -236,8 +236,12 @@ async def tick(app: Any, now: Optional[datetime] = None) -> Optional[Dict[str, A
         return {"shared": 0, "error": True}
 
 
+START_DELAY_S = 60.0                   # the first tick waits this long after the API starts, so a deploy's start is not loaded
+
+
 async def keeper(app: Any) -> None:
-    """The API's background task: one tick just after the start of every minute. Cancelled at shutdown."""
+    """The API's background task: one tick just after the start of every minute, the first once the API has been up START_DELAY_S."""
+    await asyncio.sleep(START_DELAY_S)
     while True:
         await asyncio.sleep(TICK_S - (time.time() % TICK_S) + 1.0)
         await tick(app)
