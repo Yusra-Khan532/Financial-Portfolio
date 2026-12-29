@@ -55,7 +55,7 @@ import { barFromParams, pageFromParams, sortFromParams, stateParams, type Histor
 import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
 import "../../../styles/screener659p7.css";
-import { LOW_BASE_WORDS, lowBase, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
+import { LOW_BASE_WORDS, lowBase, lowBaseLast, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
 // list stored before the box was renamed still reads "Behind and slowing".
@@ -739,9 +739,9 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const d = q.data, err = q.error;
   // task #659 (C17): a sort covers the whole list, not only the 25 shown: the list is read whole (one call, as Expand does) and paged here
   const longList = !!d && (d.available ?? d.count) > (d.pageSize ?? PAGE_SIZE);
-  // task #659 (fault 14): Strong results places the very-low-base profit growths after the normal figures, over the whole list. N6: Charts pages the whole list
-  const lowBaseList = !!d && d.columns?.some((c) => c.key === "q_profit_yoy") && (d.rows ?? []).some((r) => lowBase(r.q_profit_yoy));
-  const sortAll = (!!sort || !!lowBaseList || (view === "charts" && !p1)) && longList;
+  // N6: Charts pages the whole list. 29 Dec 2026: the very-low-base order is the server's (every page, one numbering); page 1 alone was read whole and put
+  // its seven last, so the table began at number 8 and no page showed the seven
+  const sortAll = (!!sort || (view === "charts" && !p1)) && longList;
   const groupName = route.groups.find((g) => g.id === groupId)?.name ?? null, allRounder = isAllRounder(id) || groupName === AR_GROUP;
   // P10: every row that passes the filters, every column, on one page
   const fullQ = useQuery<PresetDetail, ApiError>({ queryKey: ["preset-full", id, [...chips].sort().join(","), asOn, JSON.stringify(bar), figs.join(",")], enabled: (expand || sortAll || (allRounder && longList)) && !!id, staleTime: 300_000,
@@ -764,7 +764,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const shown = useMemo(() => (banded ? listColumns(defCols, scx, { past, latest: latestOn, own: ownSector }) : gainersColumns(allCols.filter((c) => !HIDDEN.has(c.key) && c.key !== "market_cap"))), [defCols, allCols, scx, past, latestOn, ownSector, banded]);
   const whole = sortAll && fullQ.data ? fullQ.data.rows : null;
   const sorted = useMemo(() => { const xs = sortPresetRows(rowsForTheme(withOwnFields(whole ?? d?.rows ?? [], d?.id ?? null), activeTheme), sort);
-    return sort ? xs : [...xs.filter((r) => !lowBase(r.q_profit_yoy)), ...xs.filter((r) => lowBase(r.q_profit_yoy))]; }, [d, whole, activeTheme, sort]);
+    return sort ? xs : lowBaseLast(xs); }, [d, whole, activeTheme, sort]);
   // SPEC-all-rounders 4: under 640 px the cards show the first ten, then "Show all NN" opens the whole list (read once, like the summary strip)
   const cardRows = useMemo(() => (!allRounder || !fullQ.data ? null : whole ? sorted : sortPresetRows(withOwnFields(fullQ.data.rows, d?.id ?? null), sort)), [allRounder, whole, sorted, fullQ.data, d, sort]);
   const rows = useMemo(() => (whole ? sorted.slice(offset, offset + (d?.pageSize ?? PAGE_SIZE)) : sorted), [whole, sorted, offset, d]);
@@ -916,7 +916,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
           tools={<><input className="psx3-q" type="search" value={bar.q} onChange={(e) => setBar({ ...bar, q: e.target.value })} placeholder="Search company or sector" aria-label="Search the full table" /><FilterMenus d={d} f={{ bar, set: setBar }} onAddRule={route.clear} /></>}
           line={`${past ? onDay : `Latest · ${capFirst(onDay)}`} · ${capFirst(nf(fullQ.data?.available ?? d.available ?? d.count, 0))} companies${every || !banded ? " · Every column" : ""}${nOn ? ` · ${capFirst(nOn)} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
           {!fullQ.data ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label="Loading the full table" />
-            : <Table {...tableProps} cols={fullCols} rows={sortPresetRows(withOwnFields(fullQ.data.rows, d.id), sort)} first={0} />}
+            : <Table {...tableProps} cols={fullCols} rows={sort ? sortPresetRows(withOwnFields(fullQ.data.rows, d.id), sort) : lowBaseLast(withOwnFields(fullQ.data.rows, d.id))} first={0} />}
         </ExpandLayer>)}
       {chart && <ChartPanel key={chart.symbol} row={chart} onClose={() => setChart(null)} onStep={step} />}
     </Frame>);

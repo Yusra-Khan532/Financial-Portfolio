@@ -932,12 +932,27 @@ def _summary(rows: List[dict], table=None, all_rounders: bool = False) -> dict:
     return out
 
 
+LOW_BASE_PCT = 500      # the page's own line (lib/screener659p7.ts): a profit growth this large comes from a year-ago profit close to zero
+
+
+def low_base_last(rows: list, columns: list) -> list:
+    """Task #659 (fault 14, and point 5 of 29 Dec 2026): in a list that shows profit growth, the growths from a very low base come after the normal figures
+    and the whole list is numbered in that order, so every page, the full table and the filters agree. A list with its own top ten keeps its order. The
+    stored rows are not changed."""
+    def low(r):
+        v = r.get("q_profit_yoy")
+        return isinstance(v, (int, float)) and v >= LOW_BASE_PCT
+    if not any(c.get("key") == "q_profit_yoy" for c in columns or []) or any(r.get("top") for r in rows) or not any(low(r) for r in rows):
+        return rows
+    return [{**r, "rank": n} for n, r in enumerate([r for r in rows if not low(r)] + [r for r in rows if low(r)], 1)]
+
+
 def _page(request: Request, body: dict, table=None) -> dict:
     """A screen that is not a Top-10 list and not a theme view pages: `offset` (default 0) and `limit` (default 25, at most EXPORT_MAX) pick rows of the ranked list.
     The answer carries `offset`, `limit`, `available` (rows that can be paged to) and `hasMore`; `count` stays the number of companies that pass."""
     if "pageSize" not in body:
         return body
-    avail = body.get("exportRows") or body["rows"]
+    avail = low_base_last(body.get("exportRows") or body["rows"], body.get("columns"))
     lst = body.get("list") or {}
     new_day = lst.get("date") if lst.get("prev") else None          # the first saved list has no "new": nothing to compare with
     tests = _tests(_bar(request), new_day)
@@ -1237,7 +1252,7 @@ async def export(request: Request, pid: str):
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["Symbol"] + [c["label"] for c in cols])
-    for r in body.get("exportRows", []):
+    for r in low_base_last(body.get("exportRows") or [], cols):      # the file is in the page's order and numbering
         w.writerow([r["symbol"]] + ["" if r.get(c["key"]) is None else r[c["key"]] for c in cols])
     w.writerow([])
     w.writerow([DISCLAIMER + f" {p.name}, as of {body['asOf']}."])

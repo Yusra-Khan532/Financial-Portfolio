@@ -54,6 +54,10 @@ export function withUnit(v: number, u: Unit, d = 1): string {
 export const LOW_BASE_PCT = 500;
 export const lowBase = (v: unknown): boolean => typeof v === "number" && Number.isFinite(v) && v >= LOW_BASE_PCT;
 export const LOW_BASE_WORDS = "from a very low base";
+/** The very-low-base profit growths after the normal figures. The server orders and numbers a paged list this way (presets/api.low_base_last); this keeps
+ *  the order for a list that comes in one piece. */
+export const lowBaseLast = <T extends Record<string, unknown>>(rows: T[]): T[] =>
+  [...rows.filter((r) => !lowBase(r.q_profit_yoy)), ...rows.filter((r) => lowBase(r.q_profit_yoy))];
 
 /** Fault 61: one name for the index and one for the first Prism part, wherever the screener writes them. */
 export const oneTerm = (s: string): string => s.replace(/\bNifty 500\b/g, "NIFTY 500").replace(/\bGrowth & Profitability\b/g, "Growth");

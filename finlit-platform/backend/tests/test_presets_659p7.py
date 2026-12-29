@@ -83,3 +83,21 @@ async def test_the_menu_carries_the_day_of_the_trend_scores_of_its_newest_list(m
     m = await api._build_menu(object(), "advanced", True)
     assert (m["asOf"], m["trendAsOf"]) == ("2026-12-28", "2026-12-23")
     assert (await api._build_menu(object(), "advanced", False))["trendAsOf"] is None
+
+
+def test_every_company_of_a_paged_list_with_very_low_bases_is_on_exactly_one_page():
+    """29 Dec 2026 (point 5): Strong results showed 312 of 319 companies over 13 pages; the seven with a very low base (ranks 1 to 7) were on none."""
+    from types import SimpleNamespace
+
+    from starlette.datastructures import QueryParams
+
+    from finlit.presets import api
+    stored = [{"symbol": f"S{i}", "rank": i, "q_profit_yoy": 9000 - i if i <= 7 else 400 - i} for i in range(1, 61)]
+    body = {"id": "strong-results", "pageSize": 25, "columns": [{"key": "q_profit_yoy"}], "rows": stored[:25], "exportRows": stored, "count": 60}
+    pages = [api._page(SimpleNamespace(query_params=QueryParams({"offset": str(o)})), body)["rows"] for o in (0, 25, 50)]
+    seen = [r["symbol"] for p in pages for r in p]
+    assert seen == [f"S{i}" for i in range(8, 61)] + [f"S{i}" for i in range(1, 8)]
+    assert [r["rank"] for p in pages for r in p] == list(range(1, 61))
+    assert stored[0]["rank"] == 1 and stored[0]["symbol"] == "S1"      # the saved rows stay as they were
+    top = [{**r, "top": i < 10} for i, r in enumerate(stored)]
+    assert api.low_base_last(top, body["columns"]) is top and api.low_base_last(stored, [{"key": "price"}]) is stored
