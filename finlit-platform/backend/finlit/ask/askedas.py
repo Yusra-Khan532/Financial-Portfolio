@@ -401,6 +401,10 @@ def find(question: str) -> Optional[Tuple[str, str]]:
     if top[0] >= 1.0 - 1e-9:
         if second >= 1.0 - 1e-9:
             own = [r for r in ranked if r[0] >= 1.0 - 1e-9 and (r[1], r[2]) not in _SECOND]
+            if len(own) > 1:                              # rows told apart only by what is asked of the same thing: "why do companies skip
+                asked = _asks_by(question)                # dividends" is the why row, "Can a company skip a dividend?" the can row (the
+                same = [r for r in own if asked and _asks_by(r[3]) == asked]   # coordinator, 30 Dec 2026)
+                own = same if len(same) == 1 else own
             if len(own) != 1:
                 return None                               # two rows say it word for word: not clear which
             top = own[0]                                  # the asked-as file's own row before a Glossary term or pack row saying the same
@@ -412,6 +416,15 @@ def find(question: str) -> Optional[Tuple[str, str]]:
     if top[0] < 1.0 - 1e-9 and len(parts) > 1 and any(not scored(p) or scored(p)[0][1:3] != top[1:3] or scored(p)[0][0] < ACCEPT for p in parts):
         return None                                       # two things asked: each must reach this row ("... and where should I keep it?")
     return top[1], top[2]
+
+
+_ASKS_BY = re.compile(r"^\s{0,3}(why|how|what|when|where|which|who|can|could|is|are|does|do|should|will)\b", re.I)
+
+
+def _asks_by(text: str) -> str:
+    """The word a question asks by ("why", "can", "how" ...), or ""; "does" and "do" are one. String work only."""
+    m = _ASKS_BY.match(_norm(text))
+    return {"does": "do", "are": "is", "could": "can"}.get(m.group(1).lower(), m.group(1).lower()) if m else ""
 
 
 def _parts(question: str) -> List[str]:
@@ -463,15 +476,19 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
         from .ladder import economy_docs
         sure = (found is not None and bool(rows) and rows[0][3] >= MEANING_SURE and _norm(rows[0][2]) == _norm(found[1])
                 and not _asked_left(q, found[0], found[1]))
-        if economy_docs(q) and not last_try and not sure:
+        listed = found is None and _listed(q, find(q))  # the asked-as file lists this very wording under its row: that choice stands over an
+                                                        # economy page, "its" and the advice guard (the coordinator, 30 Dec 2026: BHB-028,
+                                                        # BHB-031, BCO-042); "Should I buy X?" is listed under no row and keeps the advice line
+        if economy_docs(q) and not last_try and not sure and not listed:
             return q                                  # an economy page answers it (MFD-23, the income tax page's rates): as today; a row the
                                                       # meaning search is sure of, with nothing asked left over, is served (30 Dec 2026, point 2:
                                                       # "do i pay tax if my shares are in loss" is "Is tax due on shares sold at a loss?")
-        if _NEXT_ASKED.search(q) or _POINTS.search(q) or (found is None and _POINTS_ITS.search(q)):
+        if _NEXT_ASKED.search(q) or _POINTS.search(q) or (found is None and _POINTS_ITS.search(q) and not listed):
             return q                                  # a next date (#2900 o) or a page pointed at: as today
         got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
         asks = " ".join(p for p in _parts(q) if not _WHY_IT_MATTERS.match(p))   # "why should I care" asks the entry's own why, not advice
-        if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not re.match(r"\s*how (?:many|much)\b", q, re.I):
+        if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not re.match(r"\s*how (?:many|much)\b", q, re.I) \
+                and not listed:
             return q                                  # advice (the advice guard's), unless the row itself asks it ("How long should money
                                                       # stay in shares?": its answer describes, batch 20 BHA-004)
         if (got and _MEANING_NOW.search(q) and not _MEANING_NOW.search(got[1]) and not _listed(q, got) and not _meaning_asked(q)
@@ -494,6 +511,12 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
                 return q                              # the row must be one the pack serves
             if branch_rules() and _asked_direction(q, got[1] + " " + re.split(r"(?<=[.!?])\s", served[0][4] + " ", maxsplit=1)[0]) is False:
                 return q                              # the row's answer says the other direction ("helps" for "hurt"; 30 Dec 2026, point 4)
+        if got and (got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":")):
+            from .cards import term_of as _term
+            from .ladder import _asked_direction, branch_rules
+            entry = _term(re.sub(r"^What is (.+)\?$", r"\1", got[1]))
+            if branch_rules() and entry and _asked_direction(q, got[1] + " " + str(entry.get("meaning") or "")) is False:
+                return q                              # an attached wording, too: the meaning says the other direction (point 4)
     except Exception:
         return q
     return got[1] if got else q

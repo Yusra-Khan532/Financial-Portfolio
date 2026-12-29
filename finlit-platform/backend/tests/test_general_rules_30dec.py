@@ -134,3 +134,21 @@ def test_9_a_noun_phrase_keeps_its_capitals(on):
 
 def test_9_off_as_before(off):
     assert answergeneral._tidy_not_held("FinLit doesn't hold better for tax ELSS or PPF.") == "FinLit doesn't hold better for tax ELSS or PPF."
+
+
+def test_rows_told_apart_by_what_is_asked_of_the_same_thing():
+    """The coordinator (30 Dec 2026): two rows whose wordings say the same words (skip / never pay / refuse a dividend) are told apart by
+    the word each asks by (why / can)."""
+    assert askedas._asks_by("why do companies skip dividends") == "why"
+    assert askedas._asks_by("Can a company skip a dividend?") == "can"
+    assert askedas._asks_by("Does a company pay?") == askedas._asks_by("do companies pay") == "do"
+    assert askedas._asks_by("dividends skipped") == ""
+
+
+def test_a_listed_wording_stands_over_the_economy_page_its_and_the_advice_guard(on, monkeypatch):
+    """The asked-as file's own wording under a row is served (BHB-028, BHB-031, BCO-042); "Should I buy X?" is listed under none."""
+    monkeypatch.setattr(askedas, "find", lambda q: ("B1", "Is it better to repay a loan or invest the money?"))
+    monkeypatch.setattr(askedas, "_listed", lambda q, got: q == "Should I pay off my loan or invest?")
+    monkeypatch.setattr(ladder, "_faq_rows", lambda pred: [("t", "p", "d", "Is it better to repay a loan or invest the money?", "It depends.")])
+    assert askedas.asked_as("Should I pay off my loan or invest?") == "Is it better to repay a loan or invest the money?"
+    assert askedas.asked_as("Should I buy Reliance?") == "Should I buy Reliance?"
