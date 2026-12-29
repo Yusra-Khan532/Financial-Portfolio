@@ -17,6 +17,7 @@ import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
 import { HundredChart, ProfitBridge } from "./ProfitCharts";
 import { bridge, type PlRows } from "./plBridge";
 import { capFirst } from "../lib/dots";
+import { revenueForRatios } from "./sanityNotes789";   // task #940: no growth to or from a zero revenue
 
 type N = number | null;
 export type Stats = {
@@ -142,7 +143,7 @@ export function PlCharts({ f }: { f?: Financials }) {
   // developer file 42: the steps add up (plBridge: operating costs are revenue less operating profit; "expenses" is total expenses)
   const steps = bridge(rows, last);
   const chg = (a: N[]) => a.map((x, i) => (i && x != null && a[i - 1] ? ((x - (a[i - 1] as number)) / Math.abs(a[i - 1] as number)) * 100 : null)).slice(1);
-  const growth: [string, N[]][] = [["Revenue", rev], ["Total expenses", exp], ["Operating profit", op], ["Other income", oi], ["Interest", fin], ["Depreciation", dep], ["Profit before tax", pbt], ["Tax", tax], ["Net profit", np], ["EPS", eps]];
+  const growth: [string, N[]][] = [["Revenue", revenueForRatios(rev)], ["Total expenses", exp], ["Operating profit", op], ["Other income", oi], ["Interest", fin], ["Depreciation", dep], ["Profit before tax", pbt], ["Tax", tax], ["Net profit", np], ["EPS", eps]];
   // developer file 43 (founder, 27 Nov 2026: "put profit and loss in charts into 3 tabs so that it reduces the length of the page"): the three charts are the
   // report's view tabs, one at a time (they stood one under the other, about 1,640 px on a desktop)
   return (

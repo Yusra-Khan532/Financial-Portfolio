@@ -80,5 +80,5 @@ def test_a_404_on_a_real_session_stays_a_failed_day(folder, monkeypatch):
 
 def test_the_job_passes_the_one_holiday_list_to_fetch_nse(monkeypatch):
     assert "2026-12-25" in sj.listed_holidays().split(",")
-    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2027-01-26")
-    assert "2027-01-26" in sj.listed_holidays().split(",")
+    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2027-01-27")  # 27 Dec 2026 (for #899, the coordinator's written OK): moved from 26 Jan 2027, now in the code's list, where it no longer proved the environment path; same assertion
+    assert "2027-01-27" in sj.listed_holidays().split(",")

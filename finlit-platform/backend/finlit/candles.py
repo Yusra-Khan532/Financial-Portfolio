@@ -76,6 +76,9 @@ def merge(provider: Any, candles: List[dict]) -> Dict[str, List[dict]]:
 ACTIONS: Dict[str, List[tuple]] = {
     "TECHM": [("2026-11-30", 2.0, "1:1 bonus, record date 30 Nov 2026")],
     "SPAL": [("2026-12-10", 5.0, "1:5 split, record date 10 Dec 2026")],
+    # 28 Dec 2026 (task #942): both read in the company's own filing to NSE. The page showed 56.03 -> 21.61 and 602.55 -> 134.16 as one day's fall
+    "VGL": [("2026-11-27", 2.5, "split Rs 5 to Rs 2, record date 27 Nov 2026")],
+    "KAPSTON": [("2026-12-10", 5.0, "split Rs 5 to Re 1, record date 10 Dec 2026")],
 }
 ACTION_DAYS = 15        # the stored fall may sit a few sessions from the record date (the ex-date, a late load)
 ACTION_FIT = 0.15       # the fall must be within 15% of the action's ratio

@@ -257,6 +257,16 @@ def _ai_outside_on_as_the_tests_were_written():
     ai_modes.reset()
 
 
+@pytest.fixture(autouse=True)
+def _fresh_p1_switches():
+    """The phase 1 switches (finlit/p1_flags.py) are remembered for 20 seconds in the process: each test starts without that memory. 27 Dec 2026:
+    test_p1_flags_621's made-up switches answered test_track_record_621, which ran within those 20 seconds, and its page was a 404."""
+    from finlit import p1_flags
+    p1_flags.reset()
+    yield
+    p1_flags.reset()
+
+
 TEST_BUDGETS = {"claude": 1000.0, "openai": 1000.0, "perplexity": 1000.0}
 TEST_BUDGET = {"on": True}
 
