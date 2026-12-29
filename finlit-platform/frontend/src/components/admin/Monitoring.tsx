@@ -55,6 +55,7 @@ export function Monitoring() {
         <h2>Load test (k6)</h2>
         {m.k6 ? <p className="muted">Last {m.k6.run} run {when(m.k6.at)}: <b>{m.k6.passed ? "passed its limits" : "missed its limits"}</b> · {m.k6.requests.toLocaleString("en-IN")} requests{m.k6.vus != null ? ` from ${m.k6.vus} virtual visitors` : ""} · 95% answered within {m.k6.p95Ms != null ? `${Math.round(m.k6.p95Ms)} ms` : "—"} · Errors {m.k6.errorPct != null ? `${m.k6.errorPct}%` : "—"}.{m.k6.runUrl && <> <a href={m.k6.runUrl} target="_blank" rel="noreferrer">Open the run<ExtMark /></a></>}</p>
           : <p className="muted">No load test has reported yet. The smoke test runs every night and the fuller one on Sunday night.</p>}
+        {m.k6?.pages && Object.keys(m.k6.pages).length > 0 && <p className="muted">By page (95% within, slowest): {Object.entries(m.k6.pages).map(([page, f]) => `${page} ${f.p95Ms != null ? `${Math.round(f.p95Ms)} ms` : "—"}, ${f.maxMs != null ? `${Math.round(f.maxMs)} ms` : "—"}`).join(" · ")}.</p>}
       </section>
       <section className="card acct-c">
         <h2>Uptime Kuma</h2>

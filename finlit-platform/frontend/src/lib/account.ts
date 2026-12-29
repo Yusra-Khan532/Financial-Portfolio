@@ -66,7 +66,8 @@ export type MonCheck = { key: string; name: string; group: string; up: boolean |
 export type Monitoring = { checks: MonCheck[]; note: string | null; incidents: { name: string; type: string; at: string }[]; failingJobs: string[];
   outside: { ok: boolean; status: number | null; ms: number | null; version: string | null; failsInARow: number; at: string } | null;
   outsideRecent: { ok: boolean; at: string }[];
-  k6: { run: string; passed: boolean; requests: number; p95Ms: number | null; avgMs: number | null; errorPct: number | null; vus: number | null; runUrl: string | null; at: string } | null;
+  k6: { run: string; passed: boolean; requests: number; p95Ms: number | null; avgMs: number | null; errorPct: number | null; vus: number | null; runUrl: string | null; at: string;
+    pages?: Record<string, { p95Ms: number | null; maxMs: number | null }> | null } | null;   // 27 Dec 2026: each page's p95 and max
   kumaUrl: string | null; asOf: string };
 export const adminMonitoring = () => apiGet<Monitoring>("/api/admin/monitoring");
 export const adminHealth = () => apiGet<DataHealth>("/api/admin/data-health");
