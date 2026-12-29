@@ -5341,6 +5341,39 @@ def own_sector_only(lines: Sequence[str], question: str) -> List[str]:
     return out if any(x.startswith("- ") for x in out) else [x for x in out if not x.startswith("- ")]
 
 
+_SILVER_ASKED = re.compile(r"\bsilver(?:'s)? (?:prices?|rates?)\b|\bprices? of silver\b|\bhow (?:is|are) silver\b|\bsilver (?:doing|moving)\b", re.I)
+_SILVER_MOVE = re.compile(r"\bIn ((?:January|February|March|April|May|June|July|August|September|October|November|December) (?:19|20)\d{2}) [^;]{0,60}?"
+                          r"\b(fell|rose)\b[^;]{0,30}? from ([A-Z][a-z]{2,8}) and silver (about |nearly |almost )?(\d{1,3}(?:\.\d{1,2})?)%(\s\([^()]{2,120}\))?")
+
+
+def silver_lines(question: str) -> Optional[Tuple[Optional[str], List[str]]]:
+    """#2900 (the coordinator, 29 Dec 2026): "How are silver prices doing?" opens with a whole sentence naming silver and its newest held
+    move, with its date ("Silver fell about 17% in November 2026 from October (World Bank Pink Sheet, ...)."), cited to its page; when no move
+    is held, (the gap "FinLit doesn't hold a silver price.", what drives silver's price). None for a question not about silver's price or a
+    company's silver. Pure apart from the pack: tested."""
+    q = " ".join(str(question or "").split())
+    if not _SILVER_ASKED.search(q) or re.search(r"\b(?:company|companies|share|shares|stock|profit|revenue|Hindustan Zinc|Vedanta)\b", q, re.I):
+        return None
+    moves, drivers = [], []
+    for f in _pack_faqs():
+        for sent in sentences(f[4], "A-Z₹0-9", ".!?"):
+            m = _SILVER_MOVE.search(sent)
+            if m:
+                about = m.group(4) or ""
+                said = f"Silver {m.group(2)} {about}{m.group(5)}% in {m.group(1)} from {m.group(3)}{m.group(6) or ''}."
+                moves.append((_dt.datetime.strptime(m.group(1), "%B %Y"), f, said))
+            elif re.match(r"^Silver is\b", sent) and re.search(r"\bprice\b", sent):
+                drivers.append((f, sent))
+    plain = lambda f, t: [re.sub(r"^- \*\*[^*]{1,300}\*\*\s", "- ", x) for x in _row_line(f, t)[1:]]    # noqa: E731  no FAQ frame
+    if moves:
+        _, f, said = max(moves, key=lambda x: x[0])
+        why = plain(*drivers[0]) if drivers else []                                # then what drives silver's price
+        return None, ["From FinLit Learn:", *plain(f, said), *why]
+    if drivers:
+        return "FinLit doesn't hold a silver price.", ["From FinLit Learn:", *plain(*drivers[0])]
+    return "FinLit doesn't hold a silver price.", []
+
+
 def _learn_page_of(line: str) -> str:
     """The Learn page a line cites ("Union Budget"), or "". Pure."""
     m = re.search(r"\(FinLit Learn: ([^›()]{2,80}?) (?:›|·)", str(line or ""))
@@ -7252,6 +7285,8 @@ def own_row_reply(question: str, said: str = "") -> Optional[Dict[str, Any]]:
             return None                           # a ranking has its own rule; a meaning already given stands, but for the question's own row
         pair = len(facts) == 2 and bool(_DIFF_ASKED.search(question or ""))      # a difference: both sides' meanings side by side
         shaped = None if pair else explain.compose(question, lines)
+        if pair:                                      # side by side, each its meaning alone: no FAQ question framed between them
+            facts = [re.sub(r"^- \*\*[^*]{1,300}\*\*\s", "- ", x) for x in facts]
         text = "\n".join(facts) if pair else ("\n".join(shaped["lines"]).strip() if shaped else _no_dash("\n".join(facts)))
         text = drop_asked(question, text)
         calls = [("search_documents", {"query": question[:200]})]
@@ -7416,7 +7451,13 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             placed = place_lines(question, lines, searched) if not who else None      # a state's economy: not held, India's after it
             if placed is not None:
                 place_gap, lines, held_kept, not_asked = placed[0], placed[1], True, []
-            row = row_answer(question) if not who and placed is None else []
+            metal = silver_lines(question) if not who and placed is None else None
+            if metal is not None:                      # silver's newest held move, named, or "doesn't hold a silver price" (#2900)
+                gap_line, lines = metal
+                if gap_line:
+                    place_gap = gap_line
+                held_kept, not_asked = True, []
+            row = row_answer(question) if not who and placed is None and metal is None else []
             if row and all(diff_sides(question)):      # a difference: both sides' rows side by side, as own_row_reply gives them
                 paired = own_row_reply(question)
                 if paired is not None:

@@ -433,7 +433,7 @@ def test_a_difference_reaches_both_rows_side_by_side():
     got = ladder.pack_answer("What is the difference between T+0 and T+1?")
     assert len(got) == 3 and "› What is T+0 settlement?" in got[1] and "› What is T+1 settlement" in got[2]
     reply = ladder.own_row_reply("What is the difference between T+0 and T+1?")
-    assert reply["rung"] == "data" and reply["text"].count("- **") == 2
+    assert reply["rung"] == "data" and reply["text"].count("\n- ") == 1 and reply["text"].startswith("- ")   # two meanings, side by side
 
 
 def test_a_fund_manager_change_is_the_row_s_own_sentence():
@@ -590,3 +590,30 @@ def test_when_it_last_changed_is_answered_by_the_date_given(monkeypatch):
 def test_the_new_rows_are_switch_on_only(monkeypatch, q):
     monkeypatch.setenv("ASK_EXPLAIN", "off")
     assert ladder.row_answer(q) == [] or ladder.pack_answer(q) == ladder._pack_answer(q)
+
+
+def test_silver_s_price_asked_opens_with_silver_and_its_newest_held_move(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    gap, lines = ladder.silver_lines("How are silver prices doing?")
+    facts = [x for x in lines if x.startswith("- ")]
+    assert gap is None and "Silver fell about 17% in November 2026 from October" in facts[0]
+    assert "Silver is both a precious metal and an industrial one" in facts[1]          # then what drives it
+    assert ladder.silver_lines("How did Hindustan Zinc's silver sales do?") is None      # a company's silver: not this rule
+
+
+def test_with_no_silver_move_held_the_price_is_said_not_held_then_what_drives_it(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    import re
+    faqs = [(*f[:4], re.sub(r"In November 2026 gold fell[^.]*\.[^.]*\.[^.]*\.", "", f[4])) for f in ladder._pack_faqs()]
+    assert not any("and silver about" in f[4] for f in faqs)
+    monkeypatch.setattr(ladder, "_pack_faqs", lambda: faqs)
+    gap, lines = ladder.silver_lines("What is the silver price?")
+    assert gap == "FinLit doesn't hold a silver price."
+    assert lines and "Silver is both a precious metal" in lines[1]
+
+
+def test_a_difference_reply_puts_both_meanings_side_by_side_with_no_faq_question_between(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    lines = ladder.own_row_reply("What is the difference between T+0 and T+1?")["text"].split("\n")
+    assert len(lines) == 2 and lines[0].startswith("- T+0 settlement, or same-day settlement") and lines[1].startswith("- T+1 settlement means")
+    assert "**" not in "\n".join(lines)
