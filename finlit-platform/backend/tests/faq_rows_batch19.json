@@ -1,0 +1,1247 @@
+{
+ "rows": [
+  {
+   "id": "BGF-005",
+   "home": "B98",
+   "q": "What is a DP ID and client ID?",
+   "alt": [
+    "What is a DP ID?",
+    "What is a client ID in a demat account?",
+    "Where do I find my DP ID and client ID?"
+   ],
+   "facts": [
+    "identifies the depository participant",
+    "demat account number",
+    "NSDL or CDSL"
+   ],
+   "first": "A DP ID identifies the depository participant, the bank or broker through which a demat account is opened, and a client ID identifies the investor's own account with that participant; together they make up the demat account number."
+  },
+  {
+   "id": "BGF-008",
+   "home": "B98",
+   "q": "What is a nominee in a demat account, and why add one?",
+   "alt": [
+    "What is a nominee in a demat account?",
+    "Why should I add a nominee to my demat account?",
+    "How do I add a nominee to my demat account?"
+   ],
+   "facts": [
+    "whom to pass the shares to",
+    "held nowhere on FinLit"
+   ],
+   "first": "A nominee is the person a demat account holder names to receive the shares in the account if the holder dies; naming one tells the depository participant whom to pass the shares to."
+  },
+  {
+   "id": "BGF-011",
+   "home": "B98",
+   "q": "What is a discount broker?",
+   "alt": [
+    "What is a discount stockbroker?",
+    "Discount broker vs full-service broker: what is the difference?",
+    "What is a full-service broker?"
+   ],
+   "facts": [
+    "low flat fee per order",
+    "full-service broker",
+    "held nowhere on FinLit"
+   ],
+   "first": "A discount broker is a stockbroker that charges a low flat fee per order, or none on some trades, and offers trading mainly through an app or website with little or no research or advice."
+  },
+  {
+   "id": "BGF-012",
+   "home": "B98",
+   "q": "How do I transfer shares from one demat account to another?",
+   "alt": [
+    "How do I move shares to another demat account?",
+    "How do I transfer shares between demat accounts?",
+    "How do I move shares to my new broker's demat account?"
+   ],
+   "facts": [
+    "delivery instruction slip",
+    "without being sold",
+    "off-market transfer",
+    "held nowhere on FinLit"
+   ],
+   "first": "Shares are moved between demat accounts by asking the depository participant of the account they leave to transfer them, with a delivery instruction slip, on paper or online, giving the receiving account's DP ID and client ID."
+  },
+  {
+   "id": "BGF-022",
+   "home": "B98",
+   "q": "Why didn't my order get executed?",
+   "alt": [
+    "Why was my order not executed?",
+    "Why is my share order not executed?",
+    "Why did my limit order not get filled?"
+   ],
+   "facts": [
+    "no one on the other side traded at its price",
+    "upper or lower circuit",
+    "order book"
+   ],
+   "first": "An order goes unexecuted when no one on the other side traded at its price: a limit order to purchase waits until a seller offers at that price or lower."
+  },
+  {
+   "id": "BGF-023",
+   "home": "B98",
+   "q": "What is an after market order (AMO)?",
+   "alt": [
+    "What is an AMO order?",
+    "Can I place an order after market hours?",
+    "What is an AMO in the share market?"
+   ],
+   "facts": [
+    "outside trading hours",
+    "9:15 am to 3:30 pm IST",
+    "A limit price keeps an AMO"
+   ],
+   "first": "An after market order (AMO) is an order placed with a broker outside trading hours, which the broker sends to the exchange when the next session opens; it is then treated like any other order placed at that time."
+  },
+  {
+   "id": "BGF-052",
+   "home": "B77",
+   "q": "What does it mean when a share trades at a premium?",
+   "alt": [
+    "What does trading at a premium mean?",
+    "What does a premium to peers mean for a share?",
+    "Why does a share trade at a premium to others?"
+   ],
+   "facts": [
+    "above a reference",
+    "a 60% premium",
+    "not a measure of quality"
+   ],
+   "first": "A share is said to trade at a premium when its price is above a reference: its valuation multiple is higher than similar companies', or its price is above its book value per share, or, after an IPO, it lists above its issue price."
+  },
+  {
+   "id": "BGF-063",
+   "home": "B93",
+   "q": "What happens to shareholders in a merger?",
+   "alt": [
+    "What is a swap ratio in a merger?",
+    "What happens to my shares in a merger?",
+    "How does a swap ratio work in a merger?"
+   ],
+   "facts": [
+    "swap ratio",
+    "150 new shares",
+    "seven working days"
+   ],
+   "first": "In a merger, holders of the company being absorbed get shares of the combined company in exchange, at a swap ratio set in the scheme of arrangement, and holders of the acquiring company keep their shares in the larger company."
+  },
+  {
+   "id": "BGF-074",
+   "home": "B93",
+   "q": "How do I check IPO allotment status?",
+   "alt": [
+    "How can I check my IPO allotment?",
+    "Where do I check IPO allotment status?",
+    "When is IPO allotment status out?"
+   ],
+   "facts": [
+    "registrar",
+    "by T+1",
+    "by T+2",
+    "held nowhere on FinLit"
+   ],
+   "first": "IPO allotment status is checked on the website of the issue's registrar, named in the offer document, by PAN or application number, or on the stock exchange's site."
+  },
+  {
+   "id": "BGF-079",
+   "home": "B93",
+   "q": "What is the retail quota in an IPO?",
+   "alt": [
+    "What is the retail portion in an IPO?",
+    "How much of an IPO is reserved for retail investors?",
+    "What is the IPO quota for small investors?"
+   ],
+   "facts": [
+    "up to ₹2 lakh",
+    "at least 35% of the net offer",
+    "at most 10%",
+    "regulation 32(1)"
+   ],
+   "first": "The retail quota is the share of an IPO set aside for retail individual investors, individuals applying for up to ₹2 lakh."
+  },
+  {
+   "id": "BGF-082",
+   "home": "B93",
+   "q": "Can allotted IPO shares be sold on their first trading day?",
+   "alt": [
+    "Can I exit IPO shares on the first day of trading?",
+    "Can allotted IPO shares be sold on the first day?",
+    "Can I make a sale of IPO shares on listing day?"
+   ],
+   "facts": [
+    "by T+2",
+    "on T+3",
+    "special pre-open session",
+    "taxed at 20%"
+   ],
+   "first": "Yes: shares allotted in an IPO reach the demat account by T+2, the second working day after the issue closes, and the exchange lists them on T+3."
+  },
+  {
+   "id": "BGF-094",
+   "home": "B91",
+   "q": "Can I stop my SIP anytime?",
+   "alt": [
+    "How do I stop a SIP?",
+    "Is there a penalty for stopping a SIP?",
+    "What happens to my units if I stop my SIP?"
+   ],
+   "facts": [
+    "units already bought remain in the fund",
+    "not a redemption",
+    "may still be debited"
+   ],
+   "first": "A SIP can be stopped at any time by cancelling the instruction with the fund house or the platform it was started through; the units already bought remain in the fund and keep rising or falling with the fund until they are redeemed."
+  },
+  {
+   "id": "BGF-095",
+   "home": "B91",
+   "q": "What happens if I miss a SIP instalment?",
+   "alt": [
+    "What if my SIP instalment fails?",
+    "What happens if a SIP payment bounces?",
+    "Is there a penalty for a missed SIP?"
+   ],
+   "facts": [
+    "buys no units that month",
+    "₹50,000 in the year instead of ₹60,000",
+    "held nowhere on FinLit"
+   ],
+   "first": "A missed SIP instalment buys no units that month: if the bank account lacks money on the debit date, the instalment fails, and the units already bought are unaffected."
+  },
+  {
+   "id": "BGF-096",
+   "home": "B91",
+   "q": "What are STP and SWP in mutual funds?",
+   "alt": [
+    "What is an STP in mutual funds?",
+    "What is an SWP in mutual funds?",
+    "STP vs SWP: what is the difference?"
+   ],
+   "facts": [
+    "systematic transfer plan",
+    "systematic withdrawal plan",
+    "over 12 months",
+    "redeems units"
+   ],
+   "first": "An STP, a systematic transfer plan, moves a fixed amount at set intervals from one fund of a fund house to another, often from a liquid or debt fund into an equity fund."
+  },
+  {
+   "id": "BGF-098",
+   "home": "B91",
+   "q": "How do I redeem my mutual fund units?",
+   "alt": [
+    "How do I redeem a mutual fund?",
+    "How do I withdraw money from a mutual fund?",
+    "How do I take money out of my mutual fund?"
+   ],
+   "facts": [
+    "redemption request",
+    "less any exit load",
+    "held nowhere on FinLit"
+   ],
+   "first": "To withdraw money from a mutual fund, the units are redeemed by placing a redemption request with the fund house, on its website or app, or through the platform, broker or distributor they were bought through, for an amount or a number of units."
+  },
+  {
+   "id": "BGF-107",
+   "home": "B98",
+   "q": "What are the annual charges on a demat account?",
+   "alt": [
+    "What is the annual maintenance charge on a demat account?",
+    "How much does a demat account cost a year?",
+    "What is the AMC on a demat account?"
+   ],
+   "facts": [
+    "annual maintenance charge",
+    "depository participant sets",
+    "held nowhere on FinLit"
+   ],
+   "first": "A demat account's annual charge, often called the annual maintenance charge (AMC), is a yearly fee the depository participant sets for keeping the account; it differs from one participant to another, and some charge none in the first year."
+  },
+  {
+   "id": "BGF-115",
+   "home": "B58",
+   "q": "What is digital gold?",
+   "alt": [
+    "What is digital gold, and how does it work?",
+    "Is digital gold the same as a gold ETF?",
+    "How does buying gold online in an app work?"
+   ],
+   "facts": [
+    "vault on the buyer's behalf",
+    "contract with a private seller",
+    "held nowhere on FinLit"
+   ],
+   "first": "Digital gold is gold bought online in small amounts through an app or website, with the seller holding the matching physical gold in a vault on the buyer's behalf."
+  },
+  {
+   "id": "BGF-122",
+   "home": "B92",
+   "q": "What is a corporate FD (fixed deposit)?",
+   "alt": [
+    "What is a corporate fixed deposit?",
+    "Corporate FD vs bank FD: what is the difference?",
+    "Is a corporate FD safe?"
+   ],
+   "facts": [
+    "credit risk",
+    "not covered by DICGC's deposit insurance",
+    "₹1,27,729",
+    "₹1,22,504"
+   ],
+   "first": "A corporate fixed deposit, or company fixed deposit, is a deposit placed with a company, often a non-banking financial company, for a fixed period at a fixed rate, like a bank FD."
+  },
+  {
+   "id": "BGF-131",
+   "home": "B42",
+   "q": "What does the RBI do as India's central bank?",
+   "alt": [
+    "What is the RBI's role as India's central bank?",
+    "What are the functions of the RBI, India's central bank?",
+    "What does India's central bank, the RBI, do?"
+   ],
+   "facts": [
+    "4% target",
+    "manages the government's borrowing",
+    "6.00% from 4 Dec 2026"
+   ],
+   "first": "The RBI, the Reserve Bank of India, is India's central bank: the RBI sets the repo rate to keep inflation near its 4% target, manages the cash in the banking system, regulates banks, manages the government's borrowing and holds India's foreign exchange reserves."
+  },
+  {
+   "id": "BGF-136",
+   "home": "B81",
+   "q": "What is the Union Budget of the Indian government?",
+   "alt": [
+    "What is the Union Budget of the government of India?",
+    "What happens in the Union Budget of the Indian government?",
+    "Why does the Indian government's Union Budget matter?"
+   ],
+   "facts": [
+    "April to March",
+    "1 Feb 2027",
+    "receipts other than borrowing"
+   ],
+   "first": "The Union Budget is the central government's yearly statement of what it expects to receive and spend in the coming financial year, April to March, with the tax changes and borrowing that go with it."
+  },
+  {
+   "id": "BGF-147",
+   "home": "B81",
+   "q": "What are PSU stocks?",
+   "alt": [
+    "What is a PSU stock?",
+    "Which companies count as PSU stocks?",
+    "What does PSU mean in the share market?"
+   ],
+   "facts": [
+    "more than half the shares",
+    "banks, oil, power, defence and mining",
+    "disinvestment"
+   ],
+   "first": "PSU stocks are shares of listed public sector undertakings, companies in which the central government, or a state government, holds more than half the shares, directly or through other government companies; they span banks, oil, power, defence and mining."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "How do I open a demat account?",
+   "held_reached",
+   "B98 \"How do I buy my first share: demat, trading account and broker?\""
+  ],
+  [
+   2,
+   "What is the difference between a demat account and a trading account?",
+   "held_reached",
+   "B98 \"How do I buy my first share: demat, trading account and broker?\""
+  ],
+  [
+   3,
+   "Can I have more than one demat account?",
+   "not_held_left_out",
+   "no open official text on how many demat accounts one person may hold"
+  ],
+  [
+   4,
+   "What documents do I need to start investing in shares?",
+   "held_reached",
+   "B98 \"How do I buy my first share: demat, trading account and broker?\""
+  ],
+  [
+   5,
+   "What is a DP ID and client ID?",
+   "not_held_written",
+   ""
+  ],
+  [
+   6,
+   "Can a minor invest in shares in India?",
+   "not_held_left_out",
+   "the rules for a minor's account need SEBI or depository text not held"
+  ],
+  [
+   7,
+   "Can NRIs buy Indian shares?",
+   "not_held_left_out",
+   "NRI investment rules (FEMA, the portfolio investment scheme) are not held"
+  ],
+  [
+   8,
+   "What is a nominee in a demat account, and why add one?",
+   "not_held_written",
+   ""
+  ],
+  [
+   9,
+   "What happens to shares when the holder dies?",
+   "not_held_left_out",
+   "transmission on a holder's death needs depository rules not held"
+  ],
+  [
+   10,
+   "Is my money safe with a broker?",
+   "held_reached",
+   "B93 \"What happens to my shares if my broker shuts down?\""
+  ],
+  [
+   11,
+   "What is a discount broker?",
+   "not_held_written",
+   ""
+  ],
+  [
+   12,
+   "How do I transfer shares from one demat account to another?",
+   "not_held_written",
+   ""
+  ],
+  [
+   13,
+   "What is a POA or DDPI in a demat account?",
+   "not_held_left_out",
+   "DDPI is a SEBI instrument whose text is not held"
+  ],
+  [
+   14,
+   "How much money do I need to start investing in shares?",
+   "held_reached",
+   "B99 \"How do I start investing with a small amount?\""
+  ],
+  [
+   15,
+   "What are the stock market timings in India?",
+   "held_not_reached",
+   "Glossary \"Trading session\""
+  ],
+  [
+   16,
+   "What is the pre-open session?",
+   "held_not_reached",
+   "Glossary \"Trading session\" (pre-open from 9:00 am)"
+  ],
+  [
+   17,
+   "Is the market open on Saturday?",
+   "held_not_reached",
+   "Glossary \"Trading session\" (weekdays)"
+  ],
+  [
+   18,
+   "What is a stop-loss order?",
+   "held_reached",
+   "Glossary \"Stop-loss order\""
+  ],
+  [
+   19,
+   "What is the difference between intraday and delivery?",
+   "held_reached",
+   "Glossary \"Intraday and delivery trades\""
+  ],
+  [
+   20,
+   "What is an upper circuit and a lower circuit?",
+   "held_reached",
+   "B98 \"What are circuit limits (price bands) in stocks?\""
+  ],
+  [
+   21,
+   "What is the bid and ask price?",
+   "held_reached",
+   "Glossary \"Bid-ask spread\""
+  ],
+  [
+   22,
+   "Why didn't my order get executed?",
+   "not_held_written",
+   ""
+  ],
+  [
+   23,
+   "What is an AMO (after market order)?",
+   "not_held_written",
+   ""
+  ],
+  [
+   24,
+   "What is a GTT order?",
+   "held_not_reached",
+   "Glossary \"Good-till-triggered order\""
+  ],
+  [
+   25,
+   "What is the 52-week high and low?",
+   "held_reached",
+   "Glossary \"52-week high and low\""
+  ],
+  [
+   26,
+   "What is volume in the stock market?",
+   "held_reached",
+   "Glossary \"Volume\""
+  ],
+  [
+   27,
+   "What is short selling?",
+   "held_reached",
+   "B93 \"What is the short-selling and pledge-margin framework in India?\""
+  ],
+  [
+   28,
+   "What is margin trading?",
+   "held_not_reached",
+   "Glossary \"Margin\" (money borrowed from a broker)"
+  ],
+  [
+   29,
+   "What is EPS?",
+   "held_not_reached",
+   "Glossary \"Earnings per share (EPS)\""
+  ],
+  [
+   30,
+   "What is EBITDA?",
+   "held_not_reached",
+   "Glossary \"EBITDA\""
+  ],
+  [
+   31,
+   "What is operating margin?",
+   "held_reached",
+   "Glossary \"Operating margin (OPM)\""
+  ],
+  [
+   32,
+   "What is debt to equity ratio?",
+   "held_reached",
+   "B78 \"What should a company's debt-to-equity be, and how do CFOs decide?\""
+  ],
+  [
+   33,
+   "What is the current ratio?",
+   "held_not_reached",
+   "Glossary \"Current ratio\""
+  ],
+  [
+   34,
+   "What does year-on-year growth mean in results?",
+   "held_not_reached",
+   "Glossary \"Year-on-year (YoY) growth\""
+  ],
+  [
+   35,
+   "What is the difference between standalone and consolidated results?",
+   "held_reached",
+   "Glossary \"Consolidated and standalone results\""
+  ],
+  [
+   36,
+   "What is other income in a company's results?",
+   "held_not_reached",
+   "Glossary \"Other income\""
+  ],
+  [
+   37,
+   "What is an exceptional item?",
+   "held_not_reached",
+   "Glossary \"Exceptional items\""
+  ],
+  [
+   38,
+   "What is interest coverage ratio?",
+   "held_reached",
+   "Glossary \"Interest coverage ratio\""
+  ],
+  [
+   39,
+   "What is ROCE?",
+   "held_reached",
+   "B100 \"What is ROE, and what is ROCE?\""
+  ],
+  [
+   40,
+   "What is working capital?",
+   "held_not_reached",
+   "Glossary \"Working capital\""
+  ],
+  [
+   41,
+   "What does a qualified audit opinion mean?",
+   "held_reached",
+   "Glossary \"Qualified opinion\""
+  ],
+  [
+   42,
+   "What is goodwill on a balance sheet?",
+   "held_not_reached",
+   "Glossary \"Goodwill\""
+  ],
+  [
+   43,
+   "What is the P/E ratio?",
+   "held_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   44,
+   "What is a good P/E ratio?",
+   "held_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   45,
+   "What is the price to book ratio?",
+   "held_reached",
+   "B100 \"What is book value, and what is price-to-book?\""
+  ],
+  [
+   46,
+   "What is market capitalisation?",
+   "held_reached",
+   "B77 \"What is market capitalisation, and how is it different from enterprise value?\""
+  ],
+  [
+   47,
+   "What is enterprise value?",
+   "held_reached",
+   "Glossary \"Enterprise value (EV)\""
+  ],
+  [
+   48,
+   "What is the PEG ratio?",
+   "held_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   49,
+   "What is intrinsic value?",
+   "held_reached",
+   "Glossary \"Intrinsic value and margin of safety\""
+  ],
+  [
+   50,
+   "What is face value of a share?",
+   "held_reached",
+   "Glossary \"Face value\""
+  ],
+  [
+   51,
+   "What is book value per share?",
+   "held_reached",
+   "B100 \"What is book value, and what is price-to-book?\""
+  ],
+  [
+   52,
+   "What does it mean when a stock is trading at a premium?",
+   "not_held_written",
+   ""
+  ],
+  [
+   53,
+   "What is EV/EBITDA?",
+   "held_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   54,
+   "Why do some companies trade at high P/E?",
+   "held_reached",
+   "B100 \"Is a high P/E bad?\""
+  ],
+  [
+   55,
+   "What is a forward P/E?",
+   "held_reached",
+   "Glossary \"Forward P/E\""
+  ],
+  [
+   56,
+   "What is dividend yield?",
+   "held_reached",
+   "B100 \"Does a high dividend yield make a share a sound purchase?\""
+  ],
+  [
+   57,
+   "What is the record date for a dividend?",
+   "held_reached",
+   "B93 \"What is the record date, and what is the ex-date?\""
+  ],
+  [
+   58,
+   "What is an interim dividend?",
+   "held_reached",
+   "Glossary \"Interim dividend\""
+  ],
+  [
+   59,
+   "Is dividend income taxable?",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   60,
+   "What is a rights issue?",
+   "held_reached",
+   "B93 \"What is the difference between a rights issue and a bonus issue?\""
+  ],
+  [
+   61,
+   "What is a bonus share?",
+   "held_reached",
+   "B93 \"What does the bonus issue or stock split mean for my holding?\""
+  ],
+  [
+   62,
+   "What is a stock split?",
+   "held_reached",
+   "B93 \"What does the bonus issue or stock split mean for my holding?\""
+  ],
+  [
+   63,
+   "What happens to my shares in a merger?",
+   "not_held_written",
+   ""
+  ],
+  [
+   64,
+   "What is a demerger?",
+   "held_reached",
+   "Glossary \"Demerger\""
+  ],
+  [
+   65,
+   "What is an open offer?",
+   "held_reached",
+   "B93 \"What is an open offer, and when must an acquirer make one in India?\""
+  ],
+  [
+   66,
+   "What is a buyback?",
+   "held_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   67,
+   "When will I receive the dividend in my bank account?",
+   "not_held_left_out",
+   "the dividend payment deadline is in the Companies Act, not held"
+  ],
+  [
+   68,
+   "What is a final dividend?",
+   "held_reached",
+   "Glossary \"Interim and final dividend\""
+  ],
+  [
+   69,
+   "What is a reverse stock split?",
+   "held_reached",
+   "Glossary \"Reverse stock split\""
+  ],
+  [
+   70,
+   "What is TDS on dividends?",
+   "not_held_left_out",
+   "TDS rates and thresholds on dividends are not held"
+  ],
+  [
+   71,
+   "What is an IPO?",
+   "held_reached",
+   "Glossary \"IPO (initial public offering)\""
+  ],
+  [
+   72,
+   "How do I apply for an IPO?",
+   "held_reached",
+   "B93 \"How do I apply for an IPO through UPI, and how is allotment decided?\""
+  ],
+  [
+   73,
+   "What is the grey market premium?",
+   "held_reached",
+   "B93 \"What is the grey market premium in an IPO?\""
+  ],
+  [
+   74,
+   "What is the IPO allotment status and how do I check it?",
+   "not_held_written",
+   ""
+  ],
+  [
+   75,
+   "What is listing gain?",
+   "held_reached",
+   "Glossary \"Listing date and listing gain\""
+  ],
+  [
+   76,
+   "What is the price band in an IPO?",
+   "held_reached",
+   "B93 \"How is an IPO's price band decided?\""
+  ],
+  [
+   77,
+   "What is a lot size in an IPO?",
+   "held_not_reached",
+   "Glossary \"Lot size (market lot)\""
+  ],
+  [
+   78,
+   "What is a SME IPO?",
+   "held_reached",
+   "Glossary \"SME IPO\""
+  ],
+  [
+   79,
+   "What is the retail quota in an IPO?",
+   "not_held_written",
+   ""
+  ],
+  [
+   80,
+   "What is an offer for sale in an IPO?",
+   "held_reached",
+   "Glossary \"Offer for sale (OFS)\""
+  ],
+  [
+   81,
+   "What is IPO subscription?",
+   "held_reached",
+   "Glossary \"IPO subscription\""
+  ],
+  [
+   82,
+   "Can I sell IPO shares on listing day?",
+   "not_held_written",
+   ""
+  ],
+  [
+   83,
+   "What is a DRHP?",
+   "held_reached",
+   "Glossary \"DRHP (draft red herring prospectus)\""
+  ],
+  [
+   84,
+   "What is the anchor portion in an IPO?",
+   "held_reached",
+   "Glossary \"Anchor book\""
+  ],
+  [
+   85,
+   "What is NAV in a mutual fund?",
+   "held_reached",
+   "B91 \"What is NAV, and does a low NAV make a fund cheap?\""
+  ],
+  [
+   86,
+   "What is an expense ratio?",
+   "held_reached",
+   "Glossary \"Expense ratio\""
+  ],
+  [
+   87,
+   "What is exit load?",
+   "held_not_reached",
+   "Glossary \"Exit load\""
+  ],
+  [
+   88,
+   "What is a step-up SIP?",
+   "held_reached",
+   "Glossary \"Step-up SIP\""
+  ],
+  [
+   89,
+   "What is a sectoral fund?",
+   "held_reached",
+   "Glossary \"Sectoral and thematic funds\""
+  ],
+  [
+   90,
+   "What is a flexi cap fund?",
+   "held_reached",
+   "B41 (pack) \"How is Flexi Cap different from Multi Cap?\""
+  ],
+  [
+   91,
+   "What is a hybrid fund?",
+   "held_reached",
+   "Glossary \"Hybrid fund\""
+  ],
+  [
+   92,
+   "What is a liquid fund?",
+   "held_not_reached",
+   "Glossary \"Liquid fund and money market fund\""
+  ],
+  [
+   93,
+   "What is an ELSS fund?",
+   "held_reached",
+   "Glossary \"ELSS (equity-linked savings scheme)\""
+  ],
+  [
+   94,
+   "Can I stop my SIP anytime?",
+   "not_held_written",
+   ""
+  ],
+  [
+   95,
+   "What happens if I miss a SIP instalment?",
+   "not_held_written",
+   ""
+  ],
+  [
+   96,
+   "What is STP and SWP?",
+   "not_held_written",
+   ""
+  ],
+  [
+   97,
+   "What is a fund of funds?",
+   "held_reached",
+   "Glossary \"Fund of funds (FoF)\""
+  ],
+  [
+   98,
+   "How do I redeem my mutual fund units?",
+   "not_held_written",
+   ""
+  ],
+  [
+   99,
+   "What is short-term capital gains tax on shares?",
+   "held_reached",
+   "B82 \"What is long-term capital gains tax on shares?\""
+  ],
+  [
+   100,
+   "How is intraday trading taxed?",
+   "not_held_left_out",
+   "the tax treatment of intraday trades is in the Income-tax Act, not held"
+  ],
+  [
+   101,
+   "Can I set off capital losses against gains?",
+   "not_held_left_out",
+   "B82's tax-loss harvesting row already says FinLit holds no record of the set-off rules"
+  ],
+  [
+   102,
+   "What is the tax on mutual fund redemption?",
+   "held_reached",
+   "B91 \"How are mutual funds taxed?\""
+  ],
+  [
+   103,
+   "What is grandfathering in capital gains tax?",
+   "not_held_left_out",
+   "the grandfathering date and rule are in the Income-tax Act, not held"
+  ],
+  [
+   104,
+   "Do I need to file ITR if I trade shares?",
+   "not_held_left_out",
+   "filing rules are in the Income-tax Act, not held"
+  ],
+  [
+   105,
+   "What is STT?",
+   "held_not_reached",
+   "B36 (pack) \"What is STT, and how much is it when I sell shares?\""
+  ],
+  [
+   106,
+   "What is stamp duty on shares?",
+   "not_held_left_out",
+   "stamp duty rates are in the Indian Stamp Act schedule, not held"
+  ],
+  [
+   107,
+   "What are demat account annual charges?",
+   "not_held_written",
+   ""
+  ],
+  [
+   108,
+   "Is there tax on gifting shares?",
+   "not_held_left_out",
+   "the tax on gifted shares is in the Income-tax Act, not held"
+  ],
+  [
+   109,
+   "What is TDS on FD interest?",
+   "not_held_left_out",
+   "TDS thresholds on FD interest are not held"
+  ],
+  [
+   110,
+   "How is F&O income taxed?",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   111,
+   "What is the old and new tax regime?",
+   "held_reached",
+   "B82 \"Old or new tax regime: which is better for my salary and deductions?\""
+  ],
+  [
+   112,
+   "What is tax harvesting?",
+   "held_reached",
+   "B82 \"What is tax-loss harvesting, and is it allowed in India?\""
+  ],
+  [
+   113,
+   "What is the Post Office Monthly Income Scheme?",
+   "not_held_left_out",
+   "Post Office scheme rates are government notifications not held"
+  ],
+  [
+   114,
+   "What is a gold ETF?",
+   "held_reached",
+   "B58 \"Compare gold ETFs, gold funds and sovereign gold bonds.\""
+  ],
+  [
+   115,
+   "What is digital gold?",
+   "not_held_written",
+   ""
+  ],
+  [
+   116,
+   "What is PPF?",
+   "held_reached",
+   "Glossary \"PPF\""
+  ],
+  [
+   117,
+   "What is NPS?",
+   "held_reached",
+   "Glossary \"NPS\""
+  ],
+  [
+   118,
+   "What is a fixed deposit?",
+   "held_reached",
+   "B91 \"What is a fixed deposit, and how is it different from a debt fund?\""
+  ],
+  [
+   119,
+   "What is a T-bill?",
+   "held_reached",
+   "Glossary \"Treasury bill (T-bill)\""
+  ],
+  [
+   120,
+   "What is a bond's yield to maturity?",
+   "held_reached",
+   "B92 \"What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?\""
+  ],
+  [
+   121,
+   "What is a coupon rate?",
+   "held_reached",
+   "B92 \"What is the coupon of a bond?\""
+  ],
+  [
+   122,
+   "What is a corporate FD?",
+   "not_held_written",
+   ""
+  ],
+  [
+   123,
+   "What is the Senior Citizens Savings Scheme?",
+   "not_held_left_out",
+   "Senior Citizens Savings Scheme rates are government notifications not held"
+  ],
+  [
+   124,
+   "What is an emergency fund?",
+   "held_reached",
+   "B99 \"What is an emergency fund, and how big should it be?\""
+  ],
+  [
+   125,
+   "What is an RD (recurring deposit)?",
+   "held_reached",
+   "Glossary \"Recurring deposit\""
+  ],
+  [
+   126,
+   "What is a debt fund?",
+   "held_reached",
+   "Glossary \"Debt fund\""
+  ],
+  [
+   127,
+   "What is the repo rate now?",
+   "held_reached",
+   "B42 \"Is the repo rate above or below the neutral rate?\""
+  ],
+  [
+   128,
+   "What is CPI inflation in India now?",
+   "held_not_reached",
+   "B05 (pack) \"What is CPI inflation?\""
+  ],
+  [
+   129,
+   "What is GDP growth in India?",
+   "held_reached",
+   "B72 \"How fast is India's economy growing?\""
+  ],
+  [
+   130,
+   "What is the fiscal deficit?",
+   "held_reached",
+   "Glossary \"Fiscal deficit\""
+  ],
+  [
+   131,
+   "What does the RBI do?",
+   "not_held_written",
+   ""
+  ],
+  [
+   132,
+   "What is the reverse repo rate?",
+   "held_not_reached",
+   "Glossary \"Reverse repo rate\""
+  ],
+  [
+   133,
+   "What is SLR?",
+   "held_reached",
+   "Glossary \"Statutory liquidity ratio (SLR)\""
+  ],
+  [
+   134,
+   "What is the dollar to rupee rate?",
+   "held_reached",
+   "B14 (pack) \"What is the rupee rate?\""
+  ],
+  [
+   135,
+   "Why is the rupee falling?",
+   "held_reached",
+   "B87 \"Why is a rise in rupees per dollar a fall in the rupee?\""
+  ],
+  [
+   136,
+   "What is the Union Budget?",
+   "not_held_written",
+   ""
+  ],
+  [
+   137,
+   "What is forex reserves?",
+   "held_not_reached",
+   "B51 \"How do India's reserves today compare with 1991?\" (no wording reaches it: the model puts each nearer B50's world reserves row)"
+  ],
+  [
+   138,
+   "What is WPI inflation?",
+   "held_reached",
+   "B06 (pack) \"What is WPI inflation now?\""
+  ],
+  [
+   139,
+   "What is the current account deficit?",
+   "held_not_reached",
+   "B13 (pack) \"What is India's current account deficit?\""
+  ],
+  [
+   140,
+   "What is the MPC?",
+   "held_reached",
+   "Glossary \"Monetary Policy Committee (MPC)\""
+  ],
+  [
+   141,
+   "What is the banking sector outlook?",
+   "held_not_reached",
+   "the banks sector page (pack)"
+  ],
+  [
+   142,
+   "Which sectors are in the Nifty 50?",
+   "held_reached",
+   "C01 (pack) \"Which sectors have the highest weight in the Nifty 50?\""
+  ],
+  [
+   143,
+   "What is the IT sector in India?",
+   "held_not_reached",
+   "the IT sector page (pack)"
+  ],
+  [
+   144,
+   "How is the auto sector doing?",
+   "held_not_reached",
+   "the automobile sector page (pack)"
+  ],
+  [
+   145,
+   "What is the pharma sector?",
+   "held_not_reached",
+   "the healthcare sector page (pack)"
+  ],
+  [
+   146,
+   "What is FMCG?",
+   "held_reached",
+   "A-S-fast-moving-consumer-goods (pack) \"What does the FMCG sector include?\""
+  ],
+  [
+   147,
+   "What are PSU stocks?",
+   "not_held_written",
+   ""
+  ],
+  [
+   148,
+   "What are defensive sectors?",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   149,
+   "What are cyclical stocks?",
+   "held_reached",
+   "B85 \"What makes an industry cyclical?\""
+  ],
+  [
+   150,
+   "What is the real estate sector doing?",
+   "held_not_reached",
+   "the realty sector page (pack)"
+  ]
+ ]
+}
