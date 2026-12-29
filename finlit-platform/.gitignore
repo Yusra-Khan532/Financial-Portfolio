@@ -28,6 +28,7 @@ frontend/dist-axe*/
 frontend/.layout-guard/
 frontend/dist-width-guard/
 frontend/.width-guard/
+frontend/.answer-drawn/
 frontend/dist-phone-bars/
 frontend/.phone-bars/
 frontend/dist-on-screen/

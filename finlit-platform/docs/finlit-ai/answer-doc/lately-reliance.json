@@ -1,0 +1,574 @@
+{
+ "v": 1,
+ "type": "lately",
+ "subject": {
+  "kind": "company",
+  "id": "RELIANCE",
+  "name": "Reliance Industries"
+ },
+ "private": false,
+ "cells": {
+  "f0.0": {
+   "value": "18",
+   "unit": "text",
+   "period": "23 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "18"
+  },
+  "f1.0": {
+   "value": "1",
+   "unit": "text",
+   "period": "17 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "1"
+  },
+  "why.0": {
+   "value": "68%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "68%"
+  },
+  "q.op.now": {
+   "value": 56616.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹56,616 crore",
+   "short": "56,616"
+  },
+  "q.op.then": {
+   "value": 45885.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹45,885 crore",
+   "short": "45,885"
+  },
+  "q.op.chg": {
+   "value": 23.4,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "signed": true,
+   "display": "+23.4%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.op.now",
+     "q.op.then"
+    ]
+   }
+  },
+  "q.op.by": {
+   "value": 23.4,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "23.4%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.op.chg"
+    ]
+   }
+  },
+  "q.rev.now": {
+   "value": 332861.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "₹3,32,861 crore",
+   "short": "3,32,861"
+  },
+  "q.rev.then": {
+   "value": 258898.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "₹2,58,898 crore",
+   "short": "2,58,898"
+  },
+  "q.rev.chg": {
+   "value": 28.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "signed": true,
+   "display": "+28.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.rev.now",
+     "q.rev.then"
+    ]
+   }
+  },
+  "q.rev.by": {
+   "value": 28.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "28.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.rev.chg"
+    ]
+   }
+  },
+  "q.opm.now": {
+   "value": 17.0,
+   "unit": "pct",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "17.0%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.now",
+     "q.rev.now"
+    ]
+   }
+  },
+  "q.opm.then": {
+   "value": 17.7,
+   "unit": "pct",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "17.7%",
+   "derived": {
+    "formula": "operating profit as a share of revenue",
+    "op": "share",
+    "inputs": [
+     "q.op.then",
+     "q.rev.then"
+    ]
+   }
+  },
+  "q.np.now": {
+   "value": 25548.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹25,548 crore",
+   "short": "25,548"
+  },
+  "q.np.then": {
+   "value": 18165.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹18,165 crore",
+   "short": "18,165"
+  },
+  "q.np.chg": {
+   "value": 40.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "signed": true,
+   "display": "+40.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.then"
+    ]
+   }
+  },
+  "q.np.by": {
+   "value": 40.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "40.6%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.chg"
+    ]
+   }
+  },
+  "q.np.prev": {
+   "value": 20946.0,
+   "unit": "inr_cr",
+   "period": "Jun 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹20,946 crore",
+   "short": "20,946"
+  },
+  "q.np.qchg": {
+   "value": 22.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "signed": true,
+   "display": "+22.0%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.np.now",
+     "q.np.prev"
+    ]
+   }
+  },
+  "q.np.qby": {
+   "value": 22.0,
+   "unit": "pct",
+   "period": "Sep 2026 against Jun 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "display": "22.0%",
+   "derived": {
+    "formula": "the size of the change",
+    "op": "size",
+    "inputs": [
+     "q.np.qchg"
+    ]
+   }
+  },
+  "q.pbt.now": {
+   "value": 38613.0,
+   "unit": "inr_cr",
+   "period": "Sep 2026",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹38,613 crore",
+   "short": "38,613"
+  },
+  "q.pbt.then": {
+   "value": 29124.0,
+   "unit": "inr_cr",
+   "period": "Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "loss": true,
+   "display": "₹29,124 crore",
+   "short": "29,124"
+  },
+  "q.pbt.chg": {
+   "value": 32.6,
+   "unit": "pct",
+   "period": "Sep 2026 against Sep 2025",
+   "basis": "consolidated",
+   "source": "s8",
+   "signed": true,
+   "display": "+32.6%",
+   "derived": {
+    "formula": "the change in percent",
+    "op": "growth",
+    "inputs": [
+     "q.pbt.now",
+     "q.pbt.then"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Reliance Industries told the exchange on 23 Dec 2026: “Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company”. In the Sep 2026 quarter its net profit rose {q.np.by} on the year; it said its oil-to-chemicals earnings rose {why.0} on refining margins.",
+   "sources": [
+    "s2",
+    "s3",
+    "s8"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Reliance Industries, filings from 27 Nov 2026 to 27 Dec 2026; results for the quarter ended 30 Sep 2026, consolidated. Net profit is the shareholders' share."
+  },
+  {
+   "kind": "timeline",
+   "title": "What the company filed",
+   "items": [
+    {
+     "date": "2026-12-23",
+     "what": "“Network{f0.0} Media & Investments Limited has become a direct subsidiary of the Company”",
+     "source": "s3"
+    },
+    {
+     "date": "2026-12-17",
+     "what": "“Reliance in partnership with ONGC Videsh and Repsol signs agreement with PDVSA for Carabobo {f1.0} Centro Norte project”",
+     "source": "s4"
+    },
+    {
+     "date": "2026-12-11",
+     "what": "“Gas Migration Dispute Settlement Agreement with RIL restores Govt. with principal and interest at current exchange rate”",
+     "source": "s5"
+    },
+    {
+     "date": "2026-12-22",
+     "what": "A credit rating",
+     "source": "s6"
+    },
+    {
+     "date": "2026-12-01",
+     "what": "A notice headed “Action(s) taken or orders passed”",
+     "source": "s7"
+    }
+   ],
+   "sources": [
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "The Sep 2026 quarter against a year earlier",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Measure",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Sep 2026",
+     "type": "number",
+     "priority": 1,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "then",
+     "label": "Sep 2025",
+     "type": "number",
+     "priority": 4,
+     "unit": "₹ crore"
+    },
+    {
+     "key": "chg",
+     "label": "Change",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "means",
+     "label": "What it means",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "name": {
+       "text": "Revenue"
+      },
+      "now": {
+       "cell": "q.rev.now"
+      },
+      "then": {
+       "cell": "q.rev.then"
+      },
+      "chg": {
+       "cell": "q.rev.chg"
+      },
+      "means": {
+       "text": "What the company sold in the quarter, before any cost."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Operating profit"
+      },
+      "now": {
+       "cell": "q.op.now"
+      },
+      "then": {
+       "cell": "q.op.then"
+      },
+      "chg": {
+       "cell": "q.op.chg"
+      },
+      "means": {
+       "text": "What is left after running costs, before interest, depreciation and tax."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Profit before tax"
+      },
+      "now": {
+       "cell": "q.pbt.now"
+      },
+      "then": {
+       "cell": "q.pbt.then"
+      },
+      "chg": {
+       "cell": "q.pbt.chg"
+      },
+      "means": {
+       "text": "What is left before the tax bill."
+      }
+     }
+    },
+    {
+     "good": "up",
+     "cells": {
+      "name": {
+       "text": "Net profit (shareholders' share)"
+      },
+      "now": {
+       "cell": "q.np.now"
+      },
+      "then": {
+       "cell": "q.np.then"
+      },
+      "chg": {
+       "cell": "q.np.chg"
+      },
+      "means": {
+       "text": "What is left for shareholders. It is less than the profit after tax: usually a part belongs to other owners of group companies."
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s8"
+   ]
+  },
+  {
+   "kind": "twosides",
+   "title": "The Sep 2026 quarter",
+   "left": {
+    "title": "What went well",
+    "points": [
+     "Profit rose on the year and on the quarter. It was {q.np.by} higher than a year earlier and {q.np.qby} higher than in the Jun 2026 quarter."
+    ]
+   },
+   "right": {
+    "title": "What did not",
+    "points": [
+     "Less of each rupee of sales was kept. Operating profit rose {q.op.by}, while revenue rose {q.rev.by}."
+    ]
+   },
+   "sources": [
+    "s8"
+   ],
+   "claims": true
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Whether operating profit catches up with sales.",
+     "why": "The operating margin was {q.opm.now}, against {q.opm.then} a year earlier."
+    }
+   ],
+   "sources": [
+    "s8"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit holds only the heading of a credit rating (22 Dec 2026) and a notice headed “Action(s) taken or orders passed” (1 Dec 2026). This is from the company's own filings and FinLit's figures. Press reports are not read, and routine notices are left out."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Energy, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/map/energy?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "General Updates, filed with the exchange",
+     "date": "2026-12-23",
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_23122026203937_SE_23122026.pdf"
+    },
+    {
+     "id": "s4",
+     "name": "Updates, filed with the exchange",
+     "date": "2026-12-17",
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_17122026081958_17122026.pdf"
+    },
+    {
+     "id": "s5",
+     "name": "Press Release, filed with the exchange",
+     "date": "2026-12-11",
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_11122026120916_SE_11122026MR_signed.pdf"
+    },
+    {
+     "id": "s6",
+     "name": "Credit Rating, filed with the exchange",
+     "date": "2026-12-22",
+     "link": "https://nsearchives.nseindia.com/corporate/Bparekh_22122026213401_RIL_SELetter_22122026.pdf"
+    },
+    {
+     "id": "s7",
+     "name": "Action(s) taken or orders passed, filed with the exchange",
+     "date": "2026-12-01",
+     "link": "https://nsearchives.nseindia.com/corporate/Bparekh_01122026162251_RIL_SE_011226.pdf"
+    },
+    {
+     "id": "s8",
+     "name": "FinLit company report, quarterly results, Reliance Industries, quarter ended 30 Sep 2026",
+     "link": "/stocks/RELIANCE#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Reliance Industries' latest results?"
+    },
+    {
+     "text": "Why did Reliance Industries move this month?"
+    },
+    {
+     "text": "Tell me about Reliance Industries"
+    }
+   ]
+  }
+ ]
+}

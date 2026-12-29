@@ -132,7 +132,7 @@ export function BucketPage({ src, slug }: { src: Source; slug: string }) {
 
   return <Status q={list}>{() => <>
     <Crumb src={src} here={b!.label} />
-    <div className="dsc-dh dw-dh dbx-head"><div className="dbx-ht"><h2>{b!.label}</h2>
+    <div className="dsc-dh dw-dh dbx-head"><div className="dbx-ht"><h1 className="ui-title dsc-th1">{b!.label}</h1>
       {b!.companies ? <p className="dbx-stats"><span><b>{b!.companies.toLocaleString("en-IN")}</b> {b!.companies === 1 ? "company" : "companies"}</span>
         <span><b>{b!.withEvidence.toLocaleString("en-IN")}</b> quote a figure</span><span><b>{b!.keywords.length}</b> keywords</span>
         {dates.length ? <span>{calls ? "Transcripts" : "Filings"} filed {fmtDate(dates[0])} – {fmtDate(dates[dates.length - 1])}</span> : null}</p>

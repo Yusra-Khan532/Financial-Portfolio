@@ -221,17 +221,59 @@ def _series(payload: Any, key: str) -> Dict[str, Dict[date, float]]:
     return out
 
 
-def income_rows(payload: Any) -> List[dict]:
+TOTAL_ONLY = "_totalOnly"    # a row that states only total income: its revenue from operations is not known (normalize/statements.py reads it)
+
+
+FULL_LINES = {"Revenue": "revenueFromOperations", "Other Income": "otherIncome", "Total Revenue": "income", "Total Expenses": "expenses", "Tax": "taxExpense",
+              "Profit Before Tax": "profitBeforeTax"}
+NO_COSTS = "_noCostLines"     # expenses without their interest and depreciation: no operating profit can be worked out (normalize/statements.py)
+FULL_NEAR = 0.02          # crore: the full statement's total income is the summary's, to rounding
+
+
+def full_income(payload: Any) -> Dict[date, Dict[str, float]]:
+    """{year end: {our field: crore}} from the answer's `full_statement`, which is yearly whatever was asked for. Used only for a year whose own lines
+    add up (revenue + other income = total revenue). Checked on 27 Dec 2026 against our own statements on 49 years of 12 companies: revenue 49 of 49
+    equal, other income, total income and expenses 47, tax 49. Its profit before tax (28 of 49) leaves out or adds the share of associates, so it is
+    taken only where it is total income less expenses; its profit after tax and EPS are on another basis than ours (before minorities) and are not
+    taken."""
+    out: Dict[date, Dict[str, float]] = {}
+    for line in (payload.get("full_statement") if isinstance(payload, dict) else None) or []:
+        field = FULL_LINES.get(str(line.get("particular") or "").strip()) if isinstance(line, dict) else None
+        for pt in (line.get("history") or []) if field else []:
+            d, v = (period_end(pt.get("period")), _num(pt.get("value"))) if isinstance(pt, dict) else (None, None)
+            if d and v is not None:
+                out.setdefault(d, {})[field] = v
+    good = {}
+    for d, r in out.items():
+        rev, oi, total = r.get("revenueFromOperations"), r.get("otherIncome"), r.get("income")
+        if rev is None or oi is None or total is None or abs(rev + oi - total) > FULL_NEAR:
+            continue
+        if None not in (r.get("profitBeforeTax"), r.get("expenses")) and abs(total - r["expenses"] - r["profitBeforeTax"]) > FULL_NEAR:
+            r.pop("profitBeforeTax")
+        good[d] = r
+    return good
+
+
+def income_rows(payload: Any, yearly: bool = False) -> List[dict]:
+    """The second source's income statement as provider-shaped rows (rupees). What it calls "revenue" is TOTAL INCOME, other income included (task #944:
+    its own pages call the same figure "Total Revenue"; on 22 years of 11 companies it was our total income, never our revenue). So it is stored as
+    `income`. With `yearly`, a year found in the same answer's full statement takes its revenue, other income and expenses from there (full_income).
+    Any other period gets a revenue only where other income is sent beside the total, which it is not in practice (none of the 2,456 periods held on
+    27 Dec 2026): it is marked TOTAL_ONLY, so no reader takes its total income for revenue."""
+    full = full_income(payload) if yearly else {}
     s = _series(payload, "income_statement")
-    rev = s.get("revenue", {})
+    total = s.get("revenue", {})
+    lender = "provisions_for_loan_loss" in s
     rows = []
-    for d in sorted(rev):
+    for d in sorted(total):
         g = lambda c: s.get(c, {}).get(d)
         oi, interest, dep, pbt, op, exc = g("other_income"), g("interest"), g("depreciation"), g("profit_before_tax"), g("operating_profit"), g("exceptional_items")
-        r: Dict[str, Any] = {"period_end": d.isoformat(), "year": d.year + (1 if d.month > 3 else 0), "revenueFromOperations": rev[d] * CRORE}
+        r: Dict[str, Any] = {"period_end": d.isoformat(), "year": d.year + (1 if d.month > 3 else 0), "income": total[d] * CRORE}
         if oi is not None:
             r["otherIncome"] = oi * CRORE
-            r["income"] = (rev[d] + oi) * CRORE
+            r["revenueFromOperations"] = (total[d] - oi) * CRORE
+        else:
+            r[TOTAL_ONLY] = True
         if interest is not None:
             r["financeCosts"] = interest * CRORE
         if dep is not None:
@@ -246,11 +288,17 @@ def income_rows(payload: Any) -> List[dict]:
             r["profitLossForPeriod"] = g("net_profit") * CRORE
         if g("eps") is not None:
             r["eps"] = g("eps")                      # rupees per share, not scaled
-        if "provisions_for_loan_loss" not in s:     # lenders: leave operating profit out rather than guess
-            if op is None and None not in (pbt, interest, dep, oi):
-                op = pbt + interest + dep - oi - (exc or 0)   # the old site's own derivation
-            if op is not None and interest is not None and dep is not None:
-                r["expenses"] = (rev[d] - op + interest + dep) * CRORE   # our convention: expenses include interest and depreciation
+        if not lender:     # lenders: leave expenses and operating profit out rather than guess
+            if pbt is not None:                        # total income - expenses + exceptional items = profit before tax
+                r["expenses"] = (total[d] - pbt + (exc or 0)) * CRORE
+            elif None not in (op, oi, interest, dep):  # our convention: expenses include interest and depreciation, operating profit no other income
+                r["expenses"] = (total[d] - oi - op + interest + dep) * CRORE
+        f = full.get(d)
+        if f and TOTAL_ONLY in r and abs(f["income"] - total[d]) <= FULL_NEAR:   # it proves itself, or total income only
+            r.pop(TOTAL_ONLY)
+            r.update({k: v * CRORE for k, v in f.items()})
+            if "expenses" in f and (interest is None or dep is None):
+                r[NO_COSTS] = True
         rows.append(r)
     return rows
 
@@ -391,10 +439,10 @@ def _latest(rows: List[dict], key: str):
 
 
 def reconcile(bundle: dict, upstox_pl: List[dict], upstox_price: Optional[float]) -> List[dict]:
-    """Where both sources hold a figure and differ by more than 5% on revenue, net profit or price, FinEdge is kept and the gap is returned."""
+    """Where both sources hold a figure and differ by more than 5% on total income, net profit or price, FinEdge is kept and the gap is returned."""
     out = []
     fe = (bundle.get("pl_annual") or {}).get("financials") if isinstance(bundle.get("pl_annual"), dict) else None
-    for key, label in (("revenueFromOperations", "revenue"), ("profitLossForPeriod", "net profit")):
+    for key, label in (("income", "total income"), ("profitLossForPeriod", "net profit")):
         a, b = _latest(fe or [], key), _latest(upstox_pl, key)
         if a and b and a[0] == b[0] and abs(a[1] - b[1]) / max(abs(b[1]), 1) > DISAGREE:
             out.append({"item": label, "period": a[0], "finedge": round(a[1] / CRORE, 2), "secondary": round(b[1] / CRORE, 2)})
@@ -446,9 +494,18 @@ def _shifted(r: dict, months: int) -> dict:
     return {**r, "period_end": e.isoformat(), "year": e.year + (1 if e.month > 3 else 0)}
 
 
-def extend_history(fe_rows: List[dict], up_rows: List[dict], keys: tuple = ("profitLossForPeriod", "revenueFromOperations"), why: Optional[list] = None, tolerance: float = DISAGREE) -> Optional[List[dict]]:
+def _one_format(older: List[dict], provider: List[dict]) -> List[dict]:
+    """The second source's years beside an insurer's or a bank's: their revenue is another line (premiums, interest earned) than what it calls revenue,
+    so only its total income is kept (statements: for an insurer that is the revenue, for a bank it stays unknown)."""
+    from .normalize.statements import OTHER_FORMATS
+    if not any(_num(r.get(k)) for r in provider for k in OTHER_FORMATS):
+        return older
+    return [{**{k: v for k, v in r.items() if k != "revenueFromOperations"}, TOTAL_ONLY: True} if "income" in r else r for r in older]
+
+
+def extend_history(fe_rows: List[dict], up_rows: List[dict], keys: tuple = ("profitLossForPeriod", "income"), why: Optional[list] = None, tolerance: float = DISAGREE) -> Optional[List[dict]]:
     """The provider's own rows, plus the second source's rows for OLDER periods the provider does not hold. Done only when both sources hold at least
-    one period in common and agree on it (net profit, and revenue where both have it, within DISAGREE). The second source's dates are tried as given and
+    one period in common and agree on it (net profit, and total income where both have it, within DISAGREE). The second source's dates are tried as given and
     then three months later (its label for a March year-end is sometimes the December before): the alignment that agrees on the shared years is used.
     When neither agrees, the second source is not trusted for this company and None comes back, with the reason appended to `why`.
     The provider's rows are never changed."""
@@ -481,7 +538,7 @@ def extend_history(fe_rows: List[dict], up_rows: List[dict], keys: tuple = ("pro
             if not older:
                 note.append("the second source holds no older year")
                 return None
-            return sorted([*older, *have.values()], key=lambda r: _ym(r) or "")
+            return sorted([*_one_format(older, list(have.values())), *have.values()], key=lambda r: _ym(r) or "")
     return None
 
 
@@ -541,7 +598,7 @@ async def supplement(bundle: dict, client: Optional[UpstoxClient], company: Opti
         compare_income = None
         if need["pl"] or p["annual"]:
             inc = await stmts("income-statement", "yearly")
-            rows = income_rows(inc)
+            rows = income_rows(inc, yearly=True)
             if need["pl"] and rows:
                 bundle["pl_annual"] = {"financials": rows}; src["pl_annual"] = "upstox"
             elif rows:

@@ -1,0 +1,266 @@
+{
+ "v": 1,
+ "type": "figure",
+ "subject": {
+  "kind": "concept",
+  "id": "index",
+  "name": "Nifty 50 and Sensex"
+ },
+ "private": false,
+ "cells": {
+  "now0": {
+   "value": 26150.4,
+   "unit": "pts2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "26,150.40"
+  },
+  "day0": {
+   "value": 0.42,
+   "unit": "pct2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.42%"
+  },
+  "yr0": {
+   "value": 6.9375,
+   "unit": "pct",
+   "period": "24 Dec 2025 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+6.9%"
+  },
+  "chg0": {
+   "value": 0.42,
+   "unit": "pct2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+0.42%"
+  },
+  "now1": {
+   "value": 85410.15,
+   "unit": "pts2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "85,410.15"
+  },
+  "day1": {
+   "value": 0.1,
+   "unit": "pct2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.10%"
+  },
+  "yr1": {
+   "value": 6.5095,
+   "unit": "pct",
+   "period": "24 Dec 2025 to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+6.5%"
+  },
+  "chg1": {
+   "value": -0.1,
+   "unit": "pct2",
+   "period": "24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−0.10%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The Nifty 50 closed at {now0} on 24 Dec 2026, up {day0}, and the Sensex at {now1}, down {day1}.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "These are the levels at the last close FinLit holds. An index level leaves out dividends."
+  },
+  {
+   "kind": "table",
+   "title": "Where they stand",
+   "columns": [
+    {
+     "key": "c0",
+     "label": "Index",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "c1",
+     "label": "Level",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "c2",
+     "label": "On the day",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "c3",
+     "label": "Over a year",
+     "type": "number",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Nifty 50"
+      },
+      "c1": {
+       "cell": "now0"
+      },
+      "c2": {
+       "cell": "chg0"
+      },
+      "c3": {
+       "cell": "yr0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "c0": {
+       "text": "Sensex"
+      },
+      "c1": {
+       "cell": "now1"
+      },
+      "c2": {
+       "cell": "chg1"
+      },
+      "c3": {
+       "cell": "yr1"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "pts2",
+   "title": "The Nifty 50 and the Sensex rose by about the same over the past year",
+   "x": [
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "Dec 2026"
+   ],
+   "series": [
+    {
+     "name": "Nifty 50",
+     "values": [
+      100.0,
+      100.72,
+      101.25,
+      101.83,
+      102.42,
+      102.98,
+      103.56,
+      104.17,
+      104.73,
+      105.32,
+      105.9,
+      106.46,
+      106.94
+     ]
+    },
+    {
+     "name": "Sensex",
+     "values": [
+      100.0,
+      100.67,
+      101.17,
+      101.72,
+      102.27,
+      102.79,
+      103.34,
+      103.92,
+      104.44,
+      104.99,
+      105.54,
+      106.06,
+      106.51
+     ]
+    }
+   ],
+   "source": "s1",
+   "note": "Each line starts at a hundred a year ago, so different levels can be compared. The points between are each month's last close.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What to know",
+   "items": [
+    {
+     "claim": "The level itself says little.",
+     "meaning": "What tells you something is how much it has changed, in percent.",
+     "source": "s1"
+    },
+    {
+     "claim": "The two usually move together.",
+     "meaning": "The Nifty 50 holds fifty large companies and the Sensex thirty, and most of the thirty are in both.",
+     "source": "s1"
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit index prices and history",
+     "link": "/premium/markets"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How much has the Nifty returned this year, and over 3, 5 and 10 years?"
+    },
+    {
+     "text": "Is the Nifty 50 expensive now compared with its own history?"
+    }
+   ]
+  }
+ ]
+}

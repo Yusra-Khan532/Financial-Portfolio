@@ -1,0 +1,720 @@
+{
+ "v": 1,
+ "type": "sector",
+ "subject": {
+  "kind": "market",
+  "id": "aerospace-and-defence",
+  "name": "Aerospace and defence"
+ },
+ "private": false,
+ "cells": {
+  "t5.0": {
+   "value": "₹1,559.9 crore",
+   "unit": "text",
+   "period": "FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,559.9 crore"
+  },
+  "t5.1": {
+   "value": "₹1,722.6 crore",
+   "unit": "text",
+   "period": "the earlier figure beside FY26",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,722.6 crore"
+  },
+  "t9.0": {
+   "value": "83.7",
+   "unit": "text",
+   "period": "report of 20 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "83.7"
+  },
+  "t17.0": {
+   "value": "₹10,746 crore",
+   "unit": "text",
+   "period": "FY19",
+   "basis": null,
+   "source": "s3",
+   "display": "₹10,746 crore"
+  },
+  "t17.1": {
+   "value": "₹23,622 crore",
+   "unit": "text",
+   "period": "FY25",
+   "basis": null,
+   "source": "s3",
+   "display": "₹23,622 crore"
+  },
+  "t17.2": {
+   "value": "₹38,424 crore",
+   "unit": "text",
+   "period": "FY26",
+   "basis": null,
+   "source": "s3",
+   "display": "₹38,424 crore"
+  },
+  "t17.3": {
+   "value": "62.7%",
+   "unit": "text",
+   "period": "FY26",
+   "basis": null,
+   "source": "s3",
+   "display": "62.7%"
+  },
+  "size.n": {
+   "value": "33",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "33"
+  },
+  "size.value": {
+   "value": "₹9,51,752 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "₹9,51,752 crore"
+  },
+  "size.growth": {
+   "value": "23.3%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s4",
+   "display": "23.3%"
+  },
+  "size.margin": {
+   "value": "22.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s4",
+   "display": "22.0%"
+  },
+  "nhal.v": {
+   "value": "₹3,71,839 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹3,71,839 crore"
+  },
+  "nhal.g": {
+   "value": "14.9%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "14.9%"
+  },
+  "nhal.m": {
+   "value": "22.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "22.8%"
+  },
+  "nbel.v": {
+   "value": "₹3,09,204 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹3,09,204 crore"
+  },
+  "nbel.g": {
+   "value": "26.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "26.5%"
+  },
+  "nbel.m": {
+   "value": "27.9%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "27.9%"
+  },
+  "nbdl.v": {
+   "value": "₹40,894 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹40,894 crore"
+  },
+  "nbdl.g": {
+   "value": "45.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "45.1%"
+  },
+  "nbdl.m": {
+   "value": "6.1%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "6.1%"
+  },
+  "ndatapattns.v": {
+   "value": "₹28,496 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹28,496 crore"
+  },
+  "ndatapattns.g": {
+   "value": "−56.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "−56.7%"
+  },
+  "ndatapattns.m": {
+   "value": "23.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "23.6%"
+  },
+  "ngrse.v": {
+   "value": "₹24,758 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹24,758 crore"
+  },
+  "ngrse.g": {
+   "value": "8.9%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "8.9%"
+  },
+  "ngrse.m": {
+   "value": "10.7%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "10.7%"
+  },
+  "nsigmaadv.v": {
+   "value": "₹18,746 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹18,746 crore"
+  },
+  "nastramicro.v": {
+   "value": "₹16,812 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹16,812 crore"
+  },
+  "nastramicro.g": {
+   "value": "22.5%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "22.5%"
+  },
+  "nastramicro.m": {
+   "value": "33.4%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "33.4%"
+  },
+  "nzentec.v": {
+   "value": "₹16,763 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹16,763 crore"
+  },
+  "nzentec.g": {
+   "value": "98.8%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "98.8%"
+  },
+  "nzentec.m": {
+   "value": "38.2%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "38.2%"
+  },
+  "napollo.v": {
+   "value": "₹15,596 crore",
+   "unit": "text",
+   "period": "on 20 Dec 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "₹15,596 crore"
+  },
+  "napollo.g": {
+   "value": "72.3%",
+   "unit": "text",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s5",
+   "display": "72.3%"
+  },
+  "napollo.m": {
+   "value": "28.6%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "28.6%"
+  },
+  "ch.first": {
+   "value": 10746.0,
+   "unit": "inr_cr",
+   "period": "FY19",
+   "basis": null,
+   "source": "s3",
+   "display": "₹10,746 crore",
+   "short": "10,746"
+  },
+  "ch.last": {
+   "value": 38424.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": null,
+   "source": "s3",
+   "display": "₹38,424 crore",
+   "short": "38,424"
+  },
+  "t28.0": {
+   "value": "22.0%",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "22.0%"
+  },
+  "t29.0": {
+   "value": "₹68,717 crore",
+   "unit": "text",
+   "period": "1 Oct 2026",
+   "basis": null,
+   "source": "s7",
+   "display": "₹68,717 crore"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "The aerospace and defence industry makes what India's armed forces fly, sail, fire and see with. The sector's {size.n} listed companies are worth {size.value}; sales grew {size.growth} in Jul–Sep 2026, at a {size.margin} operating margin. A main risk is order timing and one buyer.",
+   "sources": [
+    "s1",
+    "s4"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "From FinLit's report on aerospace and defence, 20 Dec 2026. Growth and margin are of the companies whose results it adds up."
+  },
+  {
+   "kind": "table",
+   "title": "The largest listed companies, by market value",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Company",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "does",
+     "label": "What it does",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "value",
+     "label": "Market value",
+     "type": "number",
+     "priority": 2
+    },
+    {
+     "key": "growth",
+     "label": "Sales growth, Jul–Sep 2026",
+     "type": "number",
+     "priority": 1
+    },
+    {
+     "key": "margin",
+     "label": "Operating margin, Jul–Sep 2026",
+     "type": "number",
+     "priority": 3
+    }
+   ],
+   "note": "Data Patterns (India)'s quarter was weak after a strong year. Zen Technologies' revenue swings with orders. One quarter's sales can swing a lot, as at Apollo Micro Systems. Sigma Advanced Systems ({nsigmaadv.v}) is left out: FinLit doesn't hold what it makes. Mazagon Dock and Cochin Shipyard are in FinLit's shipbuilding report.",
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "Hindustan Aeronautics"
+      },
+      "does": {
+       "text": "State-owned, makes fighter jets, helicopters and aircraft engines."
+      },
+      "value": {
+       "cell": "nhal.v"
+      },
+      "growth": {
+       "cell": "nhal.g"
+      },
+      "margin": {
+       "cell": "nhal.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Bharat Electronics"
+      },
+      "does": {
+       "text": "State-owned, makes radars, missile systems and other defence electronics."
+      },
+      "value": {
+       "cell": "nbel.v"
+      },
+      "growth": {
+       "cell": "nbel.g"
+      },
+      "margin": {
+       "cell": "nbel.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Bharat Dynamics"
+      },
+      "does": {
+       "text": "State-owned, makes missiles, such as the Akash and Astra, and related systems."
+      },
+      "value": {
+       "cell": "nbdl.v"
+      },
+      "growth": {
+       "cell": "nbdl.g"
+      },
+      "margin": {
+       "cell": "nbdl.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Data Patterns (India)"
+      },
+      "does": {
+       "text": "Designs and makes defence electronics and radars."
+      },
+      "value": {
+       "cell": "ndatapattns.v"
+      },
+      "growth": {
+       "cell": "ndatapattns.g"
+      },
+      "margin": {
+       "cell": "ndatapattns.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Garden Reach Shipbuilders & Engineers"
+      },
+      "does": {
+       "text": "A state-owned shipyard that builds warships."
+      },
+      "value": {
+       "cell": "ngrse.v"
+      },
+      "growth": {
+       "cell": "ngrse.g"
+      },
+      "margin": {
+       "cell": "ngrse.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Astra Microwave Products"
+      },
+      "does": {
+       "text": "Makes microwave and radar electronics."
+      },
+      "value": {
+       "cell": "nastramicro.v"
+      },
+      "growth": {
+       "cell": "nastramicro.g"
+      },
+      "margin": {
+       "cell": "nastramicro.m"
+      }
+     },
+     "good": "none"
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Zen Technologies"
+      },
+      "does": {
+       "text": "Makes training simulators and anti-drone systems."
+      },
+      "value": {
+       "cell": "nzentec.v"
+      },
+      "growth": {
+       "cell": "nzentec.g"
+      },
+      "margin": {
+       "cell": "nzentec.m"
+      }
+     },
+     "good": "none",
+     "detail": true
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Apollo Micro Systems"
+      },
+      "does": {
+       "text": "Makes defence electronics."
+      },
+      "value": {
+       "cell": "napollo.v"
+      },
+      "growth": {
+       "cell": "napollo.g"
+      },
+      "margin": {
+       "cell": "napollo.m"
+      }
+     },
+     "good": "none",
+     "detail": true
+    }
+   ],
+   "sources": [
+    "s1",
+    "s5",
+    "s6"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "What these companies do",
+   "text": "Its listed companies build fighter jets, helicopters and aircraft engines; radars, communication and electronic warfare systems; and missiles. They also make warships; special alloys; drones, simulators and thermal cameras; and the circuit boards, cables, structures and machined parts that go into all of them.",
+   "detail": "A smaller part of the industry serves civil aerospace, making parts for the world's aircraft makers. The main customer is the Ministry of Defence, which buys for the Army, Navy and Air Force on long contracts. The paramilitary forces, foreign governments and the defence PSUs themselves, which buy parts from private suppliers, are the others.",
+   "source": "s1",
+   "sources": [
+    "s1",
+    "s5"
+   ]
+  },
+  {
+   "kind": "howtoread",
+   "title": "The value chain",
+   "text": "At the top sit the platform makers that hold the main contracts: Hindustan Aeronautics for aircraft and helicopters, Bharat Electronics for radars and defence electronics, Bharat Dynamics for missiles and Garden Reach Shipbuilders & Engineers for warships, all state-owned.",
+   "source": "s1",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "twosides",
+   "left": {
+    "title": "What drives it",
+    "points": [
+     "Buying Indian: Defence buying has turned towards Indian makers. The Defence Acquisition Procedure 2020 favours equipment designed and made in India, and the positive indigenisation lists name items the armed forces and the defence PSUs are to buy from Indian makers.",
+     "Exports: Exports have grown from a small base. The Ministry of Defence's figures rose from {t17.0} in FY19 to {t17.1} in FY25 and a record {t17.2} in FY26, up {t17.3} in a year."
+    ]
+   },
+   "right": {
+    "title": "The main risks",
+    "points": [
+     "Order timing and one buyer: The Ministry of Defence buys most of what the industry makes, so its signing schedule sets revenue.",
+     "Execution and delivery: Revenue comes only when equipment is delivered and accepted, and penalties apply to delays. Kalyani Strategic Systems' revenue fell to {t5.0} in FY26 from {t5.1}, which ICRA tied to delays in receiving and executing expected orders.",
+     "Margins on fixed-price contracts: Under fixed-price contracts the maker carries cost increases until escalation clauses apply; CareEdge Ratings says Munitions India's margins remain vulnerable to input costs in its fixed-price defence contracts.",
+     "Valuation: At the middle company the share price is {t9.0} times a year's profit."
+    ]
+   },
+   "sources": [
+    "s2",
+    "s3"
+   ],
+   "claims": true
+  },
+  {
+   "kind": "chart",
+   "form": "bar",
+   "unit": "inr_cr",
+   "title": "Exports went up from {ch.first} to {ch.last}, FY19 to FY26",
+   "x": [
+    "FY19",
+    "FY25",
+    "FY26"
+   ],
+   "at": [
+    0,
+    6,
+    7
+   ],
+   "series": [
+    {
+     "name": "Exports",
+     "values": [
+      10746.0,
+      23622.0,
+      38424.0
+     ]
+    }
+   ],
+   "source": "s3",
+   "sources": [
+    "s3"
+   ],
+   "note": "FY20 to FY24 are not held."
+  },
+  {
+   "kind": "watch",
+   "items": [
+    {
+     "measure": "Union Budget 2027-28: defence capital spending sets orders for years, 1 Feb 2027."
+    },
+    {
+     "measure": "Oct–Dec 2026 results: margins after {t28.0} in Jul–Sep 2026; order inflow and order books, February 2027."
+    },
+    {
+     "measure": "Bharat Electronics' order book: orders won against deliveries, after {t29.0} on 1 Oct 2026, with each quarter's results."
+    }
+   ],
+   "sources": [
+    "s7"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Aerospace & Defense, the industry today",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Aerospace & Defense, risks and who is most exposed",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Aerospace & Defense, growth drivers",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
+    },
+    {
+     "id": "s4",
+     "name": "FinLit Learn: Aerospace & Defense, key highlights",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
+    },
+    {
+     "id": "s5",
+     "name": "FinLit Learn: Aerospace & Defense, company snapshots",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
+    },
+    {
+     "id": "s6",
+     "name": "FinLit Learn: Ship Building & Allied Services",
+     "date": "2026-12-21",
+     "link": "/learn/sectors/capital-goods/industrial-manufacturing/ship-building-allied-services?view=full"
+    },
+    {
+     "id": "s7",
+     "name": "FinLit Learn: Aerospace & Defense, what to watch next",
+     "date": "2026-12-20",
+     "link": "/learn/sectors/capital-goods/aerospace-defense?view=full"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "How were Hindustan Aeronautics' latest results?"
+    },
+    {
+     "text": "How were Bharat Electronics' latest results?"
+    },
+    {
+     "text": "Compare Hindustan Aeronautics and Bharat Electronics"
+    }
+   ]
+  }
+ ],
+ "links": {
+  "Hindustan Aeronautics": "/stocks/HAL",
+  "Bharat Electronics": "/stocks/BEL",
+  "Bharat Dynamics": "/stocks/BDL",
+  "Data Patterns (India)": "/stocks/DATAPATTNS",
+  "Garden Reach Shipbuilders & Engineers": "/stocks/GRSE",
+  "Sigma Advanced Systems": "/stocks/SIGMAADV",
+  "Astra Microwave Products": "/stocks/ASTRAMICRO",
+  "Zen Technologies": "/stocks/ZENTEC",
+  "Apollo Micro Systems": "/stocks/APOLLO",
+  "Mazagon Dock": "/stocks/MAZDOCK",
+  "Cochin Shipyard": "/stocks/COCHINSHIP"
+ }
+}

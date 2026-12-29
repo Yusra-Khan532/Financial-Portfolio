@@ -108,11 +108,14 @@ export function highlights(fs: Filing[], actions: Action[]): Highlight[] {
 }
 
 /** "In simple words" for 18: how many filings since when, and the latest results (with the dividend declared the same day). */
-export function filingsPlain(company: string, fs: Filing[], actions: Action[]): string | null {
+export function filingsPlain(company: string, fs: Filing[], actions: Action[], bseOnly = false): string | null {
   const live = fs.filter((f) => !f.routine);
   if (!live.length) return null;
   const n = live.length, first = live[live.length - 1], last = live[0];
-  let s = `${company} has made ${n} filing${n === 1 ? "" : "s"} with NSE since ${dayMon(first.date)}, the latest on ${dayMon(last.date, last.date.slice(0, 4) !== first.date.slice(0, 4))}.`;
+  const span = dayMon(first.date), newest = dayMon(last.date, last.date.slice(0, 4) !== first.date.slice(0, 4));
+  // task #946: of a company listed only on BSE, FinLit says what it holds, never how many the company made or which was its last
+  let s = bseOnly ? `FinLit holds ${n} filing${n === 1 ? "" : "s"} ${company} made with BSE since ${span}, the newest held of ${newest}.`
+    : `${company} has made ${n} filing${n === 1 ? "" : "s"} with NSE since ${span}, the latest on ${newest}.`;
   const res = live.find((f) => f.group === "res" && /financial result/i.test(f.description));
   if (res) {
     const m = /period ended\s+([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/i.exec(res.description) ?? /period ended\s+(\d{1,2})[-\s]([A-Za-z]{3})[a-z]*[-\s,]+(\d{4})/i.exec(res.description);

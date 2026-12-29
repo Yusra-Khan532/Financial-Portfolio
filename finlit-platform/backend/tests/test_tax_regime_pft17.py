@@ -37,8 +37,11 @@ def test_pft_17_the_formula_and_the_steps_and_what_is_not_held():
     assert lines[2].endswith("[FinLit calculator steps]") and lines[3].endswith("[FinLit Glossary: Tax deduction]")   # each line cites what holds it
     assert lines[4].endswith("[FinLit calculator steps]") and lines[5].endswith("[FinLit calculator steps]")
     assert any("Section 80C" in l and l.endswith("[FinLit Glossary: ELSS (equity-linked savings scheme)]") for l in lines)
-    assert lines[-1] == ("- FinLit does not hold the income-tax slab rates, the standard deductions or the rebate limits, so it works out neither "
-                         "regime's tax; the Income Tax Department's tax calculator works the figures. [FinLit]")
+    # the coordinator's ruling (28 Dec 2026): the old last line ("FinLit does not hold the income-tax slab rates ...") was false; Learn B82 holds
+    # the 2026-27 slabs, standard deductions and rebates, so the last line now says where they are
+    assert lines[-1] == ("- The 2026-27 income-tax slab rates, standard deductions and rebate limits, with worked break-even figures by salary, are on "
+                         "FinLit Learn's page \"Old or new tax regime\" (finlitventures.com/learn/economy/old-vs-new-tax-regime); this card works out "
+                         "neither regime's tax for your own figures. [FinLit Learn: Old or new tax regime]")
     assert all(l.endswith("]") for l in lines[1:]) and "better" not in c["text"].lower() and "should" not in c["text"].lower()
     assert c["kind"] == "calc" and c["shared"] is True and c["pages"] == [{"to": "/glossary#tax-deduction", "label": "Glossary: Tax deduction"}]
 
