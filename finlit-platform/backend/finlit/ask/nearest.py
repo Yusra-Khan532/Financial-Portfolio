@@ -14,7 +14,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .service import reads_like_advice
 
-GAP = "FinLit does not hold a figure that answers this directly; nothing is guessed."
+GAP = "FinLit doesn't hold an answer to this question."      # the coordinator, 27 Dec 2026 (12:22)
 OPENER_WORDS = 60
 
 # single Glossary words too common to be what a question is about (they name a term, but a question using them asks about something else)
@@ -51,7 +51,7 @@ def _names_of(t: Dict[str, Any]) -> List[Tuple[str, int]]:
     CPI, WPI) and in brackets that hold only acronyms ("Implied volatility (IV)": IV); of its aliases, only phrases. A one-word alias
     ("industry", "IRA", "depreciation") or a word in brackets ("(banking)", "(reported)") named other things in the bank's questions."""
     name = " ".join(str(t.get("term") or "").split())
-    bare = re.sub(r"\s*\([^)]*\)", "", name).strip()
+    bare = re.sub(r"\s{0,3}\([^)]{0,300}\)", "", name).strip()
     own = [(name, 2), (bare, 2)]
     for inner in re.findall(r"\(([^)]*)\)", name):
         whole = inner.strip()
@@ -83,8 +83,9 @@ def _index() -> List[Tuple[re.Pattern, Dict[str, Any], int]]:
 
 
 def glossary_term(question: str) -> Optional[Dict[str, Any]]:
-    """The most specific Glossary term the question names: the longest name or alias found as whole words (a term's own name or acronym before
-    an acronym inside another term's name), the earliest in the question among equals. Pure: tested."""
+    """The Glossary term the question asks about, when it asks what one is (_asked: the asked term or none, never a later one in its place);
+    otherwise the most specific it names, the longest name or alias found as whole words (a term's own name or acronym before an acronym inside another
+    term's name), the earliest in the question among equals. Pure: tested."""
     got = _match(question)
     return got[0] if got else None
 
@@ -99,7 +100,13 @@ _MEANING = re.compile(r"(?:^|[?.;:,(]\s*|\band\s+|\bso\s+)(?:what(?:'s| is| are|
 def opener_leads(question: str) -> bool:
     """True when the question asks what the Glossary term it names means: the meaning is then the answer and opens the reply. Pure: tested."""
     got = _match(question)
-    if not got or not _MEANING.search((question or "")[:got[1]]):
+    if not got:
+        return False
+    before = (question or "")[:got[1]]
+    lead = re.search(r"(?<![A-Za-z0-9])([A-Z][A-Za-z0-9&/+-]{1,9})\s+$", before)
+    if lead and _ACRONYM.fullmatch(lead.group(1)) and not _MEANING.search(before):
+        before = before[:lead.start()]                            # "What is IPO grey market premium?": the acronym before it qualifies it
+    if not _MEANING.search(before):
         return False
     after = (question or "")[got[1]:]
     if _HOW.search((question or "")[:got[1]]) and not _WORKS.search(after[:80]):
@@ -121,16 +128,160 @@ _WORKS = re.compile(r"^[^?,;]{0,50}?\s(?:works?|operates?|functions?)\b", re.I)
 _OF_NAMED = re.compile(r"^[^?,;]{0,60}?\b(?:of|for|at|in)\s+(?:the\s+)?(?-i:[A-Z])\w", re.I)
 
 
+# The asked phrase of a "What is X" question ends at a mark, a joining word or a comparison ("What is beta, and how ...", "What is alpha in
+# a mutual fund's expense ratio?", "net interest margin for a bank?").
+_WHAT = re.compile(r"(?:^\s*|[?.!]\s+)(?:what(?:'s| is| are| was| were)|explain|define|describe|meaning of|what is meant by)"
+                   r"\s+(?:an?\s+|the\s+)?", re.I)
+_STOP = re.compile(r"[,;:?.!()]|\s(?:and|or|as|versus|vs\.?|compared|comparing|for|in|with|than|differ\w*|different)\b", re.I)
+_asked_terms: Optional[List[Tuple[re.Pattern, Dict[str, Any], int]]] = None
+
+
+def _asked_index() -> List[Tuple[re.Pattern, Dict[str, Any], int]]:
+    """Every name a term has, matched only against a WHOLE short asked phrase ("What is beta?", "What is an index fund?", "What is book value
+    per share?", "What is GNPA and ..."): there a short or common name and a one-word acronym alias are what the question asks, so _specific's
+    caution, made for a term named in passing, does not apply. A space may stand for a hyphen ("debt to equity ratio")."""
+    global _asked_terms
+    if _asked_terms is None:
+        from .pages import glossary_terms
+        out = []
+        for t in glossary_terms():
+            names = dict(_names_of(t))
+            for a in t.get("aliases") or []:
+                a = " ".join(str(a).split())
+                if _ACRONYM.fullmatch(a):
+                    names.setdefault(a, 1)
+            for n, rank in names.items():
+                if len(n) >= 2:
+                    body = r"[\s-]+".join(re.escape(w) for w in re.split(r"[\s-]+", n))
+                    out.append((re.compile(body + r"(?:s|es)?", 0 if _ACRONYM.fullmatch(n) else re.I), t, len(n) * 10 + rank))
+        _asked_terms = sorted(out, key=lambda x: -x[2])
+    return _asked_terms
+
+
+def _whole_name(phrase: str) -> Optional[Dict[str, Any]]:
+    """The term whose name is the whole phrase; a lower-case acronym counts only so ("what is roce")."""
+    p = phrase.strip(" '\"")
+    for pat, t, _ in _asked_index():
+        if pat.fullmatch(p) or (pat.flags & re.I == 0 and re.fullmatch(r"[a-z][a-z0-9&]{1,7}", p) and pat.fullmatch(p.upper())):
+            return t
+    return None
+
+
+def _settle(q: str, t: Dict[str, Any], at: int, written: str) -> Optional[Tuple[Dict[str, Any], int]]:
+    """An acronym with two meanings is decided by the words beside it (ask/senses): the cued meaning, or nothing when both or neither are
+    cued, or when the cued one is not held yet ("What is LTV in a gold loan?": Loan-to-value, never Lifetime value by index order)."""
+    from . import senses
+    from .pages import glossary_terms
+    got = senses.pick(written.strip(" '\""), q) or senses.pick(written.strip(" '\"").upper(), q)
+    if got is None:
+        return t, at
+    if got[0] != "term":
+        return None
+    named = senses.term_named(got[1], glossary_terms())
+    return (named, at) if named else None
+
+
+# OWN-AI (the coordinator's C3, 27 Dec 2026, ESG-05): a Glossary entry that describes one of FinLit's own features ("Red flags: FinLit screener
+# filters for warning signs ...", "Company size", "Stock stages") is not the general idea its plain name also means: "What governance red
+# flags matter most for Indian companies?" is not asking about the screener's filters. Such an entry is found in passing only when the
+# question names FinLit or its screener, or the entry's own name carries FinLit; asked whole ("What is the Mutual Fund Score?") it stays.
+_FINLIT = re.compile(r"\bfinlit\b|\bscreener\b", re.I)
+
+
+def _feature_elsewhere(t: Dict[str, Any], question: str) -> bool:
+    """A FinLit-feature entry (its meaning opens with FinLit) named in a question that does not name FinLit or its screener. Pure: tested."""
+    meaning = str(t.get("meaning") or "").lstrip()
+    name = str(t.get("term") or "")
+    return meaning.startswith("FinLit") and "finlit" not in name.lower() and not _FINLIT.search(question or "")
+
+
 def _match(question: str) -> Optional[Tuple[Dict[str, Any], int]]:
+    """The term the question names and where (the coordinator, 27 Dec 2026):
+    - the term straight after its asking words wins over a longer one later ("What is a REIT ..., compared with a bank fixed deposit?"), but
+      it must END its phrase: a held name carrying 's, or followed straight by another held name, hands the question on to the later one
+      ("What is IPO grey market premium?": Grey market premium; "What are SEBI's fund categories: large cap, ...": Large cap);
+    - when nothing held follows the asking words, the asked phrase (up to a mark, a joining word or a comparison) is taken whole: a held name
+      ("What is beta?", "What is net interest margin for a bank?"), or one ending it ("Bajaj Finance's ROE"); failing both, a term from the
+      question's second half is never defined in the asked one's place ("What is a dead cat bounce, and how does it compare to a fixed
+      deposit?" gives none), while one from its first half stays (the coordinator, 27 Dec 2026);
+    - otherwise the longest name, the earliest among equals."""
     q = question or ""
-    best: Optional[Tuple[int, int, Dict[str, Any]]] = None
+    found: List[Tuple[int, int, Dict[str, Any], int]] = []            # (start, rank, term, end): each name where first found, none overlapping
     for pat, t, n in _index():
-        if best and n < best[0]:
-            break                                                     # sorted longest first: nothing shorter can win
         m = pat.search(q)
-        if m and (best is None or m.start() < best[1]):
-            best = (n, m.start(), t)
-    return (best[2], best[1]) if best else None
+        if m and _feature_elsewhere(t, q):
+            continue
+        if m and not any(m.start() < f[3] and f[0] < m.end() for f in found):
+            found.append((m.start(), n, t, m.end()))
+    found.sort(key=lambda f: f[0])
+    w = _WHAT.search(q)
+    if w:
+        stop = _STOP.search(q, w.end())
+        phrase = q[w.end():stop.start() if stop else len(q)]
+        whole = _whole_name(phrase) if 0 < len(phrase.split()) <= 4 else None
+        if whole is not None:
+            return _settle(q, whole, w.end(), phrase)                 # the whole asked phrase is a held name ("debt to equity ratio")
+    for i in range(len(found)):
+        if not _MEANING.search(q[:found[i][0]]):
+            continue
+        while True:                                                   # the asked term must end its phrase
+            e = found[i][3]
+            owner = re.match(r"['\u2019]s\b", q[e:])
+            if i + 1 < len(found) and (owner or not q[e:found[i + 1][0]].strip()):
+                i += 1
+            elif owner:
+                return None                                           # "SEBI's ..." with nothing held after it
+            else:
+                return _settle(q, found[i][2], found[i][0], q[found[i][0]:found[i][3]])
+    w = _WHAT.search(q)
+    if w and not re.match(r"differences?\b", q[w.end():], re.I):
+        stop = _STOP.search(q, w.end())
+        end = stop.start() if stop else len(q)
+        phrase = q[w.end():end]
+        inside = [f for f in found if w.end() <= f[0] and f[3] <= end]
+        if not inside:
+            from . import senses
+            for pat, t, _ in _asked_index():
+                m = pat.search(phrase)
+                if m and m.group(0) in senses.SENSES:
+                    return _settle(q, t, w.end() + m.start(), m.group(0))   # "What is an ATM option?": an alias only the table may decide
+        if inside:
+            last = [f for f in inside if not q[f[3]:end].strip(" '\"")]
+            if last:
+                return _settle(q, last[0][2], last[0][0], q[last[0][0]:last[0][3]])   # "What is Bajaj Finance's ROE, ...": the phrase ends with it
+        elif re.search(r"[A-Za-z]{2}", phrase):
+            head = _x_of(phrase)
+            named = _whole_name(head) if head is not None and len(head.split()) <= 4 else None
+            if named is not None:
+                return _settle(q, named, w.end(), head)               # "What is the beta of a portfolio of ...": X of Y asks about X
+            later = max(found, key=lambda f: (f[1], -f[0]), default=None)
+            if later is not None and later[0] >= len(q) / 2:
+                return None                                           # what it asks about is not held, and the term the search would give
+                                                                      # comes from the question's second half ("What is a dead cat bounce,
+                                                                      # and how does it compare to a fixed deposit?"); one from its first
+                                                                      # half stays ("What is the minimum public shareholding rule, ...")
+    best = max(found, key=lambda f: (f[1], -f[0]), default=None)
+    return _settle(q, best[2], best[0], q[best[0]:best[3]]) if best else None
+
+
+def _x_of(phrase: str) -> Optional[str]:
+    """X of "X of Y" (words before the first "of" with words on both sides), else None. Read word by word, with no pattern over the
+    member's text (CodeQL, train 40). Pure: tested."""
+    ws = phrase.split()
+    cut = next((k for k, x in enumerate(ws) if x == "of" and 0 < k < len(ws) - 1), None)
+    return " ".join(ws[:cut]) if cut else None
+
+
+_ASKING_ON = frozenset({"how", "what", "why", "which", "is", "are", "does", "do"})
+
+
+def _asks_on(rest: str) -> bool:
+    """True when the text after the asked phrase goes on to ask something (", and how does it ...", " what is ..."). Read word by word, with
+    no pattern over the member's text (CodeQL, train 39: an alternation of space runs was polynomial). Pure: tested."""
+    words = rest.replace(",", " ").split()
+    if words and words[0].lower() == "and":
+        words = words[1:]
+    return bool(words) and words[0].lower().rstrip("?.!;:'\")") in _ASKING_ON
 
 
 def _clip(text: str, n: int = OPENER_WORDS) -> str:
@@ -138,13 +289,70 @@ def _clip(text: str, n: int = OPENER_WORDS) -> str:
     return " ".join(words[:n]) + ("…" if len(words) > n else "")
 
 
+# OWN-AI (the coordinator's C3, 27 Dec 2026, PEQ-12): "What are IRR, TVPI, DPI and PME, and why can IRR mislead?" asks for several terms;
+# each held one is given in the question's order, up to LIST_TERMS, and those the Glossary does not hold are named.
+LIST_TERMS = 4
+_LIST_END = re.compile(r"[?;:]|,\s*(?:and\s+|but\s+)?(?=(?:how|what|why|which|when|where|who|is|are|does|do|can|should)\b)|"
+                       r"\s(?:and|or)\s+(?=(?:how|what|why|which|when|where|who|is|are|does|do|can|should)\b)", re.I)
+
+
+def asked_list(question: str) -> List[str]:
+    """The items of a list the question asks about ("What are IRR, TVPI, DPI and PME, ..." -> IRR, TVPI, DPI, PME); [] for one item. Pure:
+    tested."""
+    q = question or ""
+    w = _WHAT.search(q)
+    if not w:
+        return []
+    end = _LIST_END.search(q, w.end())
+    part = q[w.end():end.start() if end else len(q)]
+    items = [x.strip(" '\"") for x in re.split(r",\s{0,3}(?:and\s{1,3}|or\s{1,3})?|\s{1,3}(?:and|or)\s{1,3}", part)]
+    items = [re.sub(r"^(?:an?|the)\s+", "", x, flags=re.I) for x in items if x]
+    # names, never a phrase: no possessive ("Zomato's P/E" is a company's figure), no joining or time word ("difference between ...", "in this
+    # sector", "with an investing example", "valuations in India now"); three or more with commas, or two that are both held entries (a shared
+    # noun makes "gross and net NPAs", "seed and Series A round sizes" one thing)
+    if len(items) < 2 or any(not 0 < len(x.split()) <= 4 or _NOT_A_NAME.search(x) for x in items):
+        return []
+    if len(items) == 2 or "," not in part:
+        return items if all(_listed(x) for x in items) else []
+    return items
+
+
+_NOT_A_NAME = re.compile(r"['\u2019]s\b|\b(?:in|on|of|for|with|this|that|these|those|between|now|today|current|currently|typical|latest|"
+                         r"difference|my|our|your|their|its)\b", re.I)
+
+
+def _listed(item: str) -> Optional[Dict[str, Any]]:
+    """The Glossary entry an item of a list names: its whole name, or its name without a noun the list shares ("small cap funds")."""
+    return _whole_name(item) or (_whole_name(item.rsplit(" ", 1)[0]) if " " in item else None)
+
+
+def _meaning_line(t: Dict[str, Any]) -> str:
+    return f"- {t['term']}: {_clip(t['meaning'])} (FinLit Glossary: {t['term']}, finlitventures.com/glossary/{t.get('id')})"
+
+
 def have_opener(question: str) -> Optional[str]:
-    """The line a have-reply opens with: the Glossary's own meaning of the term the question names, cited. None with no term, no meaning, or
-    a line that would read as advice. Pure: tested."""
+    """The line a have-reply opens with: the Glossary's own meaning of the term the question names, cited; for a list of terms, each held one
+    in the question's order (up to LIST_TERMS) and a line naming those not held. None with no term, no meaning, or a line that would read as
+    advice. Pure: tested."""
+    items = asked_list(question)
+    if items:
+        held, missing = [], []
+        for x in items[:LIST_TERMS]:
+            t = _listed(x)
+            if t and str(t.get("meaning") or "").strip() and not _feature_elsewhere(t, question) and t not in held:
+                held.append(t)
+            elif not t:
+                missing.append(x)
+        if held:
+            lines = [_meaning_line(t) for t in held]
+            if missing:
+                lines.append(f"- FinLit's Glossary holds no entry for {', '.join(missing[:-1]) + ' or ' if len(missing) > 1 else ''}{missing[-1]} yet.")
+            lines = [x for x in lines if not reads_like_advice(x)]
+            return "\n".join(lines) if lines else None
     t = glossary_term(question)
     if not t or not str(t.get("meaning") or "").strip():
         return None
-    line = f"- {t['term']}: {_clip(t['meaning'])} (FinLit Glossary: {t['term']}, finlitventures.com/glossary/{t.get('id')})"
+    line = _meaning_line(t)
     return None if reads_like_advice(line) else line
 
 

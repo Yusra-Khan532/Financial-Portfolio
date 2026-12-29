@@ -221,3 +221,44 @@ def company(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
     ask = [f"What went well and what did not in {F.whose(short)} latest results?", f"What are {F.whose(short)} strengths and risks?", f"How has {short} changed over the last five years?"]
     return {"v": D.VERSION, "type": "report", "subject": {"kind": "company", "id": who["symbol"], "name": name}, "private": False, "cells": cells,
             "blocks": [*blocks, {"kind": "sources", "items": [s for s in doc.sources if s["id"] in told]}, {"kind": "followups", "items": [{"text": x} for x in ask]}]}
+
+
+def open_part(who: Dict[str, Any], question: str) -> Optional[Dict[str, Any]]:
+    """What stands open to every plan where the reports' own part on the subject is not (OWN-20 on Free): that it is part of another plan, the
+    company's sales and profit for its newest quarter, and why such a part matters. The line on the plan is added by answergate."""
+    from .answercompare import _Side
+    from .answergate import PLANS
+    t = topic(question)
+    if t is None:
+        return None
+    _, _, _, heading, means = t
+    name, short = who["name"], who.get("short") or who["name"]
+    doc = F._Doc(who["symbol"])
+    side = _Side(doc, "q", who, None)
+    if side.q is None:
+        return None
+    side.open()
+    x = side.x
+    top = "rev" if x.kind == "company" else "nii"
+    if x.v(top) is None or x.v("np") is None:
+        return None
+    rows = [{"good": "none", "cells": {"name": {"text": label}, "now": side.cell(key), "chg": side.chg(key)}} for key, label in ((top, "All sales" if top == "rev" else "Income from lending"), ("np", "Net profit"))]
+    move = f"{F._moved(side.pct(top) or 0)} {side.by(top)}" if side.pct(top) is not None else ""
+    side.close()
+    verdict = f"Figures on {F.whose(short)} {heading} are part of {PLANS}. " + \
+        f"{'All its sales' if top == 'rev' else 'All its income from lending'} came to {{{rows[0]['cells']['now']['cell']}}} in the {x.period('now')} quarter" + (f"; that {move} on a year earlier." if move else ".")
+    end = D.day(side.q["ends"][side.q["i"]])
+    blocks = [{"kind": "verdict", "text": verdict}, {"kind": "scope", "text": f"{name}: the whole company, quarter ended {end}; {x.basis or side.q['basis']}."},
+              {"kind": "table", "title": "The whole company", "columns": [{"key": "name", "label": "Line", "type": "text", "priority": 1}, {"key": "now", "label": x.period("now"), "type": "money", "priority": 1},
+                                                                       {"key": "chg", "label": "Change on the year", "type": "percent", "priority": 1}], "rows": rows},
+              {"kind": "howtoread", "title": f"Why its {heading} matters", "text": means}]
+    used = {i for b in blocks for i in D._cell_ids(b)} | set(D.refs(verdict))
+    todo = list(used)
+    while todo:
+        new = [i for i in ((doc.cells.get(todo.pop()) or {}).get("derived") or {}).get("inputs", []) if i not in used]
+        used.update(new)
+        todo += new
+    cells = {k: v for k, v in doc.cells.items() if k in used}
+    ask = [f"How were {F.whose(short)} latest results?", f"How has {short} changed over the last five years?", f"What are {F.whose(short)} strengths and risks?"]
+    return {"v": D.VERSION, "type": "report", "subject": {"kind": "company", "id": who["symbol"], "name": name}, "private": False, "cells": cells,
+            "blocks": [*blocks, {"kind": "sources", "items": [s for s in doc.sources if s["id"] in {c["source"] for c in cells.values() if c.get("source")}]}, {"kind": "followups", "items": [{"text": a} for a in ask]}]}

@@ -990,6 +990,50 @@ async def _write_hist(conn, sym, ds, cs, hs, ls, vs, full: bool, at: datetime) -
         sym, ds, cs, hs, ls, vs, full, at)
 
 
+def official_candle(old: dict, row: Optional[dict], day: date) -> Optional[tuple]:
+    """The day's candle from NSE's end-of-day file for an ETF whose history ends on the session before, or None. The file's own previous close must be
+    the last close held (within 0.5%): a missed session, a split or a corrected price is left to the ETF job, which reads the whole history. Pure."""
+    if not row or not old["dates"] or old["dates"][-1] >= day:
+        return None
+    o, h, l, c, prev, held = row.get("open"), row.get("high"), row.get("low"), row.get("close"), row.get("prev"), old["closes"][-1]
+    if not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in (o, h, l, c, prev, held)) or h < l:
+        return None
+    if abs(prev / held - 1) > 0.005 or abs(c / held - 1) > BREAK_MOVE:
+        return None
+    return day, o, max(h, o, c), min(l, o, c), c, float(row.get("volume") or 0)
+
+
+async def official_closes(store, day: date, rows: Dict[str, dict]) -> int:
+    """Task #660 (W8, 29 Dec 2026): NIFTYBEES still said "Close on 24 Dec" at midnight on 28 Dec, because the ETF job had not had its turn. NSE's
+    end-of-day file (eod_bhav) holds every ETF's official close, so the ETFs with a stored history (the HOT_N most traded) take the day's close from it
+    as soon as it is out. The ETF job runs as before (fetched_at is not touched) and brings the rest, the NAVs and any corrected price. Returns how many."""
+    async with store.pool.acquire() as conn:
+        funds = {r["symbol"]: dict(r) for r in await conn.fetch("SELECT symbol, nav, nav_date, extra FROM etf_funds WHERE active AND hot")}
+        done, today = 0, datetime.now(IST).date()
+        for sym, f in funds.items():
+            row = rows.get(sym.upper())
+            old = await conn.fetchrow("SELECT dates, closes, highs, lows, volumes, full_at FROM etf_history WHERE symbol = $1", sym) if row else None
+            candle = official_candle(dict(old), row, day) if old else None
+            if candle is None:
+                continue
+            ds, cs, hs, ls, vs = merge_series(dict(old), [candle])
+            prev_dup = _jsond(f["extra"]).get("dup")
+            dup = date.fromisoformat(prev_dup) if prev_dup else None
+            m = build_metrics(ds, cs, hs, ls, dup, max(today, day))
+            if dup:
+                m["extra"]["dup"] = dup.isoformat()
+            prem, why = premium_of(ds, cs, f["nav"], f["nav_date"])
+            if why:
+                m["reasons"]["nav_premium"] = why
+            async with conn.transaction():
+                await _write_row(conn, sym, ds, cs, vs, m, f["nav"], f["nav_date"], prem)
+                await _write_hist(conn, sym, ds, cs, hs, ls, vs, False, at=old["full_at"])
+            done += 1
+        if done:
+            await publish(store, conn)
+    return done
+
+
 async def rank_hot(conn) -> List[str]:
     """Rank the active ETFs by average traded value (close x volume, 20 sessions) and mark the top HOT_N hot. Returns the hot symbols, most traded first.
     An ETF without a traded-value figure is never hot."""

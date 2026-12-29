@@ -225,6 +225,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     beside: List[Dict[str, Any]] = []                 # sentences that name it with others: "Contract manufacturers such as Dixon, Amber and PG ..."
     facts: List[Dict[str, Any]] = []                  # what the report's opening says of it by name: read for its figures, never told as a sentence
     makes: Optional[Dict[str, Any]] = None
+    brands: Optional[Dict[str, Any]] = None
     seen: set = set()
     for doc_id in reports_of(symbol):
         d = pack.doc(doc_id, "full")
@@ -243,10 +244,13 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
                     facts.append({"text": x, "section": s["key"], "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
         for s in [s for s in d.get("sections") or [] if s.get("key") in ("overview", "faq") and not s.get("held") and s.get("access") in levels] if not makes else ():               # its line stands in a section this plan doesn't open: what an open one says it makes
             for name in sorted(names, key=len, reverse=True):
-                m = re.search(rf"(?:^|[.:;] ){re.escape(name)}(?: \(India\))? ((?:makes|sells|runs|builds) [a-z][^.;:\u20b9\d\u27e6]{{12,120}}?)(?=, and [A-Z]|[.;])", _flat(str(s.get("body_html") or "")))
+                m = re.search(rf"(?:^|[.:;] |\?\s*){re.escape(name)}(?: \(India\))? ((?:(?:makes|sells|runs|builds) [a-z]|owns the [A-Z]|earns most of its )[^.;:\u20b9\d\u27e6]{{12,140}}?)(?=, and [A-Z]|[.;])", _flat(str(s.get("body_html") or "")))
                 if m:
                     makes = {"text": f"{name} {m[1]}.", "section": s["key"], "title": str(s.get("title") or ""), "name": name, **base}
                     break
+                m = re.search(rf"(?<!\w){re.escape(name)} \(([A-Z][a-z]+(?:, [A-Z][a-z]+)* and [A-Z][a-z]+)\)", _flat(str(s.get("body_html") or ""))) if not brands else None
+                if m:                                      # "Eternal (Zomato and Blinkit)": the names it is known by, when no sentence says what it does
+                    brands = {"text": f"{name} is the company behind {m[1]}.", "section": s["key"], "title": str(s.get("title") or ""), "name": name, **base}
         for s in parts:
             key = s["key"]
             if key == "cos":
@@ -271,6 +275,7 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
                         not re.search(r"\bthe team's\b|\bhere\b|\b(?:this|the) group\b|\bthis report\b|\b(?:above|below)[.,]|\bFinLit's report of\b", x):
                     seen.add(x)
                     beside.append({"text": x, "section": key, "title": str(s.get("title") or ""), "quarters": [f"{a}\u2013{b} {y}" for a, b, y in _QUARTER.findall(x)], **base})
+    makes = makes or brands
     pair = re.fullmatch(r"([A-Z])\w+ (?:&|and) ([A-Z])\w+", does["name"]) if does else None
     if pair and does:                                 # one name for one company: "L&T" is told as "Larsen & Toubro"
         for s in said + beside + facts:
@@ -278,6 +283,31 @@ def company_words(symbol: str, levels: Sequence[str] = ("free",)) -> Dict[str, A
     for w in [*said, *beside, *facts, *([does] if does else []), *([makes] if makes else [])]:
         w["text"] = _TONNES.sub(_millions, w["text"])
     return {"does": does, "said": said, "beside": beside, "facts": facts, **({"makes": makes} if makes and does is None else {})}
+
+
+_OF_SEVERAL = re.compile(r"(?:\((?P<a>[^()]{3,160})\)|\u2014 (?P<b>[^\u2014.;]{3,160}) \u2014)(?: and [^.;()]{3,40} \([^()]{3,160}\),?)? (?P<verb>lend|earn|sell|make|run|build) (?P<rest>[a-z][^.;:()\u20b9\d\u27e6]{15,140})(?=[.;])")
+
+
+def one_of_several(symbol: str, levels: Sequence[str] = ("free",)) -> Optional[Dict[str, Any]]:
+    """What a report says of the company and a few others together, told of this one: "The largest \u2014 HDFC Bank, ICICI Bank, Kotak and Axis \u2014 lend
+    across homes, cars ..." is "HDFC Bank lends across homes, cars ...". Only a sentence that lists them by name and says one thing of them all."""
+    for doc_id in reports_of(symbol):
+        for view in ("quick", "full"):
+            d = pack.doc(doc_id, view)
+            if not d or not re.fullmatch(r"/learn/[\w/-]+", str(d.get("path") or "")):
+                continue
+            names = sorted(_names(pack.doc(doc_id, "full") or d, symbol, ""), key=len, reverse=True)
+            for s in d.get("sections") or []:
+                if s.get("key") not in ("what", "overview") or s.get("held") or s.get("access") not in levels:
+                    continue
+                for x in _split(_flat(str(s.get("body_html") or ""))):
+                    m = _OF_SEVERAL.search(x)
+                    listed = [t.strip() for t in re.split(r", | and ", (m["a"] or m["b"]))] if m else []
+                    name = next((n for n in names if n in listed), "")
+                    if m and name and len(listed) >= 2 and not re.search(r"^up\b|\b(?:some|others?|each|both|they|their)\b", m["rest"]):          # one thing said of them all, or nothing
+                        return {"text": f"{name} {m['verb']}s {m['rest']}.", "name": name, "section": s["key"], "title": str(s.get("title") or ""), "report": str(d.get("title") or ""),
+                                "date": str(d.get("as_of") or "")[:10], "link": d["path"] + ("?view=full" if view == "full" else "")}
+    return None
 
 
 # ------------------------------------------------------------------------------------------------ into an answer document
@@ -393,9 +423,47 @@ def against(text: str, went: str) -> bool:
     return less and not more if went == "up" else more and not less
 
 
-def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why") -> str:
+# a reason a company names belongs to the line it can move: these stand outside the running costs, so they never move an operating margin ...
+_OUTSIDE = re.compile(r"\binvestments?\b|\bfair[- ]value\b|\btreasury\b|\bother income\b|\bforeign exchange\b|\bexchange loss|\bexceptional\b|\bone-(?:time|off)\b|\btax(?:es)?\b|"
+                      r"\b(?:finance|interest|borrowing) costs?\b|\bdepreciation\b|\bassociates?\b|\bjoint ventures?\b", re.I)
+# ... and only these move what a company sells
+_SELLS = re.compile(r"\bdemand\b|\bvolumes?\b|\borders?\b|\bsales\b|\btariffs?\b|\bprice (?:cuts?|rises?|increases?)\b|\bselling prices?\b|\bmonsoon\b|\bseason\w*\b|\bexports?\b|\bdestocking\b|"
+                    r"\boversupply\b|\bshipments?\b|\bstores?\b", re.I)
+
+
+def touching(text: str, measure: str) -> str:
+    """The parts of a reason ("commodity costs and losses on its investments") that can move the measure asked of: "margin" (operating margin or
+    profit), "sales" or "profit" (every part). '' when none can: a true reason for one line is a wrong one for another."""
+    if measure == "profit":
+        return text
+    parts = re.split(r",? and |, ", text)
+    keep = [p for p in parts if (not _OUTSIDE.search(p) if measure == "margin" else _SELLS.search(p))]
+    if len(keep) == len(parts):
+        return text
+    return ", ".join(keep[:-1]) + (" and " if len(keep) > 1 else "") + keep[-1] if keep else ""
+
+
+_MARGIN_NAMED = re.compile(r"(\b[Mm]argins?\b(?:[^.;]|\.\d)*(?:;|, and) (?:the company|it) (?:named|cited) )([^.;]+)")
+
+
+def aside(text: str) -> str:
+    """A report's sentence that sets reasons beside an operating margin, with those that cannot move it told apart: "... the company named commodity
+    costs, and losses on its investments, which are not part of that margin"."""
+    m = _MARGIN_NAMED.search(text)
+    kept = touching(m[2], "margin") if m else ""
+    if not m or not kept or kept == m[2] or not m[2].startswith(kept):
+        return text
+    rest = re.sub(r"^,? and |^, ", "", m[2][len(kept):])
+    are = "are" if re.search(r"\b(?:losses|gains|costs|taxes)\b", rest) else "is"
+    return f"{text[:m.end(1)]}{kept}, and {rest}, which {are} not part of that margin{text[m.end():]}"
+
+
+def cause(doc: Any, words: Any, end: Any, went: str, stem: str = "why", measure: str = "profit") -> str:
     """What a report says the quarter's net profit came after, as words that follow the result in the same sentence: "after a smaller fair-value
-    gain on its stake than a year earlier". `went`: "up", "down" or "loss", as FinLit's own figure has it; '' when no report says one that way."""
+    gain on its stake than a year earlier". `went`: "up", "down" or "loss", as FinLit's own figure has it; '' when no report says one that way.
+    `measure`: what the question asks of; a reason for the net profit is then told only as far as it can move that."""
+    if measure != "profit":
+        return _stated(doc, words, quarter_name(end), went, stem, measure)
     for w in behind(words, end, ("profit",), 3):
         for rx in _AFTER:
             m = rx.search(w["text"])
@@ -412,19 +480,21 @@ _STATED = (("down", re.compile(r"\bAfter (the [^,.;]{3,50}), (?:[A-Z][\w&.-]*(?:
            ("down", re.compile(r"\b(?:cited|named) ((?:higher |lower )?[a-z][^.;,\d]{5,110}?)(?=[.;]|, and )"), "and the company named {1}"))
 
 
-def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str) -> str:
+def _stated(doc: Any, words: Any, quarter: str, went: str, stem: str, measure: str = "profit") -> str:
     """The reason the company gave for this very quarter, told only as strongly as the report tells it; '' when none is held."""
     name = str(((words or {}).get("does") or {}).get("name") or "").split(" ")[0]
     own = [w for w in (words or {}).get("said") or [] if w["quarters"][:1] == [quarter]]
     named = [w for w in (words or {}).get("beside") or [] if w["quarters"][:1] == [quarter] and name and re.search(rf", {re.escape(name)}\b", w["text"])]
     for way, rx, told in _STATED:
-        if way != ("down" if went == "loss" else went):
+        if way != ("down" if went == "loss" else went) or measure != "profit" and "named" not in told:
             continue
         hits = [(w, m) for w in (own if "named" in told else own + named) for m in [rx.search(w["text"])] if m]
         for w, m in sorted(hits, key=lambda h: (len(h[1][0]), h[0]["date"])):
             if "{2}" in told and way == "down" and name not in m[0]:
                 continue
-            text = re.sub(r"\{(\d)\}", lambda g: m[int(g[1])], told)
+            text = re.sub(r"\{(\d)\}", lambda g: touching(m[int(g[1])], measure) if "named" in told else m[int(g[1])], told)
+            if text.endswith("named "):
+                continue
             if len(text.split()) <= 24 and not D.CAUSAL.search(text) and not against(text, went):
                 out = carried(doc, {**w, "text": text}, f"{stem}.")
                 if out:
@@ -496,7 +566,7 @@ def carried(doc: Any, w: Dict[str, Any], stem: str) -> str:
     """A report's sentence for a place where figures are cells: each of its figures becomes one, as printed, with its period and the report as its
     source. '' when one of them cannot be told apart from the words."""
     doc.told = sourced(doc, w)
-    return as_cells(doc, w["text"], (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], doc.told, stem)
+    return as_cells(doc, aside(w["text"]), (w["quarters"] or [f"report of {D.day(w['date'])}"])[0], doc.told, stem)
 
 
 def told(doc: Any, title: str, held: Sequence[Tuple[str, Dict[str, Any]]], stem: str = "say") -> Optional[Dict[str, Any]]:
