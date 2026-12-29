@@ -7,6 +7,7 @@ faults_of(financials, ratios=None) runs the SAME functions that serve each fault
     near_copy          an earlier period with one line patched (duplicates.near_copies)
     unit_slip          a profit-and-loss period about 100 times, or one hundredth of, its neighbours (normalize/sanity.py rule 1)
     negative_revenue   a revenue below zero, shown as reported, its ratios not meaningful (sanity rule 2)
+    no_sales           a period without revenue from operations: 0 or blank, never the other income; its ratios not meaningful (sanity rule 2b)
     stale_quarters     a newest stored quarter three or more quarters behind the results due (sanity rule 3)
     unit_slip_bs       a balance-sheet year in the wrong unit (sanity rule 4)
     missing_year       one year the provider does not hold, kept blank in its place (statements.with_missing_years, when present)

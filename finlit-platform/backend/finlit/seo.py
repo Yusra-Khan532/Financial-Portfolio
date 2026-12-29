@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
+from .normalize.sanity import NO_SALES_RATIOS, no_sales_of
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
@@ -1078,6 +1079,8 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             vals = rows.get(key) or []
             return [_num(vals[-1]), _num(vals[-5])] if len(vals) == len(per) else None
         out["quarter"] = {"now": per[-1], "before": per[-5], "revenue": pair("revenue"), "profit": pair("net_profit")}
+        if per[-1] in no_sales_of(q):   # task #940: said plainly, never the other income as revenue
+            out["quarter"]["noSales"] = {"income": _num(no_sales_of(q)[per[-1]].get("totalIncome"))}
     y = ((fin.get("yearly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
     yp, yr = y.get("periods") or [], y.get("rows") or {}
     if len(yp) >= 6:
@@ -1085,6 +1088,9 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             vals = yr.get(key) or []
             return [_num(vals[-6]), _num(vals[-1])] if len(vals) == len(yp) else None
         out["years"] = {"from": yp[-6], "to": yp[-1], "revenue": span("revenue"), "profit": span("net_profit")}
+        none = {k: {"income": _num(e.get("totalIncome"))} for k, e in no_sales_of(y).items() if k in (yp[-6], yp[-1])}
+        if none:   # task #940
+            out["years"]["noSales"] = none
     own = sections.get("ownership") or {}
     ser = own.get("series") or {} if isinstance(own, dict) else {}
     if ser and own.get("asOf"):
@@ -1113,10 +1119,15 @@ def _growth(now: Optional[float], before: Optional[float]) -> Optional[float]:
 
 
 def _change(word: str, now: float, before: Optional[float]) -> str:
-    g = _growth(now, before)
+    g = _growth(now, before) if not (word == "revenue" and (now <= 0 or (before or 0) <= 0)) else None   # tasks #789, #940
     if g is None or before is None:
         return f"{word} was ₹{inr(now)} crore"
     return f"{word} was ₹{inr(now)} crore, {'up' if g >= 0 else 'down'} {abs(g):.1f}% from ₹{inr(before)} crore"
+
+
+def _no_sales(e: Dict[str, Any]) -> str:
+    """Task #940: a period without revenue from operations, with its total income: "no revenue from operations; its total income was ₹96 crore"."""
+    return "no revenue from operations" + (f"; its total income was ₹{inr(e['income'], 2)} crore" if e.get("income") else "")
 
 
 def _term_link(tid: Optional[str], text: str) -> str:
@@ -1214,7 +1225,9 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     # 3. the latest quarter against the same quarter a year before
     qd = f.get("quarter") or {}
     qs = []
-    if (qd.get("revenue") or [None])[0] is not None:
+    if qd.get("noSales"):
+        qs.append(f"it had {_no_sales(qd['noSales'])}")
+    elif (qd.get("revenue") or [None])[0] is not None:
         qs.append(_change("revenue", qd["revenue"][0], qd["revenue"][1]))
     if (qd.get("profit") or [None])[0] is not None:
         qs.append(_change("net profit", qd["profit"][0], qd["profit"][1]))
@@ -1223,7 +1236,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if nxt:
         links.append("/results")
     if qs or nxt:
-        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") and " from ₹" in qs[-1] else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
         h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
@@ -1231,6 +1244,12 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     ys = []
     for word, key in (("Revenue", "revenue"), ("Net profit", "profit")):
         a, b = (yd.get(key) or [None, None])
+        none = yd.get("noSales") if key == "revenue" else None
+        if none:   # task #940: a year without revenue from operations is said to have none, and gives no growth
+            ys += [f"In {p} it had {_no_sales(none[p])}." if p in none else f"Revenue was ₹{inr(v)} crore in {p}."
+                   for p, v in ((yd["from"], a), (yd["to"], b)) if p in none or v is not None]
+            ys.append(f"A growth rate in revenue is {NO_SALES_RATIOS}.")
+            continue
         if a is not None and b is not None:
             ys.append(f"{word} went from ₹{inr(a)} crore in {yd['from']} to ₹{inr(b)} crore in {yd['to']}.")
     if ys:

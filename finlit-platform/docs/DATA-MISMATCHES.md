@@ -143,7 +143,7 @@ are left alone (the tests use real stored tables for each).
 ### 3h. One place for every fault (22 Dec 2026)
 
 `backend/finlit/normalize/faults.py` faults_of(financials, ratios) lists every fault class above for one stored report, through the same
-functions that serve each one blank or noted (copy, near_copy, unit_slip, negative_revenue, stale_quarters, unit_slip_bs, missing_year,
+functions that serve each one blank or noted (copy, near_copy, unit_slip, negative_revenue, no_sales, stale_quarters, unit_slip_bs, missing_year,
 days_over_bound, de_not_shown, de_two_periods; since 23 Dec also de_vs_statements and borrowings_negative), so the deep-report audit imports the rules rather than a copy of a list. The lists of the read
 of 22 Dec 2026 (00:50-01:20 UTC, every stored report) are kept as read in `docs/data-faults/2026-12-22-lists.json`. COCKERILL in its
 one_missing_year list is a changed year end (March 2023, then December 2024), not a missing year.
@@ -177,6 +177,22 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
   (`normalize/common.py` to_number), so the zeros are the provider's. faults_of lists `de_vs_statements` with both figures; the member-facing
   note stays the 3f one (over 0.5 and 2 times).
 - Tests: `test_de_faults_899.py`. Stored reports pick up the debt / equity notes on their next rebuild; rule 4b applies at once on read.
+
+### 3j. Other income shown as Revenue (rule 2b, task #940, 27 Dec 2026)
+
+- What was wrong: `statements._revenue` fell back to total income for every company whose results state revenue from operations as zero (the
+  fallback was meant for insurers), so its Revenue was its other income. STCINDIA FY26: its results filing states revenue from operations 0.00 and
+  other income 9,622.81 lakh; FinLit showed Revenue 96.22 Cr, and "up" or "down" from it. Read over all 5,135 stored reports on 27 Dec 2026: 558
+  companies, 1,177 yearly and 2,007 quarterly figures; 174 in the latest year, 161 in the latest quarter. This is also point 1 (a) above.
+- Now: 0 when the results state zero; blank, "the filing states no revenue from operations", when they state none (one company, Infomedia). Total
+  and other income are not touched. Insurers and banks keep their own lines. Every margin, price to sales and revenue growth rate from or to such
+  a period is blank with "not meaningful without revenue from operations", and the page, its server text, the PDF and FinLit AI say that the
+  company had no revenue from operations and what its total income was.
+- A year or quarter whose income was nil as well was blank; its stated zero is now shown as 0 too (478 yearly and 1,271 quarterly figures).
+- A report stored before is corrected on every read from its own lines (`sanity.no_sales_columns`: the operating profit was always worked out from
+  the stated revenue, so it proves the zero). Its ratios and key figures are worked out when it is built: `python -m finlit.worker queue-no-sales
+  --go` puts only the reports concerned on the low queue, once (docs/JOBS.md).
+- Left alone: figures of 0.01 Cr, where rounding alone can make the three lines equal (the next build settles them from the raw rows).
 
 ### 3g. Recorded, not changed here
 

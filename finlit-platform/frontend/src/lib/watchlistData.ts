@@ -50,7 +50,7 @@ export function yoy(pl: NonNullable<NonNullable<Fin["quarterly"]>["pl"]> | undef
   if (i < 0 || vals[i] == null) return { y: null, cr: null, period: per[i] ?? null };
   const p = per[i], [m, yr] = (p || "").split(" "), j = per.indexOf(`${m} ${Number(yr) - 1}`);
   const old = j >= 0 ? vals[j] : null;
-  return { y: old != null && old > 0 ? ((vals[i]! / old) - 1) * 100 : null, cr: vals[i], period: p ?? null };
+  return { y: old != null && old > 0 && (key !== "revenue" || vals[i]! > 0) ? ((vals[i]! / old) - 1) * 100 : null, cr: vals[i], period: p ?? null };
 }
 /** The latest results filing among the announcements (not an intimation, a recording or a transcript), with its quarter. */
 export function lastResults(ev: Events | undefined, latestPeriod: string | null): { d: string; q: string | null } | null {
