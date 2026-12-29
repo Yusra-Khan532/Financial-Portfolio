@@ -703,6 +703,11 @@ def _covered(part: str, question: str, shown: str) -> bool:
     return any(len(words & one(_stems(x))) >= need for x in _sentences(shown))   # never its words scattered (CUR-17, CTY-EU-01, CTY-US-03)
 
 
+def _same_words(a: str, b: str) -> bool:
+    """Two questions in the same words, case and spacing aside. Pure."""
+    return bool(a) and " ".join(str(a).split()).lower().rstrip("?") == " ".join(str(b or "").split()).lower().rstrip("?")
+
+
 def part_line(part: str, question: str) -> str:
     """ "FinLit doesn't hold an answer on how reliable the figures are." for a part not held, in reported form, its pronoun naming the
     question's subject; a part that doesn't turn plainly is not quoted back: "FinLit doesn't hold an answer to the other part asked." """
@@ -1250,7 +1255,8 @@ def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequenc
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": made.named(line, sid, str(lead.get("date") or "")), "sources": [sid]}]
     if D.CAUSAL.search(line):         # a cause in line one: only the page's own sentence, quoted from the page (answerdoc's rule, a5a7f74ac)
         blocks[0]["quoted"] = {"source": sid, "text": _plain(lead)}
-    rest_asked = _part_not_held(question, lead)
+    own_row = _rules() and _same_words(_pair_q(first), question)   # a row asked word for word answers all of itself (#2900, asked-as)
+    rest_asked = _part_not_held(question, lead) if not own_row else ""
     if rest_asked:                                               # the coordinator (27 Dec 2026, 1a and 3): the next line, never the question quoted
         blocks.append({"kind": "nothold", "text": part_line(rest_asked, question)})
     if worked is not None:
@@ -1316,7 +1322,7 @@ def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequenc
     why_first = _why_unanswered(question, later, shown)
     if why_first and not any(b["kind"] == "nothold" for b in blocks):
         blocks.append({"kind": "nothold", "text": why_first})     # CTY-JP-01: why Japanese stocks rallied, not held
-    if later and (alone or reason or judged) and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
+    if later and not own_row and (alone or reason or judged) and not any(b["kind"] == "nothold" for b in blocks) and not _covered(later, question, shown):
         blocks.append({"kind": "nothold", "text": part_line(later, question)})     # DEA-16: why a QIP and not a rights issue, not held
     gone, count = missing_parts(question, shown), missing_count(question, shown)
     if gone or count:                                            # REG-12: three sectors asked, one held; the two others named, never left silent
@@ -1849,6 +1855,9 @@ def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optiona
     """The meanings document in place of a reply whose lead pieces never speak of the term asked (BNK-19: Basel III asked, an Automobiles
     risk line led; EDU-02); None when a lead piece names the term (that reply stands) or the Glossary holds no meaning asked. Pure: tested."""
     doc = meanings_document(question)
+    from .ladder import branch_rules
+    if doc is not None and branch_rules() and any(_same_words(_pair_q(p), question) for p in pieces or [] if isinstance(p, dict)):
+        return None                                                 # the row asked word for word stands (#2900 A: "What is a promoter pledge, ...")
     if doc is None or _difference_row_held(question) or _equal_row_led(question, pieces):
         return None                                                 # (the row asking this very difference, or the row found under everyday
                                                                     # equal words, stands: explained answers on)

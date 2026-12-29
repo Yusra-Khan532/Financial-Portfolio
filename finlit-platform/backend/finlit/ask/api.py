@@ -1681,7 +1681,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                     fb = {"rung": "clarify", **clarify.which_one(asked_on_page, question), "tools": []}
                 if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
                     # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
-                    request.state.general_reply = {"question": asked, "pieces": fb["pieces"], "followups": fb.get("followups") or []}
+                    request.state.general_reply = {"question": fb.get("asked_as") or asked, "pieces": fb["pieces"],   # asked-as: the row's
+                                                   "followups": fb.get("followups") or []}                          # own question (#2900 A)
                 elif kind == "question" and fb.get("rung") == "have" and not named and explain_on():     # the honest reply: its document
                     request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or [])}
         finally:

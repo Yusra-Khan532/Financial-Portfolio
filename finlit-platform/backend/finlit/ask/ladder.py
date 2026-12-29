@@ -5253,8 +5253,9 @@ def second_part(lines: Sequence[str], question: str) -> List[str]:
     names = [n.lower() for n in [term, re.sub(r"\s?\([^)]{1,40}\)", "", str((t or {}).get("term") or "")), *((t or {}).get("aliases") or [])] if n.strip()]
     holds = lambda x: any(_at_words(x, n) for n in names)    # noqa: E731  (the term itself, as words: no pattern built from it)
     if any(because.search(x[2:_cite_at(x)]) and holds(x[2:_cite_at(x)]) and (not want or want & said(x[2:_cite_at(x)])) for x in facts[1:]) or \
-            any((faq_question_of(x) or "").lower().startswith(wh + " ") for x in facts):
-        return list(lines)
+            any((faq_question_of(x) or "").lower().startswith(wh + " ") for x in facts) or \
+            any(" ".join((faq_question_of(x) or "").split()).lower() == " ".join(question.split()).lower() for x in facts):
+        return list(lines)                         # (a row asked word for word answers all of itself)
     reason = " ".join(str((t or {}).get("why" if wh == "why" else "how") or "").split())
     if t and reason and t.get("id") and wh == "why":
         return list(lines)                         # the composer adds the Glossary's meaning with its "why it matters": the second part
@@ -6970,7 +6971,8 @@ def faq_lead_lines(lines: Sequence[str], question: str) -> Tuple[List[str], List
             out.append("- " + said + ("" if said.endswith((".", "?", "!")) else ".") + " "    # subject; which question FinLit answers comes after it
                        + ANSWERED_AS.format(ask=pair["q"]) + cite)
         elif how in ("straight", "closest_question") and pair:  # a later FAQ, or a leading one whose answer has no readable subject: its pair
-            rest = part_not_held(question, pair) if first else None
+            own = branch_rules() and " ".join(str(question or "").split()).lower() == " ".join(str(pair["q"]).split()).lower()
+            rest = part_not_held(question, pair) if first and not own else None    # a row asked word for word answers all of itself
             said = unframed(pair["a"]).rstrip()
             if rest:                                      # the coordinator (27 Dec 2026): the next words say which part is not held
                 said += ("" if said.endswith((".", "?", "!")) else ".") + f' FinLit does not hold the other part asked ("{rest[:1].upper() + rest[1:]}").'
@@ -7645,8 +7647,15 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     2026, 17:48, point 4: answergeneral.member_words)."""
     from . import explain
     if explain.on() and not named and not symbol:
-        question = doing_plain(latest_plain(question))
+        from .askedas import asked_as             # the asked-as layer (the coordinator, 29 Dec 2026, A): another wording of a held row is
+        plain = doing_plain(latest_plain(question))   # that row's own question, asked first; company and data paths are ahead
+        row = asked_as(plain)
+        question, row = row, (row if row != plain else "")
+    else:
+        row = ""
     got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    if row and isinstance(got, dict):
+        got["asked_as"] = row                     # the document is made for the row's own question too (api), as word for word
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
         from .answergeneral import member_words
         got["text"] = plain_unheld(cap_line_one(no_fragment_lead(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question))))
