@@ -115,7 +115,10 @@ OFFICIAL = ("gov.in", "nic.in", "rbi.org.in", "sebi.gov.in", "nseindia.com", "bs
             # NISM (set up by SEBI) and Equifax India (an RBI-licensed credit information company, for its own rules and score range)
             "ons.gov.uk", "bankofengland.co.uk", "mof.go.jp", "esma.europa.eu", "nism.ac.in", "equifax.co.in",
             # FAQ rows, batch 8 (27 Dec 2026): the UK government, for the India–UK trade agreement in force
-            "gov.uk")
+            "gov.uk",
+            # FAQ rows, batch 13 (28 Dec 2026): China's customs administration (GACC), for its monthly trade tables, and the Finance
+            # Ministry's Department of Investment and Public Asset Management (DIPAM), for its receipts
+            "customs.gov.cn", "dipam.gov.in")
 # Task #792 (plan A12a, the owner's 18 Dec rule: unlisted companies in the deep documents): the SEBI-registered credit rating agencies, whose
 # published rationales disclose an unlisted company's reported figures. Allowed as the source of an UNLISTED company's figures only (the audit's
 # unlisted check), never for a listed company's numbers or an industry figure.

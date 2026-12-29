@@ -29,6 +29,7 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, NextPageT
 
 from . import compare_classify as cc
 from .dataplatform import redact_secrets
+from .normalize import sanity
 from .report_format import BLANK, MINUS, cr, date_in, date_long, fmt_unit, nf, num, pct, signed, time_ist
 
 FONT_DIR = os.path.join(os.path.dirname(__file__), "assets", "fonts")
@@ -440,9 +441,10 @@ class _Report:
         end = date_long(ends[last]) if len(ends) > last and ends[last] else per[last]
         self.head("quarter", f"Quarter ended {end}. Compared with the previous quarter and the same quarter a year earlier.")
         rev, op, npf, ep = row("revenue"), row("operating_profit"), row("net_profit"), row("eps")
+        rev_r = sanity.ratio_revenue(rev)   # tasks #789, #940: no margin or growth on a revenue of zero or below
         ratio = lambda a, b: [x / b[i] * 100 if x is not None and b[i] else None for i, x in enumerate(a)]  # noqa: E731
-        opm, npm = ratio(op, rev), ratio(npf, rev)
-        rvy, npy = chg(rev[last], rev[yo] if yo >= 0 else None), chg(npf[last], npf[yo] if yo >= 0 else None)
+        opm, npm = ratio(op, rev_r), ratio(npf, rev_r)
+        rvy, npy = chg(rev_r[last], rev_r[yo] if yo >= 0 else None), chg(npf[last], npf[yo] if yo >= 0 else None)
         if rvy is not None and npy is not None:
             line = (f"In the latest quarter, sales {'grew' if rvy >= 0 else 'fell'} {nf(abs(rvy), 1)}% and profit {'rose' if npy >= 0 else 'fell'} "
                     f"{nf(abs(npy), 1)}% compared with the same quarter last year.")
@@ -453,20 +455,24 @@ class _Report:
         def delta(v: Optional[float], label: str) -> str:
             return f"{label} {BLANK}" if v is None else ("▲ +" if v >= 0 else "▼ " + MINUS) + nf(abs(v), 1) + f"% {label}"
         money = lambda x: BLANK if x is None else (MINUS if x < 0 else "") + "₹" + cr(abs(x)) + " Cr"  # noqa: E731
+        g = lambda s: rev_r if s is rev else s  # noqa: E731
         tiles = [("Revenue", money(rev[last]), "", rev), ("Operating profit", money(op[last]), f"{nf(opm[last], 1)}% margin" if opm[last] is not None else "", op),
                  ("Net profit", money(npf[last]), f"{nf(npm[last], 1)}% margin" if npm[last] is not None else "", npf),
                  ("Earnings per share", BLANK if ep[last] is None else (MINUS if ep[last] < 0 else "") + "₹" + nf(ep[last], 2), "", ep)]
-        self.kv([(k, f"{v}{('  · ' + sub) if sub else ''}\n{delta(chg(s[last], s[yo] if yo >= 0 else None), 'vs year ago')}\n"
-                     f"{delta(chg(s[last], s[last - 1]), 'vs last quarter')}") for k, v, sub, s in tiles], 4)
+        self.kv([(k, f"{v}{('  · ' + sub) if sub else ''}\n{delta(chg(g(s)[last], g(s)[yo] if yo >= 0 else None), 'vs year ago')}\n"
+                     f"{delta(chg(g(s)[last], g(s)[last - 1]), 'vs last quarter')}") for k, v, sub, s in tiles], 4)
+        self.notes_pl(q)
         cols = [i for i in (last, last - 1, yo) if i >= 0]
         hdr = ["Line"] + [per[i] + (" (latest)" if j == 0 else " (last quarter)" if j == 1 else " (year ago)") for j, i in enumerate(cols)] + [
             "vs last quarter", "vs year ago"]
         rows, bold, tones = [hdr], [], {}
-        for label, key, tot in QUARTER_LINES:
+        total = (("Total income", "total_income", False),) if sanity.total_only_of(q) else ()
+        for label, key, tot in (*QUARTER_LINES[:1], *total, *QUARTER_LINES[1:]):
             v = row(key)
             if not any(x is not None for x in v):
                 continue
-            qoq, yoy = chg(v[last], v[last - 1]), chg(v[last], v[yo]) if yo >= 0 else None
+            w = rev_r if key == "revenue" else v
+            qoq, yoy = chg(w[last], w[last - 1]), chg(w[last], w[yo]) if yo >= 0 else None
             tag = lambda c: BLANK if c is None else ("+" if c >= 0 else MINUS) + nf(abs(c), 1) + "%"  # noqa: E731
             rows.append([label] + [BLANK if v[i] is None else num(v[i], 2 if label.startswith("EPS") else 0) for i in cols] + [tag(qoq), tag(yoy)])
             r = len(rows) - 1
@@ -480,6 +486,16 @@ class _Report:
         self.story.append(_p("Figures are as reported on the exchange filing.", self.st["tiny"]))
 
     # -- 05 Financials (Sections.FinancialsSection), landscape
+    def notes_pl(self, tbl: Dict[str, Any]) -> None:
+        """Task #940: the periods without revenue from operations, with their total income, in plain words."""
+        for e in sanity.no_sales_of(tbl).values():
+            self.story.append(_p(f"{e['period']}: {sanity.no_sales_text(e)}. Its margins and growth rates are {sanity.NO_SALES_RATIOS}.", self.st["tiny"]))
+
+        only = list(sanity.total_only_of(tbl).values())
+        if only:   # task #944
+            self.story.append(_p(f"{', '.join(str(e['period']) for e in only)}: {sanity.TOTAL_ONLY_NOTE}. The total income is in its own row; margins and "
+                                 f"growth rates in revenue are {sanity.TOTAL_ONLY_RATIOS}.", self.st["tiny"]))
+
     def financials(self) -> None:
         f = self.sec.get("financials") or {}
         y = f.get("yearly") or {}
@@ -494,15 +510,16 @@ class _Report:
             a, b = series[-1], series[-1 - lag]
             return None if a is None or b is None or b <= 0 else (a / b - 1) * 100
         rev, npf, opc = list((pl.get("rows") or {}).get("revenue") or []), list((pl.get("rows") or {}).get("net_profit") or []), list((cfl.get("rows") or {}).get("operating") or [])
-        margin = [n / r * 100 if r and n is not None else None for r, n in zip(rev, npf)]
+        rev_r = sanity.ratio_revenue(rev)
+        margin = [n / r * 100 if r and n is not None else None for r, n in zip(rev_r, npf)]
         fy, cfy = (pl.get("periods") or [""])[-1], (cfl.get("periods") or [""])[-1]
         mdelta = margin[-1] - margin[-2] if len(margin) > 1 and margin[-1] is not None and margin[-2] is not None else None
-        tiles = [("Revenue", fy, rev[-1] if rev else None, "cr", yoy(rev), "%"), ("Net profit", fy, npf[-1] if npf else None, "cr", yoy(npf), "%"),
+        tiles = [("Revenue", fy, rev[-1] if rev else None, "cr", yoy(rev_r), "%"), ("Net profit", fy, npf[-1] if npf else None, "cr", yoy(npf), "%"),
                  ("Operating cash", cfy, opc[-1] if opc else None, "cr", yoy(opc), "%"), ("Net margin", fy, margin[-1] if margin else None, "pct", mdelta, " pts")]
         self.kv([(f"{k} · {p_}", f"{BLANK if v is None else ('₹' + cr(v) + ' Cr' if u == 'cr' else nf(v) + '%')}   "
                                  f"{BLANK if d is None else signed(d, 1, sfx)} YoY") for k, p_, v, u, d, sfx in tiles], 4)
-        if rev and npf and yoy(rev) is not None and yoy(npf) is not None:
-            rv, np_ = yoy(rev), yoy(npf)
+        if rev and npf and yoy(rev_r) is not None and yoy(npf) is not None:
+            rv, np_ = yoy(rev_r), yoy(npf)
             self.plain(f"Sales {'grew' if rv >= 0 else 'fell'} {nf(abs(rv), 1)}% last year and profit {'rose' if np_ >= 0 else 'fell'} {nf(abs(np_), 1)}%.")
         for kind, title in (("pl", "Profit & loss"), ("bs", "Balance sheet"), ("cf", "Cash flow"), ("q", "Profit & loss, quarterly")):
             tbl = ((f.get("quarterly") or {}).get("pl") if kind == "q" else y.get(kind)) or {}
@@ -515,6 +532,8 @@ class _Report:
             self.story.append(_p(f"{title}: no figures in this source.", self.st["small"]))
             return
         self.story.append(_p(title, self.st["h3"]))
+        if kind in ("pl", "q"):
+            self.notes_pl(tbl)
         if kind != "q":
             for g in _year_gaps(per):
                 self.story.append(_p(f"No {basis} figures for {g} in our data sources: the columns on either side are not consecutive years.", self.st["tiny"]))
@@ -522,6 +541,8 @@ class _Report:
                 self.story.append(_p(f"Our data sources hold {len(per)} year{'s' if len(per) != 1 else ''} of {'balance sheet' if kind == 'bs' else 'cash flow'} "
                                      f"figures for this company, against {pl_years} of profit and loss.", self.st["tiny"]))
         spec = FIN_ROWS["pl" if kind == "q" else kind]
+        if kind in ("pl", "q") and sanity.total_only_of(tbl):
+            spec = (spec[0], ("total_income", "Total income", False), *spec[1:])
         keys = [(k, lab, tot) for k, lab, tot in spec if rows_.get(k)]
         width = landscape(A4)[0] - 24 * mm
         for a, b in _chunks(len(per), 12):
@@ -537,7 +558,7 @@ class _Report:
                     lags = (1, 4) if kind == "q" else (() if kind == "cf" else (1,))
                     for lag in lags:
                         g = None
-                        if len(v) > lag and v[-1] is not None and v[-1 - lag] is not None and v[-1 - lag] > 0:
+                        if len(v) > lag and v[-1] is not None and v[-1 - lag] is not None and v[-1 - lag] > 0 and (k != "revenue" or v[-1] > 0):
                             g = (v[-1] / v[-1 - lag] - 1) * 100
                         extra.append(BLANK if g is None else signed(g, 1))
                 rows.append([lab] + cells + extra)

@@ -255,7 +255,7 @@ async def test_answer_never_raises():
 
 
 # ------------------------------------------------------------------------------------------------ the hook, behind ASK_EXPLAIN
-HAVE = {"rung": "have", "text": "FinLit does not hold a figure that answers this directly", "calls": [], "tools": [], "pages": []}
+HAVE = {"rung": "have", "text": "FinLit doesn't hold an answer to this question.", "calls": [], "tools": [], "pages": []}
 OTHER = {"rung": "data", "text": "- Taiwan's export orders rose. (FinLit Learn: Taiwan: exports › Orders · 24 Dec 2026, finlitventures.com/x)",
          "calls": [("search_documents", {"query": "q"})], "tools": ["search_documents"], "pages": []}
 SAME = dict(OTHER, text="- An iron condor sells two spreads. (FinLit Learn: Options arithmetic and SEBI's F&O rules › FAQ · 24 Dec 2026, x)")
@@ -293,7 +293,7 @@ async def test_no_model_explains_a_general_question_the_rungs_left_unanswered_on
     got = await L.no_model(None, q, read_more=False)
     assert got["rung"] == "data" and got["text"].startswith("An iron condor") and got["general"] == "how" and seen == [q]
     gave["res"] = SAME
-    assert await L.no_model(None, q, read_more=False) == SAME                 # the page already leads: kept, not even asked
+    assert await L.no_model(None, q, read_more=False) == {**SAME, "text": SAME["text"][2:]}   # the page already leads: kept, not even asked; the coordinator's ruling (27 Dec 2026, 19:18): no leading "- " in line one with explain on; the same line, without the dash
     gave["res"] = HAVE
     seen.clear()
     assert await L.no_model(None, q, named=["INFY"], read_more=False) == HAVE and seen == []     # a company named: never asked

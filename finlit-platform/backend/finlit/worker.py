@@ -565,6 +565,7 @@ QUOTES_CURSOR_KEY = "quotes:cursor"
 QUOTES_SLICE = 240           # companies priced, then followed up (live scores, screener numbers), before the next slice starts
 # 17 Nov 2026, after the slices above: the two steps the budget still did not cover. The Dhan batch calls before the first slice (each up to 4 tries of
 # 20 s plus back-off, with the account's call pacing shared with the Prism price-history lane) and a company that never answers inside a slice.
+QUOTES_ROUND_WAIT_S = 20     # quotes waits at most this long for the API's live price round of the minute (quotes_live) before going on as after a Dhan failure
 QUOTES_DHAN_S = 90             # the Dhan batch phase; slower than this, the run goes on with FinEdge as for a Dhan error
 QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower one is left for a later run (the cursor comes back to it)
 # 24 Dec 2026 (the coordinator, member-visible: prices stood at 10:31 IST for hours with the market open while the price jobs said "ok"): a quote
@@ -730,29 +731,37 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
     from .store import mixed_shares
     mixed = await mixed_shares(store)      # task #936: shares the provider's quote can mistake for the company's other share
     t0 = time.monotonic()
+    shared = False               # 29 Dec 2026: this run's prices came from the API's live price round (livequote), not from its own Dhan calls
     if dhan_client is not None and dhan_client.configured and items:
-        from . import dhan
-
-        async def dhan_batch() -> Dict[str, dict]:
-            ids = await dhan.security_map(store, sorted({s for s, _ in items}))
-            raw = await dhan_client.quotes(sorted(set(ids.values())))
-            return {sym: q for sym, key in ids.items() if (q := dhan.to_quote(raw.get(key) or {}))}
-        try:
-            batch = await (asyncio.wait_for(dhan_batch(), QUOTES_DHAN_S) if bounded else dhan_batch())
-        except asyncio.TimeoutError:
-            log.warning("Dhan quotes took longer than %d s, using FinEdge for all in this run", QUOTES_DHAN_S)
-            say(f"Dhan did not answer within {QUOTES_DHAN_S} s; this run uses FinEdge")
-        except dhan.DhanError as e:
-            log.warning("Dhan quotes unavailable, using FinEdge for all: %s", e)
-        except Exception:
-            log.exception("Dhan quotes failed, using FinEdge for all")
+        from . import dhan, livequote, quotes_live
+        syms = sorted({s for s, _ in items})
+        # 29 Dec 2026 (for #899): in market hours the API's live price round (quotes_live) shares every company's price each minute. A round shared within
+        # quotes_live.FRESH_S is read from the shared store, not asked of Dhan again; else this run claims the minute's round (one Dhan batch round
+        # a minute for both jobs) and asks Dhan as before; if another job holds the round, its prices are read once it has shared them (at most
+        # QUOTES_ROUND_WAIT_S), else this run goes on as after a Dhan failure. If that round does not run or fails, nothing here changes.
+        if await quotes_live.fresh_round_at(store.redis):
+            batch, shared = await livequote.read(store.redis, syms), True
+        elif not await quotes_live.claim_round(store.redis, "quotes"):
+            for _ in range(QUOTES_ROUND_WAIT_S):
+                await asyncio.sleep(1)
+                if await quotes_live.fresh_round_at(store.redis):
+                    batch, shared = await livequote.read(store.redis, syms), True
+                    break
+        else:
+            try:   # task #338: every company's latest price is shared at once (finlit/livequote.py), before the slow per-company writes below
+                coro = quotes_live.share_round(store, dhan_client, syms)
+                batch, written = await (asyncio.wait_for(coro, QUOTES_DHAN_S) if bounded else coro)
+                say(f"{written} latest prices shared")
+            except asyncio.TimeoutError:
+                log.warning("Dhan quotes took longer than %d s, using FinEdge for all in this run", QUOTES_DHAN_S)
+                say(f"Dhan did not answer within {QUOTES_DHAN_S} s; this run uses FinEdge")
+            except dhan.DhanError as e:
+                log.warning("Dhan quotes unavailable, using FinEdge for all: %s", e)
+            except Exception:
+                log.exception("Dhan quotes failed, using FinEdge for all")
+        if shared:
+            say(f"{len(batch)} latest prices read from this minute's shared round (the API's live price round)")
     phase["dhan"] = time.monotonic() - t0
-    if batch:   # task #338: every company's latest price is shared at once (finlit/livequote.py), before the slow per-company writes below
-        try:
-            from . import livequote
-            say(f"{await livequote.save(store.redis, batch)} latest prices shared")
-        except Exception:
-            log.exception("latest prices were not shared")
 
     from . import capmove
 
@@ -764,6 +773,10 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         summary = jsonx.loads(cached[0])
         old = summary.get("quote") or {}
         live, caps = batch.get(symbol), {}
+        if live is not None and shared:
+            from .livequote import newer
+            if not newer(live, old):           # 28 Dec 2026: a shared price never goes over a newer one held, whoever wrote it
+                return
         if live is not None:
             from .dhan import plausible
             if symbol not in mixed and not plausible(live, old):      # a mixed share's held price may be the other share's; its Dhan match is its own symbol
@@ -809,6 +822,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if live.get("changePct") is None:   # a closing price comes without a day's change: never the change of an earlier price beside it
             from .livequote import keep_change
             keep_change(summary["quote"], old, live)
+        summary["quote"].pop("changeNote", None)
+        capmove.day_change(summary["quote"])       # task #935: no change over a bonus or split
         one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:
@@ -1806,6 +1821,8 @@ def build_parser() -> argparse.ArgumentParser:
     rom.add_argument("eval")
     sub.add_parser("ai-coverage", help="FinLit AI plan A8 (task #823; finlit/ask/coverage.py): every data family checked three ways, one row a month in ai_coverage_runs")
     sub.add_parser("filing-intake", help="for #899 (finlit/filingfeed.py intake): the platform's announcement list of the day into the feed in market hours, metadata and exchange link only")
+    p_bl = sub.add_parser("bse-filings-look", help="task #946, by hand (finlit/bsefilings.py): what each of the two filing sources holds for five BSE-only companies; ten requests, writes nothing")
+    p_bl.add_argument("--symbols", default="", help="up to five symbols, comma-separated (default: the five of the task)")
     sub.add_parser("filing-feed-check", help="the filing feed after FinEdge (task #773, FinLit AI plan C0; finlit/filingfeed.py): the day's announcements counted from FinEdge, the data platform and FinLit's store")
     p_la = sub.add_parser("write-local-articles", help="filing articles without an outside model (FinLit AI plan F3; finlit/ask/articles_local.py): each kept document's article from its own sentences, compared with the model's")
     p_la.add_argument("--max-minutes", type=float, default=15.0, help="start no new document after this many minutes")
@@ -1884,6 +1901,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ld.add_argument("--if-stale", action="store_true", help="skip when the latest Friday is already done (a redeploy must not repeat the weekly run)")
     sub.add_parser("backfill-watchlist-prices", help="task #408: fill the added price of watchlist entries saved without one, from the stored daily closes (idempotent)")
     sub.add_parser("rebuild-peer-labels", help="one time (task #409): build the weekly peer-label record from the stored weekly readings with the two-run rule; does nothing once it has rows")
+    p_ns = sub.add_parser("queue-no-sales", help="once, by hand (task #940; finlit/nosales_queue.py): put the stored reports that showed other income as Revenue on the low queue; counts only without --go")
+    p_ns.add_argument("--go", action="store_true", help="queue them (without it: counts only)")
+    p_ns.add_argument("--max", type=int, default=250, help="reports queued in this run")
     p_sl = sub.add_parser("refresh-scores-live", help="within minutes of a company's results being stored: recalculate its FinLit Prism rating (queued by refresh-results), one at a time, bounded (docs/REALTIME-SCORES.md)")
     p_sl.add_argument("--limit", type=int, default=0, help="companies per run (default RT_PRISM_PER_RUN, 20)")
     p_sl.add_argument("--max-minutes", type=float, default=12.0)
@@ -1914,6 +1934,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
     p_rs.add_argument("--force", action="store_true", help="work the rows out again even when the board's session is already stored")
+    sub.add_parser("prism-quarters", help="by hand, looks only (task #945; finlit/prism_quarters.py): the FinLit Prism ratings that read a quarter of the second source, and how far each score moves without it")
     p_ap = sub.add_parser("audit-prism", help="why are companies NOT RATED or PROVISIONAL? Buckets by reason (classification label, low confidence, thin history), one database query, no provider calls; stores the summary in mf_meta ('prism-audit:last')")
     p_ap.add_argument("--statement", default="consolidated", choices=("consolidated", "standalone"))
     p_fr = sub.add_parser("fill-mf-returns", help="fill the 1, 3 and 5 year returns of every fund that has none, from the public mirror of AMFI's data (held funds first; each fund's newest NAV is checked against AMFI's)")
@@ -1984,6 +2005,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada, sebi); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
+    p_si = sub.add_parser("second-income-proof", help="once, by hand (task #944; finlit/second_income_proof.py): looks at the second source's live income statements of a few companies beside the stored ones; writes nothing")
+    p_si.add_argument("--symbols", nargs="*", default=None)
     p_dc = sub.add_parser("audit-data-checks", help="nightly, read-only (launch pipeline L9, task #675): 20 date-seeded companies against a second source (the exchange's own close, the annual accounts' share count, Upstox's quarterly results when a token is set), splits and bonuses end to end, and last-updated dates on company pages, fund pages and the sitemap; stores the result for Console > Data health (finlit/datachecks.py)")
     p_dc.add_argument("--max-minutes", type=float, default=6.0, help="no new company after this long; the result is stored with what was checked")
     p_dc.add_argument("--date", default=None, help="repeat the draw of this day (YYYY-MM-DD); default today (IST)")
@@ -2452,6 +2475,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "second-income-proof":
+            from . import second_income_proof
+            print("\n".join(await second_income_proof.run(store, settings, args.symbols)))
+            return 0
+        if args.cmd == "queue-no-sales":
+            from . import nosales_queue
+            print(json.dumps(await nosales_queue.run(store, go=args.go, most=args.max)))
+            return 0
         if args.cmd == "audit-data-checks":
             from . import datachecks
             from .mf import record_run
@@ -3004,6 +3035,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                    symbols=[s.upper() for s in args.symbols] if args.symbols else None, force=args.force)
             print(json.dumps(result, default=str)[:3000])
             return 0 if result.get("status") in ("ok", "skipped", "partial") else 1
+        if args.cmd == "prism-quarters":
+            from . import prism_quarters
+            print(json.dumps(await prism_quarters.run(store), indent=1))
+            return 0
         if args.cmd == "audit-prism":
             from . import prism_audit
             res = await prism_audit.audit(store, args.statement)
@@ -3357,6 +3392,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 raise
             await record_run(store, args.cmd, {k: v for k, v in res.items() if k != "days"} | {"days": {d: v.get("status") for d, v in res["days"].items()}})
             print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "bse-filings-look":
+            from . import bsefilings
+            async with store.pool.acquire() as conn:
+                kept = await bsefilings.read(conn)
+            syms = [x.strip().upper() for x in args.symbols.split(",") if x.strip()] or bsefilings.LOOK_AT
+            print(json.dumps(await bsefilings.look(settings, kept, bsefilings.today_ist(), syms), indent=1))
             return 0
         if args.cmd == "filing-feed-check":
             from . import filingfeed

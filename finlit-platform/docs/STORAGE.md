@@ -346,6 +346,7 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 |---|---|---|---|
 | `feed_items.line`, `line_kind`, `line_rules`, `line_from_lead`, `line_at` (migration 278): each exchange filing's one-line summary and kind, made by rules | new nullable columns (adding them rewrites no row); then about 120 bytes a filing as the job fills them (estimate; the table's size is read in Console > Storage) | the database | drop the columns |
 | `feature_flags` row `filing_feed_bse` (migration 321, off) and, once on, the filings of BSE-only companies FinLit had not stored, added to `feed_items` | one row; then the missing filings only (de-duplicated) | the database | switch it off; the added rows are ordinary exchange filings |
+| `flows_meta` row `bse-filings:held` (task #946): up to which trading day the filings of BSE-only companies are held, the earlier holes, the last five days' counts | one row, under 2 KB, replaced at each `filing-feed-check` run | the database | delete the row: the next run writes it again, and until then pages say nothing about it |
 | `feed_items_line_todo_idx`: the filings still without a line | a partial index, built at the migration like migration 237's `feed_kind_newest_idx` (writes to `feed_items` wait while it builds; the deploy runs in its window); it shrinks to nothing once the backlog is done | the database | drop the index |
 
 **18 Dec 2026, the deploy run's time limit** (a server setting, no data removed or moved):

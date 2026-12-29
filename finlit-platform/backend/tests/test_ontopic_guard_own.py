@@ -139,3 +139,13 @@ async def test_the_industry_doc_the_question_names_is_served_and_the_open_search
     got = await ladder.no_model(gw, q, intro=ladder.DATA_INTRO_NO_MODEL)
     pieces = [a for a in gw.asked if "limit" in a]              # the pieces route's reads (the sections' reads, #873 M6, carry no limit)
     assert len(pieces) == 2 and "id" not in pieces[1] and got["rung"] == "have" and "offTopic" in got
+
+
+def test_a_trade_question_is_a_finance_question():
+    # OWN-AI's CUR-18 (27 Dec 2026): "trade" is how the question asks of finance (carry trade, trade deficit), so the line naming the trade is
+    # read as a finance line, not held to every word of the question
+    from finlit.ask import ontopic
+    q = "What is the carry trade, and why does it unwind suddenly?"
+    line = "- A vega carry trade borrows cheap vegas to buy higher-yielding assets; when it unwinds, those assets are sold. (FinLit Learn: Vegaland › x)"
+    assert ontopic.on_topic(q, line) >= ontopic.ON_TOPIC
+    assert ontopic.on_topic("How did Vegaland's trade deficit change?", "- Apparel retailers grew 12% in Jul–Sep 2026. (FinLit Learn: Retail › x)") == 0.0
