@@ -309,7 +309,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] and not year_cut else None),
     }
 
-    if old_share and not live.get("high52"):        # the provider's high does not fit today's shares (settled_shares.high_fits took it off)
+    # task #942: the provider sent a high (or the stored quote had one) and settled_shares.high_fits took it off, or the closes' own does not fit. A provider
+    # that sends none at all leaves the year's high of the stored closes, with no words
+    sent = market.to_number(((bundle.get("quote") or {}).get(symbol) or {}).get("high52")) if isinstance(bundle.get("quote"), dict) else None
+    if old_share and not live.get("high52") and (sent or not settled_shares.high_fits(symbol, range52["high"], live.get("price"))):
         range52["high"] = None
         prof["perShareNote"] = settled_shares.high_words(symbol, old_share)
 

@@ -80,6 +80,20 @@ ACTIONS: Dict[str, List[tuple]] = {
     "VGL": [("2026-11-27", 2.5, "split Rs 5 to Rs 2, record date 27 Nov 2026")],
     "KAPSTON": [("2026-12-10", 5.0, "split Rs 5 to Re 1, record date 10 Dec 2026")],
 }
+
+
+def actions_of(symbol: str) -> List[tuple]:
+    """The confirmed actions of a company: the list above, and the bonus or split a person settled from the company's filing (settled_shares: its record
+    date and the new shares for each old one), so that one row there puts the market value and the chart right. The list above goes first."""
+    from .settled_shares import NEW_PER_OLD, ROWS
+    sym = str(symbol or "").upper()
+    known = list(ACTIONS.get(sym) or [])
+    row, ratio = ROWS.get(sym), NEW_PER_OLD.get(sym)
+    if row and row.ex and ratio and not any(abs((date.fromisoformat(ex) - row.ex).days) <= ACTION_DAYS for ex, *_ in known):
+        known.append((row.ex.isoformat(), float(ratio), f"{row.what}, record date {row.ex.day} {row.ex.strftime('%b %Y')}"))
+    return known
+
+
 ACTION_DAYS = 15        # the stored fall may sit a few sessions from the record date (the ex-date, a late load)
 ACTION_FIT = 0.15       # the fall must be within 15% of the action's ratio
 FALL_FLAG = 0.6         # a one-day close below 60% of the one before (a fall of more than 40%) is flagged for a check
@@ -88,7 +102,7 @@ FALL_FLAG = 0.6         # a one-day close below 60% of the one before (a fall of
 def adjust(symbol: str, s: Dict[str, list]) -> Dict[str, list]:
     """Task #659, fault 6: the series {"t", "o", "h", "l", "c", "v", ...} with the days before a recorded bonus or split divided by its ratio (volumes
     multiplied), when the series still holds the unadjusted fall. Unchanged otherwise (a series already adjusted has no such fall)."""
-    acts = ACTIONS.get(str(symbol or "").upper())
+    acts = actions_of(symbol)
     t, c = (s or {}).get("t") or [], (s or {}).get("c") or []
     if not acts or len(t) < 2 or len(c) != len(t):
         return s
@@ -118,7 +132,7 @@ def adjust(symbol: str, s: Dict[str, list]) -> Dict[str, list]:
 
 def adjust_rows(symbol: str, rows: List[dict]) -> List[dict]:
     """adjust() for rows of {day, open, high, low, close, volume, ...}."""
-    if str(symbol or "").upper() not in ACTIONS or len(rows) < 2:
+    if len(rows) < 2 or not actions_of(symbol):
         return rows
     s = {"t": [r["day"].isoformat() if hasattr(r["day"], "isoformat") else str(r["day"]) for r in rows],
          "o": [r.get("open") for r in rows], "h": [r.get("high") for r in rows], "l": [r.get("low") for r in rows],
@@ -145,7 +159,7 @@ ACTIONS_NOTE = (f"Splits and bonuses after {finedge_end.LAST_DAY_TEXT} are not i
 def unadjusted_after(symbol: str, t: List[str], c: List[Any], since: date = ACTIONS_SOURCE_ENDS) -> List[dict]:
     """The one-day falls of more than 40% in a company's closes after `since` that no recorded action (ACTIONS) explains: a split or bonus FinLit
     has no record of, or a real crash. [{"from", "fromClose", "day", "close", "fall"}]. Pure: tested."""
-    acts = ACTIONS.get(str(symbol or "").upper()) or []
+    acts = actions_of(symbol)
     out = []
     for prev_day, prev, day, close in falls(t, c):
         d = date.fromisoformat(str(day)[:10])
@@ -168,7 +182,7 @@ async def big_falls(store, days: int = 400) -> List[dict]:
             date.today() - timedelta(days=days), FALL_FLAG)
     out = []
     for r in recs:
-        acts = ACTIONS.get(r["symbol"]) or []
+        acts = actions_of(r["symbol"])
         if any(abs((r["day"] - date.fromisoformat(ex)).days) <= ACTION_DAYS and abs((r["prev"] / r["close"]) / ratio - 1) <= ACTION_FIT for ex, ratio, _ in acts):
             continue
         out.append({"symbol": r["symbol"], "from": r["prev_day"].isoformat(), "fromClose": float(r["prev"]), "day": r["day"].isoformat(), "close": float(r["close"]),

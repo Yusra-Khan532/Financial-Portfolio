@@ -42,6 +42,19 @@ def test_the_two_splits_that_read_as_a_crash_on_28_dec_2026():
         assert a["v"] == [int(100 * candles.ACTIONS[sym][0][1])] * 2 + [100] * 3 and s["c"] == c
 
 
+def test_a_split_settled_from_a_filing_puts_the_chart_right_too(monkeypatch):
+    """Task #942: one row in settled_shares (its day, its factor) serves the market value and the chart; a row without a bonus or split changes nothing."""
+    from finlit import settled_shares as S
+    for sym in S.NEW_PER_OLD:
+        assert [a[1] for a in candles.actions_of(sym)] == [float(S.NEW_PER_OLD[sym])], sym       # once, also for the two that stand on both lists
+    assert candles.actions_of("EVONILE") == candles.actions_of("MITSU") == candles.actions_of("RELIANCE") == []
+    monkeypatch.setitem(S.ROWS, "ZZNEW", S.Settled(full=30_000_000, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2099, 1, 1), link="https://example.com/x.pdf"))
+    monkeypatch.setitem(S.NEW_PER_OLD, "ZZNEW", 1.5)
+    s = {"t": ["2026-12-16", "2026-12-17", "2026-12-18"], "o": [150.0, 153.0, 101.0], "h": [150.0, 153.0, 101.0], "l": [150.0, 153.0, 101.0], "c": [150.0, 153.0, 101.0], "v": [10, 10, 15]}
+    assert candles.adjust("ZZNEW", s)["c"] == [100.0, 102.0, 101.0]                               # a 1:2 bonus, a fall of a third: too small for the 40% check
+    assert candles.unadjusted_after("ZZNEW", s["t"], s["c"], date(2026, 1, 1)) == []
+
+
 def test_fall_far_from_the_date_or_wrong_ratio_not_adjusted():
     t = ["2026-06-01", "2026-06-02"]
     s = {"t": t, "o": [100.0, 50.0], "h": [100.0, 50.0], "l": [100.0, 50.0], "c": [100.0, 50.0], "v": [1, 1]}

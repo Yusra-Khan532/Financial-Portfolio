@@ -237,14 +237,14 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
             m["value"] = cap
     prof = summary.get("profile") if isinstance(summary.get("profile"), dict) else {}
     words = per_share_old(symbol, prof.get("accountsShares"))
-    prof.pop("perShareNote", None)
+    taken = bool(prof.pop("perShareNote", None))        # the build took a high off (snapshot.build), or it happens here; never said when there was none
     if not high_fits(symbol, q.get("high52"), q.get("price")):
-        q["high52"] = None
+        q["high52"], taken = None, True
     year = summary.get("range52") if isinstance(summary.get("range52"), dict) else None
-    if year and (not high_fits(symbol, year.get("high"), q.get("price")) or (words and not q.get("high52"))):
-        year["high"] = None
+    if year and not high_fits(symbol, year.get("high"), q.get("price")):
+        year["high"], taken = None, True
     if words:
-        if not (year or q).get("high" if year else "high52"):
+        if taken and not (year or q).get("high" if year else "high52"):
             prof["perShareNote"] = high_words(symbol, words)
         for m in summary.get("keyMetrics") or []:
             if isinstance(m, dict) and m.get("key") == "dividend_yield":

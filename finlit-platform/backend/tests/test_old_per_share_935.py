@@ -93,6 +93,44 @@ def test_a_stored_report_keeps_a_high_that_fits(high, shown):
     assert SS.on_quote({"price": 363.5, "marketCapCr": 1.0, "high52": high}, "CHOICEIN", date(2026, 12, 28))["high52"] == shown
 
 
+def _no_high(base, sym, closes_top):
+    """The report of a company whose provider sends no 52-week high at all; the year's closes top out at `closes_top` times the price."""
+    b = copy.deepcopy(base)
+    p = SS.ROWS[sym].price
+    b["quote"] = {sym: {**{k: v for k, v in b["quote"]["RELIANCE"].items() if k != "high52"}, "current_price": p}}
+    b["symbol"], b["symbol_row"] = sym, {**(b.get("symbol_row") or {}), "symbol": sym}
+    rows = sorted(b["daily_quotes"]["price"], key=lambda r: str(r["quote_date"]))
+    for i, r in enumerate(rows):
+        for k in ("open_price", "high_price", "low_price", "close_price"):
+            r[k] = round(p * (closes_top if len(rows) - 60 < i < len(rows) - 50 else 1.0), 2)
+    return b
+
+
+@pytest.mark.parametrize("top,shown", [(1.1, True), (1.3, False)])
+def test_a_provider_that_sends_no_high_leaves_the_years_own(reliance_bundle, monkeypatch, top, shown):
+    """Task #942: the words say a high was from before the bonus; with none sent, the stored closes' high stands when it fits, and nothing is said."""
+    from finlit.normalize import statements
+    real = statements.profit_and_loss
+
+    def old(rows, freq, *a, **kw):
+        t = real(rows, freq, *a, **kw)
+        t["rows"]["diluted_shares_cr"] = [22.28] * len(t["periods"])
+        return t
+    monkeypatch.setattr(statements, "profit_and_loss", old)
+    monkeypatch.setitem(SS.ROWS, "CHOICEIN", replace(SS.ROWS["CHOICEIN"], top=365.55))
+    s = json.loads(json.dumps(build(_no_high(reliance_bundle, "CHOICEIN", top))["summary"], default=str))
+    s["profile"]["symbol"] = "CHOICEIN"
+    for _ in range(2):                                    # as built, and again as served
+        assert s["range52"]["high"] == (round(365.55 * top, 2) if shown else None) and ("perShareNote" in s["profile"]) == (not shown), s["range52"]
+        worker.one_market_cap(s)
+
+
+def test_no_high_anywhere_is_not_explained_by_the_bonus():
+    s = {"quote": {"price": 2910.0, "marketCapCr": 1.0, "high52": None}, "range52": {"high": None, "low": 2700.0}, "profile": {"symbol": "BOSCHLTD", "accountsShares": 2.95}, "keyMetrics": []}
+    worker.one_market_cap(s)
+    assert "perShareNote" not in s["profile"]
+
+
 def test_the_lists_leave_out_only_a_high_that_does_not_fit():
     from finlit.screener import listing
     recs = [{"symbol": s, "price": p, "change_pct": None, "market_cap": 1.0, "high52": HIGHS[s], "low52": 1.0, "volume": 1, "traded_at": None} for s, p in (("BOSCHLTD", 2790.0), ("CHOICEIN", 363.5))]
