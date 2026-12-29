@@ -271,8 +271,13 @@ def test_private_memory_grows_under_15_mb_after_50_questions():
 
 def test_the_image_builds_the_model_and_index_fail_soft_and_ships_them():
     text = (ROOT.parent / "Dockerfile").read_text()
-    assert "python /tmp/export_meaning_model.py /models/embed /models/meaning && python /tmp/build_meaning_index.py /tmp/fl/finlit /models/meaning" in text
-    assert 'echo "meaning model or index failed; shipping without them" && rm -f /models/meaning/*' in text     # a failure never stops a deploy
+    export = text.index("RUN mkdir -p /models/meaning && (python /tmp/export_meaning_model.py /models/embed /models/meaning")
+    index = text.index("python /tmp/build_meaning_index.py /tmp/fl/finlit /models/meaning")
+    assert export < text.index("COPY backend/finlit/learn/data") < index           # a Learn page change rebuilds only the index, never the weights
+    assert export < text.index("COPY backend/finlit/normalize/glossary_data.json") < index
+    assert 'echo "meaning model export failed; shipping without it" && rm -f /models/meaning/*' in text      # a failure never stops a deploy
+    assert 'echo "meaning index failed; shipping without the model and index" && rm -f /models/meaning/*' in text
+    assert "if test -f /models/meaning/weights.bin; then" in text and 'else echo "no meaning model; no index"; fi' in text
     assert "COPY --from=sentiment /models/meaning ./models/meaning" in text
     assert '"/app/models/meaning"' in Path(meaning.__file__).read_text()                                     # where the image puts it (WORKDIR /app)
     for rel in meaning.SOURCES:                                                                              # the stage holds the index's sources
@@ -287,3 +292,111 @@ def test_a_learn_page_question_that_is_already_an_asked_as_row_folds_into_that_r
     assert ("faq", "B1", "What is the repo rate?", "What is the repo rate?") not in texts
     assert ("asked_as", "B1", "What is the repo rate?", "What is the repo rate?") in texts
     assert ("faq", "B1", "What is the neutral interest rate?", "What is the neutral interest rate?") in texts
+
+
+def test_a_cancelled_question_keeps_the_turn_until_its_thread_ends(tmp_path, monkeypatch):
+    """The turn is released by the work, not by the waiting caller: a cancel mid-way must not let a second question share the model's buffer."""
+    import threading
+    _built(tmp_path, monkeypatch)
+    real = meaning.search
+    go, started, inside = threading.Event(), threading.Event(), []
+
+    def slow(*a, **k):
+        started.set()
+        go.wait(10)
+        inside.append(meaning._busy._value)                                         # still held while this thread works
+        return real(*a, **k)
+    monkeypatch.setattr(meaning, "search", slow)
+
+    async def run():
+        first = asyncio.ensure_future(meaning.nearest("What is the repo rate?"))
+        while not started.is_set():
+            await asyncio.sleep(0.005)
+        first.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await first                                                             # the cancel is passed on, never swallowed
+        assert await meaning.nearest("What is the repo rate?") == []                # at once: the first thread still has the turn
+        go.set()
+        await asyncio.wrap_future(meaning._executor().submit(lambda: None))         # one worker: this runs after the first has ended
+        rows = await meaning.nearest("What is the repo rate?")
+        assert rows and rows[0][:3] == ("asked_as", "B1", "What is the repo rate?")  # right again
+    asyncio.run(run())
+    assert inside == [0, 0]
+    assert meaning._busy.acquire(blocking=False)
+    meaning._busy.release()
+
+
+def test_a_question_cancelled_before_its_thread_starts_releases_the_turn(tmp_path, monkeypatch):
+    import threading
+    _built(tmp_path, monkeypatch)
+    hold = threading.Event()
+    blocker = meaning._executor().submit(hold.wait, 10)                             # the one worker is busy, so the question only queues
+
+    async def run():
+        q = asyncio.ensure_future(meaning.nearest("What is the repo rate?"))
+        await asyncio.sleep(0.05)
+        assert not meaning._busy.acquire(blocking=False)                            # it holds the turn while queued
+        q.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await q
+    try:
+        asyncio.run(run())
+        assert meaning._busy.acquire(blocking=False)                                # its work never runs, so the cancel released the turn
+        meaning._busy.release()
+    finally:
+        hold.set()
+        blocker.result(10)
+
+
+def test_kinds_filter_before_the_best_n_are_chosen(tmp_path, monkeypatch):
+    _built(tmp_path, monkeypatch)
+    every = asyncio.run(meaning.nearest("What is the repo rate?", n=5))
+    assert {r[0] for r in every} == {"asked_as", "faq", "glossary"}                 # default: all kinds
+    for kinds in (["glossary"], ["faq"], ["faq", "glossary"]):
+        rows = asyncio.run(meaning.nearest("What is the repo rate?", n=1, kinds=kinds))
+        assert len(rows) == 1 and rows[0][0] in kinds                               # n=1 still finds one: the filter came first
+        assert rows[0] == max((r for r in every if r[0] in kinds), key=lambda r: r[3])
+    assert asyncio.run(meaning.nearest("What is the repo rate?", kinds=[])) == []
+
+
+def test_the_normalised_question_for_the_pair_rule():
+    assert meaning.norm("What is an NPA?") == meaning.norm("what is NPA") == "what is npa"
+    assert meaning.norm("What are the T-bills?") == "what are t bills"
+    assert meaning.norm("Café  résumé!") == "cafe resume"
+    assert meaning.norm("What is a?") == "what is a"                                 # no article dropped from a too-short question
+    assert meaning.norm("Is a bank safe?") == "is a bank safe"                       # only after a leading "what is/are"
+
+
+def test_accept_does_not_fail_its_gap_on_a_glossary_and_learn_row_of_one_question(tmp_path, monkeypatch):
+    meaning._state.update(index=None)
+    g, f = ("glossary", "npa", "What is NPA?"), ("faq", "B1", "What is an NPA?")
+    other = ("faq", "B2", "What is gross NPA?")
+    assert meaning.accept([(*g, 0.90), (*f, 0.899)]) == (*g, 0.90)                   # one meaning: no gap against itself
+    assert meaning.accept([(*f, 0.90), (*g, 0.899), (*other, 0.87)]) == (*f, 0.90)   # the gap is to the next row of another meaning
+    assert meaning.accept([(*g, 0.90), (*f, 0.899), (*other, 0.885)]) is None
+    assert meaning.accept([(*f, 0.90), (*other, 0.89)]) is None                      # nothing wider: a different question still counts
+    twin = ("faq", "B9", "What is an NPA?")
+    assert meaning.accept([(*f, 0.90), (*twin, 0.899)]) is None                      # two Learn rows are never paired, even of one question
+    assert meaning.accept([(*g, 0.90), (*("glossary", "npa2", "What is NPA?"), 0.899)]) is None
+    # a term's alias that is the FAQ's own question: the index keeps the term's forms
+    fin = _tiny_sources(tmp_path / "src")
+    (fin / "normalize/glossary_data.json").write_text(json.dumps({"terms": [
+        {"term": "Neutral rate", "id": "nr", "aliases": ["the neutral interest rate"]}]}))
+    import importlib.util
+    folder = tmp_path / "model"
+    _tiny_model(folder)
+    spec = importlib.util.spec_from_file_location("bmi", ROOT / "scripts" / "build_meaning_index.py")
+    bmi = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bmi)
+    info = bmi.build(str(fin), str(folder))
+    monkeypatch.setattr(meaning, "MODEL_DIR", folder)
+    monkeypatch.setattr(meaning, "DATA_DIR", fin)
+    monkeypatch.setattr(meaning, "source_hash", lambda data_dir=fin: meaning._real_hash(fin))
+    meaning._state.update(model=None, index=None, failed=False)
+    assert asyncio.run(meaning.nearest("What is the neutral interest rate?"))
+    term = ("glossary", "nr", "What is Neutral rate?")
+    faq = ("faq", "B1", "What is the neutral interest rate?")
+    assert "what is neutral interest rate" in info["forms"][info["rows"].index(list(term))]
+    assert meaning.same_meaning((*term, 0.9), (*faq, 0.9))
+    assert meaning.accept([(*faq, 0.90), (*term, 0.899)]) == (*faq, 0.90)
+    assert not meaning.same_meaning((*term, 0.9), ("asked_as", "B1", "What is the repo rate?", 0.9))

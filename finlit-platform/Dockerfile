@@ -31,13 +31,18 @@ RUN mkdir -p /models/embed && (python /tmp/export_embed_model.py /models/embed |
 # 29 Dec 2026 (FinLit AI, the coordinator): the same bge-small weights written once as ONE flat file for the research API's question-meaning search
 # (finlit/ask/meaning.py reads it with numpy through a memory map; onnxruntime is not in the API), and the index of FinLit's own questions built
 # from the repository's files with that same numpy model. Just as fail-soft: without them meaning.available() is False and word matching goes on.
-COPY backend/scripts/export_meaning_model.py backend/scripts/build_meaning_index.py /tmp/
+# The export has its own step BEFORE the questions are copied in, so a change to a Learn page or the Glossary rebuilds only the index (seconds),
+# never the weights file.
+COPY backend/scripts/export_meaning_model.py /tmp/
+RUN mkdir -p /models/meaning && (python /tmp/export_meaning_model.py /models/embed /models/meaning \
+    || (echo "meaning model export failed; shipping without it" && rm -f /models/meaning/*))
+COPY backend/scripts/build_meaning_index.py /tmp/
 COPY backend/finlit/__init__.py /tmp/fl/finlit/__init__.py
 COPY backend/finlit/ask/__init__.py backend/finlit/ask/meaning.py /tmp/fl/finlit/ask/
 COPY backend/finlit/learn/data /tmp/fl/finlit/learn/data
 COPY backend/finlit/normalize/glossary_data.json /tmp/fl/finlit/normalize/glossary_data.json
-RUN mkdir -p /models/meaning && (python /tmp/export_meaning_model.py /models/embed /models/meaning && python /tmp/build_meaning_index.py /tmp/fl/finlit /models/meaning \
-    || (echo "meaning model or index failed; shipping without them" && rm -f /models/meaning/*))
+RUN if test -f /models/meaning/weights.bin; then (python /tmp/build_meaning_index.py /tmp/fl/finlit /models/meaning \
+    || (echo "meaning index failed; shipping without the model and index" && rm -f /models/meaning/*)); else echo "no meaning model; no index"; fi
 # Task #800 (FinLit AI F4 = B5): FinLit's own document re-ranker (cross-encoder/ms-marco-MiniLM-L6-v2, Apache-2.0, int8 ONNX, about 23 MB), made
 # the same way and just as fail-soft: without it the search keeps its fused order in local mode (finlit/ask/ownrank.py returns None).
 COPY backend/scripts/export_rerank_model.py /tmp/export_rerank_model.py

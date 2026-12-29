@@ -46,6 +46,18 @@ EPS = 1e-12
 ROWS_PER_STEP = 512          # index rows turned into float32 at a time when scoring (about 0.8 MB)
 
 Row = Tuple[str, str, str, float]
+KINDS = ("asked_as", "faq", "glossary")
+
+
+def norm(question: str) -> str:
+    """A question in one form for the pair rule: lower case, accents off, punctuation as space, and one article after a leading "what is/are"
+    dropped ("What is an NPA?" and "What is NPA?" are one question). Nothing wider."""
+    t = unicodedata.normalize("NFKD", (question or "").lower())
+    t = "".join(ch if ch.isalnum() else " " for ch in t if unicodedata.category(ch) != "Mn")
+    w = t.split()
+    if len(w) > 3 and w[0] == "what" and w[1] in ("is", "are") and w[2] in ("a", "an", "the"):
+        del w[2]
+    return " ".join(w)
 
 
 # ------------------------------------------------------------------------------------------------ files and switch
@@ -289,6 +301,10 @@ class Index:
         self.rows: List[Tuple[str, str, str]] = [tuple(r) for r in info["rows"]]       # (kind, page, row question) per vector
         self.v = np.memmap(folder / "index.bin", dtype=np.int8, mode="r").reshape(len(info["vectors_row"]), int(info["dims"]))
         self.vector_row = info["vectors_row"]                                            # vector i -> rows[vector_row[i]]
+        codes = {k: i for i, k in enumerate(KINDS)}
+        self.vector_kind = np.array([codes.get(self.rows[r][0], -1) for r in self.vector_row], dtype=np.int8)
+        forms = info.get("forms") or [[norm(r[2])] for r in self.rows]
+        self.forms = {tuple(r): set(f) for r, f in zip(self.rows, forms)}               # the row's own question (and a term's aliases)
 
 
 # ------------------------------------------------------------------------------------------------ the search
@@ -316,12 +332,17 @@ def _load(folder: Path) -> Tuple[Optional[Model], Optional[Index]]:
         return _state["model"], _state["index"]
 
 
-def search(question: str, n: int = 5, folder: Optional[Path] = None) -> List[Row]:
-    """The synchronous search (one thread). [] when not available; may raise (nearest() catches)."""
+def search(question: str, n: int = 5, folder: Optional[Path] = None, kinds: Optional[Iterable[str]] = None) -> List[Row]:
+    """The synchronous search (one thread). [] when not available; may raise (nearest() catches). `kinds`: only rows of these kinds, filtered
+    before the best n are chosen."""
     import numpy as np
     model, index = _load(folder or MODEL_DIR)
     if model is None or index is None or not (question or "").strip():
         return []
+    keep = None
+    if kinds is not None:
+        wanted = [KINDS.index(k) for k in kinds if k in KINDS]
+        keep = np.isin(index.vector_kind, wanted)
     with _threads_one():
         q = model.embed(question)
         best: Dict[int, float] = {}
@@ -331,9 +352,13 @@ def search(question: str, n: int = 5, folder: Optional[Path] = None) -> List[Row
             b = buf[: part.shape[0]]
             np.copyto(b, part, casting="unsafe")
             scores = (b @ q) / 127.0
+            if keep is not None:
+                scores[~keep[i:i + part.shape[0]]] = -2.0
             for j in np.argsort(-scores)[: max(n * 4, 20)]:
-                r = index.vector_row[i + int(j)]
                 s = float(scores[j])
+                if s <= -2.0:
+                    break
+                r = index.vector_row[i + int(j)]
                 if s > best.get(r, -2.0):
                     best[r] = s
     top = sorted(best.items(), key=lambda kv: -kv[1])[:n]
@@ -341,7 +366,8 @@ def search(question: str, n: int = 5, folder: Optional[Path] = None) -> List[Row
 
 
 class _threads_one:
-    """BLAS at one thread for this work only, where threadpoolctl is installed (the rest of the process keeps its own setting)."""
+    """BLAS at one thread while this work runs, where threadpoolctl is installed. The limit holds for the WHOLE process while it lasts (about
+    20 ms a question): any other numpy work in the API in that moment also runs on one thread, which is harmless at that length."""
     def __enter__(self):
         try:
             from threadpoolctl import threadpool_limits
@@ -357,28 +383,74 @@ class _threads_one:
         return False
 
 
-async def nearest(question: str, n: int = 5) -> List[Row]:
-    """[(kind, page, row question, score)], one best score per row, best first; [] on anything that goes wrong. Never raises."""
+_pool: Dict[str, Any] = {}
+
+
+def _executor():
+    if "x" not in _pool:
+        from concurrent.futures import ThreadPoolExecutor
+        _pool["x"] = ThreadPoolExecutor(max_workers=1, thread_name_prefix="ask-meaning")
+    return _pool["x"]
+
+
+async def nearest(question: str, n: int = 5, kinds: Optional[Iterable[str]] = None) -> List[Row]:
+    """[(kind, page, row question, score)], one best score per row, best first; only rows of `kinds` when given (filtered before the best n
+    are chosen; default all kinds). [] on anything that goes wrong. Never raises (a cancel is passed on).
+    The one-at-a-time turn is released by the work itself when it ends, not when the caller stops waiting: a cancelled request (a member closes
+    the page, a time limit) leaves its thread running with the model's buffer, and the next question waits for it ([] meanwhile). A request
+    cancelled before its thread started releases the turn at once."""
     try:
         if not available():
             return []
         if not _busy.acquire(blocking=False):      # another question is being worked out: word matching goes on
             return []
+    except Exception:
+        log.exception("meaning search failed for one question")
+        return []
+    kinds = list(kinds) if kinds is not None else None
+
+    def work() -> List[Row]:
         try:
-            return await asyncio.to_thread(search, question, n)
+            return search(question, n, kinds=kinds)
         finally:
             _busy.release()
+    try:
+        fut = _executor().submit(work)
+    except Exception:
+        _busy.release()
+        log.exception("meaning search could not start")
+        return []
+    try:
+        return await asyncio.wrap_future(fut)
+    except asyncio.CancelledError:
+        if fut.cancel():                           # it never started: work() will not run, so the turn is released here
+            _busy.release()
+        raise
     except Exception:
         log.exception("meaning search failed for one question")
         return []
 
 
+def same_meaning(a: Row, b: Row) -> bool:
+    """A Glossary row and a Learn row (asked_as or faq) of one question: the same normalised question, or the term or one of its aliases that is
+    the Learn row's own question. Nothing wider: two Learn rows, or two Glossary rows, are never paired."""
+    if (a[0] == "glossary") == (b[0] == "glossary"):
+        return False
+    index = _state.get("index")
+    fa = index.forms.get(tuple(a[:3])) if index is not None else None
+    fb = index.forms.get(tuple(b[:3])) if index is not None else None
+    fa = fa or {norm(a[2])}
+    fb = fb or {norm(b[2])}
+    return bool(fa & fb)
+
+
 def accept(rows: Sequence[Row]) -> Optional[Row]:
-    """rows[0] when its score is at least MIN_SCORE and at least MIN_GAP above rows[1] (or there is no rows[1]); else None."""
-    if not rows:
+    """rows[0] when its score is at least MIN_SCORE and at least MIN_GAP above the next row of ANOTHER meaning (rows of the same question in
+    another kind, same_meaning, do not count against it); else None. Which of such a pair leads is the caller's choice."""
+    if not rows or rows[0][3] < MIN_SCORE:
         return None
-    if rows[0][3] < MIN_SCORE:
-        return None
-    if len(rows) > 1 and rows[0][3] - rows[1][3] < MIN_GAP:
-        return None
+    for r in rows[1:]:
+        if same_meaning(rows[0], r):
+            continue
+        return rows[0] if rows[0][3] - r[3] >= MIN_GAP else None
     return rows[0]

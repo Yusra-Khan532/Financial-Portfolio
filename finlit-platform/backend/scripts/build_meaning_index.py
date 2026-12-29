@@ -24,7 +24,7 @@ def build(finlit_dir: str, model_dir: str) -> dict:
     folder = Path(model_dir)
     model = meaning.Model(folder)
     texts = meaning.index_texts(here)
-    rows, row_of, vec_row = [], {}, []
+    rows, row_of, vec_row, forms = [], {}, [], []
     out = np.empty((len(texts), model.hidden), dtype=np.int8)
     t0 = time.monotonic()
     for i, (kind, page, row, text) in enumerate(texts):
@@ -32,10 +32,14 @@ def build(finlit_dir: str, model_dir: str) -> dict:
         if key not in row_of:
             row_of[key] = len(rows)
             rows.append(list(key))
+            forms.append({meaning.norm(row)})
         vec_row.append(row_of[key])
+        if kind == "glossary":
+            forms[row_of[key]].add(meaning.norm(text))          # a term's aliases are its own question too (the pair rule in accept)
         out[i] = np.clip(np.rint(model.embed(text) * 127.0), -127, 127).astype(np.int8)
     (folder / "index.bin").write_bytes(out.tobytes())
     info = {"model_id": model.id, "source_hash": meaning.source_hash(here), "dims": model.hidden, "rows": rows, "vectors_row": vec_row,
+            "forms": [sorted(f) for f in forms],
             "texts": len(texts), "seconds": round(time.monotonic() - t0, 1)}
     (folder / "index.json").write_text(json.dumps(info))
     return info
