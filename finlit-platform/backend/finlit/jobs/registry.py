@@ -352,10 +352,6 @@ class Job:
     # members' daily-data jobs past its promise (rule (a) and CAPTURE_YIELDS_TO, with the two-hour guard), data-shadow when due, the sector job's
     # own hours (first_in), and the memory gate. 09:00-15:45 keeps the usual rules every day. It ends by date: after due_by nothing changes.
     first_off_market: bool = False
-    # 28 Dec 2026 (for #899, quotes-live): a job so light and short that it only ever goes in when it fits (the gap between turns, _between_ok, or
-    # plain room): it never takes the run-alone turn itself, whatever its wait, and it is never counted starved or late, never in the short-job
-    # round, and its run does not start a run-alone job's idle wait again (Supervisor tick and _finished), so it never holds back a late job
-    never_alone: bool = False
     # 22 Dec 2026 (for #899, the coordinator: price-sections 64.7 hours late, waiting to run alone while finedge-capture held the memory and sent
     # no request): a Redis key the job sets to the time of its latest provider request (epoch seconds). A due_by job's overdue standing (it is not
     # stopped for a run-alone job at night) holds only while it works: once it has run IDLE_YIELD_S and sent nothing for IDLE_YIELD_S, it steps
@@ -501,7 +497,6 @@ LIMIT_POLICY: Dict[str, str] = {
     "world-sources": "deadline: no new group after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host, at most 20 to a host a run; today 1 group (US yields from H.15, the Treasury second; the wire groups moved to world-wire with Part 3), about 2 small downloads, an unchanged feed answers 304",
     "world-wire": "deadline: no new source after --max-minutes 3 (limit 8); each request has 15 s, one at a time to a host and at least 1 s apart, at most 20 to a host a run; 22 official sources, each only when its own interval has passed (5 minutes for the RBI, SEBI, NSE, the Fed, ECB, BoE, BoJ and SEC, 10 to 60 for the rest; at least 15 minutes from 00:00 to 06:00 IST), so a run asks about 8 small feeds (an unchanged one answers 304); PIB is not asked since 21 Dec 2026 (it refuses the reader with 403); then linking (at most 400 items against the in-memory dictionary), at most 6 one-line summaries through the AI router (none when no provider is ready) and, once a day, the 180-day prune in batches of 5,000",
     "offload-dispatch": "deadline: no new task after --max-minutes 3 (limit 8); per task a few ledger reads, at most one GitHub call (20 s) and, only when the runner did not deliver, the reduced version on the server (world betas of the 100 largest companies: one export of about 25,000 closes and the arithmetic, measured in seconds)",
-    "quotes-live": "fixed: one batch round of about 8 s (6 Dhan calls 1.05 s apart) against a 3-minute limit; a run cut at its limit loses only that minute's round, written prices stay (each is committed as it is shared) and the next minute shares again",
     "deep-auto": "deadline: --max-minutes 3 (limit 8): at most one GitHub call (20 s) to send the week's deep-writer task, the expiry of a run past "
                  "its 6-hour deadline; no model and no report building here (the reports are checked when their results arrive: 0.3 s and 75 MB "
                  "each, measured 20 Dec 2026)",
@@ -610,15 +605,6 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             # 24 Dec 2026: the last run was at 14:03 and none came before 15:45, so every company page kept the 14:03 price after the close (listing writes
             # another table). One run a weekday after the session, visitors or not, is owed until it succeeds: the closing prices.
             daily_at=(15, 47), day_rule=_weekdays, catchup=False, what="live prices into stored summaries: every minute while a visitor is on the site, every 15 minutes when only member alerts need them, and once after the close"),
-        # 28 Dec 2026 (for #899, the coordinator; finlit/quotes_live.py): every company's latest price shared each minute in market hours while a
-        # visitor is on the site, on a small footprint (measured locally: about 80 MB and 8 s for 5,800 companies), so the price pages and search
-        # show is minutes old even while quotes (220 MB) waits for its memory. One Dhan batch round a minute for this job and quotes together; a Dhan
-        # error ends the round with no retry inside the minute; never a run-alone turn (never_alone). With only member alerts on, quotes' own run
-        # every 15 minutes serves them as before: no extra run.
-        Job("quotes-live", ("share",), module="finlit.quotes_live", priority=3, max_runtime_min=3, weight_mb=100, honours_pause=False, stall_min=3,
-            interval_min=1, interval_market=True, visitor_gate="visitor", catchup=False, never_alone=True,
-            what="every company's latest price shared each minute in market hours while a visitor is on the site (one Dhan batch round; quotes then "
-                 "patches the stored summaries from it); a light entry point, never a run-alone turn"),
         Job("scores-live", ("refresh-scores-live", "--max-minutes", "10"), priority=7, max_runtime_min=15, weight_mb=420, honours_pause=False, stall_min=10, probe="scores-live", min_gap_min=3,
             windows=(W("MORNING", 6),), catchup=False, owns=("score_lag",),
             what="real-time scores: the FinLit Prism rating of every company whose results were just stored, recalculated within minutes, one at a time (docs/REALTIME-SCORES.md)"),

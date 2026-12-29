@@ -1,15 +1,13 @@
-"""quotes-live (28 Dec 2026, for #899, the coordinator's approval of 04:55 UTC): every company's latest price shared each minute in market hours by a
-light job (finlit/quotes_live.py, registry "quotes-live"), on top of #2598.
+"""The live price round in the research API's process (29 Dec 2026, for #899, the coordinator; finlit/quotes_live.py): every company's latest price
+shared each minute in market hours while a visitor is on the site, without depending on the jobs container's free memory.
 
-The approval's conditions, each with its test here:
-(1) the same visitor gate as quotes: no visitor, no extra run (registry);
-(2) it never takes or holds back a run-alone turn: never starved, never late, never in the short-job round, and its run does not start a
-    run-alone job's idle wait again (supervisor);
-(3) quotes reads the shared prices only when they are fresh, else asks Dhan itself; if quotes-live fails, everything is as before;
-(4) the plausibility and mixed-share checks stay on every path that writes a member-visible price;
-(5) a Dhan error or 429 ends quotes-live's round with no retry inside the minute, and the two jobs together never make more than one batch round
-    a minute, both running at once included;
-plus the freshness reading: in market hours the Stock quotes dataset is judged by the newest shared trade time, not the listing table's write time."""
+Tested here:
+- one Dhan batch round a minute across API processes and the quotes job (the lock), both at once included; a Dhan error or 429 ends the round
+  with no retry inside the minute; a failure before Dhan was asked hands the round back;
+- no visitor, the switch off, outside market hours or on a holiday: no call; an error never reaches the app;
+- each Dhan answer is turned into quotes, saved and dropped before the next call; an older trade time never replaces a newer one;
+- quotes reads the shared prices only when they are fresh, else asks Dhan itself; the plausibility and mixed-share checks stay;
+- the Stock quotes dataset is judged in market hours by the newest shared trade time."""
 import asyncio
 import json
 from datetime import datetime, timedelta, timezone
@@ -19,7 +17,6 @@ import pytest
 
 from finlit import dhan, livequote, quotes_live
 from finlit.config import Settings
-from finlit.jobs.due import JobState
 from finlit.jobs.freshness import quotes_newest
 from finlit.jobs.registry import build_jobs
 from test_integration import ingested, store  # noqa: F401  (fixtures)
@@ -34,11 +31,12 @@ class Dhan:
     configured = True
 
     def __init__(self, data=None, fail=False, pause=0.0):
-        self.data, self.fail, self.pause, self.asked, self.tries = data if data is not None else {KEY: RAW}, fail, pause, [], []
+        self.data, self.fail, self.pause, self.asked, self.tries, self.threaded = data if data is not None else {KEY: RAW}, fail, pause, [], [], []
 
-    async def quotes(self, ids, tries=4):
+    async def quotes(self, ids, tries=4, parse_in_thread=False):
         self.asked.append(list(ids))
         self.tries.append(tries)
+        self.threaded.append(parse_in_thread)
         if self.pause:
             await asyncio.sleep(self.pause)
         if self.fail:
@@ -47,7 +45,7 @@ class Dhan:
 
 
 class Never(Dhan):
-    async def quotes(self, ids, tries=4):
+    async def quotes(self, ids, tries=4, parse_in_thread=False):
         raise AssertionError("quotes asked Dhan although this minute's prices were shared")
 
 
@@ -70,16 +68,11 @@ async def _quote(st):
     return jsonx.loads((await st.get_section("RELIANCE", "consolidated", "summary"))[0])["quote"]
 
 
-def test_the_symbol_key_is_the_store_s_and_the_job_is_light_gated_and_never_alone():
+def test_the_symbol_key_is_the_store_s_and_there_is_no_job_for_it():
     from finlit.store import QUOTE_SYMBOLS_KEY
     assert quotes_live.QUOTE_SYMBOLS_KEY == QUOTE_SYMBOLS_KEY
-    jobs = {j.name: j for j in build_jobs({})}
-    ql, q = jobs["quotes-live"], jobs["quotes"]
-    assert ql.never_alone and ql.cls == "light" and ql.weight_mb <= 100 and ql.interval_min == 1 and ql.interval_market
-    # (1) a visitor on the site, as quotes; with only member alerts on, quotes' own run every 15 minutes serves them: no extra run
-    assert ql.visitor_gate == "visitor" and q.visitor_gate == "visitor_or_alerts"
-    assert not ql.catchup and ql.module == "finlit.quotes_live" and ql.args == ("share",)
-    assert quotes_live.ROUND_TTL_S < 60 <= quotes_live.FRESH_S                    # one round a minute; a round is read for two minutes
+    assert "quotes-live" not in {j.name for j in build_jobs({})}                       # it runs in the API's process, not in the jobs container
+    assert quotes_live.ROUND_TTL_S < 60 <= quotes_live.FRESH_S                        # one round a minute; a round is read for two minutes
 
 
 # ------------------------------------------------------------------ (5) one round a minute, no retry on an error
@@ -280,58 +273,125 @@ async def test_the_newest_shared_trade_time_never_moves_back(store):  # noqa: F8
     assert got is not None and got.isoformat().startswith("2026-12-28T10:59")
 
 
-# ------------------------------------------------------------------ (2) the supervisor: never alone, never holds back a late job
+# ------------------------------------------------------------------ the round in the API's process (29 Dec 2026)
+from types import SimpleNamespace  # noqa: E402
 
-async def test_a_never_alone_job_never_takes_the_turn_even_when_starved_and_never_resets_the_idle_wait():
-    from test_jobs_supervisor import light, make, settle
-    sup, clock = make([light("ql", 3, weight_mb=100, interval_min=1, never_alone=True, catchup=False),
-                       light("heavy", 5, weight_mb=300, interval_min=20)], free=50)
-    now = clock.now()
-    for n in ("ql", "heavy"):
-        s = JobState(job=n, first_seen_at=now - timedelta(days=3))
-        s.last_success_at = s.last_attempt_at = now - timedelta(hours=8)                       # both long past their rhythm
-        s.last_status = "ok"
-        await sup.state.save(s)
-    sup.runtimes = {"ql": 9.0}
-    plan = await sup.decide()
-    assert "ql" in plan.blocked and plan.alone == "heavy"                                       # heavy, not ql, has the run-alone turn
-    assert "heavy" in plan.starved and "ql" not in plan.starved and "ql" not in plan.starved_first and "ql" not in plan.short_first
-    await sup.step()
-    st = await sup.state.load_all()
-    assert st["ql"].state == "waiting" and "runs alone" in st["heavy"].state_reason and sup._alone_claim != "ql"
-
-    alone, _ = make([light("ql", 3, weight_mb=100, interval_min=1, never_alone=True, catchup=False)], free=50)
-    s = JobState(job="ql", first_seen_at=now - timedelta(days=3))
-    s.last_success_at = s.last_attempt_at = now - timedelta(hours=8)
-    s.last_status = "ok"
-    await alone.state.save(s)
-    plan = await alone.decide()
-    assert plan.alone is None and "it never runs alone" in plan.blocked["ql"]                  # alone and starved: still only when it fits
-
-    sup2, clock2 = make([light("ql", 3, weight_mb=100, interval_min=1, never_alone=True, catchup=False),
-                         light("other", 4, weight_mb=60, interval_min=60)], free=400)
-    sup2.runtimes = {"ql": 9.0}
-    await sup2.step()
-    assert set(sup2.runner.started) == {"ql", "other"}
-    sup2.runner.of("other").finish(0)
-    await settle(sup2, clock2, 5)
-    busy = sup2._last_busy
-    await settle(sup2, clock2, 5)                                                              # only ql runs: the idle wait is not started again
-    assert sup2._last_busy == busy
-    sup2.runner.of("ql").finish(0)
-    await settle(sup2, clock2, 3)
-    assert sup2._last_busy == busy                                                             # nor by its end
+IST_ = timezone(timedelta(hours=5, minutes=30))
+OPEN = datetime(2026, 12, 29, 11, 0, tzinfo=IST_)        # a Monday, market open
 
 
-async def test_a_never_alone_job_takes_only_the_room_no_other_due_job_can_use():
-    from test_jobs_supervisor import light, make
-    sup, _ = make([light("ql", 1, weight_mb=100, interval_min=1, never_alone=True, catchup=False),
-                   light("filing", 56, weight_mb=100, interval_min=15)], free=150)                # room for one of the two
-    await sup.step()
-    assert sup.runner.started == ["filing"]                                                    # looked at last despite its priority 1
-    st = await sup.state.load_all()
-    assert "it never runs alone" in st["ql"].state_reason
-    sup2, _ = make([light("ql", 1, weight_mb=100, interval_min=1, never_alone=True, catchup=False),
-                    light("filing", 56, weight_mb=100, interval_min=15)], free=250)
-    await sup2.step()
-    assert set(sup2.runner.started) == {"ql", "filing"}                                        # room for both: both run
+def _app(st, client):
+    app = SimpleNamespace(state=SimpleNamespace(store=st, settings=SimpleNamespace(dhan_client_id="x")))
+    app.state.quotes_dhan = client
+    return app
+
+
+async def _visitor(st, on=True):
+    from finlit import wake
+    if on:
+        await st.redis.set(wake.K_VISIT, str(datetime.now(timezone.utc).timestamp()))
+    else:
+        await st.redis.delete(wake.K_VISIT)
+
+
+@pytest.mark.integration
+async def test_the_round_asks_only_in_market_hours_on_a_trading_day_with_a_visitor_and_the_switch_on(ingested, monkeypatch):  # noqa: F811
+    await _reliance(ingested)
+    d = Dhan()
+    app = _app(ingested, d)
+    await _visitor(ingested, on=False)
+    assert await quotes_live.tick(app, OPEN) is None and d.asked == []                    # nobody on the site: no call
+    await _visitor(ingested)
+    assert await quotes_live.tick(app, OPEN.replace(hour=16)) is None                     # after the close
+    assert await quotes_live.tick(app, datetime(2026, 12, 27, 11, 0, tzinfo=IST_)) is None   # Sunday
+    assert await quotes_live.tick(app, datetime(2026, 12, 25, 11, 0, tzinfo=IST_)) is None   # Christmas, a listed holiday
+    monkeypatch.setenv(quotes_live.SWITCH_ENV, "0")
+    assert await quotes_live.tick(app, OPEN) is None                                      # switched off
+    assert d.asked == []
+    monkeypatch.delenv(quotes_live.SWITCH_ENV)
+    out = await quotes_live.tick(app, OPEN)
+    assert out["shared"] == 1 and len(d.asked) == 1 and d.tries == [1] and d.threaded == [True]
+    status = json.loads(await ingested.redis.get(quotes_live.STATUS_KEY))
+    assert status["shared"] == 1 and status["at"]
+
+
+@pytest.mark.integration
+async def test_two_api_processes_at_once_make_one_round(ingested):  # noqa: F811
+    """During a deploy two API containers run the round's task: the lock lets one of them ask."""
+    await _reliance(ingested)
+    await _visitor(ingested)
+    d1, d2 = Dhan(pause=0.2), Dhan(pause=0.2)
+    a, b = await asyncio.gather(quotes_live.tick(_app(ingested, d1), OPEN), quotes_live.tick(_app(ingested, d2), OPEN))
+    assert len(d1.asked) + len(d2.asked) == 1
+    assert sorted([("skipped" in a), ("skipped" in b)]) == [False, True]
+
+
+@pytest.mark.integration
+async def test_an_error_in_the_round_never_reaches_the_app(ingested, monkeypatch):  # noqa: F811
+    await _reliance(ingested)
+    await _visitor(ingested)
+
+    class Broken(Dhan):
+        async def quotes(self, ids, tries=4, parse_in_thread=False):
+            raise RuntimeError("a bug in the round")
+    out = await quotes_live.tick(_app(ingested, Broken()), OPEN)
+    assert out == {"shared": 0, "error": True}                                          # logged, not raised
+    out = await quotes_live.tick(_app(ingested, Dhan(fail=True)), OPEN)
+    assert out is None or out.get("skipped") or out.get("stopped")                       # the minute's round was spent by the broken one
+
+    monkeypatch.setattr(quotes_live, "enabled", lambda env=None: (_ for _ in ()).throw(RuntimeError("x")))
+    assert await quotes_live.tick(_app(ingested, Dhan()), OPEN) == {"shared": 0, "error": True}
+
+
+@pytest.mark.integration
+async def test_each_answer_is_saved_and_dropped_before_the_next_call(ingested, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(quotes_live, "CHUNK", 2)
+    monkeypatch.setattr(quotes_live, "SLICE", 1)
+    syms = [f"S{i}" for i in range(5)]
+    ids = {s: ("NSE_EQ", str(100 + i)) for i, s in enumerate(syms)}
+
+    async def fake_map(store, symbols):
+        return {s: ids[s] for s in symbols}
+    monkeypatch.setattr(dhan, "security_map", fake_map)
+    events = []
+    real_save = livequote.save
+
+    async def save(redis, quotes):
+        events.append(("save", sorted(quotes)))
+        return await real_save(redis, quotes)
+    monkeypatch.setattr(livequote, "save", save)
+
+    class Paged(Dhan):
+        async def quotes(self, ids_, tries=4, parse_in_thread=False):
+            events.append(("call", [k[1] for k in ids_]))
+            return {k: {**RAW, "last_price": 100.0 + int(k[1])} for k in ids_}
+    out = await quotes_live.round_batched(ingested, Paged(), syms)
+    assert out["priced"] == 5 and out["shared"] == 5
+    assert [e[0] for e in events] == ["call", "save", "save", "call", "save", "save", "call", "save"]   # never two answers held at once
+    assert all(len(e[1]) <= 1 for e in events if e[0] == "save")                       # saved in slices of SLICE
+
+
+@pytest.mark.integration
+async def test_an_older_trade_time_from_the_round_never_replaces_a_newer_shared_one(ingested):  # noqa: F811
+    await _reliance(ingested)
+    newer = {"price": 1500.0, "asOf": "2026-10-24T10:00:00+05:30"}
+    await livequote.save(ingested.redis, {"RELIANCE": newer})
+    await quotes_live.round_batched(ingested, Dhan(), ["RELIANCE"])                     # RAW trades at 23 Oct 15:29:58
+    held = (await livequote.read(ingested.redis, ["RELIANCE"]))["RELIANCE"]
+    assert (held["price"], held["asOf"]) == (1500.0, "2026-10-24T10:00:00+05:30")
+
+
+async def test_a_thousand_quote_answer_is_parsed_in_a_worker_thread_with_the_same_result():
+    body = {"data": {"NSE_EQ": {"2885": RAW}}, "status": "success"}
+
+    def h(req):
+        return httpx.Response(200, json=body)
+    c = dhan.DhanClient(Settings(dhan_client_id="1000000001", dhan_access_token="P"), http=httpx.AsyncClient(transport=httpx.MockTransport(h)))
+    assert await c.quotes([KEY], parse_in_thread=True) == await c.quotes([KEY]) == {KEY: RAW}
+
+
+def test_the_api_starts_and_stops_the_round_s_task():
+    import inspect
+    from finlit import api
+    src = inspect.getsource(api.create_app)
+    assert "quotes_live.keeper(app)" in src and "live_round.cancel()" in src and "quotes_dhan.aclose()" in src

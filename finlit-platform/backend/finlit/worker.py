@@ -565,7 +565,7 @@ QUOTES_CURSOR_KEY = "quotes:cursor"
 QUOTES_SLICE = 240           # companies priced, then followed up (live scores, screener numbers), before the next slice starts
 # 17 Nov 2026, after the slices above: the two steps the budget still did not cover. The Dhan batch calls before the first slice (each up to 4 tries of
 # 20 s plus back-off, with the account's call pacing shared with the Prism price-history lane) and a company that never answers inside a slice.
-QUOTES_ROUND_WAIT_S = 20     # quotes waits at most this long for quotes-live's round of the minute before going on as after a Dhan failure (28 Dec 2026)
+QUOTES_ROUND_WAIT_S = 20     # quotes waits at most this long for the API's live price round of the minute (quotes_live) before going on as after a Dhan failure
 QUOTES_DHAN_S = 90             # the Dhan batch phase; slower than this, the run goes on with FinEdge as for a Dhan error
 QUOTES_COMPANY_S = 30          # one company (read, live score, write); a slower one is left for a later run (the cursor comes back to it)
 # 24 Dec 2026 (the coordinator, member-visible: prices stood at 10:31 IST for hours with the market open while the price jobs said "ok"): a quote
@@ -731,14 +731,14 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
     from .store import mixed_shares
     mixed = await mixed_shares(store)      # task #936: shares the provider's quote can mistake for the company's other share
     t0 = time.monotonic()
-    shared = False               # 28 Dec 2026: this run's prices came from quotes-live's round (livequote), not from its own Dhan calls
+    shared = False               # 29 Dec 2026: this run's prices came from the API's live price round (livequote), not from its own Dhan calls
     if dhan_client is not None and dhan_client.configured and items:
         from . import dhan, livequote, quotes_live
         syms = sorted({s for s, _ in items})
-        # 28 Dec 2026 (for #899, quotes-live): in market hours quotes-live shares every company's price each minute. A round shared within
+        # 29 Dec 2026 (for #899): in market hours the API's live price round (quotes_live) shares every company's price each minute. A round shared within
         # quotes_live.FRESH_S is read from the shared store, not asked of Dhan again; else this run claims the minute's round (one Dhan batch round
         # a minute for both jobs) and asks Dhan as before; if another job holds the round, its prices are read once it has shared them (at most
-        # QUOTES_ROUND_WAIT_S), else this run goes on as after a Dhan failure. If quotes-live does not run or fails, nothing here changes.
+        # QUOTES_ROUND_WAIT_S), else this run goes on as after a Dhan failure. If that round does not run or fails, nothing here changes.
         if await quotes_live.fresh_round_at(store.redis):
             batch, shared = await livequote.read(store.redis, syms), True
         elif not await quotes_live.claim_round(store.redis, "quotes"):
@@ -760,7 +760,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             except Exception:
                 log.exception("Dhan quotes failed, using FinEdge for all")
         if shared:
-            say(f"{len(batch)} latest prices read from this minute's shared round (quotes-live)")
+            say(f"{len(batch)} latest prices read from this minute's shared round (the API's live price round)")
     phase["dhan"] = time.monotonic() - t0
 
     from . import capmove

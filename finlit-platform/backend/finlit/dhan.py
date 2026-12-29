@@ -301,7 +301,7 @@ class DhanClient:
             exp = time.time() + 23 * 3600
         return {"token": tok, "exp": exp}
 
-    async def _post(self, path: str, body: dict, min_gap: float = 0.0, tries: int = 4) -> Any:
+    async def _post(self, path: str, body: dict, min_gap: float = 0.0, tries: int = 4, parse_in_thread: bool = False) -> Any:
         """POST with the token headers; 429/5xx retried; a refused token is renewed once. min_gap paces calls (Dhan: quote calls 1 per second).
         `tries` (28 Dec 2026, quotes-live): with 1, a 429, a 5xx or a network error ends the call at once (DhanError), no retry inside the minute."""
         tried_renew = False
@@ -335,8 +335,8 @@ class DhanClient:
                 continue
             if r.status_code != 200:
                 raise DhanError(f"{path}: HTTP {r.status_code}{_why(r)}")
-            try:
-                out = r.json()
+            try:     # 29 Dec 2026 (the API's live price round): a 1,000-quote answer parses in a worker thread, so the event loop is never held
+                out = (await asyncio.to_thread(json.loads, r.content)) if parse_in_thread else r.json()
             except ValueError:
                 raise DhanError(f"{path}: unreadable answer") from None
             await self._accepted()
@@ -389,7 +389,7 @@ class DhanClient:
             out[seg] = {k: float(v["last_price"]) for k, v in (items or {}).items() if isinstance(v, dict) and _f(v.get("last_price")) is not None}
         return out
 
-    async def quotes(self, ids: List[Tuple[str, str]], tries: int = 4) -> Dict[Tuple[str, str], dict]:
+    async def quotes(self, ids: List[Tuple[str, str]], tries: int = 4, parse_in_thread: bool = False) -> Dict[Tuple[str, str], dict]:
         """Full quotes for [(segment, security id)], 1,000 per call and one call a second: {(segment, id): raw entry}. `tries`: as _post (quotes-live
         asks with 1: an error ends its round)."""
         out: Dict[Tuple[str, str], dict] = {}
@@ -397,7 +397,7 @@ class DhanClient:
             body: Dict[str, List[int]] = {}
             for seg, sid in ids[i:i + 1000]:
                 body.setdefault(seg, []).append(int(sid))
-            data = (await self._post("/marketfeed/quote", body, min_gap=1.05, tries=tries) or {}).get("data") or {}
+            data = (await self._post("/marketfeed/quote", body, min_gap=1.05, tries=tries, parse_in_thread=parse_in_thread) or {}).get("data") or {}
             for seg, items in data.items():
                 for sid, raw in (items or {}).items():
                     if isinstance(raw, dict):
