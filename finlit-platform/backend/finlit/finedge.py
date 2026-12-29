@@ -25,7 +25,7 @@ import httpx
 
 from .config import Settings, get_settings
 from .exchange_shares import SHARE_PARTS, provider_key
-from .share_classes import COMPANY_PARTS, company_key
+from .share_classes import COMPANY_PARTS, TRYING, company_key, learn, same_company
 from .finedge_end import IST
 from .normalize.common import parse_date
 
@@ -683,6 +683,8 @@ class FinEdgeClient:
             again, still = await self._fetch_many({k: requests[k] for k in dropped}, low=low)
             bundle.update({k: v for k, v in again.items() if v is not None})
             errors = {**{k: v for k, v in errors.items() if k not in dropped}, **still}
+        if len(same_company(symbol)) > 1:
+            await self._under_the_other_share(symbol, statement, requests, bundle, errors, low)
         effective = statement
         # Standalone only when the provider answered and has no consolidated accounts, never because the request failed.
         if statement == "consolidated" and "pl_annual" not in errors and not _has_rows(bundle.get("pl_annual")):
@@ -703,6 +705,34 @@ class FinEdgeClient:
         if stored:
             bundle["storedAsOf"] = min(stored)
         return bundle
+
+    async def _under_the_other_share(self, symbol: str, statement: str, first_asked: Dict[str, Any], bundle: Dict[str, Any], errors: Dict[str, str], low: bool) -> None:
+        """Task #955: a company with two share classes whose expected symbol has no statements here (not found, or empty): asked under its other share's symbol,
+        and when that has them, both shares ask there from now on. A provider that did not answer (busy, an error) changes nothing."""
+        if "pl_annual" not in first_asked or _has_rows(bundle.get("pl_annual")) or errors.get("pl_annual") not in (None, "404"):
+            return
+        asked = {first_asked["pl_annual"][0]}
+        for key in ("", *same_company(symbol)):
+            token = TRYING.set(key)
+            try:
+                again = {k: v for k, v in bundle_requests(symbol, statement).items() if k in first_asked}
+            finally:
+                TRYING.reset(token)
+            if again["pl_annual"][0] in asked:
+                continue
+            asked.add(again["pl_annual"][0])
+            first, _ = await self._fetch_many({"pl_annual": again["pl_annual"]}, low=low)
+            if _has_rows(first.get("pl_annual")):
+                learn(symbol, key or None)
+                rest = {k: v for k, v in again.items() if k != "pl_annual" and v != first_asked.get(k)}
+                got, errs = await self._fetch_many(rest, low=low)
+                for k in ("pl_annual", *rest):
+                    bundle.pop(k, None)
+                    errors.pop(k, None)
+                bundle.update(first, **got)
+                errors.update(errs)
+                log.warning("%s: no statements under the expected symbol; taken from %s", symbol, again["pl_annual"][0])
+                return
 
     async def fetch_rest(self, bundle: Dict[str, Any], on_part=None) -> Dict[str, Any]:
         """The parts a first-paint load (fetch_bundle(only=ESSENTIAL_KEYS)) left out, on the basis that load settled on, at low priority. Merged into

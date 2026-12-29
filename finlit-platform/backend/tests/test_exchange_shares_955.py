@@ -212,3 +212,71 @@ def test_its_market_value_is_on_nse_s_count_and_its_multiples_on_all_shares():
     assert own == 1710.78 and share_classes.whole_value("JISLJALEQS", 23.94, own, today) == round(23.94 * 73.3904295, 4)
     assert share_classes.own_value("JISLJALEQS", 11.97, today) is None                       # half the price: a bonus or split, the count is read again
     assert share_classes.own_value("JISLJALEQS", 23.94, date(2027, 4, 1)) is None and share_classes.own_value("JISLDVREQS", 16.55, today) is None
+
+
+class _Platform:
+    """A provider that files Jain Irrigation's statements under `at` alone; everything else is not found there."""
+    def __init__(self, at, status=404):
+        from finlit.config import Settings
+        from finlit.finedge import FinEdgeClient
+        self.asked = []
+        me = self
+
+        class Client(FinEdgeClient):
+            async def get(self, path, params=None, *a, **k):
+                me.asked.append(path)
+                if path.startswith("/financials/") and at and path.endswith("/" + at):
+                    return {"financials": [{"period_end": "2026-03-31", "revenue": 1.0}], "stock_symbol": at}
+                raise FinEdgeError(path, status, "not here")
+        self.client = Client(Settings(finedge_api_key="none"))
+
+
+async def test_the_statements_are_found_under_whichever_share_the_platform_files_them(monkeypatch):
+    monkeypatch.setattr(share_classes, "_ANSWERS", {})
+    old = _Platform("JISLDVREQS")                                                                       # today's provider: as expected, nothing is asked twice
+    got = await old.client.fetch_bundle("JISLJALEQS")
+    assert got["pl_annual"]["stock_symbol"] == "JISLDVREQS" and not [p for p in old.asked if p.endswith("/JISLJALEQS")] and share_classes._ANSWERS == {}
+    new = _Platform("JISLJALEQS")                                                                       # the platform files them under the ordinary share
+    for share in ("JISLDVREQS", "JISLJALEQS"):
+        got = await new.client.fetch_bundle(share)
+        assert {got[k]["stock_symbol"] for k in ("pl_annual", "bs_annual", "cf_annual", "pl_quarterly")} == {"JISLJALEQS"} and "pl_annual" not in got["errors"]
+    assert share_classes._ANSWERS == {"Jain Irrigation Systems": "JISLJALEQS"} and bundle_requests("JISLDVREQS", "consolidated")["pl_annual"][0].endswith("/JISLJALEQS")
+    assert bundle_requests("JISLDVREQS", "consolidated")["daily_quotes"][0].endswith("/JISLDVREQS")          # its prices never move
+    got = await old.client.fetch_bundle("JISLDVREQS")                                                   # and back again
+    assert got["pl_annual"]["stock_symbol"] == "JISLDVREQS" and share_classes._ANSWERS == {}
+    busy = _Platform(None, status=503)                                                                  # no answer is no proof: nothing else is tried
+    await busy.client.fetch_bundle("JISLDVREQS")
+    assert not [p for p in busy.asked if p.endswith("/JISLJALEQS")]
+    nobody = _Platform(None)
+    got = await nobody.client.fetch_bundle("TCS")
+    assert not [p for p in nobody.asked if "JISL" in p] and share_classes._ANSWERS == {}
+
+
+@pytest.mark.integration
+async def test_a_page_of_a_price_and_a_name_is_not_offered_to_search_engines(store):  # noqa: F811
+    from finlit import seo, seofacts, sitemapdays
+
+    class App:
+        class state:
+            pass
+    App.state.store = store
+    fact = {"price": 11.5, "metrics": {}}
+    async with store.pool.acquire() as conn:
+        await _lists(conn)
+        await store.upsert_companies(GIVEN)
+        await xs.add_missing(store)
+        await conn.execute("INSERT INTO scores (symbol, statement, model, price) SELECT s, 'consolidated', 'v1', 11.5 FROM unnest(ARRAY['LAXMICOT', 'JISLJALEQS', 'TCS', 'DPL']) s")
+        for sym, f in (("LAXMICOT", fact), ("JISLJALEQS", {**fact, "fundamentalsAsOf": "FY26"}), ("TCS", fact)):      # a price-only report, a whole one, an old company's
+            await conn.execute("INSERT INTO seo_facts (symbol, statement, facts, built_at) VALUES ($1, 'consolidated', $2::jsonb, now())", sym, json.dumps(f))
+
+        async def robots(sym):
+            name, sector, facts, group = await seofacts.page(App, sym)
+            r = seo.render_company("https://finlitventures.com", sym, name, sector, facts, group)
+            assert r.status == 200
+            return r.robots, r.follow
+        assert await robots("LAXMICOT") == ("noindex", True) and await robots("ANJALILAB") == ("noindex", True)
+        assert await robots("JISLJALEQS") == ("index", False) and await robots("TCS") == ("index", False)
+        assert [s for s, _ in (await sitemapdays.companies(store))[0]] == ["DPL", "JISLJALEQS", "TCS"]                  # DPL: no record at all, today's rule
+        await conn.execute("UPDATE seo_facts SET facts = facts || '{\"fundamentalsAsOf\": \"FY26\"}' WHERE symbol = 'LAXMICOT'")
+        assert "LAXMICOT" in [s for s, _ in (await sitemapdays.companies(store))[0]]                                     # its first statements bring it in
+        await conn.execute(sitemapdays.COMPANY_DATES)

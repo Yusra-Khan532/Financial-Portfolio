@@ -28,7 +28,7 @@ from datetime import date
 from typing import Any, Dict, Iterable, List, Mapping, Optional
 
 from .isin import valid
-from .share_classes import is_dvr
+from .share_classes import is_dvr, learned
 
 log = logging.getLogger("finlit.exchange_shares")
 
@@ -44,8 +44,15 @@ SHARE_PARTS = ("quote", "daily_quotes", "daily_price_ratios", "annual_price_rati
 
 
 def provider_key(symbol: str) -> str:
-    """The symbol the data provider knows this share's company by. Pure."""
-    return PROVIDER_KEY.get(symbol.strip().upper(), symbol)
+    """The symbol the data provider knows this share's company by (share_classes.learned: the one it last answered for)."""
+    s = symbol.strip().upper()
+    return (learned(s) or PROVIDER_KEY[s]) if s in PROVIDER_KEY else symbol
+
+
+# Task #955: a share added here is not offered to search engines while FinLit holds no statements of its company: its page would be a price and a name. The row
+# keeps its page (a visitor who asks for it gets it), without a sitemap entry and with noindex, until the first report with statements. `c`: companies
+NO_STATEMENTS = ("(coalesce(c.provider_codes ? 'added', false) AND NOT EXISTS (SELECT 1 FROM seo_facts k WHERE k.symbol = c.symbol "
+                 "AND (k.facts ->> 'fundamentalsAsOf' IS NOT NULL OR k.facts ? 'quarter')))")
 
 
 def page_name(name: str) -> str:

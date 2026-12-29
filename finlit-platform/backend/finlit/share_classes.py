@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Mapping, Optional, Tuple
@@ -89,9 +90,29 @@ def covers(symbol: Any) -> bool:
     return str(symbol or "").upper() in _OF
 
 
+# Task #955: the key a provider really answered with statements for, when it was not the expected one: {company: symbol}, learned in this process (`learn`).
+# The FinLit Data platform answers after 22 Jan 2027, and whether it files a company under the same class as today's provider is not known.
+_ANSWERS: Dict[str, str] = {}
+TRYING: ContextVar[Optional[str]] = ContextVar("share_class_key", default=None)      # the key one load is trying out ("": the expected one); no other load sees it
+
+
+def learned(symbol: Any) -> Optional[str]:
+    r, trying = _OF.get(str(symbol or "").strip().upper()), TRYING.get()
+    return None if r is None else _ANSWERS.get(r.name) if trying is None else trying or None
+
+
+def learn(symbol: Any, key: Optional[str]) -> None:
+    """Both shares of the company ask under `key` from now on (None: as expected again), so they never rest on two sets."""
+    r = _OF.get(str(symbol or "").strip().upper())
+    if r and key:
+        _ANSWERS[r.name] = key
+    elif r:
+        _ANSWERS.pop(r.name, None)
+
+
 def company_key(symbol: str) -> str:
-    """The symbol the company's own figures are asked for by. Pure."""
-    return COMPANY_KEY.get(str(symbol).strip().upper(), symbol)
+    """The symbol the company's own figures are asked for by."""
+    return learned(symbol) or COMPANY_KEY.get(str(symbol).strip().upper(), symbol)
 
 
 def same_company(symbol: str) -> Tuple[str, ...]:
