@@ -11,6 +11,7 @@ from jobs_fakes import FakeClock, FakeNotifier, FakePause, FakeResources, FakeRu
 
 pytestmark = pytest.mark.asyncio
 NOON = ist(2026, 10, 30, 12, 0)          # Friday
+SAT_NOON = ist(2026, 10, 31, 12, 0)      # Saturday (no trading day)
 
 
 def make(jobs, now=NOON, free=900, cfg=None, env=None, **kw):
@@ -517,8 +518,11 @@ async def test_a_stale_dataset_alerts_at_once_forces_its_owner_job_and_says_so_i
     async def fresh(now):
         return report
     j = bulk("tech", 10, windows=(WindowRun("AFTER_CLOSE", 0),), sla=Sla("hours", 100000), catchup=False)
-    sup, clock = make([j], notifier=notifier, freshness=fresh)
-    await sup.state.save(JobState(job="tech", first_seen_at=NOON - timedelta(days=30), last_success_at=NOON - timedelta(hours=3)))   # a "successful" job and still stale data
+    # 29 Dec 2026 (#899, the coordinator's written OK): on a Saturday, and 121 minutes between the forced runs. An extra run forced on a trading day
+    # in market hours waits for the close, and one forced within 120 minutes of a good run waits for that gap (jobs/extra_runs.py, near miss in
+    # tests/test_extra_runs_899.py); what this test proves is unchanged
+    sup, clock = make([j], now=SAT_NOON, notifier=notifier, freshness=fresh)
+    await sup.state.save(JobState(job="tech", first_seen_at=SAT_NOON - timedelta(days=30), last_success_at=SAT_NOON - timedelta(hours=3)))   # a "successful" job and still stale data
     await sup.step()                                                     # decide + freshness check: forced
     first = [(k, b) for k, _, b in notifier.sent if k == "stale:technicals"]
     assert first and "asked to run again now" in first[0][1]             # task #928: the alert is raised the moment the data is seen stale
@@ -528,14 +532,14 @@ async def test_a_stale_dataset_alerts_at_once_forces_its_owner_job_and_says_so_i
     assert sup.runner.started == ["tech"] and (await sup.state.load_all())["tech"].forced_attempts == 1
     sup.runner.of("tech").finish(0)                                      # succeeds again, data still stale
     await sup.poll()
-    clock.advance(minutes=11)
+    clock.advance(minutes=121)
     await sup.step()
     clock.advance(seconds=61)
     await sup.step()
     assert sup.runner.started == ["tech", "tech"] and (await sup.state.load_all())["tech"].forced_attempts == FORCE_MAX_ATTEMPTS
     sup.runner.of("tech").finish(0)
     await sup.poll()
-    clock.advance(minutes=11)
+    clock.advance(minutes=121)
     await sup.step()                                                     # no third forced run: the alert says so
     assert sup.runner.started == ["tech", "tech"]
     notifier.seen.clear()                                                # (the fake keeps 6 hours between repeats; the real one sends a changed text as an update)

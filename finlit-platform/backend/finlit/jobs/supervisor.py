@@ -816,6 +816,18 @@ class Supervisor:
                 out.append(r.job.name)
         return out
 
+    def _hold_extra_runs(self, verdicts: Dict[str, Verdict], states: Dict[str, JobState], ctx: Ctx) -> None:
+        """29 Dec 2026 (#899): a run due only because the freshness check forced it waits for its gap after a good run and, for a long job, for the
+        close (extra_runs.py); it is not due meanwhile, so it holds no turn and no claim. The force stays set: it starts when its rule allows."""
+        from .extra_runs import hold
+        closing = any(close_owed_since(j, states[n], ctx.now) is not None for n, j in self.jobs.items() if n in states and n not in self.running) \
+            or any(market_live(r.job) for r in self.running.values())
+        for n, j in self.jobs.items():
+            if verdicts[n].due:
+                why = hold(j, states.get(n), ctx, closing)
+                if why:
+                    verdicts[n] = Verdict("waiting", why, False)
+
     async def plan(self) -> Plan:
         now = self.clock.now()
         await self.state.ensure(self.jobs, now)
@@ -824,6 +836,7 @@ class Supervisor:
             s.running = n in self.running
         ctx = await self.make_ctx(now)
         verdicts = {n: evaluate(j, states.get(n) or JobState(job=n, first_seen_at=now), ctx) for n, j in self.jobs.items()}
+        self._hold_extra_runs(verdicts, states, ctx)
         plan = Plan(ctx=ctx, states=states, verdicts=verdicts)
         plan.deploy_hold = await self._deploy_hold(now)
         plan.idle = await self._idle_running(now)
