@@ -3512,7 +3512,6 @@
    "rupee depreciation it sector",
    "Does a strong rupee hurt IT companies?",
    "rupee girne se it company ko fayda",
-   "How does currency affect IT company margins?",
    "How do IT companies gain when the rupee weakens?",
    "Why does a weaker rupee help IT firms?",
    "Does rupee depreciation help Infosys and TCS?",
@@ -4625,7 +4624,6 @@
    "Why do banks keep government bonds?",
    "Why do investors choose government bonds?",
    "What makes people invest in G-secs?",
-   "Why would someone invest in a G-sec?",
    "What do government bonds offer an investor?"
   ]
  },
@@ -5022,8 +5020,7 @@
    "What happens to my shares if the company goes bankrupt?",
    "Are shares worthless after bankruptcy?",
    "What happens to shares of a company in insolvency?",
-   "Do shareholders lose everything in insolvency?",
-   "Who gets paid first when a company fails?"
+   "Do shareholders lose everything in insolvency?"
   ]
  },
  "B94": {
@@ -5171,7 +5168,6 @@
    "futures loss more than margin",
    "margin call in futures meaning",
    "Can I lose more than my margin in futures?",
-   "What is a margin call?",
    "Why does my broker ask for more margin?",
    "Can futures losses exceed the margin?"
   ],
@@ -5586,12 +5582,13 @@
   "What is the margin trading facility (MTF), and what is a margin call?": [
    "What is MTF in trading?",
    "What is a margin call?",
-   "What is margin trading?",
+   "How does MTF work?",
+   "What is margin funding for shares?",
    "mtf meaning share market",
    "margin trading facility interest",
    "margin call meaning",
-   "What is margin funding for shares?",
-   "How does margin trading work?",
+   "How does margin funding work when purchasing shares?",
+   "margin funding meaning",
    "How much interest is charged on MTF?",
    "Is MTF risky?"
   ]
@@ -5974,15 +5971,15 @@
    "Why do some companies never pay a dividend?",
    "Why do some firms never pay dividends?",
    "Why do certain companies never pay dividends?",
-   "why no dividend from profitable company",
-   "companies that don't pay dividends why",
    "why do some shares never give dividend",
    "why do companies skip dividends",
-   "company never paid dividend why",
    "why don't growth companies pay dividends",
    "Why don't some companies pay dividends?",
    "Why do some profitable companies pay no dividend?",
-   "Why does a profitable company not pay a dividend?"
+   "Why does a profitable company not pay a dividend?",
+   "Why do young companies pay no dividend?",
+   "Why would a profitable company skip its dividend?",
+   "Do all companies pay dividends?"
   ],
   "Why do some companies pay high dividends?": [
    "Why do companies pay high dividends?",

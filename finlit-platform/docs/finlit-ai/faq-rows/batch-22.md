@@ -195,7 +195,7 @@ Page: B98, /learn/economy/shares-and-the-stock-market
 
 Under the margin trading facility (MTF) a broker lends part of the price of shares purchased, and the shares are pledged to it; interest is charged daily, and a margin call is the broker's demand for more money when the shares fall. If the money is not paid, the broker can make a sale of the shares to recover the loan. As a worked example on assumed figures, ₹1 lakh of shares bought with ₹50,000 of own money and ₹50,000 borrowed lose ₹20,000 if they fall 20%, which is 40% of the money put in; the interest is paid on top. Borrowing makes both gains and losses larger, as FinLit's Glossary entry on margin explains.
 
-Also asked as: What is MTF in trading? / What is a margin call? / What is margin trading?
+Also asked as: What is MTF in trading? / What is a margin call? / How does MTF work?
 
 ### BHB-016: What are multi cap and flexi cap funds?
 Page: B91, /learn/economy/mutual-fund-basics

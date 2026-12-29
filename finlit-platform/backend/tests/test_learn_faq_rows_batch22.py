@@ -70,12 +70,16 @@ ROWS = [
 ]
 SOURCES = {"BHB-016": ["5764/2026"], "BHB-017": ["5764/2026"], "BHB-018": ["5764/2026"], "BHB-034": ["/learn/economy/cpi-inflation"],
            "BHB-035": ["/learn/economy/trade", "13 Nov 2026"]}
-# wordings of older rows that the gaps showed reach no row; each passes the wording check against every row
+# wordings added to older rows (and to C2's BCO-031, which answers BHB-001's dropped question); each passes the wording check
 ADDED = [
     ("B92", "Can I lose money in a debt fund?", "What happens to a debt fund when interest rates rise?"),
     ("B98", "What are the annual charges on a demat account?", "Why does my broker charge an annual fee?"),
     ("B58", "What is the FPI framework, and what are the investment limits per investor?", "What is the limit on a foreign investor's stake in a listed company?"),
     ("B43", "How can I buy government bonds through RBI Retail Direct?", "What is the minimum to invest in RBI Retail Direct?"),
+    # BHB-001's wordings, in place of three near-copies on C2's row (the coordinator: one row on this subject, C2's)
+    ("B100", "Why do some companies never pay dividends?", "Why do young companies pay no dividend?"),
+    ("B100", "Why do some companies never pay dividends?", "Why would a profitable company skip its dividend?"),
+    ("B100", "Why do some companies never pay dividends?", "Do all companies pay dividends?"),
 ]
 
 
