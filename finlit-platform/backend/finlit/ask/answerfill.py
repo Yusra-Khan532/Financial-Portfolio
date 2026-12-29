@@ -861,6 +861,12 @@ def _measure_rows(x: _Lines, registry: Any, question: str, room: int) -> List[Di
 
 
 # ------------------------------------------------------------------------------------------------ the words that stand until a writer's do
+def cell_key(sym: str) -> str:
+    """A symbol as part of a cell's name: M&M, BAJAJ-AUTO and 360ONE are no names of cells as they stand, and a document that held one was not sent."""
+    key = re.sub(r"[^a-z0-9]", "_", str(sym).lower())
+    return key if key[:1].isalpha() else f"c{key}"
+
+
 def whose(name: str) -> str:
     return name + ("'" if name.endswith("s") else "'s")
 

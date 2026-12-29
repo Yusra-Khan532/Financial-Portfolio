@@ -16,6 +16,9 @@ from . import answermove as M
 from . import companywords as W
 
 CRUDE, SMALL, RATES, LOSS, COVER = "B26", "C06", "B04", "B76", "B49"
+ON_MCX = (("gold", "Gold"), ("silver", "Silver"), ("crude", "Crude oil"), ("natgas", "Natural gas"), ("copper", "Copper"))
+EXCHANGES = "A-B-financial-services--capital-markets--exchange-and-data-platform"
+ABROAD = "B47"                                             # sending money abroad: the Liberalised Remittance Scheme
 AUTO = "A-I-automobile-and-auto-components--automobiles"
 AUTOS = "A-S-automobile-and-auto-components"
 BANKS, PRIVATE, STATE_BANKS = "A-I-financial-services--banks", "A-B-financial-services--banks--private-sector-bank", "A-B-financial-services--banks--public-sector-bank"
@@ -28,6 +31,10 @@ _COMPANIES = re.compile(r"\b(?:companies|stocks)\b", re.I)
 _INVIT = re.compile(r"\bInvITs?\b|\binfrastructure investment trusts?\b", re.I)
 _ASKED: Tuple[Tuple[str, "re.Pattern[str]", "re.Pattern[str]"], ...] = (
     ("crude", re.compile(r"\b(?:crude|brent|oil prices?)\b", re.I), re.compile(r"\b(?:happening|affect\w*|sectors?|impact\w*|explain|exposed|mean|matter\w*|hit|benefit\w*)\b", re.I)),
+    ("abroad", re.compile(r"\bLRS\b|\bliberali[sz]ed remittance\b|\b(?:send|sending|remit\w*|transfer\w*)\b.{0,25}\b(?:abroad|overseas|outside India)\b", re.I),
+     re.compile(r"\bhow much\b|\blimits?\b|\bcap\b|\bmaximum\b|\brules?\b|\bTCS\b|\bwhat is\b|\bexplain\b", re.I)),
+    ("mcx", re.compile(r"\bcommodit(?:y|ies)\b.{0,20}\b(?:futures|derivatives|contracts?|trading)\b|\b(?:futures|contracts?)\b.{0,20}\bMCX\b|\bMCX\b.{0,20}\b(?:futures|contracts?)\b", re.I),
+     re.compile(r"\bhow (?:do|does|are|is)\b|\bwhat (?:is|are)\b|\bexplain\b|\bmargins?\b", re.I)),
     ("small", re.compile(r"\bsmall[- ]?caps?\b|\bsmall companies\b", re.I), re.compile(r"\brisk\w*\b", re.I)),
     ("it", re.compile(r"\bIT (?:stocks?|shares?|companies|sector|services)\b"), re.compile(r"\bwhy\b.*\b(?:mov\w+|fall\w*|fell|drop\w*|down|lower|slid\w*|weak\w*)\b", re.I)),
     ("gst", re.compile(r"\bGST\b.*\b(?:cars?|two-?\s?wheelers?|bikes?|motorcycles?|vehicles?|autos?|automobiles?)\b", re.I), re.compile(r"\b(?:chang\w*|cuts?|affect\w*|impact\w*|effect)\b", re.I)),
@@ -796,13 +803,112 @@ def _pledge(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dic
         ["What is promoter holding?", "What is a block deal?"])
 
 
-MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "invit": _trusts, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge}
+# ------------------------------------------------------------------------------------------------ sending money abroad
+def _abroad(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    m, p = _Made(), _Page(ABROAD, levels)
+    top = m.cell(p, "limit", p.tile("Yearly limit")[1], f"rule as on {D.day(p.as_of)}")
+    back = m.cell(p, "back", p.tile("Unspent money back")[1], f"rule as on {D.day(p.as_of)}")
+    p.said("what", r"every resident individual, including a minor")
+    rbi = p.said("changed", r"(\d{1,2} [A-Z][a-z]{2} \d{4})\s*RBI updated its Liberalised Remittance Scheme")[1]
+    p.said("rules", r"PAN Required for remittances under the scheme")
+    p.said("rules", r"Not allowed Margin or margin calls to overseas exchanges")
+    p.said("rules", r"Family pooling Allowed if each member complies")
+    p.said("tcs", r"collected by the bank when it sends the money and counts towards the remitter's income tax")
+    p.said("tcs", r"they are not on this page yet")         # the day the rates are there, this answer steps back until it gives them
+    src = m.source(p)
+    tax = bool(re.search(r"\bTCS\b|\btax", question, re.I))
+    return m.close("sending-money-abroad", "Sending money abroad", [
+        {"kind": "verdict", "text": f"FinLit doesn't hold this year's rates of tax collected at source (TCS) on money sent abroad. Under the RBI's Liberalised Remittance Scheme (LRS), a resident individual may send up to {top} abroad in each financial year."
+         if tax and not re.search(r"\bhow much can\b|\blimits?\b|\bcap\b|\bmaximum\b", question, re.I) else f"A resident individual may send up to {top} abroad in each financial year, April to March, under the RBI's Liberalised Remittance Scheme (LRS)." +
+         (" FinLit doesn't hold this year's rates of tax collected at source (TCS)." if tax else "")},
+        {"kind": "scope", "text": f"The scheme's rules, from the RBI's own questions and answers, last updated on {rbi} and read on {D.day(p.as_of)}."},
+        {**_table("The rules in short", (("name", "Question"), ("rule", "Rule")), [
+            ("Who may send", "Every resident individual, a child included, each with their own limit."),
+            ("How much", top), ("What it may be for", "Travel, study, treatment, gifts, looking after relatives; also investing abroad or opening an account there."),
+            ("What you need", "A PAN, and a signed form that says what the money is for."),
+            ("What is not allowed", "Margin payments to exchanges abroad, trading in currencies there, lotteries."),
+            ("Money not used", f"Bring it back within {back} if it is not invested again.")]), "source": src},
+        {"kind": "points", "title": "What to know about the tax", "items": [
+            {"claim": "TCS is not an extra cost for good.", "meaning": "The bank collects it when it sends the money, and it counts towards your income tax for the year."},
+            {"claim": "The rate depends on what the money is for.", "meaning": "Study, treatment, travel and investing are treated differently, and there are amounts below which none is collected."},
+            {"claim": "The limit is for each person.", "meaning": "A family may add its limits together if each member meets the rules. For investing or an account abroad, they must own it jointly."}], "source": src},
+        {"kind": "nothold", "text": "FinLit hasn't read this year's TCS rates and thresholds from an official source, so none is given here. Your bank can tell you the rate before it sends the money, and the rule itself is on the Income Tax Department's site.", "source": src}],
+        ["How can an Indian investor buy US ETFs directly?", "Can family members pool their LRS limits?", "What is the dollar-rupee rate today?"])
+
+
+# ------------------------------------------------------------------------------------------------ commodity futures
+def _mcx(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[str, Any]:
+    from .cards import term_of
+    from .answerseries import points
+    m = _Made()
+    terms = {k: term_of(t) for k, t in (("future", "Futures contract"), ("price", "Futures price"), ("mcx", "MCX (Multi Commodity Exchange)"))}
+    if not all(terms.values()):
+        raise _Gone("glossary")
+    src = {k: m.doc.source(f"FinLit Glossary: {t['term']}", link=f"/glossary/{t['id']}") for k, t in terms.items()}                                 # type: ignore[index]
+    rows, by = [], ""
+    for code, called in ON_MCX:                            # the nearest contract's last close, each with its own day and unit
+        got = series.get(code) or {}
+        unit = re.fullmatch(r"\u20b9 (per [A-Za-z]+)", str(got.get("unit") or ""))          # the route's own unit; one of another shape is not guessed at
+        pts = points([(c.get("day"), str(c.get("close") or "").replace(",", "")) for c in got.get("candles") or []]) if unit else []
+        if not pts or unit is None:
+            continue
+        d, v = pts[-1]
+        day = str(D.day(d.isoformat()))
+        by = by or m.doc.source("MCX futures, near-month contracts, day's close as stored by FinLit", link="/premium/markets", date=d.isoformat())
+        rows.append((called, m.doc.put(f"mcx.{code}", D.cell(v, "inr", day, by)), unit[1], day))
+    prices = [{"kind": "table", "title": "Near-month futures prices on MCX", "columns": [{"key": "name", "label": "Commodity", "type": "text", "priority": 1}, {"key": "v", "label": "Last close", "type": "money", "priority": 1},
+                                                                                         {"key": "unit", "label": "For", "type": "text", "priority": 1}, {"key": "day", "label": "Day", "type": "text", "priority": 2}],
+               "rows": [{"good": "none", "cells": {"name": {"text": n}, "v": {"cell": c}, "unit": {"text": u}, "day": {"text": t}}} for n, c, u, t in rows],
+               "note": "The near-month contract is the one that ends soonest.", "source": by}] if len(rows) > 1 else []
+    share = None
+    try:                                                   # SEBI's yearly turnover, as FinLit's report on the exchanges gives it
+        p = _Page(EXCHANGES, levels, "full")
+        said = p.said("overview", r"In commodity futures, MCX handled \u20b9([\d,]+) Cr of the \u20b9([\d,]+) Cr total")
+        year = p.said("overview", r"In the cash market in (FY\d\d), NSE turned over|cash market in (FY\d\d), NSE turned over")
+        fy, by = next(g for g in year.groups() if g), m.source(p)
+        for cid, n in (("mcx", 1), ("every", 2)):
+            m.doc.put(cid, D.cell(_number(said[n]), "inr_cr", fy, by))
+        m.doc.put("share", D.derive("share", "MCX's part of all commodity futures traded", ["mcx", "every"], m.doc.cells, "pct", fy))
+        share = {"claim": f"MCX handled {{share}} of the commodity futures traded in India in {fy}.", "meaning": "By value. Futures on gold, silver, crude oil, natural gas and base metals trade there.", "source": by}
+    except _Gone:
+        pass
+    # a sum on made-up figures, and said to be one: what a small move does to the money put up
+    made = src["future"]                                   # the entry the sum explains: "small price moves cause large gains or losses relative to the margin"
+    for cid, v, unit in (("worth", 100000, "inr0"), ("rate", 10, "pctn"), ("up", 10000, "inr0"), ("move", 2, "pctn"), ("lost", 2000, "inr0"), ("part", 20, "pctn")):
+        m.doc.put(cid, D.cell(v, unit, "a made-up example", made))
+    return m.close("commodity-futures", "Commodity futures", [
+        {"kind": "verdict", "text": "A commodity future is an agreement on MCX to buy or sell a metal or an energy product at a price fixed today, on a set later date. You put up a part of its value, the margin, not the whole."},
+        {"kind": "scope", "text": "How these contracts work, from FinLit's Glossary. FinLit doesn't hold MCX's margin rates, so none is given here."},
+        {**_table("From the first day to the last", (("name", "Step"), ("what", "What happens")), [
+            ("You open a position", "You agree a price for a set date. Nothing is delivered yet."),
+            ("You put up margin", "A deposit with your broker, a part of the contract's value. It is there to cover a loss."),
+            ("Each day is settled", "The day's gain is added to your account and the day's loss taken from it."),
+            ("You may be asked for more", "When losses eat into the deposit you must top it up, or the broker may close the position."),
+            ("The contract ends", "The futures price and the market price come together. A position still open then is settled by the contract's own rules.")]), "sources": [src["future"], src["price"]]},
+        {"kind": "howtoread", "title": "Why margin cuts both ways, on made-up figures", "text": "Say a contract is worth {worth} and the margin is {rate}, so you put up {up}. If the price falls {move}, the contract loses {lost}. That is {part} of the money you put up. "
+         "A rise of the same size would gain as much.", "source": made}, *prices,
+        {"kind": "points", "title": "What to know", "items": [{"claim": "A futures price is no forecast.", "meaning": "It carries the cost of holding the goods until the date. It says what people will pay now for delivery later.", "source": src["price"]},
+            share or {"claim": "MCX is India's main exchange for this.", "meaning": "Futures on gold, silver, crude oil, natural gas and base metals trade there.", "source": src["mcx"]}]},
+        {"kind": "nothold", "text": "MCX sets the margin for each contract and changes it when prices swing more. FinLit doesn't hold those rates or the size of each contract. MCX's site and your broker show them.", "source": src["mcx"]}],
+        ["What is the gold price today?", "What is contango?", "How are derivatives different from shares?"])
+
+
+MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "invit": _trusts, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge, "abroad": _abroad, "mcx": _mcx}
+
+
+# a topic's own words in a question it doesn't answer: the rule on sending money abroad is a resident individual's (not a company's, a fund's or a
+# foreign investor's, and no sum that was sent); how a contract on MCX works is not the exchange's volume, its results or anything of its own
+_NOT_THIS = {
+    "abroad": re.compile(r"\b(?:FIIs?|FPIs?|foreign (?:institutional |portfolio )?investors?|compan(?:y|ies)|corporates?|firms?|a business|businesses|start-?ups?|exporters?|importers?|banks|an? (?:\w+ )?bank|mutual funds?|"
+                         r"fund houses?|trusts?|HUFs?|NRIs?|non-residents?|government)\b|\bhow much\b(?: \w+){0,2} (?:did|do|does|has|have|had|was|were)\b(?! (?:I|we|you|one|LRS|the LRS|the limit)\b)|"
+                         r"\b(?:do|does|did|has|have) (?:India|Indians|residents)\b|\b(?:was|were|been) (?:sent|remitted|transferred)\b|\blast (?:year|quarter|month)\b", re.I),
+    "mcx": re.compile(r"\bMCX(?:'s|\u2019s)|\b(?:volumes?|turnover|results?|revenue|profits?|earnings|shares?|stock|market share|growth|open interest)\b", re.I)}
 
 
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
-    hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
+    hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q) and not (k in _NOT_THIS and _NOT_THIS[k].search(q))]
     if hit == ["invit", "reit"]:                            # both trusts asked: _reit sets one beside the other
         hit = ["reit"]
     if _OTHER_PART.search(q):
