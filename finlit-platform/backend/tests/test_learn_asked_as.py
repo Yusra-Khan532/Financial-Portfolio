@@ -10,7 +10,8 @@ import re
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data"
-ASKED = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
+FILE = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
+ASKED = {k: v for k, v in FILE.items() if k != "glossary"}     # the page rows; a Glossary term's wordings are checked on their own below
 # advice phrasings: a wording may say "buy" or "sell" as members do ("how to buy shares"), never ask what to buy or whether to;
 # "best days" is B59's own subject (the market's best and worst days), not advice
 ADVICE = re.compile(r"\b(should (i|we|you) (buy|sell|hold|invest|exit|book)|which (stock|share|fund|mf|ipo)s? (to|should)|best(?! (and worst )?(market |trading )?days?)|target price|"
@@ -61,3 +62,28 @@ def test_no_wording_carries_advice_words():
         for q, ws in qs.items():
             for w in ws:
                 assert not ADVICE.search(w), (page, q, w)
+
+
+def test_the_glossary_key_names_terms_and_its_wordings_are_clean_and_never_twice():
+    """The "glossary" key (the coordinator, 30 Dec 2026): {"<term as the Glossary spells it, or an alias>": ["wording", ...]}. Each name is a
+    Glossary term or alias; 2 to 12 wordings, each two words or more; none twice anywhere (rows, page wordings, another term); no advice; no
+    listed company named."""
+    terms = FILE.get("glossary") or {}
+    if not terms:
+        return
+    g = json.loads((DATA.parents[1] / "normalize" / "glossary_data.json").read_text(encoding="utf-8"))["terms"]
+    names = {_norm(n) for t in g for n in [t.get("term") or "", *(t.get("aliases") or [])] if n}
+    seen = {_norm(q): ("row", p, q) for p, qs in _rows().items() for q in qs}
+    seen.update({_norm(w): (p, q) for p, qs in ASKED.items() for q, ws in qs.items() for w in ws})
+    from finlit.ask.companies import _cache, find
+    for name, ws in terms.items():
+        assert _norm(name) in names, name
+        assert 2 <= len(ws) <= 12, (name, len(ws))
+        for w in ws:
+            assert isinstance(w, str) and len(w.split()) >= 2 and w == w.strip(), (name, w)
+            assert not ADVICE.search(w), (name, w)
+            k = _norm(w)
+            assert k not in seen, (name, w, seen.get(k))
+            seen[k] = ("glossary", name)
+            if _cache.get("names"):
+                assert not find(w, _cache["names"], _cache.get("symbols") or set(), 1), (name, w)

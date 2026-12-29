@@ -268,8 +268,12 @@ def index_texts(data_dir: Path = DATA_DIR) -> List[Tuple[str, str, str, str]]:
     out: List[Tuple[str, str, str, str]] = []
     held = set()                     # (page, question) already an asked_as row: the page's FAQ copy folds into that row (one row, one score)
     p = data_dir / "learn/data/asked_as.json"
+    attached: Dict[str, List[str]] = {}
     if p.is_file():
         for page, rows in json.loads(p.read_text(encoding="utf-8")).items():
+            if page == "glossary":
+                attached = rows if isinstance(rows, dict) else {}
+                continue                 # a Glossary term's wordings: below, once the Glossary's names are read
             for row, wordings in rows.items():
                 held.add((page, row.strip().lower()))
                 out.append(("asked_as", page, row, row))
@@ -281,6 +285,7 @@ def index_texts(data_dir: Path = DATA_DIR) -> List[Tuple[str, str, str, str]]:
             if isinstance(q, str) and q.strip() and (page, q.strip().lower()) not in held:
                 out.append(("faq", page, q, q))
     g = data_dir / "normalize/glossary_data.json"
+    named: Dict[str, str] = {}
     if g.is_file():
         for t in json.loads(g.read_text(encoding="utf-8")).get("terms") or []:
             term = (t.get("term") or "").strip()
@@ -290,6 +295,11 @@ def index_texts(data_dir: Path = DATA_DIR) -> List[Tuple[str, str, str, str]]:
             for name in [term, *(t.get("aliases") or [])]:
                 if isinstance(name, str) and name.strip():
                     out.append(("glossary", t.get("id") or term, row, f"What is {name.strip()}?"))
+                    named.setdefault(" ".join(name.lower().split()), row)
+    for name, wordings in attached.items():   # asked_as.json's "glossary" key (30 Dec 2026): a wording of a term, taken as written as a row's
+        row = named.get(" ".join(str(name).lower().split()))        # wording is, with a row's refusals; the term's own name keeps its gate
+        if row and isinstance(wordings, list):
+            out.extend(("asked_as", "glossary", row, w) for w in wordings if isinstance(w, str) and w.strip())
     return out
 
 

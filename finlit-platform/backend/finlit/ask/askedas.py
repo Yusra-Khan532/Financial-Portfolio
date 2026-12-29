@@ -130,6 +130,24 @@ def _answers() -> Dict[Tuple[str, str], str]:
 
 GLOSSARY = "glossary"
 _SECOND: set = set()                                  # (page, row) of the second source, filled with the index
+_ATTACHED: set = set()                                # (row, wording lowered) of each wording the file attaches to a Glossary term
+
+
+def glossary_rows(asked: Dict[str, Any]) -> List[Tuple[str, List[str]]]:
+    """The asked-as file's "glossary" key ({"<term as the Glossary spells it, or an alias>": ["wording", ...]}, the coordinator, 30 Dec 2026)
+    as [("What is <term>?", wordings)]: each wording is that term's, as a row's are its row's. A name the Glossary does not hold is left out."""
+    got = asked.get(GLOSSARY) if isinstance(asked, dict) else None
+    if not isinstance(got, dict) or not got:
+        return []
+    from .cards import _gkey, glossary_index
+    terms = glossary_index()
+    out = []
+    for name, wordings in got.items():
+        entry = terms.get(_gkey(str(name or "")))
+        term = _norm(entry.get("term")) if entry else ""
+        if term and isinstance(wordings, list):
+            out.append((f"What is {term}?", [_norm(w) for w in wordings if isinstance(w, str) and _norm(w)]))
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -175,7 +193,7 @@ def _listed_wordings() -> Dict[str, Tuple[str, str]]:
     """Each wording the asked-as file lists, word for word, with its (page, row)."""
     out: Dict[str, Tuple[str, str]] = {}
     for page, row, text, _ in index()[0]:
-        if (page, row) not in _SECOND and text != row:
+        if ((page, row) not in _SECOND or (_norm(row).lower(), _norm(text).lower()) in _ATTACHED) and text != row:
             out.setdefault(_norm(text).lower(), (page, row))
     return out
 
@@ -236,6 +254,8 @@ def index() -> Tuple[Tuple[Tuple[str, str, str, FrozenSet[str]], ...], Dict[str,
     entries = []
     seen = set()
     for page, rows in sorted(asked.items()):
+        if page == GLOSSARY:
+            continue                                  # a term's wordings join its Glossary row, after the second source
         for row, wordings in rows.items():
             seen.add(_norm(row).lower())
             for text in [row, *wordings]:
@@ -251,6 +271,13 @@ def index() -> Tuple[Tuple[Tuple[str, str, str, FrozenSet[str]], ...], Dict[str,
             st = stems(text)
             if st:
                 entries.append((page, row, text, st))
+    _ATTACHED.clear()
+    for row, wordings in glossary_rows(asked):            # taken as written, exact or by meaning, as a row's wordings are
+        for text in wordings:
+            st = stems(text)
+            if st:
+                _ATTACHED.add((_norm(row).lower(), text.lower()))
+                entries.append((GLOSSARY, row, text, st))
     n = len(entries) or 1
     df: Dict[str, int] = {}
     for *_, st in entries:
@@ -282,9 +309,10 @@ def scored(question: str) -> List[Tuple[float, str, str, str]]:
     meaning_asked = _meaning_asked(question)
     pointed = bool(_PAGE_WORDS.search(_norm(question)))
     for page, row, text, st in entries:
-        if page == GLOSSARY and not meaning_asked:
+        attached = page == GLOSSARY and (_norm(row).lower(), text.lower()) in _ATTACHED   # a wording the file attaches: a row's wording
+        if page == GLOSSARY and not meaning_asked and not attached:
             continue                                  # the Glossary answers what a thing is, asked of nothing pointed at, not now
-        second = (page, row) in _SECOND
+        second = (page, row) in _SECOND and not attached
         if second and pointed:
             continue                                  # "Does it pay a dividend?": a page's own question, not a pack row's
         both = q & st
@@ -310,7 +338,10 @@ def _wordings_by_row() -> Dict[Tuple[str, str], Tuple[str, ...]]:
         data = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         return {}
-    return {(page, _norm(row)): tuple(ws) for page, rows in data.items() for row, ws in rows.items()}
+    out = {(page, _norm(row)): tuple(ws) for page, rows in data.items() if page != GLOSSARY for row, ws in rows.items()}
+    for row, ws in glossary_rows(data):
+        out[(GLOSSARY, _norm(row))] = tuple(ws)
+    return out
 
 
 def _row_listed(page: str, row: str) -> Tuple[str, ...]:
@@ -624,7 +655,17 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     both = two and top[0] != "glossary" and _carries_all(q, top[1], top[2])
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
     if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
-        return None, "gap"                            # two rows that could each answer it, too close to choose
+        pair = _same_subject(top, nxt) if nxt[3] >= MEANING_SCORE - 0.01 else None
+        if pair is None:
+            return None, "gap"                        # two rows that could each answer it, too close to choose
+        # both good, one subject (a Glossary term and the Learn row about it): the meaning when a meaning is asked, the Learn row otherwise,
+        # and the Learn row when the meaning's own checks refuse it ("What is a stock split ratio?" asks more than Stock split); each row is
+        # then judged alone by every rule below (the coordinator, 30 Dec 2026)
+        for one in ([pair[0], pair[1]] if glossary_ok else [pair[1]]):
+            got = meaning_why(question, [one], same)
+            if got[0] is not None:
+                return got[0], got[1] + ", one subject"
+        return None, "gap"
     kind, page, row = top[0], top[1], top[2]
     if _MEANING_EVENT.search(q) and not _MEANING_EVENT.search(row) and _MARKET_SUBJECT.search(q) and not _CONDITION_ASKED.search(q):
         return None, "event"                          # "Why did the rupee fall?" asks of an event; a general row is not its answer
@@ -671,6 +712,37 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     if _left_over(q, page, row, row) and (len(added) > 1 or (nxt is not None and top[3] - nxt[3] < MEANING_WIDE)):
         return None, "left"                           # the row adds more than one word, or one with another row near: not clearly its question
     return (page, row), "near"
+
+
+def _is_glossary(r: Tuple[str, str, str, float]) -> bool:
+    """A Glossary row of the meaning search: a term's own names, or a wording asked_as.json attaches to the term."""
+    return r[0] == "glossary" or r[1] == GLOSSARY
+
+
+def _words(text: str) -> List[str]:
+    return re.findall(r"[a-z0-9]+", str(text or "").lower())
+
+
+def _stands_in(name: str, text: str) -> bool:
+    """Whether a name stands in a text as whole words, in order (word lists compared, no pattern built from either)."""
+    n, t = _words(name), _words(text)
+    return bool(n) and any(t[i:i + len(n)] == n for i in range(len(t) - len(n) + 1))
+
+
+def _same_subject(a: Tuple[str, str, str, float], b: Tuple[str, str, str, float]
+                  ) -> Optional[Tuple[Tuple[str, str, str, float], Tuple[str, str, str, float]]]:
+    """(the Glossary row, the Learn row) when two rows are one subject: one is a Glossary term and the other a Learn row whose own question
+    names that term or one of its aliases ("What is a stock split ratio?" and Stock split); None for any other pair. Pure apart from the
+    Glossary: tested."""
+    if _is_glossary(a) == _is_glossary(b):
+        return None
+    g, learn = (a, b) if _is_glossary(a) else (b, a)
+    _, entry = _entry_said(g[2])
+    if entry is None:
+        return None
+    term = str(entry.get("term") or "")
+    names = [term, re.sub(r"\s*\([^()]*\)\s*$", "", term)] + [str(x) for x in entry.get("aliases") or [] if _alias_kept(str(x))]
+    return (g, learn) if any(_whole(n) and _stands_in(n, learn[2]) for n in names if n.strip()) else None
 
 
 def _meaning_clear_of(held_q: Optional[str], rows: Sequence[Tuple[str, str, str, float]]) -> bool:
