@@ -31,6 +31,7 @@ ENV = "ASK_EXPLAIN"
 REFRESH_S = 20.0
 DECIDE_SECONDS = 2.0                  # which company a question is about, not known in time: off
 _request: ContextVar[Optional[bool]] = ContextVar("ask_explain", default=None)
+_company_only: ContextVar[bool] = ContextVar("ask_explain_company_only", default=False)   # on through ask_explain_company alone
 _cache: Dict[str, Any] = {"at": 0.0, "on": False}
 _company: Dict[str, Any] = {"at": 0.0, "on": False}
 
@@ -69,10 +70,18 @@ async def enter(pool: Any, company: Optional[Callable[[], Awaitable[bool]]] = No
     """Read the switch for this request and keep it for every part of the answer (ask/api.py calls this once per question). `company`: whether
     the question is about a listed company (about_company), asked only when ask_explain is off and ask_explain_company is on."""
     v = await flag_on(pool)
+    by_company = False
     if not v and company is not None and not env_on() and await company_flag_on(pool):
-        v = await company()
+        v = by_company = await company()
     _request.set(v)
+    _company_only.set(bool(by_company))
     return v
+
+
+def company_only() -> bool:
+    """Whether this answer is explained only because ask_explain_company is on and the question is about a company. #2923's rules
+    (ladder.branch_rules) never run then: the company answers are #2921's, word for word (the coordinator, 29 Dec 2026)."""
+    return bool(_company_only.get()) and not env_on()
 
 
 # What makes a question that names no company one about the page's (or the chat's) company. Off is the safe answer: a general question asked on a

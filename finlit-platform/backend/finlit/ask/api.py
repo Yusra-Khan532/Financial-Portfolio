@@ -53,6 +53,12 @@ from . import answermeasure, answermix, answersend, answertopic, companyblock, e
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+def _branch_rules() -> bool:
+    """#2923's rules: the explained answers on, never through ask_explain_company alone (ladder.branch_rules)."""
+    from .ladder import branch_rules
+    return branch_rules()
+
+
 from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
@@ -674,7 +680,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         if answergeneral.card_gives_way(cd, question):              # WRITER (the coordinator, 27 Dec 2026, 16:01): the designed answer wins
             log.info("ask: the %s card gives way to the designed answer", cd.get("kind"))
             cd = None
-    if cd is not None and explainswitch.on():                         # WRITER (the coordinator, 28 Dec 2026): a header never stands in line one
+    if cd is not None and _branch_rules():                            # WRITER (the coordinator, 28 Dec 2026): a header never stands in line one
         from . import answergeneral
         cd = answergeneral.card_line_one(cd, question)
     if cd is not None:
@@ -1275,7 +1281,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             except Exception:
                 log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
                 cd_late = None
-            if cd_late is not None and explainswitch.on():
+            if cd_late is not None and _branch_rules():
                 from . import answergeneral
                 cd_late = answergeneral.card_line_one(cd_late, question)
             if cd_late is not None:

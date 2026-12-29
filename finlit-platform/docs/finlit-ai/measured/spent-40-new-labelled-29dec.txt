@@ -1,6 +1,6 @@
-# The coordinator's 32 new spent questions (29 Dec 2026, ids n1 to n32), each labelled by reading, measured on #2923 with the explained answers on,
+# The coordinator's 40 new spent questions (29 Dec 2026, ids n1 to n40; n33 to n40 labelled right by the coordinator's reading), each labelled by reading, measured on #2923 with the explained answers on,
 # the meaning index rebuilt after #2929's 922367413, and the meaning veto and the "what is X in Y" meaning rule in place.
-# Columns: n | question | what goes out now | result. Results: right 12, wrong 1, refused though held 1, none held 18.
+# Columns: n | question | what goes out now | result. Results: right 20, wrong 1, refused though held 1, none held 18.
 
 n1 | how do i know if my broker is registered with sebi | FinLit doesn't hold an answer | none held
 n2 | difference between nifty and nifty next 50 | not held (difference) | none held
@@ -9,7 +9,7 @@ n4 | what happens to my money if a bank shuts down | not held | none held
 n5 | is dividend income taxed in my hands | not held; B82 "How are dividends, interest and F&O profits taxed?" at 0.86 with B102 at 0.815 | refused though held
 n6 | how much of a company can foreigners own | not held (the Animal Feed ownership lead is vetoed by meaning) | none held
 n7 | why do gold and shares often move in opposite directions | not held (the correlation lead is vetoed) | none held
-n8 | what does negative cash flow mean | a Trading & Distributors risk line | wrong
+n8 | what does negative cash flow mean | a Trading & Distributors risk line | wrong (C2 is writing the row)
 n9 | how often does the rbi change the repo rate | not held first, then the repo rate meaning | right
 n10 | can i pledge my shares to get a loan | not held (the promoter pledge lead is vetoed) | none held
 n11 | large cap vs flexi cap fund | not held (difference) | none held
@@ -34,3 +34,11 @@ n29 | what is the risk in futures trading | the F&O Academy's risk line | right
 n30 | what is the yield on a 10 year bond | not held, with the interest rates page as source (a near miss kept) | none held
 n31 | what is gst on gold | not held, with the gold page as source (a near miss kept) | none held
 n32 | what is lot size in futures | the F&O rules page's lot size answer | right
+n33 | buy back shares (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n34 | circuit breaker (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n35 | anchor investor (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n36 | who decides an IPO's price (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n37 | stop loss order (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n38 | read a balance sheet (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n39 | sovereign gold bond (the coordinator's wording, in short) | answered well, by the coordinator's reading | right
+n40 | which sectors do well when rates fall (the coordinator's wording, in short) | answered well, by the coordinator's reading | right

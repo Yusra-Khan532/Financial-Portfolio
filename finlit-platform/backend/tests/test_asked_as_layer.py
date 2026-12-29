@@ -1,5 +1,6 @@
 """The asked-as layer (the coordinator, 29 Dec 2026, 12:35 and 12:50 IST, A): ask/askedas.find reaches a concept FAQ row from another
 everyday wording of it (learn/data/asked_as.json, #2915), and never from a question whose left-over words change what is asked."""
+import asyncio
 import json
 
 import pytest
@@ -407,3 +408,94 @@ def test_near_tier_a_row_far_ahead_that_adds_one_word_is_taken_and_a_why_needs_a
     assert askedas.meaning_why("why do ipo shares jump on the first day", ipo) == (None, "form")
     us = rows(("asked_as", "B42", "What is the US 10-year Treasury yield, and why has it moved this week?", 0.87), ("asked_as", "B9", "Other?", 0.70))
     assert askedas.meaning_why("What is the 10-year government bond yield in India?", us)[0] is None
+
+
+def test_finlit_s_own_name_is_never_another_company_and_the_gate_s_readings_are_the_switch_on_s(monkeypatch):
+    from finlit.ask import ladder
+    q = "How does ITC's operating margin compare with its peers?"
+    lines = ["From FinLit Learn:",
+             "- The operating margin in the table is FinLit's trailing-year figure, not the quarter's: 23.3% for ITC and 21.7% for Hindustan "
+             "Unilever. (FinLit Learn: Diversified FMCG › Scale and peers › Scale and peers (part 2) · 29 Dec 2026, finlitventures.com/learn/x#peers)"]
+    for on in (True, False):
+        monkeypatch.setattr(ladder, "branch_rules", lambda on=on: on)
+        assert ladder.subject_gate(lines, q)[0] == lines
+
+
+class _UnitModel:
+    def embed(self, text):
+        import numpy as np
+        return np.ones(4, dtype=np.float32) / 2.0
+
+
+def _pair_ready(monkeypatch):
+    from finlit.ask import meaning
+    monkeypatch.setattr(meaning, "available", lambda: True)
+    monkeypatch.setattr(meaning, "_load", lambda d: (_UnitModel(), None))
+    return meaning
+
+
+def test_the_pair_score_cancelled_while_queued_releases_the_turn_and_the_next_question_is_scored(monkeypatch):
+    import threading
+    from finlit.ask import ladder
+    meaning = _pair_ready(monkeypatch)
+    hold = threading.Event()
+    blocker = meaning._executor().submit(hold.wait, 10)                     # the one worker is busy: the pair score only queues
+
+    async def run():
+        q = asyncio.ensure_future(ladder._meaning_of_pair("why is crude oil important?", "Why does crude matter?"))
+        await asyncio.sleep(0.05)
+        assert not meaning._busy.acquire(blocking=False)                    # it holds the turn while queued
+        q.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await q
+        assert meaning._busy.acquire(blocking=False)                        # released at the cancel: its work never runs
+        meaning._busy.release()
+        hold.set()
+        assert abs(await ladder._meaning_of_pair("why is crude oil important?", "Why does crude matter?") - 1.0) < 1e-6   # asked again: scored
+    try:
+        asyncio.run(run())
+    finally:
+        hold.set()
+        blocker.result(10)
+
+
+def test_the_pair_score_releases_the_turn_when_the_thread_cannot_start_or_the_work_fails(monkeypatch):
+    from finlit.ask import ladder
+    meaning = _pair_ready(monkeypatch)
+
+    class Broken:
+        def submit(self, *a, **k):
+            raise RuntimeError("no thread")
+    monkeypatch.setattr(meaning, "_executor", lambda: Broken())
+    assert asyncio.run(ladder._meaning_of_pair("a?", "b?")) is None
+    assert meaning._busy.acquire(blocking=False)
+    meaning._busy.release()
+    monkeypatch.undo()
+    meaning = _pair_ready(monkeypatch)
+    monkeypatch.setattr(meaning, "_load", lambda d: (_ for _ in ()).throw(ValueError("bad model")))
+    assert asyncio.run(ladder._meaning_of_pair("a?", "b?")) is None
+    assert meaning._busy.acquire(blocking=False)
+    meaning._busy.release()
+
+
+def test_ask_explain_company_alone_runs_main_s_rules_and_none_of_this_branch_s(monkeypatch):
+    """The coordinator (29 Dec 2026): a company question with only ask_explain_company on is answered as #2921 answers it; one gate."""
+    from finlit.ask import explainswitch, ladder
+
+    async def enter(flag, company_flag, about):
+        async def no(pool):
+            return flag
+        async def co(pool):
+            return company_flag
+        async def ab():
+            return about
+        monkeypatch.setattr(explainswitch, "flag_on", no)
+        monkeypatch.setattr(explainswitch, "company_flag_on", co)
+        await explainswitch.enter(None, ab)
+        return explainswitch.on(), explainswitch.company_only(), ladder.main_rules(), ladder.branch_rules()
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    assert asyncio.run(enter(False, True, True)) == (True, True, True, False)      # company switch alone: main's rules, not the branch's
+    assert asyncio.run(enter(True, True, True)) == (True, False, True, True)       # ask_explain on: everything
+    assert asyncio.run(enter(False, True, False)) == (False, False, False, False)  # a general question: off, as today
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert asyncio.run(enter(False, True, True))[1:] == (False, True, True)       # the test and bank override: everything

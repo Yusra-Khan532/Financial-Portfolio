@@ -497,11 +497,11 @@ def lead_judged(lead: Dict[str, Any], indexed: Set[str]) -> Optional[Tuple[str, 
 def own_page_asked(question: str, lead: Dict[str, Any]) -> bool:
     """The question names the lead's own page ("How is the auto sector doing?" and the Automobile page): that page's answer, never judged."""
     title = str(lead.get("source") or "")[len("FinLit Learn:"):].split("›")[0]
-    own = stems(title) - _GENERIC_TITLE
+    own = stems(title) - stems(_GENERIC_TITLE)
     return bool(own & stems(question))
 
 
-_GENERIC_TITLE = frozenset(stems("india indian and the of in what how why companies company industry sector sectors market markets"))
+_GENERIC_TITLE = "india indian and the of in what how why companies company industry sector sectors market markets"
 
 
 def lead_score(judged: Tuple[str, str], rows: Sequence[Tuple[str, str, str, float]]) -> float:
