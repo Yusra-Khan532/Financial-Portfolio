@@ -8,6 +8,16 @@ workspace task **#796**: read its newest updates after this file.
 Kept by the coordinating session; it is rewritten at least once a day and after any big change, and every hourly check-in posts the live
 state to #796. The newest version on `main` wins.
 
+## 29 Dec 2026, 19:20 IST: the order for Wednesday, and why the general answers wait (read first)
+
+Newer than the sections below where they differ.
+- **Live: 1692c72** (#2907, the team's), with everything from this afternoon in it, #2894's live prices since 18:04 IST. ask_explain is OFF.
+- **Wednesday 30 Dec from 15:31 IST:** (1) the search side's #2917, #2918 (migration 360), #2802, #2919, #2920, #2898, if the owner has said yes in their chat; (2) the landing page's #2787, #2760, #2675; (3) ours: #2914 9ebeccfd0 (merge commit), #2927 d4089bddf (merge commit), #2921 dfe35b059 (squash), #2925 7708faf87 (merge commit, because #2923 holds it). Without the search side's yes, (2) and (3) go first. #2911 goes in between two groups when its session is there. The 13 merge cleanly in that order, tree f5bc0a874; the full suite on it is running. Last merge 18:30 IST.
+- **The Learn rows do not land by themselves:** #2912, #2915, #2916, #2922, #2929 fail their own question tests on today's main; stacked pull requests are checked only against each other. They go in through #2923 as one merge.
+- **Market hours:** since 7 Dec 2026 SEBI's circular of 15 Oct 2026 sets the closing price of shares with futures in an auction, 15:30 to 15:40 IST; derivatives trade until 15:45, post-close 15:50 to 16:00. #2927 adds price rounds until 15:50.
+- **General answers, #2923 (WRITER):** words first (`ask/askedas.py`), then the meaning search of #2925 (`ask/meaning.py`; CI has no model files, so it reads nothing there: build the index locally with the three scripts and set MEANING_MODEL_DIR). 40 new small-letter questions on 294729b7c: about 15 good. Two causes: the rules after the search refuse right rows (82 of 247 refused questions have a row at 0.88 or more), and about 14 of the 40 have no row at all. The spent questions with their nearest rows: `measured/spent-questions-29dec.txt`, WRITER's development set. New rows: AI-CONTENT (investing, funds, shares, orders, IPOs, tax held; then the economy, gold, bonds, banks) and C2 (companies, accounts, sectors, derivatives). Then 40 new questions; the switch-on is expected about 3 January and only if they read well; the Multibagg comparison comes right after it.
+- **A leak members see today:** "How much debt does it have?" with no company named gets a debt-funds line. #2923 asks which company, with the switch off too.
+
 ## 29 Dec 2026, 16:20 IST: tonight's group is on main; the order from here
 
 - **Main 5df1210ab** (tree 7d0306c454): the search side's twelve, then ours: #2904, #2889, #2890, #2762, #2873 (carries #2897, #2901, #2899, #2903, #2905) and last #2894 (carries #2896). Whole suite on that tree: 23,542 passed. No migration. The website switches when main's checks are green and the host is calm. ask_explain stays OFF.
