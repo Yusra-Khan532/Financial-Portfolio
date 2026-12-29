@@ -1060,8 +1060,8 @@ def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] =
 
 def describe_only(lines: List[str]) -> List[str]:
     """Every line passes the same advice check as a written answer (service.reads_like_advice); a line that does not is left out."""
-    from .service import reads_like_advice
-    return [x for x in lines if not x.strip() or not reads_like_advice(x)]
+    from .service import answer_reads_like_advice
+    return [x for x in lines if not x.strip() or not answer_reads_like_advice(x)]
 
 
 def asked_about(question: str) -> str:
