@@ -321,6 +321,17 @@ def judge_score_lag(lag: Dict[str, Any], now: datetime, visitors: bool) -> Datas
 CLOSE_RUN_BY = time(16, 50)      # IST: the closing prices' run is due at 15:50 and promised within the hour (registry.py listing, Sla.market_hours)
 
 
+def quotes_newest(f: Dict[str, Any], now: datetime) -> Optional[datetime]:
+    """The time the Stock quotes dataset is judged by (28 Dec 2026, for #899, the coordinator): in market hours the newest shared live price's trade
+    time (livequote), which is what pages and search show, when one is held; the listing table's time is when that table was written, not when a
+    price traded (28 Dec: "09:06 IST" at 09:35 while the live prices were of 09:40, and the other way round once quotes stopped). Outside market
+    hours, and with no shared price held, the listing table's time as before (the closing run's prices trade just before 15:30)."""
+    live = f.get("live_newest")
+    if market_open(now) and live is not None:
+        return live
+    return f.get("listing_newest")
+
+
 def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Optional[date], exp: date) -> Dataset:
     """Stock quotes: during market hours the newest quote must be minutes old; outside them the newest quote must be the last close's."""
     jobs = ["listing", "quotes"]
@@ -460,6 +471,17 @@ def judge_weekly(key: str, label: str, jobs: List[str], newest: Any, today: date
     return ds
 
 
+def judge_bse_filings(m: Dict[str, Any], today: date) -> Dataset:
+    """Task #946: the filings of BSE-only companies, from the row the filing check keeps. No owning job: no run of ours brings what the source lacks, so
+    nothing is forced; stale alerts the team once and shows on the status page until they arrive again."""
+    from ..bsefilings import alarm_text
+    n = int(m.get("missingDays") or 0)
+    ds = Dataset("bse_filings", "Filings of BSE-only companies", [], expected=m.get("checkedTo"), actual=m.get("heldUntil"), lag=n, lagUnit="trading days")
+    ds.status = "stale" if m.get("state") == "missing" else "late" if n else "fresh"
+    ds.detail = alarm_text(m) or "the newest trading day with BSE-only filings beside NSE's"
+    return ds
+
+
 FUND_HOUSE_STALE_DAYS = 10    # a house's month is due by the 10th of the next month (SEBI); HDFC's factsheet comes two to three weeks after the month end
 
 
@@ -529,6 +551,11 @@ async def _one(conn: Any, sql: str, *args: Any) -> Any:
 async def gather(store: Any, now: datetime) -> Dict[str, Any]:
     today = ist(now).date()
     f: Dict[str, Any] = {}
+    try:   # 28 Dec 2026 (for #899): the newest shared live price's trade time (livequote), what pages and search show in market hours
+        from ..livequote import newest as live_newest
+        f["live_newest"] = await live_newest(store.redis)
+    except Exception:
+        f["live_newest"] = None
     async with store.pool.acquire() as conn:
         f["listing_newest"] = await _one(conn, "SELECT max(updated_at) FROM listing_quotes")
         f["price_ref"] = await _one(conn, "SELECT max(day) FROM price_daily WHERE symbol = ANY($1)", list(REFERENCE))
@@ -588,6 +615,7 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["closes_day"] = await _one(conn, "WITH c AS (SELECT day, count(*) AS n FROM daily_candles WHERE day >= current_date - 21 GROUP BY day) "
                                            "SELECT max(day) FROM c WHERE n >= 0.9 * (SELECT max(n) FROM c)")
         f["news_newest"] = await _one(conn, "SELECT max(item_date) FROM feed_items WHERE kind = 'news'")
+        f["bse_filings"] = await _one(conn, "SELECT body FROM flows_meta WHERE key = 'bse-filings:held'")     # task #946 (finlit/bsefilings.py)
         f["leadership"] = await _one(conn, "SELECT max(as_of) FROM leadership")
         f["ownership_built"] = None     # the last COMPLETED run of the ownership job (an idle night changes no row, so row dates would look late)
         raw = await _one(conn, "SELECT value FROM mf_meta WHERE key = 'run:refresh-ownership'")
@@ -691,7 +719,7 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     today = ist(now).date()
     exp = effective_expected(now, f.get("found_target"))
     ds: List[Dataset] = []
-    ds.append(judge_quotes(f.get("listing_newest"), now, f.get("found_target"), exp))
+    ds.append(judge_quotes(quotes_newest(f, now), now, f.get("found_target"), exp))
     ds.append(judge_session("daily_prices", "Daily price history", ["technicals", "ingest"], f.get("price_ref"), exp, now, 1.0, 14.0, "newest bar of the large reference companies"))
     ds.append(judge_index(f.get("index_t"), now, bool(f.get("visitors"))))
     ds.append(judge_technicals(int(f.get("tech_total") or 0), int(f.get("tech_behind") or 0), f.get("tech_newest_bar"), exp, now, int(f.get("tech_no_newer") or 0)))
@@ -736,6 +764,10 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(judge_session("ready_lists", "Ready-made screens", ["presets", "candles"], f.get("lists_day"), exp, now, 8.0, 16.0,
                             "the close every ready-made list is built on"))
     ds.append(judge_weekly("news", "News and filings", ["calendars"], f.get("news_newest"), today, 3, 6))
+    bse = f.get("bse_filings")
+    bse = json.loads(bse) if isinstance(bse, str) else bse
+    if bse and bse.get("state") in ("missing", "arriving"):
+        ds.append(judge_bse_filings(bse, today))
     ds.append(judge_weekly("leadership", "Leadership labels", ["leadership"], f.get("leadership"), today, 9, 14))
     if f.get("ownership_built") is not None:
         ds.append(judge_age("ownership", "Ownership insights", ["ownership-insights"], f.get("ownership_built"), now, 40.0, 96.0))

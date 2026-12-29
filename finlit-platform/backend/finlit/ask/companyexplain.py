@@ -16,6 +16,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from ..normalize.sanity import no_sales_of, no_sales_text, total_only_of, total_only_text
 from ..report_format import fmt_unit
 from .resultscard import LENDER_OP, MEASURES, _num
 
@@ -91,6 +92,7 @@ def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
             year_ago = None
     before = latest - 1 if latest > 0 else None
     basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+    none = no_sales_of(q)   # task #940: a quarter without revenue from operations is said to have none
     out: List[Dict[str, Any]] = []
     for key, label in MEASURES:
         vals = rows.get(key) or []
@@ -103,7 +105,11 @@ def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
                     "now": now, "year_ago": ya, "before": qb, "yoy": _pct(now, ya), "qoq": _pct(now, qb),
                     "period": per[latest], "year_period": per[year_ago] if year_ago is not None else None,
                     "before_period": per[before] if before is not None else None, "basis": basis,
-                    "end": str(end)[:10] if end else None})
+                    "end": str(end)[:10] if end else None,
+                    **({"none": no_sales_text(none[str(per[latest])])} if key == "revenue" and str(per[latest]) in none else {})})
+    only = total_only_of(q).get(str(per[latest]))
+    if out and only:   # task #944: said with the first figure, as this quarter has no revenue row
+        out[0]["only"] = total_only_text(only)
     return out
 
 
@@ -159,6 +165,10 @@ def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
     rev = by.get("revenue")
     if main is not rev and rev and rev["yoy"] is not None:
         line += f", on revenue {'up' if rev['yoy'] >= 0 else 'down'} {abs(rev['yoy']):.1f}%"
+    if rows and rows[0].get("only"):   # task #944
+        line += f". Its {rows[0]['only']}"
+    if rev and rev.get("none"):
+        line += f". It had {rev['none']}"
     return line + f". {_cite(rows)}"
 
 

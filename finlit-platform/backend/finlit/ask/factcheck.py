@@ -96,7 +96,7 @@ def gold_rows(sym: str, fin: Dict[str, Any], ratios: Dict[str, Any], own: Dict[s
     q = ((fin.get("quarterly") or {}).get("pl") or {})
     qp, qr = q.get("periods") or [], (q.get("rows") or {}).get("revenue") or []
     i, v = _last(qr)
-    if v is not None and i >= 4 and isinstance(qr[i - 4], (int, float)) and qr[i - 4]:
+    if v is not None and i >= 4 and isinstance(qr[i - 4], (int, float)) and qr[i - 4] > 0 and v > 0:   # tasks #789, #940: no growth on a revenue of zero or below
         g = (v / float(qr[i - 4]) - 1) * 100
         out.append({"id": f"{sym}-revenue-yoy", "question": f"By how much did {sym}'s revenue grow year on year in {qp[i]}?", "kind": "percent",
                     "gold": round(g, 1), "goldText": f"{g:.1f}% year on year ({qp[i]} against {qp[i - 4]})"})

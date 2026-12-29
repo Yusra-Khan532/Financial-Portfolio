@@ -103,7 +103,7 @@ BANKS = {
 
 
 def bank_results(missing_costs=()):
-    q = {s: {"periods": BANK_Q, "rows": {"revenue": rev, "net_profit": [1000.0] * 5, "finance_costs": None if s in missing_costs else fc}}
+    q = {s: {"periods": BANK_Q, "rows": {"revenue": rev, "net_profit": [1000.0] * 5, "tax": [300.0] * 5, "finance_costs": None if s in missing_costs else fc}}
          for s, (rev, fc) in BANKS.items()}
     return [nightfacts.results_of(s, q[s]) for s in BANKS]
 
