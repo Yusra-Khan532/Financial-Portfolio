@@ -223,7 +223,7 @@ async def test_the_night_keeps_a_list_built_on_an_old_sector_reading_and_serves_
     rows = [{"symbol": s, "name": s.title(), "sector": "S", "industry": "I", "band": "mixed", "metrics": json.dumps({"market_cap": 500.0})} for s in by]
     data._table = Table(rows, {}, {})
 
-    async def fields(store, symbols, as_of, sector_by, sectors_day, persist):
+    async def fields(store, symbols, as_of, sector_by, sectors_day, persist, why=None):
         return {s: {**healthy(s), **f} for s, f in by.items()}
 
     async def index(store, fr):          # task #659: the Nifty 500's 6-month return of the list's day

@@ -61,7 +61,9 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     market = await listday.load(store, table.symbols, expected)
     as_of = market.day or expected
     # task #659, faults 1 and 2 (17 Dec 2026): the price figures every list reads, from the candles of the list's day, never the report's older ones
-    fresh = await _fresh_fields(store, table.symbols, as_of, persist)
+    why_day: List[str] = [market.failed] if market.failed else []
+    why_year: List[str] = []
+    fresh = await _fresh_fields(store, table.symbols, as_of, persist, why_day)
     table = freshfields.overlay(table, fresh)
     prism = await asyncio.to_thread(prism_screen.cards, await store.prism_cards(None))
     async with store.pool.acquire() as conn:
@@ -84,7 +86,7 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     # task #659: and every company with a Prism score, whatever its exchange: the All-rounders screens read the same candle readings (counts, averages,
     # value traded, daily range) for every rated company; the NSE-only rules of Strong stocks in healthy sectors are unchanged (sh_counted asks for NSE)
     nse_syms = [s for s in table.symbols if listed.get(s) == "NSE" or (prism.get(s) or {}).get("prism_status") in engine.SCORED]
-    model = await _model_fields(store, nse_syms, as_of, (reading or {}).get("by") or {}, (reading or {}).get("date"), persist)
+    model = await _model_fields(store, nse_syms, as_of, (reading or {}).get("by") or {}, (reading or {}).get("date"), persist, why_year)
     for sym, f in model.items():
         prism.setdefault(sym, {}).update(f)
     # 11 Dec 2026 (website-wide stalls): the frame's Python work (every company's industry, themes, tags and derived scores) runs in a worker thread;
@@ -94,13 +96,36 @@ async def build_frame(store, persist: bool = False, now: Optional[datetime] = No
     await set_index_return(store, fr)                # task #659: the Nifty 500's 6-month return on the list's day (None until its close is in)
     fr.setup_hist = await setup_history(store, fr)   # task #659: the Setups and Chart patterns lists of the 4 sessions before
     fr.fresh_note = freshfields.summary(fresh)
+    on_day = {s for s, c in market.closes.items() if market.day is not None and c.day == as_of.isoformat()}
+    fr.prices_failed = "; ".join(why_day) or thin("price figures", {s for s, f in (fresh or {}).items() if f.get("fresh_day") is not None or f.get("unadjusted")}, on_day)
+    fr.year_failed = "; ".join(why_year) or thin("a year of daily prices", set(model), on_day & set(nse_syms))
     fr.trend_day = trend_day(fr.pz)                  # task #659, fault 8: the day of the trend scores the lists read (shown beside the price date when older)
-    if persist:
+    if persist and not fr.prices_failed:      # the nightly scores and the industries' breadth are never written from older prices
         await _persist(store, fr, clean, ev, pos)
     return fr
 
 
-async def _fresh_fields(store, symbols: List[str], as_of: date, persist: bool) -> Optional[Dict[str, dict]]:
+READ_SHARE = 0.5        # thin(): under half of the companies with a close of the list's day have their figures: the read failed, it is not the market
+
+
+def thin(what: str, have: set, due: set) -> Optional[str]:
+    """Task #659 (28 Dec 2026): why a read that ended without an error still cannot carry a list, or None. `due`: the companies with a close of the
+    list's day; `have`: those the read gave figures for. Nothing is judged when no company has a close of that day."""
+    got = len(due & have)
+    return f"{what} read for only {got} of {len(due)} companies" if due and got < READ_SHARE * len(due) else None
+
+
+def kept_text(last: dict) -> str:
+    """The line on a list kept because the daily prices could not be read, with the close it is from (as Weekly base says it)."""
+    d = date.fromisoformat(str(last["asOf"])[:10])
+    return (f"Kept from the {d.day} {d.strftime('%b')} close: the daily prices this list reads could not be read at the last run. "
+            "It is worked out again at the next run.")
+
+
+NOT_READ_TEXT = "The daily prices this list reads could not be read just now, so it is not worked out. It is worked out again at the next run."
+
+
+async def _fresh_fields(store, symbols: List[str], as_of: date, persist: bool, why: Optional[list] = None) -> Optional[Dict[str, dict]]:
     """Task #659 (faults 1, 2): symbol -> the price figures of the list's day (presets/freshfields.py). The nightly build (persist) works them out from the
     candles and keeps them (preset_meta 'fresh_fields'); a list built on demand reads the kept ones of the same day (it never reads three years of every
     company's candles on the website), else works them out again."""
@@ -111,7 +136,7 @@ async def _fresh_fields(store, symbols: List[str], as_of: date, persist: bool) -
                 return {s: {k: f.get(k) for k in freshfields.FIELDS} | {kk: f[kk] for kk in ("why", "unadjusted") if kk in f} for s, f in kept["by"].items()}
         except Exception:
             log.warning("the kept price figures of the list's day were not read; working them out again", exc_info=True)
-    fresh = await freshfields.load(store, symbols, as_of)
+    fresh = await freshfields.load(store, symbols, as_of, why)
     if persist and fresh is not None:
         try:      # only the figures that are there: a blank one is read back as blank
             await _keep(store, "fresh_fields", {"asOf": as_of.isoformat(), "v": FRESH_VERSION,
@@ -146,7 +171,8 @@ def _assemble(table, prism, as_of, overrides, listed, hist_rows, market, history
     return fr, clean, ev, pos
 
 
-async def _model_fields(store, symbols: List[str], as_of: date, sector: Dict[str, dict], sectors_day: Optional[str], persist: bool) -> Dict[str, dict]:
+async def _model_fields(store, symbols: List[str], as_of: date, sector: Dict[str, dict], sectors_day: Optional[str], persist: bool,
+                        why: Optional[list] = None) -> Dict[str, dict]:
     """Task #555: symbol -> the readings of presets/modellists.py. The nightly build (persist) works them out from the candles and keeps them (preset_meta
     'model_fields'); a list built on demand reads the kept ones when they are of the same close and sector reading, else works them out again."""
     if not persist:
@@ -159,7 +185,7 @@ async def _model_fields(store, symbols: List[str], as_of: date, sector: Dict[str
                 return kept["by"]
         except Exception:
             log.warning("the kept readings of Strong stocks in healthy sectors were not read; working them out again", exc_info=True)
-    by = await modellists.load(store, symbols, as_of, sector)
+    by = await modellists.load(store, symbols, as_of, sector, why)
     if persist and by:
         try:
             async with store.pool.acquire() as conn:
@@ -582,6 +608,11 @@ async def get_result(store, preset: Preset, active: List[str]) -> Optional[dict]
         try:
             fr = await asyncio.wait_for(shared_frame(store), COMPUTE_TIMEOUT)
             body = await asyncio.to_thread(run_off_loop, fr, preset, active or [engine.NO_CHIPS])
+            missing = engine.prices_missing(fr, preset)
+            if missing:         # task #659 (28 Dec 2026): answered with the reason, never saved and never written to the history as an empty list
+                log.error("%s: not saved, its daily prices were not read: %s", preset.id, missing)
+                reset_frame()       # the next request reads them again
+                return {**body, "count": 0, "shown": 0, "rows": [], "exportRows": [], "closestMisses": [], "waiting": NOT_READ_TEXT, "emptyText": NOT_READ_TEXT}
             await store_result(store, preset, body)
             # A list built here (no saved one: a new chip set, or the rules changed with a release) is written to the screen history too, so every company it serves has
             # its "Added" day; before, such a list was served without them until the next night (task #64, C3). Its own guard: the history never stops the list.
@@ -757,12 +788,26 @@ async def refresh_presets(store, settings=None) -> dict:
     kept: list = []
     on_lists: list = []         # task #555: each list's default answer tonight, for the "Also on" of every row
     held: List[str] = []        # task #555 (SPEC B3): lists kept as they were, their sector reading older than tonight's prices
+    unread: List[str] = []      # task #659 (28 Dec 2026): lists kept, or not made, because their daily prices could not be read
+    not_read = fr.prices_failed or fr.year_failed
+    if not_read:
+        log.error("daily prices of %s not read: %s. The lists that read them are not published; the last good ones stay", fr.as_of, not_read)
+        failed.append(f"prices not read: {not_read}"[:200])      # the run ends as failed, so it is tried again and the alarm shows it
     sectors_stale = modellists.stale(fr.sector_dates.get("sectors"), fr.as_of)
     for p in live_presets():
         if p.kind == "gainers":
             continue            # read from the gainers table the history step fills
         for combo in nightly_combos(p):
             try:
+                if engine.prices_missing(fr, p):
+                    unread.append(p.id)
+                    last = await read_cached(store, p.id, engine.chip_key(combo or [engine.NO_CHIPS]))
+                    if last is not None and last.get("asOf"):       # nothing is written to its history: nobody joined or left tonight
+                        last = {**last, "waiting": kept_text(last)}
+                        await store_result(store, p, last)
+                        if combo == nightly_combos(p)[0]:
+                            on_lists.append((p, last))
+                    continue
                 waiting = p.needs_index and fr.nifty500_6m is None       # task #659 (SPEC-all-rounders 7): no Nifty 500 close of the list's day yet
                 if (p.fresh_sectors and sectors_stale) or waiting:
                     last = await read_cached(store, p.id, engine.chip_key(combo or [engine.NO_CHIPS]))
@@ -811,7 +856,8 @@ async def refresh_presets(store, settings=None) -> dict:
         history_note.update(dropped)
         history_note.update(await hist_mod.repair_closes(store))
         bench = await hist_mod._bench(store, fr.as_of)
-        history_note.update(await hist_mod.gainers(store, fr, bench))
+        if not fr.prices_failed:        # Top gainers are never worked out on older prices
+            history_note.update(await hist_mod.gainers(store, fr, bench))
     except Exception as exc:
         log.exception("screen history failed; tonight's lists are still served")
         history_note = {"historyError": type(exc).__name__}
@@ -820,7 +866,7 @@ async def refresh_presets(store, settings=None) -> dict:
     if fr.not_traded_off:        # F8: the companies left off a list for no trade in the last five sessions, counted here and named in the log
         log.info("ready-made lists: %d companies left off for no trade in the last %d sessions: %s", len(fr.not_traded_off), listday.NO_TRADE_SESSIONS, sorted(fr.not_traded_off)[:50])
     summary = {"asOf": fr.as_of.isoformat(), "listDayFromCandles": fr.market.day is not None, "coverage": fr.market.loaded, "closesSig": fr.market.sig, "busiest": fr.market.busiest, "notTradedLeftOff": len(fr.not_traded_off), "results": done, "failed": failed, "themeTagged": len(fr.tags), "themeLabelsUnmatched": theme_map.unmatched_labels(fr.t.sector_label),
-            "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "marketLine": fr.market_line,
+            "benchReady": bench_ready, "sectorsAsOf": fr.sector_dates.get("sectors"), "heldStale": sorted(set(held)), "pricesNotRead": not_read, "keptForPrices": sorted(set(unread)), "marketLine": fr.market_line,
             "nifty500_6m": fr.nifty500_6m, "nifty500Day": fr.nifty500_day, "nifty500Late": getattr(fr, "nifty500_late", False), "trendDay": fr.trend_day, **low_vol_note(fr), **fr.fresh_note,
                "momentum": len(fr.momentum), "growth": len(fr.growth), "inPlay": len(fr.theme_eval.in_play) if fr.theme_eval else 0, **pattern_note, **chart_note, **ema9_note, **history_note}
     try:        # the night's summary (counts and notes only) for the self-check page: why a pattern run was held, how many companies were left out, ...
