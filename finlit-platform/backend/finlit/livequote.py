@@ -92,7 +92,25 @@ async def read(redis: Any, symbols: Optional[Iterable[str]] = None) -> Dict[str,
                 out[sym] = jsonx.loads(raw)
             except jsonx.JSONDecodeError:
                 continue
+    if out:       # task #935: over a bonus or split the change is left out here, once for every page that reads the latest prices
+        from .capmove import day_change
+        days = await action_days(redis)
+        for sym, q in out.items():
+            prev = q.get("previousClose")
+            if day_change(q, days.get(sym) or []).get("changeNote") and prev:
+                q["previousClose"] = prev      # kept here: it is how a reader knows that a price at a third of the old one is the same company (dhan.plausible)
     return out
+
+
+ACTIONS_KEY = "live:actions"       # {symbol: [record dates]} of the bonuses and splits announced (screener/listing.py writes it at each run)
+
+
+async def action_days(redis: Any) -> Dict[str, list]:
+    try:
+        return jsonx.loads(await redis.get(ACTIONS_KEY) or b"{}")
+    except Exception:
+        log.warning("the record dates of bonuses and splits could not be read", exc_info=True)
+        return {}
 
 
 def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
@@ -115,6 +133,10 @@ def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
     for k in ("upperCircuit", "lowerCircuit"):
         if live.get(k) is None:
             q.pop(k, None)
+    q.pop("changeNote", None)
+    capmove.day_change(q)
+    if live.get("changeNote") and (q.get("capHold") or {}).get("notice") is not False:       # left out by `read`, which knows record dates this report may not
+        q.update(change=None, changePct=None, previousClose=None, changeNote=q.get("changeNote") or live["changeNote"])
     return q
 
 

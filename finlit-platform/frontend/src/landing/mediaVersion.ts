@@ -4,4 +4,5 @@
 // 849b: the Discover, FinLit AI and Reverse valuation files, replaced after the others.
 // 849c: Stock screener, Correlation charts, Results, Discussion forums, News sentiments and News & filings recorded again (they named a retired plan, or
 // showed a page that has changed since).
-export const MEDIA_V = "?v=849c";
+// 849d: Market events & index recorded again on the current page (made-up companies and filings, public index levels).
+export const MEDIA_V = "?v=849d";

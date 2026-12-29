@@ -31,13 +31,19 @@
   "G-sec": "A bond issued by the Government of India; the 10-year one is the usual long-term benchmark."
  },
  "questions": [
-  "What is the equity risk premium, and what does it say about valuations now?"
+  "What is the equity risk premium, and what does it say about valuations now?",
+  "Why are Indian stocks valued at a premium to other emerging markets?"
  ],
  "ai_answers": [
   {
    "q": "What is the equity risk premium, and what does it say about valuations now?",
-   "a": "The extra return expected from shares over bonds, only ever estimated. Seen: Nifty 50 earnings yield 4.80% (22 Dec 2026) against 10-year G-sec 7.34% (4 Dec 2026), a gap of -2.54 points.",
+   "a": "The extra return expected from shares over bonds, only ever estimated. Seen: Nifty 50 earnings yield 4.80% (22 Dec 2026) against 10-year G-sec 7.34% (4 Dec 2026), a gap of −2.54 points.",
    "src": "From The equity risk premium › The gap now · FinLit; FBIL"
+  },
+  {
+   "q": "Why are Indian stocks valued at a premium to other emerging markets?",
+   "a": "Indian shares trade at a higher P/E than many emerging markets for reasons investors usually give: faster expected profit growth, higher returns on equity, a large share of domestic buyers and its own sector mix; FinLit holds no emerging-market P/E to measure the gap.",
+   "src": "From The equity risk premium, and the earnings-yield gap FinLit can show › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -105,11 +111,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on the equity risk premium.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What is the equity risk premium, and what does it say about valuations now?</summary><div><p>The equity risk premium is the extra yearly return investors expect from shares over a safe government bond. It cannot be seen directly, only estimated, and FinLit makes no estimate. One measure that can be seen is the earnings-yield gap: the Nifty 50's earnings yield was 4.80% on 22 Dec 2026 (P/E 20.82), against a 10-year government bond yield of 7.34% on 4 Dec 2026 (FBIL), a gap of -2.54 percentage points. That says the index's current earnings return less than the bond's yield; it does not say what shares will return.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is the equity risk premium, and what does it say about valuations now?</summary><div><p>The equity risk premium is the extra yearly return investors expect from shares over a safe government bond. It cannot be seen directly, only estimated, and FinLit makes no estimate. One measure that can be seen is the earnings-yield gap: the Nifty 50's earnings yield was 4.80% on 22 Dec 2026 (P/E 20.82), against a 10-year government bond yield of 7.34% on 4 Dec 2026 (FBIL), a gap of −2.54 percentage points. That says the index's current earnings return less than the bond's yield; it does not say what shares will return.</p></div></details><details class=\"kd-dd\"><summary>Why are Indian stocks valued at a premium to other emerging markets?</summary><div><p>Indian shares trade at a higher P/E than many emerging markets for reasons investors usually give: faster expected profit growth, higher returns on equity, a large share of domestic buyers and its own sector mix; FinLit holds no emerging-market P/E to measure the gap. What FinLit has: the Nifty 50 traded at 20.82 times earnings on 22 Dec 2026, an earnings yield of 4.80% against a 10-year government bond yield of 7.34%, as the answer on the equity risk premium shows. Domestic money keeps coming in: SIPs brought ₹31,965 crore in November 2026, FinLit's mutual fund flows page shows. A market's P/E also depends on its mix of sectors, as the page on European and US valuations explains; financial companies are 39.2% of the Nifty 50. A premium is a comparison, not a verdict: it can narrow through slower profits or lower prices, or persist if profits grow as expected. What to watch: earnings growth in the results season and domestic and foreign flows.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 106
+   "words": 282
   },
   {
    "no": 6,

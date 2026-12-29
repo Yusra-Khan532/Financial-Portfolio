@@ -34,6 +34,7 @@ import {
 import type { Resolved } from "../../../lib/dashPick";
 import { DrawerList, FdInfo, SeeAll, useFdDrawer } from "./Kit";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
+import { revenueForRatios } from "../../../stock/sanityNotes789";   // task #940: no growth to or from a zero revenue
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 const pc = (v: number | null | undefined, d = 2) => (v == null ? MINUS : sign(v) + nf(Math.abs(v), d) + "%");
@@ -90,7 +91,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     const q = qm.get(s), r = bySym.get(s), v = scoreView(pm[s]), p = pm[s] && pm[s] !== "error" ? pm[s] : null;
     const score = v.score != null && p?.final != null ? prism1(p.final) : null;   // the stored score to one decimal (scoreView rounds it to a whole number)
     const pl = fins[i]?.data?.quarterly?.pl, l = leadRows?.[s];
-    const rev = pl ? yoyLabel(pl.rows.revenue, pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
+    const rev = pl ? yoyLabel(revenueForRatios(pl.rows.revenue || []), pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
     const finWhy = fins[i]?.isError ? "Results not available for this company yet" : null;
     return {
       sym: s, name: nameOf.get(s) ?? r?.name ?? null, ind: r?.cls_industry ?? r?.nse_industry ?? null, size: (capBucket(r?.market_cap ?? null)?.short as Size | undefined) ?? null,

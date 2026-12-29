@@ -68,12 +68,12 @@ async def test_in_market_hours_the_run_alone_turn_does_not_hold_listing():
 
 async def test_late_listing_in_market_hours_goes_before_the_run_alone_claim():
     """With (c), listing 2.8 h after its last run in market hours is past its hour: lab-rsi (inside its own promise) does not take the turn
-    while listing waits for memory, the rule of #881."""
+    while listing waits for memory, the rule of #881. Since 25 Dec 2026 listing takes that turn itself (test_jobs_closing_prices)."""
     sup, clock = make([lab_rsi(), listing()], now=LIVE, free=35)
     await _states(sup, LIVE)
     _seen_idle(sup, LIVE)
     plan = await sup.plan()
-    assert plan.late_due == ["listing"] and plan.alone is None
+    assert plan.late_due == ["listing"] and plan.alone == "listing"
     assert plan.blocked["listing"].startswith("waiting for memory")
 
 

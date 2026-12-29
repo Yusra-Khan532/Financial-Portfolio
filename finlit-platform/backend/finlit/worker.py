@@ -809,6 +809,8 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
         if live.get("changePct") is None:   # a closing price comes without a day's change: never the change of an earlier price beside it
             from .livequote import keep_change
             keep_change(summary["quote"], old, live)
+        summary["quote"].pop("changeNote", None)
+        capmove.day_change(summary["quote"])       # task #935: no change over a bonus or split
         one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
             if live.get(k) is None:
@@ -1883,6 +1885,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ld.add_argument("--if-stale", action="store_true", help="skip when the latest Friday is already done (a redeploy must not repeat the weekly run)")
     sub.add_parser("backfill-watchlist-prices", help="task #408: fill the added price of watchlist entries saved without one, from the stored daily closes (idempotent)")
     sub.add_parser("rebuild-peer-labels", help="one time (task #409): build the weekly peer-label record from the stored weekly readings with the two-run rule; does nothing once it has rows")
+    p_ns = sub.add_parser("queue-no-sales", help="once, by hand (task #940; finlit/nosales_queue.py): put the stored reports that showed other income as Revenue on the low queue; counts only without --go")
+    p_ns.add_argument("--go", action="store_true", help="queue them (without it: counts only)")
+    p_ns.add_argument("--max", type=int, default=250, help="reports queued in this run")
     p_sl = sub.add_parser("refresh-scores-live", help="within minutes of a company's results being stored: recalculate its FinLit Prism rating (queued by refresh-results), one at a time, bounded (docs/REALTIME-SCORES.md)")
     p_sl.add_argument("--limit", type=int, default=0, help="companies per run (default RT_PRISM_PER_RUN, 20)")
     p_sl.add_argument("--max-minutes", type=float, default=12.0)
@@ -1913,6 +1918,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
     p_rs.add_argument("--force", action="store_true", help="work the rows out again even when the board's session is already stored")
+    sub.add_parser("prism-quarters", help="by hand, looks only (task #945; finlit/prism_quarters.py): the FinLit Prism ratings that read a quarter of the second source, and how far each score moves without it")
     p_ap = sub.add_parser("audit-prism", help="why are companies NOT RATED or PROVISIONAL? Buckets by reason (classification label, low confidence, thin history), one database query, no provider calls; stores the summary in mf_meta ('prism-audit:last')")
     p_ap.add_argument("--statement", default="consolidated", choices=("consolidated", "standalone"))
     p_fr = sub.add_parser("fill-mf-returns", help="fill the 1, 3 and 5 year returns of every fund that has none, from the public mirror of AMFI's data (held funds first; each fund's newest NAV is checked against AMFI's)")
@@ -1983,6 +1989,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada, sebi); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
+    p_si = sub.add_parser("second-income-proof", help="once, by hand (task #944; finlit/second_income_proof.py): looks at the second source's live income statements of a few companies beside the stored ones; writes nothing")
+    p_si.add_argument("--symbols", nargs="*", default=None)
     p_dc = sub.add_parser("audit-data-checks", help="nightly, read-only (launch pipeline L9, task #675): 20 date-seeded companies against a second source (the exchange's own close, the annual accounts' share count, Upstox's quarterly results when a token is set), splits and bonuses end to end, and last-updated dates on company pages, fund pages and the sitemap; stores the result for Console > Data health (finlit/datachecks.py)")
     p_dc.add_argument("--max-minutes", type=float, default=6.0, help="no new company after this long; the result is stored with what was checked")
     p_dc.add_argument("--date", default=None, help="repeat the draw of this day (YYYY-MM-DD); default today (IST)")
@@ -2440,6 +2448,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "second-income-proof":
+            from . import second_income_proof
+            print("\n".join(await second_income_proof.run(store, settings, args.symbols)))
+            return 0
+        if args.cmd == "queue-no-sales":
+            from . import nosales_queue
+            print(json.dumps(await nosales_queue.run(store, go=args.go, most=args.max)))
+            return 0
         if args.cmd == "audit-data-checks":
             from . import datachecks
             from .mf import record_run
@@ -2992,6 +3008,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                                                    symbols=[s.upper() for s in args.symbols] if args.symbols else None, force=args.force)
             print(json.dumps(result, default=str)[:3000])
             return 0 if result.get("status") in ("ok", "skipped", "partial") else 1
+        if args.cmd == "prism-quarters":
+            from . import prism_quarters
+            print(json.dumps(await prism_quarters.run(store), indent=1))
+            return 0
         if args.cmd == "audit-prism":
             from . import prism_audit
             res = await prism_audit.audit(store, args.statement)

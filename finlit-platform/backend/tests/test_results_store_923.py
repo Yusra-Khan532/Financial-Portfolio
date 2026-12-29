@@ -108,7 +108,7 @@ class _Conn:
             next(r for r in self.rows if r["id"] == a[0])["superseded_at"] = "now"
         elif sql.startswith("INSERT INTO filing_statement_rows"):
             self.rows.append({"id": len(self.rows) + 1, "symbol": a[0], "basis": a[1], "period_end": a[3], "row": a[4], "overrides": a[5],
-                              "role": a[6], "filed": a[8], "superseded_at": None})
+                              "role": a[6], "source_link": a[7], "filed": a[8], "superseded_at": None})
         elif sql.startswith("INSERT INTO filing_statement_changes"):
             if a not in self.changes:
                 self.changes.append(a)
