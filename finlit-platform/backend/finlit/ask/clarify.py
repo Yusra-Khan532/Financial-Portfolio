@@ -258,6 +258,9 @@ async def a_page_asks_it(pool: Any, question: str) -> bool:
     if not asked or pool is None:
         return False
     try:
+        from .ladder import branch_rules, equal_row
+        if branch_rules() and equal_row(question):
+            return True                    # explained answers on: a row asked under everyday equal words (#2900, 29 Dec, 12:15 IST)
         from .cards import library
         async with pool.acquire() as conn:
             lib = await library(conn)

@@ -326,6 +326,9 @@ def about(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict
     q = " ".join((question or "").split())
     pair = cards.two_terms(q)
     if pair and pair[0].get("id") != pair[1].get("id"):
+        from .ladder import branch_rules, diff_row
+        if branch_rules() and diff_row(q):
+            return None                    # explained answers on: the Learn row that asks this very difference answers it (#2900, 29 Dec)
         return difference(*pair, real)
     t = pair[0] if pair else cards.define_term(q)
     if t is None:

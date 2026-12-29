@@ -5617,6 +5617,161 @@ def moved_lines(lines: Sequence[str], question: str) -> Optional[Tuple[str, List
     return gap, (["From FinLit Learn:", page] if page else [])
 
 
+# #2900 (the coordinator, 29 Dec 2026, 12:15 IST): one table of everyday equal words, used ONLY to find the held row whose own question holds
+# the asked subject under another word ("Is the Nifty overvalued?": "Is the Nifty 50 expensive?"). It never rewrites what a reply says.
+_EQUAL_WORDS = (("share", "shares", "stock", "stocks", "equity", "equities"), ("buy", "buying", "buyer", "buyers", "purchase", "purchasing"),
+                ("sell", "selling", "seller", "sellers"), ("expensive", "overvalued", "overpriced", "costly", "pricey"),
+                ("matter", "matters", "important", "importance"), ("move", "moves", "moving", "change", "changes", "changing"),
+                ("allotment", "allotted", "allot"), ("hedge", "protect", "protection"),
+                ("fall", "falls", "drop", "drops"), ("diversification", "diversified", "diversify"))
+_EQUAL_PHRASES = (("are my shares safe", "what happens to my shares"), ("goes bankrupt", "shuts down"), ("go bankrupt", "shuts down"),
+                  ("lose everything", "lose all money"), ("in the stock market", "in shares"), ("dividend is paid", "dividend"), ("do well", "gain"), ("in one", ""), ("interest rates", "rates"), ("interest rate", "rate"),
+                  ("how much money do i need to start", "what is the minimum amount for"), ("start investing in shares", "buy first share"), ("start investing in stocks", "buy first share"), ("domestic institutional investors", "diis"), ("domestic institutions", "diis"),
+                  ("fixed deposit", "fd"), ("ipo shares", "ipo"), ("get allotted", "allotment decided"),
+                  ("best time", "better time"), ("against its own past", ""), ("market share", "marketshare"), ("share of", "portion of"), ("happens to the share price", "mean for holding"), ("happens to the price", "mean for holding"),
+                  ("happens to my shares", "mean for holding"), ("so much", ""), ("every second", ""), ("every minute", ""), ("every day", ""))
+_EQUAL_TOGETHER = ((("p/e", "high"), "expensive"),)      # "is its P/E high?" asks whether it is expensive
+_ROW_STOP = frozenset("""a an the is are was were be been do does did done how what why when where which who whom whose can could would should
+will shall may might must i me my mine we our you your it its this that these those there here of in on at to for from by with and or but as into
+about than then so very more most really exactly just too also get got gets happen happens happened need needs want wants take takes long now
+today some any against past net through""".split())
+_ROW_COND = ("after", "when", "if", "during", "before", "following", "while", "once")      # a row narrowing to a case the question does not ask
+_SAME_CASE = {"after": "when", "following": "when", "once": "when"}          # "when a dividend is paid" is "after a dividend"
+_ROW_PAGE_BOUND = re.compile(r"\b(?:here|this|these|the (?:group|industry|sector|sub-industry|companies|company|stocks|shares|leaders))\b", re.I)
+
+
+def _row_stem(w: str) -> str:
+    for end, to in (("ies", "y"), ("ing", ""), ("ed", ""), ("s", "")):
+        if len(w) > 4 and w.endswith(end) and not w.endswith("ss"):
+            return w[: -len(end)] + to
+    return w
+
+
+_EQUAL_OF = {_row_stem(w): g[0] for g in _EQUAL_WORDS for w in g}
+
+
+def _row_tokens(text: str, equal: bool) -> List[str]:
+    t = re.sub(r"[?!.,;:()\"]", " ", str(text or "").lower().replace("\u2019", "'"))
+    t = " " + " ".join(t.split()).replace("'s ", " ") + " "
+    for said, same in (_EQUAL_PHRASES if equal else ()):
+        t = t.replace(" " + said + " ", " " + same + " ")           # fixed words of the table: string work, no pattern from the question
+    return re.findall(r"[a-z][a-z0-9/&+-]{0,30}", t)
+
+
+def _row_words(text: str, equal: bool = True) -> set:
+    """A question's subject words, light words and case words aside, each under its table word when `equal`. Pure."""
+    out = {_row_stem(w) for w in _row_tokens(text, equal) if w not in _ROW_STOP and w not in _ROW_COND}
+    if equal:
+        out = {_EQUAL_OF.get(w, w) for w in out}
+        for words, same in _EQUAL_TOGETHER:
+            if set(words) <= out:
+                out = (out - set(words)) | {same}
+    return out
+
+
+def _asked_row_words(question: str, equal: bool = True) -> set:
+    got = _row_words(question, equal)
+    if equal and _TIMING_ASKED.match(question or "") and "sell" in got and got & {"money", "bank", "account", "credit", "paid"}:
+        return {"settlement", "money"}                       # "How long does selling a share take to reach the bank?": its settlement
+    return got
+
+
+def _row_fits(asked: set, own: set, page: set = frozenset(), parts: int = 1) -> int:
+    """0: the row holds every asked word and adds no other; 1: it adds one word, or two when the row asks in two parts (`parts`: "What is
+    T+1 settlement, and how does it affect when I get my money?"), none of them its own sector page's subject (`page`: "How have
+    construction stocks moved?" is about construction); 2: the question holds every word of a row of three or more; -1: no fit. Pure."""
+    if len(asked) < 2:
+        return -1
+    if asked <= own:
+        extra = own - asked
+        return 0 if not extra else (1 if len(extra) <= min(parts, 2) and not extra & page else -1)
+    return 2 if len(own) >= 3 and own <= asked else -1
+
+
+def _kind_narrowed(row: str, asked: set) -> bool:
+    """Whether the row names a kind of share the question did not ask ("Why do small-cap shares fall more?" for "Why did the stock fall?"):
+    a word not asked right before a share word. Pure."""
+    toks = _row_tokens(row, True)
+    for before, w in zip(toks, toks[1:]):
+        if _EQUAL_OF.get(_row_stem(w)) == "share" and before not in _ROW_STOP and before not in _ROW_COND:
+            if _EQUAL_OF.get(_row_stem(before), _row_stem(before)) not in asked:
+                return True
+    return False
+
+
+def equal_row(question: str) -> List[str]:
+    """The held row the question asks for under everyday equal words (_EQUAL_WORDS, _EQUAL_PHRASES): its first sentence, cited; [] for none.
+    A row fits when its own question (before any colon) holds the asked words. It is taken only when the table bridges the wording (the same
+    test without the table fails), or when a one-part question adds one word to the row's; a row that narrows to a case the question does not ask ("after a dividend")
+    or speaks of its own page ("here", "these companies") is never taken. Pure apart from the pack: tested."""
+    q = " ".join(str(question or "").split())
+    asked, plain = _asked_row_words(q), _asked_row_words(q, equal=False)
+    said = set(_row_tokens(q, False))
+    cases = {_SAME_CASE.get(c, c) for c in _ROW_COND if c in said} | ({"when"} if _TIMING_ASKED.match(q) else set())
+    if len(asked) < 2:
+        return []
+    names = {w.lower() for w in re.findall(r"(?<=[a-z,] )[A-Z][A-Za-z&]{1,20}", q)}    # a company or country the question names
+    figures = set(re.findall(r"\d+(?:\.\d+)?", q.replace(",", "")))
+    two_asked = bool(re.search(r", (?:and|or) |\? ", q))                # "..., and where should I keep it?": a part the row may not answer
+    best, two = None, False
+    for f, row, own, raw, page, row_cases, bound, parts in _equal_rows():
+        if bound or row_cases - cases or not (asked & own) or (page and not page & asked):
+            continue                                       # a sector page's row only for a question about that sector
+        fit = _row_fits(asked, own, page, parts)
+        bridged = (_row_fits(plain, raw, page, parts) != 0 if fit == 0 else       # the table was needed: for the fit itself, or for the
+                   not (plain <= raw if fit == 1 else raw <= plain))              # asked words themselves
+        if fit > 0 and not figures <= set(re.findall(r"\d+(?:\.\d+)?", row.replace(",", ""))):
+            continue                                       # a figure the question gives ("₹1 crore in 15 years") stands in the row
+        one_more = fit == 2 and len(asked - own) <= 1 and not two_asked
+        if fit < 0 or not (bridged or one_more) or (fit > 0 and _kind_narrowed(row, asked)):
+            continue          # beyond an exact fit, only where the table bridged the wording, or a one-part question adds one word to the row
+        if fit == 2 and any(_row_stem(n) not in own for n in names):
+            continue                                       # a row that leaves out the company asked about is not its row
+        key = (fit, len(own ^ asked))
+        if best is None or key < best[0]:
+            best, two = (key, f), parts > 1
+    if not best:
+        return []
+    said = [x for x in sentences(best[1][4], "A-Z₹0-9", ".!?") if len(x) <= 400]
+    held = max(said, key=lambda x: (len(_row_words(x) & (asked - _row_words(best[1][3]))), len(_row_words(x) & asked)), default="")
+    first = said[0] if said else ""          # a row asking two things: the sentence that speaks of the part asked ("allotment"), else the first
+    pick = held if two and held and not _row_words(first) & asked and _row_words(held) & asked else first
+    return _row_line(best[1], pick or None)
+
+
+_EQUAL_ROWS: Dict[str, Any] = {}
+
+
+def _equal_rows():
+    """Each pack row with its words read once: (row, its question before any colon, its words with and without the table, its sector
+    page's words, the cases it narrows to, whether it speaks of its own page)."""
+    faqs = _pack_faqs()
+    if _EQUAL_ROWS.get("key") is not faqs:
+        out = []
+        for f in faqs:
+            row = f[3].split(":")[0]
+            out.append((f, row, _row_words(row), _row_words(row, equal=False),
+                        _row_words(f[0].split(":")[0]) if "/sectors/" in str(f[1]) else set(),
+                        {_SAME_CASE.get(c, c) for c in _ROW_COND if c in set(_row_tokens(row, False))}, bool(_ROW_PAGE_BOUND.search(row)),
+                        1 + len(re.findall(r", (?:and|or) | or ", row))))
+        _EQUAL_ROWS.clear()
+        _EQUAL_ROWS.update({"key": faqs, "rows": out})
+    return _EQUAL_ROWS["rows"]
+
+
+def diff_row(question: str) -> List[str]:
+    """The held row that asks the very difference asked, both sides under the equal words ("FD vs debt fund": "What is a fixed deposit, and
+    how is it different from a debt fund?"); [] for none or for two sides that are one thing ("a stock and a share"). Pure apart from the pack."""
+    sides = diff_sides(question)
+    if not all(sides):
+        return []
+    one, two = (_row_words(sd) for sd in sides)
+    if not one or not two or one & two:
+        return []
+    both = [f for f in _pack_faqs() if re.search(r"\bdiffer", f[3], re.I) and one | two <= _row_words(f[3])]
+    return _row_line(both[0]) if both else []
+
+
 def row_answer(question: str) -> List[str]:
     """#2900 (the coordinator, 28 Dec 2026, with #2903's and #2905's rows): wordings that miss their own Learn row reach it by one rule each.
     A figure judged ("Is a P/E of 50 too high?") reaches "Is a high P/E bad?"; a difference asked reaches each side's own "What is X ...?"
@@ -5637,8 +5792,10 @@ def row_answer(question: str) -> List[str]:
             r = _WHY_MOVED.match(" ".join(x.split()))
             return bool(r) and r.group(1).strip().lower() == what and (r.group(2).lower() in _DOWN_WORDS) == down
         rows = _faq_rows(reason)
-        return _row_line(rows[0]) if rows else []
-    got = level_row(q)
+        if rows or not equal_row(q):
+            return _row_line(rows[0]) if rows else []
+        return ["From FinLit Learn:", *equal_row(q)[1:]]      # no reason row: the row under everyday equal words ("Why does the price drop
+    got = level_row(q)                                        # when a dividend is paid?": "Why does a share price fall after a dividend?")
     if got:                                                   # a country or "now" asked: the held level leads, the meaning after it
         return ["From FinLit Learn:", *[x for x in got if x.startswith("- ")]]
     rate = next((r for rx, r in _POLICY_RATE if re.search(rx, q, re.I)), None)
@@ -5672,6 +5829,9 @@ def row_answer(question: str) -> List[str]:
         return (got if got[:1] == ["From FinLit Learn:"] else ["From FinLit Learn:", *got]) if got else []
     sides = diff_sides(q)
     if all(sides):
+        got = diff_row(q)
+        if got:                                               # "FD vs debt fund": the row that asks that very difference (#2900, 12:15 IST)
+            return got
         got, kinds = [], []
         for side in sides:
             exact = _faq_rows(lambda x, sd=side: _asks_what(x, sd) == "")
@@ -5694,7 +5854,8 @@ def row_answer(question: str) -> List[str]:
     if _ENTITLED.search(q):
         rows = _faq_rows(lambda x: "record date" in x.lower() and "ex-date" in x.lower())
         return _row_line(rows[0]) if rows else []
-    return []
+    got = equal_row(q)                                        # the row under everyday equal words (#2900, 29 Dec, 12:15 IST)
+    return ["From FinLit Learn:", *got] if got and got[0] != "From FinLit Learn:" else got
 
 
 def row_sentence(question: str) -> List[str]:

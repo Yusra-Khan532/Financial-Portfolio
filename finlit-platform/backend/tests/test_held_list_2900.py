@@ -642,7 +642,7 @@ def test_a_central_bank_s_last_decision_is_its_policy_rate_s_row_with_its_subjec
         got = ladder.row_answer(q)
         assert "The repo rate is 6.00%, from 4 Dec 2026" in got[1], q
     assert ladder.row_answer("When is the next RBI meeting?") == []               # the next one: its own rule
-    assert ladder.row_answer("Why did the RBI decide to raise rates?") == []
+    assert ladder.faq_question_of(ladder.row_answer("Why did the RBI decide to raise rates?")[1]) == "Why did the RBI raise rates?"   # its own
 
 
 def test_a_sector_s_largest_is_its_page_s_own_companies_lead(monkeypatch):
@@ -743,3 +743,87 @@ def test_a_state_s_economy_named_like_a_company_is_still_the_state(monkeypatch):
     gap, lines = ladder.place_lines("What is Tamil Nadu's GDP growth?", ["From FinLit Learn:", tnpl])
     assert gap == "FinLit doesn't hold GDP for Tamil Nadu." and "India's real GDP grew" in lines[1]
     assert ladder._have_said("What is Tamil Nadu's GDP growth?").startswith("FinLit doesn't hold Tamil Nadu")
+
+
+# ---- the coordinator, 29 Dec 2026, 12:15 IST: one table of everyday equal words, used only to find the row (switch on), with near misses
+
+EQUAL_FOUND = (
+    ("How do I start investing in shares?", "How do I buy my first share: demat, trading account and broker?"),
+    ("Is the Nifty overvalued?", "Is the Nifty 50 expensive?"),
+    ("What is the Nifty's P/E, and is it high against its own past?", "Is the Nifty 50 expensive?"),
+    ("How many shares should a portfolio hold to be diversified?", "How many stocks do I need for diversification?"),
+    ("Why does a share price change every second?", "What is the stock market, and how does a share price move?"),
+    ("What happens to the price after a bonus issue or a split?", "What does the bonus issue or stock split mean for my holding?"),
+    ("What happens to the share price after a stock split?", "What does the bonus issue or stock split mean for my holding?"),
+    ("How do IPO shares get allotted?", "How do I apply for an IPO through UPI, and how is allotment decided?"),
+    ("Why do bank shares matter in the Nifty?", "Why do bank shares matter so much in the Nifty 50?"),
+    ("Why are banks important for the Nifty?", "Why do bank shares matter so much in the Nifty 50?"),
+    ("Are domestic institutions buying or selling?", "Are DIIs net buyers or net sellers now?"),
+    ("What is the best time of day to buy shares?", "Is there a better time of day to purchase shares?"),
+    ("How long does selling a share take to reach the bank?", "What is T+1 settlement, and how does it affect when I get my money?"),
+    ("When do I get money after selling shares?", "What is T+1 settlement, and how does it affect when I get my money?"),
+    ("Does gold protect against inflation?", "Is gold a good hedge against inflation?"),
+    ("How much money do I need to start a SIP?", "What is the minimum amount for a SIP?"),
+    ("Why does the price drop when a dividend is paid?", "Why does a share price fall after a dividend?"),
+    ("Can you lose everything in the stock market?", "Can I lose all my money in shares?"),
+    ("Are my shares safe if my broker goes bankrupt?", "What happens to my shares if my broker shuts down?"),
+    ("What is the tax on mutual fund returns?", "How are mutual funds taxed?"),
+    ("Do share prices fall when interest rates rise?", "What does a rate rise do to share prices?"),
+    ("Is India in a recession?", "What is a recession, and is India in one?"),
+    ("Which sectors do well when interest rates fall?", "Which sectors gain when rates fall?"),
+)
+
+
+@pytest.mark.parametrize("q, row", EQUAL_FOUND)
+def test_a_row_asked_under_everyday_equal_words_is_found(monkeypatch, q, row):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.faq_question_of(ladder.equal_row(q)[1]) == row
+    assert ladder.faq_question_of(ladder.row_answer(q)[1]) == row
+
+
+@pytest.mark.parametrize("q", [
+    "How do I start investing in mutual funds?",      # "start investing in" is "buy first" only for shares
+    "Is the Sensex overvalued?",                      # no Sensex row
+    "How many stocks should I own?",                  # no equal word bridges it
+    "Which stock should I buy?",                      # advice: the first-share row is never its answer
+    "How do I buy the best shares?",                  # "best time" is "better time"; "best shares" is not
+    "What is market share?",                          # a market share is no share
+    "What happens when a stock is sold?",             # "share of cars sold" is no share
+    "Why did the stock fall 8% today?",               # "small-cap shares" narrows the row to a kind not asked
+    "Why do share prices fall?",                      # "after a dividend" narrows the row to a case not asked
+    "How is inflation moving?",                       # "change the amount needed for retirement": a row adding its own subject
+    "Who are the largest companies?",                 # a sector page's row only for that sector
+    "How have TCS's quarterly revenue and profit moved?",   # a row leaving out the company asked about
+    "How much do I need to save each month to have ₹1 crore in 15 years at 12%?",   # the figures asked stand in the row
+    "How big should my emergency fund be, and where should I keep it?",            # a word-for-word fit needs no table: as before
+])
+def test_near_misses_find_no_row_under_the_equal_words(monkeypatch, q):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.equal_row(q) == []
+
+
+def test_the_equal_words_find_and_never_say():
+    assert ladder._row_words("Is the Nifty overvalued?") == ladder._row_words("Is the Nifty expensive?") == {"nifty", "expensive"}
+    assert ladder._row_words("Is the Nifty overvalued?", equal=False) == {"nifty", "overvalu"}
+    assert ladder._asked_row_words("How long does selling a share take to reach the bank?") == {"settlement", "money"}
+    assert ladder._asked_row_words("Why are FIIs selling bank shares?") != {"settlement", "money"}     # no timing asked
+    assert ladder._kind_narrowed("Why do small-cap shares fall more?", {"share", "fall"})
+    assert not ladder._kind_narrowed("What does the bonus issue or stock split mean for my holding?", {"bonu", "issue", "split", "mean", "hold"})
+
+
+def test_a_difference_asked_reaches_the_row_that_asks_it(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for q in ("What is the difference between a fixed deposit and a debt fund?", "FD vs debt fund"):
+        assert ladder.faq_question_of(ladder.diff_row(q)[1]) == "What is a fixed deposit, and how is it different from a debt fund?", q
+        assert ladder.faq_question_of(ladder.row_answer(q)[1]) == "What is a fixed deposit, and how is it different from a debt fund?", q
+    assert ladder.diff_row("What is the difference between a stock and a share?") == []        # one thing under two names
+    assert ladder.diff_row("What is the difference between gold and silver?") == []
+    from finlit.ask import answerconcept
+    assert answerconcept.about("What is the difference between a fixed deposit and a debt fund?") is None    # the row answers, not the meanings
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert answerconcept.about("What is the difference between a fixed deposit and a debt fund?") is not None  # switch off: as on main
+
+
+def test_a_row_asking_two_things_gives_the_sentence_on_the_part_asked(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert "The basis of allotment is approved by T+1" in ladder.equal_row("How do IPO shares get allotted?")[1]

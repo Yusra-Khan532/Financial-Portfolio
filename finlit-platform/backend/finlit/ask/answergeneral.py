@@ -895,8 +895,9 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
 
 def _drops_asked_part(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
     """With the explained answers on: "What is the CRR and why does the RBI use it?" whose document leaves out the piece that answers the
-    second part ("Why it matters: ..."), or "What is India's fiscal deficit?" whose document leaves out the meaning after the level: True, so
-    the composed text, which keeps both, stands. Pure apart from the switch."""
+    second part ("Why it matters: ..."), "What is India's fiscal deficit?" whose document leaves out the meaning after the level, or a
+    question whose own row was found under everyday equal words (ladder.equal_row) whose document leaves that row out: True, so the composed
+    text, which keeps them, stands. Pure apart from the switch and the pack."""
     from .ladder import _TWO_PARTS, branch_rules, level_row
     if not branch_rules():
         return False
@@ -905,7 +906,13 @@ def _drops_asked_part(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[
         words = str(p.get("text") or "").split(": ", 1)[-1][:60]
         return bool(words) and words in told
     if _TWO_PARTS.match(" ".join(str(question or "").split())) or level_row(question):
-        return any(p.get("kind") == "definition" and not shown(p) for p in pieces if isinstance(p, dict))
+        if any(p.get("kind") == "definition" and not shown(p) for p in pieces if isinstance(p, dict)):
+            return True
+    from .ladder import equal_row, faq_question_of
+    row = faq_question_of(next(iter(equal_row(question)[1:]), "")) or ""
+    if row:                       # the row asked under everyday equal words ("Is the Nifty overvalued?"), left out: the composed text stands
+        lead = f"**{row}**"
+        return any(p.get("kind") == "faq" and str(p.get("text") or "").startswith(lead) and not shown(p) for p in pieces if isinstance(p, dict))
     return False
 
 
@@ -1805,6 +1812,23 @@ def reported_line(question: str) -> str:
     return tidy_not_held(f"FinLit doesn't hold {said}.")
 
 
+def _difference_row_held(question: str) -> bool:
+    """With the explained answers on: whether the Learn pack holds the row that asks this very difference ("FD vs debt fund": "What is a
+    fixed deposit, and how is it different from a debt fund?"); that row answers, never the two meanings with "no text compares them"."""
+    from .ladder import branch_rules, diff_row
+    return bool(branch_rules() and diff_row(question))
+
+
+def _equal_row_led(question: str, pieces: Sequence[Dict[str, Any]]) -> bool:
+    """With the explained answers on: whether a piece is the row found for the question under everyday equal words (ladder.equal_row: "Are
+    domestic institutional investors net buyers?": "Are DIIs net buyers or net sellers now?"). Pure apart from the switch and the pack."""
+    from .ladder import branch_rules, equal_row, faq_question_of
+    if not branch_rules():
+        return False
+    row = faq_question_of(next(iter(equal_row(question)[1:]), "")) or ""
+    return bool(row) and any(isinstance(p, dict) and str(p.get("text") or "").startswith(f"**{row}**") for p in pieces or [])
+
+
 def meanings_document(question: str) -> Optional[Dict[str, Any]]:
     """The honest document when it leads with what the Glossary holds (a meaning, or the meanings side by side), never with what is not held:
     the designed answer for a meaning asked when the FinLit-data pieces make none (EDU-02: no Learn line on the subject). None otherwise."""
@@ -1819,8 +1843,9 @@ def meanings_instead(question: str, pieces: Sequence[Dict[str, Any]]) -> Optiona
     """The meanings document in place of a reply whose lead pieces never speak of the term asked (BNK-19: Basel III asked, an Automobiles
     risk line led; EDU-02); None when a lead piece names the term (that reply stands) or the Glossary holds no meaning asked. Pure: tested."""
     doc = meanings_document(question)
-    if doc is None:
-        return None
+    if doc is None or _difference_row_held(question) or _equal_row_led(question, pieces):
+        return None                                                 # (the row asking this very difference, or the row found under everyday
+                                                                    # equal words, stands: explained answers on)
     if _meaning_then_figures(question, doc, pieces):
         return None                                                 # "What is NPA in banking?": meaning, then the figures, as the text (#2900 i)
     if _lead_is_another_thing(question, pieces):
@@ -2199,6 +2224,8 @@ def refused(question: str, pieces: Sequence[Dict[str, Any]] = ()) -> Optional[Di
                "private": False, "cells": {}, "blocks": [{"kind": "verdict", "text": ranking_line(question)}]}
         return None if D.validate(doc) else doc
     if re.search(r"\bdifference between\b", question or "", re.I):
+        if _difference_row_held(question):
+            return None                                           # explained answers on: the row asking this very difference stands
         return honest(question, [])                               # REG-06: the meanings side by side, or no text on the difference
     what = _what_asked(question)
     return honest(question, [], what=what) if what else None
