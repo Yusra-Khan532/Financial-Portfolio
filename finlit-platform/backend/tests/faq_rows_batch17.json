@@ -73,7 +73,7 @@
    "home": "B93",
    "q": "Why does a share price fall after a dividend?",
    "alt": [
-    "Why does the stock price drop on the ex-dividend date?",
+    "Why does the price drop when a dividend is paid?",
     "Why do shares fall after the dividend is paid?",
     "Does a share price go down after a dividend?"
    ],
@@ -83,7 +83,7 @@
     "near ₹490",
     "seldom exactly the dividend"
    ],
-   "first": "A share price falls by about the dividend on the ex-date, the ex-dividend date, because from that day a buyer no longer gets the dividend, cash that leaves the company, so each share is worth that much less."
+   "first": "A share price falls by about the dividend on the ex-date because from that day a buyer no longer gets the dividend, cash that leaves the company, so each share is worth that much less."
   },
   {
    "id": "BGD-11",
@@ -105,16 +105,16 @@
   {
    "id": "BGD-12",
    "home": "B98",
-   "q": "Are domestic institutions buying or selling?",
+   "q": "Are DIIs net buyers or net sellers now?",
    "alt": [
+    "Are domestic institutional investors net buyers?",
     "Are DIIs buying or selling Indian stocks?",
-    "Are mutual funds buying or selling shares now?",
-    "Are domestic institutional investors net buyers?"
+    "Are DIIs net sellers this week?"
    ],
    "facts": [
     "FII and DII flows page, free on every plan",
     "provisional net figures from NSDL and the exchanges",
-    "how much DII buying matched FII selling"
+    "streaks, each run of days in one direction"
    ],
    "first": "Whether domestic institutions, mainly mutual funds, insurers, banks and pension funds, are net buyers or sellers is shown day by day on FinLit's FII and DII flows page, free on every plan, as provisional net figures from NSDL and the exchanges."
   },
@@ -405,10 +405,10 @@
   {
    "id": "BGD-40",
    "home": "B100",
-   "q": "What makes a share go up in the long run?",
+   "q": "Why do share prices rise in the long run?",
    "alt": [
+    "What makes a share go up in the long run?",
     "Why do share prices go up over the long run?",
-    "What drives share prices over the long term?",
     "What makes shares rise in value over the years?"
    ],
    "facts": [

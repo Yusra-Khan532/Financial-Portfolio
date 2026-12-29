@@ -33,9 +33,9 @@ Also asked as: How much money do I need to start a SIP? / What is the lowest SIP
 ## BGD-10: Why does a share price fall after a dividend?
 Page: B93, /learn/economy/ipo-open-offer-delisting-qip-bonus
 
-A share price falls by about the dividend on the ex-date, the ex-dividend date, because from that day a buyer no longer gets the dividend, cash that leaves the company, so each share is worth that much less. As a worked example on assumed figures, a share at ₹500 paying a ₹10 dividend would open near ₹490 on its ex-date, other things equal; a shareholder from the day before has ₹490 in the share and ₹10 to come as cash, so nothing is gained or lost before tax. Other news moves the price on the same day, so the stock price drop is seldom exactly the dividend. The ex-date and the record date are explained in the answer on them.
+A share price falls by about the dividend on the ex-date because from that day a buyer no longer gets the dividend, cash that leaves the company, so each share is worth that much less. As a worked example on assumed figures, a share at ₹500 paying a ₹10 dividend would open near ₹490 on its ex-date, other things equal; a shareholder from the day before has ₹490 in the share and ₹10 to come as cash, so nothing is gained or lost before tax. Other news moves the price on the same day, so the stock price drop is seldom exactly the dividend. The ex-date and the record date are explained in the answer on them.
 
-Also asked as: Why does the stock price drop on the ex-dividend date? / Why do shares fall after the dividend is paid? / Does a share price go down after a dividend?
+Also asked as: Why does the price drop when a dividend is paid? / Why do shares fall after the dividend is paid? / Does a share price go down after a dividend?
 
 ## BGD-11: What is a good ROE?
 Page: B100, /learn/economy/company-statements-for-beginners
@@ -44,12 +44,12 @@ No single ROE is good for every company: return on equity, net profit as a share
 
 Also asked as: Is a 15% ROE good? / What ROE is considered good? / What is a healthy return on equity?
 
-## BGD-12: Are domestic institutions buying or selling?
+## BGD-12: Are DIIs net buyers or net sellers now?
 Page: B98, /learn/economy/shares-and-the-stock-market
 
-Whether domestic institutions, mainly mutual funds, insurers, banks and pension funds, are net buyers or sellers is shown day by day on FinLit's FII and DII flows page, free on every plan, as provisional net figures from NSDL and the exchanges. The page also shows streaks of net buying or selling, the average a day, and how much DII buying matched FII selling on the days foreign investors sold. FIIs, now called FPIs, are overseas investors; DIIs are Indian institutions. Today's DII flows are on that page once the day's provisional figures are out, and they can be revised. Holdings at each quarter's end, by industry, are on FinLit's sector pages.
+Whether domestic institutions, mainly mutual funds, insurers, banks and pension funds, are net buyers or sellers is shown day by day on FinLit's FII and DII flows page, free on every plan, as provisional net figures from NSDL and the exchanges. The page also shows streaks, each run of days in one direction with its average a day. Today's DII flows are on that page once the day's provisional figures are out, and they can be revised.
 
-Also asked as: Are DIIs buying or selling Indian stocks? / Are mutual funds buying or selling shares now? / Are domestic institutional investors net buyers?
+Also asked as: Are domestic institutional investors net buyers? / Are DIIs buying or selling Indian stocks? / Are DIIs net sellers this week?
 
 ## BGD-13: What is the difference between trading and investing?
 Page: B99, /learn/economy/saving-investing-risk-and-return
@@ -170,12 +170,12 @@ A penny stock is an informal name for a very small company's share trading at a 
 
 Also asked as: What are penny stocks? / Why are penny stocks risky? / Are very low-priced shares cheap?
 
-## BGD-40: What makes a share go up in the long run?
+## BGD-40: Why do share prices rise in the long run?
 Page: B100, /learn/economy/company-statements-for-beginners
 
-Over the long run a share's price follows the company's profits: as earnings per share grow, the price tends to grow with them, while dividends add to the return and a change in the P/E investors will pay adds or takes away. As a worked example on assumed figures, if earnings per share double over ten years and the P/E stays at 20, the price doubles; if the P/E falls to 15, it rises only 50%. So what drives share prices over the long term, and why they rise over time, is profit growth over many years. Profits grow through rising sales, better margins and reinvesting at good returns, which ROE and ROCE measure, as the answer on them explains.
+Over the long run a share's price follows the company's profits: as earnings per share grow, the price tends to grow with them, while dividends add to the return and a change in the P/E investors will pay adds or takes away. As a worked example on assumed figures, if earnings per share double over ten years and the P/E stays at 20, the price doubles; if the P/E falls to 15, it rises only 50%. Profits grow through rising sales, better margins and reinvesting at good returns, which ROE and ROCE measure, as the answer on them explains.
 
-Also asked as: Why do share prices go up over the long run? / What drives share prices over the long term? / What makes shares rise in value over the years?
+Also asked as: What makes a share go up in the long run? / Why do share prices go up over the long run? / What makes shares rise in value over the years?
 
 ## Held
 

@@ -31,7 +31,7 @@ ROWS = [
     ("BGD-09", "B91", "What is the minimum amount for a SIP?"),
     ("BGD-10", "B93", "Why does a share price fall after a dividend?"),
     ("BGD-11", "B100", "What is a good ROE?"),
-    ("BGD-12", "B98", "Are domestic institutions buying or selling?"),
+    ("BGD-12", "B98", "Are DIIs net buyers or net sellers now?"),
     ("BGD-13", "B99", "What is the difference between trading and investing?"),
     ("BGD-16", "B99", "Can I lose all my money in shares?"),
     ("BGD-17", "B93", "What happens to my shares if my broker shuts down?"),
@@ -49,7 +49,7 @@ ROWS = [
     ("BGD-35", "B63", "What is a safe withdrawal rate?"),
     ("BGD-36", "B64", "How does the monsoon affect the market?"),
     ("BGD-38", "B101", "What is a penny stock, and why is it risky?"),
-    ("BGD-40", "B100", "What makes a share go up in the long run?"),
+    ("BGD-40", "B100", "Why do share prices rise in the long run?"),
 ]
 SOURCES = {"BGD-04": ['href="/learn/indices/nifty-50"', "30 Nov 2026"], "BGD-12": ['href="/fii-dii"', "from NSDL and the exchanges"],
            "BGD-13": ['href="/learn/economy/income-tax-and-capital-gains"'], "BGD-18": ['href="/learn/economy/income-tax-and-capital-gains"']}
