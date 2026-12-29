@@ -58,7 +58,7 @@ FACTS = {
     "CTY-US-04": ["FinLit holds no study of how markets moved around past elections"],
     "MAC-22": ["23.4% in yuan terms in the year to November 2026", "FinLit makes no forecast"],
     "MAC-27": ["FinLit holds no population projections"],
-    "ETF-08": ["as amended up to 10 Oct 2026, regulation 2", "FinLit holds no official terms for sovereign gold bonds", "as on 12 Nov 2021"],
+    "ETF-08": ["as amended up to 10 Oct 2026, regulation 2", "explained in the answer on what a sovereign gold bond is", "as on 12 Nov 2021"],
     "ETF-13": ["Master Circular for Mutual Funds, 20 Mar 2026, para 13.11.2", "US$50 million", "US$300 million"],
     "ETF-14": ["US$250,000", "updated 6 Apr 2023", "FinLit shows no table of the costs or of the 2026-27 TCS rates", "₹10,000 each way"],
     "ALT-06": ["₹69,426", "about ₹6.74 lakh", "about 5.6%", "about ₹56 lakh", "₹1.63 crore", "₹1.34 crore"],

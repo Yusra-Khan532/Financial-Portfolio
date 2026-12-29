@@ -363,6 +363,8 @@ async def store():
         await conn.execute("DROP TABLE IF EXISTS etf_history, etf_runs, etf_funds, etf_hot CASCADE")
         for f in ("034_etf.sql", "038_etf_hot.sql", "039_etf_fetched.sql"):
             await conn.execute((MIGRATIONS / f).read_text())
+        # the later columns too (242, 243): without them test_fundcheck_656 fails when it runs after this file in the same database
+        await conn.execute("ALTER TABLE etf_funds ADD COLUMN IF NOT EXISTS ret_hold jsonb, ADD COLUMN IF NOT EXISTS premium_review jsonb")
         await conn.execute("TRUNCATE mf_cat_avg, mf_history, mf_backfill, mf_meta, mf_facts, mf_schemes CASCADE")
         for code, (name, plan, path) in SPECS.items():
             await conn.execute("""INSERT INTO mf_schemes (code, name, amc, scheme_type, category, plan, option_class, option_label, family, nav, nav_date, prev_nav, prev_date, active, isin)

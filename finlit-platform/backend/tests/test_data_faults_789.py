@@ -132,7 +132,10 @@ def test_ndl_ventures_merger_quarter_is_left_as_stored():
     """Point 1: NDL Ventures' Jul-Sep 2026 is about 1,400 times its earlier quarters (outside "about 100"), and its EPS x shares equals its
     profit (41.31 x 3.37 Cr = 139.2 Cr against 139.1 Cr), the shape of a merger (Hinduja Leyland Finance), not of a lakh-as-crore slip."""
     out, added = sanity.guard_pl(NDL)
-    assert out is NDL and added == []
+    # task #940: its earlier quarters had no revenue from operations (their other income was shown as Revenue); the merger quarter is as stored
+    assert {e["rule"] for e in added} == {"no_sales"} and "withheld" not in out
+    assert all(v[-1] == NDL["rows"][k][-1] for k, v in out["rows"].items())
+    assert all(v == NDL["rows"][k] for k, v in out["rows"].items() if k != "revenue")
 
 
 def test_a_lasting_jump_from_an_acquisition_is_not_a_slip():
@@ -180,13 +183,16 @@ NOTE, NM = "negative revenue as reported by the company", "not meaningful with n
 def test_rrp_semiconductor_negative_revenue_is_shown_as_reported_with_its_note():
     out, added = sanity.guard_pl(RRP)
     i = RRP["periods"].index("Sep 2025")
-    (f,) = added
+    (f,) = [e for e in added if e["rule"] == "negative_revenue"]
     assert f == {"period": "Sep 2025", "periodEnd": "2025-09-30", "rule": "negative_revenue", "note": NOTE, "ratios": NM}
-    assert out["flagged"] == [f] and "withheld" not in out, "a negative revenue is noted, never withheld"
-    assert out["rows"] == RRP["rows"], "every figure as reported: revenue -6.82, total income -6.80, operating profit -6.93"
+    assert f in out["flagged"] and "withheld" not in out, "a negative revenue is noted, never withheld"
+    # task #940: three later quarters (and the first one, blank until then) held no revenue from operations: 0, never the other income of 0.02 or 0.03
+    assert [e["period"] for e in added if e["rule"] == "no_sales"] == ["Dec 2023", "Dec 2025", "Mar 2026", "Jun 2026"]
+    assert out["rows"]["revenue"] == [0.0, *RRP["rows"]["revenue"][1:8], 0.0, 0.0, 0.0, 0.0]
+    assert {k: v for k, v in out["rows"].items() if k != "revenue"} == {k: v for k, v in RRP["rows"].items() if k != "revenue"}, "every figure as reported: revenue -6.82, total income -6.80, operating profit -6.93"
     assert out["rows"]["revenue"][i] == -6.82 and out["rows"]["total_income"][i] == -6.8 and out["rows"]["operating_profit"][i] == -6.93
     assert sanity.negative(-6.82) and not sanity.negative(0.0) and not sanity.negative(None) and not sanity.negative(14.82)
-    assert sanity.ratio_revenue([5.66, -6.82, 0.0, None]) == [5.66, None, 0.0, None]
+    assert sanity.ratio_revenue([5.66, -6.82, 0.0, None]) == [5.66, None, None, None], "nor on a revenue of zero (task #940)"
 
 
 def test_a_negative_yearly_revenue_is_shown_and_noted_on_the_build_path_too():
@@ -246,7 +252,7 @@ def test_the_screener_shows_the_revenue_and_leaves_its_ratios_out():
     assert at["q_revenue"] == -6.82 and at["q_net_profit"] == -7.15
     assert at["q_sales_yoy"] is None and at["q_sales_qoq"] is None and at["q_opm"] is None and at["q_npm"] is None
     nxt = sc.quarter_block(q, date(2025, 12, 31))     # Dec 2025 against Sep 2025 (-6.82): the base is negative
-    assert nxt["q_revenue"] == 0.03 and nxt["q_sales_qoq"] is None
+    assert nxt["q_revenue"] == 0.0 and nxt["q_sales_qoq"] is None
     fine = sc.quarter_block(SIZEMASTERS)              # a positive company: exactly as before
     assert fine["q_sales_yoy"] == pytest.approx((12.75 / 12.72 - 1) * 100) and fine["q_sales_qoq"] == pytest.approx((12.75 / 8.79 - 1) * 100)
     pl = statements.profit_and_loss(_years_with(-6.82), "yearly")
@@ -320,8 +326,9 @@ def test_a_report_built_with_a_negative_latest_revenue_end_to_end(reliance_bundl
 def test_finlit_ai_is_told_the_revenue_is_as_reported_and_its_ratios_are_not_meaningful():
     from finlit.mcp.tools import sanity_notes
     lines = sanity_notes(sanity.guard_pl(RRP)[0], 8)
-    assert len(lines) == 1 and "Sep 2025" in lines[0] and NOTE in lines[0] and NM in lines[0]
-    assert sanity_notes(sanity.guard_pl(RRP)[0], 2) == [], "a period outside the ones shown is not named"
+    assert len(lines) == 2 and "no revenue from operations" in lines[1] and "Sep 2025" not in lines[1]   # task #940
+    assert "Sep 2025" in lines[0] and NOTE in lines[0] and NM in lines[0]
+    assert "Sep 2025" not in " ".join(sanity_notes(sanity.guard_pl(RRP)[0], 2)), "a period outside the ones shown is not named"
 
 
 def test_the_guard_runs_twice_without_changing_anything_more():
@@ -382,7 +389,7 @@ def test_a_stored_section_is_guarded_on_read_with_a_new_etag_and_a_clean_one_kee
     body, etag = sanity.guard_body(jsonx.dumps(_section(pl=RRP)), '"rrp"', TODAY)
     assert etag.startswith('"rrp-s') and etag.endswith('"')
     got = jsonx.loads(body)["quarterly"]["pl"]
-    assert got["rows"]["revenue"][7] == -6.82 and got["flagged"][0]["note"] == NOTE
+    assert got["rows"]["revenue"][7] == -6.82 and NOTE in [e["note"] for e in got["flagged"]]
     body, etag = sanity.guard_body(jsonx.dumps(_section(pl=DHANI)), '"dh"', TODAY)
     assert jsonx.loads(body)["quarterly"]["pl"]["stale"]["newestQuarter"] == "Jun 2025" and etag != '"dh"'
     # the stale flag follows the date: the same stored bytes read in July 2025 carry none
@@ -424,9 +431,9 @@ def test_finlit_ai_is_told_why_a_figure_is_blank_and_that_a_stale_quarter_is_not
 
 
 def test_the_six_live_tables_change_only_where_expected():
-    """The batch answer read on 21 Dec 2026, guarded as a stored section would be: Rrp's negative revenue, Dhani's and Indifra's stale quarter;
-    NDL Ventures, Sizemasters and Ampvolts unchanged."""
-    expect = {"NDL": (NDL, False), "RRP": (RRP, True), "DHANI": (DHANI, True), "SIZEMASTERS": (SIZEMASTERS, False), "AMPVOLTS": (AMPVOLTS, False),
+    """The batch answer read on 21 Dec 2026, guarded as a stored section would be: Rrp's negative revenue, Dhani's and Indifra's stale quarter,
+    NDL Ventures' quarters without revenue from operations (task #940); Sizemasters and Ampvolts unchanged."""
+    expect = {"NDL": (NDL, True), "RRP": (RRP, True), "DHANI": (DHANI, True), "SIZEMASTERS": (SIZEMASTERS, False), "AMPVOLTS": (AMPVOLTS, False),
               "INDIFRA": (INDIFRA, True)}
     for name, (table, changed) in expect.items():
         assert sanity.guard_financials(_section(pl=table), TODAY)[1] is changed, name

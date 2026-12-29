@@ -320,7 +320,7 @@ async def store(monkeypatch):
     monkeypatch.setattr(etf, "MIN_INSTRUMENTS", 10)        # the fixtures hold 17 ETFs; the real floor is 100 (tested below)
     s = Settings(database_url=TEST_DB, redis_url=TEST_REDIS)
     try:
-        st = await Store.connect(s)
+        st = await Store.connect(s, migrate=True)      # as test_etf_vs_index: this file may be the first on an empty database
         await st.redis.ping()
     except Exception as exc:  # pragma: no cover
         pytest.skip(f"postgres/redis not available: {exc}")
@@ -330,6 +330,8 @@ async def store(monkeypatch):
         await conn.execute((MIGRATIONS / "034_etf.sql").read_text())
         await conn.execute((MIGRATIONS / "038_etf_hot.sql").read_text())
         await conn.execute((MIGRATIONS / "039_etf_fetched.sql").read_text())
+        # the later columns too (242, 243): without them test_fundcheck_656 fails when it runs after this file in the same database
+        await conn.execute("ALTER TABLE etf_funds ADD COLUMN IF NOT EXISTS ret_hold jsonb, ADD COLUMN IF NOT EXISTS premium_review jsonb")
     async for k in st.redis.scan_iter("etf:*"):
         await st.redis.delete(k)
     yield st
