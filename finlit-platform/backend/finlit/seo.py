@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
+from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, unsold_of
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
@@ -229,6 +230,13 @@ DISCOVER_VIEWS = ("changes", "sectors", "industries", "companies", "calls", "res
 
 
 @lru_cache(maxsize=1)
+def discover_looked_up() -> frozenset:
+    """The views and groups whose own figures web.py looks up; Discover's other addresses (DISCOVER_PLAIN) have none of their own."""
+    from .discovery import board
+    return frozenset(["changes", "sectors", "calls", *(f"changes/{k}" for k in board.GROUPS), *(g for g in discover_groups() if g.startswith("calls/"))])
+
+
+@lru_cache(maxsize=1)
 def discover_groups() -> frozenset:
     """The pages under Discover's What changed and Earnings calls views: the filing groups with the page's two brief cards, and the topics of the
     keyword directory. Fixed lists, so any other address there is a 404."""
@@ -279,6 +287,7 @@ REDIRECTS: Dict[str, str] = {
     # task #752 (News & filings pack, 17 Dec 2026): News sentiments is part of News & filings; /timeline/<SYMBOL> opens it for that company once the
     # company is found (web.py, timeline_moved), a made-up one is a 404
     "timeline": "/news",
+    "team": "/about",                        # task #784: the founder and the co-founders are on the About page; one full page, not two thin ones
 }
 
 
@@ -374,7 +383,7 @@ def is_known(path: str) -> Optional[bool]:
         return None if SECTOR_PAGE.match(p) else False
     if p.startswith("discover/"):       # task #260: the other views and the pages under them
         rest = p[len("discover/"):]
-        return rest in DISCOVER_VIEWS or rest in discover_groups()
+        return None if rest in discover_looked_up() else rest in DISCOVER_VIEWS or rest in discover_groups()
     head, _, value = p.rpartition("/")
     if head == "learn/fno-academy":     # task #662: the Academy's lessons and tools are fixed (data/fno_academy.json)
         return fno_item(value) is not None
@@ -397,6 +406,17 @@ def _crumbs(base: str, trail: List[Tuple[str, str]]) -> Dict[str, Any]:
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": base + u} for i, (n, u) in enumerate([("Home", "/")] + trail)]}
 
 
+# Task #784: the co-founders, named publicly with their agreement (the owner, 27 Dec 2026); the About page shows the same names and titles
+# (frontend/src/content/site.ts COFOUNDERS; tests/test_team_784.py keeps the two equal). Nobody is added without their own yes.
+COFOUNDERS = (
+    ("Pranshu Mishra", "Co-founder and Chief Technology Officer (CTO)"),
+    ("Chinmay Jain", "Co-founder and Chief Operating Officer (COO)"),
+    ("Rochak Jain", "Co-founder and Chief Business Officer (CBO)"),
+    ("Vedant Borse", "Co-founder and Chief Marketing Officer (CMO)"),
+    ("Yusra Khan", "Co-founder, Product & Analytics"),
+)
+
+
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
     org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
@@ -404,7 +424,8 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
                            "sameAs": list(PROFILES),
-                           "founder": {"@type": "Person", "name": "Nishant Jain", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"},
+                           "founder": [{"@type": "Person", "name": "Nishant Jain", "jobTitle": "Founder", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"}]
+                           + [{"@type": "Person", "name": n, "jobTitle": t} for n, t in COFOUNDERS],
                            "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": CONTACT_EMAIL, "areaServed": "IN", "availableLanguage": "English"}}
     # task #679 (S11): the editorial policy and the corrections policy (schema.org: publishingPrinciples and correctionsPolicy, both on Organization)
     org["publishingPrinciples"], org["correctionsPolicy"] = base + "/editorial-policy", base + "/corrections"
@@ -421,6 +442,7 @@ class Rendered:
     robots: str
     title: str
     location: Optional[str] = None   # task #542 (item 14): set on a 301; web.py answers with a redirect to it, the query string kept
+    follow: bool = False             # a noindex page whose links a crawler may still follow (web.py writes the header)
     card: Optional[share_pictures.Card] = None   # task #919: what this page's own share picture says (web.py /share/<page>.png)
 
     def __post_init__(self) -> None:
@@ -447,15 +469,20 @@ def trail_html(trail: List[Tuple[str, str]]) -> str:
             + f'<span aria-current="page">{_e(trail[-1][0])}</span></nav>')
 
 
+def moved_for_now(location: str) -> Rendered:
+    """Task #921: this address leads to `location` today and may have its own page again tomorrow (a 302; web.py drops the query string)."""
+    return Rendered(302, "", "", "noindex", "", location)
+
+
 def moved(location: str) -> Rendered:
     """Task #542 (item 14): this address moved for good to `location` (a 301; the query string is kept by web.py)."""
     return Rendered(301, "", "", "noindex", "", location)
 
 
-def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: Optional[str] = OG_IMAGE, extra: str = "") -> str:
+def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: Optional[str] = OG_IMAGE, extra: str = "", follow: bool = False) -> str:
     image = image or OG_IMAGE
     url = base + ("/" + path if path else "/")
-    robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, nofollow"
+    robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, follow" if follow else "noindex, nofollow"
     tags = [f"<title>{_e(title)}</title>", f'<meta name="description" content="{_e(desc)}">', f'<meta name="robots" content="{robots}">']
     if index:
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
@@ -619,6 +646,9 @@ def render_static(base: str, path: str, listed: str = "") -> Rendered:
         return render_paths_hub(base)   # task #786
     pg = PUBLIC[p]
     ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + [web_application(base, p) if p in CALCULATORS else web_page(base, p)]
+    if p == "about":              # task #784: the questions at the foot of the page, as people see them
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "url": f"{base}/about",
+                   "mainEntity": [{"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in seo_pages.ASKED]})
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
     first = [own.answer] if own else []
     # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
@@ -654,6 +684,8 @@ def render_generic(base: str, path: str) -> Rendered:
         return not_found(base)
     if known is None:             # task #662: a value only a lookup can confirm (web.py makes it): never indexed without one
         return _held(base, p)
+    if p.startswith("discover/"):
+        return render_discover_plain(base, p)
     section = p.split("/")[0]
     parent = PUBLIC.get(section) or PUBLIC.get(p.rsplit("/", 1)[0])
     if p.startswith("legal/") and p in PUBLIC:
@@ -1042,13 +1074,17 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             metrics[m["key"]] = {"v": _num(m["value"]), "p": m.get("period")}
     out["metrics"] = metrics
     fin = sections.get("financials") or {}
-    q = ((fin.get("quarterly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
+    fin = no_sales_section(fin) if isinstance(fin, dict) else {}     # tasks #940 and #944: the crawler page reads the stored bytes
+    q = (fin.get("quarterly") or {}).get("pl") or {}
     per, rows = q.get("periods") or [], q.get("rows") or {}
     if len(per) >= 5:
         def pair(key: str) -> Optional[List[Optional[float]]]:
             vals = rows.get(key) or []
             return [_num(vals[-1]), _num(vals[-5])] if len(vals) == len(per) else None
         out["quarter"] = {"now": per[-1], "before": per[-5], "revenue": pair("revenue"), "profit": pair("net_profit")}
+        e = unsold_of(q).get(str(per[-1]))
+        if e:   # tasks #940 and #944: said plainly, never other income or total income as revenue
+            out["quarter"]["noSales"] = {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
     y = ((fin.get("yearly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
     yp, yr = y.get("periods") or [], y.get("rows") or {}
     if len(yp) >= 6:
@@ -1056,6 +1092,10 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             vals = yr.get(key) or []
             return [_num(vals[-6]), _num(vals[-1])] if len(vals) == len(yp) else None
         out["years"] = {"from": yp[-6], "to": yp[-1], "revenue": span("revenue"), "profit": span("net_profit")}
+        none = {k: {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
+                for k, e in unsold_of(y).items() if k in (yp[-6], yp[-1])}
+        if none:   # task #940
+            out["years"]["noSales"] = none
     own = sections.get("ownership") or {}
     ser = own.get("series") or {} if isinstance(own, dict) else {}
     if ser and own.get("asOf"):
@@ -1084,10 +1124,17 @@ def _growth(now: Optional[float], before: Optional[float]) -> Optional[float]:
 
 
 def _change(word: str, now: float, before: Optional[float]) -> str:
-    g = _growth(now, before)
+    g = _growth(now, before) if not (word == "revenue" and (now <= 0 or (before or 0) <= 0)) else None   # tasks #789, #940
     if g is None or before is None:
         return f"{word} was ₹{inr(now)} crore"
     return f"{word} was ₹{inr(now)} crore, {'up' if g >= 0 else 'down'} {abs(g):.1f}% from ₹{inr(before)} crore"
+
+
+def _no_sales(e: Dict[str, Any]) -> str:
+    """Task #940: a period without revenue from operations, with its total income: "no revenue from operations; its total income was ₹96 crore"."""
+    if e.get("only"):   # task #944: its revenue is not known, which is not "none"
+        return f"a total income of ₹{inr(e.get('income') or 0, 2)} crore (its source gives total income only, so revenue from operations is not known)"
+    return "no revenue from operations" + (f"; its total income was ₹{inr(e['income'], 2)} crore" if e.get("income") else "")
 
 
 def _term_link(tid: Optional[str], text: str) -> str:
@@ -1185,7 +1232,9 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     # 3. the latest quarter against the same quarter a year before
     qd = f.get("quarter") or {}
     qs = []
-    if (qd.get("revenue") or [None])[0] is not None:
+    if qd.get("noSales"):
+        qs.append(f"it had {_no_sales(qd['noSales'])}")
+    elif (qd.get("revenue") or [None])[0] is not None:
         qs.append(_change("revenue", qd["revenue"][0], qd["revenue"][1]))
     if (qd.get("profit") or [None])[0] is not None:
         qs.append(_change("net profit", qd["profit"][0], qd["profit"][1]))
@@ -1194,7 +1243,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if nxt:
         links.append("/results")
     if qs or nxt:
-        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") and " from ₹" in qs[-1] else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
         h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
@@ -1202,6 +1251,12 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     ys = []
     for word, key in (("Revenue", "revenue"), ("Net profit", "profit")):
         a, b = (yd.get(key) or [None, None])
+        none = yd.get("noSales") if key == "revenue" else None
+        if none:   # task #940: a year without revenue from operations is said to have none, and gives no growth
+            ys += [f"In {p} it had {_no_sales(none[p])}." if p in none else f"Revenue was ₹{inr(v)} crore in {p}."
+                   for p, v in ((yd["from"], a), (yd["to"], b)) if p in none or v is not None]
+            ys.append(f"A growth rate in revenue is {TOTAL_ONLY_RATIOS if any(e.get('only') for e in none.values()) else NO_SALES_RATIOS}.")
+            continue
         if a is not None and b is not None:
             ys.append(f"{word} went from ₹{inr(a)} crore in {yd['from']} to ₹{inr(b)} crore in {yd['to']}.")
     if ys:
@@ -1306,7 +1361,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if len(desc) > DESC_MAX_COMPANY:
         desc = desc[:DESC_MAX_COMPANY - 3].rsplit(" ", 1)[0] + "..."
     corp: Dict[str, Any] = {"@type": "Corporation", "name": short, "legalName": f.get("legal") or name, "tickerSymbol": f"NSE:{f.get('nse') or sym}"}
-    alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym)) if x and x != short]
+    alt_names = [x for x in dict.fromkeys((name, f.get("legal"), sym, *(f.get("formerly") or ()))) if x and x != short]
     if alt_names:
         corp["alternateName"] = alt_names
     if f.get("isin"):
@@ -1325,6 +1380,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") else
               f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices.") if lead else \
              " FinLit describes its financial health from its filings and prices: statements, ratios, growth, peers, ownership and filings."
+    if f.get("formerly"):
+        intro += f" It formerly traded as {' and '.join(f['formerly'])}."
     if missing:
         intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
@@ -1967,6 +2024,127 @@ def render_sector_page(base: str, key: str, pages: Dict[str, Dict[str, Any]], th
     return Rendered(200, _head(base, path, title, desc, ok, ld), _body(name, lines, NAV, path, lead=lead), "index" if ok else "noindex", title)
 
 
+# Discover's addresses with nothing of their own to say to a search engine: (heading, what the page is, the address it belongs under). They stay open and their
+# links may be followed.
+DISCOVER_PLAIN = {
+    "companies": ("All companies on Discover", "Every company placed in Discover, in one table with ready-made views and filters.", None),
+    "industries": ("Sectors on Discover", "The companies of Discover by NSE macro sector, sector and industry.", ("Sectors", "/discover/sectors")),
+    "changes/order-book": ("Order book (₹)", "Order books from full company briefs, each with its value, its date and the page of the filing it is on.", ("What changed", "/discover/changes")),
+    "changes/plans": ("Guidance and dated plans", "Guidance and dated plans from full company briefs, each with its date and the page of the filing it is on.", ("What changed", "/discover/changes")),
+}
+DISCOVER_RESULTS = ("Earnings calls on Discover", "What management said on its latest results call, by topic.", ("Earnings calls", "/discover/calls"))
+
+
+def _discover_page(base: str, path: str, title: str, desc: str, h1: str, trail: List[Tuple[str, str]], lines: List[str], lead: str, ok: bool) -> Rendered:
+    """A page of Discover from its parts; one that is not for search (`ok` False) still lets its links be followed."""
+    ld = [_crumbs(base, [("Discover", "/discover"), *trail, (h1, "/" + path)]), {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, ok, ld, follow=not ok), _body(h1, lines, NAV, path, lead=lead), "index" if ok else "noindex", title, follow=not ok)
+
+
+def render_discover_plain(base: str, path: str) -> Rendered:
+    h1, what, up = DISCOVER_PLAIN.get(path[len("discover/"):], DISCOVER_RESULTS)
+    return _discover_page(base, path, _title(f"{h1} | {BRAND}"), _fit(what, "Information only."), h1, [up] if up else [], [what], "", False)
+
+
+def _of_sectors(rows: List[Tuple[str, int]], levels: Dict[str, Dict[str, Any]]) -> str:
+    """How many of a page's companies are in each NSE macro sector, each a link where that sector's page is in search."""
+    from .discovery.board import slug_of
+    if not rows:
+        return ""
+    key = {name: f"sectors/{slug_of(name)}" for name, _ in rows}
+    return "<h2>By NSE macro sector</h2><ul>" + "".join("<li>" + (f'<a href="/discover/{_e(key[m])}">{_e(m)}</a>' if key[m] in levels and sector_indexed(levels[key[m]]) else _e(m)) + f" ({k:,})</li>"
+                                                       for m, k in rows) + "</ul>"
+
+
+def group_indexed(g: Dict[str, Any]) -> bool:
+    """A filing group or a call topic with enough companies; two groups never (board.GROUPS_NOT_FOR_SEARCH)."""
+    return g["n"] >= THEME_MIN and g.get("search", True)
+
+
+def render_group(base: str, key: str, g: Dict[str, Any], levels: Dict[str, Dict[str, Any]]) -> Rendered:
+    """One filing group of What changed (/discover/changes/<key>), from board.group_pages: who filed, how often, the newest filings with the exchange's document,
+    and the companies A to Z."""
+    name, n, path = g["label"], g["n"], f"discover/changes/{key}"
+    who = f"{n:,} listed Indian {'company' if n == 1 else 'companies'}" if n else "No company"
+    # a filing is sorted by its words, and can be sorted wrongly or say the opposite (a penalty set aside): what was filed, never that it happened
+    what = f"{who} on FinLit Discover made {'at least one' if n else 'an'} exchange filing in the last {g['days']} days that FinLit sorts under {name}."
+    lines = [what]
+    if n:
+        lines.append(f"They made {g['filings']:,} such exchange {'filing' if g['filings'] == 1 else 'filings'}. FinLit sorts each filing by NSE's category and the words of its headline, so one can be sorted wrongly.")
+    lead = ""
+    if g["latest"]:
+        lead += "<h2>The newest filings</h2><ul>" + "".join(f'<li>{_e(say_day(_day(d)))}: <a href="/stocks/{_e(s)}">{_e(c)}</a>' + (f' (<a href="{_e(u)}" rel="nofollow noopener">filing</a>)' if u else "") + "</li>"
+                                                            for d, c, s, u in g["latest"]) + "</ul>"
+    lead += _of_sectors(g["sectors"], levels)
+    lead += "<p>A filing's group says what it is about, not how large or important it is. Read the filing itself. Information only, not a recommendation.</p>"
+    if n:
+        lead += "<h2>The companies, A to Z</h2><ul>" + "".join(f'<li><a href="/stocks/{_e(s)}">{_e(c)} ({_e(s)})</a></li>' for c, s in g["companies"]) + "</ul>"
+    return _discover_page(base, path, _title(f"{name}: Filings of the Last {g['days']} Days | {BRAND}", f"{name} | {BRAND}"), _fit(what, "With the newest filings and the companies A to Z.", "Information only."),
+                          name, [("What changed", "/discover/changes")], lines, lead, group_indexed(g))
+
+
+CHANGES_DESC = "Order wins, new capacity, acquisitions, fund raising, credit ratings and more: what listed Indian companies filed in the last {days} days. Information only."
+
+
+def render_changes(base: str, groups: Dict[str, Dict[str, Any]]) -> Rendered:
+    """Discover's What changed view: the filing groups with their counts."""
+    days = next(iter(groups.values()))["days"]
+    lines = [f"The exchange filings of the last {days} days by the companies on FinLit Discover, in {len(groups)} groups. A company can be in more than one group."]
+    lead = "<h2>The groups</h2><ul>" + "".join("<li>" + (f'<a href="/discover/changes/{k}">{_e(g["label"])}</a>' if group_indexed(g) else _e(g["label"])) + f": {g['n']:,} {'company' if g['n'] == 1 else 'companies'}, "
+                                               f"{g['filings']:,} {'filing' if g['filings'] == 1 else 'filings'}</li>" for k, g in groups.items()) + "</ul>"
+    return _discover_page(base, "discover/changes", f"What Changed: Filings of Listed Indian Companies | {BRAND}", CHANGES_DESC.format(days=days), "What changed", [], lines, lead,
+                          any(group_indexed(g) for g in groups.values()))
+
+
+def render_sectors_view(base: str, levels: Dict[str, Dict[str, Any]]) -> Rendered:
+    """Discover's Sectors view: every macro sector with what is right below it (board.sector_pages), A to Z."""
+    tops = sorted((k for k, s in levels.items() if not s["up"]), key=lambda k: levels[k]["name"].lower())
+    n = sum(levels[k]["n"] for k in tops)
+
+    def item(k: str) -> str:
+        s = levels[k]
+        return (f'<a href="/discover/{_e(k)}">{_e(s["name"])}</a>' if sector_indexed(s) else _e(s["name"])) + f" ({s['n']:,})"
+    lead = "<h2>Macro sectors, A to Z</h2><ul>" + "".join(f"<li>{item(k)}" + (": " + ", ".join(item(d) for d in levels[k]["down"]) if levels[k]["down"] else "") + "</li>" for k in tops) + "</ul>"
+    desc = f"{n:,} listed Indian companies on FinLit Discover by NSE macro sector, sector and industry. Information only."
+    lines = [f"{n:,} listed Indian companies on FinLit Discover, by NSE's own classification: {len(tops)} macro sectors, each with its sectors or industries. The figure beside a name is its number of companies on Discover."]
+    return _discover_page(base, "discover/sectors", f"NSE Sectors and Industries: Listed Indian Companies | {BRAND}", desc, "Sectors", [], lines, lead, n >= THEME_MIN)
+
+
+def render_calls(base: str, c: Dict[str, Any]) -> Rendered:
+    """Discover's Earnings calls view (sources.topic_pages): the topics with their counts."""
+    k, topics = c["companies"], c["topics"]
+    lines = [f"The newest earnings-call transcript of {k:,} listed Indian companies, filed with NSE in the last {c['days']} days" + (f" (newest {say_day(_day(c['newest']))})" if c["newest"] else "")
+             + f", sorted into {len(topics)} topics by the keywords in it. A company can be in more than one topic."]
+    lead = "<h2>The topics</h2><ul>" + "".join("<li>" + (f'<a href="/discover/calls/{_e(slug)}">{_e(t["label"])}</a>' if group_indexed(t) else _e(t["label"])) + f": {t['n']:,} {'company' if t['n'] == 1 else 'companies'}, "
+                                               f"{t['figures']:,} with a figure</li>" for slug, t in topics.items()) + f"</ul><p>{_e(CALLS_CHECK)}</p>"
+    return _discover_page(base, "discover/calls", f"Indian Earnings Calls by Topic | {BRAND}",
+                          f"The newest earnings calls of {k:,} listed Indian companies, sorted into {len(topics)} topics. Information only.", "Earnings calls", [], lines, lead, k >= THEME_MIN)
+
+
+CALLS_CHECK = "A topic on a call is not proof of business: check the figures in the call or filing itself. Information only, not a recommendation."
+
+
+def render_topic(base: str, slug: str, t: Dict[str, Any], levels: Dict[str, Dict[str, Any]]) -> Rendered:
+    """One topic of the earnings calls (/discover/calls/<slug>): counts over the stored transcripts, the keywords that place a call in it and what to check."""
+    name, n, path = t["label"], t["n"], f"discover/calls/{slug}"
+    what = f"{name}: {n:,} listed Indian {'company names' if n == 1 else 'companies name'} its keywords on {'its' if n == 1 else 'their'} newest earnings call."
+    lines = [what]
+    if n:
+        lines.append(f"{t['figures']:,} of them {'gives' if t['figures'] == 1 else 'give'} a figure in the same sentence as a keyword. A call is in the topic when it names 2 different keywords or repeats them 5 times.")
+        if t["from"]:
+            a, b = say_day(_day(t["from"])), say_day(_day(t["to"]))
+            lines.append(f"The transcripts were filed with NSE {'on ' + a if a == b else f'from {a} to {b}'}.")
+        said = [f"{k:,} {w.lower()}" for w, k in t["tones"].items() if k]
+        if said:
+            lines += [Heading("The tone of these calls"), f"By the finance words of each whole call: {_and(said)}. It describes the wording, not the business."]
+    lead = "<h2>The keywords</h2><ul>" + "".join(f"<li>{_e(k)}</li>" for k in t["keywords"]) + "</ul>"
+    if t["verify"]:
+        lead += "<h2>What to check</h2><ul>" + "".join(f"<li>{_e(v)}</li>" for v in t["verify"]) + "</ul>"
+    lead += _of_sectors(t["sectors"], levels) + f"<p>{_e(CALLS_CHECK)}</p>"
+    return _discover_page(base, path, _title(f"{name}: Indian Earnings Calls | {BRAND}", f"{name}: Earnings Calls | {BRAND}", f"{name} | {BRAND}"),
+                          _fit(what, "How many give a figure, and what to check.", "Information only."), name, [("Earnings calls", "/discover/calls")], lines, lead, group_indexed(t))
+
+
 def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
     """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them.
     Task #665 (part 7): the page's own words (etf_facts) say every stored figure of the ETF, so the page is more than the site's shared links."""
@@ -2523,10 +2701,11 @@ def inject(index_html: str, r: Rendered) -> str:
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
 # F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), v5
 # since task #917 left out the rights entitlements and added the fund houses and the IPO years, v6 since the themes of
-# Discover joined (task #913), v7 since its sectors and industries did, so a copy made before them is never served.
-SITEMAP_KEY = "seo:sitemap:v7"
+# Discover joined (task #913), v7 since its sectors and industries did, v8 since
+# its other views, filing groups and call topics did, so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v8"
 SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
-SITEMAP_BEFORE_KEY = "seo:sitemap:v6:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
+SITEMAP_BEFORE_KEY = "seo:sitemap:v7:last"   # the last good copy of the version before: its rows stand in on the first start, until this one has a last copy of its own
 
 
 # Task #664 part 3: /sitemap.xml is an index of one sitemap per page type, so Search Console and Bing report indexing per type (the stage's plan:
@@ -2546,7 +2725,7 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
                  ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
                  written: Optional[Dict[str, Optional[date]]] = None, houses: Tuple[str, ...] = (),
                  ipo_years: Tuple[str, ...] = (), themes: Tuple[Tuple[str, Optional[date]], ...] = (),
-                 sectors: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
+                 sectors: Tuple[Tuple[str, Optional[date]], ...] = (), views: Tuple[Tuple[str, Optional[date]], ...] = ()) -> List[Tuple[str, str, Optional[date]]]:
     """Every sitemap entry as (part, <url> element, lastmod), each address once.
     Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
     allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
@@ -2601,6 +2780,8 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
         add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
     for slug, day in themes:                          # each theme of Discover that may be indexed, dated by its companies' newest presentation
         add(f"discover/themes/{slug}", day, "weekly", "0.6")
+    for key, day in views:                            # its What changed, Sectors and Earnings calls views, and the groups and topics under them
+        add(f"discover/{key}", day, "daily" if key.startswith("changes") else "weekly", "0.6")
     for key, day in sectors:                          # each macro sector, sector and industry of Discover that may be indexed, the same way
         add(f"discover/{key}", day, "weekly", "0.6")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price

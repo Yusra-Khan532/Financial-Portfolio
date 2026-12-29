@@ -117,7 +117,8 @@ function quarterLine(sym: string, d: D, want?: number, fy?: string): string[] {
   const v = (row: string, k: number) => (k >= 0 ? (q.rows?.[row]?.[k] as number | null) : null);
   const yo = i - 4, qo = i - 1;
   const ch = (a: number | null, b: number | null) => (isNum(a) && isNum(b) && b !== 0 ? sgn(((a - b) / Math.abs(b)) * 100) + "%" : "n/a");
-  return [`${sym}, quarter ending ${ps[i]}: revenue ${rs(v("revenue", i))} (${ch(v("revenue", i), v("revenue", yo))} on the year-ago quarter${yo >= 0 ? " " + ps[yo] : ""}, ${ch(v("revenue", i), v("revenue", qo))} on the previous quarter); `
+  const sold = (k: number) => { const x = v("revenue", k); return isNum(x) && x > 0 ? x : null; };   // task #940: no growth to or from a zero or negative revenue
+  return [`${sym}, quarter ending ${ps[i]}: revenue ${rs(v("revenue", i))} (${ch(sold(i), sold(yo))} on the year-ago quarter${yo >= 0 ? " " + ps[yo] : ""}, ${ch(sold(i), sold(qo))} on the previous quarter); `
     + `operating profit ${rs(v("operating_profit", i))} (${ch(v("operating_profit", i), v("operating_profit", yo))} year on year); net profit ${rs(v("net_profit", i))} (${ch(v("net_profit", i), v("net_profit", yo))} year on year, ${ch(v("net_profit", i), v("net_profit", qo))} on the previous quarter).`];
 }
 const latestQuarter: Fn = (sym, d, e) => {

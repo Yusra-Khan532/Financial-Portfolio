@@ -18,6 +18,7 @@ RETRY_STEPS_MIN = (30, 60, 120)        # after the 1st, 2nd, 3rd and later failu
 HELD_RETRY_MIN = 120                   # a job held after max_attempts failures is still retried this often
 HELD_MAX_WAIT_MIN = 180                # whatever retry time is stored, a failed or held job is never left waiting longer than this after its last attempt
 DEGRADED_RETRY_MIN = 240               # a job that finished degraded (essential step ok, an optional one not) is tried again after this long, without counting a failure
+DEGRADED_RETRY_SLA_SHARE = 0.5         # ... but never after more than this share of the job's own promise in hours (degraded_retry_min)
 NIGHT_RETRY_MIN = 30                   # in the night shift (23:00 to 08:00 IST) a failed job is tried again after at most this long ...
 NIGHT_HELD_RETRY_MIN = 60              # ... and a held one after at most this long, so nothing is left undone by the morning
 YIELD_RETRY_MIN = 2                    # a resumable job that reached its time cap yields and continues after this long
@@ -25,6 +26,15 @@ YIELD_RETRY_MIN = 2                    # a resumable job that reached its time c
 
 def retry_delay_min(failures: int) -> int:
     return RETRY_STEPS_MIN[min(max(failures, 1), len(RETRY_STEPS_MIN)) - 1]
+
+
+def degraded_retry_min(job: Job) -> float:
+    """How long a degraded job waits for its next try: DEGRADED_RETRY_MIN, but inside its own promise when that is shorter (27 Dec 2026, for #899:
+    offload-dispatch, promised every 2 hours, ended degraded at 04:11 IST because one runner had not delivered; the 4-hour wait held back every pass
+    of the job, so it was reported overdue from 06:11 and nothing it does (sending, expiring) ran until 08:11)."""
+    if job.sla.kind != "hours" or not job.sla.hours:
+        return DEGRADED_RETRY_MIN
+    return min(DEGRADED_RETRY_MIN, max(job.interval_min or 0, job.sla.hours * 60 * DEGRADED_RETRY_SLA_SHARE))
 
 
 def effective_retry_at(st: "JobState", now: Optional[datetime] = None) -> Optional[datetime]:
@@ -126,6 +136,20 @@ def _first_ready_after(t: datetime) -> datetime:
     return session_ready_at(d)
 
 
+def close_owed_since(job: Job, st: JobState, now: datetime) -> Optional[datetime]:
+    """24 Dec 2026: since when a live-price job (a daily_at with Sla.market_hours, or with a market interval and a slower idle one: listing 15:50 IST,
+    quotes 15:47 IST) owes the day's closing prices, or None. It owes
+    them from its daily time on a weekday until a run that started after the close succeeds, through the night and the weekend, up to the next open
+    (from there its market-hours promise holds). Pure: tested."""
+    if not (job.sla.market_hours or (job.interval_market and job.interval_idle_min)) or not job.daily_at or market_open(now):
+        return None
+    t = ist(now)
+    due = t.replace(hour=job.daily_at[0], minute=job.daily_at[1], second=0, microsecond=0)
+    while due > t or not is_weekday(due.date()):
+        due -= timedelta(days=1)
+    return due if st.last_success_at is None or st.last_success_at < due else None
+
+
 def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
     sla = job.sla
     if sla.kind == "none" or not sla.hours:
@@ -147,8 +171,38 @@ def sla_status(job: Job, st: JobState, now: datetime) -> SlaStatus:
         mdeadline = start + timedelta(hours=sla.market_hours)
         if mdeadline < deadline:
             deadline, span = mdeadline, sla.market_hours
+    owed = close_owed_since(job, st, now)
+    if owed is not None and sla.market_hours and owed + timedelta(hours=sla.market_hours) < deadline:
+        deadline, span = owed + timedelta(hours=sla.market_hours), sla.market_hours     # the closing prices, within the same hour of their daily time
     late = _hours(now, deadline)
     return SlaStatus(True, deadline, age, max(late, 0.0), late > 0, late > 0.5 * span)
+
+
+# The urgency rule a job that steps aside for others reads (dochistory.waiting_for_me; R1, #899): here, in the light jobs package, so the supervisor
+# reads the same rule without importing the job's module (fastapi and the rest stay out of the supervisor's own memory).
+URGENT_WITHIN_MIN = 30.0                # a waiting job whose promise ends within this is treated as late (dochistory.URGENT_WITHIN_MIN is this)
+
+
+def in_deadline_hours(job: Job, now: datetime) -> bool:
+    """A job that may START only in a few hours of the day and continues after them (the sector job: new builds 03:30 to 07:30 IST): inside them."""
+    tr = job.time_rule
+    return tr is not None and tr.continue_until is not None and tr.ok(ist(now))
+
+
+def urgent_waiting(job: Optional[Job], st: Optional[JobState], now: datetime) -> Optional[str]:
+    """Why the waiting `job` (with its JobState `st`) cannot wait through another job's run, or None when it has time to spare: past its promise,
+    within URGENT_WITHIN_MIN of it, or inside its own deadline hours. A job with no time promise, or with no job or state, is never urgent. Pure."""
+    if job is None or st is None:
+        return None
+    if in_deadline_hours(job, now):
+        return "inside its own deadline hours"
+    sla = sla_status(job, st, now)
+    if not sla.applicable or sla.deadline is None:
+        return None
+    if sla.breached:
+        return f"late by {sla.lateness_hours:.1f} h"
+    left = (sla.deadline - now).total_seconds() / 60
+    return f"its promise ends in {left:.0f} min" if left <= URGENT_WITHIN_MIN else None
 
 
 def _day_ok(job: Job, now: datetime) -> bool:

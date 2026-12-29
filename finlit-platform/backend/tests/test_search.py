@@ -10,6 +10,35 @@ def test_a_score_row_written_on_saturday_is_labelled_with_fridays_close():
     assert session_of(datetime(2026, 10, 26, 9, 0, tzinfo=ist)).isoformat() == "2026-10-23"      # Monday morning
 
 
+def test_a_price_is_never_dated_on_a_day_the_exchange_was_shut():
+    """27 Dec 2026: search said "Close 25 Dec", Christmas, for companies whose report was written on or after that day (task #720)."""
+    from datetime import date, datetime, timedelta, timezone
+    from finlit.search import closed_days, quote_rows, session_of
+    ist = timezone(timedelta(hours=5, minutes=30))
+    for written in (datetime(2026, 12, 25, 21, 0, tzinfo=ist), datetime(2026, 12, 27, 3, 0, tzinfo=ist), datetime(2026, 12, 28, 9, 0, tzinfo=ist)):
+        assert session_of(written) == date(2026, 12, 24), written
+    assert session_of(datetime(2026, 12, 28, 16, 0, tzinfo=ist)) == date(2026, 12, 28)
+    base = {"symbol": "TCS", "sp": 2472.0, "sc": -0.4, "qp": 2470.0, "qc": -0.5, "sha8": None}
+    held = {**base, "su": datetime(2026, 12, 25, 22, 0, tzinfo=ist), "qt": datetime(2026, 12, 24, 15, 57, tzinfo=ist), "qw": datetime(2026, 12, 25, 21, 15, tzinfo=ist)}
+    assert quote_rows([held], "gold", set())[0][:4] == ["TCS", 2470.0, -0.5, "2026-12-24"]          # the same day's trade, from the listing
+    old = {**held, "qt": datetime(2026, 12, 23, 9, 46, tzinfo=ist)}
+    assert quote_rows([old], "gold", set())[0][:4] == ["TCS", 2472.0, -0.4, "2026-12-24"]           # a report of a later session
+    # a listing price without a trade time: the price stays, no day is claimed (it was the day of writing: Sunday 27 Dec for 80 companies)
+    unknown = {**base, "su": datetime(2026, 12, 20, 9, 0, tzinfo=ist), "qt": None, "qw": datetime(2026, 12, 27, 2, 0, tzinfo=ist)}
+    assert quote_rows([unknown], "gold", set())[0][:4] == ["TCS", 2470.0, -0.5, None]
+
+    # a holiday nobody listed (26 Jan 2027, a Tuesday): the listing was refreshed after that day's close and not one share had traded on it
+    def rows(n, traded, written):
+        return [{"symbol": f"S{i}", "qt": traded, "qw": written} for i in range(n)]
+    mon = datetime(2027, 1, 25, 15, 50, tzinfo=ist)
+    assert closed_days(rows(1000, mon, datetime(2027, 1, 26, 16, 45, tzinfo=ist))) == {date(2027, 1, 26)}
+    assert closed_days(rows(999, mon, datetime(2027, 1, 26, 16, 45, tzinfo=ist))) == frozenset()       # too few to say so
+    assert closed_days(rows(1000, mon, datetime(2027, 1, 26, 11, 0, tzinfo=ist))) == frozenset()       # before that day's close: not known yet
+    tue = datetime(2027, 1, 26, 15, 40, tzinfo=ist)
+    assert closed_days(rows(1000, mon, datetime(2027, 1, 26, 16, 45, tzinfo=ist)) + rows(1, tue, tue)) == frozenset()     # one trade: a trading day
+    assert session_of(datetime(2027, 1, 26, 18, 0, tzinfo=ist), frozenset({date(2027, 1, 26)})) == date(2027, 1, 25)
+
+
 def test_the_symbols_filter_keeps_only_the_asked_for_rows():
     from finlit.search import MAX_SYMBOLS, _only, wanted_symbols
     assert wanted_symbols(None) is None                                   # no parameter: the whole list

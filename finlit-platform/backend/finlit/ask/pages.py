@@ -324,24 +324,26 @@ _STOP = {"what", "does", "with", "from", "about", "this", "that", "latest", "inv
 # Words that mean the same thing in a company's documents (task #255): a question about "EV" finds the page that says "electric vehicles". Each group's
 # words are searched for together; a phrase counts as one word.
 SYNONYMS: List[Tuple[str, ...]] = [
-    ("ev", "evs", "electric vehicle", "electric vehicles", "electric mobility", "e-mobility", "two-wheeler electric"),
-    ("capex", "capital expenditure", "capital investment", "investment", "investments", "capacity expansion"),
+    ("ev", "evs", "electric vehicle", "electric vehicles", "electric mobility", "e-mobility", "two-wheeler electric", "electric models",
+     "electric-only", "electric scooter", "electric scooters", "electric two-wheeler", "electric two-wheelers", "electric makers"),
+    ("capex", "capital expenditure", "capital investment", "investment", "investments", "capacity expansion", "capital spending"),
     ("order book", "orderbook", "order inflow", "order inflows", "orders", "order", "order pipeline"),
     ("guidance", "outlook", "target", "targets", "expect", "expected", "aspiration"),
     ("margin", "margins", "ebitda", "operating margin", "ebitda margin"),
     ("revenue", "revenues", "sales", "turnover", "income from operations", "topline"),
-    ("debt", "borrowing", "borrowings", "net debt", "leverage", "loans"),
+    ("debt", "borrowing", "borrowings", "net debt", "leverage", "loans", "loans taken"),
     ("capacity", "capacities", "plant", "plants", "mw", "gw", "mtpa", "tpa", "facility", "facilities", "commissioning", "commissioned"),
     ("profit", "profits", "pat", "net profit", "earnings"),
     ("segment", "segments", "division", "business", "businesses", "vertical"),
     ("export", "exports", "international", "overseas", "global"),
     ("dividend", "dividends", "payout"),
+    ("cpi", "inflation", "retail inflation", "consumer price", "consumer prices", "wpi", "wholesale inflation"),
     ("acquisition", "acquisitions", "merger", "m&a", "demerger"),
     ("ai", "artificial intelligence", "genai", "generative ai"),
     ("solar", "renewable", "renewables", "green energy", "new energy"),
     # Task #254 rework (19 Nov): a bank's, an NBFC's and an insurer's own measures, as their results and decks write them
     ("gnpa", "gross npa", "gross non-performing", "nnpa", "net npa", "net non-performing", "asset quality", "slippage", "slippages", "npa", "npas",
-     "provision coverage", "pcr", "credit cost", "credit costs", "stage 3", "gs3", "ns3"),
+     "provision coverage", "pcr", "credit cost", "credit costs", "stage 3", "gs3", "ns3", "bad loans", "bad loan"),
     ("nim", "net interest margin", "net interest income", "nii", "core nim", "spread", "spreads", "cost of funds"),
     # Task #559 (the 6 Dec head-to-head, S10): an NBFC's or a bank's staging of its loans and the provisions held against each stage (Ind AS 109)
     ("stage 1", "stage 2", "stage 3", "stage-1", "stage-2", "stage-3", "stage i", "stage ii", "stage iii", "stage one", "stage two", "stage three"),
