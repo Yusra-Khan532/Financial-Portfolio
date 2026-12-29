@@ -483,7 +483,8 @@
    "When must half the board be independent directors?",
    "How many independent directors if the chairman is a promoter?",
    "Does a listed company need half independent directors when there is no regular non-executive chair?",
-   "Why does a promoter chairman mean half the board must be independent?"
+   "Why does a promoter chairman mean half the board must be independent?",
+   "what is an independent director"
   ],
   "Must every debt issue have a credit rating?": [
    "Does every debt issue need a credit rating?",
@@ -522,10 +523,10 @@
    "governance red flags to watch in Indian stocks",
    "How do I spot bad corporate governance in a company?",
    "Is promoter pledging a governance red flag?",
-   "Are sudden auditor resignations a red flag?",
    "warning signs of poor governance in Indian listed companies",
    "Which governance warning signs matter most for Indian shares?",
-   "Are large related-party deals a governance red flag?"
+   "Are large related-party deals a governance red flag?",
+   "governance red flags in indian companies"
   ],
   "What do the related-party transaction rules require shareholders to approve?": [
    "What related party transactions need shareholder approval?",
@@ -535,7 +536,53 @@
    "related party transaction approval under SEBI listing rules",
    "When is a related-party transaction material?",
    "Is prior shareholder approval needed for material related-party transactions?",
-   "Must material related-party deals get shareholders' prior approval?"
+   "Must material related-party deals get shareholders' prior approval?",
+   "why do related party transactions worry investors"
+  ],
+  "What is corporate governance, and why does it matter to shareholders?": [
+   "What is corporate governance?",
+   "Why does corporate governance matter for investors?",
+   "What does good governance in a company mean?",
+   "corporate governance simple meaning",
+   "why is governance important in a company",
+   "how to check a company's governance",
+   "what is good corporate governance",
+   "corporate governance meaning for investors",
+   "Why does governance matter to shareholders?"
+  ],
+  "Why does it matter when a company's auditor resigns?": [
+   "Why do auditors resign, and does it matter?",
+   "Why do companies change their auditors?",
+   "Are sudden auditor resignations a red flag?",
+   "auditor resign kyu karta hai",
+   "auditor resignation red flag",
+   "auditor change sign of trouble",
+   "why did the auditor quit the company",
+   "what does an auditor resigning mean",
+   "auditor quit company meaning"
+  ],
+  "What does a credit rating agency do?": [
+   "What is a credit rating agency?",
+   "What do rating agencies do?",
+   "How does a credit rating agency rate a company?",
+   "rating agency meaning",
+   "what is aaa rating",
+   "how are companies rated by agencies",
+   "credit rating scale aaa to d",
+   "role of credit rating agencies"
+  ],
+  "What does a company's auditor check, and can it catch fraud?": [
+   "What does an auditor check?",
+   "Can an auditor catch fraud?",
+   "What is the auditor's role in fraud detection?",
+   "what does an auditor check and can it catch fraud",
+   "what does a company auditor do",
+   "can audit detect fraud",
+   "what is an audit report",
+   "role of auditor in a company",
+   "what is a clean audit opinion",
+   "why audits miss fraud",
+   "What does the auditor's report say?"
   ]
  },
  "B47": {
@@ -1744,6 +1791,47 @@
    "How rare is a big spike in India VIX?",
    "India VIX history last five years",
    "How high has India VIX gone?"
+  ],
+  "What is the risk for an option seller?": [
+   "What risk does an option seller take?",
+   "What is the risk of selling an option?",
+   "Why is option selling called risky?",
+   "option selling risk kya hai",
+   "is option writing safe",
+   "unlimited loss in option selling",
+   "risk of selling call options",
+   "what is the loss in selling a put",
+   "risk of naked option selling",
+   "Is selling options risky?",
+   "What is the risk in selling options?",
+   "Is option writing risky?"
+  ],
+  "Why do most individual traders lose money in F&O?": [
+   "Why do most people lose money in F&O?",
+   "Is F&O trading like gambling?",
+   "How many traders lose money in futures and options?",
+   "sebi study f&o losses",
+   "percentage of traders losing money in f&o",
+   "why do people lose in derivatives trading",
+   "how many f&o traders make a loss",
+   "why is f&o so risky for small traders",
+   "do most f&o traders lose money",
+   "why retail traders lose in options",
+   "Why do retail traders lose money in options?"
+  ],
+  "Why do options get more expensive when the market is scared?": [
+   "Why do options get expensive when markets fall?",
+   "Why does fear raise option prices?",
+   "Why does VIX go up when markets fall?",
+   "why options get expensive when markets fall",
+   "why are options costly in a falling market",
+   "options expensive during panic why",
+   "why options become costly when market falls",
+   "implied volatility rise meaning",
+   "why put options get expensive",
+   "option premium increase reason",
+   "why do options cost more in volatile markets",
+   "Why do options get costly when the market falls?"
   ]
  },
  "B62": {
@@ -1911,6 +1999,34 @@
    "Monsoon and the share market: what is the link?",
    "How does the monsoon move tractor and FMCG stocks?",
    "How does monsoon affect the market in India?"
+  ],
+  "How do I see how a sector is doing?": [
+   "How can I see how a sector is doing?",
+   "Where do I see how a sector is doing?",
+   "How do I see a sector's performance?",
+   "which sector is doing well how to check",
+   "where is the sector page on finlit",
+   "how to track a sector",
+   "sector pulse finlit",
+   "how are sectors doing where to see",
+   "how to check industry performance",
+   "how is a sector performing",
+   "How do I know how a sector is doing?",
+   "Where can I see sector performance on FinLit?"
+  ],
+  "What does a sector's business depend on?": [
+   "What does a sector's business depend on most?",
+   "What does an industry's business depend on?",
+   "What things does a sector depend on?",
+   "what does the auto sector depend on",
+   "which things affect a sector's sales and costs",
+   "what outside factors affect a sector",
+   "what does an industry depend on",
+   "sector depends on which factors",
+   "sector kis cheez par depend karta hai",
+   "factors behind sector growth",
+   "What does a sector depend on?",
+   "What affects a sector's profits?"
   ]
  },
  "B65": {
@@ -1933,6 +2049,17 @@
    "Is an import alert worse than a warning letter?",
    "What happens after a pharma plant gets a USFDA warning letter?",
    "FDA warning letter meaning for drug makers"
+  ],
+  "How do pharma companies earn from US generics?": [
+   "How do Indian pharma companies earn from US generics?",
+   "How do Indian drug makers make money in the US?",
+   "Why do US generics matter for Indian pharma?",
+   "us generic drugs indian pharma revenue",
+   "pharma company generic business explained",
+   "why do generic drug prices fall in the us",
+   "what drives pharma company profits",
+   "us fda approval for generics meaning",
+   "price erosion in us generics"
   ]
  },
  "B66": {
@@ -2659,7 +2786,6 @@
    "Is ROE from leverage worse than ROE from margins?",
    "Can a high ROE come from debt?",
    "How can the same ROE come from margin, turnover or debt?",
-   "Why is ROE driven by leverage riskier?",
    "Two companies, same ROE: why different?",
    "Same ROE, different companies: what does DuPont show?",
    "Why two firms with equal ROE are not alike"
@@ -2695,7 +2821,59 @@
    "Are high-debt companies dangerous for shareholders?",
    "How does high debt hurt a company when profits fall?",
    "Is a heavily leveraged company risky to invest in?",
-   "Risk of high debt in a company"
+   "Risk of high debt in a company",
+   "why do companies with high debt fall more in bad times"
+  ],
+  "Is a company with no debt always better?": [
+   "Is a debt-free company always a better company?",
+   "Is zero debt always good?",
+   "Is a company with zero debt always safer?",
+   "debt free company better hai kya",
+   "is zero debt company safe",
+   "is no debt good for shareholders",
+   "debt free company means what",
+   "are debt free companies always better investments",
+   "why would a debt free company borrow",
+   "is a company without loans better",
+   "zero debt company good or bad"
+  ],
+  "Why can borrowing or buybacks make a company's ROE look high?": [
+   "How can borrowing make ROE look high?",
+   "Can buybacks make ROE look high?",
+   "Why is ROE driven by leverage riskier?",
+   "roe high because of debt",
+   "fake high roe meaning",
+   "can buybacks inflate roe",
+   "high roe but bad company possible",
+   "can debt make roe look better",
+   "high roe due to buyback"
+  ],
+  "Why does a company's profit rise and fall faster than its sales?": [
+   "Why does profit rise faster than sales?",
+   "Why does profit move more than sales?",
+   "Why do profits rise and fall faster than sales?",
+   "why does profit fall more than sales",
+   "profit grows faster than revenue why",
+   "why profit changes more than sales",
+   "how fixed costs affect profit",
+   "why profits swing more than sales",
+   "why small sales fall hits profit hard",
+   "why does profit grow faster than sales",
+   "Why does a company's profit change faster than its sales?",
+   "Why do fixed costs matter for profit?"
+  ],
+  "How does a bank make money?": [
+   "How do banks earn money?",
+   "How does a bank make a profit?",
+   "How does a bank make money from loans?",
+   "how do banks make money",
+   "bank income sources",
+   "how does a bank make profit",
+   "where does a bank's profit come from",
+   "How do banks make their money?",
+   "How does a bank earn its profit?",
+   "What is a bank's main income?",
+   "How do banks earn from loans and deposits?"
   ]
  },
  "B79": {
@@ -4567,7 +4745,6 @@
    "What does a delta of 0.5 mean?",
    "What do the option Greeks delta, gamma, theta and vega mean?",
    "theta and vega meaning in options",
-   "How does theta affect an option's price each day?",
    "delta gamma theta vega kya batate hain?"
   ],
   "What changed in SEBI's F&O rules for individual traders, and when do they apply?": [
@@ -4662,6 +4839,99 @@
    "lot size in futures and options meaning",
    "Who sets the lot size for futures and options contracts?",
    "Why do futures and options trade in fixed lots?"
+  ],
+  "Can an option buyer lose the whole premium?": [
+   "How is an option buyer's loss limited?",
+   "Can an option buyer lose all the money?",
+   "How much can an option buyer lose?",
+   "how much can i lose buying a call option",
+   "max loss for option buyer",
+   "is option buying safe",
+   "what is the maximum loss when buying an option",
+   "can i lose the whole premium on an option"
+  ],
+  "Can losses on a futures trade exceed the margin paid?": [
+   "Can a futures trade lose more than its margin?",
+   "Can futures losses be more than the margin?",
+   "Can I lose more than the margin on a futures trade?",
+   "can futures losses exceed my money",
+   "what happens if i can't pay a margin call",
+   "how margin works in futures",
+   "futures loss more than margin",
+   "margin call in futures meaning",
+   "Can I lose more than my margin in futures?",
+   "What is a margin call?",
+   "Why does my broker ask for more margin?",
+   "Can futures losses exceed the margin?"
+  ],
+  "Why does an option lose value every day?": [
+   "What is time decay in options?",
+   "Why do options lose value with time?",
+   "Why is my option losing value even when the market is flat?",
+   "How does theta affect an option's price each day?",
+   "theta decay meaning",
+   "time value of an option",
+   "why options get cheaper near expiry",
+   "option premium decreasing every day why",
+   "what is time value in options",
+   "why does my option lose money daily",
+   "time decay in options explained",
+   "why does an option's price fall near expiry"
+  ],
+  "How can a put option or futures protect shares I own?": [
+   "Can F&O be used to protect my shares?",
+   "What is a protective put?",
+   "How do I hedge my shares with options?",
+   "how to protect shares with a put option",
+   "protect my shares with futures",
+   "put option to protect shares",
+   "how can puts protect my shares",
+   "protect portfolio from a fall with puts",
+   "how does a put protect my stock",
+   "put option as insurance for shares",
+   "how to protect my shares from a fall",
+   "protect stock holdings with options"
+  ],
+  "How is profit or loss on a futures contract worked out?": [
+   "How is the profit on a futures contract worked out?",
+   "How is loss on a futures contract calculated?",
+   "How do I work out profit or loss on futures?",
+   "futures profit calculation example",
+   "futures mein profit kaise calculate kare",
+   "futures loss calculation",
+   "futures trade gain formula",
+   "profit on stock futures example",
+   "How is profit in futures calculated?",
+   "How do I work out the gain on a futures trade?",
+   "How is futures profit and loss calculated?"
+  ],
+  "Can I take a loan against shares I own?": [
+   "Can I take a loan against my shares?",
+   "Can I pledge my own shares for a loan?",
+   "How does a loan against shares work?",
+   "how to get a loan against shares",
+   "loan against demat shares",
+   "can i get money against my shares without selling them",
+   "what is a loan against securities",
+   "how much loan can i get against shares",
+   "loan against shares risk",
+   "loan against shares meaning",
+   "can i borrow against my shares",
+   "pledging shares for a loan risk"
+  ],
+  "What is the risk in futures trading?": [
+   "What is the risk of trading futures?",
+   "What risk does futures trading carry?",
+   "What are the risks in futures trading?",
+   "futures trading risk kya hai",
+   "leverage risk in futures",
+   "how risky is futures trading",
+   "risks of futures for beginners",
+   "why futures trading is dangerous",
+   "what is leverage in futures",
+   "futures trading risks explained",
+   "How risky is trading in futures?",
+   "What is the risk in futures?"
   ]
  },
  "B98": {
@@ -5113,7 +5383,8 @@
    "high PE ratio meaning",
    "Why do some stocks have a high P/E?",
    "Is a stock with a high PE overvalued?",
-   "high PE vs low PE stock"
+   "high PE vs low PE stock",
+   "what is a good pe ratio"
   ],
   "How do I read a profit and loss account?": [
    "How to understand a company's income statement?",
@@ -5177,9 +5448,244 @@
    "Is a high dividend yield share safe?",
    "dividend yield trap",
    "Why is the dividend yield high when the share price falls?",
+   "high dividend yield stocks risk"
+  ],
+  "How do I find out how much a company owes its lenders?": [
+   "How do I find out how much debt a company has?",
+   "How do I find out how much a company has borrowed?",
+   "Where do I find a company's borrowings?",
+   "where are borrowings shown in the balance sheet",
+   "how to find total borrowings of a company",
+   "where is debt shown in balance sheet",
+   "how much loan does a company have",
+   "how to see company borrowings",
+   "How much has a company borrowed?",
+   "Where can I see a company's loans?",
+   "How much debt does a company have, and where is it shown?"
+  ],
+  "How do I know if a company's profit covers its interest cost?": [
+   "Does a company's profit cover its interest?",
+   "How do I check whether profit covers interest?",
+   "Is the company's profit enough to pay interest?",
+   "is the company earning enough to pay interest",
+   "can the company afford its interest cost",
+   "how many times does profit cover interest",
+   "how to check interest coverage of a company",
+   "is interest coverage of 2 times low",
+   "Does the company earn enough to cover its interest?",
+   "What does interest coverage tell me?"
+  ],
+  "What are the warning signs of a weak company?": [
+   "What are the warning signs that a company is weak?",
+   "What signs show a company is getting weak?",
+   "What warning signs show a weak company?",
+   "signs a company is getting weaker",
+   "red flags of a weak company",
+   "how to spot a company going bad",
+   "company getting weaker signs",
+   "warning signs in a company's results",
+   "early warning signs of a failing company",
+   "signs of a struggling company",
+   "What are the signs of a weak company?",
+   "Why is falling sales a bad sign for a company?"
+  ],
+  "How can I tell if a company's profits are not real?": [
+   "How can I tell if a company's profit is not real?",
+   "How do I tell if profits are not real?",
+   "Are a company's profits real?",
+   "how do i know if a company's profits are real",
+   "is the profit real or fake",
+   "fake profit signs",
+   "how to check if a company's profit is real",
+   "profits not real signs",
+   "fake profit company kaise pakde",
+   "are the company's profits genuine",
+   "how to tell if a company is faking its profits",
+   "signs of fake profits in a company"
+  ],
+  "Why can a company's profit rise while its cash falls?": [
+   "Why is cash falling while profit rises?",
+   "Why does a company's cash fall when its profit rises?",
+   "Can a company show profit and still run out of cash?",
+   "profit up but cash down why",
+   "company profit high but no cash",
+   "profit rising cash flow falling",
+   "why profit and cash move apart",
+   "profit badha par cash kam kyu",
+   "receivables rising why bad",
+   "why is my company's cash falling when profit rises",
+   "profit up cash down meaning",
+   "why does a growing company run short of cash"
+  ],
+  "Why do some companies never pay dividends?": [
+   "Why do some companies never pay a dividend?",
+   "Why do some firms never pay dividends?",
+   "Why do certain companies never pay dividends?",
+   "why no dividend from profitable company",
+   "companies that don't pay dividends why",
+   "why do some shares never give dividend",
+   "why do companies skip dividends",
+   "company never paid dividend why",
+   "why don't growth companies pay dividends",
+   "Why don't some companies pay dividends?",
+   "Why do some profitable companies pay no dividend?",
+   "Why does a profitable company not pay a dividend?"
+  ],
+  "Why do some companies pay high dividends?": [
+   "Why do companies pay high dividends?",
    "Can a company keep paying a high dividend?",
-   "high dividend yield stocks risk",
-   "Does a high dividend mean a strong company?"
+   "Does a high dividend mean a strong company?",
+   "why is a company's dividend so big",
+   "why do some firms pay out most of their profit",
+   "reason for high dividend payout",
+   "high dividend companies why",
+   "why do psu companies pay high dividends",
+   "why do mature companies pay big dividends",
+   "why is the dividend payout so high",
+   "company paying dividend more than profit",
+   "why some companies pay large dividends"
+  ],
+  "What makes a company's quarterly results good or bad?": [
+   "Are the quarterly results good or bad?",
+   "How are quarterly results judged?",
+   "What is a results beat or miss?",
+   "are these results good or bad",
+   "how to know if results are good",
+   "what makes results good",
+   "results beat or miss meaning",
+   "good or bad results how to tell",
+   "how to read quarterly results simply",
+   "good results meaning",
+   "results miss expectations meaning",
+   "what to look for in quarterly results"
+  ],
+  "Why do raw material prices change a company's margins?": [
+   "Why do raw material prices change margins?",
+   "How do raw material prices change a company's margins?",
+   "Why do changes in raw material prices move margins?",
+   "how do raw material prices affect margins",
+   "raw material price rise effect on margin",
+   "why do input costs squeeze margins",
+   "why margins fall when raw materials get costly",
+   "raw material cost and profit margin",
+   "raw material mehnga hone se margin kyu girta hai",
+   "why margins fall when input costs rise",
+   "what is margin pressure",
+   "why do raw material prices hurt profits"
+  ],
+  "Why do one-time gains matter when reading results?": [
+   "Why do one-time gains matter in results?",
+   "Why do one-time items matter when reading results?",
+   "How do one-time gains affect results?",
+   "why do one-time gains matter",
+   "one time gain in profit meaning",
+   "why is one-off income not counted",
+   "one-time gain vs normal profit",
+   "what is a one-off gain in results",
+   "one time income in results meaning",
+   "why remove one-off items from profit",
+   "profit jumped due to one time gain",
+   "one off gain in quarterly results"
+  ],
+  "How are the balance sheet, profit and loss account and cash flow statement linked?": [
+   "How are the three financial statements linked?",
+   "How does profit connect to the balance sheet?",
+   "How does the cash flow statement link to the balance sheet?",
+   "link between p&l and balance sheet",
+   "how does net profit go to balance sheet",
+   "financial statements connection simple",
+   "relation between cash flow and balance sheet",
+   "how are p&l balance sheet and cash flow connected",
+   "three financial statements link example"
+  ],
+  "What is a value trap?": [
+   "How do I spot a value trap?",
+   "Is a low P/E share a value trap?",
+   "What is a value trap in shares?",
+   "value trap meaning",
+   "value trap in the stock market",
+   "is a low pe stock a value trap",
+   "value trap example",
+   "how to spot a value trap",
+   "value trap kya hota hai",
+   "cheap stock trap meaning",
+   "what is a value trap stock"
+  ],
+  "What does negative cash flow mean for a company?": [
+   "What does a negative cash flow mean?",
+   "Is negative cash flow bad for a company?",
+   "Why does a company have negative cash flow?",
+   "negative cash flow meaning",
+   "is negative cash flow a red flag",
+   "negative cash flow kya hota hai",
+   "company cash flow negative why",
+   "what if a company's cash flow is negative",
+   "negative cash flow from investing meaning",
+   "why is cash flow from operations negative",
+   "What does negative operating cash flow mean?"
+  ],
+  "How is a company's market value worked out?": [
+   "How is the market value of a company worked out?",
+   "How do you work out market value?",
+   "How do I work out a company's market value?",
+   "how is market capitalisation worked out",
+   "how do i find a company's market value",
+   "company market value calculation",
+   "market value of shares how calculated",
+   "what decides a company's market cap",
+   "how is the value of a company calculated in the market",
+   "market value of a company meaning",
+   "How is a company's market value calculated?",
+   "How is market cap worked out?"
+  ],
+  "Can a company refuse to pay a dividend?": [
+   "Can a company stop paying dividends?",
+   "Is a company obliged to pay a dividend?",
+   "Who decides a company's dividend?",
+   "is dividend compulsory for companies",
+   "who decides dividend in a company",
+   "can a company cut its dividend",
+   "is a company bound to pay dividends",
+   "can shareholders force a dividend",
+   "Can a company skip a dividend?"
+  ],
+  "Why do shares jump or fall on results day?": [
+   "Why do share prices jump on results day?",
+   "Why do share prices move on results day?",
+   "Why do shares jump on results day?",
+   "why share price jumps after results",
+   "results day share price move why",
+   "why do stocks swing on earnings day",
+   "why does a share fall on results day",
+   "Why does a share jump on results?",
+   "Why does a share price move so much on results day?",
+   "Why do shares jump after results?",
+   "Why does a stock move on results?"
+  ],
+  "What is face value, and why does it differ from the share price?": [
+   "What is face value of a share?",
+   "What is the difference between face value and market price?",
+   "Why is face value different from the share price?",
+   "what is face value and why does it differ from the price",
+   "face value vs market price",
+   "face value kya hota hai",
+   "face value meaning in shares",
+   "why is face value ₹10",
+   "dividend on face value meaning",
+   "face value and share price difference",
+   "What does face value mean in shares?"
+  ],
+  "How is EBITDA different from net profit?": [
+   "What is the difference between EBITDA and net profit?",
+   "Is EBITDA the same as profit?",
+   "Why is EBITDA higher than net profit?",
+   "ebitda vs net profit",
+   "ebitda aur net profit mein farak",
+   "why ebitda is more than profit",
+   "ebitda or net profit which matters",
+   "difference between ebitda and pat",
+   "ebitda versus profit after tax",
+   "is ebitda profit"
   ]
  },
  "B101": {
@@ -5201,7 +5707,8 @@
    "Why are small-cap drawdowns bigger?",
    "Why do small-cap shares fall more in a sell-off?",
    "Why do small caps fall more when markets drop?",
-   "Why are falls deeper in small-cap shares?"
+   "Why are falls deeper in small-cap shares?",
+   "why do small caps fall more in a crash"
   ],
   "What does thin trading mean for a small-cap share?": [
    "thinly traded stock meaning",
