@@ -52,6 +52,7 @@ ANNUAL_YEARS = 2                        # the two newest annual reports
 PER_PERIOD = 2                          # at most this many filings of one kind per company and quarter (a results filing and its revision ...)
 NEW_DAYS = 3                            # a filing this new is read first (the 24-hour promise)
 MAX_ATTEMPTS = 3                        # a file the exchange does not give is tried again after 3, then 6 days, then left with its reason
+from .jobs.due import URGENT_WITHIN_MIN    # R1 (#899): the one urgency rule's margin, shared with the supervisor (jobs.due.urgent_waiting)
 from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PERCENT   # the disk ladder (jobs/resources.py): 85%, after the 82% alert. Was 78 (the clean-up line,
                                         # which held the backfill at 82% with 0.5 GB left to fetch), then 83 (task #560, 11 Dec 2026). The kept text is capped by STORE_CAP_MB as before
 STORE_CAP_MB = 4000                     # kept text (document_pages) at most this size: the history is about 1 GB; a cap keeps a surprise bounded
@@ -570,7 +571,12 @@ async def index(store: Any, symbols: List[str], today: date, deadline: float) ->
 # steps aside at once for a deploy that waits, and for a waiting job that is late, will be late within URGENT_WITHIN_MIN, or is inside its own
 # deadline hours (the sector job's 03:30 to 07:30 IST). Every kept file is committed as it is read, so ending mid-share loses nothing.
 MIN_SLICE_MIN = 15.0                    # each run reads at least this long before a waiting job with time to spare gets the lane (DOC_HISTORY_SLICE_MIN)
-URGENT_WITHIN_MIN = 30.0                # a waiting job whose promise ends within this is treated as late: more than the share, so it never misses it
+# URGENT_WITHIN_MIN (jobs.due, imported above): 30 minutes; a waiting job whose promise ends within this is treated as late (more than the share)
+# R1 (27 Dec 2026, for #899, the coordinator): from 26 Dec every run stepped aside after 8 to 20 seconds with nothing read, for a light job near its
+# promise that had waited behind this job's own run-alone claim. As the floor under the supervisor's fix (plan.first_before), a run that has not yet
+# tried MIN_FIRST_FILES files tries them before it steps aside for a job that is only NEAR its promise; a late job, one in its deadline hours and a
+# deploy still get the lane at once.
+MIN_FIRST_FILES = 2
 WAIT_SQL = ("SELECT job, state_reason FROM job_state WHERE job <> $1 AND state = 'waiting' AND (state_reason LIKE $2 "
             "OR state_reason LIKE 'waiting for memory%' OR state_reason LIKE 'waiting for the CPU%' OR state_reason LIKE 'waiting: %needs the memory%') "
             "ORDER BY job")
@@ -586,20 +592,15 @@ def slice_min() -> float:
 def urgent(job: Any, st: Any, now: datetime) -> Optional[str]:
     """Why the waiting `job` (registry.Job, with its jobs.due.JobState `st`) cannot wait for this run's share, or None when it has time to spare:
     past its promise, within URGENT_WITHIN_MIN of it, or inside its own deadline hours (a job that starts only in a few hours and must finish
-    in them, the sector job). A job with no time promise, or one not in the registry, waits for the share (it is never late)."""
-    from .jobs.due import sla_status
-    from .jobs.supervisor import Supervisor
-    if job is None or st is None:
-        return None
-    if Supervisor._in_deadline_hours(job, now):
-        return "inside its own deadline hours"
-    sla = sla_status(job, st, now)
-    if not sla.applicable or sla.deadline is None:
-        return None
-    if sla.breached:
-        return f"late by {sla.lateness_hours:.1f} h"
-    left = (sla.deadline - now).total_seconds() / 60
-    return f"its promise ends in {left:.0f} min" if left <= URGENT_WITHIN_MIN else None
+    in them, the sector job). A job with no time promise, or one not in the registry, waits for the share (it is never late). The rule itself is
+    jobs.due.urgent_waiting, which the supervisor reads too (R1: the jobs that would cut this run short start before it)."""
+    from .jobs.due import urgent_waiting
+    return urgent_waiting(job, st, now)
+
+
+def only_near(why: str) -> bool:
+    """True when urgent()'s reason is "near its promise" only (not late, not deadline hours): the case MIN_FIRST_FILES holds back. Pure."""
+    return why.startswith("its promise ends in")
 
 
 def _registry() -> Dict[str, Any]:
@@ -607,10 +608,10 @@ def _registry() -> Dict[str, Any]:
     return by_name(os.environ)
 
 
-async def waiting_for_me(store: Any, share_done: bool = True, now: Optional[datetime] = None) -> Optional[str]:
+async def waiting_for_me(store: Any, share_done: bool = True, now: Optional[datetime] = None, first_done: bool = True) -> Optional[str]:
     """The reason to end the run now, or None. A deploy that waits: at once. Another job that waits for this one (the bulk lane), for memory, for the
-    CPU or for a job that runs alone: at once if it is late, nearly late or in its deadline hours (urgent()), otherwise only once this run has had its
-    share (share_done)."""
+    CPU or for a job that runs alone: at once if it is late or in its deadline hours, at once if it is nearly late and this run has tried its first
+    MIN_FIRST_FILES files (first_done; R1), otherwise only once this run has had its share (share_done)."""
     now = now or datetime.now(timezone.utc)
     try:
         from .jobs.deploy_gate import read_hold
@@ -636,7 +637,7 @@ async def waiting_for_me(store: Any, share_done: bool = True, now: Optional[date
             return f"{r['job']} was waiting ({r['state_reason'][:80]}); its promise could not be read"
         for r in rows:
             why = urgent(jobs.get(r["job"]), states.get(r["job"]), now)
-            if why:
+            if why and (first_done or not only_near(why)):
                 return f"{r['job']} was waiting, {why} ({r['state_reason'][:80]})"
         if share_done:
             r = rows[0]
@@ -863,9 +864,11 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     last_check = 0.0
     try:
         if stop is None:
-            stop = await waiting_for_me(store, share_done=time.monotonic() >= share_until)
+            stop = await waiting_for_me(store, share_done=time.monotonic() >= share_until, first_done=MIN_FIRST_FILES <= 0)
             if stop:
                 rep["yielded"] = True
+        tried = 0                               # files asked of the archive this run (MIN_FIRST_FILES)
+        first_checked = False                   # looked again right after the first MIN_FIRST_FILES files
         if stop is None:
             try:
                 await nse_annual(store, f, uni, today, rep)
@@ -889,15 +892,17 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                 if time.monotonic() >= deadline:
                     stop = f"reached its {max_minutes:g}-minute run; the next run continues"
                     break
-                if time.monotonic() - last_check >= CHECK_EVERY_S:
+                if time.monotonic() - last_check >= CHECK_EVERY_S or (tried >= MIN_FIRST_FILES and not first_checked):
+                    first_checked = tried >= MIN_FIRST_FILES   # once the first files are tried, a job held back by them gets the lane at once
                     last_check = time.monotonic()
-                    stop = await waiting_for_me(store, share_done=time.monotonic() >= share_until) or disk_full()
+                    stop = await waiting_for_me(store, share_done=time.monotonic() >= share_until, first_done=tried >= MIN_FIRST_FILES) or disk_full()
                     if stop:
                         rep["yielded"] = True
                         break
                 host = _host(f, row["link"])
                 if host in given_up:            # left for this run: the row stays as it is for the next run
                     continue
+                tried += 1
                 try:
                     state = await read_one(store, f, row)
                     refusals.pop(host, None)

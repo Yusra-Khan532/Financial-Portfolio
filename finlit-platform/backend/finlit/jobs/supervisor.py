@@ -87,6 +87,9 @@ DUE_KEY_TTL_S = 2 * 86400
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# R1 (27 Dec 2026, for #899, the coordinator): a job that steps aside for urgent waiting jobs (doc-history) lets the light jobs that would cut its run
+# short start first (plan.first_before), but never waits for that longer than this: then it starts anyway, and its run's two-file floor still holds
+FIRST_BEFORE_MAX_WAIT_S = 3600
 # The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
@@ -239,6 +242,7 @@ class Plan:
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
     live: List[str] = field(default_factory=list)       # due live-price jobs whose prices are behind now: looked at first, may take the run-alone turn
     close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
+    first_before: List[str] = field(default_factory=list)  # due light jobs that start before a job that steps aside for them (R1, #899)
     behind: List[str] = field(default_factory=list)     # jobs whose behind_probe says they are behind their pace line (the capture, #899)
     starved_first: List[str] = field(default_factory=list)   # jobs starved past the bound (STARVED_FIRST_EXTRA_H): the short jobs never hold them back
     short_first: List[str] = field(default_factory=list)   # due short light jobs that get their one run before the next long job (_short_first)
@@ -289,6 +293,7 @@ class Supervisor:
         self.weights: Dict[str, Weight] = {}
         self.weights_at: Optional[datetime] = None
         self._weights_mono = -1e18
+        self._first_before_since: Dict[str, float] = {}   # R1: since when a stepping-aside job has been held back by plan.first_before
         self._idle_free: List[tuple] = []           # (time, free MB) read while no job of ours was running: the most this container can give
         self._idle_loaded = False                   # IDLE_KEY read back once after a start (#881)
         self._alone_since: Dict[str, float] = {}
@@ -462,6 +467,13 @@ class Supervisor:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
             return f"waiting: {late} is late and needs the memory first (this job has no time promise; it starts once {late} has started)"
+        if job.steps_aside_for_urgent:
+            started = {j.name for j in plan.start}
+            first = [n for n in plan.first_before if n not in self.running and n not in started]
+            if first:
+                # R1 (#899): they would end this run at once if they waited through it; they start first, then the run has its time
+                return (f"waiting: {', '.join(first)} would need the memory during this job's run (late or near its promise by its end); "
+                        "they start first, so this run is not cut short")
         if plan.alone and plan.alone != job.name and not (market_open(now) and market_live(job)):
             why = self._between_ok(job, plan, free_mb, reserved, now)
             if why:
@@ -493,6 +505,8 @@ class Supervisor:
             raised = raised or job.name in plan.deadline
             # 24 Dec 2026: the day's closing prices are owed (MARKET_LIVE_OWNS): one short run takes the turn itself, the same way
             raised = raised or job.name in plan.close_owed
+            # R1 (#899): a due light job that would cut a stepping-aside job's run short takes the turn itself, so it goes first
+            raised = raised or job.name in plan.first_before
             # 25 Dec 2026, from the live table: with #2573 live, quotes last ran at 09:31 IST and still waited at 10:55 ("-88 MB free, needs about 220
             # MB"). It was looked at first, but at 220 MB it is lighter than the most the container had free (338 MB), so it waited for that much to
             # be free at the moment, and at 10:19 score, starved, took the run-alone turn instead. In market hours a live-price job past its slower
@@ -648,12 +662,44 @@ class Supervisor:
         waited = (now - since).total_seconds() / 3600
         return waited if waited > NO_PROMISE_DUE_H else None
 
+    def _first_before(self, verdicts: Dict[str, Verdict], states: Dict[str, JobState], now: datetime,
+                      held_by_prereq: Optional[Callable[[Job], bool]] = None) -> List[str]:
+        """R1 (#899): the due light jobs, not running, that a due job which steps aside for urgent waiting jobs (Job.steps_aside_for_urgent:
+        doc-history) would have to step aside for before its run could end: urgent (due.urgent_waiting, which dochistory.urgent reads: late, within URGENT_WITHIN_MIN of the
+        promise, or in deadline hours) at the end of its max_runtime_min. They start first. Empty when no such job is due.
+        Only a job that could start now if it had the memory counts (the coordinator, 27 Dec): due by its verdict (so not one waiting for a quiet
+        moment, its window or hours, a retry time, a hold or a switch: their verdict is not due) and not held by a prerequisite. And once a job has
+        been held back for FIRST_BEFORE_MAX_WAIT_S it starts anyway (the run's two-file floor still holds); the clock restarts when it is not held."""
+        yielders = [j for n, j in self.jobs.items() if j.steps_aside_for_urgent and n in verdicts and verdicts[n].due and n not in self.running]
+        for n in list(self._first_before_since):
+            if n in self.running or n not in verdicts or not verdicts[n].due:
+                self._first_before_since.pop(n, None)        # started (or no longer due): the next hold starts a fresh hour
+        if not yielders:
+            return []
+        waited = [n for n in (j.name for j in yielders) if now.timestamp() - self._first_before_since.get(n, now.timestamp()) >= FIRST_BEFORE_MAX_WAIT_S]
+        if waited and len(waited) == len(yielders):
+            return []                    # held back long enough: it starts anyway (the clock is reset when it starts or stops being held)
+        from .due import URGENT_WITHIN_MIN, urgent_waiting
+        end = now + timedelta(minutes=max(float(j.max_runtime_min) for j in yielders))
+        # Only a job that starting early takes out of the way: its promise outlasts the run and the margin. A job with a shorter promise (the world
+        # jobs: 1 hour, against 35 minutes plus 30) is urgent again before the run could end however early it starts, so holding the run back for
+        # it would hold it back for ever (the 06:58Z replay); the run gives it the lane after its first files, as before.
+        horizon_h = (end - now).total_seconds() / 3600 + URGENT_WITHIN_MIN / 60
+        first = sorted(n for n, j in self.jobs.items()
+                       if j.cls == "light" and not j.steps_aside_for_urgent and n in verdicts and verdicts[n].due and n not in self.running
+                       and not (held_by_prereq is not None and held_by_prereq(j)) and j.sla.hours and j.sla.hours > horizon_h
+                       and urgent_waiting(j, states.get(n), end))
+        if first:
+            for j in yielders:           # the hour counts from the first tick it was held back; it restarts only once it has started or is not due
+                self._first_before_since.setdefault(j.name, now.timestamp())
+        return first
+
     @staticmethod
     def _in_deadline_hours(job: Job, now: datetime) -> bool:
         """A job that may START only in a few hours of the day and continues after them (the sector job: new builds 03:30 to 07:30 IST) is never
         held by a waiting move inside those hours: the hold would cost it the day (11 Dec 2026). The move then waits for it like any running job."""
-        tr = job.time_rule
-        return tr is not None and tr.continue_until is not None and tr.ok(ist(now))
+        from .due import in_deadline_hours
+        return in_deadline_hours(job, now)
 
     def _goes_last(self, job: Job, st: Optional[JobState], now: datetime) -> bool:
         """True for a bulk job that should let late jobs go first: it is continuing a run it already started (it reached its time cap, or was stopped
@@ -933,6 +979,13 @@ class Supervisor:
         # nothing changes.
         deadline = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self._in_deadline_hours(j, now)}
         plan.deadline = sorted(deadline)
+        # 27 Dec 2026 (for #899, the coordinator's R1): doc-history read nothing for days. It took the run-alone turn, the light jobs waited behind
+        # that claim (filing-lines, calendars) and drew near their promise, and the moment it started it saw them waiting near-late and stepped
+        # aside after 8 to 20 seconds (dochistory.waiting_for_me), every run. Now, before a job that steps aside for an urgent waiting job
+        # (Job.steps_aside_for_urgent) starts, every due light job that would be urgent for it within its own run (late, near its promise or in its
+        # deadline hours by the end of max_runtime_min: due.urgent_waiting, the rule dochistory reads) starts first, early rather than late, and may take the run-alone turn
+        # itself. Only the order changes: no promise, limit, window, weight or schedule; both get more, not less.
+        plan.first_before = self._first_before(verdicts, states, now, held_by_prereq)
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
         if any(self._off_market_first(j, now) for j in self.jobs.values()):   # capture-first hours: members' daily data and data-shadow go before it
             market_late |= {n for n in plan.late_due if n in CAPTURE_YIELDS_TO}

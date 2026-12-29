@@ -71,8 +71,11 @@ async def test_an_earlier_day_found_by_the_technicals_job_still_counts():
 
 @pytest.mark.asyncio
 async def test_a_holiday_added_in_the_environment_counts(monkeypatch):
-    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2027-01-26")
-    assert await sj.expected_data_date(_Store(), at(27, 5, month=1, year=2027)) == date(2027, 1, 25)
+    # 27 Dec 2026 (for #899, the coordinator's written OK): moved from Tue 26 Jan 2027, which NSE's 2027 list puts in the code, to Wed 3 Feb 2027,
+    # a day in no list, so it still proves the environment path; same assertion (the morning after the holiday expects the session before it).
+    # Not 27 Jan: its session before is 26 Jan, itself a holiday once the 2027 list is in the code.
+    monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", "2027-02-03")
+    assert await sj.expected_data_date(_Store(), at(4, 5, month=2, year=2027)) == date(2027, 2, 2)
 
 
 @pytest.mark.asyncio
