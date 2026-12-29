@@ -254,17 +254,20 @@ class Model:
 def index_texts(data_dir: Path = DATA_DIR) -> List[Tuple[str, str, str, str]]:
     """(kind, page, row question, text to embed) for every source text; the same list the image's index is built from."""
     out: List[Tuple[str, str, str, str]] = []
+    held = set()                     # (page, question) already an asked_as row: the page's FAQ copy folds into that row (one row, one score)
     p = data_dir / "learn/data/asked_as.json"
     if p.is_file():
         for page, rows in json.loads(p.read_text(encoding="utf-8")).items():
             for row, wordings in rows.items():
+                held.add((page, row.strip().lower()))
                 out.append(("asked_as", page, row, row))
                 out.extend(("asked_as", page, row, w) for w in wordings if isinstance(w, str) and w.strip())
     for f in sorted((data_dir / "learn/data/concepts").glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
+        page = d.get("doc_id") or f.stem
         for q in d.get("questions") or []:
-            if isinstance(q, str) and q.strip():
-                out.append(("faq", d.get("doc_id") or f.stem, q, q))
+            if isinstance(q, str) and q.strip() and (page, q.strip().lower()) not in held:
+                out.append(("faq", page, q, q))
     g = data_dir / "normalize/glossary_data.json"
     if g.is_file():
         for t in json.loads(g.read_text(encoding="utf-8")).get("terms") or []:

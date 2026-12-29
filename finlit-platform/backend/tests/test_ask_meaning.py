@@ -277,3 +277,13 @@ def test_the_image_builds_the_model_and_index_fail_soft_and_ships_them():
     assert '"/app/models/meaning"' in Path(meaning.__file__).read_text()                                     # where the image puts it (WORKDIR /app)
     for rel in meaning.SOURCES:                                                                              # the stage holds the index's sources
         assert f"backend/finlit/{rel.split('/')[0]}" in text
+
+
+def test_a_learn_page_question_that_is_already_an_asked_as_row_folds_into_that_row(tmp_path):
+    """The same text under two kinds would score twice and fail the gap rule (measured: 51% taken before, 75% after)."""
+    fin = _tiny_sources(tmp_path)
+    (fin / "learn/data/concepts/B1.json").write_text(json.dumps({"doc_id": "B1", "questions": ["What is the repo rate?", "What is the neutral interest rate?"]}))
+    texts = meaning.index_texts(fin)
+    assert ("faq", "B1", "What is the repo rate?", "What is the repo rate?") not in texts
+    assert ("asked_as", "B1", "What is the repo rate?", "What is the repo rate?") in texts
+    assert ("faq", "B1", "What is the neutral interest rate?", "What is the neutral interest rate?") in texts
