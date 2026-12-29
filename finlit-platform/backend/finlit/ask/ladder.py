@@ -5182,7 +5182,87 @@ def _spelled_out() -> Dict[str, str]:
     return out
 
 
+_FIGURE_JUDGED = re.compile(r"^\s{0,3}is an? ([a-z][a-z/&' -]{0,30}?) of (?:₹\s?)?[\d.,]{1,12}(?:%| times| x)?\s(?:too |very |really )?"
+                            r"(high|low|expensive|cheap|bad|good|big|small)\s{0,2}\?$", re.I)
+_DIFF_ASKED = re.compile(r"\bdifference between (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?) and (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?)\s{0,2}\?$", re.I)
+_ENTITLED = re.compile(r"\b(?:buy|own|hold)\b[^?.]{0,40}\b(?:get|receive|qualify for|be eligible for|be entitled to)\b[^?.]{0,15}"
+                       r"\b(?:dividends?|bonus(?: shares?)?|rights)\b", re.I)
+_FILLER = {"happens", "happen", "need", "needs", "want", "wants", "should", "too", "really", "exactly"}
+
+
+def _faq_rows(pred) -> List[Tuple[str, str, str, str, str]]:
+    return [f for f in _pack_faqs() if pred(f[3])]
+
+
+def _row_line(f: Tuple[str, str, str, str, str], sent: Optional[str] = None) -> List[str]:
+    title, path, as_of, q, a = f
+    first = sent or next(iter(sentences(a, "A-Z₹0-9", ".!?")), "")
+    return _pack_line((title, path, as_of, q, first)) if first and len(first) <= 400 else []
+
+
+def row_answer(question: str) -> List[str]:
+    """#2900 (the coordinator, 28 Dec 2026, with #2903's and #2905's rows): wordings that miss their own Learn row reach it by one rule each.
+    A figure judged ("Is a P/E of 50 too high?") reaches "Is a high P/E bad?"; a difference asked reaches each side's own "What is X ...?"
+    row, side by side ("T+0 and T+1"); buying to get a dividend is the record date and the ex-date (row_sentence is the last resort). [] for none.
+    Pure apart from the pack: tested."""
+    from .answergeneral import asked_words_of
+    from .asksubject import stem
+    q = " ".join(str(question or "").split())
+    m = _FIGURE_JUDGED.match(q)
+    if m:
+        side = "low" if m.group(2).lower() in ("low", "cheap", "small") else "high"
+        want = f"is a {side} {m.group(1).strip().lower()} bad?"
+        rows = _faq_rows(lambda x: x.strip().lower() == want)
+        return _row_line(rows[0]) if rows else []
+    m = _DIFF_ASKED.search(q)
+    if m:
+        got = []
+        for side in (m.group(1).strip(), m.group(2).strip()):
+            rows = _faq_rows(lambda x, s=side: bool(re.match(r"what (?:is|are) (?:an? |the )?" + re.escape(s.lower()) + r"(?:\s|\?|,)", x.lower())))
+            if not rows:
+                return []
+            got.append(_row_line(rows[0]))
+        if all(got):
+            return ["From FinLit Learn:"] + [x for g in got for x in g if x.startswith("- ")]
+        return []
+    if _ENTITLED.search(q):
+        rows = _faq_rows(lambda x: "record date" in x.lower() and "ex-date" in x.lower())
+        return _row_line(rows[0]) if rows else []
+    return []
+
+
+def row_sentence(question: str) -> List[str]:
+    """When nothing else reaches a row: the row whose own question names the asked subject and one of whose sentences holds every asked
+    word ("What happens when a fund manager changes?": "When a fund manager changes, ..."). [] for none. Pure apart from the pack: tested."""
+    from .answergeneral import asked_words_of
+    from .asksubject import stem
+    q = " ".join(str(question or "").split())
+    asked = {stem(w) for w in asked_words_of(q) if w not in _FILLER}
+    if len(asked) < 2:
+        return []
+    names = [w for w in re.findall(r"(?<!^)\b(?:[A-Z][A-Za-z&]{1,20}|\d{1,4})\b", q) if w not in ("I", "What", "When", "How", "Is", "Are")]
+    for f in _pack_faqs():
+        own = {stem(w) for w in re.findall(r"[a-z][a-z/&-]{1,30}", f[3].lower())}
+        if not asked & own:
+            continue
+        for sent in sentences(f[4], "A-Z₹0-9", ".!?"):
+            if any(not re.search(r"\b" + re.escape(n) + r"\b", sent + " " + f[3]) for n in names):
+                continue                          # a name the question gives ("Nifty 50") stands in the row
+            have = {stem(w) for w in re.findall(r"[a-z][a-z/&-]{1,30}", sent.lower())}
+            if asked <= have and len(sent) <= 400:
+                return _row_line(f, sent)
+    return []
+
+
 def pack_answer(question: str) -> List[str]:
+    """_pack_answer, then, with the explained answers on, row_sentence as the last resort (#2900)."""
+    got = _pack_answer(question)
+    if not got and branch_rules():
+        got = row_sentence(period_plain(question))
+    return got
+
+
+def _pack_answer(question: str) -> List[str]:
     """The coordinator (28 Dec 2026, #2873 review, point 2, rule ii): before "not held" is said of an asked term, the Learn pack's own FAQ
     answers are read. The sentence that, with its FAQ's own question, holds the asked head (or the Glossary's spelling of it, "STT":
     "securities transaction tax"), every word of the question's subject and the question's own words (answergeneral.asked_words_in), with a
@@ -5191,6 +5271,10 @@ def pack_answer(question: str) -> List[str]:
     from .answergeneral import asked_words_held, asked_words_in, asked_words_of
     from .asksubject import head_noun, holds_head, speaks_of, subject
     question = period_plain(question)
+    if branch_rules():                                      # #2900: a wording that misses its own row reaches it (row_answer)
+        got = row_answer(question)
+        if got:
+            return got
     if _REPORTED.search(question or ""):                    # "What did the RBI say about growth?": what the RBI expects for growth
         question = _REPORTED.sub(" ", re.sub(r"\b(?:has|have|had|did|does|do|is|are|was)\b", " ", question, count=1, flags=re.I))
     judged_asked = bool(_JUDGED.search(question or ""))
@@ -5252,7 +5336,7 @@ _REPORTED = re.compile(r"\b(?:say|says|said|saying|tell|tells|told|think|thinks|
 ASKED_AS: Tuple[Tuple["re.Pattern[str]", str], ...] = (
     (re.compile(r"^\s{0,3}how (?:fast|quickly) is (?:india(?:'s|\u2019s)? (?:economy|gdp)|the indian economy|india) growing\b|"
                 r"^\s{0,3}(?:what is|how much is) india(?:'s|\u2019s)? (?:economic|gdp) growth(?: rate)?(?: now| today)?\s{0,3}\??$", re.I),
-     "How fast did India grow in Jul–Sep 2026?"),
+     "How fast is India's economy growing?"),            # #2905 put the row in the question's own words (B72)
     (re.compile(r"^\s{0,3}how (?:do i|do you|to|can i|is) (?:calculate|work out|compute|find)(?: the)? cagr\b|"
                 r"^\s{0,3}what is the (?:formula|calculation) (?:of|for) cagr\b", re.I),
      "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?"),
@@ -5468,6 +5552,8 @@ def figure_needed(lines: Sequence[str], question: str) -> List[str]:
     def answers(x: str) -> bool:                  # a figure, and what was asked: named in full in the line, or its page named for it
         cut = _cite_at(x)
         body, cite = x[2:cut], x[cut:]
+        if re.match(r"(?:\*\*[^*]{1,200}\*\* )?(?:Example|For example|As a worked example|Illustration)\b", body):
+            return False                          # a made-up example's figure answers no figure asked
         page = re.match(r" ?\(FinLit Learn: ([^›()]{2,120})", cite)
         return bool(re.search(r"\d", body)) and (bool(phrase and phrase.search(body))
                                                   or bool(page and asked and re.search(r"\b" + re.escape(words[0]), page.group(1), re.I)))
@@ -6625,6 +6711,58 @@ def exchange_as_exchange(text: str, symbol: str) -> bool:
     return not pats[1].search(text or "")
 
 
+PLACES = frozenset("""andhra pradesh|arunachal pradesh|assam|bihar|chhattisgarh|goa|gujarat|haryana|himachal pradesh|jharkhand|karnataka|kerala|
+madhya pradesh|maharashtra|manipur|meghalaya|mizoram|nagaland|odisha|orissa|punjab|rajasthan|sikkim|tamil nadu|telangana|tripura|uttar pradesh|
+uttarakhand|west bengal|delhi|jammu and kashmir|kashmir|ladakh|puducherry|chandigarh|mumbai|bombay|kolkata|calcutta|chennai|madras|bengaluru|
+bangalore|hyderabad|ahmedabad|pune|surat|jaipur|lucknow|kanpur|nagpur|indore|bhopal|patna|kochi|cochin|coimbatore|vadodara|baroda|mysore|
+mysuru|madurai|visakhapatnam|noida|gurgaon|gurugram""".replace("\n", "").split("|"))
+_PLACE_RX = re.compile(r"\b(" + "|".join(sorted((re.escape(p) for p in PLACES), key=len, reverse=True)) + r")(?:'s|\u2019s)?\b", re.I)
+_ECONOMY_ASKED = re.compile(r"\b(?:inflation|cpi|wpi|gdp|gsdp|economy|economic|growth rate|prices?|budget|fiscal|deficit|debt|jobs?|employment|"
+                            r"unemployment|wages?|population|per capita|income|tax(?:es)?|revenue|spending|rainfall|power demand)\b", re.I)
+
+
+def place_as_place(question: str, symbol: str, names: Sequence[str] = ()) -> bool:
+    """#2900 (the coordinator, 28 Dec 2026): a state's or city's name in a question about the economy (inflation, GDP, prices, budget, jobs)
+    is a place, never a company ("What is Kerala's inflation now?" is never Kerala Ayurveda), unless the company's full name (one of `names`,
+    two words or more) or its symbol stands in the question. With the explained answers on only. Pure: tested."""
+    if not branch_rules():
+        return False
+    q = str(question or "")
+    place = _PLACE_RX.search(q)
+    if not place or not _ECONOMY_ASKED.search(q):
+        return False
+    if symbol and re.search(r"\b" + re.escape(str(symbol)) + r"\b", q):
+        return False
+    low = " " + " ".join(re.findall(r"[a-z0-9&]+", q.lower())) + " "
+    return not any(len(n.split()) >= 2 and f" {n.lower()} " in low for n in names if n)
+
+
+def place_lines(question: str, lines: Sequence[str], searched: Sequence[str] = ()) -> Optional[Tuple[str, List[str]]]:
+    """#2900 (the coordinator, 28 Dec 2026): a state's or city's economy asked ("What is Kerala's inflation now?") that no line holds for
+    that place: ("FinLit doesn't hold inflation for Kerala.", India's figure after it, named as India's). None when the question names no
+    place, asks no economy measure, or a line already speaks of that place. Pure apart from the pack: tested."""
+    q = " ".join(str(question or "").split())
+    place, measure = _PLACE_RX.search(q), _ECONOMY_ASKED.search(q)
+    if not place or not measure:
+        return None
+    name = place.group(1)
+    if any(x.startswith("- ") and re.search(r"\b" + re.escape(name) + r"\b", x[2:_cite_at(x)], re.I) for x in lines):
+        return None
+    what = measure.group(0)
+    what = what if what.isupper() else what.lower()
+    gap = f"FinLit doesn't hold {what} for {' '.join(w.capitalize() if w != 'and' else w for w in name.split())}."
+    india_q = f"What is India's {what}?"
+    page = page_lead_line(india_q)
+    base = ["From FinLit Learn:", page] if page else ["From FinLit Learn:"] + [x for x in lines if x.startswith("- ")]
+    india = [x for x in level_now_leads(base, searched, india_q.rstrip("?") + " now?") if x.startswith("- ")]
+    if not india:
+        return gap, []
+    first = india[0]
+    if not re.search(r"\bIndia(?:'s|\u2019s|n)?\b", first[2:_cite_at(first)]):
+        first = "- India: " + first[2:]                 # named as India's, never read as the place's
+    return gap, ["From FinLit Learn:", first]
+
+
 _ASKS_COMPANIES = re.compile(r"\b(?:compan(?:y|ies)|stocks|firms|makers|players|leaders|lenders|banks|insurers|who)\b", re.I)
 
 
@@ -6804,6 +6942,41 @@ def _no_dash(text: str) -> str:
 
 
 
+def own_row_reply(question: str, said: str = "") -> Optional[Dict[str, Any]]:
+    """#2900 (the coordinator, 28 Dec 2026): a reply about to say "not held" for a question the Learn pack has its own row for (pack_answer:
+    a judged ratio's FAQ, a difference's two rows, the ELSS lock-in, the record date) is that row instead, shaped as every Learn answer is.
+    None when the pack holds no row. Never raises."""
+    from . import explain
+    from .answergeneral import RANKING, asked_words_held, asked_words_of
+    try:
+        shaped_row = bool(row_answer(question))
+        ranked = RANKING.search(question or "") or re.search(r"\b(?:which|what)\b[^?]{0,60}?\b(?:fastest|slowest|quickest)\b", question or "", re.I)
+        lines = pack_answer(question)
+        lines = count_needed(figure_needed(sentence_leads(lines), question), question) if lines else lines
+        facts = [x for x in lines if x.startswith("- ")]
+        if not facts:
+            return None
+        plain = period_plain(question)
+        n = len(asked_words_of(plain))
+        own = asked_words_held(plain, faq_question_of(facts[0]) or "") >= n > 0
+        first = str(said or "").strip().split("\n", 1)[0]
+        term = first.split(":", 1)[0] if ":" in first[:120] and not first.startswith("FinLit doesn't hold") else ""
+        meant = bool(term) and asked_words_held(plain, term) >= n > 0       # a meaning given of the very term asked stands
+        if not shaped_row and (ranked or meant or not (own or str(said or "").startswith("FinLit doesn't hold"))):
+            return None                           # a ranking has its own rule; a meaning already given stands, but for the question's own row
+        pair = len(facts) == 2 and bool(_DIFF_ASKED.search(question or ""))      # a difference: both sides' meanings side by side
+        shaped = None if pair else explain.compose(question, lines)
+        text = "\n".join(facts) if pair else ("\n".join(shaped["lines"]).strip() if shaped else _no_dash("\n".join(facts)))
+        text = drop_asked(question, text)
+        calls = [("search_documents", {"query": question[:200]})]
+        return {"rung": "data", "text": text, "calls": calls, "tools": ["search_documents"], "pages": learn_pages(lines),
+                **({"parts": _drop_in_parts(question, shaped["parts"]), "followups": shaped["followups"]} if shaped else {}),
+                **({"pieces": shaped["pieces"]} if shaped and shaped.get("pieces") else {})}
+    except Exception:  # noqa: BLE001
+        log.warning("ask ladder: the question's own Learn row could not be shown", exc_info=True)
+        return None
+
+
 async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                     reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                     read_more: bool = True) -> Dict[str, Any]:
@@ -6823,7 +6996,12 @@ async def _no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol
     until = time.monotonic() + general.SECONDS
     if who or not explain.on():
         return res
-    return await general.instead(gw, question, res, until)
+    got = await general.instead(gw, question, res, until)
+    if branch_rules() and got.get("rung") == "have":
+        own = own_row_reply(question, str(got.get("text") or ""))   # #2900: the question's own Learn row answers before "not held" is said
+        if own is not None:
+            return own
+    return got
 
 
 async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
@@ -6879,6 +7057,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
         meant = bool(meaning_asked(question))     # a question for a meaning is never asked back (the coordinator, 28 Dec 2026)
         if company_led and not meant:              # another company's FAQ: ask which company, never answer with it
             return {"rung": "clarify", "text": WHICH_COMPANY, "calls": [], "tools": [], "pages": [{"to": "/screener", "label": "Find it on FinLit"}]}
+        place_gap = None
         rules = branch_rules()                     # the coordinator's ruling (28 Dec 2026, #2873): with the explained answers off the reply is
         if not rules:                              # main's, but for the question's own FAQ leading; every lead, gate, swap or drop rule of
             lines = own_faq_leads(lines, question)  # this branch runs only with them on. The one switch check.
@@ -6935,6 +7114,9 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = dated
             lines = figure_needed(sentence_leads(lines), question)                   # a sentence leads; a rate asked is a figure (p, q)
             lines = count_needed(lines, question) if not who else lines             # a count asked is a count of that thing (n)
+            placed = place_lines(question, lines, searched) if not who else None      # a state's economy: not held, India's after it
+            if placed is not None:
+                place_gap, lines, held_kept, not_asked = placed[0], placed[1], True, []
             not_asked = not_asked + off_subject
             if company_led and meant:                  # the meaning asked, never that company's FAQ: the Glossary's meaning and formula lead
                 lines, held_kept = meaning_formula_leads(lines, question, company_line), True
@@ -6987,6 +7169,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             gap = None if written else unheld(question, lines, face, defined, named=bool(who),
                                               industry=company_industry(more if quick else reads, who))
             kept = None if written else not_kept(question)
+            if rules and place_gap:                   # #2900: the place's measure is not held; India's figure follows, named as India's
+                gap, kept = place_gap, None
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             # the no-model intro speaks of how the answer was made, not of the question (the coordinator, 27 Dec 2026): it is no longer printed;

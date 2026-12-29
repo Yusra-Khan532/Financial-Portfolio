@@ -132,7 +132,7 @@ def test_the_qualifiers_read():
 
 # b, d, e, f, g: a listed equal of a Learn FAQ leads with it, straight (never framed as another question)
 @pytest.mark.parametrize("q, faq, said", [
-    ("How fast is India's economy growing?", "How fast did India grow in Jul–Sep 2026?", "7.9%"),
+    ("How fast is India's economy growing?", "How fast is India's economy growing?", "7.9%"),   # #2905: the row in these words
     ("What is the total AUM of Indian mutual funds?", "How big is the mutual fund industry?", "₹88.89 lakh Cr"),
     ("What is the rupee at against the dollar?", "What is the rupee rate?", "₹92.70"),
     ("What are India's biggest exports?", "Which are India's top 10 export products and destinations?", "mineral fuels"),
@@ -387,3 +387,84 @@ def test_a_count_of_something_else_is_no_count():
     assert ladder.count_needed(["From FinLit Learn:", other], q) == []
     sector = "- 210 listed companies, worth ₹35.96 lakh Cr. (FinLit Learn: x › y · 1 Dec 2026, z)"
     assert ladder.count_needed(["From FinLit Learn:", sector], "How many companies are listed in the auto sector?")[1] == sector
+
+
+# Kerala (the coordinator, 28 Dec 2026): a state or city in an economy question is a place, never a company
+@pytest.mark.parametrize("q, names, place", [
+    ("What is Kerala's inflation now?", ["kerala ayurveda"], True),
+    ("What is the GDP of Maharashtra?", ["maharashtra seamless"], True),
+    ("Kerala Ayurveda share price", ["kerala ayurveda"], False),              # near misses: the company
+    ("How is Bombay Dyeing doing?", ["bombay dyeing"], False),
+    ("What is Kerala Ayurveda's revenue growth?", ["kerala ayurveda"], False),
+])
+def test_a_place_in_an_economy_question_is_no_company(q, names, place):
+    assert ladder.place_as_place(q, "X", names) is place
+
+
+def test_a_place_is_a_company_with_the_switch_off(monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    assert ladder.place_as_place("What is Kerala's inflation now?", "X", []) is False
+
+
+def test_a_place_s_measure_is_not_held_and_india_s_follows():
+    gap, lines = ladder.place_lines("What is Kerala's inflation now?", [])
+    assert gap == "FinLit doesn't hold inflation for Kerala."
+    assert lines[1].startswith("- India's CPI inflation was")
+    gap, lines = ladder.place_lines("What is the GDP of Maharashtra?", [])
+    assert gap == "FinLit doesn't hold GDP for Maharashtra." and "India" in lines[1]
+    assert ladder.place_lines("What is India's GDP?", []) is None
+
+
+# #2903 / #2905 rows: wordings that miss their own row reach it
+@pytest.mark.parametrize("q, row", [
+    ("Is a P/E of 50 too high?", "Is a high P/E bad?"),
+    ("What happens when a fund manager changes?", "Is the fund manager important when choosing a fund?"),
+    ("When do I need to buy a share to get the dividend?", "What is the record date, and what is the ex-date?"),
+    ("What is the lot size in futures?", "What is a lot size in futures and options?"),
+    ("What are the current lot sizes?", "What are the current F&O lot sizes and margin requirements?"),
+    ("What is a good debt-to-equity ratio?", "What should a company's debt-to-equity be, and how do CFOs decide?"),
+])
+def test_a_wording_reaches_its_own_row(q, row):
+    got = ladder.pack_answer(q)
+    assert got and f"› Questions people ask › {row}" in got[1]
+
+
+def test_a_difference_reaches_both_rows_side_by_side():
+    got = ladder.pack_answer("What is the difference between T+0 and T+1?")
+    assert len(got) == 3 and "› What is T+0 settlement?" in got[1] and "› What is T+1 settlement" in got[2]
+    reply = ladder.own_row_reply("What is the difference between T+0 and T+1?")
+    assert reply["rung"] == "data" and reply["text"].count("- **") == 2
+
+
+def test_a_fund_manager_change_is_the_row_s_own_sentence():
+    got = ladder.pack_answer("What happens when a fund manager changes?")
+    assert "When a fund manager changes, an active fund can change how it behaves" in got[1]
+
+
+def test_rows_are_reached_with_the_switch_on_only(monkeypatch):
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    assert ladder.row_answer("Is a P/E of 50 too high?")                     # pure on the pack
+    assert not ladder.pack_answer("Is a P/E of 50 too high?") or "Is a high P/E bad?" not in ladder.pack_answer("Is a P/E of 50 too high?")[1]
+
+
+@pytest.mark.parametrize("q, said", [
+    ("What is the savings rate in India?", "FinLit doesn't hold the savings rate."),          # an example's made-up figure is no rate
+    ("How many companies are listed on the NSE?", "FinLit doesn't hold an answer to this question."),
+    ("Which sector grew the fastest last quarter?", "FinLit doesn't hold which sector grew the fastest last quarter."),
+    ("What is EBITDA, with an example?", "EBITDA: Earnings before interest, tax, depreciation and amortisation."),   # a meaning given stands
+])
+def test_no_other_row_replaces_an_honest_reply_or_a_meaning(q, said):
+    assert ladder.own_row_reply(q, said) is None
+
+
+def test_an_honest_reply_gives_way_to_the_question_s_own_row():
+    got = ladder.own_row_reply("What is a good debt-to-equity ratio?", "FinLit doesn't hold an explanation of a good debt-to-equity ratio.")
+    assert got["rung"] == "data" and "There is no single right debt-to-equity ratio" in got["text"]
+    got = ladder.own_row_reply("Is a P/E of 50 too high?", "Price-to-earnings ratio (P/E): Share price divided by earnings per share.")
+    assert "A high P/E (price-to-earnings ratio) is neither bad nor good by itself" in got["text"]
+
+
+def test_an_honest_reply_with_a_meaning_under_it_still_gives_way():
+    said = ("FinLit doesn't hold an explanation of a good debt-to-equity ratio.\n\n1. What it means\n- Debt-to-equity ratio (D/E): Total debt "
+            "divided by shareholders' equity.")
+    assert ladder.own_row_reply("What is a good debt-to-equity ratio?", said)["rung"] == "data"
