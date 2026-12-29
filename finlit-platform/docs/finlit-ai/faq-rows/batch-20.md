@@ -178,6 +178,13 @@
 
 - BHA-142 "Why do crude oil prices matter for Indian companies?": FinLit AI answers the question and its other wordings from the oil and gas sector pages (which companies sell, refine or market crude) rather than the row; Learn search finds the row.
 - BHA-044, BHA-045, BHA-121, BHA-141, BHA-149 and BHA-158: the row's own question reaches it; the other wordings tried get an answer from FinLit's company, sector or market data instead (peer tables, the IT services and FMCG pages, the defence companies).
+- BHA-161: its own question reaches it; "How is a share's closing price calculated?" gets FinLit AI's not-held answer.
+
+## Fixes to older text (SEBI circular of 15 Oct 2026, in force from 7 Dec 2026)
+
+- B94 TRD-23 (batch 11): equity futures and options trade from 9:15 am to 3:45 pm IST, expiring index contracts to 3:30 pm on their expiry day (paras 4.2.4 and 4.2.5); the circular is added to B94's sources. Its US half stands: no FinLit text holds US trading hours.
+- F&O Academy, lesson "NSE F&O at a glance": trading hours as above. Lesson "Expiry and settlement": the final settlement price of expiring index and stock contracts is worked out from volume-weighted average prices over the last 30 minutes of continuous trading in the cash market (para 4.9.1), no longer "the closing value of the index". Fixed in frontend/src/content/academy and copied to backend/finlit/data/fno_academy.json.
+- BHA-161 (new): how a share's closing price is decided.
 
 ## The rows
 
@@ -254,14 +261,14 @@ Also asked as: Are there charges on purchasing shares? / What charges do I pay w
 ### BHA-081: Why does gold rise during wars and scares?
 Page: B58, /learn/economy/investing-outside-india-routes-and-limits
 
-Gold often rises in wars and scares because buyers turn to it when they fear for other assets: it is not anyone's debt, so it cannot default, it is held all over the world, and it can be traded in any country. Central banks and investors add to it when trust in currencies, banks or markets is shaken, as the answer on why central banks are buying so much gold explains. The rise is neither certain nor lasting: gold pays no income and also moves with interest rates and the dollar, so it can fall in a scare if rates rise or investors make a sale of it to raise cash, and it can give back a crisis gain once the fear passes, as the answer on how stocks, bonds and gold behave in a slowdown explains. In India its price also moves with the rupee, as the answer on gold and inflation explains. Gold's price in past wars is held nowhere on FinLit.
+Gold often rises in wars and scares because buyers turn to it when they fear for other assets: it is not anyone's debt, so it cannot default, it is held all over the world, and it can be traded in any country. Central banks and investors add to it when trust in currencies, banks or markets is shaken, as the answer on why central banks are buying so much gold explains. The rise is neither certain nor lasting: gold pays no income and also moves with interest rates and the dollar, so it can fall in a scare if rates rise or investors turn it into cash, and it can give back a crisis gain once the fear passes, as the answer on how stocks, bonds and gold behave in a slowdown explains. In India its price also moves with the rupee, as the answer on gold and inflation explains. Gold's price in past wars is held nowhere on FinLit.
 
 Also asked as: Why does gold rise when there is fear in markets? / Why does gold rise in a crisis? / Why do people purchase gold when they are scared?
 
 ### BHA-101: Can I lose money in a debt fund?
 Page: B92, /learn/economy/bond-arithmetic
 
-Yes: a debt fund's NAV can fall, for a day or for longer, because the bonds it owns lose value when interest rates rise or when a borrower's credit weakens or it fails to pay. A debt fund is not a deposit: it has no fixed return and no deposit insurance. The rate effect depends on duration: a fund with a modified duration of 3 falls about 3% if yields rise 1 point, as the answer on modified duration explains, and earns it back over time as its bonds pay interest and mature. A default or a rating downgrade can cut a bond's price sharply, as the answer on a downgrade from AA to A explains, and that loss can be lasting if the borrower does not pay. Liquid and overnight funds own very short-term bonds and loans, so rate moves change their NAV little, but a borrower's default can still cause a loss. Gains on debt fund units bought from 1 Apr 2023 are taxed at the slab rate, as the answer comparing a deposit, a bond and a debt fund after tax explains.
+Yes: a debt fund's NAV can fall, for a day or for longer, because the bonds it owns lose value when interest rates rise or when a borrower's credit weakens or it fails to pay. A debt fund is not a deposit: it has no fixed return and no deposit insurance. The rate effect depends on duration: a fund with a modified duration of 3 falls about 3% if yields rise 1 point, as the answer on modified duration explains, and can earn it back over time as its bonds pay interest and mature, if yields stay where they are and no borrower fails. A default or a rating downgrade can cut a bond's price sharply, as the answer on a downgrade from AA to A explains, and that loss can be lasting if the borrower does not pay. Liquid and overnight funds own very short-term bonds and loans, so rate moves change their NAV little, but a borrower's default can still cause a loss. Gains on debt fund units bought from 1 Apr 2023 are taxed at the slab rate, as the answer comparing a deposit, a bond and a debt fund after tax explains.
 
 Also asked as: Why did my debt fund lose money? / Can a debt fund lose value? / Can I lose money in a liquid fund?
 
@@ -306,3 +313,10 @@ Page: B85, /learn/economy/cyclical-industries-and-the-last-downturn
 Defence company shares tend to rise on government orders because in India the government is their main customer, so a large order fills their factories for years and shows what revenue is coming; an order book is read as revenue still to be earned. A company's order book against its yearly revenue shows how many years of work it holds: as a worked example on assumed figures, an order book of ₹60,000 crore against revenue of ₹20,000 crore a year is three years of work. Orders are paid as work is delivered, so profit comes later than the news, and delays in delivery or payment can push it later. Many defence companies are public sector undertakings, as the answer on PSU stocks explains.
 
 Also asked as: Why do defence stocks go up on new orders? / What does an order book mean for defence companies? / Why do defence shares depend on the government?
+
+### BHA-161: What is the closing auction, and how does it set a share's closing price?
+Page: B98, /learn/economy/shares-and-the-stock-market
+
+At the end of a trading day the exchange sets the closing price: for shares with futures and options, by a closing auction from 3:30 pm to 3:40 pm, and for others as the volume-weighted average price of the last 30 minutes of continuous trading. In the auction, orders are taken from 3:31 pm, order entry closes at a random moment between 3:38 pm and 3:40 pm, and the closing price is the price at which the most shares can change hands, within 3% either side of a reference price worked out from the last 15 minutes of trading; if no such price is found, the reference price itself is the closing price. Trades in the post-close session from 3:50 pm to 4:00 pm take place at that price. The rules are SEBI's: its circular of 16 Jan 2026 brought in the auction from 3 Aug 2026, and its circular of 15 Oct 2026 set these timings from 7 Dec 2026; before the auction every share's closing price was the volume-weighted average of the last 30 minutes. The closing price can differ from the last traded price, the price of the day's final trade. Expiring futures and options are not settled at the auction price: since 7 Dec 2026 their settlement price is worked out from volume-weighted average prices over the last 30 minutes of continuous trading, 3:00 pm to 3:30 pm, under the same October circular.
+
+Also asked as: How is a share's closing price calculated? / how is the closing price of a share decided / What is the closing auction session?
