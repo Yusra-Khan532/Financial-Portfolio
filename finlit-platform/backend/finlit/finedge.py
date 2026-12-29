@@ -24,6 +24,7 @@ from urllib.parse import quote as urlquote
 import httpx
 
 from .config import Settings, get_settings
+from .exchange_shares import SHARE_PARTS, provider_key
 from .share_classes import COMPANY_PARTS, company_key
 from .finedge_end import IST
 from .normalize.common import parse_date
@@ -101,6 +102,9 @@ def _p(symbol: str) -> str:
 
 def bundle_requests(symbol: str, statement: str) -> Dict[str, Tuple[str, Dict[str, Any], float]]:
     """bundle key -> (path, params, timeout seconds). `statement` is consolidated | standalone."""
+    key = provider_key(symbol)
+    if key != symbol:            # task #955: the company's statements under its other share's symbol, without that share's prices
+        return {k: v for k, v in bundle_requests(key, statement).items() if k not in SHARE_PARTS}
     key = company_key(symbol)
     if key != symbol:                 # task #956: one set of company figures for both share classes; what is the share's own stays under its symbol
         whole = bundle_requests(key, statement)

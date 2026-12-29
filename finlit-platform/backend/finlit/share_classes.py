@@ -66,6 +66,9 @@ _OF: Dict[str, Classes] = {s: r for r in ROWS for s in r.shares}
 COMPANY_KEY = {"GATECHDVR": "GATECH"}
 # What the provider answers about the company, not the share. Everything else (price, candles, dividends, bonuses, notices) stays the share's own
 COMPANY_PARTS = ("pl_annual", "bs_annual", "cf_annual", "pl_quarterly", "segments", "ratios_pr", "ratios_le", "ratios_li", "ratios_ef", "growth", "basic", "shareholding")
+# Task #955: a share the provider does not have at all (it keeps the company under the other class), so nobody else gives its count: {symbol: the price when read}
+COUNTED = {"JISLJALEQS": 23.94, "FELDVR": 1.75}
+PRICE_LOW, PRICE_HIGH = 0.6, 1.7      # a price this far from it is a bonus or split since: the count is read again
 
 EPS_WHY = ("Earnings per share here are the company's profit over all shares of both share classes at the period's end (NSE's counts). Periods without such a count, "
            "or from before a bonus or split, are blank.")
@@ -127,6 +130,19 @@ def own_count(symbol: Any, held: Dict[str, Any]) -> Dict[str, Any]:
     """For the check of share counts (sharecheck): the count this class's market value is held against is its own row's. Pure."""
     r = _OF.get(str(symbol or "").upper())
     return {**held, "cr": r.shares[str(symbol).upper()] / 1e7} if r else held
+
+
+def counted(symbol: Any) -> bool:
+    return str(symbol or "").upper() in COUNTED
+
+
+def own_value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[float]:
+    """The market value (Rs crore) of a share in COUNTED: its price x its own shares by NSE. None when the row has run out, or the price speaks of new shares. Pure."""
+    s = str(symbol or "").upper()
+    if s not in COUNTED or not isinstance(price, (int, float)) or isinstance(price, bool) or (today or datetime.now(IST).date()) > _OF[s].until \
+            or not PRICE_LOW <= price / COUNTED[s] <= PRICE_HIGH:
+        return None
+    return round(price * _OF[s].shares[s] / 1e7, 2)
 
 
 def whole_value(symbol: Any, price: Any, own_value: Any, today: Optional[date] = None) -> Optional[float]:

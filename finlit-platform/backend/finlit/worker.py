@@ -553,9 +553,12 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
 
 
 async def refresh_universe(client: FinEdgeClient, store: Store) -> int:
-    rows = await client.stock_symbols()
-    count = await store.upsert_companies(rows)
-    log.info("universe: %d companies", count)
+    from .exchange_shares import add_missing, meet
+    try:
+        count = await store.upsert_companies(await meet(store, await client.stock_symbols()))
+        log.info("universe: %d companies", count)
+    finally:
+        await add_missing(store)      # task #955: from the exchanges' own list, whether or not the provider answered
     return count
 
 
