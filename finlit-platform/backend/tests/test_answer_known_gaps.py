@@ -47,12 +47,16 @@ def test_the_day_the_page_gives_the_rates_the_answer_that_says_they_are_missing_
 
 @pytest.mark.parametrize("q", ["What is TCS's revenue?", "How much cash does TCS send abroad?", "What are the results of TCS?", "How do I transfer shares to another demat account?", "Which companies send goods abroad?"])
 def test_other_questions_are_not_about_sending_money_abroad(q):
-    assert T.asked(q) is None or q.startswith("How much cash")
+    assert T.asked(q) is None
 
 
-TAX = ["TCS on foreign remittance", "TCS rate on LRS", LRS, "How much TCS is charged on an overseas tour?", "What is the difference between TDS and TCS?", "Can I get a TCS refund?"]
+TAX = ["TCS on foreign remittance", "TCS rate on LRS", LRS, "How much TCS is charged on an overseas tour?", "What is the difference between TDS and TCS?", "Can I get a TCS refund?",
+       "How much TCS will I pay if I send \u20b912 lakh abroad?", "What is TCS in income tax?", "Can I claim back TCS?", "What is the TCS on buying a car?", "Is TCS charged on a new car?", "Does TCS apply on foreign travel?",
+       "Can I get my TCS back?", "What is tax collected at source (TCS)?", "TCS rates for FY27"]
 COMPANY = ["TCS results", "TCS share price", "TCS margin", "What tax rate does TCS pay?", "How much does TCS earn from foreign clients?", "What is TCS's credit rating?", "Did TCS revenue on overseas work grow?",
-           "What is the margin of TCS?", "Can I buy TCS shares under LRS from abroad?"]
+           "What is the margin of TCS?", "Can I buy TCS shares under LRS from abroad?",
+           "Does TCS apply for visas?", "How is TCS charged for AI work?", "How much did TCS collect in fees?", "TCS revenue from overseas", "TCS spending on travel", "TCS overseas sales growth", "Is TCS a good company?",
+           "How much cash does TCS send abroad?", "How much income tax does TCS pay?", "What is the income tax notice to TCS about?", "How does TCS rate its employees?", "Did TCS get a tax refund?", "Is TCS good for overseas clients?", "How much TCS pays in dividends", "How much TCS stock should I hold?"]
 
 
 @pytest.mark.parametrize("q,company", [*((q, False) for q in TAX), *((q, True) for q in COMPANY)])
@@ -63,6 +67,18 @@ async def test_the_tax_and_the_company_of_the_same_letters_are_told_apart(q, com
 @pytest.mark.parametrize("q", ["MCX share price", "MCX results"])          # "MCX's operating margin": the exchange rule's own words, #2900
 async def test_the_exchange_s_own_shares_and_results_stay_the_company_s(q):
     assert "MCX" in await companies.named_in(GW(), q) and T.asked(q) is None
+
+
+@pytest.mark.parametrize("q", ["How much did FIIs send abroad?", "How much do Indian IT companies send abroad?", "What is the rule for a company sending money abroad?", "How much do banks send overseas?", "How much money did Indians send abroad last year?",
+                               "How much does India send abroad under LRS?", "How much was sent abroad under LRS in FY26?", "How much can an NRI send abroad?", "What is the limit for a mutual fund sending money overseas?", "How much has India remitted overseas?"])
+def test_a_resident_individual_s_limit_is_no_answer_for_anybody_else_or_a_sum_sent(q):
+    assert T.asked(q) is None
+
+
+@pytest.mark.parametrize("q", [LRS, "What is the LRS limit?", "How much money can I send abroad in a year?", "How much can Indians send abroad each year?", "What is the RBI's limit on transferring funds overseas?", "How much does LRS allow?",
+                               "How much TCS will I pay if I send \u20b912 lakh abroad?"])
+def test_a_person_s_own_limit_is_still_answered(q):
+    assert T.asked(q) == "abroad"
 
 
 # ------------------------------------------------------------------------------------------------ commodity futures
@@ -85,7 +101,8 @@ def test_the_yearly_turnover_goes_when_the_report_no_longer_gives_it(monkeypatch
     assert D.validate(doc) == [] and "99.1%" not in D.to_text(doc) and "India's main exchange for this" in D.to_text(doc)
 
 
-@pytest.mark.parametrize("q", ["What is MCX's operating margin?", "How were MCX's results?", "What is the MCX share price?", "How do Nifty futures work?", "What are the margins of commodity chemicals makers?"])
+@pytest.mark.parametrize("q", ["What is MCX's operating margin?", "How were MCX's results?", "What is the MCX share price?", "How do Nifty futures work?", "What are the margins of commodity chemicals makers?",
+                               "How is MCX's futures volume?", "How is the turnover of futures on MCX?", "What are MCX futures volumes?", "How are MCX's contracts doing?", "What are the results of MCX in futures?"])
 def test_the_exchange_as_a_company_and_other_futures_are_left_alone(q):
     assert T.asked(q) is None
 

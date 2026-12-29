@@ -13,8 +13,10 @@ from .answerholders import _finish
 
 SCOPES = (("scope1_t", "Scope 1", "From what it burns and runs itself: furnaces, boilers, vehicles."),
           ("scope2_t", "Scope 2", "From making the electricity and heat it buys."))
+FAR = 50.0                                                 # percent: above it the two years are given and not compared, as nothing read says why
 LEVEL = 1.0                                                # percent: a smaller change is "about the same"
-_ASKS = re.compile(r"\b(?:carbon|greenhouse gas|ghg|co2)\b.{0,30}\b(?:emissions?|footprint|output)\b|\bscope (?:1|2|3|one|two|three)\b|\bemissions\b", re.I)
+_ASKS = re.compile(r"\b(?:carbon|greenhouse gas|ghg|co2)\b.{0,30}\b(?:emissions?|footprint|output)\b|\bscope (?:1|2|3|one|two|three)\b|\bemissions\b|"
+                   r"\b(?:carbon|greenhouse gas(?:es)?|ghgs?|co2)\b.{0,60}\bemit(?:s|ted|ting)?\b|\bemit(?:s|ted|ting)?\b.{0,60}\b(?:carbon|greenhouse gas(?:es)?|ghgs?|co2)\b", re.I)
 _ELSE = re.compile(r"\b(?:norms?|standards?|bs[- ]?(?:6|vi)|cafe|credits?|tax|trading|cbam|border|market|price|rules?|regulations?|targets?|net[- ]?zero|pledge|why|should i|intensity|per (?:tonne|ton|unit|rupee|crore|employee)|peers?|rivals?|industry|sector)\b", re.I)
 
 
@@ -33,10 +35,13 @@ async def read(pool: Any, sym: str) -> List[Dict[str, Any]]:
 
 
 def _report(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], str]:
-    """(the rows of the newest report that gives a scope for its own newest year, that year)."""
+    """(the rows of the newest report, its own newest year). Two different values for one scope and year in it: neither is taken."""
     for link in dict.fromkeys(r["link"] for r in rows):
         mine = [r for r in rows if r["link"] == link]
-        return mine, max(mine, key=lambda r: r["period_end"])["period"]
+        said: Dict[Tuple[str, str], set] = {}
+        for r in mine:
+            said.setdefault((r["kpi"], r["period"]), set()).add(float(r["value"]))
+        return [r for r in mine if len(said[r["kpi"], r["period"]]) == 1], max(mine, key=lambda r: r["period_end"])["period"]
     return [], ""
 
 
@@ -69,12 +74,18 @@ def emissions(sym: str, name: str, rows: Sequence[Dict[str, Any]], question: str
     doc.put("size", D.cell(size, "num", year, src))
     what = "Scope 1 and Scope 2 together" if both else dict((k, t) for k, t, _ in SCOPES)[now[0]] + " alone"
     way = ""
-    if pair and doc.cells[f"{line}.{before.lower()}"]["value"] > 0:
+    past = doc.cells[f"{line}.{before.lower()}"]["value"] if pair else 0
+    apart = bool(pair) and (past <= 0 or abs(total / past - 1) * 100 > FAR)
+    if apart:
+        then, of = _sized(past)
+        doc.put("then", D.cell(then, "num", before, src))
+    elif pair:
         doc.put("chg", D.derive("growth", "the change on the year before", [f"{line}.{year.lower()}", f"{line}.{before.lower()}"], doc.cells, "pct", f"{before} to {year}", signed=True))
         c = doc.cells["chg"]["value"]
         doc.put("by", D.cell(round(abs(c), 1), "pct", f"{before} to {year}", src))
         way = f"about the same as in {before}" if abs(c) < LEVEL else f"{{by}} {'less' if c < 0 else 'more'} than in {before}"
-    first = f"{name} emitted {{size}} {unit} of CO2 equivalent in {year}, {what}" + (f": {way}." if way else ". FinLit holds no earlier year from the same report, so it can't say whether they are falling.")
+    first = f"{name} emitted {{size}} {unit} of CO2 equivalent in {year}, {what}" + (
+        f", and {{then}} {of} in {before}. The report may count more or fewer sites in one of the years, so the two aren't compared." if apart else f": {way}." if way else ". FinLit holds no earlier year from the same report, so it can't say whether they are falling.")
     third = bool(re.search(r"\bscope (?:3|three)\b|\b3\b", question, re.I))
     first += " FinLit doesn't hold its Scope 3." if third else ""
     cols = [{"key": "name", "label": "Tonnes of CO2 equivalent", "type": "text", "priority": 1}, *([{"key": "then", "label": before, "type": "number", "priority": 2}] if pair else []),

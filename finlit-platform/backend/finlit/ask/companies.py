@@ -363,12 +363,20 @@ async def named_in(gw: Gateway, question: str, limit: int = 2, skip: Optional[st
     return [s for s in found if s != skip][:limit]
 
 
-# "TCS" is also the tax collected at source: on money sent abroad, a tour, a car. The company stands wherever its shares, results or figures do
-_TAX = re.compile(r"\bLRS\b|\bliberali[sz]ed remittance\b|\bremittances?\b|\bcollected at source\b|\bTDS\b|"
-                  r"\bTCS (?:rates?|thresholds?|refunds?|credits?|certificates?|deducted|collected|charged|levied|appl(?:y|ies|icable))\b|"
-                  r"\bTCS (?:is |be |gets? )?(?:charged |collected |levied |deducted |paid )?(?:on|for|when) (?:an? |my |the |any )?(?:foreign|overseas|international|sending|money|tours?|travel|cars?|education|remit\w*|purchases?|sales? of)\b", re.I)
+# "TCS" is also the tax collected at source: on money sent abroad, a tour, a car. A word of such a payment, of income tax or of claiming it back beside
+# TCS means the tax; "apply" or "charged" alone says nothing. The company stands wherever its shares, figures or doings do
+_PAID_ON = (r"(?:(?:an? |my |the |any |your )?(?:foreign|overseas|international) (?:tours?|travel|trips?|holidays?|remittances?|transfers?|education|stud(?:y|ies)|spend\w*|payments?|packages?|cards?)|"
+            r"(?:sending |transferring )?(?:the |my )?money (?:sent |to be sent )?(?:abroad|overseas|outside india)|(?:buying |purchas\w+ (?:of )?|sales? of |selling )?(?:an? |my |the |any )?(?:\w+ )?(?:cars?|vehicles?|suvs?)|"
+            r"(?:an? |the |my )?tours?(?: packages?)?|remit\w*)\b")
+_TAX = re.compile(r"\bLRS\b|\bliberali[sz]ed remittance\b|\bremittances?\b|\bcollected at source\b|\bTDS\b|\bincome[- ]tax\b(?! (?:notices?|demands?|cases?|disputes?|raids?|orders?|expenses?))|"
+                  r"\b(?:send\w*|sent|transfer\w*|remit\w*)\b.{0,30}\b(?:abroad|overseas|outside india)\b|"
+                  r"\bTCS rates?(?= (?:on|for|in|under|of)\b|\W*$)|\bTCS (?:thresholds?|certificates?)\b|\bTCS\b.{0,20}\brefund\w*|\brefund\w*\b.{0,20}\bTCS\b|"
+                  r"\bclaim\w*\b.{0,15}\bTCS\b|\bget\b.{0,10}\bTCS\b.{0,10}\bback\b|\bTCS\b.{0,25}\bclaim\w* (?:it )?back\b|"
+                  r"\bTCS (?:(?:is|be|gets?|will|to) ){0,2}(?:charged |collected |levied |deducted |paid |payable |due |appl(?:y|ies|icable) )?(?:on|for|to|when|if) " + _PAID_ON +
+                  r"|\b(?:I|we|buyers?|travellers?)\b.{0,25}\bpay\w*\b.{0,15}\bTCS\b(?! for)|\bhow much TCS (?:will|would|do|should|must|can|is|applies|on|to)\b", re.I)
 _TCS_ITSELF = re.compile(r"\bTCS(?:'s|\u2019s)|\btata consultancy\b|\bTCS (?:ltd|limited|shares?|stock|results?|profits?|sales|revenue|earnings|dividends?|margins?|q[1-4]|quarter\w*|market cap\w*|valuation|"
-                         r"p/?e|employees|management|ipo|buybacks?)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings|margins?|management) (?:of|at|in) TCS\b", re.I)
+                         r"p/?e|employees|management|ipo|buybacks?|spend\w*|costs?|fees)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings|margins?|management) (?:of|at|in) TCS\b|"
+                         r"\b(?:do|does|did|has|had|have|will|would|can|could|should) TCS (?:pay|paid|earn\w*|collect|spend|spent|send|sent|transfer|remit|make|made|have|report\w*|claim\w*|get|got|buy|sell|hire|bill|charge)\b", re.I)
 
 
 def _tax(question: str, symbol: str) -> bool:

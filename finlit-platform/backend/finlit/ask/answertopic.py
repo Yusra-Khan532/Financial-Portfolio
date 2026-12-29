@@ -896,10 +896,19 @@ def _mcx(question: str, levels: Sequence[str], series: Dict[str, Any]) -> Dict[s
 MAKE: Dict[str, Callable[[str, Sequence[str], Dict[str, Any]], Dict[str, Any]]] = {"crude": _crude, "small": _small, "reit": _reit, "invit": _trusts, "it": _it, "gst": _gst, "owners": _owners, "pledge": _pledge, "abroad": _abroad, "mcx": _mcx}
 
 
+# a topic's own words in a question it doesn't answer: the rule on sending money abroad is a resident individual's (not a company's, a fund's or a
+# foreign investor's, and no sum that was sent); how a contract on MCX works is not the exchange's volume, its results or anything of its own
+_NOT_THIS = {
+    "abroad": re.compile(r"\b(?:FIIs?|FPIs?|foreign (?:institutional |portfolio )?investors?|compan(?:y|ies)|corporates?|firms?|a business|businesses|start-?ups?|exporters?|importers?|banks|an? (?:\w+ )?bank|mutual funds?|"
+                         r"fund houses?|trusts?|HUFs?|NRIs?|non-residents?|government)\b|\bhow much\b(?: \w+){0,2} (?:did|do|does|has|have|had|was|were)\b(?! (?:I|we|you|one|LRS|the LRS|the limit)\b)|"
+                         r"\b(?:do|does|did|has|have) (?:India|Indians|residents)\b|\b(?:was|were|been) (?:sent|remitted|transferred)\b|\blast (?:year|quarter|month)\b", re.I),
+    "mcx": re.compile(r"\bMCX(?:'s|\u2019s)|\b(?:volumes?|turnover|results?|revenue|profits?|earnings|shares?|stock|market share|growth|open interest)\b", re.I)}
+
+
 def asked(question: str) -> Optional[str]:
     """The one topic a question is about, or None."""
     q = question or ""
-    hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q)]
+    hit = [k for k, names, wants in _ASKED if names.search(q) and wants.search(q) and not (k in _NOT_THIS and _NOT_THIS[k].search(q))]
     if hit == ["invit", "reit"]:                            # both trusts asked: _reit sets one beside the other
         hit = ["reit"]
     if _OTHER_PART.search(q):

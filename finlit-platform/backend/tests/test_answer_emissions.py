@@ -53,7 +53,36 @@ def test_years_of_two_reports_are_never_set_beside_each_other():
     assert E.emissions("X", "X Ltd", [], ASK) is None and E.emissions("X", "X Ltd", [row("energy_gj", "FY26", 1.0)], ASK) is None
 
 
-@pytest.mark.parametrize("q,yes", [(ASK, True), ("How much CO2 emissions does Tata Steel make?", True), ("What is Tata Steel's carbon footprint?", True), ("Tata Steel Scope 1 emissions", True),
+@pytest.mark.parametrize("now,then,both", [(1000000.0, 120000.0, "1 million tonnes of CO2 equivalent in FY26, Scope 1 alone, and 1,20,000 tonnes in FY25"), (50000.0, 10.0, "50,000 tonnes of CO2 equivalent in FY26, Scope 1 alone, and 10 tonnes in FY25"),
+                                           (40000.0, 90000.0, "40,000 tonnes of CO2 equivalent in FY26, Scope 1 alone, and 90,000 tonnes in FY25"), (500.0, 0.0, "500 tonnes of CO2 equivalent in FY26, Scope 1 alone, and 0 tonnes in FY25"),
+                                           (151.0, 100.0, "151 tonnes")])
+def test_a_change_above_half_is_given_as_two_figures_and_not_compared(now, then, both):
+    doc = E.emissions("X", "X Ltd", [row("scope1_t", "FY26", now), row("scope1_t", "FY25", then)], ASK)
+    assert D.validate(doc) == [] and both in first(doc) and "may count more or fewer sites in one of the years, so the two aren't compared" in first(doc)
+    assert "%" not in D.to_text(doc) and "chg" not in doc["cells"] and "FinLit holds no earlier year" not in D.to_text(doc)
+
+
+@pytest.mark.parametrize("now,said", [(150.0, "50.0% more than in FY25"), (50.0, "50.0% less than in FY25")])
+def test_a_change_of_half_is_still_told(now, said):
+    assert said in first(E.emissions("X", "X Ltd", [row("scope1_t", "FY26", now), row("scope1_t", "FY25", 100.0)]))
+
+
+def test_two_values_for_one_scope_and_year_in_one_report_are_both_left_out():
+    twice = [row("scope1_t", "FY26", 45000.0), row("scope1_t", "FY26", 47000.0), row("scope2_t", "FY26", 5000.0), row("scope1_t", "FY25", 44000.0), row("scope2_t", "FY25", 5100.0)]
+    doc = E.emissions("X", "X Ltd", twice, ASK)
+    text = D.to_text(doc)
+    assert D.validate(doc) == [] and first(doc).startswith("X Ltd emitted 5,000 tonnes of CO2 equivalent in FY26, Scope 2 alone") and "45,000" not in text and "47,000" not in text and "found no clear Scope 1 figure" in text
+    # nothing clear for the newest year: an older one is not passed off as the newest
+    assert E.emissions("X", "X Ltd", [*twice[:2], row("scope1_t", "FY25", 44000.0)], ASK) is None
+    # the earlier year unclear: no comparison
+    past = E.emissions("X", "X Ltd", [row("scope1_t", "FY26", 45000.0), row("scope1_t", "FY25", 44000.0), row("scope1_t", "FY25", 40000.0)])
+    assert D.validate(past) == [] and "FY25" not in D.to_text(past)
+    same = E.emissions("X", "X Ltd", [row("scope1_t", "FY26", 45000.0), row("scope1_t", "FY26", 45000.0)])
+    assert "45,000 tonnes" in first(same)
+
+
+@pytest.mark.parametrize("q,yes", [(ASK, True), ("How much CO2 does UltraTech emit?", True), ("How much carbon is emitted by UltraTech?", True), ("Does UltraTech emit a lot of greenhouse gases?", True), ("How much light do LEDs emit?", False),
+                                   ("Why does UltraTech emit so much CO2?", False), ("How much CO2 emissions does Tata Steel make?", True), ("What is Tata Steel's carbon footprint?", True), ("Tata Steel Scope 1 emissions", True),
                                    ("How do BS-VI emission norms affect Tata Motors?", False), ("How will the EU's carbon border tax hit Tata Steel's emissions?", False), ("What is Tata Steel's net zero target for emissions?", False),
                                    ("Compare Tata Steel's emissions with its peers", False), ("Does Tata Steel trade in carbon credits?", False), ("How wide is the scope of Tata Steel's capex?", False), ("What is a carbon credit?", False),
                                    ("What is Tata Steel's emissions intensity?", False), ("How much CO2 emissions does Tata Steel make per tonne of steel?", False)])
