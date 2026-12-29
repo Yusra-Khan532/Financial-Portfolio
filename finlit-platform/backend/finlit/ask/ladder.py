@@ -5184,10 +5184,53 @@ def _spelled_out() -> Dict[str, str]:
 
 _FIGURE_JUDGED = re.compile(r"^\s{0,3}is an? ([a-z][a-z/&' -]{0,30}?) of (?:₹\s?)?[\d.,]{1,12}(?:%| times| x)?\s(?:too |very |really )?"
                             r"(high|low|expensive|cheap|bad|good|big|small)\s{0,2}\?$", re.I)
-_DIFF_ASKED = re.compile(r"\bdifference between (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?) and (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?)\s{0,2}\?$", re.I)
+_SIDE_JUDGED = re.compile(r"^\s{0,3}(?:is|are) (?:an? )?(high|low|higher|lower) ([a-z][a-z/&' -]{0,30}?)(?: ratios?)?\s(good|bad|better|worse)\s{0,2}\?$", re.I)
+_DIFF_ASKED = re.compile(r"\bdifference between (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?) and (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?)\s{0,2}\?$|"
+                         r"^\s{0,3}how (?:is|are|does|do) (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?) (?:different from|differ from|unlike) (?:an? |the )?"
+                         r"([A-Za-z0-9+&/ -]{1,30}?)\s{0,2}\?$|"
+                         r"^\s{0,3}(?:an? |the )?([A-Za-z0-9+&/-][A-Za-z0-9+&/ -]{0,29}?) (?:vs\.?|versus) (?:an? |the )?([A-Za-z0-9+&/ -]{1,30}?)\s{0,2}\??$", re.I)
+
+
+def _asks_what(row_q: str, side: str) -> Optional[str]:
+    """For a row's question "What is <side> ...?": "" when it asks exactly the side ("What is T+0?", "What is an ETF, and ..."), the one
+    word after it when that names its kind ("What is T+0 settlement?" -> "settlement"), None for any other question. String work only:
+    the side comes from the question, so no pattern is built from it. Pure."""
+    q = " ".join(str(row_q or "").lower().split())
+    m = re.match(r"^what (?:is|are) (?:an? |the )?", q)
+    want = " ".join(str(side or "").lower().split())
+    if not m or not want or not q[m.end():].startswith(want):
+        return None
+    rest = q[m.end() + len(want):]
+    if rest[:1] in ("?", ",") or rest.startswith(" and "):
+        return ""
+    k = re.match(r"^ ([a-z]{3,20})(?:\?|,| and )", rest)
+    return k.group(1) if k else None
+
+
+def diff_sides(question: str) -> Tuple[str, str]:
+    """The two things a difference asks about, or ("", ""). Pure: tested."""
+    m = _DIFF_ASKED.search(str(question or ""))
+    if not m:
+        return "", ""
+    got = [g for g in m.groups() if g]
+    return (got[0].strip(), got[1].strip()) if len(got) == 2 else ("", "")
+
+
+def _glossary_line(side: str) -> List[str]:
+    """The Glossary's meaning of the side, as a Learn-style line with its cite, when the Glossary names it exactly; else []."""
+    from .general import meaning_of
+    t = meaning_of(side)
+    if not t:
+        return []
+    term, meaning = str(t.get("term") or side).strip(), " ".join(str(t.get("meaning") or "").split())
+    slug = str(t.get("id") or "").strip()
+    return [f"- {term}: {meaning} (FinLit Glossary: {term}, finlitventures.com/glossary/{slug})"] if slug and meaning else []
 _ENTITLED = re.compile(r"\b(?:buy|own|hold)\b[^?.]{0,40}\b(?:get|receive|qualify for|be eligible for|be entitled to)\b[^?.]{0,15}"
                        r"\b(?:dividends?|bonus(?: shares?)?|rights)\b", re.I)
-_FILLER = {"happens", "happen", "need", "needs", "want", "wants", "should", "too", "really", "exactly"}
+_FOREIGN_FLOW = re.compile(r"\b(?:FIIs?|FPIs?|foreign (?:portfolio |institutional )?investors?)\b[^?]{0,30}\b(?:buy|bought|sell|sold|invest(?:ed)?)\b", re.I)
+_FILLER = {"happens", "happen", "need", "needs", "want", "wants", "should", "too", "really", "exactly", "take", "takes", "long"}
+_TIMING_ASKED = re.compile(r"^\s{0,3}(?:how (?:long|soon|quickly)|when)\b", re.I)
+_SAME_THING = {"refund": ("unblock", "unblocked")}          # an IPO's unallotted money is unblocked: that is its refund
 
 
 def _faq_rows(pred) -> List[Tuple[str, str, str, str, str]]:
@@ -5200,6 +5243,134 @@ def _row_line(f: Tuple[str, str, str, str, str], sent: Optional[str] = None) -> 
     return _pack_line((title, path, as_of, q, first)) if first and len(first) <= 400 else []
 
 
+_WHOLE_ASKED = re.compile(r"^\s{0,3}(?:how (?:big|large) is|what is the size of|how much does) (?:india(?:'s|\u2019s)|the indian) (?:economy|gdp)\b", re.I)
+_WHOLE_SAID = re.compile(r"^(?:india(?:'s|\u2019s)\s(?:nominal\s|real\s)?(?:gdp|economy)|(?:the\s)?(?:indian\s)?economy|(?:nominal\s|real\s)?gdp)\b", re.I)
+
+
+_PER_HEAD_ASKED = re.compile(r"\b(GDP|income|GNI) per (capita|head|person)\b", re.I)
+
+
+def whole_needed(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 n1 (the coordinator, 28 Dec 2026): "How big is India's economy?" is answered only by a line whose subject is the economy or its
+    GDP; a part's figure (services' GVA) never stands for the whole asked, so it goes and the honest reply follows. Any other question: the
+    lines as they are. Pure: tested."""
+    if not _WHOLE_ASKED.match(str(question or "")):
+        return list(lines)
+    return [x for x in lines if not x.startswith("- ") or _WHOLE_SAID.match(re.sub(r"^\*\*[^*]{1,300}\*\*\s", "", x[2:]).strip())]
+
+
+def asked_clause_first(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 p: in the lead line, clauses joined by "; ", the clause that holds what was asked comes first when the first does not ("What is
+    India's forex reserve?": "Reserves were $698.59 bn on 4 Dec ...; the rupee was at ₹92.70 ..."). Words unchanged but for the two
+    clauses' first letters. Any other line: as it is. Pure: tested."""
+    from .answergeneral import asked_words_of
+    out = list(lines)
+    i = next((k for k, x in enumerate(out) if x.startswith("- ")), None)
+    if i is None:
+        return out
+    x = out[i]
+    at = _cite_at(x)
+    bold = re.match(r"^- (\*\*[^*]{1,300}\*\*\s)?", x)
+    lead, body, cite = x[:bold.end()], x[bold.end():at].strip(), x[at:]
+    parts = body.split("; ")
+    asked = {w[:5] for w in asked_words_of(question) if len(w) > 2}
+    if len(parts) < 2 or not asked:
+        return out
+    holds = lambda t: bool(asked & {w[:5] for w in re.findall(r"[a-z]{3,}", t.lower())})       # noqa: E731
+    if holds(parts[0]):
+        return out
+    k = next((j for j, t in enumerate(parts) if j and holds(t)), None)
+    if k is None:
+        return out
+    first, moved = parts[0], parts[k].rstrip(".")
+    first = first[:1].lower() + first[1:] if re.match(r"^The\s", first) else first
+    rest = [first if j == 0 else t for j, t in enumerate(parts) if j != k]
+    rest[-1] = rest[-1].rstrip(".") + "."
+    out[i] = lead + "; ".join([moved[:1].upper() + moved[1:], *rest]) + (" " + cite.lstrip() if cite else "")
+    return out
+
+
+_TERM_SAID = re.compile(r"^(?:\*\*[^*]{1,300}\*\*\s)?([A-Z][A-Za-z0-9&/+-]{1,20}(?:\s[A-Za-z0-9&/+()-]{1,20}){0,4}?)(?::\s| is | are | means )")
+
+
+def other_term_off(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 d: "What does a negative cash flow mean?" asks a meaning; a line that gives another term's meaning ("XIRR is the yearly rate
+    ...") answers something else and goes. A line naming any asked word in its term stays. Any other question: as it is. Pure: tested."""
+    from .answergeneral import asked_words_of
+    if not _MEANING_ASKED.match(str(question or "")):
+        return list(lines)
+    asked = {p[:5] for w in asked_words_of(question) for p in w.split("-") if len(p) > 2}
+    if not asked:
+        return list(lines)
+    def other(x: str) -> bool:
+        m = _TERM_SAID.match(x[2:].strip()) if x.startswith("- ") else None
+        return bool(m) and not asked & {w[:5] for w in re.findall(r"[a-z0-9]{2,}", m.group(1).lower())}
+    out = [x for x in lines if not other(x)]
+    return out if any(x.startswith("- ") for x in out) or not any(x.startswith("- ") for x in lines) else [x for x in out if not x.startswith("- ")]
+
+
+_SECTOR_RANKED = re.compile(r"^\s{0,3}(?:which|what|who) (?:are|is) (?:the )?(?:biggest|largest|top|leading|main)(?: \d{1,2})? ([A-Za-z&/ -]{2,40}?) "
+                            r"(?:companies|firms|stocks|players|makers|lenders|banks)\b", re.I)
+_NOT_SECTOR = {"listed", "indian", "india", "the", "of", "in", "and"}
+_SECTOR_SAID = {"it": ("information technology", "software", "computers"), "fmcg": ("fast moving consumer goods",),
+                "pharma": ("pharmaceuticals", "pharmaceutical"), "auto": ("automobile", "automobiles")}
+
+
+def own_sector_only(lines: Sequence[str], question: str) -> List[str]:
+    """#2900 b: "Which are the biggest IT companies in India?" is answered from the IT page or not at all: a line from another sector's page
+    (BHEL's order backlog) goes, and the honest reply follows when none is left. Any other question: as it is. Pure: tested."""
+    m = _SECTOR_RANKED.match(str(question or ""))
+    if not m:
+        return list(lines)
+    words = [w for w in re.findall(r"[A-Za-z&]{2,}", m.group(1)) if w.lower() not in _NOT_SECTOR]
+    if not words:
+        return list(lines)
+    def own(x: str) -> bool:
+        url = re.search(r"finlitventures\.com/learn/sectors/([a-z0-9/-]{2,200})", x)
+        where = " ".join([_learn_page_of(x), faq_question_of(x) or "", (url.group(1).replace("-", " ").replace("/", " ") if url else "")])
+        toks = re.findall(r"[A-Za-z&]+", where)
+        low = " " + " ".join(t.lower() for t in toks) + " "
+        def said(w: str) -> bool:                      # word sets only: no pattern is built from the question's words
+            if w.isupper():
+                hit = w in toks
+            else:
+                hit = any(t.lower() == w.lower() or (t.lower().startswith(w.lower()) and len(t) - len(w) <= 3) for t in toks)
+            return hit or any(f" {f} " in low for f in _SECTOR_SAID.get(w.lower(), ()))
+        return all(said(w) for w in words)
+    out = [x for x in lines if not x.startswith("- ") or own(x)]
+    return out if any(x.startswith("- ") for x in out) else [x for x in out if not x.startswith("- ")]
+
+
+def _learn_page_of(line: str) -> str:
+    """The Learn page a line cites ("Union Budget"), or "". Pure."""
+    m = re.search(r"\(FinLit Learn: ([^›()]{2,80}?) (?:›|·)", str(line or ""))
+    return m.group(1).strip() if m else ""
+
+
+_DOWN_WORDS = {"fall", "fell", "falling", "fallen", "drop", "dropped", "dropping", "weaken", "weakened", "weakening", "decline", "declined",
+               "slide", "slid", "slip", "slipped"}
+_WHY_MOVED = re.compile(r"^\s{0,3}why (?:did|does|do|is|has|have|was) (?:the |india(?:'s|\u2019s) )?([a-z][a-z ]{1,25}?) (fall|fell|falling|fallen|drop|"
+                        r"dropped|dropping|weaken|weakened|weakening|decline|declined|slide|slid|slip|slipped|rise|rose|rising|risen|gain|"
+                        r"gained|gaining|strengthen|strengthened|strengthening|jump|jumped)\b", re.I)
+_FUND_KIND = re.compile(r"^\s{0,3}what (?:is|are) (?:an? )?([a-z][a-z -]{1,25}?) (funds?|schemes?)\s{0,2}\?$", re.I)
+
+
+def said_with_subject(own: str, sent: str) -> str:
+    """A row's answer that does not say its subject, with it (#2900 f, g): "How much gold does the RBI hold?" answered "Worth $95.93 bn on
+    4 Dec 2026." is "The RBI's gold was worth $95.93 bn on 4 Dec 2026."; "When is the next Budget?" answered "Monday 1 Feb 2027." is "The
+    next Budget is on Monday 1 Feb 2027." Any other answer: as it is. Pure: tested."""
+    own, sent = " ".join(str(own or "").split()), str(sent or "").strip()
+    m = re.match(r"^how much ([a-z][a-z ]{1,30}?) (?:does|do) ((?:the )?[A-Za-z][A-Za-z ]{1,40}?) (?:hold|have|own|keep)\?$", own, re.I)
+    if m and re.match(r"^worth\b", sent, re.I):
+        whose = m.group(2) + ("'" if m.group(2).endswith("s") else "'s")
+        return f"{whose[:1].upper() + whose[1:]} {m.group(1)} was {sent[:1].lower() + sent[1:]}"
+    m = re.match(r"^when (?:is|are) ((?:the |an? )?[a-z0-9][a-z0-9' -]{1,40}?)\?$", own, re.I)
+    if m and re.match(r"^(?:(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\s)?\d{1,2}\s[A-Z][a-z]{2,8}\s(?:19|20)\d{2}\b", sent):
+        what = m.group(1)
+        return f"{what[:1].upper() + what[1:]} {'are' if own.lower().startswith('when are') else 'is'} on {sent}"
+    return sent
+
+
 def row_answer(question: str) -> List[str]:
     """#2900 (the coordinator, 28 Dec 2026, with #2903's and #2905's rows): wordings that miss their own Learn row reach it by one rule each.
     A figure judged ("Is a P/E of 50 too high?") reaches "Is a high P/E bad?"; a difference asked reaches each side's own "What is X ...?"
@@ -5208,23 +5379,58 @@ def row_answer(question: str) -> List[str]:
     from .answergeneral import asked_words_of
     from .asksubject import stem
     q = " ".join(str(question or "").split())
+    for asked in dict.fromkeys((q, term_plain(q))):          # the row asking this very question ("What is the cash reserve ratio now?")
+        rows = _faq_rows(lambda x, a=asked.lower(): " ".join(x.split()).lower() == a)
+        if rows:
+            sent = next(iter(sentences(rows[0][4], "A-Z₹0-9", ".!?")), "")
+            return _row_line(rows[0], said_with_subject(rows[0][3], sent))
+    m = _WHY_MOVED.match(q)
+    if m:                                                     # "Why did the rupee fall?": a reason its own page gives for that move,
+        what, down = m.group(1).strip().lower(), m.group(2).lower() in _DOWN_WORDS     # never the arithmetic of the move (#2900 d)
+        def reason(x: str) -> bool:
+            r = _WHY_MOVED.match(" ".join(x.split()))
+            return bool(r) and r.group(1).strip().lower() == what and (r.group(2).lower() in _DOWN_WORDS) == down
+        rows = _faq_rows(reason)
+        return _row_line(rows[0]) if rows else []
+    m = _FUND_KIND.match(q)
+    if m:                                                     # "What is a small-cap fund?": what small cap means, when no row names it
+        from .general import meaning_of
+        if not meaning_of(f"{m.group(1)} {m.group(2)}") and meaning_of(m.group(1)):
+            got = _glossary_line(m.group(1))
+            return ["From FinLit Learn:", *got] if got else []
     m = _FIGURE_JUDGED.match(q)
     if m:
         side = "low" if m.group(2).lower() in ("low", "cheap", "small") else "high"
         want = f"is a {side} {m.group(1).strip().lower()} bad?"
         rows = _faq_rows(lambda x: x.strip().lower() == want)
         return _row_line(rows[0]) if rows else []
-    m = _DIFF_ASKED.search(q)
-    if m:
-        got = []
-        for side in (m.group(1).strip(), m.group(2).strip()):
-            rows = _faq_rows(lambda x, s=side: bool(re.match(r"what (?:is|are) (?:an? |the )?" + re.escape(s.lower()) + r"(?:\s|\?|,)", x.lower())))
-            if not rows:
-                return []
-            got.append(_row_line(rows[0]))
+    m = _SIDE_JUDGED.search(q)
+    if m:                                      # "Is a low P/B ratio good?": the row "Is a low P/B bad?", else the P/B meaning
+        side, what = ("low" if m.group(1).lower().startswith("low") else "high"), m.group(2).strip()
+        rows = _faq_rows(lambda x, w=f"is a {side} {what.lower()} bad?": x.strip().lower() == w)
+        got = _row_line(rows[0]) if rows else _glossary_line(what)
+        return (got if got[:1] == ["From FinLit Learn:"] else ["From FinLit Learn:", *got]) if got else []
+    sides = diff_sides(q)
+    if all(sides):
+        got, kinds = [], []
+        for side in sides:
+            exact = _faq_rows(lambda x, sd=side: _asks_what(x, sd) == "")
+            near = _faq_rows(lambda x, sd=side: bool(_asks_what(x, sd)))
+            kinds.append(_asks_what(near[0][3], side) if near else "")
+            got.append((_row_line(exact[0]) if exact else [], _glossary_line(side), _row_line(near[0]) if near else []))
+        same_kind = all(kinds) and len(set(kinds)) == 1                  # "T+0 settlement" and "T+1 settlement": one kind, both rows
+        got = [(e or n) if same_kind else (e or g) for e, g, n in got]   # else the row asking exactly that thing, or its Glossary meaning
+        if not all(got):
+            return []
         if all(got):
             return ["From FinLit Learn:"] + [x for g in got for x in g if x.startswith("- ")]
         return []
+    if _FOREIGN_FLOW.search(q) and re.search(r"\blast month\b", q, re.I):
+        first = _dt.date.today().replace(day=1) - _dt.timedelta(days=1)     # the last day of last month
+        month = f"{first.strftime('%B')} {first.year}".lower()
+        rows = _faq_rows(lambda x: bool(re.search(r"\bforeign (?:portfolio |institutional )?investors\b", x, re.I)) and month in x.lower()
+                         and bool(re.search(r"\b(?:buy|bought|sell|sold)\b", x, re.I)))
+        return _row_line(rows[0]) if rows else []
     if _ENTITLED.search(q):
         rows = _faq_rows(lambda x: "record date" in x.lower() and "ex-date" in x.lower())
         return _row_line(rows[0]) if rows else []
@@ -5246,11 +5452,14 @@ def row_sentence(question: str) -> List[str]:
         if not asked & own:
             continue
         for sent in sentences(f[4], "A-Z₹0-9", ".!?"):
-            if any(not re.search(r"\b" + re.escape(n) + r"\b", sent + " " + f[3]) for n in names):
-                continue                          # a name the question gives ("Nifty 50") stands in the row
+            toks = set(re.findall(r"[A-Za-z&]{2,21}|\d{1,4}", sent + " " + f[3]))
+            if any(n not in toks for n in names):
+                continue                          # a name the question gives ("Nifty 50") stands in the row (word sets, no pattern)
             have = {stem(w) for w in re.findall(r"[a-z][a-z/&-]{1,30}", sent.lower())}
-            if asked <= have and len(sent) <= 400:
-                return _row_line(f, sent)
+            have |= {stem(k) for k, alike in _SAME_THING.items() if any(stem(a) in have for a in alike)}   # "unblocked" is the refund
+            timing = bool(_TIMING_ASKED.match(q))      # "How long does an IPO refund take?": the row's own question may name the IPO
+            if (asked <= have or (timing and asked <= have | own and asked & (have - own))) and len(sent) <= 400 and not _EXAMPLE_SAID.match(sent):
+                return _row_line(f, sent)             # the row's own question may name the subject ("IPO"); the sentence says the rest
     return []
 
 
@@ -5258,8 +5467,59 @@ def pack_answer(question: str) -> List[str]:
     """_pack_answer, then, with the explained answers on, row_sentence as the last resort (#2900)."""
     got = _pack_answer(question)
     if not got and branch_rules():
-        got = row_sentence(period_plain(question))
+        short = term_plain(question)
+        got = (_pack_answer(short) if short != question else []) or row_sentence(period_plain(question))
+    if got and branch_rules() and _WHAT_THING_ASKED.match(question or "") and not row_answer(question):
+        from .answergeneral import asked_words_of
+        from .asksubject import stem
+        own = faq_question_of(next((x for x in got if x.startswith("- ")), "")) or ""
+        words = [p for w in re.findall(r"[a-z][a-z/&+-]{1,30}", own.lower()) for p in [w, *w.split("-")] if p]
+        held = {stem(w) for w in words} | {w[:5] for w in words}
+        def about(plain: str) -> bool:                # every asked word ("small-cap": both parts) in the row's own question
+            asked = [p for w in asked_words_of(plain) if w not in _FILLER for p in (w.split("-") if "-" in w else [w]) if len(p) > 1]
+            return bool(asked) and all(stem(w) in held or w[:5] in held for w in asked)
+        if not any(about(v) for v in dict.fromkeys((period_plain(question), term_plain(period_plain(question))))):
+            got = []                                  # what a thing is, answered only by a row that asks about that thing (#2900 d, e)
     return got
+
+
+_WHAT_THING_ASKED = re.compile(r"^\s{0,3}what (?:is|are|does) (?!(?:an? |the )?(?:good|ideal|healthy|bad|right|safe|normal|high|low|fair|reasonable)\b)"
+                               r"(?![^?]{0,60}\b(?:on|in|of|for|now|today|current|latest|with)\b)(?:an? |the )?[A-Za-z][A-Za-z/&() -]{1,40}?"
+                               r"(?: mean)?\s{0,2}\?$", re.I)
+
+
+_TERM_SHORT: Dict[str, Any] = {}
+_NOW_WORD = re.compile(r"\b(?:current|latest|present)\s(?=[a-z])", re.I)
+
+
+def _term_shorts() -> List[Tuple["re.Pattern[str]", str]]:
+    """(the Glossary term's full name, its short form) for each term written "Full name (SHORT)": "cash reserve ratio" → "CRR". Read once."""
+    if "rx" not in _TERM_SHORT:
+        out = []
+        try:
+            from .pages import glossary_terms
+            for t in glossary_terms():
+                m = re.match(r"^([A-Za-z][A-Za-z' -]{3,60}?)\s\(([A-Z][A-Za-z0-9&]{1,8})\)$", str(t.get("term") or "").strip())
+                if m and " " in m.group(1):
+                    out.append((re.compile(r"\b" + re.escape(m.group(1).lower()) + r"\b", re.I), m.group(2)))
+        except Exception:  # noqa: BLE001  an unreadable Glossary shortens nothing
+            out = []
+        _TERM_SHORT["rx"] = sorted(out, key=lambda x: -len(x[0].pattern))
+    return _TERM_SHORT["rx"]
+
+
+def term_plain(question: str) -> str:
+    """The question with a Glossary term's full name in its short form and "current" or "latest" read as now (#2900: "What is the current
+    cash reserve ratio?" is "What is the CRR now?"'s question). Only for finding the pack's row; the reply's words stay the member's. Pure."""
+    q = str(question or "")
+    for rx, short in _term_shorts():
+        if rx.search(q) and not re.search(r"\b" + re.escape(short) + r"\b", q):
+            q = rx.sub(short, q, count=1)
+    return _NOW_WORD.sub("", q)
+
+
+_EXAMPLE_SAID = re.compile(r"^(?:As an? (?:worked )?example|For example|For instance|As an illustration|Illustration|In (?:SEBI's|its|the RBI's) own example|"
+                           r"Say |Suppose |Imagine )", re.I)
 
 
 def _pack_answer(question: str) -> List[str]:
@@ -5308,6 +5568,8 @@ def _pack_answer(question: str) -> List[str]:
             continue                                   # a judgement asked is answered only by an FAQ that gives one (#2900)
         judged = judged and holds_head(q, head)        # "What is a good debt-to-equity ratio?" answered by its own FAQ
         for i, sent in enumerate(sentences(a, "A-Z₹0-9", ".!?")):
+            if _EXAMPLE_SAID.match(sent):
+                continue                               # a worked example's figures are assumed, never the answer (#2900 a)
             if len(sent) > 400 or not (_HELD_FIGURE.search(sent) or (judged and i == 0)) or (rule is not None and not measure_said(rule, sent)):
                 continue                               # the asked verb or measure is in the sentence itself (point 3)
             said = re.sub(r"(?<=[a-z])-to-(?=[a-z])", " to ", sent + " " + q)      # "debt-to-equity" holds debt and equity
@@ -5346,6 +5608,9 @@ ASKED_AS: Tuple[Tuple["re.Pattern[str]", str], ...] = (
     (re.compile(r"^\s{0,3}(?:what is|where is|how much is) the rupee(?: at)?(?: against| to| versus| vs\.?) the (?:us )?dollar(?: now| today)?\s{0,3}\??$|"
                 r"^\s{0,3}what is the (?:rupee[- ]dollar|dollar[- ]rupee|usd[- /]inr) (?:rate|exchange rate)(?: now| today)?\s{0,3}\??$", re.I),
      "What is the rupee rate?"),
+    (re.compile(r"^\s{0,3}how (?:do|can) (?:i|you|we) (?:know|tell|judge|find out|check)(?: if| whether)? an? (?:share|stock) is (?:overvalued|"
+                r"expensive|overpriced)\s{0,3}\??$", re.I),
+     "Is a high P/E bad?"),                          # #2900 (a): B100's own row
     (re.compile(r"^\s{0,3}what are india(?:'s|\u2019s) (?:biggest|largest|top|main) exports\s{0,3}\??$", re.I),
      "Which are India's top 10 export products and destinations?"),
 )
@@ -6579,6 +6844,9 @@ _SOURCE_TAIL = re.compile(r"\s{1,3}(?:in|from|according to|per|by)\s{1,3}(?:the\
 _GENERAL_VERBS = {"grow", "change", "happen", "show", "expect", "help", "open", "charge", "tell"}
 
 
+_DATED_SAID = re.compile(r"\b(?:from|since|on|after|in)\s(?:\d{1,2}\s)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6}\s(?:19|20)\d{2}\b")
+
+
 def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
     """For a FAQ asking a part of the question (asks_a_part): "" when the pair answers the whole, else the later clause it leaves unanswered
     ("how reliable are the official figures?"); None when the FAQ asks no part of it. Pure: tested."""
@@ -6622,6 +6890,8 @@ def part_not_held(question: str, pair: Dict[str, str]) -> Optional[str]:
     if len(parts) == 2:                                   # a later clause the pair does not speak of is the part not held
         later = parts[1].strip()
         subj = subject(later)
+        if branch_rules() and re.match(r"(?:and\s)?when\b", later, re.I) and _DATED_SAID.search(pair.get("a") or ""):
+            return ""                                     # "when was it last changed": "6.00%, from 4 Dec 2026" says when (#2900 g)
         if subj and not any(speaks_of((pair.get("q") or "") + " " + (pair.get("a") or ""), type(subj)((w,), True)) for w in subj.words):
             return later                                  # not one of its words stands in the pair (CBK-20's band is its target: answered)
     return ""
@@ -7131,9 +7401,30 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = dated
             lines = figure_needed(sentence_leads(lines), question)                   # a sentence leads; a rate asked is a figure (p, q)
             lines = count_needed(lines, question) if not who else lines             # a count asked is a count of that thing (n)
+            lines = whole_needed(lines, question)                                   # a part's figure never stands for the whole (n1)
+            per_head = _PER_HEAD_ASKED.search(question or "")
+            if (_WHOLE_ASKED.match(question or "") and not any(x.startswith("- ") for x in lines)) or \
+                    (per_head and not any(re.search(r"\bper (?:capita|head|person)\b", x, re.I) for x in lines if x.startswith("- "))):
+                gdp = page_lead_line("What is India's GDP?")                        # the honest line, the GDP page linked under it
+                if gdp:
+                    gap_said = (f"FinLit doesn't hold India's {per_head.group(1) if per_head.group(1).isupper() else per_head.group(1).lower()} per {per_head.group(2).lower()}." if per_head
+                                else "FinLit doesn't hold the size of India's economy.")
+                    place_gap, lines, held_kept, not_asked = gap_said, ["From FinLit Learn:", gdp], True, []
+            lines = asked_clause_first(lines, question)                             # the reserves asked come before the rupee (p)
+            lines = other_term_off(lines, question)                                 # a meaning asked: another term's meaning goes (d)
+            lines = own_sector_only(lines, question) if not who else lines         # a sector's biggest come from its own page (b)
             placed = place_lines(question, lines, searched) if not who else None      # a state's economy: not held, India's after it
             if placed is not None:
                 place_gap, lines, held_kept, not_asked = placed[0], placed[1], True, []
+            row = row_answer(question) if not who and placed is None else []
+            if row and all(diff_sides(question)):      # a difference: both sides' rows side by side, as own_row_reply gives them
+                paired = own_row_reply(question)
+                if paired is not None:
+                    return paired
+            if row:                                    # a shaped question reaches its own row (or the two sides' meanings) first (#2900 c);
+                page = _learn_page_of(next((x for x in row if x.startswith("- ")), ""))     # its own page's other lines stay after it (f)
+                lines = row + [x for x in lines if x.startswith("- ") and page and _learn_page_of(x) == page and x not in row]
+                held_kept, not_asked = True, []
             not_asked = not_asked + off_subject
             if company_led and meant:                  # the meaning asked, never that company's FAQ: the Glossary's meaning and formula lead
                 lines, held_kept = meaning_formula_leads(lines, question, company_line), True
@@ -7144,6 +7435,7 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
                 kept = subject_gate(kept, question)[0] if kept and _guard_on() else kept
                 kept = figure_needed(sentence_leads(kept), question) if kept else kept   # a sentence; a rate asked is a figure, here too (#2900)
                 kept = count_needed(kept, question) if kept and not who else kept
+                kept = own_sector_only(kept, question) if kept and not who else kept
                 if kept:                               # (a series FinLit does not keep is said so, never a line that names its words)                               # the coordinator (28 Dec 2026, #2873 review, point 2): a held answer is never replaced
                     lines, not_asked, held_kept = kept, [], True
             if not_asked and not any(x.startswith("- ") for x in lines):

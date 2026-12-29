@@ -468,3 +468,125 @@ def test_an_honest_reply_with_a_meaning_under_it_still_gives_way():
     said = ("FinLit doesn't hold an explanation of a good debt-to-equity ratio.\n\n1. What it means\n- Debt-to-equity ratio (D/E): Total debt "
             "divided by shareholders' equity.")
     assert ladder.own_row_reply("What is a good debt-to-equity ratio?", said)["rung"] == "data"
+
+
+# The coordinator's #2900 list after the 40 new questions (28 Dec 2026), on the real pack and Glossary.
+
+@pytest.mark.parametrize("q", ["What is the current cash reserve ratio?", "What is the RBI's cash reserve ratio?", "What is the cash reserve ratio now?"])
+def test_the_cash_reserve_ratio_wordings_reach_the_crr_row(monkeypatch, q):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.faq_question_of(ladder.pack_answer(q)[1]) == "What is the CRR now?"
+
+
+def test_a_glossary_term_s_full_name_reads_as_its_short_form_only_to_find_the_row():
+    assert ladder.term_plain("What is the current cash reserve ratio?") == "What is the CRR?"
+    assert ladder.term_plain("What is the CRR now?") == "What is the CRR now?"
+
+
+@pytest.mark.parametrize("q,first,second", [
+    ("How is EBITDA different from net profit?", "EBITDA:", "Net income (net profit, PAT):"),
+    ("How are ETFs different from mutual funds?", "ETF (exchange-traded fund):", "Mutual fund:"),
+    ("What is the difference between T+0 and T+1?", "**What is T+0 settlement?**", "**What is T+1 settlement"),
+])
+def test_a_difference_gives_both_meanings_side_by_side(monkeypatch, q, first, second):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    facts = [x for x in ladder.row_answer(q) if x.startswith("- ")]
+    assert len(facts) == 2 and facts[0][2:].startswith(first) and facts[1][2:].startswith(second)
+
+
+def test_a_difference_never_takes_a_row_on_another_thing(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    facts = [x for x in ladder.row_answer("What is the difference between a stock and a share?") if x.startswith("- ")]
+    assert not any("buyback" in x for x in facts)                  # "What is a stock buyback ...?" is another thing
+
+
+@pytest.mark.parametrize("q,row", [
+    ("How much did FIIs buy last month?", "Did foreign investors buy or sell in"),
+    ("How do I know if a share is overvalued?", "Is a high P/E bad?"),
+    ("Why did the rupee fall?", "Why does the rupee fall when crude oil prices rise?"),
+    ("When is the next Budget?", "When is the next Budget?"),
+    ("How much gold does the RBI hold?", "How much gold does the RBI hold?"),
+])
+def test_said_not_held_though_held_reaches_its_row(monkeypatch, q, row):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    got = ladder.pack_answer(q) if "overvalued" not in q else [ladder.page_lead_line(q) or ""]
+    if "overvalued" in q:
+        assert ladder.listed_equal(q, row)
+    else:
+        assert (ladder.faq_question_of(got[1]) or "").startswith(row)
+
+
+def test_a_row_answer_without_its_subject_is_given_it():
+    assert ladder.said_with_subject("How much gold does the RBI hold?", "Worth $95.93 bn on 4 Dec 2026.") == \
+        "The RBI's gold was worth $95.93 bn on 4 Dec 2026."
+    assert ladder.said_with_subject("When is the next Budget?", "Monday 1 Feb 2027.") == "The next Budget is on Monday 1 Feb 2027."
+    assert ladder.said_with_subject("What is the repo rate now?", "6.00%, from 4 Dec 2026.") == "6.00%, from 4 Dec 2026."
+
+
+def test_a_low_or_high_ratio_judged_reaches_its_row_or_its_meaning(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.row_answer("Is a low P/B ratio good?")[1].startswith("- Price-to-book ratio (P/B):")
+    assert ladder.faq_question_of(ladder.row_answer("Is a high P/E bad?")[1]) == "Is a high P/E bad?"
+
+
+def test_a_worked_example_never_answers_and_a_refund_is_the_money_unblocked(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    pledge = ladder.pack_answer("What does promoter pledging mean?")[1]
+    assert "A promoter pledge is a promoter's shares put up as security" in pledge and "worked example" not in pledge
+    assert "unallotted money is unblocked" in ladder.pack_answer("How long does an IPO refund take?")[1]
+    assert ladder.pack_answer("What is the GST on gold?") == []            # "and GST" gives no rate: the honest line stands
+
+
+def test_what_a_thing_is_is_answered_only_by_a_row_about_that_thing(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.pack_answer("What is a small-cap fund?")[1].startswith("- Large cap, mid cap, small cap and micro cap:")
+    assert not any("small finance bank" in x for x in ladder.pack_answer("What is a small-cap fund?"))
+    assert ladder.pack_answer("What does a negative cash flow mean?") == []
+
+
+def test_another_term_s_meaning_never_answers_a_meaning_asked():
+    lines = ["From FinLit Learn:", "- XIRR is the yearly rate r that makes the dated cash flows add to zero. (x)", "- Demat account: An account. (y)"]
+    assert ladder.other_term_off(lines, "What does a negative cash flow mean?") == ["From FinLit Learn:"]
+    assert ladder.other_term_off(lines, "What is a demat account?") == ["From FinLit Learn:", lines[2]]
+    assert ladder.other_term_off(lines, "Why did the rupee fall?") == lines
+
+
+def test_a_sector_s_biggest_come_from_its_own_page():
+    it = ("- 162 listed companies are worth x. (FinLit Learn: Computers - Software & Consulting › At a glance · 1 Dec 2026, "
+          "finlitventures.com/learn/sectors/information-technology/it-services/computers#glance)")
+    bhel = ("- **Who has the biggest backlog?** BHEL. (FinLit Learn: Heavy Electrical Equipment › Questions people ask › Who · 1 Dec 2026, "
+            "finlitventures.com/learn/sectors/capital-goods/x#faq)")
+    q = "Which are the biggest IT companies in India?"
+    assert ladder.own_sector_only(["From FinLit Learn:", it, bhel], q) == ["From FinLit Learn:", it]
+    assert ladder.own_sector_only(["From FinLit Learn:", bhel], q) == ["From FinLit Learn:"]
+    assert ladder.own_sector_only(["From FinLit Learn:", bhel], "Who has the biggest backlog?") == ["From FinLit Learn:", bhel]
+
+
+def test_a_part_s_figure_never_stands_for_the_whole_economy():
+    lines = ["From FinLit Learn:", "- **How big are services?** Services produced ₹45 lakh crore of GVA. (x)", "- India's GDP was ₹82 lakh crore. (y)"]
+    assert ladder.whole_needed(lines, "How big is India's economy?") == ["From FinLit Learn:", lines[2]]
+    assert ladder.whole_needed(lines, "How big are services in India's economy?") == lines
+
+
+def test_the_clause_asked_comes_first():
+    line = ("- The rupee was at ₹92.70 a dollar on 11 Dec 2026; reserves were $698.59 bn on 4 Dec, below the $785.71 bn peak of September. "
+            "(FinLit Learn: Rupee and forex reserves › At a glance · 13 Dec 2026, z)")
+    got = ladder.asked_clause_first(["From FinLit Learn:", line], "What is India's forex reserve?")[1]
+    assert got.startswith("- Reserves were $698.59 bn on 4 Dec, below the $785.71 bn peak of September; the rupee was at ₹92.70")
+    assert ladder.asked_clause_first(["From FinLit Learn:", line], "What is the rupee rate?")[1] == line
+
+
+def test_when_it_last_changed_is_answered_by_the_date_given(monkeypatch):
+    pair = {"q": "What is the repo rate now?", "a": "6.00%, from 4 Dec 2026, after a 0.5-point rise."}
+    q = "What is the repo rate now and when was it last changed?"
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.part_not_held(q, pair) == ""
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert ladder.part_not_held(q, pair) == "when was it last changed?"      # switch off: main's reply
+
+
+@pytest.mark.parametrize("q", ["How is EBITDA different from net profit?", "Is a low P/B ratio good?", "When is the next Budget?",
+                               "What is the current cash reserve ratio?", "How much did FIIs buy last month?"])
+def test_the_new_rows_are_switch_on_only(monkeypatch, q):
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert ladder.row_answer(q) == [] or ladder.pack_answer(q) == ladder._pack_answer(q)
