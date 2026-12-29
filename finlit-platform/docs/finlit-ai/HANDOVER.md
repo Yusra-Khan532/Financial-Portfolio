@@ -8,6 +8,18 @@ workspace task **#796**: read its newest updates after this file.
 Kept by the coordinating session; it is rewritten at least once a day and after any big change, and every hourly check-in posts the live
 state to #796. The newest version on `main` wins.
 
+
+## 29 Dec 2026, 22:20 IST: company answers go live first, on a switch of their own
+
+- **Company switch:** `ask_explain_company` (migration 353, in #2921) turns the new answers on for questions about a listed company only. `ask_explain` (everything) stays off. Both are in Console, Data health, Feature switches; only the owner turns them on.
+- **#2921** at d7e7f0f5c2ddd436d13b82056b816c6352d5e2c0: code and all 210 replies read (docs/finlit-ai/measured/company-answers-210-replies.txt on its branch), checks green, approved. It lands as a MERGE commit, because #2923 is being built on it.
+- **30 Dec, after 15:31 IST, one after another:** the search team's group if the owner has said yes in their chat; the landing page's three; then ours: #2914, #2927, #2921 (merge commits), then #2923 if it is read, green and tested, else #2925 alone. Last merge by 18:30 IST. Say it on workspace #796 before and after.
+- **Then:** the owner gets the Console steps one at a time; read live company answers first where the replies say "hasn't read" or "couldn't read" (the test had no stored documents and no member login); then the comparison prompt with Multibagg.
+- **"Should I buy X?"** keeps the fixed reply under the company switch. The for-and-against document is decided after the comparison.
+- **General answers:** 40 new questions on #2923 at 1b89308b6: about 16 right, 7 wrong, 17 honest or partly answered. Causes: rows that don't exist (AI-CONTENT: money field and its own pages; C2: companies, accounts, derivatives) and older rules leading with a loosely related row (WRITER: the meaning search as a veto). The switch goes on only when 40 fresh questions read well.
+- **Live prices:** measured on 30 Dec from 09:15 IST against 29 Dec's gaps (61, 54, 44, 34 minutes); #2913 lands only if long gaps remain.
+- New migrations of ours start at 354.
+
 ## 29 Dec 2026, 19:20 IST: the order for Wednesday, and why the general answers wait (read first)
 
 Newer than the sections below where they differ.
