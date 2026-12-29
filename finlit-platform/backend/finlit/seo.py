@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
-from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, unsold_of
+from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, on_summary, unsold_of
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
@@ -1067,6 +1067,7 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         if _num(quote_.get(k)):
             out[k] = _num(quote_.get(k))
     metrics = {}
+    s = on_summary(s, no_sales_section(sections["financials"])) if isinstance(sections.get("financials"), dict) else s     # no margin without sales
     for m in s.get("keyMetrics") or []:
         if isinstance(m, dict) and m.get("key") in METRIC_NAMES and _num(m.get("value")) is not None:
             metrics[m["key"]] = {"v": _num(m["value"]), "p": m.get("period")}
@@ -1139,10 +1140,20 @@ def _term_link(tid: Optional[str], text: str) -> str:
     return f'<a href="/glossary/{_e(tid)}">{_e(text)}</a>' if tid and tid in TERMS else _e(text)
 
 
+def _with_sales(f: Dict[str, Any]) -> Dict[str, Any]:
+    """The facts without the margin and the sales growth of a company whose latest year has no revenue from operations: a kept record (seo_facts) written
+    before 29 Dec 2026 still holds them beside "no revenue from operations". The same object for every other company."""
+    y, q = f.get("years") or {}, f.get("quarter") or {}
+    none = (y.get("noSales") or {}).get(y.get("to")) or (not y and (q.get("noSales") or {}) and not q["noSales"].get("only") and not (q.get("revenue") or [0, 0])[1])
+    m = f.get("metrics") or {}
+    return {**f, "metrics": {k: v for k, v in m.items() if k not in ("operating_margin", "sales_cagr")}} if none and {"operating_margin", "sales_cagr"} & set(m) else f
+
+
 def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     """Task #663 (Phase 1 part 2): the answer-first reading and the questions people ask, in the words the crawler page uses, so the React report
     (GET /api/stocks/{symbol}/answers) and the crawler HTML say the same thing. Numbers only, each dated; never advice. Empty lists when the figures
     are not there."""
+    f = _with_sales(f)
     m, short = f.get("metrics") or {}, short_name(name)
     of = possessive(short)
     asof = say_day(_day(f.get("priceAsOf")))
@@ -1311,6 +1322,7 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     if missing:
         f = {}
     short = short_name(name)
+    f = _with_sales(f)
     m = f.get("metrics") or {}
     # task #631 DC1: the figures are dated by the quote they come from (its own day); the report's build day was used first, so a price
     # refreshed on a later day read as the build day's

@@ -192,6 +192,10 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
 - A report stored before is corrected on every read from its own lines (`sanity.no_sales_columns`: the operating profit was always worked out from
   the stated revenue, so it proves the zero). Its ratios and key figures are worked out when it is built: `python -m finlit.worker queue-no-sales
   --go` puts only the reports concerned on the low queue, once (docs/JOBS.md).
+- Since 29 Dec 2026 the ratios and key figures of such a report follow on every read too, before its rebuild (live, State Trading's page said "no
+  revenue from operations" and a net margin of 670.91%): `sanity.on_ratios` and `on_summary` run the build's own rule on what is served
+  (`Store.get_section`, the screener's figures, the page text for search engines; rule 2c alike). Debtor days and the cash conversion cycle go with
+  them, and a TTM figure goes when the last four quarters hold no sales. Stored rows and every other company's bytes stay as they are.
 - Left alone: figures of 0.01 Cr, where rounding alone can make the three lines equal (the next build settles them from the raw rows).
 
 ### 3k. The second source's total income shown as Revenue (rule 2c, task #944, 27 Dec 2026)

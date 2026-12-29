@@ -1760,6 +1760,8 @@ class Store:
         if section == "ownership":   # 23 Dec 2026 (for #899): #2457's rules on a section built before them (normalize/ownership.guard_body)
             from .normalize.ownership import guard_body as own_guard
             hit = own_guard(bytes(hit[0]), hit[1])
+        if section in ("ratios", "summary"):         # 29 Dec 2026 (#940, #944): no margin or other ratio on sales for a period without a revenue
+            hit = await Store._unsold_restated(self, symbol, statement, section, hit)
         if section in ("financials", "ratios", "summary"):
             hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
         if section in ("ratios", "summary", "financials"):      # task #935: the few companies whose share count was settled from a filing (a dictionary lookup for every other)
@@ -1771,6 +1773,40 @@ class Store:
                 except Exception:   # never fail a read over this
                     log.exception("settled share count skipped for %s", _loggable(symbol))
         return hit
+
+    _UNSOLD_SEEN: Dict[tuple, bool] = {}
+
+    async def _unsold_restated(self, symbol: str, statement: str, section: str, hit: Tuple[bytes, str]) -> Tuple[bytes, str]:
+        """A ratios or summary section of a company with a period without revenue from operations, as normalize/sanity.on_ratios and on_summary serve
+        it; the very same bytes and etag for every other company. Whether a company has such a period is read from its financials once per stored
+        version (remembered by their etag), so a read of any other company costs one small Redis field and a dictionary lookup."""
+        from .normalize import sanity
+        try:
+            try:
+                tag = await self.redis.hget(stock_key(symbol, statement), "financials:etag")
+            except aioredis.RedisError:
+                tag = None
+            if tag is not None and Store._UNSOLD_SEEN.get((symbol.upper(), statement, tag.decode())) is False:
+                return hit
+            raw = await self._section_stored(symbol, statement, "financials")
+            if raw is None:
+                return hit
+            fin = jsonx.loads(sanity.guard_body(bytes(raw[0]), raw[1])[0])
+            if len(Store._UNSOLD_SEEN) > 20000:
+                Store._UNSOLD_SEEN.clear()
+            need = Store._UNSOLD_SEEN[(symbol.upper(), statement, raw[1])] = sanity.has_unsold(fin)
+            if not need:
+                return hit
+            old = jsonx.loads(bytes(hit[0]))
+            new = (sanity.on_ratios if section == "ratios" else sanity.on_summary)(old, fin)
+            if new is old:
+                return hit
+            body = jsonx.dumps(new)
+            tag8 = hashlib.sha1(body).hexdigest()[:8]  # nosec B324 - cache validator, not security
+            return body, f'{hit[1][:-1]}-u{tag8}"' if hit[1].endswith('"') else f"{hit[1]}-u{tag8}"
+        except Exception:   # never fail a read over this: the stored bytes are served as before
+            log.exception("ratios without sales skipped for %s", _loggable(symbol))
+            return hit
 
     _LENDER_SEEN: Dict[tuple, bool] = {}
 

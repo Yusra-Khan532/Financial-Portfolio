@@ -56,6 +56,7 @@ every rebuild) and where a stored financials section is read (store.get_section)
 nightly rebuild. Kept apart from the duplicate-period check of #907 (normalize/duplicates.py, its own `blanked` list) on purpose."""
 from __future__ import annotations
 
+import copy
 import hashlib
 import logging
 import math
@@ -93,6 +94,7 @@ TINY_NOTE = "revenue below ₹0.01 crore"                                    # a
 TINY_RATIOS = "not meaningful on a revenue below ₹0.01 crore"
 # Ratio-view keys built on revenue (or on total income, which a negative revenue drags with it): blanked for a negative-revenue year
 MARGIN_KEYS = ("opm", "npm", "operating_margin", "net_margin", "pretax_margin", "ebit_margin", "ebitda_margin", "gross_margin", "asset_turnover")
+SALES_DAYS = ("debtor_days", "cash_conversion_cycle")      # days counted on sales: for a year without revenue from operations, not a negative one
 GROWTH_KEYS = {"sales_growth_latest": 1, "revenue_cagr_3y": 3, "revenue_cagr_5y": 5}   # key -> years back to its base
 
 
@@ -821,12 +823,18 @@ def withheld_of(section: Any, key: str = "withheld") -> List[Dict[str, Any]]:
     return out
 
 
+def _quarters_unsold(pl_q: Any) -> Optional[bool]:
+    """Do the last four quarters hold no revenue from operations? None when one of the four has no figure."""
+    q = list(((pl_q or {}).get("rows") or {}).get("revenue") or [])[-4:]
+    return sum(q) <= 0 and bool(no_sales_of(pl_q)) if len(q) == 4 and None not in q else None
+
+
 def no_sales_multiple(pl: Any, pl_q: Any) -> bool:
     """Rule 2b: is there no price to sales? True when the four quarters it is measured on (without four quarters: the latest year) hold no
     revenue from operations."""
-    q = list(((pl_q or {}).get("rows") or {}).get("revenue") or [])[-4:]
-    if len(q) == 4 and None not in q:
-        return sum(q) <= 0 and bool(no_sales_of(pl_q))
+    q = _quarters_unsold(pl_q)
+    if q is not None:
+        return q
     periods = list((pl or {}).get("periods") or [])
     return bool(periods) and periods[-1] in unsold_of(pl)
 
@@ -864,23 +872,25 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any], pl_q: Optio
     only = set(total_only_of(pl))
     bad = {p for p, v in zip(periods, rev) if negative(v)} | (set(none) - only)   # margins of the history: a total-only year keeps its net margin,
     off = [p in bad or p in only for p in periods]                                # which the ratio table measures on total income anyway
-    if not any(off):
+    unsold_now = bool(_quarters_unsold(pl_q))       # the last four quarters: what a TTM figure is measured on
+    if not any(off) and not unsold_now:
         return []
     touched: Dict[str, set] = {}
     hist = ratio_view.get("history") or {}
     hp, hrows = list(hist.get("periods") or []), hist.get("rows") or {}
-    for key in MARGIN_KEYS:
+    without = set(none) - only
+    for key in (*MARGIN_KEYS, *SALES_DAYS):
         row = hrows.get(key)
         if isinstance(row, list):
             for j, p in enumerate(hp):
-                if p in bad and j < len(row) and row[j] is not None:
+                if p in (without if key in SALES_DAYS else bad) and j < len(row) and row[j] is not None:
                     row[j] = None
                     touched.setdefault(key, set()).add(p)
     latest = ratio_view.get("latest") or {}
     last = periods[-1] if periods else None
-    for key in MARGIN_KEYS:
-        e = latest.get(key)
-        if isinstance(e, dict) and (e.get("period") in bad or (e.get("period") in (None, "Latest", "TTM") and last in bad)):
+    for key in (*MARGIN_KEYS, *SALES_DAYS):
+        e, years = latest.get(key), without if key in SALES_DAYS else bad
+        if isinstance(e, dict) and (e.get("period") in years or (e.get("period") in (None, "Latest", "TTM") and (last in years or unsold_now))):
             latest.pop(key)
             touched.setdefault(key, set()).add(e.get("period") or last)
     if last in bad or last in only:   # FinLit's own margins of the latest year (analytics/derived.py leaves them out): say why, present or not
@@ -895,7 +905,7 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any], pl_q: Optio
             span = int(e["period"][:-1])
         if n <= span or (isinstance(e, dict) and str(e.get("period") or "").startswith("Latest quarter")):
             continue     # too short a history, or a growth measured on quarters (derived.py's fallback), which this year's revenue is not part of
-        if off[-1] or off[-1 - span]:   # the current value or the base of this growth rate is a negative revenue, or none at all
+        if off and (off[-1] or off[-1 - span]):   # the current value or the base of this growth rate is a negative revenue, or none at all
             latest.pop(key, None)
             touched.setdefault(key, set()).add(last)
     if not touched:
@@ -908,6 +918,47 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any], pl_q: Optio
         if key not in latest:
             blanks.setdefault(key, why)
     return sorted(touched)
+
+
+def has_unsold(fin: Any) -> bool:
+    """Does a (guarded) financials section hold a year, or four last quarters, without a known revenue from operations?"""
+    pl, pl_q = (((fin or {}).get(k) or {}).get("pl") or {} for k in ("yearly", "quarterly"))
+    return bool(unsold_of(pl)) or no_sales_multiple(pl, pl_q)
+
+
+def on_ratios(view: Any, fin: Any) -> Any:
+    """A stored ratios section as served: a report built before rules 2b and 2c follows them at once (live check of 29 Dec 2026: State Trading, with "no
+    revenue from operations" in every year, still showed a net margin of 670.91%, "about 670.9 of every 100 of sales as profit"). The build's own
+    rule (blank_ratio_view) on a copy; the very same object for every other company, and for a report already built with them. `fin`: its guarded
+    financials."""
+    if not isinstance(view, dict) or not has_unsold(fin):
+        return view
+    new = copy.deepcopy(view)
+    blank_ratio_view(new, fin["yearly"].get("pl") or {}, (fin.get("quarterly") or {}).get("pl"))
+    latest = new.get("latest") or {}
+    for g in new.get("groups") or []:
+        if isinstance(g, dict) and isinstance(g.get("keys"), list):
+            g["keys"] = [k for k in g["keys"] if k in latest]
+    return view if new == view else new
+
+
+NOTE_NEEDS = {"npm": ("npm",), "sales_cagr": ("sales_cagr",), "profit_cagr": ("sales_cagr",)}      # a written finding -> the figures it quotes
+
+
+def on_summary(summary: Any, fin: Any) -> Any:
+    """The same for a stored summary: its headline figures and the written findings that rest on sales. The very same object when nothing changes."""
+    if not isinstance(summary, dict) or not has_unsold(fin):
+        return summary
+    metrics = [m for m in summary.get("keyMetrics") or [] if isinstance(m, dict)]
+    view = {"latest": {str(m.get("key")): dict(m) for m in metrics}}
+    gone = set(blank_ratio_view(view, fin["yearly"].get("pl") or {}, (fin.get("quarterly") or {}).get("pl"))) | set(view["blanks"] if "blanks" in view else ())
+    new = {**summary}
+    if metrics:
+        new["keyMetrics"] = [m for m in metrics if m.get("key") not in gone]
+    for part in ("strengths", "watchouts"):
+        if isinstance(summary.get(part), list):
+            new[part] = [n for n in summary[part] if not (isinstance(n, dict) and gone & set(NOTE_NEEDS.get(str(n.get("key")), ())))]
+    return summary if new == summary else new
 
 
 _SEEN: "OrderedDict[Tuple[str, str], Optional[Tuple[bytes, str]]]" = OrderedDict()   # (etag, day) -> None (nothing to change) or (body, etag)
