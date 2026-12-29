@@ -9,6 +9,19 @@ Kept by the coordinating session; it is rewritten at least once a day and after 
 state to #796. The newest version on `main` wins.
 
 
+## 30 Dec 2026, 05:25 IST: company answers are live behind their switch; investing questions come next (read first)
+
+Newer than the sections below where they differ.
+- **Live: c7eb851c8** since 04:48 IST (#2914, #2927, #2921, #2925). `ask_explain_company` is OFF until the owner turns it on, on the coordinator's one-at-a-time steps. `ask_explain` stays OFF.
+- **Main: aae1baf19** = 56c1493de (#2923) + #2935 (the last of the 70 company questions). All 70 are built. The website takes it when it is green and the host is calm.
+- **The owner's order, 30 Dec:** first the company questions, then the general questions on investing, funds, tax and rates (AI-CONTENT's field), then companies, accounts, sectors and derivatives (C2's field).
+- **Held: #2933 (WRITER) at ec338fa2a:** CodeQL found 3 patterns that can run slow (askedas.py:489 and :490, ladder.py:6130). It carries #2930, #2931 and #2932 (106 Learn rows). When its new head shows 0 alerts and the whole suite passes, it lands as one merge commit from 15:31 IST; then #2934 (C2, batch 25), which must merge that head first. The Learn rows never land without #2933: five question tests fail together.
+- **Before merging, read the checks of EVERY head in the group, CodeQL included.** A landing script that looked at one head only was stopped in time.
+- **Row found for 100 fresh questions:** AI-CONTENT's field 81; C2's field 72 with its batch 25 (42 before). End to end, 40 new questions: 25 right or nearly, 11 honest, 4 wrong. Target about 90, and hardly any wrong, before the owner turns on `ask_explain`.
+- **What helps:** more everyday wordings per row (up to 20), and wordings on Glossary terms. Loosening the meaning search's acceptance does not help (measured on 445 questions).
+- **Deploys wait for long jobs:** at night they follow one another (company-brief, sectors), so a merge at 02:00 went live at 04:48. No merge that would deploy between 09:15 and 15:30 IST.
+- **Today:** live prices measured from 09:15 IST (`asOf` in /api/search/live) against 29 Dec's gaps.
+
 ## 29 Dec 2026, 22:20 IST: company answers go live first, on a switch of their own
 
 - **Company switch:** `ask_explain_company` (migration 353, in #2921) turns the new answers on for questions about a listed company only. `ask_explain` (everything) stays off. Both are in Console, Data health, Feature switches; only the owner turns them on.
