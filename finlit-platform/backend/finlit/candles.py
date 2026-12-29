@@ -18,7 +18,7 @@ from datetime import date, timedelta
 from statistics import median
 from typing import Any, Dict, Iterable, List, Optional
 
-from . import finedge_end
+from . import finedge_end, share_rows
 
 log = logging.getLogger(__name__)
 
@@ -284,6 +284,7 @@ async def refresh(store, dhan, symbols: Optional[List[str]] = None, days: int = 
                 await asyncio.sleep(CALL_GAP)
                 continue
             rows = [r for r in rows if r.get("close") and r["close"] > 0 and (r.get("volume") or 0) >= 0]
+            rows = await share_rows.loaded(store, sym, rows)      # task #954: the source holds another share's rows under GATECH's id
             if not rows:
                 out["empty"] += 1
             else:
