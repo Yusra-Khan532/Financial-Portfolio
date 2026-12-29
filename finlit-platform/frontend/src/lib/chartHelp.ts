@@ -276,6 +276,7 @@ export const CHART_HELP: Record<string, ChartHelpEntry> = {
     why: "Quarterly results are the freshest evidence of how the business is doing.",
   },
 
+  "trend-total_income": trend({ title: "Total income trend", what: "Revenue and other income together, for each period. Shown where our second source gives only this total.", y: "Rupees crore.", why: "It is not the same as revenue, so the two are never compared with each other." }),
   "trend-revenue": trend({ title: "Revenue trend", what: "Total sales for each period.", y: "Rupees crore.", why: "Growing revenue is the starting point for growing profit." }),
   "trend-operating_profit": trend({ title: "Operating profit trend", what: "Profit from the core business before interest, tax and other income, for each period.", y: "Rupees crore.", why: "It shows how well the main business earns, before financing and tax effects." }),
   "trend-fcf": trend({ title: "Free cash flow trend", what: "Cash from operations minus capital spending, for each year.", x: "Financial year (annual only).", y: "Rupees crore.", why: "It is the cash left for dividends, debt repayment or buybacks." }),

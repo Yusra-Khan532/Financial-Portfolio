@@ -1,0 +1,93 @@
+The data rung's "speaks of what was asked" check (claude/learn-asked), replayed on the 623-question bank's stored replies of main run 8605 (switched off): every data-rung answer that changes. The replay has no resolved companies: a COM-bucket question names its company, and MCX is a listed company.
+
+CMD-21 [graded pass today] -> honest not-held reply
+Q: How do commodity futures on MCX work, and what are the margins?
+  OUT: - Commodity options (MCX revenue +113.7%), BSE's gain in index options (share 27.9% from 14.1%), NSE's listing on 24 Sep 2026 and steady cash and fund flows drove the sub-industry in 2026. Exchange an
+  OUT: - 4 listed exchanges are worth ₹ 9,54,955 Cr on 18 Dec 2026, NSE 70.0% of it; BSE and MCX grew Jul–Sep 2026 revenue 54.7% to ₹2,232 Cr and net profit 67.2% to ₹1,264 Cr. Size. FinLit counts 4 listed c
+
+COM-15 [graded pass today] -> honest not-held reply
+Q: How much debt does Adani Enterprises have, and can it service it?
+  OUT: - The Adani group's coal trader and incubator: coal trading (integrated resource management), mining services, airports, solar modules and wind turbines, copper, data centres and roads, the team's not
+  OUT: - The Adani group's flagship and incubator: airports, copper, mining and coal trading, data centres, roads and new energy. Worth ₹ 3,25,963 Cr, 93.0% of the industry. In Jul–Sep 2026 revenue was ₹37,2
+  OUT: - A sub-industry that is, in practice, Adani Enterprises: coal trading plus the group's new businesses. Adani Enterprises began as a coal trader ( integrated resource management) and runs mining servi
+
+MFD-20 [graded pass today] -> honest not-held reply
+Q: What is the portfolio turnover ratio, and why does it matter?
+  OUT: - The ETF portfolio shows what your ETFs hold, what they cost a year and how closely they move together. For each ETF: its holdings, its expense ratio and its price against NAV. Across them: how much 
+
+CBK-14 [graded fail today] -> honest not-held reply
+Q: How does a cut in the cash reserve ratio (CRR) affect banks and lending?
+  OUT: - What the banks have said about it. No bank's estimate of the extra provisions it expects under the expected-credit-loss rules is in FinLit's file yet. Today's cushion is known for one bank and for t
+
+M6-19 [graded gap today] -> honest not-held reply
+Q: Which sectors' valuations are highest and lowest against their own five-year history today?
+  OUT: - The median P/E is 19.5 × across the 34 utilities worth ₹100 Cr or more with four quarters of profit; Power's median is 18.4× and the water, waste and other utilities' 23.0× (prices of 20 Dec 2026). 
+
+M6-5 [graded gap today] -> honest not-held reply
+Q: Which private banks have the highest CASA ratio, and how has it changed over the last four quarters?
+  OUT: - A public sector bank in NSE's classification, worth ₹ 29,399 Cr. In Jul–Sep 2026 its interest earned rose 18.4% to ₹10,394 Cr and its net profit attributable to shareholders rose 20.6% to ₹1,486 Cr,
+
+MAC-12 [graded fail today] -> honest not-held reply
+Q: What are the big banks' year-end targets for the S&P 500 and the Nifty?
+  OUT: - The largest unlisted players. Some of India's large banks have no shares listed here. Of those with a free official filing found for this report, HSBC's India branches are the largest: deposits of ₹
+
+BNK-11 [graded pass today] -> kept lines
+Q: How should you value a bank (P/B against ROE) compared with other companies?
+  OUT: - FinLit data for 41 banks to 17 Dec 2026; official figures from the RBI and the Ministry of Finance; company statements from filings. Company figures are FinLit data for the 41 listed banks worth ₹10
+  STAYS: - The median bank trades at 9.4 × earnings and 1.1 × book with an ROE of 12.6%; ICICI Bank is at 2.85 × book, Canara Bank at 0.89 ×. Banks a
+
+CBK-16 [graded pass today] -> kept lines
+Q: How quickly do repo rate cuts reach home-loan and deposit rates?
+  OUT: - 12 terms used in this report, in plain words. Housing finance company (HFC) A lender registered with the RBI and supervised by the National Housing Bank whose main business is loans for homes. Natio
+  STAYS: - 12 terms used in this report, from pre-sales to the repo rate. Pre-sales (bookings) The value of homes or offices sold in a period, usuall
+
+CMD-17 [graded pass today] -> kept lines
+Q: How will the monsoon affect food inflation and rural demand?
+  OUT: - Other Food Products, demand and market size: Manorama Industries' revenue rose 41.9% to ₹459 Cr in Jul–Sep 2026 on demand from chocolate makers, Orkla India's 19.4% to ₹776 Cr, while EID Parry's con
+  STAYS: - How Monsoon and IMD reaches Indian companies, from FinLit's driver library, reviewed by FinLit team on 2026-12-07: channel rules, an expos
+  STAYS: - What it is: Rainfall and the India Meteorological Department's forecasts, which reach farm output, rural demand and food prices.
+
+ETF-13 [graded pass today] -> kept lines
+Q: Why have some international funds stopped taking new money in India?
+  OUT: - **What happened to children's and retirement funds?** They stopped taking new money in February 2026 and are being merged; life cycle funds replace them. Which category saves tax? ELSS, under the ol
+  STAYS: - SEBI caps Indian mutual funds' overseas investment at US$7 billion together and US$1 billion per fund house, with a separate US$1 billion 
+  STAYS: - Of the 369 ETFs in FinLit's list on 22 Dec 2026, one tracks the Nasdaq-100: the Motilal Oswal Nasdaq 100 ETF (NSE: MON100, ISIN INF247L01A
+
+FIS-01 [graded pass today] -> kept lines
+Q: What is India's fiscal deficit target for this year, and is the government on track?
+  OUT: - A Sovereign rating asks whether a government can and will pay its debts on time. The deficit matters through the debt it adds, the cost of servicing that debt and the credibility of the plan to cut 
+  OUT: - Because a sovereign rating judges whether a government can and will repay its debt on time, and the deficit is what it borrows each year. A deficit adds to debt, servicing the debt takes a share of 
+  STAYS: - ₹9.54 lakh Cr to October 2026, 56.3% of the full-year target. What is the target? 4.3% of GDP, or ₹16.96 lakh Cr, for 2026-27. Is capital 
+
+M6-10 [graded pass today] -> kept lines
+Q: Which IT services companies grew revenue fastest in the latest quarter, and which shrank?
+  OUT: - IT - Software, scale and peers: TCS is worth ₹9,02,713 Cr, 32.5% of the group, at 17.5× earnings with a 43.4% ROE; among companies worth ₹100 Cr or more the median P/E is 22.0× and the median ROE 13
+  STAYS: - IT - Software, the latest quarter in numbers: Revenue of the 23 largest reporters rose 12.8% to ₹2,45,403 Cr in Jul–Sep 2026; net profit a
+
+M6-17 [graded pass today] -> kept lines
+Q: What is the electric vehicle share of two-wheeler sales in India, and which listed companies lead it?
+  OUT: - 2/3 Wheelers, risks and who is most exposed: Margins already narrowed at all four large engine makers in Jul–Sep 2026; a post-festive slowdown, input costs, electric price competition, export market
+  STAYS: - 2/3 Wheelers, demand and market size: 33.85 lakh two-wheelers were registered in November 2026, up 28% and an all-time monthly record; ele
+  STAYS: - 2/3 Wheelers, scale and peers: Bajaj Auto earns the highest ROE of the large makers at 35.7% and TVS Motor 33.7%, while the electric-only 
+
+MFD-23 [graded pass today] -> kept lines
+Q: How are equity and debt mutual funds taxed now?
+  OUT: - A net ₹6,929 Cr, down 79% from October. Did SIPs fall? No: ₹31,965 Cr, up 8.6% from a year earlier. How large is the fund industry? ₹88.89 lakh Cr of assets at end-November 2026.
+  STAYS: - Debt funds are sorted by duration from one day (Overnight) to over 7 years (Long Term); hybrid funds by their equity share, from 10–25% to
+  STAYS: - A category fixes what a fund has to keep, so two funds with the same label can be compared; SEBI sets 13 equity, 17 debt and 7 hybrid cate
+
+PFT-13 [graded pass today] -> kept lines
+Q: How does a floating home-loan rate change when the repo rate moves?
+  OUT: - 12 terms used in this report, in plain words. Housing finance company (HFC) A lender registered with the RBI and supervised by the National Housing Bank whose main business is loans for homes. Natio
+  STAYS: - 12 terms used in this report, from pre-sales to the repo rate. Pre-sales (bookings) The value of homes or offices sold in a period, usuall
+
+TRD-12 [graded pass today] -> kept lines
+Q: How are FIIs positioned in index futures and options?
+  OUT: - Exchange and Data Platform, Growth drivers: Index options and the contest for share. Index options earn NSE and BSE most of their revenue. SEBI limited each exchange to one weekly benchmark index op
+  OUT: - A bought option can lose at most its premium; a sold option can lose far more than the premium received, which is why SEBI's rules add margin on short options. A Bull call spread and an Iron condor 
+  STAYS: - FIIs bought a net ₹1,35,911.86 Cr in November 2026 while DIIs sold ₹61,084.83 Cr; both pages show such flows day by day with their history
+
+BND-18 [graded partial today] -> kept lines
+Q: Compare a bank fixed deposit, a corporate bond and a debt fund after tax.
+  OUT: - Deals, mergers, demergers and IPOs: FinLit's file holds no dated corporate actions for banks (mergers, demergers, stake sales, IPOs); they need the exchanges' corporate-action filings in the fact bu
+  STAYS: - 12 terms used in this report, from net interest margin to expected credit loss. Net interest income Interest a bank earns on loans and bon

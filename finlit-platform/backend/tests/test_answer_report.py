@@ -20,7 +20,8 @@ def first(doc):
 
 
 @pytest.mark.parametrize("sym, name, q, start", [
-    ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN, "Sun Pharma's US sales fell 8.2% in dollars, to $455 million, in Jul\u2013Sep 2026; its sales of medicines in India rose 17.3%. FinLit holds no reason for the fall."),
+    ("SUNPHARMA", "Sun Pharmaceutical Industries", SUN,          # the coordinator, 28 Dec 2026, point 10: the year asked is not held, said first, then the quarter
+     "FinLit doesn't hold Sun Pharma's US sales for the full year. In Jul\u2013Sep 2026 they fell 8.2% in dollars, to $455 million; its sales of medicines in India rose 17.3%. FinLit holds no reason for the fall."),
     ("LT", "Larsen & Toubro", LT, "Larsen & Toubro's order book of \u20b98,53,514 crore is 3.0 times its FY26 sales"),
     ("INFY", "Infosys", "What is Infosys' guidance?", "On 23 Oct 2026 Infosys cut its FY27 growth guidance to 1\u20132% from 1.5\u20133%."),
     ("MARUTI", "Maruti Suzuki India", "What is Maruti's market share?", "Maruti Suzuki India is India's largest carmaker, with 40.2%")])
