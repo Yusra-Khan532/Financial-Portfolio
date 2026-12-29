@@ -76,7 +76,7 @@ ROWS: Dict[str, Settled] = {
                    link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
     # "the allotment of 96840000 Equity Shares ... 5 new for every 1 existing": 1,93,68,000 before, 11,62,08,000 after; bonus, record date 8 Dec. The filing
     # names the new shares only, the total is theirs and the ones they were given on. Shown in the lists: 408 Cr at 45.15
-    "CKKRETAIL": Settled(full=116208000, ex=date(2026, 12, 8), what="bonus", day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
+    "CKKRETAIL": Settled(top=52.27, full=116208000, ex=date(2026, 12, 8), what="bonus", day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
                          link="https://nsearchives.nseindia.com/corporate/CKKRETAIL_09122026125048_Outcome.pdf"),
     # Sobhagya Mercantile (BSE only): "has approved the allotment of 10,39,90,000 Equity Shares ... 10 for every 1 existing", record date 18 Dec: 1,03,99,000
     # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
@@ -158,6 +158,13 @@ def high_words(symbol: Any, act: str) -> str:
 YIELD_OUT = "The dividend yield is not shown: the dividends were paid on the shares before the {}."
 
 
+def no_dividend(entry: Any) -> bool:
+    """A yield of exactly 0: no dividend in the last 12 months, true on any share count, so it stays (28 Dec 2026: four companies that paid none said
+    their dividends "were paid on the shares before" the bonus). `entry`: the figure, or a ratio view's {"value": ...}. Pure."""
+    v = entry.get("value") if isinstance(entry, dict) else entry
+    return v is not None and v == 0
+
+
 def on_financials(fin: Dict[str, Any], symbol: Any) -> None:
     """The words beside earnings per share, on the accounts of a company they concern, and `perShareOld`, which is what a reader asks (never the words)."""
     act = per_share_old(symbol, accounts_count(fin))
@@ -210,7 +217,7 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
         if not (year or q).get("high" if year else "high52"):
             prof["perShareNote"] = high_words(symbol, words)
         for m in summary.get("keyMetrics") or []:
-            if isinstance(m, dict) and m.get("key") == "dividend_yield":
+            if isinstance(m, dict) and m.get("key") == "dividend_yield" and not no_dividend(m):
                 m["value"] = None
     return True
 
@@ -222,7 +229,7 @@ def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[dat
     if got is None:
         return
     words_ = per_share_old(symbol, count)
-    if words_:
+    if words_ and not no_dividend((view.get("latest") or {}).get("dividend_yield")):
         view.setdefault("latest", {}).pop("dividend_yield", None)
         view.setdefault("blanks", {})["dividend_yield"] = YIELD_OUT.format(words_)
     cap, _, words = got
@@ -256,7 +263,7 @@ def on_parts(profile: Dict[str, Any], quote: Dict[str, Any], ratios: Dict[str, A
             if latest.get(k) is not None:
                 latest[k], blanks[k] = None, REWORK
     act = per_share_old(symbol, profile.get("accountsShares"))
-    if act:
+    if act and not no_dividend(latest.get("dividend_yield")):
         latest["dividend_yield"], blanks["dividend_yield"] = None, YIELD_OUT.format(act)
     ratios.update(latest=latest, blanks=blanks)
     return act
@@ -304,7 +311,7 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
         elif source == "checking":
             on_ratios(new, symbol, price, today)
         words_ = per_share_old(symbol, (summ.get("profile") or {}).get("accountsShares"))
-        if words_:
+        if words_ and not no_dividend(latest.get("dividend_yield")):
             latest.pop("dividend_yield", None)
             new.setdefault("blanks", {})["dividend_yield"] = YIELD_OUT.format(words_)
     if new == old:
