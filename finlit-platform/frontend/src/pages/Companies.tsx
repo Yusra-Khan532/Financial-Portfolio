@@ -66,7 +66,7 @@ export function CompaniesPage() {
             aria-label={`Find a company starting with ${one.toUpperCase()}`} aria-controls="cx-list" />
           {needle && <span className="faint" role="status">{shown.length.toLocaleString("en-IN")} of {rows.length.toLocaleString("en-IN")}</span>}
         </div>}
-        {one && <ul className="cx-list" id="cx-list">{shown.map((r) => <li key={r.symbol}><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{displayName(r.name)} <span className="faint">({r.symbol})</span></Link>{r.sector && <span className="faint"> · {capFirst(r.sector)}</span>}</li>)}</ul>}
+        {one && <ul className="codir-list" id="cx-list">{shown.map((r) => <li key={r.symbol}><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{displayName(r.name)} <span className="faint">({r.symbol})</span></Link>{r.sector && <span className="faint"> · {capFirst(r.sector)}</span>}</li>)}</ul>}
         {one && rows.length > 0 && needle && !shown.length && <p className="faint">No company starting with {one.toUpperCase()} matches “{q.trim()}”.</p>}
         {one && !rows.length && !idx.isLoading && !idx.isError && <div className="state"><h2>No companies start with {one.toUpperCase()}</h2><p><Link to="/companies">Back to all letters</Link></p></div>}
       </div>

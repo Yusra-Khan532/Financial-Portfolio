@@ -18,6 +18,7 @@ import "../styles/mf.css";
 import "../styles/mfinsights.css";
 import { ChartZoom } from "../components/ChartZoom";
 import { capFirst } from "../lib/dots";
+import { touchWords } from "../lib/touchWords";
 
 const LEAD = "Where India's fund money sits and where it moved last month, from AMFI's monthly report.";
 
@@ -251,7 +252,7 @@ function TrendChart({ s, kind, text, axis, label }: { s: LineSeries; kind: "area
       )}
       <div className="mf-tip sr-tip" aria-live="polite">
         {at != null ? <span><b>{monthLabel(s.t[at])}</b> {text(s.v[at])}</span>
-          : <span className="faint">{s.t.length} months, {monthLabel(s.t[0])} to {monthLabel(s.t[s.t.length - 1])}. Point at the chart, or focus it and use the arrow keys.</span>}
+          : <span className="faint">{s.t.length} months, {monthLabel(s.t[0])} to {monthLabel(s.t[s.t.length - 1])}. {touchWords("Point at the chart, or focus it and use the arrow keys.")}</span>}
       </div>
     </div>
   );
@@ -319,7 +320,7 @@ function FlowsByGroup({ d }: { d: InsightsOk }) {
           );
         })}
       </ul>
-      <p className="faint mf-fine">Money put in minus money taken out during the month: right and green, more came in; left and red, more went out.</p>
+      <p className="faint mf-fine">Money put in minus money taken out during the month: right and green, more came in; left and red, more went out. Equity here counts every equity scheme AMFI lists, close-ended and interval schemes too; SIP Pulse counts open-ended equity funds only, so its figure differs a little.</p>
       </ChartZoom>
     </section>
   );

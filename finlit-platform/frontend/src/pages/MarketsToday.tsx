@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type Glossary } from "../lib/api";
-import { useIndices } from "../lib/indices";
+import { olderDate, useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
 import { srcText } from "../lib/flowsMath";
@@ -92,7 +92,7 @@ function IndexChips() {
     <p className="mkt-ixh">Day range under each index<Info g={TIP.range} /></p>
     <div className="mkt-hs" role="list" aria-label="Indices">
       {rows.map((x) => { const p = x.high != null && x.low != null && x.close != null && x.high > x.low ? ((x.close - x.low) / (x.high - x.low)) * 100 : 50;
-        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
+        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}{olderDate(ix.data, x) && ` · ${dm(olderDate(ix.data, x)!)}`}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
           <span className={"mkt-pill sm" + tone(x.changePct)}>{sgn(x.changePct)}</span>
           {x.high != null && x.low != null && <><span className="mkt-rng" aria-hidden="true"><i style={{ left: `${Math.max(0, Math.min(100, p)).toFixed(0)}%` }} /></span>
             <span className="mkt-rngl num" aria-label={`Day range ${nf(x.low, 0)} to ${nf(x.high, 0)}`}><span>{nf(x.low, 0)}</span><span>{nf(x.high, 0)}</span></span></>}</div>; })}
@@ -117,7 +117,7 @@ function MoodCard() {
       <div className="mkt-mh"><b>{sold} of {total} {total === 1 ? "industry" : "industries"} below trend</b><span className="mkt-badge">Sector Pulse</span></div>
       <div className="mkt-bar" aria-hidden="true">{seg.map(([l, n, c]) => n ? <i key={l} style={{ width: `${(n / total) * 100}%`, background: c }} /> : null)}</div>
       <div className="mkt-lg">{seg.map(([l, n, c]) => <span key={l}><i style={{ background: c }} />{l} {n}</span>)}</div>
-      <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close</p>
+      <p className="mkt-note">Bouncing now: {bouncing.length ? bouncing.join(", ") : "none"} · NSE, {d.date_label ?? dm(d.date)} close · Updated every morning, with the last close</p>
     </Link>
   );
 }
@@ -176,7 +176,8 @@ function ResultsWeek() {
     <div className="mkt-list">
       {days.map((d) => <Link key={d.date} to={`/results?day=${d.date}`} className="mkt-row">
         <span className="mkt-rm"><b>{dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(new Date(d.date + "T00:00:00"))}</b>
-          <small>{d.names.slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
+          {/* task #660 (P18): company names, never codes alone */}
+          <small>{(d.companies ?? d.names).slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
         <span className="mkt-rv"><b className="num">{d.n}</b><small>{d.n === 1 ? "company" : "companies"}</small></span></Link>)}
     </div>
   );

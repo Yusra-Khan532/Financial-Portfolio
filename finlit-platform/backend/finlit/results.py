@@ -42,7 +42,7 @@ from .errortrack import SCOPE_NOTE
 from .normalize.duplicates import guard_quarterly_pl
 from .screener.compute import quarter_block
 from .screener.data import get_table
-from .normalize.sanity import NEGATIVE_NOTE, NOT_MEANINGFUL, negative   # task #789
+from .normalize.sanity import NO_SALES_NOTE, TINY_NOTE, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_ratio, ratios_why, total_only_text   # task #789
 from .result_verdicts import add_verdicts, industries, verdict_counts
 
 log = logging.getLogger("finlit.results")
@@ -113,7 +113,10 @@ def not_judged_why(r: dict) -> Optional[str]:
     if r.get("verdict") or not r.get("hasNumbers"):
         return None
     if r.get("ratiosWhy"):   # task #789: a negative revenue as reported gives no revenue growth or margin to judge
-        return "Negative revenue as reported by the company"
+        if r.get("revenueRule") == TOTAL_ONLY:
+            return "Only total income is known"
+        return {NO_SALES_NOTE: "No revenue from operations", TINY_NOTE: "Revenue below ₹0.01 crore"}.get(
+            str(r.get("revenueNote")), "Negative revenue as reported by the company")
     if r.get("revenueYoY") is None and r.get("profitYoY") is None:
         return "No year-ago figures"
     if r.get("profitYoY") is None:
@@ -321,9 +324,11 @@ def build_row(sym: str, decl: Decl, base: dict, m: Dict[str, Optional[float]], e
         "lastCheckedAt": (light or {}).get("checkedAt") if status == "awaiting" else None,
         "providerLatest": (light or {}).get("providerLatest") if status == "awaiting" else None,
     }
-    if has_numbers and negative(rev):   # task #789: revenue shown as reported; its growth, the margins and what they feed are not meaningful
+    if has_numbers and rev is None and m.get("q_total_only") is not None:   # task #944: only the total income is known
+        row.update(totalIncome=_r(m["q_total_only"]), revenueNote=total_only_text({"totalIncome": m["q_total_only"]}), ratiosWhy=TOTAL_ONLY_RATIOS, revenueRule=TOTAL_ONLY)
+    if has_numbers and (no_ratio(rev) or m.get("q_no_sales")):   # task #789: revenue shown as reported; its growth, the margins and what they feed are not meaningful
         row.update(revenueYoY=None, revenueQoQ=None, opm=None, npm=None, npmChange=None, gap=None, flagged=False,
-                   revenueNote=NEGATIVE_NOTE, ratiosWhy=NOT_MEANINGFUL)
+                   **dict(zip(("revenueNote", "ratiosWhy"), ratios_why(rev, m.get("q_no_sales")))))
     if has_numbers:
         g = opg if opg is not None else {}
         if op is None:
@@ -1321,7 +1326,7 @@ def calendar_days(decls: Dict[str, Dict[str, Decl]], entries: Dict[str, "Entry"]
         # Task #710 (pack 04 §6): the day's state: figures in (green), meeting held but figures not out (amber), meeting ahead (blue)
         fut = day > today
         declared = 0 if fut else sum(1 for r in rows if r["status"] == "declared")
-        out.append({"date": iso, "n": len(rows), "names": [day_label(r) for r in big], "due": fut, "quarter": qk,
+        out.append({"date": iso, "n": len(rows), "names": [day_label(r) for r in big], "companies": [r.get("name") or day_label(r) for r in big], "due": fut, "quarter": qk,
                     "declared": declared, "awaiting": 0 if fut else len(rows) - declared, "dueN": len(rows) if fut else 0})
     return out
 

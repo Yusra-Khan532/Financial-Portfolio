@@ -31,6 +31,7 @@ import { AssumptionsPanel, EpsFormula, GuessEps, MethodsPanel, ModelNote, YearTa
 import { Switcher, initials } from "./Switcher";
 import { Select, Tip } from "./ui";
 import "./studio.css";
+import { touchWords } from "../lib/touchWords";
 
 const LINKS = (sym?: string): [string, string][] => [["Company report", sym ? `/stocks/${encodeURIComponent(sym)}` : "/research"], ["Compare", "/compare"], ["DCF calculator", "/dcf-calculator"]];
 
@@ -52,15 +53,15 @@ function Intro({ sym, name }: { sym?: string; name?: string | null }) {
 function Questions() {
   const { pathname } = useLocation();
   const faq = faqForPath(pathname);
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set());   // task #660 (M16): each question opens on its own, so the one you tap never moves
   if (!faq) return null;
   return (
     <div className="fcs-card fcs-pad24 fcs-faqs" id="faq">
       <h2 className="fcs-h2 fcs-mb8">Questions</h2>
       {faq.items.map((it, n) => (
         <div key={it.q} className="fcs-faq">
-          <button type="button" className="fcs-acc" aria-expanded={open === n} aria-controls={`fcs-faq-${n}`} onClick={() => setOpen(open === n ? null : n)}>{it.q}<span aria-hidden="true">{open === n ? "−" : "+"}</span></button>
-          {open === n && <div id={`fcs-faq-${n}`} className="fcs-faq-a"><FaqAnswer text={it.a} /></div>}
+          <button type="button" className="fcs-acc" aria-expanded={open.has(n)} aria-controls={`fcs-faq-${n}`} onClick={() => setOpen((s) => { const k = new Set(s); if (!k.delete(n)) k.add(n); return k; })}>{it.q}<span aria-hidden="true">{open.has(n) ? "−" : "+"}</span></button>
+          {open.has(n) && <div id={`fcs-faq-${n}`} className="fcs-faq-a"><FaqAnswer text={it.a} /></div>}
         </div>
       ))}
       <p className="fcs-hint fcs-mt8"><Link to={`/faq#${faq.id}`} className="fcs-lnk">All FAQs</Link></p>
@@ -249,7 +250,7 @@ export function OutlookPage() {
             <button key={m.key} type="button" className={`fcs-lg${hoverMethod === m.key ? " on" : ""}`} onMouseEnter={() => setHoverMethod(m.key)} onMouseLeave={() => setHoverMethod(null)} onFocus={() => setHoverMethod(m.key)} onBlur={() => setHoverMethod(null)}><i style={{ background: m.color }} />{m.label}</button>
           ))}</div>
         )}
-        <div className="fcs-hint fcs-mt8">Hover the chart to read any year. {mode === "own" ? "Change your numbers on the right." : "Hover a method to see its own line."}</div>
+        <div className="fcs-hint fcs-mt8">{touchWords("Hover the chart to read any year.")} {mode === "own" ? "Change your numbers in the “Your assumptions” boxes." : touchWords("Hover a method to see its own line.")}</div>
         {mode !== "own" && g && g.clipped.length > 0 && <div className="fcs-hint fcs-mt4">The range for {g.clipped.join(", ")} goes beyond the chart; see the table.</div>}
         {mode !== "own" && noRange.length > 0 && <div className="fcs-hint fcs-mt4">No range for {noRange.map((r) => r.y).join(", ")}: {noRange[0][`${metric}Why` as const]}</div>}
       </div>

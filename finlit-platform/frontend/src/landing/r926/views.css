@@ -116,3 +116,6 @@ html.lp926 {
 html.lp926[data-theme="light"] body main .rd-dsc:not(.rd-bar, .rd-in) { opacity: 1; }
 html.lp926[data-theme="dark"] body main b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
 html.lp926[data-theme="dark"] body #cmphub#cmphub :is(.ch-th .ch-fl, .ch-vs b) { background: var(--l926-chip); }
+
+/* task #660 (X6): at 320 px the headline's second line, kept in one piece, was 7 px wider than the screen on each side */
+@media (max-width: 345px) { html.lp926 h1.ui-title--marketing em { white-space: normal; } }

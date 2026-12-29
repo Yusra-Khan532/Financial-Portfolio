@@ -54,8 +54,8 @@ def _f(x: Any) -> Optional[float]:
 
 
 def parse(body: bytes, exch: str, day: date) -> Dict[str, dict]:
-    """The file's share rows: {NSE symbol | BSE scrip code: {"open", "high", "low", "close", "volume", "series", "last"}} ("last": the
-    last trade of the day, which is not the official close). Only rows dated `day` with a close
+    """The file's share rows: {NSE symbol | BSE scrip code: {"open", "high", "low", "close", "volume", "series", "last", "prev"}} ("last": the
+    last trade of the day, which is not the official close; "prev": the previous session's close). Only rows dated `day` with a close
     above zero; for NSE the best series of each symbol. A file of another day raises ValueError (an exchange sometimes serves yesterday's file)."""
     if body[:2] == b"PK":
         with zipfile.ZipFile(io.BytesIO(body)) as z:
@@ -90,7 +90,7 @@ def parse(body: bytes, exch: str, day: date) -> Dict[str, dict]:
         vol = _f(r.get("TtlTradgVol"))
         out[key] = {"open": _f(r.get("OpnPric")), "high": _f(r.get("HghPric")), "low": _f(r.get("LwPric")), "close": close,
                     "volume": int(vol) if vol is not None and vol >= 0 else None, "series": series,
-                    "last": _f(r.get("LastPric"))}
+                    "last": _f(r.get("LastPric")), "prev": _f(r.get("PrvsClsgPric"))}
     if not out and seen_day and seen_day != day.isoformat():
         raise ValueError(f"the {exch} file is for {seen_day}, not {day.isoformat()}")
     return out
@@ -192,6 +192,13 @@ async def load(store, day: date, get: Optional[Getter] = None, only: Optional[Li
                     [(sym, day, r["open"], r["high"], r["low"], r["close"], r["volume"], exch) for sym, r in pick])
             out[exch] = {"status": "loaded", "rows": len(rows), "companies": len(pick)}
             out["written"] += len(pick)
+            if exch == "NSE":                 # task #660 (W8): the ETFs' closes are in the same file; their own job can wait hours for its turn
+                try:
+                    from .etf import official_closes
+                    if n := await official_closes(store, day, rows):
+                        out[exch]["etfs"] = n
+                except Exception:             # noqa: BLE001 - the ETF job brings them later; the shares' closes are stored all the same
+                    log.warning("end-of-day %s: the ETFs' closes were not taken from the file", day, exc_info=True)
             try:
                 await store.redis.set(DONE_KEY.format(day=day.isoformat(), exch=exch), len(pick), ex=DONE_TTL)
             except Exception:             # noqa: BLE001 - the probe then asks once more; the closes are stored all the same

@@ -9,13 +9,13 @@ import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { fmtDate, nf } from "../lib/format";
 import { Radar } from "../charts/Radar";
-import { CompareBar } from "../components/CompareBar";
+import { CompareBar, CrossMark } from "../components/CompareBar";
 import { METRICS, distOf, fmt, percentile, useUniverse, type Dist, type NumKey, type Row } from "../lib/screener";
 import { ChartHelp } from "../components/ChartHelp";
 import { CompareCustom } from "../components/CompareCustom";
 import { decodeKeys, encodeKeys } from "../lib/compareSets";
 import { DiversificationCard } from "../components/diversification/DiversificationCard";
-import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, trendText } from "../lib/scorePrism";
+import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, trendPos, trendText } from "../lib/scorePrism";
 import { trendWord } from "../lib/scoreScreen";
 import { CoLogo } from "../components/CoLogo";
 import { PrismBadge } from "../components/ScoreBadge";
@@ -53,11 +53,6 @@ const LETTER = ["A", "B", "C", "D"];
 const KEY_WHY = { good: "Green: the company beats 67% or more of companies on this measure, so it is among the stronger third. Better means lower for debt and P/E, higher for everything else.",
   mid: "Amber: the company beats 34 to 66% of companies on this measure, around the middle.", poor: "Red: the company beats 33% or fewer of companies on this measure, so it is among the weaker third." };
 const NO_FIGURE = "No figure (grey): this company has not reported this measure, so it is left out of the chart and not counted as zero.";
-
-function Ring({ v, band }: { v: number | null; band: string | null }) {
-  const C = 2 * Math.PI * 34;
-  return <div className={"cr " + (band || "")}><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--s3)" strokeWidth="8" /><circle className="ring-in" cx="42" cy="42" r="34" fill="none" stroke="var(--gold)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${(C * (v ?? 0)) / 100} ${C}`} transform="rotate(-90 42 42)" /></svg><b>{v ?? "—"}</b></div>;
-}
 
 const TECH_LABEL = { st: "Short-term technical", lt: "Long-term technical" } as const;
 
@@ -155,7 +150,7 @@ export function Compare() {
             {picked.length >= 2 && <div className="cmp-acts"><button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }}><Icon name="spark" />Copy link</button></div>}</div>
           {isLoading ? <div className="skeleton" style={{ height: 90 }} /> : (
             <>
-              <CompareBar rows={rows} listed={data?.listed} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
+              <CompareBar rows={rows} listed={data?.listed} chipsBelow={showPeer} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
               {!has("gold") && <p className="cb-gold"><Icon name="lock" /> Compare up to 4 companies at once with <button className="alx-link" onClick={() => upgrade("gold", "Comparing up to four companies comes with the Gold plan.")}>Gold</button>.</p>}
             </>)}
         </div>
@@ -166,7 +161,7 @@ export function Compare() {
             <ul className="cmp-peer-cos">{picked.map((r, i) => (
               <li key={r.symbol} className={"cmp-chip c" + i}>
                 <i className={"mk k" + i} aria-hidden="true" /><span title={r.name || r.symbol}>{r.name || r.symbol}</span>
-                <button type="button" aria-label={`Remove ${r.name || r.symbol} from the comparison`} title="Remove" onClick={() => setIds(ids.filter((x) => x !== r.symbol))}>×</button>
+                <button type="button" aria-label={`Remove ${r.name || r.symbol} from the comparison`} title="Remove" onClick={() => setIds(ids.filter((x) => x !== r.symbol))}><CrossMark /></button>
               </li>))}
             </ul>
           </div>
@@ -190,7 +185,7 @@ export function Compare() {
                   <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}<small>/100</small></b></div></div>
                 </Gate>}
                 {showPrism && <div className="cc-scores">{(hasPrism(r)
-                  ? <div className="cc-s cc-prism"><Ring v={Math.round(r.prism_final as number)} band={toneOf(r.prism_final)} /><div><span className="label">FinLit Prism</span><PrismBadge score={r.prism_final as number} label={r.prism_label} provisional={r.prism_status === "PROVISIONAL"} of100 />{r.prism_status && r.prism_status !== "RATED" && r.prism_status !== "PROVISIONAL" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
+                  ? <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span>{" "}<PrismBadge score={r.prism_final as number} label={r.prism_label} provisional={r.prism_status === "PROVISIONAL"} of100 />{r.prism_status && r.prism_status !== "RATED" && r.prism_status !== "PROVISIONAL" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
                   : <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism score"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
                 {/* task #165: all three scores in the card: the Prism (fundamental) score and its two technical readings beside it, -100 to +100 */}
                 <ul className="cc-tech" aria-label={`${r.name || r.symbol}: technical scores`}>{PRISM_TREND.map((t) => { const n = r[t.col]; return (

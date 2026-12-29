@@ -5,6 +5,7 @@
 import { HScroll } from "../components/HScroll";
 import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCloseOutside } from "../lib/closeOutside";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Plain } from "../components/Plain";
 import { Icon } from "../lib/icons";
@@ -164,6 +165,7 @@ export function ScreenerPro() {
   const [folds, setFolds] = useState<Record<string, boolean>>({});
   const [ptab, setPtab] = useState<PanelTab>("rules");   // task #243 (pack S): the left panel's three tabs, Your rules open on load
   // Your rules can be minimized (task #140): on a phone it starts closed; on a wide screen it starts open unless the reader minimized it last time (kept in this browser).
+  const colBox = useRef<HTMLSpanElement>(null); useCloseOutside(colMenu, colBox, () => setColMenu(false));
   const [rulesOpen, setRulesOpenState] = useState(() => !narrow() && !rulesMinStored());
   const setRulesOpen = (open: boolean) => {
     setRulesOpenState(open);
@@ -556,11 +558,11 @@ export function ScreenerPro() {
               <input className="ssw-srch" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or symbol" aria-label="Search the results by name or symbol" />
               <span className="ssw-sp" />
               {res.data && total > 0 && <span className="ssw-pg">{nf(page * PAGE + 1, 0)}–{nf(Math.min(total, page * PAGE + rows.length), 0)} of {nf(total, 0)}</span>}
-              <span className="scr-cm"><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns{data ? ` · ${columns.length}` : ""} ▾</button>
+              <span className="scr-cm" ref={colBox}><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns{data ? ` · ${columns.length}` : ""} ▾</button>
                 {colMenu && data && <div className="scr-colmenu pl-colmenu" role="menu">
                   <label className="scr-find sm" style={{ margin: "0 0 8px" }}><Icon name="search" /><input value={colFind} onChange={(e) => setColFind(e.target.value)} placeholder="Find a column" aria-label="Find a column" /></label>
                   {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || m.p2 || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
-                  <button className="alx-link" onClick={() => pickCols(null)}>Back to the standard set</button></div>}</span>
+                  <div className="scr-cm-f"><button className="alx-link" onClick={() => pickCols(null)}>Back to the standard set</button><button type="button" className="btn primary" onClick={() => setColMenu(false)}>Done</button></div></div>}</span>
             </div>
             {res.isError && err?.status !== 403 ? <div className="state"><h2>The screener is unavailable right now</h2><p>Please try again in a moment.</p><button className="btn" onClick={() => res.refetch()}>Try again</button></div>
               : res.isError ? <div className="state"><h2>That rule is part of a higher plan</h2><p>{err?.body?.detail}</p><button className="btn primary" onClick={() => ask((err?.body?.plan as Plan) || PLAN_FOR_SCREENER, err?.body?.detail || "")}>See the plan</button></div>

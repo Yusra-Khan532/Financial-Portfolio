@@ -32,7 +32,7 @@ def test_the_record_date_is_read_only_from_a_notice_of_a_bonus_or_split():
     assert CM.action_days([{"description": "Record Date for Sub-Division of equity shares is fixed as 2nd January, 2027"}], day) == ["2027-01-02"]
     for text in ("Record date for the purpose of Dividend  is 20-Dec-2026.", "Bonus at the ratio of 1 : 1 approved on October 23, 2026", "Record date for Bonus is 31-Feb-2027", ""):
         assert CM.action_days([{"description": text}], day) == [], text
-    assert CM.action_days([NOTICE], date(2027, 1, 10)) == [] and CM.action_days(None, day) == [] and CM.action_days(["odd"], day) == []
+    assert CM.action_days([NOTICE], date(2027, 2, 10)) == [] and CM.action_days(None, day) == [] and CM.action_days(["odd"], day) == []
 
 
 @pytest.mark.parametrize("price,held_back", [(500.0, True), (200.0, True), (700.0, True), (5000.0, True), (710.0, False), (800.0, False), (1200.0, False), (1420.0, False)])
@@ -244,3 +244,18 @@ async def test_the_text_search_engines_read_follows_a_settled_count_before_the_r
     assert facts["metrics"]["market_cap"]["v"] == 2000.0 and "pb" not in facts["metrics"] and facts["capNote"].startswith("10,00,00,000 fully paid shares")
     plain, _ = await seofacts.company_facts(Conn(), "ZZOTHER", False)
     assert plain["metrics"]["market_cap"]["v"] != 2000.0
+
+
+def test_a_provider_that_had_the_new_count_before_the_day_costs_a_pause_never_a_wrong_value(monkeypatch):
+    """The provider carried the shares of a 1:1 bonus before its record date (200 crore instead of 100). On the day the price halves and the count stays:
+    from here that looks like an old count, so the value is left out, with its words, until ACTION_DAYS have passed or a person settles the count."""
+    held = {**q(1000.0, 200, "2026-12-15"), "actionDays": ["2026-12-16"]}
+    day = market.newest_count({"price": 500.0, "asOf": "2026-12-16T15:59:00+05:30"}, q(500.0, 200, "2026-12-16"), held)
+    assert day.get("marketCapCr") is None and day["capHold"]["why"] == "action" and CM.note(day["capHold"]) == "Not available, being checked since 16 Dec 2026."
+    later = market.newest_count({"price": 505.0, "asOf": "2027-01-20T15:59:00+05:30"}, q(505.0, 200, "2027-01-20"), day)
+    assert later.get("marketCapCr") is None                                                    # five weeks on: still said to be checked
+    done = market.newest_count({"price": 505.0, "asOf": "2027-02-01T15:59:00+05:30"}, q(505.0, 200, "2027-02-01"), later)
+    assert done["marketCapCr"] == 101000.0 and "capHold" not in done
+    from finlit import settled_shares as S
+    monkeypatch.setitem(S.ROWS, "MADEUP", S.Settled(full=2_000_000_000, day=date(2026, 12, 17), until=date(2099, 1, 1), price=500.0, link="https://example.com/x.pdf"))
+    assert S.on_quote(day, "MADEUP")["marketCapCr"] == 100000.0                                 # a settled row ends it at once

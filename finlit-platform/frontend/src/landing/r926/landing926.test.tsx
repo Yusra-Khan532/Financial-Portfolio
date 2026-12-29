@@ -166,7 +166,7 @@ describe("#926: the three views and their addresses", () => {
   });
   it("dark is the default there only, and a saved choice always wins; the first paint follows the same rule", () => {
     expect([defaultThemeFor("/"), defaultThemeFor("/plans"), defaultThemeFor("/login")]).toEqual(["dark", "light", "light"]);
-    expect(read("public/theme-init.js")).toContain('t = location.pathname === "/" ? "dark" : "light";');
+    expect(read("public/theme-init.js")).toContain('t = location.pathname === "/" || night ? "dark" : "light";');   // night: a phone in dark mode (task #660, P1)
     let ui!: ReturnType<typeof useUI>, go!: ReturnType<typeof useNavigate>;
     const Probe = () => { ui = useUI(); go = useNavigate(); return null; };
     render(<MemoryRouter initialEntries={["/"]}><UIProvider><Probe /></UIProvider></MemoryRouter>);

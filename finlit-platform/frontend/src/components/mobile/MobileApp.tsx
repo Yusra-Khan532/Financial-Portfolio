@@ -75,9 +75,10 @@ function textAt(el: Element, x: number, y: number): boolean {
   return false;
 }
 export function fabCovers(box: { x: number; y: number; w: number; h: number }, at: (x: number, y: number) => Element[]): boolean {
-  const cx = box.x + box.w / 2, cy = box.y + box.h / 2, r = Math.min(box.w, box.h) * 0.4;
+  const cx = box.x + box.w / 2, cy = box.y + box.h / 2, R = Math.min(box.w, box.h) / 2;
   const pts: [number, number][] = [[cx, cy]];
-  for (let i = 0; i < 8; i++) pts.push([cx + r * Math.cos((i * Math.PI) / 4), cy + r * Math.sin((i * Math.PI) / 4)]);
+  // task #660 (F9): the edge of the circle and a ring inside it, close enough together that neither a control's corner nor a line of text slips between
+  for (const [r, n] of [[R + 1, 16], [R * 0.55, 8]]) for (let i = 0; i < n; i++) pts.push([cx + r * Math.cos((i * 2 * Math.PI) / n), cy + r * Math.sin((i * 2 * Math.PI) / n)]);
   for (const [x, y] of pts) {
     const el = at(x, y).find((e) => !e.closest(OURS) && e !== document.documentElement && e !== document.body);
     if (!el) continue;
@@ -111,15 +112,18 @@ export function ToolsButton() {
     return () => { document.removeEventListener("focusin", fin); document.removeEventListener("focusout", fout); };
   }, []);
   useEffect(() => {
-    let last = scrollY;
+    let last = scrollY, still = 0;
     const s = () => {
       const y = scrollY, d = y - last, end = innerHeight + y >= document.documentElement.scrollHeight - 4;
-      if (y < 40 || end) setHid(false); else if (d > 8) setHid(true); else if (d < -4) setHid(false);
+      // task #660 (F9): never on the page while it moves; back a moment after a scroll up stops, or at the top or the end
+      if (Math.abs(d) > 2) setHid(true);
+      const back = y < 40 || end || d < -4;
+      if (Math.abs(d) > 2 || back) { clearTimeout(still); if (back) still = window.setTimeout(() => setHid(false), 250); }
       if (Math.abs(d) > 2) setOpen(false);
       last = y;
     };
     addEventListener("scroll", s, { passive: true });
-    return () => removeEventListener("scroll", s);
+    return () => { removeEventListener("scroll", s); clearTimeout(still); };
   }, []);
   // task #660 (GS-1, SW-18, 22-g1, 25-g2): hidden at once when something to read or tap comes under it; shown again only after the page has been still
   // for 250 ms with free space under it (so it never flickers in and out over a list). The layout box (offsetLeft/Top) is used, not the drawn one,

@@ -485,6 +485,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         ai_modes_keep = asyncio.create_task(ai_modes.keep_fresh(app.state.store.pool)) if store is None else None
         from . import modelguard   # task #720: the switch guard_visitor_room, read every 20 seconds
         room_keep = asyncio.create_task(modelguard.keep_room(app.state.store)) if store is None else None
+        live_round = None
+        if store is None:   # 29 Dec 2026 (for #899): the live price round runs here, not in the jobs container (finlit/quotes_live.py)
+            from . import quotes_live
+            live_round = asyncio.create_task(quotes_live.keeper(app))
         pages_keep = None
         if store is None and os.environ.get("SECTOR_PAGES_KEEP", "1") == "1":   # task #753 send-back (18 Dec 2026): Sector Pulse / Rotation's model kept ready
             from .sector_api import pages_keeper
@@ -497,6 +501,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             await _pairs.flush()
         except Exception:   # nosec B110 - never blocks a shutdown
             pass
+        if live_round:
+            live_round.cancel()
         if pages_keep:
             pages_keep.cancel()
         if db_warm:
@@ -526,6 +532,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             await app.state.prism_client.aclose()
         if getattr(app.state, "prism_dhan", None):
             await app.state.prism_dhan.aclose()
+        if getattr(app.state, "quotes_dhan", None):
+            await app.state.quotes_dhan.aclose()
         if warm:
             warm.cancel()
         if store is None:
@@ -1075,6 +1083,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             gone = await listing_trading.status(app.state.store.pool, symbol)
             if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
                 facts["notTrading"] = gone
+            from . import bsefilings
+            bse = (await bsefilings.for_symbols(app.state.store.pool, [symbol])).get(symbol)
+            if bse:     # task #946: a company listed only on BSE: up to which day its BSE filings are held (absent for one on NSE)
+                facts["bseFilings"] = bse
             body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)

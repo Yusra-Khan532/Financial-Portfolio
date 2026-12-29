@@ -52,7 +52,7 @@ export function Research({ onSearch }: { onSearch: () => void }) {
               <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 {model === "prism" && r.prism_final != null ? <PrismBadge score={r.prism_final} label={r.prism_label} size="sm" /> : null}{/* task #542 (item 54): the one score badge; it read "Prism Average 58" */}
                 {r.price != null && <span className="mono">₹{nf(r.price)}</span>}
-                {r.change_pct != null && <span className={"mono " + (r.change_pct >= 0 ? "up" : "down")}>{(r.change_pct >= 0 ? "▲ +" : "▼ −") + nf(Math.abs(r.change_pct), 2)}%</span>}
+                {r.change_pct != null && <span className={"mono " + (Math.abs(r.change_pct) < 0.005 ? "" : r.change_pct > 0 ? "up" : "down")}>{/* task #660 (P21): no arrow, sign or colour at 0.00% */ (Math.abs(r.change_pct) < 0.005 ? "" : r.change_pct > 0 ? "▲ +" : "▼ −") + nf(Math.abs(r.change_pct), 2)}%</span>}
               </span></Link>
           ))}
         </div>

@@ -4,6 +4,7 @@
 import type { CSSProperties } from "react";
 import { crore, fmtDate, initials, LISTED_COLS, money, pct, times, type Listed } from "./model";
 import { Tile } from "./parts";
+import { touchWords } from "../lib/touchWords";
 
 const gainColor = (v: number | null) => (v == null ? "var(--ipd-tx2)" : v > 0 ? "var(--ipd-pos)" : v < 0 ? "var(--ipd-neg)" : "var(--ipd-tx2)");
 
@@ -36,7 +37,7 @@ export function ListingChart({ listed, avgPct, hover, onHover, onOpen }: { liste
           })}
         </div>
       ) : <div className="ipd-chart__none">No listing price is recorded for these listings yet, so there is nothing to draw.</div>}
-      <div className="ipd-chart__note">Each bar is one listing, sorted by its move. Hover a bar to find it in the table.{missing > 0 ? ` ${missing} without a recorded listing price ${missing === 1 ? "is" : "are"} left out.` : ""}</div>
+      <div className="ipd-chart__note">Each bar is one listing, sorted by its move. {touchWords("Hover a bar to find it in the table.")}{missing > 0 ? ` ${missing} without a recorded listing price ${missing === 1 ? "is" : "are"} left out.` : ""}</div>
     </div>
   );
 }

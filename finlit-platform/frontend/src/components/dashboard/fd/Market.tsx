@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { BarSeries, CandlestickSeries, ColorType, CrosshairMode, LineSeries, LineStyle, createChart, type IChartApi, type MouseEventParams, type Time } from "lightweight-charts";
 import { BAR_SERIES, CANDLE_SERIES } from "../../../charts/candleColours";
-import { isLive, niftyOf, useIndices } from "../../../lib/indices";
+import { olderDate, isLive, niftyOf, useIndices } from "../../../lib/indices";
 import { useMembers } from "../../../lib/markets";
 import { useUIMaybe } from "../../../lib/ui";
 import { Icon } from "../../../lib/icons";
@@ -184,7 +184,7 @@ export function MarketBody({ rows, compact }: { rows: readonly Row[]; compact: b
             <tbody>{trows.map((r) => {
               const chartable = CHART_IX.some((x) => x.code === r.code);
               return <tr key={r.code} className={r.code === o.ix ? "fd-on" : undefined}>
-                <td>{chartable ? <button type="button" className="fd-mk-ix" aria-pressed={r.code === o.ix} onClick={() => set({ ix: r.code as ChartIx })}>{r.name}</button> : r.name}</td>
+                <td>{chartable ? <button type="button" className="fd-mk-ix" aria-pressed={r.code === o.ix} onClick={() => set({ ix: r.code as ChartIx })}>{r.name}</button> : r.name}{olderDate(idx.data, r) && <small> · {dm(olderDate(idx.data, r)!)}</small>}</td>
                 <td className="n">{lvl(r.close)}</td><td className={"n " + (r.code === VIX ? "fd-vix" : cls(r.pct) ?? "")}>{pct(r.pct)}</td></tr>;
             })}</tbody>
           </table></div>

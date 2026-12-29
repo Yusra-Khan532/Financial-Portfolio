@@ -11,7 +11,7 @@ import { InfoProvider } from "../components/Info";
 
 const item = (code: string, name: string, close: number) => ({ code, name, close, changePct: 0.2, high: close * 1.01, low: close * 0.99, date: "2026-12-04" });
 vi.mock("../lib/sectors", async (orig) => ({ ...(await orig<typeof import("../lib/sectors")>()), useSectorsOpen: () => false, useSectorBoard: () => ({ isLoading: false, data: null }) }));
-vi.mock("../lib/indices", () => ({ useIndices: () => ({ data: { asOf: "2026-12-04", marketOpen: false, key: ["NIF50", "NIFMID100", "NIFSMCP100", "INDVIX"],
+vi.mock("../lib/indices", async (orig) => ({ ...(await orig<typeof import("../lib/indices")>()), useIndices: () => ({ data: { asOf: "2026-12-04", marketOpen: false, key: ["NIF50", "NIFMID100", "NIFSMCP100", "INDVIX"],
   items: [item("NIF50", "NIFTY 50", 25698.9), item("NIFMID100", "NIFTY MIDCAP 100", 59000), item("NIFSMCP100", "NIFTY Smallcap 100", 18000), item("INDVIX", "INDIA VIX", 11.2)] }, isLoading: false, isError: false }) }));
 vi.mock("../lib/markets", () => ({ useLevels: () => ({ data: { rows: [] }, isLoading: false }) }));
 vi.mock("../lib/flows", () => ({ useFlows: () => ({ isLoading: false, data: null }) }));

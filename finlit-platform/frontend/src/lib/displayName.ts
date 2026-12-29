@@ -47,3 +47,7 @@ export function displayName(raw: string | null | undefined): string {
 /** Task #660 L (SW-15, "'Ltd' vs 'Limited'"): a company name ends in "Ltd", as the exchange lists it ("Reliance Industries Ltd"), also when the
  *  source (an IPO filing, an AMFI holdings file) wrote "Limited" or "Ltd.". Only the end of a name: words inside it and quoted filing text stay as filed. */
 export const ltdName = (name: string): string => name.replace(/\s+(Limited|Ltd\.)$/i, " Ltd");
+
+/** Task #660 (P17): a fund's name on a list, without AMFI's bracket about segregated portfolios ("(Existing Number of Segregated Portfolios - 1)"), which
+ *  made one name six lines tall. The fund's own page keeps the full name. */
+export const fundListName = (raw: string | null | undefined): string => displayName(String(raw ?? "").replace(/\s*[([][^()[\]]*segregated portfolio[^()[\]]*[)\]]/gi, ""));

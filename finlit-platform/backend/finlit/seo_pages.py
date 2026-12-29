@@ -622,6 +622,9 @@ TEXT: Dict[str, PageText] = {
         ()),
 }
 
+# Task #660 (O7): the Services page is hidden (seo.TEMPORARY sends it to Contact). Its text is kept for the day it comes back, out of the public pages' texts.
+HIDDEN_TEXT: Dict[str, PageText] = {"services": TEXT.pop("services")}
+
 
 # Task #665 (the tool template): the /calculators and /methodology hubs (frontend/src/pages/Hubs.tsx), in the lines people see there.
 # CALC_HUB is frontend/src/lib/nav.ts's "calc" group (path, label, line, Gold), with the method each page writes out (frontend/src/content/hubs.ts
@@ -646,7 +649,7 @@ METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
         ("/leadership-label", "Leader, In line, Laggard", "How a share price is placed against its peer group over the last 12 months and its sector index, refreshed weekly after Friday's close."),
     )),
     ("Sectors", (
-        ("/learn/sector-signals", "How to use Sector Pulse", "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Washout onwards."),
+        ("/learn/sector-signals", "How to use Sector Pulse", "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Below trend onwards."),
         ("/learn/sector-rotation", "How to use Sector Rotation", "How every NSE industry is compared with the average group, all industries and sector groups counted equally."),
     )),
     ("Global Desk", (

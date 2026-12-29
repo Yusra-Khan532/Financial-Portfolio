@@ -25,7 +25,7 @@ import "../styles/fgx.css";
 import "../styles/scorescreen.css";
 import "../styles/mf.css";
 import "../styles/mfup.css";
-import { displayName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
+import { displayName, fundListName } from "../lib/displayName";   // task #624 (MF-28): names from data in capitals, in title case as on /funds
 import { planLabel } from "../mf/Bits";
 import { Info } from "../components/Info";
 import { MF_TIP, partTip } from "../lib/mfTips";
@@ -147,7 +147,7 @@ function Screener() {
                 <tr key={it.key} className={picked.includes(it.key) ? "sx-sel" : ""}>
                   <td><input type="checkbox" checked={picked.includes(it.key)} disabled={it.kind !== "mf" || (!picked.includes(it.key) && picked.length >= MAX_COMPARE)} onChange={() => tick(it)} aria-label={`Compare ${displayName(it.name)}, ${planOf(it)}`} /></td>
                   <td className="sx-n">{(q.page - 1) * PAGE + i + 1}</td>
-                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)} title={displayName(it.name)}>{displayName(it.name)}</Link><small>{[it.amc?.replace(/\s*mutual fund\s*$/i, ""), planOf(it)].filter(Boolean).join(" · ")}</small></th>
+                  <th scope="row" className="mf-name stick fp-l"><Link to={link(it)} title={displayName(it.name)}>{fundListName(it.name)}</Link><small>{[it.amc?.replace(/\s*mutual fund\s*$/i, ""), planOf(it)].filter(Boolean).join(" · ")}</small></th>
                   <td className="num">{it.final != null ? <FundScoreBadge score={it.final} label={it.label} provisional={it.status === "PROVISIONAL"} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}</td>
                   {PILLARS.map(([k]) => <td className="num" key={k}><b className={"mfs-pv b-" + wordBand(it.pillars[k])}>{it.pillars[k] || "—"}</b></td>)}
                   <td className={lt || undefined}>{it.categoryLabel}</td><td className={lt || undefined}>{it.plan}</td>
@@ -183,7 +183,7 @@ function Board({ q, cats, set }: { q: SQuery; cats: { sub: string; label: string
           <ol className="mfu-lb-list">{d.items.map((it, i) => (
             <li key={it.key}>
               <span className="mfu-pos" aria-label={`Ranks ${i + 1} of ${d.items.length} on this score`}>{i + 1}</span>
-              <Link to={it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`} className="mfu-ln">{it.name}</Link>
+              <Link to={it.kind === "mf" ? `/funds/${it.code}` : `/etfs/${it.symbol}`} className="mfu-ln">{fundListName(it.name)}</Link>
               <span className="mfu-mini" aria-hidden="true">{PILLARS.map(([k, n]) => <i key={k} title={`${n} ${it.pillars[k] || "Not scored"}`} style={{ height: `${wordPos(it.pillars[k]) ?? 6}%`, background: bandVar(wordBand(it.pillars[k])) }} />)}</span>
               {it.final != null ? <FundScoreBadge score={it.final} label={it.label} size="sm" /> : <b className="mfs-pv b-na">{scoreText(it.final)}</b>}
             </li>))}</ol>

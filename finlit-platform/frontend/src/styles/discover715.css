@@ -3,6 +3,7 @@
    the end changes only what differs beyond the tokens. Nothing may run outside its box at 1440, 1024 and 375 px (06): grid items get min-width: 0,
    long names wrap, numbers never shrink. */
 .d715 {
+  --ui-fs-11: 12px;   /* task #660 (F6): no text under 12 px on Discover */
   --d-bg: var(--ui-d715-bg); --d-card: var(--ui-d715-card); --d-edge: var(--ui-d715-edge); --d-line: var(--ui-d715-line); --d-line2: var(--ui-d715-line2);
   --d-ink: var(--ui-d715-ink); --d-ink2: var(--ui-d715-ink2); --d-mut: var(--ui-d715-mut); --d-link: var(--ui-d715-link);
   color: var(--d-ink);
@@ -135,6 +136,7 @@
 .d715 .d7-gnote { display: flex; align-items: center; gap: 12px; border: 1px solid var(--ui-d715-gnote-edge); background: linear-gradient(90deg, var(--ui-d715-gnote-a), var(--d-card)); border-radius: var(--r-ctl); padding: 6px 10px 6px 12px; min-width: 0; }
 .d715 .d7-gn-t { flex: 1; min-width: 0; font-size: var(--fs-13); color: var(--d-ink2); }
 .d715 .d7-gn-l { font-size: var(--fs-13); font-weight: 700; color: var(--ui-d715-go); text-decoration: none; white-space: nowrap; }
+:root[data-theme="dark"] .d715 .d7-gn-l { color: var(--ui-d715-gn); }   /* task #660 (G6): 3.9 to 1 before */
 
 /* 5. tab box: sticky under the site header */
 .d715 .d7-tabs { position: sticky; top: var(--dw-top, 64px); z-index: 30;   /* a page sticky bar: under the header and its menus (task #715 reopen) */ background: var(--d-card); border: 1px solid var(--ui-d715-tabedge); border-radius: var(--r-ctl); padding: 4px; }

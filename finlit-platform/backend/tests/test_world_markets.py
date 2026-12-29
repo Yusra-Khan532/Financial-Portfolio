@@ -68,13 +68,18 @@ def test_every_public_row_maps_to_a_register_row():
         assert r["sourceId"] in SEED and r["source"] and r["delay"] and r["as_of"] == "2026-12-04" and r["why"] is None, r["key"]
         assert r["delay"] in ("End of day", "End of day, published weekly", "Daily reference rate, 13:30 IST", "Delayed 15 min"), r   # crude: futures (task 748, D-03)
     rows = {r["key"]: r for r in out["rows"]}
-    assert rows["sp500"]["source"] == "FRED" and rows["dax"]["source"] == "Twelve Data" and rows["us10y"]["source"] == "Federal Reserve (H.15)"
+    # task #660 (M2): the four indices FRED posts a working day late read the closes World markets stores, with FRED behind them
+    for k in ("sp500", "nasdaq", "dow", "nikkei"):
+        assert rows[k]["source"] == "Yahoo Finance" and dict((s["key"], s["chain"]) for s in gm.SERIES)[k] == (("yahoo-chart", k), ("fred-csv", k))
+    assert rows["dax"]["source"] == "Twelve Data" and rows["us10y"]["source"] == "Federal Reserve (H.15)"
     assert out["summary"]["indices"] == 9
-    # the FTSE 100 through its fund when only EODHD has it: labelled so, priced in pence
+    # task #660 (O2): the FTSE 100 is the index level or a dash with its reason, never the price of a fund that tracks it
     ftse = next(s for s in gm.SERIES if s["key"] == "ftse")
-    fund = gm.row(ftse, wm.pick(ftse["chain"], {"ftse_isf": {"eodhd-free": [(d, 900.0 + i) for i, d in enumerate(DAYS)]}}, reg, env=NO_KEYS, now=NOW), NOW)
-    assert fund["unit"] == "GBX" and fund["tracker"]["code"] == "ISF" and fund["source"] == "EODHD" and fund["delay"] == "End of day"
-    assert fund["tracker"]["note"].startswith("Shown through iShares Core FTSE 100 UCITS ETF (ISF), a fund that tracks the FTSE 100")
+    funds = {"ftse_isf": {"eodhd-free": [(d, 900.0 + i) for i, d in enumerate(DAYS)]}}
+    none = gm.row(ftse, wm.pick(ftse["chain"], funds, reg, now=NOW), NOW)
+    assert none["last"] is None and none["why"] and none["tracker"] is None
+    level = gm.row(ftse, wm.pick(ftse["chain"], {**funds, "ftse": {"yahoo-chart": [(d, 10900.0 + i) for i, d in enumerate(DAYS)]}}, reg, now=NOW), NOW)
+    assert level["unit"] == "pts" and level["last"] > 10900 and level["tracker"] is None and level["source"] == "Yahoo Finance"
 
 
 @pytest.mark.parametrize("keys", [NO_KEYS, {"TWELVEDATA_API_KEY": "x", "EODHD_API_KEY": "y"}], ids=["no keys", "keys set"])
@@ -87,7 +92,8 @@ def test_the_no_key_dash(keys):
         got = wm.pick(s["chain"], {}, reg, env=keys, now=NOW)
         assert got["points"] == [] and got["source"] is None
         if keys is NO_KEYS:
-            assert got["why"] == "Not connected yet: this series needs a market-data key on the server (EODHD or Twelve Data)."
+            who = "Twelve Data" if key == "ftse" else "EODHD or Twelve Data"        # task #660 (O2): the FTSE 100 no longer reads EODHD's fund
+            assert got["why"] == f"Not connected yet: this series needs a market-data key on the server ({who})."
         else:
             assert got["why"] == wm.NO_DATA
     dax = next(x for x in gm.SERIES if x["key"] == "dax")
@@ -121,7 +127,7 @@ def test_pick_follows_the_chain_the_console_switch_the_newest_day_and_the_age_li
                                                      "again when a newer one arrives.")
     assert wm.pick((("fed-h10", "eurusd"),), {"eurusd": {"fed-h10": [(date(2026, 11, 23), 1.09)]}}, reg, now=NOW)["why"] is None
     assert wm.pick((("eia-spot-hist", "brent"),), {"brent": {"eia-spot-hist": [(date(2026, 11, 24), 63.0)]}}, reg, now=NOW)["why"] is None
-    # the FTSE 100: the index when Twelve Data has it, the fund only otherwise; an index and its fund are never mixed
+    # the FTSE 100: the index only (task #660, O2)
     ftse = next(s for s in gm.SERIES if s["key"] == "ftse")["chain"]
     both = {"ftse": {"twelvedata-free": [(date(2026, 12, 3), 9700.0)]}, "ftse_isf": {"eodhd-free": [(date(2026, 12, 4), 921.4)]}}
     got = wm.pick(ftse, both, reg, now=NOW)
@@ -208,6 +214,9 @@ async def test_the_job_fills_the_store_with_every_row_and_the_page_shows_them(ap
                (fred, "id=DEXINUS"): _fred_csv("DEXINUS", 88),
                **{(eodhd, f"/eod/{code}"): eod for code in ("GDAXI.INDX", "FCHI.INDX", "HSI.INDX", "SSEC.INDX", "XAUUSD.FOREX", "ISF.LSE")}}
     calls: list = []
+    async with st.pool.acquire() as conn:                       # what World markets' own job stores (world/screen.py)
+        await conn.executemany("INSERT INTO world_quotes_daily (symbol, date, close, source, class, fetched_at) VALUES ('ftse', $1, $2, 'yahoo-chart', 'index', now())",
+                               [(d, 10900.0 + i) for i, d in enumerate(RDAYS)])
     async with httpx.AsyncClient(transport=_transport(calls, answers)) as c:
         out = await wm.refresh(st, client=c, now=now, env={"EODHD_API_KEY": "k", "TWELVEDATA_API_KEY": ""})
     assert out["asked"] == [] and set(calls) == {fred, eodhd} and out["status"] == "ok", out   # the official series were fetched an hour ago
@@ -227,7 +236,7 @@ async def test_the_job_fills_the_store_with_every_row_and_the_page_shows_them(ap
     assert all(x["last"] is not None and x["source"] and x["delay"] and x["as_of"] == LAST.isoformat() for x in b["rows"]), \
         [(x["key"], x["why"]) for x in b["rows"] if x["last"] is None]
     assert rows["sp500"]["last"] == 7402 and rows["sp500"]["source"] == "FRED" and rows["dax"]["source"] == "EODHD"
-    assert rows["ftse"]["unit"] == "GBX" and rows["ftse"]["tracker"]["code"] == "ISF" and rows["gold"]["last"] == 902
+    assert rows["ftse"]["unit"] == "pts" and rows["ftse"]["last"] == 10902 and rows["ftse"]["tracker"] is None and rows["gold"]["last"] == 902
     assert rows["usdinr"]["last"] == 90.2 and rows["usdinr"]["source"] == "FBIL" and rows["usdinr"]["delay"] == "Daily reference rate, 13:30 IST"
     assert rows["us2y"]["source"] == "FRED (copy of Federal Reserve (H.15))" and rows["dxy"]["delay"] == "End of day, published weekly"
     async with st.pool.acquire() as conn:

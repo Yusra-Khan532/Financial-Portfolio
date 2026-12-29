@@ -1,0 +1,117 @@
+# Task #660: the list of 28 Dec 2026, what was changed and how it was proven
+
+The list is "FULL LIST FROM THE CHECK OF THE WHOLE WEBSITE (28 Dec 2026)" on workspace task #660. A point is done only once the live page is checked;
+"built" below means tested here and waiting for the merge.
+
+## Group 1: wrong figures (W) and broken controls (X)
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| W1 Totals change while the page loads | The sum was shown as soon as the shares had loaded, before funds and ETFs | "Adding up…" until every kind of holding is in (`dashboard/fd/Money.tsx`, `Brief.tsx`, `Frame.tsx`) | `total660w.test.tsx` |
+| O4 The total leaves funds and ETFs out without saying so | The plan gate | A line under the total says it counts shares only, with the plans link | `total660w.test.tsx` |
+| W3 Results calendar, a day to come | The day's list asked for declared results only | A future day asks for upcoming companies | Browser: 30 Dec opens "3 companies due"; `list660w.test.ts` |
+| W4 GIFT Nifty's gap | Compared with a Nifty close of an older session | Only the last completed session's close is used; otherwise no gap, with the reason | `test_world_screen.py` |
+| W5 Stress Lab's market value | The value of the stress run was shown beside today's price | The company report's current value, with its date when it differs | `test_stress_api.py` |
+| W6 "Reported" counted notices | One company with two notices counted twice | The market line says "notices"; your companies are counted once each | `rework616.test.tsx`, `list660w.test.ts` |
+| W7 Alerts tile and bell differ | Two different counts | The tile shows the bell's unread count | `rework616.test.tsx` |
+| W8 ETFs on the close of 24 Dec | The ETF job was waiting for its turn | The most traded ETFs take the day's close from NSE's end-of-day file; the ETF job is unchanged and brings the rest | `test_etf.py` (two tests), `test_eod_closing_prices.py` |
+| W9 "Updated daily" on the sector pages | The words did not say when | "updated every morning, with the last close" (in the generator) | `sectorPages753.test.ts`, `list660w.test.ts` |
+| W11 SIP Pulse "rose most" was a fall | The first of the list was used whatever its sign | "None rose this month" and "smallest fall"; the two net inflow figures say what they count | Browser; `sipPulse550.test.tsx` |
+| X1 SIP ring past its card | Fixed width | 240 px at most | Browser, 390 px |
+| X2 ETFs, Columns list past the screen | A drop-down wider than the phone | Opens as a sheet from the bottom | Browser: 0 to 390 px |
+| X3 Research reports, choosing companies | A box for codes | The site's own company search, with chips | `ResearchReports.test.tsx` |
+| X8 A company name in the sector pages opened nothing | The sector was read first | The company is read first (in the generator) | `list660w.test.ts` |
+| X9 Company report, Trends "Expand" opened out of view | The order on a phone, and no scroll on a wide screen | The chart is brought into view | `list660w.test.ts` |
+
+Not in this group: W2 (task #942), W10 and X7 (task #751), X5 (task #752), X4 (preview first), X6 (its own change).
+
+## Group 2: faults on the phone (P) and four texts
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| P1, P2 | The page never told the phone's browser that light mode is meant, so its own dark mode recoloured it; a first visit ignored a dark phone | `light only` on the page, the address-bar colour follows the theme, a first visit on a dark phone opens dark | theme.test; browser: dark and light phone, dark desktop |
+| P3 | Each page styled its own date box | One shared rule | Browser: XIRR boxes 44 px, inside the card |
+| P4 | Text under 16 px in the sector search box; the list opened over it | 16 px, the list opens below | list660p.test |
+| P5 | The Columns list had no way to close | Done button; a tap outside or Esc closes it | list660p.test, browser |
+| P7 | Name, code, size and date shared one line of the card | The name has its own line | list660p.test |
+| P8 | Chips and controls overlapped on Compare | Chips under the box, one Prism number | Browser |
+| P9 | The DCF showed the example's numbers as if they were the reader's | "No value yet" until the reader starts; a thin strip that hides while typing | Dcf732, DcfFields |
+| P10 | The AI summary stood last in the call window | It comes first | list660p.test |
+| P12 | The guide was open on every first visit | Closed first; the box is on the first screen | queryBuilder501, browser |
+| P13 | A bin beside the bell on every row; codes before names | On a phone the bin is inside Details; the name comes first | Watchlist.test; a signed-in phone after the merge |
+| P14 | The closed Global Desk pages were linked from an open page | The driver library is linked only while the desk is open; no menu, footer or open page links to the desk, the calendar or the pre-open brief. News Journal stays in the menus (the owner, 29 Dec 2026) | WorldMethodology test |
+| P15 | "Ctrl K" on touch screens | Hidden there | Browser |
+| P17 | AMFI's bracket about segregated portfolios was part of the name | Left out of the list; the fund's own page keeps it | list660p.test |
+| P18 | The calendar sent codes only; every filing was listed | Company names; rows that say nothing and repeats are left out and counted under the table | list660p.test |
+| P19 | "Net" shown on days without one | Shown only when it is not zero | deals727 |
+| P20 | Every link of the footer was open, some twice | Six folds on a phone, each link once | SocialFollow549, browser: 710 px |
+| P21 | Four old texts | Corrected; no arrow at zero | glossaryPack, Glossary tests |
+
+Not in this group: P6 (#659), P11 (preview first), P16 (#751). The Global Desk's own tab bar is left for its opening: members see it only then.
+
+## Group 2 also holds O1
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| O1 | FinEdge files the BSE indices days late, and Dhan's closing levels were dropped at midnight | The closing levels are kept until the next ones and used for every index whose FinEdge row is older; when they were not read after the bell they are asked for again until 23:00; a level older than the page's date shows its own date | test_indices_dhan (660), list660p.test; the live page on the evening after the merge |
+
+## Group 3: X6, pages that slide sideways at 320 px
+
+| Page | What was too wide | Change | Proof |
+|---|---|---|---|
+| Dashboard (40 px) | The tour and setup buttons and the heat map's scope could not wrap | They wrap at 345 px and under | Demo build at 320 and 344 px: 0 px over |
+| World markets (30 px) | The New York table's cell padding | 4 px at the sides | Built site at 320 px: 0 px over |
+| Sharpe, Sortino (16 px) | The guide's heading and button in one row | The row wraps | Demo build: 0 px over |
+| Prism report (10 px) | Chart boxes of at least 300 px | At least 300 px or the width there is | Built site; the full report needs a Gold screenshot |
+| Superinvestors (20 px) | The drop-down takes the width of the longest investor name | It may shrink | Built site with sample data; needs a Gold screenshot |
+| Research reports (62 px) | Three choices in one row | Fixed with X3 in group 1 | Built site at 320 px: 0 px over |
+| SIP calculator (14 px), home page (2 px): found on the way | Form rows; the headline's second line | They wrap | Demo build |
+
+The site header for visitors ("Start free") is 22 px too wide at 320 px; pull request 2906 (#937) already rebuilds that header, so it is checked there and not changed here.
+The team's width check is `npm run layout-guard` (`ui-check` reads colours and sizes, not widths): 344 and 320 px and the pages above are now in it.
+
+## Group 4: points the owner decided
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| O7 | The Services page and its links were still open | /services goes to /contact with a temporary redirect (302); no link in the menus, the footer or the sitemap | test_services_hidden_660, menusJson553 |
+| O8 | The Forecast sent and showed the model's weights to every member | The server sends them only to people who may see everything; the page shows no weight, no "adds" and no totals; the cache keeps the two answers apart | test_outlook, outlook.test, list660p.test |
+| O2 | A fund's price in pence stood in for the FTSE 100 | The index level, or a dash with its reason; never the fund | test_world_markets |
+| O3 | In a month when a kind of fund lost money the shares passed 100% or fell below 0 | Rupees instead of a share in such a month, and the note says why | sipPulse550 |
+| O5 | One class name was used by two pages | Renamed on Companies | build, browser |
+| F8 | "Click", "hover" and "Ctrl" on touch screens | Tap words on a phone (lib/touchWords.ts); the portfolio pages are left for #929 | list660p.test |
+
+## Group 5: other screens
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| O6 | The home page promised WhatsApp and email alerts; emails are off and no test WhatsApp has been recorded as received | Both promises are gone; the "Every pillar" line changes on the day #930 goes live | list660p.test |
+| F4 | Buttons and links of 14 to 30 px | 40 px for a finger; an i keeps its small ring with its 44 px area | Browser: measured on nine pages |
+| F6 | 10 to 11.5 px text | 12 px at least on Block deals (23% was smaller) and Discover (3%); News is with #752 | Browser: 0% |
+| F7, G2 | Boxes under 16 px on phones and iPads | 16 px on every touch screen up to 1024 px | Browser at 820 px, twelve pages |
+| F9 | The + button came back while the page still moved, so it crossed what stood below it | It hides while the page moves; its whole circle is measured | Browser, scrolling up: Companies 3 and Compare 5 crossings before, none after |
+| F10 | The questions card ran from edge to edge | The page's own margins | Browser: 14 to 376 of 390 px |
+| F11 | The hint was longer than the box | A short hint on a phone | Browser at 344 px: needs 130 px, has 218 |
+| F12 | Notices were remembered for one visit only, and the card covered the title | Once in a browser; the summary once a day; below the title | Browser: 237 px, title ends at 219; none on the next pages |
+| G1 | Header, section bar and the page's own bar kept half of a phone on its side | Only the header stays | Browser at 844 x 390 |
+| G6 | White on mid-green and mid-red heatmap steps: 3.3 to 3.9 to 1 | 4.5 to 1 or better on every step, light and dark; the Discover plans link too. News is with #752, the screener with #659 | list660p.test; Results, Sector Pulse and India economy measured, none found |
+| G7 | A fact that is a date was printed as stored | 26 Dec 2016 | list660p.test |
+| G8, M17 | The number stood on the words; the photo stopped at 320 px | The number stands above; the photo fills the column | Browser |
+| M2 | Markets read the S&P 500 only from FRED, a working day late | S&P 500, Nasdaq, Dow and Nikkei read the closes World markets stores, FRED behind them | test_world_markets |
+| M3 | A closed section kept 58 px for its chart's hidden button | Closed sections line up as one list | Browser |
+| M4 | A long symbol pushed the price under the next column | The price has its own line; the wide tables slide | Browser |
+| M5 | Words were drawn before the lines | Drawn after, with an edge; crowded neighbours are left out | Browser, list660p.test |
+| M6 | The first column had no smallest width | 150 px on a phone | list660p.test; the page itself needs Platinum |
+| M13 | One count of 846, one of 901 | One count: 901 added or changed | glossaryPack, Glossary tests |
+| M16 | Opening one question closed another, which moved the page | Each opens on its own | Browser |
+| M18 | Not seen again: no card passes its panel at 390, 1100 or 1440 px | None | Browser, sample member |
+
+## Group 6: notes, the dashboard's jump and the slow block
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| F5 | A title="..." note shows only under a resting mouse | On a touch screen a tap opens it; the next tap, a scroll or Esc closes it. A link or a button keeps its own tap, so a note on one stays for the mouse | tapTitle.test; browser: Results, ETFs, company report |
+| M9 | On a phone each section grew as it loaded (Market today 619 to 1,228 px) | Each starts with its last height, or a measured one on the first visit | heldHeight.test; browser as a Gold member: 4 px at most |
+| S2 | The first request of the day worked out the whole answer (BANKBEES 5.7 s) | The last answer is served at once and refreshed behind it. The Global Desk's two are closed to members, so they stay for its own task | test_last_answer_660 |
+
+Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (needs the server's log; the check itself answers in 0.4 to 0.6 s); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).

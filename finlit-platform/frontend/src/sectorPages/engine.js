@@ -2,6 +2,7 @@
 // change the script's edit list and run it again. Sector Pulse and Sector Rotation as the approved preview of 17 Dec 2026 draws them.
 /* eslint-disable */
 // @ts-nocheck
+import { touchWords } from "../lib/touchWords";
 export function createSectorPages(H){
 const {D1,D2,D3,D4,D5,D6,D7,META}=H.data;
 const OFF=[],TIMERS=new Set();
@@ -349,7 +350,7 @@ function p3time(rows){
  return`<p class="lead">${last.up===0?`<b>No ${unit()[0]} is turning up</b> at this week's close`:`<b>${last.up} turning up</b> at this week's close`}; ${last.dn} not rising. Four weeks ago it was ${ago.up} and ${ago.dn}.</p>
  <div class="legend">${['D','U','R'].map(k=>`<span class="lg">${stDot(k)}${STATES[k].w}</span>`).join('')}<span class="lsep">above the line</span>${['L','B'].map(k=>`<span class="lg">${stDot(k)}${STATES[k].w}</span>`).join('')}<span class="lsep">below</span><span class="lg zero"><i class="dot d-N"></i>No clear signal: not drawn</span></div>
  <div class="moodw"><div class="mood-ax" aria-hidden="true"><span style="height:${uH}px">${mu}<em>up</em></span><span style="height:${dH}px">${md}<em>not rising</em></span></div><div class="mood" role="list" aria-label="Weekly count of ${unit()[1]} by state for 6 months">${cols.map((c,k)=>{RT['mood-'+k]=weekTip(c.d,c.m);return`<div class="mc${k===n-1?' now':''}" role="listitem" tabindex="0" data-rt="mood-${k}" aria-label="Week to ${dmy(c.d)}: ${c.up} turning up, ${c.dn} not rising"><div class="mu" style="height:${uH}px">${['R','U','D'].map(s=>c.m[s]?`<i class="seg-${s}" style="height:${px(c.m[s])}"></i>`:'').join('')}</div><div class="md" style="height:${dH}px">${['L','B'].map(s=>c.m[s]?`<i class="seg-${s}" style="height:${px(c.m[s])}"></i>`:'').join('')}</div><em>${months[k]}</em></div>`}).join('')}</div></div>
- <p class="note">Point at a week for its counts. The state changes more slowly than the count of rising stocks, so ${aU()} can have many stocks rising and still read Below trend.</p>`;
+ <p class="note">${touchWords('Point at a week for its counts.')} The state changes more slowly than the count of rising stocks, so ${aU()} can have many stocks rising and still read Below trend.</p>`;
 }
 
 /* ---------- 4 Price checks ---------- */
@@ -761,7 +762,7 @@ function pageHead(){
  const tooTip=isI?`${small} industries have too few actively traded stocks for a steady reading: ${D3.ind.tooFew.map(x=>dn(x[0])).join(', ')}.`:`${small} sectors have too few actively traded stocks for a steady reading: ${TOOFEW.map(x=>x[0]+' ('+x[1]+' counted)').join(', ')}. With only a handful of stocks, one share can flip the whole sector's state.`;
  return`<div class="card phead">
  <div class="pht"><h1>${isP?'Sector Pulse':'Sector Rotation'}</h1><p class="psub">${isP?'Which sectors are below trend, bouncing back or rising together, as of the latest close.':'Which sectors lead the market, which lag, and which are changing places over the months.'}</p></div>
- <div class="meta"><span>${isP?dmyY(LAST)+' close · updated daily':dmyY(TAILD[TAILD.length-1])+' weekly close'}</span><span>${MKT.counted.toLocaleString('en-IN')} stocks${tipI('Only actively traded, established NSE stocks are counted: too small, too thinly traded or too recently listed stocks are left out. The list is reviewed on the first trading day of each month.')}</span><span>${nRead} ${isI?'industries':'sectors'} ${isP?'read':'ranked'}, ${small} too small${tipI(tooTip)}</span>${isP?'':`<span><b>Yardstick:</b> average ${isI?'industry':'sector'}${tipI('All '+(isI?'industries':'sectors')+' with a reading, each counted equally. Ahead means a better return than this average.')}</span>`}<span><b>Market:</b> <b class="${MKT.pct>=0?'up':'dn'}">${pc(MKT.pct)}</b> ${MKT.pct>=0?'above':'below'} Nifty 50's 200-day avg${tipI(`Nifty 50 at ${MKT.nifty.toLocaleString('en-IN')} against its 200-day average of ${MKT.avg.toLocaleString('en-IN',{maximumFractionDigits:0})}, at the ${MKT.date} close. A sector bounce means more when the whole market is in an uptrend.`)}</span>${HELD.size?'<span>'+IC.wallet+' you hold shares</span>':''}</div>
+ <div class="meta"><span>${isP?dmyY(LAST)+' close · updated every morning, with the last close':dmyY(TAILD[TAILD.length-1])+' weekly close · updated every morning, with the last close'}</span><span>${MKT.counted.toLocaleString('en-IN')} stocks${tipI('Only actively traded, established NSE stocks are counted: too small, too thinly traded or too recently listed stocks are left out. The list is reviewed on the first trading day of each month.')}</span><span>${nRead} ${isI?'industries':'sectors'} ${isP?'read':'ranked'}, ${small} too small${tipI(tooTip)}</span>${isP?'':`<span><b>Yardstick:</b> average ${isI?'industry':'sector'}${tipI('All '+(isI?'industries':'sectors')+' with a reading, each counted equally. Ahead means a better return than this average.')}</span>`}<span><b>Market:</b> <b class="${MKT.pct>=0?'up':'dn'}">${pc(MKT.pct)}</b> ${MKT.pct>=0?'above':'below'} Nifty 50's 200-day avg${tipI(`Nifty 50 at ${MKT.nifty.toLocaleString('en-IN')} against its 200-day average of ${MKT.avg.toLocaleString('en-IN',{maximumFractionDigits:0})}, at the ${MKT.date} close. A sector bounce means more when the whole market is in an uptrend.`)}</span>${HELD.size?'<span>'+IC.wallet+' you hold shares</span>':''}</div>
  <div class="pctl"><nav class="ptabs" aria-label="Sector pages"><button type="button" data-page="pulse" class="${isP?'on':''}" aria-current="${isP?'page':'false'}">Sector Pulse</button><button type="button" data-page="rot" class="${!isP?'on':''}" aria-current="${!isP?'page':'false'}">Sector Rotation</button></nav>
  <div class="ctl"><span class="cl">Show${tipI('Sectors: the '+SEC.length+' NSE sectors. Industries: the finer groups inside them (for example Banks, Finance, Insurance inside Financial Services).')}</span>${seg('show',[['sectors','Sectors'],['industries','Industries']],S.show)}</div>
  <div class="ctl"><span class="cl">View</span>${seg('view',[['simple','Simple'],['full','Full table']],S.view)}</div>
@@ -868,12 +869,13 @@ on(document,'click',e=>{
  if(d.nst){S.p4nextSt=d.nst;renderSec();return;}
  if(d.more){S.open[d.more]=!S.open[d.more];renderSec();return;}
  if(d.sort){const[tb,k]=d.sort.split(':');const s=S.sort[tb];S.sort[tb]=s&&s.k===k?(s.d===-1?{k,d:1}:null):{k,d:-1};if(!S.sort[tb])delete S.sort[tb];renderSec();return;}
+ // task #660 (X8): a company name carries its sector too, so it is read before the sector (the tap used to open nothing)
+ if(d.co){const sym=D7[d.co];if(sym)H.openCompany(sym);else toast(`<b>${esc(d.co)}</b> has no company report yet.`);return;}
  if(d.sec){goSec(+d.sec);return;}
  if(d.all){S.all=!S.all;render(false);if(!S.all)scrollTo(0,$('#secbar').getBoundingClientRect().top+scrollY-(HB()+11));return;}
  if(d.sdsec!=null){S.p6s=d.sdsec;S.p6f='all';}if(d.gomay){S.r4f='may';}
  if(d.goto){const[p,n,tab]=d.goto.split(':');S.page=p;S.view='simple';S.all=false;if(tab){if(p==='pulse')S.tab['p'+n]=tab;else S.tab['r'+n]=tab;}S.sec[p]=+n;render(false);scrollTo(0,$('#secbar').getBoundingClientRect().top+scrollY-(HB()+11));return;}
  if(d.open){const[k,i]=d.open.split(':');hideTip();drawer(k,+i);return;}
- if(d.co){const sym=D7[d.co];if(sym)H.openCompany(sym);else toast(`<b>${esc(d.co)}</b> has no company report yet.`);return;}
  if(d.alert){alertWin(d.alert);return;}
  if(d.guide){$('#morePop').hidden=true;guide(d.guide);return;}
  if(d.copy){$('#morePop').hidden=true;const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link to this view copied.'),()=>toast('Link: '+esc(u)));return;}

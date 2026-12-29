@@ -36,3 +36,13 @@
   :is(#content.sector-pages,#sp-layer) .rxkn { white-space: normal; overflow: visible; line-height: 17px !important; }
   :is(#content.sector-pages,#sp-layer) .rxk4 em { white-space: normal; overflow: visible; }
 }
+
+/* task #660 (P4): an iPhone zooms in on a box whose text is under 16 px, and the list then lay over what was typed */
+@media (max-width:760px),(pointer:coarse) {
+:is(#content.sector-pages,#sp-layer) .find input {
+  font-size: var(--fs-16) !important;
+}
+:is(#content.sector-pages,#sp-layer) .find .flist {
+  top: calc(100% + 6px);
+}
+}
