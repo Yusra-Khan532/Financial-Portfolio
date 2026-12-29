@@ -51,7 +51,7 @@ ROWS = [
     ("BGD-38", "B101", "What is a penny stock, and why is it risky?"),
     ("BGD-40", "B100", "Why do share prices rise in the long run?"),
 ]
-SOURCES = {"BGD-04": ['href="/learn/indices/nifty-50"', "30 Nov 2026"], "BGD-12": ['href="/fii-dii"', "from NSDL and the exchanges"],
+SOURCES = {"BGD-04": ['href="/learn/indices/nifty-50"', "30 Nov 2026"], "BGD-12": ['href="/fii-dii"', 'href="/learn/economy/fpi-and-dii-flows"', "November 2026 the newest full month"],
            "BGD-13": ['href="/learn/economy/income-tax-and-capital-gains"'], "BGD-18": ['href="/learn/economy/income-tax-and-capital-gains"']}
 HELD = ["1", "3", "6", "8", "14", "15", "19", "20", "21", "27", "29", "31", "37", "39"]
 
@@ -137,7 +137,7 @@ def test_what_finlit_does_not_hold_is_named_exactly():
     assert "the rules for claims on that money are held nowhere on FinLit" in rows["BGD-17"]
     assert "Figures on how prices behave by time of day are held nowhere on FinLit." in rows["BGD-30"]
     assert "A safe rate worked out for Indian markets is held nowhere on FinLit." in rows["BGD-35"]
-    assert "free on every plan" in rows["BGD-12"] and "FinLit makes no forecast for any sector" in rows["BGD-33"]
+    assert "free FII and DII flows page" in rows["BGD-12"] and "FinLit makes no forecast for any sector" in rows["BGD-33"]
 
 
 def test_the_texts_file_lists_every_row_each_held_question_and_the_one_left_out():

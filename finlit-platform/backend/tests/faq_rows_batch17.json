@@ -112,11 +112,14 @@
     "Are DIIs net sellers this week?"
    ],
    "facts": [
-    "FII and DII flows page, free on every plan",
-    "provisional net figures from NSDL and the exchanges",
+    "₹61,085 crore of shares in November 2026",
+    "over 20 sessions",
+    "NSE's provisional figure for each session, NSDL's where NSE's is missing",
+    "free FII and DII flows page",
+    "without IPO and QIP allotments",
     "streaks, each run of days in one direction"
    ],
-   "first": "Whether domestic institutions, mainly mutual funds, insurers, banks and pension funds, are net buyers or sellers is shown day by day on FinLit's FII and DII flows page, free on every plan, as provisional net figures from NSDL and the exchanges."
+   "first": "Domestic institutions sold a net ₹61,085 crore of shares in November 2026, over 20 sessions, on FinLit's FPI and DII flows page (NSE's provisional figure for each session, NSDL's where NSE's is missing); each day's figure is on FinLit's free FII and DII flows page."
   },
   {
    "id": "BGD-13",

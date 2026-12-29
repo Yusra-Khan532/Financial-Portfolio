@@ -47,7 +47,7 @@ Also asked as: Is a 15% ROE good? / What ROE is considered good? / What is a hea
 ## BGD-12: Are DIIs net buyers or net sellers now?
 Page: B98, /learn/economy/shares-and-the-stock-market
 
-Whether domestic institutions, mainly mutual funds, insurers, banks and pension funds, are net buyers or sellers is shown day by day on FinLit's FII and DII flows page, free on every plan, as provisional net figures from NSDL and the exchanges. The page also shows streaks, each run of days in one direction with its average a day. Today's DII flows are on that page once the day's provisional figures are out, and they can be revised.
+Domestic institutions sold a net ₹61,085 crore of shares in November 2026, over 20 sessions, on FinLit's FPI and DII flows page (NSE's provisional figure for each session, NSDL's where NSE's is missing); each day's figure is on FinLit's free FII and DII flows page. Those are cash-market trades only, without IPO and QIP allotments. Domestic institutions are mainly mutual funds, insurers, banks and pension funds. The daily page also shows streaks, each run of days in one direction with its average a day, and today's figures once the day's provisional reports are out; they can be revised.
 
 Also asked as: Are domestic institutional investors net buyers? / Are DIIs buying or selling Indian stocks? / Are DIIs net sellers this week?
 
