@@ -1,7 +1,7 @@
-"""learn/data/asked_as.json (the coordinator, 29 Dec 2026): for every concept FAQ row, 8 to 12 other wordings a beginner in India types, for
+"""learn/data/asked_as.json (the coordinator, 29 Dec 2026): for every concept FAQ row, 8 to 20 other wordings a beginner in India types, for
 WRITER's finding step to match against. Shape: {"<page id>": {"<the row's question, exact>": ["other wording", ...]}}.
 
-Checked here without any model: every key is a real row's question on that page and every row has its wordings; 8 to 12 each; no wording
+Checked here without any model: every key is a real row's question on that page and every row has its wordings; 8 to 20 each; no wording
 twice anywhere after lower-casing (nor equal to any row's own question); no advice wording. That each wording is nearer to its own row than to
 any other is checked with FinLit's embedding model by scripts/asked_as_check.py (it needs the model's files, so it is not a test)."""
 import html
@@ -42,7 +42,9 @@ def test_every_key_is_a_real_row_and_every_row_has_its_wordings():
 def test_each_row_has_eight_to_twelve_wordings_none_empty():
     for page, qs in ASKED.items():
         for q, ws in qs.items():
-            assert 8 <= len(ws) <= 12, (page, q, len(ws))
+            # at most 20 (12 until the coordinator raised it, 29 Dec 2026 21:00 IST: a field's share of right answers in a fresh 100 rose with
+            # its density of wordings, 81 against 42; scripts/asked_as_check.py still keeps each wording nearest its own row)
+            assert 8 <= len(ws) <= 20, (page, q, len(ws))
             assert all(isinstance(w, str) and len(w.split()) >= 2 and w == w.strip() for w in ws), (page, q)
 
 
