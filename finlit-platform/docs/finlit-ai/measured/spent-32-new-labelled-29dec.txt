@@ -1,0 +1,36 @@
+# The coordinator's 32 new spent questions (29 Dec 2026, ids n1 to n32), each labelled by reading, measured on #2923 with the explained answers on,
+# the meaning index rebuilt after #2929's 922367413, and the meaning veto and the "what is X in Y" meaning rule in place.
+# Columns: n | question | what goes out now | result. Results: right 12, wrong 1, refused though held 1, none held 18.
+
+n1 | how do i know if my broker is registered with sebi | FinLit doesn't hold an answer | none held
+n2 | difference between nifty and nifty next 50 | not held (difference) | none held
+n3 | can i buy a bond with 1000 rupees | not held (the coupon lead is vetoed by meaning) | none held
+n4 | what happens to my money if a bank shuts down | not held | none held
+n5 | is dividend income taxed in my hands | not held; B82 "How are dividends, interest and F&O profits taxed?" at 0.86 with B102 at 0.815 | refused though held
+n6 | how much of a company can foreigners own | not held (the Animal Feed ownership lead is vetoed by meaning) | none held
+n7 | why do gold and shares often move in opposite directions | not held (the correlation lead is vetoed) | none held
+n8 | what does negative cash flow mean | a Trading & Distributors risk line | wrong
+n9 | how often does the rbi change the repo rate | not held first, then the repo rate meaning | right
+n10 | can i pledge my shares to get a loan | not held (the promoter pledge lead is vetoed) | none held
+n11 | large cap vs flexi cap fund | not held (difference) | none held
+n12 | how is market value worked out | Glossary: Market value | right
+n13 | why do smaller banks give higher fd rates | not held | none held
+n14 | what does a weak rupee do to it companies | not held | none held
+n15 | why is crude oil important for india | B80 "Why do crude oil prices matter for Indian companies?" | right
+n16 | if i get a bonus share does it make me richer | B93 "What does the bonus issue or stock split mean for my holding?" | right
+n17 | how many shares are in one lot of nifty futures | not held | none held
+n18 | why do share prices jump on results day | not held (the earnings lead is vetoed) | none held
+n19 | does india export more than it imports | not held (the chemicals trade lead is vetoed) | none held
+n20 | what is a debt trap for a country | not held | none held
+n21 | what is the role of a credit rating agency | Glossary: Credit rating | right
+n22 | how is inflation measured in india | not held (the perceived inflation lead is vetoed) | none held
+n23 | can a company refuse to pay dividend | not held | none held
+n24 | how do banks make money | Banks: How companies here make money | right
+n25 | what is the exit load on a mutual fund | Glossary: Exit load | right
+n26 | what is a circuit breaker in the stock market | Glossary: Circuit breaker | right
+n27 | what is the face value of a share | Glossary: Face value | right
+n28 | what is a sector fund and why is it riskier | Glossary: Sectoral and thematic funds, then "why a sector fund is riskier" not held | right
+n29 | what is the risk in futures trading | the F&O Academy's risk line | right
+n30 | what is the yield on a 10 year bond | not held, with the interest rates page as source (a near miss kept) | none held
+n31 | what is gst on gold | not held, with the gold page as source (a near miss kept) | none held
+n32 | what is lot size in futures | the F&O rules page's lot size answer | right

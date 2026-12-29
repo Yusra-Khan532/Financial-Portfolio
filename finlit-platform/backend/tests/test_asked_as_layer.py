@@ -316,3 +316,94 @@ def test_a_futures_risk_question_is_answered_from_the_f_and_o_academy_never_not_
     got = ladder.academy_pointer("how is the margin on nifty options worked out", "FinLit doesn't hold an answer to this question.")
     assert got.startswith("FinLit doesn't hold an answer to this question.\nFinLit's F&O Academy")
     assert ladder.academy_pointer("what are my options for saving tax", "FinLit doesn't hold x.") == "FinLit doesn't hold x."
+
+
+# ------------------------------------------------------------------ the coordinator, 29 Dec 2026 (A and B), the explained answers on
+def test_the_meaning_search_judges_only_learn_rows_and_lines_it_holds():
+    rows_held = {"what is the coupon of a bond?"}
+    faq = {"kind": "faq", "source": "FinLit Learn: Bond arithmetic › Questions people ask › What is the coupon of a bond?", "text": "A coupon ..."}
+    assert askedas.lead_judged(faq, rows_held) == ("row", "What is the coupon of a bond?")
+    assert askedas.lead_judged({**faq, "source": faq["source"].replace("coupon", "yield")}, rows_held) == ("text", "What is the yield of a bond?")
+                                                                                     # a row the index lacks: its own question, scored directly
+    assert askedas.lead_judged({"kind": "fact", "source": "FinLit Learn: Emerging markets › Outlook", "doc": "x",
+                                "text": "India's CPI inflation was 6.17% in November 2026."}, rows_held) is None   # a held figure
+    assert askedas.lead_judged({**faq, "text": "Silver fell about 17% in November 2026 from October."}, rows_held) is None
+    assert askedas.lead_judged({"kind": "series", "source": "FinLit: CPI", "text": "6.17%"}, rows_held) is None
+
+
+def test_a_lead_far_from_the_question_by_meaning_scores_under_the_floor():
+    rows = [("asked_as", "B1", "Can I buy a bond with small money?", 0.92), ("faq", "B2", "What is the coupon of a bond?", 0.70)]
+    assert askedas.lead_score(("row", "What is the coupon of a bond?"), rows) < askedas.LEAD_FLOOR
+    assert askedas.lead_score(("row", "Can I buy a bond with small money?"), rows) >= askedas.LEAD_FLOOR
+    assert askedas.lead_score(("row", "Not among them?"), rows) < 0.70           # not in the list: under its last row
+    assert askedas.lead_score(("page", "B1"), rows) == 0.92
+
+
+@pytest.mark.parametrize("q, leads", [
+    ("what is a circuit breaker in the stock market", "Circuit breaker: "),
+    ("what is the face value of a share", "Face value: "),
+    ("what is the exit load on a mutual fund", "Exit load: "),
+    ("What is GMP in an IPO?", "Grey market premium (GMP): "),
+    ("what is a sector fund and why is it riskier", "Sectoral and thematic funds: "),
+])
+def test_what_is_a_held_term_in_a_general_setting_leads_with_its_meaning(monkeypatch, q, leads):
+    from finlit.ask import answergeneral, ladder
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    blocks = answergeneral.honest(q)["blocks"]
+    assert blocks[0]["text"].startswith(leads)
+    if "riskier" in q:
+        assert any(b["text"] == "FinLit doesn't hold an answer on why a sector fund is riskier." for b in blocks if b["kind"] == "nothold")
+
+
+@pytest.mark.parametrize("q", [
+    "What is the ROE of the company?",               # one company's figure, never a meaning
+    "What is the market cap of all listed companies?",
+    "What is the current account deficit?",          # "Current account" is a bank account: never its meaning first
+    "What are IRR, TVPI, DPI and PME?",              # a list
+    "What is an ETF and how is it different from an index fund?",
+    "how often does the rbi change the repo rate",   # how often is asked: never the definition first
+])
+def test_a_figure_a_list_a_comparison_or_how_often_never_leads_with_a_meaning(monkeypatch, q):
+    from finlit.ask import answergeneral, ladder
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    first = answergeneral.honest(q)["blocks"][0]["text"]
+    on = answergeneral.honest(q)
+    monkeypatch.setattr(ladder, "branch_rules", lambda: False)
+    off = answergeneral.honest(q)
+    if "how often" in q:
+        assert first.startswith("FinLit doesn't hold")
+    else:
+        assert on["blocks"][0]["text"] == off["blocks"][0]["text"]        # as with the switch off
+
+
+def test_the_honest_document_for_the_risk_in_futures_is_the_f_and_o_academy_s_line(monkeypatch):
+    from finlit.ask import answergeneral, ladder
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    doc = answergeneral.honest("what is the risk in futures trading")
+    assert doc["blocks"][0]["text"].startswith("F&O carries a high risk of loss")
+    assert any(i["name"] == "FinLit F&O Academy" for b in doc["blocks"] if b["kind"] == "sources" for i in b["items"])
+    monkeypatch.setattr(ladder, "branch_rules", lambda: False)
+    assert answergeneral.honest("what is the risk in futures trading")["blocks"][0]["text"].startswith("FinLit doesn't hold")
+
+
+def test_an_industry_page_faq_is_judged_by_its_own_question_unless_the_question_names_that_page():
+    lead = {"kind": "faq", "source": "FinLit Learn: Animal Feed › Questions people ask › Who owns these companies, and do foreign investors hold much?",
+            "text": "At 30 Sep 2026 Godrej Agrovet's promoters held 67.72%."}
+    assert askedas.lead_judged(lead, set()) == ("text", "Who owns these companies, and do foreign investors hold much?")
+    assert not askedas.own_page_asked("how much of a company can foreigners own", lead)
+    auto = {"kind": "faq", "source": "FinLit Learn: Automobile and Auto Components › Questions people ask › How did autos do?", "text": "..."}
+    assert askedas.own_page_asked("How is the auto sector doing?", auto)
+
+
+def test_near_tier_a_row_far_ahead_that_adds_one_word_is_taken_and_a_why_needs_a_why_row():
+    def rows(*r):
+        return list(r)
+    crude = rows(("asked_as", "B80", "Why do crude oil prices matter for Indian companies?", 0.879),
+                 ("asked_as", "B42", "How does a $10 rise in crude affect India's import bill?", 0.793))
+    assert askedas.meaning_why("why is crude oil important for india", crude)[0] == ("B80", "Why do crude oil prices matter for Indian companies?")
+    close = rows(crude[0], ("asked_as", "B87", "Why does the rupee fall when crude oil prices rise?", 0.85))
+    assert askedas.meaning_why("why is crude oil important for india", close)[0] is None      # another row near: refused as before
+    ipo = rows(("asked_as", "B93", "Can allotted IPO shares be sold on their first trading day?", 0.88), ("asked_as", "B9", "Other?", 0.70))
+    assert askedas.meaning_why("why do ipo shares jump on the first day", ipo) == (None, "form")
+    us = rows(("asked_as", "B42", "What is the US 10-year Treasury yield, and why has it moved this week?", 0.87), ("asked_as", "B9", "Other?", 0.70))
+    assert askedas.meaning_why("What is the 10-year government bond yield in India?", us)[0] is None

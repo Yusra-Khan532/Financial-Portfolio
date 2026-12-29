@@ -452,6 +452,65 @@ def _row_wordings(row: str) -> FrozenSet[str]:
     return frozenset(out)
 
 
+LEAD_FLOOR = 0.84      # the coordinator (29 Dec 2026, A): set on the 405 spent questions and the 32 after them: under it, of the leads the older
+                       # rules took from a row the meaning index holds, 21 were wrong and one right (T+1 at 0.79); above it right leads begin
+
+
+@functools.lru_cache(maxsize=1)
+def _concept_pages() -> Dict[str, str]:
+    """The Learn page's last path part -> its concept id (the meaning index's page)."""
+    out: Dict[str, str] = {}
+    for f in sorted((DATA / "concepts").glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        slug = str(d.get("path") or "").rstrip("/").split("/")[-1]
+        if slug and d.get("doc_id"):
+            out[slug] = str(d["doc_id"])
+    return out
+
+
+_DATED_FIGURE = re.compile(r"\d[\d.,]*\s?(?:%|per\scent|crore|lakh|billion|million|bps?)(?!\w).{0,80}?\b(?:(?:January|February|March|April|May|June|July|"
+                           r"August|September|October|November|December)\s20\d\d|20\d\d-\d\d)\b")
+
+
+def lead_judged(lead: Dict[str, Any], indexed: Set[str]) -> Optional[Tuple[str, str]]:
+    """What the meaning search judges a lead by: ("row", its question) for a Learn FAQ the index holds, ("page", the concept id) for a line of a
+    concept page; None for anything else (a data card, an economy or sector page, a held figure, a Glossary meaning, a tool page). Pure."""
+    kind, source, doc = str(lead.get("kind") or ""), str(lead.get("source") or ""), str(lead.get("doc") or "")
+    if not source.startswith("FinLit Learn:"):
+        return None
+    said = str(lead.get("text") or "")
+    if _DATED_FIGURE.search(said):
+        return None                                   # a held figure ("India's CPI inflation was 6.17% ...", "Silver fell about 17% in November 2026")
+    parts = [x.strip() for x in source.split("›")]
+    if kind == "faq" and len(parts) > 2 and parts[-1].endswith("?"):
+        if _norm(parts[-1]).lower() in indexed:
+            return ("row", parts[-1])
+        return ("text", parts[-1])                    # an industry or economy page's FAQ: its own question, scored by the same model
+    if kind in ("fact", "formula") and doc in _concept_pages():
+        return ("page", _concept_pages()[doc])
+    return None
+
+
+def own_page_asked(question: str, lead: Dict[str, Any]) -> bool:
+    """The question names the lead's own page ("How is the auto sector doing?" and the Automobile page): that page's answer, never judged."""
+    title = str(lead.get("source") or "")[len("FinLit Learn:"):].split("›")[0]
+    own = stems(title) - _GENERIC_TITLE
+    return bool(own & stems(question))
+
+
+_GENERIC_TITLE = frozenset(stems("india indian and the of in what how why companies company industry sector sectors market markets"))
+
+
+def lead_score(judged: Tuple[str, str], rows: Sequence[Tuple[str, str, str, float]]) -> float:
+    """The lead's score by meaning: its row's, or the best of its page's rows; under the last row's when it is not among them. Pure: tested."""
+    how, what = judged
+    hit = [r[3] for r in rows if (how == "row" and _norm(r[2]).lower() == _norm(what).lower()) or (how == "page" and r[1] == what)]
+    return max(hit) if hit else (rows[-1][3] - 0.001 if rows else 1.0)
+
+
 def event_unasked(question: str, row: str, lead_text: str) -> bool:
     """Whether a nearest row leaves a word the question asks unsaid, or asks under a condition the question does not. Pure apart from the
     index: tested."""
@@ -527,6 +586,23 @@ def meaning_pick(question: str, rows: Sequence[Tuple[str, str, str, float]], sam
     return meaning_why(question, rows, same)[0]
 
 
+MEANING_WIDE = 0.08    # a row this far ahead of the next is clearly the nearest (the coordinator, 29 Dec 2026: B82, B80, B93 at 0.85 to 0.88)
+
+
+def _asked_left(question: str, page: str, row: str) -> bool:
+    """The asking half of _left_over: a word that changes the meaning asked and never said by the row or its answer, or a period or a count
+    the row is not about."""
+    q, t = stems(question), stems(row)
+    said = stems(_answer_of().get((page, _norm(row)), "")) | t
+    if _meaning_words(q - t, _caps(question)) - said:
+        return True
+    when = _TIME_ASKED.search(question)
+    if when and when.group(0).lower() not in row.lower():
+        return True
+    counted = _COUNTED.search(question)
+    return bool(counted and not stems(counted.group(1).split()[-1]) <= t)
+
+
 def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same=None) -> Tuple[Optional[Tuple[str, str]], str]:
     """meaning_pick's row and why (a word for each refusal), for measuring. The coordinator (29 Dec 2026, 19:35 IST): a Learn row at
     MEANING_SURE or more is refused only for a country, a figure, year or month, a "not" that turns the question round, a name in capitals the
@@ -539,9 +615,12 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     why_part = two and len(_parts(q)) > 1 and bool(_WHY_IT_MATTERS.match(_parts(q)[1])) and _meaning_asked(_parts(q)[0])
     glossary_ok = (why_part or not two) and _meaning_asked(q) and not re.search(r"\b(?:how)\b|^\s*why\b", q, re.I)
     rows = [r for r in rows or [] if r[0] != "glossary" or glossary_ok]
-    if not rows or rows[0][3] < MEANING_SCORE:
+    if not rows or rows[0][3] < MEANING_SCORE - 0.01:
         return None, "score"
     top = rows[0]
+    if top[3] < MEANING_SCORE and not (top[0] != "glossary" and (len(rows) < 2 or top[3] - rows[1][3] >= MEANING_WIDE)
+                                       and not _left_over(q, top[1], top[2], top[2]) and not _sure_refused(q, top[1], top[2])):
+        return None, "score"                          # 0.85: only a row far ahead of the next with nothing left over ("bonus share ... richer")
     both = two and top[0] != "glossary" and _carries_all(q, top[1], top[2])
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
     if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
@@ -584,8 +663,13 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     if top[3] >= MEANING_SURE:
         why = _sure_refused(q, page, row)
         return (None, why) if why else ((page, row), "sure")
-    if _left_over(q, page, row, row):
-        return None, "left"
+    if _asked_left(q, page, row) or _sure_refused(q, page, row):
+        return None, "left"                           # a word asked that the row and its answer never say; a country, figure, "not" or name
+    if re.match(r"\s*why\b", q, re.I) and not re.search(r"\b(?:why|how|what)\b", row, re.I):
+        return None, "form"                           # "Why do IPO shares jump ...?" is never "Can allotted IPO shares be sold ...?"
+    added = _meaning_words(stems(row) - stems(q), frozenset()) - _COUNT
+    if _left_over(q, page, row, row) and (len(added) > 1 or (nxt is not None and top[3] - nxt[3] < MEANING_WIDE)):
+        return None, "left"                           # the row adds more than one word, or one with another row near: not clearly its question
     return (page, row), "near"
 
 

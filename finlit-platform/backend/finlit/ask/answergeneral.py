@@ -708,6 +708,11 @@ def _same_words(a: str, b: str) -> bool:
     return bool(a) and " ".join(str(a).split()).lower().rstrip("?") == " ".join(str(b or "").split()).lower().rstrip("?")
 
 
+def _branch_on() -> bool:
+    from .ladder import branch_rules
+    return branch_rules()
+
+
 def part_line(part: str, question: str) -> str:
     """ "FinLit doesn't hold an answer on how reliable the figures are." for a part not held, in reported form, its pronoun naming the
     question's subject; a part that doesn't turn plainly is not quoted back: "FinLit doesn't hold an answer to the other part asked." """
@@ -727,6 +732,8 @@ def part_line(part: str, question: str) -> str:
             p = f"{wh} {subject} {aux} {tail.strip()}".strip() if aux != "do" else f"{wh} {subject} {tail.strip()}".strip()
         elif aux == "do" and not pro:
             p = f"{wh} {rest}"                                      # "why do companies use it ..." -> "why companies use it ..."
+        elif named and rest.lower().startswith(named.lower() + " ") and _branch_on():
+            p = f"{wh} {named} {aux} {rest[len(named):].strip()}"   # "why is it riskier" -> "why a sector fund is riskier" (explained answers)
         elif not pro and not re.search(r"\b(?:in|on|by|from|to|with|for|of|after|before|\w+ed|\w+ing)\b", rest):
             p = f"{wh} {rest} {aux}"                                # "how reliable are the figures" -> "how reliable the figures are"
         else:
@@ -1719,10 +1726,53 @@ def _only_meaning(question: str, term: str) -> bool:
     return _meaning_asked(q, term)
 
 
+_COMPARED_CLAIM = re.compile(r"\sand\swhy\s(?:is|are)\s(?:it|they)\s(?:more\s|less\s)?[a-z]{3,20}(?:er)?\b", re.I)   # "and why is it riskier":
+                                                                         # a claim the meaning doesn't state, named as not held
+_HOW_OFTEN = re.compile(r"^\s{0,3}how\s(?:often|frequently|many\stimes)\b", re.I)
+_FIRST_ASKED = re.compile(r",?\s(?:and|but)\s(?=(?:why|how|what|when|where|which|who|is|are|does|do|can)\b)", re.I)
+
+
+def _meaning_in_setting(question: str, term: str) -> bool:
+    """The explained answers only (the coordinator, 29 Dec 2026, B): "What is a circuit breaker in the stock market?", "the face value of a
+    share", "the exit load on a mutual fund" ask the held term's meaning, its setting a general one; "What is a sector fund and why is it
+    riskier?" asks it first. Judged by the Glossary opener's own reading of the first part (nearest.opener_leads); never "how often"."""
+    from .ladder import branch_rules
+    if not branch_rules() or not re.match(r"^\s{0,3}what\s(?:is|are)\s", question or "", re.I):
+        return False                                            # "What is X ...": never "how is it decided", "what does SEBI say"
+    if _FIRST_ASKED.search(question or "") and not _COMPARED_CLAIM.search(question or ""):
+        return False                                            # a second part ("and how is it different from ...") keeps today's reply
+    from .nearest import _match, opener_leads
+    first = _FIRST_ASKED.split(" ".join(str(question or "").split()), maxsplit=1)[0].rstrip("?") + "?"
+    if "," in first or re.search(r"\s(?:and|or|vs\.?|versus)\s", first, re.I):
+        return False                                            # a list or a comparison ("What are IRR, TVPI, DPI and PME?") is no one meaning
+    got = _match(first)
+    if not got or str(got[0].get("term") or "").strip() != term.strip() or not opener_leads(first):
+        return False
+    t = got[0]
+    names = [str(t.get("term") or ""), _bare_name(str(t.get("term") or "")), *[str(x) for x in t.get("aliases") or []],
+             *[a.strip() for x in re.findall(r"\(([^)]*)\)", str(t.get("term") or "")) for a in x.split("/")]]
+    rest = first[got[1]:].rstrip("?")
+    said = max((n for n in names if n and re.match(re.escape(n) + r"s?\b", rest, re.I)), key=len, default="")
+    if not said:
+        return False
+    after = re.sub(r"^s\b", "", rest[len(said):]).strip()
+    return not after or bool(_SETTING.match(after) and not _SETTING_NAMED.search(after))
+
+
+# A general setting after the term ("in the stock market", "of a share", "on a mutual fund", "in an IPO", "in banking"), never one thing's
+# figure ("of the company", "of all listed companies", "set by SEBI", "deficit")
+_SETTING = re.compile(r"^(?:in|of|on|for|under)\s(?!the\s(?!(?:stock\s|share\s|bond\s|equity\s)?markets?\b))"
+                      r"(?:an?\s|the\s)?[A-Za-z][\w&'-]{1,30}"
+                      r"(?:\s[A-Za-z][\w&'-]{1,30}){0,2}$", re.I)
+_SETTING_NAMED = re.compile(r"\b(?:all|every|each|this|that|my|our|its|their|today|now|current|latest)\b|(?-i:\b[A-Z][a-z]+\b)", re.I)
+
+
 def _meaning_asked(question: str, term: str) -> bool:
     """The meaning is asked ("What is X", "explain X", "How does X work", "What is X, and ..."): only then does the meaning lead."""
     if not term:
         return False
+    if _meaning_in_setting(question, term):
+        return True
     names = [term, _bare_name(term)] + [a.strip() for x in re.findall(r"\(([^)]*)\)", term) for a in x.split("/")]
     if _asks_meaning(question, names):
         return True
@@ -2535,6 +2585,9 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
     subject = ladder.asked_subject(q)
     named = _terms_named(_FIRST_CLAUSE.split(q, maxsplit=1)[0])
     several = len(named) >= 2                                       # "What are IRR, TVPI, DPI and PME": each meaning, no one term as subject
+    if several and ladder.branch_rules():
+        first_term = glossary_term(q)
+        several = not (first_term and _meaning_in_setting(q, str(first_term.get("term") or "")))   # "the exit load on a mutual fund": one asked
     terms: List[Dict[str, Any]] = []
     rejected = False
     phrase = subject
@@ -2576,6 +2629,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         if not subject and re.match(r"^(?:what|who)\s(?:is|are)\s(?:an?\s)?[^,?]{2,60}(?:,|\?|$)", q, re.I):
             term = glossary_term(q)                                 # DEA-20: "What is a demerger, and ...": the Glossary's term is the subject
             subject = str((term or {}).get("term") or "").strip() if term and _meaning_asked(q, str(term.get("term") or "")) else subject
+        if term and _meaning_in_setting(q, str(term.get("term") or "")):
+            subject = str(term.get("term") or "").strip()               # "What is book building in an IPO?": the term is the subject (B)
         written0 = next((w for a, t, w in named if t is term), "") if term else ""
         if term and written0 and not _is_the_subject(q, written0):
             term, rejected = None, True                                            # CUR-09: "real effective exchange rate" asks REER, not the exchange rate
@@ -2610,6 +2665,11 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         verdict = "FinLit doesn't hold an answer to this question."  # hold X", the plain sentence with that page linked (#2873 point B)
         made.source({"source": f"FinLit {found['label']}" if not found["label"].startswith("FinLit") else found["label"], "link": found["to"]})
     blocks: List[Dict[str, Any]] = [{"kind": "verdict", "text": verdict}]
+    academy = ladder.academy_risk(q) if ladder.branch_rules() and verdict.startswith("FinLit doesn't hold") else ""
+    if academy:                                                      # the F&O Academy holds the risk: never "doesn't hold" (29 Dec 2026)
+        sid = made.source({"source": "FinLit F&O Academy", "link": "/learn/fno-academy"})
+        blocks = [{"kind": "verdict", "text": academy, "sources": [sid]}]
+        terms = []
     kind, name = "concept", subject
     page = page_holding(q)
     if page:                                                         # A4: the live page holds it; said, with its link, never "not held"
@@ -2670,7 +2730,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
     from .answerseries import asked as _series
     asked_line = "" if _meaning_asked(q, defs[0]["term"] if len(defs) == 1 else "") else \
-        (report(q) or (held_line(q, "", False) if on_subject or fed else ""))
+        (report(q) or (held_line(q, "", False) if on_subject or fed or (ladder.branch_rules() and _HOW_OFTEN.match(q)) else ""))
+    # "How often does the RBI change the repo rate?" asks how often: never the meaning first (the coordinator, 29 Dec 2026, B)
     if not between and not several and len(defs) == 1 and (_series(q) or asked_line):
         # the coordinator (27 Dec 2026, 15:28, points 2 and 3): the meaning leads only when the meaning is asked; a figure or a judgement
         # asked is named first, by its subject ("FinLit doesn't hold how quickly repo rate cuts reach home-loan rates."), and a series that
@@ -2687,8 +2748,10 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         first = _sentences(b["text"])[0].rstrip(".")
         line = f"{b['term']}: {first}."                         # the Glossary's own line: "Inflation: the rate at which prices ..."
         if D.words_in(line, {}) <= LINE_ONE:
-            later = later_part(q)
-            rest = part_line(later, q) if later else ""
+            q2 = _FIRST_ASKED.sub(", and ", q, count=1) if (ladder.branch_rules() and _FIRST_ASKED.search(q) and "," not in q
+                                                             and _COMPARED_CLAIM.search(q) and _meaning_in_setting(q, str(b["term"]))) else q
+            later = later_part(q2)
+            rest = part_line(later, q2) if later else ""
             rest = "" if rest.endswith("the other part asked.") else rest
             asked = _figure_asked(q, str(b["term"]), later)          # MKT-07: "the Nifty's P/E now" is what isn't held, named
             if asked:

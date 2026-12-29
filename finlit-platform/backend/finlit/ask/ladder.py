@@ -7735,7 +7735,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 got, row, question = got2, again, again
     if row and isinstance(got, dict):
         got["asked_as"] = row                     # the document is made for the row's own question too (api), as word for word
-    elif branch_rules() and not named and not symbol and isinstance(got, dict) and nearest_unasked(question, got):
+    elif branch_rules() and not named and not symbol and isinstance(got, dict) and (nearest_unasked(question, got) or await _meaning_vetoed(plain, got)):
         text, links = have_text(question, [], written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
         got = {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}   # a nearest row of another verb or event: honest
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
@@ -7769,16 +7769,23 @@ def academy_pointer(question: str, text: str) -> str:
         return text
     first, sep, rest = str(text or "").partition("\n")
     pointer = f"FinLit's F&O Academy explains futures and options lesson by lesson, with quizzes: {ACADEMY}"
-    if _RISK_ASKED.search(q):
-        try:
-            from ..seo import _data_file
-            risk = str(_data_file("fno_academy.json").get("risk") or "")
-        except Exception:  # noqa: BLE001
-            risk = ""
-        line = re.split(r"(?<=\.)\s(?=This lesson\b)", risk, maxsplit=1)[0].strip()
-        if line:
-            return f"{line} (FinLit F&O Academy · {ACADEMY})\n\n{pointer}"
+    line = academy_risk(q)
+    if line:
+        return f"{line} (FinLit F&O Academy · {ACADEMY})\n\n{pointer}"
     return first + "\n" + pointer + (sep + rest if rest else "")
+
+
+def academy_risk(question: str) -> str:
+    """The F&O Academy's own risk line for a futures-and-options question on the risk, without its "education only" tail; "" otherwise."""
+    q = " ".join(str(question or "").split())
+    if not (_FNO_ASKED.search(q) and _RISK_ASKED.search(q)):
+        return ""
+    try:
+        from ..seo import _data_file
+        risk = str(_data_file("fno_academy.json").get("risk") or "")
+    except Exception:  # noqa: BLE001
+        return ""
+    return re.split(r"(?<=\.)\s(?=This lesson\b)", risk, maxsplit=1)[0].strip()
 
 
 _BARE_UNHELD = re.compile(r"^FinLit doesn't hold (?!an answer)[^.\n]{1,80}\.$")
@@ -7813,6 +7820,69 @@ def read_line_figure(text: str) -> str:
         return str(text or "")
     clause = clause[0].upper() + clause[1:]
     return clause + ("" if clause.endswith((".", "!", "?")) else ".") + cite + sep + rest
+
+
+async def _meaning_vetoed(plain: str, got: Dict[str, Any]) -> bool:
+    """The meaning search as a veto (the coordinator, 29 Dec 2026, A): a general question's lead that the older rules took from a Learn FAQ or
+    a Learn line, the one shown first, must itself be near the question by meaning (askedas.LEAD_FLOOR), else the honest line stands. Not for
+    data cards, economy or sector pages, held figures or dates, a row the asked-as layer took (not called then), or without the model. Never raises."""
+    try:
+        from . import meaning
+        from .askedas import LEAD_FLOOR, _norm as _row_norm, lead_judged, lead_score
+        if got.get("rung") != "data" or not meaning.available():
+            return False
+        from .cards import define_term
+        if define_term(plain) is not None:
+            return False                              # a Glossary card answers it ("What is the stock split ratio?")
+        pieces = got.get("pieces") or []
+        lead = pieces[0] if pieces and isinstance(pieces[0], dict) else {}
+        said = str(lead.get("text") or "").replace("**", "")
+        said = re.sub(r"^\S.{0,200}?\?\s", "", said) if lead.get("kind") == "faq" else said
+        if not said or " ".join(said.split())[:60] not in " ".join(str(got.get("text") or "").replace("**", "").split())[:900]:
+            return False                              # what is shown first is not this lead (a card or a page took the reply)
+        index = meaning._state.get("index")
+        indexed = {_row_norm(r[2]).lower() for r in index.rows} if index is not None else set()
+        judged = lead_judged(lead, indexed)
+        if judged is None:
+            return False
+        if judged[0] == "text":
+            from .askedas import own_page_asked
+            if own_page_asked(plain, lead):
+                return False
+            score = await _meaning_of_pair(plain, judged[1])
+            from .askedas import MEANING_SURE, _left_over
+            return score is not None and (score < LEAD_FLOOR or (score < MEANING_SURE and _left_over(plain, "", judged[1], judged[1])))
+        rows = await meaning.nearest(plain, 150, kinds=["asked_as", "faq"])
+        return bool(rows) and lead_score(judged, rows) < LEAD_FLOOR
+    except Exception:  # noqa: BLE001
+        return False
+
+
+async def _meaning_of_pair(question: str, row: str) -> Optional[float]:
+    """The meaning model's score of a row's own question against the question (unit vectors, so the cosine, on the index's own scale), worked
+    out off the event loop on the search's one thread; None when the model is not there or busy. Never raises."""
+    from . import meaning
+    try:
+        if not meaning.available() or not meaning._busy.acquire(blocking=False):
+            return None
+    except Exception:  # noqa: BLE001
+        return None
+
+    def work() -> Optional[float]:
+        try:
+            model, _index = meaning._load(meaning.MODEL_DIR)
+            if model is None:
+                return None
+            with meaning._threads_one():
+                return float(model.embed(question) @ model.embed(row))
+        finally:
+            meaning._busy.release()
+    try:
+        return await asyncio.wrap_future(meaning._executor().submit(work))
+    except asyncio.CancelledError:
+        raise
+    except Exception:  # noqa: BLE001
+        return None
 
 
 async def _row_last_try(plain: str, question: str) -> str:

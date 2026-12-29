@@ -1,6 +1,6 @@
 # The coordinator's 405 spent questions (29 Dec 2026), each labelled by reading, measured on #2923 with the explained answers on and #2929's rows at 4060c3fae.
 # Columns: n | question | the right row (or "none": no held row answers it) | what goes out now (words: the asked-as row; meaning: the meaning search's row; card / page / next: a data card, an economy page or a next date; - : no row) | result.
-# Results: right 194, wrong 3, refused though held 34, none held 174.
+# Results: right 194, wrong 3, refused though held 34, none held 174 (with the meaning veto and the near tier, 29 Dec evening: right 195, wrong 3, refused though held 33, none held 174; question 240 is now right).
 
 1 | What is the IPO process in India? | What is the IPO process in India, from filing to listing? | words: What is the IPO process in India, from filing to listing? | right
 2 | How is the IPO price band decided? | How is an IPO's price band decided? | words: How is an IPO's price band decided? | right
