@@ -53,3 +53,9 @@ opened) → Listed → the as-of line.
 * The company page of an issue (27 Dec 2026): `companySymbol` in `/api/ipos/history` and `/api/ipos/record/<id>`, and `companyPage` true when there is one. It is the company with the issue's NSE
   symbol; else the one whose symbol is its BSE code (a BSE-only company, such as 545054); else the only company that carries that BSE code (renamed since: Barbeque Nation is UFBL). The IPO report's
   "Company page →" and the crawler page's link both use it. Before, only the NSE symbol was looked up, so 136 of the 351 issues listed in 2026 had no link.
+* Times subscribed on the calendar: once bidding has closed, the IPO record's figure wins when it is a real one (FinEdge stops at an early figure: Carlsberg India 1.68 against 64.75; 28 of 195
+  issues were off on 27 Dec 2026). While bidding is open the higher of the two is shown, since the count only grows. Categories follow the overall figure they belong to.
+* InvestorGain sends 0 for "no figure": after the close it is stored as blank; while bidding is open a 0 is a real 0.
+* An issue InvestorGain does not show as listed (Sobo Films Holdings) is marked listed by `ipo-prices` when the exchange's own file for its planned listing day has its code (NSE symbol, BSE code or
+  ISIN, never the name) with an opening price. Looked for from the day after, once a day, for 30 days. Not in the file: nothing is claimed.
+  First listings only: follow-on offers, InvITs and REITs are left out, and so is a code that is in the files of the three trading days before, or a symbol we held prices for. The report names the exchange beside the listing day.

@@ -59,6 +59,16 @@ def test_the_table_is_read_at_most_every_20_seconds_and_the_switch_clears_that(m
     assert conn.calls == 2
 
 
+def test_made_up_switches_are_remembered_only_inside_their_own_test(monkeypatch):
+    """The next test reads its own database's switches (conftest _fresh_p1_switches): this one leaves only p1_hide on in the 20-second memory ..."""
+    _answer(monkeypatch, {"p1_hide": True}, "investor")
+    assert P._cache["at"] > 0 and P._cache["on"] == {"p1_hide": True}
+
+
+def test_and_the_test_after_it_starts_without_that_memory():
+    assert P._cache["at"] == 0.0
+
+
 def test_the_migration_adds_all_eight_switches_and_only_hide_amounts_on():
     sql = (Path(__file__).parents[1] / "finlit/migrations/198_p1_flags.sql").read_text()
     for n in P.P1_FLAGS:

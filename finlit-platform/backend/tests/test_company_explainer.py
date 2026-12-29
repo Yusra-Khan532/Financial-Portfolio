@@ -53,7 +53,8 @@ def test_a_loss_gives_no_percentage_and_no_quarter_gives_nothing():
     rows = X.quarter_rows(loss, lender=False)
     np_ = next(r for r in rows if r["key"] == "net_profit")
     assert np_["yoy"] is None
-    assert X.verdict("Eternal", rows) == ("In the Sep 2026 quarter, Eternal's net profit was ₹35 Cr, against a loss of ₹120 Cr in the Sep 2025 quarter, "
+    # the change from a loss in words, never a percentage on a negative base (the coordinator's (c), 26 Dec 2026)
+    assert X.verdict("Eternal", rows) == ("In the Sep 2026 quarter, Eternal's net profit turned to ₹35 Cr, from a loss of ₹120 Cr in the Sep 2025 quarter, "
                                           "on revenue up 30.0%. [FinLit company report, quarterly results, quarter ended 30 Sep 2026]")
     assert "| Net profit | ₹35 Cr | loss ₹120 Cr | — |" in X.table(rows)          # a loss in the table reads as one, never "₹−120 Cr"
     assert X.quarter_rows({}, lender=False) == [] and X.verdict("X", []) is None and X.table([]) == []
@@ -74,6 +75,8 @@ def test_the_evidence_pack_is_one_list_for_the_composer_and_the_writer():
     p = X.pack(Q2, "HDFC Bank", "HDFCBANK", HDFC, lender=True, metrics=metrics, about="HDFC Bank is a private-sector bank. (synthetic)",
                risk="Asset quality is the main risk for a lender. (synthetic)", watch="Next results: 18 Jan 2027. (synthetic)", as_of="2026-12-24")
     parts = [i["part"] for i in p["items"]]
+    # the table holds a year earlier and its change: each asked part stays, as one short line naming the rows, then the quarter-before
+    # point the table does not hold (the coordinator, 27 Dec 2026)
     assert parts[:3] == ["about", "quarter", "table"] and "well" in parts and "not" in parts and parts[-3:] == ["growth", "risk", "watch"]
     assert p["asOf"] == "2026-12-24" and p["symbol"] == "HDFCBANK"
     assert all(set(i) == {"part", "text", "source", "date"} for i in p["items"])
@@ -91,7 +94,8 @@ def test_the_pack_renders_in_the_house_shape_the_graders_read():
     text = got["text"]
     assert text.startswith("In the Sep 2026 quarter, HDFC Bank's net profit was ₹17,000 Cr")      # the answer first (D1)
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in text                              # the table under it (D8)
-    assert "- What went well: Net profit rose 6.2% on a year earlier, to ₹17,000 Cr. [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in text        # the question's own parts (habit 3)
+    assert "- What went well: Revenue, net profit and EPS rose on a year earlier, as the table shows." in text      # named, not repeated
+    assert "- What did not: Nothing in this table fell on a year earlier." in text
     assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026). [FinLit company report, quarterly results · standalone, quarter ended 30 Sep 2026]" in text
     parsed = answershape.parse(text, got["followups"])
     assert parsed.lead == text.split("\n")[0]
@@ -167,6 +171,7 @@ async def test_the_card_composes_the_runs_q2_from_held_figures(one_company):
     assert card["kind"] == "company" and card["subject"] == {"kind": "company", "id": "HDFCBANK"}
     assert card["text"].startswith("In the Sep 2026 quarter, HDFC Bank Ltd's net profit was ₹17,000 Cr, up 6.2%")
     assert "| Net profit | ₹17,000 Cr | ₹16,000 Cr | +6.2% |" in card["text"] and "- What went well:" in card["text"]
+    assert "- What did not: Operating profit fell 4.8% on the quarter before (Jun 2026)." in card["text"]        # what the table does not hold
     assert "Profit grew 18.0% a year, compounded, over the last 5 years. [FinLit's HDFCBANK company page, 24 Dec 2026]" in "\n".join(card["parts"]["context"])
     assert len(card["followups"]) == 3 and card["shared"] is False and card["level"] == "standard"
 
@@ -255,3 +260,10 @@ def test_the_general_forms_open_the_card(question):
 @pytest.mark.parametrize("question", NARROW)
 def test_a_narrow_question_keeps_its_short_answer(question):
     assert not X.asks_company_explainer(question), question
+
+
+def test_without_a_table_the_year_on_year_points_stay():
+    rows = X.quarter_rows(HDFC, lender=True)
+    shown = X.well_and_not(rows, table_shown=True)
+    assert shown["well"][0].endswith("rose on a year earlier, as the table shows.") and "%" not in shown["well"][0]
+    assert shown["not"][0] == "Nothing in this table fell on a year earlier." and shown["not"][1:] == X.well_and_not(rows)["not"][-1:]

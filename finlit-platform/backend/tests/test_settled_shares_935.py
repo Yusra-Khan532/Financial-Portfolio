@@ -156,7 +156,7 @@ def test_a_stored_report_follows_the_row_the_moment_it_is_read(rows, reliance_bu
 
 def test_no_other_company_or_section_is_read_or_changed(rows):
     assert SS.guard_body("summary", b"not json", "e", "RELIANCE") == (b"not json", "e")
-    assert SS.guard_body("financials", b"not json", "e", "ZZSET") == (b"not json", "e")
+    assert SS.guard_body("ownership", b"not json", "e", "ZZSET") == (b"not json", "e")
 
 
 @pytest.mark.asyncio
@@ -177,3 +177,39 @@ async def test_the_store_and_the_portfolio_serve_it(rows, reliance_bundle):
     parts["summary"]["profile"] = {**s["summary"]["profile"], "symbol": "ZZCHK"}
     assert portfolio_overview.holding("ZZCHK", parts, None, False)["marketCapCr"] is None
     assert parts["summary"]["quote"]["marketCapCr"] == 6372.0                                  # the caller's own copy is untouched
+
+
+# 27 Dec 2026: the counts after a bonus or split, from the company's filing, with the price of 24 Dec 2026 and what the page showed that morning
+@pytest.mark.parametrize("sym,price,shown,right", [("BOSCHLTD", 2910.0, 8583.37, 171667.3), ("CHOICEIN", 365.55, 8143.59, 16324.28), ("SBCL", 392.1, 2258.66, 6775.98),
+                                                   ("KAPSTON", 120.1, 365.49, 1827.45), ("VGL", 21.56, 111.1, 277.74)])
+def test_the_companies_whose_new_shares_the_provider_did_not_have(sym, price, shown, right):
+    q = SS.on_quote({"price": price, "marketCapCr": shown}, sym, date(2026, 12, 27))
+    assert q["marketCapCr"] == right and shown < right
+    row = SS.ROWS[sym]
+    assert SS.value(sym, price, date(2026, 12, 27))[1] == "filing" and row.link.startswith("https://nsearchives.nseindia.com/corporate/")
+    before = {"BOSCHLTD": 147480500 / 5, "CHOICEIN": 223283812, "SBCL": 57604200, "KAPSTON": 30432183, "VGL": 51528678}[sym]      # the same filing's count of before
+    factor = {"BOSCHLTD": 5 * 4, "CHOICEIN": 2, "SBCL": 3, "KAPSTON": 5, "VGL": 2.5}[sym]
+    assert row.full == before * factor and shown / price == pytest.approx(before / 1e7, rel=0.003)          # what was shown rested on it
+    assert SS.value(sym, price / 2, date(2026, 12, 27))[1] == "checking" and SS.value(sym, price, date(2027, 4, 1))[1] == "checking"
+
+
+def test_the_second_list_of_27_december():
+    day = date(2026, 12, 27)
+    assert SS.ROWS["CKKRETAIL"].full == 96840000 + 96840000 // 5 and SS.ROWS["512014"].full == 103990000 + 103990000 // 10
+    assert SS.value("CKKRETAIL", 45.15, day)[:2] == (524.68, "filing") and SS.value("512014", 226.35, day)[:2] == (2589.2, "filing")
+    for sym, shown in (("MITTAL", {"price": 8.9, "marketCapCr": 395.16}), ("JOJO", {"price": 25.96, "marketCapCr": 716.0})):       # no count to stand on: no figure
+        assert SS.on_quote(shown, sym, day)["marketCapCr"] is None and SS.value(sym, shown["price"], day) == (None, "checking", SS.CHECKING)
+
+
+def test_the_page_builds_for_every_row(reliance_bundle):
+    """Each row through the whole report: its own count, or nothing, and never the provider's value or multiples."""
+    for sym, r in SS.ROWS.items():
+        b = copy.deepcopy(reliance_bundle)
+        b["symbol_row"] = {**(b.get("symbol_row") or {}), "symbol": sym}
+        b["quote"] = {sym: {**b["quote"]["RELIANCE"], "current_price": r.price or 10.0}}
+        b["symbol"] = sym
+        s = build(b)
+        cap, prof = s["summary"]["quote"]["marketCapCr"], s["summary"]["profile"]
+        assert (cap, prof["marketCapSource"]) == ((round(r.price * r.full / 1e7, 2), "filing") if r.full else (None, "checking")), sym
+        if not r.full:
+            assert not set(SS.MULTIPLES) & set(s["ratios"]["latest"]), sym

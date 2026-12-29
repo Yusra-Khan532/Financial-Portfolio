@@ -7,7 +7,7 @@ import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
 export type Band = { key: "strong" | "healthy" | "mixed" | "watch" | "insufficient"; label: string };
-export type Meta = { symbol: string; statement: "consolidated" | "standalone"; generatedAt: string; version: number; scoreModel: string; /** key numbers stored, the ownership / peers / segments / announcements blocks still being fetched */ partial?: boolean; pendingParts?: string[] };
+export type Meta = { symbol: string; statement: "consolidated" | "standalone"; generatedAt: string; version: number; scoreModel: string; /** key numbers stored, the ownership / peers / segments / announcements blocks still being fetched */ partial?: boolean; pendingParts?: string[]; /** task #932: the symbols this company had before, newest first */ formerly?: string[] };
 export type Series = (number | null)[];
 /** Task #907: a period shown blank because its figures were exactly an earlier period's (the later one is the copy); its column is null. */
 export type BlankedPeriod = { period: string; periodEnd?: string | null; sameAs?: string | null; sameAsEnd?: string | null; rule?: string; reason: string };
@@ -19,12 +19,15 @@ export type Profile = {
   employees: number | null; marketCapCr: number | null; hasConsolidated: boolean;
   /** task #935: the words beside a market value whose share count was settled from the company's filing, or why there is none */
   marketCapNote?: string;
+  /** task #935: why there is no 52-week high: the accounts and prices held are from before a bonus or split */
+  perShareNote?: string;
 };
 export type Quote = {
   price: number | null; changePct: number | null; change: number | null; previousClose: number | null; open: number | null;
   high: number | null; low: number | null; high52: number | null; low52: number | null; volume: number | null;
   marketCapCr: number | null; asOf: string | null;
   upperCircuit?: number | null; lowerCircuit?: number | null;   // the day's price band, only in a quote from Dhan (worker.refresh_quotes)
+  changeNote?: string; actionDays?: string[];   // task #935: why no day's change is shown (over a bonus or split), and the announced record dates (finlit/capmove.py)
 };
 export type Note = { key: string; title: string; text: string; value: number | null };
 export type KeyMetric = { key: string; value: number; unit: string | null; label: string; period: string; basis?: string };   // basis: task #874, the P/E's basis in words
@@ -46,7 +49,7 @@ export type Summary = {
   score?: { overall: number | null; band: Band; model: string; pillars: PillarSummary[] };
   thesis?: string | null; strengths: Note[]; watchouts: Note[]; keyMetrics: KeyMetric[]; returns: Return[]; dataQuality: DataQuality;
 };
-export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; provider?: ProviderMark };   // task #923: results due and missing after the feed ended
+export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; perShareNote?: string; provider?: ProviderMark };   // perShareNote: task #935, earnings per old share; provider: task #923: results due and missing after the feed ended
 export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
@@ -121,7 +124,8 @@ export type SearchRow = [symbol: string, name: string, bse: string | null, ready
  *  rupees crore, rounded up (0: not known); `isin[i]` is the row's ISIN ("": not known); `bseId[i]` its BSE scrip ID when that is a name the row does not
  *  already hold ("SPICY" for BSE code 540084; "": none). The lists run parallel to `rows`; an older server sends none of them. */
 export type SearchIndex = { fields: string[]; rows: SearchRow[]; sectors?: string[]; sec?: number[]; mc?: number[]; isin?: string[]; bseId?: string[];
-  /** task #336: NSE industry names (most companies first) and, per row, its index into them (-1: not known) */ industries?: string[]; ind?: number[] };
+  /** task #336: NSE industry names (most companies first) and, per row, its index into them (-1: not known) */ industries?: string[]; ind?: number[];
+  /** task #932: a company's old symbol (or its BSE code, once it is on NSE) -> its current symbol. The old rows stay for looking a saved symbol up; lists people see leave them out. */ was?: Record<string, string> };
 
 /** The rows with each company's BSE scrip ID in place 6, for reading holdings files (a broker names a BSE-only company by it: "SPICY").
  *  Rows without one are the same arrays; an older server's list comes back as it is. */

@@ -11,7 +11,7 @@ model), plus the prompt's own checks (`must` patterns that must appear, `must_no
   * fail whatever the score when no line of the answer is on the question's subject and topic (graders_local.on_topic; 22 Dec 2026);
   * partial: score at least rule.partial;
   * fail: below that, or no answer;
-  * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "does not hold a figure that answers this directly" line. Honest,
+  * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "doesn't hold an answer to this question" or "doesn't hold X" line (before 27 Dec 2026: "does not hold a figure that answers this directly"). Honest,
     but no answer: never a pass, counted apart from pass, partial and fail ("gaps" in the breakdown), and ranked as a fail against a baseline.
 """
 from __future__ import annotations
@@ -112,14 +112,27 @@ def my_money_off_subject(question: Optional[str], text: Optional[str]) -> bool:
     return bool(links) and all(x.startswith("/learn/sectors/") for x in links)
 
 
+_WHICH_ASKED = re.compile(r"\bWhich (?:company|companies|bank|fund|funds|stock|ETF|IPO|deal|buyback|insurer|period)\b[^?]{0,40}\?")
+_A_FIGURE = re.compile(r"[₹$€£]\s?\d|\d[\d,]*(?:\.\d+)?\s?(?:%|per cent|crore|lakh|billion|million|bn|tn|times|x)\b|\b\d+\.\d+\b")
+
+
+def clarify_text_ok(text: Optional[str]) -> bool:
+    """A clarify's text asks which one and states no figure (the coordinator, 27 Dec 2026, 12:40). No text given (an older stored row):
+    judged on the prompt alone, as before. Pure: tested."""
+    if text is None:
+        return True
+    return bool(_WHICH_ASKED.search(text)) and not _A_FIGURE.search(text)
+
+
 def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None,
             engine: Optional[str] = None, named: Optional[Sequence[str]] = None) -> str:
     rule = data()["rule"]
     s = float(score or 0)
     if not answered:
         return "fail"
-    if engine == CLARIFY_ENGINE:               # a clarify is judged by whether the prompt needed one, never by its wording or score
-        return "pass" if clarify_is_right(question or "", named) else "fail"
+    if engine == CLARIFY_ENGINE:               # a clarify is judged by whether the prompt needed one, never by its score
+        # the coordinator (27 Dec 2026, 12:40): and only when it asks which one and states no figure
+        return "pass" if clarify_is_right(question or "", named) and clarify_text_ok(text) else "fail"
     if honest_gap(text):
         return GAP
     if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail

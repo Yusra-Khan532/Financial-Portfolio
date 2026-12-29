@@ -24,11 +24,25 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    # questions with nothing held, page 1 (OWN-AI's list and KC-PLAN's check, 27 Dec 2026); ESG-04 is reworded on the page (REWORDED below)
+    "B103": {"ESG-02": "What does the company's BRSR report disclose on water, waste and employees?", "ESG-13": "What are the ISSB climate disclosure standards, and who must follow them?", "ESG-11": "What is the EU carbon price now, and what drives it?", "ESG-12": "Which sectors face the most transition risk from climate policy?"},
+    "B104": {"XIM-07": "Which are India's top 10 export products and destinations?",
+             "XIM-08": "How much did India export of HS 8517 (smartphones) to the US last year?",
+             "XIM-26": "How do I get an Importer Exporter Code (IEC) and start exporting?",
+             "XIM-27": "Which export incentives (RoDTEP, duty drawback) apply to my product?"},
+    # XIM-28 ("How do I find the HS code and import duty...") is on B104 as an FAQ but not claimed: the coordinator's rule is the working steps
+    # and a worked example with a held rate, and FinLit holds no duty rate (CBIC's pages are built by script and give no text)
+    # beginners' batch 1 (OWN-AI's reachability rows R001-R015; the coordinator read every sentence, 26 Dec 2026)
+    "B98": {"BEG-R001": "What is a share, and what do I own when I buy one?", "BEG-R002": "What is the stock market, and how does a share price move?", "BEG-R003": "What is the difference between NSE and BSE?", "BEG-R004": "What are the Nifty 50 and the Sensex?", "BEG-R008": "How do I buy my first share: demat, trading account and broker?", "BEG-R024": "What is a market order, and what is a limit order?"},
+    "B99": {"BEG-R005": "What is the difference between saving and investing?", "BEG-R006": "What is risk, and why does a higher return come with more risk?", "BEG-R007": "What is an emergency fund, and how big should it be?", "BEG-R012": "Why should I diversify, and how does it lower risk?", "BEG-R015": "What are the risks of small caps?"},
+    "B100": {"BEG-R022": "What is ROE, and what is ROCE?", "BEG-R023": "What is book value, and what is price-to-book?", "BEG-R021": "What is the difference between profit and cash flow?", "BEG-R020": "What is a cash flow statement, and why is cash different from profit?", "BEG-R016": "What is the difference between equity and debt?"},
+    "B101": {"BEG-S01": "What counts as a small cap in India?", "BEG-S02": "Why do small-cap shares fall more?", "BEG-S03": "What does thin trading mean for a small-cap share?", "BEG-S04": "Are small caps expensive?", "BEG-S05": "Can a single company's shares do worse than the small-cap index?"},
+    "B102": {"BEG-T01": "What is a REIT payout made of?", "BEG-T02": "How is a REIT payout taxed?", "BEG-T03": "What is a return of capital in a REIT payout?", "BEG-T04": "How is a REIT payout different from fixed deposit interest?", "BEG-T05": "Is a REIT insured like a bank deposit?", "BEG-T06": "How have Embassy Office Parks REIT's payouts compared with a bank fixed deposit?"},
     "B94": {"TRD-16": "Calculate the payoff of a bull call spread at expiry.", "TRD-14": "How does an iron condor work, and what is its maximum loss?", "TRD-15": "What do delta, gamma, theta and vega tell me about an option?", "REG-01": "What changed in SEBI's F&O rules for individual traders, and when do they apply?"},
     "B93": {"DEA-06": "How do I apply for an IPO through UPI, and how is allotment decided?", "DEA-11": "What is an open offer, and when must an acquirer make one in India?", "DEA-15": "What happens to my shares if the company delists?", "DEA-16": "What is a QIP, and why do companies use it instead of a rights issue?", "COM-40": "What does the bonus issue or stock split mean for my holding?"},
     "B92": {"BND-22": "If yields fall 1%, how much does a bond with a duration of 7 years gain?", "BND-23": "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?", "BND-13": "What does a credit rating downgrade from AA to A mean for a bond?", "BND-20": "What are target maturity funds, and how do they reduce interest-rate risk?"},
-    "B91": {"MFD-01": "What is a mutual fund, and how is it different from buying stocks directly?", "MFD-02": "What is the difference between direct and regular plans?", "MFD-04": "What is NAV, and does a low NAV make a fund cheap?", "MFD-05": "What is the difference between growth and IDCW options?", "MFD-13": "What is the difference between point-to-point and rolling returns?", "MFD-15": "What does the riskometer mean?", "MFD-22": "SIP or lump sum: which works better when markets are high?"},
-    "B90": {"EDU-01": "What is compounding, explained with a simple example?", "EDU-14": "What is the CAGR if \u20b91 lakh grew to \u20b93 lakh in 8 years?", "EDU-15": "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "EDU-16": "What is the present value of \u20b910 lakh received in 10 years at 7%?", "EDU-19": "Use the rule of 72: how long does money take to double at 9%?", "PFT-02": "How much do I need to save each month to have \u20b92 crore in 20 years?", "PFT-14": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?", "EDU-18": "What is the real return if my fund earned 12% and inflation was 6%?"},
+    "B91": {"MFD-01": "What is a mutual fund, and how is it different from buying stocks directly?", "MFD-02": "What is the difference between direct and regular plans?", "MFD-04": "What is NAV, and does a low NAV make a fund cheap?", "MFD-05": "What is the difference between growth and IDCW options?", "MFD-13": "What is the difference between point-to-point and rolling returns?", "MFD-15": "What does the riskometer mean?", "MFD-22": "SIP or lump sum: which works better when markets are high?", "BEG-R013": "What is a fixed deposit, and how is it different from a debt fund?", "BEG-R014": "What is a SIP?"},
+    "B90": {"EDU-01": "What is compounding, explained with a simple example?", "EDU-14": "What is the CAGR if \u20b91 lakh grew to \u20b93 lakh in 8 years?", "EDU-15": "What is the EMI on a \u20b950 lakh loan at 8.5% for 20 years?", "EDU-16": "What is the present value of \u20b910 lakh received in 10 years at 7%?", "EDU-19": "Use the rule of 72: how long does money take to double at 9%?", "PFT-02": "How much do I need to save each month to have \u20b92 crore in 20 years?", "PFT-14": "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?", "EDU-18": "What is the real return if my fund earned 12% and inflation was 6%?", "BEG-R011": "What is inflation, and why does it eat into savings?", "BEG-R028": "What is a credit score, and why does it matter?"},
     "B89": {"M6-28": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?"},
     "B88": {"PRT-10": "What is my portfolio's XIRR, given these dated cash flows?"},
     "B87": {"CUR-03": "How has the rupee done against the dollar, euro and yuan over 10 years?"},
@@ -51,7 +65,7 @@ ASKED = {
     "B70": {"VCS-10": "How do I value a pre-revenue startup?"},
     "B69": {"PFT-10": "How much term life cover do I need?"},
     "B68": {"MKT-10": "What is the equity risk premium, and what does it say about valuations now?"},
-    "B67": {"MKT-24": "How often does the market fall 10% or more in a year?"},
+    "B67": {"MKT-24": "How often does the market fall 10% or more in a year?", "BEG-R026": "What is a bull market and a bear market?"},
     "B66": {"XIM-10": "Which markets are growing fastest for Indian engineering goods?"},
     "B65": {"M6-14": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?"},
     "B64": {"ECO-17": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"},
@@ -103,7 +117,7 @@ NEXT_RELEASE = {
     "B42": date(2027, 1, 27),    # FOMC decision (then ECB 4 Feb, RBI MPC 5 Feb 2027); the Fed's next projections 17 Mar 2027
     "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
     "B48": date(2027, 2, 5),     # the RBI's next household and forecasters' survey rounds, with the MPC decision of 5 Feb 2027
-    "B50": date(2026, 12, 31),   # IMF COFER for Jul-Sep 2026, end-December
+    "B50": date(2027, 3, 31),    # IMF COFER for Oct-Dec 2026: expected end of March 2027 by the usual pattern; the IMF has published no date
     "B53": date(2027, 1, 8),     # US jobs for December 8 Jan 2027; then CPI 13 Jan 2027, BEA GDP for Oct-Dec 28 Jan 2027 (third estimate for Jul-Sep came 23 Dec 2026)
     "B54": date(2027, 1, 7),     # Eurostat unemployment for November; then inflation 19 Jan 2027, GDP 5 Mar 2027
     "B55": date(2027, 1, 15),    # the TSE's disclosure list as of end-December (monthly); the BOJ meets 21-22 Jan 2027
@@ -129,14 +143,25 @@ NEXT_RELEASE = {
     "B86": date(2027, 3, 31),    # SEBI's next board meeting (about quarterly; date not yet published)
     "B87": date(2027, 1, 4),    # Federal Reserve H.10, weekly (Mondays); the year-end 2026 rates
     "B89": date(2027, 5, 31),    # FY27 annual results (April-May 2027)
+    "B99": date(2027, 1, 10),     # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E, via C06; the coordinator, 27 Dec 2026)
+    "B101": date(2027, 1, 10),    # NSE Indices' dashboard for December 2026 (the Smallcap 250 P/E and volatility, via C06)
+    "B103": date(2027, 1, 4),     # the European Commission's CBAM certificate price for the fourth quarter of 2026
+    "B104": date(2027, 4, 30),    # FinLit re-reads DGCI&S's 2026-27 export figures once the year closes (no release date held)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B94"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79", "B84", "B88", "B90", "B91", "B92", "B93", "B100", "B94", "B98", "B102"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
 # answer first and the doc's investing section second.
 # Germany's fiscal question shares "fiscal policy" and "growth" with India's budget and growth docs: its FAQ answer first, the Germany section second.
 FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
+                # B103's own FAQ answer first and its ETS/CBAM answer second; the next places go to the bank and financial-services pages'
+                # climate-risk methods; FinLit holds no ranking of sectors by transition risk, and B103 says so rather than add sections for it
+                "Which sectors face the most transition risk from climate policy?": 2,
+                # B104's own FAQ answer first and its IEC and RoDTEP answer second; the rest go to industry pages' methods; FinLit has no
+                # tariff schedule, so B104 says how a code is read and that it does not have the duty, and adds no sections for it (an FAQ
+                # on the page, not a claimed question)
+                "How do I find the HS code and import duty for a product entering India?": 2,
                 "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
                 # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
                 "What happens to global markets if the yen carry trade unwinds?": 3,
@@ -155,7 +180,39 @@ FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the 
                 "How do I apply for an IPO through UPI, and how is allotment decided?": 3,
                 # B94's own FAQ answer and payoffs section first and second; B61 (volatility spikes and option sellers) is on the same subject and
                 # takes the next three places
-                "What do delta, gamma, theta and vega tell me about an option?": 3}
+                "What do delta, gamma, theta and vega tell me about an option?": 3,
+                # The beginners' batch (26 Dec 2026), measured on a fresh seed: each new FAQ's own answer is first (BEGINNER_FIRST below), and
+                # the other places go to held docs on the same subject, so the doc holds two of six. B98: a share, NSE and BSE, and a first share
+                # share their words with the capital-markets industry docs (exchanges, brokers, depositories), which take the next four places
+                "What is a share, and what do I own when I buy one?": 2,
+                "What is the difference between NSE and BSE?": 2,
+                "How do I buy my first share: demat, trading account and broker?": 2,
+                # B99's diversification answer and its explainer first and second; the Diversified industry docs (retail, commercial services,
+                # FMCG) share "diversify", a rare word once stemmed, and take the rest
+                "Why should I diversify, and how does it lower risk?": 2,
+                # B90's inflation answer and its real-return answer first and second; B99 (saving, risk and return) is on the same subject
+                "What is inflation, and why does it eat into savings?": 2,
+                # B91's deposit answer and its mutual fund answer first and second; B99, B88 (deposit insurance), B49 and the Banks FAQ follow
+                "What is a fixed deposit, and how is it different from a debt fund?": 2,
+                # B91's SIP answer and its SIP-or-lump-sum answer first and second; D08, D20 and B25 (SIP flows) share "SIP", a rare word
+                "What is a SIP?": 2,
+                # The beginners' batch 2 (27 Dec 2026), measured on a fresh seed, each own answer first: rare words pull other docs into the rest.
+                # "limit": B58's mutual fund limits, B47 (LRS) and B45 (P2P lending limits)
+                "What is a market order, and what is a limit order?": 2,
+                # "book" and "terms": the industry docs' glossary sections ("The terms used here")
+                "What is book value, and what is price-to-book?": 2,
+                # B88 (XIRR on dated cash flows) and the industry docs' "Balance sheets and cash flows" method notes
+                "What is the difference between profit and cash flow?": 2,
+                # "score": B62 (ESG scores) and D07 (Mutual Fund Score)
+                "What is a credit score, and why does it matter?": 2,
+                # "bull": B94's bull call spread, and an industry doc's market-size piece
+                "What is a bull market and a bear market?": 2}
+# A bank question the page asks in other words, with the coordinator's leave (27 Dec 2026: "Has the company ..." needs a named company, so the
+# page asks how a reader checks one); the bank's own wording must still reach the page's answer among the first three
+REWORDED = {"ESG-04": ("B103", "Has the company set a net-zero target, and is it validated by an outside body?",
+                       "How can I tell whether a company's net-zero target has been checked by an outside body?")}
+# The beginners' batch: a member's first questions; each one's own answer must come FIRST in Learn search, not only in the first three
+BEGINNER_FIRST = {q for asked in ASKED.values() for k, q in asked.items() if k.startswith("BEG-")}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
@@ -215,6 +272,7 @@ def test_the_members_questions_are_asked_word_for_word_and_answered(doc_id):
 
 @pg
 async def test_each_question_finds_its_own_answer_first_in_learn_search(store):  # noqa: F811
+    assert len(BEGINNER_FIRST) == 32          # batch 1: 13; batch 2: 8; batch 3 (B101, B102): 11
     got = await _seed(store)
     assert got["held"] == 0
     async with store.pool.acquire() as conn:
@@ -228,6 +286,11 @@ async def test_each_question_finds_its_own_answer_first_in_learn_search(store): 
                 # the heading as a reader sees it: the index keeps "F&amp;O" as the page writes it (B94's REG-01; reported for a search fix)
                 assert any(p["doc_id"] == doc_id and html.unescape(p["heading"]) == q for p in top[:3]), (q, [p["piece"] for p in top])
                 assert sum(p["doc_id"] == doc_id for p in top) >= FEWER_PLACES.get(q, 4), (q, [p["piece"] for p in top])
+                if q in BEGINNER_FIRST:
+                    assert top[0]["doc_id"] == doc_id and html.unescape(top[0]["heading"]) == q, (q, [p["piece"] for p in top])
+        for doc_id, bank, asked in REWORDED.values():
+            top = await search.search(conn, bank, "free", limit=6)
+            assert any(p["doc_id"] == doc_id and html.unescape(p["heading"]) == asked for p in top[:3]), (bank, [p["piece"] for p in top])
 
 
 def test_no_concept_doc_serves_figures_past_their_next_release():
@@ -238,6 +301,15 @@ def test_no_concept_doc_serves_figures_past_their_next_release():
         "every concept doc is either in NEXT_RELEASE or in UNSCHEDULED"
     for doc_id, due in NEXT_RELEASE.items():
         assert today <= due + GRACE, f"{doc_id}: its figures were due for an update on {due:%d %b %Y}; refresh the doc and NEXT_RELEASE"
+
+
+def test_a_doc_with_a_next_release_says_so_on_its_page():
+    """The coordinator (27 Dec 2026): B99 was due on 10 Jan 2027 in NEXT_RELEASE while its page said "Next release: A method; no data to refresh".
+    A doc with a date here never tells the reader its figures do not change."""
+    for doc_id in NEXT_RELEASE:
+        line = re.search(r"Next release <b>(.*?)</b>", pack.doc(doc_id, "quick").get("meta") or "")
+        if line:
+            assert not re.search(r"no data to refresh|fixed history|rules change only", line.group(1), re.I), (doc_id, line.group(1))
 
 
 @pytest.mark.parametrize("doc_id", sorted(CALENDARS))

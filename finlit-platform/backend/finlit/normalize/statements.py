@@ -199,13 +199,43 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
 
 # ---------------------------------------------------------------- profit & loss
 
+TOTAL_ONLY, NO_COSTS = "_totalOnly", "_noCostLines"    # upstox's marks (kept equal by a test; upstox imports this package)
+
+
 def _revenue(r: Row) -> Optional[float]:
+    if r.get(TOTAL_ONLY):   # task #944: the second source's row states total income only, which is never taken for revenue
+        return None
     value = to_number(r.get("revenueFromOperations"))
     if not value:  # banks/NBFCs report interest earned instead
         value = sum_present(r.get("interestEarned"), r.get("feesAndCommissionIncome"), r.get("otherRevenueFromOperations"))
+    if not value and no_sales_row(r):   # task #940: other income is never Revenue: 0 when the results state it as zero, blank when they state none
+        return 0.0 if to_number(r.get("revenueFromOperations")) is not None else None
     if not value:  # insurers report their operating income (premiums earned plus investment income)
         value = to_number(r.get("operatingIncome")) or to_number(r.get("income")) or to_number(r.get("premiumEarned")) or to_number(r.get("netPremiumIncome")) or None   # life insurers: total income
     return crore(value)
+
+
+# the lines only an insurer's or a bank's results have: their income goes by other names than "revenue from operations"
+OTHER_FORMATS = ("operatingProfitOrLoss", "operatingIncome", "premiumEarned", "netPremiumIncome", "expenditureExcludingProvisions")
+
+
+def insurer_row(r: Row) -> bool:
+    """An insurer's results: premiums or its own operating result, and no revenue from operations."""
+    return not to_number(r.get("revenueFromOperations")) and any(to_number(r.get(k)) for k in OTHER_FORMATS[:-1]) and not to_number(r.get("interestEarned"))
+
+
+def no_sales_row(r: Row) -> bool:
+    """Task #940 (normalize/sanity.py rule 2b): one year's or quarter's results that hold no revenue from operations: stated as zero, or not stated
+    while the whole income is the other income. Never an insurer's or a bank's, nor a row with no figures at all."""
+    stated = to_number(r.get("revenueFromOperations"))
+    if stated or sum_present(r.get("interestEarned"), r.get("feesAndCommissionIncome"), r.get("otherRevenueFromOperations")):
+        return False
+    if any(to_number(r.get(k)) for k in OTHER_FORMATS):
+        return False
+    income, other = to_number(r.get("income")), to_number(r.get("otherIncome"))
+    if stated is None:
+        return bool(income and income > 0 and other is not None and abs(income - other) <= 0.001 * income)
+    return bool(income or to_number(r.get("expenses")))
 
 
 def _first(r: Row, *keys: str):
@@ -254,6 +284,8 @@ def eps_checked(r: Row) -> tuple:
 def _operating_profit(r: Row) -> Optional[float]:
     """Revenue - operating expenses, where operating expenses exclude finance costs and depreciation
     (the Screener.in convention FinLit users already know). For banks: operating profit before provisions."""
+    if r.get(NO_COSTS):   # task #944: expenses known, their interest and depreciation not
+        return None
     revenue = to_number(r.get("revenueFromOperations"))
     expenses = to_number(r.get("expenses"))
     if revenue is None and r.get("operatingProfitOrLoss") is not None:   # insurers state their operating result directly
@@ -330,6 +362,20 @@ def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int
         table["epsSignRepaired"] = fixed
         log.warning("EPS sign taken from net profit for %s", ", ".join(fixed))
     from . import sanity
+    none = {str(parse_date(r.get("period_end"))): to_number(r.get("revenueFromOperations")) is not None for r in ordered if no_sales_row(r)}
+    gone = {str(b.get("periodEnd")) for b in table.get("blanked") or []}
+    table = sanity.set_no_sales(table, [(i, none[e]) for i, e in enumerate(table["periodEnds"]) if e in none and e not in gone])[0]   # task #940
+    only = {str(parse_date(r.get("period_end"))) for r in ordered if r.get(TOTAL_ONLY)}   # task #944, rule 2c
+    if only:
+        full = [r for r in ordered if not r.get(TOTAL_ONLY)]
+        cols = [i for i, e in enumerate(table["periodEnds"]) if e in only and e not in gone]
+        if full and all(insurer_row(r) for r in full):     # for an insurer revenue and total income are one line
+            table["rows"]["revenue"] = [(table["rows"].get("total_income") or [None] * len(table["periods"]))[i] if i in cols else v
+                                        for i, v in enumerate(table["rows"].get("revenue") or [None] * len(table["periods"]))]
+        else:
+            table = sanity.set_total_only(table, cols, table["rows"].get("total_income") or [None] * len(table["periods"]))[0]
+    if sanity.total_only_columns(table):     # the rows themselves say what they state; the shape is judged only for reports stored before
+        table[sanity.REVENUE_STATED] = True
     table = sanity.guard_pl(table)[0]   # task #789: a likely unit slip or a revenue below zero is shown blank with its reason (normalize/sanity.py)
     return table
 
@@ -344,7 +390,7 @@ def reconcile_row(r: Row, tolerance: float = 0.02) -> Dict[str, Any]:
         return to_number(r.get(key)) or 0.0
     out: Dict[str, Any] = {}
     revenue, expenses, income = to_number(r.get("revenueFromOperations")), to_number(r.get("expenses")), to_number(r.get("income"))
-    if revenue is None or expenses is None:
+    if revenue is None or expenses is None or r.get(NO_COSTS):
         return out
 
     def close(a, b, floor=2e5):

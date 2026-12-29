@@ -702,6 +702,32 @@ def overlay(feed: Dict[str, Any], dh: Optional[Dict[str, Any]], now: datetime) -
     return {**feed, "items": items, "asOf": max((x["date"] for x in items if x["date"]), default=None), "live": bool(live)}
 
 
+def close_of(feed: Optional[Dict[str, Any]], dh: Optional[Dict[str, Any]], code: str, day: date, now: datetime) -> Optional[float]:
+    """The close of index `code` for the session of `day`, from the same rows GET /api/indices serves (FinEdge's, with Dhan's final reading after the
+    bell), or None when that session's close is not held. Task #660 (W4, 29 Dec 2026). Pure."""
+    row = next((x for x in (feed or {}).get("items") or [] if x.get("code") == code), None)
+    if not row:
+        return None
+    if day < now.date():
+        return stored_prev(row, now.date(), day)
+    if session_open(now):
+        return None                                                   # today's level is not a close yet
+    top = next(x for x in overlay({**(feed or {}), "items": [row], "key": []}, dh, now)["items"])
+    return float(top["close"]) if top.get("close") and str(top.get("date") or "")[:10] == day.isoformat() else None
+
+
+async def saved_close(redis: Any, code: str, day: date, now: datetime) -> Optional[float]:
+    """close_of from the copies the site already keeps; no provider is asked. None when a copy is missing or cannot be read."""
+    if redis is None:
+        return None
+    try:
+        feed, dh = [(read_saved(raw) or {}).get("v") for raw in (await redis.get("idx:feed"), await redis.get(DHAN_KEY))]
+        return close_of(feed, dh, code, day, now)
+    except Exception:
+        log.warning("the saved index levels could not be read", exc_info=True)
+        return None
+
+
 @router.get("")
 async def indices(request: Request) -> Response:
     """Every index with today's level, move and valuation; the key indices first. Dhan's live levels where it has them during the session."""

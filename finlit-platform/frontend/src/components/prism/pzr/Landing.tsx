@@ -118,7 +118,7 @@ export function Browse({ statement, open, onOpen }: { statement: Statement; open
   const list = useMemo(() => {
     if (!data || !sector) return [];
     const out: SearchRow[] = [];
-    data.rows.forEach((r, i) => { if (r[0] && !r[0].startsWith("^") && (sector === NO_SECTOR ? sectorAt(data, i) == null : sectorAt(data, i) === sector)) out.push(r); });
+    data.rows.forEach((r, i) => { if (r[0] && !r[0].startsWith("^") && !data.was?.[r[0]] && (sector === NO_SECTOR ? sectorAt(data, i) == null : sectorAt(data, i) === sector)) out.push(r); });
     return out.sort((a, b) => (a[1] || a[0]).localeCompare(b[1] || b[0]));
   }, [data, sector]);
   const q = statement === "standalone" ? "?statement=standalone" : "";

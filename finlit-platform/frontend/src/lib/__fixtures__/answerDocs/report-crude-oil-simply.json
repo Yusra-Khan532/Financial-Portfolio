@@ -1,0 +1,174 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "crude-oil-simply",
+  "name": "Crude oil, simply"
+ },
+ "private": false,
+ "cells": {
+  "basket.now": {
+   "value": "$119.91",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$119.91"
+  },
+  "basket.then": {
+   "value": "$65.08",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s1",
+   "display": "$65.08"
+  },
+  "abroad": {
+   "value": "88.7%",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "88.7%"
+  },
+  "ch.first": {
+   "value": "$64.54",
+   "unit": "text",
+   "period": "Oct 2025",
+   "basis": null,
+   "source": "s2",
+   "display": "$64.54"
+  },
+  "ch.last": {
+   "value": "$123.93",
+   "unit": "text",
+   "period": "Oct 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "$123.93"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Crude oil is what petrol, diesel and jet fuel are made from. India buys most of it from abroad, so when the world price rises, many companies here pay more and a few that sell oil earn more."
+  },
+  {
+   "kind": "scope",
+   "text": "FinLit's Learn page of 13 Dec 2026."
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "count",
+   "title": "Brent went up from {ch.first} to {ch.last} a barrel, Oct 2025 to Oct 2026",
+   "x": [
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026"
+   ],
+   "series": [
+    {
+     "name": "Brent",
+     "values": [
+      64.54,
+      63.8,
+      62.54,
+      66.6,
+      70.89,
+      103.13,
+      117.29,
+      107.14,
+      85.4,
+      83.76,
+      91.08,
+      114.16,
+      123.93
+     ]
+    }
+   ],
+   "source": "s2",
+   "note": "Each point is the month's average, in dollars. Brent is the price the world follows. The crude India buys is a different mix, so its price is close to this but not the same.",
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "Step by step",
+   "items": [
+    {
+     "claim": "The price went up.",
+     "meaning": "A barrel cost India {basket.now} on average in Oct 2026. A year earlier, in Oct 2025, it was {basket.then}."
+    },
+    {
+     "claim": "Most of it comes from other countries.",
+     "meaning": "{abroad} of the crude India used in Oct 2026 was bought abroad, so the world price is India's price too."
+    },
+    {
+     "claim": "Companies that sell oil earn more when it is dear.",
+     "meaning": "They are paid more for the same barrel."
+    },
+    {
+     "claim": "Companies that need oil pay more.",
+     "meaning": "Airlines burn it as jet fuel. Paint and tyre makers use materials made from it."
+    },
+    {
+     "claim": "Then it is about who can pass it on.",
+     "meaning": "A company that raises its prices keeps its profit. One that can't earns less."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "definition",
+   "term": "Passing a cost on",
+   "text": "Raising your own price when what you buy gets dearer, so that your profit stays the same.",
+   "source": "s1",
+   "example": "An airline sells a ticket for ₹100. Fuel costs it ₹40 and everything else ₹55, so it keeps ₹5. If fuel goes to ₹48 and the ticket stays at ₹100, it loses ₹3. If it can charge ₹108, it still keeps ₹5.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Crude oil and India",
+     "date": "2026-12-13",
+     "link": "/learn/economy/crude-oil-and-india"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit economy page: Brent crude, daily (U.S. EIA), averaged by month",
+     "link": "/macro"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "Which listed companies are most exposed to crude oil prices?"
+    },
+    {
+     "text": "What is operating margin?"
+    }
+   ]
+  }
+ ]
+}

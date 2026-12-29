@@ -314,6 +314,25 @@ def match(cal: Dict[str, Any], recs: List[Dict[str, Any]], by_sym: Dict[str, Dic
     return None
 
 
+def subscribed(cal: Dict[str, Any], r: Dict[str, Any], book: Dict[str, Any], today: date) -> tuple:
+    """(times subscribed for a calendar row, whether the IPO record's figure replaced the feed's). The feed (FinEdge) stops at an early figure of the bidding
+    days: Carlsberg India 1.68 against a final 64.75 (task #931). Once bidding has closed the record's figure is the final one and wins, when it has a real
+    one. While bidding is open the count only grows, so the higher of the two is the newer reading. The categories follow the overall figure they belong to."""
+    sub = {k: v for k, v in ((cal.get("details") or {}).get("subscription") or {}).items()}
+    cats = {{"employee": "employees", "shareholder": "shareholders"}.get(c.get("key"), c.get("key")): c.get("times") for c in book.get("categories") or []
+            if c.get("key") in ("qib", "nii", "retail", "employee", "shareholder") and c.get("times") is not None}
+    ours, theirs, close = _f(r.get("subscription")), sub.get("overall"), cal.get("closeDate")
+    closed = bool(close) and date.fromisoformat(close) < today
+    if ours and (closed or theirs is None or ours > theirs):
+        moved = theirs is not None and abs(ours - theirs) > 0.02 * ours
+        return {**({} if moved else sub), **cats, "overall": ours}, moved
+    if closed and theirs == 0:
+        sub.pop("overall")                        # nothing recorded, not "no bids"
+    elif theirs is None and ours is not None and not closed:
+        sub["overall"] = ours                     # a real 0 on the first day
+    return {**cats, **{k: v for k, v in sub.items() if v is not None}}, False
+
+
 def complete(cal: Dict[str, Any], r: Dict[str, Any], today: date) -> Dict[str, Any]:
     """One calendar row with the gaps filled from its IPO record."""
     det = _j(r.get("detail")) or {}
@@ -338,15 +357,12 @@ def complete(cal: Dict[str, Any], r: Dict[str, Any], today: date) -> Dict[str, A
     elif not cal.get("listingDate") and tt.get("listing"):
         out["listingDate"] = tt["listing"]
     d = dict(cal.get("details") or {})
-    sub = dict(d.get("subscription") or {})
-    if sub.get("overall") is None and r.get("subscription") is not None:
-        sub["overall"] = f(r["subscription"])
-    for c in book.get("categories") or []:
-        k = {"qib": "qib", "nii": "nii", "retail": "retail", "employee": "employees", "shareholder": "shareholders"}.get(c.get("key"))
-        if k and sub.get(k) is None:
-            sub[k] = c.get("times")
+    sub, moved = subscribed(cal, r, book, today)
+    d.pop("subscription", None)
     if sub:
         d["subscription"] = sub
+    if moved and "subscribed" in (cal.get("note") or "").lower():
+        out["note"] = None                        # the feed's own line repeats its early figure ("Live · Subscribed 1.68x")
     fill = {"issueType": iss.get("kind"), "exchange": iss.get("exchanges") or None, "registrar": ppl.get("registrar"), "leadManagers": ppl.get("leadManagers") or None,
             "allotmentDate": tt.get("allotment"), "refundDate": tt.get("refunds"), "creditDate": tt.get("credit"), "faceValue": iss.get("faceValue"),
             "issuePrice": iss.get("issuePrice") if r.get("listed") or (cal.get("status") == "closed") else None, "freshIssueCr": iss.get("freshCr"), "ofsCr": iss.get("ofsCr"),

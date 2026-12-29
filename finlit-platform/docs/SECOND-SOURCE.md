@@ -16,5 +16,8 @@ Some companies (for example Spicy Entertainment & Media, BSE 540084) have nothin
 - Reports built this way say "Some figures come from our secondary data source" (`summary.dataQuality.secondarySource` lists which sections) and the coverage audit records "complete via secondary source".
 - If both sources hold revenue, net profit or price and differ by more than 5%, FinEdge is kept and the gap is listed in `dataQuality.sourceDisagreements` and the worker log ("SOURCES DISAGREE").
 
+## What its "revenue" is (task #944)
+Total income, other income included. The yearly revenue from operations is in the same answer's `full_statement`; quarters have none. See docs/DATA-MISMATCHES.md, 3k.
+
 ## Not verified
 Written from the old site's request shapes without a live token: field names, period labels and units (crore for statements, rupees for prices) are assumed from the old code. Check one live company after adding the token (e.g. `python -m finlit.worker ingest 540084`) against the old site. Balance sheet gives total assets only; P/B and equity-based ratios appear only when computable.

@@ -31,7 +31,7 @@ def test_return_on_equity_is_read_under_each_of_its_names(label):
 
 def test_both_lines_on_one_page_give_roe_from_the_roe_line_only():
     got = _kpis(H + "ROA (%) 1.10 1.12 1.15\nROE (%) 15.0 15.5 16.2\n")
-    assert got.get(("roe", "Q2 FY27")) == 16.2 and BD.READER == "bank-deck-3"
+    assert got.get(("roe", "Q2 FY27")) == 16.2 and BD.READER == "bank-deck-4"
 
 
 # ---------------------------------------------------------------------------------------------------- the wrong rows, never shown (read time)
@@ -117,7 +117,11 @@ def test_the_unproven_figures_are_withheld_on_both_doors_and_an_older_proven_val
     import asyncio
     from finlit.ask import kpis as K
 
-    assert len(S.WITHHELD_FIGURES) == 19 and all("does not show which measure or quarter" in w for w in S.WITHHELD_FIGURES.values())
+    # 19 unproven by their quote, and (27 Dec 2026, the late presentations) one said only in a later call with no results filing to check it
+    later_call = {("EICHERMOT", "vol_2w", "2025-09-30", 327067.0)}
+    assert len(S.WITHHELD_FIGURES) == 23 and all("does not show which measure or quarter" in w for k, w in S.WITHHELD_FIGURES.items()
+                                                 if k not in later_call)
+    assert all("no results filing of the quarter kept" in S.WITHHELD_FIGURES[k] for k in later_call)
     base = {"industry": "banks", "unit": "%", "unit_std": "%", "source": "filing", "link": "https://x/centralbk-deck.pdf", "kind": R.DECK,
             "filed": date(2026, 12, 7), "page": 11, "quote": "q", "symbol": "CENTRALBK", "measure": "casa"}
     rows = [dict(base, period="Q2 FY27", period_end=date(2026, 9, 30), value=44.65, value_std=44.65),

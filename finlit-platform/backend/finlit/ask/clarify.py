@@ -141,6 +141,9 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
         if c:
             return c
     p = period(question, today)
+    from . import explainswitch
+    if p and explainswitch.on() and (_THIS_YEAR.search(question or "") or _LAST_YEAR.search(question or "")):
+        return None                                                 # the coordinator (27 Dec 2026): "this year" / "last year" name the period
     if p:
         p["text"] = "Which period do you mean? " + ("The financial year runs April to March." if "year" in question.lower() else
                                                     "Pick one and FinLit AI answers for it.")
@@ -150,11 +153,64 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
 # COM-31 (h2h run 6, the coordinator 23 Dec 2026): "Have FIIs or mutual funds been buying or selling this stock?" asked with no company named and
 # from no company's page points at a company it never names; FinLit's own path answered with Learn lines about flows in general (a guess). It now
 # asks which one, in one short line, without a model and without counting a question: the member names it or asks from the company's page.
-_UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
+_UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(?:(?:two|three|four|both)\s+)?(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
                          re.I)
+_UNANCHORED_MAIN = re.compile(r"\b(?:this|that|these|those)\s+(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
+                              re.I)       # main's rule, as members have it with the explained answers off
 _WHICH = {"company": "company", "companies": "companies", "stock": "company", "stocks": "companies", "share": "company", "shares": "companies",
           "scheme": "fund", "schemes": "funds", "fund": "fund", "funds": "funds", "bank": "bank", "insurer": "insurer", "ipo": "IPO"}
-_WHERE = {"fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
+_WHERE = {"ETF": ("the ETF's page", "/etfs"), "fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
+
+
+# MFD-17 (the coordinator, 27 Dec 2026): "Is there an exit load, and when does it end?" asks of one fund it never names; a fund's own terms are
+# set fund by fund, so it is asked back which fund, with what the term means from the Glossary.
+_FUND_TERM = re.compile(r"\b(?:is there|does it (?:have|charge)|do they charge|what is the|how much is the)\s{1,3}(?:an?\s{1,3}|the\s{1,3})?"
+                        r"(exit load|entry load|lock-in(?: period)?|expense ratio|minimum (?:sip|investment))\b(?!\s{1,3}(?:on|for|of|in)\s)", re.I)
+
+
+# The coordinator's A1 (27 Dec 2026, 12:33): "the company's", "the bank's", "the fund's", "the stock", "the IPO", "the deal" point at one the
+# question never names just as "this company" does (COM-10, BNK-08, MFD-11, DEA-08 ...): asked which one, never "not held". "A company's",
+# "a listed company", "a bank" are general (DEA-19, REG-07, BNK-11) and never match; nor do "the stock market", "the share of", "the central bank".
+_THE_ONE = re.compile(r"(?<!\bif\s)(?<!\bwhen\s)(?<!\bonce\s)\b(?:the|this|that)\s(company|bank|fund|stock|ETF|IPO|deal|merger|buyback|scheme|insurer)(?:'s|\u2019s)?\b"
+                      r"(?!\s(?:market|markets|exchange|exchanges|industry|industries|sector|rate|index|indices|house|houses|universe)\b)")
+_THIS_KIND = re.compile(r"\bthis\s(?:[a-z]{3,12}\s(?:or\s)?){1,3}(ETF|fund)\b")     # ETF-12: "this sector or thematic ETF"
+# One company's own items asked with no company named and no name at all in the question (COM-19, 26, 27, 28, 29, 32, 37, 38, 44)
+_ONE_ITEM = re.compile(r"\bthe\s(CEO|auditor|contingent liabilities|dividend yield|next results|record date|latest annual report|last earnings call)\b"
+                       r"(?!\s(?:of\s(?:a|an|any|every)|season|seasons)\b)"
+                       r"|^\s{0,3}(?:have|did)\s(insiders|promoters)\b|^\s{0,3}are there (?:any\s)?(related-party transactions)\b"
+                       r"|\bwhat did (management) say\b", re.I)
+_NAME = re.compile(r"(?<!^)(?<![.?!]\s)\b[A-Z][a-z]{2,}")      # a capitalised word past the first: a name the question gives
+_DEFINES = re.compile(r"^\s{0,3}(?:what is|what are|how does|how do)\s(?!the\b)|\bwhy (?:does|do) (?:it|this|they) matter\b|"
+                      r"^\s{0,3}how does the \w+ work\b", re.I)
+_WHICH_OF = {"company": "company", "bank": "bank", "fund": "fund", "stock": "stock", "etf": "ETF", "ipo": "IPO", "deal": "deal",
+             "merger": "deal", "buyback": "buyback", "scheme": "fund", "insurer": "insurer"}
+
+
+# The coordinator (28 Dec 2026, #2873 review, point 1): a pointed word asks back only when it is the HEAD of its phrase: the end, a mark, a
+# verb, or 's and that one's own measure follow it ("the company's ROCE", "this stock?", "the IPO priced high"). A noun of its own after it
+# makes it a modifier of a general thing ("the IPO process", "the stock split ratio", "the fund manager", "the scheme of arrangement", "the
+# bank nifty"), never asked back; nor a role, rule or definition question, nor a "my/I" situation, nor "the deal with/between", nor "the
+# merger of <names>".
+_VERB = (r"is|are|was|were|has|have|had|does|do|did|will|would|can|could|should|may|might|must|shall|be|been|being|"
+         r"pays|paid|works?|worked|reports?|trades?|gets?|got|makes?|made|raises?|plans?|says?|said|stands?|holds?|held|earns?|owns?|lists?|offers?|"
+         r"rose|rise|rises|fell|fall|falls|grew|grow|grows|goes|go|went|charges?|invests?|buys?|bought|sells?|sold|gives?|gave|compares?|"
+         r"looks?|performs?|delivers?|needs?|stacks?|beat|beats|won|wins?|lost|loses?|did|doing|done|gone|seen|given|taken|risen|fallen|grown|now|today|currently|recently|so|this|last|over|since|versus|vs")
+_HEAD_AFTER = re.compile(rf"(?:\s{{0,3}}(?:$|[?.!,;:()\u2014-])|(?:'s|\u2019s)\b|\s(?:{_VERB})\b|\s[a-z]{{2,20}}(?:ed|ing)\b)", re.I)
+_GENERAL_ASK = re.compile(r"\brole\b|\brules?\b|\bwho regulates\b|\bwhat does the \w+ \w+ do\b|\b(?:my|I|me|mine)\b(?!\.)|"
+                          r"\bthe deal (?:with|between)\b|\bthe merger of [A-Z]|\bthe fund that suits\b")
+
+
+_PREP = re.compile(r"\s(?:in|on|at|for|from|to|with|over|during|against|than|since|after|before|by|across)\b", re.I)
+
+
+def _is_head(question: str, end: int, this: bool = False) -> bool:
+    """Whether the pointed word ending at `end` is the head of its phrase (see above); after "this/that" a place or time may follow too
+    ("this stock in the past"), never "of". Pure: tested."""
+    if this and _PREP.match(question, end):
+        return True
+    if re.search(r"(?:'s|\u2019s|s'|s\u2019)$", question[:end + 1] if question[end:end + 1] in ("'", "\u2019") else question[:end]):
+        return True                                   # a possessive: the one's own measure follows
+    return bool(_HEAD_AFTER.match(question, end))
 
 
 def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Optional[str]:
@@ -162,13 +218,94 @@ def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Option
     A follow-up is not asked (its chat names the company). Pure: tested."""
     if named or symbol:
         return None
-    m = _UNANCHORED.search(question or "")
-    return m.group(0) if m else None
+    q = question or ""
+    from . import explainswitch
+    if not explainswitch.on():
+        # the coordinator's ruling (28 Dec 2026): with the explained answers off, main's question back stands as it is; the new pointed words
+        # ask back only where main asked nothing (kind 1, the clarify)
+        old = _UNANCHORED_MAIN.search(q)
+        if old:
+            return old.group(0)
+    if _GENERAL_ASK.search(q):                        # a role, rule or definition, a "my/I" situation, "the deal with", "the merger of <names>"
+        return None
+    m = next((x for x in _UNANCHORED.finditer(q) if _is_head(q, x.end(), this=True)), None)
+    if m:
+        return m.group(0)
+    t = next((x for rx in (_THE_ONE, _THIS_KIND) for x in rx.finditer(q) if _is_head(q, x.end())), None)
+    if t:
+        return t.group(0)
+    i = next((x for x in _ONE_ITEM.finditer(q) if not x.group(0).lower().startswith("the ") or _is_head(q, x.end())), None)
+    if i and not _NAME.search(q):
+        g = next(x for x in i.groups() if x)
+        return f"the {g}" if i.group(0).lower().startswith("the ") else g     # whose CEO, auditor, results: one company's, never named
+    f = _FUND_TERM.search(question or "")
+    if f and re.match(r"^\s{0,3}(?:is there|does it|do they)\b", question or "", re.I):
+        return f.group(1).lower()                         # a fund's own term asked of a fund the question never names
+    return None
 
 
-def which_one(phrase: str) -> Dict[str, Any]:
-    """The short question back for an unanchored question, with the page to ask from. Pure: tested."""
-    noun = _WHICH.get(phrase.split()[-1].lower(), "company")
+def _words(text: str) -> str:
+    import html
+    return " ".join(re.findall(r"[a-z0-9]+", html.unescape(str(text or "")).lower()))
+
+
+async def a_page_asks_it(pool: Any, question: str) -> bool:
+    """Whether a Learn page's FAQ asks this very question, word for word (case and punctuation aside). Run 7 (COM-39): "How does the buyback
+    work, and what is the acceptance ratio likely to be?" was asked "Which buyback do you mean?", while B93's FAQ answers that question as
+    asked. A question a page answers as asked is never asked back. Never raises."""
+    asked = _words(question)
+    if not asked or pool is None:
+        return False
+    try:
+        from .cards import library
+        async with pool.acquire() as conn:
+            lib = await library(conn)
+        return any(_words(p.question) == asked for p in lib.pairs)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def which_one(phrase: str, question: str = "") -> Dict[str, Any]:
+    """The short question back for an unanchored question, with the page to ask from. With a definition part asked ("What is merger arbitrage,
+    and ...", "..., and why does it matter?"), the Glossary's meaning leads (the coordinator, 27 Dec 2026: DEA-14, BNK-08). Pure: tested."""
+    from . import explainswitch
+    if not explainswitch.on():
+        return _which_one(phrase)                  # main's question back, with the explained answers off
+    meaning = None
+    first = re.split(r",\s{0,2}(?:and|but)\s", question or "", maxsplit=1)[0]
+    own = bool(phrase) and phrase.lower() in first.lower() and not re.search(r"\bwhy (?:does|do) (?:it|this|they) matter\b", question or "", re.I)
+    if question and _DEFINES.search(question) and not own:      # MFD-16: "What is this fund's expense ratio": a figure of the fund, not a meaning
+        try:
+            from .nearest import have_opener
+            meaning = have_opener(question)
+        except Exception:  # noqa: BLE001
+            meaning = None
+    got = _which_one(phrase)
+    if meaning:
+        got = {**got, "text": meaning + "\n\n" + got["text"]}
+    elif own and question and _DEFINES.search(question):       # the definition rule: the question back leads, the meaning follows it
+        try:
+            from .nearest import have_opener
+            after = have_opener(question)
+        except Exception:  # noqa: BLE001
+            after = None
+        if after:
+            got = {**got, "text": got["text"] + "\n\n" + after}
+    return got
+
+
+def _which_one(phrase: str) -> Dict[str, Any]:
+    if _FUND_TERM.search(f"is there an {phrase}"):     # a fund's own term: which fund, then what the term means (the Glossary's words)
+        text = (f"Which fund do you mean? Each fund sets its own {phrase}, and the question names none. Name the fund, or ask it from the fund's "
+                f"page on FinLit, and FinLit AI will answer from its data.")
+        try:
+            from .nearest import have_opener
+            meaning = have_opener(f"What is an {phrase}?")
+        except Exception:  # noqa: BLE001
+            meaning = None
+        return {"text": text + ("\n\n" + meaning if meaning else ""), "pages": [{"to": "/funds", "label": "Find it on FinLit"}]}
+    last = re.sub(r"(?:'s|\u2019s)$", "", phrase.split()[-1]).lower()
+    noun = _WHICH.get(last) or _WHICH_OF.get(last, "company")
     where, to = _WHERE.get(noun, ("the company's page" if not noun.endswith("s") else "the companies' pages", "/screener"))
     text = (f"Which {noun} do you mean? The question says \"{phrase}\" but names none, and it was not asked from {where}. Name the {noun} in the question, or ask it "
             f"from {where} on FinLit, and FinLit AI will answer from its data.")
