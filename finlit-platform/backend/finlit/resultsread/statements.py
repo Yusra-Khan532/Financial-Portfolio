@@ -20,6 +20,7 @@ from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ..normalize import statements as ST
+from .. import share_classes
 from . import bs as BS
 from . import cf as CF
 from . import store as Q
@@ -164,7 +165,10 @@ async def supplement(store: Any, symbol: str, bundle: Dict[str, Any], today: Opt
             part = bundle.get(part_key)
             provider = list(part.get("financials") or []) if isinstance(part, dict) else []
             async with store.pool.acquire() as conn:
-                frows = await rows_for(conn, symbol, basis, statement)
+                for sym in share_classes.same_company(symbol):      # task #956
+                    frows = await rows_for(conn, sym, basis, statement)
+                    if frows:
+                        break
             merged, done = merge(statement, provider, frows, blanked(statement, provider)) if frows else (provider, {"filled": [], "replaced": []})
             if done["filled"] or done["replaced"]:
                 bundle[part_key] = dict(part or {}, financials=merged) if isinstance(part, dict) else {"financials": merged}
