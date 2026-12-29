@@ -211,6 +211,25 @@ async def test_a_mixed_share_takes_its_own_close(quiet, monkeypatch):
     assert p.asked == 0 and q["price"] == 73.31 and q["ownShare"] is True and q["marketCapCr"] == 733.1 and "capHold" not in q
 
 
+@pytest.mark.asyncio
+async def test_the_reports_follow_in_parts_and_stop_at_the_limit(monkeypatch):
+    items, parts, clock = [(f"S{i}", "consolidated") for i in range(1000)], [], [0.0]
+
+    class St:
+        async def quote_symbols(self):
+            return items
+
+    async def part(client, store, symbols, dhan_client=None, budget_s=None, closes_only=False):
+        assert client is None and dhan_client is None and closes_only
+        parts.append(len(symbols)); clock[0] += 100.0
+        return 7
+    monkeypatch.setattr(worker, "refresh_quotes", part)
+    monkeypatch.setattr(OC.time, "monotonic", lambda: clock[0])
+    assert await OC.lay_on_reports(St()) == {"looked": 1000, "updated": 21, "left": 0, "seconds": 300.0} and parts == [400, 400, 200]
+    parts.clear(); clock[0] = 0.0
+    assert (await OC.lay_on_reports(St(), budget_s=150))["left"] == 200 and parts == [400, 400]                # no new part after the limit; the next quotes run takes the rest
+
+
 # ------------------------------------------------------------------ the database, the job, the nightly list
 
 @pytest.mark.integration

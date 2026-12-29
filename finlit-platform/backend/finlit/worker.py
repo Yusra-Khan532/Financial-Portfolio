@@ -738,7 +738,7 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
     from .store import mixed_shares
     mixed = await mixed_shares(store)      # task #936: shares the provider's quote can mistake for the company's other share
     from . import officialclose
-    closes = await officialclose.load_safe(store)
+    closes = await officialclose.load_safe(store, [s.upper() for s, _ in items] if closes_only else None)
     t0 = time.monotonic()
     shared = False               # 29 Dec 2026: this run's prices came from the API's live price round (livequote), not from its own Dhan calls
     if dhan_client is not None and dhan_client.configured and items and not closes_only:
@@ -3855,9 +3855,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     from . import officialclose
                     try:
                         res["shared"] = await officialclose.share(store)
+                        res["reports"] = await officialclose.lay_on_reports(store)
                     except Exception as exc:
                         log.exception("the official closes were stored but not shared with the pages")
-                        res["shared"] = {"error": type(exc).__name__}
+                        res.setdefault("shared", {})["error"] = type(exc).__name__
                 print(res)
                 failed = [f"{r['day']} {x}" for r in runs for x in ("NSE", "BSE") if (r.get(x) or {}).get("status") == "failed"]
                 # a file not published yet is the normal evening wait (the job asks again in 10 minutes; the "Closing prices" freshness line says when it is

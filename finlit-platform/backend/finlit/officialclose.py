@@ -17,6 +17,7 @@ split (capmove.day_change): both exchanges give the previous close unadjusted.
 """
 from __future__ import annotations
 
+import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
@@ -100,3 +101,22 @@ async def share(store: Any, now: Optional[datetime] = None) -> Dict[str, int]:
     from .screener import listing
     closes = await load(store, today=(now or datetime.now(IST)).astimezone(IST).date())
     return {"closes": len(closes), "shared": await livequote.save(store.redis, closes), "rows": await listing.at_close(store, closes)}
+
+
+REPORTS_S, REPORTS_AT_ONCE = 240.0, 400
+
+
+async def lay_on_reports(store, budget_s: float = REPORTS_S) -> dict:
+    """The stored reports and the screener's scored companies follow the closes the same evening: the quotes job runs once after the session (15:47 IST),
+    before the files are out. No provider and no Dhan call (refresh_quotes, closes_only). In parts of REPORTS_AT_ONCE, each finished with its screener
+    rows; no new part after `budget_s`, so the job stays inside its time limit. What is left follows with the next quotes run, which reads the closes too."""
+    from . import worker
+    items = await store.quote_symbols()
+    t0, done, updated = time.monotonic(), 0, 0
+    for i in range(0, len(items), REPORTS_AT_ONCE):
+        if time.monotonic() - t0 > budget_s:
+            break
+        part = items[i:i + REPORTS_AT_ONCE]
+        updated += await worker.refresh_quotes(None, store, part, closes_only=True)      # type: ignore[arg-type]
+        done += len(part)
+    return {"looked": done, "updated": updated, "left": len(items) - done, "seconds": round(time.monotonic() - t0, 1)}
