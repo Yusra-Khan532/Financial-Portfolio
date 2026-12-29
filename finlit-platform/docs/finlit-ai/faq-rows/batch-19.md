@@ -210,7 +210,7 @@ Also asked as: Why was my order not executed? / Why is my share order not execut
 ### BGF-023: What is an after market order (AMO)?
 Page: B98, /learn/economy/shares-and-the-stock-market
 
-An after market order (AMO) is an order placed with a broker outside trading hours, which the broker sends to the exchange when the next session opens; it is then treated like any other order placed at that time. NSE and BSE equity trading runs from 9:15 am to 3:30 pm IST on weekdays, after a pre-open session from 9:00 am, as FinLit's Glossary entry on the trading session gives. A limit price keeps an AMO from filling at an unexpected opening price; the hours in which each broker takes AMOs are on its own site.
+An after market order (AMO) is an order placed with a broker outside trading hours, which the broker sends to the exchange when the next session opens; it is then treated like any other order placed at that time. Under SEBI's circulars of 16 Jan 2026 and 15 Oct 2026, in force from 7 Dec 2026, NSE and BSE equity trading opens with a pre-open session from 9:00 am to 9:15 am IST and continuous trading runs from 9:15 am to 3:30 pm on trading days. For shares that have futures and options, a closing auction session from 3:30 pm to 3:40 pm then sets the closing price, and a post-close session runs from 3:50 pm to 4:00 pm at that price. A limit price keeps an AMO from filling at an unexpected opening price; the hours in which each broker takes AMOs are on its own site.
 
 Also asked as: What is an AMO order? / Can I place an order after market hours? / What is an AMO in the share market?
 
@@ -287,7 +287,7 @@ Also asked as: What is the annual maintenance charge on a demat account? / How m
 ### BGF-115: What is digital gold?
 Page: B58, /learn/economy/investing-outside-india-routes-and-limits
 
-Digital gold is gold bought online in small amounts through an app or website, with the seller holding the matching physical gold in a vault on the buyer's behalf. It can be sold back to the seller or taken as coins or bars, usually for a charge. Unlike a gold ETF, which trades on an exchange, or a sovereign gold bond, digital gold is a contract with a private seller, so the buyer relies on that seller's arrangements with its vault and trustee. The three exchange and government routes are set side by side in the answer comparing gold ETFs, gold funds and sovereign gold bonds; digital gold prices are held nowhere on FinLit.
+Digital gold is gold bought online in small amounts through an app or website, with the seller holding the matching physical gold in a vault on the buyer's behalf. It can be sold back to the seller or taken as coins or bars, usually for a charge. Unlike a gold ETF, which trades on an exchange, or a sovereign gold bond, digital gold is a contract with a private seller, so the buyer relies on that seller's arrangements with its vault and trustee. SEBI said on 8 Nov 2025 that digital gold products are neither notified as securities nor regulated as commodity derivatives, sit wholly outside its oversight, and carry none of the securities market's investor protections; the gold products SEBI regulates are gold ETFs, electronic gold receipts and exchange-traded commodity derivatives. The three exchange and government routes are set side by side in the answer comparing gold ETFs, gold funds and sovereign gold bonds; digital gold prices are held nowhere on FinLit.
 
 Also asked as: What is digital gold, and how does it work? / Is digital gold the same as a gold ETF? / How does buying gold online in an app work?
 

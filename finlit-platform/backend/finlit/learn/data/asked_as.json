@@ -818,6 +818,17 @@
    "Is an NBFC FD as safe as a bank FD?",
    "Where does an NBFC get its money?",
    "NBFC aur bank mein kya fark hai"
+  ],
+  "Why do bad loans hurt a bank's profit and capital?": [
+   "Why do bad loans eat into a bank's capital?",
+   "Why do bank shares fall when bad loans rise?",
+   "Why do banks set aside money for bad loans?",
+   "how bad loans affect banks",
+   "provisions for bad loans meaning",
+   "What do provisions do to a bank's profit?",
+   "Why do provisions cut a bank's profit?",
+   "bad loans and bank capital",
+   "How do bad loans affect a bank's results?"
   ]
  },
  "B50": {
@@ -848,11 +859,11 @@
    "total world forex reserves",
    "How much foreign exchange reserves does the world hold?",
    "global foreign exchange reserves size",
-   "How big are India's foreign exchange reserves?",
-   "How much gold is in India's forex reserves?",
    "world forex reserves in trillion dollars",
    "How big are global forex reserves?",
-   "How large are world foreign exchange reserves in dollars?"
+   "How large are world foreign exchange reserves in dollars?",
+   "What is the total size of global foreign exchange reserves?",
+   "How much do central banks hold in reserves worldwide?"
   ],
   "Do exchange rates change the dollar's share?": [
    "exchange rate effect on dollar reserve share",
@@ -910,7 +921,8 @@
    "India current account deficit today vs 1991",
    "How much bigger are India's reserves now than in 1991?",
    "India's reserves today compared with $5.8 billion in 1991",
-   "forex reserves today vs 1991 kitna farak hai?"
+   "forex reserves today vs 1991 kitna farak hai?",
+   "How large are India's reserves now?"
   ],
   "What signs show a country's external position is weakening?": [
    "How can I tell if India's external position is getting weaker?",
@@ -1489,6 +1501,17 @@
    "buying gold online in small amounts",
    "digital gold app meaning",
    "Where is my digital gold stored?"
+  ],
+  "Why does gold rise during wars and scares?": [
+   "Why does gold rise when there is fear in markets?",
+   "Why does gold rise in a crisis?",
+   "Why do people purchase gold when they are scared?",
+   "gold price rise during war",
+   "Does gold always go up in a crisis?",
+   "war mein gold kyun badhta hai",
+   "Why do people turn to gold in bad times?",
+   "Why does gold rise when markets fall?",
+   "Does gold go up in a recession?"
   ]
  },
  "B59": {
@@ -1828,7 +1851,8 @@
    "Is there a rule for equity by age?",
    "How much of my money should be in equity at 30?",
    "How much equity should I have at 60?",
-   "How much in equity at age 30, 45 and 60?"
+   "How much in equity at age 30, 45 and 60?",
+   "Is it too late to start investing at 40?"
   ],
   "What is a safe withdrawal rate?": [
    "What withdrawal rate makes retirement money last?",
@@ -2595,6 +2619,26 @@
    "stock at a premium to its sector meaning",
    "trades at a premium to peers",
    "trading at a premium to similar companies"
+  ],
+  "How do I tell if a share is costly or cheap?": [
+   "How do I know whether a share is expensive or cheap?",
+   "How do I judge whether a share is cheap?",
+   "Is a share with a low price cheap?",
+   "how to know if a stock is expensive",
+   "Is a low share price cheap?",
+   "how to tell if a stock is cheap",
+   "Does a low share price mean the share is cheap?",
+   "stock expensive or not how to check"
+  ],
+  "How do I tell if a share is costly compared with others in its sector?": [
+   "How do I compare a share with its peers?",
+   "How do I compare a share's P/E with other companies in its sector?",
+   "How are shares compared with their peers?",
+   "stock expensive vs sector",
+   "How do I compare one company's P/E with its rivals'?",
+   "peer comparison of a share's valuation",
+   "Is a company costly compared with its sector?",
+   "How do I compare a stock with others in the same industry?"
   ]
  },
  "B78": {
@@ -2777,7 +2821,17 @@
    "Why do oil prices drop?",
    "Does more OPEC+ output lower crude prices?",
    "Why does crude fall when demand weakens?",
-   "crude oil price girne ka reason"
+   "What makes crude oil prices drop?"
+  ],
+  "Why do crude oil prices matter for Indian companies?": [
+   "How do crude oil prices affect Indian companies?",
+   "Why do oil prices matter for Indian shares?",
+   "Why does a rise in crude oil prices matter for companies?",
+   "crude oil impact on stock market india",
+   "oil price rise effect on companies",
+   "crude oil and airline stocks",
+   "Why do airlines suffer when oil prices rise?",
+   "Which Indian companies lose when oil prices rise?"
   ]
  },
  "B81": {
@@ -2873,9 +2927,10 @@
    "What does PSU mean in the share market?",
    "PSU meaning in stocks",
    "public sector undertaking shares",
-   "government company shares",
    "What is a PSU bank?",
-   "PSU share kya hota hai"
+   "PSU share kya hota hai",
+   "What does PSU stand for in shares?",
+   "Why do PSU shares move together?"
   ]
  },
  "B82": {
@@ -2933,7 +2988,8 @@
    "long term capital gain tax on stocks India",
    "long-term capital gains tax on shares above ₹1.25 lakh",
    "What is the LTCG tax on listed shares held over 12 months?",
-   "long term capital gains tax on equity above ₹1.25 lakh"
+   "long term capital gains tax on equity above ₹1.25 lakh",
+   "Is tax on shares different from tax on salary?"
   ]
  },
  "B83": {
@@ -3083,7 +3139,6 @@
   "How do stocks, bonds and gold usually behave in a slowdown?": [
    "How do stocks, bonds and gold perform in a slowdown?",
    "What happens to stocks in a slowdown?",
-   "Does gold go up in a recession?",
    "How do bonds do in an economic slowdown?",
    "stocks bonds gold in a recession",
    "Which assets do well in a slowdown?",
@@ -3172,6 +3227,36 @@
    "How much of the capex budget has the government used?",
    "India capital expenditure budget and spending so far",
    "How much capex has the Centre spent out of ₹12.22 lakh crore?"
+  ],
+  "Why do IT company shares fall when the US economy slows?": [
+   "Why do IT shares fall when America slows down?",
+   "Why do Indian IT shares fall in a US slowdown?",
+   "Why do Indian IT shares depend on the US economy?",
+   "US recession impact on Indian IT",
+   "IT stocks fall reason US",
+   "america slowdown IT shares",
+   "IT shares and a US slowdown",
+   "Why are IT companies affected by the US economy?"
+  ],
+  "Why do FMCG shares have higher P/Es than other shares?": [
+   "Why are FMCG shares so expensive?",
+   "Why do FMCG shares trade at high P/Es?",
+   "Why is the P/E of FMCG companies high?",
+   "FMCG stocks high PE reason",
+   "why FMCG is defensive",
+   "FMCG shares mehenge kyun",
+   "FMCG high valuation reason",
+   "Why do investors pay more for FMCG shares?"
+  ],
+  "Why do defence company shares rise on government orders?": [
+   "Why do defence stocks go up on new orders?",
+   "What does an order book mean for defence companies?",
+   "Why do defence shares depend on the government?",
+   "defence stocks rally reason",
+   "What is a defence company's order book?",
+   "defence shares kyun badhte hain",
+   "government defence orders effect on shares",
+   "defence order inflow meaning"
   ]
  },
  "B86": {
@@ -3546,7 +3631,6 @@
    "How is a mutual fund different from buying shares directly?",
    "mutual fund meaning",
    "How does a mutual fund work?",
-   "Is investing in an MF different from buying stocks?",
    "What are mutual fund units?",
    "Mutual fund vs direct equity: what is the difference?",
    "What is a mutual fund and how is it different from buying stocks?",
@@ -3705,7 +3789,8 @@
    "How do I compare an index fund with an active large-cap fund?",
    "Passive vs active large cap fund over ten years",
    "Is an index fund better than an active large cap fund?",
-   "Index fund vs active large-cap fund over 10 years"
+   "Index fund vs active large-cap fund over 10 years",
+   "Is an index fund safer than a normal fund?"
   ],
   "How do I switch from a regular plan to a direct plan, and is it taxed?": [
    "How to switch from regular to direct mutual fund?",
@@ -3880,6 +3965,36 @@
    "How do I sell my mutual fund units?",
    "redeem mutual fund units",
    "How do I cash out a mutual fund?"
+  ],
+  "Is it risky to put all my savings in one mutual fund?": [
+   "Can I put all my savings in a single fund?",
+   "Is it safe to keep all my money in one mutual fund?",
+   "What happens if all my savings are in one fund?",
+   "all money in one mutual fund risk",
+   "one fund for all my savings",
+   "Is one mutual fund enough?",
+   "Can I keep all my savings in one fund?",
+   "Does owning many funds reduce risk?"
+  ],
+  "Why is my mutual fund falling when the market is rising?": [
+   "Why is my fund falling when the Nifty is rising?",
+   "Why does my mutual fund fall on days the market goes up?",
+   "Why is my fund not rising with the market?",
+   "fund falling market rising reason",
+   "my mutual fund is red but sensex is green",
+   "Why does my fund lag the index?",
+   "Why is my fund red when the index is green?",
+   "Why did my fund drop while the Sensex went up?"
+  ],
+  "Why does my SIP show a loss?": [
+   "Why is my SIP in loss even after paying in every month?",
+   "Why does my SIP show a loss after one year?",
+   "What happens to my SIP if the market falls a lot?",
+   "SIP negative returns meaning",
+   "SIP loss reason",
+   "mera SIP loss mein kyun hai",
+   "Does a SIP lose money in a falling market?",
+   "Why is my SIP worth less than I paid in?"
   ]
  },
  "B92": {
@@ -3942,7 +4057,8 @@
    "online bond platform risks for retail investors",
    "Can I lose money buying bonds on an online platform?",
    "What should I check before buying bonds on a bond app?",
-   "risks of SEBI-registered online bond platforms"
+   "risks of SEBI-registered online bond platforms",
+   "Can I sell a bond before it matures?"
   ],
   "How do perpetual bonds (AT1) work, and what happened in past write-downs?": [
    "What are AT1 bonds?",
@@ -4057,6 +4173,27 @@
    "company fixed deposit risks",
    "What is a company deposit?",
    "corporate FD meaning"
+  ],
+  "Can I lose money in a debt fund?": [
+   "Why did my debt fund lose money?",
+   "Can a debt fund lose value?",
+   "Can I lose money in a liquid fund?",
+   "debt fund loss reason",
+   "is a debt fund safe",
+   "debt fund mein loss ho sakta hai?",
+   "Can a debt fund fall in value?",
+   "Why did my bond fund fall?",
+   "Why did my debt fund give negative returns?"
+  ],
+  "Are bonds safer than shares?": [
+   "Is it safer to put money in bonds than in shares?",
+   "What is the difference in risk between bonds and shares?",
+   "Is a bond less risky than a share?",
+   "bonds vs shares risk",
+   "bond safe hai ya share",
+   "Why are bonds considered less risky than equity?",
+   "bond or share, which is less risky",
+   "Why is a bond less risky than equity?"
   ]
  },
  "B93": {
@@ -4388,6 +4525,16 @@
    "Can I exit an IPO on the first day of listing?",
    "When can I sell my IPO shares?",
    "IPO shares sale on day one"
+  ],
+  "Why does a company split its shares?": [
+   "Why do companies split shares?",
+   "Why do companies split their shares to lower the price?",
+   "Why do companies split their shares into smaller ones?",
+   "stock split reason",
+   "why do companies do a stock split",
+   "share split ka reason",
+   "Is a stock split good for shareholders?",
+   "What is the benefit of a share split?"
   ]
  },
  "B94": {
@@ -4548,7 +4695,8 @@
    "Is it better to buy shares on NSE or BSE?",
    "Can the same share be bought on both NSE and BSE?",
    "Why does India have two stock exchanges?",
-   "Is the share price same on NSE and BSE?"
+   "Is the share price same on NSE and BSE?",
+   "Why is a share's price slightly different on NSE and BSE?"
   ],
   "What are the Nifty 50 and the Sensex?": [
    "What is the Sensex?",
@@ -4644,8 +4792,8 @@
    "Stock falls after good results: why?",
    "Why do shares fall even when profits rise?",
    "Good results but share price down: reason?",
-   "Why do share prices fall on good news?",
-   "Why do good companies' shares fall after good results?"
+   "Why do good companies' shares fall after good results?",
+   "good results but share price down"
   ],
   "What charges are deducted when selling shares?": [
    "What charges do I pay when selling shares?",
@@ -4655,9 +4803,7 @@
    "What fees are taken when I sell a share?",
    "brokerage and STT on a share sale",
    "What is the DP charge when selling shares?",
-   "What does the contract note show for a sale of shares?",
-   "selling shares charges in India",
-   "Kitna charge lagta hai shares bechne par?"
+   "selling shares charges in India"
   ],
   "What is a DP ID and client ID?": [
    "What is a DP ID?",
@@ -4737,6 +4883,26 @@
    "Why was money deducted from my demat account every year?",
    "Is there a free demat account?",
    "annual maintenance charge meaning"
+  ],
+  "Why do share prices fall on bad news?": [
+   "stock market falls on bad news why",
+   "Why does the stock market fall on bad news?",
+   "Why do shares fall when there is war news?",
+   "Why does my portfolio go down when the news is bad?",
+   "bad news share price drop reason",
+   "Why does the market crash on news?",
+   "Why did my shares fall today on the news?",
+   "Why do markets react to bad news?"
+  ],
+  "What charges are added when purchasing shares?": [
+   "Are there charges on purchasing shares?",
+   "What charges do I pay when I purchase a share?",
+   "What is the total cost of purchasing a share with charges?",
+   "charges when buying stock",
+   "What do I pay on top of the share price when purchasing?",
+   "cost of purchasing shares including charges",
+   "purchase charges on shares",
+   "stamp duty on purchasing shares"
   ]
  },
  "B99": {
@@ -4790,7 +4956,6 @@
    "small cap stocks risk explained",
    "What is a small cap company?",
    "What are small cap shares and what are their risks?",
-   "Is it risky to invest in small cap funds?",
    "Why are small caps riskier than large caps?"
   ],
   "How do I start investing with a small amount?": [
@@ -4801,7 +4966,9 @@
    "How do I start investing with just a little money?",
    "How to start investing with ₹1000?",
    "How do I start investing as a student?",
-   "How do I start investing in mutual funds with small amounts?"
+   "How do I start investing in mutual funds with small amounts?",
+   "How much money do I need to start investing?",
+   "minimum money needed to start investing"
   ],
   "What is the difference between trading and investing?": [
    "Is trading different from investing?",
@@ -4823,6 +4990,26 @@
    "Is it possible to lose all money in stocks?",
    "Can I lose more than my investment in stocks?",
    "Can I lose all the money I invest in shares?"
+  ],
+  "How long should money stay in shares?": [
+   "How long should I keep my money in shares?",
+   "For how many years should money be kept in shares?",
+   "How many years should money stay in the stock market?",
+   "how long to keep money in equity",
+   "How soon can I take my money out of shares?",
+   "How long do I need to stay in the share market?",
+   "Should money needed in two years be in shares?",
+   "How long can money safely stay in shares?"
+  ],
+  "Why don't past returns show what future returns will be?": [
+   "Why does a fund with high past returns not always do well later?",
+   "Do past returns mean the same returns ahead?",
+   "Will past returns repeat in future?",
+   "past performance and future returns",
+   "why past returns don't repeat",
+   "Does a good past record mean good returns ahead?",
+   "Why can't I count on past returns?",
+   "Is a past return a guarantee?"
   ]
  },
  "B100": {

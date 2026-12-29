@@ -46,7 +46,9 @@ ROWS = [
     ("BGF-136", "B81", "What is the Union Budget of the Indian government?"),
     ("BGF-147", "B81", "What are PSU stocks?"),
 ]
-SOURCES = {"BGF-079": ["regulations 2(1)(vv), 6 and 32", "amended up to 21 Mar 2026"]}
+SOURCES = {"BGF-079": ["regulations 2(1)(vv), 6 and 32", "amended up to 21 Mar 2026"],
+           "BGF-023": ["HO/47/11/11(3)2025-MRD-POD2/I/2765/2026", "HO/47/11/11(3)2025-MRD-POD2/I/23843/2026", "15 Oct 2026"],
+           "BGF-115": ["PR No. 70/2025", "8 Nov 2025"]}
 COUNTS = {"held_reached": 87, "held_not_reached": 26, "not_held_written": 21, "not_held_left_out": 16}
 
 
