@@ -1,0 +1,1408 @@
+{
+ "rows": [
+  {
+   "id": "BCP-009",
+   "home": "B100",
+   "q": "What does negative net worth mean for a company?",
+   "alt": [
+    "What is negative net worth?",
+    "Is a company with negative net worth safe?",
+    "What does a negative net worth company mean?"
+   ],
+   "facts": [
+    "minus ₹100 crore",
+    "liabilities are larger than its assets",
+    "no cushion"
+   ],
+   "first": "Negative net worth means a company's liabilities are larger than its assets, so its shareholders' equity on the balance sheet is below zero: losses over the years have used up all the money shareholders put in and the profits kept, and more."
+  },
+  {
+   "id": "BCP-005",
+   "home": "B100",
+   "q": "What is the difference between revenue and profit?",
+   "alt": [
+    "What is the difference between sales and profit?",
+    "Is revenue the same as profit?",
+    "How is revenue different from profit?"
+   ],
+   "facts": [
+    "₹90 crore",
+    "a net margin of 9%",
+    "the bottom line"
+   ],
+   "first": "Revenue is the money a company earns from selling its goods and services in a period, before any costs, while profit is what is left after its costs: materials, staff, rent, interest, depreciation and tax."
+  },
+  {
+   "id": "BCP-062",
+   "home": "B100",
+   "q": "How often do listed companies publish their results?",
+   "alt": [
+    "How often do companies report results?",
+    "When do companies publish quarterly results?",
+    "How long after the quarter are results published?"
+   ],
+   "facts": [
+    "within 45 days",
+    "within 60 days",
+    "limited review"
+   ],
+   "first": "Listed companies in India publish results every quarter: the listing rules require quarterly results within 45 days of the end of each of the first three quarters, and the year's audited results within 60 days of the year's end."
+  },
+  {
+   "id": "BCP-015",
+   "home": "B100",
+   "q": "How long can a loss-making company survive?",
+   "alt": [
+    "How long can a company survive without profit?",
+    "How long can a loss-making company keep going?",
+    "How long can a company keep going while making losses?"
+   ],
+   "facts": [
+    "about 12 months",
+    "runway",
+    "dilution"
+   ],
+   "first": "A loss-making company can survive as long as it has cash, or can raise it: the time left is roughly its cash divided by how much cash it uses each month, often called its runway."
+  },
+  {
+   "id": "BCP-026",
+   "home": "B100",
+   "q": "How does a company raise money to grow?",
+   "alt": [
+    "How does a company raise money to grow its business?",
+    "Where does a company get money to grow?",
+    "How do companies raise money for growth?"
+   ],
+   "facts": [
+    "about 83%",
+    "rights issue",
+    "dilution"
+   ],
+   "first": "A company pays for growth in three main ways: profit it keeps instead of paying out, borrowing through bank loans or bonds, and new shares sold to investors, in a rights issue or a public issue."
+  },
+  {
+   "id": "BCP-020",
+   "home": "B100",
+   "q": "What is the difference between capital expenditure and operating expenditure?",
+   "alt": [
+    "What is the difference between capex and opex?",
+    "What is capex vs opex?",
+    "How is capex different from opex?"
+   ],
+   "facts": [
+    "₹10 crore of depreciation a year",
+    "useful life",
+    "lowers free cash flow"
+   ],
+   "first": "A company's capital expenditure, or capex, is what it spends on assets it will use for years, such as plants and machines, while its operating expenditure, or opex, is what it spends to run the business day to day, such as salaries and rent."
+  },
+  {
+   "id": "BCP-030",
+   "home": "B78",
+   "q": "Is a big cash reserve good for a company?",
+   "alt": [
+    "Is a large cash pile good for a company?",
+    "Does a big cash reserve make a company safer?",
+    "Is a company with high cash a good sign?"
+   ],
+   "facts": [
+    "a 12% return",
+    "safer in bad years",
+    "dividends or buybacks"
+   ],
+   "first": "A big cash reserve makes a company safer in bad years and lets it fund plants or purchases without loans, but cash usually earns less than the business, so it lowers the return on shareholders' money."
+  },
+  {
+   "id": "BCP-033",
+   "home": "B100",
+   "q": "What happens to a P/E when profits fall?",
+   "alt": [
+    "What happens to a company's P/E when its profits fall?",
+    "What happens to the P/E when earnings fall?",
+    "What happens to P/E when profits fall?"
+   ],
+   "facts": [
+    "P/E rises to 30",
+    "P/E of 20",
+    "several years of earnings"
+   ],
+   "first": "When a company's profits fall faster than its share price, its P/E rises, because the P/E is the share price divided by earnings per share; so a P/E can look high just after a bad year and low at the top of a good one."
+  },
+  {
+   "id": "BCP-042",
+   "home": "B78",
+   "q": "How do ROE and ROA compare?",
+   "alt": [
+    "What is ROE vs ROA?",
+    "What is the difference between ROE and ROA?",
+    "How is ROE different from ROA?"
+   ],
+   "facts": [
+    "an ROA of 8% and an ROE of 20%",
+    "however it is funded",
+    "mostly loans"
+   ],
+   "first": "ROE, return on equity, is profit as a share of shareholders' money, while ROA, return on assets, is profit as a share of everything the company owns, however it is funded; the gap comes from borrowing, which raises ROE but not ROA."
+  },
+  {
+   "id": "BCP-047",
+   "home": "B100",
+   "q": "Why does a share's valuation fall when growth slows?",
+   "alt": [
+    "What happens to valuation when growth slows?",
+    "Why do shares fall when growth slows?",
+    "Why do growth stocks fall when growth slows?"
+   ],
+   "facts": [
+    "down 17.5%",
+    "₹825",
+    "even while profits are still rising"
+   ],
+   "first": "A share's valuation falls when growth slows because a high P/E is a price paid today for profits expected to grow fast for years; if growth slows, those future profits are smaller, so investors pay a lower multiple for each rupee earned now."
+  },
+  {
+   "id": "BCP-052",
+   "home": "B100",
+   "q": "How do analysts work out what a share is worth?",
+   "alt": [
+    "How do analysts decide what a share is worth?",
+    "How do analysts work out a share's value?",
+    "How do analysts value a company?"
+   ],
+   "facts": [
+    "about ₹900",
+    "discounted cash flow",
+    "FinLit gives no value for any share"
+   ],
+   "first": "Analysts work out what a share is worth in two main ways: comparing its price with similar companies' on measures such as P/E or EV/EBITDA, and discounting the cash the business is expected to produce back to today, a discounted cash flow."
+  },
+  {
+   "id": "BCP-058",
+   "home": "B100",
+   "q": "What is the difference between EPS and dividend per share?",
+   "alt": [
+    "What is the difference between EPS and dividend?",
+    "Is EPS the same as dividend?",
+    "How is EPS different from dividend per share?"
+   ],
+   "facts": [
+    "EPS of ₹10",
+    "payout ratio of 40%",
+    "₹6 a share is kept"
+   ],
+   "first": "Earnings per share, EPS, is a company's profit for the year divided by its number of shares, while dividend per share is the part of that profit actually paid out to shareholders for each share; the rest stays in the company."
+  },
+  {
+   "id": "BCP-060",
+   "home": "B70",
+   "q": "Why are some loss-making companies valued so highly?",
+   "alt": [
+    "Why can a company that makes no profit still have a high value?",
+    "Why do some loss-making companies have high valuations?",
+    "Why can a loss-making company be worth a lot?"
+   ],
+   "facts": [
+    "₹4,000 crore",
+    "4 times its expected revenue",
+    "can fall to little"
+   ],
+   "first": "Some loss-making companies are valued highly because a share's value rests on the profits investors expect, not only today's: a fast-growing business, or one spending heavily to win customers, is valued on what it may earn years ahead."
+  },
+  {
+   "id": "BCP-070",
+   "home": "B100",
+   "q": "What is an earnings call, and why does management's commentary move shares?",
+   "alt": [
+    "What is an earnings call and why does it matter?",
+    "Why does management commentary on an earnings call move shares?",
+    "What is a company's earnings call?"
+   ],
+   "facts": [
+    "answer their questions",
+    "analysts' forecasts",
+    "what the share price looks ahead to"
+   ],
+   "first": "An earnings call is a meeting, by phone or video, where a company's managers explain its results to analysts and investors and answer their questions; what they say about demand, margins, orders and plans can move the share as much as the figures."
+  },
+  {
+   "id": "BCP-073",
+   "home": "B100",
+   "q": "Why is net profit smaller than operating profit?",
+   "alt": [
+    "Why is net profit less than operating profit?",
+    "Why is a company's net profit smaller than its operating profit?",
+    "What is operating profit vs net profit?"
+   ],
+   "facts": [
+    "₹110 crore",
+    "earns before them",
+    "carries much more debt"
+   ],
+   "first": "Net profit is smaller than operating profit because interest, tax and one-time items come out of it: operating profit counts what the main business earns before them, and net profit is what is left for shareholders."
+  },
+  {
+   "id": "BCP-104",
+   "home": "B64",
+   "q": "Who decides which sector a company is in?",
+   "alt": [
+    "Who decides what sector a company is in?",
+    "Who decides the sector of a company?",
+    "Who decides a company's sector?"
+   ],
+   "facts": [
+    "NSE's industry lists",
+    "usually placed by its largest one",
+    "their own classifications"
+   ],
+   "first": "Which sector a company is in is decided by whoever classifies it: in India the stock exchanges sort listed companies into sectors and industries by their main business, and FinLit's Sector Pulse groups companies by NSE's industry lists."
+  },
+  {
+   "id": "BCP-110",
+   "home": "B64",
+   "q": "What drives the cement sector?",
+   "alt": [
+    "What drives cement companies?",
+    "What drives the cement industry?",
+    "How does the cement sector make money?"
+   ],
+   "facts": [
+    "region by region",
+    "infrastructure output, GDP, crude oil",
+    "monsoon months"
+   ],
+   "first": "The cement sector is driven mainly by building activity, roads, housing and other construction, which sets demand, and by fuel and freight costs, which set its margins, since making and moving cement uses a lot of energy."
+  },
+  {
+   "id": "BCP-112",
+   "home": "B64",
+   "q": "What drives real estate companies' business?",
+   "alt": [
+    "What drives real estate companies?",
+    "How do real estate companies earn?",
+    "What drives real estate shares?"
+   ],
+   "facts": [
+    "paid in stages",
+    "the repo rate, bank credit",
+    "funded by loans"
+   ],
+   "first": "Real estate companies' business is driven mainly by home loan rates and buyers' incomes, which set how many homes are sold and at what prices, and by the cost of land, materials and their own borrowing."
+  },
+  {
+   "id": "BCP-113",
+   "home": "B64",
+   "q": "What drives electricity companies' business?",
+   "alt": [
+    "What drives electricity companies?",
+    "What drives the electricity business?",
+    "What drives power and electricity companies?"
+   ],
+   "facts": [
+    "long-term agreements",
+    "industrial output, GDP, natural gas",
+    "paying late"
+   ],
+   "first": "Electricity companies' business is driven by how much electricity is demanded, the prices in their long-term agreements, often with state distribution companies, and their fuel costs; transmission companies earn fees for carrying electricity over their lines."
+  },
+  {
+   "id": "BCP-114",
+   "home": "B64",
+   "q": "What drives telecom companies' business?",
+   "alt": [
+    "What drives telecom companies?",
+    "What drives the telecom business?",
+    "What drives the telecom sector?"
+   ],
+   "facts": [
+    "₹8,000 crore a month",
+    "spectrum",
+    "GDP, consumer prices, unemployment"
+   ],
+   "first": "Telecom companies' business is driven by how many subscribers they have and how much each pays, measured as average revenue per user (ARPU), against the heavy cost of spectrum and networks, which they pay for over many years, often with debt."
+  },
+  {
+   "id": "BCP-116",
+   "home": "B64",
+   "q": "What affects FMCG companies' sales?",
+   "alt": [
+    "What affects FMCG demand?",
+    "What drives FMCG sales?",
+    "Why do FMCG sales slow?"
+   ],
+   "facts": [
+    "shrink pack sizes",
+    "food inflation, wholesale prices",
+    "volumes"
+   ],
+   "first": "FMCG companies' sales depend mainly on what households can spend, in villages and cities, and on food and fuel prices, which squeeze budgets and raise the companies' own costs; volumes, the quantity sold, show demand more clearly than revenue."
+  },
+  {
+   "id": "BCP-121",
+   "home": "B64",
+   "q": "What drives metal companies' profits?",
+   "alt": [
+    "What drives the profits of metal companies?",
+    "What drives metal company profits?",
+    "What drives metal prices?"
+   ],
+   "facts": [
+    "copper and aluminium prices",
+    "set on world markets",
+    "largely fixed"
+   ],
+   "first": "Metal companies' profits are driven mainly by world metal prices, which rise and fall with building, manufacturing and the world economy, against the cost of their raw materials, coal and energy; small price changes move their profits a lot because their costs are largely fixed."
+  },
+  {
+   "id": "BCP-132",
+   "home": "B94",
+   "q": "Who is on the other side of a futures contract?",
+   "alt": [
+    "Who is on the other side of my futures trade?",
+    "Who takes the other side of my futures trade?",
+    "Who guarantees a futures trade?"
+   ],
+   "facts": [
+    "NSE Clearing",
+    "zero-sum before costs",
+    "F&O Academy"
+   ],
+   "first": "The other side of every futures contract is the exchange's clearing corporation, NSE Clearing for NSE: it steps in between the buyer and the seller, so each has a contract with it rather than with each other, and neither depends on the other paying up."
+  },
+  {
+   "id": "BCP-135",
+   "home": "B94",
+   "q": "How long does a futures or options contract last?",
+   "alt": [
+    "How long does a futures contract last?",
+    "How long does an option last?",
+    "When does a futures contract expire?"
+   ],
+   "facts": [
+    "last Tuesday",
+    "rollover",
+    "Nifty 50 on NSE"
+   ],
+   "first": "A futures or options contract lasts until its expiry date, after which it ends and is settled: NSE's monthly contracts expire on the last Tuesday of their month, and each exchange has weekly expiries on one benchmark index only, the Nifty 50 on NSE."
+  },
+  {
+   "id": "BCP-145",
+   "home": "B94",
+   "q": "What is an option's premium made of?",
+   "alt": [
+    "What makes up an option's premium?",
+    "What is option premium made of?",
+    "What are intrinsic value and time value of an option?"
+   ],
+   "facts": [
+    "100 points of time value",
+    "intrinsic value",
+    "shrinks to nothing by expiry"
+   ],
+   "first": "An option's premium is made of two parts: its intrinsic value, what it would be worth if exercised now, and its time value, what buyers pay for the chance that it gains more before expiry; time value shrinks to nothing by expiry."
+  },
+  {
+   "id": "BCP-157",
+   "home": "B89",
+   "q": "What is market share, and why does it matter?",
+   "alt": [
+    "Why does a company's market share matter?",
+    "Why does market share matter?",
+    "What does gaining market share mean?"
+   ],
+   "facts": [
+    "57.47%",
+    "about 21.8%",
+    "ten listed companies' revenue"
+   ],
+   "first": "Market share is a company's part of all the sales in its market, measured by revenue or volume; it matters because a company gaining share is growing faster than its rivals, and a large share can bring pricing power and lower costs per unit."
+  },
+  {
+   "id": "BCP-158",
+   "home": "B78",
+   "q": "What is an asset-light business?",
+   "alt": [
+    "What does asset-light mean?",
+    "Why are asset-light companies valued higher?",
+    "What is the difference between asset-light and asset-heavy?"
+   ],
+   "facts": [
+    "25% and 5%",
+    "asset turnover",
+    "little new capital"
+   ],
+   "first": "An asset-light business is one that earns its money without owning many plants, buildings or machines, such as software, brands that use outside makers, or platforms, so it needs little new capital to grow and can turn more of its profit into cash."
+  },
+  {
+   "id": "BCP-159",
+   "home": "B61",
+   "q": "What is a straddle in options?",
+   "alt": [
+    "What is a straddle?",
+    "How does a straddle work?",
+    "What is a long straddle?"
+   ],
+   "facts": [
+    "721 points",
+    "24,380 or below 23,620",
+    "same strike and expiry"
+   ],
+   "first": "A straddle is buying, or writing, a call and a put with the same strike and expiry at once: the buyer of a straddle gains if the market moves far in either direction, and the writer gains if it stays close to the strike."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "what is a balance sheet",
+   "held_reached",
+   "Glossary \"Balance sheet\""
+  ],
+  [
+   2,
+   "how does a balance sheet balance",
+   "held_reached",
+   "Glossary \"Balance sheet\""
+  ],
+  [
+   3,
+   "what happens if a company's liabilities are more than its assets",
+   "not_held_written",
+   "BCP-009"
+  ],
+  [
+   4,
+   "who prepares a company's accounts",
+   "not_held_left_out",
+   "who prepares and signs a company's accounts is set in the Companies Act, which FinLit holds no open text of"
+  ],
+  [
+   5,
+   "what is the difference between revenue and profit",
+   "not_held_written",
+   "BCP-005"
+  ],
+  [
+   6,
+   "how much cash should a company keep",
+   "not_held_written",
+   "BCP-030"
+  ],
+  [
+   7,
+   "how long does a company take to publish its annual accounts",
+   "not_held_written",
+   "BCP-062"
+  ],
+  [
+   8,
+   "is a company with negative net worth safe",
+   "not_held_written",
+   "BCP-009"
+  ],
+  [
+   9,
+   "what is negative net worth",
+   "not_held_written",
+   "BCP-009"
+  ],
+  [
+   10,
+   "how does depreciation reduce profit",
+   "held_not_reached",
+   "Glossary \"Depreciation\""
+  ],
+  [
+   11,
+   "what happens when a company writes off an asset",
+   "held_not_reached",
+   "Glossary \"Write-off\""
+  ],
+  [
+   12,
+   "who checks a company's accounts",
+   "held_not_reached",
+   "B46 \"What does a company's auditor check, and can it catch fraud?\""
+  ],
+  [
+   13,
+   "what is the difference between standalone and consolidated accounts",
+   "held_reached",
+   "Glossary \"Consolidation\""
+  ],
+  [
+   14,
+   "how much debt can a company safely carry",
+   "held_not_reached",
+   "B78 \"Is a company with high debt risky?\""
+  ],
+  [
+   15,
+   "how long can a loss making company survive",
+   "not_held_written",
+   "BCP-015"
+  ],
+  [
+   16,
+   "is a company with rising debt a bad sign",
+   "held_reached",
+   "B78 \"Is a company with high debt risky?\""
+  ],
+  [
+   17,
+   "what is working capital in simple words",
+   "held_reached",
+   "Glossary \"Working capital\""
+  ],
+  [
+   18,
+   "how does a company fund its growth",
+   "not_held_written",
+   "BCP-026"
+  ],
+  [
+   19,
+   "what happens if a company's customers don't pay",
+   "held_not_reached",
+   "B100 \"Why can a company's profit rise while its cash falls?\""
+  ],
+  [
+   20,
+   "what is the difference between capex and opex",
+   "not_held_written",
+   "BCP-020"
+  ],
+  [
+   21,
+   "how much of profit is paid as tax by companies",
+   "held_reached",
+   "Glossary \"Effective tax rate\""
+  ],
+  [
+   22,
+   "what is a provision for bad debts",
+   "held_reached",
+   "Glossary \"Allowance for doubtful accounts\""
+  ],
+  [
+   23,
+   "what happens to profit when inventory is written down",
+   "held_not_reached",
+   "Glossary \"Inventory write-down\""
+  ],
+  [
+   24,
+   "is cash flow more important than profit",
+   "held_reached",
+   "B100 \"What is the difference between profit and cash flow?\""
+  ],
+  [
+   25,
+   "what is the difference between assets and equity",
+   "held_not_reached",
+   "Glossary \"Equity (shareholders' funds)\""
+  ],
+  [
+   26,
+   "how does a company raise money",
+   "not_held_written",
+   "BCP-026"
+  ],
+  [
+   27,
+   "what happens when a company issues bonds",
+   "held_not_reached",
+   "Glossary \"Corporate bond\""
+  ],
+  [
+   28,
+   "who are a company's creditors",
+   "held_not_reached",
+   "Glossary \"Accounts payable (creditors)\""
+  ],
+  [
+   29,
+   "how much interest does a company pay on its debt",
+   "held_reached",
+   "B100 \"How do I know if a company's profit covers its interest cost?\""
+  ],
+  [
+   30,
+   "is a company with high cash a good sign",
+   "not_held_written",
+   "BCP-030"
+  ],
+  [
+   31,
+   "what is p e ratio in simple words",
+   "held_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   32,
+   "how is p e ratio calculated",
+   "held_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   33,
+   "what happens to p e when profits fall",
+   "not_held_written",
+   "BCP-033"
+  ],
+  [
+   34,
+   "who decides a share's price",
+   "held_reached",
+   "B98 \"What is the stock market, and how does a share price move?\""
+  ],
+  [
+   35,
+   "what is the difference between p e and p b",
+   "held_not_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   36,
+   "how much p e is too high",
+   "held_reached",
+   "B100 \"Is a high P/E bad?\""
+  ],
+  [
+   37,
+   "how long does a high p e last",
+   "not_held_written",
+   "BCP-033"
+  ],
+  [
+   38,
+   "is a low p e share safe",
+   "held_reached",
+   "B100 \"What is a value trap?\""
+  ],
+  [
+   39,
+   "what is book value per share in simple words",
+   "held_reached",
+   "Glossary \"Book value per share\""
+  ],
+  [
+   40,
+   "how does roe show a company's quality",
+   "held_reached",
+   "B100 \"What is a good ROE?\""
+  ],
+  [
+   41,
+   "what happens to roe when a company takes more debt",
+   "held_not_reached",
+   "B78 \"Why can borrowing or buybacks make a company's ROE look high?\""
+  ],
+  [
+   42,
+   "what is the difference between roe and roa",
+   "not_held_written",
+   "BCP-042"
+  ],
+  [
+   43,
+   "how much roe is good for a bank",
+   "held_not_reached",
+   "B77 \"How should you value a bank (P/B against ROE) compared with other companies?\""
+  ],
+  [
+   44,
+   "is a high dividend yield safe",
+   "held_reached",
+   "B100 \"Does a high dividend yield make a share a sound purchase?\""
+  ],
+  [
+   45,
+   "what is ev ebitda in simple words",
+   "held_reached",
+   "Glossary \"EV/EBITDA\""
+  ],
+  [
+   46,
+   "how does a company's valuation change with interest rates",
+   "held_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   47,
+   "what happens to valuation when growth slows",
+   "not_held_written",
+   "BCP-047"
+  ],
+  [
+   48,
+   "what is the difference between price and value",
+   "not_held_written",
+   "BCP-052"
+  ],
+  [
+   49,
+   "how much should a share be worth",
+   "not_held_written",
+   "BCP-052"
+  ],
+  [
+   50,
+   "is market cap the same as company value",
+   "held_not_reached",
+   "B100 \"How is a company's market value worked out?\""
+  ],
+  [
+   51,
+   "what is intrinsic value of a share",
+   "held_reached",
+   "Glossary \"Intrinsic value and margin of safety\""
+  ],
+  [
+   52,
+   "how do analysts value a company",
+   "not_held_written",
+   "BCP-052"
+  ],
+  [
+   53,
+   "what is a discount to book value",
+   "held_reached",
+   "B100 \"What is book value, and what is price-to-book?\""
+  ],
+  [
+   54,
+   "why do banks trade at book value",
+   "held_not_reached",
+   "B77 \"How should you value a bank (P/B against ROE) compared with other companies?\""
+  ],
+  [
+   55,
+   "what is the earnings per share growth",
+   "held_reached",
+   "Glossary \"Earnings per share (EPS)\""
+  ],
+  [
+   56,
+   "how does share buyback change eps",
+   "held_not_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   57,
+   "what happens to share price after a buyback",
+   "held_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   58,
+   "what is the difference between eps and dividend",
+   "not_held_written",
+   "BCP-058"
+  ],
+  [
+   59,
+   "how much of profit should go as dividend",
+   "held_not_reached",
+   "B100 \"Why do some companies pay high dividends?\""
+  ],
+  [
+   60,
+   "is a share with no profits worth anything",
+   "not_held_written",
+   "BCP-060"
+  ],
+  [
+   61,
+   "what are quarterly results",
+   "held_reached",
+   "Glossary \"Quarterly results\""
+  ],
+  [
+   62,
+   "how often do companies report results",
+   "not_held_written",
+   "BCP-062"
+  ],
+  [
+   63,
+   "what happens if a company misses its results date",
+   "not_held_written",
+   "BCP-062"
+  ],
+  [
+   64,
+   "who announces results",
+   "held_not_reached",
+   "Glossary \"Results calendar and results season\""
+  ],
+  [
+   65,
+   "what is the difference between quarterly and annual results",
+   "held_reached",
+   "Glossary \"Quarterly results\""
+  ],
+  [
+   66,
+   "how much did profit grow is a good result",
+   "held_not_reached",
+   "B100 \"What makes a company's quarterly results good or bad?\""
+  ],
+  [
+   67,
+   "how long after the quarter are results published",
+   "not_held_written",
+   "BCP-062"
+  ],
+  [
+   68,
+   "is a profit fall always bad",
+   "held_not_reached",
+   "B100 \"What makes a company's quarterly results good or bad?\""
+  ],
+  [
+   69,
+   "what does revenue growth mean",
+   "held_reached",
+   "Glossary \"Sales growth and profit growth\""
+  ],
+  [
+   70,
+   "how does management commentary affect shares",
+   "not_held_written",
+   "BCP-070"
+  ],
+  [
+   71,
+   "what happens when a company gives a profit warning",
+   "held_reached",
+   "B100 \"What are the warning signs of a weak company?\""
+  ],
+  [
+   72,
+   "what is guidance and who gives it",
+   "held_reached",
+   "Glossary \"Management guidance\""
+  ],
+  [
+   73,
+   "what is the difference between operating profit and net profit",
+   "not_held_written",
+   "BCP-073"
+  ],
+  [
+   74,
+   "how much margin is good for a company",
+   "held_reached",
+   "B100 \"What is a good profit margin?\""
+  ],
+  [
+   75,
+   "how do i compare results with last year",
+   "held_not_reached",
+   "B100 \"What makes a company's quarterly results good or bad?\""
+  ],
+  [
+   76,
+   "what is a one off loss",
+   "held_not_reached",
+   "Glossary \"One-off expense\""
+  ],
+  [
+   77,
+   "what does profit before tax mean",
+   "held_reached",
+   "Glossary \"Profit before tax (PBT)\""
+  ],
+  [
+   78,
+   "what happens to shares when results are delayed",
+   "not_held_written",
+   "BCP-062"
+  ],
+  [
+   79,
+   "what is an earnings call",
+   "not_held_written",
+   "BCP-070"
+  ],
+  [
+   80,
+   "how do i read the notes to accounts",
+   "held_reached",
+   "Glossary \"Notes to accounts\""
+  ],
+  [
+   81,
+   "what is corporate governance in simple words",
+   "held_reached",
+   "B46 \"What is corporate governance, and why does it matter to shareholders?\""
+  ],
+  [
+   82,
+   "how does a board of directors work",
+   "held_not_reached",
+   "B46 \"What other board rules apply to listed companies?\""
+  ],
+  [
+   83,
+   "what happens if a company breaks sebi rules",
+   "not_held_left_out",
+   "SEBI's penalties for breaking its rules are set in the SEBI Act, which FinLit holds no open text of"
+  ],
+  [
+   84,
+   "who appoints the directors",
+   "not_held_left_out",
+   "how directors are appointed is set in the Companies Act, which FinLit holds no open text of"
+  ],
+  [
+   85,
+   "what is the difference between promoter and public shareholders",
+   "held_not_reached",
+   "Glossary \"Retail and public shareholders\""
+  ],
+  [
+   86,
+   "how much stake do promoters usually hold",
+   "not_held_left_out",
+   "the minimum public shareholding, and so the most promoters may hold, is set in the Securities Contracts (Regulation) Rules, which FinLit holds no open text of"
+  ],
+  [
+   87,
+   "how long is a director's term",
+   "not_held_left_out",
+   "a director's term is set in the Companies Act, which FinLit holds no open text of"
+  ],
+  [
+   88,
+   "is a company run by its family safe for shareholders",
+   "not_held_left_out",
+   "whether family-run companies treat shareholders well needs a study FinLit does not hold"
+  ],
+  [
+   89,
+   "what is a related party in a company",
+   "held_not_reached",
+   "Glossary \"Related-party transaction\""
+  ],
+  [
+   90,
+   "how does an independent director protect shareholders",
+   "held_not_reached",
+   "B46 \"What is corporate governance, and why does it matter to shareholders?\""
+  ],
+  [
+   91,
+   "what happens when an auditor resigns",
+   "held_reached",
+   "B46 \"Why does it matter when a company's auditor resigns?\""
+  ],
+  [
+   92,
+   "who decides the ceo's pay",
+   "not_held_left_out",
+   "who sets a chief executive's pay rests on SEBI's listing rules for the nomination and remuneration committee (regulation 19), which no FinLit page cites"
+  ],
+  [
+   93,
+   "what is the difference between executive and independent directors",
+   "held_not_reached",
+   "B46 \"How many independent directors must a listed company have?\""
+  ],
+  [
+   94,
+   "how much can promoters pledge",
+   "held_reached",
+   "B93 \"What is a promoter pledge, and is there a limit?\""
+  ],
+  [
+   95,
+   "what is insider trading and is it punished",
+   "held_not_reached",
+   "B44 \"What are the insider trading rules, including the trading window?\""
+  ],
+  [
+   96,
+   "how do i check a company's governance",
+   "held_reached",
+   "B46 \"What is corporate governance, and why does it matter to shareholders?\""
+  ],
+  [
+   97,
+   "what happens when promoters sell shares",
+   "held_reached",
+   "B93 \"What does it mean when promoters reduce their stake?\""
+  ],
+  [
+   98,
+   "what is minority shareholder protection",
+   "not_held_left_out",
+   "the protections for minority shareholders are set in the Companies Act, which FinLit holds no open text of"
+  ],
+  [
+   99,
+   "how does a company announce news to shareholders",
+   "held_not_reached",
+   "B44 \"What must a listed company disclose to the exchange, and how fast (LODR)?\""
+  ],
+  [
+   100,
+   "what is a credit rating of a company",
+   "held_reached",
+   "Glossary \"Credit rating\""
+  ],
+  [
+   101,
+   "what is a sector in the stock market",
+   "held_reached",
+   "Glossary \"Sector and industry\""
+  ],
+  [
+   102,
+   "how does a sector grow",
+   "held_reached",
+   "B64 \"How do I see how a sector is doing?\""
+  ],
+  [
+   103,
+   "what happens to a sector when interest rates rise",
+   "held_not_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   104,
+   "who decides which sector a company is in",
+   "not_held_written",
+   "BCP-104"
+  ],
+  [
+   105,
+   "what is the difference between a sector and an industry",
+   "held_reached",
+   "Glossary \"Sector and industry\""
+  ],
+  [
+   106,
+   "how much does a sector depend on the economy",
+   "held_reached",
+   "B64 \"What does a sector's business depend on?\""
+  ],
+  [
+   107,
+   "how long do sector cycles last",
+   "held_not_reached",
+   "B85 \"What makes an industry cyclical?\""
+  ],
+  [
+   108,
+   "is it safe to put money in one sector",
+   "held_not_reached",
+   "B99 \"Why should I diversify, and how does it lower risk?\""
+  ],
+  [
+   109,
+   "what drives the auto sector",
+   "held_reached",
+   "B64 \"What does a sector's business depend on?\""
+  ],
+  [
+   110,
+   "how does the cement sector make money",
+   "not_held_written",
+   "BCP-110"
+  ],
+  [
+   111,
+   "what happens to steel companies when china exports more",
+   "held_not_reached",
+   "B85 \"How do Chinese steel exports affect Indian steel prices and companies?\""
+  ],
+  [
+   112,
+   "what drives real estate shares",
+   "not_held_written",
+   "BCP-112"
+  ],
+  [
+   113,
+   "how does the power sector earn",
+   "not_held_written",
+   "BCP-113"
+  ],
+  [
+   114,
+   "what drives the telecom sector",
+   "not_held_written",
+   "BCP-114"
+  ],
+  [
+   115,
+   "how do banks make money from loans",
+   "held_reached",
+   "B78 \"How does a bank make money?\""
+  ],
+  [
+   116,
+   "what affects fmcg demand",
+   "not_held_written",
+   "BCP-116"
+  ],
+  [
+   117,
+   "how does the it sector depend on the rupee",
+   "held_not_reached",
+   "B85 \"What does a weak rupee do to IT companies?\""
+  ],
+  [
+   118,
+   "what drives the pharma sector",
+   "held_reached",
+   "B65 \"How do pharma companies earn from US generics?\""
+  ],
+  [
+   119,
+   "what affects airline profits",
+   "held_not_reached",
+   "B80 \"Why do crude oil prices matter for Indian companies?\""
+  ],
+  [
+   120,
+   "how does the chemical sector depend on china",
+   "not_held_left_out",
+   "no held text on China's place in Indian chemical makers' costs and competition"
+  ],
+  [
+   121,
+   "what drives metal prices",
+   "not_held_written",
+   "BCP-121"
+  ],
+  [
+   122,
+   "what is a defensive sector",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   123,
+   "what is a cyclical sector",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   124,
+   "which sectors do well in a slowdown",
+   "held_not_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   125,
+   "how do government policies affect a sector",
+   "held_not_reached",
+   "B64 \"What does a sector's business depend on?\""
+  ],
+  [
+   126,
+   "what is sector rotation in simple words",
+   "held_reached",
+   "Glossary \"Sector rotation\""
+  ],
+  [
+   127,
+   "how do monsoons affect sectors",
+   "held_reached",
+   "B64 \"How does the monsoon affect the market?\""
+  ],
+  [
+   128,
+   "how does crude oil affect sectors",
+   "held_not_reached",
+   "B80 \"Why do crude oil prices matter for Indian companies?\""
+  ],
+  [
+   129,
+   "what is a futures contract in simple words",
+   "held_reached",
+   "Glossary \"Futures contract\""
+  ],
+  [
+   130,
+   "how does a futures contract work",
+   "held_reached",
+   "Glossary \"Futures contract\""
+  ],
+  [
+   131,
+   "what happens if i don't close a futures position",
+   "held_not_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   132,
+   "who is on the other side of my futures trade",
+   "not_held_written",
+   "BCP-132"
+  ],
+  [
+   133,
+   "what is the difference between futures and options",
+   "held_reached",
+   "Glossary \"Derivatives (futures and options, F&O)\""
+  ],
+  [
+   134,
+   "how much margin is needed for futures",
+   "held_reached",
+   "B94 \"Can losses on a futures trade exceed the margin paid?\""
+  ],
+  [
+   135,
+   "how long does a futures contract last",
+   "not_held_written",
+   "BCP-135"
+  ],
+  [
+   136,
+   "is futures trading safe for beginners",
+   "held_reached",
+   "B94 \"What is the risk in futures trading?\""
+  ],
+  [
+   137,
+   "what is an option in simple words",
+   "held_not_reached",
+   "Glossary \"Option (call and put)\""
+  ],
+  [
+   138,
+   "how does a call option work",
+   "held_reached",
+   "Glossary \"Option (call and put)\""
+  ],
+  [
+   139,
+   "what happens to my option at expiry",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   140,
+   "who sells options",
+   "held_not_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   141,
+   "what is the difference between a call and a put",
+   "held_reached",
+   "B94 \"What are call and put options, explained simply?\""
+  ],
+  [
+   142,
+   "how much can i lose in options",
+   "held_reached",
+   "B94 \"Can an option buyer lose the whole premium?\""
+  ],
+  [
+   143,
+   "how long does an option last",
+   "not_held_written",
+   "BCP-135"
+  ],
+  [
+   144,
+   "is option buying safe",
+   "held_reached",
+   "B94 \"Can an option buyer lose the whole premium?\""
+  ],
+  [
+   145,
+   "what is option premium made of",
+   "not_held_written",
+   "BCP-145"
+  ],
+  [
+   146,
+   "how does implied volatility affect options",
+   "held_reached",
+   "B61 \"Why do option sellers lose money in a sudden spike in volatility?\""
+  ],
+  [
+   147,
+   "what happens to options when the market is flat",
+   "held_not_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   148,
+   "what is an in the money option",
+   "held_not_reached",
+   "Glossary \"In the money, at the money and out of the money\""
+  ],
+  [
+   149,
+   "what is an out of the money option",
+   "held_reached",
+   "Glossary \"In the money, at the money and out of the money\""
+  ],
+  [
+   150,
+   "how do i read an option chain",
+   "held_not_reached",
+   "Glossary \"Option chain\""
+  ],
+  [
+   151,
+   "what is open interest in simple words",
+   "held_not_reached",
+   "Glossary \"Open interest (OI)\""
+  ],
+  [
+   152,
+   "what is hedging in simple words",
+   "held_reached",
+   "Glossary \"Hedging\""
+  ],
+  [
+   153,
+   "how are f&o profits taxed",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   154,
+   "what is physical settlement",
+   "held_not_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   155,
+   "what is the f&o lot size",
+   "held_reached",
+   "B94 \"What is a lot size in futures and options?\""
+  ],
+  [
+   156,
+   "what is margin call in f&o",
+   "held_not_reached",
+   "B94 \"Can losses on a futures trade exceed the margin paid?\""
+  ],
+  [
+   157,
+   "what is market share and why does it matter",
+   "not_held_written",
+   "BCP-157"
+  ],
+  [
+   158,
+   "what is an asset light business",
+   "not_held_written",
+   "BCP-158"
+  ],
+  [
+   159,
+   "what is a straddle in options",
+   "not_held_written",
+   "BCP-159"
+  ]
+ ]
+}
