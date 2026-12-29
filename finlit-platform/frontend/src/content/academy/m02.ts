@@ -136,8 +136,8 @@ export const M2: Module = {
     {
       id: "futures-expiry-settlement", title: "Expiry and settlement", summary: "Index futures end in cash at the final settlement price; stock futures end in delivery of the shares.",
       body: [
-        { p: "A futures position still open at the close of expiry day is settled. Index futures are settled in cash at the final settlement price, which is the closing value of the index on expiry day." },
-        { p: "Stock futures are settled by delivery. The long side pays the final settlement price for the shares and receives them; the short side delivers the shares and receives the money. Because delivery needs the full value, exchanges collect extra delivery margins on such positions in the days before expiry." },
+        { p: "A futures position still open at the close of expiry day is settled. Index futures are settled in cash at the final settlement price. Since 7 December 2026 that is the index value worked out from its shares' volume-weighted average prices over the last 30 minutes of continuous trading in the cash market (3:00 pm to 3:30 pm) on expiry day (SEBI circular of 15 October 2026)." },
+        { p: "Stock futures are settled by delivery. The long side pays the final settlement price for the shares and receives them; the short side delivers the shares and receives the money. Since 7 December 2026 the final settlement price of an expiring stock contract is the share's volume-weighted average price over the last 30 minutes of continuous trading in the cash market, across the exchanges (same circular). Because delivery needs the full value, exchanges collect extra delivery margins on such positions in the days before expiry." },
         { note: CHECK },
       ],
       example: { title: "A stock future kept open to expiry", steps: [
@@ -148,7 +148,7 @@ export const M2: Module = {
       quiz: [
         { q: "How is an open Nifty 50 futures position settled at expiry?", options: [
           { text: "The long side receives the 50 shares of the index", why: "Index contracts cannot be delivered; they are settled in cash." },
-          { text: "In cash, at the final settlement price", correct: true, why: "Right: index futures are cash settled at the index's closing value on expiry day." },
+          { text: "In cash, at the final settlement price", correct: true, why: "Right: index futures are settled in cash at the final settlement price on expiry day." },
           { text: "It continues into the next month", why: "Nothing carries over by itself; the contract ends at expiry." },
         ] },
         { q: "In the example, how much must the long side pay at settlement?", options: [
@@ -162,6 +162,7 @@ export const M2: Module = {
           { text: "Because the price is fixed in the last week", why: "Prices keep moving until the close of expiry day." },
         ] },
       ],
+      sources: [SRC.cas2026oct],
     },
     {
       id: "basis-and-rollover", title: "Basis, cost of carry and rollover", summary: "A future usually trades above the spot by about the interest cost less dividends; rolling over moves a position to the next month.",
