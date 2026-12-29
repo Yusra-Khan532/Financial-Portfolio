@@ -351,7 +351,9 @@ async def pages_keeper(app: Any, first: float = PAGES_KEEP_FIRST_S, every: float
                     async with _memo_locks.setdefault("_pages_memo", asyncio.Lock()):
                         if _pages_memo.get("body") is None or _pages_due(key):
                             t0 = time.perf_counter()
-                            await _pages_build(app.state.store, rel, key)
+                            from .webmem import measure   # 27 Dec 2026: a build that raises the website's memory by 20 MB or more is named
+                            async with measure("task:sector-pages"):
+                                await _pages_build(app.state.store, rel, key)
                             log.info("sector pages: model kept ready in %.1f s%s", time.perf_counter() - t0,
                                      " (without " + ", ".join(_pages_memo.get("notRead") or []) + ")" if _pages_memo.get("notRead") else "")
         except asyncio.CancelledError:
