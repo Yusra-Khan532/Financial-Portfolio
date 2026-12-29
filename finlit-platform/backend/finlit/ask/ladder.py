@@ -7668,7 +7668,10 @@ def one_unnamed(question: str, who: Sequence[str]) -> bool:
 
 # The coordinator (29 Dec 2026, 17:01 IST): "What is its dividend yield?" with no company in the question, the page or the chat asks which
 # company; a pronoun is never answered by a row (switch on).
-_PRONOUN_ASKED = re.compile(r"\b(?:[Ii]ts|[Ii]t|[Tt]heir|[Tt]hey|[Tt]hem)\b")   # case kept: "IT company shares" is the sector (BHA-141)
+_PRONOUN_ASKED = re.compile(r"\b(?:[Ii]ts|[Tt]heir|[Tt]hem|(?:[Ii]t|[Tt]hey) (?:have|has|had|pay|pays|paid|earn|earns|own|owns|report|reports|"
+                            r"make|makes|sell|sells|trade|trades|doing|owe|owes|borrow|borrowed|grow|grew))\b")
+# case kept: "IT company shares" is the sector (BHA-141); "it" only as a company's subject ("How much debt does it have?"), never the dummy
+# "it" of "How long does it take to get money after selling shares?" (the coordinator, 19:35 IST)
 
 
 def pronoun_unnamed(question: str, who: Sequence[str]) -> bool:
@@ -7721,6 +7724,13 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     else:
         row = ""
     got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+    if (not row and branch_rules() and explain.on() and not named and not symbol and isinstance(got, dict)
+            and (got.get("rung") == "have" or str(got.get("text") or "").startswith("FinLit doesn't hold an answer"))):
+        again = await _row_last_try(plain, question)   # "doesn't hold an answer" only after the asked-as row and the row's own words were tried
+        if again:                                      # (the coordinator, 29 Dec 2026, 18:58 IST): the economy pages or #2900's rules found nothing
+            got2 = await _no_model(gw, again, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+            if isinstance(got2, dict) and got2.get("rung") != "have" and not str(got2.get("text") or "").startswith("FinLit doesn't hold"):
+                got, row, question = got2, again, again
     if row and isinstance(got, dict):
         got["asked_as"] = row                     # the document is made for the row's own question too (api), as word for word
     elif branch_rules() and not named and not symbol and isinstance(got, dict) and nearest_unasked(question, got):
@@ -7730,11 +7740,30 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         from .answergeneral import member_words
         got["text"] = plain_unheld(cap_line_one(no_fragment_lead(_no_bold_lead(_no_dash(_no_heading_lead(member_words(got["text"]))), question))))
         if branch_rules():
-            got["text"] = read_line_figure(got["text"])
+            got["text"] = held_named_kept(read_line_figure(got["text"]))
+            if _BARE_UNHELD.match(got["text"].strip()):
+                text, links = have_text(question, [], written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
+                got = {**got, "rung": "have", "text": text, "pages": links}   # never "FinLit doesn't hold the risk." alone (19:35 IST)
     return got
 
 
 _READ_LEAD = re.compile(r"^[^:\n]{1,160}, how to read it: ", re.I)
+
+
+_BARE_UNHELD = re.compile(r"^FinLit doesn't hold (?!an answer)[^.\n]{1,80}\.$")
+_UNHELD_CLAUSE = re.compile(r"[;,]?\s{0,3}FinLit doesn't hold (?:a |an |the )?([^.;\n]{2,60})\.")
+
+
+def held_named_kept(text: str) -> str:
+    """A "FinLit doesn't hold a multicap fund." clause inside a reply that explains Multi Cap is wrong: the clause goes when the thing it
+    names is in the reply's own words, spaces and hyphens aside (the coordinator, 29 Dec 2026, 19:35 IST). Pure: tested."""
+    out = str(text or "")
+    for m in list(_UNHELD_CLAUSE.finditer(out)):
+        key = re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:funds?|shares?|stocks?|schemes?)\b", "", m.group(1).lower()))
+        rest = re.sub(r"[^a-z0-9]", "", (out[:m.start()] + out[m.end():]).lower())
+        if len(key) >= 4 and key in rest and m.start() > 0:
+            out = out[:m.start()] + "." + out[m.end():]
+    return out
 
 
 def read_line_figure(text: str) -> str:
@@ -7755,6 +7784,24 @@ def read_line_figure(text: str) -> str:
     return clause + ("" if clause.endswith((".", "!", "?")) else ".") + cite + sep + rest
 
 
+async def _row_last_try(plain: str, question: str) -> str:
+    """The asked-as row (words, then the meaning search) with the economy-page and held-row skips lifted, or "" (never raises)."""
+    try:
+        from .askedas import asked_as, meaning_pick
+        row = asked_as(plain, last_try=True)
+        if row != plain:
+            return row
+        from . import meaning
+        if not meaning.available():
+            return ""
+        rows = await meaning.nearest(plain, 8)
+        found = meaning_pick(plain, rows, meaning.same_meaning)
+        row = asked_as(plain, found, rows, last_try=True) if found else plain
+        return row if row != plain else ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 async def _meaning_row(plain: str, question: str) -> Tuple[str, str]:
     """(question, row): the meaning search's row (askedas.meaning_pick, through asked_as's gates) when word matching took none; else the
     question as it is and no row. Never raises: no meaning search, nothing changes."""
@@ -7767,11 +7814,24 @@ async def _meaning_row(plain: str, question: str) -> Tuple[str, str]:
         found = meaning_pick(plain, rows, meaning.same_meaning)
         if not found:
             return question, ""
-        row = asked_as(plain, found)
+        row = asked_as(plain, found, rows)
         return (row, row) if row != plain else (question, "")
     except Exception:  # noqa: BLE001
         log.warning("ask ladder: the meaning search could not be read; the words stand", exc_info=True)
         return question, ""
+
+
+_TOOL_SECTION = re.compile(r"›\s(?:What the tool shows|How to read it|How to use it|What it shows|Using the tool)\b")
+_TOOL_FAQ = re.compile(r"›\s(?:Common questions|Questions people ask)\s›")   # a tool page's own FAQ answers questions about the thing
+_TOOL_ASKED = re.compile(r"\b(?:tool|screen|screener|page|filter|filters|tab|finlit)\b", re.I)
+
+
+def tool_text_unasked(lines: Sequence[str], question: str) -> List[str]:
+    """A tool page's own text ("What the tool shows", "How to read it") never answers a question about the thing it lists ("How are ETFs
+    different from mutual funds?"), only a question about the tool (the coordinator, 29 Dec 2026, 19:35 IST). Pure: tested."""
+    if _TOOL_ASKED.search(str(question or "")):
+        return list(lines)
+    return [x for x in lines if not (x.startswith("- ") and "/learn/tools/" in x[_cite_at(x):] and not _TOOL_FAQ.search(x[_cite_at(x):]))]
 
 
 def nearest_unasked(question: str, got: Dict[str, Any]) -> bool:
@@ -7779,15 +7839,28 @@ def nearest_unasked(question: str, got: Dict[str, Any]) -> bool:
     under a condition the question does not (askedas.event_unasked; the coordinator, 29 Dec 2026, 17:01 IST)."""
     pieces = got.get("pieces") or []
     lead = pieces[0] if pieces and isinstance(pieces[0], dict) else {}
+    if got.get("rung") == "data" and lead.get("kind") == "formula" and _WHY_MINE.match(" ".join(str(question).split())):
+        return True                               # "Why is my fund's NAV lower than my friend's fund?": a rule's text is no reason (19:35 IST)
     if got.get("rung") != "data" or lead.get("kind") != "faq":
         return False
     from .askedas import condition_unasked, event_unasked
     row = str(lead.get("source") or "").split(" › ")[-1]
     if " ".join(row.lower().split()) == " ".join(str(question).lower().split()):
         return False                              # the row asked word for word
+    held = row + " " + str(lead.get("text") or "")
+    names = [n for n in re.findall(r"\b[A-Z]{2,6}\b", str(question)) if n not in ("IPO", "SIP", "NAV", "ETF", "MF", "FD", "GST", "F&O")]
+    names += [n.upper() for n in re.findall(r"\b(?:rbi|sebi|nse|bse|amfi|irdai|pfrda|npci|fed|ecb|imf|fii|dii|fpi)\b", str(question))]
+    if any(n.lower() not in held.lower() for n in names):
+        return True                               # "How much gold does the RBI have?": a row that never names the RBI is not its answer
+    if _DATED_ROW.search(row) and not _DATED_ROW.search(str(question)):
+        return True                               # "Can foreigners buy Indian shares?" is not "... in November 2026?"
     if lead.get("framed") == "closest_question":
         return event_unasked(question, row, str(lead.get("text") or ""))
     return condition_unasked(question, row)       # a row found otherwise: only a condition it adds ("... after good results")
+
+
+_WHY_MINE = re.compile(r"why (?:is|are|was|were|does|do|did|has|have) my\b", re.I)
+_DATED_ROW = re.compile(r"\b(?:19|20)\d\d\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b")
 
 
 _WHICH_ASKED = re.compile(r"^(?:which|what) (?:countries|nations|states|cities|ports|regions)\b", re.I)   # places: sectors, companies and funds have
@@ -8150,6 +8223,8 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
             lines = count_not_lead(lines, question)                                  # "What is X?" never leads with how many X (E)
             lines, off_subject = subject_gate(lines, question) if _guard_on() else (lines, [])   # (D), behind the guard's switch
             lines = no_bare_header(after_failed_read(no_note_lead(x_on_y_gate(lines, question), question)))
+            if branch_rules():
+                lines = no_bare_header(tool_text_unasked(lines, question))
             equal = meaning_in_context_leads(formula_leads(equal_faq_leads(lines, question), question), question)   # a listed equal (#2900);
             if equal != list(lines):                                                 # it holds the subject in the FAQ's words: the topic
                 lines, held_kept = equal, True                                       # guard is not its
@@ -8369,10 +8444,16 @@ async def _rungs(gw: Any, question: str, *, named: Sequence[str] = (), symbol: O
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
 
 
+_OWN_CASE = re.compile(r"^(?:do|does|can|should|will|would|must|is|are|am)\s(?:i|we|my)\b|\bif (?:i|we)\s", re.I)
+
+
 def _have_opener(question: str) -> Optional[str]:
     """Behind ASK_EXPLAIN only: the nearest held fact a have-reply opens with (ask/nearest.have_opener); None with the switch off."""
     from . import explain
     if not explain.on():
         return None
     from . import nearest
+    if branch_rules() and _OWN_CASE.search(" ".join(str(question or "").split())):
+        return None                               # "Do I pay tax if I sell my mutual fund at a loss?": no meaning of "Mutual fund" nobody asked
+                                                  # for under the honest line (the coordinator, 29 Dec 2026, 19:35 IST)
     return nearest.have_opener(question)

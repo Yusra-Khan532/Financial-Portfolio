@@ -230,3 +230,66 @@ def test_it_in_capitals_is_the_sector_never_a_pronoun(explain_on):
     from finlit.ask import ladder
     assert ladder.pronoun_unnamed("Why do IT company shares fall when the US economy slows?", []) is False   # batch 20 BHA-141
     assert ladder.pronoun_unnamed("What is its P/E?", []) is True
+
+
+# ------------------------------------------------------------------ the coordinator, 29 Dec 2026, 19:35 IST (part 2), the explained answers on
+@pytest.mark.parametrize("q, unnamed", [
+    ("how long does it take to get money after selling shares", False),   # the dummy "it": a general question (the T+1 row)
+    ("Is it safe to keep money in a bank?", False),
+    ("How much debt does it have?", True),                                 # "it" as a company's subject
+    ("What is its dividend yield?", True),
+])
+def test_only_a_company_s_it_asks_which_company(q, unnamed):
+    from finlit.ask import ladder
+    assert ladder.pronoun_unnamed(q, []) is unnamed
+
+
+def test_a_not_held_clause_naming_what_the_reply_explains_goes():
+    from finlit.ask import ladder
+    line = "Flexi Cap can hold any size; Multi Cap must keep at least 25% each in large, mid and small; FinLit doesn't hold a multicap fund."
+    assert ladder.held_named_kept(line) == "Flexi Cap can hold any size; Multi Cap must keep at least 25% each in large, mid and small."
+    assert ladder.held_named_kept("FinLit doesn't hold the risk.") == "FinLit doesn't hold the risk."      # nothing else said: it stays
+
+
+def test_a_tool_page_s_own_text_never_answers_a_question_about_the_thing(monkeypatch):
+    from finlit.ask import ladder
+    shows = "- It lists 14,061 schemes. (FinLit Learn: Mutual funds & ETFs › What the tool shows · 29 Dec 2026, finlitventures.com/learn/tools/mutual-funds-etfs#shows)"
+    faq = "- Units are locked in for three years. (FinLit Learn: Mutual funds & ETFs › Common questions › How long is ELSS locked? · 29 Dec 2026, finlitventures.com/learn/tools/mutual-funds-etfs#faq)"
+    assert ladder.tool_text_unasked([shows, faq], "how are etfs different from mutual funds") == [faq]
+    assert ladder.tool_text_unasked([shows], "What does the mutual fund tool show?") == [shows]
+
+
+def test_a_not_held_subject_keeps_its_setting(monkeypatch):
+    from finlit.ask import answergeneral, ladder
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    assert answergeneral._with_setting("what is the risk in futures trading", "the risk") == "the risk in futures trading"
+    assert answergeneral._with_setting("what is the minimum money needed for an ipo", "the minimum money needed") == "the minimum money needed for an IPO"
+    monkeypatch.setattr(ladder, "branch_rules", lambda: False)
+    assert answergeneral._with_setting("what is the risk in futures trading", "the risk") == "the risk"   # switch off: as on main
+
+
+def test_no_glossary_meaning_under_the_honest_line_for_a_member_s_own_case(monkeypatch):
+    from finlit.ask import explain, ladder
+    monkeypatch.setattr(explain, "on", lambda: True)
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    assert ladder._have_opener("do i pay tax if i sell my mutual fund at a loss") is None
+
+
+@pytest.mark.parametrize("q, row", [
+    ("What is CPI inflation now?", "What is CPI inflation?"),          # the row is the question without "now": it stands
+])
+def test_now_asked_keeps_the_row_that_is_the_same_question(q, row):
+    assert askedas.asked_as(q) == row
+
+
+def test_a_period_or_a_count_the_row_is_not_about_is_left_over():
+    assert askedas._TIME_ASKED.search("What did inflation do last month?")
+    assert askedas._COUNTED.search("How many fund houses are there?").group(1).split()[-1] == "houses"
+
+
+def test_a_rule_s_text_is_no_reason_for_a_member_s_own_why():
+    from finlit.ask import ladder
+    got = {"rung": "data", "pieces": [{"role": "lead", "kind": "formula", "text": "Under the SEBI (Mutual Funds) Regulations ...",
+                                       "source": "FinLit Learn: Mutual fund basics › What SEBI's rules say"}]}
+    assert ladder.nearest_unasked("why is my fund's nav lower than my friend's fund", got)
+    assert not ladder.nearest_unasked("How is NAV worked out?", got)

@@ -2175,6 +2175,9 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
         subject = ""                                              # "the CPI basket changed": no subject that reads as one
     plain = lambda t: _stems(re.sub(r"(?:'s|\u2019s)\b", "", t))                                     # noqa: E731
     missing = plain(subject) - _GENERAL - plain(f"{said} {line}") - _stems("India Indian the")
+    squash = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:an?|the|funds?|shares?|stocks?|schemes?)\b", "", t.lower()))   # noqa: E731
+    if subject and len(squash(subject)) >= 4 and squash(subject) in squash(f"{said} {line}"):
+        missing = set()                                           # "a multicap fund" is the "Multi Cap" the line explains (19:35 IST)
     if subject and missing and len(missing) < len(_stems(subject) - _GENERAL) and not _SAYS_NOT_HELD.search(line):
         tail = tidy_not_held(f"FinLit doesn't hold {subject}.")
         longer = line.rstrip(".") + "; " + tail
@@ -2446,7 +2449,23 @@ def held_line(question: str, phrase: str, between: bool = False) -> str:
         return f"FinLit couldn't read {phrase or 'this figure'} just now; ask again in a few minutes."
     if not phrase:
         return "FinLit doesn't hold an answer to this question."
+    phrase = _with_setting(question, phrase)
     return f"FinLit doesn't hold a text on {phrase}." if between else plain_gap(question, tidy_not_held(f"FinLit doesn't hold {phrase}."))
+
+
+def _with_setting(question: str, phrase: str) -> str:
+    """The subject with the setting the question gives it ("the risk" in "What is the risk in futures trading?" is "the risk in futures
+    trading"): a bare "FinLit doesn't hold the risk." names nothing (the coordinator, 29 Dec 2026, 19:35 IST). The explained answers only."""
+    from .ladder import branch_rules
+    q = " ".join(str(question or "").split()).rstrip("?").strip()
+    at = q.lower().find(phrase.lower())
+    if not branch_rules() or at < 0:
+        return phrase
+    m = re.match(r"\s(?:for|in|of|on|from|under)\s(?:an?\s|the\s)?[\w&'-]{2,30}(?:\s[\w&'-]{2,30}){0,3}$", q[at + len(phrase):])
+    if not m:
+        return phrase
+    setting = re.sub(r"\b(ipo|etf|sip|nav|f&o|nps|ppf|elss|reit|invit|rbi|sebi|nse|bse|gst|fd)s?\b", lambda x: x.group(0).upper().replace("S", "s") if x.group(0).endswith("s") else x.group(0).upper(), m.group(0))
+    return phrase + setting
 
 
 # The coordinator's A4 (27 Dec 2026, 12:33): where a live FinLit page holds what is asked, the honest document gives that page and says so.
