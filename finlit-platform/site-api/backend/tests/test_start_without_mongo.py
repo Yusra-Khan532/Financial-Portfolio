@@ -109,6 +109,7 @@ def test_site_backend_starts_and_serves_prism_without_mongo():
     assert out["content"]["status"] == 200 and out["content"]["data"] == []
     assert out["content"]["headers"].get("x-cms-content-store") == "unavailable"
     assert out["portfolio"]["status"] == 200 and out["portfolio"]["data"]
+    assert "sourceFileName" not in out["portfolio"]["data"] and "storedFileName" not in out["portfolio"]["data"]
     # Everything else that needs MongoDB fails fast and clearly.
     for key in ("contentItem", "contact", "adminItems"):
         assert out[key]["status"] == 503, (key, out[key])

@@ -9,18 +9,22 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+import itertools
 import json
 import logging
+import os
 import random
 import time
-from datetime import date
+from contextvars import ContextVar
+from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, Iterable, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import quote as urlquote
 
 import httpx
 
 from .config import Settings, get_settings
+from .finedge_end import IST
 from .normalize.common import parse_date
 
 log = logging.getLogger("finlit.finedge")
@@ -29,6 +33,21 @@ from . import dataplatform as _dp  # noqa: E402  (Part 13: hides the key in http
 FIXTURE_DIR = Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "finedge"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 OPTIONAL = object()  # marker: endpoint failure should not fail the bundle
+# task #899 (23 Dec 2026): the days (IST) FinLit's stored copy of the statement and shareholding answers of the bundle being loaded was fetched, so
+# the report can say the date of the figures it shows (provider_end.served_day). One list a load; the load's parallel requests share it.
+_STORED: ContextVar[Optional[List[str]]] = ContextVar("finedge_stored_days", default=None)
+STORED_DAY_PATHS = ("/financials/", "/shareholdings/")
+
+
+def _note_stored(path: str, fetched_at: Any) -> None:
+    days = _STORED.get()
+    if days is None or not str(path).startswith(STORED_DAY_PATHS):
+        return
+    try:
+        at = datetime.fromisoformat(str(fetched_at))
+    except ValueError:
+        return
+    days.append((at.astimezone(IST) if at.tzinfo else at).date().isoformat())
 
 
 THROTTLE_STATUS = {429, 503}      # "too many requests" / "busy": the provider is asking us to slow down, which is not a failure of the data
@@ -197,6 +216,136 @@ class _NoLock:
         return False
 
 
+# 22 Dec 2026 (for #899, the coordinator's option 3): every LIVE FinEdge call (the visitor lane, drain-queue) is marked in this Redis sorted set
+# while it is on the wire, member = a unique call id, score = the call's own deadline (epoch seconds). The FinEdge capture sends a request only when
+# no live call is in flight (live_in_flight), so a visitor's call never waits behind it, while a steady stream of builds no longer stops it for a
+# whole run. A mark whose process died expires by its own deadline (the call's timeout, 5 to 30 s): nothing can hold the capture back for ever.
+LIVE_SET = "finedge:live"
+_live_seq = itertools.count()
+# A pre-warm build (drain-queue's low lane: a report's peers, and crawler requests) runs on the visitor lane's client but nobody waits for it, so
+# its calls are not marked live: the capture must not stand aside for them. Set inside the low lane's own task (worker.drain_queue lane_low); the
+# parts it fetches in parallel (asyncio.gather) inherit it, and nothing outside that task sees it.
+PREWARM: ContextVar[bool] = ContextVar("finedge_prewarm", default=False)
+
+# 26 Dec 2026 (task #938): about 670 of 852 build runs in 7 days ended at ingest-all's per-company cap, and a cut build threw away every part it
+# had fetched (the bundle is gathered in memory and asyncio.wait_for cancels it), so the next try asked for all of them again and a company that
+# needs more than the cap at a throttled pace could never finish. While ingest-all builds a company, each part it is answered is kept (KEEP_PARTS,
+# set per company by worker.ingest_many) and the next try of a company whose last run was cut takes them instead of asking again.
+KEEP_PARTS_S = 12 * 3600                                     # a kept part is used at most this long after it was fetched, then expires
+NEVER_KEPT = frozenset({"quote", "daily_quotes", "daily_price_ratios"})   # prices and quotes: always asked live, never from a kept copy
+# Redis is shared with members' sessions and caches (256 MB, saved to disk). Measured on a real-size bundle (RELIANCE's fixture): the kept parts
+# of one company are about 23 KB of gzip (18 parts; prices and quotes are not kept), about 46 KB when both bases are fetched. At most this many
+# companies keep parts at once, the oldest dropped first: about 14 MB at the worst (300 x 46 KB), for the 241 unbuilt companies of 26 Dec.
+KEEP_PARTS_MAX = 300
+
+
+class PartKeeper:
+    """The parts one company's build was answered, kept in Redis by the exact request (path and parameters, the key left out), so a consolidated
+    answer never serves a standalone request; each with its fetch time, gzip-compressed, expiring after KEEP_PARTS_S. `read` is True only for a
+    company whose last run was cut at the cap: the others always ask live (and still keep what they fetch, for their own next try). Never raises:
+    Redis is a convenience here, the build goes on without it."""
+
+    INDEX = "ingest:parts:{symbol}"
+    PART = "ingest:part:{symbol}:{req}"
+    COMPANIES = "ingest:parts:companies"    # sorted set: each company keeping parts, by when it started keeping them (the cap drops the oldest)
+
+    def __init__(self, redis: Any, symbol: str, read: bool, now: Any = time.time, results_at: Optional[float] = None):
+        """`results_at`: when FinLit learned of the company's latest results filing (epoch seconds; feed_items, kind 'result'). A part kept before
+        it may hold the old statements, so it is not used."""
+        self.redis, self.symbol, self.read, self._now = redis, symbol.strip().upper(), bool(read), now
+        self.results_at = results_at
+        self.reused = self.fetched = 0
+
+    def _key(self, path: str, params: Optional[Dict[str, Any]]) -> str:
+        import hashlib
+        p = {str(k): str(v) for k, v in (params or {}).items() if str(k).lower() != "token"}
+        req = hashlib.sha1(json.dumps([path, sorted(p.items())]).encode()).hexdigest()   # nosec B324 - a cache key, not security
+        return self.PART.format(symbol=self.symbol, req=req)
+
+    async def get(self, name: str, path: str, params: Optional[Dict[str, Any]]) -> Optional[Any]:
+        if not self.read or name in NEVER_KEPT or self.redis is None:
+            return None
+        try:
+            raw = await self.redis.get(self._key(path, params))
+            if not raw:
+                return None
+            kept = json.loads(gzip.decompress(raw if isinstance(raw, (bytes, bytearray)) else str(raw).encode("latin-1")))
+            at = float(kept.get("at") or 0)
+            if kept.get("symbol") != self.symbol or self._now() - at > KEEP_PARTS_S:
+                return None
+            if self.results_at is not None and at < self.results_at:
+                return None              # kept before the company's latest results filing: may be the old statements
+            return kept.get("body")
+        except Exception:
+            return None
+
+    async def put(self, name: str, path: str, params: Optional[Dict[str, Any]], body: Any) -> None:
+        if name in NEVER_KEPT or self.redis is None or body is None:
+            return
+        try:
+            key = self._key(path, params)
+            raw = gzip.compress(json.dumps({"symbol": self.symbol, "part": name, "at": self._now(), "body": body}).encode(), 6)
+            await self.redis.set(key, raw, ex=KEEP_PARTS_S)
+            index = self.INDEX.format(symbol=self.symbol)
+            await self.redis.sadd(index, key)
+            await self.redis.expire(index, KEEP_PARTS_S)
+            await self._cap()
+        except Exception:   # nosec B110 - the part is in the build anyway; only its next try would ask for it again
+            pass
+
+    async def _cap(self) -> None:
+        """Counts this company among those keeping parts and drops the oldest companies' parts past KEEP_PARTS_MAX."""
+        await self.redis.zadd(self.COMPANIES, {self.symbol: self._now()}, nx=True)
+        await self.redis.expire(self.COMPANIES, KEEP_PARTS_S)
+        over = int(await self.redis.zcard(self.COMPANIES)) - KEEP_PARTS_MAX
+        if over > 0:
+            for old in await self.redis.zrange(self.COMPANIES, 0, over - 1):
+                name = old.decode() if isinstance(old, (bytes, bytearray)) else str(old)
+                await PartKeeper(self.redis, name, read=False).clear()
+
+    async def clear(self) -> None:
+        """A build that finished needs no kept parts: the next build asks live."""
+        if self.redis is None:
+            return
+        try:
+            index = self.INDEX.format(symbol=self.symbol)
+            keys = list(await self.redis.smembers(index) or [])
+            await self.redis.delete(*keys, index) if keys else await self.redis.delete(index)
+            await self.redis.zrem(self.COMPANIES, self.symbol)
+        except Exception:   # nosec B110 - they expire by themselves
+            pass
+
+
+KEEP_PARTS: ContextVar[Optional[PartKeeper]] = ContextVar("finedge_keep_parts", default=None)
+
+
+class LiveUnknown(Exception):
+    """The live marks could not be read (Redis down): the capture treats it as a live call in flight and holds (fail safe)."""
+
+
+async def live_in_flight(redis: Any, now: Optional[float] = None) -> Tuple[int, Optional[float]]:
+    """(live FinEdge calls in flight now, the earliest of their deadlines as epoch seconds or None). Marks past their deadline are dropped first
+    (ZREMRANGEBYSCORE -inf now) on every check, so the set never grows. Raises LiveUnknown when Redis cannot be read: the capture then holds."""
+    now = time.time() if now is None else now
+    if redis is None:
+        raise LiveUnknown("no Redis")
+    try:
+        await redis.zremrangebyscore(LIVE_SET, "-inf", now)
+        first = await redis.zrange(LIVE_SET, 0, 0, withscores=True)
+        n = await redis.zcard(LIVE_SET)
+        return int(n or 0), (float(first[0][1]) if first else None)
+    except Exception as exc:
+        raise LiveUnknown(type(exc).__name__) from exc
+
+
+def live_client(client: "FinEdgeClient", redis: Any) -> "FinEdgeClient":
+    """THE one way a client that answers a visitor (the on-demand lane, the app's own calls) is set up: each of its FinEdge calls is marked in
+    LIVE_SET while on the wire, so the capture never sends a request beside it. A Redis that is down never blocks the call (the mark is skipped).
+    tests/test_finedge_capture_live_899.py checks that every client the code constructs is either set up here or is a background job's."""
+    client.live_redis = redis
+    return client
+
+
 class FinEdgeClient:
     def __init__(self, settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None, routed: bool = True,
                  sleep: Any = None, clock: Any = time.monotonic):
@@ -239,7 +388,28 @@ class FinEdgeClient:
         # account has one request limit, so while it is true each bulk call holds back (at most YIELD_MAX_S, so no job is stopped or pushed past its own
         # time limit) and the visitor's calls get the provider's answers first instead of "too many requests".
         self.yield_to = None
+        # 22 Dec 2026 (#899): set (to the store's Redis) on the visitor lane's client only: each FinEdge call is marked in LIVE_SET while on the wire
+        self.live_redis = None
         self._yield_window = float("-inf")   # start of the current 30 s window; holding is allowed only in its first YIELD_MAX_S
+
+    async def _mark_live(self, timeout: float) -> Optional[str]:
+        """Marks this call in LIVE_SET until its deadline (only on a client with live_redis: the visitor lane). Never raises."""
+        if self.live_redis is None or PREWARM.get():
+            return None
+        member = f"{os.getpid()}:{id(self)}:{next(_live_seq)}"
+        try:
+            await self.live_redis.zadd(LIVE_SET, {member: time.time() + float(timeout) + 1.0})
+            return member
+        except Exception:
+            return None
+
+    async def _unmark_live(self, member: Optional[str]) -> None:
+        if member is None or self.live_redis is None:
+            return
+        try:
+            await self.live_redis.zrem(LIVE_SET, member)
+        except Exception:   # nosec B110 - the mark expires by its own deadline
+            pass
 
     async def _yield_to_visitor(self) -> None:
         """Wall-clock bound shared by every call of this client: however many calls wait together, the job is held back at most YIELD_MAX_S in every
@@ -266,6 +436,9 @@ class FinEdgeClient:
         if self.pace_max < PACE_MAX:      # a time-bounded job never holds the whole client back for longer than its cap
             wait = min(wait, self.pace_max)
         self._next_at = max(self._next_at, self._clock() + wait)
+        # 23 Dec 2026 (for #899): a throttle was never logged, so a slow bulk run could not be told from a throttled one
+        log.warning("FinEdge asked this client to slow down (throttle %d): calls now %.1f s apart%s", self.throttled, self.pace,
+                    f", Retry-After {retry_after:g} s" if retry_after is not None else "")
 
     def _recovered(self) -> None:
         if self.pace:
@@ -307,26 +480,33 @@ class FinEdgeClient:
             return await self._get_finedge(path, params, timeout, retries, low, max_wait)
         from . import dataplatform as dp
         mode, refused = dp.route(path, self.settings)
-        if mode == "finedge" and not refused:
+        if refused:
+            dp.maybe_recover(self)       # task #923: a "dark" flag is checked again in the background, never on this call's path
+        if mode in ("finedge", "shadow") and not refused:
+            tee = None
+            if mode == "shadow":
+                if self._shadow is None:
+                    self._shadow = dp.ShadowLane(self.settings)
+                lane = self._shadow
+                tee = lambda body: lane.offer(path, params, body)   # noqa: E731
             try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait)
+                body = await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=tee)
             except FinEdgeError as exc:
                 if exc.status in dp.PLAN_ENDED and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
                     return await self._fallback(path, params, exc)
-                raise
-        if mode == "shadow" and not refused:
-            if self._shadow is None:
-                self._shadow = dp.ShadowLane(self.settings)
-            lane = self._shadow
-            try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=lambda body: lane.offer(path, params, body))
-            except FinEdgeError as exc:
-                if exc.status in dp.PLAN_ENDED and await dp.confirm_refused(self, path, exc.status):
+                # task #923, B1: FinEdge gone dark without a refusal code (timeouts, refused connections, 5xx, 404 on the core datasets)
+                if dp.note_outcome(path, dp.outcome_of(exc.status)) and await dp.confirm_dark(self, path):
                     return await self._fallback(path, params, exc)
                 raise
+            # an empty answer on a core dataset counts too ("404 everywhere" may come as empty 200s); the empty answer itself is still returned
+            # unless the flag was just confirmed, in which case the platform and the stored copy answer instead
+            if dp.note_outcome(path, dp.outcome_of(200, body, answered=True)) and await dp.confirm_dark(self, path):
+                return await self._fallback(path, params, None)
+            return body
         if mode == "frozen":
             got = await dp.frozen(path, params)
             if got is not None:
+                _note_stored(path, got[1])
                 return got[0]
             return await self._fallback(path, params, None, stored=False)
         return await self._fallback(path, params, None)
@@ -339,7 +519,7 @@ class FinEdgeClient:
         The platform could not answer (422: not exactly; any 5xx; a timeout): logged, and FinLit keeps its last good data (the stored copy, else
         the caller keeps the figures it already shows); never a visitor-facing error."""
         from . import dataplatform as dp
-        status = None
+        status, empty = None, None
         if dp.platform_configured(self.settings):
             if self._platform is None:
                 self._platform = dp.platform_client(self.settings)
@@ -356,12 +536,17 @@ class FinEdgeClient:
                 finally:
                     self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
-                return payload
+                if not dp.empty_for(path, payload):
+                    return payload
+                empty = payload      # task #923, B4: no figures where that means "missing": the stored copy first, this empty answer only if it has none
             if dp.cannot_answer(status) or status in (401, 403, 429):
                 dp.note_cannot_answer(path, "no free slot" if waited_out else "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
+            _note_stored(path, got[1])
             return got[0]
+        if empty is not None:
+            return empty
         if status == 404:
             raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
         if original is None and (dp.cannot_answer(status) or status in (401, 403, 429)):
@@ -379,12 +564,15 @@ class FinEdgeClient:
             await self._wait_turn()
             async with (self._low if low else _NoLock()), self._sem:
                 self.calls += 1
+                mark = await self._mark_live(timeout)
                 try:
                     response = await self._client.get(path, params=query, timeout=timeout)
                 except (httpx.TimeoutException, httpx.TransportError) as exc:
                     if attempt == retries:
                         raise FinEdgeError(path, None, type(exc).__name__) from exc
                     response = None
+                finally:
+                    await self._unmark_live(mark)
             retry_after = None
             if response is not None:
                 if response.status_code < 400:
@@ -436,11 +624,21 @@ class FinEdgeClient:
         return response.status_code, response.content
 
     async def _fetch_many(self, requests: Dict[str, Tuple[str, Dict[str, Any], float]], low: bool = False, on_part=None) -> Tuple[Dict[str, Any], Dict[str, str]]:
+        keeper = KEEP_PARTS.get()
+
         async def one(key, spec):
             path, params, timeout = spec
             got, err = None, None
             try:
-                got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
+                kept = await keeper.get(key, path, params) if keeper is not None else None
+                if kept is not None:
+                    got = kept
+                    keeper.reused += 1
+                else:
+                    got = await (self.get(path, params, timeout, low=True) if low else self.get(path, params, timeout))
+                    if keeper is not None and got is not None:
+                        keeper.fetched += 1
+                        await keeper.put(key, path, params, got)
             except FinEdgeError as exc:
                 log.info("finedge %s failed: %s", key, exc)
                 err = "keep" if getattr(exc, "keep_last_good", False) else str(exc.status or "error")
@@ -460,6 +658,8 @@ class FinEdgeClient:
         `only` limits the load to those parts (ESSENTIAL_KEYS for a first paint); fetch_rest() gets the others. `on_part(key)` is awaited as each part arrives."""
         symbol = symbol.strip().upper()
         requests = bundle_requests(symbol, statement)
+        stored: List[str] = []
+        _STORED.set(stored)
         wanted = set(only) if only is not None else None
         if wanted is not None:
             requests = {k: v for k, v in requests.items() if k in wanted}
@@ -487,6 +687,8 @@ class FinEdgeClient:
             if bundle.get("basisChoice", {}).get("chosen") == "standalone":
                 effective = "standalone"
         bundle.update(symbol=symbol, statement=effective, requestedStatement=statement, errors=errors)
+        if stored:
+            bundle["storedAsOf"] = min(stored)
         return bundle
 
     async def fetch_rest(self, bundle: Dict[str, Any], on_part=None) -> Dict[str, Any]:
@@ -495,6 +697,8 @@ class FinEdgeClient:
         symbol, basis = bundle["symbol"], bundle.get("statement") or "consolidated"
         wanted = {k: v for k, v in bundle_requests(symbol, basis).items() if k not in ESSENTIAL_KEYS and bundle.get(k) is None}
         errors = dict(bundle.get("errors") or {})
+        stored: List[str] = [bundle["storedAsOf"]] if bundle.get("storedAsOf") else []
+        _STORED.set(stored)
         if wanted:
             got, errs = await self._fetch_many(wanted, low=True, on_part=on_part)
             dropped = [k for k, why in errs.items() if why != "404"]
@@ -508,6 +712,8 @@ class FinEdgeClient:
                 errors.pop(k, None)
             errors.update(errs)
         bundle["errors"] = errors
+        if stored:
+            bundle["storedAsOf"] = min(stored)
         return bundle
 
     async def _prefer_current_basis(self, symbol: str, bundle: Dict[str, Any], errors: Dict[str, str], wanted: Optional[set] = None) -> None:

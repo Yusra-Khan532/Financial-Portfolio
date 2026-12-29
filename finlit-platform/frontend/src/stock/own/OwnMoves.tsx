@@ -22,9 +22,10 @@ export function OwnMoves({ moves, q, sel, onQ }: { moves: Moves; q: number; sel:
       </div>
       {moves.rows.map((r) => (
         <div className="ow-move" key={r.key}>
-          <div className="ow-mvt"><span className="ow-nm"><span className="ow-dot" style={{ background: r.color }} aria-hidden="true" />{r.name}</span><span className="ow-badge">{r.badge}</span></div>
+          <div className="ow-mvt"><span className="ow-nm"><span className="ow-dot" style={{ background: r.color }} aria-hidden="true" />{r.name}</span>{sel !== 0 && <span className="ow-badge">{r.badge}</span>}</div>
           <div className="ow-bars">
-            <span className="ow-muted">{moves.from}</span><span className="ow-track"><i style={{ width: `${r.barBefore.toFixed(1)}%`, background: r.color, opacity: 0.35 }} /></span><span className="ow-r">{pc(r.before)}</span>
+            {/* the first filing has nothing before it: one bar, not the same bar twice */}
+            {sel !== 0 && <><span className="ow-muted">{moves.from}</span><span className="ow-track"><i style={{ width: `${r.barBefore.toFixed(1)}%`, background: r.color, opacity: 0.35 }} /></span><span className="ow-r">{pc(r.before)}</span></>}
             <span className="ow-muted">{moves.to}</span><span className="ow-track"><i style={{ width: `${r.barNow.toFixed(1)}%`, background: r.color }} /></span><b className="ow-r">{pc(r.now)}</b>
           </div>
         </div>

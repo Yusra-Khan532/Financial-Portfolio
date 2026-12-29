@@ -45,7 +45,7 @@ def test_swap_is_created_only_when_missing_and_jobs_are_the_first_oom_victims():
     assert "vm.swappiness=10" in boot and "SWAP_GB" in boot
     compose = (ROOT / "deploy/aws/docker-compose.aws.yml").read_text()
     assert compose.count("oom_score_adj: -300") == 3                                                          # db, redis, caddy protected
-    assert "mem_limit: ${APP_MEM_LIMIT:-500m}" in compose and "mem_limit: ${JOBS_MEM_LIMIT:-800m}" in compose    # the website and the jobs each have their own limit
+    assert "mem_limit: ${APP_MEM_LIMIT:-600m}" in compose and "mem_limit: ${JOBS_MEM_LIMIT:-800m}" in compose    # the website and the jobs each have their own limit
     runner = (ROOT / "backend/finlit/jobs/runner.py").read_text()
     assert "/proc/self/oom_score_adj" in runner and "oom_adj: int = 500" in runner and "start_new_session=True" in runner
 

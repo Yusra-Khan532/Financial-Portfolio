@@ -102,7 +102,8 @@ body { margin: 0; color: var(--text); background: var(--page-glow), var(--bg); b
 button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
-[hidden] { display: none !important; }
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }   /* until-found (task #671): shut, but the browser's find-in-page can reach it; :where keeps the rule's weight */
+.room-kept { visibility: hidden; }   /* task #918: a stand-in of the usual size while the real thing loads, so nothing under it jumps */
 .label { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .eyebrow { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); }
 .mono { font-family: var(--mono); }
@@ -786,3 +787,6 @@ footer.band { padding-block: 0; border-top: 1px solid rgba(255,255,255,.08); }
 .lg-any-row input { flex: 1 1 120px; min-width: 0; width: auto; max-width: 240px; min-height: 40px; text-transform: uppercase; }
 .lg-res { margin: 0; padding-left: 18px; font-size: var(--fs-13); }
 .lg-res .ok { color: var(--gain); } .lg-res .no { color: var(--loss); }
+
+/* task #923: "provider figures as of <day>" (components/ProviderMark.tsx): one quiet line, the warning tone, never a banner */
+.provider-mark { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--warn-soft); color: var(--text); font-size: var(--fs-14); line-height: 1.45; border-radius: 4px; }

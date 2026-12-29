@@ -19,7 +19,7 @@ import { type Ratios, type Summary } from "../lib/api";
 import { metric } from "./derive";
 import { TradingFacts } from "./TradingFacts";
 import { NameDots, PrismLock } from "./HeaderScore";
-import { DocLine, useCompanyDoc } from "../learn/EntryPoints";   // task #640 (E1)
+import { DocLine, DocLineRoom, useCompanyDoc } from "../learn/EntryPoints";   // task #640 (E1)
 import { PrismBadge } from "../components/ScoreBadge";
 import { OwnModelMark } from "../components/OwnModelMark";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
@@ -48,6 +48,12 @@ function KpiLabel({ label, i }: { label: string; i: ReactNode }) {
   const parts = label.split("/");
   return <span className="kl-t">{parts.map((x, n) => <Fragment key={n}>{n > 0 && <>/<wbr /></>}{n < parts.length - 1 ? <span>{x}</span> : <span className="kl-end">{x}{i}</span>}</Fragment>)}</span>;
 }
+/** The market value and, for a company whose share count was settled from its filing (task #935), the words that say so or why there is none. */
+export function CapValue({ p }: { p: { marketCapCr: number | null; marketCapNote?: string } }) {
+  return <><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : p.marketCapNote ? "Not available" : "Not reported"}</b>
+    {p.marketCapNote && <span className="hx-capn">{p.marketCapNote}</span>}</>;
+}
+
 export function blankWhy(key: string, label: string, lender: boolean | undefined, blanks?: Record<string, string>): { short: string; long: string } {
   if (lender && LENDER_NA.has(key)) return { short: "Not used for lenders", long: blanks?.[key] ?? `${label} is not shown for banks and lenders: their debt is their raw material.` };
   if (blanks?.[key]) return { short: "Not available", long: blanks[key] };
@@ -75,6 +81,7 @@ function PriceBlock({ s }: { s: Summary }) {
     <div className="hxd-px">
       <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
       {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {capFirst(signed(q.changePct))}</span>}
+      {q.change == null && q.changeNote && <span className="cov-note" role="note">{q.changeNote}</span>}
       {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
       {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
@@ -103,13 +110,13 @@ export function PathLine({ symbol, fallback }: { symbol: string; fallback?: stri
  *  box's own row of four buttons (Set alert, Watchlist, Value (DCF), Share). */
 function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => void; acts: React.ReactNode }) {
   const p = s.profile, asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
-  const cap = p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Market cap not reported";
+  const cap = p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : p.marketCapNote ? "Market cap not available" : "Market cap not reported";
   return (
     <div className="hx hx-d tbs">
       <div className="tbs-top">
         <span className="hx-logo"><span className="badge"><CoLogo symbol={p.symbol} name={p.name} size={46} /></span></span>
         <div className="tbs-n"><h1 className="hx-name ui-title">{p.name}</h1>
-          <p className="tbs-m"><span>{[p.nse || p.symbol, "NSE", p.bse ? `BSE ${p.bse}` : null].filter(Boolean).map(afterDot).join(" · ")}</span><span title={marketCapText(p.marketCapCr) ?? undefined}>{cap}</span></p></div>
+          <p className="tbs-m"><span>{[p.nse || p.symbol, "NSE", p.bse ? `BSE ${p.bse}` : null, s.meta.formerly?.length ? `Formerly ${s.meta.formerly.join(", ")}` : null].filter(Boolean).map(afterDot).join(" · ")}</span><span title={marketCapText(p.marketCapCr) ?? undefined}>{cap}</span></p></div>
         <PriceBlock s={s} />
       </div>
       <div className="tbs-row">{acts}</div>
@@ -133,7 +140,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
       <ReportAlert symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
       <ReportWatch symbol={p.symbol} watch={watch} toggleWatch={toggleWatch} canAdd={canAdd} addTo={addTo} locked={!has(PLAN_FOR_WATCHLIST)} className="ui-btn ui-btn--secondary ui-btn--sm" />
       <Link className="ui-btn ui-btn--secondary ui-btn--sm" to={`/dcf-calculator?sym=${encodeURIComponent(s.profile.symbol)}&load=1`} title="Value this company with the DCF calculator (Gold)"><Icon name="rupee" /><span>Value (DCF)</span>{!has("gold") && <Icon name="lock" className="lk" />}</Link>
-      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Copy link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
+      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Share: copy the link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
     </div></span>
   );
   const asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
@@ -160,10 +167,10 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           <div className="hxd-strip">
             <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
-            <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
-            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
+            <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><CapValue p={p} /></div>
+            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}{!!s.meta.formerly?.length && <span className="tag">Formerly {s.meta.formerly.join(", ")}</span>}</div></div>
           </div>
-          <ClassPathDoc symbol={p.symbol} fallback={p.industry} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
+          <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
           <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}
           <TradingFacts s={s} part="warn" />
           <details className="hxd-more xdd"><summary>{tradingLabel(asOf)}<DropChev /></summary>
@@ -248,14 +255,36 @@ export function TechRows({ effPlan, seesAll, prismIn }: { effPlan: Plan; seesAll
 /** Row 3: NSE's four levels as chips with arrows; the basic industry is filled. A blank level says why; a company not placed yet shows the industry only. */
 /** Task #640 (E1): the classification line with the company's Learn doc: the basic industry links the doc with a "Doc" tag, and one line under it
  *  gives the doc's Pulse state, latest change and "Open the 2-minute view". Nothing changes while there is no published doc. */
-function ClassPathDoc({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
-  const doc = useCompanyDoc(symbol);
-  return <><ClassPath symbol={symbol} fallback={fallback} doc={doc?.doc.to} />{doc && <DocLine e={doc} />}</>;
+export function ClassPathDoc({ symbol, fallback, levels }: { symbol: string; fallback?: string | null; levels?: Levels }) {
+  const { doc, waiting } = useCompanyDoc(symbol);
+  return <><ClassPath symbol={symbol} fallback={fallback} doc={doc?.doc.to} levels={levels} />{doc ? <DocLine e={doc} /> : waiting && levels?.[3]?.trim() ? <DocLineRoom /> : null}</>;
 }
 
-export function ClassPath({ symbol, fallback, doc }: { symbol: string; fallback?: string | null; doc?: string | null }) {
-  const c = useClassification(symbol).data;
-  if (c === undefined) return <div className="hx-cls" aria-busy="true" />;
+/** The four levels as the report's own first answer names them: what the row is about to say, near enough to keep its height. */
+type Levels = readonly (string | null | undefined)[];
+
+/** Task #915: the row's room while NSE's levels are read, so what is under it does not move when they come (it moved 50 px on a desktop, 158 px on a
+ *  phone). The same chips, unseen, with the report's own names in them; a company without them gets the one chip and the reason it will show. */
+function ClassPathRoom({ levels }: { levels: Levels }) {
+  const [macro, , industry, sub] = levels.map((l) => l?.trim() || "");
+  const known = macro && industry, second = levels[1]?.trim();
+  const words = [macro, second && second !== sub ? second : macro, industry, sub || "Not shown"];   // the report's "sector" is often the basic industry again
+  return (
+    <div className="hx-cls hx-room" aria-busy="true" aria-hidden="true">
+      {known ? <>
+        <span className="hc-i"><span className="info" /></span>
+        {LEVELS.map((l, i) => (
+          <span key={l} className="hc-w">{i > 0 && <i className="hc-a" data-room="›" />}
+            <span className={"hc-s s" + (i + 1)}><span data-room={LEVEL_LABEL[l]} /><b data-room={words[i]} /></span></span>))}
+        {!sub && <span className="hc-why" data-room="Basic industry not shown: no basic industry is given for this company." />}
+      </> : <><span className="hc-s s3"><span data-room="Industry" /><b data-room="Not classified" /></span><span className="hc-why" data-room="Its classification in the filings is not one of the names NSE uses." /></>}
+    </div>
+  );
+}
+
+export function ClassPath({ symbol, fallback, doc, levels }: { symbol: string; fallback?: string | null; doc?: string | null; levels?: Levels }) {
+  const q = useClassification(symbol), c = q.data;
+  if (c === undefined) return levels && !q.isError ? <ClassPathRoom levels={levels} /> : <div className="hx-cls" aria-busy="true" />;
   if (!c || !c.source) return <div className="hx-cls"><span className="hc-s s3"><span>Industry</span><b>{fallback?.trim() || "Not classified"}</b></span>{c?.note && <span className="hc-why">{c.note.replace(/^Not classified: /, "")}</span>}</div>;
   return (
     <nav className="hx-cls" aria-label="NSE classification">

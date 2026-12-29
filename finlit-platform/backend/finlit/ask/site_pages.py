@@ -280,13 +280,16 @@ BY_KEY: Dict[str, Page] = {p.key: p for p in PAGES}
 # Website routes no page above reads, each with why FinLit AI does not need it (tests/test_ask_614.py): the member's own account and settings,
 # admin and job routes, a file or an export, a lookup another FinLit AI tool already makes, or a page with no data of its own.
 NOT_READ: Dict[str, str] = {
+    "ipo/year/:year": "one year's IPOs by name and date (task #921): a list of links to the IPO pages, which the IPO tools read",
+    "funds/house/:slug": "one fund house's funds by name (task #921): a list of links to the fund pages, which the fund tools read",
     "research/data|research/data/:slug": "FinLit's monthly data stories (task #787): a table worked out once a month from the stored company figures FinLit AI already reads through the screener; the page, its CSV and its Markdown copy carry the story itself",
     "login|forgot-password|reset-password|verify-email|unsubscribe|account|account/:tab|admin|admin/login|admin/feedback|console": "the member's account or the team's console",
     "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research|calculators|methodology":
         "the site's own information and menu pages (Research is the menu of research tools; Calculators and Methodology, task #665, list the calculators and the method pages), no market data of their own",
     "editorial-policy|corrections|data-sources": "the trust pages (task #679): how FinLit makes, checks and corrects what it publishes and where its figures come from, fixed text with no market data of their own",
     "eps-calculator|sip-calculator|xirr-calculator|sharpe-ratio-calculator|sortino-ratio-calculator": "calculators: FinLit AI works the same sums from the member's figures",
-    "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|blog|blog/:slug": "learning pages: lookup_glossary and get_insights_and_blogs read them",
+    "learn/sector-rotation|learn/sector-signals|learn/fno-academy|learn/fno-academy/:slug|glossary|glossary/:id|learn/paths|learn/paths/:slug|blog|blog/:slug":
+        "learning pages: lookup_glossary and get_insights_and_blogs read them (learn/paths, task #786: ordered lists of glossary terms)",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
     "filing/:id/:page": "one page of a kept filing, opened from an answer's figure (task #840, D7): search_documents reads the same pages",
     "alerts|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",

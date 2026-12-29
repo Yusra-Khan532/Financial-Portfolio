@@ -7,7 +7,13 @@ import type { VisitorsReport } from "./VisitorsAdmin";
 
 const asked: string[] = [];
 let REPORT: VisitorsReport;
-vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), apiGet: async (url: string) => { asked.push(url); return REPORT; } }));
+// task #672: the page speed part below the report asks its own address; it gets an empty report here (WebVitalsAdmin.test.tsx tests it)
+const NO_VITALS = { from: "2026-11-21", to: "2026-11-27", days: 28, kind: "", device: "", measuringSince: null, sample: 5, overall: {}, pages: [], daily: [], how: "",
+  thresholds: { lcp: { good: 2500, poor: 4000 }, inp: { good: 200, poor: 500 }, cls: { good: 0.1, poor: 0.25 }, fcp: { good: 1800, poor: 3000 }, ttfb: { good: 800, poor: 1800 } } };
+vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), apiGet: async (url: string) => {
+  if (url.startsWith("/api/admin/vitals")) return NO_VITALS;
+  asked.push(url); return REPORT;
+} }));
 import { VisitorsAdmin } from "./VisitorsAdmin";
 
 const base = (): VisitorsReport => ({

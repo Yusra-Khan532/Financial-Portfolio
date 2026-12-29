@@ -1,0 +1,560 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/consumable-fuels/trading-coal",
+ "title": "Trading - Coal",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "India's listed coal trader Anmol India and the unlisted traders beside it: the Jul–Sep 2026 results, five years of margins, cash and debt, India's coal imports, the rules and the gaps in FinLit's data.",
+ "as_of": "2026-12-23",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal.json",
+ "type": "full",
+ "questions": [
+  "How does a coal trader make money?",
+  "How did Anmol India do in Jul–Sep 2026?",
+  "How much coal does India import?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Trading - Coal is one listed company in FinLit's data, <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a>, worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; its Jul–Sep 2026 revenue was ₹266.5 Cr, up 16.7% on a year earlier.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>FinLit's company figures place 1 listed company in Trading - Coal: <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a>, worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, 100.0% of the sub-industry's value. FinLit's shareholding data name two more, Kabra Commercial and Reetech International, for which it holds no market value or results. Source: FinLit data.</span></li><li><b>The latest quarter.</b> <span>Anmol India's revenue was ₹266.5 Cr in Jul–Sep 2026, 16.7% more than a year earlier and 41.5% less than in Apr–Jun 2026; net profit attributable to shareholders was ₹3.3 Cr against ₹0.1 Cr a year earlier. Source: FinLit results data (standalone).</span></li><li><b>Five years.</b> <span>Its revenue went from ₹1,059 Cr in FY22 to ₹1,417 Cr in FY26, 7.5% a year, while its operating margin moved from 2.1% to 1.4%. Source: FinLit results data.</span></li><li><b>Cash and debt.</b> <span>Its operations brought in ₹15.6 Cr of cash in FY26 after using ₹120.1 Cr in FY25; borrowings were ₹197.3 Cr against equity of ₹119.0 Cr at 31 Mar 2026. Source: FinLit's stored statements.</span></li><li><b>Imports.</b> <span>India imported 246.37 million tonnes of coal in FY26, 180.04 million tonnes of it non-coking coal, the kind traders bring in; Apr–Sep 2026 imports were 122.38 million tonnes (provisional). Source: Ministry of Coal.</span></li><li><b>Unlisted peers.</b> <span>The Yashvi Group, two private Surat coal traders, reported combined income of ₹1,215.01 Cr in FY26 (provisional), up 43.32%. Source: Infomerics Ratings, 3 Sep 2026.</span></li><li><b>Price and owners.</b> <span>Anmol India trades at <span class=\"lv\" data-lv=\"c:ANMOL:pe_ttm:1\">4.0</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:ANMOL:pb:2\">0.47</span>× book; its shares moved <span class=\"lv\" data-lv=\"c:ANMOL:return_1y:2s\">−22.82</span>% over the year to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and 49.81% of its promoters' shares were pledged at 30 Sep 2026. Source: FinLit data.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 270
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "One listed coal trader with figures, <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a>, worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, makes up Trading - Coal in FinLit's data; India imported 246.37 million tonnes of coal in FY26.",
+   "body_html": "<p><b>What a coal trader does.</b> A coal trader buys coal it does not mine and sells it to factories that burn it. The Ministry of Coal explains on its production and supplies page that, under the present import policy, coal can be freely imported by consumers themselves under Open General Licence, that coking coal is imported mainly by the steel sector, and that other sectors such as power and cement, and coal traders, import non-coking coal. Traders therefore sit between the world's coal mines and India's smaller industrial users, and between Coal India's auctions and buyers who want coal delivered to their gate in the size, grade and quantity they need.</p><p><b>Who is in it.</b> FinLit's company figures of 23 Dec 2026 hold 1 listed company in the sub-industry, <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a>. Its annual report for FY26 calls it one of India's leading importers and suppliers of coal, offering sourcing, shipping, port handling, customs clearance, inland transport, warehousing and last-mile delivery from operations at more than 100 locations, and its directors' report states that it has no subsidiary, associate or joint venture. FinLit's shareholding data for the sub-industry also name Kabra Commercial (BSE 539393) and Reetech International (BSE 543617), and FinLit's Quick view of 11 Dec 2026 counted 3 listed coal traders; FinLit's company figures hold no market value or results for those two, so they are outside every count, sum and median here. Reetech International's annual report for FY26 describes it as a trader of imported coal working from Gangavaram and other ports, with coal from Indonesia, South Africa, Australia and India, sold to power, steel and rolling mills.</p><p><b>The value chain.</b> The chain runs in four steps, which Anmol India's own website sets out for its imported coal: off-take agreements at mines abroad (for Anmol, the United States' Northern Appalachian and Illinois Basin seams), ocean freight in Panamax and Supramax bulk carriers, discharge, customs clearance, screening and testing at Kandla and Tuna ports in Gujarat, and dispatch by rail rake or truck to brick kilns, cement plants and industrial boilers across north India. A domestic chain runs beside it: Reetech International's website says it buys Indian coal in the e-auctions of Coal India's subsidiaries and Singareni, and resells it with logistics and payment terms attached. Around the traders sit service companies that handle coal for others, such as Coalsale Company, which arranges coal liaisoning, rail logistics and quality checks, and coal washeries, such as Bhatia Energy &amp; Coal Benefication, which sells washed coal to users and to coal traders.</p><p><b>Products traded.</b> The official split of what is imported is the clearest view of the products: of India's 246.37 million tonnes of coal imports in FY26, 180.04 million tonnes were non-coking (steam) coal and 66.33 million tonnes coking coal, the Ministry of Coal reports. Traders deal mostly in the first; coking coal goes mostly to steel makers who import it themselves. Anmol India's website lists high-calorific US steam coal, other imported coal and petroleum coke, and, as a separate line, sponge iron and steel billets bought from producers in Odisha and West Bengal. FinLit's results data do not split its revenue between these lines, and the company reports no segments.</p><p><b>Shape and concentration.</b> With one company holding figures, the sub-industry's value is that company's: ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">59</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, so the top company holds 100.0% of it. No company is worth ₹100 Cr or more, so FinLit's medians, which cover companies of that size, are empty here, and every comparison in this report is between one listed company, its own past, and the unlisted traders whose figures are published. That is a small base: one company's quarter can swing the whole sub-industry's numbers, and no figure here describes coal trading in India as a whole.</p><p><b>Where it sits.</b> Trading - Coal is one of the basic industries NSE places in the Consumable Fuels industry, beside the miners. The <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels?view=full\">Consumable Fuels industry report</a> compares its parts and carries the industry-wide output by company, and the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels/coal?view=full\">Coal sub-industry report</a> covers Coal India and the miners; this report goes into the traders. Anmol India, worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, is a small part of that industry's value, which Coal India dominates.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies with figures</td><td>1</td><td>23 Dec 2026</td><td>Anmol India only</td></tr><tr><td>Market value</td><td>₹59 Cr</td><td>23 Dec 2026</td><td>The whole sub-industry's value</td></tr><tr><td>Revenue, latest quarter</td><td>₹266.5 Cr</td><td>Jul–Sep 2026</td><td>Anmol India, standalone</td></tr><tr><td>Revenue, latest year</td><td>₹1,417 Cr</td><td>FY26</td><td>Anmol India, standalone</td></tr><tr><td>India's coal imports</td><td>246.37 million tonnes</td><td>FY26</td><td>Ministry of Coal</td></tr><tr><td>Non-coking coal imports</td><td>180.04 million tonnes</td><td>FY26</td><td>The grades traders import</td></tr><tr><td>Coal to the non-regulated sector</td><td>144.29 million tonnes</td><td>Apr–Nov 2026</td><td>Industry outside power (Ministry of Coal)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 706
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's non-coking coal imports, the traders' main market, were 180.04 million tonnes in FY26 against 205.72 million tonnes in FY24; dispatch to industry outside power rose 16.93% in Apr–Nov 2026.",
+   "body_html": "<p><b>Where the coal goes.</b> Most of India's coal is burnt in power stations: of the 714.08 million tonnes dispatched from Indian mines in Apr–Nov 2026, 569.79 million tonnes went to power and 144.29 million tonnes to the non-regulated sector, the cement, steel, sponge iron, captive power and other industrial users, 16.93% more than a year earlier (Ministry of Coal, monthly statistics for November 2026). That non-regulated sector is the traders' market. Power stations get most of their coal from Coal India and Singareni under long-term linkages, the Ministry of Coal's annual report explains; Reetech International says on its website that it offers its clients end-to-end logistics and flexible payment terms. Anmol India's annual report for FY26 names its customers as steel, cement, sponge iron, paper, chemicals, textiles and other energy-intensive industries, and its website adds brick kilns. The Yashvi Group sells mostly to government entities in Gujarat, its rating agency wrote, naming Gujarat Narmada Valley Fertilizers &amp; Chemicals and Gujarat Industries Power among its clients.</p><p><b>How big the market is.</b> No official body publishes the value of coal traded by traders. The nearest official measures are the totals the traders draw on. India produced 1,047.523 million tonnes of coal in FY25, 4.98% more than a year earlier, and imported 243.63 million tonnes that year and 246.37 million tonnes in FY26, the Ministry of Coal reports. Non-coking coal, the grade traders import, was 180.04 million tonnes of the FY26 total, down from a peak of 205.72 million tonnes in FY24; coking coal rose to 66.33 million tonnes. In Apr–Sep 2026 India imported 122.38 million tonnes, 90.61 million tonnes of it non-coking (provisional). FinLit has no official count of how much of this passes through traders rather than being imported by the users themselves.</p><p><b>Exports and imports.</b> For these companies, trade means imports. The Ministry of Coal lists coal traders among the importers of non-coking coal, and both listed traders describe imported coal as their main business: Anmol India brings US steam coal into Kandla and Tuna, and Reetech International South African and Indonesian coal into Gangavaram and Vizag. The Yashvi Group's ₹1,215.01 Cr of FY26 income came primarily from trading Indonesian steam coal, its rating agency wrote on 3 Sep 2026. India's coal exports are not in FinLit's sources, and none of the companies here describes exporting.</p><p><b>Demand from industry.</b> The pace of industrial buying shows in the non-regulated sector's dispatch, up 16.93% in Apr–Nov 2026, against 7.53% for power, the Ministry's table shows. Coal's share of India's electricity, 72.06% in November 2026, keeps the power stations as the largest buyers, but they deal with Coal India directly and are a small part of the traders' sales.</p><p><b>Capacity.</b> Traders own no mines or plants. Anmol India's fixed assets were ₹1.8 Cr at 31 Mar 2026 on revenue of ₹1,417 Cr in FY26, so capacity, in the sense of plant that limits output, does not describe the business; what limits a trader is working capital, bank limits and logistics, which the balance sheet section covers.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>India's coal imports by year (million tonnes)</caption><thead><tr><th>Year</th><th>Coking coal</th><th>Non-coking coal</th><th>All coal</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">57.16</td><td class=\"kd-r\">151.77</td><td class=\"kd-r\">208.93</td></tr><tr><td>FY23</td><td class=\"kd-r\">56.05</td><td class=\"kd-r\">181.62</td><td class=\"kd-r\">237.67</td></tr><tr><td>FY24</td><td class=\"kd-r\">58.81</td><td class=\"kd-r\">205.72</td><td class=\"kd-r\">264.53</td></tr><tr><td>FY25</td><td class=\"kd-r\">57.58</td><td class=\"kd-r\">186.05</td><td class=\"kd-r\">243.63</td></tr><tr><td>FY26</td><td class=\"kd-r\">66.33</td><td class=\"kd-r\">180.04</td><td class=\"kd-r\">246.37</td></tr><tr><td>Apr–Sep 2026 (provisional)</td><td class=\"kd-r\">31.77</td><td class=\"kd-r\">90.61</td><td class=\"kd-r\">122.38</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 503
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anmol India turned ₹266.5 Cr of Jul–Sep 2026 revenue into ₹4.7 Cr of operating profit, a 1.8% margin, and ₹3.3 Cr of net profit after ₹2.1 Cr of other income.",
+   "body_html": "<p><b>The model.</b> A trader earns the difference between what it pays for coal, landed at a port or loaded at a mine, and what its customer pays at the gate, less freight, port and handling charges and the interest on the money tied up while the coal is at sea, in a stockyard or owed by a customer. The difference is thin: Anmol India's operating margin, operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue, ranged from 1.2% to 2.1% a year between FY22 and FY26. On so thin a margin, small changes in coal prices, freight or the rupee move profit far more than revenue, and interest on working capital takes a large part of what is left: Anmol India's finance costs were ₹13.0 Cr in FY26 against operating profit of ₹19 Cr.</p><p><b>A worked quarter.</b> In Jul–Sep 2026 Anmol India took in ₹266.5 Cr of revenue from operations. After the cost of the coal, freight and its other operating costs, ₹4.7 Cr was left as operating profit, a margin of 1.8%. It also earned ₹2.1 Cr of other income, income outside its main business such as interest on cash, which brought total income to ₹268.6 Cr. After interest, depreciation and tax, its net profit attributable to shareholders, the profit its earnings per share are quoted on, was ₹3.3 Cr. Other income was almost half the operating profit that quarter, and close to or above it in two of the other four: ₹2.6 Cr against ₹1.0 Cr of operating profit in Jul–Sep 2025, and ₹2.5 Cr against ₹2.8 Cr in Jan–Mar 2026. Anmol India's figures here are its standalone statements, the only set it files, since it has no subsidiary.</p><p><b>Trading against services.</b> The companies around the traders earn differently. The Yashvi Group, a larger trader of Indonesian coal, reported a combined EBITDA margin of 4.33% in FY26 (provisional), down from 5.60% in FY25, which its rating agency put down to the competitive, low-margin nature of coal trading; one of its two companies, Yashvi Coal and Minerals, earned 2.69%. A coal washery that sells washed coal, Bhatia Energy &amp; Coal Benefication, earned 4.17% in FY26, its first year of operations. A company that handles coal for a fee rather than owning it, Coalsale Company, earned an EBITDA margin of 19.51% in FY25 on ₹129.47 Cr of income: it carries no coal price risk, but it waits longer to be paid, with an average collection period of 147 days at 31 Mar 2025. Margins on a fee are higher because the revenue does not include the cost of the coal itself.</p><p><b>Unit economics.</b> Profit per tonne is the measure a trader is judged by, and FinLit's sources give it for no company here: Anmol India does not publish tonnes sold in the filings FinLit holds, and FinLit's KPI registry does not read sales volumes for this sub-industry yet. The report works out no per-tonne figure itself.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit: Anmol India, Jul–Sep 2026 (standalone, ₹ Cr)</caption><thead><tr><th>Line</th><th>Amount</th><th>Share of revenue</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">266.5</td><td class=\"kd-r\">100%</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">4.7</td><td class=\"kd-r\">1.8%</td></tr><tr><td>Other income</td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">268.6</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">3.3</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>How margins differ along the chain (latest reported year)</caption><thead><tr><th>Company</th><th>Business</th><th>Income (₹ Cr)</th><th>EBITDA or operating margin</th><th>Year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a></td><td>Coal importer and trader (listed)</td><td class=\"kd-r\">1,417</td><td class=\"kd-r\">1.4%</td><td class=\"kd-r\">FY26</td></tr><tr><td>Yashvi Group (combined)</td><td>Indonesian coal trader</td><td class=\"kd-r\">1,215.01</td><td class=\"kd-r\">4.33%</td><td class=\"kd-r\">FY26 (provisional)</td></tr><tr><td>Yashvi Coal and Minerals</td><td>Coal trader</td><td class=\"kd-r\">381.44</td><td class=\"kd-r\">2.69%</td><td class=\"kd-r\">FY26 (provisional)</td></tr><tr><td>Bhatia Energy &amp; Coal Benefication</td><td>Coal washery</td><td class=\"kd-r\">138.68</td><td class=\"kd-r\">4.17%</td><td class=\"kd-r\">FY26</td></tr><tr><td>Coalsale Company</td><td>Coal handling and logistics services</td><td class=\"kd-r\">129.47</td><td class=\"kd-r\">19.51%</td><td class=\"kd-r\">FY25</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 496
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The sub-industry's one company with results, Anmol India, took in ₹266.5 Cr in Jul–Sep 2026, up 16.7% on a year earlier and down 41.5% on Apr–Jun 2026; its net profit was ₹3.3 Cr.",
+   "body_html": "<p><b>The sums.</b> The quarter's sums for Trading - Coal cover 1 company in FinLit's data of 23 Dec 2026, Anmol India, so they are its figures. Revenue was ₹266.5 Cr in Jul–Sep 2026, 16.7% more than the ₹228.3 Cr of Jul–Sep 2025 and 41.5% less than the ₹455.7 Cr of Apr–Jun 2026. Total income, with other income, was ₹268.6 Cr, 16.3% more than a year earlier. Operating profit was ₹4.7 Cr against ₹1.0 Cr a year earlier, and net profit ₹3.3 Cr against ₹0.1 Cr; the growth rate of a profit that small is not a useful figure, so this report gives the amounts. On the quarter before, net profit fell from ₹6.0 Cr.</p><p><b>Who grew and who fell.</b> With one company, the spread is that company: Anmol India's net profit grew from ₹0.1 Cr to ₹3.3 Cr on a year earlier, and no company fell or made a loss in Jul–Sep 2026 in FinLit's data. The unlisted traders do not report quarters; their figures, from rating rationales, are yearly and come later.</p><p><b>Seasonality.</b> Five quarters are too few to call a seasonal pattern, and FinLit holds yearly, not quarterly, figures before Jul–Sep 2025. Within them, the strongest quarter was Apr–Jun 2026, with ₹455.7 Cr of revenue and a 2.2% operating margin, and the weakest Jul–Sep 2025, with ₹228.3 Cr and 0.4%; Jul–Sep 2026 was again the lowest of the last four. The company's filings in FinLit's sources do not explain the pattern, so this report reads it only as history.</p><p><b>What the company said.</b> Anmol India's board, in the chairman's letter of its annual report for FY26 (the report for its AGM of 26 Sep 2026), said revenue from operations rose in FY26 on \"stronger customer demand, expansion of business volumes, strategic sourcing initiatives\". Its management discussion lists as weaknesses the \"limited ability to pass on sudden cost increases immediately in a highly competitive trading environment\" and \"high dependence on working capital due to inventory holding, import cycle and receivable periods\". FinLit's results data show its FY26 revenue at ₹1,417 Cr and net profit at ₹11 Cr, against ₹1,274 Cr and ₹7 Cr in FY25. FinLit holds no statement by the company on the Jul–Sep 2026 quarter itself.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Trading - Coal's quarterly sums: 1 company (₹ Cr)</caption><thead><tr><th>Quarter</th><th>Revenue</th><th>Operating profit</th><th>Operating margin</th><th>Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">228.3</td><td class=\"kd-r\">1.0</td><td class=\"kd-r\">0.4%</td><td class=\"kd-r\">0.1</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">303.2</td><td class=\"kd-r\">5.1</td><td class=\"kd-r\">1.7%</td><td class=\"kd-r\">2.9</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">308.5</td><td class=\"kd-r\">2.8</td><td class=\"kd-r\">0.9%</td><td class=\"kd-r\">2.5</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">455.7</td><td class=\"kd-r\">9.9</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">6.0</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">266.5</td><td class=\"kd-r\">4.7</td><td class=\"kd-r\">1.8%</td><td class=\"kd-r\">3.3</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 369
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anmol India, the one listed trader with figures, took in ₹1,417 Cr in FY26; the unlisted Yashvi Group's two traders reported ₹1,215.01 Cr combined, and Sunshine Coalmin alone ₹833.57 Cr.",
+   "body_html": "<p><b>The listed company.</b> <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a> is worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr, earns a return on equity of 11.54% and a return on capital employed of 18.57%, and runs at an operating margin of 2.33% on FinLit's screener figures of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; its sales have grown 15.43% a year and its profit 2.71% a year over the screener's period. Kabra Commercial and Reetech International, the other listed names FinLit's shareholding data hold here, have no figures in FinLit's company data, so no listed peer stands beside Anmol India in the table.</p><p><b>The unlisted players.</b> The rating rationales of Infomerics Ratings give figures for four private companies in and around coal trading. Two are traders of the same kind as Anmol India: Sunshine Coalmin, with ₹833.57 Cr of income in FY26 (provisional), and Yashvi Coal and Minerals, with ₹381.44 Cr; under common management they form the Yashvi Group, with ₹1,215.01 Cr combined. Two work beside the traders: Bhatia Energy &amp; Coal Benefication, a coal washery with ₹138.68 Cr in FY26, and Coalsale Company, which handles and moves coal for others, with ₹129.47 Cr in FY25. Their figures are as they reported them to their rating agency, have no share price and are in no listed sum.</p><p><b>Who gained ground.</b> On these figures the unlisted Yashvi Group grew faster than the listed trader in FY26: its combined income rose 43.32%, from ₹847.76 Cr, while Anmol India's revenue rose from ₹1,274 Cr to ₹1,417 Cr. Anmol India is still the larger, but by much less than a year earlier. No official total of coal traded by traders exists, so neither figure is a market share.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed company (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th>Value (₹ Cr)</th><th>P/E</th><th>P/B</th><th>ROE</th><th>ROCE</th><th>Op. margin</th><th>Sales growth</th><th>1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a></td><td class=\"kd-r\">59</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANMOL:pe_ttm:1\">4.0</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANMOL:pb:2\">0.47</span>×</td><td class=\"kd-r\">11.54%</td><td class=\"kd-r\">18.57%</td><td class=\"kd-r\">2.33%</td><td class=\"kd-r\">15.43%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ANMOL:return_1y:2s\">−22.82</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The unlisted players and their latest reported figures</caption><thead><tr><th>Company</th><th>What it does</th><th>Income (₹ Cr)</th><th>Profit after tax (₹ Cr)</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Sunshine Coalmin</td><td>Coal and salt trader, Surat</td><td class=\"kd-r\">833.57</td><td class=\"kd-r\">21.50</td><td class=\"kd-r\">FY26 (provisional)</td><td class=\"kd-r\">Infomerics, 3 Sep 2026</td></tr><tr><td>Yashvi Coal and Minerals</td><td>Imported steam coal trader, Surat</td><td class=\"kd-r\">381.44</td><td class=\"kd-r\">19.06</td><td class=\"kd-r\">FY26 (provisional)</td><td class=\"kd-r\">Infomerics, 3 Sep 2026</td></tr><tr><td>Bhatia Energy &amp; Coal Benefication</td><td>Coal washery, Bilaspur</td><td class=\"kd-r\">138.68</td><td class=\"kd-r\">1.38</td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">Infomerics, 1 Dec 2026</td></tr><tr><td>Coalsale Company</td><td>Coal handling and logistics, Kolkata</td><td class=\"kd-r\">129.47</td><td class=\"kd-r\">27.05</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">Infomerics, 23 Feb 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 272
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anmol India's operating margin was 1.8% in Jul–Sep 2026 and has stayed between 0.4% and 2.2% over five quarters; over five years it fell from 2.1% in FY22 to 1.2% in FY25 and was 1.4% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> Anmol India's operating margin moved between 0.4% (Jul–Sep 2025) and 2.2% (Apr–Jun 2026) across the last five quarters, and was 1.8% in Jul–Sep 2026. Profit followed: net profit attributable to shareholders went from ₹0.1 Cr to ₹2.9 Cr, ₹2.5 Cr, ₹6.0 Cr and ₹3.3 Cr. Its own filings in FinLit's sources give no reason for the swings by quarter, so this report gives none.</p><p><b>Five years.</b> The yearly margin was 2.1% in FY22, 2.0% in FY23 and 1.9% in FY24, fell to 1.2% in FY25, when revenue dropped from ₹1,501 Cr to ₹1,274 Cr and net profit from ₹21 Cr to ₹7 Cr, and recovered to 1.4% in FY26. Net profit has been between under half and about three-quarters of operating profit, with interest taking a large share: finance costs rose from ₹6.5 Cr in FY22 to ₹15.7 Cr in FY25 and were ₹13.0 Cr in FY26. Tax took about a quarter of pre-tax profit each year, an effective rate of 25.3% to 26.8%.</p><p><b>Pricing power.</b> A trader has little of it. Anmol India's annual report for FY26 lists its \"limited ability to pass on sudden cost increases immediately\" as a weakness, and the history agrees: in FY25 its revenue fell and its margin narrowed together, from 1.9% to 1.2%, and the unlisted Yashvi Group's margin narrowed from 5.60% to 4.33% in FY26 even as its income grew. Buyers can also import coal themselves under Open General Licence, the Ministry of Coal notes.</p><p><b>The input: coal.</b> The traders' main cost is the coal itself. For coal bought in India, the price is set in Coal India's auctions: in Apr–Dec 2025 its single-window e-auctions allocated 66.25 million tonnes at a premium of 38% over the notified price, the Ministry of Coal reports. For imported coal, the cost is the overseas price, freight and the rupee. FinLit holds no official series of imported coal prices, so the report cannot set Anmol India's margins against a price index.</p><p><b>Freight and logistics.</b> Moving coal is the other large cost. Railways carried 55% of Coal India's coal and road 30% in Jan–Dec 2025 (Ministry of Coal), and the traders depend on both: Anmol India's annual report names the \"availability of railway rakes, port congestion and inland transport connectivity\" among its weaknesses, and Coalsale Company's business is arranging rail rakes for clients. FinLit's results data do not split the traders' costs into freight, staff and materials.</p><p><b>Why new traders keep coming.</b> Entry is easy and scale is hard. The coal trading and transport business is highly fragmented, with many players, because of low entry barriers, Infomerics wrote of the Yashvi Group on 3 Sep 2026. The rules ask little: importers must register each consignment on the Coal Import Monitoring System portal, a requirement since December 2020 (Ministry of Coal annual report). What a trader needs is bank credit: Anmol India carried ₹197.3 Cr of borrowings on ₹119.0 Cr of equity at 31 Mar 2026, and the Yashvi Group used on average 39.05% of its fund-based working capital limits in the twelve months to July 2026. Buying in Coal India's auctions also needs cash up front.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Anmol India over five years (₹ Cr)</caption><thead><tr><th>Year</th><th>Revenue</th><th>Operating profit</th><th>Operating margin</th><th>Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">1,059</td><td class=\"kd-r\">22</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">16</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,410</td><td class=\"kd-r\">29</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">19</td></tr><tr><td>FY24</td><td class=\"kd-r\">1,501</td><td class=\"kd-r\">29</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">21</td></tr><tr><td>FY25</td><td class=\"kd-r\">1,274</td><td class=\"kd-r\">16</td><td class=\"kd-r\">1.2%</td><td class=\"kd-r\">7</td></tr><tr><td>FY26</td><td class=\"kd-r\">1,417</td><td class=\"kd-r\">19</td><td class=\"kd-r\">1.4%</td><td class=\"kd-r\">11</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 521
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anmol India owed ₹197.3 Cr against equity of ₹119.0 Cr at 31 Mar 2026 and held ₹127.1 Cr of cash; its operations used ₹120.1 Cr of cash in FY25 and brought in ₹15.6 Cr in FY26.",
+   "body_html": "<p><b>Debt.</b> A trader's debt is mostly working capital: bank lines and letters of credit that pay for coal before the customer pays. Anmol India's borrowings were ₹197.3 Cr at 31 Mar 2026, down from ₹219.6 Cr a year earlier, against equity of ₹119.0 Cr; its annual report says the bank borrowings are secured on all its current assets and guaranteed personally by its non-independent directors. It also held ₹127.1 Cr of cash, so its net debt counting cash only was ₹70.2 Cr. FinLit's screener puts its debt at 1.32× equity on its own basis. The debt has swung with the business: borrowings were ₹295.5 Cr in FY23, when inventories reached ₹207.6 Cr, and ₹85.3 Cr in FY24, when inventories fell to ₹57.6 Cr and the company had more cash than debt.</p><p><b>Working capital and cash conversion.</b> How much profit turns into cash depends on the stock and the credit. Anmol India's cash from operations was negative in three of the last five years, −₹63.5 Cr in FY22, −₹44.0 Cr in FY23 and −₹120.1 Cr in FY25, and positive in FY24 (₹191.1 Cr) and FY26 (₹15.6 Cr); in FY26 it was 138.1% of net profit, the cash conversion figure worked out from FinLit's stored rows. Receivables rose to ₹92.0 Cr, 24 days of sales, from 13 days in FY24, while inventory fell to 20 days. Each year the financing line moved the opposite way to operations, as borrowing rose and fell with the stock. The unlisted Yashvi Group reported ₹53.28 Cr of cash from operations in FY26.</p><p><b>Capital spending.</b> There is almost none. Anmol India spent ₹0.4 Cr on fixed assets in FY26 and between ₹0.3 Cr and ₹3.2 Cr a year over five years, 0.0% to 0.3% of revenue; its fixed assets were ₹1.8 Cr. The investing line's swings, −₹11.1 Cr in FY25 and ₹9.2 Cr in FY26, are mostly items other than plant, since capital spending was ₹1.3 Cr and ₹0.4 Cr in those years. The washery Bhatia Energy &amp; Coal Benefication is the exception around the traders: it built a 1.25 MTPA plant, which began work in Jul–Sep 2025.</p><p><b>Quality of the figures.</b> Equity capital rose from ₹11.4 Cr in FY23 to ₹56.9 Cr in FY24 while reserves fell from ₹67.7 Cr to ₹43.4 Cr; the stored figures do not say why, and this report does not guess. Return on equity is 11.54% and return on capital employed 18.57% on FinLit's screener figures of 23 Dec 2026.</p><p><b>The industry's own measures.</b> Coal traders are judged on tonnes sold, margin per tonne, receivable days and debt. FinLit holds receivable days and debt from its stored statements, above, but not tonnes or margin per tonne: its KPI registry lists capacity utilisation, installed capacity, production and sales volume for this sub-industry and has read no value for any company yet. Reetech International's annual report gives its coal outflows in tonnes by origin, which the registry does not yet hold.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Anmol India's balance sheet at 31 March (₹ Cr)</caption><thead><tr><th>Year</th><th>Equity</th><th>Borrowings</th><th>Cash</th><th>Inventories</th><th>Receivables</th><th>Net debt (cash only)</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">60.4</td><td class=\"kd-r\">178.8</td><td class=\"kd-r\">118.8</td><td class=\"kd-r\">98.4</td><td class=\"kd-r\">43.3</td><td class=\"kd-r\">60.0</td></tr><tr><td>FY23</td><td class=\"kd-r\">79.1</td><td class=\"kd-r\">295.5</td><td class=\"kd-r\">172.4</td><td class=\"kd-r\">207.6</td><td class=\"kd-r\">66.2</td><td class=\"kd-r\">123.1</td></tr><tr><td>FY24</td><td class=\"kd-r\">100.3</td><td class=\"kd-r\">85.3</td><td class=\"kd-r\">150.1</td><td class=\"kd-r\">57.6</td><td class=\"kd-r\">55.4</td><td class=\"kd-r\">−64.8</td></tr><tr><td>FY25</td><td class=\"kd-r\">107.5</td><td class=\"kd-r\">219.6</td><td class=\"kd-r\">137.6</td><td class=\"kd-r\">94.7</td><td class=\"kd-r\">72.1</td><td class=\"kd-r\">82.0</td></tr><tr><td>FY26</td><td class=\"kd-r\">119.0</td><td class=\"kd-r\">197.3</td><td class=\"kd-r\">127.1</td><td class=\"kd-r\">75.8</td><td class=\"kd-r\">92.0</td><td class=\"kd-r\">70.2</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Anmol India's cash flows (₹ Cr)</caption><thead><tr><th>Year</th><th>From operations</th><th>Investing</th><th>Financing</th><th>Capital spending</th><th>Receivable days</th><th>Inventory days</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">−63.5</td><td class=\"kd-r\">−8.1</td><td class=\"kd-r\">130.6</td><td class=\"kd-r\">−3.2</td><td class=\"kd-r\">15</td><td class=\"kd-r\">34</td></tr><tr><td>FY23</td><td class=\"kd-r\">−44.0</td><td class=\"kd-r\">−8.2</td><td class=\"kd-r\">105.7</td><td class=\"kd-r\">−0.3</td><td class=\"kd-r\">17</td><td class=\"kd-r\">54</td></tr><tr><td>FY24</td><td class=\"kd-r\">191.1</td><td class=\"kd-r\">10.0</td><td class=\"kd-r\">−223.4</td><td class=\"kd-r\">−0.6</td><td class=\"kd-r\">13</td><td class=\"kd-r\">14</td></tr><tr><td>FY25</td><td class=\"kd-r\">−120.1</td><td class=\"kd-r\">−11.1</td><td class=\"kd-r\">118.7</td><td class=\"kd-r\">−1.3</td><td class=\"kd-r\">21</td><td class=\"kd-r\">27</td></tr><tr><td>FY26</td><td class=\"kd-r\">15.6</td><td class=\"kd-r\">9.2</td><td class=\"kd-r\">−35.3</td><td class=\"kd-r\">−0.4</td><td class=\"kd-r\">24</td><td class=\"kd-r\">20</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Anmol India</th><th>Kabra Commercial</th><th>Reetech International</th></tr></thead><tbody><tr><td>Capacity utilisation</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Installed capacity</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Production</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Sales volume</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Coal yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 488
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive the traders: the import gap (180.04 million tonnes of non-coking coal in FY26), industry's coal buying (up 16.93% in Apr–Nov 2026), Coal India's auctions, and the credit cycle.",
+   "body_html": "<p>Each driver below is shown with the figures that measure it; none is a forecast.</p><h3>The import gap</h3><p>Traders exist because Indian mines do not supply every grade every buyer wants, where and when they want it. India imported 180.04 million tonnes of non-coking coal in FY26, down from 205.72 million tonnes in FY24 and above the 151.77 million tonnes of FY22, the Ministry of Coal reports. The Ministry lists coal traders among the importers of that coal. Anmol India's annual report says imported coal remains needed for its \"higher calorific value, lower ash content\" and logistics advantages near the coast. The same figures show the limit: the government's policy is to substitute imports, and non-coking imports have fallen two years running.</p><h3>Industry outside power</h3><p>The traders' customers are factories, not power stations. Coal dispatched to the non-regulated sector, the cement, steel, sponge iron, captive power and other industrial users, rose 16.93% to 144.29 million tonnes in Apr–Nov 2026, against 7.53% for power (Ministry of Coal). Anmol India names steel, cement, sponge iron, paper, chemicals and textiles among its buyers, and its website adds brick kilns. Demand from these users, more than from electricity, is what moves a trader's volumes. FinLit holds no tonnage for the traders themselves to tie the two together.</p><h3>Coal India's auctions</h3><p>Domestic coal reaches traders through auctions. Coal India's single-window e-auctions allocated 66.25 million tonnes in Apr–Dec 2025 at 38% over the notified price, and eight tranches of the non-regulated sector's linkage auctions had booked 191.3 million tonnes a year of long-term supply (Ministry of Coal annual report). Reetech International says it buys in these e-auctions. The premium sets what auction coal costs a trader, and linkages let industrial users buy directly from Coal India; both show in the same official tables.</p><h3>The credit cycle</h3><p>A trader grows only as fast as its bank lines and its customers' payments allow. Anmol India's revenue rose from ₹1,059 Cr in FY22 to ₹1,501 Cr in FY24, fell to ₹1,274 Cr in FY25 and rose to ₹1,417 Cr in FY26; its borrowings swung from ₹295.5 Cr to ₹85.3 Cr and back to ₹197.3 Cr with it. That is the history of one company over five years; it shows how closely turnover and borrowing move together, not a cycle that must repeat. Interest rates matter too: the RBI's repo rate was 6.0% on 23 Dec 2026, 0.75 of a point above a year earlier.</p><p><b>Deals and changes.</b> No merger, acquisition or listing changed the sub-industry in FinLit's sources. The changes are smaller: Reetech International changed its name from Reetech International Cargo and Courier Limited with effect from 25 Apr 2025, began trading agricultural land in FY26, and its board on 25 Aug 2026 proposed adding real estate, logistics parks and warehousing to its objects, its annual report says; Bhatia Energy &amp; Coal Benefication's shareholding changed as promoters of the Agrasen Group took a strategic stake, Infomerics wrote on 1 Dec 2026.</p><p><b>The world.</b> The coal comes from abroad, so world supply matters: the Yashvi Group's ₹1,215.01 Cr of FY26 income came primarily from Indonesian steam coal, Reetech International trades South African, Indonesian and Australian coal, and Anmol India US coal. Anmol India's annual report names freight rates, currency movements, export restrictions in supplying countries and shipping disruptions among its threats. FinLit holds no official series of world coal prices or freight to set against these.</p><p><b>Technology.</b> The changes are in sourcing and logistics rather than in the product. Anmol India says a director leads its digital transformation and that it relies on independent inspection agencies, such as SGS, for quality; the Ministry of Coal introduced third-party sampling at the loading end in 2015 to check the quality of coal supplied; and washeries such as Bhatia Energy &amp; Coal Benefication use heavy media cyclones and flotation to cut ash, selling the result to traders among others.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 646
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal can be imported freely under Open General Licence, with each import registered on a portal since December 2020; GST on coal, 5% plus ₹400 a tonne of cess, became a single rate from 22 Sep 2025.",
+   "body_html": "<p><b>Imports.</b> India's Foreign Trade Policy makes coal freely importable, the Ministry of Coal's annual report states, but since December 2020 its status has been \"Free subject to compulsory registration in Coal Import Monitoring System (CIMS) Portal\", so each consignment is registered before it arrives. The Ministry has also built an import data system to track imports, under an inter-ministerial committee on import substitution formed on 29 May 2020. Its stated aim, in the same chapter, is that no import other than the very essential should happen. For traders whose business is imported coal, that policy direction is the main rule to follow.</p><p><b>Domestic supply.</b> Coal India and Singareni sell most coal at notified prices under long-term linkages and auction the rest. The linkage auctions for the non-regulated sector had booked 191.3 million tonnes a year in eight tranches, and e-auctions allocated 66.25 million tonnes in Apr–Dec 2025 at a 38% premium (Ministry of Coal). These rules decide how much domestic coal a trader can buy and at what price.</p><p><b>Taxes.</b> Coal attracted 5% GST plus a compensation cess of ₹400 a tonne before the GST Council's rate changes; the Council recommended ending the cess and merging it into the GST rate, and said there is no additional burden, in its answers on the 56th meeting (3 Sep 2025). The changes applied from 22 Sep 2025. The GST Council's answer does not state the new rate, and FinLit holds no official customs duty schedule for coal, so neither is quoted here. For a trader the GST is collected from the buyer, but the cess, levied per tonne, weighed most on low-priced coal.</p><p><b>Government schemes.</b> FinLit's scheme table names no central scheme for this sub-industry, and none of the companies' filings in FinLit's sources describes one.</p><p><b>Listing rules.</b> Anmol India is listed on the NSE and BSE and reports quarterly under SEBI's Listing Obligations and Disclosure Requirements Regulations, 2015; Reetech International is listed on BSE's SME platform. Anmol India's annual report states it has issued no debt instruments, so it has no credit rating to disclose.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that shape coal trading</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Coal importable under Open General Licence by consumers</td><td>Current import policy (Ministry of Coal)</td><td>Every importer, users and traders alike</td></tr><tr><td>Compulsory registration of imports on the Coal Import Monitoring System portal</td><td>From December 2020</td><td>Every coal import consignment</td></tr><tr><td>Third-party sampling of coal at the loading end</td><td>Introduced 2015</td><td>Buyers of Coal India and Singareni coal</td></tr><tr><td>GST: 5% plus a cess of ₹400 a tonne replaced by a single GST rate</td><td>From 22 Sep 2025</td><td>Every coal sale</td></tr><tr><td>Linkage auctions for the non-regulated sector</td><td>191.3 million tonnes a year booked in eight tranches (Ministry of Coal)</td><td>Industrial users who might otherwise buy from traders</td></tr><tr><td>SEBI listing regulations, 2015</td><td>In force</td><td>Anmol India (NSE and BSE), Reetech International (BSE SME platform)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 344
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anmol India trades at <span class=\"lv\" data-lv=\"c:ANMOL:pe_ttm:1\">4.0</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:ANMOL:pb:2\">0.47</span>× book on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; its shares moved <span class=\"lv\" data-lv=\"c:ANMOL:return_1y:2s\">−22.82</span>% over the year, and no company here is large enough for a median.",
+   "body_html": "<p><b>The one company.</b> <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a> is worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>: 4.0× its last four quarters' profit attributable to shareholders, ₹14.71 Cr, and 0.47× its book value. It paid no dividend, so its yield is 0.0%. Its return on equity is 11.54%. Against its own record, the shares moved −22.82% over the year, −10.22% over six months and −25.52% over three months, and stand 44.27% below their 52-week high. FinLit holds no past P/E series for it, so the report cannot place today's multiple against its own history. Its P/E is on the report's one basis, the market value over the last four quarters' profit; FinLit's screener shows the same figure.</p><p><b>Medians and breadth.</b> FinLit's medians and its count of how many shares rose and fell cover the companies worth ₹100 Cr or more, and none is in this sub-industry, so there is no median P/E, P/B or return and no rose-or-fell count for the group; Anmol India's own figures are all there is. The unlisted traders have no share price, and so no valuation.</p><p><b>Owners.</b> Anmol India's promoters held 50.2% at both 30 Jun and 30 Sep 2026; foreign institutions came in with 1.05%, and the public's share fell from 49.8% to 48.74%. The share of the promoters' holding that is pledged, given as security for loans, rose from 38.28% to 49.81% in the quarter. At Kabra Commercial the promoters held 65.64% and the public 34.36%, with no pledge and no change; FinLit's data hold no Jun 2026 filing for Reetech International. Domestic institutions held nothing in either company with figures.</p><p><b>Fund flows.</b> NSDL reports foreign portfolio investment only by sector. In the Oil, Gas &amp; Consumable Fuels sector as a whole, of which these traders are a tiny part, FPIs sold a net ₹7,731 Cr from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 2 fortnights and selling in 4; their holdings were worth ₹4,46,158 Cr at 15 Dec 2026. These are the sector's figures, not the sub-industry's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Anmol India's price figures (prices of 23 Dec 2026)</caption><thead><tr><th>Measure</th><th>Figure</th><th>What it compares</th></tr></thead><tbody><tr><td>Market value</td><td>₹59 Cr</td><td>The sub-industry's whole value</td></tr><tr><td>P/E</td><td>4.0×</td><td>Value over the last four quarters' profit (₹14.71 Cr)</td></tr><tr><td>P/B</td><td>0.47×</td><td>Value over book value</td></tr><tr><td>Dividend yield</td><td>0.0%</td><td>No dividend for FY26</td></tr><tr><td>Return, 1 year</td><td>−22.82%</td><td>Price change, without dividends</td></tr><tr><td>Return, 6 months</td><td>−10.22%</td><td>Price change</td></tr><tr><td>Return, 3 months</td><td>−25.52%</td><td>Price change</td></tr><tr><td>Below 52-week high</td><td>44.27%</td><td>Distance from the year's top</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding, Jun 2026 to Sep 2026 (%)</caption><thead><tr><th>Company</th><th>Promoters</th><th>Foreign institutions</th><th>Domestic institutions</th><th>Public</th><th>Promoter shares pledged</th></tr></thead><tbody><tr><td>Anmol India</td><td>50.2 → 50.2</td><td>0.0 → 1.05</td><td>0.0 → 0.0</td><td>49.8 → 48.74</td><td>38.28 → 49.81</td></tr><tr><td>Kabra Commercial</td><td>65.64 → 65.64</td><td>0.0 → 0.0</td><td>0.0 → 0.0</td><td>34.36 → 34.36</td><td>0.0 → 0.0</td></tr><tr><td>Reetech International</td><td>No Jun 2026 filing in FinLit's data</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 335
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A trader's risks are thin margins, working capital, the rupee, a few customers and policy: Anmol India's operating margin was 0.4% in Jul–Sep 2025, and 49.81% of its promoters' shares were pledged at 30 Sep 2026.",
+   "body_html": "<p>Each risk below names the figures that show it and the companies most exposed, as the data show them.</p><h3>Thin margins and price swings</h3><p>On margins of one or two per cent, a small move in coal prices or freight can wipe out a quarter's profit. Anmol India's operating margin was 0.4% in Jul–Sep 2025 and its net profit ₹0.1 Cr; in FY25 its yearly margin fell to 1.2% and profit to ₹7 Cr. Coal is a commodity whose prices have swung widely in the past, the Yashvi Group's rating agency noted. The listed trader is the most exposed, with the thinnest margin of the companies here.</p><h3>Working capital and debt</h3><p>Traders pay for coal before they are paid for it. Anmol India's operations used ₹120.1 Cr of cash in FY25, met by ₹118.7 Cr of new financing, and its receivables rose to 24 days in FY26. Its finance costs, ₹13.0 Cr in FY26, took most of its ₹19 Cr operating profit. Coalsale Company waits longer, an average 147 days in FY25, though its rating agency calls its clients reputed. A tightening of bank lines would reach the traders first.</p><h3>The rupee and interest rates</h3><p>Imported coal is priced in dollars. The rupee was 92.65 to the US dollar on 22 Dec 2026, 2.8% weaker than the 90.09 of 31 Dec 2025 (FBIL). Anmol India's annual report says it is exposed to foreign exchange risk and uses futures contracts to offset adverse movements. The repo rate rose 0.75 of a point to 6.0% over the year to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> (RBI), which raises the cost of the working capital loans every trader here depends on.</p><h3>A few customers</h3><p>Trading revenue often rests on few buyers. The top five customers took 95.62% of Sunshine Coalmin's sales and 98.37% of Yashvi Coal and Minerals' in FY26, their rating agency wrote, so losing one would cut volumes sharply. Anmol India describes a wider base across steel, cement, sponge iron and other industries, but its filings in FinLit's sources give no customer shares. Among the companies with figures, the two Yashvi Group traders are the most concentrated.</p><h3>Policy, pledges and small size</h3><p>The government's stated aim is to cut non-essential coal imports, and non-coking imports fell from 205.72 million tonnes in FY24 to 180.04 million tonnes in FY26. Anmol India's promoters had pledged 49.81% of their shares at 30 Sep 2026, up from 38.28%; a pledge can force a sale if the price falls. Reetech International recorded no revenue from operations in FY26 and is turning towards land and real estate.</p><p><b>Sustainability disclosures.</b> What the traders disclose is set by the Companies Act, 2013 and its rules, as their annual reports apply them. Anmol India's annual report for FY26 says it has a corporate social responsibility (CSR) committee, set up under the Act and its CSR Rules of 2014; the committee met 6 times in FY26, and the company spends on CSR activities under its CSR policy; it also states that, as its operations are not energy intensive, the Act's particulars on conservation of energy and technology absorption do not apply to it. The same report names stricter emission norms and the shift to renewable energy among its long-term threats. FinLit does not yet hold these companies' business responsibility and sustainability reports (SEBI BRSR) or any emissions figure for them.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 556
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anmol India's Oct–Dec 2026 results, due by mid-February 2027 will show whether its operating margin, 1.8% in Jul–Sep 2026, holds; the Ministry of Coal's monthly statistics show industrial demand first.",
+   "body_html": "<p>The figures that will show where the sub-industry is heading arrive in a known order. Anmol India's Oct–Dec 2026 results, due by mid-February 2027 under SEBI's listing rules, will show its revenue against the ₹266.5 Cr of Jul–Sep 2026 and its operating margin against 1.8%; its shareholding pattern for Dec 2026, due in January, will show whether the promoters' pledge, 49.81% at Sep 2026, has moved. The Ministry of Coal publishes its monthly statistics early each month: dispatch to the non-regulated sector, 144.29 million tonnes in Apr–Nov 2026, is the measure of the traders' customers. Its import table, last showing 122.38 million tonnes for Apr–Sep 2026, shows whether imports keep falling. The rupee, 92.65 to the dollar on 22 Dec 2026, and the RBI's repo rate, 6.0%, set the cost of imported coal and of the loans that pay for it. Exchange disclosures of insider and substantial-acquisition trades are not yet in FinLit's data. This is a list of dates and measures, not a forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch next</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Anmol India's Oct–Dec 2026 results</td><td>Revenue (last: ₹266.5 Cr) and operating margin (last: 1.8%)</td><td>By mid-February 2027</td></tr><tr><td>Ministry of Coal monthly statistics</td><td>Dispatch to the non-regulated sector (last: 144.29 million tonnes, Apr–Nov 2026)</td><td>Early each month</td></tr><tr><td>Ministry of Coal import table</td><td>Non-coking coal imports (last: 90.61 million tonnes, Apr–Sep 2026)</td><td>As the Ministry updates it</td></tr><tr><td>Anmol India's shareholding for Dec 2026</td><td>Promoter pledge (last: 49.81%)</td><td>January 2027</td></tr><tr><td>FBIL reference rate and RBI policy</td><td>Rupee (last: 92.65) and repo rate (last: 6.0%)</td><td>Daily; at each policy meeting</td></tr><tr><td>Unlisted traders' next rationales</td><td>Income of Sunshine Coalmin and Yashvi Coal and Minerals (last: FY26)</td><td>When published</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 165
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Anmol India</a>, worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr (prices of 23 Dec 2026), is the one listed trader with figures; four unlisted companies in and around coal trading follow, led by Sunshine Coalmin with ₹833.57 Cr of FY26 income.",
+   "body_html": "<p>Every listed company FinLit holds in the sub-industry has a snapshot, then the two listed names it holds only shareholding for, then the unlisted companies with published figures, largest first by income. No listed company worth ₹10,000 Cr or more is placed here, so there is no table of the next largest. Market values and ratios are FinLit's of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>.</p><h3>Anmol India</h3><p><b>What it does.</b> A coal importer and trader, established in 1998 and registered in Ludhiana, Punjab, listed on the NSE and BSE. Its annual report for FY26 describes sourcing, shipping, port handling, customs clearance, inland transport, warehousing and last-mile delivery from more than 100 locations; its website names US steam coal landed at Kandla and Tuna ports, other imported coal and petroleum coke, and a separate trade in sponge iron and billets from Odisha and West Bengal. It has no subsidiary, associate or joint venture.</p><p><b>Its results.</b> Revenue was ₹266.5 Cr in Jul–Sep 2026, up 16.7% on a year earlier and down 41.5% on Apr–Jun 2026; operating profit ₹4.7 Cr (a 1.8% margin) and net profit ₹3.3 Cr, standalone. In FY26 it took in ₹1,417 Cr and earned ₹11 Cr, against ₹1,274 Cr and ₹7 Cr in FY25.</p><p><b>Its ratios.</b> Worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr, 100.0% of the sub-industry; P/E <span class=\"lv\" data-lv=\"c:ANMOL:pe_ttm:1\">4.0</span>×, P/B <span class=\"lv\" data-lv=\"c:ANMOL:pb:2\">0.47</span>×, ROE 11.54%, ROCE 18.57%, debt 1.32× equity on FinLit's screener, no dividend; its shares moved <span class=\"lv\" data-lv=\"c:ANMOL:return_1y:2s\">−22.82</span>% over the year.</p><p><b>What stands out.</b> Cash. Its operations used ₹120.1 Cr in FY25 and brought in ₹15.6 Cr in FY26, and its borrowings were ₹197.3 Cr at 31 Mar 2026 against cash of ₹127.1 Cr. Its promoters, who hold 50.2%, had pledged 49.81% of their shares at 30 Sep 2026. Its annual report says it hedges currency with futures contracts. Its accounts show letters of credit as a contingent liability and trade payables owed against letters of credit. <a class=\"kd-lk2\" href=\"/stocks/ANMOL\">Open the Anmol India company report</a>.</p><h3>Kabra Commercial</h3><p>Kabra Commercial (BSE 539393) is placed in Trading - Coal by the shareholding data FinLit holds, and FinLit's Quick view of 11 Dec 2026 counted it among the 3 listed coal traders. FinLit's company figures hold no market value or results for it, and FinLit's sources do not describe its business. Its shareholding pattern shows promoters with 65.64% and the public with 34.36% at both 30 Jun and 30 Sep 2026, with no promoter shares pledged and no institutional holders. It is outside every count and sum in this report until FinLit's company data hold it.</p><h3>Reetech International</h3><p>Reetech International (BSE SME 543617), registered in Raipur, Chhattisgarh, calls itself a recognised trader of imported coal working from Gangavaram and other ports, with coal from Indonesia, South Africa, Australia and India for power, steel and rolling mills, in its annual report for FY26. It also buys Indian coal in the e-auctions of Coal India's subsidiaries and Singareni. The same report says it recorded no revenue from operations in FY26, began trading agricultural land, and that its board proposed on 25 Aug 2026 to add real estate, logistics parks and warehousing to its objects; it changed its name from Reetech International Cargo and Courier Limited in April 2025. FinLit's company data hold no market value or results for it, and no Jun 2026 shareholding filing.</p><h3>Sunshine Coalmin</h3><p>A private Surat company, incorporated in 2020, that trades coal and salt and imports coal from countries such as Indonesia, mainly for Gujarat, Infomerics Ratings wrote on 3 Sep 2026. Its income was ₹833.57 Cr in FY26 (provisional), up from ₹549.97 Cr in FY25, with EBITDA of ₹42.42 Cr and profit after tax of ₹21.50 Cr; its tangible net worth was ₹73.99 Cr and its debt ₹20.71 Cr at 31 Mar 2026. Its top five customers took 95.62% of its sales. With Yashvi Coal and Minerals it forms the Yashvi Group, managed by Paresh Khandelwal, which reported ₹1,215.01 Cr of combined income and ₹40.56 Cr of profit. It is unlisted and has no share price. <a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/sunshine-coalmin-private-limited\">Source: Infomerics Ratings, 3 Sep 2026</a>.</p><h3>Yashvi Coal and Minerals</h3><p>A private Surat company, incorporated in 2015, that trades and distributes imported steam non-coking coal, mainly to government entities in Gujarat; its clients include Gujarat Narmada Valley Fertilizers &amp; Chemicals and Gujarat Industries Power, its rating agency wrote. Its income rose from ₹297.80 Cr in FY25 to ₹381.44 Cr in FY26 (provisional), at an EBITDA margin of 2.69%, and its profit after tax from ₹5.01 Cr to ₹19.06 Cr; its tangible net worth was ₹40.39 Cr. Its top five customers took 98.37% of its sales in FY26. It is part of the Yashvi Group with Sunshine Coalmin and has no share price. <a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/yashvi-coal--minerals-private-limited\">Source: Infomerics Ratings, 3 Sep 2026</a>.</p><h3>Bhatia Energy &amp; Coal Benefication</h3><p>A coal washery at Bilaspur, Chhattisgarh, with an installed capacity of 1.25 MTPA, which started commercial operations in Jul–Sep 2025 and washes raw coal with heavy media cyclones and flotation to cut its ash, Infomerics wrote on 1 Dec 2026. It sells the washed coal to sponge iron makers, power plants, cement units, boiler operators and coal traders. In FY26, its first year of work, it reported ₹138.68 Cr of income, an EBITDA margin of 4.17% and profit after tax of ₹1.38 Cr. Promoters linked to the Agrasen Group have taken a strategic stake. It is unlisted and has no share price. <a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/bhatia-energy-and-coal-benefication-private-limited\">Source: Infomerics Ratings, 1 Dec 2026</a>.</p><h3>Coalsale Company</h3><p>A Kolkata company, incorporated in 1997 and promoted by Rajesh Kumar Kabra, that handles coal for others: coal liaisoning, rail logistics and quality checks for domestic and imported coal, for cement, power, steel and other industries, Infomerics wrote on 23 Feb 2026. It does not own the coal, which is why its margins are of another order: income of ₹129.47 Cr in FY25, up from ₹106.18 Cr, at an EBITDA margin of 19.51%, and profit after tax of ₹27.05 Cr; it took in ₹120.05 Cr in Apr–Dec 2025 and had an unexecuted order book of ₹434.82 Cr at 31 Dec 2025. Its average collection period was 147 days. It has no share price. <a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/coalsale-company-limited\">Source: Infomerics Ratings, 23 Feb 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1020
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "Questions",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Anmol India took in ₹1,417 Cr in FY26 and India imported 246.37 million tonnes of coal that year; eight common questions on the coal traders, answered from the sections above.",
+   "body_html": "<details><summary>Which companies are in Trading - Coal?</summary><p>FinLit's company figures of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> hold one, Anmol India, worth ₹<span class=\"lv\" data-lv=\"c:ANMOL:market_cap:0\">59</span> Cr. Its shareholding data also name Kabra Commercial and Reetech International, for which it holds no market value or results. Unlisted traders such as Sunshine Coalmin, with ₹833.57 Cr of FY26 income, are of a similar size.</p></details><details><summary>How does a coal trader make money?</summary><p>By buying coal, mostly imported, and selling it delivered to factories for a little more. Anmol India kept ₹4.7 Cr of operating profit from ₹266.5 Cr of revenue in Jul–Sep 2026, a 1.8% margin; its yearly margin has been between 1.2% and 2.1% since FY22.</p></details><details><summary>How did Anmol India do in the latest quarter?</summary><p>Its revenue was ₹266.5 Cr in Jul–Sep 2026, up 16.7% on a year earlier and down 41.5% on Apr–Jun 2026, and its net profit ₹3.3 Cr against ₹0.1 Cr a year earlier. The figures are its standalone results, the only set it files.</p></details><details><summary>Who buys coal from traders?</summary><p>Industry rather than power stations: steel, cement, sponge iron, paper, chemicals, textiles and brick kilns, as Anmol India describes its customers. Coal dispatched to these non-regulated users rose 16.93% to 144.29 million tonnes in Apr–Nov 2026, the Ministry of Coal reports.</p></details><details><summary>How much coal does India import?</summary><p>246.37 million tonnes in FY26, of which 180.04 million tonnes non-coking coal and 66.33 million tonnes coking coal, and 122.38 million tonnes in Apr–Sep 2026 (provisional), the Ministry of Coal reports. The Ministry lists coal traders among the importers of non-coking coal.</p></details><details><summary>How much debt do the traders carry?</summary><p>Anmol India had ₹197.3 Cr of borrowings against ₹119.0 Cr of equity and ₹127.1 Cr of cash at 31 Mar 2026. The unlisted Yashvi Group's gearing was 0.18× at the same date, its rating agency wrote.</p></details><details><summary>What is Anmol India's valuation?</summary><p>It trades at 4.0× its last four quarters' profit of ₹14.71 Cr and 0.47× book on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, pays no dividend, and its shares moved −22.82% over the year. No company here is worth ₹100 Cr or more, so there is no group median.</p></details><details><summary>What tax applies to coal?</summary><p>Until 21 Sep 2025 coal carried 5% GST plus a compensation cess of ₹400 a tonne; from 22 Sep 2025 the cess ended and was merged into the GST rate, the GST Council said in its answers of 3 Sep 2025.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 396
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms used in this report, from steam coal and e-auctions to letters of credit and cash conversion, in plain English.",
+   "body_html": "<dl><dt>Coal trader</dt><dd>A company that buys coal it does not mine, at home or abroad, and sells it delivered to users.</dd><dt>Non-coking (steam) coal</dt><dd>Coal burnt for heat in power plants, kilns and boilers; the grade traders mostly import.</dd><dt>Coking coal</dt><dd>Coal used to make coke for steel blast furnaces; imported mostly by steel makers themselves.</dd><dt>Non-regulated sector (NRS)</dt><dd>Coal users other than power utilities: cement, steel, sponge iron, captive power and others.</dd><dt>E-auction</dt><dd>Coal India's online sale of coal outside long-term linkages, often at a premium over the notified price.</dd><dt>Linkage</dt><dd>A long-term right to buy a set quantity of coal from Coal India or Singareni.</dd><dt>Coal Import Monitoring System (CIMS)</dt><dd>The government portal on which every coal import must be registered.</dd><dt>Letter of credit</dt><dd>A bank's promise to pay a supplier, the usual way traders pay for imported coal.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Cash conversion</dt><dd>Cash from operations as a share of net profit: how much of the profit came in as cash.</dd><dt>Price to earnings (P/E) and price to book (P/B)</dt><dd>The market value over the last four quarters' profit attributable to shareholders, and over book value.</dd><dt>Rating rationale</dt><dd>A credit rating agency's published reasons for a rating, often the only free source of an unlisted company's figures.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 230
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span> for the one listed trader it holds; unlisted figures are from Infomerics Ratings press releases, and official figures from the Ministry of Coal and the GST Council.",
+   "body_html": "<p><b>Gaps in FinLit's data.</b> Read the figures here with these gaps in mind. FinLit's company figures hold one of the sub-industry's listed companies, Anmol India; the two others its shareholding data name, Kabra Commercial and Reetech International, have no market value or results in FinLit's data, and FinLit holds no Jun 2026 shareholding filing for Reetech International. FinLit's stored results give five quarters (Jul–Sep 2025 to Jul–Sep 2026) and five years (FY22 to FY26) for Anmol India only. FinLit holds no tonnes sold or margin per tonne for any trader, no official series of imported coal prices or freight, no customs duty schedule for coal, no BRSR sustainability figures and no insider or substantial-acquisition trades; each gap is named where it matters and listed at the end.</p><p><b>What the figures cover.</b> This report covers the companies FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Trading - Coal. FinLit's company figures hold 1 of them, in FinLit's data of 23 Dec 2026: Anmol India (NSE ANMOL). Its market value, P/E, P/B, dividend yield and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; returns are price changes without dividends. ROE, ROCE, debt to equity, operating margin and sales and profit growth are FinLit's screener figures of the same date. FinLit's shareholding data also name Kabra Commercial and Reetech International in the sub-industry, and FinLit's Quick view of 11 Dec 2026 counted 3 listed companies; FinLit's company figures hold no market value or results for those two, so they are outside every count, sum and median and appear only in the ownership table and their snapshots. Medians and rose/fell counts cover the companies worth ₹100 Cr or more; none is here, so none is given. No company sits inside another's results and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is operating profit as a share of revenue. Net profit is net profit attributable to shareholders, the basis earnings per share are quoted on. Anmol India's results are its standalone statements: it files no consolidated set, having no subsidiary. The quarterly sums cover 1 company in FinLit's data of 23 Dec 2026. Balance sheet and cash-flow lines are FinLit's stored statements for FY22 to FY26; cash conversion, receivable and inventory days, net debt and the effective tax rate are worked out from those stored rows only.</p><p><b>P/E.</b> FinLit's P/E is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations. For Anmol India that is Oct–Dec 2025 to Jul–Sep 2026.</p><p><b>Unlisted players.</b> Sunshine Coalmin, Yashvi Coal and Minerals, Bhatia Energy &amp; Coal Benefication and Coalsale Company are private companies; their figures are as they reported them in their Infomerics Ratings press releases, with the period given, have no share price and are in no listed sum. Sunshine Coalmin's and Yashvi Coal and Minerals' standalone figures are given separately; their combined Yashvi Group figure is the rating agency's own and is never added to theirs. Coalsale Company and Bhatia Energy &amp; Coal Benefication work beside the traders (coal handling, and coal washing) and are shown for the value chain, not as traders. Saurashtra Fuels, which Infomerics also rates, makes metallurgical coke and is left out. Other rating agencies' rationales were not read for this report.</p><p><b>Company filings.</b> What Anmol India and Reetech International do, their customers, products, ports, risks and statements are from their own annual reports for FY26 and Anmol India's website, read on 23 Dec 2026, and are given as their statements; figures in those documents that FinLit's data do not hold are not quoted. Official figures are the Ministry of Coal's and the GST Council's; the November 2026 statistics and the annual report chapter were read for FinLit's Coal report on 22 Dec 2026 and are cited from the same documents. For the wider industry see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/consumable-fuels?view=full\">Consumable Fuels industry report</a>. FinLit describes; it makes no forecast and no recommendation.</p><h4>Sources</h4><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/index.php/major-statistics/production-and-supplies\">Ministry of Coal, production and supplies page</a>: coal imports FY22 to Apr–Sep 2026, coal production FY25 and the import policy (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-12/msg-nov26.pdf\">Ministry of Coal, monthly statistics for November 2026</a>: dispatch by sector and power generation by fuel (published December 2026; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap3AnnualReport2026en.pdf\">Ministry of Coal, annual report 2025-26, chapter 3</a>: third-party sampling of coal (published February 2026; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://coal.gov.in/sites/default/files/2026-02/chap10AnnualReport2026en.pdf\">Ministry of Coal, annual report 2025-26, chapter 10</a>: e-auctions, linkage auctions, transport shares and the CIMS rule (published February 2026; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf\">GST Council</a>: answers on the decisions of the 56th meeting (3 Sep 2025; page read 23 Dec 2026)</li><li>Anmol India, annual report for FY26, and its website (AGM of 26 Sep 2026; page read 23 Dec 2026)</li><li>Reetech International, annual report for FY26 (board report of 25 Aug 2026; page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/sunshine-coalmin-private-limited\">Infomerics Ratings, Sunshine Coalmin</a> and <a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/yashvi-coal--minerals-private-limited\">Yashvi Coal and Minerals</a>: press releases of 3 Sep 2026 (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/bhatia-energy-and-coal-benefication-private-limited\">Infomerics Ratings, Bhatia Energy &amp; Coal Benefication</a>: press release of 1 Dec 2026 (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.infomerics.com/pressrelease/coalsale-company-limited\">Infomerics Ratings, Coalsale Company</a>: press release of 23 Feb 2026 (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnights 16–30 Sep 2026 to 1–15 Dec 2026 (published 15 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fbil.org.in\">FBIL</a> and <a class=\"kd-lk2\" href=\"https://www.rbi.org.in\">RBI</a>: rupee reference rate of 22 Dec 2026 and repo rate of 23 Dec 2026 (page read 23 Dec 2026)</li><li>FinLit company data: market values and ratios of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; results to Jul–Sep 2026; stored statements FY22–FY26; shareholding at 30 Sep 2026 (page read <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>)</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so there is no split of it into smaller parts; its place in its industry is shown instead, with links to the industry report</li><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit's sources publishes the organised or listed share of coal trading or a count of all coal traders, listed and unlisted; the rating rationales describe the business as highly fragmented without a figure</li><li><b>Capacity and its use</b>: Coal traders own no mines or plants whose capacity limits their sales (Anmol India's fixed assets were a small fraction of its revenue in FY26); what limits them is working capital, covered in the balance sheet section</li><li><b>Unit economics</b>: FinLit's sources give no tonnes sold or margin per tonne for the listed traders, and FinLit's KPI registry does not read sales volumes for this sub-industry yet (UPGRADE-PLAN layer L1a); the report works out no per-tonne figure</li><li><b>Mid-size and new listings</b>: FinLit's company data hold no market value, results or listing date for the two smaller listed names, Kabra Commercial and Reetech International, so no mid-size or newly listed company can be shown with its figures; they wait for FinLit's company store to hold them</li><li><b>Named mid-size companies</b>: The sub-industry has one listed company with figures in FinLit's data, so there is no company beyond the top 15 to profile; every company it holds has a snapshot</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition (SAST) disclosures are not in FinLit's data yet; they come with plan A10</li><li><b>Government schemes</b>: FinLit's scheme table names no central scheme for this sub-industry, and no official scheme page for coal trading is in its sources</li><li><b>ESG operating measures</b>: FinLit does not yet hold BRSR operating measures (emissions, energy, water, safety) for any company of this sub-industry; they wait for the BRSR data in the fact builder</li><li><b>The sub-industry's own measures</b>: FinLit's KPI registry has no values for Trading - Coal yet: it lists capacity utilisation, installed capacity, production and sales volume and has read none (the registry's task, UPGRADE-PLAN layer L1a)</li><li><b>Industry KPI table per company</b>: FinLit's KPI registry has read no KPI value for any company of Trading - Coal yet, so the KPI table shows each KPI as not read with its reason (the registry's task, UPGRADE-PLAN layer L1a)</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1405
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A coal trader buys coal it does not mine"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs in four steps"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the top company holds 100.0% of it"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is a small part of that industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "180.04 million tonnes were non-coking (steam) coal and 66.33 million tonnes coking coal"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Its revenue went from ₹1,059 Cr in FY22"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "144.29 million tonnes to the non-regulated sector"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India produced 1,047.523 million tonnes of coal in FY25"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "came primarily from trading Indonesian steam coal"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "In Jul–Sep 2026 Anmol India took in ₹266.5 Cr of revenue from operations"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue was ₹266.5 Cr in Jul–Sep 2026, 16.7% more than"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "and no company fell or made a loss"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the strongest quarter was Apr–Jun 2026"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the report for its AGM of 26 Sep 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "earns a return on equity of 11.54%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "its combined income rose 43.32%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Sunshine Coalmin, with ₹833.57 Cr of income in FY26"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "across the last five quarters, and was 1.8% in Jul–Sep 2026"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The yearly margin was 2.1% in FY22"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its revenue fell and its margin narrowed together"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "at a premium of 38% over the notified price"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Railways carried 55% of Coal India"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Anmol India carried ₹197.3 Cr of borrowings on ₹119.0 Cr of equity"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Anmol India's borrowings were ₹197.3 Cr at 31 Mar 2026"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "it was 138.1% of net profit"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Anmol India spent ₹0.4 Cr on fixed assets in FY26"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "fell to ₹1,274 Cr in FY25 and rose to ₹1,417 Cr in FY26"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "with effect from 25 Apr 2025"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "income came primarily from Indonesian steam coal"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "third-party sampling at the loading end"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "since December 2020 its status has been"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Coal attracted 5% GST plus a compensation cess of ₹400 a tonne"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "profit attributable to shareholders, ₹14.71 Cr"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "over six months and −25.52% over three months"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "rose from 38.28% to 49.81% in the quarter"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "FPIs sold a net ₹7,731 Cr"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the committee met 6 times in FY26"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "The rupee was 92.65 to the US dollar"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Anmol India's operating margin was 0.4% in Jul–Sep 2025"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by mid-February 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so there is no split of it into smaller parts; its place in its industry is shown instead, with links to the industry report"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's sources publishes the organised or listed share of coal trading or a count of all coal traders, listed and unlisted; the rating rationales describe the business as highly fragmented without a figure"
+  },
+  "capacity": {
+   "status": "not_applicable",
+   "reason": "Coal traders own no mines or plants whose capacity limits their sales (Anmol India's fixed assets were a small fraction of its revenue in FY26); what limits them is working capital, covered in the balance sheet section"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no tonnes sold or margin per tonne for the listed traders, and FinLit's KPI registry does not read sales volumes for this sub-industry yet (UPGRADE-PLAN layer L1a); the report works out no per-tonne figure"
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "FinLit's company data hold no market value, results or listing date for the two smaller listed names, Kabra Commercial and Reetech International, so no mid-size or newly listed company can be shown with its figures; they wait for FinLit's company store to hold them"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has one listed company with figures in FinLit's data, so there is no company beyond the top 15 to profile; every company it holds has a snapshot"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition (SAST) disclosures are not in FinLit's data yet; they come with plan A10"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's scheme table names no central scheme for this sub-industry, and no official scheme page for coal trading is in its sources"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold BRSR operating measures (emissions, energy, water, safety) for any company of this sub-industry; they wait for the BRSR data in the fact builder"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry has no values for Trading - Coal yet: it lists capacity utilisation, installed capacity, production and sales volume and has read none (the registry's task, UPGRADE-PLAN layer L1a)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry has read no KPI value for any company of Trading - Coal yet, so the KPI table shows each KPI as not read with its reason (the registry's task, UPGRADE-PLAN layer L1a)"
+  }
+ }
+}

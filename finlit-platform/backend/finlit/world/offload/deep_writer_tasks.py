@@ -55,6 +55,10 @@ async def export_deep_writer(conn: Any, limit: Optional[int] = None, meta: Optio
     docs = [] if limit is not None else await plan(conn)
     body = {"task": D.TASK, "asOf": date.today().isoformat(), "mode": "model" if limit is None else "none", "promptVersion": D.PROMPT_VERSION,
             "docs": docs, "symbols": len(docs), **(meta or {})}
+    if limit is None and not docs:
+        # nothing to write this week (every rank a session's or deep, no rewrite due, every shadow doc written): the runner records the run as
+        # skipped (client.run, #1943) before it loads the model, never an empty "ok" that would read as the week's results
+        body["nothing"] = "no doc to write this week: the queue is empty, no rewrite is due and every shadow doc is written"
     return gzip.compress(json.dumps(body, ensure_ascii=False).encode(), compresslevel=6, mtime=0), {"symbols": len(docs), "days": 1}
 
 

@@ -27,7 +27,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 # only when exactly one matches.
 INDUSTRIES: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((doc_id, name, re.compile(p, re.I)) for doc_id, name, p in (
     ("A-I-financial-services--banks", "Banks",
-     r"\b(?:banks?|banking|bankers?|lenders?|psu banks?|public sector banks?|private (?:sector )?banks?|state[- ]run banks?|state banks?)\b"),
+     # WRITER PR 1 (26 Dec 2026): a bank product a saver holds ("a bank fixed deposit", "bank FD rates", "a savings account") is not the banking
+     # industry: Q23 (a REIT's payouts against a bank FD) read the Banks report
+     r"\b(?:banks?|banking|bankers?|lenders?|psu banks?|public sector banks?|private (?:sector )?banks?|state[- ]run banks?|state banks?)\b"
+     r"(?!\s+(?:fixed\s+deposits?|fds?|f\.d\.|term\s+deposits?|recurring\s+deposits?|rds?|savings|accounts?|deposit\s+rates?|interest\s+rates?|locker))"),
     ("A-I-information-technology--it-software", "IT - Software",
      r"\b(?:it (?:services|companies|firms|sector|industry|majors|stocks|names|players)|software (?:services|companies|exporters|firms)|indian it|"
      r"tech services|it outsourc\w*)\b"),
@@ -80,7 +83,11 @@ WIDE: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((doc_id, name, re.compile(
 # What a question about an industry with no company named asks of it (why, how it is doing, its figures): its doc is read first.
 SECTOR_ASK = re.compile(r"\b(?:why|what drove|driv\w*|reasons?|behind|jump\w*|surg\w*|soar\w*|fell|fall\w*|drop\w*|declin\w*|ris(?:e|es|ing|en)|rose|"
                         r"slump\w*|outlook|trends?|doing|perform\w*|demand|margins?|profits?|earnings|sales|revenues?|growth|exports?|imports?|"
-                        r"prices?|capacity|orders?|state of|happening|how (?:is|are|was|were|has|have|did|do|does))\b", re.I)
+                        r"prices?|capacity|orders?|state of|happening|how (?:is|are|was|were|has|have|did|do|does)|"
+                        # WRITER PR 1 (26 Dec 2026): "Explain the aerospace and defence sector and the companies in it" (O2) reads the same doc as
+                        # "Explain India's defence and aerospace sector: the listed companies, what drives their orders" (Q7)
+                        r"explain\w*|overview|tell me about|introduc\w*|(?:listed|key|main|major|leading) (?:companies|players|names)|"
+                        r"companies in (?:it|this|the (?:sector|industry)))\b", re.I)
 
 
 # The industry word used for the group ("banks", "bank profits", "the steel sector"), not inside one company's name ("HDFC Bank", "Tata Steel").
@@ -104,7 +111,9 @@ SUM = re.compile(r"\b(?:combined|total|together|aggregate|overall|collective(?:l
 # The measures the Key highlights bullets state, by the bullet's own label (its bold first words) and the words a question uses for them.
 MEASURES: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)) for label, p in (
     ("profit", r"\b(?:net )?profits?\b|\bearn(?:ed|ings|s)?\b|\bpat\b|\bbottom line\b"),
-    ("income", r"\brevenues?\b|\bincome\b|\bsales\b|\bturnover\b|\binterest earned\b|\bnii\b|\btop line\b"),
+    ("income", r"\brevenues?\b|(?<!net interest )\bincome\b|\bsales\b|\bturnover\b|\binterest earned\b|\btop line\b"),
+    # M6-07 (B3, 23 Dec 2026): a bank's net interest income is not its income line (interest earned, total income): its own measure
+    ("nii", r"\bnet interest income\b|\bnii\b"),
     ("size", r"\bmarket (?:value|cap(?:itali[sz]ation)?)\b|\bworth\b|\bhow (?:big|large)\b|\bsize\b"),
     ("loans", r"\bloans?\b|\bcredit\b|\bdeposits?\b|\badvances\b"),
     ("npa", r"\bnpas?\b|\bnon[- ]performing\b|\basset quality\b|\bbad loans\b"),
@@ -117,7 +126,12 @@ STATES: Dict[str, re.Pattern] = {k: re.compile(p, re.I) for k, p in {
     "size": r"\bworth\b|\bmarket value\b",
     "loans": r"\bcredit\b|\bdeposits?\b|\bloans?\b",
     "npa": r"\bnpas?\b|\bnon[- ]performing\b",
+    "nii": r"\bnet interest income\b|\bnii\b",
 }.items()}
+# A measure asked that the Key highlights do not state, said plainly beside what they do state (M6-07).
+NOT_HELD = {"profit": "Combined net profit", "income": "Combined income", "size": "Combined market value", "loans": "Combined loans and deposits",
+            "npa": "Combined NPAs", "nii": "Combined net interest income"}
+NOT_HELD_WHY = {"nii": "; the report states the banks' interest earned and total income, which are not net interest income"}
 FIGURE = re.compile(r"₹\s?[\d,]+(?:\.\d+)?\s?(?:lakh )?Cr\b")
 
 # A peer table or a KPI row of the industry: the read before the model (part 2).
@@ -268,15 +282,18 @@ async def sums_card(conn: Any, question: str, levels: Sequence[str]) -> Optional
         "AND s.access = ANY($2::text[]) AND d.status = 'live' LIMIT 1", doc_id, list(levels))
     if row is None:
         return None
-    lines = pick(bullets(row["body_html"] or ""), measures)
+    rows = bullets(row["body_html"] or "")
+    lines = pick(rows, measures)
     if not lines:
         return None
+    missing = [m for m in measures if not pick(rows, [m])]
     c = cite(row["name"] or name, row["title"], row["as_of"])
     text = [f"{row['title']}: {row['name'] or name} (FinLit Learn, Full report)"]
     lead = _plain(row["answer_line"] or "")
     if lead:
         text.append(f"{lead} [{c}]")
     text += [f"- {x} [{c}]" for x in lines]
+    text += [f"- {NOT_HELD.get(m, m)}: not held in the {row['name'] or name} report's Key highlights{NOT_HELD_WHY.get(m, '')}. [{c}]" for m in missing]
     link = {"to": f"{row['slug']}?view=full#key", "label": f"Learn: {row['name'] or name}"[:60]}
     return {"kind": "sums", "text": "\n".join(text), "pages": [link], "sources": ["read_finlit_page"], "shared": True, "access": row["access"],
             "subject": {"kind": "sector", "id": re.sub(r"[^a-z0-9-]+", "-", (row["name"] or name).lower()).strip("-")[:80]}}

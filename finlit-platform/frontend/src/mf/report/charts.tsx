@@ -165,9 +165,11 @@ export function Treemap({ top, count }: { top: HRow[]; count: number }) {
         const showName = nl > 0 && nameH + pH <= ih, showInd = showName && il > 0 && il <= 2 && nameH + pH + il * 13.75 + 6 <= ih;
         const cls = "msr-tile" + (on ? (on !== h && on.industry && h.industry === on.industry ? " same" : on !== h && (!on.industry || h.industry !== on.industry) ? " dim" : "") : "");
         const style = { left: b.x, top: b.y, width: w, height: ht, background: boxShade(hi === lo ? 1 : (h.pct - lo) / (hi - lo)) };
-        const body = <>{showName && <span className="n" style={{ "--fs-msr-tile": `${size}px` } as CSSProperties}>{h.short}</span>}<span className="b"><span className={"p" + (bigP ? "" : " msr-sm")}>{nf(h.pct, 2)}%</span>{showInd && <span className="i">{ind}</span>}</span></>;
+        const body = <>{showName && <span className="n" style={{ "--fs-msr-tile": `${size}px` } as CSSProperties}>{h.short}</span>}{" "}<span className="b"><span className={"p" + (bigP ? "" : " msr-sm")}>{nf(h.pct, 2)}%</span>{" "}{showInd && <span className="i">{ind}</span>}</span></>;
         const props = {
-          className: cls, style, "aria-label": `${h.name}, ${ind}, ${nf(h.pct, 2)} percent of the fund`,
+          className: cls, style, // task #671 (WCAG 2.5.3): the name starts with the words on the tile, in their order (the spaces above keep them apart; the boxes are flex, so
+          // the spaces are not drawn), then the full name when the tile shows a short one; was "<name>, <industry>, N percent of the fund"
+          "aria-label": `${h.short}, ${nf(h.pct, 2)}%, ${ind}${h.name !== h.short ? ` (${h.name})` : ""}`,
           onPointerEnter: () => setOn(h), onFocus: () => { setOn(h); setAt({ x: b.x + w / 2, y: b.y + ht / 2 }); }, onBlur: () => setOn(null),
           onPointerMove: (e: React.PointerEvent) => { const r = ref.current!.getBoundingClientRect(); setAt({ x: e.clientX - r.left, y: e.clientY - r.top }); },
         };

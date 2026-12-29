@@ -1,0 +1,206 @@
+{
+ "doc_id": "A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity",
+ "checked_on": "2026-12-22",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "road_network",
+   "label": "India's road network (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 63,
+   "unit": "lakh km",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 5,
+   "quote": "India has about 63 lakh km of road network, of which"
+  },
+  {
+   "measure": "nh_length",
+   "label": "National Highways length (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 1.46,
+   "unit": "lakh km",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 5,
+   "quote": "1.46 lakh km are National Highways."
+  },
+  {
+   "measure": "tot_raised_approx",
+   "label": "Raised by NHAI through Toll-Operate-Transfer till FY25 (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 49000,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 11,
+   "quote": "Through this mechanism, NHAI has raised Rs ~49,000 Cr till FY 24-25."
+  },
+  {
+   "measure": "invit_raised_approx",
+   "label": "Raised by NHAI through its InvIT till FY25 (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 43000,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 13,
+   "quote": "Rs ~43,000 Cr till FY 24-25."
+  },
+  {
+   "measure": "tot_km",
+   "label": "Road assets monetised through Toll-Operate-Transfer (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 2564,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "i. 2,564 km of road assets monetized through ToT to raise Rs. 48,995Cr."
+  },
+  {
+   "measure": "tot_raised",
+   "label": "Raised through Toll-Operate-Transfer (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 48995,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "i. 2,564 km of road assets monetized through ToT to raise Rs. 48,995Cr."
+  },
+  {
+   "measure": "invit_km",
+   "label": "Road assets monetised through NHAI's InvIT (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 2345,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "ii. 2,345 km of road assets monetized through InvIT to raise Rs. 43,638Cr."
+  },
+  {
+   "measure": "invit_raised",
+   "label": "Raised through NHAI's InvIT (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 43638,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "ii. 2,345 km of road assets monetized through InvIT to raise Rs. 43,638Cr."
+  },
+  {
+   "measure": "dme_km",
+   "label": "Delhi-Mumbai Expressway SPV length (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 1337,
+   "unit": "km",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "iii. 1,337 km of DME (Delhi-Mumbai Expressway) SPV created, Rs. 46,847Cr."
+  },
+  {
+   "measure": "dme_raised",
+   "label": "Raised through the Delhi-Mumbai Expressway SPV (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 46847,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "iii. 1,337 km of DME (Delhi-Mumbai Expressway) SPV created, Rs. 46,847Cr."
+  },
+  {
+   "measure": "monetisation_total",
+   "label": "Raised by NHAI through the three monetisation modes (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "till FY25",
+   "value": 1.4,
+   "unit": "lakh crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 14,
+   "quote": "In summary, NHAI has raised Rs. ~1.4 Lakh Cr. through the above three modes till FY24-25, viz.:"
+  },
+  {
+   "measure": "monetisation_threshold",
+   "label": "Toll revenue a year above which assets are considered for monetisation (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 0.8,
+   "unit": "₹ crore per km",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 19,
+   "quote": "Currently, the assets with more than ~Rs. 0.8 Cr./ km per year toll revenue are being considered for monetization."
+  },
+  {
+   "measure": "tot_concession_years",
+   "label": "Toll-Operate-Transfer concession period now fixed (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 20,
+   "unit": "years",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 11,
+   "quote": "Presently, the concession period has been fixed at 20 years, after extensive market consultations."
+  },
+  {
+   "measure": "tot_concession_min",
+   "label": "Toll-Operate-Transfer concession period, typical shortest (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 15,
+   "unit": "years",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 11,
+   "quote": "Typically, the concession period of a ToT bundle has duration of 15 to 30 years."
+  },
+  {
+   "measure": "tot_concession_max",
+   "label": "Toll-Operate-Transfer concession period, typical longest (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 30,
+   "unit": "years",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 11,
+   "quote": "Typically, the concession period of a ToT bundle has duration of 15 to 30 years."
+  },
+  {
+   "measure": "tot_bundle_small",
+   "label": "NHAI's planned smaller Toll-Operate-Transfer bundle each quarter (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 2000,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 25,
+   "quote": "per quarter, including one smaller (~Rs. 2,000 Cr.), one medium (~Rs. 5,000 Cr.), and one large (~Rs. 9,000 Cr.) bundle"
+  },
+  {
+   "measure": "tot_bundle_large",
+   "label": "NHAI's planned large Toll-Operate-Transfer bundle each quarter (about) (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 9000,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 25,
+   "quote": "per quarter, including one smaller (~Rs. 2,000 Cr.), one medium (~Rs. 5,000 Cr.), and one large (~Rs. 9,000 Cr.) bundle"
+  },
+  {
+   "measure": "tot_traffic_risk",
+   "label": "Traffic variation a ToT concessionaire absorbs before its concession is extended or cut (read 22 Dec 2026 04:28 IST)",
+   "period": "2025",
+   "value": 5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf",
+   "page": 25,
+   "quote": "concessionaires are only expected to absorb risk of traffic variation up till 5%, beyond which the agreement provides for an extension / reduction of their concession period in proportion to the traffic variance."
+  }
+ ]
+}

@@ -30,7 +30,7 @@ export type CallList = {
   /** task #306 */ offset?: number; facets?: Facets | null; have?: Record<Has, number> | null; days?: Record<string, number>;
 };
 export type Transcript = { symbol: string; link: string; title?: string | null; filed: string; pages: string[]; why?: string; source?: string };
-export type Summary = { text: string; source: "transcript" | "presentation"; link: string; written: string | null; cached: boolean; rewritten?: boolean; again?: boolean; limit: number; used: number; left: number; resets: string; disclaimer: string };
+export type Summary = { text: string; source: "transcript" | "presentation"; link: string; written: string | null; cached: boolean; rewritten?: boolean; again?: boolean; local?: boolean; note?: string; limit: number; used: number; left: number; resets: string; disclaimer: string };
 
 export const PAGE = 30;
 

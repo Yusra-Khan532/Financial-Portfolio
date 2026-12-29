@@ -23,6 +23,8 @@ def site(tmp_path):
         (dist / name).write_bytes(PNG)
     (dist / "brand" / "icon-512.png").write_bytes(PNG)
     (dist / "brand" / "social" / "x-banner.png").write_bytes(PNG)
+    (dist / "blog" / "og").mkdir(parents=True)
+    (dist / "blog" / "og" / "blog.png").write_bytes(PNG)
     (dist / "assets" / "index-aaa111.js").write_text("console.log(1)")
     (dist / "robots.txt").write_text("User-agent: *\n")
     (dist / "manifest.webmanifest").write_text("{}")
@@ -33,7 +35,7 @@ def site(tmp_path):
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://finlitventures.com")
 
 
-@pytest.mark.parametrize("path", ["/brand/icon-512.png", "/brand/social/x-banner.png", "/icon-512.png", "/favicon.ico",
+@pytest.mark.parametrize("path", ["/brand/icon-512.png", "/brand/social/x-banner.png", "/blog/og/blog.png", "/icon-512.png", "/favicon.ico",
                                   "/apple-touch-icon.png", "/og-finlit-1200x630.png", "/favicon-theme.svg"])
 async def test_a_logo_or_icon_may_be_shown_and_read_on_another_site(tmp_path, path):
     r = await site(tmp_path).get(path, headers={"Origin": "https://claude.ai"})
@@ -65,5 +67,5 @@ async def test_a_missing_logo_is_a_plain_404(tmp_path):
 def test_only_logos_icons_and_the_share_picture_count():
     assert shared_image("brand/icon-512.png") and shared_image("brand/social/x-banner.png") and shared_image("icon-512.png")
     for rel in ("assets/index-aaa111.js", "index.html", "robots.txt", "manifest.webmanifest", "llms.txt", ".well-known/mcp.json",
-                "brandx/icon.png", "stocks/brand/icon.png", "extension/finlit-extension.zip"):
+                "brandx/icon.png", "stocks/brand/icon.png", "extension/finlit-extension.zip", "blog/pdf/what-is-repo-rate.pdf", "blog/og", "landing/golive/clips/alerts.mp4"):
         assert not shared_image(rel), rel

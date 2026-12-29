@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--dealers-commercial-vehicles-tractors-construction-vehicles",
+ "path": "/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles/dealers-commercial-vehicles-tractors-construction-vehicles",
+ "title": "Dealers – Commercial Vehicles, Tractors, Construction Vehicles",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed dealers and exporters of commercial vehicles, tractors and construction machines earn, what Jinkushal Industries' Jul–Sep 2026 results and FADA's registrations show, and four unlisted dealers beside them, from FinLit data, official figures and ICRA's rationales.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--agricultural-commercial-construction-vehicles--dealers-commercial-vehicles-tractors-construction-vehicles.json",
+ "type": "full",
+ "questions": [
+  "How did Jinkushal Industries do in Jul–Sep 2026?",
+  "How much does a commercial vehicle or tractor dealer earn on its sales?",
+  "Which large vehicle dealers are not listed, and how large are they?"
+ ],
+ "standard": 2,
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed dealers and exporters of commercial vehicles, tractors and construction machines are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Jinkushal Industries' Jul–Sep 2026 revenue rose 82.4% while its net profit attributable to shareholders fell 98.0%.",
+   "body_html": "<p><b>The listed data here is thin.</b> The sub-industry holds <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span> Cr in all in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. FinLit holds four quarters of results for one of them, <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a>. It holds none for <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a>: its financials were not stored on FinLit when the fact file was built on 21 Dec 2026, because FinLit's nightly store had dropped them, and they return once that store is refilled. It holds only a yearly FY26 figure, and no quarterly results, for <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a>, whose first shareholding filing in FinLit's data is for Sep 2026. So every quarterly sum here is Jinkushal's alone. To give the business its full picture, this report adds what official and published sources say about the trade these companies are in: the dealers' body FADA's count of vehicles registered across India, and the published rating rationales of four unlisted dealers, each figure with its source and date.</p>\n<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a> holds <span class=\"lv\" data-lv=\"c:JKIPL:share_of_value_pct:1\">84.4</span>% of that value, <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> <span class=\"lv\" data-lv=\"c:544813:share_of_value_pct:1\">12.3</span>% and <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a> <span class=\"lv\" data-lv=\"c:KALYANI:share_of_value_pct:1\">3.3</span>%.</span></li>\n<li><b>The latest quarter.</b> <span>Jinkushal Industries reported Jul–Sep 2026 revenue from operations of ₹132.9 Cr, 82.4% more than a year earlier, and net profit attributable to shareholders of ₹0.1 Cr against ₹4.5 Cr; its operating margin was 1.7% against 9.7%.</span></li>\n<li><b>The year.</b> <span>Jinkushal's FY26 revenue was ₹358 Cr, its operating profit ₹21 Cr (a 5.8% margin) and its net profit ₹12 Cr.</span></li>\n<li><b>Commercial vehicles registered.</b> <span>Buyers registered 99,769 commercial vehicles in November 2026, 3.47% more than in November 2025, and 8,04,222 in April to November 2026, 16.43% more than a year earlier (FADA, from 1,469 of 1,470 transport offices).</span></li>\n<li><b>Tractors registered.</b> <span>Tractor registrations were 78,226 in November 2026, 39.68% fewer than the record 1,29,675 of November 2025; April to November registrations rose 6.75% to 7,16,622.</span></li>\n<li><b>Dealers' margins.</b> <span>Four unlisted dealers rated by ICRA earned operating margins of 1.5% to 3.2% in their latest reported years: Star Automobiles 2.5% on ₹1,163.5 Cr of operating income in FY26.</span></li>\n<li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a>'s shares moved <span class=\"lv\" data-lv=\"c:JKIPL:return_1y:1s\">+4.2</span>%; its P/E on the last four quarters' profit is <span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span>×, with an ROE of 2.1%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 385
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies sit in this dealers' sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Jinkushal Industries, an exporter of construction machines, holds <span class=\"lv\" data-lv=\"c:JKIPL:share_of_value_pct:1\">84.4</span>% of the value.",
+   "body_html": "<p><b>What the businesses do.</b> A dealer sits between the maker of a truck, tractor or construction machine and the person or firm who uses it. The maker builds the vehicle; the dealer holds stock in its showrooms and yards, sells to the buyer, arranges finance through banks and finance companies, registers the vehicle, and earns again on spare parts and service for years after the sale. NSE's classification puts such companies in their own sub-industry, Dealers – Commercial Vehicles, Tractors, Construction Vehicles, inside the <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles\">Agricultural, Commercial &amp; Construction Vehicles</a> industry.</p>\n<p><b>Who is listed.</b> In FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> the sub-industry holds <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies. The largest by value, <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a>, is not a showroom dealer in the usual sense: it calls itself India's largest non-maker exporter of construction machinery, exporting new, customised and refurbished machines, and sells its own HexL brand, FinLit's report of 11 Dec 2026 states. The other two, <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> and <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a>, are very small, and FinLit's sources do not describe their businesses beyond their classification as dealers, so this report adds no description of its own.</p>\n<p><b>The shape of the group.</b> The group is as concentrated as a group of three can be (prices of 21 Dec 2026): Jinkushal Industries is worth ₹370 Cr, 84.4% of the sub-industry's value; Seemax Resources ₹54 Cr, 12.3%; and Kalyani Commercials ₹14 Cr, 3.3%. With three members, the largest five are the whole group. Only <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">1</span> company is worth ₹100 Cr or more, so every median FinLit works out for the group covers Jinkushal alone, and this report quotes each company's own figure instead.</p>\n<p><b>The link to its industry.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> dealers in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are the smallest of the industry's NSE sub-industries, beside the makers of commercial vehicles, tractors and construction vehicles. The <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/agricultural-commercial-construction-vehicles\">industry report</a> covers those makers, their volumes and their results; this report stays with the trade that sells their products, and never repeats the makers' figures.</p>\n<p><b>The value chain.</b> The value chain runs from the maker's plant to the buyer's yard. The maker sets the vehicle's price and the dealer's commission; the dealer finances its stock, often with trade advances from the maker's finance arm, and sells to fleet owners, farmers, contractors and governments. Star Automobiles, an unlisted dealer of Mahindra &amp; Mahindra's passenger and light commercial vehicles, avails trade advance facilities from non-banking finance companies including Mahindra &amp; Mahindra Financial Services, and its cash credit use was 22% of its limits over the 12 months to August 2026, ICRA's rationale of 7 Dec 2026 states.</p>\n<p><b>What the dealers sell.</b> The product split of what commercial vehicle dealers sold in November 2026 shows the weight of small trucks and vans: of the 99,769 commercial vehicles registered, 61,071 were light commercial vehicles, 7,627 medium and 31,020 heavy, FADA's release shows. Tractors (78,226) and wheeled construction equipment (6,784) are counted on their own. FADA gathers these figures with the Ministry of Road Transport and Highways from 1,469 of India's 1,470 transport offices, so they are the closest monthly count of what dealers actually handed over to buyers.</p>\n<p><b>Listed and unlisted.</b> Almost all of the trade is unlisted. No official count of dealers of commercial vehicles, tractors and construction equipment is in FinLit's sources, so the listed share cannot be measured; but the four unlisted dealers in this report alone reported operating income several times the listed group's revenue. Star Automobiles' FY26 operating income of ₹1,163.5 Cr is more than three times Jinkushal's FY26 revenue of ₹358 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">3</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices, July 2023)</td></tr><tr><td>Combined value, ₹ Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies only</td></tr><tr><td>Largest company's share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:share_of_value_pct:1\">84.4</span>%</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Jinkushal Industries</td></tr><tr><td>Companies with four quarters of results</td><td class=\"kd-r\">1</td><td>Jul–Sep 2026</td><td>Jinkushal Industries only</td></tr><tr><td>Commercial vehicles registered</td><td class=\"kd-r\">99,769</td><td>Nov 2026</td><td>FADA, all India, 3.47% more than Nov 2025</td></tr><tr><td>Tractors registered</td><td class=\"kd-r\">78,226</td><td>Nov 2026</td><td>FADA, 39.68% fewer than Nov 2025</td></tr><tr><td>Wheeled construction equipment registered</td><td class=\"kd-r\">6,784</td><td>Nov 2026</td><td>FADA, 15.81% more than Nov 2025</td></tr><tr><td>Transport offices in FADA's count</td><td class=\"kd-r\">1,469</td><td>Nov 2026</td><td>Of 1,470</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 588
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Buyers registered 8,04,222 commercial vehicles in April to November 2026, 16.43% more than a year earlier, and 7,16,622 tractors, 6.75% more; wheeled construction equipment registrations rose 6.61% to 49,111.",
+   "body_html": "<p><b>Where demand comes from.</b> A dealer's sales are the registrations of the vehicles it sells, so the dealers' body FADA's monthly count is the measure of demand for this trade. Its November 2026 release, published on 7 Dec 2026 and gathered from 1,469 of 1,470 transport offices, gives three end markets that matter here: goods and passenger transport (commercial vehicles), farming (tractors) and building and mining (construction equipment). This report quotes FADA's all-India totals; FinLit does not hold any listed dealer's own sales volumes.</p>\n<p><b>Commercial vehicles.</b> The market size is large against the listed group. In April to November 2026 buyers registered 8,04,222 commercial vehicles, against 6,90,748 a year earlier, a rise of 16.43%. November alone brought 99,769, 3.47% more than the 96,424 of November 2025 but 13.35% fewer than the 1,15,140 of October 2026. FADA's release calls it the best-ever November, led by heavy trucks: heavy commercial vehicle registrations rose 4.66% to 31,020, medium ones 2.51% to 7,627 and light ones 3.05% to 61,071. Rural transport offices registered 5.41% more commercial vehicles than a year earlier and urban ones 1.78% more.</p>\n<p><b>Tractors.</b> Tractor dealers saw the sharpest swing. November 2026 registrations were 78,226, 39.68% fewer than the 1,29,675 of November 2025, which FADA's release calls a record base, and 1.34% fewer than October 2026's 79,285. Across April to November the count still rose 6.75%, to 7,16,622 from 6,71,318. The fall in November was wide: tractor registrations fell 36.76% in rural transport offices and 49.52% in urban ones.</p>\n<p><b>Construction equipment.</b> Wheeled construction equipment, the backhoe loaders and similar machines that register with transport offices, rose 15.81% in November 2026 to 6,784 from 5,858, though 8.74% below October's 7,434; FADA calls it infrastructure-led. Across April to November registrations rose 6.61% to 49,111. Tracked machines such as most excavators do not register with transport offices, so they are not in this count, and FinLit holds no official count of their sales.</p>\n<p><b>Capacity: outlets.</b> A dealer's capacity is its network of outlets rather than a plant. ABT Industries runs 14 showrooms across tier-1 and tier-2 cities in Tamil Nadu as Tata Motors' sole authorised commercial vehicle dealer in several towns; Star Automobiles operates 15 sales, service and spares showrooms and 13 sales showrooms of Mahindra &amp; Mahindra; P.R. Nayak Associates had 17 branches for JCB's earthmoving equipment in Karnataka, the ICRA rationales state. How much of that network is used is not published; the closest measure in the rationales is how much of their working capital limits the dealers draw, 22% at Star Automobiles and around 55% at Star Automobiles (MP) over the 12 months to August 2026.</p>\n<p><b>Dealers' own view.</b> FADA also asks its dealers what they expect. In its November 2026 release 40.09% of dealers expected growth in December 2026. This is a survey of expectations, not a forecast by FinLit.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Vehicles registered by buyers, all India (FADA)</caption><thead><tr><th>Segment</th><th class=\"kd-r\">Nov 2026</th><th class=\"kd-r\">Oct 2026</th><th class=\"kd-r\">Nov 2025</th><th class=\"kd-r\">Change on a year</th><th class=\"kd-r\">Apr–Nov 2026</th><th class=\"kd-r\">Change on a year</th></tr></thead><tbody><tr><td>Commercial vehicles</td><td class=\"kd-r\">99,769</td><td class=\"kd-r\">1,15,140</td><td class=\"kd-r\">96,424</td><td class=\"kd-r\"><span class=\"kd-up\">+3.47%</span></td><td class=\"kd-r\">8,04,222</td><td class=\"kd-r\"><span class=\"kd-up\">+16.43%</span></td></tr><tr><td>Light commercial vehicles</td><td class=\"kd-r\">61,071</td><td class=\"kd-r\">69,148</td><td class=\"kd-r\">59,264</td><td class=\"kd-r\"><span class=\"kd-up\">+3.05%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Medium commercial vehicles</td><td class=\"kd-r\">7,627</td><td class=\"kd-r\">9,042</td><td class=\"kd-r\">7,440</td><td class=\"kd-r\"><span class=\"kd-up\">+2.51%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Heavy commercial vehicles</td><td class=\"kd-r\">31,020</td><td class=\"kd-r\">36,879</td><td class=\"kd-r\">29,640</td><td class=\"kd-r\"><span class=\"kd-up\">+4.66%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Tractors</td><td class=\"kd-r\">78,226</td><td class=\"kd-r\">79,285</td><td class=\"kd-r\">1,29,675</td><td class=\"kd-r\"><span class=\"kd-dn\">−39.68%</span></td><td class=\"kd-r\">7,16,622</td><td class=\"kd-r\"><span class=\"kd-up\">+6.75%</span></td></tr><tr><td>Wheeled construction equipment</td><td class=\"kd-r\">6,784</td><td class=\"kd-r\">7,434</td><td class=\"kd-r\">5,858</td><td class=\"kd-r\"><span class=\"kd-up\">+15.81%</span></td><td class=\"kd-r\">49,111</td><td class=\"kd-r\"><span class=\"kd-up\">+6.61%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 470
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jinkushal Industries turned ₹132.9 Cr of Jul–Sep 2026 revenue into ₹2.3 Cr of operating profit, a 1.7% margin, and ₹0.1 Cr of net profit attributable to shareholders; ICRA-rated dealers earn operating margins of 1.5% to 3.2%.",
+   "body_html": "<p><b>The business model.</b> A dealer earns the gap between what it pays the maker and what the buyer pays, plus commissions, finance and insurance income, and the steadier earnings of spare parts and service. Star Automobiles' rationale puts the limit plainly: profit margins are thin because vehicle trading dominates the revenue mix, and the dealer's limited bargaining power shows in its operating margin of 2.6% in FY26 at Star Automobiles (MP) and about 2.5% at Star Automobiles, ICRA's rationales of 7 Dec 2026 state. For P.R. Nayak Associates, JCB's dealer in Karnataka, the commission on vehicle sales, spares and service is decided by the maker, its rationale of 30 Apr 2024 states. An exporter such as Jinkushal adds two more sources of margin, FinLit's report of 11 Dec 2026 notes: refurbishing used machines, which adds value to them, and its own brand, which earns more than reselling another maker's.</p>\n<p><b>A worked example: Jinkushal's quarter.</b> In Jul–Sep 2026 Jinkushal Industries' revenue from operations, the sales of its main business, was ₹132.9 Cr. After the cost of the machines it sold and its other operating costs, its operating profit (before interest, depreciation, other income and tax) was ₹2.3 Cr, an operating margin of 1.7%. Other income, income outside the main business such as interest on cash, added ₹1.1 Cr, taking total income to ₹134.0 Cr. After interest, depreciation and tax, its net profit attributable to shareholders was ₹0.1 Cr. A year earlier, in Jul–Sep 2025, the same steps ran from ₹72.8 Cr of revenue to ₹7.0 Cr of operating profit, a 9.7% margin, and ₹4.5 Cr of net profit. Revenue rose 82.4%; the operating margin fell by more than eight points and net profit fell 98.0%. FinLit's figures do not say why the margin narrowed, and this report gives no reason of its own.</p>\n<p><b>How thin the dealers' margins are.</b> The unlisted dealers' published accounts show the trade's arithmetic. Star Automobiles turned ₹1,163.5 Cr of FY26 operating income into ₹26.1 Cr of profit after tax, and ABT Industries ₹852.6 Cr into ₹2.8 Cr. ABT's mix shows where a dealer's profit can come from: its commercial vehicle dealership gave 61% of its FY26 revenue and its dairy business 38%, yet in the nine months to December 2025 the dealership earned 17.6% of its profit before interest and tax and dairy 39.7%, ICRA's rationale of 2 Jul 2026 states. At margins of 2% to 3%, a dealer's return depends on how fast its stock and receivables turn into cash, which the balance sheet section takes up.</p>\n<p><b>Revenue per unit.</b> FinLit does not hold the number of vehicles or machines any listed company here sold, so revenue or profit per vehicle cannot be worked out from its data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit: Jinkushal Industries (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">72.8</td><td class=\"kd-r\">132.9</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">7.0</td><td class=\"kd-r\">2.3</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">1.7%</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.4</td><td class=\"kd-r\">1.1</td></tr><tr><td>Total income</td><td class=\"kd-r\">73.2</td><td class=\"kd-r\">134.0</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">4.5</td><td class=\"kd-r\">0.1</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted dealers: revenue to profit (₹ Cr, ICRA rationales)</caption><thead><tr><th>Dealer</th><th>Year</th><th class=\"kd-r\">Operating income</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Profit after tax</th></tr></thead><tbody><tr><td>Star Automobiles</td><td>FY26</td><td class=\"kd-r\">1,163.5</td><td class=\"kd-r\">2.5%</td><td class=\"kd-r\">26.1</td></tr><tr><td>ABT Industries</td><td>FY26</td><td class=\"kd-r\">852.6</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">2.8</td></tr><tr><td>Star Automobiles (MP)</td><td>FY26</td><td class=\"kd-r\">536.0</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">9.4</td></tr><tr><td>P.R. Nayak Associates</td><td>FY23</td><td class=\"kd-r\">317.0</td><td class=\"kd-r\">1.5%</td><td class=\"kd-r\">1.5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 453
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the one listed company with five quarters of results, Jinkushal Industries, raised revenue 82.4% to ₹132.9 Cr on a year earlier and 134.9% on the quarter before; its net profit fell 98.0% to ₹0.1 Cr.",
+   "body_html": "<p><b>What the quarter's sums cover.</b> FinLit's quarterly sums for this sub-industry are one company's: <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a>, the only one with five quarters of results in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a>'s results were not stored when the fact file was built on 21 Dec 2026, and <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> has no quarterly results in FinLit's data. So the figures below are Jinkushal's, and they say nothing about the other two.</p>\n<p><b>The sums.</b> In Jul–Sep 2026 Jinkushal's revenue from operations was ₹132.9 Cr, 82.4% more than the ₹72.8 Cr of Jul–Sep 2025 and 134.9% more than the ₹56.6 Cr of Apr–Jun 2026. Its net profit attributable to shareholders was ₹0.1 Cr, 98.0% less than a year earlier and 95.8% less than the ₹2.4 Cr of Apr–Jun 2026. Its operating profit was ₹2.3 Cr, after an operating loss of ₹0.8 Cr in Apr–Jun 2026. Total income, revenue plus other income, rose 83.0% to ₹134.0 Cr.</p>\n<p><b>Who grew and who fell.</b> With one company reporting, the spread is a single line: revenue grew and profit fell. Of the one company with Jul–Sep 2026 results, profit grew at none, fell at one, and none was in loss in the quarter. FinLit cannot show how many dealers in the wider trade grew; FADA's registrations are the only measure that covers them all, and commercial vehicle registrations rose 3.47% in November 2026 while tractor registrations fell 39.68%.</p>\n<p><b>What the five quarters show.</b> Jinkushal's revenue moves sharply from quarter to quarter: ₹72.8 Cr in Jul–Sep 2025, ₹43.9 Cr in Oct–Dec 2025, ₹192.0 Cr in Jan–Mar 2026, ₹56.6 Cr in Apr–Jun 2026 and ₹132.9 Cr in Jul–Sep 2026. Jan–Mar 2026 was the strongest of the five and Oct–Dec 2025 the weakest; in Oct–Dec 2025 it made a net loss of ₹8.5 Cr. Five quarters of one company are too few to call any quarter usually strong or weak, so this is the record, not a seasonal pattern.</p>\n<p><b>Other income in the profit.</b> Other income made the difference between profit and loss in Apr–Jun 2026: operating profit was a loss of ₹0.8 Cr, other income was ₹5.5 Cr, and net profit was ₹2.4 Cr. In Jul–Sep 2026 other income was ₹1.1 Cr. A reader comparing quarters should look at operating profit as well as net profit.</p>\n<p><b>What the company said.</b> Jinkushal Industries reported its Jul–Sep 2026 results on 12 Nov 2026, FinLit's report of 11 Dec 2026 records. FinLit's sources carry no management commentary from the company on the quarter, so none is quoted here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter's sums: Jinkushal Industries, the one company with five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">72.8</td><td class=\"kd-r\">7.0</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">0.4</td><td class=\"kd-r\">4.5</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">43.9</td><td class=\"kd-r\">−8.7</td><td class=\"kd-r\">−19.8%</td><td class=\"kd-r\">1.4</td><td class=\"kd-r\">−8.5</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">192.0</td><td class=\"kd-r\">13.1</td><td class=\"kd-r\">6.8%</td><td class=\"kd-r\">0.8</td><td class=\"kd-r\">10.2</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">56.6</td><td class=\"kd-r\">−0.8</td><td class=\"kd-r\">−1.3%</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">2.4</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">132.9</td><td class=\"kd-r\">2.3</td><td class=\"kd-r\">1.7%</td><td class=\"kd-r\">1.1</td><td class=\"kd-r\">0.1</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 415
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jinkushal Industries is worth ₹370 Cr, Seemax Resources ₹54 Cr and Kalyani Commercials ₹14 Cr (prices of 21 Dec 2026); Seemax shows the highest ROE, 23.4%, and Kalyani the highest debt, 4.55 times equity.",
+   "body_html": "<p>The table sets the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies side by side (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders. Only Jinkushal has four quarters of results in FinLit's data, so only it has a P/E here. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures from each company's latest accounts.</p>\n<p><b>The leaders compared.</b> On FinLit's trailing figures the two smaller companies earn more on their capital than the largest. <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> shows an ROE of 23.4% and an ROCE of 28.1%, with an operating margin of 15.6%; <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a> an ROE of 12.0% and an ROCE of 26.4% on a margin of 2.0%; and <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a> an ROE of 2.1% and an ROCE of 6.7% on a margin of 3.2%. Kalyani carries the most debt, 4.55 times its equity, against Seemax's 1.64 and Jinkushal's 0.64. Kalyani's five-year sales growth is 34.2% a year and its profit growth 33.4%; FinLit holds no five-year growth for the other two.</p>\n<p><b>The unlisted dealers beside them.</b> The unlisted dealers rated by ICRA are larger than any listed member. Star Automobiles reported FY26 operating income of ₹1,163.5 Cr and profit after tax of ₹26.1 Cr; ABT Industries ₹852.6 Cr and ₹2.8 Cr (provisional); Star Automobiles (MP) ₹536.0 Cr and ₹9.4 Cr (provisional); and P.R. Nayak Associates ₹317.0 Cr and ₹1.5 Cr in FY23, the latest year its rationale gives. Their operating margins ran from 1.5% to 3.2%, below Jinkushal's FY26 margin of 5.8%. None has a share price, so none is in any sum, share of value or median.</p>\n<p><b>Market-share moves.</b> FinLit holds quarterly results for only one listed company, so how the members' shares of revenue moved cannot be shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:market_cap:0g\">370</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:pb:2\">1.89</span>×</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">0.64</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:return_1y:1s\">+4.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544813:market_cap:0g\">54</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544813:pb:2\">7.24</span>×</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">28.1%</td><td class=\"kd-r\">15.6%</td><td class=\"kd-r\">1.64</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KALYANI:market_cap:0g\">14</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KALYANI:pb:2\">0.62</span>×</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">26.4%</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">4.55</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted dealers with published accounts (₹ Cr)</caption><thead><tr><th>Dealer</th><th>Sells</th><th>Year</th><th class=\"kd-r\">Operating income</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">Op. margin</th><th>Source</th></tr></thead><tbody><tr><td>Star Automobiles</td><td>Mahindra &amp; Mahindra passenger and light commercial vehicles</td><td>FY26</td><td class=\"kd-r\">1,163.5</td><td class=\"kd-r\">26.1</td><td class=\"kd-r\">2.5%</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=147431\">ICRA, 7 Dec 2026</a></td></tr><tr><td>ABT Industries</td><td>Tata Motors commercial vehicles (and dairy)</td><td>FY26</td><td class=\"kd-r\">852.6</td><td class=\"kd-r\">2.8</td><td class=\"kd-r\">3.2%</td><td><a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/144072\">ICRA, 2 Jul 2026</a></td></tr><tr><td>Star Automobiles (MP)</td><td>Mahindra &amp; Mahindra commercial and passenger vehicles</td><td>FY26</td><td class=\"kd-r\">536.0</td><td class=\"kd-r\">9.4</td><td class=\"kd-r\">2.6%</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=147430\">ICRA, 7 Dec 2026</a></td></tr><tr><td>P.R. Nayak Associates</td><td>JCB earthmoving equipment</td><td>FY23</td><td class=\"kd-r\">317.0</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\">1.5%</td><td><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=127296\">ICRA, 30 Apr 2024</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 292
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jinkushal Industries' operating margin was 1.7% in Jul–Sep 2026 against 9.7% a year earlier and 5.8% for FY26; the unlisted dealers' margins held between 2.4% and 2.6% at the two Star companies over FY25 and FY26.",
+   "body_html": "<p><b>Five quarters of one company.</b> <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a>'s operating margin went from 9.7% in Jul–Sep 2025 to −19.8% in Oct–Dec 2025, 6.8% in Jan–Mar 2026, −1.3% in Apr–Jun 2026 and 1.7% in Jul–Sep 2026. Its net profit attributable to shareholders went from ₹4.5 Cr to a loss of ₹8.5 Cr, then ₹10.2 Cr, ₹2.4 Cr and ₹0.1 Cr. Two of the five quarters had an operating loss. For FY26 as a whole its margin was 5.8% on ₹358 Cr of revenue. FinLit's figures do not say why the margin moved; the company's filings carried in FinLit's sources give no reason, and this report offers none.</p>\n<p><b>The other two listed companies.</b> <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a>'s FY26 figures in FinLit's data are revenue of ₹14 Cr, operating profit of ₹4 Cr, a 25.5% margin, and net profit of ₹2 Cr; its trailing operating margin is 15.6%. FinLit holds no results for <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a>; its trailing operating margin in FinLit's ratios is 2.0%.</p>\n<p><b>What the dealer pays: the input cost.</b> A dealer's main input is the vehicle it buys from the maker, and its price is the maker's. P.R. Nayak Associates' commission on vehicle sales, spares and service is decided by its principal, JCB, which results in thin margins, ICRA's rationale of 30 Apr 2024 states; its operating margin was 2.1% in FY22 and 1.5% in FY23.</p>\n<p><b>Pricing power.</b> The record shows little pricing power in the dealers' accounts. Star Automobiles' operating margin was 2.4% in FY25 and 2.5% in FY26 while its operating income rose from ₹989.7 Cr to ₹1,163.5 Cr; Star Automobiles (MP)'s was 2.5% and 2.6% while its income rose from ₹446.1 Cr to ₹536.0 Cr. ABT Industries' margin narrowed from 3.9% to 3.2% as its income rose from ₹753.5 Cr to ₹852.6 Cr. ICRA names competition from dealers of other makers in each case.</p>\n<p><b>Entry barriers.</b> What keeps a new dealer out is the maker's appointment and the money to carry stock. P.R. Nayak Associates has been JCB's exclusive authorised dealer in ten districts of Karnataka since 2014, and ABT Industries is Tata Motors' sole authorised commercial vehicle dealer in several towns of Tamil Nadu; a territory is the maker's to give. Stock needs working capital: P.R. Nayak's working capital borrowings were ₹23.9 Cr on 31 Jan 2024, against ₹16.1 Cr on 31 Mar 2023. And showrooms cost money: Star Automobiles (MP) had drawn about ₹13 Cr of a ₹19 Cr loan for upgrading its showrooms by 31 Mar 2026.</p>\n<p><b>Margins over five years.</b> FinLit holds Jinkushal's yearly figures for FY26 only, so its margins over five years cannot be shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin and net profit, five quarters and FY26</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Jinkushal Industries: operating margin</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">−19.8%</td><td class=\"kd-r\">6.8%</td><td class=\"kd-r\">−1.3%</td><td class=\"kd-r\">1.7%</td><td class=\"kd-r\">5.8%</td></tr><tr><td>Jinkushal Industries: net profit, ₹ Cr</td><td class=\"kd-r\">4.5</td><td class=\"kd-r\">−8.5</td><td class=\"kd-r\">10.2</td><td class=\"kd-r\">2.4</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">12</td></tr><tr><td>Seemax Resources: operating margin</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">25.5%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted dealers' operating margins (ICRA)</caption><thead><tr><th>Dealer</th><th class=\"kd-r\">Earlier year</th><th class=\"kd-r\">Latest year</th></tr></thead><tbody><tr><td>Star Automobiles (FY25, FY26)</td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\">2.5%</td></tr><tr><td>Star Automobiles (MP) (FY25, FY26)</td><td class=\"kd-r\">2.5%</td><td class=\"kd-r\">2.6%</td></tr><tr><td>ABT Industries (FY25, FY26)</td><td class=\"kd-r\">3.9%</td><td class=\"kd-r\">3.2%</td></tr><tr><td>P.R. Nayak Associates (FY22, FY23)</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">1.5%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 432
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kalyani Commercials' debt is 4.55 times its equity, Seemax Resources' 1.64 and Jinkushal Industries' 0.64; among unlisted dealers ABT Industries' total debt was 9.9 times its operating profit in FY26 and its interest cover 0.9 times.",
+   "body_html": "<p><b>The listed companies' debt.</b> On FinLit's trailing figures <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a> carries debt of 4.55 times its equity, <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> 1.64 times and <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a> 0.64 times. Their returns on capital employed are 26.4%, 28.1% and 6.7%. FinLit's data holds none of the three companies' cash-flow statements, so how much of their profit turned into cash is not measured for them.</p>\n<p><b>Why a dealer borrows.</b> A dealer's balance sheet is mostly stock and money owed by buyers, funded by short-term borrowing. P.R. Nayak Associates is heavily reliant on working capital borrowings for maintaining its equipment inventories, with sizeable funds blocked in inventory and receivables and a low credit period from its maker, ICRA's rationale of 30 Apr 2024 states. Its working capital intensity, net working capital as a share of operating income, was 3.9% in FY23 against 9.6% in FY22, and it used about 77% of its working capital and inventory funding lines on average over the 10 months to January 2024.</p>\n<p><b>Debt and cover at the unlisted dealers.</b> The rationales show how far apart dealers' balance sheets can be. ABT Industries' total debt was 9.9 times its operating profit in FY26, up from 8.6 times, its interest cover 0.9 times and its total outside liabilities 4.8 times its tangible net worth; its liquidity is stretched, ICRA states, with cash of ₹2.1 Cr and unused working capital limits of ₹4.6 Cr on 31 Mar 2026 against loan repayments of ₹6.5 Cr due in FY27 and ₹22.1 Cr in FY28. Star Automobiles (MP)'s debt was 4.0 times its operating profit in FY26, down from 5.5 times, and its interest cover 5.1 times against 3.4. Star Automobiles' debt was 1.6 times its operating profit, down from 2.8, with free cash of ₹14.3 Cr in March 2026. P.R. Nayak Associates' debt was 3.4 times its operating profit in FY23 and its interest cover 2.1 times.</p>\n<p><b>Capital spending.</b> Dealers spend on showrooms and workshops rather than plants. Star Automobiles (MP) took a long-term loan of ₹19 Cr for upgrading its showrooms, of which about ₹13 Cr had been disbursed by 31 Mar 2026, ICRA's rationale states. FinLit holds no capital spending figures for the listed companies.</p>\n<p><b>The sub-industry's own measures.</b> The measures that judge a dealer are its outlets, its stock and how fast it turns. In the rationales: ABT Industries runs 14 showrooms in 13 towns of Tamil Nadu, Star Automobiles 15 full-service and 13 sales showrooms in 14 districts, Star Automobiles (MP) 15 showrooms, and P.R. Nayak Associates 17 branches. FinLit's KPI registry does not yet cover dealers, so the listed companies' outlets, volumes and stock days are not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns: the listed companies (FinLit trailing figures)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a></td><td class=\"kd-r\">0.64</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:dividend_yield:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a></td><td class=\"kd-r\">1.64</td><td class=\"kd-r\">28.1%</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">0.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a></td><td class=\"kd-r\">4.55</td><td class=\"kd-r\">26.4%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">0.0%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and cover: unlisted dealers (ICRA, times)</caption><thead><tr><th>Dealer</th><th class=\"kd-r\">Year</th><th class=\"kd-r\">Total debt to operating profit</th><th class=\"kd-r\">Interest cover</th><th class=\"kd-r\">Outside liabilities to net worth</th></tr></thead><tbody><tr><td>ABT Industries</td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">9.9</td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">4.8</td></tr><tr><td>Star Automobiles (MP)</td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">4.0</td><td class=\"kd-r\">5.1</td><td class=\"kd-r\">1.4</td></tr><tr><td>Star Automobiles</td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">–</td><td class=\"kd-r\">1.4</td></tr><tr><td>P.R. Nayak Associates</td><td class=\"kd-r\">FY23</td><td class=\"kd-r\">3.4</td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">2.6</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 437
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Freight and infrastructure, the farm cycle, construction machines and exports drive this trade: commercial vehicle registrations rose 16.43% in April to November 2026, tractors 6.75% and wheeled construction equipment 6.61%.",
+   "body_html": "<h3>Freight and infrastructure: commercial vehicles</h3><p>Commercial vehicle dealers sell to fleet owners, and their sales follow freight and building activity. Registrations of commercial vehicles rose 16.43% in April to November 2026 to 8,04,222, and November's 99,769 was FADA's best-ever November, led by heavy trucks, whose registrations rose 4.66% to 31,020. The cut in GST on trucks from 28% to 18%, announced on 4 Sep 2025, lowered the price a buyer pays. FinLit holds no commercial vehicle dealer's own sales among the listed companies; ABT Industries, an unlisted Tata Motors dealer, reported revenue 13.2% higher in FY26 at ₹852.6 Cr, ICRA's rationale of 2 Jul 2026 states.</p>\n<h3>The farm cycle: tractors</h3><p>Tractor dealers depend on farm incomes and the monsoon, and their sales swing more than trucks'. November 2026 registrations fell 39.68% from the record 1,29,675 of November 2025, yet April to November registrations were 6.75% higher at 7,16,622. GST on tractors below 1,800 cc was cut from 12% to 5%, announced on 4 Sep 2025. The same count shows how wide the swing was: rural transport offices registered 36.76% fewer tractors in November 2026 than a year earlier, urban ones 49.52% fewer. No listed company here reports tractor sales in FinLit's data.</p>\n<h3>Construction machines and exports</h3><p>Construction equipment follows road, mining and building work. Wheeled construction equipment registrations rose 15.81% in November 2026 to 6,784, and 6.61% in April to November to 49,111, which FADA calls infrastructure-led. Jinkushal Industries, the largest listed member, sells construction machines abroad: it exports new, customised and refurbished machines and sells its own HexL brand, and its export sales are in dollars, FinLit's report of 11 Dec 2026 states. Its revenue rose 82.4% in Jul–Sep 2026 to ₹132.9 Cr. FinLit holds no official figures for India's exports of construction machinery.</p>\n<h3>Cleaner fuels and new technology</h3><p>The vehicles dealers sell are changing slowly. Electric vehicles were 4.08% of commercial vehicle registrations in November 2026, against 1.83% in November 2025, FADA's release shows. The central government's PM E-DRIVE scheme, approved on 11 Sep 2024 with an outlay of ₹10,900 Cr over two years, allocated ₹500 Cr for incentives on electric trucks and ₹4,391 Cr for 14,028 electric buses for state transport undertakings. For a dealer, a new technology brings new service skills and charging equipment; FinLit's sources do not say how any member here is preparing for it.</p>\n<p><b>Cycles.</b> These businesses are cyclical, as ICRA's rationales say of each dealer: P.R. Nayak Associates' revenue grew 53% in FY23, and ABT Industries' 13.2% in FY26, while tractor registrations fell 39.68% in one month. FinLit holds only one year of the listed companies' yearly results, so their own record through a downturn cannot be shown.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 446
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GST on trucks and buses was cut from 28% to 18% and on small tractors from 12% to 5%, announced on 4 Sep 2025; PM E-DRIVE, approved on 11 Sep 2024, set aside ₹500 Cr for electric truck incentives.",
+   "body_html": "<p><b>Taxes on what dealers sell.</b> The GST changes announced on 4 Sep 2025 cut the tax on commercial goods vehicles (trucks, delivery vans) and on buses of 10 or more seats from 28% to 18%, and on tractors below 1,800 cc from 12% to 5%, the government's release states. A lower tax lowers the price a buyer pays at the dealer's counter. The release notes that trucks carry 65% to 70% of India's goods traffic.</p>\n<p><b>Schemes.</b> The PM E-DRIVE scheme, approved by the Cabinet on 11 Sep 2024 with an outlay of ₹10,900 Cr over two years, provides ₹4,391 Cr for state transport undertakings to procure 14,028 electric buses and allocates ₹500 Cr for incentives on electric trucks, given to buyers who hold a scrapping certificate from an approved vehicle scrapping centre.</p>\n<p><b>Trade and currency rules.</b> For an exporter such as Jinkushal, the Ministry of Commerce's export incentives and rules and the Reserve Bank's foreign exchange rules apply, FinLit's report of 11 Dec 2026 notes; it gives no rate or date for them, and this report adds none.</p>\n<p><b>Interest rates.</b> FADA's November 2026 release reports that the Reserve Bank raised the repo rate by a further 50 basis points to 6.00% in early December. Dealers borrow to carry stock, and most buyers of commercial vehicles and tractors borrow to pay for them, so the rate reaches both sides of the counter.</p>\n<p><b>Disclosure.</b> The three listed companies file results and shareholding with the exchanges; the unlisted dealers here are rated by ICRA, whose rationales are published under SEBI's rules for rating agencies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>GST on trucks and buses cut from 28% to 18%</td><td>Announced 4 Sep 2025</td><td>Commercial vehicle dealers and buyers</td></tr><tr><td>GST on tractors below 1,800 cc cut from 12% to 5%</td><td>Announced 4 Sep 2025</td><td>Tractor dealers and farmers</td></tr><tr><td>PM E-DRIVE: ₹500 Cr for electric truck incentives, ₹4,391 Cr for 14,028 e-buses</td><td>Approved 11 Sep 2024</td><td>Dealers of electric trucks and buses</td></tr><tr><td>Repo rate raised by 50 basis points to 6.00%</td><td>Early Dec 2026 (as FADA reports)</td><td>Dealers' stock finance and buyers' loans</td></tr><tr><td>Export incentives and rules (Ministry of Commerce)</td><td>Named in FinLit's report of 11 Dec 2026</td><td>Exporters such as Jinkushal</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 261
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jinkushal Industries trades at <span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:JKIPL:pb:2\">1.89</span>× book (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), with an ROE of 2.1%; the other two have no P/E on FinLit's basis.",
+   "body_html": "<p><b>The one P/E.</b> <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a> is worth ₹<span class=\"lv\" data-lv=\"c:JKIPL:market_cap:0g\">370</span> Cr and trades at <span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span> times its net profit attributable to shareholders over the four quarters to Jul–Sep 2026, ₹4.21 Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Its price to book value is <span class=\"lv\" data-lv=\"c:JKIPL:pb:2\">1.89</span>×. Against its own figures, the multiple sits beside an ROE of 2.1%, an ROCE of 6.7% and Jul–Sep 2026 revenue growth of 82.4%. Because Jinkushal is the only company worth ₹100 Cr or more, FinLit's group medians are its own figures, and this report does not quote them as the group's.</p>\n<p><b>The two without a P/E.</b> <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> and <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a> do not have four quarters of results in FinLit's data, so neither has a P/E on this report's basis. Seemax trades at <span class=\"lv\" data-lv=\"c:544813:pb:2\">7.24</span>× book with an ROE of 23.4%; Kalyani at <span class=\"lv\" data-lv=\"c:KALYANI:pb:2\">0.62</span>× book with an ROE of 12.0%.</p>\n<p><b>Prices over the year.</b> Jinkushal's shares moved <span class=\"lv\" data-lv=\"c:JKIPL:return_1y:1s\">+4.2</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, moved <span class=\"lv\" data-lv=\"c:JKIPL:ret_6m:1s\">−13.0</span>% over six months and <span class=\"lv\" data-lv=\"c:JKIPL:ret_3m:1s\">−1.0</span>% over three, and stand <span class=\"lv\" data-lv=\"c:JKIPL:pct_from_high:1\">27.5</span>% below their 52-week high. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> company worth ₹100 Cr or more with a one-year price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose. Seemax has no one-year record in FinLit's data; its shares moved <span class=\"lv\" data-lv=\"c:544813:ret_3m:1s\">+123.2</span>% over three months and stand <span class=\"lv\" data-lv=\"c:544813:pct_from_high:1\">10.1</span>% below their high. None of the three pays a dividend on FinLit's figures.</p>\n<p><b>Ownership.</b> Jinkushal's promoters held 74.99% at both 30 Jun and 30 Sep 2026, with none of their shares pledged. Foreign institutions raised their holding from 2.12% to 4.72%, domestic institutions (mutual funds, insurers, banks and pension funds together) went from 4.24% to 4.09%, and retail and other holders from 18.65% to 16.19%. Seemax's first shareholding filing in FinLit's data is for Sep 2026, so no change can be shown; FinLit holds no shareholding filing for Kalyani Commercials yet, and records none of its promoters' shares as pledged.</p>\n<p><b>Fund flows.</b> NSDL reports foreign investors' flows by sector only, so the nearest figure is the Capital Goods sector's, never this sub-industry's own: foreign portfolio investors sold a net ₹13,672 Cr of Capital Goods shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, selling in all six, and held ₹4,56,974 Cr of them on 15 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:pb:2\">1.89</span>×</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:return_1y:1s\">+4.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:ret_6m:1s\">−13.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:ret_3m:1s\">−1.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JKIPL:pct_from_high:1\">27.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544813:pb:2\">7.24</span>×</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544813:ret_3m:1s\">+123.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544813:pct_from_high:1\">10.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KALYANI:pb:2\">0.62</span>×</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KALYANI:pct_from_high:1\">0.0</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Jinkushal Industries (% of shares)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">30 Jun 2026</th><th class=\"kd-r\">30 Sep 2026</th><th class=\"kd-r\">Change, points</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">74.99</td><td class=\"kd-r\">74.99</td><td class=\"kd-r\">0.0</td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">2.12</td><td class=\"kd-r\">4.72</td><td class=\"kd-r\"><span class=\"kd-up\">+2.6</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">4.24</td><td class=\"kd-r\">4.09</td><td class=\"kd-r\"><span class=\"kd-dn\">−0.15</span></td></tr><tr><td>Retail and others</td><td class=\"kd-r\">18.65</td><td class=\"kd-r\">16.19</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.46</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 377
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand swings, thin margins, debt, interest rates and small size are the main risks: tractor registrations fell 39.68% in November 2026, Jinkushal's quarterly margin ran from −19.8% to 9.7%, and Kalyani's debt is 4.55 times equity.",
+   "body_html": "<h3>Demand swings</h3><p>A dealer's sales follow its makers' and its buyers' cycles. Tractor registrations fell 39.68% in November 2026 against November 2025, while commercial vehicles rose 3.47% and wheeled construction equipment 15.81%. Every ICRA rationale here names the cyclicality of the vehicles its dealer sells. Among the listed companies, <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a> is the most exposed per the data: its quarterly revenue ran from ₹43.9 Cr to ₹192.0 Cr across the five quarters to Jul–Sep 2026.</p>\n<h3>Thin margins</h3><p>With operating margins of 1.5% to 3.2% at the ICRA-rated dealers, a small fall in volumes or a larger discount can wipe out profit. Jinkushal's operating margin was negative in two of its last five quarters, −19.8% in Oct–Dec 2025 and −1.3% in Apr–Jun 2026, and its Jul–Sep 2026 net profit attributable to shareholders was ₹0.1 Cr on ₹132.9 Cr of revenue. <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a>'s trailing operating margin is 2.0%.</p>\n<h3>Debt and working capital</h3><p>Dealers fund stock with borrowing, and a slow month leaves stock and loans in place. <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a> is the most indebted listed member, with debt of 4.55 times equity, then <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> at 1.64. Among the unlisted, ABT Industries' interest cover was 0.9 times in FY26 and its debt 9.9 times its operating profit, ICRA's rationale of 2 Jul 2026 states.</p>\n<h3>Interest rates and the rupee</h3><p>The Reserve Bank raised the repo rate by a further 50 basis points to 6.00% in early December, FADA's release reports. Higher rates raise the cost of a dealer's stock finance and of its buyers' loans. For an exporter such as Jinkushal, sales are in dollars, so rupee moves change what it earns, FinLit's report of 11 Dec 2026 notes; FinLit does not hold its foreign currency exposure from its filings.</p>\n<h3>Small size and thin trading</h3><p>All three listed companies are very small, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), and their results and prices can swing sharply. <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a>'s shares moved <span class=\"lv\" data-lv=\"c:544813:ret_3m:1s\">+123.2</span>% over three months; Jinkushal's net profit fell 98.0% in Jul–Sep 2026. Two of the three do not have four quarters of results in FinLit's data, so a reader has less to judge them by.</p>\n<p><b>Sustainability disclosures.</b> FinLit does not yet hold the companies' BRSR sustainability reports under SEBI's rules; the trade's own measure in the figures here is the fuel of what it sells, with diesel 82.1% of commercial vehicle registrations in November 2026 and electric vehicles 4.08%.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 403
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next readings: FADA's December 2026 registrations in early January 2027, Oct–Dec 2026 results by 14 Feb 2027, Kalyani Commercials' results once FinLit stores them, and the Union Budget on 1 Feb 2027.",
+   "body_html": "<p><b>The numbers that will show where the trade is heading.</b> FADA's December 2026 registrations, due in early January 2027, will show whether tractor registrations recover from November's 78,226 and whether commercial vehicles keep up the 16.43% rise of April to November; its dealer survey said 40.09% expected growth in December. Jinkushal's Oct–Dec 2026 results, due by 14 Feb 2027, will show whether its operating margin moves from the 1.7% of Jul–Sep 2026, and how other income weighs on its profit. Kalyani Commercials' results will be added once FinLit's store is refilled, and Seemax's quarterly results once FinLit holds them; with them come the sub-industry's first sums across more than one company. The Union Budget on 1 Feb 2027 sets customs duties and spending on roads. NSDL's fortnightly figures show foreign investors' flows into Capital Goods. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p>\n<p><b>For the unlisted dealers.</b> ICRA's next rationales would give FY27 accounts; for ABT Industries, its loan repayment of ₹6.5 Cr due in FY27 is the figure its rationale watches.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>FADA retail data, December 2026</td><td>Registrations of commercial vehicles, tractors and construction equipment</td><td>Early Jan 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td>Jinkushal's revenue, margin and other income</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Duties and road and infrastructure spending</td><td>1 Feb 2027</td></tr><tr><td>NSDL FPI fortnightly data</td><td>Foreign flows into Capital Goods</td><td>Fortnightly (16–31 Dec 2026 next)</td></tr><tr><td>Reserve Bank policy</td><td>Repo rate, now 6.00% as FADA reports</td><td>Next policy meeting</td></tr><tr><td>Kalyani Commercials' results</td><td>The second listed member's figures</td><td>Once FinLit's store is refilled</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 179
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Jinkushal Industries is the largest listed member at ₹370 Cr, 84.4% of the sub-industry's value (prices of 21 Dec 2026); three listed snapshots are followed by four unlisted dealers with published accounts.",
+   "body_html": "<p>Every listed company of the sub-industry is profiled, largest first by value (prices of 21 Dec 2026), then the unlisted dealers whose accounts ICRA has published. The sub-industry has only three listed companies, so there are no mid-size companies beyond them to name.</p>\n<h3><a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a></h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:JKIPL:market_cap:0g\">370</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:JKIPL:share_of_value_pct:1\">84.4</span>% of the sub-industry's value. It calls itself India's largest non-maker exporter of construction machinery: it exports new, customised and refurbished machines and sells its own HexL brand, FinLit's report of 11 Dec 2026 states. In Jul–Sep 2026, reported on 12 Nov 2026, its revenue from operations rose 82.4% to ₹132.9 Cr, its operating profit was ₹2.3 Cr (a 1.7% margin against 9.7% a year earlier) and its net profit attributable to shareholders ₹0.1 Cr against ₹4.5 Cr. In FY26 its revenue was ₹358 Cr and its net profit ₹12 Cr. On FinLit's trailing figures its ROE is 2.1%, ROCE 6.7% and debt 0.64 times equity; it trades at <span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:JKIPL:pb:2\">1.89</span>× book. What stands out is how far its quarters swing, from a ₹8.5 Cr loss in Oct–Dec 2025 to ₹10.2 Cr of profit in Jan–Mar 2026. Promoters hold 74.99%, and foreign institutions raised their stake to 4.72% in Jul–Sep 2026. Other income matters to its profit: in Apr–Jun 2026 an operating loss of ₹0.8 Cr turned into a net profit of ₹2.4 Cr on ₹5.5 Cr of other income. <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Open the company report</a></p>\n<h3><a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a></h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:544813:market_cap:0g\">54</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:544813:share_of_value_pct:1\">12.3</span>% of the sub-industry's value. FinLit's sources classify it as a dealer and do not describe its business further. Its first shareholding filing in FinLit's data is for Sep 2026, so it has no one-year price record or ownership change here. FinLit holds no quarterly results for it; its FY26 figures are revenue of ₹14 Cr, operating profit of ₹4 Cr (a 25.5% margin) and net profit of ₹2 Cr. On FinLit's trailing figures it shows an ROE of 23.4%, an ROCE of 28.1% and debt of 1.64 times equity, and it trades at <span class=\"lv\" data-lv=\"c:544813:pb:2\">7.24</span>× book. Without four quarters of results it has no P/E on this report's basis. Its shares moved <span class=\"lv\" data-lv=\"c:544813:ret_3m:1s\">+123.2</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/544813\">Open the company report</a></p>\n<h3><a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a></h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:KALYANI:market_cap:0g\">14</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:KALYANI:share_of_value_pct:1\">3.3</span>% of the sub-industry's value. FinLit's sources classify it as a dealer and do not describe its business further. Its financials were not stored on FinLit when the fact file was built on 21 Dec 2026, because FinLit's nightly store had dropped them; they return once that store is refilled, so no results are quoted. FinLit's ratios give it an ROE of 12.0%, an ROCE of 26.4%, an operating margin of 2.0%, five-year sales growth of 34.2% a year and debt of 4.55 times equity, the highest of the three. It trades at <span class=\"lv\" data-lv=\"c:KALYANI:pb:2\">0.62</span>× book, and FinLit holds no shareholding filing for it yet. <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Open the company report</a></p>\n<h3>Star Automobiles (unlisted)</h3><p>A partnership firm of the Star Group, founded in 1978, and an authorised dealer of Mahindra &amp; Mahindra's passenger and light commercial vehicles across 14 districts of Madhya Pradesh, with 15 full-service and 13 sales showrooms; it also runs Hero MotoCorp two-wheeler showrooms. Its FY26 operating income was ₹1,163.5 Cr, against ₹989.7 Cr in FY25, its profit after tax ₹26.1 Cr against ₹22.7 Cr, and its operating margin 2.5% against 2.4%. It has no long-term debt; its debt was 1.6 times its operating profit in FY26. ICRA notes that its partners withdrew more than 50% of FY26's profit. It has no share price and is in no sum or median.</p><p><small>Source: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=147431\">ICRA rating rationale, Star Automobiles, 7 Dec 2026</a></small></p>\n<h3>ABT Industries (unlisted)</h3><p>Part of Coimbatore's Sakthi Group, and Tata Motors' sole authorised commercial vehicle dealer in several towns of Tamil Nadu, with 14 showrooms in 13 towns; it also runs a dairy business. Its FY26 operating income was ₹852.6 Cr (provisional), 13.2% more than a year earlier, with profit after tax of ₹2.8 Cr and an operating margin of 3.2% against 3.9%. The dealership gave 61% of FY26 revenue but 17.6% of profit before interest and tax in the nine months to December 2025. Its debt was 9.9 times its operating profit and its interest cover 0.9 times, and ICRA calls its liquidity stretched: it held cash of ₹2.1 Cr on 31 Mar 2026 against loan repayments of ₹6.5 Cr due in FY27.</p><p><small>Source: <a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/144072\">ICRA rating rationale, ABT Industries, 2 Jul 2026</a></small></p>\n<h3>Star Automobiles (MP) (unlisted)</h3><p>A Star Group company and an authorised dealer of Mahindra &amp; Mahindra's commercial and passenger vehicles in seven districts of Madhya Pradesh, with its main outlets in Jabalpur and 15 showrooms. Its FY26 operating income was ₹536.0 Cr (provisional), against ₹446.1 Cr, and its profit after tax ₹9.4 Cr against ₹7.1 Cr, on an operating margin of 2.6%. Its interest cover rose to 5.1 times from 3.4 and its debt fell to 4.0 times its operating profit from 5.5. It took a ₹19 Cr loan to upgrade its showrooms, of which about ₹13 Cr was drawn by 31 Mar 2026. Its use of its cash credit limits averaged around 55% over the 12 months to August 2026, and ICRA calls its liquidity adequate.</p><p><small>Source: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=147430\">ICRA rating rationale, Star Automobiles (MP), 7 Dec 2026</a></small></p>\n<h3>P.R. Nayak Associates (unlisted)</h3><p>JCB India's exclusive authorised dealer of earthmoving equipment, such as backhoe loaders, excavators and wheel loaders, in ten districts of Karnataka since 2014, with 17 branches. Its operating income rose 53% in FY23 to ₹317.0 Cr from ₹206.8 Cr, with profit after tax of ₹1.5 Cr and an operating margin of 1.5% against 2.1%. Its working capital borrowings rose to ₹23.9 Cr by 31 Jan 2024 and its interest cover was 2.1 times in FY23. Its working capital intensity was 3.9% of operating income in FY23, down from 9.6% in FY22. Its latest published rationale, of 30 Apr 2024, gives no later accounts, so its figures are older than the others'.</p><p><small>Source: <a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=127296\">ICRA rating rationale, P.R. Nayak Associates, 30 Apr 2024</a></small></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1019
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Jinkushal Industries' Jul–Sep 2026 revenue rose 82.4% while its profit fell 98.0%; seven common questions about this dealers' sub-industry, answered with figures.",
+   "body_html": "<details><summary>Which listed companies are in this sub-industry?</summary><p><span class=\"lv\" data-lv=\"a:companies:0\">3</span> in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: <a class=\"kd-lk2\" href=\"/stocks/JKIPL\">Jinkushal Industries</a>, <a class=\"kd-lk2\" href=\"/stocks/544813\">Seemax Resources</a> and <a class=\"kd-lk2\" href=\"/stocks/KALYANI\">Kalyani Commercials</a>, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">438</span> Cr together. Jinkushal holds <span class=\"lv\" data-lv=\"c:JKIPL:share_of_value_pct:1\">84.4</span>% of that value.</p></details>\n<details><summary>Why is the listed data thin?</summary><p>The three companies are very small, and FinLit holds four quarters of results for only one, Jinkushal. Kalyani Commercials' financials were not stored on FinLit when the fact file was built on 21 Dec 2026, and Seemax has only an FY26 figure in FinLit's data.</p></details>\n<details><summary>How did Jinkushal Industries do in Jul–Sep 2026?</summary><p>Its revenue from operations rose 82.4% to ₹132.9 Cr, but its operating margin fell to 1.7% from 9.7% and its net profit attributable to shareholders to ₹0.1 Cr from ₹4.5 Cr.</p></details>\n<details><summary>How much does a vehicle dealer earn on its sales?</summary><p>Very little per rupee: the four unlisted dealers rated by ICRA had operating margins of 1.5% to 3.2% in their latest reported years. Star Automobiles earned ₹26.1 Cr after tax on ₹1,163.5 Cr of FY26 operating income.</p></details>\n<details><summary>Are commercial vehicle and tractor sales rising?</summary><p>Commercial vehicle registrations rose 16.43% in April to November 2026 and tractors 6.75%, FADA's figures show. In November alone, commercial vehicles rose 3.47% while tractors fell 39.68% against a record November 2025.</p></details>\n<details><summary>Which listed member carries the most debt?</summary><p>Kalyani Commercials, with debt of 4.55 times its equity on FinLit's trailing figures, against 1.64 at Seemax Resources and 0.64 at Jinkushal Industries.</p></details>\n<details><summary>What is Jinkushal's P/E?</summary><p><span class=\"lv\" data-lv=\"c:JKIPL:pe_ttm:1\">87.8</span> times its net profit attributable to shareholders over the last four quarters (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The other two have no P/E on this basis, since FinLit does not hold four quarters of their results.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 284
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms used in this report, from authorised dealer to working capital intensity, in plain English.",
+   "body_html": "<dl><dt>Authorised dealer</dt><dd>A firm appointed by a vehicle maker to sell and service its vehicles in a territory, often on an exclusive basis.</dd>\n<dt>Registrations (retail)</dt><dd>Vehicles registered with transport offices, counted monthly by the dealers' body FADA; the closest measure of what dealers handed over to buyers.</dd>\n<dt>Commercial vehicle (CV)</dt><dd>A truck, van or bus used to carry goods or passengers for a living; split into light (LCV), medium (MCV) and heavy (HCV).</dd>\n<dt>Wheeled construction equipment (CE)</dt><dd>Machines such as backhoe loaders that run on wheels and register with transport offices.</dd>\n<dt>Refurbished machine</dt><dd>A used machine reconditioned for resale.</dd>\n<dt>Revenue from operations</dt><dd>The sales of the main business; other income is not in it.</dd>\n<dt>Operating margin (Op. margin)</dt><dd>Operating profit, before interest, depreciation, other income and tax, as a share of revenue; ICRA writes it OPBDIT/OI.</dd>\n<dt>Operating income (OI)</dt><dd>ICRA's term for a company's revenue from its operations.</dd>\n<dt>Interest cover</dt><dd>Operating profit divided by interest paid: how many times profit covers the interest bill.</dd>\n<dt>Working capital intensity</dt><dd>Net working capital (stock and receivables less what is owed to suppliers) as a share of operating income.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 185
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies, results to Jul–Sep 2026; registrations from FADA's November 2026 data; unlisted dealers from ICRA's rationales.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Dealers – Commercial Vehicles, Tractors, Construction Vehicles, in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: Jinkushal Industries, Seemax Resources and Kalyani Commercials. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, which here is <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">1</span>, Jinkushal Industries, so every group median is its own figure and the report quotes each company's figure instead. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results in FinLit's list and none has stopped trading.</p>\n<p><b>The thin listed data.</b> FinLit holds four quarters of results for one company, Jinkushal Industries, so every quarterly sum, margin and growth rate in this report is Jinkushal's alone. Kalyani Commercials' financials were not stored on FinLit when the fact file was built on 21 Dec 2026: FinLit's nightly store had dropped them, and they return once it is refilled; its results are in no sum. Seemax Resources is stored with FY26 yearly figures but no quarterly results, so it has no quarter and no P/E here. These gaps are not the same as the companies having no results. The report adds official and published figures about the trade, each with its source, rather than any estimate.</p>\n<p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on.</p>\n<p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. A company without four quarters of stored results has no P/E here. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for Jinkushal the two agree within 2%.</p>\n<p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; a quarter label names the quarter's last month. Yearly figures are FY26. Jinkushal's business description and results date, and the measures named under policy, are from FinLit's analyst-written report of 11 Dec 2026, which cites the companies' filings and the official sources named. Shareholding is each company's filing with the exchanges for 30 Jun and 30 Sep 2026, as stored by FinLit. Foreign investors' flows are NSDL's, for the Capital Goods sector as a whole.</p>\n<p><b>Official figures.</b> Registrations are from FADA's November 2026 vehicle retail data, released on 7 Dec 2026 and gathered with the Ministry of Road Transport and Highways from 1,469 of 1,470 transport offices (pages 1, 3, 4, 5, 6 and 7); its repo rate figure is as FADA reports it. GST rates are from the government's release on the GST changes of 4 Sep 2025, and PM E-DRIVE's from the Cabinet's approval of 11 Sep 2024. These rows were read and checked for the Agricultural, Commercial &amp; Construction Vehicles industry report and are copied unchanged.</p>\n<p><b>Unlisted dealers.</b> Their figures are from ICRA's published rating rationales, a SEBI-registered rating agency's disclosures: Star Automobiles and Star Automobiles (MP), both of 7 Dec 2026 (pages 1 to 3), read on 22 Dec 2026 at 04:09 and 04:10 IST; ABT Industries, of 2 Jul 2026 (pages 1 to 3), read on 22 Dec 2026 at 04:15 IST; and P.R. Nayak Associates, of 30 Apr 2024 (pages 1 to 3), read on 22 Dec 2026 at 04:16 IST. Their figures are standalone; the FY26 figures of ABT Industries and Star Automobiles (MP) are provisional. For Star Automobiles, the rationale's text and table give its interest cover in opposite years, so this report does not quote it. A rationale for Susee Trucks, a Tata Motors dealer, was read and not used, since it carries no figures. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return.</p>\n<h4>Sources</h4><ol>\n<li><a class=\"kd-lk2\" href=\"https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf\">FADA</a>: November 2026 vehicle retail data (released 7 Dec 2026)</li>\n<li><a class=\"kd-lk2\" href=\"https://pib.gov.in/PressReleasePage.aspx?PRID=2163763\">Government of India</a>: GST rate changes on vehicles (4 Sep 2025)</li>\n<li><a class=\"kd-lk2\" href=\"https://pib.gov.in/PressReleasePage.aspx?PRID=2053959\">Government of India</a>: Cabinet approval of the PM E-DRIVE scheme (11 Sep 2024)</li>\n<li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnight to 15 Dec 2026</li>\n<li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Jinkushal Industries results for Jul–Sep 2026 (12 Nov 2026)</li>\n<li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=147431\">ICRA</a>: rating rationale, Star Automobiles (7 Dec 2026)</li>\n<li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=147430\">ICRA</a>: rating rationale, Star Automobiles (MP) Limited (7 Dec 2026)</li>\n<li><a href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/144072\">ICRA</a>: rating rationale, ABT Industries Limited (2 Jul 2026)</li>\n<li><a href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?Id=127296\">ICRA</a>: rating rationale, P.R. Nayak Associates Private Limited (30 Apr 2024)</li>\n<li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; FinLit's report of 11 Dec 2026</li></ol>\n<h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 3 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit's sources hold no official count of all commercial vehicle, tractor and construction equipment dealers, so the listed and organised share of the trade cannot be measured</li><li><b>Exports and imports:</b> FinLit does not yet hold official trade data (DGCI&S) on India's exports and imports of construction machinery, tractors or commercial vehicles, so Jinkushal's export market cannot be sized</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split the companies' staff, rent, power or freight costs out of their operating costs, and the rating rationales do not give them</li><li><b>Unit economics:</b> FinLit does not hold the number of vehicles or machines any listed company here sold, so revenue or profit per vehicle cannot be worked out</li><li><b>Margins over five years:</b> FinLit's results data holds Jinkushal Industries' and Seemax Resources' yearly figures for FY26 only, so margins over five years cannot be shown</li><li><b>Market-share moves:</b> FinLit holds quarterly results for only one of the three listed companies, so how their shares of revenue moved cannot be compared</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>The world:</b> FinLit does not hold figures on global construction machinery demand or prices, or on Jinkushal Industries' export markets, from official data or its filings</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover vehicle dealers yet, so no per-company table of volumes, outlets and stock days for five quarters can be shown; the fact file's kpis hold no rows for this sub-industry</li><li><b>Named mid-size companies:</b> The sub-industry has only three listed companies, all profiled in full; there are no companies beyond the largest to name</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1299
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A dealer sits between the maker of a truck, tractor or construction machine"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the maker's plant to the buyer's yard"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "84.4% of the sub-industry's value"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "dealers in FinLit's data of 21 Dec 2026 are the smallest of the industry's NSE sub-industries"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of the 99,769 commercial vehicles registered, 61,071 were light commercial vehicles"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "heavy commercial vehicle registrations rose 4.66% to 31,020"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "In April to November 2026 buyers registered 8,04,222 commercial vehicles"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "ABT Industries runs 14 showrooms across tier-1 and tier-2 cities in Tamil Nadu"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Jinkushal Industries' revenue from operations, the sales of its main business, was ₹132.9 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Its net profit attributable to shareholders was ₹0.1 Cr, 98.0% less than a year earlier"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "profit grew at none, fell at one"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 was the strongest of the five and Oct–Dec 2025 the weakest"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jinkushal Industries reported its Jul–Sep 2026 results on 12 Nov 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "shows an ROE of 23.4% and an ROCE of 28.1%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Star Automobiles reported FY26 operating income of ₹1,163.5 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "operating margin went from 9.7% in Jul–Sep 2025"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its operating margin was 2.1% in FY22 and 1.5% in FY23"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Star Automobiles' operating margin was 2.4% in FY25 and 2.5% in FY26"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "has been JCB's exclusive authorised dealer in ten districts of Karnataka since 2014"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "carries debt of 4.55 times its equity"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Its working capital intensity, net working capital as a share of operating income, was 3.9% in FY23"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "took a long-term loan of ₹19 Cr for upgrading its showrooms"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "ABT Industries runs 14 showrooms in 13 towns of Tamil Nadu"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "P.R. Nayak Associates' revenue grew 53% in FY23"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Electric vehicles were 4.08% of commercial vehicle registrations in November 2026"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "cut the tax on commercial goods vehicles"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "provides ₹4,391 Cr for state transport undertakings"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "on tractors below 1,800 cc from 12% to 5%"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Against its own figures, the multiple sits beside an ROE of 2.1%"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "company worth ₹100 Cr or more with a one-year price record"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Jinkushal's promoters held 74.99% at both 30 Jun and 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign portfolio investors sold a net ₹13,672 Cr of Capital Goods shares"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "is the most indebted listed member, with debt of 4.55 times equity"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "The Reserve Bank raised the repo rate by a further 50 basis points to 6.00%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "Jinkushal's Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its first shareholding filing in FinLit's data is for Sep 2026"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 3 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit's sources hold no official count of all commercial vehicle, tractor and construction equipment dealers, so the listed and organised share of the trade cannot be measured"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold official trade data (DGCI&S) on India's exports and imports of construction machinery, tractors or commercial vehicles, so Jinkushal's export market cannot be sized"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split the companies' staff, rent, power or freight costs out of their operating costs, and the rating rationales do not give them"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not hold the number of vehicles or machines any listed company here sold, so revenue or profit per vehicle cannot be worked out"
+  },
+  "margins_5y": {
+   "status": "no_data",
+   "reason": "FinLit's results data holds Jinkushal Industries' and Seemax Resources' yearly figures for FY26 only, so margins over five years cannot be shown"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "FinLit holds quarterly results for only one of the three listed companies, so how their shares of revenue moved cannot be compared"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit does not hold figures on global construction machinery demand or prices, or on Jinkushal Industries' export markets, from official data or its filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover vehicle dealers yet, so no per-company table of volumes, outlets and stock days for five quarters can be shown; the fact file's kpis hold no rows for this sub-industry"
+  },
+  "named_midsize": {
+   "status": "no_data",
+   "reason": "The sub-industry has only three listed companies, all profiled in full; there are no companies beyond the largest to name"
+  }
+ }
+}

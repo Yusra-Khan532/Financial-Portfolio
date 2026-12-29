@@ -1,6 +1,6 @@
 // The shape of POST /api/diversification (backend/finlit/diversification/calc.py). Names only go in; every figure comes back with its basis.
 export type Horizon = "weekly" | "monthly" | "yearly";
-export type Excluded = { symbol: string; reason: "history" | "noPrices" | "unknown" | "overlap"; weeks?: number; months?: number };
+export type Excluded = { symbol: string; reason: "history" | "noPrices" | "unknown" | "overlap" | "flat"; weeks?: number; months?: number };
 export type Score = { value: number; unrounded: number; band: string; coMovement: number; sectorSpread: number; effectiveSectors: number };
 export type Headline = { effectiveStocks: number; effectiveStocksRounded: number; avgCorrelation: number };
 export type Cluster = { symbols: string[]; avgCorrelation: number };

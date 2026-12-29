@@ -1,0 +1,1864 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--media--electronic-media",
+ "industry": "Media",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:14:27+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Electronic Media",
+  "column": "basic_industry",
+  "value": "Electronic Media",
+  "industry": "Media",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Electronic Media",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-20",
+  "companies": [
+   {
+    "symbol": "CYBERMEDIA",
+    "name": "Cyber Media (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "DNAMEDIA",
+    "name": "Diligent Media Corporation Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.17,
+      "to": 62.17,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 4.0,
+      "to": 4.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 33.83,
+      "to": 33.83,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 12.07,
+      "to": 12.07,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "QUINT",
+    "name": "Quint Digital Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 59.85,
+      "to": 56.85,
+      "change": -3.0
+     }
+    }
+   },
+   {
+    "symbol": "SAMBHAAV",
+    "name": "Sambhaav Media Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.93,
+      "to": 62.93,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.25,
+      "to": 0.25,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 36.82,
+      "to": 36.82,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 1,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 2,
+    "ofWithFigures": 4,
+    "medianPledgeAmongPledged": 34.46,
+    "largest": [
+     {
+      "symbol": "QUINT",
+      "name": "Quint Digital Ltd",
+      "pledgedPctOfPromoterShares": 56.85
+     },
+     {
+      "symbol": "DNAMEDIA",
+      "name": "Diligent Media Corporation Ltd",
+      "pledgedPctOfPromoterShares": 12.07
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 62.79,
+    "to": 62.79,
+    "change": 0.0,
+    "companies": 2
+   },
+   "fii": {
+    "from": 0.92,
+    "to": 0.92,
+    "change": 0.0,
+    "companies": 2
+   },
+   "dii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 2
+   },
+   "public": {
+    "from": 36.29,
+    "to": 36.29,
+    "change": 0.0,
+    "companies": 2
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Media, Entertainment & Publication": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 326.0,
+      "equityHoldingsCr": 12814.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 154.0,
+      "equityHoldingsCr": 12697.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 612.0,
+      "equityHoldingsCr": 13136.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": 140.0,
+      "equityHoldingsCr": 11409.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": 252.0,
+      "equityHoldingsCr": 11084.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 31.0,
+      "equityHoldingsCr": 10616.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 1515.0,
+    "netCrSumText": "1,515",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 6,
+    "soldIn": 0,
+    "holdingsCrLatest": 12814.0,
+    "holdingsChangeCr": 2198.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Media, Entertainment & Publication sector, of which Electronic Media is a part; never quote them as Electronic Media's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-media-entertainment-publication--media--electronic-media",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "indianews",
+    "name": "Independent News Service Private Limited",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private television broadcaster whose pay channel India TV Speed News is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+    "aliases": [
+     "Independent News Service"
+    ],
+    "site": null
+   },
+   {
+    "key": "directnew",
+    "name": "Direct New Private Limited",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private television broadcaster whose pay channels News X and NewsX World are listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+    "aliases": [
+     "Direct New"
+    ],
+    "site": null
+   },
+   {
+    "key": "bbcgni",
+    "name": "BBC Global News India Private Limited",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private television broadcaster whose pay channels include BBC World News, by TRAI's annexure of pay TV channels at 30 Sep 2026.",
+    "aliases": [
+     "BBC Global News India"
+    ],
+    "site": null
+   },
+   {
+    "key": "ibnlokmat",
+    "name": "IBN Lokmat News Private Ltd",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private television broadcaster whose pay channel News 18 Marathi is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+    "aliases": [
+     "IBN Lokmat News"
+    ],
+    "site": null
+   },
+   {
+    "key": "zeeakaash",
+    "name": "Zee Akaash News Private Limited",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private television broadcaster whose pay channel Zee 24 Ghanta is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+    "aliases": [
+     "Zee Akaash News"
+    ],
+    "site": null
+   },
+   {
+    "key": "infotv",
+    "name": "Information TV Private Limited",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private television broadcaster whose pay channel India News is listed in TRAI's annexure of pay TV channels at 30 Sep 2026.",
+    "aliases": [
+     "Information TV"
+    ],
+    "site": null
+   },
+   {
+    "key": "gnbpl",
+    "name": "Gujarat News Broadcasters Private Limited",
+    "cin": null,
+    "basic_industry": "Electronic Media",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The company behind VTV News, a 24x7 Gujarati news channel, whose advertising and marketing rights Sambhaav Media holds; an associate of Sambhaav Media from 4 Dec 2025, by Sambhaav Media's Annual Report 2025-26.",
+    "aliases": [
+     "Gujarat News Broadcasters",
+     "GNBPL"
+    ],
+    "site": "sambhaav.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "indianews",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported to TRAI",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 121,
+    "quote": "30. Independent News Service Pvt Limited 01"
+   },
+   {
+    "company": "directnew",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported to TRAI",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 2,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "20. Direct New Private Limited 02"
+   },
+   {
+    "company": "bbcgni",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported to TRAI",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 2,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "23. BBC Global News India Private Limited 02"
+   },
+   {
+    "company": "ibnlokmat",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported to TRAI",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 121,
+    "quote": "31. IBN Lokmat News Private Ltd 01"
+   },
+   {
+    "company": "zeeakaash",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported to TRAI",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 121,
+    "quote": "36. Zee Akaash News Private Limited 01"
+   },
+   {
+    "company": "infotv",
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels reported to TRAI",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "25. Information TV Private Limited 01"
+   },
+   {
+    "company": "gnbpl",
+    "measure": "stake_held_by_listed_group",
+    "label": "Share held by Sambhaav Media",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 36.85,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.sambhaav.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf",
+    "page": 36,
+    "quote": "Extend of Holding % 36.85"
+   },
+   {
+    "company": "gnbpl",
+    "measure": "net_worth_attributable",
+    "label": "Net worth attributable to Sambhaav Media's holding, latest audited balance sheet",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2421.88,
+    "unit": "Rs lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.sambhaav.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf",
+    "page": 36,
+    "quote": "Net worth attributable to Shareholding as per latest audited Balance Sheet 2421.88"
+   },
+   {
+    "company": "gnbpl",
+    "measure": "profit_share_consolidated",
+    "label": "Profit for the year of the associate considered in Sambhaav Media's consolidation",
+    "period": "FY26 (from 4 Dec 2025)",
+    "period_end": "2026-03-31",
+    "value": 2.38,
+    "unit": "Rs lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.sambhaav.com/wp-content/uploads/2026/07/Annual-Report-2025-26.pdf",
+    "page": 36,
+    "quote": "i. Considered in Consolidation 2.38 (net)"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "tv_channels_permitted",
+    "label": "TV channels permitted by the Ministry of Information and Broadcasting",
+    "period": "31 Dec 2025",
+    "value": 920,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 64,
+    "quote": "Currently, there are 920 permitted TV channels in India as on December 31, 2025."
+   },
+   {
+    "measure": "tv_news_channels",
+    "label": "News and current affairs TV channels permitted",
+    "period": "31 Dec 2025",
+    "value": 415,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 65,
+    "quote": "Out of the above total channels, the share of News and Non-News channels is 415 and 505 respectively."
+   },
+   {
+    "measure": "tv_non_news_channels",
+    "label": "Non-news TV channels permitted",
+    "period": "31 Dec 2025",
+    "value": 505,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 65,
+    "quote": "Out of the above total channels, the share of News and Non-News channels is 415 and 505 respectively."
+   },
+   {
+    "measure": "digital_arms_tv",
+    "label": "Digital arms of TV channels that furnished information under the IT Rules, 2021",
+    "period": "Annual Report 2025-26",
+    "value": 97,
+    "unit": "publishers",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 57,
+    "quote": "Digital arms of TV Channels 97"
+   },
+   {
+    "measure": "digital_publishers",
+    "label": "Digital publishers that furnished information under the IT Rules, 2021",
+    "period": "Annual Report 2025-26",
+    "value": 4359,
+    "unit": "publishers",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 57,
+    "quote": "TOTAL 4359"
+   },
+   {
+    "measure": "pay_broadcasters",
+    "label": "Pay broadcasters",
+    "period": "30 Sep 2026",
+    "value": 37,
+    "unit": "broadcasters",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "1. Number of pay Broadcasters 37"
+   },
+   {
+    "measure": "permitted_satellite_tv_channels",
+    "label": "Private satellite TV channels permitted",
+    "period": "30 Sep 2026",
+    "value": 918,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "2. Number of permitted private satellite TV channels 918"
+   },
+   {
+    "measure": "pay_tv_channels",
+    "label": "Pay TV channels",
+    "period": "30 Sep 2026",
+    "value": 342,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 116,
+    "quote": "3. Number of pay TV channels 342"
+   },
+   {
+    "measure": "downlink_channels",
+    "label": "Permitted satellite TV channels available for downlinking in India",
+    "period": "30 Sep 2026",
+    "value": 909,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 15,
+    "quote": "out of 909 permitted satellite TV channels that are available for downlinking in India, 342 TV channels are declared as pay TV channels as on 30th September 2026."
+   },
+   {
+    "measure": "fta_channels",
+    "label": "Free-to-air channels (approximate)",
+    "period": "30 Sep 2026",
+    "value": 567,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 15,
+    "quote": "remaining approximately 567 channels, permitted by MIB, are considered as Free-to-Air (FTA) channels."
+   },
+   {
+    "measure": "pay_news_channels",
+    "label": "Pay TV channels in the News and Current Affairs genre",
+    "period": "30 Sep 2026",
+    "value": 61,
+    "unit": "channels",
+    "source_kind": "regulator_table",
+    "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+    "page": 120,
+    "quote": "3 News and Current Affairs 61"
+   },
+   {
+    "measure": "broadcasting_scheme_outlay",
+    "label": "Central sector scheme outlay, broadcasting sector (GBS)",
+    "period": "FY 2025-26",
+    "value": 556.63,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 149,
+    "quote": "3. Broadcasting (a+b) 556.63"
+   },
+   {
+    "measure": "bind_outlay",
+    "label": "Broadcasting Infrastructure Network Development (BIND) outlay",
+    "period": "FY 2025-26",
+    "value": 548.34,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 149,
+    "quote": "b. BIND 548.34"
+   },
+   {
+    "measure": "community_radio_outlay",
+    "label": "Supporting Community Radio Movement in India outlay",
+    "period": "FY 2025-26",
+    "value": 8.29,
+    "unit": "Rs crore",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 149,
+    "quote": "a. Supporting Community Radio Movement in India 8.29"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 984,
+  "total_value_text": "984",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 30.3,
+  "median_pb": 1.9,
+  "median_roe": 3.1,
+  "median_roce": 4.4,
+  "median_operating_margin": 0.1,
+  "median_sales_cagr": 5.1,
+  "median_profit_cagr": null,
+  "median_return_1y": -45.1,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 1,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    12.8,
+    12.7,
+    14.1,
+    11.3,
+    12.4
+   ],
+   "net_profit": [
+    -1.0,
+    0.0,
+    -5.6,
+    -1.6,
+    -0.1
+   ],
+   "revenue_text": [
+    "13",
+    "13",
+    "14",
+    "11",
+    "12"
+   ],
+   "net_profit_text": [
+    "−1",
+    "0",
+    "−6",
+    "−2",
+    "−0"
+   ],
+   "revenue_yoy_pct": -3.1,
+   "revenue_qoq_pct": 9.7,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    8.6,
+    10.2,
+    8.5,
+    2.7,
+    10.5
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "QUINT",
+   "isin": "INE641R01017",
+   "name": "Quint Digital Ltd",
+   "market_cap": 821.42,
+   "pe": 30.31,
+   "pb": 2.47,
+   "roe": 8.15,
+   "roce": 7.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 9.75,
+   "profit_cagr": null,
+   "operating_margin": -2.11,
+   "return_1y": null,
+   "ret_3m": 24.48,
+   "ret_6m": 101.53,
+   "pct_from_high": 6.43,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "821",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 83.5
+  },
+  {
+   "symbol": "SAMBHAAV",
+   "isin": "INE699B01027",
+   "name": "Sambhaav Media Ltd",
+   "market_cap": 105.68,
+   "pe": null,
+   "pb": 1.26,
+   "roe": -1.92,
+   "roce": 1.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 0.48,
+   "profit_cagr": null,
+   "operating_margin": 2.36,
+   "return_1y": -45.06,
+   "ret_3m": -12.32,
+   "ret_6m": -25.0,
+   "pct_from_high": 45.14,
+   "sector": "Electronic Media",
+   "market_cap_text": "106",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": -1.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.7
+  },
+  {
+   "symbol": "CYBERMEDIA",
+   "isin": "INE278G01037",
+   "name": "Cyber Media (India) Ltd",
+   "market_cap": 34.36,
+   "pe": 7.57,
+   "pb": null,
+   "roe": null,
+   "roce": 32.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 21.8,
+   "profit_cagr": null,
+   "operating_margin": 4.91,
+   "return_1y": 0.3,
+   "ret_3m": -26.75,
+   "ret_6m": -0.95,
+   "pct_from_high": 42.64,
+   "sector": "Electronic Media",
+   "market_cap_text": "34",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5
+  },
+  {
+   "symbol": "DNAMEDIA",
+   "isin": "INE016M01021",
+   "name": "Diligent Media Corporation Ltd",
+   "market_cap": 22.83,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 15.63,
+   "profit_cagr": -27.92,
+   "operating_margin": 12.41,
+   "return_1y": -52.72,
+   "ret_3m": -22.67,
+   "ret_6m": -35.03,
+   "pct_from_high": 62.91,
+   "sector": "Electronic Media",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Electronic Media",
+   "ttm_net_profit": -5.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "QUINT",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "SAMBHAAV",
+   "name": "Sambhaav Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    10.1,
+    11.3,
+    12.5,
+    9.6,
+    11.0
+   ],
+   "operating_profit": [
+    1.7,
+    1.7,
+    1.1,
+    -0.1,
+    1.4
+   ],
+   "net_profit": [
+    -0.3,
+    0.3,
+    0.4,
+    -2.0,
+    -0.2
+   ],
+   "other_income": [
+    0.3,
+    0.2,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "total_income": [
+    10.3,
+    11.5,
+    12.8,
+    10.0,
+    11.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.9,
+   "revenue_qoq_pct": 14.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    17.3,
+    14.7,
+    8.5,
+    -1.6,
+    12.8
+   ],
+   "revenue_text": [
+    "10",
+    "11",
+    "13",
+    "10",
+    "11"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "−2",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "10",
+    "12",
+    "13",
+    "10",
+    "11"
+   ],
+   "total_income_yoy_pct": 9.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    45,
+    40,
+    40,
+    42,
+    43
+   ],
+   "net_profit_yearly": [
+    0,
+    -3,
+    1,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    6,
+    5,
+    6,
+    6,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    13.2,
+    13.0,
+    14.3,
+    13.4,
+    12.7
+   ],
+   "revenue_cagr_4y_pct": -1.1,
+   "ttm_net_profit": -1.56,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       19.1,
+       19.1,
+       19.1,
+       19.1,
+       19.1
+      ],
+      "reserves": [
+       66.1,
+       63.5,
+       64.1,
+       64.6,
+       64.4
+      ],
+      "total_equity": [
+       85.2,
+       82.6,
+       83.3,
+       83.7,
+       83.5
+      ],
+      "minority_interest": [
+       0.0,
+       2.6,
+       2.6,
+       2.1,
+       1.9
+      ],
+      "borrowings": [
+       9.2,
+       10.5,
+       7.6,
+       6.2,
+       0.6
+      ],
+      "other_liabilities": [
+       12.2,
+       14.3,
+       9.7,
+       8.7,
+       10.5
+      ],
+      "total_liabilities": [
+       21.4,
+       24.8,
+       17.3,
+       14.9,
+       11.1
+      ],
+      "total_assets": [
+       106.6,
+       110.0,
+       103.1,
+       100.7,
+       96.6
+      ],
+      "fixed_assets": [
+       36.4,
+       36.0,
+       39.9,
+       38.0,
+       34.8
+      ],
+      "cwip": [
+       0.2,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       2.3,
+       3.7,
+       6.8,
+       18.0,
+       17.9
+      ],
+      "inventories": [
+       1.4,
+       0.5,
+       0.3,
+       0.5,
+       0.4
+      ],
+      "receivables": [
+       19.0,
+       15.2,
+       16.6,
+       13.6,
+       14.1
+      ],
+      "cash": [
+       0.3,
+       0.2,
+       0.2,
+       0.2,
+       3.0
+      ],
+      "current_assets": [
+       40.1,
+       40.8,
+       33.9,
+       30.8,
+       31.5
+      ],
+      "current_liabilities": [
+       14.0,
+       14.5,
+       9.8,
+       8.6,
+       5.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       9.2,
+       4.3,
+       16.3,
+       20.9,
+       8.0
+      ],
+      "investing": [
+       -1.8,
+       -0.1,
+       -8.4,
+       -17.6,
+       1.9
+      ],
+      "financing": [
+       -7.8,
+       -4.4,
+       -8.0,
+       -3.2,
+       -7.1
+      ],
+      "net_cash_flow": [
+       -0.3,
+       -0.1,
+       -0.0,
+       0.1,
+       2.8
+      ],
+      "capex": [
+       -1.5,
+       -0.2,
+       -8.6,
+       -2.6,
+       -0.5
+      ],
+      "free_cash_flow": [
+       7.8,
+       4.1,
+       7.8,
+       18.3,
+       7.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      92000.0,
+      null,
+      2716.7,
+      5225.0,
+      3333.3
+     ],
+     "capex_to_revenue_pct": [
+      3.3,
+      0.5,
+      21.5,
+      6.2,
+      1.2
+     ],
+     "net_debt_cash_only": [
+      8.9,
+      10.3,
+      7.4,
+      6.0,
+      -2.4
+     ],
+     "receivable_days": [
+      154,
+      138,
+      152,
+      119,
+      119
+     ],
+     "inventory_days": [
+      11,
+      5,
+      3,
+      4,
+      3
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "CYBERMEDIA",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "DNAMEDIA",
+   "name": "Diligent Media Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2.7,
+    1.4,
+    1.6,
+    1.7,
+    1.4
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.4,
+    0.1,
+    0.4,
+    -0.1
+   ],
+   "net_profit": [
+    -0.7,
+    -0.3,
+    -6.0,
+    0.4,
+    0.1
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.3,
+    0.1,
+    0.3
+   ],
+   "total_income": [
+    2.8,
+    1.6,
+    2.0,
+    1.8,
+    1.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -46.1,
+   "revenue_qoq_pct": -15.7,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -23.8,
+    -25.5,
+    8.6,
+    22.7,
+    -5.5
+   ],
+   "revenue_text": [
+    "3",
+    "1",
+    "2",
+    "2",
+    "1"
+   ],
+   "net_profit_text": [
+    "−1",
+    "−0",
+    "−6",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "3",
+    "2",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_yoy_pct": -37.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6,
+    9,
+    10,
+    13,
+    7
+   ],
+   "net_profit_yearly": [
+    24,
+    161,
+    137,
+    14,
+    -9
+   ],
+   "operating_profit_yearly": [
+    -8,
+    -9,
+    -11,
+    1,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -118.4,
+    -93.6,
+    -109.0,
+    8.7,
+    -41.8
+   ],
+   "revenue_cagr_4y_pct": 0.1,
+   "ttm_net_profit": -5.78,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       11.8,
+       11.8,
+       11.8,
+       11.8,
+       11.8
+      ],
+      "reserves": [
+       -566.8,
+       -406.0,
+       -269.2,
+       -255.5,
+       -264.4
+      ],
+      "total_equity": [
+       -555.0,
+       -394.2,
+       -257.4,
+       -243.8,
+       -252.6
+      ],
+      "borrowings": [
+       436.3,
+       436.3,
+       436.3,
+       436.3,
+       436.3
+      ],
+      "other_liabilities": [
+       323.6,
+       186.7,
+       160.8,
+       41.9,
+       7.2
+      ],
+      "total_liabilities": [
+       759.8,
+       622.9,
+       597.1,
+       478.1,
+       443.5
+      ],
+      "total_assets": [
+       204.8,
+       228.7,
+       339.7,
+       234.4,
+       190.9
+      ],
+      "fixed_assets": [
+       0.0,
+       0.3,
+       0.2,
+       0.1,
+       0.0
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       72.2,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       12.7,
+       9.6,
+       12.3,
+       14.3,
+       9.1
+      ],
+      "cash": [
+       1.7,
+       2.6,
+       0.5,
+       1.6,
+       0.4
+      ],
+      "current_assets": [
+       29.9,
+       20.3,
+       255.0,
+       226.9,
+       186.9
+      ],
+      "current_liabilities": [
+       323.4,
+       186.4,
+       160.6,
+       39.1,
+       4.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -11.1,
+       93.1,
+       -6.1,
+       2.9,
+       -1.9
+      ],
+      "investing": [
+       -59.5,
+       -92.2,
+       4.1,
+       -1.8,
+       0.6
+      ],
+      "financing": [
+       72.2,
+       0.0,
+       -0.1,
+       -0.0,
+       -0.0
+      ],
+      "net_cash_flow": [
+       1.6,
+       0.9,
+       -2.1,
+       1.1,
+       -1.3
+      ],
+      "capex": [
+       null,
+       null,
+       0.0,
+       null,
+       0.0
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -6.1,
+       null,
+       -1.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -46.3,
+      57.9,
+      -4.5,
+      21.3,
+      null
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      0.0,
+      null,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      434.6,
+      433.7,
+      435.8,
+      434.7,
+      435.9
+     ],
+     "receivable_days": [
+      715,
+      371,
+      463,
+      396,
+      510
+     ],
+     "inventory_days": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 59.5: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 59.5: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.4 beside an investing outflow of 92.2: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.4 beside an investing outflow of 92.2: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 1.8: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 1.8: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "NDTV's loss narrowed to ₹64 Cr in Jul–Sep 2026 as revenue rose 6%; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 4 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name NDTV TV news Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "NDTV's revenue rose 5.9% and its loss narrowed to ₹64 Cr from ₹74 Cr; its board cleared an ₹800 Cr fundraise.",
+     "text": "26 Oct NDTV : revenue ₹129 Cr (+5.9%); loss ₹63.5 Cr against ₹74 Cr; board approved raising up to ₹800 Cr."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run TV news channels and their websites and apps.",
+     "text": "NDTV runs NDTV 24x7, NDTV India and regional channels; TV Today Network runs Aaj Tak and India Today. News broadcasting i channels are mostly free-to-air, so advertising pays most of the bills. Viewers are moving to digital, where news firms compete with platforms for ads."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 4 electronic media companies; FinLit keeps them without a sub-industry. NDTV is checked against its reported results.",
+     "text": "Main listed news broadcasters, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures NDTV ₹129 Cr, +5.9% Loss ₹63.5 Cr (₹74 Cr loss) English and Hindi news 26 Oct TV Today Network ₹194 Cr, +3.6% ₹8 Cr Aaj Tak, India Today FinLit Sources: NDTV results, 26 Oct 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "NDTV's revenue rose 5.9% in Jul–Sep 2026; TV news advertising is under pressure from digital platforms.",
+     "text": "Measure Latest Period What it tells you NDTV revenue ₹129 Cr (+5.9%) Jul–Sep 2026 Ad demand NDTV loss ₹63.5 Cr Jul–Sep 2026 ₹74 Cr a year earlier NDTV fundraise Up to ₹800 Cr Approved Oct 2026 Funding losses and growth Retail inflation (CPI) 6.09% Oct 2026 Advertiser budgets Consumer durables output (IIP) +21.4% Oct 2026 Brand activity Sources: NDTV; MoSPI ; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "News broadcasting i channels earn from advertising and a little from subscriptions; staff and distribution are fixed costs, so revenue swings hit profit.",
+     "text": "Advertising. Most of revenue; elections lift it. Subscriptions. Small for news channels. Digital. Websites and apps, growing. Costs. Journalists, studios and carriage fees."
+    },
+    {
+     "key": "read",
+     "title": "How to read a news broadcaster",
+     "lead": "Read ad revenue, digital growth, operating loss or margin and funding first.",
+     "text": "Check What it tells you Ad revenue Demand Digital revenue Future growth Operating margin Cost control Funding Cash for losses Ratings Audience share"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can NDTV turn profitable? Its loss narrowed to ₹64 Cr, but it is raising up to ₹800 Cr to fund growth.",
+     "text": "Supporting Pressuring Revenue growing Losses continue Fundraise approved TV ad market weak Digital audiences Platforms take ad spend What would answer it: NDTV's loss in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "NDTV's loss narrowed: ad demand, digital, costs and funding drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Ad demand Brands, elections Revenue +5.9% Digital Apps and websites Growing Costs Staff, distribution High Funding ₹800 Cr plan Approved"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "NDTV gave no numeric guidance; its board approved raising up to ₹800 Cr.",
+     "text": "Company What management said When NDTV Board approved raising up to ₹800 Cr; no numeric guidance. Results, 26 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Broadcasting rules, TRAI tariff orders and news codes shape TV news.",
+     "text": "Rule What it does Source Media policy Broadcasting rules and licences. Ministry of Information and Broadcasting Regulation TV tariffs and carriage. TRAI Prices Monthly CPI. MoSPI Digital Online media rules. Ministry of Electronics and IT"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak TV advertising, the shift to digital and rising costs would show first.",
+     "text": "Risk The number that would show it early TV ads Revenue Digital shift Audiences Costs Losses Funding Dilution"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did NDTV do in Jul–Sep 2026? Revenue +5.9% to ₹129 Cr; loss ₹63.5 Cr against ₹74 Cr. Why does FinLit show no totals here? FinLit has not yet assigned listed companies to this sub-industry. How do news channels earn? Mostly from advertising."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Information and Broadcasting TRAI NDTV results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-22T12:27:58+00:00"
+ }
+}

@@ -142,12 +142,16 @@ def _secs(rows) -> List[Dict[str, Any]]:
 
 
 async def _filled(conn, doc_id: str, out: Dict[str, Any], built: Dict[str, Any]) -> Dict[str, Any]:
+    figs = None
     if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
         figs = await figures.read(conn, doc_id)
         figures.fill_doc(out, figs, built.get("as_of"))
         # task #766 (the team's comparison, point 2: "Data as of 16 Dec" over figures dated 17 Dec): the page's date is the date of the figures it
         # shows, the night's when they were filled, else the date they were written on
         out["figures_as_of"] = (figs or {}).get("as_of") or built.get("as_of")
+    if doc_id in pack.deep_ids():   # task #890 (A14, L4): statement figures linked to the company's own results filing (learn/sourcemarks.py)
+        from . import sourcemarks
+        await sourcemarks.add(conn, out, figs if figs is not None else await figures.read(conn, doc_id))      # never raises: unmarked on error
     return out
 
 
@@ -374,6 +378,20 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+async def dated_meta(conn, doc_id: str, meta: Optional[str], today: Optional[date] = None) -> Optional[str]:
+    """The meta line as of today in India (content.dated_meta): a "Next release" day that has passed reads "Release was due ..."; or the next day
+    FinLit's economic calendar holds for exactly this doc's series (live.RELEASES; a publisher's own date, never the usual-day estimate)."""
+    today = today or content.today_ist()
+    if not content.meta_is_past(meta, today):
+        return meta
+    later = None
+    series = content.release_series(doc_id)
+    if series:
+        rows = live.monthly_releases(today, await live.official_dates(conn, today))
+        later = next((date.fromisoformat(r["date"]) for r in rows if r["kind"] == series and r["basis"] == "calendar"), None)
+    return content.dated_meta(meta, today, later)
+
+
 async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True, app: Any = None) -> Optional[Dict[str, Any]]:
     doc = await stored_doc(conn, d["doc_id"], view)
     if not doc:
@@ -381,6 +399,7 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     plan = access.doc_plan(ctx)
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
     out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
+    out["meta"] = await dated_meta(conn, d["doc_id"], out.get("meta"))
     src = Sources(conn)
     if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
         from . import whatchanged
@@ -606,6 +625,15 @@ def _syn() -> Dict[str, List[str]]:
 GROUP_RANK = {"sub": 0, "industry": 0, "economy": 0, "sector": 1, "company": 2, "index": 3, "macro": 3, "tool": 3}
 
 
+def _syn_hit(ql: str, w: str) -> bool:
+    """A search word (synonym) names the query: the synonym appears in the query as whole words ("nav" in "what is nav", not in "navratna";
+    "ter" not in "interest rates"; a plural "s" or "es" after it still counts: "stock splits"), or the query is the start of one of the synonym's words ("divid" finds "dividend"). The coordinator's
+    ruling, 26 Dec 2026: the old substring test let B91's short synonyms answer "navratna" and "interest rates". Pure: tested."""
+    if not w:
+        return False
+    return ql == w or re.search(r"(?<!\w)" + re.escape(w) + r"(?:s|es)?(?!\w)", ql) is not None or re.search(r"(?<!\w)" + re.escape(ql), w) is not None
+
+
 def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Spec 7's search order: title matches on the first word; docs (sub-industry, industry, economy) before sectors; then companies; then indices,
     macro maps and tool guides. A plain word that names a doc (synonym) counts as a title match. Pure: tested."""
@@ -623,7 +651,7 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         lw = [w.lower() for w in words]
         if ql in name or any(w.startswith(ql) or ql == w for w in name.split()):
             tm = 0 if name.split()[0].startswith(first) or name.startswith(ql) else 1
-        elif any(ql == w or ql in w or w in ql for w in lw):
+        elif any(_syn_hit(ql, w) for w in lw):
             tm = 0
         else:
             continue
@@ -848,7 +876,7 @@ async def _pieces(conn, q: str, plan: str, doc_ids: Optional[List[str]], limit: 
         qv, model = piece_search.query_vector(q)
         got = await piece_search.search(conn, q, plan, doc_ids=doc_ids, limit=limit, qv=qv, model=model)
         remember_pieces(q, got)
-        return got
+        return content.mark_passed_pieces(got)
     except Exception:
         import logging
         logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
@@ -877,6 +905,7 @@ async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "",
             qv, model = piece_search.query_vector(q)
             got = await piece_search.search(conn, q, access.doc_plan(ctx), doc_ids=docs, limit=max(1, min(10, limit)), qv=qv, model=model, symbols=syms)
             remember_pieces(q, got)
+            got = content.mark_passed_pieces(got)
         except Exception:
             import logging
             logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
@@ -945,6 +974,15 @@ async def admin_versions(request: Request, ctx: Ctx = Depends(admin_ctx)):
                   "figures": [{"docId": r["doc_id"], "industry": r["industry"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
                                "madeAt": r["made_at"].isoformat(), "companies": r["companies"]} for r in figs]},
                  headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #890 (A14, L4)
+@admin.get("/source-marks")
+async def admin_source_marks(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The deep reports' filing marks in this website process (learn/sourcemarks.py): report views served, those with marks, the marks added,
+    the views served unmarked because of an error (fail-open) with the last error, and the last view's time."""
+    from . import sourcemarks
+    return _json(dict(sourcemarks.STATS, cachedViews=len(sourcemarks._CANDS), cachedGroups=len(sourcemarks._NAMES)), headers={"Cache-Control": "no-store"})
 
 
 # ------------------------------------------------------------------------------------------------------------------------ task #766 (point 7)

@@ -6,7 +6,7 @@ import { useEvenGaps } from "../lib/evenGaps";
 import { SectorGoldOnly } from "../components/sectors/SectorGoldOnly";
 import { useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
-import { allSectors, groupsParen, groupsSplit, sectorsLine } from "../lib/pulsePack";
+import { allSectors, behindLine, groupsParen, groupsSplit, sectorsLine } from "../lib/pulsePack";
 import { PulseGuide } from "../components/sectors/pack/Guide";
 import { SxBox } from "../components/sectors/pack/PulseLayout";
 import { FullBar } from "../components/sectors/pack/FullParts";
@@ -135,7 +135,7 @@ function SectorPulseBody() {
   ] : [];
   return (
     <SpxHeads.Provider value={true}><div ref={rootRef} className={"wrap sx sp sx-new" + (view === "full" ? " sx-full" + (b ? " spx-fullbar-on" : "") : "")} data-testid="sector-pulse">
-      <PackHead page="pulse" title={TITLE} desc={tw(HEAD_DESC)} meta={meta} view={view} onView={setView} industries={b?.rows ?? []} show={show} onShow={setShow}
+      <PackHead page="pulse" title={TITLE} desc={tw(behindLine(b) ?? HEAD_DESC)} meta={meta} view={view} onView={setView} industries={b?.rows ?? []} show={show} onShow={setShow}
         side={null} more={b ? <MoreMenu ask={askMenu} onAsked={() => setAskMenu(null)} items={menuItems} /> : null} />
       {pending && show === "industries" && <p className="sp-note sp-pending">{pending}</p>}
       {(q.isLoading || !ready) && <div className="sx-skel sp-sec" role="status" aria-label="Loading the sector readings" />}

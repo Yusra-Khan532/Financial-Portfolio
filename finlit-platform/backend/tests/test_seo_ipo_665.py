@@ -7,6 +7,7 @@ price, the last close since, the symbols, the offer document's timetable, face v
 price to earnings at the issue price, what the money is for, the lead managers and registrar, links to the offer documents and the company report,
 and the glossary entries of the words used. Never the grey market premium or a verdict (the record carries both for other screens). Made-up data."""
 import html
+import json
 import re
 from collections import Counter
 
@@ -66,7 +67,7 @@ def test_an_upcoming_issue_says_its_offer_document_details():
 
 def test_a_listed_sme_issue_says_its_listing_day_and_since():
     t = _own(LISTED)
-    for want in ("Example Tapes IPO: an SME issue in Other Industrial Products.", "A fixed price issue, listed on NSE SME.",
+    for want in ("Example Tapes IPO is an SME share issue in Other Industrial Products, with bidding from 4 Dec 2026 to 8 Dec 2026, at an issue price of ₹114 a share.", "A fixed price issue, listed on NSE SME.",
                  "All of it is a fresh issue of shares; no existing shareholder sells in the offer.",
                  "Subscription by investor category: qualified institutional buyers 1.20 times; non-institutional investors 3.40 times; retail individual investors 2.90 times.",
                  "On its listing day, 11 Dec 2026, the share opened at ₹114, at the issue price, traded between ₹114 and ₹119.70 and closed at ₹119.70, 5.00% above the issue price (NSE's file for the day).",
@@ -114,3 +115,11 @@ async def test_the_ipo_route_still_answers_when_the_record_has_no_details(site):
     r = await site.get("/ipo/1913")
     assert r.status_code == 200 and "<h1>Example Containers IPO</h1>" in r.text and "GMP" not in r.text
     assert "Shares are bid for in lots" not in r.text or "lots of" in r.text
+
+
+def test_no_grey_market_figure_anywhere_in_the_page_sent_to_crawlers():
+    """Task #931: new issues keep their GMP in the record for the app; the server's text, its title, description and structured data never carry it."""
+    for r in (UPCOMING, LISTED, {**UPCOMING, "gmp": 987.65, "gmpPct": 43.21, "status": "open"}):
+        p = seo.render_ipo(BASE, r["id"], r)
+        sent = json.dumps({k: str(v) for k, v in vars(p).items()}) if hasattr(p, "__dict__") else str(p)
+        assert not re.search(r"grey market|\bGMP\b|987\.65|43\.21", sent, re.I)

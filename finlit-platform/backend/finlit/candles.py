@@ -18,6 +18,8 @@ from datetime import date, timedelta
 from statistics import median
 from typing import Any, Dict, Iterable, List, Optional
 
+from . import finedge_end
+
 log = logging.getLogger(__name__)
 
 MIN_ROWS = 60          # fewer candles than this and the provider's series is left alone (a listing of last month is the exception: see apply)
@@ -74,6 +76,9 @@ def merge(provider: Any, candles: List[dict]) -> Dict[str, List[dict]]:
 ACTIONS: Dict[str, List[tuple]] = {
     "TECHM": [("2026-11-30", 2.0, "1:1 bonus, record date 30 Nov 2026")],
     "SPAL": [("2026-12-10", 5.0, "1:5 split, record date 10 Dec 2026")],
+    # 28 Dec 2026 (task #942): both read in the company's own filing to NSE. The page showed 56.03 -> 21.61 and 602.55 -> 134.16 as one day's fall
+    "VGL": [("2026-11-27", 2.5, "split Rs 5 to Rs 2, record date 27 Nov 2026")],
+    "KAPSTON": [("2026-12-10", 5.0, "split Rs 5 to Re 1, record date 10 Dec 2026")],
 }
 ACTION_DAYS = 15        # the stored fall may sit a few sessions from the record date (the ex-date, a late load)
 ACTION_FIT = 0.15       # the fall must be within 15% of the action's ratio
@@ -127,6 +132,30 @@ def adjust_rows(symbol: str, rows: List[dict]) -> List[dict]:
 def falls(t: List[str], c: List[Any], limit: float = FALL_FLAG) -> List[tuple]:
     """The one-day falls of more than 40% in a series: [(day before, close, day, close)]."""
     return [(t[i - 1], c[i - 1], t[i], c[i]) for i in range(1, len(t)) if c[i - 1] and c[i] and c[i] / c[i - 1] < limit]
+
+
+# 22 Dec 2026 (for #899, docs/finlit-ai/FINEDGE-AFTER-26-DEC.md): after FinEdge's access ends no source gives FinLit a new split or bonus, so a
+# fall it would have explained is named on the report instead (snapshot: events.unadjustedFalls and a data-quality note); nothing is adjusted
+# from the prices alone
+ACTIONS_SOURCE_ENDS = finedge_end.LAST_DAY
+ACTIONS_NOTE = (f"Splits and bonuses after {finedge_end.LAST_DAY_TEXT} are not in this data (FinLit's corporate-actions source ended then): per-share history, "
+                "dividends per share and yields are not adjusted for one after that date unless it is marked here.")
+
+
+def unadjusted_after(symbol: str, t: List[str], c: List[Any], since: date = ACTIONS_SOURCE_ENDS) -> List[dict]:
+    """The one-day falls of more than 40% in a company's closes after `since` that no recorded action (ACTIONS) explains: a split or bonus FinLit
+    has no record of, or a real crash. [{"from", "fromClose", "day", "close", "fall"}]. Pure: tested."""
+    acts = ACTIONS.get(str(symbol or "").upper()) or []
+    out = []
+    for prev_day, prev, day, close in falls(t, c):
+        d = date.fromisoformat(str(day)[:10])
+        if d <= since:
+            continue
+        if any(abs((d - date.fromisoformat(ex)).days) <= ACTION_DAYS and abs((prev / close) / ratio - 1) <= ACTION_FIT for ex, ratio, _ in acts):
+            continue
+        out.append({"from": str(prev_day)[:10], "fromClose": float(prev), "day": str(day)[:10], "close": float(close),
+                    "fall": round(100 * (1 - float(close) / float(prev)), 1)})
+    return out
 
 
 async def big_falls(store, days: int = 400) -> List[dict]:

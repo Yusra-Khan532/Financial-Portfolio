@@ -14,7 +14,7 @@ import { visits, type Visit } from "../../lib/recentVisits";
 import { etfGet, type EtfList } from "../../lib/etf";
 import { todayIST } from "../../lib/globalSearch";
 import {
-  CAP_OPTIONS, GROUP_NAME, NO_STOCK_FILTER, RATING_WORD, SORTS, TABS, ago, didYouMean, emptyLine, fmtCount, groupsOf, lastSession, movingMost, moversTitle, norm, passesStock,
+  CAP_OPTIONS, GROUP_NAME, NO_SCORE, NO_STOCK_FILTER, RATING_WORD, SORTS, TABS, ago, didYouMean, emptyLine, fmtCount, groupsOf, lastSession, movingMost, moversTitle, norm, passesStock,
   ratingKey, remember, runSearch, sortStocks, statusLine, stockFilterCount, toneWord, tries, type Ent, type FundE, type LearnE,
   type RatingKey, type StockFilter, type StockSort, type TabKey,
 } from "../../lib/searchPanel";
@@ -81,6 +81,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const gold = useGold();
   const auth = useAuthMaybe();
   const locked: Locked = gold ? null : auth?.user ? "member" : "visitor";
+  const free = auth?.showcase, lockOf = (sym: string): Locked => (locked === "member" && free?.includes(sym) ? null : locked);   // task #879: the example company's score is open to every signed-in member
   const D = useGspData(open, q, tab, fundF, etfCat);
   const wl = useWatchlist();
   const fw = useFundWishlist();
@@ -256,7 +257,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
 
   /* ---------------- the pieces */
   const ctx: PreviewCtx = {
-    today, pricesAt: D.pricesAt, locked, detail: !!cur && detail === cur.id, uni: (s) => D.uniBy.get(s), stock: (s) => bySym.get(s), starred, onStar, onFill: fill,
+    today, pricesAt: D.pricesAt, locked, lockOf, detail: !!cur && detail === cur.id, uni: (s) => D.uniBy.get(s), stock: (s) => bySym.get(s), starred, onStar, onFill: fill,
     indices: D.indices, news: R.news.length ? R.news.map((x) => x.o) : D.newsLatest, pages: PAGES_E, docs: D.docs,
   };
   let i = -1;
@@ -278,7 +279,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const { idx, isAct, attrs } = rowProps(o);
     const base = `gsp-row${isAct ? " act" : ""}`;
     if (o.k === "stock") {
-      const al = !locked && o.st != null ? `, short-term ${trendWord(o.st)}, long-term ${trendWord(o.lt)}` : "";
+      const locked = lockOf(o.sym), al = !locked && o.st != null ? `, short-term ${trendWord(o.st)}, long-term ${trendWord(o.lt)}` : "";
       const rk = ratingKey(o.prism, o.label);
       const label = `${o.name}, ${inr(o.price)}, ${pct(o.chg)} today${!locked && o.prism != null && rk ? `, Prism Fundamental ${Math.round(o.prism)} ${RATING_WORD[rk]}` : ""}${o.held ? ", you own it" : ""}${al}`;
       return (
@@ -287,7 +288,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
           <span className="gsp-m"><span className="gsp-t"><span className="nm" title={o.name}><Hl text={o.name} toks={toks} /></span>{o.held && <span className="mine">Yours</span>}</span>
             <span className="gsp-s gsp-s1">{o.industry || o.sector || "—"} · {o.bse ? "BSE" : <HlSym sym={o.sym} toks={toks} />}</span></span>
           <span className="gsp-px num"><b>{inr(o.price)}</b><span className={dir(o.chg)}>{pct(o.chg)}</span></span>
-          <ScoreCell v={o.prism} label={o.label} locked={locked} />
+          <ScoreCell v={o.prism} label={o.label} none={NO_SCORE[o.score === "rated" ? "error" : o.score].cell} locked={locked} />
           <TrendCell v={o.st} which="st" locked={locked} />
           <TrendCell v={o.lt} which="lt" locked={locked} />
           {star(o)}
@@ -347,7 +348,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const at = seenAt.get(o.id);
     let lg: React.ReactNode, sub = "", px = "", chg: number | null = null, mid: React.ReactNode = null, score: React.ReactNode = null;
     if (o.k === "stock") {
-      const u = D.uniBy.get(o.sym);
+      const u = D.uniBy.get(o.sym), locked = lockOf(o.sym);
       lg = <Logo name={o.name} src={o.logo} size="sm" />; sub = o.industry || o.sector; px = inr(o.price); chg = o.chg;
       mid = !locked && o.st != null ? <><span className="rv-r">ST <b className={trendCls(scoreBand(o.st))}>{trendWord(o.st)}</b></span><span className="rv-r">LT <b className={o.lt == null ? "flat" : trendCls(scoreBand(o.lt))}>{trendWord(o.lt)}</b></span></>
         : <span className="rv-r">1Y <b className={dir(u?.return_1y)}>{pct(u?.return_1y, 1)}</b></span>;
@@ -418,7 +419,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
             <SearchSvg />
             <span className="gsp-sr">Search</span>
             <input ref={input} className="gsp-q" type="search" value={q} placeholder="Company, ticker, fund, ETF, index or page" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
-              role="combobox" aria-expanded={items.length > 0} aria-controls="gspList" aria-autocomplete="list" aria-activedescendant={cur ? `gsp-o-${Math.min(act, items.length - 1)}` : undefined}
+              role="combobox" aria-expanded={items.length > 0} aria-controls={items.length ? sections.filter((s) => s.items.length).map((s) => listId(s.id)).join(" ") : "gspList"} aria-autocomplete="list" aria-activedescendant={cur ? `gsp-o-${Math.min(act, items.length - 1)}` : undefined}
               onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
             {D.busy && q && <span className="gsp-spin" aria-hidden="true" />}
             <button type="button" className="gsp-clear" aria-label="Clear search" onClick={() => { setQ(""); input.current?.focus(); }}><XSvg /></button>
@@ -435,7 +436,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
               </button>
             );
           })}
-          <button type="button" className="gsp-tab t-gl" disabled title="Global markets search is coming soon">Global <span className="t-soon">Soon</span></button>
+          <button type="button" role="tab" aria-selected={false} tabIndex={-1} className="gsp-tab t-gl" disabled title="Global markets search is coming soon">Global <span className="t-soon">Soon</span></button>
         </div>
         {(tab === "stock" || tab === "fund" || tab === "etf") && (
           <div className="gsp-filters">
@@ -464,7 +465,8 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
           </div>
         )}
         <div className={`gsp-body${pv ? "" : " nopv"}`}>
-          <div className="gsp-list" id="gspList" role="listbox" aria-label="Search results" ref={list} onScroll={onScroll}>
+          {/* the choices are the rows alone: each section's rows are a listbox of their own, its heading and buttons stand beside it */}
+          <div className="gsp-list" id="gspList" role="group" aria-label="Search results" tabIndex={tab === "learn" || tab === "news" || tab === "index" ? 0 : undefined /* no button in it: the keyboard scrolls the list itself */} ref={list} onScroll={onScroll}>
             {recentRow}
             {BrowseChip}
             {intentNote}
@@ -477,8 +479,8 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
                   {s.tiles ? <RvControls n={s.items.length} onClear={() => visits.clear()} />
                     : s.more && tab === "all" ? <button type="button" className="gsp-more" onClick={() => switchTab(s.more!.tab)}>See all {s.more.n.toLocaleString("en-IN")} →</button> : null}
                 </div>
-                {s.tiles ? <RvStrip many={s.items.length > 4}>{s.items.map(tile)}</RvStrip>
-                  : <>{s.head && <TableHead kind={s.head} />}{s.items.map(row)}</>}
+                {s.tiles ? <RvStrip id={listId(s.id)} label={s.aria} many={s.items.length > 4}>{s.items.map(tile)}</RvStrip>
+                  : <>{s.head && <TableHead kind={s.head} />}{s.items.length > 0 && <div className={`gsp-opts${s.more && tab !== "all" ? " has-more" : ""}`} role="listbox" id={listId(s.id)} aria-label={s.aria}>{s.items.map(row)}</div>}</>}
                 {s.more && tab !== "all" && <div className="loadmore"><button type="button" onClick={() => setLimit((x) => x + PAGE)}>Show 40 more · {s.more.n.toLocaleString("en-IN")} left</button></div>}
               </section>
             ))}
@@ -517,6 +519,9 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   );
 }
 
+/** The id of a section's listbox, named by the search box as what it controls. */
+const listId = (id: string) => "gsp-l-" + id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 /** A filter drop-down as a pill; gold when set. `keep` shows it on a phone too (funds and ETFs have no Filters sheet). */
 function Sel({ on, label, value, onChange, all, options, keep }: { on: boolean; label: string; value: string; onChange: (v: string) => void; all: string; options: readonly (readonly [string, string])[]; keep?: boolean }) {
   return (
@@ -551,7 +556,7 @@ function scrollStrip(e: React.MouseEvent, d: number) {
   const st = (e.currentTarget as HTMLElement).closest(".gsp-sec")?.querySelector<HTMLElement>(".rv-strip");
   st?.scrollBy?.({ left: d * st.clientWidth * 0.9, behavior: "smooth" });
 }
-function RvStrip({ many, children }: { many: boolean; children: React.ReactNode }) {
+function RvStrip({ id, label, many, children }: { id: string; label: string; many: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   useEffect(() => {
@@ -569,7 +574,7 @@ function RvStrip({ many, children }: { many: boolean; children: React.ReactNode 
     st.addEventListener("scroll", upd, { passive: true });
     return () => st.removeEventListener("scroll", upd);
   }, [children]);
-  return <div className={`rv-wrap${many ? " many" : ""}${edge.start ? " at-start" : ""}${edge.end ? " at-end" : ""}`}><div className="rv-strip" ref={ref}>{children}</div></div>;
+  return <div className={`rv-wrap${many ? " many" : ""}${edge.start ? " at-start" : ""}${edge.end ? " at-end" : ""}`}><div className="rv-strip" role="listbox" aria-orientation="horizontal" id={id} aria-label={label} ref={ref}>{children}</div></div>;
 }
 
 /** The phone's filter sheet: every company filter in one place, applied together. */

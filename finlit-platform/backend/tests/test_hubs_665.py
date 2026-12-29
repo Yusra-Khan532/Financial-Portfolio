@@ -87,4 +87,4 @@ def test_the_calculators_say_they_run_in_the_browser_and_only_the_free_ones_say_
                   "sharpe-ratio-calculator": "RiskRatioCalculators.tsx", "sortino-ratio-calculator": "RiskRatioCalculators.tsx"}
     for p, f in free_pages.items():
         assert seo.CALCULATORS[p] is True and 'plan="free"' in (FRONT / "pages" / f).read_text(encoding="utf-8"), p
-    assert [b["@type"] for b in map(json.loads, re.findall(r'<script type="application/ld\+json">(.*?)</script>', seo.render_static(BASE, "screener").head, re.S))] == ["BreadcrumbList"]
+    assert [b["@type"] for b in map(json.loads, re.findall(r'<script type="application/ld\+json">(.*?)</script>', seo.render_static(BASE, "screener").head, re.S))] == ["BreadcrumbList", "WebPage"]   # task #913: what the page is, never an app

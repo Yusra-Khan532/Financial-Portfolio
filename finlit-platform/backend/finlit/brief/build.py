@@ -149,7 +149,7 @@ async def lines_for(conn, held: Sequence[str], followed: Sequence[str], since: d
                     quarters: Optional[Dict[str, List[Dict[str, Any]]]] = None, policy: Optional[List[Dict[str, Any]]] = None,
                     has_trades: bool = False) -> List[Dict[str, Any]]:
     """Every line of one member's brief for the window (since, until]. `quarters` and `policy` may be passed in, read once for all members."""
-    from ..feed import FILING_SOURCE, TOPIC_LABEL
+    from ..feed import FILING_SOURCE, TOPIC_LABEL, shown_title
     from ..sentiment import is_routine
 
     symbols = list(dict.fromkeys(list(held) + list(followed)))
@@ -162,7 +162,7 @@ async def lines_for(conn, held: Sequence[str], followed: Sequence[str], since: d
             if r["kind"] != "result" and is_routine(r["kind"], r["category"], r["title"]):
                 continue
             line = {"kind": "result" if r["kind"] == "result" else "filing", "group": group.get(r["symbol"], "followed"),
-                    "symbol": r["symbol"], "company": r["company"] or r["symbol"], "title": _short(r["title"]),
+                    "symbol": r["symbol"], "company": r["company"] or r["symbol"], "title": _short(shown_title(r["title"], r["category"]) or ""),
                     "topic": TOPIC_LABEL.get(r["topic"] or "", None), "figure": None, "source": "Exchange filing", "link": r["link"],
                     "date": _day(r["item_date"])}
             if line["kind"] == "result":

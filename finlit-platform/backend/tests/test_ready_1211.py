@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from finlit import ready
 from finlit.api import create_app
 from test_integration import make_settings, store  # noqa: F401  (fixtures)
+from waits import until
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -70,10 +71,7 @@ async def test_ping_ready_is_503_until_the_warm_up_is_done(store):  # noqa: F811
     app = create_app(make_settings(), store=store)
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
-            for _ in range(50):                                   # the warm-up (skipped here: no visitor) finishes at once
-                if app.state.readiness.done_at is not None:
-                    break
-                await asyncio.sleep(0.05)
+            await until(lambda: app.state.readiness.done_at is not None, what="the warm-up done")   # skipped here (no visitor): at once
             assert (await c.get("/api/ping?ready=1")).json() == {"ok": True, "ready": True}
             app.state.readiness = ready.Readiness(max_s=60)        # a process that is still warming up
             r = await c.get("/api/ping?ready=1")

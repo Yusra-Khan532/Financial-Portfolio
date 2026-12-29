@@ -14,7 +14,7 @@ cat > "$T/bin/docker" <<FAKE
 #!/usr/bin/env bash
 echo "\$*" >> "$T/calls"
 case "\$1" in
-  pull) [ "\${FAKE_PULL:-ok}" = ok ] ;;
+  pull) case "\$3" in *finlit-server:*) [ "\${FAKE_PULL_NEW:-\${FAKE_PULL:-ok}}" = ok ] ;; *) [ "\${FAKE_PULL:-ok}" = ok ] ;; esac ;;
   image) echo "\${FAKE_LABEL:-$SHORT}" ;;
   tag|rmi) exit 0 ;;
 esac
@@ -31,14 +31,17 @@ calls() { [ -f "$T/calls" ] && tr '\n' ';' < "$T/calls" | sed 's/;$//'; rm -f "$
 pull_prebuilt "$FULL"; r=$?
 ok "the image GitHub built for this commit is used: no build here" "0" "$r"
 ok "  pulled by the full commit, named finlit-app:current, the extra name removed" \
-   "pull -q ghcr.io/yusra-khan532/finlit-app:$FULL;image inspect -f {{index .Config.Labels \"finlit.commit\"}} ghcr.io/yusra-khan532/finlit-app:$FULL;tag ghcr.io/yusra-khan532/finlit-app:$FULL finlit-app:current;rmi ghcr.io/yusra-khan532/finlit-app:$FULL" "$(calls)"
+   "pull -q ghcr.io/yusra-khan532/finlit-server:$FULL;image inspect -f {{index .Config.Labels \"finlit.commit\"}} ghcr.io/yusra-khan532/finlit-server:$FULL;tag ghcr.io/yusra-khan532/finlit-server:$FULL finlit-app:current;rmi ghcr.io/yusra-khan532/finlit-server:$FULL" "$(calls)"
+
+FAKE_PULL_NEW=no pull_prebuilt "$FULL"; r=$?
+ok "the image is only under the old name: it is used, in the same round, without waiting" "0 pull -q ghcr.io/yusra-khan532/finlit-server:$FULL;pull -q ghcr.io/yusra-khan532/finlit-app:$FULL" "$r $(calls | cut -d';' -f1,2)"
 
 FAKE_LABEL=abcdef0 pull_prebuilt "$FULL"; r=$?
 ok "an image labelled with another commit is not used (the server builds)" "1" "$r"; calls >/dev/null
 
 PREBUILT_WAIT_SECONDS=60 FAKE_PULL=no pull_prebuilt "$FULL"; r=$?
 ok "no image after the wait: the server builds it itself, as before" "1" "$r"
-ok "  it asked again while waiting (every 30 seconds)" "3" "$(calls | tr ';' '\n' | grep -c '^pull')"
+ok "  it asked again while waiting (every 30 seconds, both names)" "6" "$(calls | tr ';' '\n' | grep -c '^pull')"
 
 echo "FINLIT_PULL_IMAGE=0" > "$ENV_FILE"
 pull_prebuilt "$FULL"; r=$?

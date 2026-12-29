@@ -35,7 +35,7 @@ def test_it_goes_above_the_world_jobs_and_no_other_job_changes():
     assert raised == ["filing-feed-check"]                                             # the only job with a raised priority
     assert all(j.priority_at(now) == j.priority for j in jobs if j.name != "filing-feed-check")
     f = job("filing-feed-check")
-    assert (f.cls, f.weight_mb, f.max_runtime_min, f.time_rule, f.min_gap_min) == ("light", 150, 10, R.FEED_CHECK_HOURS, 55)   # nothing else changed
+    assert (f.cls, f.weight_mb, f.max_runtime_min, f.time_rule, f.min_gap_min) == ("light", 170, 10, R.FEED_CHECK_HOURS, 55)   # nothing else changed; #899 declared at the gate's measured figure (fixtures/jobs_weights_899.json)
 
 
 async def test_a_raised_job_goes_before_late_world_jobs_while_its_raise_lasts():

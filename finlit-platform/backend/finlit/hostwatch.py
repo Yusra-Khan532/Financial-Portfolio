@@ -12,7 +12,9 @@ nothing. Off with HOST_WATCH=0.
 Each sample: t (UTC, ISO), memAvailMb, swapUsedMb, swapInPerS and swapOutPerS (pages a second since the last sample: swapping in is what makes
 pages wait), cpuStealPct and cpuIoWaitPct (share of the CPU time since the last sample), load1, and the pressure figures (avg10, the share of the
 last 10 s some or all tasks waited for that resource): cpuSome, memSome, memFull, ioSome, ioFull. A figure the kernel does not give is left out.
-Since 18 Dec 2026 each sample also carries the website's own memory (webRssMb, webSwapMb, webCgMb, webCgSwapMb, webAnonMb, pyBlocksK, webUpMin), and
+Since 18 Dec 2026 each sample also carries the website's own memory (webRssMb, webSwapMb, webCgMb, webCgSwapMb, webAnonMb, pyBlocksK, webUpMin; since
+24 Dec 2026 webCgMaxMb and webCgSwapMaxMb, its ceilings, and webCgLowMb and webLowEvents, its protection from
+deploy/aws/web-protect.sh), and
 once an hour what in the website holds the most is kept beside them (finlit/webmem.py).
 """
 from __future__ import annotations
@@ -21,11 +23,13 @@ import asyncio
 import json
 import logging
 import os
+import re
 import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import webmem          # imported with the website's start, so its clock (webUpMin) starts with the process
+from . import memtrim         # 23 Dec 2026: the heap's free pages given back every few minutes (finlit/memtrim.py)
 
 log = logging.getLogger("finlit.hostwatch")
 
@@ -149,7 +153,35 @@ class HostSampler:
                 s.update(webmem.process())
             except Exception:   # noqa: BLE001
                 pass
+            s.update(memtrim.fields())
         return s
+
+
+# 24 Dec 2026 (memory headroom, task #912): which jobs ran in each minute, so a minute of memory pressure names the job set behind it (the 23 Dec
+# readings could only name what the supervisor ran at the moment of each hourly look). Read from the supervisor's own heartbeat in Redis
+# (jobs/signals.BEAT_KEY, written every few seconds by the jobs container): job names only, nothing else, and only while that heartbeat is fresh.
+JOBS_BEAT_KEY = "jobs:supervisor"
+JOBS_BEAT_STALE_S = 300           # as jobs/alerts.HEARTBEAT_STALE_S: an older heartbeat says nothing about this minute
+_JOB_NAME = re.compile(r"^[a-z0-9][a-z0-9_.-]{0,59}$")
+
+
+async def running_jobs(redis: Any, now: Optional[float] = None) -> Optional[List[str]]:
+    """The jobs the supervisor reports running now (sorted names), or None when its heartbeat is missing, stale or unreadable."""
+    try:
+        raw = await redis.get(JOBS_BEAT_KEY)
+        beat = json.loads(raw) if raw else None
+    except Exception:   # noqa: BLE001
+        return None
+    if not isinstance(beat, dict):
+        return None
+    at = beat.get("at")
+    t = time.time() if now is None else now
+    if not isinstance(at, (int, float)) or t - float(at) > JOBS_BEAT_STALE_S:
+        return None
+    names = beat.get("running")
+    if not isinstance(names, list):
+        return None
+    return sorted({n for n in names if isinstance(n, str) and _JOB_NAME.match(n)})
 
 
 def under_pressure(s: Dict[str, Any]) -> List[str]:
@@ -203,12 +235,24 @@ async def run(redis: Any, sampler: Optional[HostSampler] = None, interval: float
     minute and never ends the watch."""
     sampler = sampler or HostSampler()
     sampler.sample()                       # the first reading only sets the base for the rates
+    trim_every = memtrim.every_s()
+    trim_n = max(1, round(trim_every / interval)) if trim_every and interval > 0 else 0
     n = 0
     while True:
         await asyncio.sleep(interval)
         n += 1
+        if trim_n and n % trim_n == 0:     # the heap's free pages back to the server, in a worker thread (finlit/memtrim.py)
+            try:
+                await asyncio.to_thread(memtrim.trim)
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:   # noqa: BLE001
+                log.warning("host watch: trim skipped: %s", type(exc).__name__)
         try:
             s = sampler.sample()
+            jobs = await running_jobs(redis)
+            if jobs is not None:
+                s["jobs"] = jobs           # 24 Dec 2026: the job set behind this minute (names only)
             await redis.lpush(REDIS_KEY, json.dumps(s, separators=(",", ":")))
             await redis.ltrim(REDIS_KEY, 0, SAMPLES_MAX - 1)
         except asyncio.CancelledError:

@@ -42,9 +42,20 @@ FREEZE = re.compile(r"\b(?:highest|lowest|cheapest|dearest|most expensive|least 
 COMPARE = re.compile(r"\b(highest|lowest|largest|smallest|biggest|most|least|fastest|slowest|cheapest|dearest|only|second|third|top|bottom|"
                      r"below (?:their |its )?book|above (?:their |its )?book|more than|less than|half|twice|double|range|runs from|led by|"
                      r"in order|ahead of|behind|premium|discount)\b", re.I)
+def _esc(t: str) -> str:
+    """Text as HTML, escaped once: a name or a writer's text that arrives already escaped ("&amp;") is read back first, so the page never
+    shows a literal entity (AI-CONTENT, 24 Dec 2026: the refineries report showed "Mangalore Refinery &amp;amp; Petrochemicals")."""
+    return html.escape(html.unescape(t or ""), quote=False)
+
+
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"      # as scripts/deep_report_audit.py's MONTH
 # STANDARD.md "Valuation in context" and the working rules: describe, never advise (checks.CALLS covers the calls themselves)
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
-                   r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?)\b", re.I)
+                   r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?|"
+                   # 23 Dec 2026 (the CPU dry run wrote "reasonable returns", "robust"): verdicts, not figures (STANDARD.md, no rating words);
+                   # words the standard itself uses to describe (strong or weak quarters, a stable share) stay allowed
+                   r"reasonabl[ey]|healthy|robust|solid|impressive(?:ly)?|stellar|remarkabl[ey]|excellent|un-?favou?rabl[ey]|favou?rabl[ey]|"
+                   r"concerning|worrying|disappointing|encouraging|promising)\b", re.I)
 QMONTHS = {"Mar": "Jan–Mar", "Jun": "Apr–Jun", "Sep": "Jul–Sep", "Dec": "Oct–Dec"}
 MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 # a figure in the pack text (the team's analyst-written pack v44, which the fact file carries): a date first, else a number with its unit
@@ -124,9 +135,9 @@ class Handle:
                             f'{html.escape(self.fmt_suffix)}')
             return html.escape(_signed(self.text, self.value))
         if self.mark and not freeze and flt != "fixed":
-            return (f'{html.escape(self.fmt_prefix)}<span class="lv" data-lv="{html.escape(self.mark, quote=True)}">{html.escape(self.body)}</span>'
+            return (f'{html.escape(self.fmt_prefix)}<span class="lv" data-lv="{html.escape(self.mark, quote=True)}">{_esc(self.body)}</span>'
                     f'{html.escape(self.fmt_suffix)}')
-        return html.escape(self.text)
+        return _esc(self.text)
 
 
 KIND_OF = {"Results filing": "results", "Investor presentation": "presentation", "Call transcript": "call", "Annual report": "annual_report"}
@@ -214,7 +225,9 @@ class Registry:
             pre, body = "−₹", body[1:]
         live = None
         if mark:
-            key = f"{mark}:{dec}{'g' if unit == 'cr' else ''}"
+            # a count is a whole number: its live key has no decimals (a:companies:0 writes "3"; a:companies:1 wrote "3.0", which never matched
+            # the printed "3", so every count lost its live mark and stood bare in the report, #862 / #834, 24 Dec 2026)
+            key = f"{mark}:{0 if unit == 'count' else dec}{'g' if unit == 'cr' else ''}"
             try:
                 now = figures.text_for(key, self.figs)
             except (ValueError, KeyError, TypeError):
@@ -448,6 +461,10 @@ class Registry:
             out.append("markup in the prose (the writer writes plain text)")
         out += [f"{i.rule}: {i.what}" for i in checks.check_words("prose", bare)]
         out += [f"judgement word: {m.group(0)!r} (describe, never advise)" for m in JUDGE.finditer(bare)]
+        if not any(o.startswith(("unknown handle", "unknown filter", "|signed on")) or "has no sign" in o for o in out):
+            from ...ask.consistency import unchanged_mismatch     # one rule with the answer check (#862, 24 Dec 2026: AI-CONTENT's scan)
+            shown = html.unescape(re.sub(r"<[^>]+>", "", self.render_text(re.sub(r"\n\s*\n", " ", prose or ""))))
+            out += [f"says unchanged (flat, steady, held) of two different figures: {pair}" for pair in unchanged_mismatch(shown)]
         return out
 
     def render_text(self, prose: str) -> str:
@@ -468,19 +485,38 @@ class Registry:
             parts = []
             for piece in re.split(r"(\x00\d+\x00)", sent):
                 if not (piece.startswith("\x00") and piece.endswith("\x00") and len(piece) > 2):
-                    parts.append(html.escape(piece, quote=False))
+                    parts.append(_esc(piece))
                     continue
                 m = found[int(piece.strip("\x00"))]
                 h = self.handles[m.group(1)]
                 if freeze and h.mark and h.mark != "d":
                     froze = True
-                parts.append(html.escape(h.text) if (freeze and h.mark == "d") else
+                parts.append(_esc(h.text) if (freeze and h.mark == "d") else
                              h.html(m.group(2), freeze=freeze or (m.group(2) == "fixed")))
             s = "".join(parts)
             if froze and self.day not in html.unescape(re.sub(r"<[^>]+>", "", s)):
                 s = re.sub(r"([.!?]?)(\s*)$", f" (prices of {self.day})" + r"\1\2", s, count=1)
+            elif self.bare_group_count(s):
+                s = re.sub(r"([.!?]?)(\s*)$", f" (FinLit's data of {self.day})" + r"\1\2", s, count=1)
             out.append(s)
         return "".join(out).strip()
+
+    def bare_group_count(self, sentence_html: str) -> bool:
+        """True when a written sentence prints the group's own count of listed companies (followed by "companies" or the group's noun) neither
+        as its live mark nor dated: the count moves when a listing stops trading, so the sentence is dated instead (task #834's rule, the
+        audit's bare_counts, which A3-odd makes an error; #862, 24 Dec 2026). A count of a part that happens to equal the group's is dated too:
+        the reader cannot tell them apart."""
+        g = self.handles.get("g.companies")
+        if not g or not g.value:
+            return False
+        plain = html.unescape(re.sub(r'<span class="lv" data-lv="(?!d")[^"]+">[^<]*</span>', "LIVE", sentence_html))
+        plain = re.sub(r"<[^>]+>", "", plain)
+        n = int(g.value)
+        if not re.search(r"(?<![\d,.₹])(?:" + re.escape(f"{n:,}") + "|" + re.escape(str(n)) + r")(?![\d,.])(?!\s+of\b)\s+(?:listed\s+)?"
+                         r"(?:[a-z&-]+\s+){0,3}?(?:compan(?:y|ies)|banks?|lenders?|makers?|insurers?|exchanges?)\b"
+                         r"(?!\s+(?:worth|with|that|whose|in\s+the\s+quarter))", plain, re.I):
+            return False
+        return not re.search(r"\b(?:data|prices|figures) of\b|\bon \d{1,2} " + _MONTH + r"\b|\b\d{1,2} " + _MONTH + r" \d{4}\b", plain, re.I)
 
     def render(self, prose: str, split: bool = True) -> str:
         """Prose (paragraphs split by a blank line) as HTML paragraphs. A paragraph longer than PARA_WORDS is split again at its sentence

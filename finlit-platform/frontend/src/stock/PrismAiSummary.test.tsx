@@ -9,7 +9,7 @@ import { FORBIDDEN, type TechAssessment } from "../lib/prismTechnical";
 
 type Allow = { limit: number; used: number; left: number; resets: string };
 let auth: { user: { id: string; role: string } | null; plan: string } = { user: null, plan: "basic" };
-let quota: { enabled: boolean; left?: number; limit?: number; summary?: Allow } | undefined;
+let quota: { enabled: boolean; answers?: boolean; mode?: "written" | "local"; left?: number; limit?: number; summary?: Allow } | undefined;
 const asked: { symbol: string }[] = [];
 const questions: string[] = [];
 let mode: "stream" | "refuse" | "rewrite" = "stream";
@@ -200,6 +200,15 @@ describe("AI summary under the FinLit Prism cards (task #228)", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
     const box = await screen.findByRole("region", { name: /summary of FinLit Prism for/ });
     expect(box.textContent).toContain("You have used all 10 AI summaries of this month. They renew on 01 Dec 2026. Your FinLit AI questions are counted separately.");
+  });
+
+  it("OWN-AI PR0: with no outside key (answers: true, mode local) a paid member's Summarise asks the server, which writes it from the card", async () => {
+    auth = { user: { id: "u7", role: "investor" }, plan: "gold" }; quota = { enabled: false, answers: true, mode: "local", left: 3, limit: 500, summary: ALLOW(2) };
+    show();
+    await screen.findByText(/2 of 10 card summaries left this month/);
+    fireEvent.click(screen.getByRole("button", { name: /^Summarise$/ }));
+    await waitFor(() => expect(asked.length).toBe(1));
+    expect(screen.queryByText("AI summary is unavailable right now. Try again later.")).toBeNull();
   });
 
   it("task #660 (13-ab5): FinLit AI switched off: one short line, the card's own summary closed behind a button; a failure the same", async () => {

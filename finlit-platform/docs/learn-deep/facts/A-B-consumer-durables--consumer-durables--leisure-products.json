@@ -1,0 +1,2917 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--leisure-products",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-23",
+ "fetched_at": "2026-12-23T09:00:04+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Leisure Products",
+  "column": "basic_industry",
+  "value": "Leisure Products",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/ops/industry/leisure-products",
+  "reader": "ops-generic-1",
+  "measures": [
+   {
+    "key": "ops_utilisation",
+    "label": "Capacity utilisation"
+   },
+   {
+    "key": "ops_capacity",
+    "label": "Installed capacity"
+   },
+   {
+    "key": "ops_production",
+    "label": "Production"
+   },
+   {
+    "key": "ops_sales_volume",
+    "label": "Sales volume"
+   }
+  ],
+  "companies": [],
+  "rule": "Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit), in the unit it was printed in; companies count capacity and volumes their own way, so read each against its own past."
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Leisure Products",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "526415",
+    "name": "Ok Play India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 47.47,
+      "to": 46.36,
+      "change": -1.11
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.02,
+      "to": 0.02,
+      "change": 0.0
+     },
+     "public": {
+      "from": 39.33,
+      "to": 40.44,
+      "change": 1.11
+     },
+     "pledge": {
+      "from": 51.92,
+      "to": 55.53,
+      "change": 3.61
+     }
+    }
+   },
+   {
+    "symbol": "530545",
+    "name": "Cosco (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.98,
+      "to": 74.98,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.02,
+      "to": 25.02,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "534190",
+    "name": "Olympic Cards Ltd",
+    "holders": {
+     "promoter": {
+      "from": 60.77,
+      "to": 60.77,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 39.23,
+      "to": 39.23,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544641",
+    "name": "K V Toys India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ARCHIES",
+    "name": "Archies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.03,
+      "to": 61.47,
+      "change": 0.44
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.07,
+      "change": 0.07
+     },
+     "dii": {
+      "from": 0.22,
+      "to": 0.22,
+      "change": 0.0
+     },
+     "public": {
+      "from": 38.75,
+      "to": 38.24,
+      "change": -0.51
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "STRIDERS",
+    "name": "Striders Impex Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 4,
+    "rose": 1,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 4,
+    "rose": 1,
+    "fell": 0,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 0,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 4,
+    "rose": 1,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 4,
+    "rose": 1,
+    "fell": 0,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 2,
+    "withPledge": 1,
+    "ofWithFigures": 4,
+    "medianPledgeAmongPledged": 55.53,
+    "largest": [
+     {
+      "symbol": "526415",
+      "name": "Ok Play India Ltd",
+      "pledgedPctOfPromoterShares": 55.53
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-23 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 59.37,
+    "to": 58.91,
+    "change": -0.45,
+    "companies": 4
+   },
+   "fii": {
+    "from": 0.0,
+    "to": 0.01,
+    "change": 0.01,
+    "companies": 4
+   },
+   "dii": {
+    "from": 0.05,
+    "to": 0.05,
+    "change": 0.0,
+    "companies": 4
+   },
+   "public": {
+    "from": 34.35,
+    "to": 34.79,
+    "change": 0.44,
+    "companies": 4
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Consumer Durables": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -672.0,
+      "equityHoldingsCr": 192633.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 1416.0,
+      "equityHoldingsCr": 190948.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 1091.0,
+      "equityHoldingsCr": 191724.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -402.0,
+      "equityHoldingsCr": 172174.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -586.0,
+      "equityHoldingsCr": 179333.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -1508.0,
+      "equityHoldingsCr": 182061.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -661.0,
+    "netCrSumText": "−661",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 2,
+    "soldIn": 4,
+    "holdingsCrLatest": 192633.0,
+    "holdingsChangeCr": 10572.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Consumer Durables sector, of which Leisure Products is a part; never quote them as Leisure Products's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "results_not_stored": [],
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--leisure-products",
+  "checked_on": "2026-12-23",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "qco_age_limit",
+    "label": "Age below which a product designed or intended for play is a toy under the Toys (Quality Control) Order, 2020 (Toys (Quality Control) Order, 2020, DPIIT, S.O. 853(E) of 25 Feb 2020, as published on BIS's site; read 23 Dec 2026 14:39 IST)",
+    "period": "25 Feb 2020",
+    "value": 14,
+    "unit": "years",
+    "source_kind": "regulator_table",
+    "link": "https://bis.gov.in/wp-content/uploads/2020/03/Toy_QC_order.pdf",
+    "page": 2,
+    "quote": "for use in play by children under 14 years of age"
+   },
+   {
+    "measure": "qco_standards",
+    "label": "Indian Standards for the safety of toys that the Toys QCO makes mandatory (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+    "period": "30 Apr 2023",
+    "value": 7,
+    "unit": "standards",
+    "source_kind": "regulator_table",
+    "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+    "page": 1,
+    "quote": "makes it mandatory for children’s toys to conform to 7 Indian Standards"
+   },
+   {
+    "measure": "bis_samples_tested",
+    "label": "Toy samples drawn from factories and markets and tested by BIS until January 2023 (nearly) (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+    "period": "to Jan 2023",
+    "value": 2500,
+    "unit": "samples",
+    "source_kind": "regulator_table",
+    "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+    "page": 1,
+    "quote": "BIS has tested nearly 2500 samples of toys drawn from factories and markets until January, 2023"
+   },
+   {
+    "measure": "bis_samples_pass_pct",
+    "label": "Share of those toy samples found to meet Indian Standards (around) (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+    "period": "to Jan 2023",
+    "value": 83,
+    "unit": "% of samples",
+    "source_kind": "regulator_table",
+    "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+    "page": 1,
+    "quote": "The majority of these samples (around 83%) have been found to be meeting Indian Standards"
+   },
+   {
+    "measure": "bis_samples_fail_pct",
+    "label": "Share of those toy samples that failed certain constructional and labelling requirements (around) (BIS, 'Indian Standards on Toys- Ensuring your child's safety', 30 Apr 2023; read 23 Dec 2026 14:40 IST)",
+    "period": "to Jan 2023",
+    "value": 17,
+    "unit": "% of samples",
+    "source_kind": "regulator_table",
+    "link": "https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/",
+    "page": 1,
+    "quote": "only around 17% have failed to meet certain requirements related to constructional and labelling parameters"
+   },
+   {
+    "measure": "bis_toy_categories",
+    "label": "Categories in BIS's grouping guidelines for toy certification (BIS Central Marks Department-2, circular CMD-2/16:9873 of 16 Sep 2020, 'Certification of Safety of Toys'; read 23 Dec 2026 14:39 IST)",
+    "period": "16 Sep 2020",
+    "value": 7,
+    "unit": "categories",
+    "source_kind": "regulator_table",
+    "link": "https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf",
+    "page": 11,
+    "quote": "These guidelines classifies toys into 7 Categories and 146 SubCategories"
+   },
+   {
+    "measure": "bis_toy_subcategories",
+    "label": "Sub-categories in BIS's grouping guidelines for toy certification (BIS Central Marks Department-2, circular CMD-2/16:9873 of 16 Sep 2020, 'Certification of Safety of Toys'; read 23 Dec 2026 14:39 IST)",
+    "period": "16 Sep 2020",
+    "value": 146,
+    "unit": "sub-categories",
+    "source_kind": "regulator_table",
+    "link": "https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf",
+    "page": 11,
+    "quote": "These guidelines classifies toys into 7 Categories and 146 SubCategories"
+   },
+   {
+    "measure": "bis_electric_requirements",
+    "label": "Requirements of the electric toy standard, of which 3 may not be subcontracted to recognised labs (BIS Central Marks Department-2, circular CMD-2/16:9873 of 16 Sep 2020, 'Certification of Safety of Toys'; read 23 Dec 2026 14:39 IST)",
+    "period": "16 Sep 2020",
+    "value": 13,
+    "unit": "requirements",
+    "source_kind": "regulator_table",
+    "link": "https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf",
+    "page": 14,
+    "quote": "and 3 of the 13 requirements IS"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 522,
+  "total_value_text": "522",
+  "top5_share_pct": 99.2,
+  "top10_share_pct": 100.0,
+  "median_pe": 20.0,
+  "median_pb": 2.9,
+  "median_roe": 13.2,
+  "median_roce": 17.7,
+  "median_operating_margin": 7.9,
+  "median_sales_cagr": 21.4,
+  "median_profit_cagr": -33.3,
+  "median_return_1y": -4.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 0,
+  "fell_1y": 1,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "standalone_basis": [
+   "530545",
+   "ARCHIES",
+   "534190"
+  ],
+  "standalone_basis_rule": "These companies' results are their STANDALONE statements: FinLit uses the standalone set when a company has no consolidated statements, or its consolidated ones stop a year or more earlier (finedge.stale_reason). A company's consolidated results (its subsidiaries, a business sold through a subsidiary) can differ: say 'standalone' when quoting them, and never set one beside a consolidated figure from a filing.",
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    94.6,
+    114.0,
+    129.0,
+    108.7,
+    108.6
+   ],
+   "net_profit": [
+    -4.5,
+    2.4,
+    0.3,
+    -0.6,
+    -3.0
+   ],
+   "revenue_text": [
+    "95",
+    "114",
+    "129",
+    "109",
+    "109"
+   ],
+   "net_profit_text": [
+    "−4",
+    "2",
+    "0",
+    "−1",
+    "−3"
+   ],
+   "revenue_yoy_pct": 14.8,
+   "revenue_qoq_pct": -0.1,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    7.4,
+    7.5,
+    5.7,
+    9.8,
+    7.7
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "544641",
+   "isin": "INE1IE301018",
+   "name": "K V Toys India Ltd",
+   "market_cap": 210.38,
+   "pe": 20.74,
+   "pb": 3.84,
+   "roe": 15.97,
+   "roce": 18.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 6.47,
+   "return_1y": -4.32,
+   "ret_3m": 7.77,
+   "ret_6m": 17.33,
+   "pct_from_high": 7.94,
+   "sector": "Consumer Durables",
+   "market_cap_text": "210",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Leisure Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 40.3
+  },
+  {
+   "symbol": "STRIDERS",
+   "isin": "INE1XWN01017",
+   "name": "Striders Impex Ltd",
+   "market_cap": 102.39,
+   "pe": 19.19,
+   "pb": 1.9,
+   "roe": 10.44,
+   "roce": 16.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 21.37,
+   "profit_cagr": -33.29,
+   "operating_margin": 9.25,
+   "return_1y": null,
+   "ret_3m": 3.29,
+   "ret_6m": 0.0,
+   "pct_from_high": 32.93,
+   "sector": "Consumer Durables",
+   "market_cap_text": "102",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Leisure Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 19.6
+  },
+  {
+   "symbol": "526415",
+   "isin": "INE870B01024",
+   "name": "Ok Play India Ltd",
+   "market_cap": 99.08,
+   "pe": 32.81,
+   "pb": 0.61,
+   "roe": 1.83,
+   "roce": 7.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 16.56,
+   "profit_cagr": null,
+   "operating_margin": 8.15,
+   "return_1y": -66.75,
+   "ret_3m": -14.51,
+   "ret_6m": -36.32,
+   "pct_from_high": 68.33,
+   "sector": "Consumer Durables",
+   "market_cap_text": "99",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Leisure Products",
+   "ttm_net_profit": 3.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.81,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 19.0
+  },
+  {
+   "symbol": "530545",
+   "isin": "INE949B01018",
+   "name": "Cosco (India) Ltd",
+   "market_cap": 71.44,
+   "pe": 21.26,
+   "pb": 1.39,
+   "roe": 6.3,
+   "roce": 11.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.04,
+   "sales_cagr": 4.96,
+   "profit_cagr": -25.93,
+   "operating_margin": 3.97,
+   "return_1y": -17.28,
+   "ret_3m": -6.0,
+   "ret_6m": -16.72,
+   "pct_from_high": 33.64,
+   "sector": "Consumer Durables",
+   "market_cap_text": "71",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Leisure Products",
+   "ttm_net_profit": 3.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.26,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "standalone",
+   "share_of_value_pct": 13.7
+  },
+  {
+   "symbol": "ARCHIES",
+   "isin": "INE731A01020",
+   "name": "Archies Ltd",
+   "market_cap": 34.43,
+   "pe": null,
+   "pb": 0.28,
+   "roe": -5.98,
+   "roce": -3.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 0.29,
+   "profit_cagr": 12.58,
+   "operating_margin": -11.44,
+   "return_1y": -45.24,
+   "ret_3m": -20.63,
+   "ret_6m": -31.2,
+   "pct_from_high": 46.93,
+   "sector": "Leisure Products",
+   "market_cap_text": "34",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Leisure Products",
+   "ttm_net_profit": -7.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "standalone",
+   "share_of_value_pct": 6.6
+  },
+  {
+   "symbol": "534190",
+   "isin": "INE550L01013",
+   "name": "Olympic Cards Ltd",
+   "market_cap": 4.29,
+   "pe": null,
+   "pb": 4.25,
+   "roe": -24.57,
+   "roce": -11.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 13.09,
+   "sales_cagr": 4.85,
+   "profit_cagr": -45.88,
+   "operating_margin": -6.69,
+   "return_1y": -6.44,
+   "ret_3m": -1.78,
+   "ret_6m": -7.38,
+   "pct_from_high": 27.35,
+   "sector": "Consumer Durables",
+   "market_cap_text": "4",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Leisure Products",
+   "ttm_net_profit": -0.31,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "standalone",
+   "share_of_value_pct": 0.8
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "544641",
+   "name": "K V Toys India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    175
+   ],
+   "net_profit_yearly": [
+    9
+   ],
+   "operating_profit_yearly": [
+    13
+   ],
+   "op_margin_yearly_pct": [
+    7.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       6.3
+      ],
+      "reserves": [
+       48.5
+      ],
+      "total_equity": [
+       54.8
+      ],
+      "minority_interest": [
+       0.0
+      ],
+      "borrowings": [
+       12.6
+      ],
+      "other_liabilities": [
+       15.2
+      ],
+      "total_liabilities": [
+       27.8
+      ],
+      "total_assets": [
+       82.5
+      ],
+      "fixed_assets": [
+       1.3
+      ],
+      "investments": [
+       8.8
+      ],
+      "inventories": [
+       22.6
+      ],
+      "receivables": [
+       24.2
+      ],
+      "cash": [
+       3.6
+      ],
+      "current_assets": [
+       80.0
+      ],
+      "current_liabilities": [
+       15.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -14.0
+      ],
+      "investing": [
+       -9.3
+      ],
+      "financing": [
+       25.1
+      ],
+      "net_cash_flow": [
+       1.8
+      ],
+      "capex": [
+       -0.6
+      ],
+      "free_cash_flow": [
+       -14.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -160.2
+     ],
+     "finance_costs": [
+      0.9
+     ],
+     "effective_tax_rate_pct": [
+      25.3
+     ],
+     "capex_to_revenue_pct": [
+      0.3
+     ],
+     "net_debt_cash_only": [
+      9.0
+     ],
+     "receivable_days": [
+      51
+     ],
+     "inventory_days": [
+      47
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "STRIDERS",
+   "name": "Striders Impex Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    62,
+    75
+   ],
+   "net_profit_yearly": [
+    8,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    9
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    12.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       18.6
+      ],
+      "reserves": [
+       null,
+       35.1
+      ],
+      "total_equity": [
+       15.1,
+       53.8
+      ],
+      "borrowings": [
+       null,
+       20.8
+      ],
+      "other_liabilities": [
+       null,
+       17.5
+      ],
+      "total_liabilities": [
+       35.7,
+       38.3
+      ],
+      "total_assets": [
+       50.7,
+       92.0
+      ],
+      "fixed_assets": [
+       null,
+       1.5
+      ],
+      "inventories": [
+       null,
+       17.1
+      ],
+      "receivables": [
+       null,
+       32.0
+      ],
+      "cash": [
+       null,
+       18.9
+      ],
+      "current_assets": [
+       null,
+       83.9
+      ],
+      "current_liabilities": [
+       null,
+       37.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.8,
+       -11.4
+      ],
+      "investing": [
+       -5.0,
+       -3.2
+      ],
+      "financing": [
+       5.2,
+       31.4
+      ],
+      "net_cash_flow": [
+       null,
+       16.8
+      ],
+      "capex": [
+       null,
+       -1.1
+      ],
+      "free_cash_flow": [
+       null,
+       -12.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      9.5,
+      -203.2
+     ],
+     "finance_costs": [
+      null,
+      1.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      25.7
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      1.5
+     ],
+     "net_debt_cash_only": [
+      null,
+      1.9
+     ],
+     "receivable_days": [
+      null,
+      155
+     ],
+     "inventory_days": [
+      null,
+      83
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "526415",
+   "name": "Ok Play India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    38.9,
+    51.8,
+    65.9,
+    45.8,
+    44.8
+   ],
+   "operating_profit": [
+    5.1,
+    4.7,
+    9.1,
+    8.3,
+    6.0
+   ],
+   "net_profit": [
+    -2.9,
+    1.6,
+    3.6,
+    0.1,
+    -2.2
+   ],
+   "other_income": [
+    0.1,
+    6.7,
+    0.8,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    38.9,
+    58.5,
+    66.7,
+    45.9,
+    44.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.2,
+   "revenue_qoq_pct": -2.2,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    13.1,
+    9.1,
+    13.9,
+    18.2,
+    13.3
+   ],
+   "revenue_text": [
+    "39",
+    "52",
+    "66",
+    "46",
+    "45"
+   ],
+   "net_profit_text": [
+    "−3",
+    "2",
+    "4",
+    "0",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "7",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "39",
+    "58",
+    "67",
+    "46",
+    "45"
+   ],
+   "total_income_yoy_pct": 15.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    101,
+    181,
+    185,
+    168,
+    198
+   ],
+   "net_profit_yearly": [
+    -8,
+    -2,
+    1,
+    -1,
+    3
+   ],
+   "operating_profit_yearly": [
+    14,
+    32,
+    34,
+    28,
+    25
+   ],
+   "op_margin_yearly_pct": [
+    14.3,
+    17.8,
+    18.7,
+    16.5,
+    12.4
+   ],
+   "revenue_cagr_4y_pct": 18.2,
+   "ttm_net_profit": 3.02,
+   "pe_ttm": 32.81,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       19.2,
+       19.2,
+       29.0,
+       35.8,
+       36.3
+      ],
+      "reserves": [
+       19.6,
+       17.1,
+       96.8,
+       122.8,
+       130.4
+      ],
+      "total_equity": [
+       38.8,
+       36.3,
+       125.8,
+       158.6,
+       166.7
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "borrowings": [
+       98.0,
+       106.4,
+       77.6,
+       115.5,
+       110.0
+      ],
+      "other_liabilities": [
+       100.2,
+       96.4,
+       84.6,
+       103.0,
+       91.3
+      ],
+      "total_liabilities": [
+       198.2,
+       202.8,
+       162.1,
+       218.5,
+       201.3
+      ],
+      "total_assets": [
+       237.1,
+       239.1,
+       288.0,
+       377.1,
+       368.0
+      ],
+      "fixed_assets": [
+       76.4,
+       77.4,
+       94.3,
+       146.4,
+       148.0
+      ],
+      "cwip": [
+       0.5,
+       0.5,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       27.4
+      ],
+      "inventories": [
+       67.0,
+       75.6,
+       79.8,
+       84.9,
+       86.6
+      ],
+      "receivables": [
+       12.7,
+       16.1,
+       25.6,
+       36.6,
+       0.0
+      ],
+      "cash": [
+       1.7,
+       1.2,
+       2.2,
+       1.1,
+       5.4
+      ],
+      "current_assets": [
+       104.1,
+       115.0,
+       149.0,
+       187.5,
+       175.6
+      ],
+      "current_liabilities": [
+       139.9,
+       128.7,
+       111.9,
+       140.6,
+       124.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       6.8,
+       20.1,
+       11.2,
+       27.5,
+       31.4
+      ],
+      "investing": [
+       -12.1,
+       -7.8,
+       -32.1,
+       -64.0,
+       -14.8
+      ],
+      "financing": [
+       4.7,
+       -12.9,
+       21.9,
+       35.5,
+       -12.2
+      ],
+      "net_cash_flow": [
+       -0.7,
+       -0.5,
+       1.0,
+       -1.1,
+       4.3
+      ],
+      "capex": [
+       -14.8,
+       -8.3,
+       -33.6,
+       -82.9,
+       -16.0
+      ],
+      "free_cash_flow": [
+       -8.0,
+       11.8,
+       -22.4,
+       -55.4,
+       15.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      991.2,
+      null,
+      1046.7
+     ],
+     "finance_costs": [
+      13.2,
+      17.1,
+      14.9,
+      14.4,
+      11.7
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      168.1,
+      76.7,
+      112.2,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      14.6,
+      4.6,
+      18.2,
+      49.4,
+      8.1
+     ],
+     "net_debt_cash_only": [
+      96.3,
+      105.2,
+      75.4,
+      114.4,
+      104.6
+     ],
+     "receivable_days": [
+      46,
+      32,
+      51,
+      80,
+      0
+     ],
+     "inventory_days": [
+      242,
+      152,
+      158,
+      185,
+      160
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "530545",
+   "name": "Cosco (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    37.3,
+    48.5,
+    52.8,
+    55.0,
+    51.4
+   ],
+   "operating_profit": [
+    -0.1,
+    2.5,
+    1.8,
+    2.5,
+    2.7
+   ],
+   "net_profit": [
+    -1.4,
+    0.9,
+    1.0,
+    0.7,
+    0.8
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.8,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    37.3,
+    48.7,
+    53.6,
+    55.2,
+    51.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 37.8,
+   "revenue_qoq_pct": -6.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.3,
+    5.2,
+    3.4,
+    4.5,
+    5.3
+   ],
+   "revenue_text": [
+    "37",
+    "48",
+    "53",
+    "55",
+    "51"
+   ],
+   "net_profit_text": [
+    "−1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "37",
+    "49",
+    "54",
+    "55",
+    "51"
+   ],
+   "total_income_yoy_pct": 37.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    136,
+    153,
+    177,
+    173,
+    189
+   ],
+   "net_profit_yearly": [
+    2,
+    1,
+    3,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    8,
+    7,
+    11,
+    8,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    5.8,
+    4.8,
+    6.4,
+    4.7,
+    3.6
+   ],
+   "revenue_cagr_4y_pct": 8.5,
+   "ttm_net_profit": 3.36,
+   "pe_ttm": 21.26,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       4.2,
+       4.2,
+       4.2,
+       4.2,
+       4.2
+      ],
+      "reserves": [
+       41.7,
+       42.4,
+       45.6,
+       46.3,
+       47.6
+      ],
+      "total_equity": [
+       45.8,
+       46.6,
+       49.8,
+       50.5,
+       51.7
+      ],
+      "borrowings": [
+       49.7,
+       52.4,
+       56.2,
+       61.0,
+       61.5
+      ],
+      "other_liabilities": [
+       14.2,
+       16.8,
+       17.5,
+       17.4,
+       16.3
+      ],
+      "total_liabilities": [
+       63.9,
+       69.2,
+       73.7,
+       78.4,
+       77.8
+      ],
+      "total_assets": [
+       109.7,
+       115.8,
+       123.5,
+       128.9,
+       129.5
+      ],
+      "fixed_assets": [
+       5.9,
+       8.6,
+       9.4,
+       10.3,
+       9.9
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.1,
+       0.1,
+       0.2
+      ],
+      "inventories": [
+       68.9,
+       76.3,
+       78.0,
+       82.2,
+       77.3
+      ],
+      "receivables": [
+       22.5,
+       21.8,
+       28.1,
+       28.4,
+       30.3
+      ],
+      "cash": [
+       2.9,
+       0.3,
+       0.7,
+       0.2,
+       2.9
+      ],
+      "current_assets": [
+       99.0,
+       103.8,
+       112.1,
+       116.2,
+       116.6
+      ],
+      "current_liabilities": [
+       47.3,
+       52.0,
+       57.1,
+       61.3,
+       62.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       5.2,
+       4.6,
+       8.1,
+       6.7,
+       9.2
+      ],
+      "investing": [
+       -0.7,
+       -2.5,
+       -2.9,
+       -1.9,
+       -1.5
+      ],
+      "financing": [
+       -3.8,
+       -4.7,
+       -4.8,
+       -5.2,
+       -5.0
+      ],
+      "net_cash_flow": [
+       0.7,
+       -2.6,
+       0.3,
+       -0.4,
+       2.7
+      ],
+      "capex": [
+       -0.7,
+       -2.6,
+       -3.2,
+       -1.9,
+       -1.6
+      ],
+      "free_cash_flow": [
+       4.5,
+       1.9,
+       4.9,
+       4.8,
+       7.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      270.8,
+      676.5,
+      252.3,
+      859.0,
+      920.0
+     ],
+     "finance_costs": [
+      4.7,
+      5.2,
+      5.2,
+      5.1,
+      4.8
+     ],
+     "effective_tax_rate_pct": [
+      23.5,
+      24.2,
+      31.6,
+      34.5,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      0.5,
+      1.7,
+      1.8,
+      1.1,
+      0.8
+     ],
+     "net_debt_cash_only": [
+      46.8,
+      52.1,
+      55.5,
+      60.8,
+      58.6
+     ],
+     "receivable_days": [
+      60,
+      52,
+      58,
+      60,
+      59
+     ],
+     "inventory_days": [
+      185,
+      183,
+      161,
+      173,
+      150
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ARCHIES",
+   "name": "Archies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18.4,
+    13.7,
+    10.3,
+    7.9,
+    12.4
+   ],
+   "operating_profit": [
+    2.0,
+    1.4,
+    -3.5,
+    -0.2,
+    -0.3
+   ],
+   "net_profit": [
+    -0.2,
+    -0.1,
+    -4.3,
+    -1.4,
+    -1.6
+   ],
+   "other_income": [
+    0.5,
+    0.9,
+    0.4,
+    0.3,
+    0.4
+   ],
+   "total_income": [
+    18.9,
+    14.6,
+    10.7,
+    8.2,
+    12.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -32.5,
+   "revenue_qoq_pct": 56.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    10.9,
+    10.1,
+    -34.4,
+    -3.2,
+    -2.2
+   ],
+   "revenue_text": [
+    "18",
+    "14",
+    "10",
+    "8",
+    "12"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−4",
+    "−1",
+    "−2"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "19",
+    "15",
+    "11",
+    "8",
+    "13"
+   ],
+   "total_income_yoy_pct": -32.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    77,
+    86,
+    80,
+    70,
+    56
+   ],
+   "net_profit_yearly": [
+    -3,
+    2,
+    -8,
+    -1,
+    -4
+   ],
+   "operating_profit_yearly": [
+    5,
+    4,
+    2,
+    3,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    7.0,
+    5.2,
+    2.3,
+    3.7,
+    -3.2
+   ],
+   "revenue_cagr_4y_pct": -7.7,
+   "ttm_net_profit": -7.3,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       6.8,
+       6.8,
+       6.8,
+       6.8,
+       6.8
+      ],
+      "reserves": [
+       98.0,
+       100.5,
+       92.5,
+       123.5,
+       118.4
+      ],
+      "total_equity": [
+       104.8,
+       107.3,
+       99.3,
+       130.2,
+       125.2
+      ],
+      "borrowings": [
+       24.8,
+       20.4,
+       27.8,
+       30.2,
+       32.1
+      ],
+      "other_liabilities": [
+       56.1,
+       48.2,
+       44.4,
+       36.4,
+       28.1
+      ],
+      "total_liabilities": [
+       81.0,
+       68.7,
+       72.2,
+       66.6,
+       60.3
+      ],
+      "total_assets": [
+       185.7,
+       176.0,
+       171.5,
+       196.8,
+       185.4
+      ],
+      "fixed_assets": [
+       65.8,
+       61.9,
+       59.8,
+       100.3,
+       98.1
+      ],
+      "cwip": [
+       0.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       64.9,
+       66.5,
+       65.9,
+       65.8,
+       65.8
+      ],
+      "receivables": [
+       9.2,
+       8.8,
+       8.0,
+       7.9,
+       5.2
+      ],
+      "cash": [
+       0.3,
+       0.3,
+       0.1,
+       0.5,
+       0.2
+      ],
+      "current_assets": [
+       78.1,
+       77.7,
+       76.8,
+       77.6,
+       74.0
+      ],
+      "current_liabilities": [
+       50.2,
+       41.5,
+       46.8,
+       47.1,
+       44.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       3.1,
+       6.8,
+       4.0,
+       7.7,
+       3.7
+      ],
+      "investing": [
+       -0.8,
+       9.8,
+       -0.2,
+       0.2,
+       1.3
+      ],
+      "financing": [
+       -2.4,
+       -16.6,
+       -3.9,
+       -7.5,
+       -5.2
+      ],
+      "net_cash_flow": [
+       -0.1,
+       -0.1,
+       -0.1,
+       0.3,
+       -0.3
+      ],
+      "capex": [
+       -1.5,
+       -1.6,
+       -0.5,
+       -0.6,
+       -0.2
+      ],
+      "free_cash_flow": [
+       1.6,
+       5.1,
+       3.5,
+       7.1,
+       3.4
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      282.2,
+      null,
+      null,
+      null
+     ],
+     "finance_costs": [
+      5.7,
+      5.2,
+      5.0,
+      4.8,
+      3.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, the tax line is a credit",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      1.9,
+      1.9,
+      0.6,
+      0.9,
+      0.4
+     ],
+     "net_debt_cash_only": [
+      24.5,
+      20.1,
+      27.7,
+      29.7,
+      31.9
+     ],
+     "receivable_days": [
+      44,
+      37,
+      36,
+      41,
+      34
+     ],
+     "inventory_days": [
+      307,
+      282,
+      300,
+      345,
+      428
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "534190",
+   "name": "Olympic Cards Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    2.2,
+    3.0,
+    3.4,
+    1.9,
+    2.5
+   ],
+   "operating_profit": [
+    -0.4,
+    -0.3,
+    -0.6,
+    -1.0,
+    -0.3
+   ],
+   "net_profit": [
+    -1.0,
+    -1.0,
+    3.3,
+    -1.6,
+    -1.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    2.2,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    2.2,
+    3.0,
+    5.6,
+    1.9,
+    2.5
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 16.7,
+   "revenue_qoq_pct": 35.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -16.7,
+    -9.5,
+    -16.7,
+    -54.8,
+    -13.5
+   ],
+   "revenue_text": [
+    "2",
+    "3",
+    "3",
+    "2",
+    "3"
+   ],
+   "net_profit_text": [
+    "−1",
+    "−1",
+    "3",
+    "−2",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "2",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "3",
+    "6",
+    "2",
+    "3"
+   ],
+   "total_income_yoy_pct": 16.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    14,
+    12,
+    9,
+    10
+   ],
+   "net_profit_yearly": [
+    -6,
+    -4,
+    -1,
+    -4,
+    0
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -1,
+    -3,
+    -2,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -33.8,
+    -10.4,
+    -24.4,
+    -18.8,
+    -21.3
+   ],
+   "revenue_cagr_4y_pct": 11.1,
+   "ttm_net_profit": -0.31,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       16.3,
+       16.3,
+       16.3,
+       16.3,
+       16.3
+      ],
+      "reserves": [
+       -5.3,
+       -9.6,
+       -10.6,
+       -15.0,
+       -15.2
+      ],
+      "total_equity": [
+       11.0,
+       6.7,
+       5.7,
+       1.3,
+       1.1
+      ],
+      "borrowings": [
+       25.8,
+       28.1,
+       26.6,
+       24.7,
+       13.8
+      ],
+      "other_liabilities": [
+       26.3,
+       22.1,
+       18.9,
+       19.0,
+       10.7
+      ],
+      "total_liabilities": [
+       52.1,
+       50.2,
+       45.5,
+       43.7,
+       24.6
+      ],
+      "total_assets": [
+       63.1,
+       57.0,
+       51.2,
+       45.0,
+       25.6
+      ],
+      "fixed_assets": [
+       25.4,
+       23.6,
+       19.6,
+       18.3,
+       1.5
+      ],
+      "inventories": [
+       32.9,
+       29.0,
+       25.4,
+       22.3,
+       19.9
+      ],
+      "receivables": [
+       2.1,
+       2.0,
+       3.4,
+       2.3,
+       1.2
+      ],
+      "cash": [
+       0.2,
+       0.1,
+       0.3,
+       0.0,
+       0.3
+      ],
+      "current_assets": [
+       36.6,
+       32.3,
+       30.6,
+       25.9,
+       23.1
+      ],
+      "current_liabilities": [
+       36.5,
+       31.1,
+       24.5,
+       25.3,
+       18.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       6.3,
+       1.1,
+       1.8,
+       3.5,
+       -5.3
+      ],
+      "investing": [
+       0.1,
+       0.1,
+       7.3,
+       -0.0,
+       18.0
+      ],
+      "financing": [
+       -6.8,
+       -1.4,
+       -9.3,
+       -3.5,
+       -12.4
+      ],
+      "net_cash_flow": [
+       -0.4,
+       0.5,
+       0.3,
+       -0.1,
+       0.3
+      ],
+      "capex": [
+       -0.1,
+       -0.1,
+       -0.0,
+       -0.1,
+       -0.1
+      ],
+      "free_cash_flow": [
+       6.2,
+       1.0,
+       1.8,
+       3.4,
+       -5.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "finance_costs": [
+      3.7,
+      3.8,
+      2.4,
+      1.6,
+      1.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      1.5,
+      0.7,
+      0.0,
+      1.1,
+      1.0
+     ],
+     "net_debt_cash_only": [
+      25.6,
+      28.0,
+      26.3,
+      24.7,
+      13.5
+     ],
+     "receivable_days": [
+      112,
+      52,
+      108,
+      89,
+      42
+     ],
+     "inventory_days": [
+      1751,
+      756,
+      806,
+      865,
+      696
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Six micro-cap toy, sports-goods and greeting-card makers sit here; the largest is worth under ₹150 Cr. Data here is thin: the listed members are very small, and FinLit holds quarterly figures for only some of them.",
+     "text": "Listed companies 6 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name K.V. Toys India Toys Data Thin Micro-caps; few FinLit figures"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of toys, sports goods and similar products for leisure.",
+     "text": "K.V. Toys India and OK Play India make toys; Cosco (India) sells sports goods; Archies and Olympic Cards make greeting cards and gifts. The toy quality order i has helped domestic makers against imports. Sales peak around festivals and the school year."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 6 leisure product companies, all micro-caps; FinLit keeps them without a sub-industry and holds figures for one.",
+     "text": "Listed members with FinLit figures, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures OK Play India ₹45 Cr, +15.2% Loss ₹2 Cr Plastic toys and moulded products FinLit Source: FinLit company data. The other members have no Jul–Sep 2026 figures in FinLit. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Toy and sports-goods makers earn on volume through shops and online; the toy quality order i raises compliance costs but limits cheap imports.",
+     "text": "Volume. Through shops and online. Seasons. Festivals and school terms. Materials. Plastics and paper costs. Imports. Quality rules limit competition."
+    },
+    {
+     "key": "read",
+     "title": "How to read a small leisure-products maker",
+     "lead": "Small leisure-products makers are best judged on sales growth, margins, channel mix and debt.",
+     "text": "Check What it tells you Sales growth Demand Margins Costs Channels Online vs shops Debt Strength Exports New markets"
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Toy quality rules, import duties and GST shape this group.",
+     "text": "Rule What it does Source Standards Toy and product certification. BIS Industry Toy industry policy. DPIIT Trade Import duties. Ministry of Commerce Tax GST rates. GST rates (PIB)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak demand, plastic costs and small size would show first.",
+     "text": "Risk The number that would show it early Demand Sales Plastic costs Margins Small size Volatile results Online competition Pricing"
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is in this group? Small makers of toys, sports goods and greeting cards. What is the toy quality order? A rule requiring BIS certification for toys sold in India. Why is data thin? FinLit holds quarterly figures for only one member."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "BIS DPIIT Company filings on the exchanges Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

@@ -13,7 +13,8 @@ export const FUND_TOOLS: { to: string; label: string }[] = [
   { to: "/sip-pulse", label: "SIP Pulse" },
 ];
 
-export function FundTools({ chip }: { chip?: ReactNode }) {
+/** `wait` (task #918): the chip is still on its way; its room is kept with a stand-in of the usual length, because on most widths it takes a line of its own. */
+export function FundTools({ chip, wait }: { chip?: ReactNode; wait?: string }) {
   const { pathname } = useLocation();
   const here = pathname.replace(/\/+$/, "") || "/";
   return (
@@ -22,5 +23,6 @@ export function FundTools({ chip }: { chip?: ReactNode }) {
         {FUND_TOOLS.map((t) => <Link key={t.to} to={t.to} className={tabClass("fb-tab")} aria-current={here === t.to ? "page" : undefined}>{t.label}</Link>)}
       </nav>
       {chip && <p className="fb-chip"><i aria-hidden="true" />{chip}</p>}
+      {!chip && wait && <p className="fb-chip room-kept" aria-hidden="true"><i />{wait}</p>}
     </div>);
 }

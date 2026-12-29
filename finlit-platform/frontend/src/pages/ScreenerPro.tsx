@@ -14,7 +14,7 @@ import { ratioSentence } from "../components/screener/CustomRatio";
 import { RatioDrawer, type Draft } from "../components/screener/RatioDrawer";
 import { EXAMPLES as RATIO_EXAMPLES, valueText } from "../lib/customRatio";
 import { apiSend } from "../lib/api";
-import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen, useScreenerDateLine } from "../lib/proscreen";
+import { decodeRatios, encodeRatios, loadRatios, saveRatios, loadSavedRatios, storeSavedRatios, ratioLabel, type CustomRatio, activeCount, linkLevels, takenOffLine, cellTone, chipColumn, colourColumns, colourNote, decodeState, emptyReason, encodeState, firstPeriod, fmtMetric, loadCols, norm, stack, standardColumns, storeCols, tableColumns, toBody, useCatalog, useReady, useScreen, type Catalog, type MetricInfo, type PState, type Range, type ReadyScreen, useScreenerDateLine, useScreenerDates } from "../lib/proscreen";
 import { screens, useSavedScreens, type SavedScreen } from "../lib/screens";
 import { CAP_BUCKETS } from "../lib/capBuckets";
 import { SizeNote } from "../components/SizeNote";
@@ -414,6 +414,7 @@ export function ScreenerPro() {
   // task #415: the filters the dropdown list holds with their own range (shown, not locked); their range card is drawn only there
   const inTopics = new Set(numGroups.flatMap((g) => g.metrics.filter((m) => !m.hidden && !m.locked).map((m) => m.key)));
   const asOfLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
+  const datesLoading = useScreenerDates().isLoading;
   // task #542 (M9b): while the list loads the heading and lines say so in words, never "…" in place of a count
   const nRun = nActive + accOn.length;   // Phase 2 pack 05: an accounting-check chip that is on is a rule too
   const sub = !data ? "Loading every listed company and its figures…" : nRun === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · Of ${listed} listed`
@@ -424,7 +425,7 @@ export function ScreenerPro() {
     <>
       <div className="wrap ssw" style={{ paddingTop: 22 }}>
         {/* task #243 (pack H): the site's page header with the four screener boxes */}
-        <ScreenerHead title="Stock screener" desc={STOCK_DESC} date={asOfLine} />
+        <ScreenerHead title="Stock screener" desc={STOCK_DESC} date={asOfLine} dateLoading={datesLoading} />
 
 
         <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
@@ -539,7 +540,7 @@ export function ScreenerPro() {
                     <SaveScreenInfo max={limitsFor(uiPlan).screens} signedIn={!!user} /></span>
                   <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="bell" />Tell me when a company joins</button>
                   {/* task #660 T (08-ab2): why the two buttons wait, in view (it was only a hover title, which a phone never shows) */}
-                  {!nRun && data && <small className="ssw-saveh" id="ssw-saveh" data-testid="ssw-saveh">Add a rule first to save this screen or get messages.</small>}
+                  {!nRun && !cat.isError && <small className={"ssw-saveh" + (data ? "" : " room-kept")} id="ssw-saveh" data-testid="ssw-saveh">Add a rule first to save this screen or get messages.</small>}
                   {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
                     {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}
                     <input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="Name this screen" aria-label="Screen name" maxLength={40} autoFocus onKeyDown={(e) => { if (e.key === "Enter") save(); if (e.key === "Escape") setSaveOpen(null); }} />
@@ -548,6 +549,7 @@ export function ScreenerPro() {
             </div>
             {chips.length > 0 && <div className="ssw-actv" aria-label="Your rules">{chips.map((c) => <span key={c.label} className={"ssw-a" + (c.label.startsWith("Screen: ") ? " is-screen" : "")} title={c.title}>{c.label}<button type="button" onClick={c.clear} aria-label={`Remove ${c.label}`}>×</button></span>)}
               {nOn >= 2 && <button type="button" className="ssw-clear" onClick={clearAll} aria-label={`Clear all ${nOn} filters`}>Clear all</button>}</div>}
+            {cat.isLoading && <div className="room-kept" aria-hidden="true"><ChecksBar on={[]} n={null} of={null} locked toggle={() => {}} /></div>}{/* task #918: the checks' room, so the table keeps its place when they come */}
             {data?.p2Checks && <ChecksBar on={accOn} n={res.data ? total : null} of={data.total} locked={P2_KEYS.some((k) => byKey.get(k)?.locked)}
               toggle={(id) => { if (P2_KEYS.some((k) => byKey.get(k)?.locked)) { ask(PLAN_FOR_SCREENER, "The accounting checks are part of every paid plan."); return; } setAcc((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id])); setPg({ k: "", p: 0 }); }} />}
             <div className="ssw-tbar">

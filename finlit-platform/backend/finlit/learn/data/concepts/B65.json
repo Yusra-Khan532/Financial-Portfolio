@@ -1,0 +1,150 @@
+{
+ "doc_id": "B65",
+ "path": "/learn/economy/usfda-warning-letters-and-import-alerts-india",
+ "title": "USFDA warning letters and import alerts: Indian drug makers in 2026",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Trade and the rupee",
+ "sub": "Which drug sites in India received USFDA warning letters in 2026, which firms were added to the FDA's drug GMP import alert, and how the two differ.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FDA warning letters posted to 1 Dec 2026</b>, read 23 Dec 2026</span><span>Next read <b>31 Jan 2027</b></span><span>Source: US FDA</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Trade and the rupee",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Warning letter": "An FDA letter saying it believes it found significant violations, asking the firm to respond and correct them.",
+  "Import alert": "An FDA notice that lets its staff detain a firm's products at the US border without examining them.",
+  "CGMP": "Current good manufacturing practice: the FDA's rules for how drugs are made, tested and held.",
+  "API": "Active pharmaceutical ingredient: the substance in a medicine that has the effect.",
+  "Red list": "The firms and products an import alert applies to."
+ },
+ "questions": [
+  "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?",
+  "What is the difference between a USFDA warning letter and an import alert?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?",
+   "a": "19 drug-manufacturing warning letters to Indian sites (to 23 Nov) and 11 firms added to Import Alert 66-40; listed: Zydus, Dabur, Alkem.",
+   "src": "From USFDA warning letters and import alerts › 2026 lists · US FDA"
+  },
+  {
+   "q": "What is the difference between a USFDA warning letter and an import alert?",
+   "a": "A warning letter asks a firm to answer and correct; an import alert lets the FDA detain its products at the border.",
+   "src": "From USFDA warning letters and import alerts › Letter or alert · US FDA"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In 2026 the USFDA sent 19 drug-manufacturing warning letters to sites in India and added 11 Indian firms to its drug GMP import alert, as of 23 Dec 2026.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>CGMP warning letters, India</small><b>19</b><span>FDA · to 23 Nov 2026</span></div><div class=\"kd-tile\"><small>Of them, API makers</small><b>5</b><span>FDA · 2026</span></div><div class=\"kd-tile\"><small>Added to Import Alert 66-40</small><b>11 firms</b><span>FDA · 2026</span></div><div class=\"kd-tile\"><small>Both letter and alert</small><b>8 firms</b><span>FDA · 2026</span></div><div class=\"kd-tile\"><small>Listed companies with a letter</small><b>3</b><span>FDA · 2026</span></div><div class=\"kd-tile\"><small>Indian firms on 66-40 in all</small><b>112</b><span>FDA · 23 Dec 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 59
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "2026 warning letters",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The USFDA's 19 drug-manufacturing warning letters to sites in India in 2026 went mostly to finished-drug makers; five went to <span class=\"kd-term\">API</span><button type=\"button\" class=\"kd-i\" data-g=\"API\" aria-label=\"What is API?\">i</button> makers.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Letter issued</th><th>Firm</th><th>Site (<span class=\"kd-term\">CGMP</span><button type=\"button\" class=\"kd-i\" data-g=\"CGMP\" aria-label=\"What is CGMP?\">i</button>)</th></tr></thead><tbody><tr><td>3 Mar 2026</td><td>Tentamus India Private Limited</td><td>Testing laboratory, finished drugs</td></tr><tr><td>11 Mar 2026</td><td>Flowchem Pharma Private Limited</td><td>API</td></tr><tr><td>12 Mar 2026</td><td>Patcos Cosmetics Pvt. Ltd.</td><td>Finished drugs</td></tr><tr><td>21 May 2026</td><td>Alchymars ICM SM Private Limited</td><td>API</td></tr><tr><td>2 Jun 2026</td><td>Gopaldas Visram & Co., Ltd.</td><td>OTC finished drugs</td></tr><tr><td>2 Jun 2026</td><td>Umendra Life Sciences Private Limited</td><td>OTC finished drugs</td></tr><tr><td>2 Jun 2026</td><td><a class=\"kd-lk2\" href=\"/stocks/ZYDUSLIFE\" target=\"_blank\" rel=\"noopener\">Zydus Lifesciences Limited</a></td><td>Records request; finished drugs</td></tr><tr><td>24 Jun 2026</td><td>Wizcure Pharmaa Private Limited</td><td>Finished drugs</td></tr><tr><td>13 Jul 2026</td><td>BioMylz Pvt. Ltd.</td><td>Finished drugs</td></tr><tr><td>13 Jul 2026</td><td>Shimoga Chemicals</td><td>API</td></tr><tr><td>24 Jul 2026</td><td><a class=\"kd-lk2\" href=\"/stocks/DABUR\" target=\"_blank\" rel=\"noopener\">Dabur India Limited</a></td><td>Finished drugs</td></tr><tr><td>12 Aug 2026</td><td>Auriga Research Pvt. Ltd.</td><td>Testing laboratory, finished drugs</td></tr><tr><td>13 Aug 2026</td><td>Eugia Pharma Specialities Limited</td><td>Finished drugs</td></tr><tr><td>18 Aug 2026</td><td>Reliance Life Sciences Private Limited</td><td>Finished drugs</td></tr><tr><td>18 Aug 2026</td><td>Shoolin Pharma Chem LLP</td><td>API</td></tr><tr><td>27 Oct 2026</td><td>Pritam International Private Limited</td><td>Finished drugs</td></tr><tr><td>2 Nov 2026</td><td>USV Private Limited</td><td>Finished drugs</td></tr><tr><td>18 Nov 2026</td><td><a class=\"kd-lk2\" href=\"/stocks/ALKEM\" target=\"_blank\" rel=\"noopener\">Alkem Laboratories Limited</a></td><td>Finished drugs</td></tr><tr><td>23 Nov 2026</td><td>Cohesion Biotec Private Limited</td><td>API</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters\" target=\"_blank\" rel=\"noopener\">US FDA</a>, warning letter list, letters issued in 2026 that name an Indian site, read 23 Dec 2026; the latest posted was issued 23 Nov 2026. Linked names are listed companies; FinLit links a firm only when its name matches the listed company. FinLit holds no listed company under the names Eugia Pharma Specialities, Reliance Life Sciences or USV.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 240
+  },
+  {
+   "no": 3,
+   "key": "alert",
+   "title": "2026 import alert additions",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Eleven Indian firms were added to the <span class=\"kd-term\">Red list</span><button type=\"button\" class=\"kd-i\" data-g=\"Red list\" aria-label=\"What is Red list?\">i</button> of Import Alert 66-40, the FDA's drug GMP <span class=\"kd-term\">Import alert</span><button type=\"button\" class=\"kd-i\" data-g=\"Import alert\" aria-label=\"What is Import alert?\">i</button>, in 2026.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Added</th><th>Firm</th><th>State</th></tr></thead><tbody><tr><td>22 Jan 2026</td><td>Flowchem Pharma Private Limited</td><td>Andhra Pradesh</td></tr><tr><td>19 May 2026</td><td>Alchymars ICM SM Private Limited</td><td>Tamil Nadu</td></tr><tr><td>2 Jun 2026</td><td>Shimoga Chemicals</td><td>Maharashtra</td></tr><tr><td>5 Jun 2026</td><td><a class=\"kd-lk2\" href=\"/stocks/DABUR\" target=\"_blank\" rel=\"noopener\">Dabur India Limited</a></td><td>Dadra and Nagar Haveli</td></tr><tr><td>9 Jun 2026</td><td>Almon Healthcare Private Limited</td><td>Gujarat</td></tr><tr><td>9 Jul 2026</td><td>Reliance Life Sciences Private Limited</td><td>Maharashtra</td></tr><tr><td>11 Aug 2026</td><td>Shoolin Pharma Chem LLP</td><td>Gujarat</td></tr><tr><td>28 Aug 2026</td><td>Aurolab Trust</td><td>Tamil Nadu</td></tr><tr><td>3 Sep 2026</td><td>Pritam International Private Limited</td><td>Uttarakhand</td></tr><tr><td>27 Oct 2026</td><td>Cohesion Biotec Private Limited</td><td>Gujarat</td></tr><tr><td>12 Nov 2026</td><td>Medilane Healthcare Private Limited</td><td>Gujarat</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.accessdata.fda.gov/cms_ia/importalert_189.html\" target=\"_blank\" rel=\"noopener\">US FDA</a>, Import Alert 66-40, \"Detention Without Physical Examination of Drugs From Firms Which Have Not Met Drug GMPs\", India red list, read 23 Dec 2026 (112 Indian firms in all). FinLit read this alert only; other FDA import alerts are not covered here.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 140
+  },
+  {
+   "no": 4,
+   "key": "other",
+   "title": "Other 2026 letters naming India",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Besides the factory letters, the FDA wrote to three Indian clinical investigators about bioequivalence studies and to two online sellers about unapproved drugs.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Letter issued</th><th>To</th><th>Subject</th></tr></thead><tbody><tr><td>29 Apr 2026</td><td>A clinical investigator, All India Institute of Medical Sciences</td><td>Bioequivalence study</td></tr><tr><td>29 Apr 2026</td><td>A clinical investigator, Ashirwad Hospital & Research Centre</td><td>Bioequivalence study</td></tr><tr><td>10 Jul 2026</td><td>A clinical investigator at <a class=\"kd-lk2\" href=\"/stocks/APLLTD\" target=\"_blank\" rel=\"noopener\">Alembic Pharmaceuticals Ltd.</a></td><td>Bioequivalence study</td></tr><tr><td>17 Jun 2026</td><td>Great India Overseas Pvt. Ltd. (Silkrute)</td><td>Unapproved new drugs</td></tr><tr><td>17 Jun 2026</td><td>Indiangoods.shop</td><td>Unapproved new drugs</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters\" target=\"_blank\" rel=\"noopener\">US FDA</a>, warning letter list, read 23 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 73
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "Letter or alert",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "A warning letter asks a firm to answer and correct; an import alert lets the FDA detain the firm's products at the US border without examining them.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th></th><th>Warning letter</th><th>Import Alert 66-40</th></tr></thead><tbody><tr><td>What it is</td><td>Notice of what the FDA believes are significant violations</td><td>Detention without physical examination at the border</td></tr><tr><td>What it asks</td><td>A response, with plans for correction, within a set time</td><td>Applies to the firms and products on its red list</td></tr><tr><td>Effect on shipments</td><td>None by itself</td><td>Listed products can be detained</td></tr></tbody></table></div><p>Sources: <a class=\"kd-lk2\" href=\"https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/about-warning-and-close-out-letters\" target=\"_blank\" rel=\"noopener\">US FDA</a>, About Warning and Close-Out Letters (content current as of 20 Mar 2024); <a class=\"kd-lk2\" href=\"https://www.accessdata.fda.gov/cms_ia/importalert_189.html\" target=\"_blank\" rel=\"noopener\">US FDA</a>, Import Alert 66-40 (revised 15 Jul 2025).</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 84
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on USFDA warning letters and import alerts.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which Indian pharma companies received USFDA warning letters or import alerts in 2026?</summary><div><p>USFDA drug-manufacturing warning letters to Indian sites in 2026 (read 23 Dec 2026): Tentamus India 3 Mar, Flowchem Pharma 11 Mar, Patcos Cosmetics 12 Mar, Alchymars ICM SM 21 May, Gopaldas Visram, Umendra Life Sciences and Zydus Lifesciences 2 Jun, Wizcure Pharmaa 24 Jun, BioMylz and Shimoga Chemicals 13 Jul, Dabur India 24 Jul, Auriga Research 12 Aug, Eugia Pharma Specialities 13 Aug, Reliance Life Sciences and Shoolin Pharma Chem 18 Aug, Pritam International 27 Oct, USV 2 Nov, Alkem Laboratories 18 Nov, Cohesion Biotec 23 Nov. Added to Import Alert 66-40, the FDA's drug GMP alert, in 2026: Flowchem Pharma 22 Jan, Alchymars ICM SM 19 May, Shimoga Chemicals 2 Jun, Dabur India 5 Jun, Almon Healthcare 9 Jun, Reliance Life Sciences 9 Jul, Shoolin Pharma Chem 11 Aug, Aurolab Trust 28 Aug, Pritam International 3 Sep, Cohesion Biotec 27 Oct, Medilane Healthcare 12 Nov. The listed companies among them are Zydus Lifesciences, Dabur India (both a letter and the alert) and Alkem Laboratories.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a USFDA warning letter and an import alert?</summary><div><p>A warning letter tells a company that the FDA believes it found significant violations, such as poor manufacturing practices, and asks for a response within a set time (FDA, About Warning and Close-Out Letters). An import alert lets FDA staff detain a firm's products at the US border without examining them; Import Alert 66-40 covers drugs from firms that have not met drug GMPs (FDA, Import Alert 66-40). A warning letter does not by itself stop shipments; a firm on the alert's red list has its listed products detained.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 280
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every list is the US FDA's own, read on 23 Dec 2026; FinLit reads them again by 31 Jan 2027.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/warning-letters\" target=\"_blank\" rel=\"noopener\">US FDA</a>: Warning letters, letters issued in 2026 naming an Indian site, posted up to 1 Dec 2026, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.accessdata.fda.gov/cms_ia/importalert_189.html\" target=\"_blank\" rel=\"noopener\">US FDA</a>: Import Alert 66-40, India red list, read 23 Dec 2026 (alert revised 15 Jul 2025)</li><li><a class=\"kd-lk2\" href=\"https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/about-warning-and-close-out-letters\" target=\"_blank\" rel=\"noopener\">US FDA</a>: About Warning and Close-Out Letters, content current as of 20 Mar 2024, read 23 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 60
+  }
+ ]
+}

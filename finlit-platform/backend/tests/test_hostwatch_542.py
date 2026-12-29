@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timezone
 
 from finlit import hostwatch as H
+from waits import until
 
 MEM = "MemTotal:        2000000 kB\nMemAvailable:     307200 kB\nSwapTotal:       2097152 kB\nSwapFree:        1048576 kB\n"
 PSI_CPU = "some avg10=12.50 avg60=3.00 avg300=1.00 total=1\n"
@@ -53,9 +54,10 @@ def test_summary_names_the_worst_minute_and_counts_minutes_under_pressure():
 
 class FakeRedis:
     def __init__(self, fail=False):
-        self.items, self.fail = [], fail
+        self.items, self.fail, self.tries = [], fail, 0
 
     async def lpush(self, k, v):
+        self.tries += 1
         if self.fail:
             raise ConnectionError("down")
         self.items.insert(0, v)
@@ -72,8 +74,8 @@ def test_the_watch_keeps_samples_newest_first_and_a_redis_error_never_ends_it(tm
 
     async def go(r):
         t = asyncio.create_task(H.run(r, H.HostSampler(str(tmp_path)), interval=0.01))
-        await asyncio.sleep(0.08)
-        assert not t.done()
+        await until(lambda: r.tries >= 3 or t.done(), what="three samples tried")   # (before: a fixed 0.08 s, which a slow run could pass with none)
+        assert r.tries >= 3 and not t.done()                                    # still running after three tries (with fail=True, three errors)
         t.cancel()
 
     r = FakeRedis()

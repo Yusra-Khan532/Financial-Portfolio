@@ -1,0 +1,1712 @@
+{
+ "doc_id": "A-B-forest-materials--paper-forest-jute-products--jute-jute-products",
+ "industry": "Paper, Forest & Jute Products",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:06:08+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Jute & Jute Products",
+  "column": "basic_industry",
+  "value": "Jute & Jute Products",
+  "industry": "Paper, Forest & Jute Products",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Jute & Jute Products",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "526179",
+    "name": "Ludlow Jute & Specialities Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532806",
+    "name": "Ai Champdany Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539120",
+    "name": "Grameva Ltd",
+    "holders": {
+     "promoter": {
+      "from": 33.25,
+      "to": 55.24,
+      "change": 21.99
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 66.75,
+      "to": 44.76,
+      "change": -21.99
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CHEVIOT",
+    "name": "Cheviot Company Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "GLOSTERLTD",
+    "name": "Gloster Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 21.99,
+    "noData": 4
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 4
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 4
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -21.99,
+    "noData": 4
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 33.25,
+    "to": 55.24,
+    "change": 21.99,
+    "companies": 1
+   },
+   "fii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "dii": {
+    "from": 0.01,
+    "to": 0.01,
+    "change": 0.0,
+    "companies": 1
+   },
+   "public": {
+    "from": 66.75,
+    "to": 44.76,
+    "change": -21.99,
+    "companies": 1
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Forest Materials": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -11.0,
+      "equityHoldingsCr": 973.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -6.0,
+      "equityHoldingsCr": 989.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": -10.0,
+      "equityHoldingsCr": 1057.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -58.0,
+      "equityHoldingsCr": 1064.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -50.0,
+      "equityHoldingsCr": 1176.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 6.0,
+      "equityHoldingsCr": 1244.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -129.0,
+    "netCrSumText": "−129",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 1,
+    "soldIn": 5,
+    "holdingsCrLatest": 973.0,
+    "holdingsChangeCr": -271.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Forest Materials sector, of which Jute & Jute Products is a part; never quote them as Jute & Jute Products's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-forest-materials--paper-forest-jute-products--jute-jute-products",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "gloster_nuvo",
+    "name": "Gloster Nuvo Limited",
+    "cin": "U17299WB2020PLC236120",
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Gloster Limited (GLOSTERLTD)",
+    "what": "A wholly owned subsidiary of Gloster Limited, incorporated on 27 Jan 2020, that makes jute and allied products including fine yarns, and has started lifestyle products, shopping bags, upholstery and home furnishings under 'Unit - Globag'; its figures are inside Gloster's consolidated results.",
+    "aliases": [
+     "Gloster Nuvo"
+    ],
+    "site": "glosterjute.com"
+   },
+   {
+    "key": "fort_gloster",
+    "name": "Fort Gloster Industries Limited",
+    "cin": "U17232WB1890PLC000627",
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Gloster Limited (GLOSTERLTD)",
+    "what": "A wholly owned subsidiary and material subsidiary of Gloster Limited in its jute-goods group, incorporated on 24 Sep 1890; its figures are inside Gloster's consolidated results.",
+    "aliases": [
+     "Fort Gloster Industries"
+    ],
+    "site": "glosterjute.com"
+   },
+   {
+    "key": "anglo_india",
+    "name": "Anglo India Jute and Textile Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private jute mill on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+    "aliases": [
+     "Anglo India Jute"
+    ],
+    "site": null
+   },
+   {
+    "key": "jankalyan",
+    "name": "Jankalyan Vinimay Private Limited",
+    "cin": null,
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private company on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+    "aliases": [
+     "Jankalyan Vinimay"
+    ],
+    "site": null
+   },
+   {
+    "key": "premchand",
+    "name": "Premchand Jute and Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private jute mill on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+    "aliases": [
+     "Premchand Jute"
+    ],
+    "site": null
+   },
+   {
+    "key": "gajmukh",
+    "name": "Gajmukh Vinimay Private Limited",
+    "cin": null,
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private company on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+    "aliases": [
+     "Gajmukh Vinimay"
+    ],
+    "site": null
+   },
+   {
+    "key": "ganges_jute",
+    "name": "Ganges Jute Private Limited",
+    "cin": null,
+    "basic_industry": "Jute & Jute Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private jute mill on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+    "aliases": [
+     "Ganges Jute"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "gloster_nuvo",
+    "measure": "pcso_allocation_share",
+    "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 1.39,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GLOSTER NUVO LIMITED 6500 6676 6500 1.39%"
+   },
+   {
+    "company": "gloster_nuvo",
+    "measure": "installed_capacity",
+    "label": "Installed capacity in the PCSO list",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 6676,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GLOSTER NUVO LIMITED 6500 6676 6500 1.39%"
+   },
+   {
+    "company": "anglo_india",
+    "measure": "pcso_allocation_share",
+    "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 2.14,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 1,
+    "quote": "ANGLO INDIA JUTE AND TEXTILE INDUSTRIES PRIVATE LIMITED 10000 10387 10000 2.14%"
+   },
+   {
+    "company": "anglo_india",
+    "measure": "installed_capacity",
+    "label": "Installed capacity in the PCSO list",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 10387,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 1,
+    "quote": "ANGLO INDIA JUTE AND TEXTILE INDUSTRIES PRIVATE LIMITED 10000 10387 10000 2.14%"
+   },
+   {
+    "company": "jankalyan",
+    "measure": "pcso_allocation_share",
+    "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 2.14,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 3,
+    "quote": "JANKALYAN VINIMAY PVT LTD 10000 10406 10000 2.14%"
+   },
+   {
+    "company": "jankalyan",
+    "measure": "installed_capacity",
+    "label": "Installed capacity in the PCSO list",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 10406,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 3,
+    "quote": "JANKALYAN VINIMAY PVT LTD 10000 10406 10000 2.14%"
+   },
+   {
+    "company": "premchand",
+    "measure": "pcso_allocation_share",
+    "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 2.0,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 4,
+    "quote": "PREMCHAND JUTE AND INDUSTRIES PRIVATE LIMITED 10000 9344 9344 2.0%"
+   },
+   {
+    "company": "premchand",
+    "measure": "installed_capacity",
+    "label": "Installed capacity in the PCSO list",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 9344,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 4,
+    "quote": "PREMCHAND JUTE AND INDUSTRIES PRIVATE LIMITED 10000 9344 9344 2.0%"
+   },
+   {
+    "company": "gajmukh",
+    "measure": "pcso_allocation_share",
+    "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 1.8,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GAJMUKH VINIMAY PRIAVTE LIMITED 8411 8411 8411 1.8%"
+   },
+   {
+    "company": "gajmukh",
+    "measure": "installed_capacity",
+    "label": "Installed capacity in the PCSO list",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 8411,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GAJMUKH VINIMAY PRIAVTE LIMITED 8411 8411 8411 1.8%"
+   },
+   {
+    "company": "ganges_jute",
+    "measure": "pcso_allocation_share",
+    "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 0.91,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GANGES JUTE PRIVATE LIMITED 7000 4251 4251 0.91%"
+   },
+   {
+    "company": "ganges_jute",
+    "measure": "installed_capacity",
+    "label": "Installed capacity in the PCSO list",
+    "period": "May 2026",
+    "period_end": "2026-05-31",
+    "value": 4251,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GANGES JUTE PRIVATE LIMITED 7000 4251 4251 0.91%"
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "gloster_nuvo",
+    "measure": "revenue",
+    "label": "Revenue from operations",
+    "value": 26105,
+    "unit": "rupees lakh",
+    "page": 6,
+    "quote": "The Company has achieved Revenue from operations of Rs 26,105 lakhs, EBITDA of Rs. 4,831 lakhs and PAT of Rs. 1,188 lakhs during the FY 2025-26."
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "gloster_nuvo",
+    "measure": "ebitda",
+    "label": "EBITDA",
+    "value": 4831,
+    "unit": "rupees lakh",
+    "page": 6,
+    "quote": "The Company has achieved Revenue from operations of Rs 26,105 lakhs, EBITDA of Rs. 4,831 lakhs and PAT of Rs. 1,188 lakhs during the FY 2025-26."
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "gloster_nuvo",
+    "measure": "net_profit",
+    "label": "Profit after tax",
+    "value": 1188,
+    "unit": "rupees lakh",
+    "page": 6,
+    "quote": "The Company has achieved Revenue from operations of Rs 26,105 lakhs, EBITDA of Rs. 4,831 lakhs and PAT of Rs. 1,188 lakhs during the FY 2025-26."
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "gloster_nuvo",
+    "measure": "output_per_day",
+    "label": "Output of jute and allied products a day (presently)",
+    "value": 104,
+    "unit": "tonnes a day",
+    "page": 6,
+    "quote": "Presently, GNL is producing around 104 MT of jute and allied products including fine yarns per day."
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "gloster_nuvo",
+    "measure": "project_investment",
+    "label": "Capital investment in phase I",
+    "value": 270,
+    "unit": "rupees crore",
+    "page": 6,
+    "quote": "GNL has successfully implemented the project with a total capital investment of more than Rs. 270 crores in phase I to manufacture 92 MT jute and allied products per day."
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "gloster_nuvo",
+    "measure": "total_assets",
+    "label": "Total assets (Form AOC-1)",
+    "value": 51460.57,
+    "unit": "rupees lakh",
+    "page": 260,
+    "quote": "Total Assets 1,076.34 1,029.61 5,031.82 51,460.57 81,691.99"
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "fort_gloster",
+    "measure": "revenue",
+    "label": "Turnover (Form AOC-1)",
+    "value": 37674.09,
+    "unit": "rupees lakh",
+    "page": 260,
+    "quote": "Turnover - - - 26,105.08 37,674.09"
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "fort_gloster",
+    "measure": "pre_tax_profit",
+    "label": "Profit before taxation (Form AOC-1)",
+    "value": -3356.42,
+    "unit": "rupees lakh",
+    "page": 260,
+    "quote": "Profit before Taxation 79.37 73.56 162.19 1,193.88 (3,356.42)"
+   },
+   {
+    "source_kind": "annual_report",
+    "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "company": "fort_gloster",
+    "measure": "total_assets",
+    "label": "Total assets (Form AOC-1)",
+    "value": 81691.99,
+    "unit": "rupees lakh",
+    "page": 260,
+    "quote": "Total Assets 1,076.34 1,029.61 5,031.82 51,460.57 81,691.99"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "pcso_mills",
+    "label": "Jute mills in the Jute Commissioner's PCSO allocation list",
+    "period": "May 2026",
+    "value": 71,
+    "unit": "mills",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 5,
+    "quote": "71 Yucon Exports Private Limited 2480 2484 2480 0.53%"
+   },
+   {
+    "measure": "pcso_commitment",
+    "label": "Total commitment capacity of the mills in the PCSO list",
+    "period": "May 2026",
+    "value": 510698,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 5,
+    "quote": "Total Commitment 510698"
+   },
+   {
+    "measure": "pcso_installed",
+    "label": "Total installed capacity of the mills in the PCSO list",
+    "period": "May 2026",
+    "value": 487951,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 5,
+    "quote": "Total Installed 487951"
+   },
+   {
+    "measure": "pcso_lower_commitment",
+    "label": "Total of the lower of each mill's commitment and installed capacity (the base of the allocation)",
+    "period": "May 2026",
+    "value": 466623,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 5,
+    "quote": "Total of Lower Commitment (In Bales): 466623"
+   },
+   {
+    "measure": "pcso_share_hukumchand",
+    "label": "Largest single mill's share of the PCSO allocation (Hukumchand Jute Mills)",
+    "period": "May 2026",
+    "value": 6.61,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "HUKUMCHAND JUTE MILLS 31000 30862 30862 6.61%"
+   },
+   {
+    "measure": "pcso_installed_hukumchand",
+    "label": "Installed capacity of Hukumchand Jute Mills in the PCSO list",
+    "period": "May 2026",
+    "value": 30862,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "HUKUMCHAND JUTE MILLS 31000 30862 30862 6.61%"
+   },
+   {
+    "measure": "pcso_share_bowreah",
+    "label": "Share of the PCSO allocation, Bowreah Jute Mill",
+    "period": "May 2026",
+    "value": 5.03,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 1,
+    "quote": "BOWREAH JUTE MILL 28000 23455 23455 5.03%"
+   },
+   {
+    "measure": "pcso_share_rdb_victoria",
+    "label": "Share of the PCSO allocation, RDB Textiles Limited Unit The Victoria Jute Company Limited",
+    "period": "May 2026",
+    "value": 3.55,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 4,
+    "quote": "RDB TEXTILES LIMITED UNIT THE VICTORIA JUTE COMPANY LIMITED 17500 16578 16578 3.55%"
+   },
+   {
+    "measure": "pcso_share_reliance",
+    "label": "Share of the PCSO allocation, Reliance Jute Mills International Limited",
+    "period": "May 2026",
+    "value": 3.52,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 4,
+    "quote": "RELIANCE JUTE MILLS INTERNATIONAL LIMITED 18600 16448 16448 3.52%"
+   },
+   {
+    "measure": "pcso_share_ludlow",
+    "label": "Share of the PCSO allocation, Ludlow Jute Mills (listed Ludlow Jute & Specialities)",
+    "period": "May 2026",
+    "value": 3.59,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 3,
+    "quote": "LUDLOW JUTE MILLS 20000 16748 16748 3.59%"
+   },
+   {
+    "measure": "pcso_installed_ludlow",
+    "label": "Installed capacity of Ludlow Jute Mills in the PCSO list",
+    "period": "May 2026",
+    "value": 16748,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 3,
+    "quote": "LUDLOW JUTE MILLS 20000 16748 16748 3.59%"
+   },
+   {
+    "measure": "pcso_share_cheviot",
+    "label": "Share of the PCSO allocation, Cheviot Company Limited (listed)",
+    "period": "May 2026",
+    "value": 2.98,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 1,
+    "quote": "CHEVIOT COMPANY LIMITED 15000 13883 13883 2.98%"
+   },
+   {
+    "measure": "pcso_installed_cheviot",
+    "label": "Installed capacity of Cheviot Company in the PCSO list",
+    "period": "May 2026",
+    "value": 13883,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 1,
+    "quote": "CHEVIOT COMPANY LIMITED 15000 13883 13883 2.98%"
+   },
+   {
+    "measure": "pcso_share_gloster",
+    "label": "Share of the PCSO allocation, Gloster Limited (listed)",
+    "period": "May 2026",
+    "value": 2.04,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GLOSTER LIMITED 9500 10564 9500 2.04%"
+   },
+   {
+    "measure": "pcso_installed_gloster",
+    "label": "Installed capacity of Gloster Limited in the PCSO list",
+    "period": "May 2026",
+    "value": 10564,
+    "unit": "bales",
+    "source_kind": "regulator_table",
+    "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+    "page": 2,
+    "quote": "GLOSTER LIMITED 9500 10564 9500 2.04%"
+   },
+   {
+    "measure": "gst_jute_bags_new",
+    "label": "GST on hand bags and shopping bags of jute (4202 22 30), from 22 Sep 2025",
+    "period": "22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": 74,
+    "quote": "(12% to 5%)"
+   },
+   {
+    "measure": "gst_jute_machinery_fabrics",
+    "label": "GST on textile products for technical uses (5911), including jute fabrics and articles used in machinery or plant, from 22 Sep 2025 (textile sector: 12% to 5%)",
+    "period": "22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": 64,
+    "quote": "(12% to 5%)"
+   },
+   {
+    "measure": "gst_jute_bags_old",
+    "label": "GST on those bags before 22 Sep 2025",
+    "period": "22 Sep 2025",
+    "value": 12,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": 74,
+    "quote": "(12% to 5%)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 1694,
+  "total_value_text": "1,694",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 16.8,
+  "median_pb": 0.8,
+  "median_roe": 8.6,
+  "median_roce": 10.8,
+  "median_operating_margin": 6.8,
+  "median_sales_cagr": 6.7,
+  "median_profit_cagr": -7.3,
+  "median_return_1y": -0.1,
+  "median_dividend_yield": 2.4,
+  "median_debt_to_equity": 0.9,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 1,
+  "fell_1y": 2,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    7.3,
+    12.6,
+    55.7,
+    47.0,
+    44.9
+   ],
+   "net_profit": [
+    -0.6,
+    0.1,
+    2.6,
+    0.7,
+    0.8
+   ],
+   "revenue_text": [
+    "7",
+    "13",
+    "56",
+    "47",
+    "45"
+   ],
+   "net_profit_text": [
+    "−1",
+    "0",
+    "3",
+    "1",
+    "1"
+   ],
+   "revenue_yoy_pct": 515.1,
+   "revenue_qoq_pct": -4.5,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": 14.3,
+   "op_margin_pct": [
+    -2.7,
+    0.8,
+    7.5,
+    2.3,
+    2.7
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "CHEVIOT",
+   "isin": "INE974B01016",
+   "name": "Cheviot Company Ltd",
+   "market_cap": 616.43,
+   "pe": 9.53,
+   "pb": 0.82,
+   "roe": 8.63,
+   "roce": 10.82,
+   "dividend_yield": 2.37,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 6.7,
+   "profit_cagr": -7.35,
+   "operating_margin": 12.67,
+   "return_1y": -0.06,
+   "ret_3m": -10.21,
+   "ret_6m": -5.29,
+   "pct_from_high": 22.97,
+   "sector": "Jute & Jute Products",
+   "market_cap_text": "616",
+   "cls_macro": "Commodities",
+   "cls_sector": "Forest Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Paper, Forest & Jute Products",
+   "nse_industry": "Paper, Forest & Jute Products",
+   "basic_industry": "Jute & Jute Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 36.4
+  },
+  {
+   "symbol": "GLOSTERLTD",
+   "isin": "INE350Z01018",
+   "name": "Gloster Ltd",
+   "market_cap": 578.13,
+   "pe": 80.0,
+   "pb": 0.53,
+   "roe": 0.67,
+   "roce": 6.21,
+   "dividend_yield": 3.79,
+   "debt_to_equity": 0.95,
+   "sales_cagr": 23.68,
+   "profit_cagr": -15.16,
+   "operating_margin": 6.08,
+   "return_1y": -19.16,
+   "ret_3m": -10.61,
+   "ret_6m": -24.33,
+   "pct_from_high": 30.12,
+   "sector": "Forest Materials",
+   "market_cap_text": "578",
+   "cls_macro": "Commodities",
+   "cls_sector": "Forest Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Paper, Forest & Jute Products",
+   "nse_industry": "Paper, Forest & Jute Products",
+   "basic_industry": "Jute & Jute Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 34.1
+  },
+  {
+   "symbol": "526179",
+   "isin": "INE983C01015",
+   "name": "Ludlow Jute & Specialities Ltd",
+   "market_cap": 367.43,
+   "pe": 16.79,
+   "pb": 1.85,
+   "roe": 11.02,
+   "roce": 16.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.19,
+   "sales_cagr": 4.9,
+   "profit_cagr": 251.77,
+   "operating_margin": 6.82,
+   "return_1y": 25.19,
+   "ret_3m": 9.78,
+   "ret_6m": 11.31,
+   "pct_from_high": 17.22,
+   "sector": "Forest Materials",
+   "market_cap_text": "367",
+   "cls_macro": "Commodities",
+   "cls_sector": "Forest Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Paper, Forest & Jute Products",
+   "nse_industry": "Paper, Forest & Jute Products",
+   "basic_industry": "Jute & Jute Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 21.7
+  },
+  {
+   "symbol": "532806",
+   "isin": "INE768E01024",
+   "name": "Ai Champdany Industries Ltd",
+   "market_cap": 86.18,
+   "pe": 1.43,
+   "pb": null,
+   "roe": null,
+   "roce": 64.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 25.96,
+   "profit_cagr": null,
+   "operating_margin": 29.7,
+   "return_1y": -44.47,
+   "ret_3m": 52.11,
+   "ret_6m": -20.9,
+   "pct_from_high": 46.1,
+   "sector": "Forest Materials",
+   "market_cap_text": "86",
+   "cls_macro": "Commodities",
+   "cls_sector": "Forest Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Paper, Forest & Jute Products",
+   "nse_industry": "Paper, Forest & Jute Products",
+   "basic_industry": "Jute & Jute Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.1
+  },
+  {
+   "symbol": "539120",
+   "isin": "INE578R01011",
+   "name": "Grameva Ltd",
+   "market_cap": 45.58,
+   "pe": 10.85,
+   "pb": 3.59,
+   "roe": 33.06,
+   "roce": 30.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.43,
+   "sales_cagr": 32.57,
+   "profit_cagr": 79.96,
+   "operating_margin": 4.24,
+   "return_1y": 65.57,
+   "ret_3m": 5.53,
+   "ret_6m": 15.12,
+   "pct_from_high": 18.13,
+   "sector": "Forest Materials",
+   "market_cap_text": "46",
+   "cls_macro": "Commodities",
+   "cls_sector": "Forest Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Paper, Forest & Jute Products",
+   "nse_industry": "Paper, Forest & Jute Products",
+   "basic_industry": "Jute & Jute Products",
+   "ttm_net_profit": 4.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.85,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "CHEVIOT",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "GLOSTERLTD",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "526179",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "532806",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "539120",
+   "name": "Grameva Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    7.3,
+    12.6,
+    55.7,
+    47.0,
+    44.9
+   ],
+   "operating_profit": [
+    -0.2,
+    0.1,
+    4.2,
+    1.1,
+    1.2
+   ],
+   "net_profit": [
+    -0.6,
+    0.1,
+    2.6,
+    0.7,
+    0.8
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    -0.0,
+    0.3,
+    0.5
+   ],
+   "total_income": [
+    7.5,
+    12.8,
+    55.7,
+    47.2,
+    45.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 514.1,
+   "revenue_qoq_pct": -4.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -2.3,
+    0.4,
+    7.5,
+    2.3,
+    2.7
+   ],
+   "revenue_text": [
+    "7",
+    "13",
+    "56",
+    "47",
+    "45"
+   ],
+   "net_profit_text": [
+    "−1",
+    "0",
+    "3",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "−0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "8",
+    "13",
+    "56",
+    "47",
+    "45"
+   ],
+   "total_income_yoy_pct": 502.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    23,
+    24,
+    37,
+    41,
+    83
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "operating_profit_yearly": [
+    1,
+    0,
+    1,
+    1,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    3.3,
+    0.9,
+    3.1,
+    2.2,
+    5.6
+   ],
+   "revenue_cagr_4y_pct": 38.3,
+   "ttm_net_profit": 4.2,
+   "pe_ttm": 10.85,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       4.8,
+       4.8,
+       4.8,
+       4.8,
+       4.8
+      ],
+      "reserves": [
+       2.5,
+       2.6,
+       2.9,
+       3.4,
+       6.4
+      ],
+      "total_equity": [
+       7.3,
+       7.5,
+       7.7,
+       8.2,
+       11.2
+      ],
+      "borrowings": [
+       3.9,
+       3.2,
+       2.9,
+       8.6,
+       9.6
+      ],
+      "other_liabilities": [
+       2.6,
+       2.9,
+       6.2,
+       5.5,
+       7.1
+      ],
+      "total_liabilities": [
+       6.5,
+       6.2,
+       9.1,
+       14.1,
+       16.7
+      ],
+      "total_assets": [
+       13.7,
+       13.6,
+       16.8,
+       22.3,
+       27.9
+      ],
+      "fixed_assets": [
+       2.1,
+       3.1,
+       3.8,
+       3.8,
+       4.3
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.2,
+       5.5
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       3.4,
+       3.2,
+       4.0,
+       4.5,
+       1.8
+      ],
+      "receivables": [
+       3.5,
+       4.3,
+       5.8,
+       3.5,
+       13.7
+      ],
+      "cash": [
+       1.1,
+       0.1,
+       0.2,
+       0.1,
+       1.7
+      ],
+      "current_assets": [
+       11.1,
+       10.4,
+       12.9,
+       18.2,
+       17.9
+      ],
+      "current_liabilities": [
+       5.5,
+       5.5,
+       8.2,
+       13.2,
+       13.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.2,
+       0.9,
+       1.9,
+       -5.8,
+       -2.6
+      ],
+      "investing": [
+       0.2,
+       -1.0,
+       -0.8,
+       0.1,
+       4.0
+      ],
+      "financing": [
+       0.6,
+       -0.9,
+       -1.0,
+       5.6,
+       0.1
+      ],
+      "net_cash_flow": [
+       1.0,
+       -1.0,
+       0.1,
+       -0.1,
+       1.6
+      ],
+      "capex": [
+       -0.1,
+       -1.2,
+       -0.9,
+       -0.5,
+       -6.3
+      ],
+      "free_cash_flow": [
+       0.1,
+       -0.3,
+       1.0,
+       -6.3,
+       -8.9
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       -0.1,
+       -0.1,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      133.3,
+      529.4,
+      558.8,
+      -1183.7,
+      -86.1
+     ],
+     "capex_to_revenue_pct": [
+      0.4,
+      4.9,
+      2.4,
+      1.2,
+      7.6
+     ],
+     "net_debt_cash_only": [
+      2.8,
+      3.1,
+      2.7,
+      8.5,
+      7.9
+     ],
+     "receivable_days": [
+      56,
+      64,
+      57,
+      31,
+      60
+     ],
+     "inventory_days": [
+      55,
+      48,
+      39,
+      40,
+      8
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Gloster's revenue rose 58% in Jul–Sep 2026 but profit fell 73%; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 5 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Gloster Jute mill Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Gloster's revenue rose 58% to ₹570 Cr, but profit fell to ₹2 Cr from ₹7.7 Cr as costs rose.",
+     "text": "14 Nov Gloster : revenue ₹570 Cr (+58.2%); profit ₹2.0 Cr against ₹7.7 Cr. Oct India's goods exports reached a record $49.47 billion in October 2026. Ministry of Commerce (PIB)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Mills that spin and weave jute into sacks, yarn, fabric, geotextiles and bags.",
+     "text": "Most Indian jute mills are in West Bengal. The biggest buyer is the government, which buys jute sacks for foodgrain under the jute packaging rule i . Gloster also makes geotextiles and lifestyle products and exports about a fifth of its output; Cheviot makes jute yarn and fabric. Raw jute prices depend on the monsoon crop."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 5 jute companies; FinLit keeps them without a sub-industry. Gloster is checked against its reported results.",
+     "text": "Main listed jute mills, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Gloster ₹570 Cr, +58.2% ₹2.0 Cr, −73.4% Sacking, geotextiles, lifestyle 14 Nov Cheviot ₹190 Cr, +28.1% ₹11 Cr, −26.1% Jute yarn and fabric FinLit Sources: Gloster results, 14 Nov 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Government grain bag orders and exports drive jute demand; Gloster's revenue rose 58% in Jul–Sep 2026.",
+     "text": "Measure Latest Period What it tells you Gloster revenue ₹570 Cr (+58.2%) Jul–Sep 2026 Orders Gloster profit ₹2.0 Cr (−73.4%) Jul–Sep 2026 Costs rose Gloster exports About 19% of turnover FY26 Export share Goods exports $49.47 billion Oct 2026 A record month Retail inflation (CPI) 6.09% Oct 2026 Wages and costs Sources: Gloster; Ministry of Commerce (PIB) ; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Jute mills earn a conversion margin over raw jute; government sack orders under the jute packaging rule i give volume, while exports and diversified products earn more.",
+     "text": "Raw jute. Crop prices swing with the monsoon. Government orders. Sacks at set prices. Exports. Yarn, fabric and bags abroad. Labour. Mills employ many workers."
+    },
+    {
+     "key": "read",
+     "title": "How to read a jute company",
+     "lead": "Read raw jute costs, government orders, export share and margins first.",
+     "text": "Check What it tells you Raw jute price Main cost Government orders Volume Export share Higher margins Operating margin Efficiency Labour Wages and strikes"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Why did Gloster's profit fall on 58% higher revenue? Costs rose faster than prices in Jul–Sep 2026.",
+     "text": "Supporting Pressuring Revenue +58% Profit −73% Government sack orders Raw jute costs Export demand Competition from plastic bags What would answer it: margins in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Gloster grew revenue 58% but profit fell: government orders, raw jute, exports and labour drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Government orders Grain sacks Volume Raw jute Crop prices Costs Exports Yarn, fabric, bags 19% of Gloster turnover Labour Wages Costs"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Gloster gave no numeric outlook; its revenue rose 58.2% while profit fell 73.4% to ₹2 Cr.",
+     "text": "Company What management said When Gloster No numeric guidance; revenue +58.2%, profit −73.4%. Results, 14 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The jute packaging rule, minimum support prices for raw jute and textile policy shape this group.",
+     "text": "Rule What it does Source Textiles Jute industry policy. Ministry of Textiles Jute Prices and packaging orders. Jute Commissioner Trade Exports. Ministry of Commerce (PIB) Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Raw jute prices, lower government orders and labour issues would show first.",
+     "text": "Risk The number that would show it early Raw jute Margins Government orders Volumes Labour Mill output Plastic substitutes Demand"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: trade data for November around 15 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 15 Dec 2026 Trade data for November · Ministry of Commerce Exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Gloster do in Jul–Sep 2026? Revenue +58.2% to ₹570 Cr; profit −73.4% to ₹2 Cr. Who buys most jute bags? The government, for packing foodgrain. What is the jute packaging rule? A law requiring most foodgrain to be packed in jute."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Textiles Jute Commissioner Gloster results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-22T12:26:36+00:00"
+ }
+}

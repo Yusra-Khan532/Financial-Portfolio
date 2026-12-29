@@ -7,6 +7,7 @@ use quantities). They are now kept per member for 5 minutes; /page, /risk withou
 import asyncio
 import json as _json
 import re
+import threading
 import time as _time
 
 import pytest
@@ -154,18 +155,25 @@ async def test_a_plan_change_or_no_redis_never_serves_a_kept_answer(app, monkeyp
 async def test_a_kept_answer_comes_back_within_a_second_and_an_old_one_is_refreshed_behind_it(app, monkeypatch):  # noqa: F811
     """01_WHY_STILL_OPEN A1a: "answer from the cache within 1 s and refresh in the background"."""
     await seed(app)
-    work = _count(monkeypatch, pf_api, "_score_compute")
+    work, real, refresh_may_end = {"n": 0}, pf_api._score_compute, threading.Event()
+
+    def counted(*a, **k):                 # runs in a worker thread (asyncio.to_thread); the refresh (the second piece of work) is held open
+        work["n"] += 1
+        if work["n"] > 1:
+            assert refresh_may_end.wait(120), "the refresh was never let go"
+        return real(*a, **k)
+    monkeypatch.setattr(pf_api, "_score_compute", counted)
     gold = await signed_in(app, "a1a-fast@example.com", plan="gold")
     body = {"items": [{"symbol": s, "qty": q} for s, q in zip(SAMPLE, QTY)]}
     first = (await gold.post(SCORE, json=body)).json()
-    t0 = _time.perf_counter()
+    # "within 1 s" is what the cache gives: no work at all on a kept answer (before: a wall-clock check of under 1 s next to the same count)
     again = await gold.post(SCORE, json=body)
-    assert _time.perf_counter() - t0 < 1.0 and again.json() == first and work["n"] == 1
+    assert again.json() == first and work["n"] == 1
     key = (await _kept(app))[0][0]
     await app.state.store.redis.expire(key, member_cache.TTL_SECONDS - member_cache.FRESH_SECONDS - 30)   # the kept answer is now 2.5 minutes old
-    t0 = _time.perf_counter()
-    old = await gold.post(SCORE, json=body)
-    assert _time.perf_counter() - t0 < 1.0 and old.json() == first                    # still sent at once ...
+    old = await asyncio.wait_for(gold.post(SCORE, json=body), 120)
+    assert old.json() == first                                                         # still sent at once: while the refresh is held open ...
+    refresh_may_end.set()
     await asyncio.gather(*list(member_cache._running))
     assert work["n"] == 2                                                              # ... and worked out again behind it, once
     assert await app.state.store.redis.ttl(key) > member_cache.TTL_SECONDS - 10        # kept for another 5 minutes

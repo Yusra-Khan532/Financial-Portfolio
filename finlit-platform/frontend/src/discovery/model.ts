@@ -7,6 +7,7 @@
 // Describes what companies say and file, and FinLit's own readings beside them; never a pick.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { quickDelay, quickRetry } from "../lib/retryRules";
 import { apiGet, apiSend } from "../lib/api";
 import { useUniverse, type Row as URow } from "../lib/screener";
 import { useRotationMap, type RotationRow } from "../lib/rotation";
@@ -43,7 +44,7 @@ export const useFeed = (by: { event?: string; theme?: string }, on: boolean) => 
   queryKey: ["discovery", "feed", by.event ?? null, by.theme ?? null], enabled: on, staleTime: 10 * 60_000, retry: 1,
   queryFn: () => apiGet<Feed>(`/api/discovery/feed?${by.event ? "event=" + encodeURIComponent(by.event) : "theme=" + encodeURIComponent(by.theme ?? "")}`),
 });
-export const useBoard = (enabled = true) => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: 1, enabled });
+export const useBoard = (enabled = true) => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: quickRetry(1), retryDelay: quickDelay, enabled });
 /** Task #660 (A1b): the board cut to these companies and the companies sharing their main themes (POST /api/discovery/board/mine), for the Equity
  *  portfolio's themes; the same shape as the board, with no filings lists. The list goes in the body, never the URL. */
 export const useBoardFor = (symbols: string[], enabled = true) => {
@@ -54,15 +55,15 @@ export const useBoardFor = (symbols: string[], enabled = true) => {
 
 export const STAGES = ["Operating", "Under execution", "Planned", "MoU / pilot", "Not stated"] as const;
 export const STAGE_CLASS: Record<string, string> = { Operating: "op", "Under execution": "ex", Planned: "pl", "MoU / pilot": "mou", "Not stated": "ns" };
-export const EVENTS: { k: string; t: string; d: string; short: string }[] = [
-  { k: "order", t: "Order wins", d: "filed an order or contract win", short: "order" },
-  { k: "capacity", t: "Capacity and commissioning", d: "filed a new plant, line or capacity", short: "capacity" },
-  { k: "partnership", t: "Partnerships and MoUs", d: "signed a partnership or MoU", short: "partnership" },
-  { k: "mna", t: "Acquisitions and mergers", d: "bought, merged or sold a business", short: "M&A" },
-  { k: "fundraise", t: "Fund raising", d: "raised money through shares, a QIP or debt", short: "fund raise" },
-  { k: "rating", t: "Credit ratings", d: "had a credit rating action", short: "rating" },
-  { k: "management", t: "Management changes", d: "had a key person join or leave", short: "management" },
-  { k: "legal", t: "Legal and regulatory", d: "received an order, penalty or notice", short: "legal" },
+export const EVENTS: { k: string; t: string; short: string }[] = [
+  { k: "order", t: "Order wins", short: "order" },
+  { k: "capacity", t: "Capacity and commissioning", short: "capacity" },
+  { k: "partnership", t: "Partnerships and MoUs", short: "partnership" },
+  { k: "mna", t: "Acquisitions and mergers", short: "M&A" },
+  { k: "fundraise", t: "Fund raising", short: "fund raise" },
+  { k: "rating", t: "Credit ratings", short: "rating" },
+  { k: "management", t: "Management changes", short: "management" },
+  { k: "legal", t: "Legal and regulatory", short: "legal" },
 ];
 export const BRIEF_CARDS = [{ k: "order-book", t: "Order book (₹)" }, { k: "plans", t: "Guidance and dated plans" }] as const;
 export const CORNERS: Record<Corner, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_gaining: "Behind but gaining", behind_slipping: "Behind and slowing" };
@@ -152,7 +153,7 @@ export function useDiscover() {
   const rows = useMemo(() => (b.data ? joinRows(b.data, u.data?.rows, ro.data?.rows, se.data?.rows, leadRows) : []), [b.data, u.data, ro.data, se.data, leadRows]);
   const uni = useMemo(() => new Map((u.data?.rows ?? []).map((r) => [r.symbol, r])), [u.data]);
   return {
-    board: b.data, rows, uni, isError: b.isError, ready: !!b.data, leaders: !!leadRows,
+    board: b.data, boardQuery: b, rows, uni, isError: b.isError, ready: !!b.data, leaders: !!leadRows,
     pricesAsOf: u.data?.asOf ?? null, rotDate: ro.data?.date ?? se.data?.date ?? null, rotLabel: (ro.data as { date_label?: string } | undefined)?.date_label ?? null,
     pulseDate: se.data?.date ?? null,
     ranked: (ro.data as { groups_ranked?: number } | undefined)?.groups_ranked ?? null,

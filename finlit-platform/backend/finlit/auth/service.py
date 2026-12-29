@@ -74,8 +74,17 @@ def _ctx_from_json(raw: bytes) -> Ctx:
                mfa_ok=d["m"], totp=d["t"], csrf=d["c"])
 
 
+# Task #914: how long an administrator's session and cookie last while ADMIN_STAY_SIGNED_IN is on. 400 days is the longest a browser keeps a cookie
+# (Chrome and others cap Max-Age there); renew_admin_session moves the end forward whenever the admin opens the site, so it ends only at sign-out.
+ADMIN_STAY_DAYS = 400
+
+
 def session_limits(settings: Settings, role: str) -> tuple[timedelta, timedelta]:
+    """(absolute, idle) limits of a session. An administrator, while ADMIN_STAY_SIGNED_IN is on (task #914), has neither in practice."""
     if role == "admin":
+        if settings.admin_stay_signed_in:
+            stay = timedelta(days=ADMIN_STAY_DAYS)
+            return stay, stay
         return timedelta(hours=settings.admin_session_hours), timedelta(hours=1)
     return timedelta(days=settings.session_days), timedelta(days=settings.session_idle_days)
 
@@ -90,6 +99,21 @@ async def create_session(app, user: Any, ip: str, ua: str, mfa_ok: bool) -> tupl
             "INSERT INTO sessions (user_id, token_hash, csrf, mfa_ok, expires_at, ip, user_agent) VALUES ($1, $2, $3, $4, $5, $6, $7)",
             user["id"], token_hash(raw), csrf, mfa_ok, datetime.now(timezone.utc) + absolute, ip[:64], ua[:200])
     return raw, csrf
+
+
+async def renew_admin_session(app, ctx: Ctx) -> bool:
+    """Task #914: move an administrator's session end to ADMIN_STAY_DAYS from now, at most once a day (only when less than ADMIN_STAY_DAYS - 1 days
+    are left). True when it moved: the caller sets the cookie again with the full lifetime. A session made before the change (12 hours) is moved too.
+    Nothing happens for a member, a visitor, or when ADMIN_STAY_SIGNED_IN is off."""
+    settings: Settings = app.state.settings
+    if ctx.role != "admin" or not ctx.session_id or not settings.admin_stay_signed_in:
+        return False
+    async with app.state.store.pool.acquire() as conn:
+        moved = await conn.fetchval(
+            "UPDATE sessions SET expires_at = now() + make_interval(days => $2) "
+            "WHERE id = $1 AND expires_at > now() AND expires_at < now() + make_interval(days => $3) RETURNING 1",
+            ctx.session_id, ADMIN_STAY_DAYS, ADMIN_STAY_DAYS - 1)
+    return bool(moved)
 
 
 async def lookup(app, token: str) -> Ctx:

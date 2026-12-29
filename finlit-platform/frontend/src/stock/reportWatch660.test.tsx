@@ -40,7 +40,7 @@ describe("ReportWatch", () => {
     act(() => { wl.create("Banks to read"); });
     const p = props();
     render(<><ReportWatch {...p} watch={false} /><p>outside</p></>);
-    const b = screen.getByRole("button", { name: "Add HDFCLIFE to a watchlist" });
+    const b = screen.getByRole("button", { name: "Add to watchlist: HDFCLIFE" });
     fireEvent.click(b);
     expect(p.toggleWatch).not.toHaveBeenCalled();
     const items = screen.getAllByRole("menuitem");

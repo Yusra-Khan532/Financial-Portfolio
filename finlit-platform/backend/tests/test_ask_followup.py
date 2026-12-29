@@ -111,7 +111,7 @@ async def test_a_follow_up_carries_the_earlier_figures_and_is_answered_without_a
     assert f"<figures_read>\n- {figs}\n</figures_read>\n{followup.INSTRUCTION}" in sent and sent.endswith("and its margins?")
     assert [m_["content"] for m_ in second.calls[0]["messages"][:2]] == ["how is reliance doing?", "Reliance reads as steady."]   # the turns as before
     assert second.calls[0]["system"] == first.calls[0]["system"] and second.calls[0]["system"][0]["text"] == service.SYSTEM
-    assert json.dumps(second.calls[0]["tools"]) == json.dumps(first.calls[0]["tools"]) == json.dumps(T.definitions())
+    assert json.dumps(second.calls[0]["tools"]) == json.dumps(first.calls[0]["tools"]) == json.dumps(T.definitions(account=False))
     assert len(second.calls[0]["messages"]) == 3 and len(first.calls[0]["messages"]) > 1     # the documents are not read again for "and its margins?"
     assert not [d for e, d in ev2 if e == "status" and ("presentation" in d["text"] or "transcript" in d["text"])]
 

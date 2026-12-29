@@ -15,7 +15,7 @@ How it was made: two read-only searches of the whole repository (backend, site-a
 - **F4.** The password is kept only as an argon2id hash (m = 19 MiB, t = 2, p = 1); an older hash is remade at the next sign-in. `crypto.py:16-24`; `routes.py:710-712`.
 - **F5.** Email confirmation: a link valid 24 hours, stored only as a SHA-256 hash (`email_tokens`); sign-in is refused until the email is confirmed (unless the server setting `AUTO_VERIFY_EMAIL` is on). `004_accounts.sql:37-45`; `routes.py:600, 633, 688-689`; `crypto.py:96-97`; `backend/finlit/config.py:121`.
 - **F6.** Password reset: a link valid 1 hour (stored as a hash) and a 6-digit code valid 15 minutes (only an HMAC of it, in Redis); five wrong codes cancel it. `routes.py:461-463, 509-510, 751-755, 816-829`.
-- **F7.** Sign-in cookie: one cookie, `__Host-fl_session` (`fl_session` without HTTPS), HttpOnly, Secure on HTTPS, SameSite=Lax, holding a random token of which only a SHA-256 hash is stored. Members: 30 days at most, 7 days idle; administrators: 12 hours, 1 hour idle. `backend/finlit/auth/service.py:1, 25-26, 77-80`; `routes.py:535-536`; `config.py:165-178`.
+- **F7.** Sign-in cookie: one cookie, `__Host-fl_session` (`fl_session` without HTTPS), HttpOnly, Secure on HTTPS, SameSite=Lax, holding a random token of which only a SHA-256 hash is stored. Members: 30 days at most, 7 days idle; administrators: until they sign out (task #914, 22 Dec 2026, the testing period: a 400-day cookie renewed when the site is opened; `ADMIN_STAY_SIGNED_IN=0` brings back 12 hours, 1 hour idle). `backend/finlit/auth/service.py:1, 25-26, 77-80`; `routes.py:535-536`; `config.py:165-178`.
 - **F8.** Each session row keeps the internet address (first 64 characters) and the browser's user-agent (first 200 characters) from sign-in. `004_accounts.sql:23-34`; `service.py:90-91`; `routes.py:713`. A copy of the session is cached in Redis (`service.py:100, 162-173`).
 - **F9.** A security log (`audit_events`) records account events (sign-up with a hash of the email, sign-in, failed sign-in, sign-out, password reset and change, authenticator on or off, plan requests, admin changes) with the time, the account id and the internet address (first 64 characters), not the user-agent; the app's database role can add to it but not delete from it. `004_accounts.sql:48-56, 92`; `service.py:187-190`; `routes.py:596, 617, 681, 716, 733, 761, 792, 844, 930, 986, 1004, 1176, 1237`.
 - **F10.** Wrong-password counters are kept in Redis for 15 minutes, keyed by a hash of the email and the internet address. `routes.py:459-460, 466-468, 484`.
@@ -58,7 +58,7 @@ How it was made: two read-only searches of the whole repository (backend, site-a
 - **F37.** Company logos are loaded by the visitor's browser from Logo.dev (`img.logo.dev`), so Logo.dev receives the visitor's internet address and the page as referrer. `frontend/src/lib/logoCdn.ts:2-7`; `backend/finlit/config.py:124-126`.
 
 ### The AI-assistant connector
-- **F38.** The connector at `/mcp` needs no account, keeps no record of who asked what, keeps per-tool daily counts in Redis for 45 days and limits requests by internet address. `backend/finlit/mcp/server.py:1, 37, 123-130, 182`; `Legal.tsx:31`.
+- **F38.** The connector at `/mcp` answers FinLit's administrators only since 21 Dec 2026 (task #905), keeps no record of who asked what, keeps per-tool daily counts in Redis for 45 days and limits requests by internet address. `backend/finlit/mcp/server.py:1, 37, 123-130, 182`; `Legal.tsx:31`.
 
 ## B. Where it is stored
 
@@ -96,7 +96,7 @@ How it was made: two read-only searches of the whole repository (backend, site-a
 |---|---|---|
 | Account and everything saved with it | until the member deletes the account | F60 |
 | Unconfirmed accounts with nothing on them | 7 days | `backend/finlit/store.py:1291-1294`; `auth/service.py:193-220` |
-| Sessions | 30 days at most (members), 12 hours (admins); removed at sign-out | F7 |
+| Sessions | 30 days at most (members); until sign-out (admins, task #914, testing period); removed at sign-out | F7 |
 | Reset code, wrong-password counters | 15 minutes | F6, F10 |
 | FinLit AI remembered questions | 180 days, at most 200 | F19 |
 | FinLit AI proposed actions | 180 days | F21 |

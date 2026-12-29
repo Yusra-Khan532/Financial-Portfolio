@@ -1,0 +1,563 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--gas--trading-gas",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/gas/trading-gas",
+ "title": "Trading - Gas",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's one listed gas trader, Aegis Logistics, and the unlisted terminals and LPG marketers around it earn from importing and selling gas: the Jul–Sep 2026 results, the LPG supply shock, duties and the public sector's hold on the market.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--gas--trading-gas.json",
+ "type": "full",
+ "questions": [
+  "Why did Aegis Logistics' profit rise 45.1% in Jul–Sep 2026 when its revenue fell 3.5%?",
+  "How much of India's LPG market is private, and what duties do private importers pay?",
+  "Which gas import and trading companies are not listed, and how big are they?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Companies in this sub-industry bring gas into India and move it to the people who burn it"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the gas producers abroad"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is one LPG terminal and distribution business worth"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the public sector oil companies sold 32,955.7 thousand tonnes and private companies imported 216.8 thousand tonnes directly"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "So the five largest, which here means Aegis alone, hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Household cylinders, the largest, fell 13.2%"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "put consumption at 33,172.5 thousand tonnes in FY26"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Imports of all petroleum products fell 49.3% in Apr–Oct 2026"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue was lowest in Oct–Dec 2025"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "In FY23 Aegis's revenue rose to ₹8,627 Cr while its operating margin fell to 7.8%"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "with a bottling capacity of 23,158 thousand tonnes a year"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "PPAC's international LPG price was $605.15 a tonne on average in FY25"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no split of the companies' costs into power, fuel, staff and freight, and the filings read for this report do not give it; it waits for cost lines from filings."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "when revenue fell 3.5%, the margin widened to 19.6%"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations, the sales line without other income, was ₹2,213 Cr"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's file holds Aegis Logistics' volumes but not the split of its revenue and profit between terminal fees and LPG sales, so revenue or profit per tonne is not worked out; it waits for segment figures from filings."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the operating margin was 11.5% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "a conversion of 225.8%, against 84.1% in FY25"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "rising from ₹393.2 Cr in FY22 to ₹944.9 Cr in FY25"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Aegis Logistics' debt is 0.46 times its equity in FinLit's data"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jul–Sep 2026 revenue from operations was ₹2,213 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Aegis Logistics' operating margin, operating profit as a share of revenue, was 12.7% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "fell at 0 and none made a loss"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "it reported logistics volumes of 2.4 million tonnes for Jul–Sep 2026, up 19%"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "the only listed company of the sub-industry, worth"
+  },
+  "mid_new": {
+   "status": "not_applicable",
+   "reason": "The sub-industry holds a single listed company, Aegis Logistics, with its own full snapshot; there is no mid-size or newly listed company in it to describe."
+  },
+  "share_moves": {
+   "status": "not_applicable",
+   "reason": "With a single listed company, its share of the sub-industry's revenue and value is the whole in every period, so no listed company's share can move; the public sector's share of LPG sales is under organised against unorganised."
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "In 2021 Hindustan Petroleum acquired the 50% stake of SP Ports"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At 30 Sep 2026 promoters held 58.10% of Aegis Logistics"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Meena LPG Industries, a parallel marketer of LPG cylinders in Tamil Nadu, earned operating income of ₹249.0 Cr"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Aegis Logistics' promoters held 58.1% in both the Jun 2026 and the Sep 2026 filings"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "other importers of domestic LPG pay 5%"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "it had 1,057.1 lakh beneficiaries on 1 Nov 2026"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Domestic LPG carries GST of 5.00% and non-domestic LPG 18.00%"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "LPG was $710.00 a tonne in October 2026"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "The rupee averaged 88.31 to the dollar in FY26"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Aegis Logistics is worth"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "below its 52-week high"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 19.13%, 2.25 points more than a year earlier"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "piped natural gas replacing LPG in cities"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "private direct LPG imports fell to 5.8 thousand tonnes"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Aegis Logistics' logistics volumes were 2.4 million tonnes in Jul–Sep 2026"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Trading - Gas is one of the basic industries NSE uses inside the Gas industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "In FY26 packed domestic LPG (household cylinders) was 28,747.4 thousand tonnes"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "basic customs duty on domestic LPG is nil when the public sector oil companies import it for households, but 5% for other importers"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of throughput and volumes for five quarters cannot be shown; the volume figures FinLit holds are in the text and the KPI table of the balance sheet section."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Profit up, revenue down."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has a single listed company, with its full snapshot; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics is the only listed company in Trading - Gas, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; its net profit attributable to shareholders rose 45.1% in Jul–Sep 2026 while India's LPG use fell 15.1% in Apr–Oct 2026.",
+   "body_html": "<ul><li><b>One listed company.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in the Trading - Gas sub-industry, <a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a>, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Every sum, median and share in this report is that one company's figure; the report says so once here rather than at each table.</li><li><b>Profit up, revenue down.</b> In Jul–Sep 2026 Aegis Logistics' revenue from operations fell 3.5% to ₹2,213 Cr, while its net profit attributable to shareholders rose 45.1% to ₹261 Cr and its operating margin widened to 19.6% from 12.7%.</li><li><b>More tonnes through the terminals.</b> Aegis said volumes through its logistics business rose 19% to 2.4 million tonnes in Jul–Sep 2026 (its results of 26 Oct 2026).</li><li><b>India used less LPG.</b> LPG consumption was 16,212.1 thousand tonnes in Apr–Oct 2026, 15.1% less than a year earlier, and fell 12.3% in October 2026 alone (PPAC).</li><li><b>The market is public sector.</b> Public sector oil companies sold 32,955.7 thousand tonnes of LPG in FY26; private companies imported 216.8 thousand tonnes directly, and only 5.8 thousand tonnes in Apr–Oct 2026 (PPAC).</li><li><b>Five-year margins rose.</b> Aegis Logistics' yearly operating margin rose from 7.8% in FY23 to 17.4% in FY26, and its yearly profit from ₹358 Cr in FY22 to ₹898 Cr in FY26.</li><li><b>The stock doubled.</b> Aegis Logistics <span class=\"lv\" data-lv=\"w:c:AEGISLOG:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AEGISLOG:return_1y:2\">101.83</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and trades at <span class=\"lv\" data-lv=\"c:AEGISLOG:pe_ttm:1\">38.4</span> times its last four quarters' earnings of ₹1,332.23 Cr.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 234
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Trading - Gas holds <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, Aegis Logistics, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; India used 33,172.5 thousand tonnes of LPG in FY26, almost all sold by the public sector oil companies.",
+   "body_html": "<p>Companies in this sub-industry bring gas into India and move it to the people who burn it. In practice that means liquefied petroleum gas (LPG), the bottled cooking and industrial fuel: it arrives by ship at port terminals, is stored in refrigerated or pressurised tanks, and leaves by pipeline, rail and road tanker for bottling plants, factories, autogas stations and cylinder customers. The customers are oil marketing companies that hire terminal space, factories and commercial kitchens that buy LPG in bulk or in cylinders, and drivers who fill autogas. Liquid chemicals and other liquids share the same port tanks.</p><p>The value chain runs from the gas producers abroad, mostly in the Gulf, to the ships that carry LPG, to the import terminal, to bottling plants and distributors, and finally to the household or business. India makes only part of the LPG it uses: refineries and fractionators produced 13.1 million tonnes in FY26 against consumption of 33.2 million tonnes (PPAC), so the import terminal is the narrow point every imported tonne passes through. Natural gas has its own chain of LNG import terminals, pipelines and city gas networks; the LNG terminals are named here where they are gas traders' import points.</p><p><b>Where this sub-industry sits.</b> Trading - Gas is one of the basic industries NSE uses inside the Gas industry, beside the gas transmission and marketing companies and the LPG, CNG, PNG and LNG suppliers, and holds <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in FinLit's data of 21 Dec 2026. The <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/gas\">Gas industry report</a> covers the industry as a whole; this report goes deeper into LPG import, storage and trading, and does not repeat that report.</p><p><b>Shape.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company here, <a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a>, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, which is <span class=\"lv\" data-lv=\"c:AEGISLOG:share_of_value_pct:1\">100.0</span>% of the sub-industry's value. So the five largest, which here means Aegis alone, hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value, and every group median equals Aegis Logistics' own figure. The sums and medians in this report are therefore the figures of one company, worth ₹100 Cr or more; it is not inside another company's results on FinLit's overlap list, and it is listed once. Aegis runs LPG and liquid-chemical import terminals at Indian ports, mostly through its listed subsidiary Aegis Vopak Terminals, which FinLit places in the Oil Storage &amp; Transportation sub-industry; Aegis Logistics' annual report for FY25 says its holding was diluted at Aegis Vopak's listing in June 2025 but that it keeps management control and continues to consolidate Aegis Vopak's accounts, so Aegis Logistics' results and market value include that terminal business. It also distributes LPG to industry, autogas stations and cylinder customers (the team's notes of 11 Dec 2026). Confidence Petroleum, which bottles and sells LPG, is listed but has no sub-industry in FinLit, so it is not counted here.</p><p><b>Parts and their weights.</b> NSE uses one basic industry for this group, so there is no official split below it: the <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> is one LPG terminal and distribution business worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">51,144</span> Cr. The useful split is by owner, and most of the LPG market sits outside this listed group.</p><p><b>Organised and listed shares.</b> India's LPG market is organised and run mostly by the public sector. Of the 33,172.5 thousand tonnes consumed in FY26, the public sector oil companies sold 32,955.7 thousand tonnes and private companies imported 216.8 thousand tonnes directly (PPAC's snapshot of November 2026). Private importers' direct imports fell to 5.8 thousand tonnes in Apr–Oct 2026 from 211.0 thousand tonnes a year earlier, a fall of 97.3%. The private players, such as parallel marketers like Meena LPG Industries, sell under their own brands but are small beside the public sector companies' 25,636 distributors and 218 bottling plants.</p><p><b>Product split: what kind of LPG is sold.</b> PPAC splits the public sector companies' LPG sales into four products. In FY26 packed domestic LPG (household cylinders) was 28,747.4 thousand tonnes, packed non-domestic LPG (commercial cylinders) 2,989.6 thousand tonnes, bulk LPG for industry 1,149.6 thousand tonnes and auto LPG 69.1 thousand tonnes. Household cylinders are most of the volume; the bulk, commercial and autogas markets are where private traders such as Aegis sell.</p><p><b>Operating environment.</b> The year to December 2026 was shaped by a supply shock. LPG imports, mostly from the Gulf, were disrupted by the West Asia crisis from late February 2026 (the team's notes), imports of petroleum products fell 49.3% in Apr–Oct 2026, and LPG consumption fell 15.1% in the same months. The international LPG price was $710.00 a tonne in October 2026, against $532.47 on average in FY26. Through this, Aegis handled 19% more tonnes in Jul–Sep 2026 and its stock rose 101.83% over the year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">1</span></td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry Trading - Gas</td></tr><tr><td>Market value</td><td class=\"kd-r\">₹51,144 Cr</td><td>21 Dec 2026</td><td>Aegis Logistics, <span class=\"lv\" data-lv=\"c:AEGISLOG:share_of_value_pct:1\">100.0</span>% of the sub-industry</td></tr><tr><td>LPG consumption, India</td><td class=\"kd-r\">33,172.5 thousand tonnes</td><td>FY26</td><td>up from 31,328.3 in FY25 (PPAC)</td></tr><tr><td>LPG consumption, India</td><td class=\"kd-r\">16,212.1 thousand tonnes</td><td>Apr–Oct 2026</td><td>−15.1% on a year earlier (PPAC)</td></tr><tr><td>LPG production, India</td><td class=\"kd-r\">13.1 million tonnes</td><td>FY26</td><td>against 33.2 million tonnes consumed: the rest is imported</td></tr><tr><td>International LPG price</td><td class=\"kd-r\">$710.00 a tonne</td><td>Oct 2026</td><td>$532.47 on average in FY26 (PPAC)</td></tr><tr><td>Aegis logistics volumes</td><td class=\"kd-r\">2.4 million tonnes</td><td>Jul–Sep 2026</td><td>+19% on a year earlier</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 783
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India used 33,172.5 thousand tonnes of LPG in FY26, 31,328.3 in FY25; supply disruption cut use 15.1% in Apr–Oct 2026, while Aegis's terminal volumes rose 19% to 2.4 million tonnes in Jul–Sep 2026.",
+   "body_html": "<p><b>Market size.</b> The market this sub-industry serves is India's LPG market. PPAC, the petroleum ministry's analysis cell, put consumption at 33,172.5 thousand tonnes in FY26, up from 31,328.3 thousand tonnes in FY25. That is the whole market, public and private. The public sector oil companies sold 32,955.7 thousand tonnes of it in FY26 and 31,190.5 thousand tonnes in FY25; private companies' direct imports were 216.8 thousand tonnes and 137.8 thousand tonnes. In the first seven months of FY27 the market shrank: consumption was 16,212.1 thousand tonnes in Apr–Oct 2026 against 19,089.8 thousand tonnes a year earlier, 15.1% less, and October 2026 alone was 2,517.7 thousand tonnes against 2,871.1, down 12.3%.</p><p><b>End markets.</b> Demand comes from four places, and they moved differently in Apr–Oct 2026. Household cylinders, the largest, fell 13.2%; commercial cylinders for hotels, restaurants and shops fell 7.9%; bulk LPG for factories fell 59.1%; and auto LPG for vehicles rose 32.8%, from a small base of 69.1 thousand tonnes in FY26. Bulk and commercial buyers are the customers a private trader can serve, and bulk was the segment that fell most. PPAC counts 3,263.9 lakh active domestic customers on 1 Nov 2026, of whom 1,057.1 lakh are beneficiaries of the government's Pradhan Mantri Ujjwala Yojana (PMUY), and 316 auto LPG dispensing stations, 21.2% fewer than a year earlier.</p><p><b>Imports and exports.</b> India imports most of its LPG. Production was 13.1 million tonnes in FY26 against consumption of 33.2 million tonnes, and 9.2 million tonnes in Apr–Oct 2026 against 7.4 million tonnes a year earlier, while consumption fell to 16.2 million tonnes. Imports of all petroleum products fell 49.3% in Apr–Oct 2026, mainly because of lower imports of LPG, pet coke and fuel oil, PPAC said. The terminals this sub-industry runs are where those imports land, so import volumes matter more to it than total consumption.</p><p><b>Capacity and its use.</b> The public sector oil companies run 218 bottling plants with a bottling capacity of 23,158 thousand tonnes a year (PPAC, 1 Nov 2026). On the natural gas side India had 58.5 million tonnes a year of LNG import capacity on 1 Nov 2026, of which the Dahej terminal of Petronet LNG was 22.5 million tonnes; HPCL LNG's 5 million tonne Chhara terminal ran at 5.3% of capacity in Apr–Oct 2026 and Shell Energy India's 6 million tonne Hazira terminal at 43.8%. Aegis Logistics did not give its terminal capacity in the figures FinLit holds; its throughput was 2.4 million tonnes in Jul–Sep 2026.</p><p><b>Natural gas.</b> Natural gas consumption was 5,707 MMSCM (million standard cubic metres) in October 2026, 7.27% less than a year earlier, and imports met 53.5% of consumption in Apr–Oct 2026. On the Indian gas exchange, 379 MMSCM traded in October 2026 at an average of ₹2,471 per MMBtu, or $25.9 (PPAC, citing the exchange), the price at which gas changed hands in India that month; FinLit holds no Asian LNG price series, so the report does not compare it with one.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>LPG demand by segment (public sector sales, thousand tonnes)</caption><thead><tr><th>Segment</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">Change, Apr–Oct 2026</th></tr></thead><tbody><tr><td>Packed domestic (household cylinders)</td><td class=\"kd-r\">27,653.5</td><td class=\"kd-r\">28,747.4</td><td class=\"kd-r\"><span class=\"kd-dn\">−13.2%</span></td></tr><tr><td>Packed non-domestic (commercial cylinders)</td><td class=\"kd-r\">2,679.8</td><td class=\"kd-r\">2,989.6</td><td class=\"kd-r\"><span class=\"kd-dn\">−7.9%</span></td></tr><tr><td>Bulk (industry)</td><td class=\"kd-r\">783.9</td><td class=\"kd-r\">1,149.6</td><td class=\"kd-r\"><span class=\"kd-dn\">−59.1%</span></td></tr><tr><td>Auto LPG</td><td class=\"kd-r\">73.2</td><td class=\"kd-r\">69.1</td><td class=\"kd-r\"><span class=\"kd-up\">+32.8%</span></td></tr><tr><td>Total, public sector sales</td><td class=\"kd-r\">31,190.5</td><td class=\"kd-r\">32,955.7</td><td class=\"kd-r\"><span class=\"kd-dn\">−14.2%</span></td></tr><tr><td>Private direct imports</td><td class=\"kd-r\">137.8</td><td class=\"kd-r\">216.8</td><td class=\"kd-r\"><span class=\"kd-dn\">−97.3%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Supply and capacity</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>LPG production, India</td><td class=\"kd-r\">13.1 million tonnes</td><td>FY26</td><td>PPAC</td></tr><tr><td>LPG consumption, India</td><td class=\"kd-r\">33.2 million tonnes</td><td>FY26</td><td>PPAC</td></tr><tr><td>Bottling capacity, public sector</td><td class=\"kd-r\">23,158 thousand tonnes a year</td><td>1 Nov 2026</td><td>PPAC</td></tr><tr><td>LNG import capacity, India</td><td class=\"kd-r\">58.5 million tonnes a year</td><td>1 Nov 2026</td><td>PPAC</td></tr><tr><td>Aegis logistics volumes</td><td class=\"kd-r\">2.4 million tonnes</td><td>Jul–Sep 2026</td><td>Aegis Logistics, 26 Oct 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 494
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics turned ₹2,213 Cr of Jul–Sep 2026 revenue into ₹434 Cr of operating profit, a 19.6% margin, and ₹261 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>A gas trading and logistics company earns in two ways. The first is a fee for every tonne that passes through its terminals and tanks: oil companies and traders pay to unload, store and dispatch their LPG and chemicals. These fees depend on volumes and on the length of the contracts, not on the price of the gas, so they are the steadier part. The second is a margin on the LPG the company buys and sells itself, to factories in bulk, to autogas stations and to cylinder customers. Here revenue follows the international LPG price, because the gas is passed on at a price that moves with it, while the profit follows the tonnes sold and the margin per tonne. A third, smaller stream is the lease of liquid-chemical tanks to customers (the team's notes of 11 Dec 2026).</p><p>The result is a business whose revenue can fall while its profit rises. When LPG prices rise, trading revenue rises with them but the margin may not; when terminal volumes rise, profit grows with little change in revenue. That is what Aegis Logistics' latest quarter shows.</p><p><b>A worked example: Aegis Logistics, Jul–Sep 2026.</b> Revenue from operations, the sales line without other income, was ₹2,213 Cr, 3.5% less than the ₹2,294 Cr of Jul–Sep 2025. After the cost of the gas it bought, staff, power and other operating costs, operating profit (EBITDA, before interest, depreciation, other income and tax) was ₹434 Cr, 49.4% more than a year earlier, so the operating margin was 19.6% against 12.7%. The company also earned other income of ₹98 Cr, mostly outside its main business, which brought total income to ₹2,312 Cr. After depreciation, interest and tax, and after the share belonging to minority holders of its subsidiaries, net profit attributable to shareholders was ₹261 Cr, up 45.1%; including minority shareholders it was about ₹321 Cr (the team's notes). Minority holders matter here because Aegis earns much of its terminal profit through Aegis Vopak Terminals, in which other shareholders also hold stakes; that subsidiary reported a profit of ₹86.6 Cr for the quarter.</p><p><b>Over a year.</b> In FY26 Aegis Logistics' revenue was ₹8,333 Cr, its operating profit ₹1,452 Cr and its net profit attributable to shareholders ₹898 Cr, a net margin of 10.8% (the team's notes). Over the last four quarters, to Jul–Sep 2026, its net profit attributable to shareholders was ₹1,332.23 Cr.</p><p><b>A small private trader.</b> Meena LPG Industries, an unlisted Tamil Nadu firm, shows the other end of the business. It sells LPG cylinders under its own brand, Gas Plus, as a parallel marketer, and also runs bottling and maintenance work for oil marketing companies, where its margins are higher. Its operating income was ₹249.0 Cr in FY26 with an operating margin of 8.2%, and its profit after tax ₹5.9 Cr (ICRA, 7 May 2026). Its rating agency notes that parallel marketing margins were squeezed by higher discounts and lower spreads.</p><p><b>Unit economics.</b> FinLit's file holds Aegis's volumes but not the split of its revenue and profit between terminal fees and LPG sales, so revenue or profit per tonne is not worked out here (see the method).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit: Aegis Logistics, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">2,294</td><td class=\"kd-r\">2,213</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.5%</span></td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">290.7</td><td class=\"kd-r\">434.3</td><td class=\"kd-r\"><span class=\"kd-up\">+49.4%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">wider</td></tr><tr><td>Other income</td><td class=\"kd-r\">96</td><td class=\"kd-r\">98</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">2,390</td><td class=\"kd-r\">2,312</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.3%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">180</td><td class=\"kd-r\">261</td><td class=\"kd-r\"><span class=\"kd-up\">+45.1%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 523
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">1</span> company earned revenue of ₹2,213 Cr, 3.5% less than a year earlier and 6.1% less than in Apr–Jun 2026; its net profit attributable to shareholders rose 45.1% to ₹261 Cr.",
+   "body_html": "<p>Because the sub-industry holds one listed company, its quarter is Aegis Logistics' quarter: the sums below are that company's figures, not a total of many. Jul–Sep 2026 revenue from operations was ₹2,213 Cr, down 3.5% from ₹2,294 Cr in Jul–Sep 2025 and down 6.1% from ₹2,357 Cr in Apr–Jun 2026. Net profit attributable to shareholders was ₹261 Cr, up 45.1% on a year earlier and down 46.2% on the quarter before, when it was ₹484 Cr. The operating margin was 19.6%, against 12.7% a year earlier and 30.3% in Apr–Jun 2026. Total income, revenue plus other income, was ₹2,312 Cr, 3.3% less than a year earlier.</p><p><b>Who grew and who fell.</b> Profit grew at <span class=\"lv\" data-lv=\"a:companies:0\">1</span> of <span class=\"lv\" data-lv=\"a:companies:0\">1</span> companies year on year, fell at 0 and none made a loss; revenue fell at the one company. There is no spread of companies to explain. The spread that matters is between revenue and profit: revenue fell while profit rose. Aegis said volumes through its logistics business rose 19% to 2.4 million tonnes in the quarter (its results of 26 Oct 2026), which fits a rise in fee income; FinLit's data does not split the quarter's revenue between terminal fees and LPG sales, so it cannot say how much each part moved.</p><p><b>On the quarter before.</b> Against Apr–Jun 2026 the picture reverses: revenue fell 6.1%, operating profit fell 39.1% from ₹713.6 Cr to ₹434.3 Cr, and profit fell 46.2%. Apr–Jun 2026 had been the strongest quarter in FinLit's five, with a 30.3% margin; the company's figures do not say what made it so high.</p><p><b>Seasonality.</b> Five quarters are too few to call a season, and LPG in India has no strong season in FinLit's data for this company. Revenue was lowest in Oct–Dec 2025, at ₹1,725 Cr, and highest in Jan–Mar 2026, at ₹2,594 Cr; profit was lowest in Oct–Dec 2025 (₹177 Cr) and highest in Apr–Jun 2026 (₹484 Cr). The shape follows LPG prices and supply more than the calendar.</p><p><b>Management's own words.</b> Aegis gave no numeric guidance in its results call of October 2026; it reported logistics volumes of 2.4 million tonnes for Jul–Sep 2026, up 19% (the team's notes of 11 Dec 2026). Its listed terminal subsidiary, Aegis Vopak Terminals, reported a profit of ₹86.6 Cr for the quarter.</p><p><b>Against the market.</b> The quarter came as the country's LPG use fell: PPAC's figures show consumption down 15.1% in Apr–Oct 2026. Aegis's 19% rise in volumes against a falling national total is the quarter's main question, and the figures do not answer why; the team's notes point to supply recovering through its terminals.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter: Aegis Logistics, the sub-industry's one company (₹ Cr)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">YoY</th><th class=\"kd-r\">QoQ</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">2,294</td><td class=\"kd-r\">2,357</td><td class=\"kd-r\">2,213</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.5%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−6.1%</span></td></tr><tr><td>Operating profit</td><td class=\"kd-r\">290.7</td><td class=\"kd-r\">713.6</td><td class=\"kd-r\">434.3</td><td class=\"kd-r\"><span class=\"kd-up\">+49.4%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−39.1%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">30.3%</td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">180</td><td class=\"kd-r\">484</td><td class=\"kd-r\">261</td><td class=\"kd-r\"><span class=\"kd-up\">+45.1%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−46.2%</span></td></tr><tr><td>Total income</td><td class=\"kd-r\">2,390</td><td class=\"kd-r\">2,463</td><td class=\"kd-r\">2,312</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.3%</span></td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 432
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, is <span class=\"lv\" data-lv=\"c:AEGISLOG:share_of_value_pct:1\">100.0</span>% of the listed sub-industry; the largest unlisted players reported here are an LNG terminal with ₹3,022 Cr of debt and a parallel marketer with ₹249.0 Cr of income.",
+   "body_html": "<p>The peer table has one row: <a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a>, the only listed company of the sub-industry, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr. It trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">38.4</span> times its last four quarters' earnings of ₹1,332.23 Cr and 7.76 times its book value. Its return on equity (ROE) is 20.01% and its return on capital employed (ROCE) 18.91%; its operating margin over the trailing year is 24.06%, and its sales grew 16.74% a year on average over five years. The stock rose 101.83% over the year.</p><p><b>Its real peers are not in this sub-industry.</b> Aegis competes with terminals run by the oil marketing companies, port operators and private players, and in LPG sales with the oil marketers and Confidence Petroleum (the team's notes). The public sector oil companies sold 32,955.7 thousand tonnes of LPG in FY26 through 25,636 distributors; they are listed, but in the Refineries &amp; Marketing sub-industry, so their figures belong to that report. Within FinLit's classification there is no other listed company here to compare with, so there is no share of revenue to gain or lose among listed companies.</p><p><b>The unlisted players.</b> Most gas import and trading businesses outside the public sector are unlisted. The second table lists those with reported figures, each from its rating rationale or PPAC's tables, with its period. HPCL LNG, wholly owned by the listed Hindustan Petroleum, runs a 5 million tonne a year LNG terminal at Chhara that cost about ₹4,744 Cr; it earned operating income of ₹6.17 Cr and lost ₹109.25 Cr in FY25, its first months of operation. Shell Energy India runs the 6 million tonne Hazira LNG terminal, which ran at 43.8% of capacity in Apr–Oct 2026. Meena LPG Industries, a parallel marketer of LPG cylinders in Tamil Nadu, earned operating income of ₹249.0 Cr and a profit of ₹5.9 Cr in FY26. None of them is added to the listed figures.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: the listed company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a></td><td class=\"kd-r\">51,144</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISLOG:share_of_value_pct:1\">100.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISLOG:pe_ttm:1\">38.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISLOG:pb:2\">7.76</span>×</td><td class=\"kd-r\">20.01%</td><td class=\"kd-r\">18.91%</td><td class=\"kd-r\">24.06%</td><td class=\"kd-r\">16.74%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AEGISLOG:return_1y:2s\">+101.83</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Revenue or operating income ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th>Size</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>HPCL LNG</td><td>Hindustan Petroleum, 100%</td><td class=\"kd-r\">6.17</td><td class=\"kd-r\"><span class=\"kd-dn\">−109.25</span></td><td>5 million tonnes a year (LNG)</td><td>FY25</td><td>Crisil, 29 Apr 2026</td></tr><tr><td>Shell Energy India</td><td>Shell group</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>6 million tonnes a year (LNG); 43.8% used</td><td>Apr–Oct 2026</td><td>PPAC, Nov 2026</td></tr><tr><td>Meena LPG Industries</td><td>Partnership firm</td><td class=\"kd-r\">249.0</td><td class=\"kd-r\">5.9</td><td>net worth ₹17.4 Cr</td><td>FY26</td><td>ICRA, 7 May 2026</td></tr></tbody></table></div><p><small>Revenue is each source's own line: operating income in the rating rationales. Unlisted companies have no share price, so no market value, P/E or return; they are left out of every listed-only sum, share and median. HPCL LNG's figures are inside Hindustan Petroleum's consolidated results and are never added to them.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 362
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics' operating margin was 19.6% in Jul–Sep 2026, against 12.7% a year earlier and 30.3% in Apr–Jun 2026; its yearly margin rose from 7.8% in FY23 to 17.4% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> Aegis Logistics' operating margin, operating profit as a share of revenue, was 12.7% in Jul–Sep 2025, 17.2% in Oct–Dec 2025, 24.1% in Jan–Mar 2026, 30.3% in Apr–Jun 2026 and 19.6% in Jul–Sep 2026. Operating profit rose from ₹290.7 Cr to ₹713.6 Cr over the first four of those quarters and fell back to ₹434.3 Cr in the fifth. Net profit attributable to shareholders followed: ₹180 Cr, ₹177 Cr, ₹410 Cr, ₹484 Cr and ₹261 Cr. The margin widened most in the quarters when LPG supply was disrupted, from late February 2026; the company's figures do not say whether that came from fees, trading margins or both, and FinLit does not guess.</p><p><b>Five years.</b> On yearly figures, the operating margin was 11.5% in FY22, 7.8% in FY23, 13.1% in FY24, 16.2% in FY25 and 17.4% in FY26. Revenue swung from ₹4,631 Cr in FY22 to ₹8,627 Cr in FY23, down to ₹6,764 Cr in FY25 and back up to ₹8,333 Cr in FY26, while operating profit rose every year, from ₹534 Cr to ₹1,452 Cr, and profit from ₹358 Cr to ₹898 Cr. In other words, revenue followed LPG prices and trading volumes, and profit followed the terminal business.</p><p><b>Raw materials and input costs.</b> The main input of a gas trader is the gas itself. PPAC's international LPG price was $605.15 a tonne on average in FY25, $532.47 in FY26 and $710.00 in October 2026, and the rupee moved from 88.31 to the dollar on average in FY26 to 95.51 in October 2026, so imported LPG cost more in rupees on both counts. Brent crude averaged $124.77 a barrel in October 2026. Wholesale prices rose 12.29% and consumer prices 6.09% in October 2026 (the team's notes).</p><p><b>Pricing power.</b> History gives a mixed answer. In FY23, when Aegis's revenue rose to ₹8,627 Cr, its operating margin fell to 7.8%: higher prices passed through to revenue without lifting profit at the same rate. In Jul–Sep 2026, when revenue fell 3.5%, the margin widened to 19.6%. Terminal fees, set by contract, hold up when prices move; trading margins depend on the spread between buying and selling prices. Meena LPG Industries' operating margin stayed at 6-8% over three to four years and was 8.2% in FY26, its rating agency said, with parallel marketing margins squeezed by higher discounts and reduced spreads.</p><p><b>Entry barriers.</b> Four things keep new traders out. Imports need a port terminal, and terminals are costly: HPCL LNG's 5 million tonne terminal cost about ₹4,744 Cr, 70% of it funded with debt (Crisil). Duties favour the public sector: basic customs duty on domestic LPG is nil when the public sector oil companies import it for households, but 5% for other importers (PPAC, November 2026). The household market runs through the public sector's 25,636 distributors and 3,263.9 lakh customers, and its subsidies. And a parallel marketer faces dominant public sector players that limit its prices, ICRA said of Meena LPG Industries.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: Aegis Logistics (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit attributable</th><th class=\"kd-r\">Other income</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">2,294</td><td class=\"kd-r\">290.7</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">180</td><td class=\"kd-r\">96</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">1,725</td><td class=\"kd-r\">297.1</td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\">177</td><td class=\"kd-r\">81</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">2,594</td><td class=\"kd-r\">624.2</td><td class=\"kd-r\">24.1%</td><td class=\"kd-r\">410</td><td class=\"kd-r\">87</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">2,357</td><td class=\"kd-r\">713.6</td><td class=\"kd-r\">30.3%</td><td class=\"kd-r\">484</td><td class=\"kd-r\">106</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">2,213</td><td class=\"kd-r\">434.3</td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">261</td><td class=\"kd-r\">98</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five years: Aegis Logistics (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit attributable</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">4,631</td><td class=\"kd-r\">534</td><td class=\"kd-r\">11.5%</td><td class=\"kd-r\">358</td></tr><tr><td>FY23</td><td class=\"kd-r\">8,627</td><td class=\"kd-r\">672</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">463</td></tr><tr><td>FY24</td><td class=\"kd-r\">7,046</td><td class=\"kd-r\">923</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">569</td></tr><tr><td>FY25</td><td class=\"kd-r\">6,764</td><td class=\"kd-r\">1,098</td><td class=\"kd-r\">16.2%</td><td class=\"kd-r\">663</td></tr><tr><td>FY26</td><td class=\"kd-r\">8,333</td><td class=\"kd-r\">1,452</td><td class=\"kd-r\">17.4%</td><td class=\"kd-r\">898</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 489
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics' debt is 0.46 times its equity and its ROCE 18.91%; HPCL LNG, an unlisted LNG terminal, owed about ₹3,022 Cr at 31 Dec 2025 on a terminal that cost ₹4,744 Cr.",
+   "body_html": "<p><b>Debt.</b> Aegis Logistics' debt is 0.46 times its equity in FinLit's data (the provider's figure, from the latest balance sheet it holds, after March 2026; FinLit's own March 2026 balance sheet gives a lower ratio, a check of 22 Dec 2026, so the two periods differ), a moderate level for a company that owns port terminals and tanks. Its return on capital employed is 18.91% and its return on equity 20.01%, both on the trailing year. With one listed company, these are also the sub-industry's medians: the median debt to equity is 0.5 and the median ROE 20.0%.</p><p><b>What terminals cost.</b> The unlisted HPCL LNG shows how capital-heavy gas import is. Its Chhara terminal cost about ₹4,744 Cr including a cost overrun, funded 70% by debt; outstanding debt was about ₹3,022 Cr at 31 Dec 2025, beside preference shares of nearly ₹292 Cr issued to its parent, Hindustan Petroleum, which has also been paying its interest while the terminal could not get LNG from the Middle East (Crisil, 29 Apr 2026). Its parent has secured only 1 million tonnes a year of the 5 million tonne capacity, and the terminal ran at 5.3% of capacity in Apr–Oct 2026 (PPAC). That is the risk of a new terminal: the debt is fixed, the volumes are not.</p><p><b>A small trader's balance sheet.</b> Meena LPG Industries had a net worth of ₹17.4 Cr at 31 Mar 2026; its total debt was 1.3 times its operating profit before depreciation, interest and tax (OPBDIT) in FY26, down from 2.1 times, and it held free cash of around ₹6.5 Cr (ICRA).</p><p><b>Capital spending.</b> Aegis Logistics' stored cash-flow statements (consolidated, ₹ crore, financial years to March) show its spending on terminals and tanks rising from ₹393.2 Cr in FY22 to ₹944.9 Cr in FY25, 14.0% of that year's revenue, and easing to ₹820.9 Cr in FY26, 9.9% of revenue; its fixed assets grew from ₹2,374.0 Cr at 31 Mar 2022 to ₹6,344.2 Cr at 31 Mar 2026. As the only listed company it is the whole of the sub-industry's listed value, so these are the sub-industry's figures. The capital spending visible among the unlisted players is HPCL LNG's terminal (about ₹4,744 Cr) and its parent's budgeted investment of ₹1,460 Cr in it. India's LNG import capacity was 58.5 million tonnes a year on 1 Nov 2026.</p><p><b>Cash conversion and working capital.</b> Cash conversion is a year's cash from operations divided by its net profit. Aegis Logistics' cash from operations was ₹2,027.7 Cr in FY26 against a net profit of ₹898 Cr, a conversion of 225.8%, against 84.1% in FY25, 115.2% in FY24 and 73.5% in FY22. Its receivable days, receivables against a year's revenue, fell from 58 in FY22 to 37 in FY25 and 21 in FY26, and it held 6 days of revenue in stock in FY26 (10 in FY25), as a trader that passes LPG through its tanks rather than holding it.</p><p><b>Net debt in the statements.</b> Net debt, borrowings less the cash row (without investments), rose from ₹288.5 Cr at 31 Mar 2022 to ₹1,473.6 Cr at 31 Mar 2025, as borrowings rose to ₹2,884.4 Cr while terminals were built, and turned into net cash of ₹95.0 Cr at 31 Mar 2026: borrowings fell to ₹2,416.6 Cr and cash rose to ₹2,511.6 Cr, beside equity of ₹6,055.0 Cr. Its finance costs rose from ₹21.8 Cr in FY22 to ₹165.3 Cr in FY25 and were ₹145.9 Cr in FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Aegis Logistics in its yearly statements (₹ Cr, consolidated)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Cash from operations</td><td class=\"kd-r\">262.9</td><td class=\"kd-r\">358.4</td><td class=\"kd-r\">655.5</td><td class=\"kd-r\">558.2</td><td class=\"kd-r\">2,027.7</td></tr><tr><td>Cash conversion</td><td class=\"kd-r\">73.5%</td><td class=\"kd-r\">77.4%</td><td class=\"kd-r\">115.2%</td><td class=\"kd-r\">84.1%</td><td class=\"kd-r\">225.8%</td></tr><tr><td>Capex</td><td class=\"kd-r\">393.2</td><td class=\"kd-r\">538.0</td><td class=\"kd-r\">616.4</td><td class=\"kd-r\">944.9</td><td class=\"kd-r\">820.9</td></tr><tr><td>Capex / revenue</td><td class=\"kd-r\">8.5%</td><td class=\"kd-r\">6.2%</td><td class=\"kd-r\">8.7%</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">9.9%</td></tr><tr><td>Receivable days</td><td class=\"kd-r\">58</td><td class=\"kd-r\">35</td><td class=\"kd-r\">27</td><td class=\"kd-r\">37</td><td class=\"kd-r\">21</td></tr><tr><td>Borrowings</td><td class=\"kd-r\">382.7</td><td class=\"kd-r\">995.4</td><td class=\"kd-r\">1,663.2</td><td class=\"kd-r\">2,884.4</td><td class=\"kd-r\">2,416.6</td></tr><tr><td>Net debt (cash only)</td><td class=\"kd-r\">288.5</td><td class=\"kd-r\">162.9</td><td class=\"kd-r\">630.9</td><td class=\"kd-r\">1,473.6</td><td class=\"kd-r\">−95.0</td></tr></tbody></table></div><p><b>The sub-industry's own measures.</b> The oil and gas family's measures are throughput, refining and marketing margins, production and volumes. For this sub-industry the one FinLit holds is throughput: Aegis Logistics' logistics volumes were 2.4 million tonnes in Jul–Sep 2026, up 19%. The national measures behind it are PPAC's: LPG consumption of 33,172.5 thousand tonnes in FY26 and private direct imports of 216.8 thousand tonnes. A table of each company's KPIs for five quarters waits for FinLit's Industry KPI registry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th>Other figure</th><th>Date</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a></td><td class=\"kd-r\">0.46</td><td class=\"kd-r\">20.01%</td><td class=\"kd-r\">18.91%</td><td>four-quarter profit ₹1,332.23 Cr</td><td>trailing year to Jul–Sep 2026</td></tr><tr><td>HPCL LNG (unlisted)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>debt about ₹3,022 Cr; project cost ₹4,744 Cr</td><td>31 Dec 2025 (Crisil)</td></tr><tr><td>Meena LPG Industries (unlisted)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td>net worth ₹17.4 Cr; debt 1.3× OPBDIT</td><td>FY26 (ICRA)</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's own measures (KPIs)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Aegis logistics volumes (throughput)</td><td class=\"kd-r\">2.4 million tonnes (+19%)</td><td>Jul–Sep 2026</td><td>Aegis Logistics, 26 Oct 2026</td></tr><tr><td>Aegis Vopak Terminals profit</td><td class=\"kd-r\">₹86.6 Cr</td><td>Jul–Sep 2026</td><td>its results, Oct 2026</td></tr><tr><td>Hazira LNG terminal use (Shell Energy India)</td><td class=\"kd-r\">43.8%</td><td>Apr–Oct 2026</td><td>PPAC</td></tr><tr><td>Chhara LNG terminal use (HPCL LNG)</td><td class=\"kd-r\">5.3%</td><td>Apr–Oct 2026</td><td>PPAC</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 653
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics' profit rose 45.1% in Jul–Sep 2026 on 19% more tonnes: supply after the West Asia shock, terminal volumes, the shape of LPG demand and new capacity have driven the sub-industry.",
+   "body_html": "<h3>Supply after the West Asia shock</h3><p>LPG imports, mostly from the Gulf, were disrupted by the West Asia crisis from late February 2026 (the team's notes). PPAC's figures show the result: imports of petroleum products fell 49.3% in Apr–Oct 2026, LPG among the main reasons, and LPG consumption fell 15.1%, with bulk sales to industry down 59.1%. International prices rose: LPG was $710.00 a tonne in October 2026 against $532.47 on average in FY26, and Brent crude $124.77 a barrel. For a terminal owner, a supply shock cuts and then restores tonnes; Aegis's margin was highest, 30.3%, in Apr–Jun 2026, and its volumes rose 19% in Jul–Sep 2026 as supply recovered, the team's notes say.</p><h3>Terminal volumes</h3><p>Fees per tonne are the steady part of the business, and volumes drive them. Aegis's logistics volumes were 2.4 million tonnes in Jul–Sep 2026, 19% more than a year earlier, while India's LPG use fell. Its yearly operating profit rose every year from ₹534 Cr in FY22 to ₹1,452 Cr in FY26, even as revenue swung between ₹4,631 Cr and ₹8,627 Cr. India produced 13.1 million tonnes of LPG in FY26 against consumption of 33.2 million tonnes, so imports through terminals fill most of the gap, and terminal volumes follow imports.</p><h3>Cycles: what past swings show</h3><p>History shows revenue moving with prices and profit with the business. In FY23 Aegis's revenue rose to ₹8,627 Cr while its operating margin fell to 7.8%; in FY24 revenue fell to ₹7,046 Cr and the margin rose to 13.1%. Over five years the margin rose from 11.5% in FY22 to 17.4% in FY26, and the sales grew 15.8% a year on average over the four years to FY26. Five years is one run of figures, not a full cycle; the swing years show that a revenue fall here has not meant a profit fall.</p><h3>Deals, new capacity and new technology</h3><p>Capacity in gas import is changing hands and growing. In 2021 Hindustan Petroleum acquired the 50% stake of SP Ports in the company now called HPCL LNG, making it a wholly owned subsidiary; its 5 million tonne Chhara terminal began operating in February 2025 (Crisil). India's LNG import capacity was 58.5 million tonnes a year on 1 Nov 2026. Aegis runs most of its terminals through Aegis Vopak Terminals, a listed subsidiary that reported a profit of ₹86.6 Cr in Jul–Sep 2026. The technology change to watch is piped natural gas replacing LPG in cities, which the team's notes list as a long-term pressure, and the fall in auto LPG stations, from 678 in 2014 to 316 on 1 Nov 2026 (PPAC).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 435
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Domestic LPG carries 5% GST and non-domestic LPG 18%; basic customs duty is nil when public sector companies import domestic LPG and 5% for other importers (PPAC, November 2026).",
+   "body_html": "<p>LPG is one of India's most managed fuels. The Ministry of Petroleum and Natural Gas manages LPG supply, its allocation and the pricing of household cylinders; the Petroleum and Natural Gas Regulatory Board (PNGRB) regulates gas infrastructure such as pipelines and terminals; PPAC publishes the monthly consumption and import figures; and the Ministry of Commerce sets import rules (the team's notes).</p><p><b>Taxes and duties.</b> PPAC's snapshot of November 2026 sets out the rates that apply. Domestic LPG carries GST of 5.00% and non-domestic LPG 18.00%. Basic customs duty is nil on domestic LPG imported by the public sector oil companies for household consumers, while other importers of domestic LPG pay 5%; non-domestic LPG carries 5.00% customs duty. A private importer therefore pays duty that the public sector does not on household gas, one reason private direct imports were only 216.8 thousand tonnes in FY26 against public sector sales of 32,955.7 thousand tonnes. Petrol, diesel, natural gas and crude are outside GST until the GST Council recommends a date.</p><p><b>Schemes.</b> The Pradhan Mantri Ujjwala Yojana (PMUY) gives LPG connections to poor households; it had 1,057.1 lakh beneficiaries on 1 Nov 2026 (PPAC). Domestic LPG subsidies are paid directly into bank accounts under the DBTL scheme. These schemes run through the public sector companies' distributors and mainly raise household demand, the segment private traders do not serve.</p><p><b>Supply management.</b> Since the West Asia crisis began in late February 2026, supply has been disrupted and the ministry manages allocation; PPAC's figures show private direct imports down 97.3% in Apr–Oct 2026. Aegis Logistics is exposed through its LPG sales to industry and autogas, where bulk LPG sales fell 59.1% in the same months.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>GST on domestic LPG 5.00%, on non-domestic LPG 18.00%</td><td>PPAC snapshot, Nov 2026</td><td>every LPG seller; commercial and industrial buyers</td></tr><tr><td>Basic customs duty: nil on domestic LPG imported by public sector companies, 5% for other importers</td><td>PPAC snapshot, Nov 2026</td><td>private importers such as Aegis Logistics</td></tr><tr><td>Basic customs duty on non-domestic LPG, 5.00%</td><td>PPAC snapshot, Nov 2026</td><td>importers of commercial and bulk LPG</td></tr><tr><td>PMUY: 1,057.1 lakh beneficiaries</td><td>1 Nov 2026</td><td>public sector oil companies' household sales</td></tr><tr><td>PNGRB regulation of gas pipelines and terminals</td><td>in force</td><td>terminal owners</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>duties and spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 279
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics trades at <span class=\"lv\" data-lv=\"c:AEGISLOG:pe_ttm:1\">38.4</span> times its last four quarters' earnings and <span class=\"lv\" data-lv=\"c:AEGISLOG:pb:2\">7.76</span> times book on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the stock <span class=\"lv\" data-lv=\"w:c:AEGISLOG:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AEGISLOG:return_1y:2\">101.83</span>% over the year.",
+   "body_html": "<p>With one listed company, the sub-industry's valuation is Aegis Logistics' valuation, and its medians are that company's own figures. Aegis Logistics is worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and trades at <span class=\"lv\" data-lv=\"c:AEGISLOG:pe_ttm:1\">38.4</span> times its last four quarters' profit attributable to shareholders of ₹1,332.23 Cr. It trades at 7.76 times its book value, and its dividend yield is 0.45%. The team's notes put its value at 20.1 times EBITDA in December 2026.</p><p><b>Against its own growth and returns.</b> The multiple sits beside fast profit growth: the company's profit grew 32.09% a year on average over five years and its sales 16.74%, and its ROE is 20.01%. Its yearly profit rose from ₹358 Cr in FY22 to ₹898 Cr in FY26, and its four-quarter profit to Jul–Sep 2026 was ₹1,332.23 Cr. FinLit describes the multiple and its comparison; it gives no view on whether it is high or low.</p><p><b>Index and breadth.</b> Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> company with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">0</span> fell: Aegis Logistics <span class=\"lv\" data-lv=\"w:c:AEGISLOG:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AEGISLOG:return_1y:2\">101.83</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; it <span class=\"lv\" data-lv=\"w:c:AEGISLOG:ret_6m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AEGISLOG:ret_6m:2\">46.27</span>% over six months and <span class=\"lv\" data-lv=\"w:c:AEGISLOG:ret_3m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AEGISLOG:ret_3m:2\">4.05</span>% over three months, and is <span class=\"lv\" data-lv=\"c:AEGISLOG:pct_from_high:2\">4.64</span>% below its 52-week high.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 promoters held 58.10% of Aegis Logistics, unchanged in a year; foreign institutions held 19.13%, 2.25 points more than a year earlier, and domestic institutions 4.01%, 2.25 points less (FinLit shareholding data). So over the year foreign institutions added to their holding while domestic institutions cut theirs by the same amount.</p><p><b>Promoters' holding over the quarter.</b> Aegis Logistics' promoters held 58.1% in both the Jun 2026 and the Sep 2026 filings, with none of their shares pledged; over the same quarter foreign institutions' share went from 19.54% to 19.13% and domestic institutions' from 3.6% to 4.01% (FinLit's shareholding table). As the only listed company it is the sub-industry's whole listed value. These are quarter-end holdings: FinLit does not yet hold the exchanges' individual insider-trading and substantial-acquisition (SAST) disclosures, so who bought or sold, on what day and at what price, is not shown.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISLOG:pe_ttm:1\">38.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISLOG:pb:2\">7.76</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AEGISLOG:dividend_yield:2\">0.45</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AEGISLOG:return_1y:2s\">+101.83</span>%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:AEGISLOG:ret_6m:2s\">+46.27</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−4.64%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership at 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Aegis Logistics</a></td><td class=\"kd-r\">58.10%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">19.13%</td><td class=\"kd-r\"><span class=\"kd-up\">+2.25 pts</span></td><td class=\"kd-r\">4.01%</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.25 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 349
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's LPG use fell 15.1% in Apr–Oct 2026 and private direct imports 97.3%: supply, prices, the rupee, new terminals and piped gas would show first, and Aegis Logistics is the listed company exposed to each.",
+   "body_html": "<p>Five risks would show first in the figures. With one listed company, Aegis Logistics is the listed company most exposed to each; the unlisted players are named where the data shows them exposed.</p><h3>Supply from West Asia</h3><p>Most of India's LPG imports come from the Gulf, and the crisis from late February 2026 disrupted them. Imports of petroleum products fell 49.3% in Apr–Oct 2026, and private direct LPG imports fell to 5.8 thousand tonnes from 211.0 thousand tonnes. A terminal with no ships earns no fees: HPCL LNG's Chhara terminal stopped operating when its parent could not buy LNG from the Middle East, Crisil said. Aegis Logistics, whose volumes rose 19% in Jul–Sep 2026, is the listed company exposed. The number that would show it: PPAC's monthly imports and consumption.</p><h3>LPG prices</h3><p>Revenue follows the international LPG price, which was $710.00 a tonne in October 2026 against $532.47 on average in FY26. Higher prices raise working capital needs and can squeeze trading margins, as at Meena LPG Industries, whose rating agency noted lower spreads in parallel marketing. Aegis's operating margin fell to 7.8% in FY23, the year its revenue was highest at ₹8,627 Cr. The number that would show it: margin per tonne in each quarter.</p><h3>The rupee and interest rates</h3><p>LPG is bought in dollars. The rupee averaged 88.31 to the dollar in FY26 and was 95.51 in October 2026 (PPAC), so each tonne cost more in rupees. A trader who cannot pass the cost on loses margin. Aegis Logistics, with debt of 0.46 times equity, is the listed company exposed; HPCL LNG, with debt of about ₹3,022 Cr, is the most exposed to interest rates among the companies named here. FinLit's file holds no currency hedging figures for them. On the RBI and FBIL series in FinLit's macro data, the rupee was ₹92.65 per dollar on 22 Dec 2026 against ₹90.09 on 31 Dec 2025, 2.8% weaker, and the repo rate was 6.0% on 23 Dec 2026 against 5.25%, 0.75 points higher; Aegis's finance costs were ₹145.9 Cr in FY26 and it held net cash at 31 Mar 2026. The one gas price series in that data, the World Bank's US natural gas price, was $2.94 per mmBtu in November 2026 against $3.79 a year earlier, 22.4% lower; it is a US price, not what India pays for LNG or LPG.</p><h3>Competing terminals</h3><p>Terminal fees depend on how many terminals compete for the same ships. India's LNG import capacity reached 58.5 million tonnes a year, and Chhara ran at 5.3% of its capacity in Apr–Oct 2026 while Dahej ran at 70.1%; Crisil names competition from established terminals as HPCL LNG's weakness. Aegis faces terminals of the oil marketing companies, port operators and private players (the team's notes). The number that would show it: fee income per tonne.</p><h3>Piped gas and the shape of demand</h3><p>Piped natural gas can replace LPG in cities and factories, a long-term pressure the team's notes name. Auto LPG stations fell 21.2% in a year to 316, and bulk LPG sales fell 59.1% in Apr–Oct 2026, while household cylinders, sold by the public sector, are 28,747.4 of the 32,955.7 thousand tonnes it sold in FY26. Aegis, which sells to industry and autogas, is most exposed to that shift.</p><p><b>Sustainability disclosures.</b> Listed companies of Aegis Logistics' size file a business responsibility and sustainability report (BRSR) under SEBI's rules; FinLit does not yet hold those reports, so no emissions or safety figure is given here (see the method).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 582
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PPAC's November 2026 consumption figures, Aegis Logistics' Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 will show whether LPG use keeps falling, from 15.1% down in Apr–Oct 2026.",
+   "body_html": "<p>The numbers and dates below will show where the sub-industry is heading. None is a forecast; each is a release FinLit will read when it comes.</p><p><b>LPG supply and use.</b> PPAC publishes India's consumption and imports each month; the figures for November 2026 are due in mid-December. The question is whether the 12.3% fall of October 2026, and the 97.3% fall in private direct imports in Apr–Oct 2026, continue.</p><p><b>Results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027. For Aegis Logistics, the figures to read are logistics volumes, which rose 19% to 2.4 million tonnes in Jul–Sep 2026, and the operating margin, 19.6% in Jul–Sep 2026; for Aegis Vopak Terminals, its profit, ₹86.6 Cr in Jul–Sep 2026.</p><p><b>Prices, duties and money.</b> The Union Budget on 1 Feb 2027 sets customs duties and spending. The international LPG price ($710.00 a tonne in October 2026) and the rupee (95.51 to the dollar) set the cost of imports; inflation was 6.09% on the CPI and 12.29% on the WPI in October 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>PPAC LPG consumption and imports (November 2026)</td><td>the market and the imports terminals handle</td><td>Mid-Dec 2026</td></tr><tr><td>Oct–Dec 2026 results</td><td>volumes, margins and profit attributable to shareholders</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>customs duties, GST and spending</td><td>1 Feb 2027</td></tr><tr><td>International LPG price and the rupee ($710.00 a tonne, 95.51 to the dollar in October 2026)</td><td>the rupee cost of imported gas</td><td>Monthly (PPAC)</td></tr><tr><td>LNG terminal use (Chhara 5.3%, Hazira 43.8% in Apr–Oct 2026)</td><td>whether new import capacity fills</td><td>Monthly (PPAC)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 171
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Aegis Logistics, worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr (prices of 21 Dec 2026), earned ₹261 Cr attributable to shareholders in Jul–Sep 2026; among unlisted players, Meena LPG Industries earned ₹249.0 Cr of operating income in FY26.",
+   "body_html": "<p>The sub-industry's one listed company comes first, then the unlisted players with reported figures, then the listed neighbours that FinLit places elsewhere. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 unless stated; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Every listed company has a snapshot, so there is no table of the next largest and no mid-size company to name. The unlisted players have no share price, so no market value, P/E or return is given for them, and none is added to any listed total.</p><h3>1. Aegis Logistics</h3><p>Runs LPG and liquid-chemical import terminals at Indian ports, mostly through its listed subsidiary Aegis Vopak Terminals, and distributes LPG to industry, autogas stations and cylinder customers. Worth ₹<span class=\"lv\" data-lv=\"c:AEGISLOG:market_cap:0g\">51,144</span> Cr, <span class=\"lv\" data-lv=\"c:AEGISLOG:share_of_value_pct:1\">100.0</span>% of the sub-industry. In Jul–Sep 2026 revenue from operations was ₹2,213 Cr (−3.5%), operating profit ₹434 Cr (+49.4%) at a 19.6% margin, and net profit attributable to shareholders ₹261 Cr (+45.1%), about ₹321 Cr including minority shareholders; logistics volumes rose 19% to 2.4 million tonnes. Its FY26 revenue was ₹8,333 Cr and profit ₹898 Cr, after five years in which profit rose every year from ₹358 Cr in FY22. It trades at <span class=\"lv\" data-lv=\"c:AEGISLOG:pe_ttm:1\">38.4</span> times its last four quarters' earnings and <span class=\"lv\" data-lv=\"c:AEGISLOG:pb:2\">7.76</span> times book, with ROE of 20.01%, ROCE of 18.91% and debt of 0.46 times equity; promoters hold 58.10%. The stock <span class=\"lv\" data-lv=\"w:c:AEGISLOG:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:AEGISLOG:return_1y:2\">101.83</span>% over the year and is <span class=\"lv\" data-lv=\"c:AEGISLOG:pct_from_high:2\">4.64</span>% below its 52-week high. Over the five quarters to Jul–Sep 2026 its operating margin ran from 12.7% to a high of 30.3% in Apr–Jun 2026, and other income added between ₹81 Cr and ₹106 Cr a quarter. Foreign institutions raised their holding by 2.25 points over the year to 19.13%. What stands out: profit rose while revenue fell, the pattern of a business whose fees grow with tonnes while its trading revenue follows prices. <a class=\"kd-lk2\" href=\"/stocks/AEGISLOG\">Open the Aegis Logistics company report</a>.</p><h3>2. Meena LPG Industries (unlisted)</h3><p>A Tamil Nadu partnership firm that sells LPG cylinders under its own brand, Gas Plus, as a parallel marketer, and provides bottling assistance and operations and maintenance to oil marketing companies, including Total Oil India, Bharat Petroleum, Indian Oil and Hindustan Petroleum. It buys its LPG only from Indian Oil Petronas Private Limited, under a long-term agreement to FY2029. Its operating income rose about 10% to ₹249.0 Cr in FY26 (provisional) from ₹226.5 Cr, its operating margin to 8.2% from 7.1% and its profit after tax to ₹5.9 Cr from ₹1.2 Cr. Its net worth was ₹17.4 Cr at 31 Mar 2026. Its rating agency expects supply disruption to weigh on FY2027 and names intense competition from public sector players. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892\">Read the ICRA rating rationale of 7 May 2026</a>.</p><h3>3. HPCL LNG (unlisted)</h3><p>Formerly HPCL Shapoorji Energy, incorporated in 2013 as a 50:50 joint venture of Hindustan Petroleum and SP Ports; Hindustan Petroleum bought out its partner in 2021 and now holds 100%, so its figures are inside its parent's consolidated results and are shown here for scale. It runs a 5 million tonne a year LNG import and regasification terminal at Chhara in Gujarat, which began operating in February 2025 on a pure tolling model, charging customers, mainly its parent, to turn LNG back into gas. The project cost about ₹4,744 Cr; outstanding debt was about ₹3,022 Cr at 31 Dec 2025. In FY25 it earned operating income of ₹6.17 Cr and lost ₹109.25 Cr. Only 1 million tonnes a year of its capacity is secured with its parent, and it ran at 5.3% of capacity in Apr–Oct 2026 (PPAC). <a class=\"kd-lk2\" href=\"https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html\">Read the Crisil rating rationale of 29 Apr 2026</a>.</p><h3>4. Shell Energy India (unlisted)</h3><p>The Shell group's Indian company that promotes the LNG import terminal at Hazira in Gujarat, one of eight LNG terminals in PPAC's table of existing terminals. The terminal's capacity was 6 million tonnes a year on 1 Nov 2026, the second largest in that table after Petronet LNG's Dahej terminal of 22.5 million tonnes, and it ran at 43.8% of capacity in Apr–Oct 2026. FinLit holds no revenue or profit figure for the company from an allowed source; its LNG imports compete with those of the public sector and Petronet LNG. Natural gas imports met 53.5% of India's gas consumption in Apr–Oct 2026, so terminals like Hazira carry about half of the gas the country burns. Crisil names Shell's Hazira terminal among the established terminals a new entrant competes with. <a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">Read PPAC's Snapshot of India's Oil &amp; Gas data, November 2026</a>.</p><h3>5. The public sector oil companies (listed elsewhere)</h3><p>Indian Oil, Bharat Petroleum and Hindustan Petroleum sell almost all of India's LPG: 32,955.7 thousand tonnes in FY26 of the 33,172.5 thousand tonnes consumed. Between them they had 25,636 distributors, 218 bottling plants (with two other refiners' plants) and 3,263.9 lakh active domestic customers on 1 Nov 2026, and bottling capacity of 23,158 thousand tonnes a year. Indian Oil alone had 12,953 distributors and 15.4 crore active domestic customers. Their sales split into household cylinders (28,747.4 thousand tonnes in FY26), commercial cylinders (2,989.6), bulk (1,149.6) and auto LPG (69.1), and only the last three are markets where private traders compete with them. They are listed, but FinLit places them in the Refineries &amp; Marketing sub-industry, so they are not counted here; their sales fell 14.2% in Apr–Oct 2026. <a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">Read PPAC's Snapshot of India's Oil &amp; Gas data, November 2026</a>.</p><h3>6. Aegis Vopak Terminals and Confidence Petroleum (listed elsewhere)</h3><p>Two listed companies sit beside this sub-industry without being counted in it. Aegis Vopak Terminals is Aegis Logistics' listed subsidiary for terminals; FinLit lists it under Oil Storage &amp; Transportation, and its results are inside Aegis Logistics' consolidated results, so they are never added to them. It reported a profit of ₹86.6 Cr for Jul–Sep 2026. Confidence Petroleum bottles and sells LPG in cylinders and as autogas; FinLit keeps it without a sub-industry, and its revenue rose 127.4% in Jul–Sep 2026 with a profit of ₹69 Cr, up 237.4% (the team's notes). <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/gas\">Read the Gas industry report</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1006
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: Aegis Logistics' profit attributable to shareholders rose 45.1% in Jul–Sep 2026 while India's LPG use fell 15.1% in Apr–Oct 2026.",
+   "body_html": "<details><summary>How did Aegis Logistics do in Jul–Sep 2026?</summary><p>Revenue from operations fell 3.5% to ₹2,213 Cr, but operating profit rose 49.4% to ₹434 Cr, a 19.6% margin, and net profit attributable to shareholders rose 45.1% to ₹261 Cr. Volumes through its logistics business rose 19% to 2.4 million tonnes.</p></details><details><summary>Why is there only one company in this sub-industry?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in Trading - Gas, Aegis Logistics. Its terminal subsidiary Aegis Vopak Terminals is listed under Oil Storage &amp; Transportation, and Confidence Petroleum has no sub-industry in FinLit, so neither is counted here; the public sector oil companies sit under Refineries &amp; Marketing.</p></details><details><summary>How big is India's LPG market, and why did use fall?</summary><p>India used 33,172.5 thousand tonnes of LPG in FY26 (PPAC). Imports, mostly from the Gulf, were disrupted by the West Asia crisis from late February 2026, and consumption fell 15.1% in Apr–Oct 2026 and 12.3% in October 2026.</p></details><details><summary>How much of the LPG market is private?</summary><p>Very little. Public sector companies sold 32,955.7 thousand tonnes in FY26, while private companies imported 216.8 thousand tonnes directly; in Apr–Oct 2026 private direct imports fell 97.3% to 5.8 thousand tonnes (PPAC).</p></details><details><summary>Which gas import and trading companies are not listed?</summary><p>Among those with reported figures: HPCL LNG, which runs a 5 million tonne LNG terminal at Chhara and lost ₹109.25 Cr in FY25; Shell Energy India, whose Hazira terminal ran at 43.8% of capacity in Apr–Oct 2026; and Meena LPG Industries, a parallel marketer with operating income of ₹249.0 Cr in FY26.</p></details><details><summary>What taxes apply to LPG?</summary><p>GST is 5% on domestic LPG and 18% on non-domestic LPG. Basic customs duty is nil on household LPG imported by public sector companies and 5% for other importers (PPAC, November 2026).</p></details><details><summary>How is Aegis Logistics valued, and who owns it?</summary><p>It trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">38.4</span> times its last four quarters' earnings and 7.76 times book on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, after rising 101.83% over the year. At 30 Sep 2026 promoters held 58.10%, foreign institutions 19.13% (+2.25 points in a year) and domestic institutions 4.01%.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 347
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from LPG and import terminal to parallel marketer and regasification, explained in plain English.",
+   "body_html": "<dl><dt>Liquefied petroleum gas (LPG)</dt><dd>Propane and butane kept liquid under pressure; India's cooking gas, also used by industry and as autogas.</dd><dt>Import terminal</dt><dd>A port facility with storage tanks where ships unload LPG or liquid chemicals for onward delivery.</dd><dt>Liquefied natural gas (LNG)</dt><dd>Natural gas cooled to a liquid so it can be shipped; it is turned back into gas at a regasification terminal.</dd><dt>Regasification</dt><dd>Warming LNG back into gas at an import terminal so it can enter pipelines; a tolling terminal charges a fee for it.</dd><dt>Parallel marketer</dt><dd>A private company allowed to sell LPG under its own brand, outside the public sector companies' subsidised distribution.</dd><dt>Bulk LPG</dt><dd>LPG sold by tanker to factories rather than in cylinders.</dd><dt>Auto LPG (autogas)</dt><dd>LPG sold at fuel stations for vehicles.</dd><dt>PPAC</dt><dd>The Petroleum Planning and Analysis Cell of the petroleum ministry, which publishes India's oil and gas figures.</dd><dt>PNGRB</dt><dd>The Petroleum and Natural Gas Regulatory Board, which regulates gas pipelines and other gas infrastructure.</dd><dt>PMUY</dt><dd>The Pradhan Mantri Ujjwala Yojana, the government scheme that gives LPG connections to poor households.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after the share belonging to minority holders of subsidiaries; the profit earnings per share is quoted on.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 227
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; LPG and gas figures from PPAC's snapshot of November 2026; unlisted players from ICRA and Crisil rating rationales and PPAC's tables.",
+   "body_html": "<ul><li>Company figures are FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company FinLit's classification table (NSE Indices, July 2023) places in the Trading - Gas sub-industry of the Gas industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, each median over those with the figure; with one company, every sum, median and share is that company's own figure, which the report says once in its highlights rather than at each table.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. Aegis Logistics' profit including minority shareholders was about ₹321 Cr in Jul–Sep 2026, against ₹261 Cr attributable to shareholders.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for the company and for the median (across the <span class=\"lv\" data-lv=\"a:companies:0\">1</span> company worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit).</li><li>Quarter sums cover the one listed company, which has five quarters of results in FinLit's data. It is not inside another company's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice. Aegis Vopak Terminals, its listed subsidiary, is in another sub-industry; FinLit's overlap list counts it inside Aegis Logistics, whose annual report for FY25 says it keeps management control of Aegis Vopak and continues to consolidate its accounts after the June 2025 listing, so Aegis Vopak's figures are never added to Aegis Logistics'.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for it).</li><li>Aegis Logistics' volumes, its profit including minorities, Aegis Vopak Terminals' profit, Confidence Petroleum's figures, the EV/EBITDA multiple, the CPI, WPI and IIP figures and the description of the West Asia crisis are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named; they cite Aegis Logistics' results of 26 Oct 2026.</li><li><b>Unlisted players</b>: figures from their published credit rating rationales (ICRA and Crisil, SEBI-registered rating agencies) and PPAC's tables, each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median. HPCL LNG is inside Hindustan Petroleum's results and is never added to it.</li><li><b>Yearly statements</b> (balance sheet and cash flow, consolidated, ₹ crore, FY22 to FY26) are FinLit's stored financials for Aegis Logistics. Cash conversion, receivable and inventory days, capex as a share of revenue and net debt (borrowings less the cash row, without investments) are worked out from those stored rows only, never estimated. Capex rows failing FinLit's plausibility check (larger than the year's fixed assets plus work in progress, or than revenue where no fixed assets are stored, or nil against a large investing outflow) would be left out and named; none of Aegis Logistics' rows fails it. Promoter holdings are FinLit's shareholding data at Sep 2026 against Jun 2026; individual insider and SAST trades are not held. The rupee, the repo rate and the US natural gas price are the RBI, FBIL and World Bank series in FinLit's macro data, read on 23 Dec 2026.</li>\n<li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Gas industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/gas\">Gas industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC, Snapshot of India's Oil &amp; Gas data</a>, November 2026 edition (October 2026 figures): LPG consumption, production, imports, prices, duties, marketing infrastructure and LNG terminals</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892\">ICRA rating rationale on Meena LPG Industries</a>, 7 May 2026</li><li><a class=\"kd-lk2\" href=\"https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html\">Crisil rating rationale on HPCL LNG Limited</a>, 29 Apr 2026</li><li><a class=\"kd-lk2\" href=\"https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf\">Aegis Logistics, Annual Report for FY25</a>, July 2025 (read 21 Dec 2026): its control and consolidation of Aegis Vopak Terminals</li><li>Aegis Logistics' and Aegis Vopak Terminals' results for Jul–Sep 2026 (26 Oct 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://pngrb.gov.in\">PNGRB</a>: regulation of gas pipelines and terminals (page as cited in the team's notes of 11 Dec 2026)</li><li>MoSPI (CPI, IIP) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Energy, labour and logistics</b>: FinLit's fact file holds no split of the companies' costs into power, fuel, staff and freight, and the filings read for this report do not give it; it waits for cost lines from filings.</li><li><b>Unit economics</b>: FinLit's file holds Aegis Logistics' volumes but not the split of its revenue and profit between terminal fees and LPG sales, so revenue or profit per tonne is not worked out; it waits for segment figures from filings.</li><li><b>Mid-size and new listings</b>: The sub-industry holds a single listed company, Aegis Logistics, with its own full snapshot; there is no mid-size or newly listed company in it to describe.</li><li><b>Market-share moves</b>: With a single listed company, its share of the sub-industry's revenue and value is the whole in every period, so no listed company's share can move; the public sector's share of LPG sales is under organised against unorganised.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of throughput and volumes for five quarters cannot be shown; the volume figures FinLit holds are in the text and the KPI table of the balance sheet section.</li><li><b>Named mid-size companies</b>: The sub-industry has a single listed company, with its full snapshot; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1114
+  }
+ ]
+}

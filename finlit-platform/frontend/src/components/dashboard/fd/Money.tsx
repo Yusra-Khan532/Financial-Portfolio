@@ -34,6 +34,7 @@ import {
 import type { Resolved } from "../../../lib/dashPick";
 import { DrawerList, FdInfo, SeeAll, useFdDrawer } from "./Kit";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
+import { revenueForRatios } from "../../../stock/sanityNotes789";   // task #940: no growth to or from a zero revenue
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 const pc = (v: number | null | undefined, d = 2) => (v == null ? MINUS : sign(v) + nf(Math.abs(v), d) + "%");
@@ -90,7 +91,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     const q = qm.get(s), r = bySym.get(s), v = scoreView(pm[s]), p = pm[s] && pm[s] !== "error" ? pm[s] : null;
     const score = v.score != null && p?.final != null ? prism1(p.final) : null;   // the stored score to one decimal (scoreView rounds it to a whole number)
     const pl = fins[i]?.data?.quarterly?.pl, l = leadRows?.[s];
-    const rev = pl ? yoyLabel(pl.rows.revenue, pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
+    const rev = pl ? yoyLabel(revenueForRatios(pl.rows.revenue || []), pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
     const finWhy = fins[i]?.isError ? "Results not available for this company yet" : null;
     return {
       sym: s, name: nameOf.get(s) ?? r?.name ?? null, ind: r?.cls_industry ?? r?.nse_industry ?? null, size: (capBucket(r?.market_cap ?? null)?.short as Size | undefined) ?? null,
@@ -140,7 +141,8 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   // task #748 rework (17 Dec 2026): mid-session the Total row said "Prices at the 17 Dec close"; while today's levels are live it says "Live 10:25 IST"
   const liveAt = isLive(idx.data, niftyOf(idx.data)) ? new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) : null;
   const quarter = fins.map((f) => f.data?.quarterly?.pl?.periodEnds?.slice(-1)[0]).filter((x): x is string => !!x).sort().pop() ?? null;
-  const loading = quotes.isLoading || pick.holdings === undefined;
+  const loading = (allSyms.length > 0 && quotes.isPending) || pick.holdings === undefined;   // pending, not loading: in a background tab the second try waits until the tab is shown
+  const pricesFailed = quotes.isError && !quotes.data;
   // Task #616 rework 2 (live check of 12 Dec 2026): when the fund or ETF list could not be loaded, section 01 showed "0 funds" and a total without
   // them, and the five figures copied it (−₹54,315 for 40 s instead of −₹1,59,305). A list that failed now says so, the total and the shares of it
   // stay blank with the reason, and the list is asked for again every RELOAD_MS until it answers.
@@ -156,7 +158,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
   const etfHeld = etfRows.filter((e) => e.held).length;
   const closes = useIndexCloses("NIF50");   // task #748 rework: the chart's own query, asked once for the page (lib/fdMarket)
   const ud = { eq: upDown(eq.map((r) => r.today)), mf: upDown(mfRows.map((f) => f.chg)), etf: upDown(etfRows.filter((e) => e.held).map((e) => e.chg)) };
-  return { model, eq, wl, watch, mfRows, etfRows, ud, nifty1y: yearReturn(closes.data), classes: shown, failed, missing, mfHold, etfItems, periods: P, priced, liveAt, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, fundsLoading: mf.isLoading || etf.isLoading,
+  return { model, eq, wl, watch, mfRows, etfRows, ud, nifty1y: yearReturn(closes.data), classes: shown, failed, missing, mfHold, etfItems, periods: P, priced, liveAt, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, pricesFailed, fundsLoading: mf.isLoading || etf.isLoading,
     /** task #660 (01-ph5): a fund or ETF book still on its way (its count is not known yet, so it is never shown as 0) */ booksLoading: { mf: has.mf && mf.isLoading, etf: has.etf && etf.isLoading },
     counts: { all: heldSyms.length + mfHold.length + etfHeld, eq: heldSyms.length, mf: mfHold.length, etf: etfItems.length, watch: watch.size, etfHeld } as Record<MoneyTab | "etfHeld", number> };
 }

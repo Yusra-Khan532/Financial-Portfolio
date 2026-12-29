@@ -96,12 +96,13 @@ function annualFallback(t: Table | null | undefined, i: number, back: "year" | "
 }
 
 /** For a lender (bank or NBFC) revenue is the same Revenue line the statements and the results table show (so every screen agrees); total income is
- *  used only when a company has no Revenue line at all. Operating profit is not a meaningful line for a lender, so it is dropped. */
+ *  used only when a company has no Revenue line at all, and never when only total income is known (task #944). Operating profit is not a meaningful line for a lender, so it is dropped. */
 export function prepare(t: Table | null | undefined, lender: boolean): Table | null | undefined {
   if (!t || !lender) return t;
   const rows = { ...t.rows };
   const has = (xs: unknown) => Array.isArray(xs) && xs.some((v) => num(v) != null);
-  if (!has(rows.revenue) && has(rows.total_income)) rows.revenue = rows.total_income;
+  const only = ((t as { flagged?: { rule?: string }[] }).flagged || []).some((e) => e.rule === "total_only");
+  if (!only && !has(rows.revenue) && has(rows.total_income)) rows.revenue = rows.total_income;
   delete rows.operating_profit;
   return { ...t, rows };
 }
@@ -117,7 +118,7 @@ export function move(cur: number | null, prev: number | null): Move | null {
   return { cur, prev, pct, dir: Math.abs(pct) < T.deadBand ? 0 : cur > prev ? 1 : -1 };
 }
 /** Revenue growth only exists against a positive earlier revenue. */
-const revMove = (cur: number | null, prev: number | null) => (prev != null && prev > 0 ? move(cur, prev) : null);
+const revMove = (cur: number | null, prev: number | null) => (prev != null && prev > 0 && cur != null && cur > 0 ? move(cur, prev) : null);   // tasks #789, #940: none on a zero or negative revenue
 /** Per-cent growth that is meaningful only on a positive earlier figure. */
 const pctPos = (m: Move | null) => (m && m.prev > 0 ? m.pct : null);
 
@@ -256,8 +257,8 @@ export function highlightMap(flags: PlFlag[], enabled: boolean = true): Record<S
 export type Growth = { revenue: number | null; profit: number | null; operating: number | null };
 export type PeriodView = {
   scope: Scope; label: "Latest quarter" | "Latest year";
-  period: string; against: string; periodEnd: string | null; againstEnd: string | null;   // e.g. "Sep 2026" vs "Sep 2025"
-  growth: Growth;                                                                          // against the same period a year earlier
+  period: string; against: string | null; periodEnd: string | null; againstEnd: string | null;   // e.g. "Sep 2026" vs "Sep 2025"
+  growth: Growth;                                                                          // against the same period a year earlier (against null: there is none yet)
   qoq: { period: string; against: string; growth: Growth } | null;                          // quarters only: against the previous quarter
   triggered: boolean; text: string | null; basis: Basis | null; flag: PlFlag | null;       // text and flag are those that fired for this period
 };
@@ -297,6 +298,17 @@ function baseView(scope: Scope, t: Table | null | undefined): PeriodView | null 
   };
 }
 
+/** A company listed less than a year ago: its latest quarter has the quarter before it to compare with, and no year-ago quarter. Only the comparison
+ *  that exists is given; the year-on-year part is empty (`against` null). */
+function newListingView(t: Table | null | undefined): PeriodView | null {
+  const i = (t?.periods?.length ?? 0) - 1, s = t && i >= 0 ? priorIndex(t, i, "quarter") : null;
+  if (!t || s == null) return null;
+  return {
+    scope: "quarterly", label: "Latest quarter", period: t.periods[i], against: null, periodEnd: iso(t, i), againstEnd: null, growth: { revenue: null, profit: null, operating: null },
+    qoq: { period: t.periods[i], against: t.periods[s], growth: growthOf(pairAt(t, i, s)) }, triggered: false, text: null, basis: null, flag: null,
+  };
+}
+
 /** One insight per situation. The quarterly and the yearly series are tested separately; a situation that shows in only one of them still
  *  appears, labelled with that period. When both show, they sit in one insight with a view for each. The headline is the freshest period
  *  that triggered (the year when the quarter and the year end on the same day). */
@@ -310,15 +322,16 @@ export function plInsights(input: PlInput | null | undefined): Insight[] {
     const mine = flags.filter((f) => f.case === no);
     const views: Partial<Record<Scope, PeriodView>> = {};
     for (const sc of ["quarterly", "annual"] as const) {
-      const b = base[sc]; if (!b) continue;
       const hit = mine.find((f) => f.scope === sc && f.basis !== "qoq") ?? mine.find((f) => f.scope === sc);
+      // task #672 (23 Dec 2026): a flag against the quarter before can fire with no year-ago quarter; without a view the whole company page failed
+      const b = base[sc] ?? (hit && sc === "quarterly" ? newListingView(q) : null); if (!b) continue;
       views[sc] = hit ? { ...b, triggered: true, text: hit.text, basis: hit.basis, flag: hit } : { ...b };
     }
     if (no === 8) delete views.annual;   // a run of quarters has no yearly twin
     const fired = (["quarterly", "annual"] as const).filter((sc) => views[sc]?.triggered);
     const fresh = (sc: Scope) => day(views[sc]!.periodEnd) ?? -Infinity;
     const headline: Scope = fired.length === 2 ? (fresh("quarterly") > fresh("annual") ? "quarterly" : "annual") : fired[0];
-    const c = CASES[no as CaseNo], hv = views[headline]!;
+    const c = CASES[no as CaseNo], hv = views[headline]; if (!hv) continue;   // no period to name: no card, never a broken page
     out.push({
       case: no as CaseNo, id: c.id, severity: c.severity, why: c.why, headline, views, flags: mine, lender,
       title: titled(c.title, no, headline, hv.period),

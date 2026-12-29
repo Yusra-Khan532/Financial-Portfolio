@@ -1,0 +1,535 @@
+{
+ "doc_id": "A-B-forest-materials--paper-forest-jute-products--forest-products",
+ "checked_on": "2026-12-22",
+ "companies": [
+  {
+   "key": "gtpl",
+   "name": "Gupta Timbertrader Private Limited",
+   "cin": null,
+   "basic_industry": "Forest Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Delhi-based family company that trades and processes timber logs, mostly imported, at a facility in Kutch, Gujarat, and sells to plywood makers and wholesalers across India.",
+   "aliases": [
+    "Gupta Timbertrader",
+    "GTPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "dki",
+   "name": "Deekay Impex",
+   "cin": null,
+   "basic_industry": "Forest Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Deekay Group (family-owned); a proprietorship firm",
+   "what": "A proprietorship firm in Gandhidham-Kutch, Gujarat, that imports round timber logs, saws them to customers' sizes at its sawmill and trades timber logs.",
+   "aliases": [
+    "Deekay Impex",
+    "DKI"
+   ],
+   "site": null
+  },
+  {
+   "key": "nwpl",
+   "name": "Neo Wood Products LLP",
+   "cin": null,
+   "basic_industry": "Plywood Boards/ Laminates",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A partnership firm set up in 2020 that processes and trades imported timber logs at its own sawmill in Kutch, Gujarat, near Kandla port, supplying cut sizes to dealers across North India; CareEdge classifies it under Plywood Boards/ Laminates.",
+   "aliases": [
+    "Neo Wood Products",
+    "NWPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "atipl",
+   "name": "Agarwalla Teak International Private Limited",
+   "cin": null,
+   "basic_industry": "Trading & Distributors",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-run wholesale trader of timber, logs and timber products (pine, hardwood and teak) with a processing facility in Gandhidham, Gujarat; CareEdge classifies it under Trading & Distributors.",
+   "aliases": [
+    "Agarwalla Teak International",
+    "ATIPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gtpl",
+   "measure": "revenue",
+   "label": "Total operating income, audited (CareEdge, 19 Nov 2024; read 22 Dec 2026 04:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 89.66,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 97.95 89.66 75.00"
+  },
+  {
+   "company": "gtpl",
+   "measure": "revenue_prev",
+   "label": "Total operating income, audited, a year earlier (CareEdge, 19 Nov 2024; read 22 Dec 2026 04:07 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 97.95,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 97.95 89.66 75.00"
+  },
+  {
+   "company": "gtpl",
+   "measure": "net_profit",
+   "label": "Profit after tax, audited (CareEdge, 19 Nov 2024; read 22 Dec 2026 04:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 0.59,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 0.63 0.59 NA"
+  },
+  {
+   "company": "gtpl",
+   "measure": "op_margin",
+   "label": "PBILDT margin (CareEdge, 19 Nov 2024; read 22 Dec 2026 04:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3.94,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf",
+   "page": 2,
+   "quote": "of the company improved marginally and stood at 3.94% in FY24 (PY: 2.93%)"
+  },
+  {
+   "company": "gtpl",
+   "measure": "import_share",
+   "label": "Share of timber logs procured by import (CareEdge, 19 Nov 2024; read 22 Dec 2026 04:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 75,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf",
+   "page": 3,
+   "quote": "The procurement of timber logs is mainly in the form of imports (75% in FY24) from New Zealand, Germany, Australia, Ukraine, Austria among others"
+  },
+  {
+   "company": "dki",
+   "measure": "revenue",
+   "label": "Total operating income, audited (CareEdge, 1 Oct 2025; read 22 Dec 2026 04:08 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 44.46,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf",
+   "page": 3,
+   "quote": "Total operating income 50.50 44.46"
+  },
+  {
+   "company": "dki",
+   "measure": "revenue_prev",
+   "label": "Total operating income, audited, a year earlier (CareEdge, 1 Oct 2025; read 22 Dec 2026 04:08 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 50.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf",
+   "page": 3,
+   "quote": "Total operating income 50.50 44.46"
+  },
+  {
+   "company": "dki",
+   "measure": "net_profit",
+   "label": "Profit after tax, audited (CareEdge, 1 Oct 2025; read 22 Dec 2026 04:08 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 0.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf",
+   "page": 3,
+   "quote": "PAT 0.53 0.70"
+  },
+  {
+   "company": "dki",
+   "measure": "op_margin",
+   "label": "PBILDT margin (CareEdge, 1 Oct 2025; read 22 Dec 2026 04:08 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 8.09,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf",
+   "page": 1,
+   "quote": "PBILDT margin has improved but stood moderate at 8.09% during FY24 as against 4.91% during FY23"
+  },
+  {
+   "company": "dki",
+   "measure": "capacity",
+   "label": "Sawing capacity at 31 Mar 2024 (CareEdge, 1 Oct 2025; read 22 Dec 2026 04:08 IST)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 25000,
+   "unit": "cubic metres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf",
+   "page": 3,
+   "quote": "total sawing capacity of 25000 Cubic Meters Per Annum (CMPA) as on March 31, 2024"
+  },
+  {
+   "company": "nwpl",
+   "measure": "revenue",
+   "label": "Total operating income, audited (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 269.25,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 3,
+   "quote": "Total operating income 204.54 269.25"
+  },
+  {
+   "company": "nwpl",
+   "measure": "revenue_prev",
+   "label": "Total operating income, audited, a year earlier (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 204.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 3,
+   "quote": "Total operating income 204.54 269.25"
+  },
+  {
+   "company": "nwpl",
+   "measure": "net_profit",
+   "label": "Profit after tax, audited (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1.89,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 1.33 1.89"
+  },
+  {
+   "company": "nwpl",
+   "measure": "op_margin",
+   "label": "PBILDT margin (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2.02,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 1,
+   "quote": "PBILDT margin stood low at 2.02% during FY25(P.Y.:3.37%)"
+  },
+  {
+   "company": "nwpl",
+   "measure": "import_share",
+   "label": "Share of procurement imported (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 90,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 1,
+   "quote": "NWPL’s meets (~90% in FY25) of its procurement in the form of imports from countries such as New Zealand, Australia, Germany, Argentina etc."
+  },
+  {
+   "company": "nwpl",
+   "measure": "sawmill_machines",
+   "label": "Sawmill machines (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "18 Mar 2026",
+   "period_end": "2026-03-18",
+   "value": 26,
+   "unit": "machines",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 3,
+   "quote": "NWPL has its own sawmill with 26 machines having Capacity 400.00 cbm per machine per month."
+  },
+  {
+   "company": "nwpl",
+   "measure": "capacity_per_machine",
+   "label": "Capacity per sawmill machine (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "18 Mar 2026",
+   "period_end": "2026-03-18",
+   "value": 400,
+   "unit": "cubic metres per machine per month",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 3,
+   "quote": "NWPL has its own sawmill with 26 machines having Capacity 400.00 cbm per machine per month."
+  },
+  {
+   "company": "atipl",
+   "measure": "revenue",
+   "label": "Total operating income, audited (CareEdge, 3 Dec 2024) (read 22 Dec 2026 04:16 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 154.46,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 153.74 154.46 63.00"
+  },
+  {
+   "company": "atipl",
+   "measure": "revenue_prev",
+   "label": "Total operating income, audited, a year earlier (CareEdge, 3 Dec 2024) (read 22 Dec 2026 04:16 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 153.74,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 153.74 154.46 63.00"
+  },
+  {
+   "company": "atipl",
+   "measure": "net_profit",
+   "label": "Profit after tax, audited (CareEdge, 3 Dec 2024) (read 22 Dec 2026 04:16 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 1.92 2.10 -"
+  },
+  {
+   "company": "atipl",
+   "measure": "op_margin",
+   "label": "PBILDT margin (CareEdge, 3 Dec 2024) (read 22 Dec 2026 04:16 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 4.86,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412121230_Agarwalla_Teak_International_Private_Limited.pdf",
+   "page": 2,
+   "quote": "the PBILDT margin of the company improved marginally and stood at 4.86% in FY24 as against 4.56% in FY23"
+  },
+  {
+   "company": "dki",
+   "measure": "revenue_growth",
+   "label": "Change in total operating income, FY24 (CareEdge, 1 Oct 2025; read 22 Dec 2026 04:08 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -11.96,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510131007_Deekay_Impex.pdf",
+   "page": 1,
+   "quote": "In FY24, DKI has reported a decline of 11.96% in its scale of operations as marked by marked by TOI Rs. 44.46 crore during FY24 as against Rs. 50.50 crore during FY23, due to muted demand from the domestic market."
+  },
+  {
+   "company": "nwpl",
+   "measure": "operating_cycle",
+   "label": "Operating cycle (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 52,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 2,
+   "quote": "Operating cycle of the firm stood at 52 days in FY25 as against 55 days in FY24."
+  },
+  {
+   "company": "nwpl",
+   "measure": "operating_cycle_prev",
+   "label": "Operating cycle, a year earlier (CareEdge, 18 Mar 2026) (read 22 Dec 2026 04:17 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 55,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130325_Neo_Wood_Products_LLP.pdf",
+   "page": 2,
+   "quote": "Operating cycle of the firm stood at 52 days in FY25 as against 55 days in FY24."
+  },
+  {
+   "company": "gtpl",
+   "measure": "operating_cycle",
+   "label": "Operating cycle (CareEdge, 19 Nov 2024) (read 22 Dec 2026 04:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 65,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202411121108_Gupta_Timbertrader_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The operations of the company remain working capital intensive in nature as marked by operating cycle of 65 days for FY24 on account of elongated debtors and creditors period."
+  }
+ ],
+ "totals": [
+  {
+   "measure": "industrial_wood_tof",
+   "label": "Annual potential production of industrial wood from trees outside forests (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 91.51,
+   "unit": "million cubic metres a year",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 18,
+   "quote": "The potential production of industrial wood from TOF has been estimated as 91.51 M m3 per year. There is an increase of 22.47 M m3 in the potential production of industrial wood as compared to the estimates reported in ISFR 2017."
+  },
+  {
+   "measure": "industrial_wood_tof_increase",
+   "label": "Increase in that estimate since ISFR 2017 (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2017 to ISFR 2023",
+   "value": 22.47,
+   "unit": "million cubic metres a year",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 18,
+   "quote": "There is an increase of 22.47 M m3 in the potential production of industrial wood as compared to the estimates reported in ISFR 2017."
+  },
+  {
+   "measure": "industrial_wood_tof_2017",
+   "label": "Annual production of industrial wood from TOF, ISFR 2017 (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2017",
+   "value": 69.04,
+   "unit": "million cubic metres a year",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 206,
+   "quote": "The estimate of annual production of industrial wood was 42.77 M m3, as reported in ISFR 2011; which was updated to 69.04 M m3 in ISFR 2017."
+  },
+  {
+   "measure": "industrial_wood_tof_2011",
+   "label": "Annual production of industrial wood from TOF, ISFR 2011 (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2011",
+   "value": 42.77,
+   "unit": "million cubic metres a year",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 206,
+   "quote": "The estimate of annual production of industrial wood was 42.77 M m3, as reported in ISFR 2011; which was updated to 69.04 M m3 in ISFR 2017."
+  },
+  {
+   "measure": "growing_stock",
+   "label": "Total growing stock of wood (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 6429.64,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 17,
+   "quote": "The total growing stock of wood in the country is estimated at 6,429.64 M m3, which comprises of 4,478.89 M m3 inside forest areas and 1,950.75 M m3 outside recorded forest areas (TOF). There is a total increase of 262.32 M m3 (4.25%) in the growing stock of the country as compared to the estimates reported in ISFR 2021."
+  },
+  {
+   "measure": "growing_stock_forest",
+   "label": "Growing stock inside recorded forest areas (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 4478.89,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 17,
+   "quote": "The total growing stock of wood in the country is estimated at 6,429.64 M m3, which comprises of 4,478.89 M m3 inside forest areas and 1,950.75 M m3 outside recorded forest areas (TOF). There is a total increase of 262.32 M m3 (4.25%) in the growing stock of the country as compared to the estimates reported in ISFR 2021."
+  },
+  {
+   "measure": "growing_stock_tof",
+   "label": "Growing stock outside recorded forest areas (TOF) (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 1950.75,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 17,
+   "quote": "The total growing stock of wood in the country is estimated at 6,429.64 M m3, which comprises of 4,478.89 M m3 inside forest areas and 1,950.75 M m3 outside recorded forest areas (TOF). There is a total increase of 262.32 M m3 (4.25%) in the growing stock of the country as compared to the estimates reported in ISFR 2021."
+  },
+  {
+   "measure": "growing_stock_increase",
+   "label": "Increase in growing stock since ISFR 2021 (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2021 to ISFR 2023",
+   "value": 262.32,
+   "unit": "million cubic metres",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 17,
+   "quote": "The total growing stock of wood in the country is estimated at 6,429.64 M m3, which comprises of 4,478.89 M m3 inside forest areas and 1,950.75 M m3 outside recorded forest areas (TOF). There is a total increase of 262.32 M m3 (4.25%) in the growing stock of the country as compared to the estimates reported in ISFR 2021."
+  },
+  {
+   "measure": "growing_stock_increase_pct",
+   "label": "Increase in growing stock since ISFR 2021, per cent (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2021 to ISFR 2023",
+   "value": 4.25,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 17,
+   "quote": "The total growing stock of wood in the country is estimated at 6,429.64 M m3, which comprises of 4,478.89 M m3 inside forest areas and 1,950.75 M m3 outside recorded forest areas (TOF). There is a total increase of 262.32 M m3 (4.25%) in the growing stock of the country as compared to the estimates reported in ISFR 2021.",
+   "brackets": "share"
+  },
+  {
+   "measure": "khair_share_up",
+   "label": "Khair forest as a share of Uttar Pradesh's recorded forest area (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 3.05,
+   "unit": "% of recorded forest area",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 289,
+   "quote": "27 Uttar Pradesh 17,435 Anogeissus pendula (Kardhai) (5.01), Bamboo forest (0.37), Eucalyptus (0.37), Eucalyptus with Miscellaneous (0.12), Khair and Shisham (0.24), Khair forest (3.05)",
+   "brackets": "share"
+  },
+  {
+   "measure": "khair_share_punjab",
+   "label": "Khair forest as a share of Punjab's recorded forest area (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 15.66,
+   "unit": "% of recorded forest area",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 288,
+   "quote": "21 Punjab 3,084 Bamboo forest (2.41), Eucalyptus (2.41), Eucalyptus with Miscellaneous (6.02), Khair and Shisham (6.02), Khair forest (15.66)",
+   "brackets": "share"
+  },
+  {
+   "measure": "khair_share_gujarat",
+   "label": "Khair forest as a share of Gujarat's recorded forest area (Forest Survey of India, ISFR 2023 Vol. 1; read 22 Dec 2026 04:20 IST)",
+   "period": "ISFR 2023",
+   "value": 1.29,
+   "unit": "% of recorded forest area",
+   "source_kind": "regulator_table",
+   "link": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "page": 287,
+   "quote": "8 Gujarat 21,870 Anogeissus pendula (Kardhai) (0.64), Bamboo forest (0.28), Eucalyptus (0.37), Eucalyptus with Miscellaneous (0.28), Khair forest (1.29)",
+   "brackets": "share"
+  }
+ ]
+}

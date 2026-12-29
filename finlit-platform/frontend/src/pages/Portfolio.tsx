@@ -68,7 +68,7 @@ export function Portfolio() {
             <tbody>{rows.slice(page * per, page * per + per).map((t, i) => <tr key={i}><td>{t.security}</td><td>{t.quantity}</td><td>{dateIN(t.buyDate, { day: "numeric", month: "short" })}</td><td>{dateIN(t.sellDate, { day: "numeric", month: "short" })}</td><td>{t.holdingDays}</td><td className={t.realizedPnl >= 0 ? "pos" : "neg"}>{signed(t.realizedPnl, 2, "").replace("▲ ", "").replace("▼ ", "")}</td></tr>)}</tbody></table></HScroll>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 12 }}><span className="faint">{rows.length} trades · Page {page + 1} of {Math.max(1, pages)}</span><div className="seg"><button disabled={page === 0} onClick={() => setPage((p) => p - 1)}>Prev</button><button disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)}>Next</button></div></div>
         </div></Reveal>
-        <p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 18 }}>Source: broker realised P&L statement ({data.sourceFileName}), generated {dateIN(data.generatedAt)}. Past performance does not indicate future results. <Link to="/legal/disclosures">Research disclosures</Link>.</p>
+        <p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 18 }}>Source: broker realised P&L statement, generated {dateIN(data.generatedAt)}. Past performance does not indicate future results. <Link to="/legal/disclosures">Research disclosures</Link>.</p>
       </div></section>
     </>
   );

@@ -17,3 +17,8 @@ deploy/aws/.env.aws
 **/credentials.json
 **/*.p12
 **/id_rsa*
+# uploaded documents are kept in MongoDB, never in the code or the image
+site-api/backend/content_uploads/*.pdf
+site-api/backend/content_uploads/*.xls*
+site-api/backend/content_uploads/*.csv
+site-api/backend/portfolio_data/sources/*.pdf

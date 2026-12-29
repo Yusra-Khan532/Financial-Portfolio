@@ -49,7 +49,7 @@ export function SocialFollow({ phone = false }: { phone?: boolean }) {
     <div className={phone ? "fsoc fsoc-ph" : "fsoc"} role="group" aria-label={`${COMPANY.name} on social media`}>
       {SOCIAL.map((s) => (
         <a key={s.id} className={`fsoc-b fsoc-${s.id}`} href={s.href} target="_blank" rel="noopener noreferrer"
-          aria-label={`Follow ${COMPANY.name} on ${s.name} (opens in a new tab)`}>
+          aria-label={`Follow on ${s.name}: ${COMPANY.name} (opens in a new tab)`}>
           {s.id === "linkedin" ? <LinkedInMark /> : <InstagramMark />}
           <span>Follow on {s.name}</span>
           <Icon name="external" className="fsoc-ext" />

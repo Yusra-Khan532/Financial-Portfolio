@@ -37,3 +37,22 @@ opened) → Listed → the as-of line.
   +90% (±0.6) with a GMP above 85%. Worked out in the browser from `/api/ipos/gmp-record?board=all`. "How close GMP came ↓" on a card opens the section on its
   range and board. Colours: `--gv-*` in `styles/ipo-calendar.css` (not the gain and loss colours).
 * Tests: `pages/Ipo.test.tsx`, `lib/ipoCalendar.test.ts`.
+
+## Where the IPO pages come from, and the fault of 17 to 26 Dec 2026 (task #931)
+
+* Two tables. `ipos` (FinEdge, job `calendars`) feeds the calendar. `ipo_gmp` (InvestorGain, job `ipo-gmp`, id = InvestorGain's) feeds `/ipo/<id>`, the year lists and the sitemap:
+  an issue without a row there has no page.
+* From 17 Dec, 09:57 IST, InvestorGain's `/gmp/<slug>/<id>/` page came without its data. Each such page counted as "skipped" and the job ended "ok", so for nine days no issue got a page and
+  25 issues stayed "closed". Now each issue is read from `/ipo/<slug>/<id>/` (same id: no address moves). InvestorGain's subscription page is unchanged.
+* What a page no longer gives never blanks what we hold (`ipogmp.keep`), and the GMP log only grows. The IPO page has one GMP row a day, not every reading.
+* A run that reads 3 pages or more and stores none **fails**; one where more than half give nothing ends **partial** (Job health says why). An announced
+  issue with no price yet, or a withdrawn one, is counted apart (`noPrice`) and never makes a run partial or failed.
+* Issue size: the calendar shows the whole issue from the IPO record first. FinEdge's figure leaves out the anchor (and market maker) portion: Carlsberg India 2,570.96 against 3,672.80 crore.
+  Conceptia Technologies was settled from its offer document: 26,01,600 shares, at Rs 81 = 21.07 crore (FinEdge: 15.11).
+* A GMP is shown with its own date: always on the IPO report before listing, on the calendar once it is more than two days old. It is never in the text sent to crawlers.
+* Times subscribed on the calendar: once bidding has closed, the IPO record's figure wins when it is a real one (FinEdge stops at an early figure: Carlsberg India 1.68 against 64.75; 28 of 195
+  issues were off on 27 Dec 2026). While bidding is open the higher of the two is shown, since the count only grows. Categories follow the overall figure they belong to.
+* InvestorGain sends 0 for "no figure": after the close it is stored as blank; while bidding is open a 0 is a real 0.
+* An issue InvestorGain does not show as listed (Sobo Films Holdings) is marked listed by `ipo-prices` when the exchange's own file for its planned listing day has its code (NSE symbol, BSE code or
+  ISIN, never the name) with an opening price. Looked for from the day after, once a day, for 30 days. Not in the file: nothing is claimed.
+  First listings only: follow-on offers, InvITs and REITs are left out, and so is a code that is in the files of the three trading days before, or a symbol we held prices for. The report names the exchange beside the listing day.

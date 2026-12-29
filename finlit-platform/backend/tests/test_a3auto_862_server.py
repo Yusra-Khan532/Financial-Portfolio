@@ -36,6 +36,9 @@ def test_the_packaged_ranking_is_a3_rankings_order():
     assert len([r for r in rows if r[1] != "auto"]) == 227 and len(rows) > 227 and [(r["rank"], r["queue"], r["doc_id"]) for r in queue.ranking()] == rows
 
 
+BEFORE_EXTRA = queue.SESSION_HOLDS[:2]   # the holds before the A3-extra ranks were claimed (21 Dec 2026, 22:08 UTC): a fixed state for the queue tests
+
+
 def _not_yet_deep(monkeypatch, *doc_ids):
     """The queue as it was before these docs' reports reached main: the sessions keep landing reports, so a rank's reason must be checked in
     a fixed state, never in whatever main holds today (a held rank whose report merges reads \"on main\" instead; both keep it out)."""
@@ -46,8 +49,10 @@ def _not_yet_deep(monkeypatch, *doc_ids):
 
 
 def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch):
-    q = queue.queue()
-    assert q and all(not queue.session_holds(r) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
+    # every A3-extra rank is a session's, except the two left to the pipeline on 23 Dec 2026 (the coordinator)
+    assert queue.queue() == [] or all(r["rank"] < 228 or r["rank"] in (235, 237) for r in queue.queue())
+    q = queue.queue(holds=BEFORE_EXTRA)
+    assert q and all(not queue.session_holds(r, holds=BEFORE_EXTRA) for r in q) and not {r["doc_id"] for r in q} & set(pack.deep_ids())
     assert [r["rank"] for r in q] == sorted(r["rank"] for r in q)
     assert all((r["queue"] == "odd" and r["rank"] > 143) or r["queue"] == "auto" for r in q)
     # 21 Dec 2026, 12:00 UTC: odd 145-195 are A3-odd's and 197-225 A3-odd-2's, except 219 (a redirected sub: never queued either)
@@ -64,15 +69,39 @@ def test_the_queue_never_takes_a_sessions_rank_or_a_doc_deep_on_main(monkeypatch
         assert queue.session_holds(row) and row["doc_id"] not in {r["doc_id"] for r in q}
     assert [r for r in q if r["queue"] == "auto"] and all(r["rank"] >= 228 for r in q if r["queue"] == "auto")    # A3-extra, after the 227
     first = q[0]["doc_id"]
-    assert first not in {r["doc_id"] for r in queue.queue(published=[first])}
+    assert first not in {r["doc_id"] for r in queue.queue(published=[first], holds=BEFORE_EXTRA)}
     assert queue.why_not("A-I-financial-services--banks") == "a session's deep report is on main"
-    assert queue.why_not(first) is None
+    held = queue.holder(q[0])   # free before the A3-extra claims; since 21 Dec 2026, 22:08 UTC an A3-extra rank names its session
+    assert queue.why_not(first) == (f"rank {q[0]['rank']} ({q[0]['queue']}) is held by {held}" if held else None)
     # each kind of hold names its holder, in a fixed state (before those reports reached main), so a report merging never changes the test
     _not_yet_deep(monkeypatch, rows[197]["doc_id"], rows[145]["doc_id"], rows[143]["doc_id"])
     assert queue.why_not(rows[197]["doc_id"]) == "rank 197 (odd) is held by A3-odd-2"
     assert queue.why_not(rows[145]["doc_id"]) == "rank 145 (odd) is held by A3-odd"
     assert queue.why_not(rows[143]["doc_id"]) == "rank 143 (odd) is held by an A3 session"
 
+
+def test_every_a3_extra_rank_is_held_by_its_session_and_the_pipeline_skips_them(monkeypatch):
+    # 21 Dec 2026, 22:08 UTC (the coordinator): ranks 228-282 of the A3-extra queue are hand-written by named sessions; the Queue column stays "auto"
+    autos = {r["rank"]: r for r in queue.ranking() if r["queue"] == "auto"}
+    # 23 Dec 2026 (the coordinator): the 16 unwritten auto ranks split again; 235 and 237 left to the pipeline (A3-auto)
+    pipeline = {235, 237}
+    want = {**{k: "A3-even-2" for k in range(228, 246)}, **{k: "data-even" for k in range(246, 264)},
+            **{k: "A3-odd-2" for k in range(264, 274)}, **{k: "A12b" for k in range(274, 283)},
+            **{k: "data-even" for k in (243, 245, 274, 276)}, **{k: "A3-even-2" for k in (277, 279, 280, 281, 282)},
+            **{k: None for k in pipeline}}
+    assert set(autos) == set(want) and all(queue.holder(autos[k]) == who for k, who in want.items())
+    rows = {r["rank"]: r for r in queue.ranking()}
+    assert queue.holder(rows[227]) is None and rows[227]["queue"] != "auto"
+    _not_yet_deep(monkeypatch, *(r["doc_id"] for r in autos.values()), rows[227]["doc_id"])
+    q = {r["doc_id"] for r in queue.queue()}
+    assert not q & {r["doc_id"] for k, r in autos.items() if k not in pipeline}
+    assert {r["doc_id"] for k, r in autos.items() if k in pipeline and not queue.redirected(r["doc_id"])} <= q
+    assert {r["doc_id"] for r in autos.values()} <= {r["doc_id"] for r in queue.queue(holds=BEFORE_EXTRA)} | {r["doc_id"] for r in autos.values() if queue.redirected(r["doc_id"])}
+    assert queue.why_not(autos[246]["doc_id"]) == "rank 246 (auto) is held by data-even"
+    assert queue.why_not(autos[228]["doc_id"]) == "rank 228 (auto) is held by A3-even-2"
+    assert queue.why_not(autos[243]["doc_id"]) == "rank 243 (auto) is held by data-even"
+    assert queue.why_not(autos[277]["doc_id"]) == "rank 277 (auto) is held by A3-even-2"
+    assert queue.why_not(autos[275]["doc_id"]) == "rank 275 (auto) is held by A12b"
 
 # ------------------------------------------------------------------------------------------------------------------------------ build
 def test_a_report_without_its_prose_is_held_and_its_code_filled_part_is_audited_clean():
@@ -127,7 +156,7 @@ async def test_versions_are_kept_held_with_reasons_and_publishing_waits_for_the_
 
 def test_a_published_report_is_laid_over_the_seed_but_never_over_a_sessions_report():
     before = content.content_hash()
-    free = queue.queue()[0]["doc_id"]                      # a doc with no session report on main
+    free = queue.queue(holds=BEFORE_EXTRA)[0]["doc_id"]    # a doc with no session report on main
     try:
         d = pack.set_overlay({free: {"doc_id": free, "sections": [], "eb": "Industry · Deep report"},
                               "A-I-financial-services--banks": {"doc_id": "x", "sections": []}})
@@ -150,7 +179,14 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
-    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219])]
+    # the console lists queue.SESSION_HOLDS as they stand (moved again on 23 Dec 2026, the coordinator; the first matching row wins)
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [
+        ("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
+        ("data-even", 243, 245, [244]), ("A3-even-2", 228, 245, [235, 237]),
+        ("data-even", 246, 263, []), ("A3-odd-2", 264, 273, []),
+        ("data-even", 274, 276, [275]), ("A3-even-2", 277, 282, [278]), ("A12b", 274, 282, [])]
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [
+        (s, f, la, list(left)) for s, _q, f, la, left in queue.SESSION_HOLDS]   # and the panel never drifts from the holds the pipeline uses
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
@@ -195,6 +231,21 @@ def test_written_prose_keeps_the_quick_view_within_eight_to_twelve_minutes(frac)
     assert max(paras) <= 75                      # 70 words plus a handle's figure at most
 
 
+def test_a_statements_refreshed_fact_file_keeps_every_pipeline_paragraph_within_the_cap():
+    """A fact file with the stored balance sheet and cash flow (--refresh statements, #2084) adds the statements note to Balance sheet and
+    quality; that note read 85 words as one paragraph, over the 75-word cap above, so it is two paragraphs (A12b, 22 Dec 2026)."""
+    from finlit.learn.autowrite import handles, sections
+    f = _facts()
+    assert any(r.get("statements") for r in f.get("results_top") or []), "the autos fact file carries the stored statements"
+    reg = handles.Registry(f)
+    doc, _held = sections.assemble(sections.skeleton(f, reg, doc_id=AUTOS), reg, _writerlike(sections.skeleton(f, reg, doc_id=AUTOS), 1.0),
+                                   check=lambda *a: [])
+    bs = next(s for s in doc["sections"] if s["key"] == "bs")
+    assert "Cash conversion is cash from operations over net profit" in bs["body_html"]           # the note is there
+    paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
+    assert max(paras) <= 75
+
+
 def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_published():
     """A14 and the coordinator (21 Dec 2026; tests/test_learn_890_deep_redirect.py): a single-child sub's page redirects to its industry, so
     its report would sit unseen; the pipeline writes the industry's report instead."""
@@ -208,3 +259,14 @@ def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_
     assert "redirects to its industry" in queue.why_not(sub)
     assert queue.redirected(sub) == tree.by_id()[sub]["canonical"]
     assert queue.redirected(AUTOS) is None
+
+
+def test_the_ranking_marks_every_redirected_sub_as_covered_by_its_industry():
+    # the coordinator, 21 Dec 2026: the blank rows of the top 227 were all redirect subs; marked so nobody takes them for unwritten
+    md = (ROOT / "docs" / "learn-deep" / "A3-RANKING.md").read_text(encoding="utf-8")
+    status = {ln.split("`")[1]: ln.rstrip().rstrip("|").rsplit("|", 1)[1].strip() for ln in md.splitlines() if ln.startswith("| ") and "`" in ln}
+    top = [r for r in queue.ranking() if r["queue"] in ("odd", "even")]
+    for r in top:
+        if queue.redirected(r["doc_id"]) and r["status"] != "deep":
+            assert status[r["doc_id"]] == "redirect", r
+    assert all(status[r["doc_id"]] != "redirect" for r in top if not queue.redirected(r["doc_id"]))    # and only those

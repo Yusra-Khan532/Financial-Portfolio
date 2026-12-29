@@ -195,13 +195,13 @@ export function PrismAiSummary({ symbol, name, r, parts, a, scoredAt, review }: 
   const q = quota.data;
   const paid = user?.role === "admin" || plan === "silver" || plan === "gold";
   const sq = q?.summary;   // the AI summaries of the month (10), apart from the questions
-  const canAi = !!user && paid && !!q?.enabled && (sq?.left ?? 0) > 0;
+  const canAi = !!user && paid && !!(q?.enabled || q?.answers) && (sq?.left ?? 0) > 0;   // OWN-AI PR0: with no key, the card-rule summary
   const day = dayOf(scoredAt);
 
   const run = async () => {
     setHidden(false); setOwnOpen(false);
     if (!canAi) {
-      setState({ kind: "card", note: !q?.enabled && user && paid ? "AI summary is unavailable right now. Try again later."
+      setState({ kind: "card", note: !(q?.enabled || q?.answers) && user && paid ? "AI summary is unavailable right now. Try again later."
         : user && paid ? `You have used this month's ${sq?.limit ?? 10} AI summaries${sq?.resets ? ` (they renew on ${renews(sq.resets)})` : ""}. Your FinLit AI questions are counted separately.`
           : "This summary is written from the card itself. An AI summary from FinLit AI (10 a month) is part of the paid plans." });
       return;

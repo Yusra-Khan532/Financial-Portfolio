@@ -1,0 +1,557 @@
+{
+ "standard": 2,
+ "doc_id": "A-B-consumer-services--retailing--pharmacy-retail",
+ "path": "/learn/sectors/consumer-services/retailing/pharmacy-retail",
+ "title": "Pharmacy Retail",
+ "level": "sub",
+ "view": "full",
+ "eb": "Industry · Deep report",
+ "sub": "India's listed pharmacy chain MedPlus, the medicine distributor Entero and a small third company: the Jul–Sep 2026 results, stores, warehouses, margins, medicine price rules and every company side by side.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-consumer-services--retailing--pharmacy-retail.json",
+ "type": "full",
+ "questions": [
+  "How do a pharmacy chain and a medicine distributor differ in margins?",
+  "How did MedPlus and Entero do in Jul–Sep 2026?",
+  "What rules cap medicine prices in India?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,068</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Entero Healthcare Solutions' Jul–Sep 2026 revenue rose 32.9% to ₹2,087 Cr and MedPlus said its revenue rose 21.3% to ₹2,037 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span><span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,068</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: <a class=\"kd-lk2\" href=\"/stocks/ENTERO\">Entero Healthcare Solutions</a> <span class=\"lv\" data-lv=\"c:ENTERO:share_of_value_pct:1\">50.0</span>% of the value, <a class=\"kd-lk2\" href=\"/stocks/MEDPLUS\">MedPlus Health Services</a> <span class=\"lv\" data-lv=\"c:MEDPLUS:share_of_value_pct:1\">49.1</span>% and Vijaypd Ceutical <span class=\"lv\" data-lv=\"c:VIJAYPD:share_of_value_pct:1\">1.0</span>%. Source: FinLit data.</span></li><li><b>Entero's quarter.</b> <span>Entero's revenue rose 32.9% to ₹2,087 Cr in Jul–Sep 2026 and its net profit attributable to shareholders 44.0% to ₹45.5 Cr, at a 5.3% operating margin against 4.0% a year earlier. Source: FinLit results data.</span></li><li><b>MedPlus's quarter.</b> <span>MedPlus said on 27 Oct 2026 that its revenue rose 21.3% to ₹2,037 Cr while its profit was ₹56.1 Cr against ₹55.5 Cr; it plans 800 net new stores in FY27, franchises included. Source: MedPlus, as recorded by FinLit.</span></li><li><b>Two models.</b> <span>In FY23 MedPlus, the store chain, earned a gross margin of 22.72% and Entero, the distributor, 8.13%, by the peer table in Entero's prospectus. Source: SEBI prospectus, Feb 2024.</span></li><li><b>MedPlus's store arm.</b> <span>Optival Health Solutions, the MedPlus subsidiary whose stores bring in about 98% of MedPlus's revenue, ran 5,476 stores on 30 Jun 2026 and earned ₹150.00 Cr of profit on ₹6,753.03 Cr of revenue in FY26. Source: CareEdge rating rationale, Oct 2026.</span></li><li><b>Prices.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell: Entero's shares <span class=\"lv\" data-lv=\"w:c:ENTERO:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ENTERO:return_1y:1\">76.2</span>% and MedPlus's <span class=\"lv\" data-lv=\"w:c:MEDPLUS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:MEDPLUS:return_1y:1\">22.2</span>%. Source: FinLit data.</span></li><li><b>Gap.</b> <span>FinLit holds no stored quarterly results for MedPlus or Vijaypd Ceutical on 21 Dec 2026, so the sub-industry's quarter sums are Entero's alone. Source: FinLit data.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 245
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The sub-industry is <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,068</span> Cr, split almost evenly between Entero Healthcare Solutions, a distributor, and MedPlus Health Services, a pharmacy chain.",
+   "body_html": "<p>Pharmacy Retail is the corner of <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-services/retailing\">the Retailing industry</a> that sells medicines and health products. FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in it on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,068</span> Cr together. Two of them are of size and almost equal in value; the third is small.</p><p>The two large companies do different jobs. MedPlus Health Services runs pharmacy stores; Entero Healthcare Solutions distributes medicines and other healthcare products to pharmacies, hospitals and clinics. The classification puts both under pharmacy retail, so this report reads them side by side and says where their figures are not comparable.</p><h3>What the businesses do</h3><p>MedPlus sells pharmaceutical and wellness products (medicines, vitamins, medical devices and test kits) and everyday goods such as toiletries, baby care products, soaps and sanitisers, its prospectus of December 2021 says. It was founded in 2006 in Hyderabad and had stores in Karnataka, Tamil Nadu, Telangana, Andhra Pradesh, West Bengal, Maharashtra and Odisha. It sells a growing share of private-label medicines, its own brands, FinLit's report of 11 Dec 2026 notes. Entero, founded in 2018, calls itself a technology-driven healthcare products distribution platform in its prospectus of February 2024: it had 77 warehouses on 30 Sep 2023 and supply relationships with over 1,900 makers. FinLit's sources do not describe Vijaypd Ceutical's business.</p><h3>The value chain</h3><p>A medicine passes through three hands before the patient: the maker, the distributor and the pharmacy. Entero sits in the middle. It served over 81,400 retail customers and over 3,400 hospital customers in FY23, by its prospectus, buying from makers and delivering from its warehouses. MedPlus sits at the end: it buys from makers and distributors, and from its own private-label suppliers, and sells over the counter. The government sets ceiling prices on medicines on the essential list, which caps what both can earn on them.</p><h3>How concentrated it is</h3><p>With <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% by definition. The useful fact is that two companies hold almost all of it: Entero <span class=\"lv\" data-lv=\"c:ENTERO:share_of_value_pct:1\">50.0</span>%, MedPlus <span class=\"lv\" data-lv=\"c:MEDPLUS:share_of_value_pct:1\">49.1</span>%, and Vijaypd Ceutical, worth ₹<span class=\"lv\" data-lv=\"c:VIJAYPD:market_cap:0g\">145</span> Cr, <span class=\"lv\" data-lv=\"c:VIJAYPD:share_of_value_pct:1\">1.0</span>%. Most of India's pharmacies are single-owner shops that are not listed, FinLit's report of 11 Dec 2026 notes, so the listed companies are a small part of the trade.</p><h3>Listed and unlisted</h3><p>Large unlisted businesses sit beside the listed ones. Keimed, the wholesale distributor that supplies the Apollo Hospitals group, reported ₹13,043.90 Cr of revenue in FY25, by CareEdge; the government's own Jan Aushadhi scheme had 17,990 generic medicine outlets on 31 Dec 2025, by the Department of Pharmaceuticals. No count of all of India's pharmacies is in FinLit's sources, so the listed companies' share of the trade cannot be worked out. The unlisted players are set out in Scale and peers and profiled in the snapshots, and none of their figures is added to the listed sums.</p><h3>Where it sits in its industry</h3><p>The Retailing industry report sets pharmacy beside supermarkets, fashion, electronics and online marketplaces. This report goes into the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> pharmacy and medicine distribution companies: their stores, warehouses, margins and the rules on medicine prices. All <span class=\"lv\" data-lv=\"a:companies:0\">3</span> are also counted in the Retailing report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry today (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">3</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">15,068</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Two companies hold almost all of it</td></tr><tr><td>Entero's revenue</td><td class=\"kd-r\">₹2,087 Cr</td><td>Jul–Sep 2026</td><td>32.9% more than a year earlier</td></tr><tr><td>MedPlus's revenue (its release)</td><td class=\"kd-r\">₹2,037 Cr</td><td>Jul–Sep 2026</td><td>21.3% more than a year earlier</td></tr><tr><td>MedPlus store plan</td><td class=\"kd-r\">800 net new stores</td><td>FY27</td><td>Franchises included</td></tr><tr><td>Jan Aushadhi Kendras (government generic outlets)</td><td class=\"kd-r\">17,990</td><td>31 Dec 2025</td><td>Department of Pharmaceuticals</td></tr><tr><td>Consumer inflation</td><td class=\"kd-r\">6.09%</td><td>Oct 2026</td><td>Prices across the economy (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 523
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's domestic medicine sales were ₹2,26,683.25 Cr in FY25, by the Department of Pharmaceuticals; Entero's revenue grew from ₹3,922 Cr in FY24 to ₹6,591 Cr in FY26, and MedPlus plans 800 net new stores in FY27.",
+   "body_html": "<p>Demand for medicines comes from patients, through prescriptions and over-the-counter buying, and from hospitals and clinics. No official source FinLit read measures the pharmacy trade's own revenue, so demand is read from the national figure for medicine sales and from the companies' own growth and the measures they report.</p><h3>The medicine market</h3><p>The Department of Pharmaceuticals' annual report for 2025-26 (page 141) gives the domestic sales of medicines across therapeutic segments (as the Department reports it, from a commercial market database): ₹2,26,683.25 Cr in FY25, up from ₹1,77,353.92 Cr in FY22, a compound growth of 8.52% a year, and ₹1,20,713.67 Cr in Apr–Sep 2025. Cardiac medicines were the largest segment, at ₹30,144.62 Cr in FY25. These are sales of medicines through every channel, so they are the pool that distributors and pharmacies sell from rather than the pharmacy trade's own revenue. The government's Jan Aushadhi outlets sold ₹2,022.47 Cr of generic medicines at maximum retail price in FY25, against ₹893.57 Cr in FY22.</p><h3>The companies' growth</h3><p>Entero's revenue in FinLit's data rose from ₹3,922 Cr in FY24 to ₹5,096 Cr in FY25 and ₹6,591 Cr in FY26, and its quarterly revenue rose in each of the five quarters to Jul–Sep 2026, from ₹1,571 Cr to ₹2,087 Cr. MedPlus said its Jul–Sep 2026 revenue rose 21.3% to ₹2,037 Cr as it opened stores. MedPlus's prospectus shows its revenue at ₹22,727.37 million in FY19 and ₹30,692.69 million in FY21, so the chain was already growing before the years FinLit's results cover.</p><h3>Who the customers are</h3><p>Entero's customers are businesses: over 39,500 retail customers in FY21, 64,200 in FY22 and 81,400 in FY23, and over 1,600, 2,500 and 3,400 hospital customers, by its prospectus. MedPlus's customers are households in the cities where it clusters its stores. On 30 Sep 2021 it had 546 stores in Karnataka, 475 in Tamil Nadu, 474 in Telangana, 297 in Andhra Pradesh, 224 in West Bengal, 221 in Maharashtra and 89 in Odisha, by its prospectus.</p><h3>Store and warehouse capacity</h3><p>A pharmacy chain's capacity is its stores and a distributor's its warehouses. MedPlus opened 1,158 new stores between 1 Apr 2018 and 30 Sep 2021 and plans 800 net new stores in FY27, franchises included. Entero had 74 warehouses in FY23 and 77 on 30 Sep 2023; MedPlus had 10 warehouses in FY23, by the peer table in Entero's prospectus. MedPlus's store count has nearly doubled since: Optival, the subsidiary that runs MedPlus's stores, had 2,748 on 31 Mar 2022 and 5,476 on 30 Jun 2026, by CareEdge. Among the unlisted, Emami Frank Ross ran 330 pharmacies on 30 Sep 2024 and Wellness Forever 236 stores on 30 Jun 2021, and PharmEasy's owner API Holdings had 82 warehouses on 30 Jun 2021, by their rationale and draft offer documents.</p><h3>Prices</h3><p>Consumer inflation was 6.09% in October 2026, by MoSPI as recorded in FinLit's report of 11 Dec 2026. Medicine prices do not simply follow it: the ceiling prices of medicines on the essential list are set by the government.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What the companies' documents show about demand and reach</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Entero</td><td>Retail customers served</td><td class=\"kd-r\">81,400</td><td>FY23</td><td>Prospectus</td></tr><tr><td>Entero</td><td>Hospital customers served</td><td class=\"kd-r\">3,400</td><td>FY23</td><td>Prospectus</td></tr><tr><td>Entero</td><td>Warehouses</td><td class=\"kd-r\">77</td><td>30 Sep 2023</td><td>Prospectus</td></tr><tr><td>MedPlus</td><td>New stores opened</td><td class=\"kd-r\">1,158</td><td>Apr 2018–Sep 2021</td><td>Prospectus</td></tr><tr><td>MedPlus</td><td>Net new stores planned</td><td class=\"kd-r\">800</td><td>FY27</td><td>Results call, Oct 2026</td></tr><tr><td>MedPlus (Optival)</td><td>Stores</td><td class=\"kd-r\">5,476</td><td>30 Jun 2026</td><td>CareEdge rationale</td></tr><tr><td>All medicines</td><td>Domestic sales (₹ Cr)</td><td class=\"kd-r\">2,26,683.25</td><td>FY25</td><td>Department of Pharmaceuticals</td></tr><tr><td>MedPlus</td><td>Warehouses</td><td class=\"kd-r\">10</td><td>FY23</td><td>Entero's prospectus</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 495
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Entero turned ₹2,087 Cr of Jul–Sep 2026 revenue into ₹110.7 Cr of operating profit, a 5.3% margin, and ₹45.5 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>Both models earn a margin between the price they pay and the price they charge. A pharmacy keeps the gap between its purchase price and the retail price, more on its own private-label products and less where it gives discounts; a distributor keeps a much thinner gap but handles far more volume per employee. FinLit's report of 11 Dec 2026 adds that new stores carry rent and staff costs before their sales build up.</p><h3>A worked example: Entero's quarter</h3><p>In Jul–Sep 2026 Entero's revenue from operations was ₹2,087 Cr. Its operating costs, almost all of it the medicines it bought for resale, left ₹110.7 Cr of operating profit before interest, depreciation, other income and tax, an operating margin of 5.3%. Other income added ₹4.0 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹45.5 Cr, up 44.0% on a year earlier. Over the last four quarters its profit was ₹139 Cr.</p><h3>The two margins side by side</h3><p>The peer table in Entero's prospectus shows the gap between the models in FY23. MedPlus earned a gross margin of 22.72% and an EBITDA margin of 6.77%, with profit after tax of ₹501.05 million and 22,000 employees. Entero earned a gross margin of 8.13% and an EBITDA margin of 1.94%, made a loss of ₹111.04 million and had 3,041 employees. The pharmacy keeps more of each rupee of sales and spends more of it on stores and staff; the distributor keeps little of each rupee and needs few people.</p><h3>Private label</h3><p>Own brands are the chain's main lever on margin. MedPlus's private-label products were 4.48% of its store revenue in FY19, 5.70% in FY20, 10.36% in FY21 and 13.54% in Apr–Sep 2021, by its prospectus. FinLit's sources do not give the later share.</p><h3>Store economics</h3><p>MedPlus's prospectus gave its store economics for the years before it listed: by 31 Mar 2021 over 60.0% of its new stores reached a positive store-level operating profit within three months and over 75.0% within six; its mature stores earned a store-level operating margin of 11.0% in FY21 and grew same-store sales at a compounded 8.30% a year on maximum retail price from FY19 to FY21. These figures are from 2021 and the company's own definitions.</p><h3>The store arm's margin now</h3><p>Optival, the subsidiary that runs MedPlus's stores, earned a margin before interest, lease rentals, depreciation and tax (PBILDT) of 7.55% in FY26, against 7.03% in FY25, and 5.58% in Apr–Jun 2026, against 6.94% a year earlier, CareEdge said in October 2026. It named the reasons: higher employee costs, the costs of opening stores and warehouses faster, and a lower contribution from private-label products.</p><h3>What the price rules leave a pharmacy</h3><p>For a medicine under price control, the National Pharmaceutical Pricing Authority (NPPA) works out the ceiling price as the simple average price to retailer of all versions with a market share of one percent and above, and then adds a notional retailer margin of 16 percent, by the Department of Pharmaceuticals' annual report for 2025-26. The maximum retail price may not exceed the ceiling price plus taxes. That 16 percent is the retailer margin the rule assumes on the 935 formulations with ceiling prices; a pharmacy's discounts come out of it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit: Entero, Jul–Sep 2026 (FinLit results data, ₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">₹ Cr</th><th>What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">2,087.1</td><td>Sales of medicines and healthcare products</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">110.7</td><td>Revenue less operating costs (5.3% margin)</td></tr><tr><td>Other income</td><td class=\"kd-r\">4.0</td><td>Income outside the main business</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">45.5</td><td>After depreciation, interest and tax</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Store chain and distributor, FY23 (Entero prospectus peer table)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">MedPlus (pharmacy chain)</th><th class=\"kd-r\">Entero (distributor)</th></tr></thead><tbody><tr><td>Gross profit margin</td><td class=\"kd-r\">22.72%</td><td class=\"kd-r\">8.13%</td></tr><tr><td>EBITDA margin</td><td class=\"kd-r\">6.77%</td><td class=\"kd-r\">1.94%</td></tr><tr><td>Profit after tax (₹ million)</td><td class=\"kd-r\">501.05</td><td class=\"kd-r\"><span class=\"kd-dn\">−111.04</span></td></tr><tr><td>Employees</td><td class=\"kd-r\">22,000</td><td class=\"kd-r\">3,041</td></tr><tr><td>Warehouses</td><td class=\"kd-r\">10</td><td class=\"kd-r\">74</td></tr><tr><td>Net working capital days</td><td class=\"kd-r\">73</td><td class=\"kd-r\">63</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 537
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Only Entero has five quarters in FinLit's data: its Jul–Sep 2026 revenue of ₹2,087 Cr was 32.9% above a year earlier and 7.6% above Apr–Jun 2026, and its profit rose 44.0%.",
+   "body_html": "<p>FinLit's results data holds five quarters for one company here, Entero, so the sub-industry's quarter sums are Entero's own. FinLit holds no stored quarterly results for MedPlus or Vijaypd Ceutical on 21 Dec 2026; MedPlus's quarter is given from its own release as recorded in FinLit's report of 11 Dec 2026, and it is not added to Entero's.</p><h3>The sums</h3><p>In Jul–Sep 2026 Entero took in ₹2,087 Cr, 32.9% more than the ₹1,571 Cr of Jul–Sep 2025 and 7.6% more than the ₹1,940 Cr of Apr–Jun 2026. Its net profit attributable to shareholders was ₹45.5 Cr, 44.0% more than a year earlier and 19.1% more than in Apr–Jun 2026. Its operating margin was 5.3%, against 4.0% a year earlier and 5.0% in the quarter before. Profit grew at the 1 company in the sums.</p><h3>MedPlus's quarter, as it reported it</h3><p>MedPlus said on 27 Oct 2026 that its revenue rose 21.3% to ₹2,037 Cr in Jul–Sep 2026 and its profit was ₹56.1 Cr against ₹55.5 Cr a year earlier, up 1.0%, as costs grew faster than sales. Its revenue in the quarter was close to Entero's, but on a different model: a chain's revenue is retail sales to households, a distributor's is wholesale sales to pharmacies and hospitals.</p><h3>MedPlus's store arm in Apr–Jun 2026</h3><p>CareEdge's rationale of 12 Oct 2026 gives the unaudited Apr–Jun 2026 figures of Optival, the subsidiary whose stores bring in about 98% of MedPlus's revenue: revenue of ₹1,840.13 Cr and profit after tax of ₹14.00 Cr, with its PBILDT margin down to 5.58% from 6.94% a year earlier. They are a subsidiary's figures from a rating rationale, so they are not added to the sums.</p><h3>Five quarters</h3><p>Entero's revenue rose in every quarter: ₹1,571 Cr, ₹1,706 Cr, ₹1,910 Cr, ₹1,940 Cr and ₹2,087 Cr. Its operating margin went 4.0%, 4.0%, 4.5%, 5.0% and 5.3%, and its profit ₹31.6 Cr, ₹27.6 Cr, ₹28.0 Cr, ₹38.2 Cr and ₹45.5 Cr. No quarter in this record stands out as seasonal: revenue rose through all five, from ₹1,571 Cr to ₹2,087 Cr, so FinLit's data shows growth rather than a seasonal pattern.</p><h3>What the companies said</h3><p>MedPlus said on its results call in October 2026 that it plans 800 net new stores in FY27, franchises included, as recorded in FinLit's report of 11 Dec 2026. Entero's own commentary on the quarter is not in FinLit's sources.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Entero's five quarters (FinLit results data, ₹ Cr; the sub-industry's sums)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">1,571.0</td><td class=\"kd-r\">62.1</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">31.6</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">1,706.5</td><td class=\"kd-r\">67.8</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">27.6</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">1,909.9</td><td class=\"kd-r\">86.0</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">28.0</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">1,940.5</td><td class=\"kd-r\">97.0</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">38.2</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">2,087.1</td><td class=\"kd-r\">110.7</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">45.5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 396
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Entero and MedPlus are worth ₹<span class=\"lv\" data-lv=\"c:ENTERO:market_cap:0g\">7,530</span> Cr and ₹<span class=\"lv\" data-lv=\"c:MEDPLUS:market_cap:0g\">7,394</span> Cr; MedPlus earns a 10.2% return on equity with no debt, Entero 7.8% with debt of 0.45 times equity.",
+   "body_html": "<p>The table sets the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies side by side on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Return on equity (ROE) is a year's net profit over shareholders' money; return on capital employed (ROCE) uses operating profit over equity plus debt; sales growth is the yearly average over the years FinLit holds. A dash means FinLit does not hold the figure.</p><p>MedPlus earns an ROE of 10.2% and an ROCE of 11.7% with no debt, and a trailing operating margin of 5.2%. Entero earns an ROE of 7.8% and an ROCE of 14.4% with debt of 0.45 times equity, and an operating margin of 4.3%; its sales grew 29.6% a year and its profit 71.5% a year in FinLit's record, against 16.2% and 23.1% at MedPlus. Vijaypd Ceutical earns 9.5% on equity with debt of 0.70 times equity.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Listed companies side by side (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Sales growth %</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ENTERO\">Entero Healthcare Solutions</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:market_cap:0g\">7,530</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:pe_ttm:1\">54.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:pb:2\">4.20</span></td><td class=\"kd-r\">7.8</td><td class=\"kd-r\">14.4</td><td class=\"kd-r\">4.3</td><td class=\"kd-r\">29.6</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:return_1y:1s\">+76.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MEDPLUS\">MedPlus Health Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:market_cap:0g\">7,394</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:pb:2\">3.69</span></td><td class=\"kd-r\">10.2</td><td class=\"kd-r\">11.7</td><td class=\"kd-r\">5.2</td><td class=\"kd-r\">16.2</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:return_1y:1s\">−22.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIJAYPD\">Vijaypd Ceutical</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:market_cap:0g\">145</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:pb:2\">2.76</span></td><td class=\"kd-r\">9.5</td><td class=\"kd-r\">14.2</td><td class=\"kd-r\">6.0</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:return_1y:1s\">+67.8</span>%</td></tr></tbody></table></div><h3>Who gained share</h3><p>In Jul–Sep 2026 Entero's revenue grew faster than MedPlus's, 32.9% against 21.3%, and for the first time in this record Entero's quarterly revenue, ₹2,087 Cr, was above MedPlus's ₹2,037 Cr. In FY23, by Entero's prospectus, MedPlus's revenue had grown 20.81% and Entero's 30.85%.</p><h3>The unlisted players</h3><p>Several large pharmacy and distribution businesses are not listed. Their figures below come from CareEdge rating rationales and from draft offer documents filed with SEBI, each with its period; they are on different years and definitions, carry no market value and are never added to the listed sums. Two sit inside listed groups: Optival runs MedPlus's stores, and Apollo Healthco is a subsidiary of Apollo Hospitals Enterprise, so both stay out of every count and sum. The largest single company by its latest revenue is Keimed, the distributor that supplies the Apollo group, with ₹13,043.90 Cr in FY25, above Entero's ₹6,591 Cr of FY26. The two draft offer documents are from 2021, so their figures show the companies before the years FinLit's results cover.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted players: reported figures (each with its own period and source)</caption><thead><tr><th>Company</th><th>Ownership</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit or loss</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Keimed</td><td>Private</td><td class=\"kd-r\">₹13,043.90 Cr</td><td class=\"kd-r\">₹170.09 Cr</td><td>FY25</td><td>CareEdge, Jan 2026</td></tr><tr><td>Keimed and Apollo Healthco combined (proforma)</td><td>Apollo Healthco: subsidiary of Apollo Hospitals</td><td class=\"kd-r\">₹16,377 Cr</td><td class=\"kd-r\">EBITDA ₹532 Cr</td><td>FY25</td><td>CareEdge, Jan 2026</td></tr><tr><td>Optival Health Solutions</td><td>Subsidiary of MedPlus</td><td class=\"kd-r\">₹6,753.03 Cr</td><td class=\"kd-r\">₹150.00 Cr</td><td>FY26</td><td>CareEdge, Oct 2026</td></tr><tr><td>API Holdings (PharmEasy)</td><td>Private, filed for listing</td><td class=\"kd-r\">₹23,352.69 million</td><td class=\"kd-r\"><span class=\"kd-dn\">−₹6,413.36 million</span></td><td>FY21</td><td>Draft offer document, Nov 2021</td></tr><tr><td>Wellness Forever Medicare</td><td>Private, filed for listing</td><td class=\"kd-r\">₹9,240.21 million</td><td class=\"kd-r\"><span class=\"kd-dn\">−₹348.47 million</span></td><td>FY21</td><td>Draft offer document, Oct 2021</td></tr><tr><td>Emami Frank Ross</td><td>Private, Emami group</td><td class=\"kd-r\">₹607.23 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−₹3.41 Cr</span></td><td>FY24</td><td>CareEdge, Apr 2025</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 308
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Entero's operating margin rose from 4.0% in Jul–Sep 2025 to 5.3% in Jul–Sep 2026, and from 2.9% in FY24 to 4.0% in FY26; MedPlus's trailing operating margin is 5.2%.",
+   "body_html": "<p>Margins in medicine retail and distribution are thin and move by fractions of a point. Entero's operating margin was 4.0% in Jul–Sep 2025 and Oct–Dec 2025, 4.5% in Jan–Mar 2026, 5.0% in Apr–Jun 2026 and 5.3% in Jul–Sep 2026, so it widened in each of the last three quarters while revenue rose.</p><h3>Three years</h3><p>FinLit holds three years for Entero. Its operating margin rose from 2.9% in FY24 to 3.4% in FY25 and 4.0% in FY26, and its net profit from ₹39 Cr to ₹95 Cr and ₹115 Cr. Its prospectus shows the years before: an EBITDA margin of 1.94% and a loss of ₹111.04 million in FY23. FinLit holds no yearly results for MedPlus; the peer table in Entero's prospectus gives its FY23 EBITDA margin as 6.77%.</p><h3>Pricing power, as history</h3><p>A pharmacy cannot price freely: the government caps the prices of medicines on the essential list under the 2013 Drugs (Prices Control) Order, administered by the National Pharmaceutical Pricing Authority, MedPlus's prospectus explains, and chains give discounts to win customers from each other and from online pharmacies. MedPlus's answer has been private label, whose share of its store revenue rose from 4.48% in FY19 to 13.54% in Apr–Sep 2021. In Jul–Sep 2026 its revenue rose 21.3% but its profit only 1.0%, by its release, which is the record of that quarter rather than a measure of its pricing.</p><h3>Margins beyond the listed three</h3><p>The rating rationales show the same split between stores and distribution. Keimed, the distributor, earned a PBILDT margin of 3.13% in FY25 on ₹13,043.90 Cr of revenue, and CareEdge puts its modest profitability down to the trading nature of the work. Optival, MedPlus's store arm, earned 7.55% in FY26. Emami Frank Ross, a smaller chain, earned 3.60% in FY24, down from 6.72% in FY23 as new stores absorbed fixed costs, CareEdge said, and made a loss of ₹3.41 Cr. Each figure is on its own year.</p><h3>Energy, labour and logistics</h3><p>Staff and rent are a chain's main running costs and warehouses and delivery a distributor's. MedPlus had 22,000 employees and Entero 3,041 in FY23, by Entero's prospectus. MedPlus ran 10 warehouses to supply its stores and Entero 74 to supply its customers. CareEdge's October 2026 rationale names higher employee costs and the electricity, packing and forwarding costs of new stores and warehouses as what held back Optival's FY26 margin, and says lease rentals are a sizeable part of its operating costs.</p><h3>Input costs</h3><p>A pharmacy's main input is the medicines it buys: the gross margin of 22.72% that MedPlus earned in FY23 is what was left after them, and Entero's 8.13% shows how much less a distributor keeps. Their price is partly set by rule. A company may not raise the price of a non-scheduled formulation by more than 10% in twelve months, and the ceiling prices of scheduled ones move with the Wholesale Price Index, by the Department of Pharmaceuticals. No official price series for medicines bought by pharmacies is in FinLit's sources.</p><h3>Entry barriers</h3><p>Opening a pharmacy needs a drug sale licence under the Drugs and Cosmetics Act of 1940 and its rules, and a chain needs scale: MedPlus opened 1,158 stores in three and a half years before listing. Distribution needs warehouses and maker relationships: Entero had supply relationships with over 1,900 makers giving it over 63,900 products by Sep 2023. Single-owner shops face few barriers to opening. In distribution, CareEdge says trade associations such as the Indian Retail Druggists and Chemists Association make it hard for makers to sell direct and for a new distributor to grow fast without buying regional players.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Entero over three years (FinLit results data, ₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY24</td><td class=\"kd-r\">3,922</td><td class=\"kd-r\">2.9%</td><td class=\"kd-r\">39</td></tr><tr><td>FY25</td><td class=\"kd-r\">5,096</td><td class=\"kd-r\">3.4%</td><td class=\"kd-r\">95</td></tr><tr><td>FY26</td><td class=\"kd-r\">6,591</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">115</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 601
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "MedPlus carries no debt and Entero debt of 0.45 times its equity; Entero tied up 63 days of sales in working capital in FY23 and MedPlus 73 days, by Entero's prospectus.",
+   "body_html": "<p>A medicine seller's balance sheet is mostly stock on its shelves and in its warehouses, money owed by customers and money it owes suppliers. FinLit holds each company's debt to equity, ROE and ROCE; working capital comes from Entero's prospectus.</p><h3>Debt and interest rates</h3><p>MedPlus's debt is 0.0 times its equity, Entero's 0.45 times and Vijaypd Ceutical's 0.70 times. The median debt to equity across the 3 companies worth ₹100 Cr or more is 0.5. Entero, the company with debt and the thinnest margin, is the most exposed to interest rates: a rise in its interest cost comes out of a margin of 5.3%. MedPlus's store arm had no term debt or working-capital borrowings at 31 Mar 2026; its debt, all of it lease liabilities on its stores, was 0.92 times its net worth. Among the unlisted, Keimed owed ₹1,641 Cr at 31 Mar 2025 and Emami Frank Ross ₹891.68 Cr, leases included, at 31 Mar 2024, with a negative net worth, by CareEdge.</p><h3>Working capital</h3><p>Working capital days measure how much of a year's sales is tied up in stock and receivables, less what is owed to suppliers. Entero's net working capital days were 74 in FY21, 69 in FY22 and 63 in FY23, and 67 on an annualised basis in Apr–Sep 2023, by its prospectus. MedPlus's were 73 in FY23 by the same document's peer table. CareEdge gives later measures for MedPlus's store arm and for Keimed: Optival's average inventory days improved to 81 in FY26 from 89 in FY25, and Keimed's operating cycle was about 60 days in FY25 against 61 in FY24. They are on each rating agency's own definitions and are not ranked against the prospectus figures.</p><h3>Capital spending</h3><p>A chain's capital spending is mostly new stores and a distributor's new warehouses and acquisitions. MedPlus's plan of 800 net new stores in FY27 includes franchises, which need less of its own money. Entero raised ₹10,000 million of fresh capital in its public offer of February 2024, by its prospectus. The listed companies' cash flow statements are not in FinLit's data; for MedPlus's store arm, CareEdge gives cash from operations of ₹435.48 Cr in FY26.</p><h3>Returns on capital</h3><p>Entero earns 14.4% on capital employed and MedPlus 11.7%; Vijaypd Ceutical 14.2%. The median ROCE across the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies is 14.2% and the median ROE 9.5%.</p><h3>The industry's KPIs and where FinLit stands</h3><p>A pharmacy chain is judged by its stores, same-store growth, revenue per store and private-label share; a distributor by its customers, warehouses and working capital. FinLit's KPI registry does not cover Pharmacy Retail yet, so the table gives the figures this report holds, each with its company, period and source, and marks the rest as not read, never as zero. The figures are from different years and each company's own definitions, so no ranking is made on them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Stores</td><td>Number of stores operated</td><td>MedPlus stores run by Optival: 5,476, 30 Jun 2026 (CareEdge); Emami Frank Ross 330, 30 Sep 2024 (CareEdge); Wellness Forever 236, 30 Jun 2021 (draft offer document)</td></tr><tr><td>Same-store growth</td><td>Sales growth at stores open a full year</td><td>MedPlus mature stores 8.30% a year, FY19–FY21 (prospectus, its own definition)</td></tr><tr><td>Revenue per square foot or store</td><td>Sales productivity</td><td>Wellness Forever: average store revenue of about ₹40 million (draft offer document, Oct 2021); the others: Not read yet: FinLit's KPI registry does not cover Pharmacy Retail yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Private-label share</td><td>Own brands as a share of store revenue</td><td>MedPlus 13.54%, Apr–Sep 2021 (prospectus)</td></tr><tr><td>Customers and warehouses</td><td>A distributor's reach</td><td>Entero 81,400 retail customers, FY23; 77 warehouses, 30 Sep 2023 (prospectus)</td></tr><tr><td>Occupancy</td><td>The family measure for hotels</td><td>Not a measure of these companies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 473
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Store openings drive the chain and customer reach the distributor: MedPlus plans 800 net new stores in FY27, and Entero served 81,400 retail customers in FY23 against 39,500 in FY21.",
+   "body_html": "<p>Eight forces sit behind this sub-industry's sales and profits. Each is described with the evidence FinLit holds; none is a forecast.</p><h3>Store openings</h3><p>A chain grows by opening stores and taking share from single-owner shops. MedPlus opened 1,158 stores between April 2018 and September 2021 using a cluster approach, filling one area of a city before moving to the next, its prospectus says, and it plans 800 net new stores in FY27, franchises included. Its Jul–Sep 2026 revenue rose 21.3% as it opened stores, while its profit rose only 1.0%, because new stores carry costs before sales.</p><h3>Consolidating distribution</h3><p>Entero's model is to give makers one national route to many pharmacies and hospitals. It served over 39,500 retail customers in FY21 and 81,400 in FY23, and over 1,600 and 3,400 hospital customers, by its prospectus, and its revenue in FinLit's data grew from ₹3,922 Cr in FY24 to ₹6,591 Cr in FY26. Its operating margin rose from 2.9% to 4.0% over those years as it grew.</p><h3>Private label and technology</h3><p>Own brands raise a chain's margin: MedPlus's private-label share rose from 4.48% of store revenue in FY19 to 13.54% in Apr–Sep 2021. Technology shapes both models: MedPlus describes data-driven site selection, and Entero calls its platform technology-driven, with warehouses linked to last-mile delivery. Online pharmacies are the main new competitor, and FinLit's report of 11 Dec 2026 names their discounts as a pressure on chains.</p><h3>New listings and capital</h3><p>Both large companies are recent listings, in December 2021 and February 2024. MedPlus listed after its prospectus of December 2021 and Entero after its prospectus of February 2024, an offer of ₹16,000 million at ₹1,258 a share, of which ₹10,000 million was fresh capital for the company. Institutions have bought into Entero since: domestic institutions held 21.16% at 30 Sep 2026, up from 15.48% three months earlier.</p><h3>Government generic outlets</h3><p>The Pradhan Mantri Bhartiya Janaushadhi Pariyojana sells generic medicines through franchise-like Jan Aushadhi Kendras at prices about 50% to 80% below leading branded products, by the Department of Pharmaceuticals' annual report for 2025-26. The outlets grew from 8,610 at 31 Mar 2022 to 15,403 at 31 Mar 2025 and 17,990 at 31 Dec 2025, against a target of 25,000 by 31 Mar 2027, and their sales at maximum retail price rose from ₹893.57 Cr in FY22 to ₹2,022.47 Cr in FY25. For the chains they are a lower-priced rival on generic medicines, the same ground their private labels stand on.</p><h3>Lower tax on medicines</h3><p>The GST Council's 56th meeting on 3 Sep 2025 cut GST on all drugs and medicines other than the exempt ones from 12% to 5%, and to nil on 33 lifesaving drugs, with effect from 22 Sep 2025. The cut lowers the shelf price; its effect on volumes is not yet visible in the figures FinLit holds.</p><h3>E-pharmacy and quick commerce</h3><p>CareEdge's October 2026 rationale on MedPlus's store arm says competition has grown with the spread of organised chains, e-pharmacy platforms and quick-commerce players offering competitive pricing and faster delivery. PharmEasy's owner API Holdings said in its 2021 draft offer document that 60.2% of the orders on its marketplace in Apr–Jun 2021 came from Tier-II and Tier-III cities.</p><h3>Buying regional distributors</h3><p>Distribution grows by acquisition. Keimed consolidates 47 subsidiaries in the same business, built by buying regional distributors, and Apollo Healthco agreed to buy 74.5% of Apollo Medicals, which owns Apollo Pharmacies, for about ₹300 Cr, by CareEdge's January 2026 rationale. A scheme announced by Apollo Hospitals would merge Apollo Healthco and Keimed into one company, Apollo Healthtech, that its board plans to list once approvals arrive.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 600
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medicine prices on the essential list are capped under the 2013 Drugs (Prices Control) Order with a 16 percent retailer margin built in, and GST on most medicines fell from 12% to 5% on 22 Sep 2025.",
+   "body_html": "<p>Pharmacies and distributors work under some of India's oldest commercial laws. MedPlus's prospectus sets out the main ones, and FinLit's report of 11 Dec 2026 names the bodies that run them: the National Pharmaceutical Pricing Authority (NPPA) for prices and the drug regulators for licences.</p><p><b>Licences.</b> Selling, stocking or exhibiting medicines needs a licence under the Drugs and Cosmetics Act of 1940 and the 1945 Drugs and Cosmetics Rules, store by store; the Food Safety and Standards Act of 2006 covers the food products they sell. <b>Prices.</b> The Drugs (Prices Control) Order of 2013 sets ceiling prices for scheduled formulations, the medicines on the National List of Essential Medicines, and the NPPA administers it; an NPPA notification dated 31 Mar 2020 brought all medical devices under the order from 1 Apr 2020. A medicine under price control can sell well below the price it would fetch otherwise, MedPlus's prospectus notes, which caps the chain's margin on it. <b>Controlled drugs.</b> The Narcotic Drugs and Psychotropic Substances Act of 1985 governs the sale of controlled substances. <b>Tax.</b> GST on drugs and medicines fell from 12% to 5% from 22 Sep 2025, and 33 lifesaving medicines moved from 12% to nil, after the GST Council's meeting of 3 Sep 2025.</p><p><b>How ceiling prices work.</b> NPPA fixes a ceiling price from the average price to retailer of the versions with a market share of one percent and above, plus a notional retailer margin of 16 percent. It had fixed ceiling prices for 935 formulations by 18 Dec 2025; the National List of Essential Medicines (NLEM) 2022 became the order's schedule of controlled medicines on 11 Nov 2022. A company may not raise the price of a non-scheduled formulation by more than 10% in twelve months. The Department of Pharmaceuticals puts consumers' savings from NLEM 2022 ceiling prices at ₹3,802 Cr till 18 Dec 2025, by its annual report for 2025-26.</p><p><b>Generic outlets.</b> Any holder of a pharmacy qualification, or anyone employing a pharmacist, may open a Jan Aushadhi outlet under the scheme; outlets linked to the scheme's software get an incentive of 20% of monthly purchases, up to ₹20,000 a month. <b>Wholesale rules.</b> CareEdge notes that distributors must meet state drug licensing and storage, documentation and traceability rules, and that trade margin rationalisation by NPPA can press on their profits.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter (MedPlus prospectus, Dec 2021; GST Council; Department of Pharmaceuticals)</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Drugs and Cosmetics Act (licences to sell medicines)</td><td>1940; rules of 1945</td><td>Every pharmacy and distributor</td></tr><tr><td>Narcotic Drugs and Psychotropic Substances Act</td><td>1985</td><td>Pharmacies selling controlled medicines</td></tr><tr><td>Food Safety and Standards Act</td><td>2006</td><td>Pharmacies selling food and nutrition products</td></tr><tr><td>Drugs (Prices Control) Order</td><td>2013</td><td>Margins on medicines under price control: MedPlus, Entero</td></tr><tr><td>Medical devices brought under the price order</td><td>1 Apr 2020 (notified 31 Mar 2020)</td><td>Sellers of devices and test kits</td></tr><tr><td>NLEM 2022 notified as the price order's schedule</td><td>11 Nov 2022</td><td>Margins on 935 formulations with ceiling prices</td></tr><tr><td>GST on medicines cut from 12% to 5%</td><td>22 Sep 2025 (decided 3 Sep 2025)</td><td>Shelf prices at every pharmacy</td></tr><tr><td>Jan Aushadhi outlets: target of 25,000</td><td>By 31 Mar 2027</td><td>Chains selling generics and private labels</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 386
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Entero trades at <span class=\"lv\" data-lv=\"c:ENTERO:pe_ttm:1\">54.0</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:ENTERO:pb:2\">4.20</span>× book; MedPlus at <span class=\"lv\" data-lv=\"c:MEDPLUS:pb:2\">3.69</span>× book, with no P/E on FinLit's basis because FinLit holds none of its quarters.",
+   "body_html": "<p>Valuation is described here, never judged. P/E is the market value over the last four quarters' profit attributable to shareholders; P/B is the market value over book value.</p><p>Entero trades at <span class=\"lv\" data-lv=\"c:ENTERO:pe_ttm:1\">54.0</span>× its last four quarters' profit of ₹139 Cr and <span class=\"lv\" data-lv=\"c:ENTERO:pb:2\">4.20</span>× book. It is the only company here with four quarters of profit in FinLit's data, so the median P/E of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">54.0</span>× across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> company worth ₹100 Cr or more with four quarters of profit is Entero's own. MedPlus trades at <span class=\"lv\" data-lv=\"c:MEDPLUS:pb:2\">3.69</span>× book and Vijaypd Ceutical at <span class=\"lv\" data-lv=\"c:VIJAYPD:pb:2\">2.76</span>× book; neither has a P/E on FinLit's basis because FinLit holds no stored quarters for them. The median P/B across the 3 companies worth ₹100 Cr or more is 3.7. None of the three pays a dividend.</p><h3>Price moves</h3><p>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median move was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+67.8</span>%. Entero's shares <span class=\"lv\" data-lv=\"w:c:ENTERO:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ENTERO:return_1y:1\">76.2</span>%, Vijaypd Ceutical's <span class=\"lv\" data-lv=\"w:c:VIJAYPD:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:VIJAYPD:return_1y:1\">67.8</span>% and MedPlus's <span class=\"lv\" data-lv=\"w:c:MEDPLUS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:MEDPLUS:return_1y:1\">22.2</span>%. Over six months Entero moved <span class=\"lv\" data-lv=\"c:ENTERO:ret_6m:1s\">+55.5</span>% and MedPlus <span class=\"lv\" data-lv=\"c:MEDPLUS:ret_6m:1s\">−25.7</span>%; over three months Entero moved <span class=\"lv\" data-lv=\"c:ENTERO:ret_3m:1s\">−0.7</span>%, MedPlus <span class=\"lv\" data-lv=\"c:MEDPLUS:ret_3m:1s\">−4.1</span>% and Vijaypd Ceutical <span class=\"lv\" data-lv=\"c:VIJAYPD:ret_3m:1s\">+16.1</span>%.</p><h3>Who owns them</h3><p>At 30 Sep 2026 Entero's promoters held 52.4%, foreign institutions 5.77% (up from 4.37% at 30 Jun 2026) and domestic institutions 21.16% (up from 15.48%), while retail and other holders fell from 27.75% to 20.67%, by the filings FinLit stores. FinLit's data holds no Jun 2026 shareholding filing for MedPlus or Vijaypd Ceutical, but it shows 74.09% of MedPlus's promoter shares pledged at 30 Sep 2026, up from 60.74% three months earlier; Entero's promoters have no shares pledged. CareEdge's October 2026 rationale gives the background: the MedPlus promoter group bought its stake with borrowed money, owed about ₹1,061 Cr on it, and had pledged about 70% of its holding by 26 Sep 2026 to keep the lenders' security cover after the share price fell.</p><h3>Fund flows</h3><p>NSDL reports foreign portfolio flows only for the Consumer Services sector as a whole, not for pharmacies. Foreign investors bought a net ₹20,913 Cr of that sector's shares from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 4 fortnights and selling in 2; their holdings were worth ₹3,49,194 Cr on 15 Dec 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">Below the year high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ENTERO\">Entero Healthcare Solutions</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:pe_ttm:1\">54.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:pb:2\">4.20</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:ret_3m:1s\">−0.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:ret_6m:1s\">+55.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ENTERO:pct_from_high:1\">18.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MEDPLUS\">MedPlus Health Services</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:pb:2\">3.69</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:ret_3m:1s\">−4.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:ret_6m:1s\">−25.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDPLUS:pct_from_high:1\">39.7</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIJAYPD\">Vijaypd Ceutical</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:pb:2\">2.76</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:ret_3m:1s\">+16.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:ret_6m:1s\">−6.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIJAYPD:pct_from_high:1\">35.3</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 381
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "MedPlus's Jul–Sep 2026 profit rose 1.0% on revenue up 21.3%, Entero runs on a 5.3% operating margin with debt of 0.45 times equity, and 74.09% of MedPlus's promoter shares are pledged.",
+   "body_html": "<p>Six risks follow, each with the companies most exposed according to the data. None is a forecast; each is a way the figures could move.</p><h3>Price controls</h3><p>The government can add medicines to the price-controlled list or cut their ceiling prices under the 2013 Drugs (Prices Control) Order, and medical devices have been under it since 1 Apr 2020. A cut lowers the margin on every pack sold. MedPlus, with a gross margin of 22.72% in FY23 to protect, and Entero, with 8.13%, are both exposed; the chain has more margin at stake per rupee of sales.</p><h3>Discounts and online competition</h3><p>Online pharmacies and rival chains compete on discounts, FinLit's report of 11 Dec 2026 notes. MedPlus's profit rose only 1.0% in Jul–Sep 2026 while its revenue rose 21.3%, and the report names costs growing faster than sales. MedPlus, the only store chain of size here, is the most exposed.</p><h3>New stores before their sales</h3><p>New stores carry rent and staff before their sales build. MedPlus plans 800 net new stores in FY27; in the years before it listed, over 60.0% of its new stores reached a positive store-level operating profit within three months, by its prospectus. A slower ramp in the new stores would show first in its operating margin.</p><h3>Thin margins and working capital</h3><p>Entero earns an operating margin of 5.3% and carries debt of 0.45 times equity, and it had 63 days of sales tied up in working capital in FY23. A rise in interest rates, a slower-paying customer or a stock write-off would come straight out of that margin; it made losses before FY24, including ₹111.04 million in FY23. Entero is the most exposed.</p><h3>Pledged promoter shares and missing data</h3><p>74.09% of MedPlus's promoter shares were pledged at 30 Sep 2026, up from 60.74% at 30 Jun 2026, by FinLit's ownership data; a pledge can force sales if the share price falls, and MedPlus's shares fell 22.2% over the year. FinLit also holds no stored results for MedPlus, so its margins cannot be followed here quarter by quarter. CareEdge calls the promoter group's debt of about ₹1,061 Cr, and the pledge behind it, a key credit concern for MedPlus's store arm. FinLit does not yet hold these companies' BRSR figures.</p><h3>Cheaper generics and faster delivery</h3><p>The government aims for 25,000 Jan Aushadhi outlets by 31 Mar 2027, selling generics about 50% to 80% below leading brands, and quick-commerce players compete on price and delivery speed, CareEdge notes. A chain whose margin leans on private label is the most exposed: Optival's Apr–Jun 2026 margin fell to 5.58% partly on a lower private-label contribution. On the distribution side, Keimed took 53% of its FY25 revenue from the Apollo group, a concentration CareEdge names among its weaknesses.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 458
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether MedPlus turns its 21.3% revenue growth into profit and whether Entero's operating margin holds at 5.3%.",
+   "body_html": "<p>The figures below show where the sub-industry is heading. They are indicators and dates, not a forecast.</p><p>The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether MedPlus's profit, ₹56.1 Cr in Jul–Sep 2026, grows with its revenue, and how many of its 800 planned stores have opened. For Entero they will show whether its operating margin keeps widening from 5.3% and its revenue keeps rising from ₹2,087 Cr. The NPPA's price notifications are the policy figure to read, since any change to ceiling prices moves both companies' margins. Consumer inflation, 6.09% in October 2026, comes from MoSPI each month. The Union Budget on 1 Feb 2027 sets taxes. FinLit's own data will show whether MedPlus's quarterly results are stored again and whether the pledge on its promoter shares, 74.09% at 30 Sep 2026, changes in the Dec 2026 filing. The Department of Pharmaceuticals' count of Jan Aushadhi outlets, 17,990 at 31 Dec 2025, will show progress against its target of 25,000 by 31 Mar 2027. Apollo Hospitals' scheme to merge Apollo Healthco and Keimed needs SEBI, shareholder, creditor and tribunal approvals, expected by March 2027, CareEdge's rationale says. Insider-trading and substantial-acquisition disclosures are not yet in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>MedPlus's profit against its sales; Entero's margin</td><td>By 14 Feb 2027</td></tr><tr><td>MedPlus store openings</td><td>Progress on 800 net new stores in FY27</td><td>With each quarter's results</td></tr><tr><td>NPPA price notifications</td><td>Ceiling prices that cap margins</td><td>As issued</td></tr><tr><td>Consumer price index (MoSPI)</td><td>Prices across the economy</td><td>Monthly</td></tr><tr><td>Shareholding filings</td><td>Pledged promoter shares at MedPlus</td><td>Quarterly</td></tr><tr><td>Jan Aushadhi outlets</td><td>Progress to 25,000</td><td>By 31 Mar 2027</td></tr><tr><td>Apollo Healthco and Keimed merger approvals</td><td>A large unlisted distributor and retailer moving toward a listing</td><td>Expected by March 2027</td></tr><tr><td>Union Budget</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 201
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Entero is worth ₹<span class=\"lv\" data-lv=\"c:ENTERO:market_cap:0g\">7,530</span> Cr and MedPlus ₹<span class=\"lv\" data-lv=\"c:MEDPLUS:market_cap:0g\">7,394</span> Cr; the largest unlisted player, the distributor Keimed, reported ₹13,043.90 Cr of revenue in FY25.",
+   "body_html": "<p>Every listed company of the sub-industry has a snapshot, largest first by value (prices of 21 Dec 2026). No other listed company worth ₹10,000 Cr or more is in Pharmacy Retail, so there is no table of the next largest. Six unlisted players follow the listed ones, largest first by their latest reported revenue. Their figures are as published in CareEdge rating rationales or in draft offer documents filed with SEBI, each with its period; they have no share price, are never added to the listed sums, and each snapshot ends with a link to its source. Optival and Apollo Healthco sit inside listed groups and are named as such.</p><h3>Entero Healthcare Solutions</h3><p>A healthcare products distributor founded in 2018 that supplies medicines and other products from makers to pharmacies, hospitals and clinics through 77 warehouses (Sep 2023), by its prospectus. Worth ₹<span class=\"lv\" data-lv=\"c:ENTERO:market_cap:0g\">7,530</span> Cr, <span class=\"lv\" data-lv=\"c:ENTERO:share_of_value_pct:1\">50.0</span>% of the sub-industry. In Jul–Sep 2026 its revenue rose 32.9% to ₹2,087 Cr and its net profit attributable to shareholders 44.0% to ₹45.5 Cr, at a 5.3% operating margin. Its FY26 revenue was ₹6,591 Cr. It trades at <span class=\"lv\" data-lv=\"c:ENTERO:pe_ttm:1\">54.0</span>× earnings and <span class=\"lv\" data-lv=\"c:ENTERO:pb:2\">4.20</span>× book, carries debt of 0.45 times equity, and its shares <span class=\"lv\" data-lv=\"w:c:ENTERO:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ENTERO:return_1y:1\">76.2</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ENTERO\">Open the Entero Healthcare Solutions company report</a>.</p><h3>MedPlus Health Services</h3><p>A pharmacy chain founded in 2006 in Hyderabad that sells medicines, wellness products and everyday goods, including its own private-label brands, from stores across South, East and West India. Worth ₹<span class=\"lv\" data-lv=\"c:MEDPLUS:market_cap:0g\">7,394</span> Cr, <span class=\"lv\" data-lv=\"c:MEDPLUS:share_of_value_pct:1\">49.1</span>% of the sub-industry. It said its Jul–Sep 2026 revenue rose 21.3% to ₹2,037 Cr and its profit was ₹56.1 Cr against ₹55.5 Cr; it plans 800 net new stores in FY27. Its store arm Optival ran 5,476 stores on 30 Jun 2026, by CareEdge. It carries no debt, earns a 10.2% return on equity and trades at <span class=\"lv\" data-lv=\"c:MEDPLUS:pb:2\">3.69</span>× book; its shares <span class=\"lv\" data-lv=\"w:c:MEDPLUS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:MEDPLUS:return_1y:1\">22.2</span>% over the year. FinLit holds none of its quarterly results. <a class=\"kd-lk2\" href=\"/stocks/MEDPLUS\">Open the MedPlus Health Services company report</a>.</p><h3>Vijaypd Ceutical</h3><p>FinLit's sources do not describe its business. Worth ₹<span class=\"lv\" data-lv=\"c:VIJAYPD:market_cap:0g\">145</span> Cr, <span class=\"lv\" data-lv=\"c:VIJAYPD:share_of_value_pct:1\">1.0</span>% of the sub-industry. FinLit holds no quarterly or yearly results for it, only its trailing ratios: a return on equity of 9.5%, a return on capital employed of 14.2%, an operating margin of 6.0% and debt of 0.70 times equity. It trades at <span class=\"lv\" data-lv=\"c:VIJAYPD:pb:2\">2.76</span>× book and its shares <span class=\"lv\" data-lv=\"w:c:VIJAYPD:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:VIJAYPD:return_1y:1\">67.8</span>% over the year and moved <span class=\"lv\" data-lv=\"c:VIJAYPD:ret_3m:1s\">+16.1</span>% over three months. <a class=\"kd-lk2\" href=\"/stocks/VIJAYPD\">Open the Vijaypd Ceutical company report</a>.</p><h3>Keimed</h3><p>A wholesale distributor of pharmaceutical products that consolidates 47 subsidiaries in the same business across over 18 states, and the preferred supplier of the Apollo Hospitals group, which gave 53% of its FY25 revenue, by CareEdge. It reported revenue of ₹13,043.90 Cr in FY25, up 18%, a PBILDT of ₹407.74 Cr, a 3.13% margin, and profit after tax of ₹170.09 Cr; its revenue was ₹7,157 Cr in Apr–Sep 2025. It serves 70,000 active retail customers, and its debt was ₹1,641 Cr at 31 Mar 2025. A scheme announced by Apollo Hospitals would merge it into Apollo Healthtech. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202601130156_Keimed_Private_Limited.pdf\">Read the CareEdge rationale of 7 Jan 2026</a>.</p><h3>Apollo Healthco</h3><p>A subsidiary of the listed Apollo Hospitals Enterprise that holds its pharmacy distribution and online health business, with Advent International as an investor. It does not stand alone in the source: the proforma figures Apollo Hospitals published combine it with Keimed, at revenue of ₹16,377 Cr and EBITDA of ₹532 Cr in FY25, a 3.25% margin, by CareEdge. It has agreed to buy 74.5% of Apollo Medicals, which owns Apollo Pharmacies, for about ₹300 Cr. As part of a listed group it stays out of every sum here. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202601130156_Keimed_Private_Limited.pdf\">Read the CareEdge rationale of 7 Jan 2026</a>.</p><h3>Optival Health Solutions</h3><p>The subsidiary, 99.99% owned, that runs the MedPlus-brand pharmacy stores, which bring in about 98% of the listed parent's consolidated revenue, by CareEdge. It ran 5,476 stores on 30 Jun 2026, up from 2,748 on 31 Mar 2022, across seven states. Its revenue was ₹6,753.03 Cr in FY26, its PBILDT ₹509.86 Cr, a 7.55% margin, and its profit after tax ₹150.00 Cr; in Apr–Jun 2026 revenue was ₹1,840.13 Cr and profit ₹14.00 Cr. Its only debt is store leases, and it generated ₹435.48 Cr of cash from operations in FY26. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202610131004_Optival_Health_Solutions_Private_Limited.pdf\">Read the CareEdge rationale of 12 Oct 2026</a>.</p><h3>API Holdings</h3><p>The owner of the PharmEasy online marketplace, which also supplies medicines to pharmacies and offers teleconsultation and diagnostics; it has no identifiable promoter. Its draft offer document of November 2021 proposed an issue of ₹62,500 million. In FY21 its revenue was ₹23,352.69 million and it made a loss of ₹6,413.36 million, with borrowings of ₹5,853.88 million at 31 Mar 2021. It had 82 warehouses on 30 Jun 2021, and 60.2% of its marketplace orders in Apr–Jun 2021 came from Tier-II and Tier-III cities. These figures are from 2021. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/nov-2021/1636605933124.pdf\">Read the draft offer document filed with SEBI, Nov 2021</a>.</p><h3>Wellness Forever Medicare</h3><p>A pharmacy and wellness chain under the Wellness Forever brand, with most stores open 24x7, in Maharashtra, Karnataka and Goa; Maharashtra gave 79.64% of its FY21 revenue. It grew from 144 stores on 31 Mar 2019 to 236 on 30 Jun 2021, with about 13,000 products in an average store and 6.7 million registered customers. Its revenue was ₹9,240.21 million in FY21, against ₹6,769.80 million in FY19, with a loss of ₹348.47 million and borrowings of ₹1,023.86 million. It filed its draft offer document in October 2021. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1633066313151.pdf\">Read the draft offer document filed with SEBI, Oct 2021</a>.</p><h3>Emami Frank Ross</h3><p>A pharmacy chain founded in 1906 by Frank Ross and part of the Kolkata-based Emami group since 1993. It ran 330 Frank Ross pharmacies on 30 Sep 2024, 261 of them in West Bengal, and five Starmark book and stationery stores in Kolkata. Its revenue was ₹607.23 Cr in FY24, its PBILDT margin 3.60% against 6.72% in FY23, and it lost ₹3.41 Cr. Its debt, leases included, was ₹891.68 Cr at 31 Mar 2024 with a negative net worth, supported by the group; CareEdge withdrew its rating at the company's request. <a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202504130403_Emami_Frank_Ross_Limited.pdf\">Read the CareEdge rationale of 3 Apr 2025</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1033
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Entero's revenue rose 32.9% and MedPlus's 21.3% in Jul–Sep 2026; the answers below cover the rest.",
+   "body_html": "<details><summary>How did MedPlus do in Jul–Sep 2026?</summary><p>Its revenue rose 21.3% to ₹2,037 Cr and its profit was ₹56.1 Cr against ₹55.5 Cr, up 1.0%, it said on 27 Oct 2026; costs grew faster than sales as it opened stores. It plans 800 net new stores in FY27.</p></details><details><summary>How did Entero do in Jul–Sep 2026?</summary><p>Its revenue rose 32.9% to ₹2,087 Cr and its net profit attributable to shareholders 44.0% to ₹45.5 Cr, at an operating margin of 5.3% against 4.0% a year earlier, in FinLit's results data.</p></details><details><summary>Why is a distributor in Pharmacy Retail?</summary><p>FinLit's classification table, from NSE Indices, places Entero Healthcare Solutions in this basic industry. It distributes medicines to pharmacies and hospitals; its gross margin was 8.13% in FY23 against MedPlus's 22.72%, so the two are compared with that difference named.</p></details><details><summary>What is private label?</summary><p>Products sold under the retailer's own brand. MedPlus's private-label share of store revenue rose from 4.48% in FY19 to 13.54% in Apr–Sep 2021, by its prospectus.</p></details><details><summary>Who caps medicine prices?</summary><p>The National Pharmaceutical Pricing Authority, under the 2013 Drugs (Prices Control) Order, for medicines on the essential list; medical devices came under the order from 1 Apr 2020.</p></details><details><summary>Why does the report show only Entero's quarters?</summary><p>FinLit holds no stored quarterly results for MedPlus or Vijaypd Ceutical on 21 Dec 2026, so the quarter sums are Entero's. MedPlus's quarter is given from its own release, as FinLit recorded it.</p></details><details><summary>Which big pharmacy businesses are not listed?</summary><p>The distributor Keimed (₹13,043.90 Cr of revenue in FY25), Apollo Healthco, a subsidiary of Apollo Hospitals, PharmEasy's owner API Holdings, Wellness Forever and Emami Frank Ross, with figures from CareEdge rationales and draft offer documents; Optival, which runs MedPlus's stores, is a subsidiary of the listed MedPlus.</p></details><details><summary>What GST do medicines carry?</summary><p>5% on most drugs and medicines from 22 Sep 2025, down from 12%, and nil on 33 lifesaving medicines, after the GST Council's meeting of 3 Sep 2025.</p></details><details><summary>What are Jan Aushadhi Kendras?</summary><p>Government-scheme outlets selling generic medicines about 50% to 80% below leading brands; there were 17,990 on 31 Dec 2025, with a target of 25,000 by 31 Mar 2027, by the Department of Pharmaceuticals.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 363
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms explain this report, from private label and gross margin to ceiling prices, PBILDT and working capital days.",
+   "body_html": "<dl><dt>Pharmacy chain</dt><dd>A company that runs many medicine stores under one brand.</dd><dt>Healthcare products distributor</dt><dd>A wholesaler that buys medicines from makers and delivers them to pharmacies, hospitals and clinics.</dd><dt>Private label</dt><dd>Products sold under the retailer's own brand, usually at a higher margin.</dd><dt>Gross margin</dt><dd>Revenue less the cost of the goods sold, as a share of revenue.</dd><dt>Same-store sales growth</dt><dd>Sales growth at stores open for a full period, leaving out new stores.</dd><dt>Ceiling price</dt><dd>The highest price the government allows for a medicine under price control.</dd><dt>National List of Essential Medicines (NLEM)</dt><dd>The government's list of essential medicines whose prices can be controlled.</dd><dt>Net working capital days</dt><dd>How many days of sales are tied up in stock and receivables, less what is owed to suppliers.</dd><dt>PBILDT</dt><dd>Profit before interest, lease rentals, depreciation and tax, the operating profit measure rating agencies use.</dd><dt>Jan Aushadhi Kendra</dt><dd>An outlet under the government's scheme that sells generic medicines at low prices.</dd><dt>Return on equity (ROE)</dt><dd>A year's net profit as a share of shareholders' money.</dd><dt>P/E</dt><dd>The market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 189
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies; store and distribution figures are from SEBI offer documents and CareEdge rationales, and policy figures from official pages, read on 22 Dec 2026.",
+   "body_html": "<p class=\"kd-gap\"><b>Companies not in the medians.</b> 2 companies worth ₹100 Cr or more have no four quarters of results stored in FinLit's data on 21 Dec 2026: Medplus Health Services Ltd, Vijaypd Ceutical Ltd. Companies without four stored quarters are left out of the P/E medians and the quarter sums, and they return when FinLit stores their results again.</p><p><b>What the figures cover.</b> This report covers the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies that FinLit's classification table (NSE Indices, July 2023) places in the Pharmacy Retail basic industry, in FinLit's data of 21 Dec 2026: Entero Healthcare Solutions, MedPlus Health Services and Vijaypd Ceutical. Market values, P/E, P/B and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 3 companies worth ₹100 Cr or more in FinLit's data of 21 Dec 2026, each over those with the figure (P/E: the 1 with a profit over the last four quarters; one-year return: all 3). No company here sits inside another's results, none is listed twice and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income is not in it. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit over revenue. No company here is a bank. Net profit is consolidated net profit attributable to shareholders, after minority interests. Every P/E is the market value over the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), worked out by FinLit from the same results. The quarter's sums are Entero's alone, the 1 company with five quarters in FinLit's data of 21 Dec 2026. MedPlus's Jul–Sep 2026 figures and store plan, the October 2026 consumer inflation figure and the descriptions of price caps, discounts and new-store costs are as recorded in FinLit's report of 11 Dec 2026, which cites MedPlus's filing of 27 Oct 2026 and MoSPI.</p><p><b>Offer documents.</b> MedPlus's business, stores, store economics, private-label share, early revenue and the laws that apply to pharmacies are from its prospectus filed with SEBI in December 2021; Entero's business, customers, warehouses, working capital days, FY23 figures, the FY23 peer table that also gives MedPlus's figures, and its offer are from its prospectus filed with SEBI in February 2024. They were read on 22 Dec 2026 with plain requests and are kept with their exact quotes and pages in FinLit's checked file. They are older than FinLit's results and on each company's own definitions, so they are dated wherever used and not ranked against each other. Statements in those documents that come from paid research reports, such as market sizes and market shares, are not used.</p><p><b>Official figures.</b> GST rates are from the GST Council's press release on its 56th meeting (3 Sep 2025); the Jan Aushadhi figures, the price-control rules and counts, and the national medicine sales are from the Department of Pharmaceuticals' annual report for 2025-26, which takes the sales table from a market database it names. All were read on 22 Dec 2026.</p><p><b>Unlisted players.</b> Six unlisted players are covered, from sources read on 22 Dec 2026: Keimed, Apollo Healthco (with Keimed, proforma), Optival Health Solutions and Emami Frank Ross from CareEdge rating rationales, and API Holdings and Wellness Forever Medicare from their draft offer documents filed with SEBI in 2021. Each figure is kept with its exact quote and page in FinLit's checked file. Optival (inside MedPlus) and Apollo Healthco (inside Apollo Hospitals Enterprise) belong to listed groups and are kept out of every count and sum; no unlisted figure is added to a listed sum, and none has a price figure. Large online and chain businesses with no rationale or offer document on the hosts FinLit read are not covered.</p><p>For the wider industry, see the <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-services/retailing\">Retailing industry report</a>. FinLit describes; it makes no forecast and no recommendation.</p><h4>Sources</h4><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/apr-2023/1681883318116.pdf\">MedPlus Health Services, prospectus filed with SEBI</a>: Dec 2021, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/feb-2024/1707993949001.pdf\">Entero Healthcare Solutions, prospectus filed with SEBI</a>: Feb 2024, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202610131004_Optival_Health_Solutions_Private_Limited.pdf\">CareEdge, rating rationale on Optival Health Solutions</a>: 12 Oct 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202601130156_Keimed_Private_Limited.pdf\">CareEdge, rating rationale on Keimed</a>: 7 Jan 2026, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/uploads/CompanyFiles/PR/202504130403_Emami_Frank_Ross_Limited.pdf\">CareEdge, rating rationale on Emami Frank Ross</a>: 3 Apr 2025, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/nov-2021/1636605933124.pdf\">API Holdings, draft offer document filed with SEBI</a>: Nov 2021, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/oct-2021/1633066313151.pdf\">Wellness Forever Medicare, draft offer document filed with SEBI</a>: Oct 2021, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf\">GST Council, recommendations of the 56th meeting</a>: 3 Sep 2025, page read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26.pdf\">Department of Pharmaceuticals, Annual Report 2025-26</a>: 2026, page read 22 Dec 2026</li><li>FinLit data: company values, ratios and returns of 21 Dec 2026; results to Jul–Sep 2026; shareholding at 30 Sep 2026; NSDL sector flows to 15 Dec 2026; FinLit's report of 11 Dec 2026 (page read 21 Dec 2026)</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit&#x27;s sources publishes a count of India&#x27;s pharmacies, so the organised and listed share of medicine retail cannot be worked out; the chains&#x27; own store counts are given in the report, and the offer documents&#x27; market shares come from paid research reports, which FinLit does not use</li><li><b>Insider and SAST trades</b>: The exchanges&#x27; insider-trading and substantial-acquisition disclosures are not yet in FinLit&#x27;s data (plan A10 brings them), and the exchanges&#x27; sites are closed to FinLit&#x27;s reader</li><li><b>The world</b>: None of the companies here reports foreign sales in FinLit&#x27;s sources, and FinLit holds no global pharmacy peers&#x27; figures</li><li><b>Sustainability and ESG disclosures</b>: FinLit has not read the companies&#x27; BRSR filings or SEBI&#x27;s BRSR rules for this report, so the ESG disclosures that apply are not described with their dates</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies&#x27; BRSR operating measures (emissions, energy, waste, safety) with their year</li><li><b>The sub-industry&#x27;s own measures</b>: FinLit&#x27;s KPI registry, which reads each industry&#x27;s measures from filings with their documents, has no list for Pharmacy Retail yet (the registry&#x27;s task, UPGRADE-PLAN layer L1a)</li><li><b>Industry KPI table per company</b>: FinLit&#x27;s KPI registry, which reads each industry&#x27;s measures from filings with their documents, has no list for Pharmacy Retail yet (the registry&#x27;s task, UPGRADE-PLAN layer L1a); the table in Balance sheet and quality gives the store and distribution figures this report holds and marks the rest as not read, never zero</li><li><b>Parts and their weights</b>: Pharmacy Retail is NSE&#x27;s lowest level of the classification, a basic industry, so FinLit has no level below it to split the sub-industry by</li><li><b>Named mid-size companies</b>: The sub-industry has only three listed companies, all profiled in the snapshots, so there is no company beyond the top 15 to add</li><li><b>Exports and imports</b>: retail, hotels and services are sold in India; foreign visitors are under end markets</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1154
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "MedPlus sells pharmaceutical and wellness products"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A medicine passes through three hands before the patient"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "two companies hold almost all of it"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "pharmacy and medicine distribution companies"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "over 39,500 retail customers in FY21, 64,200 in FY22 and 81,400 in FY23"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Entero had 74 warehouses in FY23 and 77 on 30 Sep 2023"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "A worked example: Entero's quarter"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "its mature stores earned a store-level operating margin of 11.0% in FY21"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "MedPlus's private-label products were 4.48% of its store revenue in FY19"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 Entero took in ₹2,087 Cr, 32.9% more"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at the 1 company in the sums"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "No quarter in this record stands out as seasonal"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "MedPlus said on 27 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "MedPlus earns an ROE of 10.2%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Entero's revenue grew faster than MedPlus's, 32.9% against 21.3%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Entero's operating margin was 4.0% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin rose from 2.9% in FY24 to 3.4% in FY25 and 4.0% in FY26"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "an EBITDA margin of 1.94% and a loss of ₹111.04 million in FY23"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "whose share of its store revenue rose from 4.48% in FY19 to 13.54%"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "MedPlus had 22,000 employees and Entero 3,041 in FY23"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "MedPlus opened 1,158 stores in three and a half years"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "MedPlus's debt is 0.0 times its equity"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "a rise in its interest cost comes out of a margin of 5.3%"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Entero's net working capital days were 74 in FY21"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Entero raised ₹10,000 million of fresh capital"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology shapes both models"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "an offer of ₹16,000 million at ₹1,258 a share"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Both large companies are recent listings"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "an NPPA notification dated 31 Mar 2020"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E of"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median move was"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Entero's promoters held 52.4%"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors bought a net ₹20,913 Cr"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "MedPlus, with a gross margin of 22.72% in FY23 to protect"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Entero's revenue rose 32.9% to ₹2,087 Cr"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's sources publishes a count of India's pharmacies, so the organised and listed share of medicine retail cannot be worked out; the chains' own store counts are given in the report, and the offer documents' market shares come from paid research reports, which FinLit does not use"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "₹2,26,683.25 Cr in FY25, up from ₹1,77,353.92 Cr in FY22"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "A pharmacy's main input is the medicines it buys"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The largest single company by its latest revenue is Keimed"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not yet in FinLit's data (plan A10 brings them), and the exchanges' sites are closed to FinLit's reader"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The outlets grew from 8,610 at 31 Mar 2022 to 15,403 at 31 Mar 2025"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "GST on drugs and medicines fell from 12% to 5% from 22 Sep 2025"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "None of the companies here reports foreign sales in FinLit's sources, and FinLit holds no global pharmacy peers' figures"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit has not read the companies' BRSR filings or SEBI's BRSR rules for this report, so the ESG disclosures that apply are not described with their dates"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, energy, waste, safety) with their year"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry, which reads each industry's measures from filings with their documents, has no list for Pharmacy Retail yet (the registry's task, UPGRADE-PLAN layer L1a)"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry, which reads each industry's measures from filings with their documents, has no list for Pharmacy Retail yet (the registry's task, UPGRADE-PLAN layer L1a); the table in Balance sheet and quality gives the store and distribution figures this report holds and marks the rest as not read, never zero"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "Pharmacy Retail is NSE's lowest level of the classification, a basic industry, so FinLit has no level below it to split the sub-industry by"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only three listed companies, all profiled in the snapshots, so there is no company beyond the top 15 to add"
+  }
+ }
+}

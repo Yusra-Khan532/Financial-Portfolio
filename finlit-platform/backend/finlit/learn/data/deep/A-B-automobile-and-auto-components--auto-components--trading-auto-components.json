@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-automobile-and-auto-components--auto-components--trading-auto-components",
+ "path": "/learn/sectors/automobile-and-auto-components/auto-components/trading-auto-components",
+ "title": "Trading - Auto Components",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's two listed auto parts distributors, India Motor Parts & Accessories and Jullundur Motor Agency (Delhi), earn a thin trading margin in the replacement market: their Jul–Sep 2026 results, five years of figures, JMA's 2026 buyback, and the unlisted JMA Marketing and Koovers.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-automobile-and-auto-components--auto-components--trading-auto-components.json",
+ "type": "full",
+ "questions": [
+  "Why did IMPAL's net profit exceed its operating profit in Jul–Sep 2026?",
+  "How did JMA's ownership change around its 2026 buyback?",
+  "Which unlisted companies distribute auto parts, and how big are they?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit's data hold <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed auto parts traders worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; their Jul–Sep 2026 revenue was ₹377.1 Cr, up 10.8% on a year earlier, and their net profit attributable to shareholders ₹34.4 Cr, up 9.6%.",
+   "body_html": "<p><b>What FinLit's data hold here, and what they do not.</b> This sub-industry has two listed companies, <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a> (IMPAL) and <a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a> (JMA), and FinLit holds both companies' market values, ratios, five quarters of results to Jul–Sep 2026 and five years of results to FY26, and JMA's shareholding to Dec 2026. FinLit also holds both companies' stored balance sheets (FY23 to FY26) and cash flows (FY22 to FY26). It does not hold branch or staff counts, any Industry KPI, or stated borrowings, and no official series that FinLit could read measures the parts aftermarket, its trade or its organised share; energy use is described in words from the companies' FY26 annual reports, and the gaps are named where they fall. IMPAL's stored result for Apr–Jun 2026 (revenue ₹2.3 Cr, profit ₹0.2 Cr) is wrong: IMPAL's own filed results for that quarter show a full quarter's trading, so every Apr–Jun 2026 sum, the quarter-on-quarter growth rates and IMPAL's four-quarter profit in this report are marked where that figure enters them. IMPAL's Oct–Dec 2026 shareholding is not yet in FinLit's data.</p><ul><li><b>Two distributors, one much larger by value.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: IMPAL ₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr (<span class=\"lv\" data-lv=\"c:IMPAL:share_of_value_pct:1\">85.0</span>%) and JMA ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr (<span class=\"lv\" data-lv=\"c:JMA:share_of_value_pct:1\">15.0</span>%).</li><li><b>The latest quarter.</b> Together they earned revenue of ₹377.1 Cr in Jul–Sep 2026, up 10.8% on Jul–Sep 2025, and net profit attributable to shareholders of ₹34.4 Cr, up 9.6%; IMPAL's revenue rose 11.6% to ₹221.7 Cr and JMA's 9.7% to ₹155.4 Cr.</li><li><b>Thin trading margins.</b> Their combined operating margin was 6.4% in Jul–Sep 2026; IMPAL's was 7.5% and JMA's 4.7%.</li><li><b>Other income matters at IMPAL.</b> IMPAL's other income of ₹16.9 Cr in Jul–Sep 2026 was larger than its operating profit of ₹16.7 Cr, so its net profit of ₹27.7 Cr exceeded its operating profit.</li><li><b>Five years of growth.</b> IMPAL's revenue grew from ₹628 Cr in FY22 to ₹837 Cr in FY26 (7.5% a year) and JMA's from ₹438 Cr to ₹622 Cr (9.2% a year).</li><li><b>No debt.</b> Both carry debt of 0.0 times equity in FinLit's data; the median return on capital employed (ROCE) across the two is 9.4%.</li><li><b>The unlisted players.</b> JMA's own unlisted subsidiary, JMA Marketing, had a turnover of ₹14,043.51 lakh in FY26, and Schaeffler India's parts-supply platform Koovers reported revenue of ₹1,581 million in 2024 (their annual reports).</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 402
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed auto parts traders are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; India Motor Parts &amp; Accessories holds <span class=\"lv\" data-lv=\"c:IMPAL:share_of_value_pct:1\">85.0</span>% of that value and Jullundur Motor Agency (Delhi) <span class=\"lv\" data-lv=\"c:JMA:share_of_value_pct:1\">15.0</span>%.",
+   "body_html": "<p><b>What these businesses do.</b> Parts traders buy auto parts from the companies that make them and sell them on to dealers, garages and retailers. The team's Quick view of 11 Dec 2026 describes the trade in one line: parts traders serve the aftermarket, the replacement filters, brakes, bearings, batteries and tyres for vehicles already on the road, and they earn on range and availability rather than on manufacturing. Both listed companies describe themselves the same way in their annual reports. IMPAL says it was incorporated as a distributor for automobile spare parts in the Indian automotive aftermarket and that most of its suppliers are original equipment manufacturers (OEMs). JMA calls itself one of the largest distribution companies in India's independent aftermarket, dealing only in original-equipment and premium-quality brands. Their customers are the parts dealers and retailers who in turn supply workshops and vehicle owners.</p><p><b>The value chain.</b> At the top sit the parts makers: the brake, clutch, bearing, filter, steering and suspension companies, many of them listed in the Auto Components &amp; Equipments sub-industry. A maker appoints distributors for a product line and a region. The distributor holds the stock in its branches, gives credit to the dealers and retailers of its area, and collects the money later. The dealer sells to the workshop or the vehicle owner, and the workshop fits the part. The distributor's job is to have the right part in the right town at the right time; it adds no manufacturing, so its margin is the gap between the price it buys at and the price it sells at, less the cost of branches, people, freight and credit. JMA's list of principals on its website names TVS group, Rane group and Anand group companies, Schaeffler India, Gabriel India, Banco Products and others (page read 21 Dec 2026). IMPAL's annual report for FY26 says Brakes India, a company of IMPAL's own TSF group, has long distributed its products in the aftermarket through IMPAL and other distributors, on the same terms for all of them.</p><p><b>Where this sub-industry sits.</b> Trading - Auto Components is one of NSE's basic industries inside FinLit's Auto Components industry, beside the parts makers (Auto Components &amp; Equipments) and the tyre makers (Tyres &amp; Rubber Products). Its <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, a small part of an industry led by the large parts makers. The <a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/auto-components\">Auto Components industry report</a> covers the parts makers and the industry as a whole, and the <a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components\">Automobile and Auto Components sector report</a> the vehicle makers too; this report goes into the two traders alone and does not repeat those reports.</p><p><b>Shape and concentration.</b> FinLit's classification table places 2 companies in FinLit's data of 21 Dec 2026 in this sub-industry, and both are worth ₹100 Cr or more, so every median in this report is the middle of these two figures, the average of the two. <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a> is worth ₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a> ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. The two together are the whole listed group, so the top-five share of value is <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%, a figure that says nothing about competition: it only says there are two. IMPAL is the larger by value (prices of 21 Dec 2026), while by revenue the gap is narrower: in Jul–Sep 2026 IMPAL earned ₹221.7 Cr and JMA ₹155.4 Cr. The difference between the two orders comes from what investors pay for each rupee of profit and of book value, set out in the valuation section.</p><p><b>Parts and their weights.</b> NSE uses one basic industry, Trading - Auto Components, for both companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr together, so there is no official split below this sub-industry, and FinLit's file holds no split of either company's revenue by product, vehicle type or region. Each company reports a single segment: JMA's FY26 consolidated accounts say the group deals in one class of goods, automobile parts and accessories, in one country, India, and IMPAL's annual report says it operates in a single segment, the sale and distribution of automobile spare parts and accessories across India through its branches.</p><p><b>Listed and unlisted.</b> Much of India's parts distribution is done by firms that are not listed. No regulator or industry body in FinLit's sources counts all parts distributors or measures the share of the organised trade, so this report gives no market share. It does name two unlisted players with published figures: JMA's own subsidiary JMA Marketing, whose figures sit inside JMA's consolidated results, and Koovers, a parts-supply platform that Schaeffler India owns. Their figures are in the peer section and their snapshots follow the listed companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry today (values of 21 Dec 2026; results to Jul–Sep 2026)</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">2</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Both worth ₹100 Cr or more; every median is over these two</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Small beside the parts makers of the same industry</td></tr><tr><td>IMPAL's share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:share_of_value_pct:1\">85.0</span>%</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>The larger of the two by value</td></tr><tr><td>Revenue, latest quarter</td><td class=\"kd-r\">₹377.1 Cr</td><td>Jul–Sep 2026</td><td>Up 10.8% on Jul–Sep 2025</td></tr><tr><td>Net profit attributable to shareholders, latest quarter</td><td class=\"kd-r\">₹34.4 Cr</td><td>Jul–Sep 2026</td><td>Up 9.6% on Jul–Sep 2025</td></tr><tr><td>Combined operating margin</td><td class=\"kd-r\">6.4%</td><td>Jul–Sep 2026</td><td>Thin, as in distribution</td></tr><tr><td>Median debt to equity</td><td class=\"kd-r\">0.0</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Neither company borrows in FinLit's data</td></tr><tr><td>Median P/E (last four quarters)</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.7</span>×</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Over both companies, each with a profit; IMPAL's rests on a wrong Apr–Jun 2026 figure</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 777
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand is the replacement of worn parts on vehicles already on the road: IMPAL's revenue grew 7.5% a year from FY22 to FY26 and JMA's 9.2% a year.",
+   "body_html": "<p><b>Where demand comes from.</b> A parts trader sells almost nothing to vehicle makers' assembly lines; its customers are the dealers, retailers and workshops that repair and service vehicles already on the road. The team's Quick view of 11 Dec 2026 names the drivers in short form: vehicles on the road drive replacement demand; more parts in stock bring more orders; garages and retailers pay later, so credit is part of the offer. The companies' own words point the same way. IMPAL's management discussion for FY26 expects the demand for genuine aftermarket products to sustain, based on the increasing vehicle park, the number of vehicles in use. JMA's management discussion for FY26 sees an opportunity for more consumption of spare parts because new vehicles cost more and owners keep older vehicles longer, and it expects more demand for quality parts for both commercial and passenger vehicles.</p><p><b>End markets and segments.</b> Neither company splits its revenue by vehicle type, product or region in the figures FinLit holds, so the segments can be named but not weighed. JMA lists its range on its website as engine components, steering and suspension parts, brake equipment and friction materials, clutch and transmission products, bearings and chassis parts (page read 21 Dec 2026); IMPAL describes the products of the manufacturers it represents across the country. What the figures do show is steady growth in the trade the two serve: IMPAL's revenue grew from ₹628 Cr in FY22 to ₹837 Cr in FY26 and JMA's from ₹438 Cr to ₹622 Cr, growth of 7.5% and 9.2% a year over the four years. Neither company's revenue fell in any of the five years in FinLit's data.</p><p><b>What can slow it.</b> The same annual reports name the forces against demand. IMPAL writes that rising fuel prices and inflation may restrict volume growth for genuine parts, and that increasing commodity prices may limit volume growth. JMA writes that better roads and better parts mean less wear and a longer replacement time for aftermarket spares, and that higher prices make it harder for parts dealers to hold stock. These are the companies' statements, quoted as they wrote them; FinLit makes no forecast of its own.</p><p><b>The second half of FY26.</b> JMA's annual report says FY26 was a year of two halves, and that its second half, after the implementation of GST 2.0, was much better than the first: vehicle makers did well, dealers worried about shortages of parts, and demand was strong. FinLit's results show the pattern in JMA's quarters: revenue of ₹141.7 Cr in Jul–Sep 2025, then ₹168.6 Cr in Oct–Dec 2025 and ₹172.6 Cr in Jan–Mar 2026. IMPAL's revenue moved from ₹198.7 Cr to ₹231.0 Cr and ₹210.7 Cr over the same quarters.</p><p><b>Market size, trade and capacity.</b> No ministry, regulator or industry body in FinLit's sources publishes the size of India's parts aftermarket or the share of it that goes through distributors, and FinLit's file holds no official trade series for parts, so this report gives no market size and no export or import figure. A trader has no plants; its reach is its branch network and its stock, and FinLit's data do not hold branch or stock figures as numbers. The demand picture therefore rests on the two companies' own results and statements.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue by year (₹ Cr, FY22 to FY26; FY ends in March)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">Growth a year, FY22–FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">628</td><td class=\"kd-r\">708</td><td class=\"kd-r\">725</td><td class=\"kd-r\">789</td><td class=\"kd-r\">837</td><td class=\"kd-r\">7.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">438</td><td class=\"kd-r\">503</td><td class=\"kd-r\">534</td><td class=\"kd-r\">556</td><td class=\"kd-r\">622</td><td class=\"kd-r\">9.2%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 545
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A trader keeps a thin slice of each sale: in Jul–Sep 2026 IMPAL turned revenue of ₹221.7 Cr into operating profit of ₹16.7 Cr (7.5%) and, with other income, a net profit of ₹27.7 Cr.",
+   "body_html": "<p><b>The business model.</b> A distributor earns a margin between the price at which it buys from the parts maker and the price at which it sells to the dealer. Out of that gross margin it pays for its branches and warehouses, its sales staff, freight, and the cost of carrying stock and giving credit. What is left is its operating profit, before interest, depreciation, other income and tax (EBITDA). The team's Quick view of 11 Dec 2026 puts the levers in four words: distribution margin, range, credit and vehicles on the road. Because the gross margin is set largely by the makers' price lists and by competition, the operating margin of a distributor is thin, and small changes in costs or in the mix of products move it.</p><p><b>A worked example: IMPAL, Jul–Sep 2026.</b> <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a> earned revenue from operations of ₹221.7 Cr in the quarter, up 11.6% on a year earlier. After the cost of the goods it sold and its operating costs, its operating profit was ₹16.7 Cr, an operating margin of 7.5%. It also had other income, income outside the main business such as interest on cash, dividends and gains, of ₹16.9 Cr, which took its total income to ₹238.6 Cr. After depreciation, interest and tax, its net profit attributable to shareholders was ₹27.7 Cr, up 8.5% on a year earlier. So in this quarter IMPAL's net profit was larger than its operating profit: its other income was larger than its trading profit. FinLit's results show the same in most quarters: other income was ₹16.7 Cr in Jul–Sep 2025 and ₹17.7 Cr in Jan–Mar 2026, against operating profit of ₹14.6 Cr and ₹17.1 Cr. In Oct–Dec 2025 other income was ₹6.0 Cr, and net profit, ₹17.2 Cr, was below operating profit of ₹17.8 Cr. IMPAL's FY26 cash flow statement shows where it comes from: dividends, interest on bank deposits and gains on the mutual fund and other investments it buys and sells through the year (annual report FY26).</p><p><b>The same quarter at JMA.</b> <a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a> earned revenue of ₹155.4 Cr in Jul–Sep 2026, up 9.7%, and an operating profit of ₹7.3 Cr, an operating margin of 4.7%. Its other income was ₹2.2 Cr, its total income ₹157.6 Cr and its net profit attributable to shareholders ₹6.7 Cr, up 14.8%. At JMA, unlike IMPAL, trading supplies most of the profit: other income has been ₹2.0 Cr to ₹2.2 Cr in each of the last five quarters.</p><p><b>What decides profit.</b> Three things in the figures separate the two. First, the operating margin: IMPAL's has stayed between 7.3% and 8.1% in the last five quarters (leaving out the wrong Apr–Jun 2026 figure), JMA's between 4.5% and 6.3%. Second, other income, which is large at IMPAL and small at JMA. Third, scale in a quarter: JMA's best quarters in FinLit's data, Oct–Dec 2025 and Jan–Mar 2026, had both its highest revenue and its highest margins, 6.0% and 6.3%, which is what operating costs that do not rise with each sale would produce. The companies' annual reports add the qualitative levers: JMA says holding inventory helped it in the second half of FY26, and IMPAL says it opened new branches and put in a new ERP system, the software that runs orders, stock and accounts, during FY26.</p><p><b>Unit economics.</b> Revenue or profit per branch, per dealer or per employee would show the economics best, but FinLit's file holds no branch, dealer or employee counts for either company, so these cannot be worked out here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">IMPAL</th><th class=\"kd-r\">JMA</th><th class=\"kd-r\">Total</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">221.7</td><td class=\"kd-r\">155.4</td><td class=\"kd-r\">377.1</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">16.7</td><td class=\"kd-r\">7.3</td><td class=\"kd-r\">–</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">4.7%</td><td class=\"kd-r\">6.4%</td></tr><tr><td>Other income</td><td class=\"kd-r\">16.9</td><td class=\"kd-r\">2.2</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">238.6</td><td class=\"kd-r\">157.6</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">27.7</td><td class=\"kd-r\">6.7</td><td class=\"kd-r\">34.4</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 587
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> traders earned revenue of ₹377.1 Cr, up 10.8% on Jul–Sep 2025, and net profit attributable to shareholders of ₹34.4 Cr, up 9.6%; both companies' profit rose.",
+   "body_html": "<p><b>The quarter's sums.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies, both with five quarters of results in FinLit's data, earned revenue from operations of ₹377.1 Cr in Jul–Sep 2026 against ₹340.4 Cr in Jul–Sep 2025, a rise of 10.8%. Their net profit attributable to shareholders was ₹34.4 Cr against ₹31.4 Cr, up 9.6%. Their combined operating margin was 6.4%, against 6.1% a year earlier. Year-on-year growth compares the same quarter a year apart and is the cleaner measure for this group, for the reason below.</p><p><b>Against the quarter before: a figure to set aside.</b> FinLit's sums also show revenue up 131.6% and profit up 330.0% on Apr–Jun 2026. Those growth rates are not real. They come from IMPAL's stored Apr–Jun 2026 result, revenue of ₹2.3 Cr and net profit of ₹0.2 Cr, which is wrong: IMPAL's own unaudited results for the quarter ended 30 June 2026, approved by its board on 30 Jul 2026 and filed with NSE, report a full quarter's revenue from operations, in line with its other quarters. The Apr–Jun 2026 sums of ₹162.8 Cr of revenue and ₹8.0 Cr of profit are therefore too low by almost all of IMPAL's quarter, and FinLit is correcting the stored figure. JMA alone, whose figures are complete, shows revenue down 3.2% on Apr–Jun 2026, from ₹160.5 Cr to ₹155.4 Cr.</p><p><b>Who grew and who fell.</b> Revenue and profit rose at both companies against a year earlier, and neither made a loss in any of the five quarters. IMPAL's revenue rose 11.6% and its net profit 8.5%; JMA's revenue rose 9.7% and its net profit 14.8%. The spread between them is small. IMPAL grew revenue faster; JMA grew profit faster. JMA's operating profit rose from ₹6.3 Cr to ₹7.3 Cr and its margin from 4.5% to 4.7%. IMPAL's operating profit rose from ₹14.6 Cr to ₹16.7 Cr and its margin from 7.3% to 7.5%, but its other income, larger than its operating profit, was almost flat at ₹16.9 Cr against ₹16.7 Cr, so its net profit grew more slowly than its revenue.</p><p><b>Seasonality.</b> Five quarters are too few to prove a pattern, but JMA's figures show one: its revenue was lowest in the Jul–Sep quarters, ₹141.7 Cr in 2025 and ₹155.4 Cr in 2026, and highest in Oct–Dec 2025 and Jan–Mar 2026, ₹168.6 Cr and ₹172.6 Cr. IMPAL's highest revenue in the period was in Oct–Dec 2025, ₹231.0 Cr. JMA's annual report ties its strong second half of FY26 to GST 2.0, so part of that peak may be that year's event rather than a season; the report does not say how much.</p><p><b>What management said.</b> JMA's annual report for FY26, filed with NSE on 31 Jul 2026, says increased competition hurt margins in the first half of the year, that its strategy to hold inventory helped in the second half, and that vehicle makers and parts makers are selling more in the aftermarket directly, which puts pressure on revenue and margins. IMPAL's annual report for FY26, filed on 27 Jun 2026, says it opened new branches in FY26 and expects demand for genuine aftermarket parts to sustain.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter's sums, both companies (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">340.4</td><td class=\"kd-r\">31.4</td><td class=\"kd-r\">6.1%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">399.6</td><td class=\"kd-r\">26.0</td><td class=\"kd-r\">7.0%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">383.3</td><td class=\"kd-r\">43.1</td><td class=\"kd-r\">7.3%</td></tr><tr><td>Apr–Jun 2026 (IMPAL's stored figure is wrong)</td><td class=\"kd-r\">162.8</td><td class=\"kd-r\">8.0</td><td class=\"kd-r\">5.5%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">377.1</td><td class=\"kd-r\">34.4</td><td class=\"kd-r\">6.4%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue by company and quarter (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">198.7</td><td class=\"kd-r\">231.0</td><td class=\"kd-r\">210.7</td><td class=\"kd-r\">2.3 (wrong)</td><td class=\"kd-r\">221.7</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">141.7</td><td class=\"kd-r\">168.6</td><td class=\"kd-r\">172.6</td><td class=\"kd-r\">160.5</td><td class=\"kd-r\">155.4</td></tr><tr><td>Total</td><td class=\"kd-r\">340.4</td><td class=\"kd-r\">399.6</td><td class=\"kd-r\">383.3</td><td class=\"kd-r\">162.8</td><td class=\"kd-r\">377.1</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 514
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IMPAL is worth ₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr at <span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span>× its last four quarters' profit and JMA ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr at <span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span>×; JMA earns the higher return on equity, 11.6% against 3.1%.",
+   "body_html": "<p><b>The leaders side by side.</b> The peer table holds the whole listed sub-industry, both companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a> is the larger by value, ₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and by revenue, ₹221.7 Cr in Jul–Sep 2026 against ₹155.4 Cr. <a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a> is the smaller, ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr, but on FinLit's figures it earns more on the money its shareholders have put in: a return on equity (ROE, profit over shareholders' funds) of 11.6% against IMPAL's 3.1%, and a return on capital employed (ROCE) of 15.5% against 3.4%. IMPAL's low returns sit beside a net profit that, in Jul–Sep 2026, owed as much to other income as to trading: its shareholders' funds are large compared with its trading profit, and it trades at about half of its book value (below). FinLit's stored balance sheet shows investments of ₹2,258.2 Cr out of IMPAL's total assets of ₹2,539.6 Cr on 31 Mar 2026.</p><p><b>Two figures that disagree.</b> The screener's stored operating margin for IMPAL, 12.9%, is well above the operating margin in IMPAL's quarterly and yearly results in FinLit's data, 7.5% in Jul–Sep 2026 and 7.6% in FY26. The stored figure is the data provider's own, of its own basis and date, and FinLit's file does not say how it is worked out, so this report uses the results-based margin everywhere except the peer table's screener column, where the provider's figure is shown and labelled. JMA's stored margin, 6.7%, is close to its results.</p><p><b>Share moves.</b> Between Jul–Sep 2025 and Jul–Sep 2026 IMPAL's revenue grew 11.6% and JMA's 9.7%, so IMPAL's share of the two companies' revenue edged up; over the five years FY22 to FY26 the order was the other way, with JMA's revenue growing 9.2% a year against IMPAL's 7.5%. By value, IMPAL is <span class=\"lv\" data-lv=\"c:IMPAL:share_of_value_pct:1\">85.0</span>% of the group and JMA <span class=\"lv\" data-lv=\"c:JMA:share_of_value_pct:1\">15.0</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; over the year JMA's share price moved <span class=\"lv\" data-lv=\"c:JMA:return_1y:1\">38.7</span>% and IMPAL's <span class=\"lv\" data-lv=\"c:IMPAL:return_1y:1\">1.9</span>% (prices of 21 Dec 2026).</p><p><b>The unlisted players.</b> Two unlisted parts distributors have published figures that FinLit could read from allowed sources. JMA Marketing, which JMA owns 93.16% of, had a turnover of ₹14,043.51 lakh in FY26, up from ₹12,394.06 lakh in FY25, and a profit after tax of ₹734.14 lakh, according to JMA's annual report for FY26. Its figures are already inside JMA's consolidated results, so they are never added to the listed figures. KRSV Innovative Auto Solutions, which trades as Koovers and has been wholly owned by Schaeffler India since 8 Sep 2023, supplies parts to aftermarket workshops; Schaeffler India's Integrated Annual Report 2024 shows its revenue at ₹1,581 million in 2024 and its share of profit or loss for the year ended 31 Dec 2024 at a loss of ₹295.0 million, with net assets of minus ₹360.2 million. Neither company has a share price, so neither has a market value, P/E or return. FinLit could not source figures for the larger unlisted family distributors from an allowed host, so they are left out.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table (values and multiples of 21 Dec 2026; ratios from FinLit's screener data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/E (last four quarters)</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Operating margin % (screener)</th><th class=\"kd-r\">Sales growth % (screener)</th><th class=\"kd-r\">1-year return %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:pb:2\">0.53</span></td><td class=\"kd-r\">3.1</td><td class=\"kd-r\">3.4</td><td class=\"kd-r\">12.9</td><td class=\"kd-r\">10.1</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:return_1y:1\">1.9</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:pb:2\">0.87</span></td><td class=\"kd-r\">11.6</td><td class=\"kd-r\">15.5</td><td class=\"kd-r\">6.7</td><td class=\"kd-r\">9.9</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:return_1y:1\">38.7</span></td></tr><tr><td>Median of both companies</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span></td><td class=\"kd-r\">7.4</td><td class=\"kd-r\">9.4</td><td class=\"kd-r\">9.8</td><td class=\"kd-r\">10.0</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1\">20.3</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted parts distributors (reported figures; no share price)</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Profit after tax</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>JMA Marketing Ltd</td><td>Jullundur Motor Agency (Delhi), 93.16%</td><td class=\"kd-r\">₹14,043.51 lakh</td><td class=\"kd-r\">₹734.14 lakh</td><td>FY26</td><td><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf\">JMA annual report FY26, pages 30 and 37</a></td></tr><tr><td>KRSV Innovative Auto Solutions (Koovers)</td><td>Schaeffler India, 100%</td><td class=\"kd-r\">₹1,581 million</td><td class=\"kd-r\">−₹295.0 million (share in profit or loss)</td><td>2024 (year ended 31 Dec 2024)</td><td><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/annual_reports/AR_26413_SCHAEFFLER_2024_2024_A_05042025112016.pdf\">Schaeffler India Integrated Annual Report 2024, pages 48 and 341</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 513
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Margins are thin and drifted down over five years: IMPAL's operating margin went from 9.1% in FY22 to 7.6% in FY26 and JMA's from 6.5% to 5.3%, while both companies' profit rose.",
+   "body_html": "<p><b>Margins over five years.</b> <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a>'s operating margin was 9.1% in FY22 and 8.8% in FY23, fell to 7.6% in FY24, and has stayed between 7.6% and 7.8% since. Its operating profit moved from ₹57 Cr in FY22 to ₹64 Cr in FY26, slower than its revenue. Its net profit attributable to shareholders rose faster, from ₹57 Cr to ₹97 Cr, because other income grew. <a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a>'s operating margin went from 6.5% in FY22 and 6.4% in FY23 to 5.5% in FY24, 5.2% in FY25 and 5.3% in FY26; its operating profit moved from ₹29 Cr to ₹33 Cr and its net profit from ₹24 Cr to ₹30 Cr. So at both companies revenue grew, margins narrowed, and profit still rose.</p><p><b>Five quarters of the leaders.</b> In the latest five quarters IMPAL's operating margin ran 7.3%, 7.7%, 8.1%, 7.7% and 7.5% (the Apr–Jun 2026 margin is worked out on the wrong stored figure and is not a reliable reading). Its quarterly net profit went ₹25.5 Cr, ₹17.2 Cr, ₹33.5 Cr, ₹0.2 Cr (wrong) and ₹27.7 Cr, swinging with other income. JMA's margin ran 4.5%, 6.0%, 6.3%, 5.5% and 4.7%, and its net profit ₹5.9 Cr, ₹8.8 Cr, ₹9.6 Cr, ₹7.8 Cr and ₹6.7 Cr, following its revenue.</p><p><b>Pricing power.</b> A distributor's prices are set mostly by the makers' list prices and by competition, and the margin history suggests limited room. JMA's annual report for FY26 says increased competition affected margins in the first half of the year and that gross profit will stay under pressure because vehicle makers and parts makers are selling more in the aftermarket directly; it says it was able to maintain gross margins over the year. FinLit's figures fit that account: JMA's operating margin was 4.5% in Jul–Sep 2025, rose to 6.0% and 6.3% in the next two quarters, and was back at 4.7% in Jul–Sep 2026. IMPAL's margin moved within 7.3% to 8.1% in the same quarters.</p><p><b>Inputs, energy and labour.</b> A trader's main cost is the parts it buys; JMA's annual report says raw material pricing turned erratic late in FY26 and that it expects higher prices in the fluids segment, which will raise the prices it pays its suppliers. FinLit's file does not split either company's costs into goods bought, staff, rent, power and freight, and holds no official price series for auto parts, so the effect of each cost on margins cannot be shown here. On energy, both annual reports describe saving measures at offices and branches, LED lighting and efficient equipment, and JMA a solar power installation at its head office; on labour, IMPAL's report gives its permanent staff and JMA's website its workforce, but neither count is in FinLit's data.</p><p><b>Entry barriers.</b> What protects a distributor is its appointments by the parts makers, its branch network and its credit relationships with dealers, not licences or plants. The annual reports show both sides. JMA Marketing's turnover rose to ₹14,043.51 lakh in FY26 after it won the supply rights of one key product in the Western region, its parent's annual report says, which shows how much a maker's appointment is worth. JMA's report also says many new players are entering the aftermarket and that vehicle makers and parts makers are selling there directly, which shows that the barrier is not high: a maker can choose another channel. Neither company's rights are exclusive in the figures FinLit has; IMPAL's report says Brakes India uses other distributors on the same terms as IMPAL.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by year (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">9.1</td><td class=\"kd-r\">8.8</td><td class=\"kd-r\">7.6</td><td class=\"kd-r\">7.8</td><td class=\"kd-r\">7.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">6.5</td><td class=\"kd-r\">6.4</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">5.2</td><td class=\"kd-r\">5.3</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit attributable to shareholders by year (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">57</td><td class=\"kd-r\">74</td><td class=\"kd-r\">73</td><td class=\"kd-r\">84</td><td class=\"kd-r\">97</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">24</td><td class=\"kd-r\">27</td><td class=\"kd-r\">26</td><td class=\"kd-r\">26</td><td class=\"kd-r\">30</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: operating margin and net profit attributable to shareholders</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">IMPAL margin %</th><th class=\"kd-r\">IMPAL profit (₹ Cr)</th><th class=\"kd-r\">JMA margin %</th><th class=\"kd-r\">JMA profit (₹ Cr)</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">7.3</td><td class=\"kd-r\">25.5</td><td class=\"kd-r\">4.5</td><td class=\"kd-r\">5.9</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">7.7</td><td class=\"kd-r\">17.2</td><td class=\"kd-r\">6.0</td><td class=\"kd-r\">8.8</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">8.1</td><td class=\"kd-r\">33.5</td><td class=\"kd-r\">6.3</td><td class=\"kd-r\">9.6</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">7.7 (wrong base)</td><td class=\"kd-r\">0.2 (wrong)</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">7.8</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">7.5</td><td class=\"kd-r\">27.7</td><td class=\"kd-r\">4.7</td><td class=\"kd-r\">6.7</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 586
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Neither trader borrows: both carry debt of 0.0 times equity in FinLit's data; JMA's ROCE is 15.5% and IMPAL's 3.4%.",
+   "body_html": "<p><b>Debt.</b> Both companies carry debt of 0.0 times their equity in FinLit's screener data, and the median across the two is 0.0. JMA's annual report for FY26 says plainly that it is a debt-free company. For a distributor this matters, because stock and credit to dealers have to be paid for; these two pay for them from their own funds and from the credit their suppliers give them, not from banks.</p><p><b>Returns on capital.</b> JMA's return on capital employed, operating profit over all the capital a company uses, is 15.5% and its return on equity 11.6%. IMPAL's are 3.4% and 3.1%. The difference is the size of the capital each uses for its trading profit: IMPAL's trading profit in FY26, ₹64 Cr, is small beside its shareholders' funds, which FinLit's figures put at about twice its market value (its P/B is <span class=\"lv\" data-lv=\"c:IMPAL:pb:2\">0.53</span> on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). FinLit's stored balance sheet shows investments of ₹2,258.2 Cr out of total assets of ₹2,539.6 Cr on 31 Mar 2026, and their dividends, interest and gains are its other income.</p><p><b>Working capital and cash.</b> For a distributor the balance sheet is mostly stock, money owed by dealers, and money owed to suppliers, and cash conversion, how much of the profit comes back as cash from operations, is the measure to read. FinLit's stored statements (consolidated, ₹ Cr) now give both companies' figures. In FY26, the year IMPAL earned a net profit of ₹97 Cr, its net cash from operating activities was ₹4.9 Cr, a cash conversion of 5.1%, down from 21.3% in FY25, 35.4% in FY24 and 42.5% in FY23; its inventory rose from ₹82.7 Cr to ₹97.0 Cr, its inventory days from 38 to 42, while its receivable days eased from 50 to 46 and its current liabilities, mostly money owed to suppliers, fell from ₹67.4 Cr to ₹36.7 Cr. JMA's net cash from operating activities was ₹11.4 Cr in FY26, a cash conversion of 38.4%, after an outflow of ₹2.0 Cr in FY25 (−7.8%); its inventory fell from ₹103.5 Cr to ₹99.4 Cr and its receivables from ₹96.8 Cr to ₹94.4 Cr, so its inventory days came down from 68 to 58 and its receivable days from 64 to 55. JMA's management discussion adds that working capital has increased considerably for the entire distribution chain because of higher prices and a larger range of products, and that its own policy is to hold inventory.</p><p><b>Capital spending.</b> Traders spend on branches, warehouses and systems rather than plants, and the stored cash flows show how little that takes. IMPAL's capital spending was ₹6.3 Cr in FY26, 0.8% of revenue, against ₹1.7 Cr (0.2%) in FY25, the year before it opened new branches and put in a new ERP system; its free cash flow was −₹1.3 Cr in FY26 after ₹16.1 Cr in FY25. IMPAL's stored capital spending for FY22 and FY23 is larger than those years' revenue, so FinLit withholds it as not the company's own figure. JMA spent ₹0.7 Cr in FY26, 0.1% of revenue, and its free cash flow was ₹10.7 Cr. Both companies paid dividends: IMPAL ₹37.4 Cr in FY26, its only financing cash flow, and JMA ₹4.7 Cr.</p><p><b>What the balance sheets hold.</b> On 31 Mar 2026 IMPAL's total assets were ₹2,539.6 Cr, of which investments were ₹2,258.2 Cr, against shareholders' equity of ₹2,308.2 Cr; inventory, receivables and cash together were a small part. Its other income comes from those investments, its FY26 accounts show, and its equity sits beside a trading (operating) profit of ₹64 Cr in FY26. JMA's total assets were ₹352.9 Cr, mostly current assets of ₹277.1 Cr, with investments of ₹6.2 Cr and equity of ₹274.7 Cr. FinLit's stored balance sheets do not state borrowings for either company, so no net debt is worked out; the screener's debt to equity of 0.0 is the figure used.</p><p><b>The sub-industry's own measures.</b> The measures that would judge a distributor best are revenue growth, gross margin, inventory days and receivables (the team's Quick view of 11 Dec 2026 names them) and, for the auto parts family, revenue by customer segment, export share and content per vehicle. They are Not read yet: the Industry KPI registry does not yet hold them for these companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance-sheet quality in FinLit's data (ratios as of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">3.1</td><td class=\"kd-r\">3.4</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:pb:2\">0.53</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:dividend_yield:1\">3.2</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">11.6</td><td class=\"kd-r\">15.5</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:pb:2\">0.87</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:dividend_yield:1\">0.0</span></td></tr><tr><td>Median of both companies</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">7.4</td><td class=\"kd-r\">9.4</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.6</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Stored statements, FY26 (consolidated, ₹ Cr; days and shares worked out from FinLit's stored rows)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Total assets</th><th class=\"kd-r\">Investments</th><th class=\"kd-r\">Inventory</th><th class=\"kd-r\">Receivables</th><th class=\"kd-r\">Operating cash flow</th><th class=\"kd-r\">Cash conversion %</th><th class=\"kd-r\">Capex % of revenue</th><th class=\"kd-r\">Receivable days</th><th class=\"kd-r\">Inventory days</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">2,539.6</td><td class=\"kd-r\">2,258.2</td><td class=\"kd-r\">97.0</td><td class=\"kd-r\">106.4</td><td class=\"kd-r\">4.9</td><td class=\"kd-r\">5.1</td><td class=\"kd-r\">0.8</td><td class=\"kd-r\">46</td><td class=\"kd-r\">42</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">352.9</td><td class=\"kd-r\">6.2</td><td class=\"kd-r\">99.4</td><td class=\"kd-r\">94.4</td><td class=\"kd-r\">11.4</td><td class=\"kd-r\">38.4</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">55</td><td class=\"kd-r\">58</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Cash conversion by year (net cash from operations as % of net profit, FinLit's stored statements)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\">−5.8</td><td class=\"kd-r\">42.5</td><td class=\"kd-r\">35.4</td><td class=\"kd-r\">21.3</td><td class=\"kd-r\">5.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\">47.9</td><td class=\"kd-r\">9.2</td><td class=\"kd-r\">46.5</td><td class=\"kd-r\">−7.8</td><td class=\"kd-r\">38.4</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 705
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Revenue has risen in every year in FinLit's data, IMPAL's from ₹628 Cr in FY22 to ₹837 Cr in FY26 and JMA's from ₹438 Cr to ₹622 Cr, on reach, range and the vehicles in use.",
+   "body_html": "<h3>Vehicles in use and their age</h3><p>The first driver is the number of vehicles that need parts. Both companies tie their demand to it: IMPAL's management discussion for FY26 expects demand for genuine aftermarket products to sustain on the increasing vehicle park, and JMA's expects more consumption of spare parts because buyers keep older vehicles longer as new ones cost more. FinLit's file holds no official count of vehicles in use or their age, so the driver is shown through the companies' revenue: neither company's yearly revenue fell between FY22 and FY26, and the two grew at 7.5% and 9.2% a year. The same reports name the counterweight: JMA says better roads and better parts are lengthening the time before a part needs replacing.</p><h3>Reach: branches and smaller towns</h3><p>A distributor grows by being closer to the dealers who buy. IMPAL's annual report says it opened new branches in FY26 and that it expects to keep growing because of its strong presence in smaller cities, towns and rural areas; its revenue rose from ₹789 Cr in FY25 to ₹837 Cr in FY26. JMA's report says it is opening outlets in tier-II and tier-III towns that it does not yet cover and adding products and lines; its revenue rose from ₹556 Cr to ₹622 Cr in the same year. FinLit's file does not hold branch counts as figures, so growth per branch cannot be measured.</p><h3>Range and the makers' appointments</h3><p>A distributor's range is the set of makers that appoint it. JMA's website lists principals from the TVS, Rane and Anand groups and others (page read 21 Dec 2026); IMPAL's report says it represents leading manufacturers of the Indian automobile industry, among them Brakes India of its own TSF group. Winning or losing one maker's line moves revenue: JMA's report says JMA Marketing's FY26 turnover of ₹14,043.51 lakh, up from ₹12,394.06 lakh, came after it won the supply rights of one key product in the Western region. The history of the period shows the cycle in miniature: when JMA's revenue rose from ₹438 Cr in FY22 to ₹503 Cr in FY23, its margin held at 6.4%; when growth slowed in FY24 and FY25 its margin fell to 5.5% and 5.2%.</p><h3>Technology, competition and the makers' own channels</h3><p>The way parts reach workshops is changing, and the filings show three forms of it. JMA says vehicle makers and parts makers are expanding their own aftermarket sales and that more players are entering, which puts pressure on distributors' revenue and margins; its operating margin fell from 6.5% in FY22 to 5.3% in FY26. JMA has built a mobile application through which its sales staff see prices, stock and dues and book orders, and IMPAL put in a new ERP system in FY26. A newer model sells parts to workshops online: Koovers, owned by the listed parts maker Schaeffler India, supplies workshops through hubs and dark stores and reported revenue of ₹1,581 million in 2024, at a loss of ₹295.0 million (Schaeffler India's Integrated Annual Report 2024).</p><h3>Deals in the group</h3><p>Three dated corporate actions shaped the group. IMPAL merged its wholly owned subsidiary CAPL Motor Parts into itself under a scheme that the National Company Law Tribunal, Chennai approved on 20 Dec 2024, with effect from 1 April 2023, and restated its FY24 accounts for it (IMPAL annual report FY26). Schaeffler India bought all of Koovers on 8 Sep 2023 (Schaeffler India annual report 2024). JMA ran a share buyback in late 2026: its buyback page lists the outcome of the board meeting of 12 Nov 2026, a post-buyback public announcement of 9 Dec 2026 and the extinguishment of the bought-back shares on 11 Dec 2026 (page read 21 Dec 2026). FinLit's shareholding data show JMA's promoter holding at 53.98% in Dec 2026 against 51.0% in Sep 2026.</p><p><b>The world.</b> Neither company reports exports or imports in the figures FinLit holds, and FinLit's file holds no global price or peer series for parts distribution, so the report does not compare these companies with traders abroad.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 672
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "JMA's annual report ties its stronger second half of FY26 to GST 2.0, which cut the GST on most of its products; its revenue rose from ₹141.7 Cr in Jul–Sep 2025 to ₹172.6 Cr in Jan–Mar 2026.",
+   "body_html": "<p><b>Taxes on parts.</b> The tax that touches a parts trader most is GST, charged at each sale from maker to distributor to dealer to customer. JMA's annual report for FY26 says that with the implementation of GST 2.0, the GST on most products was reduced, so quality parts became more affordable for the end customer, and that the second half of the year after the change was much better than the first. JMA's revenue was ₹141.7 Cr in Jul–Sep 2025, ₹168.6 Cr in Oct–Dec 2025 and ₹172.6 Cr in Jan–Mar 2026. FinLit's file does not hold the GST Council's rates for auto parts or the date of the change, and they are left out here rather than quoted from memory; the GST Council's own notifications are the source to read.</p><p><b>Rules for listed companies.</b> Both companies follow SEBI's Listing Obligations and Disclosure Requirements Regulations, 2015: JMA publishes its buyback papers under Regulation 46 of those regulations on its website (page read 21 Dec 2026). JMA's annual report says that, under SEBI's notification of 9 May 2018, JMA Marketing has been treated as its material subsidiary from 1 April 2019 onward, and that brings it under the listed company's governance rules. Both companies publish the salient figures of any subsidiary in Form AOC-1 under the Companies Act, 2013; IMPAL's FY26 report says it has no subsidiary, joint venture or associate, so it files none.</p><p><b>Mergers and buybacks.</b> Mergers of group companies go through the National Company Law Tribunal: IMPAL's merger with CAPL Motor Parts was approved by its Chennai bench on 20 Dec 2024. A buyback by tender offer, as JMA's in 2026, is made under SEBI's buyback rules: the company offers to buy shares from all holders in proportion to their holdings on a record date, and the bought shares are cancelled (extinguished), which raises the share of every holder who did not sell.</p><p><b>Vehicle and parts rules.</b> The team's Quick view of 11 Dec 2026 lists the rules that shape replacement demand: auto policy and vehicle scrappage (Ministry of Road Transport and Highways), the auto industry's schemes (Ministry of Heavy Industries), and parts quality rules (Bureau of Indian Standards). FinLit's file holds no dated measure from these ministries that is aimed at parts distributors.</p><p><b>Schemes.</b> The central scheme for this industry is the Production Linked Incentive (PLI) scheme for automobiles and auto components: the Union Cabinet approved it on 15 Sep 2021 with a budgetary outlay of ₹25,938 crore for the five years FY2022-23 to FY2026-27, to boost the manufacturing of advanced automotive technology products, with the focus on battery electric and hydrogen fuel cell vehicles (Ministry of Heavy Industries, page read 21 Dec 2026). It pays incentives on manufacturing, so traders that make nothing are not its beneficiaries; it touches them only through the parts their principals make. No scheme aimed at distributors is on the ministries' pages FinLit read.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that touch the traders</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th><th>Source</th></tr></thead><tbody><tr><td>GST 2.0: GST on most of JMA's products reduced</td><td>FY26 (date not in FinLit's file)</td><td>Buyers of parts; JMA reports a stronger second half of FY26</td><td><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf\">JMA annual report FY26</a></td></tr><tr><td>Scheme of amalgamation of CAPL Motor Parts into IMPAL</td><td>NCLT order 20 Dec 2024; effective 1 April 2023</td><td>IMPAL; FY24 accounts restated</td><td><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/IMPAL_27062026162310_IMPALANNUALREPORT2026SD.pdf\">IMPAL annual report FY26</a></td></tr><tr><td>JMA Marketing treated as a material subsidiary (SEBI notification of 9 May 2018)</td><td>From 1 April 2019</td><td>JMA and JMA Marketing</td><td><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf\">JMA annual report FY26</a></td></tr><tr><td>JMA share buyback (tender offer)</td><td>Board 12 Nov 2026; shares extinguished 11 Dec 2026</td><td>JMA's holders; promoter share 53.98% in Dec 2026</td><td><a class=\"kd-lk2\" href=\"https://www.jmaindia.com/buy-back.php\">JMA buyback page</a></td></tr><tr><td>SEBI Listing Obligations and Disclosure Requirements Regulations</td><td>2015</td><td>Both listed companies</td><td><a class=\"kd-lk2\" href=\"https://www.jmaindia.com/buy-back.php\">JMA buyback page (Regulation 46)</a></td></tr><tr><td>PLI scheme for automobiles and auto components, outlay ₹25,938 crore</td><td>Approved 15 Sep 2021; FY2022-23 to FY2026-27</td><td>Parts and vehicle makers; not traders</td><td><a class=\"kd-lk2\" href=\"https://heavyindustries.gov.in/pli-scheme-automobile-and-auto-component-industry\">Ministry of Heavy Industries</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 482
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:companies:0\">2</span> traders is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.7</span>× their last four quarters' profit and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span>×; IMPAL trades at <span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span>× and JMA at <span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span>× (prices of 21 Dec 2026).",
+   "body_html": "<p><b>Multiples.</b> On <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a> trades at <span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span> times its last four quarters' net profit attributable to shareholders and <a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a> at <span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span> times; the median P/E across the 2 companies in FinLit's data of 21 Dec 2026 with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.7</span>×. IMPAL's P/E needs a caution: its four-quarter profit of ₹78.53 Cr includes the wrong Apr–Jun 2026 figure of ₹0.2 Cr, so the profit is understated and the P/E overstated until the stored quarter is corrected. JMA's four-quarter profit, ₹32.9 Cr, is complete.</p><p><b>Against book value.</b> Both trade below their book value, the shareholders' funds in their accounts: IMPAL at <span class=\"lv\" data-lv=\"c:IMPAL:pb:2\">0.53</span> times and JMA at <span class=\"lv\" data-lv=\"c:JMA:pb:2\">0.87</span> times (prices of 21 Dec 2026); the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span>×. The figures sit beside the returns: JMA, with a return on equity of 11.6%, trades at a higher multiple of book than IMPAL with 3.1%. FinLit describes these multiples and makes no judgement on them.</p><p><b>Growth beside the multiples.</b> Over the four years FY22 to FY26 IMPAL's revenue grew 7.5% a year and its net profit attributable to shareholders from ₹57 Cr to ₹97 Cr; JMA's revenue grew 9.2% a year and its profit from ₹24 Cr to ₹30 Cr. FinLit's file holds no earlier multiples for these companies, so the report does not compare today's P/E with their own history.</p><p><b>Dividends.</b> IMPAL's dividend yield is <span class=\"lv\" data-lv=\"c:IMPAL:dividend_yield:1\">3.2</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; FinLit's data show a yield of <span class=\"lv\" data-lv=\"c:JMA:dividend_yield:1\">0.0</span>% for JMA, which returned money through a buyback in 2026. The median yield across the two is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.6</span>%.</p><p><b>Index and breadth.</b> Both companies' shares rose over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies worth ₹100 Cr or more with a one-year return rose. JMA's rose <span class=\"lv\" data-lv=\"c:JMA:return_1y:1\">38.7</span>% and IMPAL's <span class=\"lv\" data-lv=\"c:IMPAL:return_1y:1\">1.9</span>%, and the median one-year move was <span class=\"lv\" data-lv=\"a:median_return_1y:1\">20.3</span>%. Over three months JMA's moved <span class=\"lv\" data-lv=\"c:JMA:ret_3m:1s\">+19.3</span>% and IMPAL's <span class=\"lv\" data-lv=\"c:IMPAL:ret_3m:1s\">−0.9</span>%; over six months <span class=\"lv\" data-lv=\"c:JMA:ret_6m:1s\">+12.2</span>% and <span class=\"lv\" data-lv=\"c:IMPAL:ret_6m:1s\">−2.4</span>%. IMPAL is <span class=\"lv\" data-lv=\"c:IMPAL:pct_from_high:1\">15.8</span>% below its high of the past year and JMA <span class=\"lv\" data-lv=\"c:JMA:pct_from_high:1\">7.9</span>% (prices of 21 Dec 2026).</p><p><b>Ownership.</b> JMA's promoters held 53.98% of its shares in Dec 2026, up 2.98 points from 51.0% in Sep 2026; foreign institutions held 0.05% and domestic institutions 0.01% in both quarters, and retail and other holders 45.97%, down from 48.95%. The rise in the promoters' share came in the quarter of JMA's buyback, in which bought-back shares were extinguished on 11 Dec 2026; FinLit's data do not record which holders sold into it. IMPAL's Dec 2026 shareholding filing is not yet in FinLit's data (its latest is Sep 2026). Neither company has a promoter pledge on file for Dec 2026. Mutual funds alone are not in FinLit's data yet; the domestic institutions' figure holds them with insurers, banks and pension funds.</p><p><b>Fund flows.</b> NSDL reports foreign portfolio investment by sector only, so the figures here are those of the whole Automobile and Auto Components sector, of which these two companies are a very small part. Foreign portfolio investors bought a net ₹4,310 Cr of the sector's shares in the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 3 fortnights and selling in 3, and held ₹5,63,158 Cr of them on 15 Dec 2026, ₹64,863 Cr more than on 30 Sep 2026, a change that includes price moves. No official source reports domestic institutions' flows by sector.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/E (last four quarters)</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield %</th><th class=\"kd-r\">1-year return %</th><th class=\"kd-r\">3-month return %</th><th class=\"kd-r\">Below the year's high %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:pb:2\">0.53</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:dividend_yield:1\">3.2</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:return_1y:1\">1.9</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:ret_3m:1s\">−0.9</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:IMPAL:pct_from_high:1\">15.8</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:pb:2\">0.87</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:dividend_yield:1\">0.0</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:return_1y:1\">38.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:ret_3m:1s\">+19.3</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JMA:pct_from_high:1\">7.9</span></td></tr><tr><td>Median of both companies</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">0.7</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">1.6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1\">20.3</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership of JMA (% of shares, shareholding pattern)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Sep 2026</th><th class=\"kd-r\">Dec 2026</th><th class=\"kd-r\">Change (points)</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">51.0</td><td class=\"kd-r\">53.98</td><td class=\"kd-r\"><span class=\"kd-up\">+2.98</span></td></tr><tr><td>Foreign institutions (FII/FPI)</td><td class=\"kd-r\">0.05</td><td class=\"kd-r\">0.05</td><td class=\"kd-r\">0.0</td></tr><tr><td>Domestic institutions (DII)</td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">0.0</td></tr><tr><td>Retail and others</td><td class=\"kd-r\">48.95</td><td class=\"kd-r\">45.97</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.98</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Foreign portfolio flows into the Automobile and Auto Components sector (NSDL, ₹ Cr)</caption><thead><tr><th>Fortnight</th><th class=\"kd-r\">Net investment</th><th class=\"kd-r\">Holdings at the end</th></tr></thead><tbody><tr><td>16–30 Sep 2026</td><td class=\"kd-r\"><span class=\"kd-dn\">−3,542</span></td><td class=\"kd-r\">4,98,295</td></tr><tr><td>1–15 Oct 2026</td><td class=\"kd-r\"><span class=\"kd-dn\">−6,533</span></td><td class=\"kd-r\">4,77,593</td></tr><tr><td>16–31 Oct 2026</td><td class=\"kd-r\"><span class=\"kd-dn\">−1,098</span></td><td class=\"kd-r\">4,74,488</td></tr><tr><td>1–15 Nov 2026</td><td class=\"kd-r\"><span class=\"kd-up\">+7,551</span></td><td class=\"kd-r\">5,29,709</td></tr><tr><td>16–30 Nov 2026</td><td class=\"kd-r\"><span class=\"kd-up\">+6,223</span></td><td class=\"kd-r\">5,52,785</td></tr><tr><td>1–15 Dec 2026</td><td class=\"kd-r\"><span class=\"kd-up\">+1,709</span></td><td class=\"kd-r\">5,63,158</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 577
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The risks show first in thin margins: JMA's operating margin fell to 4.7% in Jul–Sep 2026 from 6.3% in Jan–Mar 2026, and IMPAL's profit leans on other income of ₹16.9 Cr a quarter.",
+   "body_html": "<h3>Makers selling direct and new entrants</h3><p>JMA's annual report for FY26 names the largest risk itself: vehicle makers are pushing their own branded parts in the aftermarket and parts makers are selling there directly, while new players enter, so demand is tilting away from independent distributors and gross margins stay under pressure. It shows in JMA's margin, 6.5% in FY22 and 5.3% in FY26. JMA is the more exposed of the two by margin, at 4.7% in Jul–Sep 2026 against IMPAL's 7.5%; a maker taking a line away would hit either company's revenue directly.</p><h3>Bad debts and working capital</h3><p>Distributors give credit to the garages and retailers they supply, and the Quick view of 11 Dec 2026 lists bad debts as the first risk, with cash as the number that would show it early. JMA says working capital has risen across the distribution chain because of higher prices and a wider range. FinLit's stored statements show JMA waiting longer for its money, 55 receivable days in FY26 against IMPAL's 46, and holding more stock, 58 inventory days against 42; both have no debt (0.0 times equity), so a squeeze would fall on their own funds rather than on lenders.</p><h3>Excess stock and price swings</h3><p>Holding stock wins orders but ties up money and can lose value. JMA says its policy of holding inventory helped in the second half of FY26, and that erratic raw material prices late in the year will affect FY27 sales and dealers' ability to hold stock. JMA's quarterly profit moved from ₹9.6 Cr in Jan–Mar 2026 to ₹6.7 Cr in Jul–Sep 2026 as its margin fell, which shows how quickly a thin margin passes changes through to profit.</p><h3>Dependence on other income</h3><p>IMPAL's net profit depends on income outside trading: its other income was ₹16.9 Cr in Jul–Sep 2026 against operating profit of ₹16.7 Cr, and when other income was ₹6.0 Cr in Oct–Dec 2025 its net profit was ₹17.2 Cr, against ₹33.5 Cr in the next quarter with other income of ₹17.7 Cr. IMPAL's FY26 cash flow statement shows it comes from dividends, interest on deposits and gains on mutual fund and other investments, so it moves with markets and rates; a fall in it would show in IMPAL's profit far more than a fall in trading.</p><h3>Small size and data gaps</h3><p>With the group worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,524</span> Cr and JMA ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, results and share prices can swing widely: JMA's share price moved <span class=\"lv\" data-lv=\"c:JMA:return_1y:1\">38.7</span>% in a year. Each median here rests on two companies, so one company's figure moves it. And one wrong stored quarter, IMPAL's Apr–Jun 2026, changes the group's quarter-on-quarter growth and IMPAL's P/E; readers checking a figure can read the companies' own filings, linked in the method.</p><h3>Interest rates and the rupee</h3><p>Neither company borrows: both carry debt of 0.0 times equity, so a rise in interest rates does not raise their costs through loans. Rates reach IMPAL the other way, through its other income: its FY26 accounts show that income coming from interest on bank deposits, dividends and gains on mutual fund and other investments, which move with interest rates and markets. Neither company reports foreign-currency debt or imports in the figures FinLit holds, and FinLit's file holds no RBI or FBIL series for this report, so exposure to the rupee is not measured.</p><h3>Sustainability disclosures</h3><p>IMPAL's annual report for FY26, filed on 27 Jun 2026, says it is not required to furnish a Business Responsibility and Sustainability Report (BRSR); JMA's report for FY26, filed on 31 Jul 2026, describes energy saving in its offices and a solar power installation that meets part of its power needs. Neither company publishes BRSR operating measures that FinLit holds, such as emissions or energy use.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 629
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The next figures to read are the Oct–Dec 2026 results of both traders, IMPAL's corrected Apr–Jun 2026 quarter and its Dec 2026 shareholding; JMA's Oct–Dec 2025 revenue of ₹168.6 Cr is the comparison.",
+   "body_html": "<p>What to read next, and why. None of it is a forecast; each item says which number would show where the traders are heading.</p><ul><li><b>Oct–Dec 2026 results.</b> Both companies' results for the quarter after Jul–Sep 2026. JMA's revenue was ₹168.6 Cr and IMPAL's ₹231.0 Cr in Oct–Dec 2025, the quarter after GST 2.0, so this quarter shows whether that level held a year on.</li><li><b>IMPAL's corrected Apr–Jun 2026 quarter.</b> Once FinLit's stored figure matches IMPAL's filing, the group's Apr–Jun 2026 sums, the quarter-on-quarter growth and IMPAL's four-quarter P/E change.</li><li><b>Operating margins.</b> JMA's at 4.7% and IMPAL's at 7.5% in Jul–Sep 2026: the first sign of the competition both reports describe.</li><li><b>IMPAL's other income.</b> ₹16.9 Cr in Jul–Sep 2026; its swings move IMPAL's profit more than trading does.</li><li><b>Shareholding.</b> IMPAL's Dec 2026 pattern, not yet in FinLit's data, and JMA's next filing after the buyback that took its promoters to 53.98%.</li><li><b>Annual reports for FY27.</b> JMA Marketing's turnover after FY26's ₹14,043.51 lakh, and Schaeffler India's report for Koovers.</li></ul><p>Their annual reports say both companies follow SEBI's Prohibition of Insider Trading Regulations of 2015; but the insider trades and substantial acquisitions they disclose to the exchanges are not in FinLit's data yet, so they are not tracked here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results (both companies)</td><td>Revenue and margin against Oct–Dec 2025 (JMA ₹168.6 Cr, IMPAL ₹231.0 Cr)</td><td>With the companies' quarterly filings after Dec 2026</td></tr><tr><td>IMPAL Apr–Jun 2026, corrected in FinLit's data</td><td>Fixes the group's quarter sums and IMPAL's P/E</td><td>When FinLit's stored result is corrected</td></tr><tr><td>Operating margins</td><td>Competition from makers selling direct</td><td>Each quarter</td></tr><tr><td>IMPAL other income</td><td>Larger than IMPAL's operating profit in Jul–Sep 2026</td><td>Each quarter</td></tr><tr><td>Shareholding patterns</td><td>Promoter and institutional holdings after JMA's buyback</td><td>Dec 2026 filings</td></tr><tr><td>FY27 annual reports</td><td>Unlisted JMA Marketing and Koovers figures</td><td>When the FY27 annual reports are published</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 206
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India Motor Parts &amp; Accessories (₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr) and Jullundur Motor Agency (Delhi) (₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr) are the sub-industry's two listed companies; JMA Marketing and Koovers are the unlisted distributors with published figures.",
+   "body_html": "<p>Both listed companies of the sub-industry are profiled here, with every figure FinLit holds for them, followed by the two unlisted distributors whose figures FinLit could read from allowed sources. The sub-industry has 2 companies in FinLit's data of 21 Dec 2026, fewer than the fifteen the standard profiles, so there are no further listed companies to name.</p><h3><a class=\"kd-lk2\" href=\"/stocks/IMPAL\">India Motor Parts &amp; Accessories</a></h3><p><b>What it does.</b> IMPAL, based in Chennai, was incorporated as a distributor of automobile spare parts for the Indian aftermarket and belongs to the TSF group, the T.S. Santhanam branch of the former TVS group, its annual report for FY26 says. It sells the parts of leading Indian manufacturers through branches across the country; most of its suppliers are original equipment manufacturers, among them Brakes India of its own group, and it reports a single business segment. It merged its subsidiary CAPL Motor Parts into itself under an NCLT order of 20 Dec 2024 and has no subsidiary now.</p><p><b>Latest quarter.</b> In Jul–Sep 2026 IMPAL earned revenue of ₹221.7 Cr, up 11.6% on a year earlier, an operating profit of ₹16.7 Cr (margin 7.5%), other income of ₹16.9 Cr and net profit attributable to shareholders of ₹27.7 Cr, up 8.5%. Its total income was ₹238.6 Cr, up 10.8%. FinLit's stored Apr–Jun 2026 quarter (revenue ₹2.3 Cr) is wrong; its own filing of 30 Jul 2026 shows a full quarter.</p><p><b>Five years.</b> Revenue rose every year, from ₹628 Cr in FY22 to ₹708 Cr, ₹725 Cr, ₹789 Cr and ₹837 Cr in FY26, 7.5% a year. Operating profit moved between ₹55 Cr and ₹64 Cr and the operating margin from 9.1% to 7.6%; net profit rose from ₹57 Cr to ₹97 Cr.</p><p><b>Ratios and price.</b> Worth ₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:IMPAL:share_of_value_pct:1\">85.0</span>% of the group's value, IMPAL trades at <span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span> times its last four quarters' profit (a profit of ₹78.53 Cr that includes the wrong quarter) and <span class=\"lv\" data-lv=\"c:IMPAL:pb:2\">0.53</span> times book. Its ROE is 3.1%, its ROCE 3.4%, it has no debt and a dividend yield of <span class=\"lv\" data-lv=\"c:IMPAL:dividend_yield:1\">3.2</span>%. Its share price moved <span class=\"lv\" data-lv=\"c:IMPAL:return_1y:1\">1.9</span>% in a year, <span class=\"lv\" data-lv=\"c:IMPAL:ret_3m:1s\">−0.9</span>% in three months and <span class=\"lv\" data-lv=\"c:IMPAL:ret_6m:1s\">−2.4</span>% in six, and it is <span class=\"lv\" data-lv=\"c:IMPAL:pct_from_high:1\">15.8</span>% below its high of the past year (prices of 21 Dec 2026).</p><p><b>What stands out.</b> A steady, debt-free distributor whose profit leans on other income: in three of the four quarters with correct figures (Jul–Sep 2025, Jan–Mar 2026 and Jul–Sep 2026) other income was larger than operating profit. Its shareholding for Dec 2026 is not yet in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/IMPAL\">IMPAL's company report</a>.</p><h3><a class=\"kd-lk2\" href=\"/stocks/JMA\">Jullundur Motor Agency (Delhi)</a></h3><p><b>What it does.</b> JMA, based in Gurgaon, describes itself on its website as one of the largest distribution companies in India's independent aftermarket, dealing only in original-equipment and premium-quality brands across engine, steering and suspension, brake and friction, clutch and transmission, bearing and chassis parts (page read 21 Dec 2026). Its principals include TVS, Rane and Anand group companies, Schaeffler India, Gabriel India and Banco Products. It owns 93.16% of JMA Marketing, a parts distributor in other regions, and reports one segment, automobile parts and accessories in India.</p><p><b>Latest quarter.</b> In Jul–Sep 2026 JMA earned revenue of ₹155.4 Cr, up 9.7% on a year earlier and down 3.2% on Apr–Jun 2026, an operating profit of ₹7.3 Cr (margin 4.7%), other income of ₹2.2 Cr and net profit attributable to shareholders of ₹6.7 Cr, up 14.8%. Its total income was ₹157.6 Cr.</p><p><b>Five years.</b> Revenue rose from ₹438 Cr in FY22 to ₹503 Cr, ₹534 Cr, ₹556 Cr and ₹622 Cr in FY26, 9.2% a year. Operating profit moved between ₹29 Cr and ₹33 Cr, and the operating margin from 6.5% to 5.3%; net profit rose from ₹24 Cr to ₹30 Cr.</p><p><b>Ratios and price.</b> Worth ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:JMA:share_of_value_pct:1\">15.0</span>% of the group's value, JMA trades at <span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span> times its last four quarters' profit of ₹32.9 Cr and <span class=\"lv\" data-lv=\"c:JMA:pb:2\">0.87</span> times book. Its ROE is 11.6% and ROCE 15.5%, it has no debt, and FinLit's data show a dividend yield of <span class=\"lv\" data-lv=\"c:JMA:dividend_yield:1\">0.0</span>%. Its share price moved <span class=\"lv\" data-lv=\"c:JMA:return_1y:1\">38.7</span>% in a year, <span class=\"lv\" data-lv=\"c:JMA:ret_3m:1s\">+19.3</span>% in three months and <span class=\"lv\" data-lv=\"c:JMA:ret_6m:1s\">+12.2</span>% in six, and it is <span class=\"lv\" data-lv=\"c:JMA:pct_from_high:1\">7.9</span>% below its high of the past year (prices of 21 Dec 2026).</p><p><b>What stands out.</b> Lower margins than IMPAL but higher returns on capital, a profit that comes almost wholly from trading, and a buyback in late 2026 after which its promoters held 53.98%, up from 51.0% in Sep 2026. Its management names makers selling direct as the main pressure on margins. <a class=\"kd-lk2\" href=\"/stocks/JMA\">JMA's company report</a>.</p><h3>JMA Marketing Ltd (unlisted)</h3><p>JMA Marketing distributes auto spare parts in different regions of India and is 93.16% owned by JMA, which treats it as a material subsidiary. In FY26 its turnover was ₹14,043.51 lakh, up from ₹12,394.06 lakh in FY25, and its profit after tax ₹734.14 lakh; its total equity was ₹5,612.64 lakh on 31 Mar 2026. JMA's annual report says the growth came after it won the supply rights of one key product in the Western region. It has no share price, and its figures are already inside JMA's consolidated results, so they are never added to the group's listed sums. Source: <a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf\">JMA annual report FY26, pages 30, 37 and 128</a>.</p><h3>KRSV Innovative Auto Solutions, Koovers (unlisted)</h3><p>Koovers supplies spare parts to automotive aftermarket workshops through an online platform, hubs and dark stores, and has been wholly owned by the listed parts maker Schaeffler India since 8 Sep 2023. Schaeffler India's Integrated Annual Report 2024 shows its revenue at ₹1,581 million in 2024; for the year ended 31 Dec 2024 its share of profit or loss in Schaeffler India's consolidated accounts was a loss of ₹295.0 million and its net assets minus ₹360.2 million. It is the clearest case in the filings of the new channel that the listed traders' reports describe, a parts maker owning its own route to the workshop. It has no share price. Source: <a class=\"kd-lk2\" href=\"https://archives.nseindia.com/annual_reports/AR_26413_SCHAEFFLER_2024_2024_A_05042025112016.pdf\">Schaeffler India Integrated Annual Report 2024, pages 48 and 341</a>.</p><p><b>Not covered.</b> Other unlisted distributors, including the family-owned groups of the trade, did not have figures FinLit could read from an allowed source (their annual reports on their own sites, an offer document, or a regulator's or industry body's table), so they are left out rather than estimated.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1062
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report.",
+   "body_html": "<details><summary>Which listed companies trade auto parts in India?</summary><p>FinLit's data hold two: India Motor Parts &amp; Accessories (IMPAL), worth ₹<span class=\"lv\" data-lv=\"c:IMPAL:market_cap:0g\">1,296</span> Cr, and Jullundur Motor Agency (Delhi) (JMA), worth ₹<span class=\"lv\" data-lv=\"c:JMA:market_cap:0g\">228</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Both buy parts from manufacturers and sell them to dealers and workshops in the replacement market.</p></details><details><summary>How did they do in the latest quarter?</summary><p>In Jul–Sep 2026 their combined revenue was ₹377.1 Cr, up 10.8% on a year earlier, and their net profit attributable to shareholders ₹34.4 Cr, up 9.6%. IMPAL's revenue rose 11.6% and JMA's 9.7%; both companies' profit rose.</p></details><details><summary>Why does IMPAL's profit exceed its operating profit?</summary><p>Because of other income. In Jul–Sep 2026 IMPAL's operating profit was ₹16.7 Cr and its other income ₹16.9 Cr, giving a net profit of ₹27.7 Cr. Its FY26 accounts show the other income coming from dividends, interest on bank deposits and gains on mutual fund and other investments.</p></details><details><summary>Why does the group's revenue look like it jumped 131.6% on the quarter before?</summary><p>It did not. FinLit's stored Apr–Jun 2026 result for IMPAL, revenue of ₹2.3 Cr, is wrong; IMPAL's own filing shows a full quarter. Year-on-year growth, 10.8% for revenue, is the figure to read until the stored quarter is corrected.</p></details><details><summary>What do the two trade at, and do they pay dividends?</summary><p>IMPAL trades at <span class=\"lv\" data-lv=\"c:IMPAL:pe_ttm:1\">16.5</span>× and JMA at <span class=\"lv\" data-lv=\"c:JMA:pe_ttm:1\">6.9</span>× their last four quarters' profit; the median is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">11.7</span>× (prices of 21 Dec 2026). IMPAL's dividend yield is <span class=\"lv\" data-lv=\"c:IMPAL:dividend_yield:1\">3.2</span>%; JMA's is <span class=\"lv\" data-lv=\"c:JMA:dividend_yield:1\">0.0</span>% in FinLit's data, and JMA returned money through a buyback in 2026.</p></details><details><summary>Who owns JMA, and did the promoters' stake change?</summary><p>JMA's promoters held 53.98% in Dec 2026, up from 51.0% in Sep 2026, the quarter in which its bought-back shares were extinguished (11 Dec 2026). Foreign institutions held 0.05% and domestic institutions 0.01%; no promoter pledge is on file for Dec 2026.</p></details><details><summary>Are there big unlisted parts distributors?</summary><p>Two have published figures FinLit could read. JMA Marketing, 93.16% owned by JMA, had a turnover of ₹14,043.51 lakh in FY26; Koovers, owned by Schaeffler India, reported revenue of ₹1,581 million in 2024. Others publish no figures on an allowed source.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 363
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms used in this report, in plain words.",
+   "body_html": "<dl><dt>Aftermarket</dt><dd>Replacement parts and service sold after a vehicle is bought, as opposed to parts fitted when it is made.</dd><dt>Distributor (parts trader)</dt><dd>A company appointed by parts makers to stock their parts and sell them to dealers, retailers and workshops.</dd><dt>Original equipment manufacturer (OEM)</dt><dd>A vehicle maker, or a parts maker supplying a vehicle maker's assembly line.</dd><dt>Principal</dt><dd>A parts maker whose products a distributor sells.</dd><dt>Vehicle park</dt><dd>The number of vehicles in use, which drives the need for replacement parts.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue from operations.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends and gains; not part of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after minority interests; the basis earnings per share is quoted on.</dd><dt>P/E (last four quarters)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd><dt>P/B, ROE and ROCE</dt><dd>Market value over book value; profit over shareholders' funds; operating profit over all the capital a company uses, debt included.</dd><dt>Buyback (tender offer)</dt><dd>A company buying its own shares from holders in proportion to their holdings on a record date; the bought shares are cancelled.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 211
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; statements and unlisted figures from the companies' annual reports filed with NSE; sector flows from NSDL.",
+   "body_html": "<ul><li><b>Companies.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">2</span> companies FinLit's classification table (NSE Indices, July 2023) places in the Trading - Auto Components sub-industry of the Auto Components industry: India Motor Parts &amp; Accessories (IMPAL) and Jullundur Motor Agency (Delhi) (JMA). Market values and ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; quarterly results to Jul–Sep 2026 and yearly results to FY26. Both are worth ₹100 Cr or more, so every median and rose/fell count is across these two, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash, dividends and gains, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. Neither company is a bank. The screener's stored operating margin and sales growth (the peer table's screener columns) are the data provider's own figures and can differ from the results-based figures used elsewhere.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. JMA's consolidated figures include its 93.16% subsidiary JMA Marketing.</li><li><b>P/E</b> is the market value divided by the last four quarters' net profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), for each company and for the median, across the 2 companies in FinLit's data of 21 Dec 2026 with four quarters of results and a profit. The screener's own stored P/E is not used (for JMA it differs by 7.6%).</li><li><b>A wrong stored quarter.</b> FinLit's stored Apr–Jun 2026 result for IMPAL (revenue ₹2.3 Cr, net profit ₹0.2 Cr, other income ₹0.1 Cr) does not match IMPAL's own unaudited results for the quarter ended 30 June 2026, which show a full quarter's trading. It is reported for correction. Until then the group's Apr–Jun 2026 sums, the quarter-on-quarter growth rates (131.6% and 330.0%), IMPAL's Apr–Jun 2026 margin and its four-quarter profit (₹78.53 Cr) and P/E are affected; year-on-year growth and the FY figures are not.</li><li><b>Sums.</b> Quarter sums cover both companies, each with five quarters of results. Neither company is inside the other's results, no company is on FinLit's overlap list or listed twice, and no listing of the group has stopped trading. The unlisted JMA Marketing is inside JMA's consolidated results and Koovers inside Schaeffler India's, so neither is ever added to the listed sums.</li><li><b>Ownership</b> is from the companies' quarterly shareholding patterns as stored by FinLit (Sep and Dec 2026); IMPAL has no Dec 2026 filing in FinLit's data yet. Foreign portfolio flows are NSDL's fortnightly figures for the whole Automobile and Auto Components sector, never this sub-industry's own.</li><li><b>Balance sheets and cash flows</b> are FinLit's stored consolidated statements (FY22 to FY26 cash flows, FY23 to FY26 balance sheets); cash conversion, capital spending as a share of revenue, and receivable and inventory days are worked out from those stored rows only. IMPAL's stored capital spending for FY22 and FY23 is withheld because it exceeds those years' revenue, and no net debt is worked out because borrowings are not stated.</li><li><b>Company statements</b> (energy, the BRSR remark, business descriptions, management's words, the GST 2.0 remark, branches, systems, the CAPL merger) are quoted or summarised from the companies' annual reports for FY26 and JMA's website, linked below; no figure in this report comes from them unless it is also in FinLit's data or the unlisted file.</li><li><b>Unlisted players</b>: figures from the parents' annual reports filed with NSE (JMA's for FY26; Schaeffler India's Integrated Annual Report 2024), each with its period, page and exact quote in FinLit's checked file. They are reported figures, never estimates, in the units the source uses (₹ lakh, ₹ million). The Koovers Form AOC-1 turnover in Schaeffler's report gives a reporting period of April to March without naming the year, so it is left out. No rating rationale was used. The PLI scheme's outlay is from the Ministry of Heavy Industries' page, kept in the same checked file as an official total. Other unlisted distributors had no figures on an allowed source.</li><li><b>Gaps found in the depth pass (21 Dec 2026).</b> The GST rates on auto parts could not be read from an official page: the GST Council's notifications page lists none after January 2025's, and CBIC's notification viewer failed FinLit's reader's certificate check, so the rates are left out. ACMA, the industry body whose figures would give the aftermarket's size and the industry's trade, refused FinLit's reader the same day, and the wholesale price index release failed the certificate check, so market size, trade and input prices stay open.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ). FY26 is April 2025 to March 2026.</li><li>For the industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/automobile-and-auto-components/auto-components\">Auto Components industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/IMPAL_27062026162310_IMPALANNUALREPORT2026SD.pdf\">IMPAL annual report and AGM notice, FY 2025-26</a>, filed with NSE on 27 Jun 2026 (business, MD&amp;A, CAPL amalgamation)</li><li><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/IMPAL_30072026125038_0_IMPALBOARDMEETINGFINANCIALRESULTSSD.pdf\">IMPAL unaudited results for the quarter ended 30 June 2026</a>, board meeting of 30 Jul 2026</li><li><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf\">JMA annual report and AGM notice, FY 2025-26</a>, filed with NSE on 31 Jul 2026 (MD&amp;A, Form AOC-1, JMA Marketing)</li><li><a class=\"kd-lk2\" href=\"https://www.jmaindia.com/buy-back.php\">JMA buyback page</a>: board meeting of 12 Nov 2026, post-buyback announcement of 9 Dec 2026, extinguishment of 11 Dec 2026 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.jmaindia.com/principal.php\">JMA principals</a> and <a class=\"kd-lk2\" href=\"https://www.jmaindia.com/\">JMA home page</a> (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/annual_reports/AR_26413_SCHAEFFLER_2024_2024_A_05042025112016.pdf\">Schaeffler India Integrated Annual Report 2024</a>, year ended 31 Dec 2024 (Koovers)</li><li><a class=\"kd-lk2\" href=\"https://heavyindustries.gov.in/pli-scheme-automobile-and-auto-component-industry\">Ministry of Heavy Industries, PLI scheme for automobile and auto components</a>: outlay and period, approved 15 Sep 2021 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx\">NSDL fortnightly FPI investment by sector</a>, 16–30 Sep 2026 to 1–15 Dec 2026</li><li>FinLit company data (finlitventures.com): market values of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, results to Jul–Sep 2026, shareholding to Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No regulator or industry body that FinLit could read counts all parts distributors or measures the organised share of the parts trade (the industry body ACMA's site refused FinLit's reader on 21 Dec 2026), so no organised or listed share can be given; it waits for an official count.</li><li><b>Market size and growth</b>: No ministry or regulator that FinLit could read publishes the size of India's parts aftermarket, and the industry body ACMA's site refused FinLit's reader on 21 Dec 2026, so the market size is not given; it waits for an official series.</li><li><b>Exports and imports</b>: FinLit could not read official trade figures for auto parts for this report (the Commerce Ministry's trade data needs a form FinLit's reader does not submit, and ACMA's site refused it on 21 Dec 2026), and neither trader reports exports or imports in the figures FinLit holds, so exports and imports are not shown.</li><li><b>Capacity and its use</b>: Parts traders run no plants, so there is no installed capacity or utilisation to report; their reach is their branch network, which FinLit's data do not hold as a figure.</li><li><b>Raw materials and input costs</b>: FinLit's file does not split the traders' costs into goods bought, staff, rent, power and freight, and the wholesale price index release could not be read for this report (its site's certificate failed FinLit's reader on 21 Dec 2026), so input costs cannot be shown yet.</li><li><b>Energy, labour and logistics</b>: FinLit's file holds no expense lines for staff, power, rent or freight and no staff counts for these two traders; their annual reports describe energy saving and give staff numbers only in words FinLit cannot yet quote as figures, so the costs wait for the expense lines from filings.</li><li><b>Unit economics</b>: FinLit's file holds no branch, dealer or employee counts for either trader, so revenue or profit per branch, dealer or employee cannot be worked out yet.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10. Both companies say they follow SEBI's Prohibition of Insider Trading Regulations, 2015.</li><li><b>The world</b>: Neither trader reports exports or imports in the figures FinLit holds, and FinLit's file holds no global price or peer series for parts distribution, so the world is not compared here.</li><li><b>The sub-industry's own measures</b>: Not read yet: the Industry KPI registry does not yet hold revenue by customer segment, export share or content per vehicle, or the distributors' gross margin, inventory days and receivables, for these two companies.</li><li><b>Product split within the industry</b>: Neither trader splits its revenue by product, vehicle type or region in the figures FinLit holds, and no official source gives the split, so the product split is not shown.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; IMPAL says it is not required to furnish a BRSR</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet for the auto parts family, so there is no per-company KPI table: Not read yet.</li><li><b>Named mid-size companies</b>: The sub-industry has 2 companies in FinLit's data of 21 Dec 2026, fewer than 15, so there are no companies beyond the top 15; both are profiled in full in the company snapshots.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1555
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Parts traders buy auto parts from the companies that make them"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "At the top sit the parts makers"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "NSE uses one basic industry, Trading - Auto Components, for both companies"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body that FinLit could read counts all parts distributors or measures the organised share of the parts trade (the industry body ACMA's site refused FinLit's reader on 21 Dec 2026), so no organised or listed share can be given; it waits for an official count."
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the top-five share of value is"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "What the figures do show is steady growth in the trade the two serve"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No ministry or regulator that FinLit could read publishes the size of India's parts aftermarket, and the industry body ACMA's site refused FinLit's reader on 21 Dec 2026, so the market size is not given; it waits for an official series."
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit could not read official trade figures for auto parts for this report (the Commerce Ministry's trade data needs a form FinLit's reader does not submit, and ACMA's site refused it on 21 Dec 2026), and neither trader reports exports or imports in the figures FinLit holds, so exports and imports are not shown."
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "its revenue was lowest in the Jul–Sep quarters"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The history of the period shows the cycle in miniature"
+  },
+  "capacity": {
+   "status": "not_applicable",
+   "reason": "Parts traders run no plants, so there is no installed capacity or utilisation to report; their reach is their branch network, which FinLit's data do not hold as a figure."
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit's file does not split the traders' costs into goods bought, staff, rent, power and freight, and the wholesale price index release could not be read for this report (its site's certificate failed FinLit's reader on 21 Dec 2026), so input costs cannot be shown yet."
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no expense lines for staff, power, rent or freight and no staff counts for these two traders; their annual reports describe energy saving and give staff numbers only in words FinLit cannot yet quote as figures, so the costs wait for the expense lines from filings."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "JMA's operating margin was 4.5% in Jul–Sep 2025"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "earned revenue from operations of ₹221.7 Cr in the quarter"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no branch, dealer or employee counts for either trader, so revenue or profit per branch, dealer or employee cannot be worked out yet."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "operating margin was 9.1% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "In FY26, the year IMPAL earned a net profit of ₹97 Cr"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "IMPAL's capital spending was ₹6.3 Cr in FY26, 0.8% of revenue"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Both companies carry debt of 0.0 times their equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "earned revenue from operations of ₹377.1 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its quarterly net profit went ₹25.5 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "IMPAL's revenue rose 11.6% and its net profit 8.5%"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "JMA's annual report for FY26, filed with NSE on 31 Jul 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The peer table holds the whole listed sub-industry"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "The sub-industry has 2 companies in FinLit's data of 21 Dec 2026"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so IMPAL's share of the two companies' revenue edged up"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Schaeffler India bought all of Koovers on 8 Sep 2023"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "JMA's promoters held 53.98% of its shares in Dec 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "had a turnover of ₹14,043.51 lakh in FY26"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10. Both companies say they follow SEBI's Prohibition of Insider Trading Regulations, 2015."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "JMA's annual report says that, under SEBI's notification of 9 May 2018"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "with a budgetary outlay of ₹25,938 crore"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "JMA's revenue was ₹141.7 Cr in Jul–Sep 2025"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "Neither trader reports exports or imports in the figures FinLit holds, and FinLit's file holds no global price or peer series for parts distribution, so the world is not compared here."
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "so a rise in interest rates does not raise their costs through loans"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E across the 2 companies"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a one-year return rose"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign portfolio investors bought a net ₹4,310 Cr"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "JMA has built a mobile application"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "says it is not required to furnish a Business Responsibility and Sustainability Report"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "JMA is the more exposed of the two by margin"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "JMA's revenue was ₹168.6 Cr and IMPAL's ₹231.0 Cr in Oct–Dec 2025"
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "Not read yet: the Industry KPI registry does not yet hold revenue by customer segment, export share or content per vehicle, or the distributors' gross margin, inventory days and receivables, for these two companies."
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "a small part of an industry led by the large parts makers"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "Neither trader splits its revenue by product, vehicle type or region in the figures FinLit holds, and no official source gives the split, so the product split is not shown."
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "JMA Marketing's turnover rose to ₹14,043.51 lakh in FY26"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; IMPAL says it is not required to furnish a BRSR"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet for the auto parts family, so there is no per-company KPI table: Not read yet."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Together they earned revenue of ₹377.1 Cr in Jul–Sep 2026"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 2 companies in FinLit's data of 21 Dec 2026, fewer than 15, so there are no companies beyond the top 15; both are profiled in full in the company snapshots."
+  }
+ }
+}

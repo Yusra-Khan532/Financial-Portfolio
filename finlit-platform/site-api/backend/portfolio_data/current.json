@@ -1,6 +1,5 @@
 {
   "source": "pdf",
-  "sourceFileName": "realizedPnL_EQ_2026-04-01_To_2026-09-26_BR2287.pdf",
   "generatedAt": "2026-09-29T17:01:25.802301+00:00",
   "profile": {
     "reportPeriod": "01 Apr 2026 – 26 Sep 2026",
@@ -8305,7 +8304,5 @@
       }
     ],
     "grossPnl": 605374.77
-  },
-  "storedFileName": "realizedPnL_EQ_2026-04-01_To_2026-09-26_BR2287.pdf",
-  "fileSize": 145294
+  }
 }

@@ -298,6 +298,28 @@ async def test_a_job_that_runs_alone_counts_as_long_for_the_gate_whatever_its_cl
 
 
 @pytest.mark.asyncio
+async def test_a_job_only_queued_to_run_alone_never_holds_the_move():
+    """22 Dec 2026 (for #899): the live move drained from 17:01 to the hard bound at 21:56 UTC "waiting for data-shadow" with nothing running. The jobs
+    container (before #2271) named the job queued for the run-alone turn in `alone`; the drain kept it from starting, so the move waited for nothing.
+    The gate counts a name in `alone` only while it is running."""
+    r = FakeRedis(beat([], alone=["data-shadow"]))                              # queued for the turn, not running: the move goes in the gap
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)
+    assert d.go and json.loads(r.data[dg.HOLD_KEY])["mode"] == "deploying"
+    r = FakeRedis(beat(["results_light"], alone=["ai-h2h-check"]))               # another job runs, the queued one is not counted
+    assert (await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)).go
+    r = FakeRedis(beat(["ai-h2h-check", "results_light"], alone=["ai-h2h-check"]))   # running alone: it holds the move, as before
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ai-h2h-check"]
+    # draining (pending past the batch): the queued name still holds nothing, the running one is waited for
+    since = T0 - 130 * 60
+    r = FakeRedis(beat([], alone=["data-shadow"]))
+    assert (await dg.check(FakeStore(r), "abc", env={}, now=T0, pending_since=since)).go
+    r = FakeRedis(beat(["data-shadow"], alone=["data-shadow"]))
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0, pending_since=since)
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["mode"] == "draining" and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["data-shadow"]
+
+
+@pytest.mark.asyncio
 async def test_the_supervisor_names_the_jobs_that_run_alone_in_its_heartbeat():
     from test_jobs_supervisor import settle
     big = light("ai-h2h-check", 72, weight_mb=650)
@@ -310,3 +332,24 @@ async def test_the_supervisor_names_the_jobs_that_run_alone_in_its_heartbeat():
     sup.runner.of("ai-h2h-check").touch()
     await settle(sup, clock, 60)                                                       # a tick writes the heartbeat (while it still runs)
     assert sup.signals.beats and sup.signals.beats[-1].get("alone") == ["ai-h2h-check"]
+
+
+
+@pytest.mark.asyncio
+async def test_a_heartbeat_from_the_current_supervisor_holds_the_move_as_before():
+    """22 Dec 2026 (for #899): the gate's running-only rule changes nothing for a supervisor with #2271 (it names only the jobs running alone): its
+    own heartbeat, read by check(), still holds the move for the job running alone, in batching and in draining, for as long as it runs."""
+    from test_jobs_supervisor import settle
+    big = light("ai-h2h-check", 72, weight_mb=650)
+    sup, clock = make([big], free=900)
+    await settle(sup, clock, 60)
+    sup._idle_free = [(NOON.timestamp() - 600 + 60 * i, 300) for i in range(5)]
+    sup.runner.of("ai-h2h-check").touch()
+    await settle(sup, clock, 60)
+    hb = dict(sup.signals.beats[-1])
+    assert hb.get("alone") == ["ai-h2h-check"] and "ai-h2h-check" in hb.get("running", [])
+    now = float(hb["at"]) + 5
+    for since in (None, now - 130 * 60, now - 290 * 60):                       # batching, draining, five minutes before the hard bound
+        r = FakeRedis({BEAT_KEY: json.dumps(hb)})
+        d = await dg.check(FakeStore(r), "abc", env={}, now=now, pending_since=since)
+        assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ai-h2h-check"], since

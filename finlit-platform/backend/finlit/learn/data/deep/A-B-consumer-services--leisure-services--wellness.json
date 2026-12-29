@@ -1,0 +1,555 @@
+{
+ "doc_id": "A-B-consumer-services--leisure-services--wellness",
+ "path": "/learn/sectors/consumer-services/leisure-services/wellness",
+ "title": "Wellness",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "India's listed wellness companies, Kaya's skin and hair clinics, Lloyds Luxuries' Truefitt & Hill barbershops and Quanto Agroworld's lemongrass farms, with the largest unlisted chain beside them: the Jul–Sep 2026 results, five years of losses, balance sheets, owners and the rules that touch them.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-consumer-services--leisure-services--wellness.json",
+ "type": "full",
+ "questions": [
+  "How did Kaya do in Jul–Sep 2026?",
+  "Why do the wellness companies have no P/E?",
+  "Which big wellness chains are not listed?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Wellness holds <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in FinLit's data, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">684</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a>, the largest, cut its Jul–Sep 2026 loss to ₹12.5 Cr as revenue rose 20.7%.",
+   "body_html": "<p><b>What FinLit's data hold, and what they do not.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in the Wellness sub-industry: <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya Ltd</a>, <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries Ltd</a> and <a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld Ltd</a>. FinLit's stored data hold five quarters (Jul–Sep 2025 to Jul–Sep 2026) and five years of results only for Kaya, four years of yearly results for Lloyds Luxuries and none for Quanto Agroworld. FinLit's stored data hold no quarterly results for Lloyds Luxuries Ltd and Quanto Agroworld Ltd, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. FinLit holds stored balance sheets and cash flows for Kaya and Lloyds Luxuries but none for Quanto Agroworld, and no outlet or customer counts, BRSR measures or official market size for wellness services; the report says so where they would go. Jeena Sikho Lifecare has no basic industry in FinLit's table and is not counted here.</p>\n<ul>\n<li><b>A small, concentrated group.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">684</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Kaya alone, at ₹<span class=\"lv\" data-lv=\"c:KAYA:market_cap:0\">460</span> Cr, was <span class=\"lv\" data-lv=\"c:KAYA:share_of_value_pct:1\">67.3</span>% of that value; Lloyds Luxuries was <span class=\"lv\" data-lv=\"c:LLOYDS:share_of_value_pct:1\">19.1</span>% and Quanto Agroworld <span class=\"lv\" data-lv=\"c:544932:share_of_value_pct:1\">13.6</span>%.</li>\n<li><b>The latest quarter.</b> In Jul–Sep 2026 Kaya's revenue from operations rose 20.7% on a year earlier to ₹65.0 Cr and 8.1% on Apr–Jun 2026. Its net loss attributable to shareholders narrowed to ₹12.5 Cr from ₹18.8 Cr a year earlier.</li>\n<li><b>An operating profit again.</b> Kaya's operating margin was 10.9% in Jul–Sep 2026 and 6.4% in Apr–Jun 2026, after −22.7% in Jan–Mar 2026 and −19.1% in Oct–Dec 2025.</li>\n<li><b>Five years of losses.</b> Kaya's revenue grew from ₹141 Cr in FY22 to ₹222 Cr in FY26, 12.1% a year, but on FinLit's figures it lost money in every one of those years: ₹139 Cr in FY24 and ₹96 Cr in FY26 (FinLit's FY25 figure for Kaya, a loss of ₹27 Cr, differs from both bases of Kaya's own FY25 statement (a profit after the gain on selling its Middle East business, and a loss on the continuing business), so it is read with care). Its loss over the last four quarters was ₹91.04 Cr.</li>\n<li><b>Lloyds Luxuries grew, then wrote off.</b> Its revenue rose from ₹34 Cr in FY23 to ₹61 Cr in FY26, and its operating margin turned to 1.6% in FY26 from −4.5% in FY25; its FY26 loss of ₹34 Cr was mostly a one-time, non-cash write-off, its annual report says.</li>\n<li><b>Prices fell.</b> Both companies with a full year's price record fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: Kaya <span class=\"lv\" data-lv=\"c:KAYA:return_1y:1s\">−11.6</span>% and Lloyds Luxuries <span class=\"lv\" data-lv=\"c:LLOYDS:return_1y:1s\">−14.5</span>%. None of the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies has a P/E on this report's basis.</li>\n<li><b>Owners.</b> Promoters held 51.43% of Kaya and 68.37% of Lloyds Luxuries at 30 Sep 2026, unchanged on June; foreign institutions held 0.66% of Kaya and none of Lloyds Luxuries.</li>\n</ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 473
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Wellness is the smallest part of Leisure Services: <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies worth ₹684 Cr, led by <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a>'s skin and hair clinics at 67.3% of the value (prices of 21 Dec 2026).",
+   "body_html": "<p><b>What the businesses do.</b> The exchanges' Wellness sub-industry gathers companies that sell care for the body and appearance outside a hospital. FinLit's Quick view describes the group as companies that offer wellness and alternative health care: Ayurveda hospitals, clinics and products, and skin and beauty clinics.</p><p>The three listed companies FinLit's table places here do quite different things. <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a> runs skin care and hair care clinics; its results statement names a single operating segment, \"Skin Care and Hair Care Business\", and it sold its Middle East clinic business in 2024. <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a> is the master franchisee of Truefitt &amp; Hill, a British men's barbershop brand, for India and six nearby countries; it runs premium barbershops and sells grooming products in its shops and online, its annual report for FY26 says. <a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a> grows medicinal and aromatic plants, processes them on its own farms and sells lemongrass biomass, cut lemongrass and steam-distilled lemongrass oil, its website says; its products are inputs for others' wellness and personal care goods rather than a service to the end customer. The customers of the first two are individuals paying for a treatment, a haircut or a product; Quanto's customers are businesses.</p>\n<p><b>The value chain.</b> For the clinic and barbershop businesses the chain is short. Trained staff, a rented shop in a mall or high street, equipment and branded products are the inputs; the service is sold to the customer in the shop, often as a package of sessions; products are sold over the counter and online. Brands matter at both ends: Kaya owns its brand in India, while Lloyds Luxuries pays to use the Truefitt &amp; Hill name and buys British products priced in pounds, its managing director wrote in the annual report. Quanto Agroworld sits at the start of a different chain, from soil to oil in its own words: land and planning, cultivation, harvesting, distillation and quality testing, with the oil sold on to makers of fragrance, personal care and wellness products.</p>\n<p><b>Where this report sits.</b> Wellness is one of the 5 basic industries NSE places inside the Leisure Services industry, beside Hotels &amp; Resorts, Restaurants, Tour, Travel Related Services and Amusement Parks/ Other Recreation. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-services/leisure-services?view=full\">Leisure Services deep report</a> compares all five and the industry's demand from travel and dining; this report goes into the three wellness companies only and does not repeat it. Jeena Sikho Lifecare, which the Quick view of 11 Dec 2026 counted among the exchanges' wellness names, sits in Leisure Services with no basic industry in FinLit's table, so the Leisure Services report counts it among its unclassified companies and this report leaves it out. Its Jul–Sep 2026 results are quoted in Demand and market size for context only.</p>\n<p><b>Size and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">684</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a> at ₹460 Cr held 67.3% of that, <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a> at ₹131 Cr 19.1% and <a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a> at ₹93 Cr 13.6%, so the largest five, which are all three, hold 100.0% (prices of 21 Dec 2026). Only Kaya and Lloyds Luxuries are worth ₹100 Cr or more, so every median in this report is over those 2 companies or fewer. This is a statement about the stock market only. Most wellness businesses in India are not listed: the largest private chain whose figures a free official source gives, VLCC Health Care, reported revenue from operations of ₹8,110.35 million in FY15 in its draft offer document, and is covered in Scale and peers.</p>\n<p><b>Organised and unorganised.</b> No official body publishes the share of India's wellness, salon or skin clinic market held by organised chains. Lloyds Luxuries' annual report describes a shift of customers from the unorganised to the organised salon sector and growing demand from Tier II and Tier III cities, and VLCC's draft offer document of September 2015 said its industry was mostly made up of individually run, small businesses when it began; neither gives an official figure, and the private research figures those documents quote are not repeated here.</p>\n<p><b>The operating environment.</b> Retail inflation was 6.09% in October 2026 (MoSPI, as the Quick view records), which bears on what households spend on services they can put off, such as a skin treatment or a premium haircut. The group's own results point the same way and the other: Kaya's revenue rose 20.7% in Jul–Sep 2026 on a year earlier, and Lloyds Luxuries' rose from ₹46 Cr in FY25 to ₹61 Cr in FY26.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Wellness at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">3</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">Kaya, Lloyds Luxuries, Quanto Agroworld</td></tr><tr><td>Market value of the group</td><td class=\"kd-r\">₹684 Cr</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">the smallest basic industry in Leisure Services</td></tr><tr><td>Share of value of the largest company</td><td class=\"kd-r\">67.3%</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">Kaya's share; all three are the top five</td></tr><tr><td>Companies worth ₹100 Cr or more</td><td class=\"kd-r\">2</td><td class=\"kd-r\">21 Dec 2026</td><td class=\"kd-r\">the base of every median here</td></tr><tr><td>Revenue, latest quarter (Kaya only)</td><td class=\"kd-r\">₹65.0 Cr</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">up 20.7% on a year earlier</td></tr><tr><td>Operating margin, latest quarter (Kaya)</td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">−6.2% a year earlier</td></tr><tr><td>Net loss attributable to shareholders (Kaya)</td><td class=\"kd-r\">₹12.5 Cr</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">₹18.8 Cr a year earlier</td></tr><tr><td>Retail inflation (CPI)</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">household budgets for services</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 740
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kaya's revenue rose 20.7% to ₹65.0 Cr in Jul–Sep 2026 while retail inflation was 6.09% in October 2026; no official source sizes India's wellness services market.",
+   "body_html": "<p><b>Where demand comes from.</b> The group sells to three kinds of buyer. Kaya's clinics sell skin care and hair care treatments and products to individual customers. Lloyds Luxuries' barbershops sell to men paying for haircuts, shaves, beard styling and hair colouring, and to buyers of its grooming products in its shops and on online channels, its annual report for FY26 says. Quanto Agroworld sells plant material and essential oil to other businesses.</p><p>The first two are discretionary spending: a customer can delay a treatment or a premium haircut when money is tight, and come back when it is not. That is why the official price figure that matters most here is retail inflation, which the Quick view gives as 6.09% for October 2026 (MoSPI).</p>\n<p><b>What the companies' results show.</b> Demand, as far as FinLit's figures show it, grew. Kaya's revenue from operations was ₹65.0 Cr in Jul–Sep 2026, up 20.7% on ₹53.9 Cr a year earlier and the highest of the five quarters to September 2026. Its yearly revenue rose from ₹141 Cr in FY22 to ₹222 Cr in FY26, 12.1% a year, though the last two years added little: ₹217 Cr in FY25 and ₹222 Cr in FY26. Lloyds Luxuries' revenue rose from ₹34 Cr in FY23 to ₹41 Cr in FY24, ₹46 Cr in FY25 and ₹61 Cr in FY26. FinLit's stored five-year sales growth is 13.7% a year for Kaya, 20.92% for Lloyds Luxuries and 49.44% for Quanto Agroworld; the median over the 2 companies worth ₹100 Cr or more is 17.3%. Lloyds Luxuries' managing director put its FY26 growth down to healthy customer demand, growing brand acceptance and its retail and digital channels; Kaya's results statements give no such reason in the documents read for this report.</p>\n<p><b>A wider marker from outside the group.</b> Jeena Sikho Lifecare, the Ayurveda hospital chain the Quick view named, reported revenue of ₹235.1 Cr in Jul–Sep 2026, up 23.9%, with admitted (in-patient) numbers of 10,980, up 14%, in its results of 14 Nov 2026. It is not one of this group's companies in FinLit's table, but it is the nearest published sign of demand for paid alternative care in the same quarter, and its growth was close to Kaya's.</p>\n<p><b>Market size.</b> No official source gives the size or growth of India's wellness, skin clinic or men's grooming market. The companies' own documents quote private research firms' estimates; FinLit does not repeat them. The best official-source scale marker is the largest unlisted chain's own figure: VLCC Health Care served customers at 301 locations in 134 cities and 11 countries as of 31 Jul 2015, its draft offer document says (Scale and peers).</p>\n<p><b>Capacity.</b> The capacity of a clinic or barbershop business is its number of outlets and the hours its staff can sell. The companies report these in their own documents, but FinLit's data do not yet hold the counts, so they are not quoted or compared here.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand markers for the wellness group</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">What it tells you</th></tr></thead><tbody><tr><td>Kaya revenue from operations</td><td class=\"kd-r\">₹65.0 Cr (+20.7%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">clinic and product sales</td></tr><tr><td>Kaya revenue, five years</td><td class=\"kd-r\">₹141 Cr to ₹222 Cr</td><td class=\"kd-r\">FY22 to FY26</td><td class=\"kd-r\">12.1% a year</td></tr><tr><td>Lloyds Luxuries revenue</td><td class=\"kd-r\">₹46 Cr to ₹61 Cr</td><td class=\"kd-r\">FY25 to FY26</td><td class=\"kd-r\">barbershop and product sales</td></tr><tr><td>Five-year sales growth, median</td><td class=\"kd-r\">17.3%</td><td class=\"kd-r\">FinLit, 21 Dec 2026</td><td class=\"kd-r\">2 companies worth ₹100 Cr or more</td></tr><tr><td>Jeena Sikho revenue (outside the group)</td><td class=\"kd-r\">₹235.1 Cr (+23.9%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Ayurveda care demand</td></tr><tr><td>Jeena Sikho in-patients (outside the group)</td><td class=\"kd-r\">10,980 (+14%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">admissions</td></tr><tr><td>Retail inflation (CPI)</td><td class=\"kd-r\">6.09%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">household budgets</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 487
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Money",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kaya turned ₹65.0 Cr of Jul–Sep 2026 revenue into ₹7.1 Cr of operating profit (10.9%), but after interest and depreciation it still lost ₹12.5 Cr.",
+   "body_html": "<p><b>The business model.</b> A clinic or barbershop chain earns fees for services and margins on products. The money comes in per visit or per package of sessions; the costs are mostly fixed for each outlet: rent, the staff on its floor, the equipment, and the brand's marketing. So each outlet loses money until it has enough regular customers and makes good money after that point, and a chain's margin depends on how many of its outlets are past it.</p><p>Kaya's results statement shows how heavy the fixed costs are: its expense lines for Oct–Dec 2025 put employee benefits, depreciation and amortisation, finance costs and other expenses far above the cost of the products it uses. Lloyds Luxuries adds a franchise layer: it holds the Truefitt &amp; Hill rights for its territories and pays for imported products, so its costs move with the pound. Quanto Agroworld's model is a farm-to-processing one: it earns on the oil and plant material it sells, and its costs are land, cultivation and distillation.</p>\n<p><b>A worked example: Kaya in Jul–Sep 2026.</b> Kaya's revenue from operations, the fees and product sales of its clinics, was ₹65.0 Cr. After the costs of running its clinics, before interest, depreciation, other income and tax, it kept ₹7.1 Cr of operating profit (EBITDA), a margin of 10.9%. Other income, income outside the main business such as interest on cash, added ₹0.9 Cr, so total income was ₹66.0 Cr.  A year earlier the same chain turned ₹53.9 Cr of revenue into an operating loss of ₹3.3 Cr (−6.2%), with ₹4.4 Cr of other income, and a net loss of ₹18.8 Cr. So revenue grew faster than the costs of running the clinics, and the operating line swung from loss to profit, but the costs below it, depreciation and finance costs, which FinLit's results data do not split out, were still larger than the operating profit. Kaya's results statement for Oct–Dec 2025 shows both lines among its largest expenses.</p>\n<p><b>The same model at Lloyds Luxuries.</b> FinLit holds only yearly figures for Lloyds Luxuries. In FY26 its revenue was ₹61 Cr and its operating profit ₹1 Cr, a margin of 1.6%, against an operating loss of ₹2 Cr (−4.5%) on ₹46 Cr in FY25. Its annual report for FY26 shows the cost lines behind that: operating expenses, employee benefits and other expenses, and no finance cost, with depreciation and amortisation below the operating line. Its net loss of ₹34 Cr in FY26 was mostly one charge: the company reviewed how it had accounted for branding, marketing and pre-operative spending on launching Truefitt &amp; Hill in India, which it had capitalised and amortised, and wrote off the unamortised balance in FY26 as a one-time, non-cash item, the report says. That is the cost of building a brand in a franchise model, taken in one year.</p>\n<p><b>Quanto Agroworld.</b> FinLit's stored data hold no results for Quanto Agroworld, so no worked example is possible. FinLit's stored trailing figures give it five-year sales growth of 49.44% a year and profit growth of 59.38% a year; its business, by its own description, earns on the plant material and oil it grows and distils, so its revenue depends on crop yields and on what buyers of essential oils pay.</p>\n<p><b>Unit economics.</b> Revenue per clinic, per barbershop or per customer would show how far each outlet is past the point where it pays for itself. FinLit's data do not hold outlet counts or customer numbers for these companies, so no such figure is worked out here.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit: Kaya, Jul–Sep 2026 against a year earlier (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">53.9</td><td class=\"kd-r\">65.0</td><td class=\"kd-r\">clinic fees and product sales</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">−3.3</td><td class=\"kd-r\">7.1</td><td class=\"kd-r\">after running costs, before interest, depreciation, other income and tax</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">−6.2%</td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">operating profit over revenue</td></tr><tr><td>Other income</td><td class=\"kd-r\">4.4</td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">income outside the main business</td></tr><tr><td>Total income</td><td class=\"kd-r\">58.2</td><td class=\"kd-r\">66.0</td><td class=\"kd-r\">revenue plus other income</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">−18.8</td><td class=\"kd-r\">−12.5</td><td class=\"kd-r\">after depreciation, finance costs and tax</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 585
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the sub-industry's quarter sums, Kaya's alone, showed revenue up 20.6% on a year to ₹65 Cr and up 8.2% on Apr–Jun; the loss narrowed to ₹12.5 Cr.",
+   "body_html": "<p><b>Whose quarter this is.</b> FinLit's quarter sums for Wellness cover 1 company: Kaya. FinLit's stored data hold no quarterly results for Lloyds Luxuries Ltd and Quanto Agroworld Ltd, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons. The sums below are therefore Kaya's results, rounded as FinLit's sums round them.</p>\n<p><b>The sums.</b> In Jul–Sep 2026 the group's revenue from operations was ₹65 Cr, up 20.6% on Jul–Sep 2025 (₹54 Cr) and up 8.2% on Apr–Jun 2026 (₹60 Cr). (On Kaya's own unrounded figures the rises are 20.7% and 8.1%.) The operating margin of the sums was 10.9%, against −6.1% a year earlier and 6.5% in Apr–Jun 2026. Net profit attributable to shareholders was a loss of ₹12.5 Cr, against a loss of ₹18.8 Cr a year earlier and ₹15.2 Cr in Apr–Jun; a growth rate is not worked out between two losses. Total income, revenue plus other income, rose 13.3% to ₹66.0 Cr, less than revenue, because other income fell from ₹4.4 Cr to ₹0.9 Cr.</p>\n<p><b>Who grew and who fell.</b> With one company in the sums there is no spread between peers to show: revenue rose at the one company and its loss narrowed, so in FinLit's count 0 companies grew profit, 0 saw it fall (a change between losses is counted as neither) and 1 was in a loss. Lloyds Luxuries and Quanto Agroworld, the other two companies, have no quarter in FinLit's data to compare.</p>\n<p><b>What explains it, as reported.</b> FinLit's figures show the turn without explaining it: revenue rose in each of the last two quarters while operating costs grew more slowly, so the operating margin rose from −22.7% in Jan–Mar 2026 to 6.4% and then 10.9%. Kaya's results statement for Jul–Sep 2026 was not open to this report (the exchange's filing pages did not answer FinLit's requests on 21 Dec 2026), so its own explanation of the quarter is not quoted; that gap is recorded in the method.</p>\n<p><b>Seasonality.</b> Five quarters are too few to call a season, and Kaya's quarters do not show an obvious one: revenue was ₹60.0 Cr in Oct–Dec 2025, the festival and wedding quarter, ₹55.8 Cr in Jan–Mar 2026, ₹60.1 Cr in Apr–Jun 2026 and ₹65.0 Cr in Jul–Sep 2026. The weakest margins came in Oct–Dec 2025 and Jan–Mar 2026 (−19.1% and −22.7%), the quarters of Kaya's heaviest net losses (₹35.5 Cr and ₹27.8 Cr); in Oct–Dec 2025 Kaya also booked a one-time charge for the New Labour Codes below the operating line, its statement of 28 Jan 2026 says.</p>\n<p><b>Management's own words.</b> In the statement of results for Oct–Dec 2025, approved on 28 Jan 2026, Kaya's management wrote that the group continues to enjoy financial support from the promoter group, had received funding from it in the previous year, and, on the basis of an annual operating plan approved by the board, will be able to meet its funding requirements; the auditors drew attention to this note because the company had a negative net worth and working capital at 31 Dec 2025, without modifying their conclusion. Lloyds Luxuries' managing director called FY26 \"a defining year of disciplined execution and operational excellence\" in the annual report filed on 7 Aug 2026.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Wellness, five quarters: Kaya's results (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">53.9</td><td class=\"kd-r\">−3.3</td><td class=\"kd-r\">4.4</td><td class=\"kd-r\">58.2</td><td class=\"kd-r\">−18.8</td><td class=\"kd-r\">−6.2%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">60.0</td><td class=\"kd-r\">−11.4</td><td class=\"kd-r\">1.7</td><td class=\"kd-r\">61.7</td><td class=\"kd-r\">−35.5</td><td class=\"kd-r\">−19.1%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">55.8</td><td class=\"kd-r\">−12.7</td><td class=\"kd-r\">2.0</td><td class=\"kd-r\">57.8</td><td class=\"kd-r\">−27.8</td><td class=\"kd-r\">−22.7%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">60.1</td><td class=\"kd-r\">3.9</td><td class=\"kd-r\">1.1</td><td class=\"kd-r\">61.3</td><td class=\"kd-r\">−15.2</td><td class=\"kd-r\">6.4%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">65.0</td><td class=\"kd-r\">7.1</td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">66.0</td><td class=\"kd-r\">−12.5</td><td class=\"kd-r\">10.9%</td></tr></tbody></table></div>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 against earlier quarters (group sums, Kaya only)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change on a year</th><th class=\"kd-r\">Change on the quarter</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹65 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+20.6%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+8.2%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">−₹12.5 Cr</td><td class=\"kd-r\">−₹18.8 Cr before</td><td class=\"kd-r\">−₹15.2 Cr before</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">−6.1% before</td><td class=\"kd-r\">6.5% before</td></tr><tr><td>Total income</td><td class=\"kd-r\">₹66.0 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+13.3%</span></td><td class=\"kd-r\">₹61.3 Cr before</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 543
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a> is worth ₹<span class=\"lv\" data-lv=\"c:KAYA:market_cap:0\">460</span> Cr, <span class=\"lv\" data-lv=\"c:KAYA:share_of_value_pct:1\">67.3</span>% of the group; the largest unlisted chain with free official figures, VLCC Health Care, reported ₹8,110.35 million of revenue in FY15.",
+   "body_html": "<p><b>The listed companies side by side.</b> The table below sets the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies out by market value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a> is the largest by value and by revenue: it earned ₹222 Cr in FY26 against Lloyds Luxuries' ₹61 Cr, and FinLit holds no revenue for Quanto Agroworld. None of the three has a P/E on this report's basis (market value over the last four quarters' profit attributable to shareholders): Kaya lost ₹91.04 Cr over those quarters, and FinLit's stored data hold no four quarters of results for the other two.</p><p>Lloyds Luxuries trades at <span class=\"lv\" data-lv=\"c:LLOYDS:pb:1\">4.0</span>× its book value and Quanto Agroworld at <span class=\"lv\" data-lv=\"c:544932:pb:1\">2.7</span>×; FinLit holds no P/B for Kaya, whose auditors recorded a negative net worth at 31 Dec 2025. The return on capital employed (ROCE) separates them most: −55.4% for Kaya and 0.1% for Lloyds Luxuries. The table's ROE of 2.1% for Lloyds Luxuries needs a caution: FinLit's stored ROE is positive while its annual report for FY26 shows a loss, so the stored ratio may rest on an earlier year.</p>\n<p><b>Market-share moves.</b> FinLit has no official market total for wellness services, so shares here are of the listed group only. Of the two companies with revenue in FinLit's data, Kaya's revenue rose from ₹217 Cr in FY25 to ₹222 Cr in FY26 while Lloyds Luxuries' rose from ₹46 Cr to ₹61 Cr, so Lloyds Luxuries gained share of the listed group's revenue in FY26. By value, Kaya holds <span class=\"lv\" data-lv=\"c:KAYA:share_of_value_pct:1\">67.3</span>%, Lloyds Luxuries <span class=\"lv\" data-lv=\"c:LLOYDS:share_of_value_pct:1\">19.1</span>% and Quanto Agroworld <span class=\"lv\" data-lv=\"c:544932:share_of_value_pct:1\">13.6</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p>\n<p><b>The unlisted players.</b> Most of India's wellness, salon and skin clinic businesses are private. Their figures enter this report only from free official sources: offer documents filed with SEBI, regulators' tables, annual reports on their own sites and rating agencies' published rationales. One chain passed that test on 21 Dec 2026: VLCC Health Care, whose <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf\">draft red herring prospectus, September 2015</a> on SEBI's site gives its restated consolidated figures. It reported revenue from operations of ₹8,110.35 million in FY15, up from ₹7,089.65 million in FY14, and profit after tax as restated, after minority interest, of ₹205.30 million in FY15 against ₹288.72 million in FY14; as of 31 Jul 2015 it served customers at 301 locations in 134 cities and 11 countries. These figures are eleven years old: they are the latest any allowed source open to this report gave, the company has not listed, and its website now names it VLCC Limited (formerly VLCC Health Care Limited). They are not comparable with the listed companies' FY26 figures and are never added to them. Other chains, such as salon groups owned by listed consumer companies, could not be sourced: the one parent's site tried refused FinLit's request on 21 Dec 2026, and the rating agencies' pages were not open to this report.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed wellness companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Market value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Operating margin %</th><th class=\"kd-r\">Sales growth % (5y)</th><th class=\"kd-r\">1-year return %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a></td><td class=\"kd-r\">460</td><td class=\"kd-r\">67.3%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−55.4</td><td class=\"kd-r\">−21.2</td><td class=\"kd-r\">13.7</td><td class=\"kd-r\">−11.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a></td><td class=\"kd-r\">131</td><td class=\"kd-r\">19.1%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">4.0</td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">0.05</td><td class=\"kd-r\">20.9</td><td class=\"kd-r\">−14.5</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a></td><td class=\"kd-r\">93</td><td class=\"kd-r\">13.6%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">2.7</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">49.4</td><td class=\"kd-r\">–</td></tr><tr><td>Total</td><td class=\"kd-r\">684</td><td class=\"kd-r\">100.0%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted wellness player with official-source figures</caption><thead><tr><th>Company</th><th class=\"kd-r\">Measure</th><th class=\"kd-r\">Figure</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>VLCC Health Care Ltd (private; filed for a listing)</td><td class=\"kd-r\">Revenue from operations (gross), restated, consolidated</td><td class=\"kd-r\">₹8,110.35 million</td><td class=\"kd-r\">FY15</td><td class=\"kd-r\">Draft red herring prospectus on SEBI, page 60</td></tr><tr><td>VLCC Health Care Ltd</td><td class=\"kd-r\">Revenue from operations (gross), restated, consolidated</td><td class=\"kd-r\">₹7,089.65 million</td><td class=\"kd-r\">FY14</td><td class=\"kd-r\">same, page 60</td></tr><tr><td>VLCC Health Care Ltd</td><td class=\"kd-r\">Profit after tax as restated (after minority interest)</td><td class=\"kd-r\">₹205.30 million</td><td class=\"kd-r\">FY15</td><td class=\"kd-r\">same, page 60</td></tr><tr><td>VLCC Health Care Ltd</td><td class=\"kd-r\">Profit after tax as restated (after minority interest)</td><td class=\"kd-r\">₹288.72 million</td><td class=\"kd-r\">FY14</td><td class=\"kd-r\">same, page 60</td></tr><tr><td>VLCC Health Care Ltd</td><td class=\"kd-r\">Locations served</td><td class=\"kd-r\">301 in 134 cities, 11 countries</td><td class=\"kd-r\">31 Jul 2015</td><td class=\"kd-r\">same, page 55</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 472
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kaya's operating margin swung from −22.7% in Jan–Mar 2026 to 10.9% in Jul–Sep 2026; over five years it ran from 11.4% in FY25 to −39.1% in FY24.",
+   "body_html": "<p><b>Five quarters.</b> Kaya is the only company with quarters in FinLit's data. Its operating margin was −6.2% in Jul–Sep 2025, fell to −19.1% in Oct–Dec 2025 and −22.7% in Jan–Mar 2026, then turned to 6.4% in Apr–Jun 2026 and 10.9% in Jul–Sep 2026. Operating profit moved from a loss of ₹12.7 Cr in Jan–Mar 2026 to a profit of ₹7.1 Cr in Jul–Sep 2026 on revenue that rose from ₹55.8 Cr to ₹65.0 Cr: a modest rise in revenue moved the operating line far more, which is how a business with high fixed costs behaves. The net loss narrowed in each of the last three quarters, from ₹35.5 Cr to ₹27.8 Cr, ₹15.2 Cr and ₹12.5 Cr. Kaya's documents read for this report do not explain the swing, and FinLit does not guess at it.</p>\n<p><b>Five years.</b> Kaya's yearly record shows how far the margin can move. It earned an operating margin of 7.9% in FY22, then −15.5% in FY23 and −39.1% in FY24, when its operating loss was ₹82 Cr and its net loss ₹139 Cr; in FY25 the margin was 11.4% with operating profit of ₹25 Cr, and in FY26 −10.7% with an operating loss of ₹24 Cr. Its net loss was ₹25 Cr in FY22, ₹85 Cr in FY23, ₹139 Cr in FY24, ₹27 Cr in FY25 and ₹96 Cr in FY26: in no year of the five did it earn a profit on FinLit's basis. FY25 needs a caution: Kaya's own statement for that year shows a profit for the year after a one-time gain on selling its Middle East business, booked as discontinued operations, with a loss on the continuing business, and its other income included a payment for the brand rights in the Middle East; FinLit's yearly figure, a loss of ₹27 Cr, differs from both, and the data do not say why. Lloyds Luxuries' operating margin, from FY25 (the first year FinLit holds it), went from −4.5% to 1.6% in FY26; its net loss was ₹4 Cr in FY23, ₹8 Cr in FY24, ₹7 Cr in FY25 and ₹34 Cr in FY26, the last mostly the one-time write-off of capitalised brand spending.</p>\n<p><b>Pricing power.</b> Neither company reports its prices, so pricing power can only be read from margins. Kaya's margin has not held through its costs in most years shown: it was below zero in three of the five years. Lloyds Luxuries' margin rose in FY26 even though, its managing director wrote, the rupee's fall against the pound raised its input costs: its revenue grew faster than its costs that year.</p>\n<p><b>Inputs, energy and labour.</b> The main input costs here are people and premises, not raw materials: Kaya's statement for Oct–Dec 2025 lists employee benefits, consumables, finance costs and depreciation as its largest expense lines after other expenses. For Lloyds Luxuries the imported products and the franchise are the inputs priced abroad, which is why the pound matters to its FY26 margin of 1.6%. Labour rules touch both: the New Labour Codes, effective 21 Nov 2025, raised Kaya's gratuity and leave liabilities in a one-time charge it booked as an exceptional item in Oct–Dec 2025, its statement says. No official price series covers these service inputs, and FinLit's results data do not split the companies' costs, so they are not shown one by one.</p>\n<p><b>Entry barriers.</b> The barriers in this business are brands, trained staff and capital for outlets rather than licences or plants. Lloyds Luxuries' position rests on a contract: it holds the Truefitt &amp; Hill master franchise for 7 countries (India, Nepal, Sri Lanka, Bhutan, Vietnam, Myanmar and Bangladesh), so a rival cannot open the same brand there. Kaya's rests on a brand it built over many years in India and which it sold the rights to use in the Middle East in 2024. Medical treatments in a skin clinic need qualified staff; a barbershop needs none of the approvals a hospital needs. The losses of both chains in most years show that building a chain is costly before it pays.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Kaya's five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">141</td><td class=\"kd-r\">11</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">−25</td></tr><tr><td>FY23</td><td class=\"kd-r\">178</td><td class=\"kd-r\">−28</td><td class=\"kd-r\">−15.5%</td><td class=\"kd-r\">−85</td></tr><tr><td>FY24</td><td class=\"kd-r\">210</td><td class=\"kd-r\">−82</td><td class=\"kd-r\">−39.1%</td><td class=\"kd-r\">−139</td></tr><tr><td>FY25</td><td class=\"kd-r\">217</td><td class=\"kd-r\">25</td><td class=\"kd-r\">11.4%</td><td class=\"kd-r\">−27</td></tr><tr><td>FY26</td><td class=\"kd-r\">222</td><td class=\"kd-r\">−24</td><td class=\"kd-r\">−10.7%</td><td class=\"kd-r\">−96</td></tr></tbody></table></div>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Lloyds Luxuries' four years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY23</td><td class=\"kd-r\">34</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−4</td></tr><tr><td>FY24</td><td class=\"kd-r\">41</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−8</td></tr><tr><td>FY25</td><td class=\"kd-r\">46</td><td class=\"kd-r\">−2</td><td class=\"kd-r\">−4.5%</td><td class=\"kd-r\">−7</td></tr><tr><td>FY26</td><td class=\"kd-r\">61</td><td class=\"kd-r\">1</td><td class=\"kd-r\">1.6%</td><td class=\"kd-r\">−34</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 670
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Lloyds Luxuries carries no debt (debt to equity 0.0) and reported no finance cost in FY26; Kaya had a negative net worth at 31 Dec 2025 and relies on promoter support.",
+   "body_html": "<p><b>Two different balance sheets.</b> <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a>'s debt to equity is 0.0 in FinLit's data, and its annual report for FY26 shows no finance cost in either FY26 or FY25; it had no subsidiaries during the year. Its stored return on equity is 2.13% and its return on capital employed 0.1%. FinLit's stored ROE is positive while its annual report for FY26 shows a loss, so the stored ratio may rest on an earlier year: its FY26 net loss was ₹34 Cr.</p><p><a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a> is a different case. FinLit holds no debt to equity, P/B or ROE for it. Its auditors' review of the results for Oct–Dec 2025, signed on 28 Jan 2026, records that the company had incurred losses in prior years and had a negative net worth and working capital position at 31 Dec 2025, and that management prepared the results as a going concern on the basis of financial support from the promoter group and the funds it had. Its stored ROCE is −55.44%, the median ROCE over the 2 companies worth ₹100 Cr or more is −27.7%, and the median debt to equity, over the one with the figure, is 0.0.</p>\n<p><b>Provisions and claims.</b> Kaya's statement records an order from the Employees' Provident Fund Organisation (EPFO), received in FY23, on allowances it had not counted as wages for earlier years. It challenged the order; the High Court asked the EPFO to hear the matter afresh, and Kaya has made a provision for the full liability on a conservative basis while the proceedings continue. FinLit's figures do not hold the amount.</p>\n<p><b>What the stored statements show: Kaya.</b> FinLit's stored consolidated statements put numbers on the auditors' words. Kaya's total equity was ₹90.1 Cr at the end of FY22, ₹15.9 Cr at the end of FY23, then −₹116.8 Cr in FY24, −₹139.4 Cr in FY25 and −₹152.8 Cr in FY26. Its borrowings rose from ₹78.6 Cr in FY22 to ₹163.2 Cr in FY26, while its cash fell to ₹1.4 Cr, so its net debt (borrowings less cash) was ₹161.8 Cr at the end of FY26, against ₹77.0 Cr in FY22. Its investments, ₹186.7 Cr in FY22, were ₹4.4 Cr in FY25 and ₹38.7 Cr in FY26. A debt-to-equity ratio is not worked out on a negative equity, which is why FinLit shows none.</p>\n<p><b>Cash conversion and working capital.</b> Kaya's operations brought in cash in every one of the five years despite its losses: ₹34.4 Cr in FY22, ₹47.3 Cr in FY23, ₹40.2 Cr in FY24, ₹14.6 Cr in FY25 and ₹20.6 Cr in FY26. FinLit's data do not split why; a cash conversion ratio is not worked out over a loss. In FY26 it spent ₹62.4 Cr on investing and raised ₹36.7 Cr from financing, and its cash fell by ₹5.1 Cr. Its working capital was negative: current assets of ₹72.2 Cr against current liabilities of ₹172.4 Cr at the end of FY26, in line with the auditors' review of 31 Dec 2025, and its statement says it has financing arrangements for its working capital requirements. Its receivables were 1 day of revenue in FY26 and its inventory 33 days.</p>\n<p><b>Lloyds Luxuries' cash.</b> Lloyds Luxuries' operations brought in ₹4.1 Cr in FY26. Its annual report's cash flow statement shows cash generated from operations positive in both FY26 and FY25, with depreciation added back and working capital releasing cash in FY26 as trade payables, advances received from customers and provisions rose; FinLit's stored FY25 figure, an outflow of ₹0.5 Cr, disagrees with the annual report's FY25 column, and the data do not say why. Its current assets were ₹11.8 Cr against current liabilities of ₹7.8 Cr at the end of FY26, its receivables 5 days and its inventory 28 days of revenue. It paid no income tax in either year.</p>\n<p><b>Capital spending.</b> Lloyds Luxuries spent ₹5.9 Cr on fixed assets in FY26, 9.7% of its revenue, against ₹7.3 Cr (15.8%) in FY25, as it opened new Truefitt &amp; Hill barbershops in Gurugram and Mumbai. That was more than its operating cash, so its free cash flow was −₹1.8 Cr in FY26 (−₹7.8 Cr in FY25) and its cash fell by ₹3.3 Cr over the year; in FY25 it had raised money through share issues, its cash flow statement shows. Its total equity fell from ₹67.1 Cr to ₹33.7 Cr in FY26 with the one-time write-off, and its stored balance sheet states no borrowings, so no net debt is worked out. For Kaya, FinLit withholds the stored capital spending: in each year it is larger than the year-end fixed assets, so it is not the company's capital spending as stored. Its fixed assets rose from ₹79.9 Cr in FY22 to ₹191.6 Cr in FY26, and its statement says its financing arrangements cover its necessary capital expenditure. FinLit holds no statements for Quanto Agroworld.</p>\n<p><b>The sub-industry's own measures.</b> The Quick view of 11 Dec 2026 names the checks for a wellness company: patient numbers, revenue per patient, operating margin and new centres. Of those FinLit holds only the operating margin (10.9% for Kaya in Jul–Sep 2026). The Industry KPI registry does not yet hold Leisure Services' measures (outlets, same-store growth, revenue per outlet, occupancy), so the other measures are \"Not read yet\" and no per-company KPI table for five quarters is given.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Stored balance sheet and cash flow, FY26 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Total equity</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Cash</th><th class=\"kd-r\">Current assets</th><th class=\"kd-r\">Current liabilities</th><th class=\"kd-r\">Operating cash flow</th><th class=\"kd-r\">Capital spending</th><th class=\"kd-r\">Free cash flow</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a></td><td class=\"kd-r\">−152.8</td><td class=\"kd-r\">163.2</td><td class=\"kd-r\">1.4</td><td class=\"kd-r\">72.2</td><td class=\"kd-r\">172.4</td><td class=\"kd-r\">20.6</td><td class=\"kd-r\">withheld</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a></td><td class=\"kd-r\">33.7</td><td class=\"kd-r\">not stated</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">11.8</td><td class=\"kd-r\">7.8</td><td class=\"kd-r\">4.1</td><td class=\"kd-r\">5.9</td><td class=\"kd-r\">−1.8</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a></td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td></tr></tbody></table></div>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Kaya's balance sheet and cash over five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Total equity</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Net debt</th><th class=\"kd-r\">Operating cash flow</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">90.1</td><td class=\"kd-r\">78.6</td><td class=\"kd-r\">77.0</td><td class=\"kd-r\">34.4</td></tr><tr><td>FY23</td><td class=\"kd-r\">15.9</td><td class=\"kd-r\">91.7</td><td class=\"kd-r\">76.0</td><td class=\"kd-r\">47.3</td></tr><tr><td>FY24</td><td class=\"kd-r\">−116.8</td><td class=\"kd-r\">125.7</td><td class=\"kd-r\">117.3</td><td class=\"kd-r\">40.2</td></tr><tr><td>FY25</td><td class=\"kd-r\">−139.4</td><td class=\"kd-r\">144.1</td><td class=\"kd-r\">137.6</td><td class=\"kd-r\">14.6</td></tr><tr><td>FY26</td><td class=\"kd-r\">−152.8</td><td class=\"kd-r\">163.2</td><td class=\"kd-r\">161.8</td><td class=\"kd-r\">20.6</td></tr></tbody></table></div>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (FinLit data of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE %</th><th class=\"kd-r\">ROCE %</th><th class=\"kd-r\">Net worth</th><th class=\"kd-r\">Promoter support</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−55.4</td><td class=\"kd-r\">negative at 31 Dec 2025 (auditors' review)</td><td class=\"kd-r\">yes, per its statement of 28 Jan 2026</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">positive (P/B 4.0)</td><td class=\"kd-r\">not stated</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">not held</td><td class=\"kd-r\">not held</td></tr><tr><td>Median, 2 companies worth ₹100 Cr or more</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">−27.7</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 880
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kaya's revenue grew 12.1% a year from FY22 to FY26 and Lloyds Luxuries' from ₹34 Cr to ₹61 Cr in three years; outlets, brands and costs drive the group.",
+   "body_html": "<h3>More outlets, and outlets that mature</h3><p>Both service companies grow by opening outlets and filling them. Lloyds Luxuries opened three new Truefitt &amp; Hill barbershops in FY26, at Ameya One in Gurugram and at Bandra and Worli in Mumbai, and its chairman wrote that it aims to keep adding stores across India; its revenue rose from ₹46 Cr in FY25 to ₹61 Cr in FY26. Kaya's revenue rose from ₹53.9 Cr in Jul–Sep 2025 to ₹65.0 Cr in Jul–Sep 2026.</p><p>A new outlet carries its rent and staff before it has regular customers, so a chain's margin depends on the mix of new and mature outlets; Kaya's swing from a −22.7% margin in Jan–Mar 2026 to 10.9% two quarters later shows how much a few crore of extra revenue can move the operating line. FinLit does not yet hold either chain's outlet counts, so the mix cannot be measured here.</p>\n<h3>The cycle: losses first, operating profit later</h3><p>The group's history is one of losses through the cycle rather than a cycle of booms and busts. Kaya lost money in each of the five years from FY22 to FY26 on FinLit's figures; its operating margin went from 7.9% in FY22 to −39.1% in FY24, back to 11.4% in FY25 and down to −10.7% in FY26. FinLit's FY25 figure for Kaya, a loss of ₹27 Cr, differs from both bases of Kaya's own FY25 statement (a profit after the gain on selling its Middle East business, and a loss on the continuing business), so it is read with care. Lloyds Luxuries lost money in each of the four years FinLit holds, though its operating margin turned positive at 1.6% in FY26. FinLit's stored five-year profit growth for Kaya, 46.76% a year, is a change between losses and does not mean the company earned a profit. Whether the two quarters of operating profit at Kaya in Apr–Jun and Jul–Sep 2026 last is a question for the next results, not something FinLit forecasts.</p>\n<h3>Deals: Kaya's exit from the Middle East</h3><p>The one large deal in the group's recent history was Kaya's sale of its Middle East business. On 27 Mar 2024 Kaya and its subsidiary KME Holdings agreed to sell their entire holdings in Kaya Middle East DMCC and Kaya Middle East FZE, with the rights to use the Kaya brand in the Middle East, to Humania GCC Holding Ltd; shareholders approved it by postal ballot on 27 Apr 2024; the two sales were completed on 6 Jun 2024 and on 14 Nov 2024 (Kaya's results statement of 28 Jan 2026). Since then the Middle East clinics are no longer in its results. Lloyds Luxuries listed its shares on NSE Emerge, the exchange's platform for small companies, through an initial public offer, its annual report records.</p>\n<h3>Technology and the world outside</h3><p>Technology is changing the way these businesses reach and serve customers. Lloyds Luxuries added AI-powered facial analysis and personalised consultations to its barbershops in FY26 and sells its grooming products through online channels as well as its shops, its annual report says; it also describes digital booking and loyalty programmes spreading across organised salons. The world outside reaches the group through two channels. Lloyds Luxuries buys a British brand and British products, so the rupee's fall against the pound in FY26 raised its input costs, its managing director wrote, in the year its operating margin was 1.6%. Kaya's link to the world shrank when it sold its Gulf clinics in 2024. Quanto Agroworld says it supplies plant material and oils to global markets; FinLit holds no export figure for it.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 597
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The New Labour Codes, effective 21 Nov 2025, raised Kaya's gratuity and leave liabilities in a one-time charge; SEBI's listing rules and its BRSR circular of 10 May 2021 set what companies disclose.",
+   "body_html": "<p><b>Labour rules.</b> Staff are the largest cost of a clinic or barbershop, so labour law matters more here than tariffs or input prices. The Government of India brought several labour laws together into four Labour Codes with effect from 21 Nov 2025, Kaya's results statement of 28 Jan 2026 records.</p><p>Kaya estimated the one-time rise in its gratuity and long-term leave liabilities on a legal opinion and the guidance of the Institute of Chartered Accountants of India, and booked it as an exceptional item, \"Impact of Labour Codes\", in Oct–Dec 2025; it said it would revise the effect as central and state rules are finalised.</p><p>Older labour obligations also weigh: the EPFO's order of FY23 on which allowances count as wages for provident fund contributions is still being heard, and Kaya holds a provision for it.</p>\n<p><b>Listing and disclosure rules.</b> As listed companies, the group files results under SEBI's Listing Obligations and Disclosure Requirements Regulations of 2015: Kaya's quarterly results carry its auditors' limited review under them. Lloyds Luxuries is listed on NSE Emerge, the platform for small and medium companies, and FinLit's stored data hold its yearly results only. SEBI's circular of 10 May 2021 on business responsibility and sustainability reporting (BRSR) sets the sustainability disclosure listed companies make; none of the group's operating measures under it are in FinLit's data.</p>\n<p><b>GST on the group's services.</b> The tax that changed most for this group is GST. The GST Council's decisions, set out in FAQs dated 3 Sep 2025 and in force from 22 Sep 2025, put beauty and physical well-being services, including the services of health clubs, salons, barbers, fitness centres and yoga, at a GST rate of 5% without input tax credit; these services were taxed at 18% before (<a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf\">GST Council's FAQs on its September 2025 decisions</a>). Lloyds Luxuries' barbershops are named in that list in so many words. For the customer the bill's tax fell from 18% to 5%; for the provider, \"without input tax credit\" means it can no longer set the GST paid on its own inputs, such as rent, products and equipment, against the GST it collects, so that GST becomes a cost. The FAQs do not say whether every treatment in a skin clinic falls under the heading, and Kaya's documents read for this report do not say either, so the rate is not applied to Kaya here.</p>\n<p><b>Sector rules.</b> The Quick view lists the bodies whose rules shape the wider wellness group: the Ministry of AYUSH for Ayurveda and other traditional care, the Bureau of Indian Standards for product standards, the GST regime for services and products, and the monthly consumer price index. No central scheme for wellness services, production-linked or other, appears in FinLit's sources or the official pages read for this report.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that touch the wellness group</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">Who it affects</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>New Labour Codes (four codes replacing older labour laws)</td><td class=\"kd-r\">in force 21 Nov 2025</td><td class=\"kd-r\">Kaya (one-time charge in Oct–Dec 2025); every employer</td><td class=\"kd-r\">Kaya results statement, 28 Jan 2026</td></tr><tr><td>EPFO order on allowances counted as wages</td><td class=\"kd-r\">received in FY23; still heard</td><td class=\"kd-r\">Kaya (provision held)</td><td class=\"kd-r\">Kaya results statement, 28 Jan 2026</td></tr><tr><td>SEBI Listing Obligations and Disclosure Requirements (results filing)</td><td class=\"kd-r\">Regulations of 2015</td><td class=\"kd-r\">all three companies' results filings</td><td class=\"kd-r\">Kaya results statement, 28 Jan 2026</td></tr><tr><td>SEBI circular on BRSR</td><td class=\"kd-r\">10 May 2021</td><td class=\"kd-r\">listed companies</td><td class=\"kd-r\">SEBI</td></tr><tr><td>GST on beauty and physical well-being services cut to 5% without input tax credit (18% before)</td><td class=\"kd-r\">in force 22 Sep 2025</td><td class=\"kd-r\">salons, barbers, health clubs, fitness, yoga: Lloyds Luxuries' barbershops</td><td class=\"kd-r\">GST Council FAQs, 3 Sep 2025</td></tr><tr><td>Kaya's Middle East sale, approved by shareholders</td><td class=\"kd-r\">27 Apr 2024</td><td class=\"kd-r\">Kaya (brand rights in the Middle East sold)</td><td class=\"kd-r\">Kaya results statement, 28 Jan 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 464
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "None of the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies has a P/E on this report's basis; the median one-year return of the 2 companies worth ₹100 Cr or more was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−13.1</span>% to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p><b>No P/E to compare.</b> This report uses one P/E: the market value divided by the last four quarters' profit attributable to shareholders. On that basis none of the companies has a P/E. Kaya lost ₹91.04 Cr over Oct–Dec 2025 to Jul–Sep 2026, and a P/E is not worked out on a loss; FinLit's stored data do not hold four quarters of results for Lloyds Luxuries or Quanto Agroworld. So there is no group median P/E, and any P/E shown elsewhere for these companies is on another basis and of another date.</p>\n<p><b>Book value.</b> Lloyds Luxuries trades at <span class=\"lv\" data-lv=\"c:LLOYDS:pb:1\">4.0</span>× its book value and Quanto Agroworld at <span class=\"lv\" data-lv=\"c:544932:pb:1\">2.7</span>×. The median P/B over the 2 companies worth ₹100 Cr or more, of which only Lloyds Luxuries has the figure, is <span class=\"lv\" data-lv=\"a:median_pb:1\">4.0</span>×. Kaya has no P/B in FinLit's data, its book value being negative at 31 Dec 2025 by its auditors' review. None of the three pays a dividend: the dividend yield is 0.0 for each.</p>\n<p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies worth ₹100 Cr or more with a year's price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell. Kaya's price moved <span class=\"lv\" data-lv=\"c:KAYA:return_1y:1s\">−11.6</span>% over the year and Lloyds Luxuries' <span class=\"lv\" data-lv=\"c:LLOYDS:return_1y:1s\">−14.5</span>%; the median of the two was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−13.1</span>%. Over shorter spans they moved apart: over three months Kaya moved <span class=\"lv\" data-lv=\"c:KAYA:ret_3m:1s\">−15.2</span>% and Lloyds Luxuries <span class=\"lv\" data-lv=\"c:LLOYDS:ret_3m:1s\">−6.5</span>%, while over six months Kaya moved <span class=\"lv\" data-lv=\"c:KAYA:ret_6m:1s\">+12.6</span>% and Lloyds Luxuries <span class=\"lv\" data-lv=\"c:LLOYDS:ret_6m:1s\">−37.0</span>%. On <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> Kaya stood <span class=\"lv\" data-lv=\"c:KAYA:pct_from_high:1\">29.0</span>% below its peak price of the past year, Lloyds Luxuries <span class=\"lv\" data-lv=\"c:LLOYDS:pct_from_high:1\">45.3</span>% and Quanto Agroworld <span class=\"lv\" data-lv=\"c:544932:pct_from_high:1\">20.7</span>%. FinLit holds no one-year, three-month or six-month return for Quanto Agroworld.</p>\n<p><b>Ownership.</b> Promoters held 51.43% of Kaya at 30 Sep 2026, as in June, with none of their shares pledged; foreign institutions held 0.66% (0.71% in June), domestic institutions 3.26% (2.99%) and retail and other holders 44.65% (44.88%). Lloyds Luxuries' promoters held 68.37% in both quarters, domestic institutions 0.03%, foreign institutions none and retail and others 31.31%. FinLit's data hold no shareholding filing for Quanto Agroworld yet. Weighted by market value over the two companies with both quarters' figures, promoters held 55.18%, foreign institutions 0.51% (0.55% in June) and domestic institutions 2.55% (2.34%). Mutual funds alone are not in FinLit's data; the domestic institutions' total holds funds, insurers, banks and pension funds together.</p>\n<p><b>Fund flows.</b> NSDL reports foreign portfolio investment by sector only, so these are the figures of the whole Consumer Services sector, of which Wellness is a tiny part, and never Wellness's own. Foreign investors bought a net ₹20,913 Cr of Consumer Services shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 4 and selling in 2; the largest net purchase was ₹8,587 Cr in 1–15 Dec 2026 and the largest net sale ₹1,931 Cr in 1–15 Oct 2026. Their holdings in the sector were worth ₹3,49,194 Cr on 15 Dec 2026, ₹59,610 Cr more than at the end of September, a change that includes price moves. No official source reports domestic institutions' flows by sector.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership at 30 Sep 2026 (% of shares)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Retail and others</th><th class=\"kd-r\">Promoter shares pledged</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a></td><td class=\"kd-r\">51.43</td><td class=\"kd-r\">0.66</td><td class=\"kd-r\">3.26</td><td class=\"kd-r\">44.65</td><td class=\"kd-r\">0.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a></td><td class=\"kd-r\">68.37</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.03</td><td class=\"kd-r\">31.31</td><td class=\"kd-r\">no figure</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a></td><td class=\"kd-r\">no filing in FinLit's data</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>Weighted by value, 2 companies</td><td class=\"kd-r\">55.18</td><td class=\"kd-r\">0.51</td><td class=\"kd-r\">2.55</td><td class=\"kd-r\">41.70</td><td class=\"kd-r\">–</td></tr></tbody></table></div>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>Foreign portfolio investment in Consumer Services, the sector Wellness belongs to (₹ Cr)</caption><thead><tr><th>Fortnight</th><th class=\"kd-r\">Net investment</th><th class=\"kd-r\">Holdings at the end</th></tr></thead><tbody><tr><td>16–30 Sep 2026</td><td class=\"kd-r\">1,911</td><td class=\"kd-r\">2,89,584</td></tr><tr><td>1–15 Oct 2026</td><td class=\"kd-r\">−1,931</td><td class=\"kd-r\">2,87,273</td></tr><tr><td>16–31 Oct 2026</td><td class=\"kd-r\">−662</td><td class=\"kd-r\">2,89,957</td></tr><tr><td>1–15 Nov 2026</td><td class=\"kd-r\">6,519</td><td class=\"kd-r\">3,16,296</td></tr><tr><td>16–30 Nov 2026</td><td class=\"kd-r\">6,489</td><td class=\"kd-r\">3,30,829</td></tr><tr><td>1–15 Dec 2026</td><td class=\"kd-r\">8,587</td><td class=\"kd-r\">3,49,194</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 516
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kaya lost ₹91.04 Cr over the last four quarters and had a negative net worth at 31 Dec 2025, so funding is its first risk; costs, the pound and thin data follow.",
+   "body_html": "<h3>Funding and the going-concern note</h3><p>Kaya is the company most exposed. It had borrowings of ₹163.2 Cr and cash of ₹1.4 Cr at the end of FY26, and it lost money in each of the five years from FY22 to FY26 (on FinLit's figures, whose FY25 loss of ₹27 Cr differs from Kaya's own FY25 statement, which shows a profit after the gain on selling its Middle East business) and ₹91.04 Cr over the last four quarters, and its auditors' review of 28 Jan 2026 drew attention to a negative net worth and working capital at 31 Dec 2025.</p><p>Management's case for carrying on rests on the promoter group's financial support and its annual operating plan, its statement says. If that support or the recent operating profit (₹7.1 Cr in Jul–Sep 2026) did not continue, the company's ability to fund its clinics would be the first thing to show it.</p>\n<h3>Household spending</h3><p>Skin treatments and premium haircuts are spending a household can put off. Retail inflation was 6.09% in October 2026, the measure of household budgets the Quick view uses for this group. Both service companies are exposed: Kaya through clinic visits, whose revenue rose 20.7% in Jul–Sep 2026, and Lloyds Luxuries through premium barbershops in malls and city centres, whose revenue rose from ₹46 Cr to ₹61 Cr in FY26. A slowdown would show first in their revenue growth, quarter by quarter for Kaya.</p>\n<h3>The rupee and the pound</h3><p>Lloyds Luxuries is the company most exposed to currency. It sells a British brand and British grooming products, and its managing director wrote that the depreciation of the rupee against the pound sterling raised its input costs in FY26, the year its operating margin was 1.6%. A margin that thin leaves little room for input costs to rise further; it was −4.5% in FY25. Interest rates matter less: Lloyds Luxuries reported no finance cost in FY26, while Kaya's finance costs are among its largest lines, its statement shows.</p>\n<h3>Labour costs and claims</h3><p>Staff are the main cost of both chains, so wage rises and labour rules move margins. The New Labour Codes, effective 21 Nov 2025, already brought Kaya a one-time charge in Oct–Dec 2025, and it said it would revise the effect as central and state rules are finalised. Kaya also holds a provision for the EPFO's order of FY23 on allowances counted as wages, still being heard. Kaya, whose operating margin was −22.7% as recently as Jan–Mar 2026, has the least room to absorb a new cost.</p>\n<h3>Thin data and sustainability disclosure</h3><p>Two of the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> companies have no quarterly results in FinLit's data, Quanto Agroworld has no results or shareholding filing in it at all, and every median here rests on 2 companies or fewer. A reader of this group therefore sees less than in larger groups, and a company's own filings carry more weight. On sustainability, SEBI's BRSR circular of 10 May 2021 sets what listed companies disclose; FinLit does not yet hold the companies' BRSR operating measures, such as energy, water or staff safety, so none is shown, and it does not hold whether these smaller companies publish a BRSR.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 525
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results, due by 14 Feb 2027, will show whether Kaya keeps its operating profit; the Union Budget comes on 1 Feb 2027.",
+   "body_html": "<p>The figures that will show where the group is heading are few and dated. Kaya's Oct–Dec 2026 results, due by 14 Feb 2027 as the Quick view records, will show whether its operating margin of 10.9% in Jul–Sep 2026 holds into the festival quarter, in which it was −19.1% a year earlier, and whether its net loss of ₹12.5 Cr narrows again.</p><p>The Union Budget on 1 Feb 2027 sets taxes and spending that reach household budgets. MoSPI's monthly consumer price index, 6.09% for October 2026, tracks the pressure on discretionary spending. Lloyds Luxuries' next results filing will show whether its FY26 operating margin of 1.6% holds while the pound stays strong, and Quanto Agroworld's first results and shareholding filing in FinLit's data will let it join the group's sums. NSDL's fortnightly sector figures, latest for 1–15 Dec 2026, show foreign investors' flows into Consumer Services. FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition disclosures, so promoter and insider trades are not listed here.</p>\n<div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Why it matters</th><th class=\"kd-r\">When</th></tr></thead><tbody><tr><td>Kaya Oct–Dec 2026 results</td><td class=\"kd-r\">does the operating profit last; does the loss narrow</td><td class=\"kd-r\">by 14 Feb 2027</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">taxes and spending that reach households</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>Consumer price index (MoSPI)</td><td class=\"kd-r\">pressure on discretionary spending; 6.09% in Oct 2026</td><td class=\"kd-r\">monthly</td></tr><tr><td>Lloyds Luxuries' next results filing</td><td class=\"kd-r\">margin after the pound's rise; new barbershops</td><td class=\"kd-r\">its next filing</td></tr><tr><td>Quanto Agroworld results and shareholding in FinLit's data</td><td class=\"kd-r\">joins the group's sums and ownership figures</td><td class=\"kd-r\">once filed and stored</td></tr><tr><td>NSDL FPI by sector</td><td class=\"kd-r\">foreign flows into Consumer Services</td><td class=\"kd-r\">fortnightly; latest 15 Dec 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 166
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya</a> (₹<span class=\"lv\" data-lv=\"c:KAYA:market_cap:0\">460</span> Cr) runs skin and hair clinics, <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries</a> (₹<span class=\"lv\" data-lv=\"c:LLOYDS:market_cap:0\">131</span> Cr) Truefitt &amp; Hill barbershops and <a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld</a> (₹<span class=\"lv\" data-lv=\"c:544932:market_cap:0\">93</span> Cr) lemongrass farms and distilling, on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p>The <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies FinLit's table places in Wellness each get a snapshot below, largest first by value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, followed by the one unlisted chain whose figures an official source gives. With fewer than fifteen companies in the group there are no mid-size companies beyond the top 15 to name; Quanto Agroworld, worth ₹93 Cr and with no return record in FinLit's data, is the group's smallest (prices of 21 Dec 2026).</p>\n<h3>Kaya Ltd</h3><p><b>What it does.</b> <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya Ltd</a> runs skin care and hair care clinics; its results statement reports a single operating segment, \"Skin Care and Hair Care Business\". Its chairman and managing director, Harsh Mariwala, signed its results for Oct–Dec 2025. Until 2024 it also ran clinics in the Middle East through subsidiaries; it agreed to sell that business with the Middle East rights to the Kaya brand on 27 Mar 2024 and completed the two sales on 6 Jun 2024 and 14 Nov 2024. <b>Latest quarter.</b> In Jul–Sep 2026 its revenue from operations rose 20.7% on a year earlier to ₹65.0 Cr and 8.1% on Apr–Jun 2026; operating profit was ₹7.1 Cr, a margin of 10.9%, against an operating loss of ₹3.3 Cr a year earlier; other income fell to ₹0.9 Cr from ₹4.4 Cr; the net loss attributable to shareholders narrowed to ₹12.5 Cr from ₹18.8 Cr. <b>Five years.</b> Revenue grew from ₹141 Cr in FY22 to ₹222 Cr in FY26, 12.1% a year, with losses in every year on FinLit's figures, whose FY25 loss of ₹27 Cr differs from Kaya's own FY25 statement, which shows a profit after the gain on selling its Middle East business; the largest was ₹139 Cr in FY24. <b>Balance sheet and owners.</b> Its auditors recorded a negative net worth and working capital at 31 Dec 2025 and management relies on promoter-group support; its ROCE is −55.44%. Promoters held 51.43% at 30 Sep 2026, none pledged. <b>Market.</b> Worth ₹<span class=\"lv\" data-lv=\"c:KAYA:market_cap:0\">460</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:KAYA:share_of_value_pct:1\">67.3</span>% of the group's value, its price moved <span class=\"lv\" data-lv=\"c:KAYA:return_1y:1s\">−11.6</span>% over the year. What stands out is the turn to an operating profit in the last two quarters while the net loss remains. <a class=\"kd-lk2\" href=\"/stocks/KAYA\">Kaya's company report</a></p>\n<h3>Lloyds Luxuries Ltd</h3><p><b>What it does.</b> <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries Ltd</a>, set up in 2013 and converted to a public company in FY2014-15, is the master franchisee of Truefitt &amp; Hill, the British barbershop brand, for India, Nepal, Sri Lanka, Bhutan, Vietnam, Myanmar and Bangladesh. It runs premium barbershops offering haircuts, shaves, beard care, hair colouring and AI-powered facial analysis, and sells grooming products in its shops and online, its annual report for FY26 says; it opened new barbershops in Gurugram and Mumbai in FY26. It listed on NSE Emerge and had no subsidiaries during FY26. <b>Results.</b> FinLit's stored data hold no quarterly results for it. Its revenue rose from ₹34 Cr in FY23 to ₹61 Cr in FY26, and its operating margin turned to 1.6% in FY26 from −4.5% in FY25. Its net loss of ₹34 Cr in FY26 was mostly a one-time, non-cash write-off of branding, marketing and pre-operative spending it had capitalised in earlier years, the report says; its loss before that item was much smaller. Its managing director named the rupee's fall against the pound as a source of higher input costs. <b>Ratios and owners.</b> Debt to equity 0.0, ROE 2.13% (FinLit's stored ROE is positive while its annual report for FY26 shows a loss, so the stored ratio may rest on an earlier year), ROCE 0.1%, P/B <span class=\"lv\" data-lv=\"c:LLOYDS:pb:1\">4.0</span>×; promoters held 68.37% at 30 Sep 2026. <b>Market.</b> Worth ₹<span class=\"lv\" data-lv=\"c:LLOYDS:market_cap:0\">131</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:LLOYDS:share_of_value_pct:1\">19.1</span>% of the group, its price moved <span class=\"lv\" data-lv=\"c:LLOYDS:return_1y:1s\">−14.5</span>% over the year and stood <span class=\"lv\" data-lv=\"c:LLOYDS:pct_from_high:1\">45.3</span>% below its peak price of the past year. <a class=\"kd-lk2\" href=\"/stocks/LLOYDS\">Lloyds Luxuries' company report</a></p>\n<h3>Quanto Agroworld Ltd</h3><p><b>What it does.</b> <a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld Ltd</a>, also known as Quanto Agro, works in medicinal and aromatic plants: it grows crops on its own farms, processes and distils them on site and supplies raw materials and finished goods, its website says. Its products are lemongrass biomass, lemongrass chunks, lemongrass tea-cut powder and steam-distilled lemongrass essential oil, sold to markets in India and abroad; it describes the chain as running \"from soil to oil\", managed in-house from land preparation to the finished product. Its registered office is in Mumbai. FinLit lists it under its BSE code, 544932. <b>Results and owners.</b> FinLit's stored data hold no results for it (the results request returned an error) and no shareholding filing yet, so it is counted among the companies but is in no quarter sum, results comparison or ownership figure. FinLit's stored trailing figures give five-year sales growth of 49.44% a year and profit growth of 59.38% a year. <b>Market.</b> Worth ₹<span class=\"lv\" data-lv=\"c:544932:market_cap:0\">93</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:544932:share_of_value_pct:1\">13.6</span>% of the group's value, it trades at <span class=\"lv\" data-lv=\"c:544932:pb:1\">2.7</span>× book and stood <span class=\"lv\" data-lv=\"c:544932:pct_from_high:1\">20.7</span>% below its peak price of the past year; FinLit holds no one-year, three-month or six-month return for it, and it pays no dividend. Its business supplies wellness and personal care makers rather than serving consumers, so once its figures join the group's they will describe a different kind of business. <a class=\"kd-lk2\" href=\"/stocks/544932\">Quanto Agroworld's company report</a></p>\n<h3>VLCC Health Care Ltd (unlisted)</h3><p><b>What it does.</b> VLCC Health Care, founded as a beauty and slimming services centre and incorporated in 1996 and runs VLCC wellness centres offering beauty and wellness services, institutes that teach beauty services and nutrition, and a personal care and nutrition products business, in India and in countries of South Asia, South East Asia, the Gulf and East Africa, its draft offer document says. Its website now names it VLCC Limited (formerly VLCC Health Care Limited). It is private and has not listed; it filed a draft red herring prospectus with SEBI in September 2015 for a public offer. <b>Figures.</b> Its restated consolidated revenue from operations was ₹8,110.35 million in FY15, up from ₹7,089.65 million in FY14, and its profit after tax as restated, after minority interest, was ₹205.30 million in FY15 against ₹288.72 million in FY14. As of 31 Jul 2015 it served customers at 301 locations in 134 cities and 11 countries. These are the latest figures an allowed free source open to this report gave, eleven years old, and they include its businesses abroad; they are not comparable with the listed companies' FY26 figures and are in no sum here. It has no share price, so no market value or P/E is given. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf\">VLCC Health Care's draft red herring prospectus on SEBI (September 2015)</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1097
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Kaya's Jul–Sep 2026 revenue rose 20.7% to ₹65.0 Cr and its loss narrowed to ₹12.5 Cr; seven common questions about the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> wellness companies, answered from this report.",
+   "body_html": "<details><summary>Which listed companies are in the Wellness sub-industry?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies in Wellness: Kaya (skin and hair clinics), Lloyds Luxuries (Truefitt &amp; Hill barbershops) and Quanto Agroworld (lemongrass farming and essential oil). Together they were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">684</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and Kaya was <span class=\"lv\" data-lv=\"c:KAYA:share_of_value_pct:1\">67.3</span>% of that. Jeena Sikho Lifecare, an Ayurveda hospital chain, has no basic industry in FinLit's table and is not counted here.</p></details><details><summary>How did Kaya do in Jul–Sep 2026?</summary><p>Its revenue from operations rose 20.7% on a year earlier to ₹65.0 Cr, and its operating margin was 10.9% against −6.2% a year earlier. Its net loss attributable to shareholders narrowed to ₹12.5 Cr from ₹18.8 Cr. Over the last four quarters it lost ₹91.04 Cr.</p></details><details><summary>Why is there no P/E for these companies?</summary><p>This report's P/E is the market value over the last four quarters' profit attributable to shareholders. Kaya made a loss over those quarters (₹91.04 Cr), and FinLit's stored data hold no four quarters of results for Lloyds Luxuries or Quanto Agroworld. So none has a P/E on that basis, and there is no group median P/E.</p></details><details><summary>Is Kaya in financial difficulty?</summary><p>Its auditors' review of 28 Jan 2026 drew attention to a negative net worth and working capital at 31 Dec 2025 and to management's going-concern assessment, which rests on financial support from the promoter group. The auditors did not modify their conclusion. Kaya lost money in every year from FY22 to FY26 on FinLit's figures, whose FY25 loss of ₹27 Cr differs from Kaya's own FY25 statement, which shows a profit after the gain on selling its Middle East business, but made an operating profit of ₹7.1 Cr in Jul–Sep 2026.</p></details><details><summary>Why did Lloyds Luxuries lose ₹34 Cr in FY26 when its margin improved?</summary><p>Its operating margin rose to 1.6% from −4.5% in FY25 as revenue grew from ₹46 Cr to ₹61 Cr. The net loss came mostly from a one-time, non-cash charge: it wrote off branding, marketing and pre-operative spending on launching Truefitt &amp; Hill that it had capitalised in earlier years, its annual report for FY26 says.</p></details><details><summary>Which big wellness companies are not listed?</summary><p>The largest whose figures a free official source gives is VLCC Health Care, now named VLCC Limited on its website. Its draft offer document filed with SEBI in September 2015 reported revenue from operations of ₹8,110.35 million in FY15 and 301 locations in 134 cities as of 31 Jul 2015. Those figures are eleven years old and are never added to the listed companies'.</p></details><details><summary>Who owns these companies, and are foreign investors buying?</summary><p>Promoters held 51.43% of Kaya and 68.37% of Lloyds Luxuries at 30 Sep 2026; foreign institutions held 0.66% of Kaya and none of Lloyds Luxuries. NSDL reports foreign flows only for the whole Consumer Services sector: a net ₹20,913 Cr bought over the six fortnights to 15 Dec 2026, which is not Wellness's own figure.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 490
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Twelve terms, from operating margin and net profit attributable to shareholders to going concern and master franchise, as this report uses them.",
+   "body_html": "<dl><dt>Wellness (NSE basic industry)</dt><dd>The exchanges' group for companies that offer wellness, beauty and alternative care outside hospitals; FinLit places three listed companies in it.</dd><dt>Revenue from operations</dt><dd>Sales of the main business, here clinic and barbershop fees and product sales; other income is not in it.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends and gains.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Operating margin</dt><dd>Operating profit as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and minority interests; a negative figure is a loss.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders; not worked out on a loss.</dd><dt>P/B</dt><dd>Market value divided by book value (shareholders' equity); not read on a negative book value.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit as a share of the capital a company uses, equity and debt together.</dd><dt>Going concern</dt><dd>The accounting basis that a company will keep operating for at least the next twelve months; auditors draw attention to it when that rests on stated assumptions.</dd><dt>Master franchise</dt><dd>The right to use a brand and open or license its outlets across a territory, as Lloyds Luxuries holds for Truefitt &amp; Hill.</dd><dt>Promoter</dt><dd>The founder or controlling group named in a company's shareholding filings.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 224
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies, results to Jul–Sep 2026 for Kaya only; descriptions come from the companies' own filings and websites.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the <span class=\"lv\" data-lv=\"a:companies:0\">3</span> listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Wellness, in FinLit's data of 21 Dec 2026: Kaya Ltd, Lloyds Luxuries Ltd and Quanto Agroworld Ltd. Their market values, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, here Kaya and Lloyds Luxuries, each median over those with the figure. ROE, ROCE, debt to equity, operating margin and five-year sales and profit growth are FinLit's stored trailing figures. No company sits inside another's results and FinLit's data show none that has stopped trading, so nothing is counted twice or dropped. FinLit's stored data hold no quarterly results for Lloyds Luxuries Ltd and Quanto Agroworld Ltd, so they are counted among the companies but are not in the quarter sums, the five-quarter tables or the results comparisons; for Quanto Agroworld the results request returned an error and FinLit holds no shareholding filing either. Jeena Sikho Lifecare has no basic industry in FinLit's table and is not one of the companies; its figures are quoted from FinLit's Quick view of 11 Dec 2026 for context only.</p>\n<p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on; a negative figure is a loss. The quarter sums round each company's figures as FinLit stores them, so their growth rates can differ by a tenth of a point from Kaya's own.</p>\n<p><b>P/E.</b> The P/E is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results. None of the three companies has one on this basis (a loss, or fewer than four stored quarters), so no P/E or median P/E is quoted; a P/E on a company's stock page may come from a data provider on its own date.</p>\n<p><b>Results, statements and documents.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026 (Kaya) and yearly figures FY22 to FY26 (Kaya) and FY23 to FY26 (Lloyds Luxuries); a quarter label names the quarter's last month. The shareholding is the filings' pattern for Jun and Sep 2026 as stored by FinLit. Balance sheets and cash flows are FinLit's stored consolidated statements for FY22 to FY26 (Kaya; Lloyds Luxuries' detailed rows for FY25 and FY26), with net debt, capital spending as a share of revenue and receivable and inventory days worked out from those rows only; a stored figure that fails a check (Kaya's capital spending, larger than its year-end fixed assets) is withheld, and none is held for Quanto Agroworld. Descriptions of the companies, their deals, provisions, going-concern notes and the Labour Codes' date come from Kaya's results statement of 28 Jan 2026, Lloyds Luxuries' annual report for FY26 and Quanto Agroworld's website, each read on 21 Dec 2026; figures in those documents that FinLit's data do not hold are not quoted. Kaya's filing for Jul–Sep 2026 on the exchange did not answer FinLit's requests that day. Market sizes quoted in the companies' documents come from private research firms and are not repeated.</p>\n<p><b>Unlisted players.</b> The GST rates (5% without input tax credit from 22 Sep 2025, 18% before) are from the GST Council's FAQs of 3 Sep 2025, kept with their quote in the report's unlisted file as an official total. The unlisted figures are VLCC Health Care's, from its draft red herring prospectus filed with SEBI in September 2015 (restated consolidated figures in ₹ million, FY14 and FY15, and its locations at 31 Jul 2015), the latest that an allowed free source open to this report gave. They are reported figures with their period, never estimated, never live and never added to the listed companies'. A listed consumer company's site was tried for its salon subsidiary's figures and refused FinLit's request on 21 Dec 2026; the rating agencies' rationales were not open to this report that day.</p>\n<h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://www.kaya.in/media/wysiwyg/investor/pdf/Consolidated-Results-for-the-Quarter-and-Nine-Months-ended-December-31-2025.pdf\">Kaya Ltd: consolidated results for Oct–Dec 2025, with the auditors' limited review report</a> (28 Jan 2026), read on its own site</li><li><a class=\"kd-lk2\" href=\"https://archives.nseindia.com/corporate/LLOYDS_07082026150924_ANNUALREPORTINTIMATION.pdf\">Lloyds Luxuries Ltd: annual report for FY26, as filed with NSE</a> (7 Aug 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.quantoagro.com/\">Quanto Agroworld Ltd (Quanto Agro): company website</a> (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/1443087000366.pdf\">VLCC Health Care Ltd: draft red herring prospectus filed with SEBI</a> (dated September 2015), pages 55 and 60</li><li><a class=\"kd-lk2\" href=\"https://www.vlccwellness.com/India/investors/\">VLCC: company website, for its present name</a> (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/legal/circulars/may-2021/business-responsibility-and-sustainability-reporting-by-listed-entities_50096.html\">SEBI: business responsibility and sustainability reporting by listed entities</a> (circular of 10 May 2021)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL: FPI investment by sector</a>, fortnights from 16–30 Sep 2026 to 1–15 Dec 2026 (latest dated 15 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/faq.pdf\">GST Council: FAQs on the decisions of its September 2025 meeting</a> (3 Sep 2025), page 10</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: consumer price index, October 2026 release, as FinLit's Quick view of 11 Dec 2026 records it</li></ol>\n<h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its three listed companies in FinLit's data of 21 Dec 2026 are profiled one by one</li><li><b>Named mid-size companies</b> The sub-industry has three listed companies in FinLit's data of 21 Dec 2026, fewer than fifteen, so there are no companies beyond the top 15 to name; all three have full snapshots</li><li><b>Organised against unorganised</b> No official body publishes the share of India's wellness, salon or skin clinic market held by organised chains, and FinLit does not repeat the private research estimates quoted in company documents</li><li><b>Market size and growth</b> No official source gives the size or growth of India's wellness, skin clinic or men's grooming market, and FinLit does not repeat the private research firms' estimates quoted in company reports</li><li><b>Capacity and its use</b> FinLit's data do not yet hold the companies' clinic and barbershop counts or how fully they are used, so capacity is not quoted or compared</li><li><b>Unit economics</b> FinLit's data do not hold outlet counts or customer numbers for these companies, so revenue and profit per clinic, barbershop or customer are not worked out</li><li><b>Insider and SAST trades</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition disclosures (plan A10), so promoter and insider trades are not listed</li><li><b>Government schemes</b> No central scheme for wellness services, production-linked or other, appears in FinLit's sources or the official pages read for this report</li><li><b>Product split within the industry</b> Kaya reports a single segment and FinLit's sources give no split of the group's revenue between treatments, grooming services and products for one period</li><li><b>ESG operating measures</b> FinLit does not yet hold the companies' BRSR operating measures</li><li><b>Industry KPI table per company</b> The Industry KPI registry does not yet hold Leisure Services' measures (outlets, same-store growth, revenue per outlet, occupancy), so no per-company KPI table for five quarters is given</li><li><b>Exports and imports</b> retail, hotels and services are sold in India; foreign visitors are under end markets</li><li><b>Kaya's Jul–Sep 2026 statement</b> Kaya's results filing for Jul–Sep 2026 on the exchange did not answer FinLit's requests on 21 Dec 2026, so its own words on that quarter are not quoted; its figures are FinLit's stored results.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1275
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Its loss over the last four quarters was ₹91.04 Cr"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "runs skin care and hair care clinics"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "For the clinic and barbershop businesses the chain is short"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the largest five, which are all three, hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Wellness is one of the 5 basic industries NSE places inside the Leisure Services industry"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "the official price figure that matters most here is retail inflation"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 the group's revenue from operations was ₹65 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "0 companies grew profit"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Kaya's quarters do not show an obvious one"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the group continues to enjoy financial support from the promoter group"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Kaya's revenue from operations, the fees and product sales of its clinics, was ₹65.0 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Kaya is the largest by value and by revenue"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so Lloyds Luxuries gained share of the listed group's revenue in FY26"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "It reported revenue from operations of ₹8,110.35 million in FY15"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was −6.2% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "It earned an operating margin of 7.9% in FY22"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Lloyds Luxuries' margin rose in FY26 even though"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "which is why the pound matters to its FY26 margin of 1.6%"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the New Labour Codes, effective 21 Nov 2025"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "it holds the Truefitt &amp; Hill master franchise for 7 countries"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "debt to equity is 0.0 in FinLit's data"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The Quick view of 11 Dec 2026 names the checks for a wellness company"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Kaya lost money in each of the five years from FY22 to FY26"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "On 27 Mar 2024 Kaya and its subsidiary KME Holdings agreed to sell"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology is changing the way these businesses reach and serve customers"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "so the rupee's fall against the pound in FY26 raised its input costs"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "with effect from 21 Nov 2025"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Lloyds Luxuries trades at"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a year's price record rose"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters held 51.43% of Kaya at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Foreign investors bought a net ₹20,913 Cr of Consumer Services shares"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the depreciation of the rupee against the pound sterling raised its input costs in FY26"
+  },
+  "esg": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "SEBI's BRSR circular of 10 May 2021 sets what listed companies disclose"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "and ₹91.04 Cr over the last four quarters"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Quanto Agroworld, worth ₹"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its three listed companies in FinLit's data of 21 Dec 2026 are profiled one by one"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has three listed companies in FinLit's data of 21 Dec 2026, fewer than fifteen, so there are no companies beyond the top 15 to name; all three have full snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official body publishes the share of India's wellness, salon or skin clinic market held by organised chains, and FinLit does not repeat the private research estimates quoted in company documents"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official source gives the size or growth of India's wellness, skin clinic or men's grooming market, and FinLit does not repeat the private research firms' estimates quoted in company reports"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit's data do not yet hold the companies' clinic and barbershop counts or how fully they are used, so capacity is not quoted or compared"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's data do not hold outlet counts or customer numbers for these companies, so revenue and profit per clinic, barbershop or customer are not worked out"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Kaya's operations brought in cash in every one of the five years despite its losses"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Lloyds Luxuries spent ₹5.9 Cr on fixed assets in FY26"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition disclosures (plan A10), so promoter and insider trades are not listed"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "No central scheme for wellness services, production-linked or other, appears in FinLit's sources or the official pages read for this report"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "at a GST rate of 5% without input tax credit"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "Kaya reports a single segment and FinLit's sources give no split of the group's revenue between treatments, grooming services and products for one period"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not yet hold Leisure Services' measures (outlets, same-store growth, revenue per outlet, occupancy), so no per-company KPI table for five quarters is given"
+  }
+ }
+}

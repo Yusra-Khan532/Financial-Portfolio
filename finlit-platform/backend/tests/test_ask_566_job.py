@@ -45,7 +45,7 @@ def test_the_job_is_registered_daily_and_named_in_the_docs():
     assert job.probe == "ai-h2h-check" and job.min_gap_min == 30
     from finlit.jobs.probes import build
     assert "ai-h2h-check" in build(None)
-    assert job.args == ("run-h2h-check",) and job.module == "finlit.worker" and job.catchup and job.max_runtime_min >= 40
+    assert job.args == ("run-h2h-check", "--own-when-no-key") and job.module == "finlit.worker"   # the no-key launch (22 Dec 2026): asked on FinLit's own path without a key and job.catchup and job.max_runtime_min >= 40
     assert job.stall_min and job.stall_min * 60 > 180            # the progress line comes every 3 minutes, inside the stall limit
     assert "Iris" not in job.what and "Multibagg" not in job.what
     assert "ai-h2h-check" in (DOCS / "JOBS.md").read_text() and "ai-h2h-check" in (DOCS / "ASK-AI.md").read_text()
@@ -118,7 +118,13 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
     assert ANSWER not in text and "@" not in text and "answer" not in {k for p in body["prompts"] for k in p}
     p = body["prompts"][0]
     assert p["verdict"] in irischeck.VERDICTS and p["baseline"] in irischeck.VERDICTS and p["change"] in ("better", "same", "worse")
-    assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule", "bank", "m6"}   # B8: the bank prompts apart; #873: M6
+    assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule", "bank", "m6", "gaps", "cards", "handRead",
+                                   "unmeasured", "comparison"}   # B8: the bank prompts apart; #873: M6; 22 Dec: honest gaps, cards, the hand-read check; #899: not measured; 23 Dec: what it compares
+    assert body["totals"]["unmeasured"] == {"now": 0, "bank": 0, "m6": 0}   # every prompt answered here: none not measured
+    assert body["totals"]["comparison"]["kind"] == "model" and body["totals"]["comparison"]["againstRun"] is None    # task #873: a model's run, against 20 Dec
+    assert body["totals"]["cards"] == {"now": 0, "bank": 0, "m6": 0}                       # a model's run never takes a card
+    assert len(body["totals"]["handRead"]["sample"]) == 20 and body["totals"]["handRead"]["rate"] is None         # nothing read: not measured
+    assert body["totals"]["gaps"]["now"] + body["totals"]["gaps"]["bank"] + body["totals"]["gaps"]["m6"] == sum(p["verdict"] == irischeck.GAP for p in body["prompts"])
 
     # current: nothing is asked again
     calls = len(fake.calls)

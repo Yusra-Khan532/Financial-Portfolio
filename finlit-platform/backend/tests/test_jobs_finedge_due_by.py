@@ -1,8 +1,8 @@
-"""For #899 (the owner, 21 Dec 2026: FinEdge access lasts until 26 Dec; every capture run missed is data lost for good). finedge-capture (audit, no
+"""For #899 (the owner, 21 Dec 2026: FinEdge access has an end, since 23 Dec 22 Jan 2027; every capture run missed is data lost for good). finedge-capture (audit, no
 time promise, resumable) had not completed since 18 Dec with 156,540 requests left: on the 2 GB host it was stopped ("paused") for every run-alone
 job, stress at 05:25 and commodity-history at 02:14 on 21 Dec, and the 48-hour turn (#1929) gives it one completed run every two days at best.
 Until FINEDGE_ENDS (Job.due_by) the capture and its export count as overdue whenever they are due: outside market hours they are not stopped for
-a run-alone job and take their turn; inside market hours they still step aside (#1936). From 27 Dec the usual rules apply by themselves."""
+a run-alone job and take their turn; inside market hours they still step aside (#1936). From the day after the end the usual rules apply by themselves."""
 from datetime import timedelta
 
 from finlit.jobs.due import JobState
@@ -38,7 +38,7 @@ def test_until_its_date_a_due_by_job_is_overdue_whenever_due_then_the_usual_rule
 
 def test_the_live_capture_and_export_hold_until_finedge_ends():
     jobs = {j.name: j for j in build_jobs()}
-    assert FINEDGE_ENDS == "2026-12-26T23:59:59+05:30"
+    assert FINEDGE_ENDS == "2027-01-22T23:59:00+05:30"
     assert jobs["finedge-capture"].due_by == FINEDGE_ENDS and jobs["finedge-export"].due_by == FINEDGE_ENDS
     assert jobs["data-shadow"].due_by == FINEDGE_ENDS                                     # its four clean nights before FinEdge ends
     assert sum(1 for j in jobs.values() if j.due_by) == 3

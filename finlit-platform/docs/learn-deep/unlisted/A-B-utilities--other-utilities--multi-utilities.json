@@ -1,0 +1,74 @@
+{
+ "doc_id": "A-B-utilities--other-utilities--multi-utilities",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "ss_commissioned_mva_mar2026",
+   "label": "Substations of 220 kV and above commissioned in March 2026, all sectors (CEA)",
+   "period": "Mar 2026",
+   "value": 21605,
+   "unit": "MVA",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+   "page": 1,
+   "quote": "Grand Total 21605"
+  },
+  {
+   "measure": "ss_commissioned_mva_mar2026_central",
+   "label": "Substations of 220 kV and above commissioned in March 2026, central sector (CEA)",
+   "period": "Mar 2026",
+   "value": 12500,
+   "unit": "MVA",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+   "page": 1,
+   "quote": "Total of CENTRAL SECTOR 12500"
+  },
+  {
+   "measure": "ss_commissioned_mva_mar2026_state",
+   "label": "Substations of 220 kV and above commissioned in March 2026, state sector (CEA)",
+   "period": "Mar 2026",
+   "value": 7605,
+   "unit": "MVA",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+   "page": 1,
+   "quote": "Total of STATE SECTOR 7605"
+  },
+  {
+   "measure": "ss_commissioned_mva_mar2026_private",
+   "label": "Substations of 220 kV and above commissioned in March 2026, private sector (CEA)",
+   "period": "Mar 2026",
+   "value": 1500,
+   "unit": "MVA",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/transmission/tc/2026/MAR/trans6-2026-03.pdf",
+   "page": 1,
+   "quote": "Total of PRIVATE SECTOR 1500"
+  },
+  {
+   "measure": "rdss_outlay",
+   "label": "Revamped Distribution Sector Scheme: outlay (RDSS guidelines issued by REC, the nodal agency, 22 Sep 2023)",
+   "period": "Scheme period",
+   "value": 303758,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://ipds.gov.in/webappdocs/RDSS_Docs/RDSS_Guidelines_dt_22_Sep_2023.pdf",
+   "page": 7,
+   "quote": "Scheme will have an outlay of Rs.3,03,758 crore with an estimated GBS from Central Government of Rs.97,631 crore"
+  },
+  {
+   "measure": "rdss_central_gbs",
+   "label": "Revamped Distribution Sector Scheme: estimated gross budgetary support from the Central Government (RDSS guidelines, REC, 22 Sep 2023)",
+   "period": "Scheme period",
+   "value": 97631,
+   "unit": "Rs crore",
+   "source_kind": "regulator_table",
+   "link": "https://ipds.gov.in/webappdocs/RDSS_Docs/RDSS_Guidelines_dt_22_Sep_2023.pdf",
+   "page": 7,
+   "quote": "Scheme will have an outlay of Rs.3,03,758 crore with an estimated GBS from Central Government of Rs.97,631 crore"
+  }
+ ]
+}

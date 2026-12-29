@@ -92,3 +92,30 @@ describe("compact popup", () => {
     expect(css).not.toMatch(/backdrop-filter:\s*blur/);
   });
 });
+
+// 23 Dec 2026, "errors today": a company page (/stocks/*) failed whole with "Cannot read properties of undefined". A company listed less than a year ago
+// had a flag for its latest quarter against the quarter before, and no year-ago quarter: the insight had no view to take its period from.
+import { CompareTable } from "./PlFlagsLayer";
+describe("a new listing with no year-ago quarter", () => {
+  const q = tbl({ period: "quarterly", periods: ["Jun 2026", "Sep 2026"], periodEnds: ["2026-06-30", "2026-09-30"], rows: { revenue: [100, 110], net_profit: [10, 16] } });
+  const old = tbl({ periods: ["FY25", "FY26"], periodEnds: ["2025-03-31", "2026-03-31"], rows: { revenue: [100, 90], net_profit: [10, 14] } });
+
+  it("the insight names the quarter and gives only the comparison there is", () => {
+    const [x] = plInsights({ quarterly: q });
+    expect([x.case, x.headline, x.key]).toEqual([1, "quarterly", "1:quarterly:Sep 2026"]);
+    expect(x.views.quarterly).toMatchObject({ against: null, triggered: true, basis: "qoq", growth: { revenue: null, profit: null, operating: null }, qoq: { period: "Sep 2026", against: "Jun 2026", growth: { revenue: 10, profit: 60 } } });
+  });
+  it("the card shows the quarter before and says why there is no year on year", () => {
+    const v = plInsights({ quarterly: q })[0].views.quarterly!;
+    for (const html of [renderToStaticMarkup(<CompareTable v={v} lender={false} />), renderToStaticMarkup(<Block v={v} lender={false} />)]) {
+      expect(html).toContain("+60.0%");
+      expect(html).toContain("There is no result for the same quarter a year earlier to compare with yet");
+      expect(html).not.toMatch(/null|undefined|Year on year|Year-on-year|Not comparable/);
+    }
+  });
+  it("a yearly flag beside it keeps its own view, with no empty quarter added", () => {
+    const all = plInsights({ quarterly: q, annual: old });
+    expect(all.map((x) => x.key).sort()).toEqual(["1:quarterly:Sep 2026", "2:annual:FY26"]);
+    expect(all.find((x) => x.case === 2)!.views.quarterly).toBeUndefined();
+  });
+});

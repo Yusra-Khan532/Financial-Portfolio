@@ -58,6 +58,7 @@
 .etf-pager { display: flex; gap: 14px; align-items: center; justify-content: space-between; margin: 16px 0; flex-wrap: wrap; }
 .etf-pager span { color: var(--muted); font-size: var(--fs-14); }
 .etf-skel { display: grid; gap: 8px; }
+.etf-wait { min-height: 100vh; }   /* task #918: what follows the page stays below the screen while it loads */
 .etf-state { text-align: center; padding: 56px 16px; border: 1px dashed var(--border-strong); border-radius: var(--r-card); margin: 12px 0; }
 .etf-state.small { padding: 26px 16px; }
 .etf-state h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0 0 8px; }
@@ -89,6 +90,8 @@
 .etf-chart { position: relative; width: 100%; min-width: 0; }
 .etf-chart.empty { padding: 40px 0; text-align: center; color: var(--faint); }
 .etf-chart-focus { position: relative; outline: none; border-radius: var(--r-ctl); }
+/* task #918: the chart's room (EtfChart: 320 px, 240 px on a narrow box) is kept until it is drawn at its measured width, so the page below does not jump */
+.etf-chart-focus:not(:has(svg)) { min-height: 320px; } @media (max-width: 580px) { .etf-chart-focus:not(:has(svg)) { min-height: 240px; } }
 .etf-chart-focus:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .etf-chart svg { display: block; max-width: 100%; touch-action: pan-y; }
 .etf-tip { position: absolute; top: 6px; transform: translateX(-50%); pointer-events: none; background: var(--pop-bg); color: #F9F8F5; border-radius: var(--r-ctl); padding: 8px 11px; font-size: var(--fs-13); display: grid; gap: 3px; min-width: 130px; box-shadow: var(--lift); z-index: 3; }

@@ -27,11 +27,10 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 
 from .auth.routes import NO_STORE, Ctx, admin_ctx
+from .botlane import BOT, DAYS_KEPT, KEY, day_key  # noqa: F401  (#899: the one day hash; BOT routes a crawler's builds to the low queue)
 
 log = logging.getLogger("finlit.crawlers")
 IST = ZoneInfo("Asia/Kolkata")
-DAYS_KEPT = 100
-KEY = "crawl:day:"
 
 # (name shown in the Console, pattern in the User-Agent). Checked in order: the first match wins, so a specific name comes before a general one
 # (OAI-SearchBot and ChatGPT-User before GPTBot; Perplexity-User before PerplexityBot). The last row catches any other self-declared bot.
@@ -92,10 +91,6 @@ def kind_of(path: str) -> str:
     return "page"
 
 
-def day_key(now: Optional[datetime] = None) -> str:
-    return KEY + (now or datetime.now(IST)).astimezone(IST).date().isoformat()
-
-
 async def count(redis: Any, bot: str, kind: str, status: int, now: Optional[datetime] = None) -> None:
     key = day_key(now)
     async with redis.pipeline(transaction=False) as pipe:
@@ -121,8 +116,18 @@ class CrawlerCount:
                 ua = v.decode("latin-1")[:400]
                 break
         bot = bot_of(ua)
-        if bot is None:
-            return await self.app(scope, receive, send)
+        kind = kind_of(scope.get("path") or "/")
+        # #899: a crawler's builds go to the low queue (botlane.py) for this request only. The MCP connector stays on the visitor lane: /mcp is a
+        # member's or an administrator's tool call whatever the User-Agent, and the connector's own calls (finlit-mcp) are no bot.
+        token = BOT.set(bot if bot is not None and kind != "mcp" else None)
+        try:
+            if bot is None:
+                return await self.app(scope, receive, send)
+            await self._counted(scope, receive, send, bot, kind)
+        finally:
+            BOT.reset(token)
+
+    async def _counted(self, scope: dict, receive: Any, send: Any, bot: str, kind: str) -> None:
         status = [0]
 
         async def noting(message: dict) -> None:
@@ -139,7 +144,7 @@ class CrawlerCount:
             try:
                 store = getattr(scope["app"].state, "store", None) if scope.get("app") is not None else None
                 if store is not None and status[0]:
-                    await count(store.redis, bot, kind_of(scope.get("path") or "/"), status[0])
+                    await count(store.redis, bot, kind, status[0])
             except Exception:   # nosec B110 - a counter must never break or delay an answer
                 log.debug("crawler count skipped", exc_info=True)
 
@@ -152,7 +157,7 @@ def _int(v: Any) -> int:
 
 
 def shape(raw: Dict[Any, Any]) -> Dict[str, Dict[str, Any]]:
-    """{bot: {"total": n, "kinds": {kind: n}, "status": {"2xx": n, ...}}} from one day's hash."""
+    """{bot: {"total": n, "kinds": {kind: n}, "status": {"2xx": n, ...}, "builds": n (when any)}} from one day's hash."""
     out: Dict[str, Dict[str, Any]] = {}
     for k, v in raw.items():
         field = k.decode() if isinstance(k, bytes) else str(k)
@@ -160,6 +165,8 @@ def shape(raw: Dict[Any, Any]) -> Dict[str, Dict[str, Any]]:
         row = out.setdefault(bot, {"total": 0, "kinds": {}, "status": {}})
         if not part:
             row["total"] = _int(v)
+        elif part == "build":            # #899: builds this bot class queued (on the low queue), not a kind of address
+            row["builds"] = _int(v)
         elif part.endswith("xx") and part[:1].isdigit():
             row["status"][part] = _int(v)
         else:

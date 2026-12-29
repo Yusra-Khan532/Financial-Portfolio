@@ -22,7 +22,7 @@ export const keyOf = (k: string | null | undefined): PlanKey => { const v = Stri
 /** Keeps lib/adminView's flag in step with the signed-in account, and returns it. */
 const setSeesAll = (v: boolean): boolean => { setSeesAllNow(v); return v; };
 
-export type User = { id: string; email: string; name: string | null; role: "investor" | "admin"; plan: PlanKey | Plan; verified: boolean; mfa: boolean; mfaOk: boolean; viewAs?: PlanKey | Plan | null };
+export type User = { id: string; email: string; name: string | null; role: "investor" | "admin"; plan: PlanKey | Plan; verified: boolean; mfa: boolean; mfaOk: boolean; viewAs?: PlanKey | Plan | null; staySignedIn?: boolean };   // staySignedIn: task #914, administrators only
 export type Limits = { watchlist_lists: number; watchlist_symbols: number; screens: number; baskets: number; compare: number; holdings: number; mf_holdings: number; etf_holdings: number; earnings_calls_per_month: number };
 type Me = { user: User | null; plan: PlanKey | Plan; tier?: Plan; limits: Limits; csrf: string | null; showcase?: string[]; prismReportsPerDay?: number | null; features?: string[] };
 

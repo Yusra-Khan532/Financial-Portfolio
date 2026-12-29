@@ -25,6 +25,10 @@ class PageText:
     lists: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = ()   # a hub's linked lists: (heading, ((name, address, line), ...))
 
 
+# Task #784: the questions at the foot of the About page; a byte-for-byte copy of frontend/src/content/aboutQuestions.json (tests/test_team_784.py)
+ASKED = json.loads((Path(__file__).resolve().parent / "about_questions.json").read_text(encoding="utf-8"))["questions"]
+
+
 def _e(s: str) -> str:
     return html.escape(s, quote=True)
 
@@ -41,18 +45,43 @@ def lead_html(t: PageText) -> Tuple[str, Tuple[str, ...]]:
     return "".join(out), tuple(href for _, href in t.examples) + tuple(href for _, items in t.lists for _, href, _ in items)
 
 
+# Task #786: the learning paths (data/learning_paths.json), linked from /glossary: (title, address, its one line)
+PATH_LINKS: Tuple[Tuple[str, str, str], ...] = tuple(
+    (x["title"], f"/learn/paths/{x['slug']}", x["short"])
+    for x in json.loads((Path(__file__).with_name("data") / "learning_paths.json").read_text(encoding="utf-8"))["paths"])
+
+
+# Task #667: the place of the second copy of the database backups, as the privacy notice names it. None: there is no such copy and the text names none.
+# The same line is in frontend/src/content/secondBackup.ts; tests/test_privacy_hosting_700.py keeps the two equal.
+# >>> FILL IN with that one, for example: {"by": "Provider Ltd", "where": "City, Country", "days": 35}
+SECOND_COPY = None
+
+
+def second_copy_text(c) -> Tuple[str, str]:
+    """What it adds to "Who sees it" and to "Where it is stored"."""
+    return ("", "") if not c else (f" {c['by']} also keeps a copy of the database backups.",
+                                   f" Once a day one backup copy is also sent, over an encrypted connection, to storage run by {c['by']} in {c['where']}, and deleted there after {c['days']} days.")
+
+
 TEXT: Dict[str, PageText] = {
     "": PageText(
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
         (
             ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 40 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
+            ("Your research lives in ten places. The answer lives in none.", ("Six everyday research problems, such as scattered tools, funds that are hard to compare and filings that get buried, each next to what FinLit gives instead.",)),
+            ("Every company and fund, scored and explained.", (
+                "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
+                "Mutual Fund Score: one fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.")),
+            ("A score you can trust explains itself.", ("A table sets an AI chatbot rating and a typical platform score beside FinLit Prism and Mutual Fund Score: the method, the sector context, the years of data and how much of the working is shown.",)),
+            ("Your money deserves an answer you can check.", ("FinLit AI beside standard AI chatbots: the documents and data functions its answers come from, and the check of each figure against its source. It describes and does not advise.",)),
+            ("Life gets busy. FinLit watches what you can’t.", ("Example screens of the Advanced stock screener, All my investments, Alerts, Chart builder, Results, News sentiments, Sector Rotation and the Dashboard. The portfolios and the screener's scores on them are examples.",)),
             ("The platform", ("Tools in six areas: Discover, Company 360, Quant Lab, Track & manage, Follow the market, and Learn & connect; pick one to see its tools and their plans.",)),
-            ("FinLit Prism", ("A company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",)),
-            ("Mutual Fund Score", ("One fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.",)),
-            ("Where would you like to begin?", ("Four starting points, from Small & mid portfolios to Active stock investor, each opening the plan that fits.",)),
-            ("Start free. Add Prism when you need it.", ("A plan table marking each tool as in the plan, in the plan with a limit, not in the plan, or an Add-on.",)),
+            ("Where would you like to begin?", ("Let’s start opens three starting points: Mutual Funds, Equities and Investment Intelligence, each with the tools it leads to.",)),
+            ("Indian stock research tools, compared.", ("On the Compare page: dated side-by-side articles on the kinds of tools Indian investors use, such as stock screeners, broker apps, fund sites and AI chatbots.",)),
         ),
-        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),)),
+        (("See a sample company report", "/stocks/RELIANCE"), ("Open FinLit Prism", "/prism/RELIANCE"), ("Open Mutual Fund Score", "/funds/122639"),),
+        (("Start free. Add Prism when you need it.", (
+            ("Plans and pricing", "/plans", "on the plans view, four starting points, from Small & mid portfolios to Businesses & teams, and a table that marks each tool as included, with a limit, not included or an add-on."),)),)),
     "companies": PageText(
         "The Companies page on FinLit is an A to Z index of the companies listed on India's exchanges. A visitor picks a letter, sees that letter's companies with their symbol and sector, and opens any name to read its full company report. It also links to the company report search, the stock screener and the glossary.",
         (
@@ -64,11 +93,11 @@ TEXT: Dict[str, PageText] = {
     "research": PageText(
         "Company report on FinLit is where a visitor starts reading about one listed Indian company. It offers a search for any company or ticker, short lists of companies to open, such as the largest companies and the day's biggest gainers and decliners, and links to the screener, Compare companies and FinLit Prism.",
         (
-            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies and FinLit Prism.",)),
+            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies, FinLit Prism and Data stories.",)),
             ("Start exploring", ("Twelve company cards under the tabs Largest companies (shown first), Top gainers today and Top decliners today.", "Each card shows the company's symbol and name, its last price in ₹ and the day's change, and opens its report; Open the screener sits below.", "The Highest FinLit Prism tab carries a lock: ranking by FinLit Prism comes with a plan that has FinLit Prism.",)),
             ("Questions about this page", ("Questions on the Company report, such as How do I open a company's report?, What is in a report? and What is the difference between Consolidated and Standalone?",)),
         ),
-        (("Reliance Industries", "/stocks/RELIANCE"), ("TCS", "/stocks/TCS"), ("HDFC Bank", "/stocks/HDFCBANK"),)),
+        (("Reliance Industries", "/stocks/RELIANCE"), ("HDFC Bank", "/stocks/HDFCBANK"), ("Data stories", "/research/data"),)),
     "discover": PageText(
         "Discover on FinLit places each listed Indian company in a theme, taken from what its latest investor presentation and earnings calls say it is building. A visitor browses theme cards, recent filings by kind, NSE sectors and industries, a table of every placed company and what management said on calls, then opens a theme or a single company.",
         (
@@ -83,7 +112,7 @@ TEXT: Dict[str, PageText] = {
         "Superinvestor portfolios on FinLit shows which named investors own 1% or more of listed Indian companies, as the companies' own filings report it. A signed-out visitor can search the open list of every name filed, with its companies, the value of its stakes in ₹ crore and the year's changes; the Tracked investors view needs the Gold plan.",
         (
             ("Superinvestor portfolios", ("The header line says the page shows what well-known investors own and changed, from company filings of stakes of 1% or more, with links to Company report, Stock screener and Plans.",)),
-            ("Tracked investors", ("This tab opens first; for a visitor it sits behind a Gold plan card with Unlock with Gold.", "The card lists what Gold shows: each tracked investor's stocks under every name they file with, moves in the latest filings, stocks several investors own, and an alert when they file a change.", "Behind it is an outline with no figures, such as Latest moves and Stocks they agree on.",)),
+            ("Tracked investors", ("This tab opens first; for a visitor it sits behind a Gold plan card with Unlock with Gold.", "The card lists what Gold shows: each tracked investor's stocks under every name they file with, moves in the latest filings, stocks several investors own, and an alert when they file a change.", "Behind it is an outline with no figures, such as Latest moves and Stocks they agree on.", "Under the card, every tracked investor is named, A to Z, with a link to their page.",)),
             ("All named holders", ("Open to everyone: every name filed with 1% or more in two or more companies, as the filings write it, so insiders and family members appear too.", "Find an investor or a company searches the list; the tabs People and Companies and funds split it.", "Each row gives the companies named, the year's changes (newly named, up, down, no longer named), the largest stakes and their value today.",)),
             ("Source.", ("A closing note gives the source, the companies covered, the latest quarter and the price date, and who is listed.",)),
         ),
@@ -434,13 +463,14 @@ TEXT: Dict[str, PageText] = {
     "glossary": PageText(
         "The FinLit Glossary is a searchable A to Z list of investing and finance terms written in plain words. Each term opens into a card: its meaning, How to use it, Why it matters and, where they apply, a formula and How FinLit measures it. Readers can browse by letter or topic, or see FinLit's own words together.",
         (
-            ("Glossary", ("Under the Learn label: every term in plain words, with its meaning, why it matters, how to use it and its formula.", "Below it: a search box (Ctrl K), four tiles (Terms, Topics, New this update, Rewritten this update) and links to Insights & blog, FAQs and a Company report.",)),
+            ("Glossary", ("Under the Learn label: every term in plain words, with its meaning, why it matters, how to use it and its formula.", "Below it: a search box (Ctrl K), four tiles (Terms, Topics, New this update, Rewritten this update) and links to Insights & blog, FAQs, Learning paths and a Company report.",)),
             ("Views", ("Three buttons switch the list: Browse A to Z (by letter or topic), FinLit words (the terms behind the scores and labels) and New and updated.",)),
             ("Topic", ("A list on the left filters by topic, from All topics to groups such as Company statements, Valuation and FinLit words, each with its number of terms.",)),
             ("Letters", ("Letter buttons show one letter's terms; each row gives the term, its topic and its meaning.", "Opening a row adds Why it matters, How to use it, the Formula where there is one, How FinLit measures it, and a link to the term's own page.", "Show more loads further terms; Other letters jumps to another letter.",)),
             ("Questions about this page", ("The glossary's own questions, such as how to find a term and what FinLit words are.", "A closing note says definitions are for education only and FinLit Ventures is not registered with SEBI as an investment adviser or research analyst.",)),
         ),
-        (("Price-to-earnings ratio (P/E)", "/glossary/price-to-earnings-ratio-p-e"), ("FinLit Prism", "/glossary/finlit-prism"), ("Company report: RELIANCE", "/stocks/RELIANCE"),)),
+        (("Price-to-earnings ratio (P/E)", "/glossary/price-to-earnings-ratio-p-e"), ("FinLit Prism", "/glossary/finlit-prism"), ("Company report: RELIANCE", "/stocks/RELIANCE"),),
+        (("Learning paths", PATH_LINKS),)),   # task #786: the five ordered paths through the glossary, as the page's Learning paths strip lists them
     "faq": PageText(
         "FinLit's FAQ page gathers the questions and answers that sit at the bottom of each tool page into one list. Visitors can search every question at once or jump to a section such as Find stocks, Investment calculators or Mutual funds & ETFs, then open any answer. Each set names its page and links back to it.",
         (
@@ -473,13 +503,15 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
-        "The About page introduces FinLit Ventures through the person who leads its research, with their credentials, four cards on what FinLit works on and three working habits, and ends with a link to why FinLit began. It also states that those credentials are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
+        "The About page introduces FinLit Ventures through its founder, who leads the research, and its five co-founders with their roles, then four cards on what FinLit works on and three working habits. It also states that the credentials shown are not a SEBI registration and that FinLit is not registered with SEBI or AMFI.",
         (
             ("A small team that likes explaining things.", ("Under the About FinLit label, the page says FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English.",)),
-            ("Who leads the research", ("A portrait and profile of the person who leads FinLit's research, an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("Who leads the research", ("A portrait and profile of Nishant Jain, the founder, who leads FinLit's research: an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
+            ("The co-founders", ("Pranshu Mishra: co-founder and Chief Technology Officer (CTO) (JEC, AI Engineer). Chinmay Jain: co-founder and Chief Operating Officer (COO) (NIT Allahabad). Rochak Jain: co-founder and Chief Business Officer (CBO) (IIT Roorkee, IIM Bangalore). Vedant Borse: co-founder and Chief Marketing Officer (CMO) (SCMS Pune). Yusra Khan: co-founder, Product & Analytics (IIT Kanpur).",)),
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
             ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
+            *((x["q"], (x["a"],)) for x in ASKED),   # task #784: Questions about FinLit Ventures
         ),
         (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(
@@ -560,9 +592,9 @@ TEXT: Dict[str, PageText] = {
             ("Counting visits", ("Page opens are counted on FinLit's own server without cookies or anything that identifies you; your internet address is used for about a minute and not kept, and administrator and automated visits are not counted.",)),
             ("Google Analytics, only if you accept", ("Google Analytics loads only if you choose Accept on the cookie banner, then sets two cookies and receives page, device and approximate location details, never your name, email or account number; Decline or no choice loads nothing from Google, and Cookie settings changes it at any time.",)),
             ("Sign-in", ("You sign in with an email address and a password; only a salted, one-way hash of the password is kept, and administrators also use an authenticator app.",)),
-            ("AI assistant", ("A FinLit AI question, with what it needs from your account to answer it, goes to the AI service that writes the answer: Anthropic (Claude), OpenAI (ChatGPT) or Perplexity, chosen by the FinLit team, with Groq also used for Global Desk questions; the notice asks you not to type personal details or account numbers.",)),
-            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, Anthropic, OpenAI, Perplexity and Groq for the AI chat, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold.",)),
-            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney.",)),
+            ("AI assistant", ("If you use the FinLit AI chat, its answers are built from FinLit's own data, filings and reports, with sources. Your question, the recent messages in that chat and the FinLit data needed to answer it may be sent to an outside AI service, which writes the answer for us. Your name, email, phone number, watchlist, portfolio, alerts and the facts you asked FinLit AI to remember are not sent with it; questions about them are answered on FinLit's own server. The same applies to questions you ask on the Global Desk. Do not type personal details or account numbers into the chat.",)),
+            ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, an outside AI service, for the FinLit AI chat as described above, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
+            ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney." + second_copy_text(SECOND_COPY)[1],)),
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),
@@ -571,7 +603,7 @@ TEXT: Dict[str, PageText] = {
         "FinLit's Research disclosures page states the limits of the research shown on the site. It says FinLit is not a registered adviser, explains that scores and notes come from fixed software rules, describes the FinLit Prism model and what it cannot do, lists possible conflicts, explains how company logos are used, and repeats the market risk warning.",
         (
             ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.",)),
-            ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are written by a generative AI model from Anthropic, OpenAI or Perplexity and can also make mistakes.",)),
+            ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes.",)),
             ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
             ("Conflicts", ("Team members may own or trade securities discussed on the site, before or after anything is published, and the Portfolio page's realised results from one broker statement are an unaudited record of past trades that says nothing about future returns.",)),
             ("Company names and logos", ("Names, logos and trademarks belong to their owners; a logo appears unchanged beside its company's name only to identify it and implies no endorsement or link, and a company can ask through the contact page to change or remove it.",)),

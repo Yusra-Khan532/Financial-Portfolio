@@ -156,7 +156,7 @@ def test_the_runner_imports_only_the_standard_library_and_prints_nothing(tmp_pat
     code = "import sys; from finlit.world.offload import client; print(sorted(client.COMPUTE)); print('llama_cpp' in sys.modules)"
     got = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, '.'); " + code], cwd=tmp_path, capture_output=True, text=True)
     assert got.returncode == 0, got.stderr
-    assert got.stdout.split("\n")[:2] == ["['analog-stats', 'deep-writer', 'factor-betas', 'own-writer', 'world-betas']", "False"]
+    assert got.stdout.split("\n")[:2] == ["['analog-stats', 'deep-writer', 'factor-betas', 'news-sentiment', 'own-embed-learn', 'own-writer', 'world-betas']", "False"]
     assert lint.check_quiet(off / "writer.py") == []
     noisy = tmp_path / "noisy.py"
     noisy.write_text("import sys\nsys.stderr.write('x')\n")
@@ -302,7 +302,7 @@ async def test_a_night_with_no_packs_is_recorded_as_skipped_never_as_empty_resul
 
 def test_the_client_reports_an_export_with_nothing_to_compute_as_skipped(monkeypatch, capsys):
     sent = []
-    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid: {"task": "own-writer", "packs": [], "asOf": None, "nothing": "no packs to write"})
+    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid, sleep=None: {"task": "own-writer", "packs": [], "asOf": None, "nothing": "no packs to write"})
     monkeypatch.setattr(client, "post", lambda base, key, task, rid, payload, sleep=None: sent.append(payload) or {"status": "recorded"})
     assert client.run("own-writer", "github", None, 20, env={"OFFLOAD_SECRET": KEY}) == 0
     assert [p["status"] for p in sent] == ["skipped"] and sent[0]["error"] == "no packs to write"

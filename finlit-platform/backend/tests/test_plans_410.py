@@ -1,6 +1,10 @@
 """Task #410 (owner, 27 Nov 2026): the plans on sale are the landing page's (Free, Mutual Fund + ETF, Equity Portfolio, the combined plan, Gold, Platinum).
 Each plan opens an access tier for the gates written before (entitlements.TIER_OF); Platinum-only tools check the plan itself; the one-area plans open
 only their area. Migration 146 moved every stored plan to the new names without anyone losing access."""
+import ast
+import re
+from pathlib import Path
+
 import pytest
 
 from finlit.auth.entitlements import (AREAS, KEY_RANK, LEGACY_TO_KEY, PLAN_KEYS, TIER_OF, has, in_area, is_platinum, plan_key, sees_all,
@@ -113,3 +117,28 @@ async def test_a_plan_request_names_a_new_plan(app):  # noqa: F811
     admin = await make_admin(app)
     me = (await admin.get("/api/auth/me", headers={VIEW_AS_HEADER: "gold"})).json()
     assert me["plan"] == "gold" and me["user"]["viewAs"] == "gold"
+
+
+# ask/service.py: FinLit AI's instructions still name the old tiers; that file is changed in FinLit AI's own work, and this entry goes with it
+WORDS_TO_CHANGE = {"ask/service.py"}
+RETIRED = re.compile(r"\b(Silver|Basic) (plan|members?|shows|holds|sees|gets)\b|\bpart of (the )?(Silver|Basic)\b|\b(with|on) Silver\b|\bSilver (and|or) Gold\b(?! ETF)")
+
+
+def test_no_text_the_server_sends_names_a_retired_plan():
+    """23 Dec 2026: three refusals built the plan's name from the access tier (tier.title()), so members read "the Silver plan". Plan names come from
+    entitlements.part_of only. Docstrings and comments may keep the history."""
+    root = Path(__file__).resolve().parents[1] / "finlit"
+    found = []
+    for f in sorted(root.rglob("*.py")):
+        name = f.relative_to(root).as_posix()
+        if name in WORDS_TO_CHANGE:
+            continue
+        tree = ast.parse(f.read_text(encoding="utf-8"))
+        docs = {id(n.value) for n in ast.walk(tree) if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant)}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs and RETIRED.search(n.value):
+                found.append(f"{name}:{n.lineno} {n.value[:80]}")
+            if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("title", "capitalize")
+                    and re.search(r"\b(tier|plan)\b", ast.unparse(n.func.value)) and name != "auth/entitlements.py"):
+                found.append(f"{name}:{n.lineno} {ast.unparse(n)}")
+    assert found == []

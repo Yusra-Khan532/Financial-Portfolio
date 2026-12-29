@@ -1,0 +1,7336 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--media--advertising-media-agencies",
+ "industry": "Media",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:13:17+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Advertising & Media Agencies",
+  "column": "basic_industry",
+  "value": "Advertising & Media Agencies",
+  "industry": "Media",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Advertising & Media Agencies",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "526441",
+    "name": "Vision Cinemas Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531259",
+    "name": "Esha Media Research Ltd",
+    "holders": {
+     "promoter": {
+      "from": 50.32,
+      "to": 43.74,
+      "change": -6.58
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 49.66,
+      "to": 56.25,
+      "change": 6.59
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531337",
+    "name": "Winpro Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2018 to Sep 2025)"
+     }
+    }
+   },
+   {
+    "symbol": "539310",
+    "name": "Thinkink Picturez Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "541799",
+    "name": "Sungold Media & Entertainment Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2018 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543341",
+    "name": "Sharpline Broadcast Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "543439",
+    "name": "Brandbucket Media & Technology Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2026 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543624",
+    "name": "Maagh Advertising & Marketing Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543651",
+    "name": "Daps Advertising Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543831",
+    "name": "Bright Outdoor Media Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543905",
+    "name": "Innokaiz India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2026 to Mar 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544303",
+    "name": "Toss The Coin Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544546",
+    "name": "Chatterbox Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544928",
+    "name": "Century Business Media Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "544946",
+    "name": "Liqvd Digital India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.83,
+      "to": 51.83,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 9.23,
+      "to": 9.23,
+      "change": 0.0
+     },
+     "public": {
+      "from": 38.95,
+      "to": 38.95,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "BRIGHTOUTD",
+    "name": "Bright Outdoor Media Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "CMRSL",
+    "name": "Cyber Media Research & Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CRAYONS",
+    "name": "Crayons Advertising Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "CUDML",
+    "name": "Cash Ur Drive Marketing Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "DGCONTENT",
+    "name": "Digicontent Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.81,
+      "to": 66.81,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.05,
+      "to": 0.05,
+      "change": 0.0
+     },
+     "public": {
+      "from": 32.86,
+      "to": 32.86,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "GRAPHISAD",
+    "name": "Graphisads Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.67,
+      "to": 73.67,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 26.33,
+      "to": 26.33,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PPSL",
+    "name": "Picturepost Studios Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "PRAMARA",
+    "name": "Pramara Promotions Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "RKSWAMY",
+    "name": "R K Swamy Ltd",
+    "holders": {
+     "promoter": {
+      "from": 69.61,
+      "to": 69.61,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.24,
+      "to": 0.18,
+      "change": -0.06
+     },
+     "dii": {
+      "from": 2.55,
+      "to": 0.0,
+      "change": -2.55
+     },
+     "public": {
+      "from": 27.6,
+      "to": 30.21,
+      "change": 2.61
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SIGNPOST",
+    "name": "Signpost India Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SIMCA",
+    "name": "Simca Advertising Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "VALUE360",
+    "name": "Value 360 Communications Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "VERITAAS",
+    "name": "Veritaas Advertising Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "YAAP",
+    "name": "Yaap Digital Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 5,
+    "rose": 0,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 24
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 24
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 24
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 5,
+    "rose": 2,
+    "fell": 0,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 24
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 8,
+    "rose": 0,
+    "fell": 0,
+    "held": 8,
+    "medianChange": 0.0,
+    "noData": 21,
+    "withPledge": 0,
+    "ofWithFigures": 8,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 66.41,
+    "to": 65.97,
+    "change": -0.45,
+    "companies": 5
+   },
+   "fii": {
+    "from": 0.14,
+    "to": 0.11,
+    "change": -0.04,
+    "companies": 5
+   },
+   "dii": {
+    "from": 2.36,
+    "to": 0.87,
+    "change": -1.49,
+    "companies": 5
+   },
+   "public": {
+    "from": 31.03,
+    "to": 33.01,
+    "change": 1.98,
+    "companies": 5
+   }
+  }
+ },
+ "results_not_stored": [
+  {
+   "symbol": "539310",
+   "name": "Thinkink Picturez Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "541799",
+   "name": "Sungold Media & Entertainment Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543341",
+   "name": "Sharpline Broadcast Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543439",
+   "name": "Brandbucket Media & Technology Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543624",
+   "name": "Maagh Advertising & Marketing Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543651",
+   "name": "Daps Advertising Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543905",
+   "name": "Innokaiz India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544303",
+   "name": "Toss The Coin Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544546",
+   "name": "Chatterbox Technologies Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544928",
+   "name": "Century Business Media Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "CMRSL",
+   "name": "Cyber Media Research & Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "PRAMARA",
+   "name": "Pramara Promotions Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "SIGNPOST",
+   "name": "Signpost India Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-media-entertainment-publication--media--advertising-media-agencies",
+  "checked_on": "2026-12-22",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "cbc_websites_panel",
+    "label": "Websites on the Central Bureau of Communication's empanelled panel for government digital advertising, expanded from 200; Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+    "period": "FY 2025-26 (Annual Report 2025-26)",
+    "value": 300,
+    "unit": "websites",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 39,
+    "quote": "expanding the empanelled panel of websites from 200 to 300"
+   },
+   {
+    "measure": "cbc_print_ads",
+    "label": "Pan-India print display advertisements released by the CBC during the year (it also coordinated 20 print advertisements in over 500 newspapers to mark 11 years of the Government); Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+    "period": "FY 2025-26 (Annual Report 2025-26)",
+    "value": 100,
+    "unit": "advertisements",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 39,
+    "quote": "CBC released around 100 pan-India print display advertisements"
+   },
+   {
+    "measure": "cbc_print_campaign",
+    "label": "Print advertisements the CBC coordinated in over 500 newspapers to mark 11 years of the Government; Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+    "period": "FY 2025-26 (Annual Report 2025-26)",
+    "value": 20,
+    "unit": "advertisements",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 39,
+    "quote": "coordinated 20 print advertisements in over 500 newspapers"
+   },
+   {
+    "measure": "empanelled_publications",
+    "label": "Publications empanelled with the CBC for government advertisements (big 340, medium 401, small 6,691); print advertisements are released 50:35:15 among big, medium and small (Print Media Advertisement Policy, 2020); Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+    "period": "at present (Annual Report 2025-26)",
+    "value": 7432,
+    "unit": "publications",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 40,
+    "quote": "No. of Publication 340 401 6691 7432"
+   },
+   {
+    "measure": "scheme_outlay_information",
+    "label": "Central sector scheme outlay (gross budgetary support) for the Ministry's information sector, whose scheme is Development Communication & Information Dissemination (DCID); Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+    "period": "FY 2025-26",
+    "value": 196.11,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+    "page": 149,
+    "quote": "1. Information 196.11"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [
+   {
+    "left_out": "543831",
+    "kept": "BRIGHTOUTD",
+    "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
+   }
+  ],
+  "companies": 28,
+  "companies_100cr_plus": 10,
+  "total_value_cr": 4514,
+  "total_value_text": "4,514",
+  "top5_share_pct": 73.4,
+  "top10_share_pct": 88.8,
+  "median_pe": 20.7,
+  "median_pb": 2.8,
+  "median_roe": 14.9,
+  "median_roce": 19.4,
+  "median_operating_margin": 13.2,
+  "median_sales_cagr": 18.7,
+  "median_profit_cagr": 66.3,
+  "median_return_1y": -38.7,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 15.3,
+  "with_pe_ttm": 1,
+  "rose_1y": 0,
+  "fell_1y": 5,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    206.2,
+    217.3,
+    219.8,
+    207.4,
+    218.1
+   ],
+   "net_profit": [
+    9.7,
+    -5.1,
+    18.6,
+    0.9,
+    5.1
+   ],
+   "revenue_text": [
+    "206",
+    "217",
+    "220",
+    "207",
+    "218"
+   ],
+   "net_profit_text": [
+    "10",
+    "−5",
+    "19",
+    "1",
+    "5"
+   ],
+   "revenue_yoy_pct": 5.8,
+   "revenue_qoq_pct": 5.2,
+   "net_profit_yoy_pct": -47.4,
+   "net_profit_qoq_pct": 466.7,
+   "op_margin_pct": [
+    10.6,
+    9.1,
+    12.0,
+    4.9,
+    8.4
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "SIGNPOST",
+   "isin": "INE0KGZ01021",
+   "name": "Signpost India Ltd",
+   "market_cap": 1100.31,
+   "pe": 15.16,
+   "pb": 3.47,
+   "roe": 22.89,
+   "roce": 28.55,
+   "dividend_yield": 0.24,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 18.98,
+   "profit_cagr": 25.76,
+   "operating_margin": 19.29,
+   "return_1y": -5.78,
+   "ret_3m": -23.5,
+   "ret_6m": -15.59,
+   "pct_from_high": 42.17,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "1,100",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 24.4
+  },
+  {
+   "symbol": "BRIGHTOUTD",
+   "isin": "INE0OMI01019",
+   "name": "Bright Outdoor Media Ltd",
+   "market_cap": 696.16,
+   "pe": 28.95,
+   "pb": 3.75,
+   "roe": 12.79,
+   "roce": 17.08,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 18.7,
+   "profit_cagr": 50.18,
+   "operating_margin": 20.47,
+   "return_1y": null,
+   "ret_3m": 1.64,
+   "ret_6m": -6.15,
+   "pct_from_high": 27.5,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "696",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.4
+  },
+  {
+   "symbol": "SIMCA",
+   "isin": "INE1K4J01018",
+   "name": "Simca Advertising Ltd",
+   "market_cap": 586.61,
+   "pe": 48.32,
+   "pb": 20.21,
+   "roe": 57.24,
+   "roce": 78.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 119.93,
+   "profit_cagr": 119.57,
+   "operating_margin": 15.3,
+   "return_1y": null,
+   "ret_3m": 82.39,
+   "ret_6m": 199.79,
+   "pct_from_high": 6.49,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "587",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.0
+  },
+  {
+   "symbol": "543624",
+   "isin": null,
+   "name": "Maagh Advertising & Marketing Services Ltd",
+   "market_cap": 571.98,
+   "pe": null,
+   "pb": 106.63,
+   "roe": -108.08,
+   "roce": -105.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -79.21,
+   "profit_cagr": null,
+   "operating_margin": -187.29,
+   "return_1y": null,
+   "ret_3m": -25.03,
+   "ret_6m": null,
+   "pct_from_high": 31.67,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "572",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.7
+  },
+  {
+   "symbol": "RKSWAMY",
+   "isin": "INE0NQ801033",
+   "name": "R K Swamy Ltd",
+   "market_cap": 356.22,
+   "pe": 15.3,
+   "pb": 1.41,
+   "roe": 9.01,
+   "roce": 11.78,
+   "dividend_yield": 2.84,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.34,
+   "profit_cagr": -10.9,
+   "operating_margin": 10.31,
+   "return_1y": -38.6,
+   "ret_3m": -21.16,
+   "ret_6m": -28.62,
+   "pct_from_high": 43.93,
+   "sector": "Advertising & Media Agencies",
+   "market_cap_text": "356",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": 23.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.31,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.9
+  },
+  {
+   "symbol": "VALUE360",
+   "isin": "INE1E7Y01018",
+   "name": "Value 360 Communications Ltd",
+   "market_cap": 157.84,
+   "pe": 26.13,
+   "pb": 4.19,
+   "roe": 26.29,
+   "roce": 36.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.5,
+   "sales_cagr": 10.34,
+   "profit_cagr": 101.5,
+   "operating_margin": 9.9,
+   "return_1y": null,
+   "ret_3m": 43.86,
+   "ret_6m": 14.51,
+   "pct_from_high": 6.12,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "158",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5
+  },
+  {
+   "symbol": "YAAP",
+   "isin": "INE0U0J01015",
+   "name": "Yaap Digital Ltd",
+   "market_cap": 154.8,
+   "pe": 34.9,
+   "pb": 1.43,
+   "roe": 17.02,
+   "roce": 21.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.29,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 11.02,
+   "return_1y": null,
+   "ret_3m": -37.33,
+   "ret_6m": -56.74,
+   "pct_from_high": 65.51,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "155",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "CUDML",
+   "isin": "INE0WL201014",
+   "name": "Cash Ur Drive Marketing Ltd",
+   "market_cap": 153.52,
+   "pe": 5.45,
+   "pb": 1.12,
+   "roe": 21.62,
+   "roce": 28.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 31.12,
+   "profit_cagr": 66.33,
+   "operating_margin": 20.73,
+   "return_1y": -38.69,
+   "ret_3m": -19.44,
+   "ret_6m": -52.88,
+   "pct_from_high": 54.45,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "154",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "PRAMARA",
+   "isin": "INE0O7A01017",
+   "name": "Pramara Promotions Ltd",
+   "market_cap": 122.01,
+   "pe": 14.36,
+   "pb": 0.99,
+   "roe": 6.9,
+   "roce": 14.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 30.0,
+   "profit_cagr": 68.46,
+   "operating_margin": 16.88,
+   "return_1y": -75.73,
+   "ret_3m": 0.06,
+   "ret_6m": -37.7,
+   "pct_from_high": 76.65,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "122",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "DGCONTENT",
+   "isin": "INE03JI01017",
+   "name": "Digicontent Ltd",
+   "market_cap": 110.61,
+   "pe": null,
+   "pb": 2.18,
+   "roe": -7.94,
+   "roce": 6.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.45,
+   "profit_cagr": null,
+   "operating_margin": 4.93,
+   "return_1y": -41.51,
+   "ret_3m": -20.99,
+   "ret_6m": -29.36,
+   "pct_from_high": 48.62,
+   "sector": "Advertising & Media Agencies",
+   "market_cap_text": "111",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": -4.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "CRAYONS",
+   "isin": "INE0OFK01019",
+   "name": "Crayons Advertising Ltd",
+   "market_cap": 73.29,
+   "pe": 25.22,
+   "pb": 0.6,
+   "roe": 2.35,
+   "roce": 4.88,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 33.76,
+   "profit_cagr": -65.54,
+   "operating_margin": 2.33,
+   "return_1y": -25.0,
+   "ret_3m": 26.58,
+   "ret_6m": 4.53,
+   "pct_from_high": 28.57,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "73",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "544946",
+   "isin": "INE0CJT01025",
+   "name": "Liqvd Digital India Ltd",
+   "market_cap": 56.99,
+   "pe": 7.1,
+   "pb": 1.57,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 52.35,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "57",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "544546",
+   "isin": "INE1B4801017",
+   "name": "Chatterbox Technologies Ltd",
+   "market_cap": 48.83,
+   "pe": 5.12,
+   "pb": 0.69,
+   "roe": 13.01,
+   "roce": 17.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 13.45,
+   "return_1y": -66.14,
+   "ret_3m": -9.59,
+   "ret_6m": -42.91,
+   "pct_from_high": 69.19,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "49",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "GRAPHISAD",
+   "isin": "INE0POU01017",
+   "name": "Graphisads Ltd",
+   "market_cap": 43.86,
+   "pe": 21.55,
+   "pb": 0.44,
+   "roe": 2.03,
+   "roce": 4.31,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 12.5,
+   "profit_cagr": -8.41,
+   "operating_margin": 3.97,
+   "return_1y": -48.05,
+   "ret_3m": -4.0,
+   "ret_6m": -20.0,
+   "pct_from_high": 54.55,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "44",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "531259",
+   "isin": "INE328F01016",
+   "name": "Esha Media Research Ltd",
+   "market_cap": 41.57,
+   "pe": 123.08,
+   "pb": null,
+   "roe": null,
+   "roce": -37.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 68.66,
+   "profit_cagr": 55.49,
+   "operating_margin": -140.78,
+   "return_1y": 33.52,
+   "ret_3m": 41.93,
+   "ret_6m": 114.29,
+   "pct_from_high": 14.17,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "42",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": 0.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 148.46,
+   "pe_stored_vs_ttm_pct": -17.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "544928",
+   "isin": "INE16VF01010",
+   "name": "Century Business Media Ltd",
+   "market_cap": 35.83,
+   "pe": 7.62,
+   "pb": 2.87,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 27.4,
+   "profit_cagr": 108.61,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 46.88,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "36",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "541799",
+   "isin": "INE266S01011",
+   "name": "Sungold Media & Entertainment Ltd",
+   "market_cap": 33.0,
+   "pe": 1000.0,
+   "pb": 2.84,
+   "roe": 0.25,
+   "roce": 0.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.76,
+   "profit_cagr": 20.16,
+   "operating_margin": 4.59,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "33",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "544303",
+   "isin": "INE0XAY01012",
+   "name": "Toss The Coin Ltd",
+   "market_cap": 24.09,
+   "pe": 20.33,
+   "pb": 1.99,
+   "roe": 9.81,
+   "roce": 12.92,
+   "dividend_yield": 3.92,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 44.92,
+   "profit_cagr": 14.9,
+   "operating_margin": 11.72,
+   "return_1y": -67.45,
+   "ret_3m": -18.58,
+   "ret_6m": -44.35,
+   "pct_from_high": 70.69,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "24",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "543341",
+   "isin": "INE647W01014",
+   "name": "Sharpline Broadcast Ltd",
+   "market_cap": 22.88,
+   "pe": 1.54,
+   "pb": 0.34,
+   "roe": 16.12,
+   "roce": 16.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.35,
+   "sales_cagr": 84.25,
+   "profit_cagr": 126.49,
+   "operating_margin": 15.51,
+   "return_1y": -29.55,
+   "ret_3m": -17.55,
+   "ret_6m": -32.02,
+   "pct_from_high": 44.13,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "539310",
+   "isin": "INE365S01045",
+   "name": "Thinkink Picturez Ltd",
+   "market_cap": 22.75,
+   "pe": 49.46,
+   "pb": 0.15,
+   "roe": 0.3,
+   "roce": 0.4,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.16,
+   "profit_cagr": null,
+   "operating_margin": 22.85,
+   "return_1y": -33.33,
+   "ret_3m": -15.79,
+   "ret_6m": -15.79,
+   "pct_from_high": 38.46,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "23",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "531337",
+   "isin": null,
+   "name": "Winpro Industries Ltd",
+   "market_cap": 22.19,
+   "pe": 63.4,
+   "pb": 0.66,
+   "roe": 1.05,
+   "roce": 0.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -72.34,
+   "profit_cagr": null,
+   "operating_margin": 64.56,
+   "return_1y": 0.0,
+   "ret_3m": -46.25,
+   "ret_6m": -14.62,
+   "pct_from_high": 50.67,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "22",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": 0.35,
+   "ttm_quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025"
+   ],
+   "pe_ttm": 63.4,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "CMRSL",
+   "isin": "INE075Z01011",
+   "name": "Cyber Media Research & Services Ltd",
+   "market_cap": 20.29,
+   "pe": 5.07,
+   "pb": 1.05,
+   "roe": 20.73,
+   "roce": 23.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 12.86,
+   "profit_cagr": 17.96,
+   "operating_margin": 4.68,
+   "return_1y": -2.8,
+   "ret_3m": 5.65,
+   "ret_6m": -0.34,
+   "pct_from_high": 17.79,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "20",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "543651",
+   "isin": "INE975Z01012",
+   "name": "Daps Advertising Ltd",
+   "market_cap": 15.99,
+   "pe": 9.89,
+   "pb": 0.83,
+   "roe": 8.36,
+   "roce": 11.39,
+   "dividend_yield": 0.81,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -9.74,
+   "profit_cagr": -11.99,
+   "operating_margin": 8.64,
+   "return_1y": 7.48,
+   "ret_3m": -6.08,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "16",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "543439",
+   "isin": null,
+   "name": "Brandbucket Media & Technology Ltd",
+   "market_cap": 11.39,
+   "pe": null,
+   "pb": 0.26,
+   "roe": -62.82,
+   "roce": -62.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -92.95,
+   "profit_cagr": null,
+   "operating_margin": -368.88,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 78.35,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "11",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "543905",
+   "isin": "INE0LDI01022",
+   "name": "Innokaiz India Ltd",
+   "market_cap": 9.87,
+   "pe": null,
+   "pb": 0.22,
+   "roe": -11.25,
+   "roce": -6.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": -67.86,
+   "profit_cagr": null,
+   "operating_margin": -39.16,
+   "return_1y": -35.67,
+   "ret_3m": -21.86,
+   "ret_6m": -46.57,
+   "pct_from_high": 48.89,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "VERITAAS",
+   "isin": "INE0SRI01019",
+   "name": "Veritaas Advertising Ltd",
+   "market_cap": 7.2,
+   "pe": 6.29,
+   "pb": 0.73,
+   "roe": 11.68,
+   "roce": 18.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 19.38,
+   "profit_cagr": 2.61,
+   "operating_margin": 17.54,
+   "return_1y": -47.72,
+   "ret_3m": 2.18,
+   "ret_6m": null,
+   "pct_from_high": 63.57,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "PPSL",
+   "isin": "INE0YAL01017",
+   "name": "Picturepost Studios Ltd",
+   "market_cap": 7.18,
+   "pe": 8.55,
+   "pb": 0.25,
+   "roe": -10.52,
+   "roce": -4.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": -45.2,
+   "profit_cagr": null,
+   "operating_margin": -11.19,
+   "return_1y": -74.88,
+   "ret_3m": -8.77,
+   "ret_6m": -58.73,
+   "pct_from_high": 78.6,
+   "sector": "Media Entertainment & Publication",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "526441",
+   "isin": "INE515B01025",
+   "name": "Vision Cinemas Ltd",
+   "market_cap": 6.8,
+   "pe": null,
+   "pb": 0.88,
+   "roe": -4.13,
+   "roce": -4.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": -18.65,
+   "operating_margin": -85.98,
+   "return_1y": -4.76,
+   "ret_3m": -17.36,
+   "ret_6m": -23.08,
+   "pct_from_high": 52.0,
+   "sector": "Media, Entertainment & Publication",
+   "market_cap_text": "7",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Media, Entertainment & Publication",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Media",
+   "nse_industry": "Media",
+   "basic_industry": "Advertising & Media Agencies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SIGNPOST",
+   "name": "Signpost India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "BRIGHTOUTD",
+   "name": "Bright Outdoor Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    41.8
+   ],
+   "operating_profit": [
+    10.0
+   ],
+   "net_profit": [
+    7.0
+   ],
+   "other_income": [
+    0.2
+   ],
+   "total_income": [
+    42.0
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    92,
+    107,
+    127,
+    153
+   ],
+   "net_profit_yearly": [
+    7,
+    16,
+    19,
+    24
+   ],
+   "operating_profit_yearly": [
+    12,
+    23,
+    26,
+    33
+   ],
+   "op_margin_yearly_pct": [
+    13.3,
+    21.2,
+    20.6,
+    21.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       13.9,
+       14.6,
+       14.6,
+       21.8
+      ],
+      "reserves": [
+       85.2,
+       131.7,
+       149.2,
+       163.7
+      ],
+      "total_equity": [
+       99.2,
+       146.2,
+       163.7,
+       185.6
+      ],
+      "borrowings": [
+       33.6,
+       13.3,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       21.9,
+       27.3,
+       23.9,
+       35.5
+      ],
+      "total_liabilities": [
+       55.5,
+       40.6,
+       23.9,
+       35.5
+      ],
+      "total_assets": [
+       154.6,
+       186.8,
+       187.7,
+       221.1
+      ],
+      "fixed_assets": [
+       3.7,
+       15.1,
+       19.1,
+       16.9
+      ],
+      "investments": [
+       0.2,
+       0.2,
+       0.2,
+       0.2
+      ],
+      "inventories": [
+       29.0,
+       33.4,
+       48.8,
+       47.7
+      ],
+      "receivables": [
+       45.8,
+       62.7,
+       60.2,
+       78.8
+      ],
+      "cash": [
+       52.2,
+       33.5,
+       20.5,
+       25.5
+      ],
+      "current_assets": [
+       148.7,
+       160.5,
+       157.7,
+       192.5
+      ],
+      "current_liabilities": [
+       54.2,
+       40.2,
+       23.9,
+       34.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -7.2,
+       -18.1,
+       5.0,
+       3.6
+      ],
+      "investing": [
+       -18.6,
+       7.7,
+       -19.7,
+       -1.1
+      ],
+      "financing": [
+       61.5,
+       11.1,
+       -13.8,
+       -1.4
+      ],
+      "net_cash_flow": [
+       30.6,
+       0.7,
+       -28.4,
+       1.2
+      ],
+      "capex": [
+       null,
+       -12.8,
+       -6.2,
+       -0.6
+      ],
+      "free_cash_flow": [
+       null,
+       -30.8,
+       -1.2,
+       3.1
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       -0.7,
+       -1.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -101.4,
+      -112.8,
+      26.2,
+      15.0
+     ],
+     "finance_costs": [
+      2.9,
+      0.6,
+      0.2,
+      0.3
+     ],
+     "effective_tax_rate_pct": [
+      26.1,
+      25.6,
+      24.3,
+      25.7
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      12.0,
+      4.9,
+      0.4
+     ],
+     "net_debt_cash_only": [
+      -18.6,
+      -20.2,
+      -20.5,
+      -25.5
+     ],
+     "receivable_days": [
+      183,
+      215,
+      173,
+      188
+     ],
+     "inventory_days": [
+      116,
+      114,
+      141,
+      114
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 18.6: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 18.6: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "SIMCA",
+   "name": "Simca Advertising Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    49,
+    73,
+    127
+   ],
+   "net_profit_yearly": [
+    2,
+    6,
+    7,
+    17
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    18.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       8.8
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       20.2
+      ],
+      "total_equity": [
+       1.6,
+       7.4,
+       12.4,
+       29.0
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       0.1
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       37.0
+      ],
+      "total_liabilities": [
+       4.5,
+       12.4,
+       17.8,
+       37.1
+      ],
+      "total_assets": [
+       6.1,
+       19.8,
+       30.2,
+       66.1
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       4.7
+      ],
+      "cwip": [
+       null,
+       null,
+       null,
+       0.0
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       39.8
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       9.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       59.8
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       37.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       2.2,
+       3.3,
+       10.5
+      ],
+      "investing": [
+       0.0,
+       -0.0,
+       -0.6,
+       -6.0
+      ],
+      "financing": [
+       0.1,
+       -0.0,
+       0.3,
+       -0.2
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       4.3
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -4.9
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       5.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      6.4,
+      38.1,
+      44.7,
+      63.2
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      27.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      3.9
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      -9.5
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      114
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "543624",
+   "name": "Maagh Advertising & Marketing Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RKSWAMY",
+   "name": "R K Swamy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    73.7,
+    88.7,
+    100.9,
+    83.6,
+    84.5
+   ],
+   "operating_profit": [
+    5.9,
+    9.7,
+    21.8,
+    8.7,
+    8.2
+   ],
+   "net_profit": [
+    0.5,
+    2.8,
+    15.9,
+    3.5,
+    1.1
+   ],
+   "other_income": [
+    2.7,
+    2.2,
+    3.4,
+    2.2,
+    2.1
+   ],
+   "total_income": [
+    76.4,
+    90.9,
+    104.2,
+    85.8,
+    86.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.8,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": 105.6,
+   "op_margin_pct": [
+    8.1,
+    10.9,
+    21.6,
+    10.4,
+    9.7
+   ],
+   "revenue_text": [
+    "74",
+    "89",
+    "101",
+    "84",
+    "85"
+   ],
+   "net_profit_text": [
+    "1",
+    "3",
+    "16",
+    "3",
+    "1"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "3",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "76",
+    "91",
+    "104",
+    "86",
+    "87"
+   ],
+   "total_income_yoy_pct": 13.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    300,
+    332,
+    294,
+    341
+   ],
+   "net_profit_yearly": [
+    31,
+    40,
+    19,
+    22
+   ],
+   "operating_profit_yearly": [
+    null,
+    70,
+    30,
+    44
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    21.2,
+    10.0,
+    12.8
+   ],
+   "ttm_net_profit": 23.27,
+   "pe_ttm": 15.31,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       25.2,
+       25.2,
+       25.2
+      ],
+      "reserves": [
+       null,
+       216.1,
+       224.3,
+       239.0
+      ],
+      "total_equity": [
+       45.2,
+       241.3,
+       249.5,
+       264.3
+      ],
+      "other_liabilities": [
+       null,
+       154.7,
+       155.1,
+       163.6
+      ],
+      "total_liabilities": [
+       268.4,
+       154.7,
+       155.1,
+       163.6
+      ],
+      "total_assets": [
+       313.6,
+       396.1,
+       404.6,
+       427.9
+      ],
+      "fixed_assets": [
+       null,
+       26.1,
+       44.9,
+       55.7
+      ],
+      "cwip": [
+       null,
+       0.0,
+       0.8,
+       0.0
+      ],
+      "investments": [
+       null,
+       0.4,
+       0.5,
+       0.6
+      ],
+      "receivables": [
+       null,
+       133.0,
+       146.1,
+       126.4
+      ],
+      "cash": [
+       null,
+       49.2,
+       28.3,
+       35.7
+      ],
+      "current_assets": [
+       null,
+       335.6,
+       323.6,
+       337.8
+      ],
+      "current_liabilities": [
+       null,
+       140.0,
+       128.0,
+       127.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       29.2,
+       11.2,
+       -10.3,
+       38.4
+      ],
+      "investing": [
+       -13.8,
+       -107.2,
+       11.6,
+       -6.4
+      ],
+      "financing": [
+       -44.3,
+       135.9,
+       -22.1,
+       -24.7
+      ],
+      "net_cash_flow": [
+       null,
+       39.9,
+       -20.8,
+       7.4
+      ],
+      "capex": [
+       null,
+       -1.8,
+       -9.5,
+       -10.4
+      ],
+      "free_cash_flow": [
+       null,
+       9.4,
+       -19.8,
+       28.0
+      ],
+      "dividends_paid": [
+       null,
+       -1.8,
+       -10.1,
+       -7.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      93.4,
+      28.2,
+      -55.2,
+      173.7
+     ],
+     "finance_costs": [
+      null,
+      5.8,
+      2.1,
+      3.7
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      25.8,
+      24.7,
+      24.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      0.5,
+      3.2,
+      3.1
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      146,
+      181,
+      135
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "VALUE360",
+   "name": "Value 360 Communications Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    51,
+    51,
+    55,
+    69
+   ],
+   "net_profit_yearly": [
+    1,
+    4,
+    6,
+    10
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    19
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    27.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       12.3
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       25.4
+      ],
+      "total_equity": [
+       7.5,
+       11.6,
+       25.5,
+       37.7
+      ],
+      "minority_interest": [
+       null,
+       null,
+       null,
+       0.5
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       19.0
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       20.0
+      ],
+      "total_liabilities": [
+       22.6,
+       28.3,
+       27.4,
+       39.0
+      ],
+      "total_assets": [
+       30.1,
+       40.0,
+       52.9,
+       77.1
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       2.2
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       2.6
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       30.7
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       2.2
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       41.1
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       27.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.8,
+       5.8,
+       6.9,
+       5.1
+      ],
+      "investing": [
+       -1.0,
+       -8.1,
+       -8.9,
+       -15.5
+      ],
+      "financing": [
+       3.6,
+       1.6,
+       2.0,
+       7.0
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       -3.3
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -11.9
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -6.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      148.8,
+      140.8,
+      118.2,
+      51.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      3.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      28.8
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      17.3
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      16.8
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      162
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "YAAP",
+   "name": "Yaap Digital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    185
+   ],
+   "net_profit_yearly": [
+    18
+   ],
+   "operating_profit_yearly": [
+    28
+   ],
+   "op_margin_yearly_pct": [
+    15.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       20.9
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       87.5
+      ],
+      "total_equity": [
+       10.9,
+       9.9,
+       22.2,
+       108.5
+      ],
+      "minority_interest": [
+       null,
+       null,
+       null,
+       12.1
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       31.9
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       64.1
+      ],
+      "total_liabilities": [
+       38.5,
+       80.8,
+       92.8,
+       96.0
+      ],
+      "total_assets": [
+       49.5,
+       90.8,
+       115.1,
+       216.5
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       6.7
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       5.6
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       79.1
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       44.5
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       151.8
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       76.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -35.2
+      ],
+      "investing": [
+       -47.4
+      ],
+      "financing": [
+       75.6
+      ],
+      "net_cash_flow": [
+       -7.0
+      ],
+      "capex": [
+       -10.0
+      ],
+      "free_cash_flow": [
+       -45.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -190.7
+     ],
+     "finance_costs": [
+      1.8
+     ],
+     "effective_tax_rate_pct": [
+      22.6
+     ],
+     "capex_to_revenue_pct": [
+      5.4
+     ],
+     "net_debt_cash_only": [
+      -12.6
+     ],
+     "receivable_days": [
+      156
+     ],
+     "inventory_days": [
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "CUDML",
+   "name": "Cash Ur Drive Marketing Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    142,
+    187
+   ],
+   "net_profit_yearly": [
+    18,
+    30
+   ],
+   "operating_profit_yearly": [
+    null,
+    34
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    18.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       17.6
+      ],
+      "reserves": [
+       119.5
+      ],
+      "total_equity": [
+       137.1
+      ],
+      "borrowings": [
+       1.3
+      ],
+      "other_liabilities": [
+       65.2
+      ],
+      "total_liabilities": [
+       66.5
+      ],
+      "total_assets": [
+       203.7
+      ],
+      "fixed_assets": [
+       2.1
+      ],
+      "cwip": [
+       6.1
+      ],
+      "investments": [
+       32.9
+      ],
+      "receivables": [
+       74.8
+      ],
+      "cash": [
+       33.2
+      ],
+      "current_assets": [
+       155.1
+      ],
+      "current_liabilities": [
+       64.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -19.6
+      ],
+      "investing": [
+       -8.7
+      ],
+      "financing": [
+       53.4
+      ],
+      "net_cash_flow": [
+       25.1
+      ],
+      "capex": [
+       -1.5
+      ],
+      "free_cash_flow": [
+       -21.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -66.1
+     ],
+     "finance_costs": [
+      0.1
+     ],
+     "effective_tax_rate_pct": [
+      24.5
+     ],
+     "capex_to_revenue_pct": [
+      0.8
+     ],
+     "net_debt_cash_only": [
+      -31.9
+     ],
+     "receivable_days": [
+      146
+     ],
+     "inventory_days": [
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "PRAMARA",
+   "name": "Pramara Promotions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       11.0,
+       13.9
+      ],
+      "reserves": [
+       null,
+       null,
+       53.6,
+       107.6
+      ],
+      "total_equity": [
+       16.1,
+       32.9,
+       64.5,
+       121.6
+      ],
+      "borrowings": [
+       null,
+       null,
+       34.1,
+       40.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       6.8,
+       7.6
+      ],
+      "total_liabilities": [
+       45.3,
+       39.1,
+       40.9,
+       48.2
+      ],
+      "total_assets": [
+       61.4,
+       72.0,
+       105.5,
+       169.8
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       8.2,
+       8.2
+      ],
+      "investments": [
+       null,
+       null,
+       0.6,
+       1.2
+      ],
+      "inventories": [
+       null,
+       null,
+       39.5,
+       30.6
+      ],
+      "receivables": [
+       null,
+       null,
+       32.1,
+       58.0
+      ],
+      "cash": [
+       null,
+       null,
+       6.5,
+       6.1
+      ],
+      "current_assets": [
+       null,
+       null,
+       96.8,
+       151.1
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       24.4,
+       21.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -2.9,
+       -35.6
+      ],
+      "investing": [
+       -1.0,
+       -11.0
+      ],
+      "financing": [
+       20.6,
+       46.2
+      ],
+      "net_cash_flow": [
+       16.7,
+       -0.4
+      ],
+      "capex": [
+       -1.7,
+       -1.2
+      ],
+      "free_cash_flow": [
+       -4.6,
+       -36.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -49.2,
+      -354.6
+     ],
+     "finance_costs": [
+      5.7,
+      7.3
+     ],
+     "effective_tax_rate_pct": [
+      14.7,
+      17.2
+     ],
+     "capex_to_revenue_pct": [
+      2.0,
+      1.1
+     ],
+     "net_debt_cash_only": [
+      27.6,
+      34.6
+     ],
+     "receivable_days": [
+      136,
+      188
+     ],
+     "inventory_days": [
+      167,
+      99
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "DGCONTENT",
+   "name": "Digicontent Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    131.8,
+    128.1,
+    118.3,
+    123.3,
+    132.8
+   ],
+   "operating_profit": [
+    16.3,
+    10.5,
+    6.7,
+    1.9,
+    10.4
+   ],
+   "net_profit": [
+    9.5,
+    -7.3,
+    0.9,
+    -1.9,
+    4.3
+   ],
+   "other_income": [
+    2.1,
+    1.2,
+    0.8,
+    0.6,
+    0.5
+   ],
+   "total_income": [
+    133.9,
+    129.4,
+    119.2,
+    123.9,
+    133.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.8,
+   "revenue_qoq_pct": 7.7,
+   "net_profit_yoy_pct": -55.1,
+   "op_margin_pct": [
+    12.4,
+    8.2,
+    5.7,
+    1.5,
+    7.8
+   ],
+   "revenue_text": [
+    "132",
+    "128",
+    "118",
+    "123",
+    "133"
+   ],
+   "net_profit_text": [
+    "10",
+    "−7",
+    "1",
+    "−2",
+    "4"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "1",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "134",
+    "129",
+    "119",
+    "124",
+    "133"
+   ],
+   "total_income_yoy_pct": -0.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    324,
+    349,
+    415,
+    443,
+    489
+   ],
+   "net_profit_yearly": [
+    21,
+    -13,
+    6,
+    6,
+    1
+   ],
+   "operating_profit_yearly": [
+    53,
+    15,
+    46,
+    58,
+    36
+   ],
+   "op_margin_yearly_pct": [
+    16.3,
+    4.3,
+    11.1,
+    13.0,
+    7.3
+   ],
+   "revenue_cagr_4y_pct": 10.8,
+   "ttm_net_profit": -4.04,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       11.6,
+       11.6,
+       11.6,
+       11.6
+      ],
+      "reserves": [
+       -17.6,
+       -10.5,
+       15.7,
+       25.3
+      ],
+      "total_equity": [
+       -5.9,
+       1.1,
+       27.3,
+       36.9
+      ],
+      "borrowings": [
+       74.8,
+       88.5,
+       44.1,
+       32.8
+      ],
+      "other_liabilities": [
+       157.4,
+       149.4,
+       154.8,
+       183.0
+      ],
+      "total_liabilities": [
+       232.2,
+       237.9,
+       198.9,
+       215.8
+      ],
+      "total_assets": [
+       226.2,
+       239.1,
+       226.2,
+       252.7
+      ],
+      "fixed_assets": [
+       3.1,
+       1.8,
+       16.6,
+       14.4
+      ],
+      "cwip": [
+       0.0,
+       10.2,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       15.2,
+       10.3,
+       28.8,
+       34.3
+      ],
+      "receivables": [
+       63.2,
+       72.0,
+       81.9,
+       90.5
+      ],
+      "cash": [
+       3.3,
+       5.5,
+       1.7,
+       9.8
+      ],
+      "current_assets": [
+       105.2,
+       126.8,
+       134.0,
+       153.8
+      ],
+      "current_liabilities": [
+       88.4,
+       81.4,
+       88.2,
+       102.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       38.9,
+       24.6,
+       22.6,
+       77.3,
+       37.3
+      ],
+      "investing": [
+       -21.7,
+       30.4,
+       -2.5,
+       -18.5,
+       -4.5
+      ],
+      "financing": [
+       -35.5,
+       -54.8,
+       -17.9,
+       -62.7,
+       -24.7
+      ],
+      "net_cash_flow": [
+       -18.3,
+       0.2,
+       2.2,
+       -3.8,
+       8.1
+      ],
+      "capex": [
+       -2.4,
+       -3.0,
+       -10.0,
+       -8.8,
+       -0.7
+      ],
+      "free_cash_flow": [
+       36.5,
+       21.6,
+       12.6,
+       68.5,
+       36.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      184.8,
+      null,
+      393.7,
+      1246.8,
+      4604.9
+     ],
+     "finance_costs": [
+      11.8,
+      15.6,
+      17.5,
+      16.7,
+      11.8
+     ],
+     "effective_tax_rate_pct": [
+      37.3,
+      null,
+      54.8,
+      35.0,
+      84.0
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.7,
+      0.9,
+      2.4,
+      2.0,
+      0.1
+     ],
+     "net_debt_cash_only": [
+      null,
+      71.5,
+      83.0,
+      42.4,
+      23.0
+     ],
+     "receivable_days": [
+      null,
+      66,
+      63,
+      68,
+      68
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "CRAYONS",
+   "name": "Crayons Advertising Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    234,
+    313
+   ],
+   "net_profit_yearly": [
+    11,
+    4
+   ],
+   "operating_profit_yearly": [
+    8,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    3.4,
+    1.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       24.4,
+       24.4
+      ],
+      "reserves": [
+       null,
+       92.4,
+       96.4
+      ],
+      "total_equity": [
+       107.9,
+       116.8,
+       120.8
+      ],
+      "minority_interest": [
+       null,
+       1.4,
+       4.3
+      ],
+      "borrowings": [
+       null,
+       5.4,
+       14.3
+      ],
+      "other_liabilities": [
+       null,
+       89.9,
+       96.0
+      ],
+      "total_liabilities": [
+       86.9,
+       95.3,
+       110.3
+      ],
+      "total_assets": [
+       194.8,
+       213.6,
+       235.4
+      ],
+      "fixed_assets": [
+       null,
+       7.0,
+       13.4
+      ],
+      "cwip": [
+       null,
+       4.2,
+       0.0
+      ],
+      "investments": [
+       null,
+       10.8,
+       14.6
+      ],
+      "receivables": [
+       null,
+       103.3,
+       112.2
+      ],
+      "cash": [
+       null,
+       15.2,
+       11.3
+      ],
+      "current_assets": [
+       null,
+       178.3,
+       185.3
+      ],
+      "current_liabilities": [
+       null,
+       90.4,
+       101.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       7.6,
+       -4.7
+      ],
+      "investing": [
+       -6.5,
+       -3.3
+      ],
+      "financing": [
+       0.1,
+       10.3
+      ],
+      "net_cash_flow": [
+       1.2,
+       2.3
+      ],
+      "capex": [
+       -5.6,
+       -6.7
+      ],
+      "free_cash_flow": [
+       2.0,
+       -11.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      69.5,
+      -124.7
+     ],
+     "finance_costs": [
+      0.8,
+      1.0
+     ],
+     "effective_tax_rate_pct": [
+      26.6,
+      34.3
+     ],
+     "capex_to_revenue_pct": [
+      2.4,
+      2.1
+     ],
+     "net_debt_cash_only": [
+      -9.8,
+      3.0
+     ],
+     "receivable_days": [
+      161,
+      131
+     ],
+     "inventory_days": [
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544946",
+   "name": "Liqvd Digital India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    61
+   ],
+   "net_profit_yearly": [
+    8
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "total_equity": [
+       36.4
+      ],
+      "total_liabilities": [
+       21.4
+      ],
+      "total_assets": [
+       57.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.5
+      ],
+      "investing": [
+       -12.7
+      ],
+      "financing": [
+       -2.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      18.7
+     ],
+     "finance_costs": [
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null
+     ],
+     "net_debt_cash_only": [
+      null
+     ],
+     "receivable_days": [
+      null
+     ],
+     "inventory_days": [
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544546",
+   "name": "Chatterbox Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       14.1
+      ],
+      "reserves": [
+       55.8
+      ],
+      "total_equity": [
+       70.0
+      ],
+      "other_liabilities": [
+       21.3
+      ],
+      "total_liabilities": [
+       21.3
+      ],
+      "total_assets": [
+       91.2
+      ],
+      "fixed_assets": [
+       6.9
+      ],
+      "receivables": [
+       26.4
+      ],
+      "cash": [
+       25.3
+      ],
+      "current_assets": [
+       64.2
+      ],
+      "current_liabilities": [
+       21.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.4
+      ],
+      "investing": [
+       -32.6
+      ],
+      "financing": [
+       35.2
+      ],
+      "net_cash_flow": [
+       3.0
+      ],
+      "capex": [
+       -12.9
+      ],
+      "free_cash_flow": [
+       -12.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      4.4
+     ],
+     "finance_costs": [
+      null
+     ],
+     "effective_tax_rate_pct": [
+      26.2
+     ],
+     "capex_to_revenue_pct": [
+      15.3
+     ],
+     "net_debt_cash_only": [
+      null
+     ],
+     "receivable_days": [
+      114
+     ],
+     "inventory_days": [
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "GRAPHISAD",
+   "name": "Graphisads Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    99,
+    113,
+    159,
+    141
+   ],
+   "net_profit_yearly": [
+    6,
+    4,
+    8,
+    4
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    5.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       18.3
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       78.4
+      ],
+      "total_equity": [
+       42.9,
+       99.9,
+       101.8,
+       96.7
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       25.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       52.0
+      ],
+      "total_liabilities": [
+       67.5,
+       58.5,
+       80.5,
+       77.7
+      ],
+      "total_assets": [
+       110.4,
+       158.5,
+       182.3,
+       174.4
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       15.7
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       3.0
+      ],
+      "inventories": [
+       null,
+       null,
+       null,
+       4.9
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       46.0
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       5.9
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       101.5
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       50.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       14.1
+      ],
+      "investing": [
+       -16.8
+      ],
+      "financing": [
+       1.1
+      ],
+      "net_cash_flow": [
+       -1.7
+      ],
+      "capex": [
+       -3.2
+      ],
+      "free_cash_flow": [
+       10.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      329.4
+     ],
+     "finance_costs": [
+      2.4
+     ],
+     "effective_tax_rate_pct": [
+      21.8
+     ],
+     "capex_to_revenue_pct": [
+      2.3
+     ],
+     "net_debt_cash_only": [
+      19.8
+     ],
+     "receivable_days": [
+      119
+     ],
+     "inventory_days": [
+      13
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "531259",
+   "name": "Esha Media Research Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.7,
+    0.5,
+    0.6,
+    0.5,
+    0.8
+   ],
+   "operating_profit": [
+    -0.3,
+    -0.5,
+    -2.1,
+    -0.4,
+    -0.2
+   ],
+   "net_profit": [
+    -0.3,
+    -0.6,
+    1.8,
+    -0.7,
+    -0.3
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    0.7,
+    0.5,
+    0.6,
+    0.5,
+    0.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.1,
+   "revenue_qoq_pct": 70.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -37.1,
+    -100.0,
+    -365.5,
+    -89.6,
+    -20.7
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−1",
+    "2",
+    "−1",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_yoy_pct": 18.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    3,
+    2
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    -4,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    -1,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -70.0,
+    -200.0,
+    -57.1,
+    -18.0,
+    -138.8
+   ],
+   "revenue_cagr_4y_pct": 84.6,
+   "ttm_net_profit": 0.28,
+   "pe_ttm": 148.46,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       8.3,
+       8.3,
+       7.8,
+       7.8,
+       7.8
+      ],
+      "reserves": [
+       -15.3,
+       -15.5,
+       -15.1,
+       -18.7,
+       -18.2
+      ],
+      "total_equity": [
+       -7.0,
+       -7.2,
+       -7.3,
+       -10.9,
+       -10.4
+      ],
+      "borrowings": [
+       7.7,
+       7.8,
+       7.8,
+       9.0,
+       6.1
+      ],
+      "other_liabilities": [
+       1.1,
+       1.1,
+       1.1,
+       3.3,
+       5.6
+      ],
+      "total_liabilities": [
+       8.7,
+       8.8,
+       8.9,
+       12.3,
+       11.8
+      ],
+      "total_assets": [
+       1.7,
+       1.6,
+       1.6,
+       1.3,
+       1.3
+      ],
+      "fixed_assets": [
+       0.1,
+       0.1,
+       0.0,
+       0.1,
+       0.2
+      ],
+      "receivables": [
+       0.1,
+       0.0,
+       0.1,
+       0.1,
+       0.2
+      ],
+      "cash": [
+       0.1,
+       0.1,
+       0.0,
+       0.1,
+       0.1
+      ],
+      "current_assets": [
+       1.6,
+       1.5,
+       1.5,
+       0.3,
+       0.4
+      ],
+      "current_liabilities": [
+       1.1,
+       1.1,
+       1.1,
+       11.5,
+       11.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.1,
+       -0.1,
+       -0.1,
+       -0.2,
+       -1.2
+      ],
+      "investing": [
+       0.0,
+       0.0,
+       -0.0,
+       -0.1,
+       -0.2
+      ],
+      "financing": [
+       0.1,
+       0.1,
+       0.1,
+       0.4,
+       1.4
+      ],
+      "net_cash_flow": [
+       0.0,
+       -0.0,
+       -0.1,
+       0.1,
+       -0.0
+      ],
+      "capex": [
+       0.0,
+       0.0,
+       -0.0,
+       -0.1,
+       -0.2
+      ],
+      "free_cash_flow": [
+       -0.1,
+       -0.1,
+       -0.1,
+       -0.3,
+       -1.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      null,
+      null,
+      -250.0
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.3,
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      0.0
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.0,
+      0.0,
+      3.2,
+      8.6
+     ],
+     "net_debt_cash_only": [
+      7.6,
+      7.7,
+      7.8,
+      8.9,
+      6.0
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      12,
+      31
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY23",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY24",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544928",
+   "name": "Century Business Media Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "541799",
+   "name": "Sungold Media & Entertainment Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       5.0,
+       11.0,
+       11.0,
+       11.0,
+       11.0
+      ],
+      "reserves": [
+       0.6,
+       0.6,
+       0.6,
+       0.6,
+       0.6
+      ],
+      "total_equity": [
+       5.6,
+       11.6,
+       11.6,
+       11.6,
+       11.6
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       0.0,
+       0.0,
+       0.0,
+       0.1,
+       0.0
+      ],
+      "total_liabilities": [
+       0.0,
+       0.0,
+       0.0,
+       0.1,
+       0.0
+      ],
+      "total_assets": [
+       5.6,
+       11.6,
+       11.6,
+       11.7,
+       11.7
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       10.3
+      ],
+      "receivables": [
+       0.8,
+       0.8,
+       0.5,
+       0.3,
+       0.3
+      ],
+      "cash": [
+       0.2,
+       0.2,
+       0.4,
+       1.4,
+       0.2
+      ],
+      "current_assets": [
+       1.1,
+       1.0,
+       1.0,
+       1.8,
+       0.6
+      ],
+      "current_liabilities": [
+       0.0,
+       0.0,
+       0.0,
+       0.1,
+       0.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.2,
+       -5.9,
+       0.4,
+       1.1,
+       -0.7
+      ],
+      "investing": [
+       -0.4,
+       -0.1,
+       -0.2,
+       -0.1,
+       -0.5
+      ],
+      "financing": [
+       -0.0,
+       5.9,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "net_cash_flow": [
+       -0.2,
+       -0.0,
+       0.2,
+       1.0,
+       -1.2
+      ],
+      "capex": [
+       null,
+       -0.1,
+       null,
+       -0.1,
+       -0.5
+      ],
+      "free_cash_flow": [
+       null,
+       -5.9,
+       null,
+       1.0,
+       -1.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      2000.0,
+      -29500.0,
+      1333.3,
+      3666.7,
+      -3500.0
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      0.0,
+      50.0,
+      25.0,
+      25.0,
+      33.3
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      13.9,
+      null,
+      11.9,
+      61.0
+     ],
+     "net_debt_cash_only": [
+      -0.2,
+      -0.2,
+      -0.4,
+      -1.4,
+      -0.2
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 0.4: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 0.4: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 0.2: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 0.2: not stated, never zero"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY23",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY24",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY25",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY26",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544303",
+   "name": "Toss The Coin Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543341",
+   "name": "Sharpline Broadcast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       16.8,
+       28.6
+      ],
+      "reserves": [
+       null,
+       5.2,
+       17.8
+      ],
+      "total_equity": [
+       21.9,
+       22.0,
+       46.4
+      ],
+      "minority_interest": [
+       null,
+       6.3,
+       6.3
+      ],
+      "borrowings": [
+       null,
+       11.3,
+       0.0
+      ],
+      "other_liabilities": [
+       null,
+       36.8,
+       68.9
+      ],
+      "total_liabilities": [
+       20.7,
+       48.1,
+       68.9
+      ],
+      "total_assets": [
+       42.7,
+       76.4,
+       121.7
+      ],
+      "fixed_assets": [
+       null,
+       3.8,
+       4.1
+      ],
+      "investments": [
+       null,
+       5.5,
+       12.8
+      ],
+      "inventories": [
+       null,
+       4.7,
+       0.0
+      ],
+      "receivables": [
+       null,
+       10.8,
+       26.3
+      ],
+      "cash": [
+       null,
+       1.1,
+       0.4
+      ],
+      "current_assets": [
+       null,
+       53.5,
+       97.8
+      ],
+      "current_liabilities": [
+       null,
+       38.4,
+       46.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       7.9,
+       -13.0,
+       -24.3
+      ],
+      "investing": [
+       -1.1,
+       6.8,
+       -1.0
+      ],
+      "financing": [
+       -7.2,
+       7.3,
+       26.9
+      ],
+      "net_cash_flow": [
+       null,
+       1.1,
+       1.6
+      ],
+      "capex": [
+       null,
+       0.0,
+       -10.3
+      ],
+      "free_cash_flow": [
+       null,
+       -13.0,
+       -34.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      513.0,
+      -1007.8,
+      -307.6
+     ],
+     "finance_costs": [
+      null,
+      0.7,
+      1.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      30.3,
+      37.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      0.0,
+      9.4
+     ],
+     "net_debt_cash_only": [
+      null,
+      10.2,
+      -0.4
+     ],
+     "receivable_days": [
+      null,
+      68,
+      88
+     ],
+     "inventory_days": [
+      null,
+      30,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "539310",
+   "name": "Thinkink Picturez Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531337",
+   "name": "Winpro Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024",
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025"
+   ],
+   "revenue": [
+    null,
+    0.1,
+    0.2,
+    0.2,
+    null
+   ],
+   "operating_profit": [
+    -0.0,
+    -0.0,
+    -0.0,
+    0.1,
+    -0.0
+   ],
+   "net_profit": [
+    -0.0,
+    0.1,
+    0.1,
+    0.1,
+    -0.0
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.2,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.1,
+    0.2,
+    0.2,
+    0.0
+   ],
+   "latest_quarter": "Sep 2025",
+   "quarters_gap": "the stored quarters are not consecutive: Jun 2024, Dec 2024, Mar 2025, Jun 2025, Sep 2025",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    null,
+    -0.0,
+    -5.6,
+    63.2,
+    null
+   ],
+   "revenue_text": [
+    null,
+    "0",
+    "0",
+    "0",
+    null
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    144,
+    null,
+    null,
+    null,
+    0
+   ],
+   "net_profit_yearly": [
+    2,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    12,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    8.5,
+    null,
+    null,
+    null,
+    -6.7
+   ],
+   "revenue_cagr_4y_pct": -78.6,
+   "ttm_net_profit": 0.35,
+   "pe_ttm": 63.4,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY21",
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2021-03-31",
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       50.0,
+       50.0,
+       50.0,
+       50.0,
+       50.0
+      ],
+      "reserves": [
+       -28.8,
+       -16.4,
+       -16.6,
+       -16.9,
+       -16.7
+      ],
+      "total_equity": [
+       21.2,
+       33.6,
+       33.4,
+       33.1,
+       33.2
+      ],
+      "borrowings": [
+       0.7,
+       0.5,
+       0.3,
+       0.3,
+       0.3
+      ],
+      "other_liabilities": [
+       36.3,
+       34.5,
+       36.0,
+       35.2,
+       34.9
+      ],
+      "total_liabilities": [
+       37.0,
+       35.0,
+       36.3,
+       35.6,
+       35.3
+      ],
+      "total_assets": [
+       58.2,
+       68.6,
+       69.7,
+       68.6,
+       68.5
+      ],
+      "fixed_assets": [
+       0.9,
+       0.8,
+       0.7,
+       0.6,
+       0.5
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       0.0,
+       52.7,
+       52.7
+      ],
+      "cash": [
+       0.7,
+       0.1,
+       0.1,
+       0.1,
+       0.1
+      ],
+      "current_assets": [
+       57.2,
+       67.8,
+       69.0,
+       67.6,
+       67.6
+      ],
+      "current_liabilities": [
+       17.8,
+       17.7,
+       17.6,
+       16.8,
+       16.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY21",
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2021-03-31",
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       56.7,
+       -13.6,
+       0.2,
+       -0.0,
+       0.1
+      ],
+      "investing": [
+       7.8,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "financing": [
+       -66.5,
+       13.1,
+       -0.2,
+       0.0,
+       0.0
+      ],
+      "net_cash_flow": [
+       -1.9,
+       -0.5,
+       -0.0,
+       -0.0,
+       0.1
+      ],
+      "capex": [
+       -2.2,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "free_cash_flow": [
+       54.5,
+       -13.6,
+       0.2,
+       -0.0,
+       0.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY21",
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      2662.0,
+      null,
+      null,
+      null,
+      55.6
+     ],
+     "finance_costs": [
+      7.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      35.6,
+      null,
+      null,
+      null,
+      0.0
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      1.5,
+      null,
+      null,
+      null,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      0.0,
+      0.4,
+      0.2,
+      0.2,
+      0.2
+     ],
+     "receivable_days": [
+      0,
+      null,
+      null,
+      null,
+      null
+     ],
+     "inventory_days": [
+      0,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY21",
+      "end": "2021-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY25",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY25",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "CMRSL",
+   "name": "Cyber Media Research & Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       2.9,
+       2.9
+      ],
+      "reserves": [
+       null,
+       null,
+       14.3,
+       17.4
+      ],
+      "total_equity": [
+       12.5,
+       15.5,
+       17.2,
+       20.3
+      ],
+      "borrowings": [
+       null,
+       null,
+       6.1,
+       5.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       20.4,
+       25.3
+      ],
+      "total_liabilities": [
+       21.8,
+       25.5,
+       26.5,
+       30.5
+      ],
+      "total_assets": [
+       34.3,
+       41.1,
+       43.7,
+       50.8
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       0.4,
+       0.5
+      ],
+      "investments": [
+       null,
+       null,
+       0.9,
+       0.8
+      ],
+      "receivables": [
+       null,
+       null,
+       26.8,
+       34.5
+      ],
+      "cash": [
+       null,
+       null,
+       4.2,
+       3.5
+      ],
+      "current_assets": [
+       null,
+       null,
+       33.0,
+       39.6
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       20.8,
+       25.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       9.1,
+       -5.0,
+       3.8,
+       1.1
+      ],
+      "investing": [
+       -9.8,
+       1.2,
+       0.0,
+       0.1
+      ],
+      "financing": [
+       2.9,
+       0.4,
+       -3.8,
+       -2.2
+      ],
+      "net_cash_flow": [
+       null,
+       -3.4,
+       0.1,
+       -0.7
+      ],
+      "capex": [
+       null,
+       -0.2,
+       0.0,
+       -0.9
+      ],
+      "free_cash_flow": [
+       null,
+       -5.2,
+       3.8,
+       0.2
+      ],
+      "dividends_paid": [
+       null,
+       -0.6,
+       -0.6,
+       -0.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      429.2,
+      -139.3,
+      165.2,
+      31.6
+     ],
+     "finance_costs": [
+      null,
+      0.8,
+      0.7,
+      0.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      21.7,
+      21.5,
+      21.4
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      0.2,
+      0.0,
+      1.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      1.9,
+      1.7
+     ],
+     "receivable_days": [
+      null,
+      null,
+      130,
+      139
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "543651",
+   "name": "Daps Advertising Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543439",
+   "name": "Brandbucket Media & Technology Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543905",
+   "name": "Innokaiz India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       7.5,
+       10.2,
+       10.2
+      ],
+      "reserves": [
+       null,
+       19.7,
+       37.6,
+       33.8
+      ],
+      "total_equity": [
+       18.4,
+       27.2,
+       47.9,
+       44.0
+      ],
+      "borrowings": [
+       null,
+       0.6,
+       18.7,
+       19.7
+      ],
+      "other_liabilities": [
+       null,
+       28.4,
+       17.2,
+       22.1
+      ],
+      "total_liabilities": [
+       31.3,
+       29.0,
+       35.9,
+       41.8
+      ],
+      "total_assets": [
+       49.7,
+       56.2,
+       83.8,
+       85.8
+      ],
+      "fixed_assets": [
+       null,
+       0.3,
+       1.3,
+       1.0
+      ],
+      "investments": [
+       null,
+       4.1,
+       24.2,
+       25.7
+      ],
+      "inventories": [
+       null,
+       0.0,
+       0.8,
+       1.7
+      ],
+      "receivables": [
+       null,
+       23.1,
+       3.6,
+       6.1
+      ],
+      "cash": [
+       null,
+       5.9,
+       4.7,
+       2.5
+      ],
+      "current_assets": [
+       null,
+       51.6,
+       58.1,
+       58.9
+      ],
+      "current_liabilities": [
+       null,
+       28.4,
+       20.1,
+       27.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.8,
+       13.3,
+       -1.4
+      ],
+      "investing": [
+       -0.5,
+       -49.9,
+       -1.6
+      ],
+      "financing": [
+       -0.9,
+       35.3,
+       0.8
+      ],
+      "net_cash_flow": [
+       -2.2,
+       -1.3,
+       -2.1
+      ],
+      "capex": [
+       -0.0,
+       -1.2,
+       null
+      ],
+      "free_cash_flow": [
+       -0.8,
+       12.1,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -9.0,
+      633.3,
+      null
+     ],
+     "finance_costs": [
+      0.1,
+      1.3,
+      0.4
+     ],
+     "effective_tax_rate_pct": [
+      25.9,
+      26.3,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      1.5,
+      null
+     ],
+     "net_debt_cash_only": [
+      -5.3,
+      14.0,
+      17.2
+     ],
+     "receivable_days": [
+      38,
+      17,
+      234
+     ],
+     "inventory_days": [
+      0,
+      4,
+      65
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 1.6: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 1.6: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "R K Swamy's income rose 13% in Jul–Sep 2026; FinLit has not yet assigned companies to this sub-industry, which is mostly small listed agencies.",
+     "text": "Listed companies 29 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Affle (classed elsewhere in FinLit) Mobile advertising technology Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "R K Swamy's total income rose 13% to ₹86.6 Cr and its pre-tax profit 26% to ₹4 Cr.",
+     "text": "12 Nov R K Swamy : total income ₹86.6 Cr (+13%); pre-tax profit ₹4 Cr (+26%); profit ₹1.1 Cr. 12 Nov For Apr–Sep, R K Swamy's total income rose 10% to ₹172.4 Cr and pre-tax profit 26% to ₹8.5 Cr."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Agencies that make ads, buy media space for brands, run market research and sell outdoor advertising.",
+     "text": "R K Swamy is an integrated marketing group: creative work, media, data and market research. Signpost India and Bright Outdoor sell out-of-home advertising i . Affle, a mobile advertising technology company, is classed under IT-enabled services in FinLit. The big global agency groups operating in India are not listed here."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 29 agencies, most of them small. The main ones are below; R K Swamy is checked against its reported results.",
+     "text": "Main listed advertising and media agencies, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures R K Swamy ₹86.6 Cr total income, +13% ₹1.1 Cr Creative, media, research 12 Nov Signpost India ₹135 Cr, +0.4% ₹16 Cr, +0.8% Outdoor advertising FinLit Affle 3i ₹784 Cr, +21.2% ₹130 Cr, +17.4% Mobile ad technology (FinLit: IT-enabled services) FinLit Sources: R K Swamy results, 12 Nov 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Brand spending follows consumer demand; consumer durables output rose 21.4% in October 2026, and R K Swamy grew 13%.",
+     "text": "Measure Latest Period What it tells you Consumer durables output (IIP) +21.4% Oct 2026 Brand activity Retail inflation (CPI) 6.09% Oct 2026 Pressure on ad budgets R K Swamy total income ₹86.6 Cr (+13%) Jul–Sep 2026 Client spending R K Swamy income, Apr–Sep ₹172.4 Cr (+10%) Apr–Sep 2026 Half-year R K Swamy pre-tax profit, Apr–Sep ₹8.5 Cr (+26%) Apr–Sep 2026 Margins improving Sources: MoSPI ; MoSPI ; R K Swamy."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Agencies earn fees and commissions on client spending; out-of-home advertising i firms rent sites and resell the space.",
+     "text": "Fees. Retainers and project fees for creative and research. Commissions. A share of media bought for clients. Sites. Outdoor firms lease sites from cities and airports. People. Staff are the main cost."
+    },
+    {
+     "key": "read",
+     "title": "How to read an agency",
+     "lead": "Read revenue growth, client retention, staff costs and receivables first.",
+     "text": "Check What it tells you Revenue growth Client spending Client retention Stability Staff costs Margins Receivables Cash Site contracts Outdoor firms"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will brand budgets hold? R K Swamy grew 13% in Jul–Sep 2026 as consumer demand stayed firm.",
+     "text": "Supporting Pressuring Consumer demand firm Inflation at 6.09% New consulting practice Shift to digital platforms Festive season Small listed players What would answer it: agency revenue in Oct–Dec, the festive quarter."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "R K Swamy grew 13%: brand budgets, festive spending, digital shift and data services drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Brand budgets Client spending Income +13% Festive season Oct–Dec peak Next quarter Digital shift Platforms take ad spend Pressure on agencies Data and research Higher-value services Pre-tax profit +26%"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "R K Swamy gave no numeric guidance; it is building a brand and marketing consulting practice.",
+     "text": "Company What management said When R K Swamy Building a brand and marketing consulting practice and marketing infrastructure; no numeric guidance. Results, 12 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Advertising codes, consumer protection and outdoor site rules shape agencies.",
+     "text": "Rule What it does Source Media policy Advertising and broadcasting rules. Ministry of Information and Broadcasting Consumer protection Rules against misleading ads. Department of Consumer Affairs Urban sites Outdoor advertising policies. Ministry of Housing and Urban Affairs Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Ad budget cuts, client losses and the shift to digital platforms would show first.",
+     "text": "Risk The number that would show it early Ad budgets Revenue Client losses Retention Digital shift Commissions Receivables Cash"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did R K Swamy do in Jul–Sep 2026? Total income +13% to ₹86.6 Cr; pre-tax profit +26% to ₹4 Cr. Why does FinLit show no totals here? FinLit has not yet assigned listed companies to this sub-industry. What is out-of-home advertising? Billboards and ads in public places such as airports."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Information and Broadcasting MoSPI : IIP, October 2026 R K Swamy results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "insider": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Advertising%20%26%20Media%20Agencies&days=90",
+  "level": "basic_industry",
+  "name": "Advertising & Media Agencies",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 1,
+  "companiesWithTrades": 1,
+  "companies": 20,
+  "byForm": {
+   "pit_form_c": {
+    "acquired": 1,
+    "disposed": 0
+   }
+  },
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 1519329,
+   "disposed": 0,
+   "tradesWithAValue": 1
+  },
+  "most": [
+   {
+    "symbol": "VALUE360",
+    "name": "Value 360 Communications Ltd",
+    "acquired": 1,
+    "disposed": 0
+   }
+  ],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:15:26+00:00",
+  "insider": "2026-12-23T15:15:26+00:00"
+ }
+}

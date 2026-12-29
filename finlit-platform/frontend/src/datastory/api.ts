@@ -12,6 +12,13 @@ export type Story = { slug: string; path: string; month: string; monthText: stri
 export type StoryCard = { slug: string; path: string; month: string; monthText: string; title: string; dek: string; readOn: string | null };
 
 export const STORIES_LINE = "Original figures on listed Indian companies, worked out once a month from FinLit's own stored filings, each with its method, sources and a CSV table.";
+// Task #913: the same words as the crawler page (backend/finlit/datastory.py OPENING and HOW; backend/tests/test_ai_answers_913.py compares them)
+export const STORIES_OPENING = "FinLit's data stories are dated pages of original figures on listed Indian companies, made once a month. Each one answers a question from the company filings FinLit stores, and gives its method, its sources and its tables as a CSV file. They describe; they never advise.";
+export const STORIES_HOW = [
+  "The figures come from what listed companies file with the stock exchanges, as FinLit stores it. The method on each story says which figures it uses and which companies it leaves out.",
+  "The figures are read once and stay fixed for the story's month, so a quoted figure still matches the page. Each story shows the day they were read.",
+  "The tables can be downloaded as a CSV file. A story is free to quote with a link to it, citing FinLit Ventures and the date the figures were read.",
+];
 export const NOT_CLASSIFIED = "Not classified";
 
 export const useStories = () => useQuery<{ stories: StoryCard[] }, ApiError>({

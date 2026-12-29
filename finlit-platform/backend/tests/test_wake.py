@@ -1,6 +1,7 @@
 """The database wake budget: Neon (free plan) must be able to sleep. Visitors gate the timers, jobs are grouped into windows, a refusing database gets a clear 503."""
 
 import asyncio
+import sys
 import re
 import time
 from pathlib import Path
@@ -238,14 +239,32 @@ async def test_every_quota_style_error_maps_to_503(store, monkeypatch):  # noqa:
                 assert r.status_code == 503 and r.json()["detail"] == wake.DB_DOWN_MESSAGE, kind
 
 
-async def test_health_answers_fast_when_the_database_refuses(store, swap_pool):  # noqa: F811
+def _waits_in_this_task(monkeypatch) -> list:
+    """Every asyncio.sleep with a positive delay that finlit code makes from here on in this test's context (a context variable, which the tasks
+    a request starts inherit): a health check that backed off or retried would show here. Background tasks started before (the warm-ups) do not
+    carry the variable and are not counted."""
+    import contextvars
+    waits, real, mark = [], asyncio.sleep, contextvars.ContextVar("counted_waits", default=False)
+    mark.set(True)
+
+    async def sleep(delay, *a, **k):
+        caller = sys._getframe(1).f_globals.get("__name__", "")
+        if delay and delay > 0 and caller.startswith("finlit") and mark.get():
+            waits.append((caller, delay))
+        return await real(delay, *a, **k)
+    monkeypatch.setattr(asyncio, "sleep", sleep)
+    return waits
+
+
+async def test_health_answers_fast_when_the_database_refuses(store, swap_pool, monkeypatch):  # noqa: F811
     app = create_app(make_settings(), store=store)
     async with app.router.lifespan_context(app):
         swap_pool(DownPool())
         DownPool.calls = 0
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
             assert (await c.get("/api/ping")).status_code == 200
-            started = time.perf_counter()
+            # "fast" is: no retry (DownPool.calls) and no wait of any kind in the request (before: under 3 s of wall clock for the four requests)
+            waits = _waits_in_this_task(monkeypatch)
             r = await c.get("/api/health")
             assert r.status_code == 200 and DownPool.calls == 0     # no visitor: the database is not asked at all
             await wake.touch_visit(store.redis)                      # a visitor is here: now the check is real
@@ -253,7 +272,7 @@ async def test_health_answers_fast_when_the_database_refuses(store, swap_pool): 
             assert r.status_code == 503 and r.json()["ok"] is False and DownPool.calls == 1
             r = await c.get("/api/health")                           # a failure is rechecked at most once a minute
             assert r.status_code == 503 and DownPool.calls == 1
-            assert time.perf_counter() - started < 3
+            assert waits == []
 
 
 # ------------------------------------------------------------------------------------------------------------ admin line and flags

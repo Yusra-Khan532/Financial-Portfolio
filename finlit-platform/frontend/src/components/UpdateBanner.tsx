@@ -1,6 +1,7 @@
 // A calm bar that tells a member a newer release is on the server. It never blocks anything and nothing is lost by ignoring it.
 // Checks version.json when the tab regains focus or becomes visible, and about every 5 minutes (with jitter) while visible; never for a crawler (task #681).
 import { useEffect, useRef, useState } from "react";
+import { freshReload } from "../lib/freshReload";
 import { APP_VERSION, fetchServerVersion, isCrawler, isStale, nextDelay, type ServerVersion } from "../lib/version";
 import "../styles/update-banner.css";
 
@@ -41,7 +42,7 @@ export function UpdateBanner({ fetchFn, enabled }: { fetchFn?: () => Promise<Ser
   const key = server?.version ?? "stuck";
   if (!(newer || stuck) || dismissed === key) return null;
   const dismiss = () => { setDismissed(key); try { sessionStorage.setItem(DISMISS, key); } catch { /* private mode: hidden until the next page load */ } };
-  return <BannerBar onRefresh={() => location.reload()} onDismiss={dismiss} />;
+  return <BannerBar onRefresh={() => freshReload()} onDismiss={dismiss} />;
 }
 
 export function BannerBar({ onRefresh, onDismiss }: { onRefresh: () => void; onDismiss: () => void }) {

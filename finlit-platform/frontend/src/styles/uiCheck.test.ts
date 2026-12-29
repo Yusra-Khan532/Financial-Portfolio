@@ -23,6 +23,10 @@ describe("UI build check (task #310)", () => {
       "src/components/ui/PageTitle.tsx", "src/components/ui/Input.tsx", "src/components/ui/Chip.tsx"]) expect(results[f], f).toBeUndefined();
   });
 
+  it("a font file's own weight range is not a text weight (S6, task #666)", () => {
+    expect(checkText('@font-face {\n  font-weight: 100 900;\n}\n.a { font-weight: 800; }', { css: true }).map((x) => `${x.line} ${x.rule}`)).toEqual(["4 font-weight"]);
+  });
+
   it("the checker flags each kind, allows the tokens, and skips comments", () => {
     const css = [
       ".a { border-radius: 6px; }",

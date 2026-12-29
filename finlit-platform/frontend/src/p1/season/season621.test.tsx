@@ -167,6 +167,20 @@ describe("Sectors by month", () => {
 });
 
 describe("Sector cycles", () => {
+  // jsdom has no scrollIntoView: a frame that came before the test's cleanup threw outside any test and ended the whole run with an error (22 Dec 2026)
+  it("a sector picked in the table scrolls to its cycle on the next frame, and is skipped where the browser cannot", async () => {
+    const errors: string[] = [], seen = (e: ErrorEvent) => { errors.push(e.message); e.preventDefault(); };
+    window.addEventListener("error", seen);
+    try {
+      draw(<SeasonalityPage />);
+      await screen.findByRole("tab", { name: /Sector cycles/ });
+      tab(/Sector cycles/);
+      fireEvent.click(await screen.findByRole("button", { name: "Nifty Sector C" }));
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      expect(screen.getByRole("heading", { name: "Nifty Sector C: its cycle against the market" })).toBeTruthy();
+      expect(errors).toEqual([]);
+    } finally { window.removeEventListener("error", seen); }
+  });
   it("ranks for 2022 to now, top five green and bottom five red, the first 12 then Show all, a sector's 12-month line, the industries note", async () => {
     draw(<SeasonalityPage />);
     await screen.findByText(/had the best average month/);

@@ -307,6 +307,245 @@ def source_label(name: str, args: Dict[str, Any]) -> str:
     return label[:1].upper() + label[1:] if label else "FinLit's data"
 
 
+# ---------------------------------------------------------------------------------------------------------------- the basis of a figure
+# The upgrade plan's target "0 wrong or mixed-basis figures" and task #867 point 5 (HDFC Bank's profit given without saying it was standalone):
+# get_financials says which statements its figures are (statementBasis, and otherBasis when both are stored) and the instructions ask that every
+# profit, EPS and P/E figure name its basis; this checks the written answer does. A line with a profit or EPS figure needs "standalone" or
+# "consolidated", a line with a P/E figure needs its period (TTM, trailing, a year); the line itself, its table's header row or the heading above
+# it may say it, or one line of the answer may say it for all of them ("figures are consolidated").
+PROFIT_EPS = re.compile(r"\b(?:net profits?|profits? after tax|pat|net income|eps|earnings per share)\b", re.I)
+PE = re.compile(r"\bp/e\b|\bprice[- ]to[- ]earnings\b|\bpe (?:ratios?|multiples?|of|at)\b|\bpe\s*(?:\(|\d)", re.I)
+STATEMENT = re.compile(r"\b(?:standalone|consolidated)\b", re.I)
+PE_BASIS = re.compile(r"\b(?:ttm|trailing|fy ?\d{2,4}|forward|12[- ]months?|latest (?:year|quarter)|annuali[sz]ed|year[- ]end)\b", re.I)
+ALL_BASIS = re.compile(r"\b(?:all |the |these )?(?:figures|profits?|numbers)(?: [\w ]{0,30})? (?:are|is) (?:the )?(?:standalone|consolidated)\b", re.I)
+BASIS_SAID = "The profit and EPS figures in this answer are {basis}, as FinLit read them."
+_HEAD = re.compile(r"^\s*(?:#{1,6}\s|\*\*[^*]+\*\*\s*:?\s*$|\d{1,2}\.\s+[A-Z][^|]{0,80}$)")
+
+
+def basis_gaps(text: str) -> Dict[str, List[int]]:
+    """The lines whose profit / EPS figure names no statement basis ("profit") and whose P/E figure names no period ("pe"). Pure: tested."""
+    lines = (text or "").split("\n")
+    out: Dict[str, List[int]] = {"profit": [], "pe": []}
+    every = bool(ALL_BASIS.search(text or ""))
+    head = ""          # the heading above, or the table's header row
+    in_table = False
+    for i, line in enumerate(lines):
+        raw = line.strip()
+        is_row = raw.startswith("|")
+        if is_row and not in_table:
+            head, in_table = raw, True
+        elif not is_row:
+            in_table = False
+            if _HEAD.match(line):
+                head = raw
+        if not raw or TABLE_RULE.match(raw) or not FIGURE.search(LINK.sub("", raw)):
+            continue
+        ctx = f"{head} {raw}"
+        if PROFIT_EPS.search(raw) and not every and not STATEMENT.search(ctx):
+            out["profit"].append(i)
+        if PE.search(raw) and not PE_BASIS.search(ctx):
+            out["pe"].append(i)
+    return out
+
+
+def read_basis(reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Optional[str]:
+    """The one statement basis of everything this answer read ("standalone" or "consolidated"), or None when it read none, or both (then the
+    answer alone can say which figure is which). Pure: tested."""
+    seen = set()
+    for _, _, res in reads:
+        body = res if isinstance(res, str) else json.dumps(res, default=str) if res is not None else ""
+        seen.update(m.lower() for m in re.findall(r'"statement(?:Basis)?"\s*:\s*"(standalone|consolidated)"', body, re.I))
+        if '"otherBasis"' in body:
+            return None
+    return next(iter(seen)) if len(seen) == 1 else None
+
+
+def say_basis(text: str, gaps: Dict[str, List[int]], basis: Optional[str]) -> Tuple[str, bool]:
+    """With the switch on: when profit or EPS lines name no basis and all FinLit read was one basis, one line saying which. Pure: tested."""
+    if not gaps.get("profit") or basis not in ("standalone", "consolidated"):
+        return text, False
+    return text.rstrip() + "\n\n" + BASIS_SAID.format(basis=basis), True
+
+
+# Task #867 (the owner's check of 22 Dec 2026): one answer said HDFC Bank's quarterly profit was "₹19.5 billion" and, further down, "₹195.1 billion",
+# the figure FinLit's results hold (₹19,510 Cr). A call's "19.5 thousand crore" read as billions gives exactly that: a figure ten times off. An
+# answer must never state one amount at two scales, so a money figure that is not found in what the answer read, while the same answer states a
+# found figure 10, 100 or 1,000 times it (or a tenth, a hundredth, a thousandth), is that figure at the wrong scale: it is replaced by the found
+# figure as the answer wrote it. Always on (not behind the cut switch): it changes no figure that the reads do not hold, only a slip of one that
+# the answer itself states correctly elsewhere. The slipped figure has three significant digits at least, so two unrelated amounts (a dividend
+# and a profit) are not taken for one by chance.
+RUPEES = {"crore": 1e7, "lakh crore": 1e12, "lakh": 1e5, "billion": 1e9, "million": 1e6, "trillion": 1e12, "k": 1e3, "money": 1.0}
+SLIP_POWERS = (1, 2, 3, -1, -2, -3)
+
+
+def _amount(f: Dict[str, Any]) -> Optional[Tuple[str, float]]:
+    """(unit key, the multiplier to rupees) of a money figure, or None: a figure with ₹, Rs or $ before it, or in crore or lakh (rupees by name)."""
+    key = scale_key(f["unit"], f["money"])
+    if key not in RUPEES or not (f["money"] or key in ("crore", "lakh crore", "lakh")):
+        return None
+    return key, RUPEES[key]
+
+
+def scale_slips(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, List[Dict[str, str]]]:
+    """The answer with each money figure that is a power-of-ten slip of another figure in the same answer replaced by that figure (see above),
+    and the slips mended ([{"was", "now"}]). A figure is a slip only when it is not found in the reads and the other one is. Pure: tested."""
+    figs = figures_in(text)
+    if len(figs) < 2:
+        return text, []
+    src = Sources(reads)
+    if not src.count:
+        return text, []
+    money = []
+    for f in figs:
+        a = _amount(f)
+        if a:
+            found = src.find(f["value"], f["decimals"], SCALES[scale_key(f["unit"], f["money"])]) is not None
+            money.append((f, a, found))
+    lines = text.split("\n")
+    mended: List[Dict[str, str]] = []
+    for f, (_, mult_f), found_f in money:
+        if found_f or not f["value"] or len(re.sub(r"\D", "", f["text"]).lstrip("0")) < 3:
+            continue                    # three significant digits at least ("19.5"), so a slip is never matched by chance
+        for g, (_, mult_g), found_g in money:
+            if g is f or not found_g or g["negative"] != f["negative"]:
+                continue
+            rupees_g = g["value"] * mult_g
+            if any(_same(rupees_g / (10.0 ** k) / mult_f, f["value"], f["decimals"]) for k in SLIP_POWERS):
+                line = lines[f["line"]]
+                if f["text"] in line:
+                    lines[f["line"]] = line.replace(f["text"], g["text"], 1)
+                    mended.append({"was": f["text"], "now": g["text"]})
+                break
+    return ("\n".join(lines), mended) if mended else (text, [])
+
+
+# Task #867 (the same answer, point 5): its profit figure named neither standalone nor consolidated. A profit figure the answer leaves unlabelled is
+# labelled with the basis of the results read it is found in ("₹195.1 billion (standalone)"): the read's statementBasis, or otherBasis's when it
+# is found only there. A figure not found in a read with a basis (a call's words alone) is left as written: its basis is not known, never guessed.
+PROFIT = re.compile(r"\b(?:net profits?|profits? after tax|net income|PAT|earnings|profits?)\b", re.I)
+BASIS_WORD = re.compile(r"\b(?:standalone|stand-alone|consolidated)\b", re.I)
+
+
+def _basis_reads(reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> List[Tuple[str, "Sources"]]:
+    """(basis, the read's numbers) for each read that names its statementBasis: the main figures, and otherBasis's apart from them. Pure."""
+    out: List[Tuple[str, Sources]] = []
+    for name, args, res in reads:
+        try:
+            got = json.loads(res) if isinstance(res, str) else res
+        except (TypeError, ValueError):
+            continue
+        data = got.get("data") if isinstance(got, dict) and isinstance(got.get("data"), dict) else got
+        if not isinstance(data, dict) or data.get("statementBasis") not in ("standalone", "consolidated"):
+            continue
+        other = data.get("otherBasis") if isinstance(data.get("otherBasis"), dict) else None
+        main = {k: v for k, v in data.items() if k != "otherBasis"}
+        out.append((data["statementBasis"], Sources([(name, args, json.dumps(main, default=str))])))
+        if other and other.get("statementBasis") in ("standalone", "consolidated"):
+            out.append((other["statementBasis"], Sources([(name, args, json.dumps(other, default=str))])))
+    return out
+
+
+def profit_basis(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, int]:
+    """The answer with each unlabelled profit figure followed by its basis in brackets (see above), and how many were labelled. A line that
+    already names a basis is left alone. Pure: tested."""
+    bases = _basis_reads(reads)
+    if not bases or not PROFIT.search(text or ""):
+        return text, 0
+    lines = text.split("\n")
+    done = 0
+    for f in figures_in(text):
+        line = lines[f["line"]]
+        if not _amount(f) or not PROFIT.search(line) or BASIS_WORD.search(line) or f["text"] not in line:
+            continue
+        keys = SCALES[scale_key(f["unit"], f["money"])]
+        hit = [b for b, src in bases if src.find(f["value"], f["decimals"], keys) is not None]
+        if len(set(hit)) != 1:
+            continue                    # not found in a read with a basis, or found in both: nothing is said that is not known
+        lines[f["line"]] = line.replace(f["text"], f"{f['text']} ({hit[0]})", 1)
+        done += 1
+    return ("\n".join(lines), done) if done else (text, 0)
+
+
+# Task #867 point 5 (c) (the owner's check of 22 Dec 2026 asks for both bases when the company files both): when an answer gives a profit figure on
+# one basis, and the results read it is found in also holds the other basis's figure for the same period (get_financials' otherBasis), and the
+# answer names that other basis nowhere, one line under that figure gives it from FinLit's data: "- Consolidated net profit, Sep 2026: ₹20,403 Cr
+# (FinLit's results)". Only once an answer, and only from the read: no figure is worked out or guessed.
+OTHER_LINE = "- {basis} net profit, {period}: ₹{value} Cr (FinLit's results)"
+
+
+def _indian(v: float) -> str:
+    """₹ crore as FinLit writes it: Indian grouping, no decimals from 1,000 up (19,510; 1,95,104), else one decimal."""
+    if abs(v) < 1000:
+        return f"{v:,.1f}".rstrip("0").rstrip(".")
+    n = str(int(round(abs(v))))
+    head, tail = n[:-3], n[-3:]
+    while len(head) > 2:
+        tail = head[-2:] + "," + tail
+        head = head[:-2]
+    return ("-" if v < 0 else "") + (head + "," + tail if head else tail)
+
+
+def _profit_rows(data: Dict[str, Any]) -> Optional[Tuple[List[Any], List[Any]]]:
+    pl = data.get("profitAndLoss") if isinstance(data.get("profitAndLoss"), dict) else None
+    rows = (pl or {}).get("rows") if isinstance((pl or {}).get("rows"), dict) else None
+    if not rows or not isinstance(rows.get("netProfit"), list) or not isinstance(pl.get("periods"), list):
+        return None
+    return pl["periods"], rows["netProfit"]
+
+
+def both_bases(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, Optional[str]]:
+    """The answer with the other basis's net profit for the same period under its first profit figure (see above), and the line added."""
+    if not text or not PROFIT.search(text):
+        return text, None
+    named = {w.lower().replace("-", "") for w in BASIS_WORD.findall(text)}
+    for name, args, res in reads:
+        try:
+            got = json.loads(res) if isinstance(res, str) else res
+        except (TypeError, ValueError):
+            continue
+        data = got.get("data") if isinstance(got, dict) and isinstance(got.get("data"), dict) else got
+        if not isinstance(data, dict) or data.get("statementBasis") not in ("standalone", "consolidated") or not isinstance(data.get("otherBasis"), dict):
+            continue
+        main, other = _profit_rows(data), _profit_rows(data["otherBasis"])
+        o_basis = data["otherBasis"].get("statementBasis")
+        if not main or not other or o_basis not in ("standalone", "consolidated") or o_basis in named:
+            continue
+        lines = text.split("\n")
+        for f in figures_in(text):
+            if not _amount(f) or not PROFIT.search(lines[f["line"]]):
+                continue
+            keys = SCALES[scale_key(f["unit"], f["money"])]
+            for period, value in zip(*main):
+                if not isinstance(value, (int, float)):
+                    continue
+                if Sources([(name, args, json.dumps(value))]).find(f["value"], f["decimals"], keys) is None:
+                    continue
+                theirs = dict(zip(*other)).get(period)
+                if not isinstance(theirs, (int, float)):
+                    return text, None
+                line = OTHER_LINE.format(basis=o_basis.capitalize(), period=period, value=_indian(theirs))
+                lines[f["line"] + 1:f["line"] + 1] = [line]
+                return "\n".join(lines), line
+    return text, None
+
+
+# One place decides the basis line under an answer (the coordinator, 22 Dec 2026): with everything read on one basis and the switch on, B7's one
+# line saying it (say_basis); with both bases read (otherBasis), the other basis's figure for the same period from the read (both_bases, always on:
+# it adds a figure FinLit holds, never a guess).
+def basis_line(text: str, gaps: Dict[str, List[int]], reads: Sequence[Tuple[str, Dict[str, Any], Any]], switch_on: bool) -> Tuple[str, Optional[str]]:
+    """The answer with its basis line, and which was added: "both", "one" or None. Pure: tested."""
+    basis = read_basis(reads)
+    if basis is None:
+        paired, line = both_bases(text, reads)
+        if line:
+            return paired, "both"
+    if switch_on:
+        said_text, said = say_basis(text, gaps, basis)
+        if said:
+            return said_text, "one"
+    return text, None
+
+
 LEFT_OUT = "{n} point{s} left out: {its} figure{fs} could not be found in what FinLit read for this answer."
 
 
@@ -364,7 +603,8 @@ async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:
         k = COUNT_KEY.format(day=datetime.now(tz).date().isoformat())
         async with redis.pipeline(transaction=False) as p:
             p.hincrby(k, "answers", 1)
-            for f, v in (("figures", result.get("figures")), ("found", result.get("found")), ("notFound", result.get("notFound")), ("cut", cut_points)):
+            for f, v in (("figures", result.get("figures")), ("found", result.get("found")), ("notFound", result.get("notFound")), ("cut", cut_points),
+                         ("noBasis", result.get("noBasis")), ("basisSaid", 1 if result.get("basisSaid") else 0)):
                 if v:
                     p.hincrby(k, f, int(v))
             p.expire(k, 120 * 86400)
@@ -375,4 +615,5 @@ async def count(redis, result: Dict[str, Any], cut_points: int, tz) -> None:
 
 def public(result: Dict[str, Any]) -> Dict[str, Any]:
     """What the done event carries: the counts, the line and the figures (no line numbers)."""
-    return {"figures": result["figures"], "found": result["found"], "line": summary_line(result), "items": result["items"]}
+    return {"figures": result["figures"], "found": result["found"], "line": summary_line(result), "items": result["items"],
+            **({"noBasis": result["noBasis"]} if result.get("noBasis") else {})}

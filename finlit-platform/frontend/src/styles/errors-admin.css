@@ -1,0 +1,12 @@
+/* Console > Monitoring, "Errors today" (components/admin/ErrorsToday.tsx, task #672). Scoped to .errs. On a phone the table's long routes and
+   messages wrap instead of pushing the page sideways. */
+.errs .errs-kind { font-weight: 600; }
+.errs .errs-where, .errs .errs-place { word-break: break-all; }
+.errs .errs-place { display: block; font-size: var(--fs-12); }
+.errs .errs-day { font: inherit; padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; cursor: pointer; }
+.errs .errs-day[aria-pressed="true"] { font-weight: 600; text-decoration: none; }
+.errs h3 { margin-top: 16px; }
+@media (max-width: 640px) {
+  .errs .qtt td, .errs .qtt th { padding: 8px 6px; white-space: normal; }
+  .errs .qtt td.n { white-space: nowrap; }
+}

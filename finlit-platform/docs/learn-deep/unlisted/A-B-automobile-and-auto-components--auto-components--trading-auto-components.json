@@ -1,0 +1,145 @@
+{
+ "doc_id": "A-B-automobile-and-auto-components--auto-components--trading-auto-components",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "jmamarketing",
+   "name": "JMA Marketing Ltd",
+   "cin": "U51909DL1991PLC042645",
+   "basic_industry": "Trading - Auto Components",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jullundur Motor Agency (Delhi) Ltd (93.16%, listed: JMA)",
+   "what": "An unlisted subsidiary of Jullundur Motor Agency (Delhi) that distributes auto spare parts in different regions of India; its figures are inside JMA's consolidated results.",
+   "aliases": [
+    "JMA Marketing Limited",
+    "JMA Marketing"
+   ],
+   "site": null
+  },
+  {
+   "key": "koovers",
+   "name": "KRSV Innovative Auto Solutions Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Trading - Auto Components",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Schaeffler India Ltd (100% since 8 Sep 2023, listed: SCHAEFFLER)",
+   "what": "Koovers, a wholly owned subsidiary of Schaeffler India that supplies spare parts to automotive aftermarket workshops through an online platform, hubs and dark stores.",
+   "aliases": [
+    "Koovers",
+    "KOOVERS",
+    "KRSV Innovative Auto Solutions"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "jmamarketing",
+   "measure": "revenue",
+   "label": "Turnover",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14043.51,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf",
+   "page": 30,
+   "quote": "9       Turnover                                                                                                        14,043.51"
+  },
+  {
+   "company": "jmamarketing",
+   "measure": "net_profit",
+   "label": "Profit after taxation",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 734.14,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf",
+   "page": 37,
+   "quote": "the sales turnover of the material subsidiary Company was ₹ 14,043.51 Lakhs and it managed to earn Net Profits (after tax) of ₹ 734.14 Lakhs"
+  },
+  {
+   "company": "jmamarketing",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12394.06,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf",
+   "page": 128,
+   "quote": "Revenue                                                                                        14,043.51                 12,394.06"
+  },
+  {
+   "company": "jmamarketing",
+   "measure": "net_worth",
+   "label": "Total equity",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 5612.64,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/corporate/JMA_31072026141416_JMAIntimationOf77thAGM.pdf",
+   "page": 128,
+   "quote": "Total equity                                                                                          5,612.64                   5,033.31"
+  },
+  {
+   "company": "koovers",
+   "measure": "revenue",
+   "label": "Revenue (KOOVERS performance highlights, Integrated Annual Report 2024)",
+   "period": "2024",
+   "period_end": "2024-12-31",
+   "value": 1581,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_26413_SCHAEFFLER_2024_2024_A_05042025112016.pdf",
+   "page": 48,
+   "quote": "Performance highlights H1,581 mn Revenue"
+  },
+  {
+   "company": "koovers",
+   "measure": "net_profit",
+   "label": "Share in profit or loss for the year (year ended 31 Dec 2024)",
+   "period": "year ended 31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": -295.0,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_26413_SCHAEFFLER_2024_2024_A_05042025112016.pdf",
+   "page": 341,
+   "quote": "KRSV Innovative Auto     India                    100%                    -1%           (360.2)                    -3%            (295.0)"
+  },
+  {
+   "company": "koovers",
+   "measure": "net_worth",
+   "label": "Net assets (year ended 31 Dec 2024)",
+   "period": "31 Dec 2024",
+   "period_end": "2024-12-31",
+   "value": -360.2,
+   "unit": "rupees million",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_26413_SCHAEFFLER_2024_2024_A_05042025112016.pdf",
+   "page": 341,
+   "quote": "KRSV Innovative Auto     India                    100%                    -1%           (360.2)                    -3%            (295.0)"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "scheme_outlay",
+   "label": "PLI scheme for automobile and auto components: budgetary outlay (Ministry of Heavy Industries)",
+   "period": "FY2022-23 to FY2026-27",
+   "value": 25938,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://heavyindustries.gov.in/pli-scheme-automobile-and-auto-component-industry",
+   "page": null,
+   "quote": "Union Cabinet approved the PLI-Auto Scheme on 15.09.2021 with budgetary outlay of Rupee 25,938 crore for a period of 5 years (FY2022-23 to FY2026-27)."
+  }
+ ]
+}

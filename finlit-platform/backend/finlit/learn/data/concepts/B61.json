@@ -1,0 +1,150 @@
+{
+ "doc_id": "B61",
+ "path": "/learn/economy/volatility-spikes-and-option-sellers",
+ "title": "Volatility spikes and option sellers",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "Why selling options loses money when volatility jumps, with India VIX's largest spikes of the last five years and SEBI's figures on traders.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>India VIX close</b>, 22 Dec 2026</span><span>Next release <b>A fixed five-year window</b></span><span>Source: FinLit (India VIX, Nifty 50), SEBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Option premium": "The price an option buyer pays and an option seller receives.",
+  "Implied volatility": "The yearly volatility that an option's market price implies; higher volatility makes options dearer.",
+  "India VIX": "NSE's volatility index: the volatility over the next 30 days implied by Nifty 50 option prices, in percent a year.",
+  "At the money": "An option whose strike price is at or near the current price of the index or share.",
+  "Short straddle": "Selling a call and a put at the same strike; it gains if the market stays still and loses on a large move either way."
+ },
+ "questions": [
+  "Why do option sellers lose money in a sudden spike in volatility?",
+  "How often does India VIX spike?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Why do option sellers lose money in a sudden spike in volatility?",
+   "a": "The option's price rises with both the market move and the jump in volatility; a put sold on 4 Apr 2025 rose to 2.8 times its premium by the next close.",
+   "src": "From Volatility spikes and option sellers › Why sellers lose · FinLit"
+  },
+  {
+   "q": "How often does India VIX spike?",
+   "a": "Median close 14.06 over five years; highest 31.98 on 24 Feb 2022; largest one-day rise +65.6% on 7 Apr 2025.",
+   "src": "From Volatility spikes and option sellers › India VIX spikes · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India VIX's largest one-day rise in five years was +65.6% on 7 Apr 2025; a Nifty put sold the session before rose to 2.8 times its premium.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>India VIX, median</small><b>14.06</b><span>22 Dec 2021–22 Dec 2026</span></div><div class=\"kd-tile\"><small>Highest close</small><b>31.98</b><span>24 Feb 2022</span></div><div class=\"kd-tile\"><small>Largest one-day rise</small><b>+65.6%</b><span>7 Apr 2025</span></div><div class=\"kd-tile\"><small>Put sold, next close</small><b>2.8×</b><span>FinLit's illustration</span></div><div class=\"kd-tile\"><small>Traders who lost, FY26</small><b>87.7%</b><span>SEBI</span></div><div class=\"kd-tile\"><small>Losses from options</small><b>≈92%</b><span>FY26 · SEBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 42
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Why sellers lose",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An option seller keeps the <span class=\"kd-term\">Option premium</span><button type=\"button\" class=\"kd-i\" data-g=\"Option premium\" aria-label=\"What is Option premium?\">i</button> only if the option's price falls; a volatility spike raises it twice over, through the move and through volatility.",
+   "body_html": "<p>An option's price rises as the market moves toward or past its strike and as <span class=\"kd-term\">Implied volatility</span><button type=\"button\" class=\"kd-i\" data-g=\"Implied volatility\" aria-label=\"What is Implied volatility?\">i</button> rises. A seller is paid the premium at the start and owes the option's value later, so a sharp fall with a jump in volatility, as on each of the spike days below, raises the value of the puts sold and leaves calls sold worth less than the fall alone would make them.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>FinLit's illustration: one-month <span class=\"kd-term\">At the money</span><button type=\"button\" class=\"kd-i\" data-g=\"At the money\" aria-label=\"What is At the money?\">i</button> Nifty options, strike 22,900</th><th>Close of 4 Apr 2025</th><th>Close of 7 Apr 2025</th></tr></thead><tbody><tr><td>Nifty 50</td><td>22,904.45</td><td>22,161.60</td></tr><tr><td><span class=\"kd-term\">India VIX</span><button type=\"button\" class=\"kd-i\" data-g=\"India VIX\" aria-label=\"What is India VIX?\">i</button></td><td>13.76</td><td>22.79</td></tr><tr><td>Put price (points)</td><td>358</td><td>1,002</td></tr><tr><td>Put price if volatility had not risen</td><td></td><td>827</td></tr><tr><td>Call price (points)</td><td>363</td><td>264</td></tr><tr><td><span class=\"kd-term\">Short straddle</span><button type=\"button\" class=\"kd-i\" data-g=\"Short straddle\" aria-label=\"What is Short straddle?\">i</button>: put and call sold together</td><td>721 received</td><td>1,266 to buy back</td></tr></tbody></table></div><p>An illustration: prices from the Black-Scholes formula with India VIX as the volatility and no interest rate, not traded prices. FinLit does not hold option prices.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 160
+  },
+  {
+   "no": 3,
+   "key": "spikes",
+   "title": "India VIX spikes",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India VIX closed at a median of 14.06 over five years; each of its largest one-day rises came on a day the Nifty 50 fell.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Largest one-day rises in India VIX</th><th>India VIX</th><th>Change</th><th>Nifty 50 that day</th></tr></thead><tbody><tr><td>7 Apr 2025</td><td>13.76 → 22.79</td><td>+65.6%</td><td>-3.2%</td></tr><tr><td>5 Aug 2024</td><td>14.32 → 20.37</td><td>+42.2%</td><td>-2.7%</td></tr><tr><td>24 Feb 2022</td><td>24.54 → 31.98</td><td>+30.3%</td><td>-4.8%</td></tr><tr><td>4 Jun 2024</td><td>20.94 → 26.75</td><td>+27.7%</td><td>-5.9%</td></tr><tr><td>8 Jul 2026</td><td>11.65 → 14.68</td><td>+26.0%</td><td>-2.1%</td></tr><tr><td>2 Mar 2026</td><td>13.70 → 17.13</td><td>+25.0%</td><td>-1.2%</td></tr><tr><td>4 Mar 2026</td><td>17.13 → 21.14</td><td>+23.4%</td><td>-1.5%</td></tr><tr><td>14 Feb 2022</td><td>18.68 → 22.98</td><td>+23.0%</td><td>-3.1%</td></tr></tbody></table></div><p>Source: FinLit, from the daily closes of India VIX and the Nifty 50, 22 Dec 2021 to 22 Dec 2026. More on the index: <a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">Nifty 50</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 104
+  },
+  {
+   "no": 4,
+   "key": "sebi",
+   "title": "What SEBI found on traders",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "SEBI found 87.7% of individual traders in equity derivatives lost money in FY26, about 92% of the losses from options; options sellers did better than buyers.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Individual traders in equity derivatives (SEBI, PR No.50/2026, 20 Aug 2026)</th><th>Figure</th></tr></thead><tbody><tr><td>Net losses, FY26</td><td>≈₹91,685 crore (≈₹1.12 lakh crore in FY25)</td></tr><tr><td>Share who lost, FY26</td><td>87.7%</td></tr><tr><td>Share of losses from options</td><td>About 92%</td></tr><tr><td>Traders who mainly bought options / mainly sold them</td><td>Nearly 97% / about 2%</td></tr><tr><td>Index options turnover in contracts expiring that day</td><td>About 59%</td></tr></tbody></table></div><p>SEBI found that mainly-options sellers were the only strategy group with a positive median return on capital in FY26. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>, SEBI, PR No.50/2026, 20 Aug 2026, from the top 15 brokers' data.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 92
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "An option seller earns small premiums often and can lose many times a premium on one day; the spike days above are when that happened.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>India VIX against its median</td><td>How dear options are</td></tr><tr><td>Days to expiry</td><td>Near expiry, a move hits option prices hardest</td></tr><tr><td>Strike against the market</td><td>How far a move must go to reach it</td></tr><tr><td>Margin</td><td>The money needed to keep the position open</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 47
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what traders ask about volatility spikes and selling options.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why do option sellers lose money in a sudden spike in volatility?</summary><div><p>An option seller collects a premium and owes the option's payoff, so the seller loses when the option's price rises. A spike hits both things that raise it: the market moves sharply toward or past the strike, and the volatility priced into options jumps. On 7 Apr 2025 India VIX rose 65.6%, from 13.76 to 22.79, as the Nifty 50 fell 3.24%. In FinLit's illustration a one-month at-the-money Nifty put sold for 358 points at the close of 4 Apr was worth 1,002 at the next close, 2.8 times the premium; with no change in volatility it would have been 827.</p></div></details><details class=\"kd-dd\"><summary>How often does India VIX spike?</summary><div><p>Over the five years from 22 Dec 2021 to 22 Dec 2026, India VIX closed at a median of 14.06, and it rose 20% or more in a day on 11 days. Its highest close was 31.98 on 24 Feb 2022; its largest one-day rise was +65.6% on 7 Apr 2025 (FinLit, from India VIX's daily closes).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 176
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India VIX and Nifty 50 figures are FinLit's, from their daily closes; the trader figures are SEBI's; the option prices are FinLit's illustration.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: India VIX and Nifty 50 daily closes, 22 Dec 2021 to 22 Dec 2026, read 23 Dec 2026; the largest rises and the median are FinLit's arithmetic</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787236407005.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: PR No.50/2026, SEBI Studies Indicate Key Trends in Retail Participation, Trading Behaviour and Profitability in the Equity Derivatives Segment, 20 Aug 2026</li><li>FinLit: option prices by the Black-Scholes formula, India VIX as the volatility, no interest rate, Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 69
+  }
+ ]
+}

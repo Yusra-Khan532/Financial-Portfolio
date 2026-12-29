@@ -156,8 +156,8 @@ async def event_loop(app: Any) -> Dict[str, Any]:
 async def host(store: Any) -> Dict[str, Any]:
     """Task #542 rework (18 Dec 2026): the whole server's memory, swap, CPU and disk waits for the last two days (finlit/hostwatch.py), so a slow
     moment the website did not cause can be told apart from one it did ("eventLoop") without the server's logs."""
-    from . import hostwatch
-    return hostwatch.summary(await hostwatch.recent(store.redis))
+    from . import hostalerts, hostwatch
+    return {**hostwatch.summary(await hostwatch.recent(store.redis)), "mailAlerts": await hostalerts.public_state(store.redis)}
 
 
 @admin.get("/api/admin/monitoring")

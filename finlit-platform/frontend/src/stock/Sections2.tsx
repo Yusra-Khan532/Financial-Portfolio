@@ -99,6 +99,7 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
           <div><span className="label">Years paid in a row</span><b className="dk-v">{d.streak} of {d.total}</b><div className="dk-dots">{d.years.filter((y) => !y.part || y.v > 0).map((y) => <i key={y.p} className={(y.v > 0 ? "on" : "") + (y.part ? " part" : "")} title={y.part ? `${y.p} so far: ₹${nf(y.v, 2)}` : `${y.p}: ₹${nf(y.v, 2)}`} />)}</div></div>
         </div>
       </div>
+      {e.actionsNote && <p className="faint div-actions-note" role="note">{e.actionsNote}{(e.unadjustedFalls ?? []).map((f) => ` The price fell ${nf(f.fall, 1)}% on ${f.day} and no split or bonus is on record for it.`).join("")}</p>}
       <TabGroup label="Dividends" views={[
         { key: "history", label: "Dividend history", content: <>
       <div className="div3">
@@ -181,7 +182,11 @@ export function SegmentCard({ seg }: { seg?: Segments }) {
           <div className={"seg-note " + (conc >= 70 ? "warn" : "")}>{conc >= 70 ? `${top.name} brings in ${nf(conc, 0)}% of revenue, so the business depends mostly on one segment.` : "Revenue is spread across several segments, which spreads the risk."}</div>
           <SegmentHistory seg={seg} />
         </>
-      ) : <p className="muted">{seg ? "Segment history is not available for this company." : "This company does not report revenue by segment."}</p>}
+      ) : (
+        // 23 Dec 2026 (for #899): 59 of the top 60 companies' stored segments were empty (the data provider's answer had none), and the card said
+        // "This company does not report revenue by segment" of companies that do. It names the source of the gap instead.
+        <p className="muted">{seg ? "Our data provider has no revenue-by-segment figures for this company." : "Revenue by segment is not available for this company yet."}</p>
+      )}
     </div>
   );
 }

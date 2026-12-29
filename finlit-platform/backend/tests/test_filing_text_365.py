@@ -172,7 +172,7 @@ def test_the_job_warns_when_most_of_a_kind_reads_neutral():
 def test_the_filing_text_job_is_registered_resumable_light_and_within_memory():
     jobs = {j.name: j for j in build_jobs({})}
     j = jobs["filing-text"]
-    assert j.args[0] == "read-filings" and j.cls == "light" and j.resumable and limit_policy(j) == "resume" and j.weight_mb <= 200
+    assert j.args[0] == "read-filings" and j.cls == "light" and j.resumable and limit_policy(j) == "resume" and j.weight_mb == 280   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     i = j.args.index("--max-minutes")
     assert float(j.args[i + 1]) < j.max_runtime_min and j.windows and j.interval_min and j.sla.hours == 30
     s = jobs["news-sentiment"]                                                                # unchanged: its schedule, limit and retries

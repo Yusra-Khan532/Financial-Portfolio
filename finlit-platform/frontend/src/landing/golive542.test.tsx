@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 
 const TOUR = { src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/golive/tour-dark-poster.jpg" };
@@ -28,9 +28,9 @@ afterEach(() => { cleanup(); setWidth(1024); });
 /** The home page as pages/Home.tsx starts it. */
 function home(signedIn: boolean, width = 1440) {
   setWidth(width);
-  const { container } = render(<main><GoLiveMarkup tour={TOUR} signedIn={signedIn} /></main>);
+  const { container } = render(<main><LandingMarkup tour={TOUR} member={signedIn ? "" : null} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive({ ...noop, signedIn }); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop, signedIn }); });
   return { container, stop: () => stop() };
 }
 const homeSrc = () => readFileSync(join(__dirname, "../pages/Home.tsx"), "utf8");
@@ -39,7 +39,8 @@ describe("task #542 item 15: the signed-in home page", () => {
   it("signed in: every start button reads Go to dashboard and links there; none says Start free", () => {
     const { container, stop } = home(true);
     const go = [...container.querySelectorAll<HTMLAnchorElement>("a.hh-go")].filter((a) => !a.closest(".lp-co-act"));
-    expect(go.length).toBeGreaterThanOrEqual(3);   // the hero, the closing line and the plan table's Free column
+    expect(go.length).toBe(2);   // the hero and the plan table's Free column (task #926: the closing button opens the ways to start)
+    expect(container.querySelector('a[href="/login?mode=signup"]')).toBeNull();
     for (const a of go) { expect(a.textContent!.trim()).toBe("Go to dashboard"); expect(a.getAttribute("href")).toBe("/dashboard"); }
     expect(container.textContent).not.toMatch(/Start free(?!\. Add Prism)/);   // the compare heading "Start free. Add Prism when you need it." stays
     stop();
@@ -57,8 +58,8 @@ describe("task #542 item 15: the signed-in home page", () => {
     stop();
   });
   it("Home passes who is signed in to the markup and to the page script", () => {
-    expect(homeSrc()).toMatch(/signedIn,\n\s*\}\), \[navigate, qc, signedIn\]\);/);
-    expect(homeSrc()).toContain("<GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} />");
+    expect(homeSrc()).toMatch(/signedIn,\n\s*redesign: true,[^\n]*\n\s*\}\), \[navigate, qc, signedIn\]\);/);
+    expect(homeSrc()).toContain("<Landing926 tour={tour} live={goLiveOptions} member={user ? firstName(user.name) : null} />");
   });
 });
 
@@ -78,7 +79,7 @@ describe("task #542 item 65: the home plan table follows the same prices as /pla
 
 describe("task #542 line 149: the examples name the report's date first", () => {
   it("Reliance and the fund example", () => {
-    const { container } = render(<GoLiveMarkup tour={TOUR} />);
+    const { container } = render(<LandingMarkup tour={TOUR} />);
     const caps = [...container.querySelectorAll(".lp-sh-cap")].map((p) => p.textContent);
     expect(caps).toContain("From the report of 22 Nov 2026 · Reliance Industries · An example, not a recommendation");
     expect(caps).toContain("From the fund page of 23 Nov 2026 · Parag Parikh Flexi Cap Fund, Direct plan · An example, not a recommendation");

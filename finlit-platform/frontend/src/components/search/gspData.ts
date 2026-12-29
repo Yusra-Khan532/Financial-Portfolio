@@ -20,7 +20,7 @@ import { SEARCHABLE, sectionTitle } from "../../lib/navMenu";
 import { ALIASES } from "../../lib/nav";
 import { capFirst } from "../../lib/dots";
 import {
-  countBy, norm, onePerFund, parseQuery, stocksFromIndex, toneOf, wordsMatch,
+  countBy, norm, onePerFund, parseQuery, scoreState, stocksFromIndex, toneOf, wordsMatch,
   type DocE, type EtfE, type FundE, type IndexE, type Lists, type NewsE, type PageE, type StockE, type StockExtra,
 } from "../../lib/searchPanel";
 
@@ -92,11 +92,11 @@ export function useGspData(open: boolean, q: string, tab: string, fundF: FundFil
     return {
       // one price for the row and the preview: the shared live quote; the screener's row only when the quotes feed has none
       price: live ? x!.price : u?.price ?? null, chg: live ? x!.chg : u?.change_pct ?? null, date: live ? x!.date : null, logo: x?.logo ?? null, mc: u?.market_cap ?? null,
-      prism: u?.prism_final ?? null, label: u?.prism_label ?? null,
+      score: scoreState({ data: uni.data, isError: uni.isError }, u), prism: u?.prism_final ?? null, label: u?.prism_label ?? null,
       parts: u && u.prism_final != null ? [u.prism_fundamental ?? null, u.prism_valuation ?? null, u.prism_quality ?? null, u.prism_risk ?? null] : null,
       st: u?.prism_st_score ?? null, lt: u?.prism_lt_score ?? null,
     };
-  }, held), [idx.data, qmap, uniBy, held]);
+  }, held), [idx.data, qmap, uni.data, uni.isError, uniBy, held]);
   const industries = useMemo(() => countBy(stocks, "industry"), [stocks]);
   const sectors = useMemo(() => countBy(stocks, "sector"), [stocks]);
 

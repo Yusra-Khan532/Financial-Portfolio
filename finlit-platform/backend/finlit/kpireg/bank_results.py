@@ -22,7 +22,8 @@ import re
 from datetime import date, timedelta
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
-READER = "bank-results-2"   # 2 (21 Dec): heads on earlier pages, month and quarter heads, wrapped rows, side-by-side blocks, footnote numbers
+READER = "bank-results-3"   # 3 (22 Dec, from the live samples): dates split over two lines, "Common Equity Tier (CET) 1", a scanned "GET 1"
+                            # 2 (21 Dec): heads on earlier pages, month and quarter heads, wrapped rows, side-by-side blocks, footnote numbers
 
 _MON = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}
 _NUM_DATE = re.compile(r"\b(\d{1,2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(20\d{2}|\d{2})\b")
@@ -31,8 +32,8 @@ _NAME_DATE = re.compile(r"\b(?:(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|
 
 # (kpi, label pattern, low, high): the label as banks print it in the analytical ratios, and the range a ratio in % can take
 LABELS: Tuple[Tuple[str, "re.Pattern[str]", float, float], ...] = (
-    ("cet1", re.compile(r"(?:\bcet\s*-?\s*[1i]\b|common\s+equity\s+tier\s*-?\s*(?:1|i)\b)[^0-9%]{0,40}?(?:ratio)?(?:\s*\(%\))?", re.I), 3.0, 60.0),
-    ("car", re.compile(r"capital\s+adequacy\s+ratio(?:\s*\(?\s*crar\s*\)?)?(?:\s*[-–(]*\s*basel\s*-?\s*iii\s*\)?)?(?:\s*\(%\))?", re.I), 5.0, 80.0),
+    ("cet1", re.compile(r"(?:\bcet\s*-?\s*[1i]\b|\bget\s*-?\s*1\b|common\s+equity\s+tier\s*(?:\(\s*cet\s*\)\s*)?-?\s*(?:1|i)\b)[^0-9%]{0,40}?(?:ratio)?(?:\s*\(%\))?", re.I), 3.0, 60.0),   # "GET 1": a scanned CET1
+    ("car", re.compile(r"capital\s+adequacy\s+ratio(?:\s*\(?\s*crar\s*\)?)?(?:\s*[-–(]*\s*basel\s*-?\s*iii\s*\)?)?(?:\s*\(%\))?", re.I), 5.0, 150.0),   # a payments bank's is near 80-100%
     ("gnpa", re.compile(r"(?:%|percentage)\s*of\s*gross\s*non[-\s]?performing\s*(?:customer\s*)?(?:assets|advances)\s*(?:to\s*gross\s*(?:customer\s*)?(?:assets|advances))?|"
                         r"(?:%|percentage)\s*of\s*gross\s*n\.?p\.?a\.?s?\.?\s*(?:to\s*gross\s*advances)?|gross\s*n\.?p\.?a\.?s?\s*\(\s*%\s*\)|"
                         r"gross\s*npa\s*ratio", re.I), 0.0, 40.0),
@@ -110,6 +111,67 @@ def header_dates(text: str) -> List[Tuple[int, date]]:
         elif m.group(4):
             found.append((m.start(), _end_of(12, fy - 1)))
     return sorted(found)
+
+
+_DAY_MONTH = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:,?\s+(20\d{2}))?\b|"
+                        r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d{2}))?\b", re.I)
+_LONE_YEAR = re.compile(r"(?<![\d./-])(20\d{2})(?![\d./-])")
+
+
+def split_dates(text: str) -> List[date]:
+    """A head whose PDF split each date in two: the day and month of every column on one line ("30 September 30 June 2026 30 September ..."),
+    and the years of those printed without one on the lines after ("2026 2025 2026 2025"). The date line is the head's line with the most
+    day-month dates (at least three; a title's single date is not it). The years fill the dates without a year, in order, only when the lines
+    after hold exactly as many lone years as there are dates without one. [] otherwise. Pure: tested."""
+    text = text or ""
+    best: List["re.Match[str]"] = []
+    best_end = 0
+    pos = 0
+    for line in text.splitlines(keepends=True):             # the date line: the line holding the most day-month dates (at least three)
+        ms = list(_DAY_MONTH.finditer(line))
+        if len(ms) >= 3 and len(ms) > len(best):
+            best, best_end, base = ms, pos + len(line), pos
+        pos += len(line)
+    if not best:
+        return []
+    found: List[Tuple[int, int, int, Optional[int]]] = []
+    for m in best:
+        if m.group(1):
+            d, mon, y = int(m.group(1)), _MON[m.group(2)[:3].lower()], m.group(3)
+        else:
+            d, mon, y = int(m.group(5)), _MON[m.group(4)[:3].lower()], m.group(6)
+        found.append((m.end(), d, mon, int(y) if y else None))
+    missing = [i for i, (_, _, _, y) in enumerate(found) if y is None]
+    if not found or not missing:
+        return []
+    years = [int(m.group(1)) for m in _LONE_YEAR.finditer(text[best_end:best_end + 400])]   # the next lines of the head
+    if len(years) != len(missing):
+        return []
+    out: List[date] = []
+    it = iter(years)
+    for _, d, mon, y in found:
+        dd = _valid(d, mon, y if y is not None else next(it))
+        if dd is None:
+            return []
+        out.append(dd)
+    return out
+
+
+_WORD_BRACKET = re.compile(r"\([^()]{0,80}?[A-Za-z][^()]{0,80}?\)")
+_WORD_DASH = re.compile(r"(?<!\S)[-–—](?=\s+[A-Za-z])")
+_LEAD_DASH = re.compile(r"^\s*[-–—]\s+(?=\(?-?\d)")
+
+
+def _wordless(text: str) -> str:
+    """A row's text after its label with what is not a figure taken out: words in brackets with any number in them ("(Refer Note 7)",
+    "(Basel III)") and a dash that joins words ("Ratio - Basel II"), so neither is counted as a column. A bracketed figure ("(0.24)") and a
+    dash on its own between figures (a column with no figure) stay. Pure: tested."""
+    return _WORD_DASH.sub(" ", _WORD_BRACKET.sub(" ", text or ""))
+
+
+def head_columns(head: str) -> Optional[List[date]]:
+    """The table's columns from its head: its dates as header_dates reads them, else from a head whose dates are split over two lines. Pure."""
+    return columns([d for _, d in header_dates(head)]) or columns(split_dates(head))
 
 
 def _quarter_end(d: date) -> bool:
@@ -272,11 +334,11 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
             continue
         first = min((page.find(m.group(0)) for _, p, _, _ in labels for m in [p.search(page)] if m), default=len(page))
         head = page[:first]
-        cols = columns([d for _, d in header_dates(head)])
+        cols = head_columns(head)
         back = n - 2
         while cols is None and back >= 0:          # a table running over pages: the nearest earlier page whose head makes the shape
             head = texts[back]
-            cols = columns([d for _, d in header_dates(head)])
+            cols = head_columns(head)
             back -= 1
         if cols is None:
             drop("no column dates")
@@ -290,7 +352,11 @@ def read_table(pages: Sequence[Any], filed: Optional[date], labels: Sequence[Lab
                 m = pat.search(ln)
                 if not m or (skip and skip(kpi, ln, (m, mode))):
                     continue
-                vals, why = fit(tokens_pct(ln[m.end():]), len(cols), head[:1500] + " " + page[:600])
+                rest = _wordless(ln[m.end():])
+                figs = tokens_pct(rest)
+                if len(figs) == len(cols) + 1 and figs[0] == (None, False) and _LEAD_DASH.match(rest):
+                    figs = figs[1:]                     # "Return on Assets (average) - 0.85% ...": the dash after the label is no column
+                vals, why = fit(figs, len(cols), head[:1500] + " " + page[:600])
                 if vals is None:
                     drop(f"{kpi}: {why}")
                     break

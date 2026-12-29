@@ -1,0 +1,2288 @@
+{
+ "doc_id": "A-B-realty--realty--real-estate-related-services",
+ "industry": "Realty",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:15:46+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Real Estate related services",
+  "column": "basic_industry",
+  "value": "Real Estate related services",
+  "industry": "Realty",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Real Estate related services",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "508961",
+    "name": "Shricon Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531583",
+    "name": "Rap Corp Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "532344",
+    "name": "Madala Holdings Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "544542",
+    "name": "Justo Realfintech Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544972",
+    "name": "Black Opal Consultants Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "HOMESFY",
+    "name": "Homesfy Realty Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "LPDC",
+    "name": "Landmark Property Development Company Ltd",
+    "holders": {
+     "promoter": {
+      "from": 64.86,
+      "to": 64.86,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.13,
+      "to": 0.13,
+      "change": 0.0
+     },
+     "public": {
+      "from": 35.01,
+      "to": 35.01,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PROPEQUITY",
+    "name": "P E Analytics Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "REPL",
+    "name": "Rudrabhishek Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 8
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 8
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 8
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 8
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 4,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 64.86,
+    "to": 64.86,
+    "change": 0.0,
+    "companies": 1
+   },
+   "fii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "dii": {
+    "from": 0.13,
+    "to": 0.13,
+    "change": 0.0,
+    "companies": 1
+   },
+   "public": {
+    "from": 35.01,
+    "to": 35.01,
+    "change": 0.0,
+    "companies": 1
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Realty": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 679.0,
+      "equityHoldingsCr": 131164.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 798.0,
+      "equityHoldingsCr": 132824.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 649.0,
+      "equityHoldingsCr": 125016.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -438.0,
+      "equityHoldingsCr": 109566.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -578.0,
+      "equityHoldingsCr": 111753.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 19.0,
+      "equityHoldingsCr": 115603.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 1129.0,
+    "netCrSumText": "1,129",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 4,
+    "soldIn": 2,
+    "holdingsCrLatest": 131164.0,
+    "holdingsChangeCr": 15561.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Realty sector, of which Real Estate related services is a part; never quote them as Real Estate related services's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-realty--realty--real-estate-related-services",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "anarock",
+    "name": "Anarock Property Consultants Limited",
+    "cin": "U68200MH2011PLC219140",
+    "basic_industry": "Real Estate related services",
+    "ownership": [
+     "foreign_owned",
+     "ipo_candidate"
+    ],
+    "parent": null,
+    "what": "An independent real estate advisory and services firm: transaction advisory (selling homes for developers), leasing and investment advisory, management services and technology solutions; it filed its draft red herring prospectus with SEBI dated September 30, 2026 and calls itself a foreign owned and controlled company under the FDI Policy.",
+    "aliases": [
+     "Anarock"
+    ],
+    "site": "anarock.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "anarock",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5092.34,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "Revenue from operations increased from ₹5,092.34 million in Fiscal 2024 to ₹6,589.48 million in Fiscal 2025 and to ₹8,818.98 million in Fiscal 2026"
+   },
+   {
+    "company": "anarock",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6589.48,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "Revenue from operations increased from ₹5,092.34 million in Fiscal 2024 to ₹6,589.48 million in Fiscal 2025 and to ₹8,818.98 million in Fiscal 2026"
+   },
+   {
+    "company": "anarock",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8818.98,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "Revenue from operations increased from ₹5,092.34 million in Fiscal 2024 to ₹6,589.48 million in Fiscal 2025 and to ₹8,818.98 million in Fiscal 2026"
+   },
+   {
+    "company": "anarock",
+    "measure": "net_profit",
+    "label": "Profit for the year (restated consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 449.39,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "profit for the year increased from ₹449.39 million to ₹607.76 million and further to ₹932.18 million over the corresponding periods. PAT Margin (%) was 8.82%, 9.22% and 10.57%, respectively."
+   },
+   {
+    "company": "anarock",
+    "measure": "net_profit",
+    "label": "Profit for the year (restated consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 607.76,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "profit for the year increased from ₹449.39 million to ₹607.76 million and further to ₹932.18 million over the corresponding periods. PAT Margin (%) was 8.82%, 9.22% and 10.57%, respectively."
+   },
+   {
+    "company": "anarock",
+    "measure": "net_profit",
+    "label": "Profit for the year (restated consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 932.18,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "profit for the year increased from ₹449.39 million to ₹607.76 million and further to ₹932.18 million over the corresponding periods. PAT Margin (%) was 8.82%, 9.22% and 10.57%, respectively."
+   },
+   {
+    "company": "anarock",
+    "measure": "pat_margin",
+    "label": "PAT margin (profit for the year over revenue from operations)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 10.57,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "profit for the year increased from ₹449.39 million to ₹607.76 million and further to ₹932.18 million over the corresponding periods. PAT Margin (%) was 8.82%, 9.22% and 10.57%, respectively."
+   },
+   {
+    "company": "anarock",
+    "measure": "ebitda",
+    "label": "EBITDA (restated consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1508.19,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 156,
+    "quote": "EBITDA(5) ₹ million 1,508.19 921.20 856.08"
+   },
+   {
+    "company": "anarock",
+    "measure": "segment_revenue_transaction_advisory",
+    "label": "Transaction Advisory segment revenue",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4424.53,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 25,
+    "quote": "Transaction 4,424.53 50.17% 4,156.22 63.07% 3,583.99 70.38%"
+   },
+   {
+    "company": "anarock",
+    "measure": "segment_revenue_leasing_investment",
+    "label": "Leasing and Investment Advisory segment revenue",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3068.31,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 25,
+    "quote": "Leasing and 3,068.31 34.79% 2,123.63 32.23% 1,227.25 24.10%"
+   },
+   {
+    "company": "anarock",
+    "measure": "segment_revenue_management_services",
+    "label": "Management Services segment revenue (five months)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 891.66,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 39,
+    "quote": "Management Services segment, which commenced operations only during Fiscal 2026 and contributed revenue from operations of ₹891.66 million (10.11% of revenue from operations) in that Fiscal"
+   },
+   {
+    "company": "anarock",
+    "measure": "gross_transaction_value_homes",
+    "label": "Gross transaction value of homes sold (Transaction Advisory)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 156412.3,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 157,
+    "quote": "Gross Transaction value ₹ million 156,412.30 139,340.38 140,377.28 of homes sold*(10)"
+   },
+   {
+    "company": "anarock",
+    "measure": "area_leased",
+    "label": "Area leased (Leasing and Investment Advisory)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3.57,
+    "unit": "million sq ft",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 157,
+    "quote": "Area Leased(16) Million Sq. ft. 3.57 2.97 3.27"
+   },
+   {
+    "company": "anarock",
+    "measure": "area_managed",
+    "label": "Total area managed (Management Services)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 57.13,
+    "unit": "million sq ft",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 157,
+    "quote": "Total area managed(13) Million Sq. ft. 57.13 NA NA"
+   },
+   {
+    "company": "anarock",
+    "measure": "employee_benefits_pct",
+    "label": "Employee benefits expense as a share of revenue from operations",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 55.55,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 156,
+    "quote": "Employee Benefits (%)(3) % 55.55% 60.94% 59.64%"
+   },
+   {
+    "company": "anarock",
+    "measure": "employees",
+    "label": "Permanent employees at year end",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2192,
+    "unit": "employees",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 254,
+    "quote": "As at March 31, 2026, we had 2,192 permanent employees and operated across 15 cities in India, together with operations in the Middle East."
+   },
+   {
+    "company": "anarock",
+    "measure": "cities",
+    "label": "Cities in India operated in at year end",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 15,
+    "unit": "cities",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 254,
+    "quote": "As at March 31, 2026, we had 2,192 permanent employees and operated across 15 cities in India, together with operations in the Middle East."
+   },
+   {
+    "company": "anarock",
+    "measure": "revenue_cagr",
+    "label": "Revenue from operations, compound annual growth FY24 to FY26",
+    "period": "FY24-FY26",
+    "period_end": "2026-03-31",
+    "value": 31.6,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 255,
+    "quote": "Our revenue from operations increased from ₹5,092.34 million in Fiscal 2024 to ₹8,818.98 million in Fiscal 2026, representing a CAGR of 31.60%"
+   },
+   {
+    "company": "anarock",
+    "measure": "trade_receivables",
+    "label": "Trade receivables at year end",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4642.09,
+    "unit": "₹ million",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 26,
+    "quote": "As at March 31, 2026, March 31, 2025 and March 31, 2024, our trade receivables were ₹4,642.09 million, ₹3,159.99 million and ₹2,771.29 million, respectively."
+   },
+   {
+    "company": "anarock",
+    "measure": "trade_receivables_pct_revenue",
+    "label": "Trade receivables as a share of revenue from operations",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 52.64,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 26,
+    "quote": "As a percentage of revenue from operations(1) 52.64% 47.96% 54.42%"
+   },
+   {
+    "company": "anarock",
+    "measure": "top10_client_share",
+    "label": "Revenue from the top 10 clients, share of revenue from operations",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27.57,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1791177470161.pdf",
+    "page": 27,
+    "quote": "During Fiscals 2026, 2025 and 2024, our top 10 clients represented 27.57%, 24.03% and 31.07% of our revenue from operations, respectively."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "repo_rate",
+    "label": "RBI policy repo rate after the MPC meeting of December 2 to 4, 2026",
+    "period": "Dec 2026",
+    "value": 6.0,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "page": null,
+    "quote": "the MPC voted to increase the policy repo rate under the liquidity adjustment facility (LAF) by 50 bps to 6.00 per cent."
+   },
+   {
+    "measure": "repo_rate_change",
+    "label": "Increase in the RBI policy repo rate, December 2026 meeting",
+    "period": "Dec 2026",
+    "value": 50,
+    "unit": "basis points",
+    "source_kind": "regulator_table",
+    "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "page": null,
+    "quote": "the MPC voted to increase the policy repo rate under the liquidity adjustment facility (LAF) by 50 bps to 6.00 per cent."
+   },
+   {
+    "measure": "brsr_mandatory_top_n",
+    "label": "Listed companies (top by market capitalisation) for which BRSR filing is mandatory from FY 2022-23",
+    "period": "FY23 onward",
+    "value": 1000,
+    "unit": "listed companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2021/1620655793598.pdf",
+    "page": null,
+    "quote": "with effect from the financial year 2022-2023, filing of BRSR shall be mandatory for the top 1000 listed companies (by market capitalization) and shall replace the existing BRR."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 9,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 859,
+  "total_value_text": "859",
+  "top5_share_pct": 84.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 10.0,
+  "median_pb": 1.9,
+  "median_roe": 15.2,
+  "median_roce": 22.2,
+  "median_operating_margin": 24.6,
+  "median_sales_cagr": 18.1,
+  "median_profit_cagr": 14.7,
+  "median_return_1y": -37.5,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 1,
+  "fell_1y": 2,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    0.1,
+    1.6,
+    5.8,
+    1.2,
+    0.5
+   ],
+   "net_profit": [
+    0,
+    0.2,
+    1.3,
+    7.0,
+    0.2
+   ],
+   "revenue_text": [
+    "0",
+    "2",
+    "6",
+    "1",
+    "0"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "1",
+    "7",
+    "0"
+   ],
+   "revenue_yoy_pct": 400.0,
+   "revenue_qoq_pct": -58.3,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -97.1,
+   "op_margin_pct": [
+    -200.0,
+    6.2,
+    24.1,
+    0.0,
+    -40.0
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "PROPEQUITY",
+   "isin": "INE0KN801013",
+   "name": "P E Analytics Ltd",
+   "market_cap": 206.72,
+   "pe": 12.08,
+   "pb": 2.13,
+   "roe": 17.97,
+   "roce": 23.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 26.97,
+   "profit_cagr": 21.53,
+   "operating_margin": 38.34,
+   "return_1y": 1.18,
+   "ret_3m": -1.84,
+   "ret_6m": -20.45,
+   "pct_from_high": 29.1,
+   "sector": "Realty",
+   "market_cap_text": "207",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 24.1
+  },
+  {
+   "symbol": "532344",
+   "isin": "INE002B01016",
+   "name": "Madala Holdings Ltd",
+   "market_cap": 188.84,
+   "pe": null,
+   "pb": 1.63,
+   "roe": -5.83,
+   "roce": -5.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -6.14,
+   "profit_cagr": -24.25,
+   "operating_margin": -59.59,
+   "return_1y": -47.63,
+   "ret_3m": -38.37,
+   "ret_6m": -36.09,
+   "pct_from_high": 46.47,
+   "sector": "Realty",
+   "market_cap_text": "189",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 22.0
+  },
+  {
+   "symbol": "544972",
+   "isin": "INE0M3101012",
+   "name": "Black Opal Consultants Ltd",
+   "market_cap": 122.39,
+   "pe": 10.03,
+   "pb": 3.75,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 74.5,
+   "profit_cagr": 92.14,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 44.9,
+   "sector": "Realty",
+   "market_cap_text": "122",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.2
+  },
+  {
+   "symbol": "544542",
+   "isin": "INE0W5Q01017",
+   "name": "Justo Realfintech Ltd",
+   "market_cap": 112.9,
+   "pe": 7.94,
+   "pb": 0.9,
+   "roe": 15.2,
+   "roce": 22.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 9.17,
+   "profit_cagr": 7.88,
+   "operating_margin": 24.57,
+   "return_1y": -37.55,
+   "ret_3m": -39.95,
+   "ret_6m": -30.61,
+   "pct_from_high": 51.17,
+   "sector": "Realty",
+   "market_cap_text": "113",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.1
+  },
+  {
+   "symbol": "REPL",
+   "isin": "INE364Z01019",
+   "name": "Rudrabhishek Enterprises Ltd",
+   "market_cap": 90.61,
+   "pe": null,
+   "pb": 0.64,
+   "roe": -10.38,
+   "roce": -8.36,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 2.54,
+   "profit_cagr": null,
+   "operating_margin": -16.02,
+   "return_1y": -61.38,
+   "ret_3m": -22.8,
+   "ret_6m": -26.09,
+   "pct_from_high": 64.75,
+   "sector": "Realty",
+   "market_cap_text": "91",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.5
+  },
+  {
+   "symbol": "LPDC",
+   "isin": "INE197J01017",
+   "name": "Landmark Property Development Company Ltd",
+   "market_cap": 73.64,
+   "pe": 8.49,
+   "pb": 1.52,
+   "roe": 17.85,
+   "roce": 21.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 48.73,
+   "profit_cagr": 30.11,
+   "operating_margin": 58.61,
+   "return_1y": -22.78,
+   "ret_3m": -20.09,
+   "ret_6m": -18.67,
+   "pct_from_high": 39.0,
+   "sector": "Real Estate related services",
+   "market_cap_text": "74",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": 8.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.49,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.6
+  },
+  {
+   "symbol": "HOMESFY",
+   "isin": "INE0N7F01017",
+   "name": "Homesfy Realty Ltd",
+   "market_cap": 34.79,
+   "pe": null,
+   "pb": 1.08,
+   "roe": -44.64,
+   "roce": -43.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -19.56,
+   "profit_cagr": null,
+   "operating_margin": -37.26,
+   "return_1y": -34.64,
+   "ret_3m": -7.03,
+   "ret_6m": 1.03,
+   "pct_from_high": 39.63,
+   "sector": "Realty",
+   "market_cap_text": "35",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.0
+  },
+  {
+   "symbol": "531583",
+   "isin": "INE483D01014",
+   "name": "Rap Corp Ltd",
+   "market_cap": 19.63,
+   "pe": 16.58,
+   "pb": 0.34,
+   "roe": 2.05,
+   "roce": 1.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 19280.0,
+   "profit_cagr": null,
+   "operating_margin": 36.72,
+   "return_1y": -23.19,
+   "ret_3m": -10.1,
+   "ret_6m": -24.35,
+   "pct_from_high": 25.99,
+   "sector": "Realty",
+   "market_cap_text": "20",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.3
+  },
+  {
+   "symbol": "508961",
+   "isin": "INE753D01010",
+   "name": "Shricon Industries Ltd",
+   "market_cap": 9.73,
+   "pe": 5.15,
+   "pb": 1.27,
+   "roe": 24.59,
+   "roce": 24.72,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.3,
+   "sales_cagr": 52.79,
+   "profit_cagr": 144.92,
+   "operating_margin": 38.7,
+   "return_1y": -49.74,
+   "ret_3m": -61.25,
+   "ret_6m": -72.55,
+   "pct_from_high": 71.76,
+   "sector": "Realty",
+   "market_cap_text": "10",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Realty",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Realty",
+   "nse_industry": "Realty",
+   "basic_industry": "Real Estate related services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PROPEQUITY",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "532344",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "544972",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "544542",
+   "name": "Justo Realfintech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    71,
+    59,
+    82,
+    92
+   ],
+   "net_profit_yearly": [
+    15,
+    7,
+    15,
+    19
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    28
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    30.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       18.8
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       107.5
+      ],
+      "total_equity": [
+       20.4,
+       27.1,
+       52.4,
+       126.3
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       15.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       20.4
+      ],
+      "total_liabilities": [
+       12.3,
+       14.7,
+       23.8,
+       35.6
+      ],
+      "total_assets": [
+       32.6,
+       41.8,
+       76.2,
+       162.0
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       2.9
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       10.3
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       86.6
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       23.2
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       139.3
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       34.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.2,
+       5.0,
+       -9.3,
+       -9.4
+      ],
+      "investing": [
+       -2.2,
+       -4.0,
+       -8.7,
+       -26.1
+      ],
+      "financing": [
+       0.5,
+       -1.4,
+       24.9,
+       51.6
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       16.0
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -8.8
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -18.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      7.8,
+      74.7,
+      -62.1,
+      -48.9
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      9.6
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      -8.0
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      344
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "REPL",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "LPDC",
+   "name": "Landmark Property Development Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    1.6,
+    5.8,
+    1.2,
+    0.5
+   ],
+   "operating_profit": [
+    -0.2,
+    0.1,
+    1.4,
+    -0.0,
+    -0.2
+   ],
+   "net_profit": [
+    -0.0,
+    0.2,
+    1.3,
+    7.0,
+    0.2
+   ],
+   "other_income": [
+    0.1,
+    0.3,
+    0.2,
+    8.1,
+    0.5
+   ],
+   "total_income": [
+    0.1,
+    1.9,
+    6.0,
+    9.3,
+    0.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 206.7,
+   "revenue_qoq_pct": -62.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -126.7,
+    5.0,
+    25.2,
+    -2.4,
+    -47.8
+   ],
+   "revenue_text": [
+    "0",
+    "2",
+    "6",
+    "1",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "1",
+    "7",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "8",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "2",
+    "6",
+    "9",
+    "0"
+   ],
+   "total_income_yoy_pct": 206.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1,
+    0,
+    1,
+    1,
+    7
+   ],
+   "net_profit_yearly": [
+    0,
+    -7,
+    -12,
+    -4,
+    1
+   ],
+   "operating_profit_yearly": [
+    -1,
+    -8,
+    -12,
+    -4,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    -144.3,
+    -1865.9,
+    -901.5,
+    -355.6,
+    15.9
+   ],
+   "revenue_cagr_4y_pct": 80.0,
+   "ttm_net_profit": 8.67,
+   "pe_ttm": 8.49,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       13.4,
+       13.4,
+       13.4,
+       13.4,
+       13.4
+      ],
+      "reserves": [
+       48.5,
+       42.0,
+       30.3,
+       26.6,
+       28.1
+      ],
+      "total_equity": [
+       62.0,
+       55.4,
+       43.7,
+       40.0,
+       41.5
+      ],
+      "other_liabilities": [
+       0.6,
+       0.8,
+       1.1,
+       0.4,
+       1.7
+      ],
+      "total_liabilities": [
+       0.6,
+       0.8,
+       1.1,
+       0.4,
+       1.7
+      ],
+      "total_assets": [
+       62.5,
+       56.2,
+       44.8,
+       40.4,
+       43.1
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       1.4,
+       1.4,
+       0.0,
+       0.0,
+       4.1
+      ],
+      "inventories": [
+       12.1,
+       12.1,
+       11.4,
+       10.7,
+       5.4
+      ],
+      "cash": [
+       0.1,
+       0.0,
+       0.1,
+       0.0,
+       1.0
+      ],
+      "current_assets": [
+       20.5,
+       17.2,
+       15.1,
+       19.9,
+       42.1
+      ],
+      "current_liabilities": [
+       0.6,
+       0.8,
+       1.1,
+       0.4,
+       1.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       0.2,
+       1.0,
+       -0.4,
+       6.7
+      ],
+      "investing": [
+       -0.2,
+       -0.3,
+       -0.9,
+       0.3,
+       -5.8
+      ],
+      "net_cash_flow": [
+       -0.1,
+       -0.0,
+       0.1,
+       -0.0,
+       1.0
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       0.0,
+       -4.1
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -0.4,
+       2.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      null,
+      null,
+      449.7
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      0.0,
+      55.8
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "inventory_days": [
+      null,
+      null,
+      3129,
+      3338,
+      268
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 0.2: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 0.2: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 0.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 0.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 0.9: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 0.9: not stated, never zero"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     },
+     {
+      "table": "worked_out",
+      "row": "inventory_days",
+      "year": "FY23",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "HOMESFY",
+   "name": "Homesfy Realty Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2022"
+   ],
+   "revenue": [
+    12.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    1.4
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    62,
+    59,
+    40
+   ],
+   "net_profit_yearly": [
+    3,
+    1,
+    -20
+   ],
+   "operating_profit_yearly": [
+    null,
+    2,
+    -20
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    2.7,
+    -49.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       3.2,
+       3.2
+      ],
+      "reserves": [
+       null,
+       null,
+       47.0,
+       26.5
+      ],
+      "total_equity": [
+       36.6,
+       39.3,
+       50.2,
+       29.7
+      ],
+      "borrowings": [
+       null,
+       null,
+       0.2,
+       0.1
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       9.8,
+       13.2
+      ],
+      "total_liabilities": [
+       10.0,
+       9.5,
+       10.0,
+       13.4
+      ],
+      "total_assets": [
+       46.6,
+       48.8,
+       60.2,
+       43.1
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       0.3,
+       0.3
+      ],
+      "receivables": [
+       null,
+       null,
+       24.8,
+       15.0
+      ],
+      "cash": [
+       null,
+       null,
+       25.4,
+       17.3
+      ],
+      "current_assets": [
+       null,
+       null,
+       55.4,
+       37.6
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       9.0,
+       12.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -4.0,
+       -5.5,
+       3.2,
+       -6.8
+      ],
+      "investing": [
+       0.1,
+       -1.6,
+       -1.1,
+       -1.0
+      ],
+      "financing": [
+       24.4,
+       -0.1,
+       9.3,
+       -0.1
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       11.4,
+       -8.0
+      ],
+      "capex": [
+       null,
+       null,
+       -2.0,
+       -2.3
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       1.1,
+       -9.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      -202.2,
+      231.9,
+      null
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      3.4,
+      5.7
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      -25.2,
+      -17.2
+     ],
+     "receivable_days": [
+      null,
+      null,
+      154,
+      136
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "531583",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "508961",
+   "error": "RuntimeError"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Nine micro-cap firms sit here, selling property data, brokerage and services; none is worth more than a few hundred crore. Data here is thin: the listed members are very small, and FinLit holds quarterly figures for only some of them.",
+     "text": "Listed companies 9 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name P.E. Analytics Property data Data Thin Micro-caps; few FinLit figures"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Firms that serve the property market without building it: data and research, brokerage and marketing, and property services.",
+     "text": "P.E. Analytics sells property market data; Justo Realfintech and Homesfy Realty work as property brokers i and marketers for developers; the rest, such as Madala Holdings and Standard Industries, are very small. Their income follows home sales and new project launches."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 9 companies here, all micro-caps; FinLit keeps them without a sub-industry and holds figures for few of them.",
+     "text": "Listed members with FinLit figures, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Madala Holdings ₹4 Cr, +13.3% Loss ₹6 Cr Small holding company FinLit Source: FinLit company data. P.E. Analytics, Justo Realfintech and Homesfy Realty have no Jul–Sep 2026 figures in FinLit. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Data firms earn subscriptions; a property broker i earns a commission on each unit sold, so income rises and falls with launches.",
+     "text": "Commissions. A share of each sale. Subscriptions. Property data and research. Marketing fees. Campaigns for developers. Launch cycle. Fewer launches, less income."
+    },
+    {
+     "key": "read",
+     "title": "How to read a small property-services firm",
+     "lead": "Small property-services firms are best judged on revenue trend, clients, receivables and cash.",
+     "text": "Check What it tells you Revenue trend Sales activity Main clients Concentration Receivables Developer payments Cash Survival Profit Scale"
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "RERA rules on agents and projects, and housing policy, shape this group.",
+     "text": "Rule What it does Source Real estate RERA and housing policy. Ministry of Housing and Urban Affairs Tax GST on property services. GST rates (PIB) Rates Home loan rates. RBI Construction Core industries. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower home sales, late developer payments and small size would show first.",
+     "text": "Risk The number that would show it early Home sales Commissions Developer payments Cash Small size Volatile results Interest rates Demand"
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is in this group? Property data, brokerage and services firms, all very small. Why is data thin? FinLit holds quarterly figures for few of them. What does a property broker earn? A commission on each sale."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Housing and Urban Affairs Company filings on the exchanges Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-22T12:28:14+00:00"
+ }
+}

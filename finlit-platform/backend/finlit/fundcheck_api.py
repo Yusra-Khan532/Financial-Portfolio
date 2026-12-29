@@ -91,7 +91,7 @@ async def _forget(app) -> None:
     """Every reader works the gate out again from the stored row: drop this process's ETF rows and the shared Redis copy (the next read reloads it
     from Postgres); other processes pick the change up within their two-minute copy."""
     from . import etf
-    app.state.etf_cache = None
+    etf.forget_rows(app)
     try:
         await app.state.store.redis.delete(etf.ALL_KEY)
     except Exception:                                          # Redis is a cache here: the column in Postgres is what decides

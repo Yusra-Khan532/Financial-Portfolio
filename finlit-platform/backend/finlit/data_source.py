@@ -227,6 +227,11 @@ def fallback_alert(state: Dict[str, Any]):
         return None
     rows = dp.summary_of({"modes": state.get("modes") or {}, "refused": refused})
     plat = [r["label"] for r in rows if r["live"].startswith("platform")]
+    if refused.get("kind") == "dark":   # task #923: FinEdge stopped answering without refusing the key
+        return ("finedge:fallback", "FinEdge stopped answering: FinLit now serves the FinLit Data platform",
+                f"FinEdge stopped answering (since {refused.get('since')}: {refused.get('reason')}). Datasets that were on FinEdge now use the FinLit "
+                f"Data platform, then FinLit's stored copy where the platform has nothing: {', '.join(plat) or 'none'}. Visitors see no error page. "
+                "Console > Data source shows each dataset's source; this steps back by itself once FinEdge answers with figures again.")
     return ("finedge:fallback", "FinEdge refused the key: FinLit now serves the FinLit Data platform",
             f"FinEdge refused the key (HTTP {refused.get('status')}, since {refused.get('since')}). Datasets that were on FinEdge now use the FinLit Data "
             f"platform, then FinLit's stored copy where the platform has nothing: {', '.join(plat) or 'none'}. Visitors see no error page. "

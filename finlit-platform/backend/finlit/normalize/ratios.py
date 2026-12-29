@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from .common import fiscal_year_label, parse_date, pct, rnd, to_number
+from .common import parse_date, pct, rnd, to_number, year_end_label
 from .glossary import GLOSSARY
 
 # FinEdge key -> (our key, transform)
@@ -73,7 +73,7 @@ def _items(payload: Any, key: str) -> List[dict]:
 def _fy(row: dict, fy_month: int = 3, year_labels: Optional[Dict[str, str]] = None) -> Optional[str]:
     """The fiscal-year label of a yearly ratio row, or None for an interim row. `fy_month` is the month the company's financial year ends
     (March for most; December for ABB, CRISIL, Castrol and others). A "Dec 2024" row of a March company is interim and dropped; the same row of
-    a December company is its yearly figure and is labelled exactly as its statements are (fiscal_year_label: year ended Dec 2024 -> FY25)."""
+    a December company is its yearly figure and is labelled exactly as its statements are (#899, year_end_label: year ended Dec 2024 -> FY24)."""
     header = str(row.get("header") or "")
     if header.upper() == "TTM":
         return "TTM"
@@ -81,7 +81,7 @@ def _fy(row: dict, fy_month: int = 3, year_labels: Optional[Dict[str, str]] = No
     if parsed and year_labels and f"{parsed.year:04d}-{parsed.month:02d}" in year_labels:   # task #789: the statements' name for that year end
         return year_labels[f"{parsed.year:04d}-{parsed.month:02d}"]
     if parsed and parsed.month == fy_month:
-        return fiscal_year_label(parsed)
+        return year_end_label(parsed)
     return None  # interim headers (any other month) are dropped from annual history
 
 

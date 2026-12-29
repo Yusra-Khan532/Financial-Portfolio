@@ -17,5 +17,11 @@
 :root[data-theme="dark"] .pfq-card .pfq-show::after { color: #7CC7D2; }
 .dsh .pfq { margin: 0; padding: 0; } .dsh .pfq-card .pfq-in { padding-bottom: 14px; }
 /* task #656: "All FAQs" inside the folded "Questions about this page" line (/funds, every fund's page) */
-.pfq-fold > summary .pfq-all { margin-left: auto; font-size: var(--fs-13); font-weight: 600; color: var(--accent, var(--gold)); text-decoration: underline; text-underline-offset: 2px; }
-.pfq-fold > summary .pfq-all + .pfq-show { margin-left: 12px; }
+/* task #671: this line is a button and a link side by side (components/PageFaqs.tsx LinkFold), drawn as the card's <summary> is; the button covers the line */
+.pfq-card > .pfq-line { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 14px 0; font-size: var(--fs-16); }
+.pfq-line > .pfq-tog { all: unset; display: grid; gap: 2px; cursor: pointer; } .pfq-line > .pfq-tog::after { content: ""; position: absolute; inset: 0; }
+.pfq-line > .pfq-tog:focus-visible::after { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pfq-card > .pfq-line b { font: 400 var(--fs-20)/1.25 var(--serif); color: var(--text); } .pfq-card > .pfq-line small { font-size: var(--fs-13); color: var(--text-muted); }
+.pfq-card[data-open] .pfq-show::after { content: "Hide ▴"; }
+.pfq-fold > .pfq-line .pfq-all { position: relative; z-index: 1; margin-left: auto; font-size: var(--fs-13); font-weight: 600; color: var(--accent, var(--gold)); text-decoration: underline; text-underline-offset: 2px; }
+.pfq-fold > .pfq-line .pfq-all + .pfq-show { margin-left: 12px; }

@@ -114,7 +114,7 @@ async def test_fast_settings_low_effort_cached_prefix_and_the_same_tools_for_eve
     p = client.calls[0]
     assert p["model"] == "claude-haiku-5-5" and p["output_config"] == {"effort": "low"} and p["max_tokens"] == service.MAX_TOKENS
     assert p["system"][0]["cache_control"] == {"type": "ephemeral"} and p["cache_control"] == {"type": "ephemeral"}
-    assert [t["name"] for t in p["tools"]] == [t["name"] for t in T.definitions()]          # one fixed list: the cache stays warm
+    assert [t["name"] for t in p["tools"]] == [t["name"] for t in T.definitions(account=False)]   # one fixed list: the cache stays warm (W1b: never the account tools)
     assert "Today is" not in p["system"][0]["text"] and "Today is" in p["messages"][-1]["content"]   # the date is after the cached prefix
 
 
@@ -180,8 +180,8 @@ def test_history_must_alternate_and_is_cut_to_the_last_three_exchanges():
 
 def test_allowance_per_plan_and_the_month_in_india():
     from datetime import date, datetime, timezone
-    assert [quota.allowance(Ctx(plan=p)) for p in ("basic", "silver", "gold")] == [0, 50, 100]
-    assert quota.allowance(Ctx(plan="gold", role="admin")) == 100
+    assert [quota.allowance(Ctx(plan=p)) for p in ("basic", "silver", "gold")] == [0, 50, 500]   # a context with no plan key: its tier (Gold's 500 since 22 Dec)
+    assert quota.allowance(Ctx(plan="gold", role="admin")) == 1000      # task #875 (22 Dec 2026): an administrator counts as the top plan, Platinum
     assert quota.month_of(datetime(2026, 11, 30, 19, 0, tzinfo=timezone.utc)) == date(2026, 12, 1)    # 00:30 on 1 Dec in India
     assert quota.next_month(date(2026, 12, 1)) == date(2027, 1, 1)
     assert quota.status(5, 7, date(2026, 11, 1)) == {"limit": 5, "used": 5, "left": 0, "resets": "2026-12-01"}
@@ -268,23 +268,25 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
 
 @pg
 async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
-    enable(app, FakeClient([{"text": ["Answer 49."]}, {"text": ["Answer 50."]}]))
-    m = await signed_in(app, "s49@example.com", plan="equity")   # task #565: a one-area plan keeps Silver's 50 (a stored "silver" reads as Combined: 60)
+    # Task #875 (22 Dec 2026): the one-area plans have no written answers now (task #621's decision, enforced as 0), so the Silver-tier plan
+    # that has them, Combined (60), uses up its month here: the same path and the same checks, at 60.
+    enable(app, FakeClient([{"text": ["Answer 59."]}, {"text": ["Answer 60."]}]))
+    m = await signed_in(app, "s49@example.com", plan="combined")
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
-    async with app.state.store.pool.acquire() as conn:          # 48 already asked this month
-        await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 48)", uid, quota.month_of())
-    for n in (49, 50):
+    async with app.state.store.pool.acquire() as conn:          # 58 already asked this month
+        await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 58)", uid, quota.month_of())
+    for n in (59, 60):
         r, ev = await ask(m, f"Question number {n}?")
         assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
-        assert ev[0] == ("meta", {"limit": 50, "used": n, "left": 50 - n, "resets": ev[0][1]["resets"], "cached": False, "subject": {"kind": "general", "id": "all"}})
+        assert ev[0] == ("meta", {"limit": 60, "used": n, "left": 60 - n, "resets": ev[0][1]["resets"], "cached": False, "subject": {"kind": "general", "id": "all"}})
         assert ev[-1][0] == "done" and "not investment advice" in ev[-1][1]["disclaimer"]
     r, ev = await ask(m, "One more?")
     # task #771: the month's questions used up is not a dead end: FinLit's own data, no model, no question used, and when they renew
     text = "".join(d["text"] for e, d in ev if e == "text")
     assert r.status_code == 200 and ev[0][1]["left"] == 0 and ev[-1][0] == "done" and ev[-1][1]["reason"] == "allowance_used"
-    assert "all 50" in text and "Gold includes 100" in text and "renew on" in text and ev[-1][1]["counted"] is False
+    assert "all 60" in text and "Gold includes 500 a month." in text and "renew on" in text and ev[-1][1]["counted"] is False
     q = (await m.get("/api/ask/quota")).json()
-    assert (q["limit"], q["used"], q["left"]) == (50, 50, 0)
+    assert (q["limit"], q["used"], q["left"]) == (60, 60, 0)
 
 
 @pg
@@ -292,12 +294,12 @@ async def test_silver_and_gold_allowances(app):
     enable(app, FakeClient([]))
     s = await signed_in(app, "s50@example.com", plan="equity")   # task #565: a stored "silver" reads as Combined, which has 60
     g = await signed_in(app, "g100@example.com", plan="gold")
-    assert (await s.get("/api/ask/quota")).json()["limit"] == 50
-    assert (await g.get("/api/ask/quota")).json()["limit"] == 100
+    assert (await s.get("/api/ask/quota")).json()["limit"] == 0     # task #875: the one-area plans have no written answers (task #621's decision)
+    assert (await g.get("/api/ask/quota")).json()["limit"] == 500      # the owner, 22 Dec 2026 (task #875): Gold 500, Platinum 1000
     # task #565: a Platinum member was shown (and given) Gold's 100; the Plans page states 300 for Platinum and 60 for Combined
     p = await signed_in(app, "p300@example.com", plan="platinum")
     c = await signed_in(app, "c60@example.com", plan="combined")
-    assert (await p.get("/api/ask/quota")).json()["limit"] == 300
+    assert (await p.get("/api/ask/quota")).json()["limit"] == 1000
     assert (await c.get("/api/ask/quota")).json()["limit"] == 60
 
 
@@ -316,7 +318,7 @@ async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(
     m = await signed_in(app, "sum@example.com", plan="gold")
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
     q = (await m.get("/api/ask/quota")).json()
-    assert (q["limit"], q["left"]) == (100, 100) and q["summary"] == {"limit": 10, "used": 0, "left": 10, "resets": q["resets"]}
+    assert (q["limit"], q["left"]) == (500, 500) and q["summary"] == {"limit": 10, "used": 0, "left": 10, "resets": q["resets"]}
     r, ev = await summary(m)
     assert r.status_code == 200 and ev[0] == ("meta", {"limit": 10, "used": 1, "left": 9, "resets": q["resets"], "cached": False, "subject": {"kind": "company", "id": "RELIANCE"}})
     sent = client.calls[0]["messages"][-1]["content"]
@@ -334,7 +336,7 @@ async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(
     text = "".join(d["text"] for e, d in ev if e == "text")       # task #771: FinLit's own data, no model, nothing used (it was a 429)
     assert r.status_code == 200 and "all 10 AI summaries" in text and ev[-1][1]["reason"] == "allowance_used" and ev[-1][1]["counted"] is False
     _, ev = await ask(m, "What is ROE?")                                                                  # the questions are still there
-    assert ev[0][0] == "meta" and ev[0][1]["left"] == 99
+    assert ev[0][0] == "meta" and ev[0][1]["left"] == 499                          # Gold's 500 (the owner, 22 Dec 2026), one used
 
 
 @pg
@@ -415,14 +417,17 @@ async def test_the_ai_reads_data_as_the_member_so_a_plan_never_sees_more_than_on
 
 @pg
 async def test_personal_answers_are_never_cached(app):
+    # WRITER W1b (24 Dec 2026): account data stays home. A question about the member's own lists is answered on FinLit's own server (reason
+    # "own_data"), never by the writer; asked twice, the second answer is again the member's own, never a cached one.
     client = FakeClient([{"tools": [("get_my_watchlists", {})]}, {"text": ["You have no watchlists yet."]},
                          {"tools": [("get_my_watchlists", {})]}, {"text": ["You have no watchlists yet."]}])
     enable(app, client)
     m = await signed_in(app, "p@example.com", plan="silver")
     _, ev1 = await ask(m, "What is on my watchlist?")
     _, ev2 = await ask(m, "What is on my watchlist?")
-    assert ev2[0][1]["cached"] is False and len(client.calls) == 4
-    assert ("status", {"text": "Reading your watchlists"}) in ev1
+    assert ev2[0][1]["cached"] is False and client.calls == []
+    assert ev1[-1][1]["reason"] == ev2[-1][1]["reason"] == "own_data" and ev1[-1][1].get("cached") is not True
+    assert "".join(d["text"] for e, d in ev2 if e == "text").strip()
 
 
 # ------------------------------------------------------------------------------------------------------------------ the company page (rework, 18 Nov 2026)

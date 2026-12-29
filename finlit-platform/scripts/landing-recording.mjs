@@ -80,7 +80,8 @@ export const SITE = LIVE;   // pages are opened at the live address, so links an
 export async function prepare(ctx, theme, work, local, plan = "gold") {
   WORK = work; fs.mkdirSync(path.join(WORK, "cache"), { recursive: true });
   const base = local.replace(/\/$/, "");
-  await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); localStorage.setItem("finlit-cookie", "1"); sessionStorage.setItem("finlit-splash", "1"); } catch { /* none */ } }, theme);
+  await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); sessionStorage.setItem("finlit-splash", "1"); } catch { /* none */ }
+    Object.defineProperty(navigator, "globalPrivacyControl", { value: true }); }, theme);   // analytics declined (lib/analytics.ts), so no cookie banner
   await ctx.route((url) => url.hostname === "finlitventures.com", async (route) => {
     const req = route.request(), u = new URL(req.url()), p = u.pathname;
     if (!p.startsWith("/api/")) {
@@ -94,7 +95,8 @@ export async function prepare(ctx, theme, work, local, plan = "gold") {
         if (p === "/api/me/state") return json(route, req.method() === "GET" ? await memberState(route) : { ok: true });
         if (p === "/api/me/prefs") return json(route, {});
         if (p === "/api/forum/me") { const r = JSON.parse((await live(route, p)).body.toString());   // the live rules, as a member of the plan's board
-          return json(route, { ...r, signedIn: true, plan, board: plan, handle: "member", canPost: true }); }
+          const board = plan === "platinum" ? "gold" : plan;   // one board for Gold and Platinum (forum.board_of), so its name is never missing
+          return json(route, { ...r, signedIn: true, plan: board, board, handle: "member", canPost: true }); }
         if (p === "/api/screener/baskets" && req.method() === "GET") return json(route, { baskets: [], max: 100, plan });
         if (p === "/api/me/companies") return json(route, { companies: [] });
         if (p === "/api/alerts") return json(route, { alerts: [], limit: 100 });

@@ -302,6 +302,18 @@ export function inTableFilter(r: GroupRow, f: TableFilter, mine: Set<string>): b
 }
 export const boardDateLine = (b: Board) => b.date_label ?? b.date;
 
+const WEEKDAY_LONG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const sessionDay = (iso: string) => {
+  const d = new Date(iso + "T00:00:00Z");
+  return Number.isNaN(d.getTime()) ? iso : `${WEEKDAY_LONG[d.getUTCDay()]} ${d.getUTCDate()} ${MON_SHORT[d.getUTCMonth()]}`;
+};
+/** #898 (22 Dec 2026): the header's line while the board is a session behind the market's calendar ("Not yet updated for Monday 21 Dec; showing
+ *  the close of Friday 18 Dec."), else null (the usual line stays). No alarm and no advice: what it shows, and that the newer session is not in it yet. */
+export const behindLine = (b: Pick<Board, "date" | "latest_session"> | null | undefined): string | null =>
+  b?.date && b.latest_session && b.latest_session > b.date
+    ? `Not yet updated for ${sessionDay(b.latest_session)}; showing the close of ${sessionDay(b.date)}.` : null;
+
 // ------------------------------------------------------------------------------------------------ "Six months of every industry" (Full table, pack 06)
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "4 Sep", the pack's day format (browsers write "Sept" for some locales, so it is not left to them). */

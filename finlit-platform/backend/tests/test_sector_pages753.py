@@ -19,6 +19,7 @@ from finlit.results import quarter_info
 from finlit_technicals.industries import build_groups, canonical_names
 from test_auth import anon, app, new_client, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, store  # noqa: F401  (fixtures)
+from waits import settled, until
 
 SRC = Path(__file__).resolve().parents[1].parent / "docs" / "design" / "sector-pages-753" / "pack" / "reference" / "source"
 
@@ -583,11 +584,8 @@ async def test_h3_the_keeper_builds_the_model_before_a_visitor_asks(live, monkey
         return True
     task = asyncio.create_task(sector_api.pages_keeper(req.app, first=0, every=3600, active=visitors))
     try:
-        await asyncio.wait_for(built.wait(), 10)
-        for _ in range(100):
-            if sector_api._pages_memo.get("body"):
-                break
-            await asyncio.sleep(0.05)
+        await settled(built.wait())
+        await until(lambda: sector_api._pages_memo.get("body"), what="the pages kept")
         assert sector_api._pages_memo.get("body") and sector_api._pages_memo["last"] == LAST
     finally:
         task.cancel()

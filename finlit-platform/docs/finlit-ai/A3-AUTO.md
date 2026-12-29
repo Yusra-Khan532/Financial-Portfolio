@@ -125,6 +125,57 @@ Weekly, in the quiet hours:
 - A per-doc "questions answered" score on the panel and on the scorecard's coverage row; the weekly change posted on task #862. When the
   standard changes, the A3 sessions are told through the coordinator, so their reports gain the new aspects too.
 
+### Statements in the fact file (the coordinator, 21 Dec 2026: the owner's depth rule)
+`scripts/deep_report_facts.py` now carries, for each company in `results_top`, its stored yearly balance sheet and cash flow (`statements`:
+the last five fiscal years with their year ends, every row FinLit's statements hold, ₹ crore, from the same batch call that already gives the
+results, so no new request), and a few figures worked out from those rows only (capex as a share of revenue; not for a lender: cash
+conversion, net debt, receivable and inventory days). The KPI registry's per-company rows (each figure with its document, page and date) were
+already in `kpis`. The audit accepts any number in the fact file, so a figure from these fields passes as a results figure does and a figure
+in no field still fails (`tests/test_a3auto_862_statements.py`). Existing files take the block with `--refresh statements`, which keeps
+every other figure, price and date. Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
+the capex plausibility rule (A3-odd's, adopted 22 Dec 2026 for the builder and every writer, refined the same day): with both fixed assets
+and capital work in progress stored, capex larger than their sum by ₹10 Cr or more; where either is not stored (557 of the first 995
+overshoots had no CWIP row: plants under construction), capex larger than revenue; and capex of 0 (under 1% of the investing outflow) while
+that outflow is over 1% of revenue. Capex above revenue is no general test (renewable builders). On all 3,046 stored companies it withholds
+964 of 12,957 capex rows (7.4%: 299 assets, 174 revenue fallback, 491 nil), every known fault (Hero, Mphasis, Berger FY26, SUMICHEM every
+year, ZF CV FY22/FY24, OIL FY26, Sona FY22, Star Health) and keeps Reliance, IOC, Cummins, UltraTech FY22, Adani Green, NTPC Green, Acme,
+SJVN, KPI Green and GIPCL; a year ending in another month than the company's usual one is a changed period
+(`periods`) whose revenue ratios are withheld (Siemens, Ambuja FY22); net debt is against cash only (`net_debt_cash_only`) and a missing
+borrowings row is not stated, never zero (Infosys). About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
+never on the server.
+
+The pipeline's reports show them: the balance sheets section gains a table of each company's cash from operations, capital spending, free
+cash flow, capex over revenue and (not for a lender) cash conversion, and a table of receivable and inventory days, net debt and borrowings,
+each for its latest fiscal year, every figure the fact file's own (`sections._statement_blocks`). They cover the capex and working-capital
+aspects, the third and seventh most often missing in the first coverage run.
+
+### Rupee, rates, commodities, schemes and tax in the fact file (the coordinator, 21 Dec 2026)
+- `macro_of()` (`macro`): the rupee, the repo rate, the real rate, the reserves and credit growth, each with its latest dated value, the value
+  a year before and the change (points for a rate, % for a level), from FinLit's macro page (`/api/macro`), with each series' source; plus the
+  group's own commodity series from one code table (`COMMODITIES`: Brent, natural gas, copper, aluminium, each industry with why), never a
+  guess: an industry whose main input is not a stored series (cement, power, autos: coal, petcoke, steel) gets none.
+- `schemes_of()` (`schemes`): the central schemes whose industries include the group, from FinLit's scheme table (`/api/schemes`), an outlay
+  or period only with the release that states it. The live table was empty on 21 Dec 2026 (0 schemes, never read), so every file says so.
+- `statements_of()` adds each company's finance costs and its effective tax rate (tax over profit before tax), blank with the reason for a
+  loss, a nil profit or a tax credit.
+- Reachable, by the 21 Dec coverage run: currency and rates 128 reports (+256 questions), taxes 127 (+254, the companies' rates; the duties
+  themselves are not stored), energy and inputs 21 of 157 (+42: only the industries the table maps), schemes 0 until the table is filled.
+  Refresh an existing file with `--refresh macro,schemes,statements`.
+
+### The measure, built (21 Dec 2026)
+`learn/autowrite/coverage.py` scores every deep report Learn serves: the standard's questions for each applicable aspect (task #871's
+`aspect_meta.META`), answered when the aspect is covered with its evidence (the audit's own rule), and the question bank (596) counted by
+bucket. Each gap is a fact (the fact builder adds it), a rewrite (the writer's text was held or not written) or unaccounted (the audit
+already fails it). The Console panel shows the totals (`coverage`, kept an hour); `scripts/deep_coverage.py --out ... [--before ...]` is
+the weekly run, whose lines are posted on task #862.
+
+First run, 21 Dec 2026, 205 deep reports: 14,314 of 19,142 of the standard's questions answered (74.8%); every gap (2,414) is a fact, none a
+rewrite or unaccounted. The facts most often missing: insider and SAST trades (205 reports), ESG disclosures (192), working capital and
+cash conversion (173), energy, labour and logistics (157), organised against unorganised (153), government schemes (144), unit economics
+(143), capital spending (140), currency and interest rates (128), taxes and duties (127). Bank buckets no aspect answers: ALT 18, BND 24,
+CTY 35, EST 20, ETF 17, TRD 23 (bonds, countries, real estate, ETFs, trading and alternatives: not industry topics, so no new aspect is
+proposed for them).
+
 ## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
 "Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
 fairly free. So the job can be done there to update the documents, deep reports."
@@ -146,7 +197,7 @@ fairly free. So the job can be done there to update the documents, deep reports.
   which other jobs run (the weekly ones, the backups). The job's weight and batch size are set from those numbers, recorded here and on task
   #862. Measured below on Monday 21 Dec 2026; a Saturday night and a Sunday are still to be read.
 
-### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 20:47 IST, 33 reads; from 14:03 to
+### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 23:49 IST, 38 reads; from 14:03 to
 16:46 about one read an hour, where a read failed or the reader was re-armed)
 Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 Dec 2026 is a Monday, a market day (the market opens at
 09:15 IST). The readings are unchanged; what they say about Sunday is withdrawn below.
@@ -185,18 +236,23 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 | 19:47 | 221 | 1108 | 0.59 | 226 | world-cluster |
 | 20:17 | 231 | 1379 | 1.76 | 380 | learn-docs |
 | 20:47 | 215 | 1453 | 0.55 | 380 | none |
+| 21:18 | 180 | 1098 | 0.42 | 380 | none |
+| 21:48 | 362 | 1482 | 0.60 | 380 | none |
+| 22:18 | 172 | 1314 | 0.87 | 380 | none |
+| 23:19 | 161 | 1293 | 0.25 | 380 | finedge-capture |
+| 23:49 | 270 | 1445 | 1.11 | 380 | finedge-capture |
 
-- Free memory 162 to 526 MB (median 270); the host's own recent samples went as low as 86 MB (04:01) and 93 MB
+- Free memory 161 to 526 MB (median 269.5); the host's own recent samples went as low as 86 MB (04:01) and 93 MB
   (18:16). Swap in use 0.9 to 1.6 GB all morning and up to 2.1 GB at 16:46 (filing-day, load 6.7). The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, read 426
   MB from 11:03 to 14:03, and 168 to 226 MB after.
 - A weekday morning is busy: discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles, news-sentiment,
-  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day, ipo-prices and, in the evening, presets, mf-screen, world-cluster and learn-docs, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
+  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day, ipo-prices and, in the evening, presets, mf-screen, world-cluster, learn-docs and, from 23:19, finedge-capture, one at a time; the quiet gap 21:30 to 23:00 IST ran no job (172 to 362 MB free), with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
   Sunday; the earlier line "Sunday is not idle" is withdrawn.
 - Not measured: a Saturday night 23:00 to 01:00 IST (the job's own window) and a Sunday. The next ones are Saturday 26 and Sunday 27 Dec
   2026; they are read the same way and added here and on task #862 before the job's weight is changed.
 - **What this sets.** The server never writes prose (the runner does), so the job's server part is one GitHub call on Saturday night and, when
-  the results come back, the checks one report at a time (0.3 s and 75 MB a report, measured 20 Dec), under the lowest free memory seen (162
-  MB at a 30-minute read, on a weekday morning, which is busier than a Sunday is expected to be). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
+  the results come back, the checks one report at a time (0.3 s and 75 MB a report, measured 20 Dec), under the lowest free memory seen (161
+  MB at a 30-minute read, 23:19 on a weekday with finedge-capture running; a Sunday is expected to be quieter). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
   checked one by one inside the results write, never side by side. The heavy first runs (embedding many published reports) stay in the
   Sunday 21:30 to 23:00 IST gap, in batches that resume, until a Sunday is measured.
 
@@ -219,6 +275,16 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 - `offload-deep-writer.yml` (Actions, the fallback; 355 minutes, under the 6-hour limit) and the model pin in `deep_writer.MODEL` (Qwen3 4B,
   Q4_K_M, revision bc640142, SHA-256 7485fe6f…fdf5); on Kaggle's GPU `OFFLOAD_GPU_LAYERS=-1` puts every layer on the GPU (the Kaggle notebook
   of F6 runs `client deep-writer --runner kaggle`; the team sets it up once, as for F6).
+- **The Kaggle route, set up once by the team** (22 Dec 2026: no notebook existed, so the first shadow run on Sat 26 Dec goes on Actions, about
+  2 reports a run). `world/offload/runners/kaggle_notebook.py` runs the deep writer since this change: with `OFFLOAD_TASK=deep-writer` it checks
+  out the backend's `finlit` and `scripts` (as the Actions workflow), installs the model runner, built for CUDA when a GPU is present, and puts
+  every layer on the GPU (`OFFLOAD_GPU_LAYERS=-1`). Steps on kaggle.com: (1) a new notebook, one code cell with the file's text; (2) Settings >
+  Accelerator: a GPU (T4 or P100); Settings > Internet: on; (3) Add-ons > Secrets: `OFFLOAD_SECRET` (the owner enters it; the same value as the
+  server's `/opt/finlit/.env.aws` and the repository's Actions secret; never in chat or in the repository) and `OFFLOAD_TASK` = `deep-writer`;
+  (4) Run all, at any time outside the Saturday 23:00 IST to 01:00 IST Actions run. The server makes the export when it is asked, from the docs
+  not yet written at that moment (rewrites due, the queue, up to 3 shadow docs), so a Kaggle run writes those and Saturday's run takes the next
+  ones; two runs at the same moment would be given the same docs. The notebook's output shows counts only. Parallel runs: the contract gives one export and one result per run id (a second post is a
+  duplicate), so three runners side by side would write the same docs; sharding the export is a later change.
 - Hooks for the upgrade layers (UPGRADE-PLAN.md, the coordinator 15:08 UTC): each aspect is its own slot or code block, so a new aspect
   (#871, #872) or a per-company KPI table (#887) arrives as a new section block, not a rewrite; charts, Key highlights and filing-page links
   (#890) attach to the code-filled blocks, and figures carry document and page wherever the fact file gives them (the KPI table already does).
@@ -252,6 +318,15 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   the method with their reasons until the fact file carries their data. Measured on the 85 fact files: no new audit error; highlights
   covered in 85, named mid-size in 61 (24 have no company beyond the snapshots), the KPI table in 2 (the others' registry rows are not
   filed yet).
+- **One handle per aspect (UPGRADE-PLAN L3, step c/f; 21 Dec 2026).** Every writer slot is the place for one aspect at most
+  (`sections.one_per_aspect`): the numbered drivers and risks take one aspect each, and a slot that carried several keeps its id, fallback
+  and first aspect while the rest become slots of their own (`<section>.<aspect>`), the least words shared out so each section keeps its floor, while each slot keeps the old slot's most, so a section can only grow (5,000
+  words is a floor, never a cap).
+  When the report is assembled, a slot that passed covers its aspect with its own text's evidence (its first sentence with a figure); a held
+  or unwritten slot owes it, with the reason, named word for word in the method's list. A new aspect is therefore a new slot, never a
+  rewrite. Measured on all 205 fact files in the tree: the aspect check's errors went from 3,107 (every writer aspect unaccounted) to 0,
+  with nothing written and with every slot written (then 7,685 aspects covered and 2,628 owed with their reasons). (The 3,107 quoted in
+  #2040 was this same count over all 205 files, not 85.)
 - **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
   (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
   redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs; 95 once every even rank went to the hand writers).
@@ -260,6 +335,24 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 - **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer
   counts a name inside a handle's id (`{{c.HDFCBANK.pe}}`) as the sentence naming that company; before, another bank's sentence could carry
   HDFC Bank's figure unheld (a test shows the old code missed it).
+
+### Lenders other than banks (the coordinator's launch fix, 22 Dec 2026)
+
+A3-odd-2 found 243 operating margins of 67-97% for lenders in 7 live reports (housing finance, finance, NBFC, financial institution, financial
+services at sector and macro level, microfinance). Two causes. First, the reports were stored before #1845, so their figures were still on the old
+basis, with interest added back; C2's #2179 restates those on read. Second, the fact builder marked only banks as lenders. Since this change
+`scripts/deep_report_facts.py lender_by` also marks a company whose NSE basic industry is Non Banking Financial Company (NBFC), Housing Finance
+Company, Financial Institution or Microfinance Institutions. Investment Company, Holding Company and Other Financial Services are mixed, so the
+industry name alone never marks them. Each results item says why it is marked (`lender_by`), and its operating margin is taken over total income,
+as the site does for a lender (snapshot `_opm`). The site's own test (summary `iqInputs.lender`) is used whenever the stored financials carry it
+(`lender`, or `meta.lender`; C2's addition on #2179 serves it as `lenders: {SYMBOL: {lender}}` beside the batch financials, and
+`fetch_financials_all` copies it onto each company). On 22 Dec 2026 no public batch route carried it: the batch financials have no flag, and the screener list drops
+`is_bank` at the public level.
+
+Measured on the stored financials of 21 Dec 2026, with #2179's restatement applied: in the 7 reports the lenders above 50% go from 45 to 7. Five of
+those (four companies: Authum Investment is in two reports) are real figures after interest, each matching the company's own profit before tax (latest quarter: Aptus Value Housing 52%, Authum
+Investment 74%, IFCI 58%, Tourism Finance 58%). The other two are micro-caps with quarterly revenue under ₹1 Cr. So the check after the rebuild is
+that every lender's operating profit is after interest, not a blanket ceiling of 50%.
 
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.

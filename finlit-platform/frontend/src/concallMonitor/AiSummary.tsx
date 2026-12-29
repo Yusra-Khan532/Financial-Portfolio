@@ -84,16 +84,17 @@ function SummaryView({ c, mine, onHide }: { c: DeckCall; mine: boolean; onHide: 
           <Icon name="download" size={16} />{pdf === "busy" ? "Preparing the PDF…" : "Download AI summary"}</button>
         <span className="cdw-dl__note">{pdf === "failed" ? "The PDF could not be made just now; try again." : "PDF · The whole summary with its page references"}</span>
       </div>
-      <div className={"cdw-redo" + (redo === "ask" ? " is-ask" : "")} role="group" aria-label="Write this summary again">{redo === "busy" ? <span className="cdw-redo__q" role="status">Writing a new summary…</span>
+      {s.local ? null : <div className={"cdw-redo" + (redo === "ask" ? " is-ask" : "")} role="group" aria-label="Write this summary again">{redo === "busy" ? <span className="cdw-redo__q" role="status">Writing a new summary…</span>
         : redo === "ask" ? <><span className="cdw-redo__q">A new summary uses one of your {s.limit} this month ({s.left} left) and replaces this one.</span>
             <span className="cdw-redo__acts"><button type="button" className="cdw-btn cdw-btn--sm cdw-btn--primary" onClick={writeAgain}><Icon name="refresh" size={16} />Write it again</button>
               <button type="button" className="cdw-btn cdw-btn--sm" onClick={() => setRedo("")}>Keep this one</button></span></>
         : redo ? <span className="cdw-redo__q" role="note">{redo}</span>
-        : <><span className="cdw-redo__q">Not satisfied with it?</span><button type="button" className="cdw-btn cdw-btn--sm" onClick={() => setRedo("ask")}><Icon name="refresh" size={16} />Write it again</button></>}</div>
-      <p className="cdw-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
+        : <><span className="cdw-redo__q">Not satisfied with it?</span><button type="button" className="cdw-btn cdw-btn--sm" onClick={() => setRedo("ask")}><Icon name="refresh" size={16} />Write it again</button></>}</div>}
+      {s.local ? <p className="cdw-src">{s.note || "Written by FinLit's own rules from the company's own sentences; no AI model wrote it."}</p>
+      : <p className="cdw-src">Written by FinLit AI from the {s.source === "transcript" ? "call's transcript" : "investor presentation (no transcript filed yet)"}
         {s.rewritten ? " · Rewritten in the new, fuller form; none of your summaries was used"
           : s.again ? ` · Written again at your request · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`
-          : s.cached ? " · Opened free (written earlier)" : ` · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`}</p>
+          : s.cached ? " · Opened free (written earlier)" : ` · ${capFirst(s.used)} of ${s.limit} AI summaries used this month`}</p>}
       <p className="cdw-disc">{s.disclaimer}</p>
       <AiFeedback surface="concall_summary" refKey={link} text={s.text} label="this summary" />
     </div>);

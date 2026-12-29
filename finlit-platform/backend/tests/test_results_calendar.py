@@ -123,3 +123,39 @@ async def test_a_slow_quarter_build_answers_busy_and_carries_on_in_the_backgroun
             await asyncio.sleep(0.05)
         assert ok.status_code == 200 and ok.json()["days"]
         assert not R._cal_jobs                         # finished builds are not kept
+
+
+@pytest.mark.integration
+async def test_the_warm_up_waits_for_the_quarters_so_the_first_visitor_gets_the_calendar(app, seeded, monkeypatch):  # noqa: F811
+    """23 Dec 2026: 22 answers of 503 at the times of version switches. The warm-up asked the address itself, which gives up after CAL_WAIT_S, and the
+    new version then said it was ready with the quarter still being built. warm_calendar waits for the build, and visitors share that one build."""
+    import asyncio
+
+    real, calls = R.get_entry, []
+
+    async def slow(store, qk, force=False):
+        calls.append(qk)
+        await asyncio.sleep(0.4)
+        return await real(store, qk, force)
+
+    monkeypatch.setattr(R, "get_entry", slow)
+    monkeypatch.setattr(R, "CAL_WAIT_S", 0.05)          # a visitor (and the old warm-up) gives up long before the build is done
+    when, st = seeded["when"], app.state.store
+    span = (when - timedelta(days=10), when + timedelta(days=10))
+    assert await R.warm_calendar(st, [span], wait_s=0.05) is False      # said plainly when the build takes longer ...
+    n = len(calls)
+    assert await R.warm_calendar(st, [span], wait_s=20) is True and len(calls) == n        # ... and it goes on: the same build, not a second one
+    assert not R._cal_jobs                                                                    # let go once it ends, though no request took it
+    monkeypatch.setattr(R, "get_entry", real)
+    async with new_client(app) as anon:
+        r = await anon.get(f"/api/results/calendar?from={span[0].isoformat()}&to={span[1].isoformat()}")
+        assert r.status_code == 200 and r.json()["days"]
+
+
+def test_the_start_waits_for_the_calendar_before_it_asks_for_it():
+    from pathlib import Path
+    src = (Path(R.__file__).parent / "api.py").read_text(encoding="utf-8")
+    body = src[src.index("async def start_warm_ups"):src.index("gc_tasks: list")]
+    assert body.index("warm_calendar(") < body.index("calendar_paths(today)") and "warm_list(" not in body
+    from finlit import ready
+    assert R.WARM_CALENDAR_S < ready.Readiness(max_s=None).max_s          # a slow build never holds the start past its cap

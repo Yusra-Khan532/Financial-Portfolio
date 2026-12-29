@@ -1,6 +1,7 @@
 import asyncio
 
 from finlit import worker
+from waits import until
 
 
 class StubRedis:
@@ -72,10 +73,7 @@ async def test_one_flag_drains_the_whole_backlog(monkeypatch):
     store.invalidate_search = nothing
     task = asyncio.create_task(worker.drain_queue(None, store, loop=True, idle_seconds=0.01, lanes=2))
     store.redis.flag = True                  # one visitor opens one company
-    for _ in range(200):
-        if not store.queue and len(built) == 10:
-            break
-        await asyncio.sleep(0.01)
+    await until(lambda: not store.queue and len(built) == 10, step=0.01, what="the queue drained")
     task.cancel()
     assert built[0] == "AVANTEL"             # the newest request (the visitor's) first
     assert sorted(built) == sorted([f"OLD{i}" for i in range(9)] + ["AVANTEL"]) and not store.queue

@@ -56,13 +56,32 @@ def test_the_committed_timings_balance_the_shards():
     # test_mcp_crawler_page_665.py after the timings were taken, and this check turned every PR red). The plan reads only the files that exist,
     # so such a name is ignored rather than failed on (test_every_test_file_runs_in_exactly_one_shard checks what runs); `merge` drops it at the
     # next refresh.
-    loads = [ci_shards.planned_seconds(shard, timings) for shard in ci_shards.plan(files, timings, 4)]
+    loads = ci_shards.shard_seconds(ci_shards.plan(files, timings, 4), timings)      # shard 0 at its verify-mode speed
     assert max(loads) <= 1.05 * sum(loads) / 4
 
 
 def test_merge_averages_with_the_kept_time_keeps_unmeasured_ones_and_drops_removed_files(tmp_path):
-    fresh = tmp_path / "timings-0.json"
+    fresh = tmp_path / "timings-1.json"                     # a shard other than 0 (shard 0's times are scaled: the test below)
     fresh.write_text(json.dumps({"tests/test_a.py": 12.0, "tests/test_new.py": 7.04}))
     merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py", "tests/test_new.py"],
                              {"tests/test_a.py": 2.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
     assert merged == {"tests/test_a.py": 7.0, "tests/test_b.py": 2.0, "tests/test_new.py": 7.0}
+
+
+def test_shard_0_gets_less_work_because_it_runs_in_verify_mode():
+    files = [f"tests/test_{i:03d}.py" for i in range(400)]
+    timings = {f: 10.0 + (i % 7) for i, f in enumerate(files)}
+    shards = ci_shards.plan(files, timings, 4)
+    raw = [ci_shards.planned_seconds(s, timings) for s in shards]
+    assert raw[0] < min(raw[1:])                                                       # less work on shard 0 ...
+    weighted = ci_shards.shard_seconds(shards, timings)
+    assert max(weighted) - min(weighted) <= 2 * 17 * ci_shards.SHARD0_SLOWER             # ... the same time once it is counted slower
+    assert sorted(f for s in shards for f in s) == files
+    assert ci_shards.plan(files, timings, 4, slow0=1.0) != shards                       # the factor changes the plan
+
+
+def test_merge_keeps_shard_0_times_at_the_other_shards_speed(tmp_path):
+    (tmp_path / "timings-0.json").write_text(json.dumps({"tests/test_a.py": 120.0}))
+    (tmp_path / "timings-1.json").write_text(json.dumps({"tests/test_b.py": 100.0}))
+    merged = ci_shards.merge([str(tmp_path / "timings-0.json"), str(tmp_path / "timings-1.json")], ["tests/test_a.py", "tests/test_b.py"], {})
+    assert merged == {"tests/test_a.py": round(120.0 / ci_shards.SHARD0_SLOWER, 1), "tests/test_b.py": 100.0}

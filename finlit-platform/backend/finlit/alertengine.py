@@ -13,8 +13,10 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 from .analytics.indicators import ema, rsi
-from . import mailpolicy, member_mail
+from . import corrected_alerts, mailpolicy, member_mail
 from .auth.mailer import Mailer
+from .feed import shown_title
+from .normalize.sanity import total_only_of, with_no_sales
 
 log = logging.getLogger("finlit.alertengine")
 
@@ -63,10 +65,9 @@ METRICS: Dict[str, M] = {
     # task #272: a filing Discover sorts as one of its eight kinds (order win, capacity, ...), for one stock or a whole list (filingalerts.py)
     "discover_filing": dict(label="A filing Discover sorts as…", unit="", live=False, tier="silver", ops=("event",)),
 }
-# the parts of the stored financials and ownership reports the alerts read, cut inside the database (a full report is ~40 KB, this ~1 KB)
-SNAP_SQL = ("SELECT symbol, section, CASE WHEN section = 'financials' THEN jsonb_build_object('quarterly', jsonb_build_object('pl', jsonb_build_object("
-            "'rows', jsonb_build_object('net_profit', j #> '{quarterly,pl,rows,net_profit}', 'revenue', j #> '{quarterly,pl,rows,revenue}'), "
-            "'periods', j #> '{quarterly,pl,periods}', 'periodEnds', j #> '{quarterly,pl,periodEnds}')))::text "
+# the parts of the stored financials and ownership reports the alerts read, cut inside the database (a full report is ~40 KB, this ~2 KB: the
+# whole quarterly table, because whether its first line is a revenue is told by its other lines, task #944)
+SNAP_SQL = ("SELECT symbol, section, CASE WHEN section = 'financials' THEN jsonb_build_object('quarterly', jsonb_build_object('pl', j #> '{quarterly,pl}'))::text "
             "ELSE jsonb_build_object('series', jsonb_build_object('promoters', j #> '{series,promoters}', 'fii', j #> '{series,fii}'))::text END AS body "
             "FROM (SELECT symbol, section, statement, body::jsonb AS j FROM snapshots WHERE symbol = ANY($1::text[]) AND section IN ('financials', 'ownership')) x "
             "ORDER BY (statement = 'consolidated') DESC")
@@ -120,12 +121,12 @@ GAP_TEXT = "The anticipated difference between revenue and profit is >= {limit} 
 
 def quarter_gap(rows: Dict[str, Any]) -> Optional[Dict[str, float]]:
     """Revenue growth against net-profit growth, latest quarter over the same quarter a year earlier (the newest result is the last entry).
-    Needs five quarters and a positive base for both, since a growth rate on a loss or zero is meaningless. gap is the absolute difference in points."""
+    Needs five quarters and a positive base for both and a revenue above zero, since a growth rate on a loss or zero is meaningless. gap is the absolute difference in points."""
     rev, prof = rows.get("revenue") or [], rows.get("net_profit") or []
     if len(rev) < 5 or len(prof) < 5:
         return None
     r1, r0, p1, p0 = rev[-1], rev[-5], prof[-1], prof[-5]
-    if None in (r1, r0, p1, p0) or r0 <= 0 or p0 <= 0:
+    if None in (r1, r0, p1, p0) or r0 <= 0 or p0 <= 0 or r1 <= 0:   # task #940: a quarter without revenue has no growth
         return None
     rg, pg = (r1 / r0 - 1) * 100, (p1 / p0 - 1) * 100
     return {"gap": round(abs(rg - pg), 2), "rev": round(rg, 1), "profit": round(pg, 1)}
@@ -172,6 +173,8 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
                                   "ORDER BY symbol, (statement = 'consolidated') DESC, generated_at DESC", symbols):
             out[r["symbol"]]["prism_final"] = round(float(r["final"]), 2) if r["final"] is not None and r["status"] != "NOT RATED" else None
     if needed & TECH:
+        from .capmove import jumped
+        from .settled_shares import covers
         bars: Dict[str, List[Any]] = {}
         for r in await conn.fetch("SELECT symbol, close, high, low, volume FROM price_daily WHERE symbol = ANY($1::text[]) AND day > current_date - 420 ORDER BY symbol, day", symbols):
             bars.setdefault(r["symbol"], []).append(r)
@@ -183,6 +186,8 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
             year = rows[-252:]
             hi = max(float(r["high"] if r["high"] is not None else r["close"]) for r in year)
             lo = min(float(r["low"] if r["low"] is not None else r["close"]) for r in year)
+            if covers(s) and any(jumped(a, b) for a, b in zip(closes[-252:], closes[-252:][1:])):       # task #935: a bonus or split these stored prices do not have yet
+                hi = None
             vols = [r["volume"] for r in rows[-21:-1] if r["volume"]]
             out[s].update({
                 "rsi14": round(r14, 2) if r14 is not None else None,
@@ -203,13 +208,17 @@ async def load_values(conn, symbols: List[str], needed: set) -> Dict[str, Dict[s
             except ValueError:
                 continue
             if r["section"] == "financials":
-                rows = ((body.get("quarterly") or {}).get("pl") or {}).get("rows") or {}
+                qpl = with_no_sales((body.get("quarterly") or {}).get("pl") or {})
+                rows = qpl.get("rows") or {}
                 for key, col in (("net_profit", "q_net_profit"), ("revenue", "q_revenue")):
                     vals = [x for x in rows.get(key) or [] if x is not None]
                     out[r["symbol"]][col] = float(vals[-1]) if vals else None
+                if (qpl.get("periods") or [None])[-1] in total_only_of(qpl):     # its revenue is not known: never an older quarter's in its place
+                    out[r["symbol"]]["q_revenue"] = None
+                out[r["symbol"]]["_wrong"] = corrected_alerts.wrong_values(qpl, quarter_gap)
                 g = quarter_gap(rows)
                 if g:
-                    qpl = (body.get("quarterly") or {}).get("pl") or {}
+                    g["table"] = qpl
                     g["period"] = (qpl.get("periods") or [None])[-1]
                     g["end"] = (qpl.get("periodEnds") or [None])[-1]
                 out[r["symbol"]]["rev_profit_gap"] = g["gap"] if g else None
@@ -308,6 +317,7 @@ async def auto_profit_gap(pool, mailer: Mailer, site_url: str, today: Optional[d
         if not symbols:
             return 0
         values = await load_values(conn, symbols, {"rev_profit_gap"})
+        notes = await corrected_alerts.filing_notes(conn, [s for s, v in values.items() if (v.get("_gap_detail") or {}).get("gap", 0) >= AUTO_GAP_LIMIT])
         for u in users:
             prefs = json.loads(u["prefs"]) if isinstance(u["prefs"], str) else (u["prefs"] or {})
             if prefs.get("profitGap") is False:
@@ -327,7 +337,7 @@ async def auto_profit_gap(pool, mailer: Mailer, site_url: str, today: Optional[d
                 try:
                     fresh = await conn.fetchval("INSERT INTO auto_alert_sent (user_id, symbol, kind, period) VALUES ($1, $2, 'profit_gap', $3) ON CONFLICT DO NOTHING RETURNING 1",
                                                 u["id"], sym, str(d["period"]))
-                    if not fresh:
+                    if not fresh or corrected_alerts.corrected({**(d.get("table") or {}), "period": "quarterly"}, notes.get(sym)):
                         continue
                     title, body = headline({"symbol": sym, "metric": "rev_profit_gap", "op": "above", "value": AUTO_GAP_LIMIT}, d["gap"], d)
                     await deliver(conn, mailer, site_url, {"id": u["id"], "email": u["email"], "prefs": u["prefs"]},
@@ -374,8 +384,9 @@ async def evaluate(pool, mailer: Mailer, site_url: str, kind: str = "all") -> in
                     if hits:
                         h = hits[0]
                         more = f" (+{len(hits) - 1} more)" if len(hits) > 1 else ""
-                        title = f"{a['symbol']} – {h['title']}{more}"
-                        body = f"{METRICS[a['metric']]['label']}: {h['title']} ({h['category'] or 'update'}, {h['item_date']})."
+                        name = shown_title(h["title"], h["category"])
+                        title = f"{a['symbol']} – {name}{more}"
+                        body = f"{METRICS[a['metric']]['label']}: {name} ({h['category'] or 'update'}, {h['item_date']})."
                         await deliver(conn, mailer, site_url, user, a, title, body, link)
                         fired += 1
                     await conn.execute("UPDATE alerts SET last_value = $2, last_checked = now(), fired_count = fired_count + $3, "
@@ -383,6 +394,11 @@ async def evaluate(pool, mailer: Mailer, site_url: str, kind: str = "all") -> in
                                        a["id"], top, 1 if hits else 0)
                     continue
                 v = values.get(a["symbol"], {}).get(a["metric"])
+                wrong = (values.get(a["symbol"], {}).get("_wrong") or {}).get(a["metric"]) or []
+                if corrected_alerts.was_wrong(a["last_value"], v, wrong):     # tasks #940, #944: FinLit's figure was corrected; nothing happened at the company
+                    side = None if v is None else (v >= float(a["value"]) if a["op"] == "above" else v <= float(a["value"]))
+                    await conn.execute("UPDATE alerts SET met = $2, last_value = $3, last_checked = now() WHERE id = $1", a["id"], side, v)
+                    continue
                 if v is None:
                     await conn.execute("UPDATE alerts SET last_checked = now() WHERE id = $1", a["id"])
                     continue

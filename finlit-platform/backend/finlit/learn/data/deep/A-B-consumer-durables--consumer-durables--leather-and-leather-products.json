@@ -1,0 +1,563 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--leather-and-leather-products",
+ "path": "/learn/sectors/consumer-durables/consumer-durables/leather-and-leather-products",
+ "title": "Leather And Leather Products",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed tanneries and makers of leather goods, gloves, garments, shoes and artificial leather earn over hide costs, what their Jul–Sep 2026 results, margins, debt and valuations show, and which results FinLit had not stored, from FinLit data and filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-consumer-durables--consumer-durables--leather-and-leather-products.json",
+ "type": "full",
+ "questions": [
+  "How did Bhartiya International and Superhouse do in Jul–Sep 2026?",
+  "Why are Mayur Uniquoters and Mirza International missing from the totals?",
+  "How thin are leather makers' margins?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">11</span> listed leather companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,734</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Bhartiya International's Jul–Sep 2026 revenue rose 26.9% to ₹507 Cr, and the results of 4 of the 6 companies worth ₹100 Cr or more were not stored.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">11</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,734</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a>, a maker of artificial leather, holds <span class=\"lv\" data-lv=\"c:MAYURUNIQ:share_of_value_pct:1\">43.3</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> <span class=\"lv\" data-lv=\"c:BIL:share_of_value_pct:1\">23.0</span>%.</span></li><li><b>Results.</b> <span>Bhartiya International's revenue rose 26.9% to ₹507 Cr in Jul–Sep 2026 and its net profit attributable to shareholders 124.7% to ₹22 Cr; Superhouse's revenue rose 4.9% to ₹199 Cr and its net profit 56.7% to ₹6.7 Cr.</span></li><li><b>Five companies' sums.</b> <span>The 5 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹744.6 Cr, up 17.0% on a year earlier, and net profit of ₹30.3 Cr, up 98.0%; profit grew at 3, fell at 1 and 1 was in a loss.</span></li><li><b>Not stored.</b> <span>The results of Mayur Uniquoters, Kothari Industrial Corporation, Mirza International and Super Tannery, 4 of the 6 companies worth ₹100 Cr or more, were not stored in FinLit's data when this report was built, so the sums above leave them out.</span></li><li><b>Margins.</b> <span>The 5 companies' combined operating margin was 8.9% in Jul–Sep 2026 against 8.3% a year earlier; Bhartiya International's was 10.0% and Superhouse's 7.8%.</span></li><li><b>Exports.</b> <span>India's goods exports reached a record $49.47 billion in October 2026, the Ministry of Commerce reported; leather makers sell mostly to Europe and the US, FinLit's Quick view of 11 Dec 2026 notes.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+29.2</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 255
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">11</span> listed companies tan leather or make leather goods, gloves, garments, shoes and artificial leather, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,734</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">94.9</span>% of that value (prices of 21 Dec 2026).",
+   "body_html": "<p>The leather industry turns hides and skins, a by-product of the meat industry, into finished leather in tanneries, and then cuts and stitches it into shoes, bags, belts, gloves and garments, mostly for export to Europe and the US, FinLit's Quick view of 11 Dec 2026 explains. Tanning uses chemicals and water and needs effluent treatment; cutting and stitching are labour-intensive. India's leather industry is clustered in Kanpur, Agra, Chennai, Ambur and Kolkata. Branded shoe retailers such as Bata and Metro are classed under footwear, not here.</p><p><b>Who does what.</b> <a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a> calls itself the world's leading buffalo leather tannery, making leather for automotive and furniture upholstery, bags, belts, sporting goods and equestrian equipment, and bags, belts and equestrian goods itself, its site states. <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a>, based in Kanpur, makes finished leather, footwear (including safety footwear), leather accessories, leather and safety garments and riding products. <a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a> makes leather shoes for export. <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> makes leather outerwear, accessories and textile apparel and runs a leather finishing business, its group site states. <a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a> makes leather work, welding and driving gloves and leather welding garments. <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a> makes artificial (synthetic) leather and PVC vinyl for cars, footwear, furnishing and leather goods. <a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a> runs several divisions, among them fertilisers, drones and Kothari Footwear, its site lists. <a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a>, <a class=\"kd-lk2\" href=\"/stocks/531673\">Anka India</a>, <a class=\"kd-lk2\" href=\"/stocks/526431\">Welterman International</a> and <a class=\"kd-lk2\" href=\"/stocks/523242\">Nb Footwear</a> are smaller companies NSE also places here; FinLit's sources do not describe their products beyond their names.</p><p><b>The value chain.</b> Raw hides and skins come from the meat industry. Tanneries clean, tan and finish them into leather, using chemicals, water and effluent treatment. Makers cut and stitch finished leather into footwear, uppers, bags, belts, gloves and garments for European and US brands. Artificial leather makers such as Mayur Uniquoters coat fabric with PVC or PU instead, selling to car, shoe and furniture makers. Exports are paid in dollars and euros, so currency moves reach revenue directly. At KH Exports India, an unlisted exporter, full leather shoes were about 34% of its FY25 operating income and leather bags about 26%, with gloves, belts and small leather goods the rest (ICRA).</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">11</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,734</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Ranked by value, <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a> 43.3%, <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> 23.0% and <a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a> 17.8% lead, and the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">94.9</span>% (prices of 21 Dec 2026). <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">6</span> are worth ₹100 Cr or more; five are worth less than ₹100 Cr each.</p><p><b>Where it sits.</b> Leather And Leather Products is one of NSE's basic industries inside Consumer Durables. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-durables/consumer-durables?view=full\">Consumer Durables deep report</a> covers the whole industry and is not repeated here; shoe makers and retailers have their own <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-durables/consumer-durables/footwear\">Footwear report</a>. The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">11</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,734</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), are the leather part of that industry.</p><p><b>Listed and unlisted.</b> Many leather tanneries and exporters are private companies. Two of the largest, with figures on a source this report may use, are KH Exports India, a leather footwear and accessories exporter with 11 units in Tamil Nadu and operating income of ₹1,415.4 Cr in FY25, and Farida Shoes, a leather shoe exporter in Ambur with operating income of ₹314.6 Cr in FY26 (ICRA's rationales of 21 Nov 2025 and 7 Jul 2026). FinLit holds no official count of leather makers, listed and unlisted, so no share of the market is worked out; sums, shares of value and medians cover the listed companies only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">11</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">6,734</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies only</td></tr><tr><td>Bhartiya International's revenue</td><td>₹506.9 Cr</td><td>Jul–Sep 2026</td><td>+26.9% on a year earlier</td></tr><tr><td>Superhouse's revenue</td><td>₹199.4 Cr</td><td>Jul–Sep 2026</td><td>+4.9% on a year earlier</td></tr><tr><td>India's goods exports</td><td>$49.47 billion</td><td>Oct 2026</td><td>A record month (Ministry of Commerce)</td></tr><tr><td>Consumer durables output (IIP)</td><td>+21.4%</td><td>Oct 2026</td><td>Home demand (MoSPI)</td></tr><tr><td>Retail inflation (CPI)</td><td>6.09%</td><td>Oct 2026</td><td>Household budgets (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 580
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's goods exports reached a record $49.47 billion in October 2026; leather makers sell mostly to Europe and the US, and the 5 companies with five quarters of results raised Jul–Sep 2026 revenue 17.0% to ₹744.6 Cr.",
+   "body_html": "<p>Demand for Indian leather comes mostly from abroad: orders from European and US brands for shoes, bags, belts, gloves and garments, FinLit's Quick view of 11 Dec 2026 states. At home, car, furniture and footwear makers buy finished and artificial leather. FinLit holds no official series of India's leather exports, production or market size for this report: the commerce ministry's statistics site served only a page shell when it was written, so no official leather export figure is given here.</p><p><b>Exports overall.</b> India's goods exports reached a record $49.47 billion in October 2026, the Ministry of Commerce reported, as carried in FinLit's Quick view. That figure covers all goods, not leather alone. The companies' own results show the order flow: Bhartiya International's revenue rose 26.9% in Jul–Sep 2026 and 36.0% on the quarter before, while Zenith Exports' fell 31.9% and AKI India's 9.6%.</p><p><b>Segments.</b> The listed companies split by what they make. Garments and outerwear: Bhartiya International, ₹506.9 Cr of revenue in Jul–Sep 2026. Finished leather, shoes and garments: Superhouse, ₹199.4 Cr. Gloves: Zenith Exports, ₹13.3 Cr. Shoes for export: Mirza International, whose revenue was ₹165 Cr in Jul–Sep 2026 (+0.2%) in FinLit's Quick view, though its results were not stored when this report was built. Artificial leather for cars, footwear and furniture: Mayur Uniquoters, whose results were not stored either.</p><p><b>Exports and the US.</b> The unlisted exporters show how much rides on foreign buyers: KH Exports India earns 90-95% of its operating income from exports, of which about 53% came from the US in FY25, and Farida Shoes 84%, with its US share down to 28% in FY26 from 49% (ICRA). Farida Shoes has capacity of 2.6 million pairs a year in Ambur; KH Exports India runs 11 units with 18,00,000 square feet of built-up area. Capacity is each company's own statement and is not compared across companies here.</p><p><b>Home demand.</b> Consumer durables output rose 21.4% in October 2026 and retail inflation was 6.09% (MoSPI), the monthly reads on household spending in FinLit's sources. Neither measures leather itself.</p><p><b>Market size.</b> FinLit holds no official market size for leather in India. The listed companies' combined revenue gives a scale for the part this report covers: ₹744.6 Cr in Jul–Sep 2026 for the 5 companies with five quarters of results, of which Bhartiya International made ₹506.9 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators in FinLit's sources</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>India's goods exports</td><td>$49.47 billion</td><td>Oct 2026</td><td>Ministry of Commerce (Quick view, 11 Dec 2026)</td></tr><tr><td>Consumer durables output (IIP)</td><td>+21.4%</td><td>Oct 2026</td><td>MoSPI</td></tr><tr><td>Retail inflation (CPI)</td><td>6.09%</td><td>Oct 2026</td><td>MoSPI</td></tr><tr><td>Bhartiya International's revenue</td><td>₹506.9 Cr (+26.9%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td></tr><tr><td>Superhouse's revenue</td><td>₹199.4 Cr (+4.9%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td></tr><tr><td>Mirza International's revenue</td><td>₹165 Cr (+0.2%)</td><td>Jul–Sep 2026</td><td>Quick view, 11 Dec 2026 (results not stored now)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 386
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Bhartiya International turned ₹506.9 Cr of Jul–Sep 2026 revenue into ₹50.8 Cr of operating profit, a 10.0% margin, and ₹22.3 Cr of net profit; a year earlier ₹399.4 Cr of revenue gave ₹40.1 Cr and ₹9.9 Cr.",
+   "body_html": "<p>Leather makers earn a margin over hide and chemical costs, FinLit's Quick view explains: making finished leather into shoes and bags adds value, and exports pay in dollars and euros. Hides are the raw material, bought from the meat industry; tanning needs chemicals, water and effluent treatment; orders come from European and US brands; and cutting and stitching need many workers. The margins are thin: the median operating margin of the companies worth ₹100 Cr or more is 5.9% on FinLit's trailing figures.</p><p><b>A worked example: Bhartiya International, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹506.9 Cr, against ₹399.4 Cr a year earlier, up 26.9%, and ₹372.8 Cr in Apr–Jun 2026, up 36.0%. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹50.8 Cr against ₹40.1 Cr, a margin of 10.0% in both quarters. Other income was ₹0.6 Cr; total income was ₹507.5 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹22.3 Cr against ₹9.9 Cr, up 124.7%. With a margin that did not change, the extra revenue carried the profit up.</p><p><b>A second example: Superhouse.</b> Its revenue was ₹199.4 Cr in Jul–Sep 2026, against ₹190.1 Cr, up 4.9%; operating profit ₹15.6 Cr, a margin of 7.8% against 6.5%; other income ₹2.3 Cr; and net profit ₹6.7 Cr against ₹4.2 Cr, up 56.7%. The company reported profit of ₹6.7 Cr against ₹4.3 Cr on 14 Nov 2026; FinLit's figure for the year-earlier quarter, ₹4.2 Cr, is its consolidated profit attributable to shareholders. Here a wider margin, not volume, did most of the work.</p><p><b>Other income matters at the small makers.</b> AKI India's operating profit was ₹0.2 Cr in Jul–Sep 2026, yet its net profit was ₹0.9 Cr, because other income was ₹1.8 Cr. Zenith Exports had an operating loss of ₹0.1 Cr and a net profit of ₹0.5 Cr on other income of ₹1.0 Cr.</p><p><b>Unit economics.</b> FinLit does not hold pairs of shoes, square feet of leather or pieces sold from the companies' filings, so revenue or profit per unit is not worked out here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Bhartiya International, from revenue to net profit (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">399.4</td><td class=\"kd-r\">372.8</td><td class=\"kd-r\">506.9</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">40.1</td><td class=\"kd-r\">36.0</td><td class=\"kd-r\">50.8</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">10.0%</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">1.9</td><td class=\"kd-r\">0.6</td></tr><tr><td>Total income</td><td class=\"kd-r\">399.7</td><td class=\"kd-r\">374.7</td><td class=\"kd-r\">507.5</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">9.9</td><td class=\"kd-r\">17.8</td><td class=\"kd-r\">22.3</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 348
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 5 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹744.6 Cr, up 17.0% on a year earlier and 28.8% on Apr–Jun, and net profit of ₹30.3 Cr, up 98.0%; Bhartiya International made ₹506.9 Cr and ₹22.3 Cr of it.",
+   "body_html": "<p>Five of the 11 companies in FinLit's data of 21 Dec 2026 have all five quarters to Jul–Sep 2026 in FinLit's stored results: Bhartiya International, Superhouse, AKI India, Zenith Exports and Welterman International. Together they reported revenue of ₹744.6 Cr in Jul–Sep 2026, against ₹636.6 Cr a year earlier (+17.0%) and ₹578.3 Cr in Apr–Jun 2026 (+28.8%). Net profit attributable to shareholders was ₹30.3 Cr, against ₹15.3 Cr (+98.0%) and ₹21.3 Cr (+42.3%). The combined operating margin was 8.9% against 8.3%. Bhartiya International made most of it.</p><p><b>Who grew and who fell.</b> Net profit grew at 3 on a year earlier, fell at 1 and 1 was in a loss. Bhartiya International's net profit rose 124.7%, Superhouse's 56.7% and AKI India's 46.8%; Zenith Exports' fell 41.7% to ₹0.5 Cr as its revenue fell 31.9%; Welterman International, with revenue of ₹0.1 Cr, made a small loss. Nb Footwear reported no revenue in FinLit's data and small losses in each quarter.</p><p><b>The companies outside the sums.</b> Mayur Uniquoters, Kothari Industrial Corporation, Mirza International, Super Tannery and Anka India had no statements stored in FinLit's data when the fact file was built, so they are in no sum here. Mirza International's Jul–Sep 2026 revenue of ₹165 Cr (+0.2%) and loss of ₹6 Cr are from FinLit's Quick view of 11 Dec 2026 and are not added to the sums.</p><p><b>Seasonality.</b> Combined revenue was ₹636.6 Cr, ₹574.9 Cr, ₹517.4 Cr, ₹578.3 Cr and ₹744.6 Cr over the five quarters, and net profit ₹15.3 Cr, ₹9.2 Cr, a loss of ₹9.7 Cr, ₹21.3 Cr and ₹30.3 Cr: Jan–Mar 2026 was the weakest quarter and Jul–Sep the strongest in both years shown. Five quarters are too few to call a season.</p><p><b>What the companies said.</b> Superhouse reported on 14 Nov 2026 revenue of ₹199 Cr (+4.9%) and profit of ₹6.7 Cr against ₹4.3 Cr, and gave no numeric guidance, as carried in FinLit's Quick view. FinLit reports it and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the 5 companies with five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td class=\"kd-r\">506.9</td><td class=\"kd-r\"><span class=\"kd-up\">+26.9%</span></td><td class=\"kd-r\">22.3</td><td class=\"kd-r\"><span class=\"kd-up\">+124.7%</span></td><td class=\"kd-r\">10.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td class=\"kd-r\">199.4</td><td class=\"kd-r\"><span class=\"kd-up\">+4.9%</span></td><td class=\"kd-r\">6.7</td><td class=\"kd-r\"><span class=\"kd-up\">+56.7%</span></td><td class=\"kd-r\">7.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td class=\"kd-r\">24.9</td><td class=\"kd-r\"><span class=\"kd-dn\">−9.6%</span></td><td class=\"kd-r\">0.9</td><td class=\"kd-r\"><span class=\"kd-up\">+46.8%</span></td><td class=\"kd-r\">0.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td class=\"kd-r\">13.3</td><td class=\"kd-r\"><span class=\"kd-dn\">−31.9%</span></td><td class=\"kd-r\">0.5</td><td class=\"kd-r\"><span class=\"kd-dn\">−41.7%</span></td><td class=\"kd-r\">−0.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526431\">Welterman International</a></td><td class=\"kd-r\">0.1</td><td class=\"kd-r\"><span class=\"kd-up\">+0.0%</span></td><td class=\"kd-r\">−0.1</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−240.0%</td></tr><tr><td><b>Total, the 5 companies</b></td><td class=\"kd-r\"><b>744.6</b></td><td class=\"kd-r\"><span class=\"kd-up\">+17.0%</span></td><td class=\"kd-r\"><b>30.3</b></td><td class=\"kd-r\"><span class=\"kd-up\">+98.0%</span></td><td class=\"kd-r\">8.9%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Combined results of the 5 companies by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">636.6</td><td class=\"kd-r\">15.3</td><td class=\"kd-r\">8.3%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">574.9</td><td class=\"kd-r\">9.2</td><td class=\"kd-r\">6.3%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">517.4</td><td class=\"kd-r\">−9.7</td><td class=\"kd-r\">6.6%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">578.3</td><td class=\"kd-r\">21.3</td><td class=\"kd-r\">7.7%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">744.6</td><td class=\"kd-r\">30.3</td><td class=\"kd-r\">8.9%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 326
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Mayur Uniquoters has an ROE of 18.3% and no debt on FinLit's trailing figures, Bhartiya International an ROE of 7.2% with debt of 1.16 times its equity, and Superhouse an ROE of 2.2%.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">11</span> listed companies side by side, by market value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; only Bhartiya International, Superhouse and AKI India have one here, because the others either had no results stored or made a loss over the four quarters. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures.</p><p><b>The largest.</b> <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a> has an ROE of 18.3%, an ROCE of 24.5%, an operating margin of 27.1% and no debt (0.00), with five-year sales growth of 13.5% a year. <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> has an ROE of 7.2%, an ROCE of 17.9% and an operating margin of 7.7%, with debt of 1.16 times its equity, the highest among the companies worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a> has a negative ROE (−60.3%) and an operating margin of −13.7%.</p><p><b>The exporters.</b> <a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a> has an ROE of −5.5% and almost no debt (0.07). <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a> has an ROE of 2.2%, an ROCE of 6.4% and debt of 0.39 times equity; <a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a> an ROE of 7.9% and debt of 0.84 times. <a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a> and <a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a> have ROEs below 4%.</p><p><b>Share of revenue.</b> Among the 5 companies with five quarters, Bhartiya International's revenue rose 26.9% and Superhouse's 4.9% in Jul–Sep 2026, so Bhartiya's share of their combined revenue rose; over FY22 to FY26 its revenue went from ₹694 Cr to ₹1,358 Cr, while Superhouse's went from ₹650 Cr to ₹677 Cr.</p><p><b>Unlisted players.</b> Two unlisted exporters have figures in ICRA's published rationales. KH Exports India reported operating income of ₹1,415.4 Cr in FY25, up 8% and more than Bhartiya International's FY26 revenue of ₹1,358 Cr, at an operating margin of 2.5% and a profit of ₹0.3 Cr. Farida Shoes' operating income fell 27% to ₹314.6 Cr in FY26, with a margin of 3.1% and a loss of ₹12.8 Cr. Neither has a share price, so neither has a market value, P/E or return, and neither is in any sum or median of this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All listed companies by market value (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MAYURUNIQ:market_cap:0g\">2,918</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MAYURUNIQ:pb:2\">2.39</span>×</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">27.1%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MAYURUNIQ:return_1y:1s\">+40.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BIL:market_cap:0g\">1,547</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BIL:pe_ttm:1\">40.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BIL:pb:2\">2.91</span>×</td><td class=\"kd-r\">7.2%</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">1.16</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BIL:return_1y:1s\">+60.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KOTIC:market_cap:0g\">1,202</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KOTIC:pb:2\">6.83</span>×</td><td class=\"kd-r\">−60.3%</td><td class=\"kd-r\">−15.2%</td><td class=\"kd-r\">−13.7%</td><td class=\"kd-r\">0.54</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MIRZAINT:market_cap:0g\">529</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MIRZAINT:pb:2\">0.83</span>×</td><td class=\"kd-r\">−5.5%</td><td class=\"kd-r\">−4.7%</td><td class=\"kd-r\">−5.5%</td><td class=\"kd-r\">0.07</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MIRZAINT:return_1y:1s\">−17.7</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPERHOUSE:market_cap:0g\">191</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPERHOUSE:pe_ttm:1\">18.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPERHOUSE:pb:2\">0.41</span>×</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">0.39</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPERHOUSE:return_1y:1s\">+18.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPTANERY:market_cap:0g\">104</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPTANERY:pb:2\">0.84</span>×</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">0.84</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ZENITHEXPO:market_cap:0g\">86</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ZENITHEXPO:pb:2\">1.02</span>×</td><td class=\"kd-r\">−0.1%</td><td class=\"kd-r\">0.7%</td><td class=\"kd-r\">1.1%</td><td class=\"kd-r\">0.04</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ZENITHEXPO:return_1y:1s\">−29.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531673\">Anka India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531673:market_cap:0g\">82</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531673:pb:2\">3.14</span>×</td><td class=\"kd-r\">−3.2%</td><td class=\"kd-r\">−1.3%</td><td class=\"kd-r\">−3.1%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531673:return_1y:1s\">−55.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AKI:market_cap:0g\">64</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AKI:pe_ttm:1\">19.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AKI:pb:2\">0.77</span>×</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">0.29</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AKI:return_1y:1s\">−7.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526431\">Welterman International</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526431:market_cap:0g\">7</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">−190.6%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/523242\">Nb Footwear</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:523242:market_cap:0g\">3</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">45.4%</td><td class=\"kd-r\">−7063.2%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:523242:return_1y:1s\">−69.2</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Large unlisted leather exporters (reported figures, ₹ Cr)</caption><thead><tr><th>Company</th><th>What it makes</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=139112\">KH Exports India</a></td><td>Leather shoes, bags, belts, gloves</td><td class=\"kd-r\">1,415.4 (FY25)</td><td class=\"kd-r\">2.5%</td><td class=\"kd-r\">0.3</td><td>ICRA, 21 Nov 2025</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144103\">Farida Shoes</a></td><td>Leather shoes</td><td class=\"kd-r\">314.6 (FY26)</td><td class=\"kd-r\">3.1%</td><td class=\"kd-r\">−12.8</td><td>ICRA, 7 Jul 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 345
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Bhartiya International's operating margin ran between 7.8% and 10.0% over five quarters and Superhouse's between 5.6% and 8.2%; Superhouse's yearly net profit fell from ₹36 Cr in FY22 to ₹4 Cr in FY26.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. Bhartiya International's ran at 10.0% in Jul–Sep 2025, 7.8% in Oct–Dec 2025 and Jan–Mar 2026, 9.7% in Apr–Jun 2026 and 10.0% in Jul–Sep 2026; its net profit went from ₹9.9 Cr to ₹6.7 Cr, a loss of ₹8.8 Cr, then ₹17.8 Cr and ₹22.3 Cr. Superhouse's margin ran at 6.5%, 5.6%, 8.2%, 6.2% and 7.8%, and its net profit from ₹4.2 Cr to ₹1.3 Cr, a loss of ₹1.3 Cr, ₹3.6 Cr and ₹6.7 Cr. Both lost money in Jan–Mar 2026.</p><p><b>Five years.</b> Bhartiya International's margin was 5.1% in FY22, 9.9% in FY23, 10.2% in FY24, 8.8% in FY25 and 8.9% in FY26, while its revenue nearly doubled from ₹694 Cr to ₹1,358 Cr, an 18.3% yearly rate over four years; its net profit swung from a loss of ₹17 Cr in FY22 to ₹63 Cr in FY23, nil in FY24, ₹16 Cr in FY25 and ₹13 Cr in FY26. Superhouse's margin fell from 8.9% in FY22 to 4.9% in FY25 and was 6.1% in FY26, its revenue stayed between ₹650 Cr and ₹766 Cr, and its net profit fell every year, from ₹36 Cr to ₹4 Cr.</p><p><b>Cycles.</b> Superhouse's revenue rose from ₹650 Cr in FY22 to ₹766 Cr in FY23, fell to ₹665 Cr in FY24 and stayed there in FY25; Bhartiya International's dipped from ₹799 Cr in FY23 to ₹778 Cr in FY24 before rising. FinLit's data shows the dip in both in FY24 but does not say why, and this report does not guess.</p><p><b>Input costs and pricing power.</b> Hides, chemicals, water treatment and labour are the main costs, the Quick view notes. FinLit holds no official price series for raw hides or tanning chemicals, so this report gives no input price. The history shows how little room the makers have: no company with five quarters in FinLit's data reported an operating margin above 10.0% in any of them, and the median operating margin of the companies worth ₹100 Cr or more is 5.9%. The artificial leather maker is the exception: Mayur Uniquoters' trailing operating margin is 27.1%.</p><p><b>Entry barriers.</b> A tannery needs effluent treatment and pollution clearances, and pollution rules can shut tanneries, the Quick view notes; an exporter needs buyers among foreign brands. FinLit's sources give no capital or licence figure for entry. The listed field is small: 5 of the 11 companies in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> are worth less than ₹100 Cr each.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td class=\"kd-r\">10.0%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">10.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">6.2%</td><td class=\"kd-r\">7.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td class=\"kd-r\">1.6%</td><td class=\"kd-r\">−6.7%</td><td class=\"kd-r\">−3.8%</td><td class=\"kd-r\">−0.1%</td><td class=\"kd-r\">0.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td class=\"kd-r\">1.0%</td><td class=\"kd-r\">−1.6%</td><td class=\"kd-r\">−8.7%</td><td class=\"kd-r\">−9.9%</td><td class=\"kd-r\">−0.8%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>By year: Bhartiya International and Superhouse (₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Bhartiya International, FY22</td><td class=\"kd-r\">694</td><td class=\"kd-r\">35</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">−17</td></tr><tr><td>Bhartiya International, FY23</td><td class=\"kd-r\">799</td><td class=\"kd-r\">79</td><td class=\"kd-r\">9.9%</td><td class=\"kd-r\">63</td></tr><tr><td>Bhartiya International, FY24</td><td class=\"kd-r\">778</td><td class=\"kd-r\">79</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">0</td></tr><tr><td>Bhartiya International, FY25</td><td class=\"kd-r\">1,029</td><td class=\"kd-r\">90</td><td class=\"kd-r\">8.8%</td><td class=\"kd-r\">16</td></tr><tr><td>Bhartiya International, FY26</td><td class=\"kd-r\">1,358</td><td class=\"kd-r\">120</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">13</td></tr><tr><td>Superhouse, FY22</td><td class=\"kd-r\">650</td><td class=\"kd-r\">58</td><td class=\"kd-r\">8.9%</td><td class=\"kd-r\">36</td></tr><tr><td>Superhouse, FY23</td><td class=\"kd-r\">766</td><td class=\"kd-r\">57</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">27</td></tr><tr><td>Superhouse, FY24</td><td class=\"kd-r\">665</td><td class=\"kd-r\">37</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">12</td></tr><tr><td>Superhouse, FY25</td><td class=\"kd-r\">665</td><td class=\"kd-r\">32</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">9</td></tr><tr><td>Superhouse, FY26</td><td class=\"kd-r\">677</td><td class=\"kd-r\">41</td><td class=\"kd-r\">6.1%</td><td class=\"kd-r\">4</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 420
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt to equity of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">6</span> companies worth ₹100 Cr or more is 0.5; Bhartiya International's is 1.16, Super Tannery's 0.84 and Mayur Uniquoters' 0.00, on FinLit's trailing figures.",
+   "body_html": "<p>Debt is moderate. <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> has debt of 1.16 times its equity, the most among the companies worth ₹100 Cr or more, then <a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a> 0.84 and <a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a> 0.54. <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a> carries 0.39 times, <a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a> 0.07 and <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a> 0.00 on that figure, while its stored balance sheet shows borrowings of ₹6.2 Cr at 31 Mar 2026. The median debt to equity of the companies worth ₹100 Cr or more is 0.5, their median ROE 4.7% and median ROCE 9.6%.</p><p><b>Working capital.</b> Exporters hold stocks of hides, leather and finished goods and wait for foreign buyers to pay, so they need working capital; debt for working capital is one of the checks FinLit's Quick view lists. The listed companies' figures, from FinLit's stored financials, follow under the headings below; the two unlisted exporters show the two ends. KH Exports India has no fund-based borrowings; its bank charges are for discounting receivables and issuing letters of credit, it used 23% of its non-fund-based limits on average in the 12 months to September 2025, and ICRA calls its working capital intensity modest. Farida Shoes has an elongated inventory holding period funded by short-term borrowings and creditors, used 84% of its working capital limits on average in the year to March 2026, and its net debt was 12.5 times its operating profit at 31 Mar 2026. Farida plans capital spending of ₹10.0 Cr in FY2027 from internal accruals (ICRA).</p><h3>Working capital of the listed companies</h3><p>Receivable days here are the year-end receivables expressed in days of the year's revenue, and inventory days the year-end inventories in days of the same revenue, because FinLit's stored financials hold no cost of goods sold; both are worked out by FinLit from its stored financials, consolidated, for fiscal years ending 31 March. Leather makers hold a lot of stock. Bhartiya International held 185 inventory days in FY26, the most among the companies with the figure, down from 270 in FY24, on inventories of ₹688.4 Cr at 31 Mar 2026; its receivable days rose from 67 in FY25 to 73 in FY26 as its receivables went from ₹187.9 Cr to ₹272.9 Cr. AKI India's inventory days rose from 102 in FY23 to 175 in FY26, with receivable days of 105. Zenith Exports held 146 inventory days and 86 receivable days in FY26, and Superhouse 139 and 90. Mayur Uniquoters' inventory days were 93 in FY26, against 123 in FY22, and its receivable days 79, up from 63 in FY23.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Receivable days and inventory days, FY22 to FY26 (worked out from FinLit's stored financials, consolidated, on revenue)</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td>Receivable days</td><td class=\"kd-r\">68</td><td class=\"kd-r\">63</td><td class=\"kd-r\">72</td><td class=\"kd-r\">76</td><td class=\"kd-r\">79</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td>Inventory days</td><td class=\"kd-r\">123</td><td class=\"kd-r\">109</td><td class=\"kd-r\">93</td><td class=\"kd-r\">82</td><td class=\"kd-r\">93</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td>Receivable days</td><td class=\"kd-r\">68</td><td class=\"kd-r\">59</td><td class=\"kd-r\">68</td><td class=\"kd-r\">67</td><td class=\"kd-r\">73</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td>Inventory days</td><td class=\"kd-r\">244</td><td class=\"kd-r\">238</td><td class=\"kd-r\">270</td><td class=\"kd-r\">220</td><td class=\"kd-r\">185</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td>Receivable days</td><td class=\"kd-r\">85</td><td class=\"kd-r\">86</td><td class=\"kd-r\">90</td><td class=\"kd-r\">89</td><td class=\"kd-r\">90</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td>Inventory days</td><td class=\"kd-r\">144</td><td class=\"kd-r\">124</td><td class=\"kd-r\">133</td><td class=\"kd-r\">147</td><td class=\"kd-r\">139</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td>Receivable days</td><td class=\"kd-r\">56</td><td class=\"kd-r\">55</td><td class=\"kd-r\">64</td><td class=\"kd-r\">89</td><td class=\"kd-r\">86</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td>Inventory days</td><td class=\"kd-r\">160</td><td class=\"kd-r\">162</td><td class=\"kd-r\">125</td><td class=\"kd-r\">121</td><td class=\"kd-r\">146</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td>Receivable days</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">103</td><td class=\"kd-r\">109</td><td class=\"kd-r\">129</td><td class=\"kd-r\">105</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td>Inventory days</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">102</td><td class=\"kd-r\">141</td><td class=\"kd-r\">137</td><td class=\"kd-r\">175</td></tr></tbody></table></div><p>Payable days and the cash conversion cycle (receivable days plus inventory days less payable days) are not given: FinLit's stored balance sheet holds no trade payables line. Welterman International's revenue has been under ₹1 Cr since FY23 and its working-capital ratios are not quoted; Nb Footwear's stored statements hold only totals close to nil. Kothari Industrial Corporation's, Mirza International's, Super Tannery's and Anka India's statements are not stored, and Mayur Uniquoters' are, although its quarterly results are not.</p><h3>Cash conversion</h3><p>Cash conversion here is cash from operations as a share of net profit for the same fiscal year, worked out only for a year with a profit. Mayur Uniquoters' operating cash was ₹133.2 Cr in FY26, 69.5% of its profit, after 116.3%, 91.9% and 105.1% in FY23 to FY25; FY22's was 14.0%. Bhartiya International's operating cash of ₹40.1 Cr in FY26 was 298.4% of a profit of ₹13 Cr; its FY24 ratio of 29,909.1% is on a profit close to nil, so the rupee figure, ₹65.8 Cr, says more. Superhouse took in ₹62.4 Cr in FY26 against a profit of ₹4 Cr, 1,695.7%; its profit had fallen from ₹36 Cr in FY22. AKI India's operating cash was negative in FY24, FY25 and FY26, −₹15.9 Cr in FY26 or −823.8%, the year its inventories rose from ₹30.4 Cr to ₹51.4 Cr. Zenith Exports' swung between −₹15.0 Cr and ₹19.2 Cr over the five years, on profits of ₹2 Cr or less.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Cash from operations, FY22 to FY26 (₹ Cr, with its share of net profit; FinLit's stored financials, consolidated)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td class=\"kd-r\">13.2 (14.0%)</td><td class=\"kd-r\">121.2 (116.3%)</td><td class=\"kd-r\">112.6 (91.9%)</td><td class=\"kd-r\">156.9 (105.1%)</td><td class=\"kd-r\">133.2 (69.5%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td class=\"kd-r\">45.9 (no profit)</td><td class=\"kd-r\">11.6 (18.5%)</td><td class=\"kd-r\">65.8 (29,909.1%)</td><td class=\"kd-r\">44.3 (282.9%)</td><td class=\"kd-r\">40.1 (298.4%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td class=\"kd-r\">−19.2 (−54.0%)</td><td class=\"kd-r\">29.3 (110.4%)</td><td class=\"kd-r\">22.7 (182.3%)</td><td class=\"kd-r\">16.9 (180.9%)</td><td class=\"kd-r\">62.4 (1,695.7%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td class=\"kd-r\">−15.0 (−1,485.1%)</td><td class=\"kd-r\">19.2 (1,215.2%)</td><td class=\"kd-r\">−6.6 (−2,200.0%)</td><td class=\"kd-r\">−3.0 (−175.4%)</td><td class=\"kd-r\">5.4 (235.8%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">3.8 (304.0%)</td><td class=\"kd-r\">−17.6 (−1,275.4%)</td><td class=\"kd-r\">−2.7 (−160.7%)</td><td class=\"kd-r\">−15.9 (−823.8%)</td></tr></tbody></table></div><h3>Capital spending</h3><p>Capex here is the purchase of fixed assets in the cash flow statement, with its share of revenue; free cash flow is operating cash less capex. Mayur Uniquoters spent ₹24.2 Cr in FY26, 2.5% of revenue, down from ₹47.9 Cr in FY22, 7.3%; its operating cash was larger than its capex in each of FY23 to FY26, leaving free cash flow of ₹108.9 Cr in FY26. Bhartiya International spent ₹19.2 Cr in FY26, 1.4% of revenue, and its free cash flow was positive in every year but FY23, −₹9.8 Cr. Superhouse's capex fell from ₹43.5 Cr in FY23 to ₹6.0 Cr in FY26, 0.9% of revenue, and its free cash flow was ₹56.4 Cr in FY26 after four negative years. AKI India spent ₹5.7 Cr in FY26, 5.3% of revenue, beside an operating outflow, so its free cash flow was −₹21.6 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Capex, operating cash flow and free cash flow, FY22 to FY26 (₹ Cr; capex with its share of revenue; FinLit's stored financials, consolidated)</caption><thead><tr><th>Company</th><th>Line</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td>Capex</td><td class=\"kd-r\">47.9 (7.3%)</td><td class=\"kd-r\">31.2 (4.0%)</td><td class=\"kd-r\">21.4 (2.7%)</td><td class=\"kd-r\">19.4 (2.2%)</td><td class=\"kd-r\">24.2 (2.5%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td>Operating cash flow</td><td class=\"kd-r\">13.2</td><td class=\"kd-r\">121.2</td><td class=\"kd-r\">112.6</td><td class=\"kd-r\">156.9</td><td class=\"kd-r\">133.2</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td>Free cash flow</td><td class=\"kd-r\">−34.8</td><td class=\"kd-r\">90.0</td><td class=\"kd-r\">91.1</td><td class=\"kd-r\">137.5</td><td class=\"kd-r\">108.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td>Capex</td><td class=\"kd-r\">28.2 (4.1%)</td><td class=\"kd-r\">21.4 (2.7%)</td><td class=\"kd-r\">7.1 (0.9%)</td><td class=\"kd-r\">7.4 (0.7%)</td><td class=\"kd-r\">19.2 (1.4%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td>Operating cash flow</td><td class=\"kd-r\">45.9</td><td class=\"kd-r\">11.6</td><td class=\"kd-r\">65.8</td><td class=\"kd-r\">44.3</td><td class=\"kd-r\">40.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td>Free cash flow</td><td class=\"kd-r\">17.7</td><td class=\"kd-r\">−9.8</td><td class=\"kd-r\">58.7</td><td class=\"kd-r\">36.9</td><td class=\"kd-r\">20.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td>Capex</td><td class=\"kd-r\">30.9 (4.8%)</td><td class=\"kd-r\">43.5 (5.7%)</td><td class=\"kd-r\">31.9 (4.8%)</td><td class=\"kd-r\">21.6 (3.2%)</td><td class=\"kd-r\">6.0 (0.9%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td>Operating cash flow</td><td class=\"kd-r\">−19.2</td><td class=\"kd-r\">29.3</td><td class=\"kd-r\">22.7</td><td class=\"kd-r\">16.9</td><td class=\"kd-r\">62.4</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td>Free cash flow</td><td class=\"kd-r\">−50.1</td><td class=\"kd-r\">−14.2</td><td class=\"kd-r\">−9.2</td><td class=\"kd-r\">−4.7</td><td class=\"kd-r\">56.4</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td>Capex</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">2.3 (3.3%)</td><td class=\"kd-r\">2.4 (3.4%)</td><td class=\"kd-r\">2.6 (3.2%)</td><td class=\"kd-r\">5.7 (5.3%)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td>Operating cash flow</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">3.8</td><td class=\"kd-r\">−17.6</td><td class=\"kd-r\">−2.7</td><td class=\"kd-r\">−15.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td>Free cash flow</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">1.5</td><td class=\"kd-r\">−20.0</td><td class=\"kd-r\">−5.3</td><td class=\"kd-r\">−21.6</td></tr></tbody></table></div><h3>Borrowings and net debt</h3><p>Net debt here is borrowings less cash at each 31 March, as FinLit's stored balance sheets give them; investments are shown beside it and not netted. Bhartiya International's borrowings were ₹532.1 Cr at 31 Mar 2026 against cash of ₹32.0 Cr, net debt against cash of ₹500.1 Cr, and it stayed between ₹437.3 Cr and ₹500.1 Cr at each of the five year-ends. Superhouse's net debt against cash fell from ₹197.4 Cr to ₹163.1 Cr in FY26 as its borrowings went from ₹211.2 Cr to ₹180.5 Cr. Mayur Uniquoters held more cash than borrowings, ₹79.1 Cr against ₹6.2 Cr, net cash of ₹72.9 Cr, with ₹284.9 Cr of investments besides. Welterman International's equity was negative, −₹12.9 Cr at 31 Mar 2026, against borrowings of ₹6.7 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Borrowings, cash and net debt at 31 Mar 2026 (₹ Cr, FinLit's stored financials, consolidated)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Cash</th><th class=\"kd-r\">Investments</th><th class=\"kd-r\">Net debt against cash</th><th class=\"kd-r\">Net debt against cash, 31 Mar 2025</th><th class=\"kd-r\">Equity</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td class=\"kd-r\">6.2</td><td class=\"kd-r\">79.1</td><td class=\"kd-r\">284.9</td><td class=\"kd-r\">−72.9</td><td class=\"kd-r\">−75.6</td><td class=\"kd-r\">1,132.5</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td class=\"kd-r\">532.1</td><td class=\"kd-r\">32.0</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">500.1</td><td class=\"kd-r\">462.5</td><td class=\"kd-r\">487.3</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td class=\"kd-r\">180.5</td><td class=\"kd-r\">17.4</td><td class=\"kd-r\">33.5</td><td class=\"kd-r\">163.1</td><td class=\"kd-r\">197.4</td><td class=\"kd-r\">465.2</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Zenith Exports</a></td><td class=\"kd-r\">2.1</td><td class=\"kd-r\">6.1</td><td class=\"kd-r\">11.8</td><td class=\"kd-r\">−4.0</td><td class=\"kd-r\">1.3</td><td class=\"kd-r\">84.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a></td><td class=\"kd-r\">21.4</td><td class=\"kd-r\">4.7</td><td class=\"kd-r\">1.8</td><td class=\"kd-r\">16.7</td><td class=\"kd-r\">16.5</td><td class=\"kd-r\">100.3</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526431\">Welterman International</a></td><td class=\"kd-r\">6.7</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">not stored</td><td class=\"kd-r\">6.5</td><td class=\"kd-r\">5.7</td><td class=\"kd-r\">−12.9</td></tr></tbody></table></div><p><b>The industry's KPIs.</b> Consumer Durables companies are judged by the family's measures: volumes, channel mix and production under the PLI scheme. FinLit's Quick view names the leather makers' own: export orders, gross margin over hide costs, currency, effluent compliance and debt for working capital, where Bhartiya International's debt is 1.16 times its equity. FinLit's KPI registry does not read any of them from the companies' filings for this sub-industry yet, so the table says where FinLit stands on each.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, listed companies worth ₹100 Cr or more</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MAYURUNIQ:dividend_yield:2\">0.89</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a></td><td class=\"kd-r\">1.16</td><td class=\"kd-r\">7.2%</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BIL:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a></td><td class=\"kd-r\">0.54</td><td class=\"kd-r\">−60.3%</td><td class=\"kd-r\">−15.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KOTIC:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a></td><td class=\"kd-r\">0.07</td><td class=\"kd-r\">−5.5%</td><td class=\"kd-r\">−4.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MIRZAINT:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a></td><td class=\"kd-r\">0.39</td><td class=\"kd-r\">2.2%</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPERHOUSE:dividend_yield:2\">0.46</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a></td><td class=\"kd-r\">0.84</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SUPTANERY:dividend_yield:2\">0.52</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes</td><td>Consumer durables family</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Channel mix</td><td>Consumer durables family</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>PLI production</td><td>Consumer durables family</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a); FinLit's sources name no PLI scheme for leather</td></tr><tr><td>Export orders</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Gross margin (over hide costs)</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a); operating margins are in Profitability and margins</td></tr><tr><td>Currency (euro and dollar)</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Effluent compliance</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Leather And Leather Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Debt (working capital)</td><td>Quick view, 11 Dec 2026</td><td>Debt to equity, FinLit's trailing figures: Bhartiya International 1.16, Superhouse 0.39 (table above)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 1006
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Export orders, hide costs, currency and trade deals drive this sub-industry, FinLit's Quick view lists; Bhartiya International's Jul–Sep 2026 revenue rose 26.9% and Superhouse's profit 56.7%.",
+   "body_html": "<h3>Export orders from Europe and the US</h3><p>Orders from European and US brands set the volume, the Quick view notes. India's goods exports reached a record $49.47 billion in October 2026. In the companies' results, Bhartiya International's revenue rose 26.9% in Jul–Sep 2026 and Superhouse's 4.9%, while Zenith Exports' fell 31.9% and Mirza International's was flat at +0.2% in FinLit's Quick view. The spread shows that orders differ by product and buyer, and FinLit's data does not split the companies' sales by country. From 27 Aug 2025 the US added a 25% duty on select Indian goods including leather, taking the effective burden to around 50%, ICRA records; KH Exports India passed it on for orders in hand till February 2026, and Farida Shoes gave discounts of 15-20%.</p><h3>Hide and chemical costs</h3><p>Raw hides come from the meat industry and tanning needs chemicals, so their prices move margins, the Quick view notes; it lists the hide cost as a driver whose evidence so far was margins up. Superhouse's operating margin widened to 7.8% from 6.5% a year earlier, and its profit rose 56.7% on revenue up 4.9%. FinLit holds no hide price series to set beside it, so this report gives no input price. KH Exports India, whose operating margin was 2.5% in FY25, imports a large portion of its leather to its customers' specifications and so carries import price risk, which it partly passes on, ICRA notes.</p><h3>Currency and trade deals</h3><p>Exports are paid in euros and dollars, so the rupee's moves change realisations, and trade deals that lower duties abroad are an opportunity the Quick view names. FinLit holds no rupee series for this report and its sources give no dated trade agreement figure, so neither is measured here. Competition from Vietnam and China presses on prices, the Quick view notes. The exposure is large: KH Exports India earns 90-95% of its operating income from exports, and ICRA notes that Farida Shoes' margins are exposed to exchange rates.</p><h3>Materials, labour and effluent</h3><p>Not all leather here is from hides. Mayur Uniquoters coats fabric with PVC and PU to make artificial leather for cars, footwear, furnishing and leather goods, its site states, and its trailing operating margin of 27.1% is far above the tanners' and makers'. Tanning itself is changing with effluent rules: tanneries must treat their water, and pollution rules can shut them, the Quick view notes. Superhouse's safety footwear and Zenith Exports' welding and work gloves show the industrial uses of leather. Labour matters as much: KH Exports India, with 11 units in Tamil Nadu, saw its labour costs rise significantly over three fiscals, largely from a higher minimum wage in Tamil Nadu, and ICRA calls the process labour and power intensive.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 455
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Export promotion, leather and footwear schemes, quality control orders on footwear and pollution rules shape leather makers, FinLit's Quick view lists; India's goods exports were $49.47 billion in October 2026.",
+   "body_html": "<p>Four kinds of rule shape this sub-industry, FinLit's Quick view of 11 Dec 2026 lists: export promotion and the monthly trade data (Ministry of Commerce), schemes for leather and footwear (DPIIT, the Department for Promotion of Industry and Internal Trade), quality control orders on footwear (BIS), and the pollution rules that govern tanneries' effluent. FinLit's sources for this report give no dated notification for any of them, so no rule date, rate or amount is quoted here; the table names each with what it affects.</p><p><b>What each does.</b> Export promotion and the monthly trade release show demand abroad: India's goods exports were $49.47 billion in October 2026, a record month. The DPIIT's leather and footwear schemes support makers; quality control orders on footwear set standards for shoes sold in India; and effluent rules decide whether a tannery may run. Each affects the tanners (Super Tannery, Superhouse) most, then the makers of shoes and goods (Mirza International, Superhouse, Bhartiya International).</p><p><b>GST.</b> The GST Council's 56th meeting on 3 Sep 2025 cut the GST rate on intermediate leather goods from 12% to 5% with effect from 22 Sep 2025, as part of a cut for labour-intensive goods, its press release states. The cut lowers the tax on leather that tanners sell to makers; the rates on finished leather goods are not in the sources read for this report.</p><p><b>Tariffs abroad.</b> From 27 Aug 2025 the US added a punitive 25% duty on select Indian goods including leather and leather products, taking the effective burden to around 50%, ICRA's rationale on KH Exports India of 21 Nov 2025 records; its rationale on Farida Shoes of 7 Jul 2026 records the removal of the US tariffs from February 2026. <b>Schemes.</b> Farida Shoes' profitability is supported by export incentives and interest subvention under government schemes, ICRA notes, and Farida Shoes' free cash of ₹31.5 Cr at 31 Mar 2026 came partly from a working capital term loan under the Credit Guarantee Scheme for Exporters.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>GST on intermediate leather goods cut from 12% to 5% (GST Council)</td><td>From 22 Sep 2025 (decided 3 Sep 2025)</td><td>Tanners and makers</td></tr><tr><td>US extra duty of 25% on select Indian goods, effective burden around 50%</td><td>From 27 Aug 2025; removed from Feb 2026 (ICRA)</td><td>Exporters to the US</td></tr><tr><td>Monthly trade data (Ministry of Commerce)</td><td>Oct 2026 release: $49.47 billion of goods exports</td><td>Exporters</td></tr><tr><td>Leather and footwear schemes (DPIIT)</td><td>No date in FinLit's sources</td><td>Tanners and makers</td></tr><tr><td>Quality control orders on footwear (BIS)</td><td>No date in FinLit's sources</td><td>Shoe makers and importers</td></tr><tr><td>Pollution rules on tannery effluent</td><td>No date in FinLit's sources</td><td>Tanneries</td></tr><tr><td>Union Budget (customs duties)</td><td>1 Feb 2027</td><td>Importers and exporters</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 329
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">29.7</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Bhartiya International trades at <span class=\"lv\" data-lv=\"c:BIL:pe_ttm:1\">40.7</span>× its last four quarters' profit of ₹38 Cr.",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Among the companies worth ₹100 Cr or more, only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> have four quarters of results and a profit over them, Bhartiya International and Superhouse; their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">29.7</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The other four companies worth ₹100 Cr or more are left out because their results were not stored. The median P/B of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">6</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.6</span>×.</p><p><b>Each company against its earnings.</b> <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> trades at <span class=\"lv\" data-lv=\"c:BIL:pe_ttm:1\">40.7</span>× its four-quarter profit of ₹38 Cr and <span class=\"lv\" data-lv=\"c:BIL:pb:2\">2.91</span>× its book value. <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a> trades at <span class=\"lv\" data-lv=\"c:SUPERHOUSE:pe_ttm:1\">18.7</span>× its four-quarter profit of ₹10 Cr and <span class=\"lv\" data-lv=\"c:SUPERHOUSE:pb:2\">0.41</span>× book. <a class=\"kd-lk2\" href=\"/stocks/AKI\">AKI India</a> trades at <span class=\"lv\" data-lv=\"c:AKI:pe_ttm:1\">19.6</span>× a four-quarter profit of ₹3.27 Cr. <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a> trades at <span class=\"lv\" data-lv=\"c:MAYURUNIQ:pb:2\">2.39</span>× book, <a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Kothari Industrial Corporation</a> at <span class=\"lv\" data-lv=\"c:KOTIC:pb:2\">6.83</span>×, <a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a> at <span class=\"lv\" data-lv=\"c:MIRZAINT:pb:2\">0.83</span>× and <a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a> at <span class=\"lv\" data-lv=\"c:SUPTANERY:pb:2\">0.84</span>×. These are comparisons of the figures, not a view on any share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more with a price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+29.2</span>%. <a class=\"kd-lk2\" href=\"/stocks/BIL\">Bhartiya International</a> moved <span class=\"lv\" data-lv=\"c:BIL:return_1y:1s\">+60.4</span>%, <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a> <span class=\"lv\" data-lv=\"c:MAYURUNIQ:return_1y:1s\">+40.4</span>%, <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a> <span class=\"lv\" data-lv=\"c:SUPERHOUSE:return_1y:1s\">+18.0</span>% and <a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Mirza International</a> <span class=\"lv\" data-lv=\"c:MIRZAINT:return_1y:1s\">−17.7</span>%. Kothari Industrial Corporation and Super Tannery have no one-year price record in FinLit's data. Over six months Bhartiya International moved <span class=\"lv\" data-lv=\"c:BIL:ret_6m:1s\">+65.7</span>%.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Mayur Uniquoters</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:MAYURUNIQ:dividend_yield:2\">0.89</span>%, <a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Super Tannery</a>'s <span class=\"lv\" data-lv=\"c:SUPTANERY:dividend_yield:2\">0.52</span>% and <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Superhouse</a>'s <span class=\"lv\" data-lv=\"c:SUPERHOUSE:dividend_yield:2\">0.46</span>%; the median of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.2</span>%.</p><p><b>Ownership and flows.</b> In the exchange filings FinLit holds, promoters held 61.17% of Bhartiya International at 30 Sep 2026, unchanged on the quarter; foreign institutions held 7.40% (from 7.43%) and domestic institutions 0.00% (from 0.25%). Promoters held 54.88% of Superhouse, 54.02% of AKI India (from 53.92%) and 45.54% of Zenith Exports, with no promoter shares pledged at any of them. Weighted by market value over the 6 companies with both quarters' filings, promoters held 59.47% and foreign institutions 6.10%. FinLit's data held no Jun 2026 filing for Mayur Uniquoters, Kothari Industrial Corporation, Mirza International, Super Tannery and Anka India.</p><p><b>Insider and SAST filings.</b> FinLit's reader found no insider or SAST disclosure for these companies in the 90 days to 23 Dec 2026 (24 Sep to 23 Dec 2026), which is an absence of a read, not proof that no one traded. Its reader has run only since 3 Dec 2026, so most of the window falls before it started, and it reads three forms filed with the exchanges: insider trades by promoters, directors and key managerial persons on SEBI's Form C, a holding crossing 5% under Regulation 29(1) of the takeover regulations, and a change of 2% or more in a holding of 5% or more under Regulation 29(2).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 483
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Weak European demand, hide costs and pollution rules would show first, FinLit's Quick view lists; Zenith Exports' Jul–Sep 2026 revenue fell 31.9%, and Bhartiya International carries debt of 1.16 times its equity.",
+   "body_html": "<h3>European and US demand</h3><p>Most sales go to European and US brands, so slow European demand would show in orders first, the Quick view notes. Zenith Exports' revenue fell 31.9% in Jul–Sep 2026 and AKI India's 9.6%, while Mirza International's was flat at +0.2%. Bhartiya International, the largest by revenue in FinLit's sums, depends on the same buyers; FinLit's data does not split its sales by country.</p><h3>Hide prices and thin margins</h3><p>With operating margins this thin, a rise in hide or chemical costs reaches profit quickly. The median operating margin of the companies worth ₹100 Cr or more is 5.9%; Superhouse's quarterly margin was 5.6% in Oct–Dec 2025, and both it and Bhartiya International lost money in Jan–Mar 2026. The tanners, Super Tannery and Superhouse, are most exposed to hide prices.</p><h3>Pollution rules and tannery shutdowns</h3><p>Tanneries must treat their effluent, and pollution rules can shut them, which would show first in tannery shutdowns, the Quick view notes. Super Tannery and Superhouse run tanneries; Superhouse is based in Kanpur, one of the clusters named. FinLit's sources give no dated shutdown order, and Super Tannery's results were not stored when this report was built.</p><h3>Currency and competition</h3><p>Exports paid in euros and dollars expose revenue to the rupee, and competition from Vietnam and China presses on prices, the Quick view notes. The exporters with the most foreign sales are the most exposed; FinLit holds no currency series or hedging figures to measure it. Zenith Exports' fall in revenue of 31.9% shows how quickly an exporter's sales can move.</p><h3>Debt and losses</h3><p>Bhartiya International carries debt of 1.16 times its equity and Super Tannery 0.84 times. Kothari Industrial Corporation has a trailing operating margin of −13.7% and an ROE of −60.3%, and Mirza International an ROE of −5.5%; Mirza made a loss of ₹6 Cr in Jul–Sep 2026 in FinLit's Quick view. With the results of four of the six largest not stored, this report cannot show their latest quarters.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 329
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027, the Union Budget on 1 Feb 2027 and the monthly trade data; and the stored results of Mayur Uniquoters, Kothari Industrial, Mirza International and Super Tannery.",
+   "body_html": "<p>The numbers that will show where leather is heading are export orders, margins and the results that are missing now. The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether Bhartiya International's 26.9% revenue growth and Superhouse's 7.8% operating margin hold, and whether the Jan–Mar losses of 2026 repeat. Once FinLit's refill stores the results of Mayur Uniquoters, Kothari Industrial Corporation, Mirza International and Super Tannery, the sums will cover the larger part of the sub-industry. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> The commerce ministry's monthly trade release, after October 2026's record $49.47 billion of goods exports, shows overall export demand; the Union Budget on 1 Feb 2027 sets customs duties. The unlisted exporters' next rationales will show whether margins recovered after the US tariffs were removed from February 2026: Farida Shoes' operating margin was 3.1% in FY26 and KH Exports India's 2.7% in H1 FY2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Monthly trade data</td><td>Export demand</td><td>Monthly (Ministry of Commerce)</td></tr><tr><td>Oct–Dec 2026 results</td><td>Orders, margins, the Jan–Mar pattern</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Customs duties</td><td>1 Feb 2027</td></tr><tr><td>Index of industrial production</td><td>Consumer durables output</td><td>Monthly (MoSPI)</td></tr><tr><td>FinLit's refill of stored results</td><td>Mayur, Kothari, Mirza, Super Tannery in the sums</td><td>When stored</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 161
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Mayur Uniquoters, the artificial leather maker, holds <span class=\"lv\" data-lv=\"c:MAYURUNIQ:share_of_value_pct:1\">43.3</span>% of the listed value; Bhartiya International has the largest stored revenue, ₹1,358 Cr in FY26.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">11</span> listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the unlisted makers with figures on a source this report may use. The larger ones are followed by a longer look at what FinLit's sources hold for them.</p><h3>Mayur Uniquoters</h3><p>Mayur Uniquoters makes artificial (synthetic) leather and PVC vinyl for the car industry in the USA, Europe, China and India, and for footwear, furnishing and leather goods, its site states. Its results were not stored in FinLit's data when this report was built, so it has no quarter or P/E here. On FinLit's trailing figures its operating margin is 27.1%, its ROCE 24.5% and its five-year sales growth 13.5% a year. It is worth ₹<span class=\"lv\" data-lv=\"c:MAYURUNIQ:market_cap:0g\">2,918</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:MAYURUNIQ:pb:2\">2.39</span>×, an ROE of 18.3%, debt to equity of 0.00. The share moved <span class=\"lv\" data-lv=\"c:MAYURUNIQ:return_1y:1s\">+40.4</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/MAYURUNIQ\">Open the Mayur Uniquoters report</a></p><h3>Mayur Uniquoters in more detail</h3><p>Its dividend yield is <span class=\"lv\" data-lv=\"c:MAYURUNIQ:dividend_yield:2\">0.89</span>% and its five-year profit growth 16.4% a year. Over three months the share moved <span class=\"lv\" data-lv=\"c:MAYURUNIQ:ret_3m:1s\">−9.5</span>% and over six months <span class=\"lv\" data-lv=\"c:MAYURUNIQ:ret_6m:1s\">−18.7</span>%; it is <span class=\"lv\" data-lv=\"c:MAYURUNIQ:pct_from_high:1\">25.9</span>% below its high of the past year. FinLit's data held no Jun 2026 shareholding filing for it.</p><h3>Bhartiya International</h3><p>Bhartiya International makes leather outerwear, accessories and textile apparel and runs a leather finishing business; its group began with fashion in 1987 (its site states). In Jul–Sep 2026 its revenue was ₹506.9 Cr (+26.9%), its operating margin 10.0% and its net profit ₹22.3 Cr (+124.7%). FY26 revenue was ₹1,358 Cr and net profit ₹13 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:BIL:market_cap:0g\">1,547</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:BIL:pb:2\">2.91</span>×, an ROE of 7.2%, debt to equity of 1.16. The share moved <span class=\"lv\" data-lv=\"c:BIL:return_1y:1s\">+60.4</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:BIL:pe_ttm:1\">40.7</span>×. <a class=\"kd-lk2\" href=\"/stocks/BIL\">Open the Bhartiya International report</a></p><h3>Bhartiya International in more detail</h3><p><b>Growth.</b> Its revenue rose from ₹694 Cr in FY22 to ₹1,358 Cr in FY26, an 18.3% yearly rate, with operating margins of 5.1% to 10.2%. Its quarterly revenue went from ₹312.7 Cr in Jan–Mar 2026, a loss-making quarter, to ₹506.9 Cr in Jul–Sep.</p><p><b>Balance sheet and owners.</b> Its debt is 1.16 times its equity and its ROCE 17.9%. Promoters held 61.17% at 30 Sep 2026 and foreign institutions 7.40%. Over six months the share moved <span class=\"lv\" data-lv=\"c:BIL:ret_6m:1s\">+65.7</span>%; it is <span class=\"lv\" data-lv=\"c:BIL:pct_from_high:1\">8.4</span>% below its high of the past year.</p><h3>Kothari Industrial Corporation</h3><p>Kothari Industrial Corporation runs divisions that include fertilisers, drones and geo-spatial services, Kothari Footwear, technologies, media, foods and roadways, its site lists. Its results were not stored in FinLit's data when this report was built, so it has no quarter or P/E here. On FinLit's trailing figures its operating margin is −13.7% and its ROCE −15.2%. It is worth ₹<span class=\"lv\" data-lv=\"c:KOTIC:market_cap:0g\">1,202</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:KOTIC:pb:2\">6.83</span>×, an ROE of −60.3%, debt to equity of 0.54. It has no one-year price record in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/KOTIC\">Open the Kothari Industrial Corporation report</a></p><h3>Kothari Industrial Corporation in more detail</h3><p>Its five-year sales growth is 58.9% a year on FinLit's trailing figures, and it trades at <span class=\"lv\" data-lv=\"c:KOTIC:pb:2\">6.83</span>× book. Over six months the share moved <span class=\"lv\" data-lv=\"c:KOTIC:ret_6m:1s\">−30.7</span>%, and it is <span class=\"lv\" data-lv=\"c:KOTIC:pct_from_high:1\">54.1</span>% below its high of the past year.</p><h3>Mirza International</h3><p>Mirza International makes leather shoes for export, FinLit's Quick view states. Its results were not stored in FinLit's data when this report was built, so it has no quarter or P/E here. FinLit's Quick view of 11 Dec 2026 recorded Jul–Sep 2026 revenue of ₹165 Cr (+0.2%) and a loss of ₹6 Cr. On FinLit's trailing figures its operating margin is −5.5% and its five-year sales growth −12.8% a year. It is worth ₹<span class=\"lv\" data-lv=\"c:MIRZAINT:market_cap:0\">529</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:MIRZAINT:pb:2\">0.83</span>×, an ROE of −5.5%, debt to equity of 0.07. The share moved <span class=\"lv\" data-lv=\"c:MIRZAINT:return_1y:1s\">−17.7</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/MIRZAINT\">Open the Mirza International report</a></p><h3>Superhouse</h3><p>Superhouse, based in Kanpur, makes finished leather, men's, women's, children's and safety footwear, leather accessories and garments, riding products and safety garments, its site lists. In Jul–Sep 2026 its revenue was ₹199.4 Cr (+4.9%), its operating margin 7.8% and its net profit ₹6.7 Cr (+56.7%). FY26 revenue was ₹677 Cr and net profit ₹4 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:SUPERHOUSE:market_cap:0\">191</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:SUPERHOUSE:pb:2\">0.41</span>×, an ROE of 2.2%, debt to equity of 0.39. The share moved <span class=\"lv\" data-lv=\"c:SUPERHOUSE:return_1y:1s\">+18.0</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:SUPERHOUSE:pe_ttm:1\">18.7</span>×. <a class=\"kd-lk2\" href=\"/stocks/SUPERHOUSE\">Open the Superhouse report</a></p><h3>Superhouse in more detail</h3><p>Its net profit fell from ₹36 Cr in FY22 to ₹27 Cr, ₹12 Cr, ₹9 Cr and ₹4 Cr in FY26, as its operating margin fell from 8.9% to 4.9% in FY25 before 6.1% in FY26. Its dividend yield is <span class=\"lv\" data-lv=\"c:SUPERHOUSE:dividend_yield:2\">0.46</span>%; promoters held 54.88% at 30 Sep 2026.</p><h3>Super Tannery</h3><p>Super Tannery calls itself the world's leading buffalo leather tannery, making leather for automotive and furniture upholstery, bags, belts, sporting goods and equestrian equipment, and bags, belts and equestrian goods for foreign brands, its site states. Its results were not stored in FinLit's data when this report was built, so it has no quarter or P/E here. On FinLit's trailing figures its operating margin is 7.0% and its ROCE 12.8%. It is worth ₹<span class=\"lv\" data-lv=\"c:SUPTANERY:market_cap:0\">104</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:SUPTANERY:pb:2\">0.84</span>×, an ROE of 7.9%, debt to equity of 0.84. <a class=\"kd-lk2\" href=\"/stocks/SUPTANERY\">Open the Super Tannery report</a></p><h3>Zenith Exports</h3><p>Zenith Exports makes leather work, welding, driving and winter gloves and leather welding garments for export, its site states. In Jul–Sep 2026 its revenue was ₹13.3 Cr (−31.9%), its operating result a small loss and its net profit ₹0.5 Cr on other income of ₹1.0 Cr. Its yearly revenue fell from ₹91 Cr in FY22 to ₹65 Cr in FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:ZENITHEXPO:market_cap:0\">86</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:ZENITHEXPO:pb:2\">1.02</span>×, an ROE of −0.1%, debt to equity of 0.04. The share moved <span class=\"lv\" data-lv=\"c:ZENITHEXPO:return_1y:1s\">−29.9</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/ZENITHEXPO\">Open the Zenith Exports report</a></p><h3>Anka India</h3><p>Anka India is a small company NSE places here; FinLit's sources do not describe its products. Its results were not stored in FinLit's data when this report was built, so it has no quarter or P/E here. On FinLit's trailing figures its operating margin is −3.1%. It is worth ₹<span class=\"lv\" data-lv=\"c:531673:market_cap:0\">82</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:531673:pb:2\">3.14</span>×, an ROE of −3.2%, debt to equity of 0.00. The share moved <span class=\"lv\" data-lv=\"c:531673:return_1y:1s\">−55.4</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/531673\">Open the Anka India report</a></p><h3>AKI India</h3><p>AKI India is a small company NSE places here; FinLit's sources do not describe its products. In Jul–Sep 2026 its revenue was ₹24.9 Cr (−9.6%) and its net profit ₹0.9 Cr (+46.8%), with other income of ₹1.8 Cr above its operating profit of ₹0.2 Cr. Its yearly revenue rose from ₹70 Cr in FY23 to ₹107 Cr in FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:AKI:market_cap:0\">64</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:AKI:pb:2\">0.77</span>×, an ROE of 3.7%, debt to equity of 0.29. The share moved <span class=\"lv\" data-lv=\"c:AKI:return_1y:1s\">−7.6</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:AKI:pe_ttm:1\">19.6</span>×. <a class=\"kd-lk2\" href=\"/stocks/AKI\">Open the AKI India report</a></p><h3>Welterman International</h3><p>Welterman International is worth less than ₹10 Cr. Its revenue was ₹0.1 Cr in each of the five quarters to Jul–Sep 2026, with small losses. It is worth ₹<span class=\"lv\" data-lv=\"c:526431:market_cap:0\">7</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/526431\">Open the Welterman International report</a></p><h3>Nb Footwear</h3><p>Nb Footwear is the smallest company here, worth less than ₹5 Cr; FinLit's data shows no revenue for it and small losses in each of the five quarters to Jul–Sep 2026. It is worth ₹<span class=\"lv\" data-lv=\"c:523242:market_cap:0\">3</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The share moved <span class=\"lv\" data-lv=\"c:523242:return_1y:1s\">−69.2</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/523242\">Open the Nb Footwear report</a></p><h3>KH Exports India (unlisted)</h3><p>KH Exports India, a family-promoted company of the KH Group, makes and exports leather shoes, bags, belts, gloves and small leather goods from 11 units in Tamil Nadu (Poonamalle in Chennai and Ranipet in Vellore), with its own tannery, sole and lining facilities. Its operating income was ₹1,415.4 Cr in FY25, up 8%, at a 2.5% operating margin, with a profit of ₹0.3 Cr; in H1 FY2026 it was ₹728.0 Cr at 2.7%. Shoes were about 34% of FY25 income and bags 26%; 90-95% comes from exports, about 53% of them to the US in FY25. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=139112\">ICRA rationale, 21 Nov 2025</a></p><h3>Farida Shoes (unlisted)</h3><p>Farida Shoes, the flagship of the Farida Group, makes leather shoes in Ambur, Vellore district, with capacity of 2.6 million pairs a year, for brands such as Marks &amp; Spencer and Deichmann. Its operating income fell 27% to ₹314.6 Cr in FY26, from ₹432.9 Cr, with the US tariff and the shift of orders to a group entity, and its operating margin fell to 3.1% from 4.9%; it lost ₹12.8 Cr. About 84% of its income came from exports and 28% from the US (49% a year earlier). Its interest coverage was 0.8 times. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144103\">ICRA rationale, 7 Jul 2026</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1515
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Bhartiya International's Jul–Sep 2026 revenue rose 26.9% to ₹506.9 Cr.",
+   "body_html": "<details><summary>How did Bhartiya International do in Jul–Sep 2026?</summary><p>Revenue rose 26.9% to ₹506.9 Cr and net profit attributable to shareholders 124.7% to ₹22.3 Cr; its operating margin was 10.0%, as a year earlier.</p></details><details><summary>How did Superhouse do?</summary><p>Revenue rose 4.9% to ₹199.4 Cr and net profit 56.7% to ₹6.7 Cr in Jul–Sep 2026; its operating margin widened to 7.8% from 6.5%. It gave no numeric guidance.</p></details><details><summary>Why are some large companies missing from the totals?</summary><p>The results of Mayur Uniquoters, Kothari Industrial Corporation, Mirza International and Super Tannery, 4 of the 6 companies worth ₹100 Cr or more, were not stored in FinLit's data when this report was built; they will be added after FinLit's refill.</p></details><details><summary>Where do Indian leather makers sell?</summary><p>Mostly to European and US brands, FinLit's Quick view states. India's goods exports overall reached a record $49.47 billion in October 2026; FinLit holds no official leather export figure for this report.</p></details><details><summary>What is finished leather?</summary><p>Hides tanned and treated ready to be made into goods, the Quick view explains. Super Tannery and Superhouse make it; the 5 companies with stored quarters had a combined operating margin of 8.9% in Jul–Sep 2026.</p></details><details><summary>How much debt do leather makers carry?</summary><p>The median debt to equity of the companies worth ₹100 Cr or more is 0.5; Bhartiya International's is 1.16 and Mayur Uniquoters has none, on FinLit's trailing figures.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">29.7</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Bhartiya International trades at <span class=\"lv\" data-lv=\"c:BIL:pe_ttm:1\">40.7</span>× and Superhouse at <span class=\"lv\" data-lv=\"c:SUPERHOUSE:pe_ttm:1\">18.7</span>×.</p></details><details><summary>How did US tariffs hit leather exporters?</summary><p>From 27 Aug 2025 the US added a 25% duty on select Indian goods, taking the effective burden to around 50%, ICRA records; Farida Shoes' operating income fell 27% to ₹314.6 Cr in FY26 and its US share fell to 28% from 49%.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 320
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms used in this report, each in plain words; finished leather is hide tanned ready to be made into goods.",
+   "body_html": "<dl><dt>Hides and skins</dt><dd>The raw material of leather, a by-product of the meat industry: hides from cattle and buffalo, skins from goats and sheep.</dd><dt>Tanning</dt><dd>Treating hides with chemicals so that they do not rot and become leather.</dd><dt>Finished leather</dt><dd>Hides tanned and treated ready to be made into goods.</dd><dt>Effluent treatment</dt><dd>Cleaning the waste water a tannery releases, which pollution rules require.</dd><dt>Artificial leather</dt><dd>Fabric coated with PVC or PU to look and work like leather.</dd><dt>Shoe uppers</dt><dd>The top part of a shoe, made separately and later joined to the sole.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends and gains.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 150
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">11</span> listed companies, results to Jul–Sep 2026; the results of 5 companies, 4 worth ₹100 Cr or more, were not stored.",
+   "body_html": "<p><b>Gaps in the data, first.</b> Five companies' statements were not stored in FinLit's data when the fact file was built on 21 Dec 2026, a gap FinLit is refilling. Four are worth ₹100 Cr or more: Mayur Uniquoters, Kothari Industrial Corporation, Mirza International and Super Tannery; the fifth, Anka India, is worth less. Their results are not stored, which is not the same as having no results; they are kept out of every results sum and P/E median and will be folded back in after the refill. Together they include the largest company by value, so the sums here cover the smaller part of the sub-industry. FinLit has only a Quick view, not a Full report, for this sub-industry, and no official leather export figure could be read for this report, so it is written at the length its data supports.</p><p><b>What the figures cover.</b> This report covers the 11 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Leather And Leather Products, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 6 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 2 with four quarters of results and a profit over them; one-year return: the 4 with a price record). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Superhouse's reported ₹4.3 Cr a year earlier.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. For no company here does it differ by more than 2% from the P/E on its stock page. Companies without four quarters of results, or with a loss over them, have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 5 companies with those quarters: Bhartiya International, Superhouse, AKI India, Zenith Exports and Welterman International. Nb Footwear's data holds profit lines but no revenue, so it is not in the revenue sums. Yearly figures are those years FinLit holds. A quarter label names the quarter's last month. The companies' statements, Mirza International's quarter, the export figure and the dates ahead are from FinLit's analyst-written Quick view of 11 Dec 2026, which cites the companies' filings and the official sources named; the companies' product descriptions are from their own sites, read on 22 Dec 2026 at 04:10 IST.</p><p><b>Balance sheets and cash flows.</b> Working capital, cash conversion, capex and net debt are from FinLit's stored financials, consolidated, in ₹ crore for fiscal years ending 31 March, refreshed on 23 Dec 2026; the tables run from FY22 to FY26. Receivable and inventory days are year-end balances expressed in days of the year's revenue (FinLit's stored financials hold no cost of goods sold); cash conversion is cash from operations over the year's net profit, not worked out for a year without a profit; capex is the purchase of fixed assets; free cash flow is operating cash less capex; net debt is borrowings less cash, with investments shown beside it and not netted. A capex stored as zero or near zero beside a larger investing outflow is shown as not stated, never as zero. Seven of the eleven companies have these statements, Mayur Uniquoters' included although its quarterly results are not stored; Kothari Industrial Corporation's, Mirza International's, Super Tannery's and Anka India's are not stored. The stored balance sheet has no trade payables line, so no payable days or cash conversion cycle is worked out.</p><p><b>Insider and SAST filings.</b> The insider paragraph under Valuation is FinLit's reader of the exchanges' insider (SEBI Form C) and SAST (Regulation 29) filings for the 90 days to 23 Dec 2026, read on 23 Dec 2026; the reader has run since 3 Dec 2026, so a window with no filing read is an absence of a read, not proof that no one traded.</p><p><b>Unlisted and official figures.</b> The unlisted exporters' figures are from ICRA's published rating rationales, a SEBI-registered rating agency's: KH Exports India Private Limited (21 Nov 2025), read on 22 Dec 2026 at 04:30 IST, and Farida Shoes Private Limited (7 Jul 2026), read at 04:35 IST. The US tariff facts are as those rationales record them about the companies' markets. The GST rate change is from the GST Council's press release on its 56th meeting (3 Sep 2025), read on gstcouncil.gov.in on 22 Dec 2026 at 04:28 IST. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return. Other unlisted exporters found on ICRA were in its issuer-not-cooperating category, with stale figures, and are not used; other rating agencies are closed to this report. Official leather export figures were sought on the commerce ministry's statistics site, which served only a page shell, and are named in the Council for Leather Exports' publications, whose site is not on FinLit's list of official hosts for figures; neither is used.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=139112\">ICRA</a>: rating rationale, KH Exports India Private Limited (21 Nov 2025)</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/144103\">ICRA</a>: rating rationale, Farida Shoes Private Limited (7 Jul 2026)</li><li><a class=\"kd-lk2\" href=\"https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf\">GST Council</a>: recommendations of the 56th meeting (3 Sep 2025)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Superhouse results for Jul–Sep 2026 (14 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production and consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://commerce.gov.in\">Ministry of Commerce</a>: India's foreign trade, October 2026 (released Nov 2026), as carried in FinLit's Quick view</li><li><a class=\"kd-lk2\" href=\"https://www.supertannery.com/\">Super Tannery</a>, <a class=\"kd-lk2\" href=\"https://www.superhouse.in/\">Superhouse</a>, <a class=\"kd-lk2\" href=\"https://www.mayuruniquoters.com/\">Mayur Uniquoters</a>, <a class=\"kd-lk2\" href=\"https://www.bhartiya.com/\">Bhartiya</a>, <a class=\"kd-lk2\" href=\"https://www.zenithexportsltd.com/\">Zenith Exports</a> and <a class=\"kd-lk2\" href=\"https://www.kotharis.in/\">Kothari Industrial Corporation</a>: company sites (page read 22 Dec 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Quick view, 11 Dec 2026</li><li>FinLit's stored financials (consolidated balance sheets and cash flow statements, ₹ crore, fiscal years to FY26), as stored on 23 Dec 2026</li><li>FinLit's reader of the insider (SEBI Form C) and SAST (Regulation 29) filings made to the exchanges: the 90 days from 24 Sep to 23 Dec 2026, read on 23 Dec 2026 (the reader has run since 3 Dec 2026)</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 11 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official count or share of organised against unorganised leather makers and tanneries</li><li><b>Market size and growth:</b> FinLit holds no official market size or production series for leather in India; the commerce ministry's statistics site served only a page shell when this report was written</li><li><b>Unit economics:</b> FinLit does not yet hold pairs, square feet or pieces sold from the companies' filings; its KPI registry does not cover Leather And Leather Products yet</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, water, effluent, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Leather And Leather Products yet, so no per-company table of volumes, export orders and margins for five quarters can be shown; the fact file's kpis hold no rows for this industry</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1454
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The leather industry turns hides and skins"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Raw hides and skins come from the meat industry"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "lead, and the largest five hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the leather part of that industry"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Garments and outerwear: Bhartiya International, ₹506.9 Cr of revenue"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹506.9 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they reported revenue of ₹744.6 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit grew at 3 on a year earlier"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Combined revenue was ₹636.6 Cr, ₹574.9 Cr"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Superhouse reported on 14 Nov 2026 revenue of ₹199 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "has an ROE of 18.3%, an ROCE of 24.5%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so Bhartiya's share of their combined revenue rose"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Bhartiya International's ran at"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Bhartiya International's margin was 5.1% in FY22"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "fell to ₹665 Cr in FY24"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the median operating margin of the companies worth ₹100 Cr or more is 5.9%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "are worth less than ₹100 Cr each"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "has debt of 1.16 times its equity"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "for working capital, where Bhartiya International's debt is 1.16"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Tanning itself is changing with effluent rules"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "their median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "price record rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 61.17% of Bhartiya International at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 7.40% (from 7.43%)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Zenith Exports' revenue fell 31.9% in Jul–Sep 2026"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its yearly revenue fell from ₹91 Cr in FY22 to ₹65 Cr in FY26"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "revenue rose from ₹70 Cr in FY23 to ₹107 Cr in FY26"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "with 11 units in Tamil Nadu and operating income of ₹1,415.4 Cr in FY25"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "of which about 53% came from the US in FY25"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Farida Shoes has capacity of 2.6 million pairs a year"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "full leather shoes were about 34% of its FY25 operating income"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Mayur Uniquoters' operating cash was ₹133.2 Cr in FY26, 69.5% of its profit"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Mayur Uniquoters spent ₹24.2 Cr in FY26, 2.5% of revenue"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "from 12% to 5% with effect from 22 Sep 2025"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "cut the GST rate on intermediate leather goods from 12% to 5%"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Farida Shoes' free cash of ₹31.5 Cr at 31 Mar 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "taking the effective burden to around 50%"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "KH Exports India earns 90-95% of its operating income from exports"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "KH Exports India, with 11 units in Tamil Nadu"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "KH Exports India, whose operating margin was 2.5% in FY25"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 11 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count or share of organised against unorganised leather makers and tanneries"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit holds no official market size or production series for leather in India; the commerce ministry's statistics site served only a page shell when this report was written"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold pairs, square feet or pieces sold from the companies' filings; its KPI registry does not cover Leather And Leather Products yet"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "FinLit's reader found no insider or SAST disclosure for these companies in the 90 days to 23 Dec 2026"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, water, effluent, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Leather And Leather Products yet, so no per-company table of volumes, export orders and margins for five quarters can be shown; the fact file's kpis hold no rows for this industry"
+  }
+ },
+ "standard": 2
+}

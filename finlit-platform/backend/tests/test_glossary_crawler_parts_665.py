@@ -25,7 +25,7 @@ def test_the_example_note_and_part_names_are_the_cards():
 def test_a_term_with_every_part_shows_each_on_its_crawler_page():
     t, r = seo.TERMS[FULL], seo.render_term(BASE, FULL)
     own = _own(r)
-    assert f"How FinLit measures it: {t['finlit']}" in own
+    assert f"How FinLit measures it {t['finlit']}" in " ".join(own.split()) and "<h2>How FinLit measures it</h2>" in r.body   # task #913: a heading, as on the card
     assert "<h2>Where to find it on FinLit</h2>" in r.body and "<h2>Worked example</h2>" in r.body
     for w in t["where"]:
         assert f'href="{w["href"].replace("{company}", "TCS").replace("&", "&amp;")}"' in r.body and w["label"] in own

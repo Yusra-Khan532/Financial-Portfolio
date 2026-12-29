@@ -1,4 +1,5 @@
 import { Suspense, useState } from "react";
+import { ProviderPageNote } from "./components/ProviderMark";   // task #923
 import { PageLoading } from "./components/LogoLoader";
 import { lazyPage as lazy } from "./lib/resilience";
 import { Navigate, Route, Routes } from "react-router";
@@ -8,6 +9,7 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
+import { primeGlossary } from "./lib/glossaryStore";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
 const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
@@ -54,13 +56,14 @@ const TradingLabPage = lazy(() => import("./pages/TradingLab").then((m) => ({ de
 const OrderFlowPage = lazy(() => import("./pages/OrderFlow").then((m) => ({ default: m.OrderFlowPage })));
 const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then((m) => ({ default: m.BrowserExtensionPage })));
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
-const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
+const GlossaryPage = lazy(() => Promise.all([import("./pages/Glossary"), primeGlossary(window.location.pathname)]).then(([m]) => ({ default: m.GlossaryPage })));   // S6: with its term (or the whole Glossary), side by side
 const FilingPage = lazy(() => import("./pages/FilingPage").then((m) => ({ default: m.FilingPage })));   // task #840 (D7): a filing page from an answer's figure
 const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
 const SectorIndustryPage = lazy(() => import("./pages/SectorIndustry").then((m) => ({ default: m.SectorIndustryPage })));
+const LearningPathsPage = lazy(() => import("./learnpaths/LearningPaths").then((m) => ({ default: m.LearningPathsPage })));   // task #786: learning paths
 const FnoAcademyPage = lazy(() => import("./pages/FnoAcademy").then((m) => ({ default: m.FnoAcademyPage })));   // Learn > F&O Academy
 const LearnHubPage = lazy(() => import("./learn/LearnHub").then((m) => ({ default: m.LearnHubPage })));   // task #640: FinLit Learn hub
 const LearnDocPage = lazy(() => import("./learn/LearnDoc").then((m) => ({ default: m.LearnDocPage })));   // task #640: sector, industry and economy docs
@@ -129,6 +132,8 @@ const FundListPage = lazy(() => import("./pages/Funds").then((m) => ({ default: 
 const FundDetailPage = lazy(() => import("./mf/report/FundReport").then((m) => ({ default: m.FundReportPage })));   // task #546: the MF report pack
 const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
+const IpoYearPage = lazy(() => import("./pages/IpoYear").then((m) => ({ default: m.IpoYearPage })));   // task #921 part C
+const FundHousePage = lazy(() => import("./pages/FundHouse").then((m) => ({ default: m.FundHousePage })));   // task #921
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
 const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
@@ -164,7 +169,7 @@ export default function App() {
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
             {/* task #283: the Basic stock screener is retired with its score; an old link (any query string) opens the Advanced stock screener. The server answers 301 too (finlit/seo.py REDIRECTS). */}
             <Route path="score-screener" element={<Navigate to="/advanced-score-screener" replace />} />
-            <Route path="advanced-score-screener" element={<AdvancedScoreScreener />} />
+            <Route path="advanced-score-screener" element={<><ProviderPageNote wrap /><AdvancedScoreScreener /></>} />{/* task #923 */}
             {/* task #394 re-check (28 Nov): "/screener/advanced" (typed in the founder's check) opens the Advanced stock screener, not "page not found" */}
             <Route path="screener/advanced" element={<Navigate to="/advanced-score-screener" replace />} />
             <Route path="premium" element={<PremiumHub />} />
@@ -186,6 +191,7 @@ export default function App() {
             <Route path="etfs/compare-index-funds" element={<EtfVsIndexPage />} />
             <Route path="etfs/:symbol" element={<EtfDetailPage />} />
             {/* Task #317 (developer file 23): Commodity prices is off the site; its old address goes to India economy (a 301 on the server). */}
+            <Route path="team" element={<Navigate to="/about" replace />} />{/* task #784: the team is on the About page (seo.REDIRECTS) */}
             <Route path="commodities" element={<Navigate to="/macro" replace />} />
             <Route path="fund-score-screener" element={<FundScoreScreener />} />
             <Route path="methodology/mf-score" element={<MfScoreMethod />} />
@@ -195,6 +201,7 @@ export default function App() {
             <Route path="funds/insights" element={<FundInsightsPage />} />
             <Route path="sip-pulse" element={<SipPulsePage />} />
             <Route path="funds/:id" element={<FundDetailPage />} />
+            <Route path="funds/house/:slug" element={<FundHousePage />} />{/* task #921: a fund house and its funds */}
             <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />
             <Route path="dcf-calculator" element={<DcfPage />} />
@@ -226,6 +233,7 @@ export default function App() {
             <Route path="ipo" element={<IpoPage />} />
             <Route path="ipo/all" element={<IpoAllRedirect />} />
             <Route path="deals" element={<DealsRedirect />} />
+            <Route path="ipo/year/:year" element={<IpoYearPage />} />{/* task #921: a year of IPOs */}
             <Route path="ipo/:id" element={<IpoReportPage />} />
             <Route path="status" element={<StatusPage />} />
             <Route path="concalls" element={<ConcallMonitorPage />} />
@@ -238,6 +246,8 @@ export default function App() {
             <Route path="learn/sector-signals" element={<LearnSectorSignalsPage />} />
             <Route path="learn/fno-academy" element={<FnoAcademyPage />} />   {/* Learn > F&O Academy (docs/TRADING-LAB.md "F&O Academy") */}
             <Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />
+            <Route path="learn/paths" element={<LearningPathsPage />} />   {/* task #786: five ordered paths through the glossary (seo.render_paths_hub) */}
+            <Route path="learn/paths/:slug" element={<LearningPathsPage />} />
             <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
             <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
             <Route path="learn/economy" element={<Navigate to="/learn" replace />} />

@@ -1,0 +1,236 @@
+{
+ "doc_id": "A-B-consumer-services--other-consumer-services--e-learning",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "teel",
+   "name": "Times Edutech and Events Limited",
+   "cin": null,
+   "basic_industry": "E-Learning",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Bennett, Coleman and Company Ltd (the Times Group; unlisted), which holds 100%",
+   "what": "The Times Group's learning company (TimesPro), which offers executive education, certification programmes and early-career courses with institutes such as IIMs and IITs on a revenue-sharing model, through learning centres and digital platforms.",
+   "aliases": [
+    "TimesPro",
+    "TEEL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mage",
+   "name": "Manipal Global Education Services Private Limited",
+   "cin": null,
+   "basic_industry": "E-Learning",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Manipal Academic Services International, Mauritius (94.3%), the education holding company of the Manipal Education and Medical Group",
+   "what": "A Manipal group company that provides professional executive skill training, corporate training for banking, financial services and technology, education assessment services and a learning product for medical students (MedAce).",
+   "aliases": [
+    "MaGE",
+    "MAGE"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "teel",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 166.03,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 119.72 166.03 136.76"
+  },
+  {
+   "company": "teel",
+   "measure": "operating_income",
+   "label": "Total operating income, the year before",
+   "period": "FY2023 (Apr 2022-Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 119.72,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 119.72 166.03 136.76"
+  },
+  {
+   "company": "teel",
+   "measure": "operating_income",
+   "label": "Total operating income, ten months (provisional)",
+   "period": "10MFY25 (Apr 2024-Jan 2025)",
+   "period_end": "2025-01-31",
+   "value": 136.76,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 119.72 166.03 136.76"
+  },
+  {
+   "company": "teel",
+   "measure": "pbildt",
+   "label": "PBILDT (operating profit before interest, lease rentals, depreciation and tax)",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 10.72,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 4,
+   "quote": "PBILDT 0.73 10.72 5.92"
+  },
+  {
+   "company": "teel",
+   "measure": "pat",
+   "label": "Profit after tax",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 8.16,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 2.61 8.16 3.25"
+  },
+  {
+   "company": "teel",
+   "measure": "pat",
+   "label": "Profit after tax, the year before",
+   "period": "FY2023 (Apr 2022-Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 2.61,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 2.61 8.16 3.25"
+  },
+  {
+   "company": "teel",
+   "measure": "enrolments",
+   "label": "Enrolments in executive education courses",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 6381,
+   "unit": "enrolments",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 2,
+   "quote": "The total number of enrolment in executive education courses reached 6,381 in FY24, a substantial increase from 3,240 in FY23."
+  },
+  {
+   "company": "teel",
+   "measure": "enrolments",
+   "label": "Enrolments in executive education courses, the year before",
+   "period": "FY2023 (Apr 2022-Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 3240,
+   "unit": "enrolments",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 2,
+   "quote": "The total number of enrolment in executive education courses reached 6,381 in FY24, a substantial increase from 3,240 in FY23."
+  },
+  {
+   "company": "teel",
+   "measure": "executive_education_share",
+   "label": "Executive education courses' share of revenue",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 97,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202505120521_Times_Edutech_and_Events_Limited.pdf",
+   "page": 2,
+   "quote": "Executive Education courses account for ~97% of the total revenue in FY24"
+  },
+  {
+   "company": "mage",
+   "measure": "operating_income",
+   "label": "Operating income (standalone)",
+   "period": "FY2023 (Apr 2022-Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 252.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/123745",
+   "page": 3,
+   "quote": "Operating income 188.1 252.9"
+  },
+  {
+   "company": "mage",
+   "measure": "operating_income",
+   "label": "Operating income (standalone), the year before",
+   "period": "FY2022 (Apr 2021-Mar 2022)",
+   "period_end": "2022-03-31",
+   "value": 188.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/123745",
+   "page": 3,
+   "quote": "Operating income 188.1 252.9"
+  },
+  {
+   "company": "mage",
+   "measure": "pat",
+   "label": "Profit after tax (standalone)",
+   "period": "FY2023 (Apr 2022-Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 29.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/123745",
+   "page": 3,
+   "quote": "PAT 44.6 29.5"
+  },
+  {
+   "company": "mage",
+   "measure": "pat",
+   "label": "Profit after tax (standalone), the year before",
+   "period": "FY2022 (Apr 2021-Mar 2022)",
+   "period_end": "2022-03-31",
+   "value": 44.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/123745",
+   "page": 3,
+   "quote": "PAT 44.6 29.5"
+  },
+  {
+   "company": "mage",
+   "measure": "opbdit_margin",
+   "label": "Operating margin (OPBDIT over operating income)",
+   "period": "FY2023 (Apr 2022-Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 28.33,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/123745",
+   "page": 3,
+   "quote": "OPBDIT/OI 29.55% 28.33%"
+  },
+  {
+   "company": "mage",
+   "measure": "revenue_h1",
+   "label": "Revenue, first half of the year",
+   "period": "H1 FY2024 (Apr-Sep 2023)",
+   "period_end": "2023-09-30",
+   "value": 151.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/123745",
+   "page": 1,
+   "quote": "it has already reported revenues of Rs. 151.8 crore in the first half of the year"
+  }
+ ],
+ "totals": []
+}

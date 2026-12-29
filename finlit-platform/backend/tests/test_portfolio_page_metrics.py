@@ -147,3 +147,34 @@ def test_spread_by_value_with_equal_amounts_is_the_pages_score_and_money_in_one_
     hv = pm.spread_by_value(r, sector, heavy)
     assert hv["score"] < eq["score"] and hv["effective_stocks"] < eq["effective_stocks"] and hv["effective_sectors"] < eq["effective_sectors"]
     assert set(hv) == set(eq)
+
+
+def test_a_share_with_the_same_price_all_year_is_left_out_of_co_movement_and_the_rest_is_unchanged():
+    """24 Dec 2026: a held share whose close never changed in the window has zero variance, so its correlation with everything is NaN; that NaN crashed
+    the page (LinAlgError in the eigenvalues) and the spread score. Now it is left out of the co-movement figures, said in a data reading, and every
+    figure of the other shares is exactly the page of the list without it (it still counts in the sector spread)."""
+    wc, nifty, meta = synthetic()
+    flat = wc.copy()
+    flat["S03"] = 100.0
+    page = pm.build_page(flat, nifty, meta)                                         # crashed before: LinAlgError: Eigenvalues did not converge
+    assert page["flat"] == ["S03"] and "S03" not in page["order"] and page["short_history"] == []
+    assert [x["text"] for x in page["readings"] if x["rule"] == "D5"] == [
+        "S03 had the same price every week of the year, so it is left out of the co-movement figures."]
+    without = pm.build_page(wc.drop(columns=["S03"]), nifty, {s: m for s, m in meta.items() if s != "S03"})
+    for k in ("order", "corr", "groups", "segments", "within", "avg_with_rest", "near_duplicates"):
+        assert page[k] == without[k], k
+    assert page["score"]["effective_stocks"] == without["score"]["effective_stocks"]
+    assert page["score"]["effective_sectors"] == pm.build_page(wc, nifty, meta)["score"]["effective_sectors"]   # still one of the list's shares by sector
+    r, _, _ = pm.weekly_returns(flat, nifty)
+    by_value = pm.spread_by_value(r, {s: meta[s]["sector"] for s in meta}, {s: 1 / len(meta) for s in meta})   # crashed before too
+    assert by_value == page["score"]
+    assert "flat" not in pm.build_page(wc, nifty, meta)                                    # a list without one: the page is exactly as before
+
+
+def test_moving_splits_out_only_the_shares_with_no_price_change():
+    wc, nifty, _ = synthetic(blocks=((3, 0.5),))
+    wc["S01"] = 50.0
+    r, _, _ = pm.weekly_returns(wc, nifty)
+    moved, flat = pm.moving(r)
+    assert flat == ["S01"] and list(moved.columns) == ["S00", "S02"]
+    assert moved.equals(r[["S00", "S02"]])

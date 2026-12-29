@@ -22,7 +22,7 @@ import os
 import secrets
 import time
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional
 
 from . import contract, ledger
 from .tasks import TASKS, OffloadTask
@@ -66,9 +66,21 @@ def decide(spec: OffloadTask, f: Dict[str, Any], now: datetime, night: bool, for
     if tried and not (ok and ok["finished_at"] and ok["finished_at"] >= tonight):
         return "fallback"
     attempted = any(r["runner"] != "server" and r["status"] != "skipped" and r["created_at"] >= tonight for r in f.get("runs", []))
-    if night and not attempted and spec.runner == "github":
+    if night and not attempted and spec.runner == "github" and not before_dispatch_from(spec, now):
         return "dispatch"
     return "wait"
+
+
+def before_dispatch_from(spec: OffloadTask, now: datetime) -> bool:
+    """True while tonight's NIGHT window has not yet reached the task's dispatch_from (task #899: news-sentiment waits for 00:30 IST, the
+    repository's quietest Actions hour). Measured from the night's start (23:00 IST), so 00:30 IST comes after 23:45 IST."""
+    if spec.dispatch_from is None:
+        return False
+    from ...jobs.schedule import WINDOWS
+    start = WINDOWS["NIGHT"].start
+    h, m = spec.dispatch_from
+    want = ((h * 60 + m) - (start.hour * 60 + start.minute)) % (24 * 60)
+    return (now - night_start(now)).total_seconds() / 60 < want
 
 
 async def send(spec: OffloadTask, run_id: str, env: Mapping[str, str], client: Any = None) -> Optional[str]:
@@ -126,6 +138,14 @@ async def run(store: Any, now: Optional[datetime] = None, env: Optional[Mapping[
     t_end = time.monotonic() + max_minutes * 60
     done: Dict[str, Any] = {}
     errors, fell_back = [], []
+    # Every pass expires every task's open run past its deadline, whichever job sends the task (for #899, 26 Dec 2026): analog-stats is sent by
+    # impact-stats, which starts on weekday nights only, so its run read "running ... results due by" all weekend long after its deadline.
+    async with store.pool.acquire() as conn:
+        gone = await conn.fetch("UPDATE offload_runs SET status = 'expired', finished_at = $1, error = 'no results by the deadline' "
+                                "WHERE status IN ('dispatched', 'running') AND deadline_at < $1 RETURNING run_id, task", now)
+    expired_by: Dict[str, List[str]] = {}
+    for r in gone:
+        expired_by.setdefault(r["task"], []).append(r["run_id"])
     for spec in TASKS.values():
         if only and spec.name != only:
             continue
@@ -134,17 +154,18 @@ async def run(store: Any, now: Optional[datetime] = None, env: Optional[Mapping[
         if time.monotonic() > t_end:
             done[spec.name] = {"action": "not-reached"}
             continue
+        expired = expired_by.pop(spec.name, [])
         async with store.pool.acquire() as conn:
-            expired = await conn.fetch("UPDATE offload_runs SET status = 'expired', finished_at = $2, error = 'no results by the deadline' "
-                                       "WHERE task = $1 AND status IN ('dispatched', 'running') AND deadline_at < $2 RETURNING run_id", spec.name, now)
             f = await ledger.facts(conn, spec)
         action = decide(spec, f, now, window_open("NIGHT", now), force)
-        out: Dict[str, Any] = {"action": action, "expired": [r["run_id"] for r in expired]}
+        out: Dict[str, Any] = {"action": action, "expired": expired}
         if action == "dispatch":
             rid = new_run_id(spec.runner, now)
             async with store.pool.acquire() as conn:
                 await conn.execute("INSERT INTO offload_runs (run_id, task, runner, status, created_at, dispatched_at, deadline_at) VALUES ($1, $2, $3, 'dispatched', $4, $4, $5)",
                                    rid, spec.name, spec.runner, now, now + timedelta(minutes=spec.deadline_min))
+            if spec.precompute:
+                out["precomputed"] = await ledger.precompute_export(store, spec, rid)    # the route then serves this file (for #899)
             why = await send(spec, rid, env, client)
             out["runId"] = rid
             if why is None:
@@ -167,6 +188,8 @@ async def run(store: Any, now: Optional[datetime] = None, env: Optional[Mapping[
     # a runner that did not deliver leaves the job degraded (the reduced results are in use), never failed; only the server's own run failing fails it
     status = "failed" if errors else "partial" if fell_back else "ok"
     res: Dict[str, Any] = {"status": status, "tasks": done}
+    if expired_by:
+        res["expiredOther"] = expired_by       # runs of tasks this pass does not send: now failed on the jobs page; their own job decides what follows
     if errors or fell_back:
         res["error"] = "; ".join(errors + fell_back)[:600]
     return res

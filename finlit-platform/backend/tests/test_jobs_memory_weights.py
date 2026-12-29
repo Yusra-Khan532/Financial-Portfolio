@@ -152,21 +152,24 @@ async def test_a_job_bigger_than_the_container_ever_has_free_runs_alone_and_is_n
     await sup.step()
     assert sup.runner.started == ["quick", "other"]
     assert "quick first finish" in (await sup.state.load_all())["big"].state_reason
-    # quick finishes: nothing runs. 600 MB is still below 900, so big gives the memory ALONE_SETTLE_S to come back, then starts anyway.
-    # quick is due again every minute and has the better priority, but the job waiting to run alone is looked at first: it is never starved.
+    # quick finishes: nothing runs. 600 MB is still below 900, so big starts anyway once nothing of ours has run for ALONE_IDLE_START_S
+    # (22 Dec 2026 (#899, tests/test_jobs_idle_start_899.py): with nothing of ours running for ALONE_IDLE_START_S the run-alone job starts; before, ALONE_SETTLE_S). quick is due again every minute and has the better priority, but the job waiting to run alone
+    # is looked at first: it is never starved.
     sup.runner.of("quick").finish(0)
     sup.resources.free_mb = 450                                               # something outside our jobs still holds 150 MB
-    for i in range(int(ALONE_SETTLE_S // 61)):
-        clock.advance(seconds=61)
-        sup.resources.free_mb = 450 + (40 if i % 2 else 0)                    # and the free memory still moves, so it is not steady (task #881)
-        await sup.step()
-        assert sup.runner.started == ["quick", "other"], sup.runner.started
+    clock.advance(seconds=1)
+    await sup.step()
+    assert sup.runner.started == ["quick", "other"], sup.runner.started      # right after a job of ours: it still waits
     states = await sup.state.load_all()
     assert "starts in" in states["big"].state_reason
-    assert "big needs the memory to itself" in states["other"].state_reason and "big needs the memory to itself" in states["quick"].state_reason
-    clock.advance(seconds=120)                                                # ALONE_SETTLE_S with nothing running
-    await sup.step()
-    assert sup.runner.started == ["quick", "other", "big"]                    # alone
+    for i in range(3):
+        if "big" in sup.runner.started:
+            break
+        clock.advance(seconds=61)
+        sup.resources.free_mb = 450 + (40 if i % 2 else 0)                    # the free memory still moves (the website's): it starts anyway
+        await sup.step()
+    assert sup.runner.started == ["quick", "other", "big"] and i <= 1        # alone, within two ticks (not ten minutes), though quick and other
+    # were due again with better priorities: the job waiting to run alone went first
     clock.advance(seconds=61)
     await sup.step()
     assert sup.runner.started == ["quick", "other", "big"]                    # its weight not reached yet keeps the others out
@@ -218,14 +221,23 @@ async def test_a_job_that_runs_alone_still_waits_while_memory_may_come_back():
 
 
 @pytest.mark.asyncio
-async def test_a_job_that_fits_when_the_container_is_idle_still_just_waits_for_memory():
-    """Only a job bigger than the idle container runs alone; one that fits once the others finish waits for memory as before."""
-    sup, clock = make([bulk("big", 10, weight_mb=450)], free=300)
+async def test_a_job_that_fits_when_the_container_is_idle_waits_for_memory_while_ours_may_still_give_it_back():
+    """One that fits once the others finish waits for memory: while a job of ours runs, and right after it ended.
+    25 Dec 2026: until then it waited for ever, also with nothing of ours running, for a reading of hours ago that did not come back: 54 jobs, none
+    started (tests/test_jobs_idle_stall_dec25.py). With nothing of ours running for ALONE_IDLE_START_S it now takes the run-alone turn."""
+    sup, clock = make([light("small", 5, weight_mb=60, interval_min=600), bulk("big", 10, weight_mb=450)], free=300)
     sup._idle_free.append((NOON.timestamp() - 60, 900))
-    for _ in range(15):
+    for _ in range(15):                                                       # small runs for 15 minutes: big waits for its memory all along
         await sup.step()
         clock.advance(seconds=61)
-    assert sup.runner.started == [] and "runs alone" not in (await sup.state.load_all())["big"].state_reason
+        assert sup.runner.started == ["small"] and "runs alone" not in (await sup.state.load_all())["big"].state_reason
+    sup.runner.of("small").finish(0)
+    await sup.step()
+    assert sup.runner.started == ["small"]                                    # just ended: its memory may still be coming back
+    for _ in range(4):
+        clock.advance(seconds=61)
+        await sup.step()
+    assert sup.runner.started == ["small", "big"]                             # nothing of ours is left to give any back: it takes its turn
 
 
 def test_no_registry_job_is_disabled_by_its_declared_weight_in_the_800_mb_jobs_container():
@@ -288,15 +300,11 @@ async def test_a_run_alone_job_starts_once_nothing_runs_and_the_free_memory_is_s
     sup._last_busy = clock.now().timestamp()                                    # a job of ours has just finished
     await sup.step()
     assert sup.runner.started == [] and "starts in" in (await sup.state.load_all())["big"].state_reason
-    for _ in range(2):
-        clock.advance(seconds=61)
-        sup.resources.free_mb = 120 + ALONE_STEADY_MB // 2                      # moves, but by less than ALONE_STEADY_MB
-        await sup.step()
-    assert sup.runner.started == []                                             # not yet ALONE_STEADY_S since the last job of ours ran
-    clock.advance(seconds=61)                                                   # the next tick: 183 s since the last job of ours ran
-    assert clock.now().timestamp() - sup._last_busy >= ALONE_STEADY_S
+    clock.advance(seconds=61)
+    sup.resources.free_mb = 120 + ALONE_STEADY_MB // 2                          # moves, but by less than ALONE_STEADY_MB
     await sup.step()
-    assert sup.runner.started == ["big"]                                        # steady for ALONE_STEADY_S: it starts, minutes before ALONE_SETTLE_S
+    assert clock.now().timestamp() - sup._last_busy < ALONE_STEADY_S
+    assert sup.runner.started == ["big"]                                        # 22 Dec 2026 (#899, tests/test_jobs_idle_start_899.py): with nothing of ours running for ALONE_IDLE_START_S the run-alone job starts, before ALONE_STEADY_S
 
 
 async def test_the_run_alone_wait_goes_on_while_the_free_memory_still_moves_or_a_job_of_ours_ran():
@@ -305,13 +313,12 @@ async def test_the_run_alone_wait_goes_on_while_the_free_memory_still_moves_or_a
     sup, clock = make([big], free=100)
     sup._idle_free = [(clock.now().timestamp() - 3600, 192)]
     sup._last_busy = clock.now().timestamp()
-    for i in range(5):                                                          # 5 minutes, the memory coming back by more than ALONE_STEADY_MB
-        clock.advance(seconds=61)
-        sup.resources.free_mb = 100 + (ALONE_STEADY_MB + 10) * (i % 2)
-        await sup.step()
+    clock.advance(seconds=30)                                                   # half a tick since a job of ours ran, the memory moving
+    sup.resources.free_mb = 100 + ALONE_STEADY_MB + 10
+    await sup.step()
     assert sup.runner.started == []
     assert not sup._memory_steady(clock.now())
-    sup.resources.free_mb = 100
-    sup._last_busy = clock.now().timestamp()                                    # a job of ours ran just now: the steady time starts again
-    clock.advance(seconds=int(ALONE_STEADY_S) - 1)
-    assert not sup._memory_steady(clock.now())
+    sup._last_busy = clock.now().timestamp()                                    # a job of ours ran just now: the wait starts again
+    from finlit.jobs.supervisor import ALONE_IDLE_START_S
+    clock.advance(seconds=int(ALONE_IDLE_START_S) - 1)
+    assert not sup._memory_steady(clock.now())                                  # 22 Dec 2026 (#899, tests/test_jobs_idle_start_899.py): with nothing of ours running for ALONE_IDLE_START_S the run-alone job starts, not before

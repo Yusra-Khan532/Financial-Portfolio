@@ -8,6 +8,7 @@ import { offerPriceText, planIncludes, planOffers } from "../lib/planOffer";
 import { SHOW_PRICES } from "../lib/config";
 import { planName, plansFromText } from "../lib/planNames";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
+import { aiQuestionsShown, watchlistsShown } from "../lib/planLimits";
 import { useUI } from "../lib/ui";
 import { PALETTES, PALETTE_IDS } from "../lib/palettes";
 import { prefs, usePrefs } from "../lib/prefs";
@@ -147,6 +148,8 @@ function Security() {
             <span><b>{browser(s.agent)}</b>{s.current && <span className="chip gain" style={{ marginLeft: 8 }}>This device</span>}<small>Active {when(s.lastSeenAt)} · {capFirst(s.ip || "Unknown IP")}</small></span>
             {!s.current && <button className="btn" onClick={() => end.mutate(s.id)}>Sign out</button>}</li>))}</ul>
         {sessions.isError && <div className="formerr">{msg(sessions.error)}</div>}
+        {/* task #914: administrators stay signed in until they sign out (the testing period); the server says whether that is on */}
+        {user?.role === "admin" && user.staySignedIn && <p className="muted" style={{ marginTop: 10 }}>As an administrator you stay signed in on each device until you sign out, so the authenticator code is asked only when you sign in. If a device is lost, use Sign out everywhere else.</p>}
       </section>
       <section className="card acct-c danger">
         <h2>Delete account</h2>
@@ -231,7 +234,7 @@ function PlanTab() {
     <section className="card acct-c">
       <h2>Your plan: {planName(planKey)}</h2>
       <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>
-      <ul className="lim"><li>Watchlists <b>{limits.watchlist_lists}</b></li><li>Stocks in watchlists <b>{limits.watchlist_symbols}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li></ul>
+      <ul className="lim"><li>Watchlists <b>{watchlistsShown(planKey, limits).lists}</b></li><li>Stocks across your watchlists <b>{watchlistsShown(planKey, limits).stocks}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li>{aiQuestionsShown(planKey) !== null && <li>FinLit AI questions a month <b>{aiQuestionsShown(planKey)}</b></li>}</ul>
       <div className="pgrid2">
         {offers.map((o) => (
           <div key={o.key} className={"plan2" + (planKey === o.key ? " cur" : "") + (want === o.key ? " want" : "")}>

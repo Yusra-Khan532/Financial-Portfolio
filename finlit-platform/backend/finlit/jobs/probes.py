@@ -111,6 +111,10 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import finedge_capture as fc   # a FinEdge request is waiting, or the weekly plan refresh or 1% re-check is due
         return await fc.has_work(store)
 
+    async def finedge_capture_behind() -> Optional[bool]:
+        from .. import finedge_capture as fc   # 23 Dec 2026 (for #899): the capture's lead on the pace line is under CAPTURE_LANE_FLOOR_H
+        return await fc.behind(store)
+
     async def finedge_export() -> Optional[bool]:
         from .. import finedge_capture as fc   # an export is half-way, or the capture queue is empty with answers newer than the last export
         return await fc.export_due(store)
@@ -119,9 +123,17 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
         from .. import dochistory   # task #560: a history filing waits to be read, or the stored feed holds filings the index has not read
         return await dochistory.has_work(store)
 
+    async def results_waiting() -> Optional[bool]:
+        from .. import results   # 24 Dec 2026: a declared result waiting to be read (the results job's own rule; Job.work_probe of results)
+        return await results.waiting(store)
+
     async def ai_h2h_check() -> Optional[bool]:
         from ..ask import irisjob   # task #566: the head-to-head set is due (changed, 7 days old, or never asked by the job) and no other check is asking
         return await irisjob.has_work(store)
+
+    async def ai_recheck() -> Optional[bool]:
+        from ..ask import recheckjob   # task #867: the recheck set is due (a deploy, a week, or never asked by the job), in the quiet hours, no other check asking
+        return await recheckjob.has_work(store)
 
     async def company_docs() -> Optional[bool]:
         from .. import company_docs as cd   # task #807: a listed company has no document yet, or one older than 20 hours
@@ -162,7 +174,8 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
 
     async def own_embed() -> Optional[bool]:
         from ..ask import ownvec     # task #759: the model is in the image and a Learn section or a passage waits for our vector
-        return await ownvec.has_work(store)
+        from ..world.offload.embed_tasks import server_job_plan   # task #899: the free pieces the offload covers do not count
+        return await ownvec.has_work(store, (await server_job_plan(store))["learnMode"])
 
     async def promise_tracker() -> Optional[bool]:
         from ..ask import promises   # task #839: the promise tracker did not run in the last 20 hours
@@ -204,14 +217,26 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
 
     async def kpi_registry() -> Optional[bool]:
         from ..kpireg import service as kpireg   # task #887: a kept bank results filing not read by this reader version
-        return await kpireg.has_work(store)
+        from ..kpireg import ops_results as kpiops   # task #887 (A14): or a document of a company no registry reader covers
+        return await kpireg.has_work(store) or await kpiops.has_work(store)
 
     async def company_mix() -> Optional[bool]:
         from ..kpireg import mix as kpimix   # task #889: a kept results filing not read by this segment reader version
         return await kpimix.has_work(store)
 
+    async def brsr() -> Optional[bool]:
+        from ..kpireg import esg as kpiesg   # task #888: a kept annual report not read by this BRSR reader version
+        return await kpiesg.has_work(store)
+    async def results_reader() -> Optional[bool]:
+        from ..resultsread import store as rstore   # task #923: a kept results filing not read by this results reader version
+        return await rstore.has_work(store)
+
     async def reported_eps() -> Optional[bool]:
         from ..repeps import service as repeps   # task #896: a kept results filing or annual report not read by this reader version
         return await repeps.has_work(store)
 
-    return {"breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "learn-facts": learn_facts, "doc-articles": doc_articles, "doc-articles-local": doc_articles_local, "filing-lines": filing_lines, "filing-feed": filing_feed, "world-lines": world_lines, "filing-day": filing_day, "doc-kpis": doc_kpis, "kpi-registry": kpi_registry, "company-mix": company_mix, "reported-eps": reported_eps, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "doc-index": doc_index, "own-embed": own_embed, "ask-cards": ask_cards, "promise-tracker": promise_tracker, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes, "ai-never-dead-end": ai_never_dead_end, "connection-map": connection_map, "company-docs": company_docs}
+    async def news_sentiment() -> Optional[bool]:
+        from ..world.offload.sentiment_tasks import server_job_plan   # task #899: no every-3-hours run while the offload covers it all
+        return False if (await server_job_plan(store))["action"] == "skip" else None
+
+    return {"news-sentiment": news_sentiment, "breadth": breadth, "rotation-sets": rotation_sets, "learn-docs": learn_docs, "learn-facts": learn_facts, "doc-articles": doc_articles, "doc-articles-local": doc_articles_local, "filing-lines": filing_lines, "filing-feed": filing_feed, "world-lines": world_lines, "filing-day": filing_day, "doc-kpis": doc_kpis, "kpi-registry": kpi_registry, "company-mix": company_mix, "reported-eps": reported_eps, "results-reader": results_reader, "world-calendar": world_calendar, "world-brief": world_brief, "flows": flows, "report-pdfs": report_pdfs, "data-shadow": data_shadow, "finedge-capture": finedge_capture, "finedge-capture-behind": finedge_capture_behind, "finedge-export": finedge_export, "sectors-view": sectors_view, "macro-outlook": macro_outlook, "technicals": technicals, "prism": prism, "ath": ath, "candles": candles, "presets": presets, "watchlist-prices": watchlist_prices, "eod-candles": eod_candles, "peer-labels": peer_labels, "price-sections": price_sections, "scores-live": scores_live, "stress": stress, "discovery": discovery, "doc-history": doc_history, "ai-h2h-check": ai_h2h_check, "results-waiting": results_waiting, "ai-recheck": ai_recheck, "doc-index": doc_index, "own-embed": own_embed, "ask-cards": ask_cards, "promise-tracker": promise_tracker, "scores-export": scores_export, "commodity-history": commodity_history, "lab-scanner": lab_scanner, "basket-changes": basket_changes, "ai-never-dead-end": ai_never_dead_end, "connection-map": connection_map, "company-docs": company_docs, "brsr": brsr}

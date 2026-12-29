@@ -24,5 +24,5 @@ def test_it_is_served_with_a_real_head_and_noindex():
 
 def test_it_is_counted_as_a_page_view_and_not_in_the_sitemap():
     assert page_of("/funds/122639/similar") == "/funds/122639/similar"
-    xml = seo.sitemap_xml(BASE, [], date(2026, 11, 28), funds=(122639,))
+    xml = seo.sitemap_xml(BASE, [], date(2026, 11, 28), funds=((122639, None),))
     assert "similar" not in xml

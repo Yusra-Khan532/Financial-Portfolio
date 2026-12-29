@@ -40,11 +40,11 @@ from pymongo.errors import ConnectionFailure, ServerSelectionTimeoutError
 from starlette.concurrency import run_in_threadpool
 try:
     from backend.email_service import send_lead_emails, send_service_enquiry_email, EmailNotConfigured
-    from backend.portfolio_report import read_current_portfolio_report, save_portfolio_upload
+    from backend.portfolio_report import public_portfolio_view, read_current_portfolio_report, save_portfolio_upload
     from backend.market_data import ENDPOINTS as MARKET_ENDPOINTS, market_params, normalize_market_payload
 except ModuleNotFoundError:
     from email_service import send_lead_emails, send_service_enquiry_email, EmailNotConfigured
-    from portfolio_report import read_current_portfolio_report, save_portfolio_upload
+    from portfolio_report import public_portfolio_view, read_current_portfolio_report, save_portfolio_upload
     from market_data import ENDPOINTS as MARKET_ENDPOINTS, market_params, normalize_market_payload
 
 ROOT_DIR = Path(__file__).parent
@@ -495,7 +495,7 @@ async def current_portfolio_report():
 
 @api_router.get("/portfolio/report")
 async def public_portfolio_report():
-    return await current_portfolio_report()
+    return public_portfolio_view(await current_portfolio_report())
 
 
 @lru_cache(maxsize=1)

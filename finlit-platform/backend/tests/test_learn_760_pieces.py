@@ -10,6 +10,7 @@
    and the answer's chips (a shared memory that never holds what only a paid plan may see).
 """
 
+import html
 import re
 from collections import Counter
 
@@ -90,6 +91,26 @@ def test_held_and_unwritten_sections_are_never_cut():
     assert [p["section_key"] for p in got] == ["c"]
 
 
+def _missing_words(prose, mine):
+    """The section's prose words that none of its pieces holds. Both sides as a reader sees them: a heading is stored unescaped ("BEL's"), while
+    the section's prose and a piece's text may still carry the page's entity ("BEL&#x27;s"); a sub-heading's words are its piece's heading."""
+    have = Counter(html.unescape(" ".join(p["heading"] + " " + p["text"] for p in mine)).split())
+    return Counter(html.unescape(prose).split()) - have
+
+
+def test_the_word_check_still_catches_a_dropped_word():
+    """The comparison above is not weaker for reading both sides unescaped: a word dropped from a piece, heading or text, is still found."""
+    body = "<details><summary>Why did BEL&#x27;s order book fall?</summary><div><p>Orders of &#x27;₹1,000 Cr&#x27; slipped to Jan&ndash;Mar.</p></div></details>"
+    prose, _ = chunker._text(body)
+    mine = chunker.pieces({"doc_id": "X", "title": "T", "sections": [{"key": "faq", "title": "Q", "access": "free", "body_html": body}]}, "d")
+    assert mine and not _missing_words(prose, mine)
+    assert mine[0]["heading"] == "Why did BEL's order book fall?"
+    cut = [dict(mine[0], text=mine[0]["text"].replace("slipped", ""))] + mine[1:]
+    assert _missing_words(prose, cut) == Counter({"slipped": 1})
+    cut = [dict(mine[0], heading="Why did order book fall?")] + mine[1:]
+    assert _missing_words(prose, cut) == Counter({"BEL's": 1})
+
+
 def test_every_section_of_every_doc_keeps_every_word_in_its_pieces():
     """Nothing missed: over the whole library (590 views), each section's prose words and table rows are all in its pieces, and no piece is longer
     than a short page."""
@@ -108,8 +129,7 @@ def test_every_section_of_every_doc_keeps_every_word_in_its_pieces():
             prose, rows = chunker._text(s.get("body_html") or "")
             mine = by.get(s["key"]) or []
             assert mine, (doc_id, view, s["key"])
-            have = Counter(" ".join(p["heading"] + " " + p["text"] for p in mine).split())      # a sub-heading's words are its piece's heading
-            assert not Counter(prose.split()) - have, (doc_id, view, s["key"])
+            assert not _missing_words(prose, mine), (doc_id, view, s["key"])
             got_rows = {r for p in mine for r in p["table_rows"]}
             assert set(rows) <= got_rows, (doc_id, view, s["key"])
             assert all(len(p["text"].split()) + sum(len(r.split()) for r in p["table_rows"]) <= 480 for p in mine), (doc_id, view, s["key"])

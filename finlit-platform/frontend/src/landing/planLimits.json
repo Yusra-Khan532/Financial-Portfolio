@@ -1,0 +1,35 @@
+{
+ "plans": {
+  "free": {
+   "watchlists": 0,
+   "watchlistStocks": 0,
+   "aiQuestions": 0
+  },
+  "mfetf": {
+   "watchlists": 0,
+   "watchlistStocks": 0,
+   "aiQuestions": 0
+  },
+  "equity": {
+   "watchlists": 3,
+   "watchlistStocks": 30,
+   "aiQuestions": 0
+  },
+  "combined": {
+   "watchlists": 3,
+   "watchlistStocks": 30,
+   "aiQuestions": 60
+  },
+  "gold": {
+   "watchlists": 50,
+   "watchlistStocks": 1000,
+   "aiQuestions": 500
+  },
+  "platinum": {
+   "watchlists": 50,
+   "watchlistStocks": 1000,
+   "aiQuestions": 1000
+  }
+ },
+ "source": "backend/finlit/auth/entitlements.py (LIMITS by tier, AREAS, AI_QUESTIONS_BY_PLAN); written by scripts/export_plan_limits.py"
+}

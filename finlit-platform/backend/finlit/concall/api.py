@@ -9,6 +9,9 @@ POST /api/concalls/summary         the AI summary of a call, written once from i
                                    it uses one of the plan's AI summaries (Silver and Gold, counted with the FinLit Prism summaries); after that it opens free.
                                    Task #432: headings the model chooses, points with page references (checked); one kept in the old short form is written
                                    again once in the new form without using anyone's summaries.
+GET  /api/concalls/company/{symbol}  task #882: one company's calls (the same cards), each with its stored AI summary where one is kept and the
+                                   member's plan opens AI summaries. Reads only: it never writes a summary and never uses one of anyone's summaries.
+                                   FinLit AI's get_earnings_calls tool reads it as the member.
 """
 from __future__ import annotations
 
@@ -276,6 +279,71 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
         "Content-Security-Policy": "default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"})
 
 
+# ------------------------------------------------------------------------------------------------ one company's calls, for FinLit AI (task #882)
+# FinLit AI had no tool for the calls and their summaries (plan A8's coverage check, family "concalls"). The tool asks the website as the member
+# (ask/gateway.py), so the plan rule lives here, the same as the AI Summary button's: a stored summary's text is given only to a plan that opens AI
+# summaries (quota.allowance(ctx, "summary") > 0: every paid plan; an administrator counts as Gold). A visitor or the Free plan gets the reason, never a
+# word of the text, and is not told whether one is stored. Nothing is written: no summary is made, no member's summaries are used, the member's own
+# list of summaries (concall_summary_mine) is not touched. A summary is read from the call's transcript link first, then its presentation's (one written
+# before the transcript was filed is kept under the presentation's link); its text is shown as the page shows it (trim_cut: a point cut off mid-word and
+# any line that reads as advice are left out; the stored row is not changed).
+COMPANY_CALLS = 8
+NOT_OPEN = "AI summaries of calls are part of every paid plan, which this member's plan does not include."
+NOT_KEPT = ("No AI summary of this call is stored on FinLit yet. One is written once, when a member on a paid plan presses AI Summary on the call's "
+            "card on the Concall Monitor (finlitventures.com/concalls); it is not written here.")
+
+
+def summary_links(card: Dict[str, Any]) -> List[str]:
+    """The documents a call's stored summary may be kept under: its transcript, then its presentation. Pure: tested."""
+    out = [((card.get("transcript") or {}).get("doc") or {}).get("link"), ((card.get("ppt") or {}).get("doc") or {}).get("link")]
+    return [x for x in dict.fromkeys(out) if x]
+
+
+def with_summary(card: Dict[str, Any], opens: bool, kept: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """One card for the company route: the page's card (without its sort key) and its summary as this plan may see it. Pure: tested."""
+    out = {k: v for k, v in card.items() if k != "sortKey"}
+    links = summary_links(card)
+    if not links:
+        out["summary"] = {"why": (card.get("summary") or {}).get("why") or "Neither a transcript nor a presentation is filed for this call."}
+    elif not opens:
+        out["summary"] = {"why": NOT_OPEN, "plan": "silver"}
+    else:
+        row = next((kept[x] for x in links if x in kept), None)
+        if row is None:
+            out["summary"] = {"why": NOT_KEPT}
+        else:
+            text = row["text"] or ""
+            shown = trim_cut(text) if is_sectioned(text) else clean_summary(text)
+            written = row.get("created_at")
+            out["summary"] = {"source": row["source_kind"], "link": row["link"], "text": shown or text,
+                              "written": written.isoformat() if hasattr(written, "isoformat") else written}
+    return out
+
+
+@router.get("/company/{symbol}")
+async def company_calls(request: Request, symbol: str, limit_: int = Query(6, ge=1, le=COMPANY_CALLS, alias="limit")):
+    from ..aliases import canonical
+    from ..ask import quota
+    sym = canonical(symbol)
+    if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", sym):
+        raise fail(404, "not_found", "No such company.")
+    ctx = await current(request)
+    data = await _cards(request)
+    mine = [c for c in data["cards"] if c["symbol"] == sym]          # the page's order: upcoming calls first, then the newest held call
+    pick = mine[:limit_]
+    opens = quota.allowance(ctx, "summary") > 0
+    kept: Dict[str, Dict[str, Any]] = {}
+    links = [x for c in pick for x in summary_links(c)]
+    if opens and links:
+        async with request.app.state.store.pool.acquire() as conn:
+            kept = {r["link"]: dict(r) for r in await conn.fetch(
+                "SELECT link, source_kind, text, created_at FROM concall_summaries WHERE link = ANY($1::text[]) AND symbol = $2", links, sym)}
+    return _json({"symbol": sym, "name": mine[0]["name"] if mine else None, "calls": [with_summary(c, opens, kept) for c in pick], "total": len(mine),
+                  "summariesOpen": opens, "readAt": data["readAt"], "source": service.SOURCE, "disclaimer": DISCLAIMER,
+                  "why": None if mine else (f"No call filings of {sym} from the last {service.LOOKBACK_DAYS} days, and no scheduled call, are stored on "
+                                            "FinLit's Concall Monitor.")})
+
+
 class SummaryIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     link: str = Field(..., max_length=600)
@@ -316,6 +384,75 @@ SUMMARY_TOKENS = 2600   # task #432: 4-8 headings of points (was 900 tokens for 
 # is asked for instead of a bigger allowance, so the cost of a summary does not rise; the retry costs one more call only when a cut happens).
 SHORTER = ("\nYour previous answer was too long and was cut off. Write a shorter summary that fits: 4 or 5 headings, 2 to 4 points under each, "
            "at most 600 words, every point finished and ending with its page reference.")
+
+
+LOCAL_NOTE = ("Written by FinLit's own rules from the company's own sentences, each checked on the page it cites; no AI model wrote this summary, "
+              "and it does not count against your summaries.")
+
+
+def local_summary(kind: str, pages: Sequence[Any], article: Optional[Dict[str, Any]] = None) -> str:
+    """OWN-AI (NO-API.md F3): the summary of a call or presentation with no model: the local article (ask/articles_local.py, the company's own
+    sentences picked by rules and checked on their pages; the one the doc-articles-local job stored, else written now) under the same "## "
+    headings as a model's summary, each point "(p. N)". Checked again like a model's summary; fewer than two headings is no summary (""). Pure: tested."""
+    from ..ask import articles, articles_local
+    label = "Call transcript" if kind == "transcript" else "Investor presentation"
+    if article is None:
+        if not any(str(p or "").strip() for p in pages or []):
+            return ""
+        article, _ = articles_local.write(label, list(pages))
+    lines: List[str] = []
+    for key, desc in articles.SECTIONS[label]:
+        pts = [p for p in ((article or {}).get("sections") or {}).get(key) or [] if isinstance(p, dict) and str(p.get("point") or "").strip()]
+        if not pts:
+            continue
+        lines.append("## " + desc.split(":", 1)[0].strip())
+        lines.extend(f"- {' '.join(str(p['point']).split())} (p. {int(p.get('page') or 0)})" for p in pts if int(p.get("page") or 0) > 0)
+    sent = {i: str(p or "") for i, p in enumerate(pages or [], start=1) if str(p or "").strip()}
+    text = clean_summary("\n".join(lines), sent if sent else None)
+    return text if sum(ln.startswith("## ") for ln in text.splitlines()) >= 2 else ""
+
+
+async def _outside_summary(request: Request) -> bool:
+    """True when a model may write the summary now: an outside key is set and the concall summary is in outside mode (Console > AI modes)."""
+    from .. import ai_modes
+    if not request.app.state.settings.anthropic_api_key:
+        return False
+    await ai_modes.load(request.app.state.store.pool)
+    return ai_modes.outside("concall_summary")
+
+
+async def _local_answer(request: Request, ctx: Ctx, row, link: str, cap: int, month) -> Response:
+    """OWN-AI (F3): no outside model, so the summary FinLit's own rules write: the stored local article when the job made one by today's rules, else
+    from the file's pages read now. Not counted, not stored. Nothing checkable in the file: 422 with the reason (never a 503: trying again gives the same)."""
+    from ..ask import articles_local, docstore, quota
+    from ..ask.pages import _read_pages, DamagedFile, ToolError
+    store = request.app.state.store
+    await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
+    async with store.pool.acquire() as conn:
+        got = await conn.fetchval("SELECT article FROM doc_articles_local WHERE link = $1 AND rules = $2", link, articles_local.RULES)
+    text = ""
+    if got:
+        text = local_summary(row["kind"], [], article=got if isinstance(got, dict) else json.loads(got))
+    if not text:
+        pages = await docstore.get_pages(store, link)
+        if not pages:
+            try:
+                pages, _ = await _read_pages(store, {"link": link, "title": row["title"], "date": row["filed"]}, row["symbol"],
+                                             "Call transcript" if row["kind"] == "transcript" else "Investor presentation")
+            except (DamagedFile, ToolError, TimeoutError) as e:
+                log.info("concall local summary: file not given for %s: %s", link[-60:].replace("\r", " ").replace("\n", " "),
+                         str(e)[:200].replace("\r", " ").replace("\n", " "))
+                raise _again("not_given", "The exchange did not give the file to FinLit just now, so no summary was written and none of your summaries "
+                             "was used. Try again in a few minutes.") from None
+        if not any(p.strip() for p in pages or []):
+            raise fail(422, "no_text", "The file is a scan with no text, so FinLit cannot summarise it; none of your summaries was used.")
+        text = local_summary(row["kind"], pages)
+    if not text:
+        raise fail(422, "too_thin", "This file has too few statements FinLit can check on their page to make a summary from, so none was made and "
+                   "none of your summaries was used. You can still read the file itself.")
+    n = await quota.used(store.pool, ctx.user_id, month, "summary")
+    return _json({"text": text, "source": row["kind"], "link": link, "written": None, "cached": False, "local": True, "note": LOCAL_NOTE,
+                  **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
 
 
 def is_sectioned(text: str) -> bool:
@@ -599,8 +736,8 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
                               **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
         return _json({"text": shown, "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
                       **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
-    if not st.anthropic_api_key:
-        raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
+    if not await _outside_summary(request):   # OWN-AI (F3): no outside model: FinLit's own rules write it (was 503 "not switched on yet")
+        return await _local_answer(request, ctx, row, body.link, cap, month)
     await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
     pages = await docstore.get_pages(store, body.link)
     if not pages:

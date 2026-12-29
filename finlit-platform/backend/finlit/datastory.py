@@ -73,6 +73,20 @@ STORIES: Tuple[Story, ...] = (
           description="How many listed Indian companies report no borrowings on their latest annual balance sheet, by sector and size. FinLit's own data, December 2026.",
           dek="How many listed Indian companies outside banking and lending report no borrowings on their latest annual balance sheet, sector by sector."),
 )
+# Task #913: what the list page says about every story, on the page (frontend/src/datastory/api.ts, the same words) and to crawlers.
+OPENING = ("FinLit's data stories are dated pages of original figures on listed Indian companies, made once a month. "
+           "Each one answers a question from the company filings FinLit stores, and gives "
+           "its method, its sources and its tables as a CSV file. They describe; they never advise.")
+HOW_HEADING = "How a story is made"
+HOW = (
+    "The figures come from what listed companies file with the stock exchanges, as FinLit stores it. "
+    "The method on each story says which figures it uses and which companies it leaves out.",
+    "The figures are read once and stay fixed for the story's month, so a quoted figure still matches the page. "
+    "Each story shows the day they were read.",
+    "The tables can be downloaded as a CSV file. "
+    "A story is free to quote with a link to it, citing FinLit Ventures and the date the figures were read.",
+)
+
 BY_SLUG: Dict[str, Story] = {s.slug: s for s in STORIES}
 
 # The one query: a company's latest score row (the screener's choice of row) with four figures and its sector. Read-only.

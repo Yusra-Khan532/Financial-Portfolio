@@ -42,9 +42,18 @@ export function groupOf(a: Pick<Announcement, "category" | "description">): { gr
   return { group: "oth", routine: false };
 }
 
+const CODES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+/** The web codes the exchange sends in a title ("&#8377;271 crore") as the characters they stand for, read once ("&amp;lt;" shows as "&lt;"). The
+ *  result is plain text: it is only ever shown as text, never put into a page as HTML. The server does the same for its lists (feed.py shown_title). */
+export const webCodes = (s: string): string => s.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|(amp|lt|gt|quot|apos|nbsp));/gi, (whole, dec, hex, name) => {
+  if (name) return CODES[name.toLowerCase()];
+  const n = dec ? Number(dec) : parseInt(hex, 16);
+  return n >= 32 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : whole;
+});
+
 /** "TD Power Systems Limited has informed the Exchange about Link of Recording" -> "Link of Recording"; 7741935 -> 77,41,935. */
 export function cleanTitle(text: string): string {
-  let t = (text || "").replace(/\s+/g, " ").trim();
+  let t = webCodes(text || "").replace(/\s+/g, " ").trim();
   t = t.replace(/^.*?\b(?:Limited|Ltd\.?)\s+has\s+(?:informed|intimated)\s+the\s+Exchange\s*(?:about|regarding|that)?\s*[-:,]?\s*/i, "")
        .replace(/^.*?\b(?:Limited|Ltd\.?)\s+has\s+submitted\s+to\s+the\s+Exchange\s*,?\s*/i, "");
   t = unwrapQuotes(t);                 // a quoted subject ("'…Basis'." -> "…Basis."), doubled quotes too (task #542)
@@ -99,11 +108,14 @@ export function highlights(fs: Filing[], actions: Action[]): Highlight[] {
 }
 
 /** "In simple words" for 18: how many filings since when, and the latest results (with the dividend declared the same day). */
-export function filingsPlain(company: string, fs: Filing[], actions: Action[]): string | null {
+export function filingsPlain(company: string, fs: Filing[], actions: Action[], bseOnly = false): string | null {
   const live = fs.filter((f) => !f.routine);
   if (!live.length) return null;
   const n = live.length, first = live[live.length - 1], last = live[0];
-  let s = `${company} has made ${n} filing${n === 1 ? "" : "s"} with NSE since ${dayMon(first.date)}, the latest on ${dayMon(last.date, last.date.slice(0, 4) !== first.date.slice(0, 4))}.`;
+  const span = dayMon(first.date), newest = dayMon(last.date, last.date.slice(0, 4) !== first.date.slice(0, 4));
+  // task #946: of a company listed only on BSE, FinLit says what it holds, never how many the company made or which was its last
+  let s = bseOnly ? `FinLit holds ${n} filing${n === 1 ? "" : "s"} ${company} made with BSE since ${span}, the newest held of ${newest}.`
+    : `${company} has made ${n} filing${n === 1 ? "" : "s"} with NSE since ${span}, the latest on ${newest}.`;
   const res = live.find((f) => f.group === "res" && /financial result/i.test(f.description));
   if (res) {
     const m = /period ended\s+([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})/i.exec(res.description) ?? /period ended\s+(\d{1,2})[-\s]([A-Za-z]{3})[a-z]*[-\s,]+(\d{4})/i.exec(res.description);

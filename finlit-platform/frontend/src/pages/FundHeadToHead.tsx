@@ -15,7 +15,8 @@ import {
   shortName, signedPct, useCompareCategories, useCompareFunds, useHeadToHead, type Card, type CostFacts, type H2HState, type HeadToHead, type Side,
 } from "../lib/mfCompare";
 import { H2HChart, RangeBars, SIDE_COLOR, SIDE_DASH, SIDE_LETTER, type SideSeries } from "../mf/H2HChart";
-import { Foot, GTerm } from "../mf/Bits";
+import { Foot } from "../mf/Bits";
+import { GTerm } from "../mf/GTerm";
 import { ScoreCompare } from "../mf/ScoreCompare";
 import "../styles/mf.css";
 import "../styles/mfcompare.css";

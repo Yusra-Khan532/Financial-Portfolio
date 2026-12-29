@@ -4,7 +4,7 @@ import { Icon } from "../lib/icons";
 import { dateIN } from "../lib/format";
 import { Link } from "react-router";
 import { GROWTH_RETURNS_LABEL, pctText, retTiles, tone, type FundDetail } from "../lib/mf";
-import { GTerm } from "./Bits";
+import { GTerm } from "./GTerm";
 
 export function ReturnsBlock({ d }: { d: FundDetail }) {
   const tiles = retTiles(d);

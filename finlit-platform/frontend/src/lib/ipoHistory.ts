@@ -1,7 +1,8 @@
 // Every IPO on record (the all-IPOs table) and one IPO in full (the IPO report): types, data hooks, and the table's filtering, sorting and summary.
 // Arithmetic only; describes, never advises.
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "./api";
+import { apiGet, type ApiError } from "./api";
+import { quickDelay, quickRetry } from "./retryRules";
 import { gRange, shortName, type GRangeKey } from "./ipoCalendar";
 import type { Ipo } from "./ipo";
 
@@ -52,6 +53,16 @@ export const SIZE_OPTIONS: [Filters["size"], string][] = [["any", "Any issue siz
 
 /** The year an issue belongs to: the year its bidding opened (or, failing that, it listed). */
 export const yearOf = (r: IpoRow) => (r.openDate || r.listingDate || "").slice(0, 4) || null;
+/** Task #921: the issues by the year bidding opened (yearOf), years and issues newest first. The server groups them the same way (backend finlit/ipoyears.py). */
+export function byYear(rows: IpoRow[]): [string, IpoRow[]][] {
+  const day = (r: IpoRow) => r.openDate || r.listingDate || "";
+  const out = new Map<string, IpoRow[]>();
+  for (const r of [...rows].sort((a, b) => day(b).localeCompare(day(a)) || b.id - a.id)) {
+    const y = yearOf(r);
+    if (y) out.set(y, [...(out.get(y) ?? []), r]);
+  }
+  return [...out];
+}
 
 const inGain = (v: number | null, g: Filters["gain"]) =>
   g === "any" || (v != null && (g === "up" ? v > 0 : g === "down" ? v < 0 : g === "gt25" ? v > 25 : g === "gt50" ? v > 50 : v > 100));
@@ -184,4 +195,4 @@ export type IpoRecord = IpoRow & {
   gmpHistory: { t: string; gmp: number }[];
 };
 export const useIpoRecord = (id: number) =>
-  useQuery({ queryKey: ["ipo-record", id], queryFn: () => apiGet<IpoRecord>(`/api/ipos/record/${id}`), staleTime: 600_000, retry: 1, enabled: Number.isInteger(id) && id > 0 });
+  useQuery<IpoRecord, ApiError>({ queryKey: ["ipo-record", id], queryFn: () => apiGet<IpoRecord>(`/api/ipos/record/${id}`), staleTime: 600_000, retry: quickRetry(1), retryDelay: quickDelay, enabled: Number.isInteger(id) && id > 0 });

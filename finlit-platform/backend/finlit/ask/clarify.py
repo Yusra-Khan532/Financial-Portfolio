@@ -21,7 +21,7 @@ from datetime import date, datetime
 from typing import Any, Dict, List, Optional, Tuple
 
 from ..mcp.gateway import Gateway, ToolError
-from . import companies
+from . import companies, fundnames
 
 MAX_OPTIONS = 6
 ACRONYMS = {"icici", "hdfc", "sbi", "lic", "idfc", "jsw", "itc", "l&t"}
@@ -106,6 +106,12 @@ async def company_options(gw: Gateway, pool, text: str, question: str, skip_symb
     word = companies.group_word(text, names, skip=skip_symbol)
     if not word or _ABOUT_GROUP.search(question or ""):
         return None
+    for name in fundnames.maybe(question):                 # a scheme in FinLit's own fund list settles it: "Kotak Emerging Equity" is a fund
+        try:
+            if fundnames.listed(name, await gw.json("/api/mf/search", {"q": name, "limit": 10}, subject="Fund search")):
+                return None
+        except ToolError:
+            break
     syms: List[str] = []
     for key, sym, loose in names:
         if not loose and key.split()[:1] == [word] and sym not in syms:
@@ -145,3 +151,31 @@ async def ask_back(gw: Gateway, pool, question: str, page_symbol: Optional[str],
         p["text"] = "Which period do you mean? " + ("The financial year runs April to March." if "year" in question.lower() else
                                                     "Pick one and FinLit AI answers for it.")
     return p
+
+
+# COM-31 (h2h run 6, the coordinator 23 Dec 2026): "Have FIIs or mutual funds been buying or selling this stock?" asked with no company named and
+# from no company's page points at a company it never names; FinLit's own path answered with Learn lines about flows in general (a guess). It now
+# asks which one, in one short line, without a model and without counting a question: the member names it or asks from the company's page.
+_UNANCHORED = re.compile(r"\b(?:this|that|these|those)\s+(company|companies|stock|stocks|share|shares|scheme|schemes|fund|funds|bank|insurer|ipo)\b",
+                         re.I)
+_WHICH = {"company": "company", "companies": "companies", "stock": "company", "stocks": "companies", "share": "company", "shares": "companies",
+          "scheme": "fund", "schemes": "funds", "fund": "fund", "funds": "funds", "bank": "bank", "insurer": "insurer", "ipo": "IPO"}
+_WHERE = {"fund": ("the fund's page", "/funds"), "funds": ("the funds' pages", "/funds"), "IPO": ("the IPO's page", "/ipo")}
+
+
+def unanchored(question: str, named: List[str], symbol: Optional[str]) -> Optional[str]:
+    """The words that point at a company, fund or IPO ("this stock") when the question names none and was asked from no company's page, else None.
+    A follow-up is not asked (its chat names the company). Pure: tested."""
+    if named or symbol:
+        return None
+    m = _UNANCHORED.search(question or "")
+    return m.group(0) if m else None
+
+
+def which_one(phrase: str) -> Dict[str, Any]:
+    """The short question back for an unanchored question, with the page to ask from. Pure: tested."""
+    noun = _WHICH.get(phrase.split()[-1].lower(), "company")
+    where, to = _WHERE.get(noun, ("the company's page" if not noun.endswith("s") else "the companies' pages", "/screener"))
+    text = (f"Which {noun} do you mean? The question says \"{phrase}\" but names none, and it was not asked from {where}. Name the {noun} in the question, or ask it "
+            f"from {where} on FinLit, and FinLit AI will answer from its data.")
+    return {"text": text, "pages": [{"to": to, "label": "Find it on FinLit"}]}

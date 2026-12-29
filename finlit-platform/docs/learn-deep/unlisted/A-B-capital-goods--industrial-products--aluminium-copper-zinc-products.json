@@ -1,0 +1,213 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--aluminium-copper-zinc-products",
+ "checked_on": "2026-12-22",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "aluminium_output",
+   "label": "India aluminium metal production, Apr 2025-Mar 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY26",
+   "value": 4258619,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+  },
+  {
+   "measure": "aluminium_output_prev",
+   "label": "India aluminium metal production, Apr 2024-Mar 2025, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY25",
+   "value": 4197021,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Aluminium t 366735.000 9,87,55,408 327277.000 8,03,91,123 4258619.000 94,93,03,788 4197021.000 86,43,35,071"
+  },
+  {
+   "measure": "copper_cathode_output",
+   "label": "India copper cathode production, Apr 2025-Mar 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY26",
+   "value": 592457.34,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Copper (Cathodes) t 48877.000 5,87,56,989 47276.000 5,86,46,009 592457.340 58,51,91,557 550961.040 44,86,58,985"
+  },
+  {
+   "measure": "copper_cathode_output_prev",
+   "label": "India copper cathode production, Apr 2024-Mar 2025, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY25",
+   "value": 550961.04,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Copper (Cathodes) t 48877.000 5,87,56,989 47276.000 5,86,46,009 592457.340 58,51,91,557 550961.040 44,86,58,985"
+  },
+  {
+   "measure": "copper_ccwr_output",
+   "label": "India copper continuous cast wire rod (C.C.W.R.) production, Apr 2025-Mar 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY26",
+   "value": 444356.03,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Copper (C.C.W.R.) t 29212.000 3,48,11,122 38029.000 4,60,03,956 444356.030 43,70,46,775 439808.570 36,31,07,731"
+  },
+  {
+   "measure": "copper_ccwr_output_prev",
+   "label": "India copper continuous cast wire rod (C.C.W.R.) production, Apr 2024-Mar 2025, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY25",
+   "value": 439808.57,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Copper (C.C.W.R.) t 29212.000 3,48,11,122 38029.000 4,60,03,956 444356.030 43,70,46,775 439808.570 36,31,07,731"
+  },
+  {
+   "measure": "zinc_ingot_output",
+   "label": "India zinc ingot production, Apr 2025-Mar 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY26",
+   "value": 827045.62,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Zinc Ingots t 79594.000 2,46,79,473 70378.620 2,19,21,251 827045.620 22,95,00,713 826812.000 21,74,60,016"
+  },
+  {
+   "measure": "zinc_ingot_output_prev",
+   "label": "India zinc ingot production, Apr 2024-Mar 2025, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "FY25",
+   "value": 826812,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 64,
+   "quote": "Zinc Ingots t 79594.000 2,46,79,473 70378.620 2,19,21,251 827045.620 22,95,00,713 826812.000 21,74,60,016"
+  },
+  {
+   "measure": "aluminium_price",
+   "label": "Average sale price of aluminium (LME), March 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "Mar 2026",
+   "value": 312854,
+   "unit": "rupees per tonne",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 60,
+   "quote": "Aluminium ₹/tonne LME 312854"
+  },
+  {
+   "measure": "copper_price",
+   "label": "Average sale price of copper (LME), March 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "Mar 2026",
+   "value": 1159893,
+   "unit": "rupees per tonne",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 60,
+   "quote": "Copper ₹/tonne LME 1159893"
+  },
+  {
+   "measure": "zinc_price",
+   "label": "Average sale price of zinc (LME), March 2026, Indian Bureau of Mines, Monthly Statistics of Mineral Production, March 2026 issue (read 22 Dec 2026 04:03 IST)",
+   "period": "Mar 2026",
+   "value": 295848,
+   "unit": "rupees per tonne",
+   "source_kind": "regulator_table",
+   "link": "https://ibm.gov.in/writereaddata/files/17878281246a90179c16080MSMP_MARCH_2026_com.pdf",
+   "page": 60,
+   "quote": "Zinc ₹/tonne LME 295848"
+  },
+  {
+   "measure": "gst_copper_aluminium_household_articles",
+   "label": "GST on table, kitchen and other household articles and utensils of copper (heading 7418) and of aluminium (heading 7615), cut from 12% to 5% (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 10:20 IST)",
+   "period": "From 22 Sep 2025",
+   "period_end": "2025-09-22",
+   "value": 5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "quote": "10. COMMON MAN ITEMS (12% to 5%) S. No. Chapter / Description of Goods Heading / Sub- heading / Tariff item 1. 33061010 Tooth powder 2. 3406 Candles, tapers and the like 3. 3605 00 10 All goods-safety matches 4. 3926 Feeding bottles 5. 4014 Nipples of feeding bottles 6. 4202 22 20 Hand bags and shopping bags, of cotton 7. 4202 22 30 Hand bags and shopping bags, of jute 8. 4419 Tableware and Kitchenware of wood 9. 6601 Umbrellas and sun umbrellas (including walking- stick umbrellas, garden umbrellas and similar umbrellas) 10. 6603 Parts, trimmings and accessories of articles of heading 6601 or 6602 11. 6911 Tableware, kitchenware, other household articles and toilet articles, of porcelain or china 12. 6912 Tableware, kitchenware, other household articles and toilet articles, other than of porcelain or china 13. 7319 Sewing needles 14. 7321 Kerosene burners, kerosene stoves and wood burning stoves of iron or steel 15. 7323 Table, kitchen or other household articles of iron & steel; Utensils 16. 7418 Table, kitchen or other household articles of copper; Utensils 17. 7419 80 30 Brass Kerosene Pressure Stove 18. 7615 Table, kitchen or other household articles of aluminium; Utensils",
+   "page": 74
+  },
+  {
+   "measure": "gst_standard_rate",
+   "label": "GST's standard rate under the two-rate structure the GST Council recommended (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 10:20 IST)",
+   "period": "From 22 Sep 2025",
+   "period_end": "2025-09-22",
+   "value": 18,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "quote": "Rationalisation of the current 4-tiered tax rate structure into a citizen- friendly ‘Simple Tax’ - a 2 rate structure with a Standard Rate of 18% and a Merit Rate of 5%; a special de-merit rate of 40% for a select few goods and services",
+   "page": 1
+  },
+  {
+   "measure": "gst_effective_day",
+   "label": "Date the new GST rates on goods took effect (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 10:20 IST)",
+   "period": "22 Sep 2025",
+   "period_end": "2025-09-22",
+   "value": 22,
+   "unit": "day of September 2025",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "quote": "b. The changes in GST rates of all goods except pan masala, gutkha, cigarettes, chewing tobacco products like zarda, unmanufactured tobacco and bidi, will be implemented with effect from 22nd September 2025.",
+   "page": 4
+  },
+  {
+   "measure": "gst_residuary_job_work",
+   "label": "GST on residuary job-work services (job work with no specific rate notified), raised from 12% to 18% (GST Council FAQ on the 56th meeting, 3 Sep 2025) (read 22 Dec 2026 10:20 IST)",
+   "period": "From 22 Sep 2025",
+   "period_end": "2025-09-22",
+   "value": 18,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/faq_0.pdf",
+   "quote": "Residuary job-work services, i.e. those job-work services for which a specific rate is not notified, currently attract GST at 12% rate. Such services will now attract GST at the rate of 18%.",
+   "page": 9
+  },
+  {
+   "measure": "alemai_manufacturers",
+   "label": "Aluminium extrusion makers represented by the Aluminium Extrusion Manufacturers Association of India (ALEMAI), as stated in DGTR's initiation notification of 9 Nov 2026 (read 22 Dec 2026 11:35 IST)",
+   "period": "9 Nov 2026",
+   "period_end": "2026-11-09",
+   "value": 228,
+   "unit": "manufacturers",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2026-11/Eng%20Initiation%20Notification%20Aluminium%20Extrusion%2009.11.2026.pdf",
+   "quote": "from the Aluminium Extrusion Manufacturers Association of India (hereinafter referred to as ‘ALEMAI’ or the ‘Association’), representing 228 manufacturers of",
+   "page": 1
+  },
+  {
+   "measure": "alext_subject_country_import_share",
+   "label": "Share of India's imports of aluminium extrusion profiles, structures and articles from China PR, Malaysia, Vietnam and Thailand in the period of investigation, Apr 2025-Jun 2026 (DGTR initiation notification, 9 Nov 2026) (read 22 Dec 2026 11:35 IST)",
+   "period": "Apr 2025-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 90,
+   "unit": "per cent of imports",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2026-11/Eng%20Initiation%20Notification%20Aluminium%20Extrusion%2009.11.2026.pdf",
+   "quote": "accounted for about 90% of the total imports of the subject goods into India during the period of investigation.",
+   "page": 2
+  },
+  {
+   "measure": "alext_poi_months",
+   "label": "Length of the period of investigation, 1 Apr 2025 to 30 Jun 2026, in DGTR's anti-dumping investigation on aluminium extrusions (initiation notification, 9 Nov 2026) (read 22 Dec 2026 11:35 IST)",
+   "period": "Apr 2025-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 15,
+   "unit": "months",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2026-11/Eng%20Initiation%20Notification%20Aluminium%20Extrusion%2009.11.2026.pdf",
+   "quote": "The period of investigation (‘POI’) for the present investigation is 1st April 2025 to 30th June 2026 (15 months).",
+   "page": 5
+  }
+ ]
+}

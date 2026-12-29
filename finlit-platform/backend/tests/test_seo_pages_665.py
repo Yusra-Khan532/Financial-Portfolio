@@ -13,7 +13,7 @@ ADVICE = re.compile(r"\b(buy|sell|hold|accumulate|avoid|target|best|top pick|und
 HYPE = re.compile(r"\b(powerful|ultimate|best-in-class|seamless|cutting-edge|revolutionary)\b", re.I)
 # Fixed phrases where a listed word describes, never advises (the same idea as the audit's ADVICE_OK)
 OK = re.compile(r"not a recommendation[^.]*\.|not investment advice|buy, sell or hold any security|does not recommend|shareholding|holdings?\b|holders?\b|threshold|stakeholders?", re.I)
-SKIP = {"blog", "mcp"}   # pages with a renderer of their own (seo.render_blog_home, seo.render_mcp)
+SKIP = {"blog", "mcp", "learn/paths"}   # pages with a renderer of their own (seo.render_blog_home, seo.render_mcp, seo.render_paths_hub: task #786, its own guard in test_learning_paths_786.py)
 
 
 def _text(page: str) -> str:

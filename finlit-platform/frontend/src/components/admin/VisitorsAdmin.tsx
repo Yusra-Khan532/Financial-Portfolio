@@ -6,6 +6,7 @@ import { ApiError, apiGet } from "../../lib/api";
 import { dateFormat } from "../../lib/format";
 import "../../styles/visitors-admin.css";
 import { afterDot } from "../../lib/dots";
+import { WebVitalsAdmin } from "./WebVitalsAdmin";
 
 export type VisitorsReport = {
   from: string; to: string; days: number; countingSince: string | null;
@@ -77,6 +78,8 @@ export function VisitorsAdmin() {
           <tbody>{[...r.daily].reverse().map((d) => <tr key={d.day}><td>{day(d.day)}</td><td className="n">{num(d.visits)}</td><td className="n">{num(d.views)}</td><td className="n">{num(d.signups)}</td></tr>)}</tbody>
         </table></div>
       </section>
+
+      <WebVitalsAdmin />{/* task #672: real-visitor page speed (Core Web Vitals), first-party */}
     </>
   );
 }

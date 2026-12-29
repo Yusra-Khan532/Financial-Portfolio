@@ -5,7 +5,9 @@ switch, so FinLit can run with no outside AI at all and prove it every day.
              local    it never calls an outside model: its no-model way (rules, templates, FinLit's data, our own small models) or its no-key
                       behaviour until F3 builds one
              off      it does nothing new (stored results are still served)
-  ai_outside the global switch (feature_flags): off forces every feature to local (a feature set to off stays off)
+  ai_outside the global switch (feature_flags): off forces every feature to local (a feature set to off stays off). Off by default since
+             22 Dec 2026 (the owner: FinLit AI's answers come only from FinLit's own data and readers; migration 334): a missing row, and the
+             state before the first read, are off
 
 Kept in table ai_feature_modes (migration 286), read at most once a minute (`load`; the web process and every job refresh it), shown and set in
 Console > Data health > FinLit AI modes (GET/PUT /api/admin/ai-modes).
@@ -13,7 +15,7 @@ Console > Data health > FinLit AI modes (GET/PUT /api/admin/ai-modes).
 The guarantee is made at the network, not by trusting each caller: `install()` wraps httpx's transports (every AI SDK FinLit uses, Anthropic,
 OpenAI, Perplexity, Gemini over REST and the router's providers, sends through httpx), and a request to an AI host is refused before any
 connection is opened unless the feature on whose behalf it runs (`using(feature)`, a context variable; asyncio tasks inherit it) is in outside
-mode. The refusal is an httpx.ConnectError, which every caller already handles as "the provider could not be reached". Requests to every other
+mode (a request that names no feature is refused). The refusal is an httpx.ConnectError, which every caller already handles as "the provider could not be reached". Requests to every other
 host pass untouched. Each refusal is counted (`blocked`), so the drill and the tests can prove that local mode called no outside host.
 """
 from __future__ import annotations
@@ -64,7 +66,7 @@ AI_HOSTS: Tuple[Tuple[str, str], ...] = (
 )
 
 _feature: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar("finlit_ai_feature", default=None)
-_state: Dict[str, Any] = {"outside": True, "modes": {}, "at": 0.0, "loaded": False}
+_state: Dict[str, Any] = {"outside": False, "modes": {}, "at": 0.0, "loaded": False}   # off until read (the owner, 22 Dec 2026)
 blocked: Dict[str, int] = {}          # feature -> refused requests in this process (the drill and the tests read it)
 _installed = {"done": False}
 
@@ -135,12 +137,13 @@ def set_feature(feature: str) -> None:
 
 
 def allowed(url: Any) -> bool:
-    """Whether a request to `url` may go out now: any host that is not an AI host; an AI host only for a feature in outside mode (a request
-    with no feature named follows the global switch)."""
+    """Whether a request to `url` may go out now: any host that is not an AI host; an AI host only for a feature in outside mode. A request
+    with no feature named is refused (W1, 25 Dec 2026, docs/finlit-ai/ANSWER-PIPELINE.md: with ai_outside on, only "ask" may reach an outside
+    model, so a call that names no feature never goes out; with the switch off it was refused already)."""
     if not is_ai_host(url):
         return True
     f = _feature.get()
-    return mode_of(f) == "outside" if f else bool(_state["outside"])
+    return bool(f) and mode_of(f) == "outside"
 
 
 def _refuse(request: Any, stack: str = "httpx") -> None:
@@ -194,7 +197,7 @@ async def load(pool: Any, force: bool = False) -> Dict[str, Any]:
         async with pool.acquire() as conn:
             rows = await conn.fetch("SELECT feature, mode FROM ai_feature_modes")
             on = await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", GLOBAL_FLAG)
-        _state.update(modes={r["feature"]: r["mode"] for r in rows if r["mode"] in MODES}, outside=True if on is None else bool(on),
+        _state.update(modes={r["feature"]: r["mode"] for r in rows if r["mode"] in MODES}, outside=bool(on),   # a missing row: off (22 Dec 2026)
                       at=time.monotonic(), loaded=True)
     except Exception:
         log.warning("ai_modes: the modes could not be read; the last known are kept", exc_info=True)
@@ -214,7 +217,7 @@ def snapshot() -> Dict[str, Any]:
 
 
 def reset() -> None:
-    _state.update(outside=True, modes={}, at=0.0, loaded=False)
+    _state.update(outside=False, modes={}, at=0.0, loaded=False)
     blocked.clear()
 
 

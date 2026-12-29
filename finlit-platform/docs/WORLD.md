@@ -69,7 +69,7 @@ and the brief: 7, 8, 26, 11, 12, 23. Phase 2, the evidence engine: 13–18. Phas
 | D1 | Market-data source | The free adapter chain: Yahoo chart, official series, FRED via the relay, then free keys | 1, 7, 11 |
 | D2 | News lanes and display | GDELT bulk files, publisher RSS, Google News RSS and Currents; headline, FinLit's own summary, link and source name | 4, 6 |
 | D3 | GIFT Nifty | NSE IX market-watch JSON, then the relay or Oracle, then the overnight India proxy | 11 |
-| D4 | Plan placement | The earlier report's table; the Live widget strip and computed gauges free for everyone; pre-answered story questions for every plan, free-text questions within the FinLit AI allowances (Combined 60, Gold 100, Platinum 300 a month) | 6–21 |
+| D4 | Plan placement | The earlier report's table; the Live widget strip and computed gauges free for everyone; pre-answered story questions for every plan, free-text questions within the FinLit AI allowances (Combined 60, Gold 500, Platinum 1000 since 22 Dec 2026, task #875; were Gold 100, Platinum 300 a month) | 6–21 |
 | D5 | Labels | The fixed disclaimer verbatim; "AI-assisted · not reviewed" on AI text; "Computed by FinLit" on gauges | 0, 16, 26 |
 | D6 | PMI, consensus, freight, rate odds, crypto | Brought in now from free sources | 8, 26 |
 | D7 | India 10Y | CCIL via the relay, RBI as backup | 1, 7 |

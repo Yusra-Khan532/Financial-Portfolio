@@ -155,9 +155,9 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
             pass
     if result.get("page"):
         if sees_all(ctx) or has(ctx.plan, div.STYLE_TILT_TIER):
-            from ..diversification import calc
-            tilt = calc.style_tilt(await div._prism_universe(app), result["symbols"])
-            tilt["sentence"] = calc.tilt_sentence(tilt["parts"])
+            from ..diversification import tilt as tilt_mod   # pandas-free (diversification/tilt.py): this runs on every view, a cache hit included
+            tilt = tilt_mod.style_tilt(await div._prism_universe(app), result["symbols"])
+            tilt["sentence"] = tilt_mod.tilt_sentence(tilt["parts"])
             result = {**result, "styleTilt": tilt}
         else:
             result = {**result, "styleTilt": TILT_LOCKED}

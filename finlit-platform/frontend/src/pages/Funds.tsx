@@ -19,9 +19,11 @@ import { FundsBar } from "../mf/FundsBar";   // task #656: the filters in the sh
 import { FundTools } from "../components/filterbar/FundTools";
 import { dataChip } from "../lib/fundChip";
 import { FundTable } from "../mf/FundTable";
+import { FundHouses } from "../mf/FundHouses";
 import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
-import { Foot, GTerm, planWords } from "../mf/Bits";
+import { Foot, planWords } from "../mf/Bits";
+import { GTerm } from "../mf/GTerm";
 import { displayName } from "../lib/displayName";
 import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
 import { MF_METHOD_URL, MF_SCORE_COMPLIANCE } from "../lib/mfScore";
@@ -54,6 +56,8 @@ const GOLD_LEAD = (
     <Link className={buttonClass("secondary", "sm", "ph-lk ph-gold")} to="/mf-portfolio?tab=import">Import my mutual funds <span aria-hidden="true">→</span></Link>
   </>
 );
+/** Task #918: a data chip of the usual length (lib/fundChip dataChip), drawn unseen while the real one loads. */
+const CHIP_ROOM = "NAVs of 18 Dec 2026 for 8,372 of 8,408 live schemes · AUM: AMFI quarterly average to Sep 2026";
 const HEAD = (title: string, lead: string, stats?: PageHeaderProps["stats"], gold = false, tools?: React.ReactNode) => (
   <PageHeader wrap plan="free" title={title} description={lead} stats={stats} art="funds" links={tools ? undefined : [{ to: "/fund-score-screener", primary: true }, "/funds/compare", "/etfs"]}
     lead={gold ? GOLD_LEAD : undefined}
@@ -99,8 +103,8 @@ function Legend({ stopped, facts }: { stopped: number | null; facts?: { source?:
           <p><b>Return and cost bands.</b> The table shows figures only; hover or tap a return to see its band: for 1 year, Negative, 0–8%, 8–15% or Above 15%; for 3 and 5 years (yearly rates), Below 8%, 8–12%, 12–15% or Above 15%. For an expense ratio the band is Low, Moderate or High against the median of the same category and plan (20% or more under or over it).
             These are screening bands, not performance standards: equity, debt and hybrid funds need different yardsticks, so compare a fund with its own category. Funds younger than the period show a dash (hover or tap it: <b>Insufficient history</b>) rather than being left out. A fund's benchmark return is not shown yet because AMFI does not put it in the NAV files.</p>
         </NoteCard>
-          <NoteCard title="ELSS" short="ELSS units are locked in for three years. The 80C tax deduction applies under the old tax regime only.">
-          <p>ELSS: up to ₹1.5 lakh a year put into ELSS can be deducted under Section 80C in the old tax regime; at the 30% slab plus 4% cess that saves up to ₹46,800 of tax. The new tax regime has no 80C deduction. ELSS units are locked in for three years.</p>
+          <NoteCard title="ELSS" short="ELSS units are locked in for three years. The section 123 (earlier 80C) tax deduction applies under the old tax regime only.">
+          <p>ELSS: up to ₹1.5 lakh a year put into ELSS can be deducted under section 123 of the Income-tax Act, 2025 (earlier Section 80C) in the old tax regime; at the 30% slab plus 4% cess that saves up to ₹46,800 of tax. The new tax regime has no such deduction. ELSS units are locked in for three years.</p>
         </NoteCard>
         </ul></section>
         <section className="mf-note-group" aria-labelledby="mf-ng-2"><h3 className="mf-ng-h" id="mf-ng-2" data-step={2}>Understanding mutual fund scores</h3>
@@ -267,7 +271,7 @@ export function FundListPage() {
   return (
     <>
       {HEAD("Mutual funds", "Mutual funds in your chosen categories by returns, latest NAV, checklist and more.", [{ icon: "layers", value: t ? t.active.toLocaleString("en-IN") : null, label: "Active schemes" }, { icon: "line", value: t ? t.withHistory.toLocaleString("en-IN") : null, label: "With return history" }], true,
-        <FundTools chip={dataChip(filt.data)} />)}
+        <FundTools chip={dataChip(filt.data)} wait={filt.isLoading ? CHIP_ROOM : undefined} />)}
       <div className="wrap mf mf-list">
         {/* Task #347 (23 Nov 2026, the team): the categories and the filters are one filter panel on the left of the table, "Hide filters" folds it to a
             narrow "Show filters" handle in the same place (never on the table), and it has the search box at the top. The choice is remembered here. */}
@@ -286,6 +290,8 @@ export function FundListPage() {
             when it did before (Chosen categories, with schemes listed), with the same figures. */}
         {overview && d && <SummaryCards items={d.items} total={d.total} plan={q.plan} scope={q.tab === "all" ? "across all categories" : "in the chosen categories"} meta={ovMeta} about={ovAbout}
           open={ovOpen} onToggle={() => setOvOpen((o) => !o)} />}
+        {!d && list.isLoading && !ready && !wishing && !none && <section className="mf-ov468 mf-ov747 room-kept" aria-hidden="true">{/* task #918: the overview line's room while the schemes load */}
+          <header className="mf-ov468-head"><h2>Mutual fund market overview</h2><p className="mf-ov468-meta">14,084 schemes, every plan and option • NAV as of 18 Dec 2026</p><span className="mf-howto-show mf-ov747-show">Show<i className="mf-howto-chev" /></span></header></section>}
         <FundsBar q={q} set={set} text={text} setText={setText} filters={filt.data} subs={subs} loading={list.isFetching} canScore={canScore}
           total={ready || wishing || none ? null : d ? d.total : null} onReset={resetAll} atStart={atStart} onScore={showByScore} />
         <div className="mf-main mf-full">
@@ -358,6 +364,7 @@ export function FundListPage() {
           </>
         )}
         </div>
+        <FundHouses />
         <Foot facts={facts} fold />{/* task #377: the box named Disclaimer, a drop-down closed at first */}
       </div>
 

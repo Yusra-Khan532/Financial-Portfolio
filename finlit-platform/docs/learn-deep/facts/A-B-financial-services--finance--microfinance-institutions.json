@@ -3,9 +3,9 @@
  "industry": "Finance",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T18:17:07+00:00",
+ "fetched_at": "2026-12-22T16:49:13+00:00",
  "source": "https://finlitventures.com",
- "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
  "group": {
   "level": "sub",
   "word": "sub-industry",
@@ -215,8 +215,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 22 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-22",
@@ -258,8 +258,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 22 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-22",
@@ -301,8 +301,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 22 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-22",
@@ -344,8 +344,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 22 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-22",
@@ -387,8 +387,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 22 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-22",
@@ -430,8 +430,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 22 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 22 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-22",
@@ -480,8 +480,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 18 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-18",
@@ -513,8 +513,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 18 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-18",
@@ -546,8 +546,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 18 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-18",
@@ -579,8 +579,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 18 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-18",
@@ -612,8 +612,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 18 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-18",
@@ -645,8 +645,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 18 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 18 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-18",
@@ -685,8 +685,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 19 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-19",
@@ -718,8 +718,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 19 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-19",
@@ -751,8 +751,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 19 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-19",
@@ -784,8 +784,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 19 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-19",
@@ -817,8 +817,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 19 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-19",
@@ -850,8 +850,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 19 Nov 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 19 Nov 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-11-19",
@@ -890,8 +890,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 28 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
@@ -923,8 +923,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 28 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
@@ -956,8 +956,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 28 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
@@ -989,8 +989,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 28 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
@@ -1022,8 +1022,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 28 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
@@ -1055,8 +1055,8 @@
       {
        "quarter": "Q2 FY27",
        "value": null,
-       "reason": "not_read",
-       "why": "The results filing of 28 Oct 2026 is kept but not read for its KPIs yet.",
+       "reason": "not_printed",
+       "why": "Not printed in the results filing of 28 Oct 2026. Printed with the results by every lender with listed debt (the ratios SEBI's listing rules (Regulation 52(4)) make a company with listed debt print with its results); a lender with no listed debt may print it only in its presentation, and a blank says which.",
        "document": {
         "kind": "Results filing",
         "filed": "2026-10-28",
@@ -1293,12 +1293,334 @@
    "filled": 0,
    "notFilled": 150,
    "companiesWithAValue": 0,
-   "asOf": "2026-12-21"
+   "asOf": "2026-12-22"
   },
   "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "ownership": {
-  "status": "not available: /api/industry-facts/ownership?level=sub&name=Microfinance%20Institutions answered 404"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Microfinance Institutions",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "CREDITACC",
+    "name": "CreditAccess Grameen Ltd",
+    "holders": {
+     "promoter": {
+      "from": 66.21,
+      "to": 63.83,
+      "change": -2.38
+     },
+     "fii": {
+      "from": 13.48,
+      "to": 14.73,
+      "change": 1.25
+     },
+     "dii": {
+      "from": 12.67,
+      "to": 13.77,
+      "change": 1.1
+     },
+     "public": {
+      "from": 7.63,
+      "to": 7.68,
+      "change": 0.05
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "FUSION",
+    "name": "Fusion Finance Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 1.15,
+      "to": 0.0,
+      "change": -1.15
+     }
+    }
+   },
+   {
+    "symbol": "MUTHOOTMF",
+    "name": "Muthoot Microfin Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SATIN",
+    "name": "Satin Creditcare Network Ltd",
+    "holders": {
+     "promoter": {
+      "from": 36.17,
+      "to": 36.17,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 4.88,
+      "to": 4.89,
+      "change": 0.01
+     },
+     "dii": {
+      "from": 6.32,
+      "to": 6.3,
+      "change": -0.02
+     },
+     "public": {
+      "from": 52.24,
+      "to": 52.26,
+      "change": 0.02
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "SPANDANA",
+    "name": "Spandana Sphoorty Financial Ltd",
+    "holders": {
+     "promoter": {
+      "from": 48.16,
+      "to": 48.16,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 19.29,
+      "to": 17.84,
+      "change": -1.45
+     },
+     "dii": {
+      "from": 5.69,
+      "to": 5.72,
+      "change": 0.03
+     },
+     "public": {
+      "from": 26.86,
+      "to": 28.28,
+      "change": 1.42
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 3,
+    "rose": 0,
+    "fell": 1,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 2
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 3,
+    "rose": 2,
+    "fell": 1,
+    "held": 0,
+    "medianChange": 0.01,
+    "noData": 2
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 3,
+    "rose": 2,
+    "fell": 1,
+    "held": 0,
+    "medianChange": 0.03,
+    "noData": 2
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 3,
+    "rose": 3,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 0.05,
+    "noData": 2
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 60.48,
+    "to": 58.62,
+    "change": -1.86,
+    "companies": 3
+   },
+   "fii": {
+    "from": 12.66,
+    "to": 13.52,
+    "change": 0.87,
+    "companies": 3
+   },
+   "dii": {
+    "from": 11.22,
+    "to": 12.08,
+    "change": 0.86,
+    "companies": 3
+   },
+   "public": {
+    "from": 15.58,
+    "to": 15.73,
+    "change": 0.15,
+    "companies": 3
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Financial Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 24332.0,
+      "equityHoldingsCr": 2402492.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 40216.0,
+      "equityHoldingsCr": 2389078.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 43102.0,
+      "equityHoldingsCr": 2262071.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -883.0,
+      "equityHoldingsCr": 1962000.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -8634.0,
+      "equityHoldingsCr": 2035663.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -6943.0,
+      "equityHoldingsCr": 2001020.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 91190.0,
+    "netCrSumText": "91,190",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 3,
+    "soldIn": 3,
+    "holdingsCrLatest": 2402492.0,
+    "holdingsChangeCr": 401472.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Financial Services sector, of which Microfinance Institutions is a part; never quote them as Microfinance Institutions's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
  },
  "results_not_stored": [
   {
@@ -2423,6 +2745,10 @@
   "with_return_1y": 5,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 4,
+  "standalone_basis": [
+   "FUSION"
+  ],
+  "standalone_basis_rule": "These companies' results are their STANDALONE statements: FinLit uses the standalone set when a company has no consolidated statements, or its consolidated ones stop a year or more earlier (finedge.stale_reason). A company's consolidated results (its subsidiaries, a business sold through a subsidiary) can differ: say 'standalone' when quoting them, and never set one beside a consolidated figure from a filing.",
   "pe_stored_differs": [
    {
     "symbol": "CREDITACC",
@@ -2473,12 +2799,41 @@
    "net_profit_yoy_pct": null,
    "net_profit_qoq_pct": 13.3,
    "op_margin_pct": [
-    12.4,
-    27.2,
-    37.0,
-    44.3,
-    43.7
-   ]
+    -3.9,
+    11.2,
+    21.9,
+    27.4,
+    28.4
+   ],
+   "other_income": [
+    32.4,
+    25.1,
+    27.9,
+    22.9,
+    20.1
+   ],
+   "total_income": [
+    2974.0,
+    2913.7,
+    3228.4,
+    3310.7,
+    3660.1
+   ],
+   "total_income_text": [
+    "2,974",
+    "2,914",
+    "3,228",
+    "3,311",
+    "3,660"
+   ],
+   "other_income_text": [
+    "32",
+    "25",
+    "28",
+    "23",
+    "20"
+   ],
+   "total_income_yoy_pct": 23.1
   },
   "quarter_profit_grew": 2,
   "quarter_profit_fell": 0,
@@ -2521,6 +2876,7 @@
    "pe_ttm": 9.14,
    "pe_stored_vs_ttm_pct": 5.5,
    "pe_stored_differs": true,
+   "basis": "consolidated",
    "share_of_value_pct": 62.1
   },
   {
@@ -2559,6 +2915,7 @@
    "pe_ttm": 5.1,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
+   "basis": "consolidated",
    "share_of_value_pct": 11.6
   },
   {
@@ -2592,6 +2949,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
+   "basis": null,
    "share_of_value_pct": 10.7
   },
   {
@@ -2630,6 +2988,7 @@
    "pe_ttm": 8.19,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
+   "basis": "standalone",
    "share_of_value_pct": 9.7
   },
   {
@@ -2668,6 +3027,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
+   "basis": "consolidated",
    "share_of_value_pct": 5.9
   }
  ],
@@ -2676,7 +3036,7 @@
    "symbol": "CREDITACC",
    "name": "CreditAccess Grameen Ltd",
    "unit": "₹ Cr",
-   "lender": false,
+   "lender": true,
    "quarters": [
     "Sep 2025",
     "Dec 2025",
@@ -2684,6 +3044,7 @@
     "Jun 2026",
     "Sep 2026"
    ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
    "revenue": [
     1508.3,
     1490.4,
@@ -2692,11 +3053,11 @@
     1903.7
    ],
    "operating_profit": [
-    663.8,
-    812.7,
-    937.4,
-    1225.4,
-    1239.6
+    184.3,
+    353.4,
+    459.4,
+    675.3,
+    686.5
    ],
    "net_profit": [
     125.8,
@@ -2724,11 +3085,11 @@
    "revenue_qoq_pct": 6.7,
    "net_profit_yoy_pct": 298.7,
    "op_margin_pct": [
-    44.0,
-    54.5,
-    58.7,
-    68.7,
-    65.1
+    12.2,
+    23.7,
+    28.7,
+    37.8,
+    36.0
    ],
    "revenue_text": [
     "1,508",
@@ -2781,28 +3142,265 @@
     778
    ],
    "operating_profit_yearly": [
-    1505,
-    2362,
-    3717,
-    2715,
-    2992
+    521,
+    1150,
+    1984,
+    767,
+    1093
    ],
    "op_margin_yearly_pct": [
-    54.9,
-    66.6,
-    71.9,
-    47.2,
-    49.4
+    18.9,
+    32.4,
+    38.4,
+    13.3,
+    18.0
    ],
    "revenue_cagr_4y_pct": 21.9,
    "ttm_net_profit": 1586.6,
-   "pe_ttm": 9.14
+   "pe_ttm": 9.14,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       155.9,
+       158.9,
+       159.4,
+       159.7,
+       160.2
+      ],
+      "reserves": [
+       3821.8,
+       4948.1,
+       6410.6,
+       6796.2,
+       7682.1
+      ],
+      "total_equity": [
+       3977.7,
+       5107.0,
+       6570.0,
+       6956.0,
+       7842.2
+      ],
+      "minority_interest": [
+       98.4,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "borrowings": [
+       12920.7,
+       16312.3,
+       21841.0,
+       20445.8,
+       23641.1
+      ],
+      "other_liabilities": [
+       398.0,
+       438.9,
+       435.2,
+       400.7,
+       446.9
+      ],
+      "total_liabilities": [
+       13318.7,
+       16751.1,
+       22276.2,
+       20846.5,
+       24088.0
+      ],
+      "total_assets": [
+       17394.8,
+       21858.1,
+       28846.2,
+       27802.5,
+       31930.2
+      ],
+      "fixed_assets": [
+       31.8,
+       32.1,
+       32.1,
+       43.6,
+       43.7
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       0.5,
+       454.5,
+       1438.9,
+       893.0,
+       1075.3
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       1580.5,
+       1341.4,
+       1107.3,
+       1271.5,
+       1151.6
+      ],
+      "current_assets": [
+       1793.7,
+       1507.6,
+       1406.1,
+       1577.0,
+       1897.5
+      ],
+      "current_liabilities": [
+       265.8,
+       304.3,
+       256.4,
+       211.0,
+       235.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -2714.3,
+       -3289.8,
+       -4733.8,
+       1125.2,
+       -2770.2
+      ],
+      "investing": [
+       -33.0,
+       -314.4,
+       -994.2,
+       708.3,
+       -100.7
+      ],
+      "financing": [
+       1967.8,
+       3365.1,
+       5493.9,
+       -1669.4,
+       2750.9
+      ],
+      "net_cash_flow": [
+       -779.5,
+       -239.1,
+       -234.1,
+       164.2,
+       -119.9
+      ],
+      "capex": [
+       -27.9,
+       -17.3,
+       -20.3,
+       -33.6,
+       -17.6
+      ],
+      "free_cash_flow": [
+       -2742.2,
+       -3307.1,
+       -4754.1,
+       1091.6,
+       -2787.8
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       0.0,
+       -159.4,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      1.0,
+      0.5,
+      0.4,
+      0.6,
+      0.3
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "SATIN",
    "name": "Satin Creditcare Network Ltd",
    "unit": "₹ Cr",
-   "lender": false,
+   "lender": true,
    "quarters": [
     "Sep 2025",
     "Dec 2025",
@@ -2810,6 +3408,7 @@
     "Jun 2026",
     "Sep 2026"
    ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
    "revenue": [
     787.9,
     747.5,
@@ -2850,8 +3449,8 @@
    "revenue_qoq_pct": 21.5,
    "net_profit_yoy_pct": 230.9,
    "op_margin_pct": [
-    9.0,
-    12.9,
+    8.9,
+    12.8,
     23.7,
     21.8,
     25.9
@@ -2916,20 +3515,251 @@
    "op_margin_yearly_pct": [
     3.3,
     1.4,
-    26.8,
-    9.9,
+    26.7,
+    9.8,
     14.1
    ],
    "revenue_cagr_4y_pct": 22.9,
    "ttm_net_profit": 532.52,
-   "pe_ttm": 5.1
+   "pe_ttm": 5.1,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       74.6,
+       84.8,
+       110.0,
+       110.0,
+       110.0
+      ],
+      "reserves": [
+       1507.3,
+       1543.3,
+       2290.8,
+       2432.8,
+       2753.3
+      ],
+      "total_equity": [
+       1581.8,
+       1628.1,
+       2400.8,
+       2542.9,
+       2863.4
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       4.1
+      ],
+      "borrowings": [
+       5743.5,
+       5911.2,
+       7914.9,
+       8791.4,
+       10991.5
+      ],
+      "other_liabilities": [
+       329.9,
+       310.2,
+       174.2,
+       252.7,
+       527.8
+      ],
+      "total_liabilities": [
+       6073.4,
+       6221.4,
+       8089.2,
+       9044.1,
+       11519.2
+      ],
+      "total_assets": [
+       7655.3,
+       7849.6,
+       10490.0,
+       11587.0,
+       14386.8
+      ],
+      "fixed_assets": [
+       82.8,
+       86.8,
+       91.7,
+       96.7,
+       110.7
+      ],
+      "cwip": [
+       0.2,
+       0.0,
+       0.1,
+       0.3,
+       7.3
+      ],
+      "investments": [
+       48.6,
+       61.8,
+       56.5,
+       55.1,
+       151.2
+      ],
+      "receivables": [
+       2.8,
+       5.4,
+       8.4,
+       1.9,
+       8.1
+      ],
+      "cash": [
+       1091.3,
+       257.7,
+       424.1,
+       729.0,
+       1505.8
+      ],
+      "current_assets": [
+       2021.9,
+       1185.3,
+       1309.1,
+       1410.8,
+       2569.9
+      ],
+      "current_liabilities": [
+       29.7,
+       20.6,
+       24.2,
+       35.5,
+       39.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       336.2,
+       -956.3,
+       -2068.9,
+       -563.4,
+       -973.8
+      ],
+      "investing": [
+       -50.8,
+       -72.9,
+       -28.2,
+       -45.4,
+       -122.9
+      ],
+      "financing": [
+       -442.4,
+       389.9,
+       2263.5,
+       913.8,
+       1873.5
+      ],
+      "net_cash_flow": [
+       -157.1,
+       -639.4,
+       166.3,
+       305.0,
+       776.8
+      ],
+      "capex": [
+       -5.9,
+       -9.9,
+       -13.1,
+       -19.9,
+       -28.7
+      ],
+      "free_cash_flow": [
+       330.2,
+       -966.3,
+       -2082.0,
+       -583.2,
+       -1002.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      0.4,
+      0.6,
+      0.6,
+      0.8,
+      0.9
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "MUTHOOTMF",
    "name": "Muthoot Microfin Ltd",
    "unit": "₹ Cr",
-   "lender": false,
+   "lender": true,
    "quarters": [],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
@@ -2947,7 +3777,7 @@
    "symbol": "FUSION",
    "name": "Fusion Finance Ltd",
    "unit": "₹ Cr",
-   "lender": false,
+   "lender": true,
    "quarters": [
     "Sep 2025",
     "Dec 2025",
@@ -2955,6 +3785,7 @@
     "Jun 2026",
     "Sep 2026"
    ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
    "revenue": [
     415.8,
     416.4,
@@ -2995,9 +3826,9 @@
    "revenue_qoq_pct": 6.0,
    "net_profit_yoy_pct": null,
    "op_margin_pct": [
-    -8.8,
+    -8.4,
     2.1,
-    7.9,
+    7.8,
     14.0,
     18.2
    ],
@@ -3055,19 +3886,261 @@
     -87
    ],
    "op_margin_yearly_pct": [
-    26.5,
-    24.9,
-    -50.5,
-    -5.1
+    25.6,
+    23.9,
+    -49.4,
+    -5.0
    ],
    "ttm_net_profit": 277.13,
-   "pe_ttm": 8.19
+   "pe_ttm": 8.19,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       100.3,
+       100.6,
+       100.7,
+       161.5
+      ],
+      "reserves": [
+       2221.6,
+       2747.5,
+       1542.7,
+       2294.4
+      ],
+      "total_equity": [
+       2321.9,
+       2848.2,
+       1643.3,
+       2455.9
+      ],
+      "borrowings": [
+       6778.4,
+       8615.9,
+       6402.0,
+       5570.8
+      ],
+      "other_liabilities": [
+       263.2,
+       310.3,
+       247.3,
+       268.1
+      ],
+      "total_liabilities": [
+       7041.6,
+       8926.2,
+       6649.3,
+       5838.9
+      ],
+      "total_assets": [
+       9363.5,
+       11774.3,
+       8292.7,
+       8294.8
+      ],
+      "fixed_assets": [
+       20.9,
+       30.9,
+       24.6,
+       24.6
+      ],
+      "cwip": [
+       0.2,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       0.0,
+       2.1,
+       2.1,
+       2.1
+      ],
+      "receivables": [
+       14.4,
+       13.8,
+       3.7,
+       7.4
+      ],
+      "cash": [
+       950.4,
+       1474.7,
+       783.0,
+       1874.8
+      ],
+      "current_assets": [
+       1117.9,
+       1570.3,
+       890.4,
+       2054.1
+      ],
+      "current_liabilities": [
+       82.1,
+       67.7,
+       76.8,
+       32.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1663.0,
+       -1350.3,
+       1447.9,
+       1146.2
+      ],
+      "investing": [
+       17.9,
+       31.5,
+       74.4,
+       12.2
+      ],
+      "financing": [
+       1584.2,
+       1843.2,
+       -2213.9,
+       -66.6
+      ],
+      "net_cash_flow": [
+       -61.0,
+       524.3,
+       -691.6,
+       1091.8
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 7,722.5 is larger than the year-end fixed assets plus capital work in progress 21.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 7,722.5 is larger than the year-end fixed assets plus capital work in progress 21.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex 12,771.3 is larger than the year-end fixed assets plus capital work in progress 30.9: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex 12,771.3 is larger than the year-end fixed assets plus capital work in progress 30.9: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 12,300.2 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 12,300.2 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 9,318.4 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 9,318.4 is larger than the year-end fixed assets plus capital work in progress 24.6: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "SPANDANA",
    "name": "Spandana Sphoorty Financial Ltd",
    "unit": "₹ Cr",
-   "lender": false,
+   "lender": true,
    "quarters": [
     "Sep 2025",
     "Dec 2025",
@@ -3075,6 +4148,7 @@
     "Jun 2026",
     "Sep 2026"
    ],
+   "lender_by": "NSE basic industry: Microfinance Institutions",
    "revenue": [
     229.6,
     234.3,
@@ -3115,11 +4189,11 @@
    "revenue_qoq_pct": 14.4,
    "net_profit_yoy_pct": null,
    "op_margin_pct": [
-    -145.1,
-    -56.7,
-    -2.1,
+    -139.1,
+    -54.1,
+    -2.0,
     0.3,
-    7.3
+    7.0
    ],
    "revenue_text": [
     "230",
@@ -3179,15 +4253,307 @@
     -952
    ],
    "op_margin_yearly_pct": [
-    6.1,
-    -3.4,
-    24.0,
-    -60.5,
-    -92.9
+    6.0,
+    -3.2,
+    22.9,
+    -58.8,
+    -89.2
    ],
    "revenue_cagr_4y_pct": -8.5,
    "ttm_net_profit": -59.61,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       69.1,
+       71.0,
+       71.3,
+       71.3,
+       80.0
+      ],
+      "reserves": [
+       3020.8,
+       3028.0,
+       3573.3,
+       2561.7,
+       2049.4
+      ],
+      "total_equity": [
+       3089.9,
+       3099.0,
+       3644.6,
+       2633.1,
+       2129.4
+      ],
+      "minority_interest": [
+       0.0,
+       0.2,
+       0.3,
+       0.2,
+       0.2
+      ],
+      "borrowings": [
+       3772.1,
+       6074.3,
+       9424.6,
+       5655.6,
+       3942.7
+      ],
+      "other_liabilities": [
+       214.3,
+       209.1,
+       313.0,
+       204.6,
+       174.1
+      ],
+      "total_liabilities": [
+       3986.4,
+       6283.4,
+       9737.6,
+       5860.2,
+       4116.8
+      ],
+      "total_assets": [
+       7076.3,
+       9382.6,
+       13382.5,
+       8493.5,
+       6246.4
+      ],
+      "fixed_assets": [
+       6.8,
+       24.9,
+       30.0,
+       31.2,
+       18.3
+      ],
+      "investments": [
+       2.4,
+       189.3,
+       111.8,
+       109.8,
+       113.5
+      ],
+      "inventories": [
+       0.0,
+       1.3,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       20.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       727.2,
+       813.4,
+       1398.3,
+       1236.0,
+       769.5
+      ],
+      "current_assets": [
+       1241.2,
+       1045.3,
+       1943.4,
+       1964.1,
+       1401.1
+      ],
+      "current_liabilities": [
+       28.2,
+       4.0,
+       5.6,
+       14.3,
+       22.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       862.6,
+       -2171.1,
+       -2706.9,
+       3668.5,
+       882.5
+      ],
+      "investing": [
+       36.2,
+       -175.2,
+       86.4,
+       -119.2,
+       164.8
+      ],
+      "financing": [
+       -1306.8,
+       2432.5,
+       3205.4,
+       -3711.6,
+       -1513.7
+      ],
+      "net_cash_flow": [
+       -408.0,
+       86.2,
+       584.9,
+       -162.3,
+       -466.5
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 10,876.2 is larger than the year's revenue 1,462.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 10,876.2 is larger than the year's revenue 1,462.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 6,205.2 is larger than the year's revenue 1,400.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 6,205.2 is larger than the year's revenue 1,400.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex 12,110.4 is larger than the year's revenue 2,423.7 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex 12,110.4 is larger than the year's revenue 2,423.7 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 10,068.6 is larger than the year's revenue 2,355.2 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 10,068.6 is larger than the year's revenue 2,355.2 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 6,173.7 is larger than the year's revenue 1,024.0 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 6,173.7 is larger than the year's revenue 1,024.0 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   }
  ],
  "pack": {

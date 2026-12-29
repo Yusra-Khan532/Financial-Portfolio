@@ -56,7 +56,7 @@ By using the site or creating an account, you agree to these terms and to the pr
 
 You may use the site for your own personal, lawful purposes [T6]. You may not:
 - copy, scrape or download the site's data in bulk, or resell or republish it [T6];
-- break into, test or overload the site or its connector (`/mcp`). The connector is free and read-only, for your AI assistant's questions, and has limits per address [F38];
+- break into, test or overload the site or its connector (`/mcp`). The connector is closed to visitors and members for now [F38];
 - share your account, or use the site to break the law [T6].
 
 The data the site shows comes from:

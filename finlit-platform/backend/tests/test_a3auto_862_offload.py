@@ -160,7 +160,11 @@ def test_a_refusal_drops_the_docs_left_to_next_weeks_run():
     assert out["docs"] == [] and out["dropped"] == {"refused": 2}
 
 
-async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store):  # noqa: F811
+async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store, monkeypatch):  # noqa: F811
+    # since 21 Dec 2026, 22:08 UTC every A3-extra rank is a session's, so the live queue is empty: the week is planned in the state before those claims
+    from finlit.learn.autowrite import queue as Q
+    real = Q.queue
+    monkeypatch.setattr(Q, "queue", lambda *a, **k: real(*a, **{**k, "holds": Q.SESSION_HOLDS[:2]}))
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM deep_auto_doc")
         await conn.execute("DELETE FROM doc_facts WHERE doc_id = $1", AUTOS)
@@ -182,3 +186,20 @@ async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept
         assert r["status"] == "held" and r["run_id"] == "run1" and held["facts"][0].startswith("companies")
         await conn.execute("DELETE FROM deep_auto_doc")
         await conn.execute("DELETE FROM doc_facts WHERE doc_id = $1", AUTOS)
+
+
+async def test_an_empty_week_is_exported_as_nothing_so_the_runner_skips_before_loading_the_model(monkeypatch):
+    # B7's #1943 contract: an export with "nothing" is recorded as skipped by client.run, never an empty "ok" read as the week's results
+    import gzip as _gz
+    monkeypatch.setattr(DT, "plan", lambda conn, limit=DT.MAX_DOCS: _done([]))
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None))[0]))
+    assert body["docs"] == [] and "queue is empty" in body["nothing"]
+    monkeypatch.setattr(DT, "plan", lambda conn, limit=DT.MAX_DOCS: _done([{"doc_id": AUTOS, "mode": "shadow"}]))
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None))[0]))
+    assert body["docs"] and "nothing" not in body
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None, limit=0))[0]))      # the server's reduced run: unchanged
+    assert body["mode"] == "none" and "nothing" not in body
+
+
+async def _done(v):
+    return v

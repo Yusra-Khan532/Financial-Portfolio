@@ -19,6 +19,8 @@ import pytest
 from finlit.ask import docstore, funnel as FN, passages as DP, rerank as RR
 from test_integration import ingested, store  # noqa: F401
 
+pytestmark = pytest.mark.usefixtures("learn_measure_sample")   # the Learn part of passages.evaluate on a sample: see tests/conftest.py
+
 pg = pytest.mark.integration
 
 

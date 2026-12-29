@@ -1,0 +1,1420 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--distributors",
+ "industry": "Retailing",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:17:05+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Distributors",
+  "column": "basic_industry",
+  "value": "Distributors",
+  "industry": "Retailing",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Distributors",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "539519",
+    "name": "Tavexia Lifecare Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539599",
+    "name": "Kotia Enterprises Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539661",
+    "name": "Ace Men Engg Works Ltd",
+    "holders": {
+     "promoter": {
+      "from": 0.61,
+      "to": 0.61,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 99.39,
+      "to": 99.39,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539673",
+    "name": "Radhagobind Commercial Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539788",
+    "name": "Khemani Distributors & Marketing Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543262",
+    "name": "Mrp Agro Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2025 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "MKEXIM",
+    "name": "MK Exim (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 6
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 4,
+    "rose": 0,
+    "fell": 0,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 3,
+    "withPledge": 0,
+    "ofWithFigures": 4,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 0.61,
+    "to": 0.61,
+    "change": 0.0,
+    "companies": 1
+   },
+   "fii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "dii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 1
+   },
+   "public": {
+    "from": 99.39,
+    "to": 99.39,
+    "change": 0.0,
+    "companies": 1
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Consumer Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": 8587.0,
+      "equityHoldingsCr": 349194.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 6489.0,
+      "equityHoldingsCr": 330829.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 6519.0,
+      "equityHoldingsCr": 316296.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -662.0,
+      "equityHoldingsCr": 289957.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -1931.0,
+      "equityHoldingsCr": 287273.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 1911.0,
+      "equityHoldingsCr": 289584.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 20913.0,
+    "netCrSumText": "20,913",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 4,
+    "soldIn": 2,
+    "holdingsCrLatest": 349194.0,
+    "holdingsChangeCr": 59610.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Consumer Services sector, of which Distributors is a part; never quote them as Distributors's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-services--retailing--distributors",
+  "checked_on": "2026-12-21",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "gst_standard_rate",
+    "label": "GST standard rate under the two-rate structure approved at the GST Council's 56th meeting of 3 Sep 2025, in force for goods from 22 Sep 2025 (read 21 Dec 2026)",
+    "period": "from 22 Sep 2025",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "a 2 rate structure with a Standard Rate of 18%"
+   },
+   {
+    "measure": "gst_merit_rate",
+    "label": "GST merit rate under the two-rate structure approved at the GST Council's 56th meeting of 3 Sep 2025, from 22 Sep 2025 (read 21 Dec 2026)",
+    "period": "from 22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "and a Merit Rate of 5%"
+   },
+   {
+    "measure": "gst_personal_care_new",
+    "label": "GST on hair oil, toilet soap bars, shampoos, toothbrushes and toothpaste from 22 Sep 2025, down from 18% or 12% (GST Council, 56th meeting, 3 Sep 2025; read 21 Dec 2026)",
+    "period": "from 22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "Reduction of GST from 18% OR 12% to 5% on a host of common man items such as, hair oil, toilet soap bars, shampoos, toothbrushes,"
+   },
+   {
+    "measure": "gst_personal_care_old_high",
+    "label": "GST on hair oil, toilet soap bars, shampoos and toothpaste before 22 Sep 2025: 18% or 12% (GST Council, 56th meeting, 3 Sep 2025; read 21 Dec 2026)",
+    "period": "before 22 Sep 2025",
+    "value": 12,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "Reduction of GST from 18% OR 12% to 5% on a host of common man items such as, hair oil, toilet soap bars, shampoos, toothbrushes,"
+   },
+   {
+    "measure": "gst_packaged_food_new",
+    "label": "GST on almost all food items such as packaged namkeens, sauces, pasta, instant noodles, chocolates, coffee, butter and ghee from 22 Sep 2025, down from 12% or 18% (GST Council, 56th meeting, 3 Sep 2025; read 21 Dec 2026)",
+    "period": "from 22 Sep 2025",
+    "value": 5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "Reduction of GST from 12% OR 18% to 5% on almost all of the food"
+   },
+   {
+    "measure": "gst_coal_new",
+    "label": "GST on coal, briquettes and similar solid fuels (heading 2701) from 22 Sep 2025, up from 5% (GST Council, 56th meeting, 3 Sep 2025, annexure 'COAL (5% to 18%)'; read 21 Dec 2026)",
+    "period": "from 22 Sep 2025",
+    "value": 18,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+    "page": null,
+    "quote": "(5% to 18%)"
+   },
+   {
+    "measure": "brsr_top_listed",
+    "label": "Listed companies (top by market capitalisation) for which filing the Business Responsibility and Sustainability Report is mandatory from FY2022-23 (SEBI circular SEBI/HO/CFD/CMD-2/P/CIR/2021/562 of 10 May 2021; read 21 Dec 2026)",
+    "period": "from FY2022-23",
+    "value": 1000,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2021/1620655793598.pdf",
+    "page": 2,
+    "quote": "filing of BRSR shall be mandatory for the top 1000 listed companies (by market"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 7,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 728,
+  "total_value_text": "728",
+  "top5_share_pct": 97.5,
+  "top10_share_pct": 100.0,
+  "median_pe": 25.5,
+  "median_pb": 2.3,
+  "median_roe": 5.0,
+  "median_roce": 6.1,
+  "median_operating_margin": 5.6,
+  "median_sales_cagr": 7.1,
+  "median_profit_cagr": 19.9,
+  "median_return_1y": -5.2,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 1,
+  "fell_1y": 2,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": []
+ },
+ "companies": [
+  {
+   "symbol": "539788",
+   "isin": "INE030U01025",
+   "name": "Khemani Distributors & Marketing Ltd",
+   "market_cap": 224.0,
+   "pe": null,
+   "pb": 2.43,
+   "roe": -2.4,
+   "roce": -2.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 1.97,
+   "profit_cagr": null,
+   "operating_margin": -1.88,
+   "return_1y": -22.62,
+   "ret_3m": -14.21,
+   "ret_6m": null,
+   "pct_from_high": 26.64,
+   "sector": "Consumer Services",
+   "market_cap_text": "224",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 30.8
+  },
+  {
+   "symbol": "MKEXIM",
+   "isin": "INE227F01010",
+   "name": "MK Exim (India) Ltd",
+   "market_cap": 191.94,
+   "pe": 7.4,
+   "pb": 1.5,
+   "roe": 20.33,
+   "roce": 26.85,
+   "dividend_yield": 1.26,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 12.23,
+   "profit_cagr": 19.91,
+   "operating_margin": 28.36,
+   "return_1y": null,
+   "ret_3m": -25.22,
+   "ret_6m": null,
+   "pct_from_high": 33.01,
+   "sector": "Consumer Services",
+   "market_cap_text": "192",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 26.4
+  },
+  {
+   "symbol": "539661",
+   "isin": "INE023R01018",
+   "name": "Ace Men Engg Works Ltd",
+   "market_cap": 144.0,
+   "pe": 857.69,
+   "pb": 2.15,
+   "roe": 0.25,
+   "roce": 0.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 3.52,
+   "return_1y": 15.8,
+   "ret_3m": -4.78,
+   "ret_6m": 11.5,
+   "pct_from_high": 12.86,
+   "sector": "Consumer Services",
+   "market_cap_text": "144",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 19.8
+  },
+  {
+   "symbol": "543262",
+   "isin": "INE0D7801012",
+   "name": "Mrp Agro Ltd",
+   "market_cap": 103.5,
+   "pe": 25.49,
+   "pb": 2.45,
+   "roe": 9.79,
+   "roce": 11.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 7.64,
+   "return_1y": -5.21,
+   "ret_3m": 1.11,
+   "ret_6m": 2.82,
+   "pct_from_high": 9.09,
+   "sector": "Consumer Services",
+   "market_cap_text": "104",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.2
+  },
+  {
+   "symbol": "539519",
+   "isin": "INE280E01038",
+   "name": "Tavexia Lifecare Ltd",
+   "market_cap": 46.05,
+   "pe": null,
+   "pb": 1.06,
+   "roe": -3.78,
+   "roce": -5.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 113.92,
+   "profit_cagr": 49.53,
+   "operating_margin": -8.25,
+   "return_1y": 72.06,
+   "ret_3m": 13.59,
+   "ret_6m": 56.0,
+   "pct_from_high": 4.0,
+   "sector": "Consumer Services",
+   "market_cap_text": "46",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.3
+  },
+  {
+   "symbol": "539599",
+   "isin": "INE079C01012",
+   "name": "Kotia Enterprises Ltd",
+   "market_cap": 14.22,
+   "pe": null,
+   "pb": 0.43,
+   "roe": -7.02,
+   "roce": -8.93,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.5,
+   "profit_cagr": null,
+   "operating_margin": 74.47,
+   "return_1y": -36.53,
+   "ret_3m": -25.58,
+   "ret_6m": -20.49,
+   "pct_from_high": 38.19,
+   "sector": "Consumer Services",
+   "market_cap_text": "14",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "539673",
+   "isin": "INE792P01020",
+   "name": "Radhagobind Commercial Ltd",
+   "market_cap": 4.18,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 5.5,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": 18.92,
+   "operating_margin": -387.88,
+   "return_1y": 66.47,
+   "ret_3m": 51.58,
+   "ret_6m": -5.57,
+   "pct_from_high": 28.75,
+   "sector": "Consumer Services",
+   "market_cap_text": "4",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Distributors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "539788",
+   "name": "Khemani Distributors & Marketing Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68,
+    78,
+    98,
+    88,
+    68
+   ],
+   "net_profit_yearly": [
+    6,
+    5,
+    31,
+    14,
+    -13
+   ],
+   "operating_profit_yearly": [
+    8,
+    3,
+    25,
+    14,
+    -28
+   ],
+   "op_margin_yearly_pct": [
+    11.0,
+    4.4,
+    25.2,
+    16.2,
+    -41.8
+   ],
+   "revenue_cagr_4y_pct": -0.2,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       11.5,
+       11.5,
+       11.5,
+       11.5,
+       11.5
+      ],
+      "reserves": [
+       32.0,
+       37.1,
+       68.3,
+       80.8,
+       67.9
+      ],
+      "total_equity": [
+       43.5,
+       48.6,
+       79.8,
+       92.3,
+       79.4
+      ],
+      "borrowings": [
+       4.9,
+       10.7,
+       4.4,
+       5.5,
+       33.1
+      ],
+      "other_liabilities": [
+       1.5,
+       3.7,
+       2.5,
+       3.3,
+       7.8
+      ],
+      "total_liabilities": [
+       6.3,
+       14.4,
+       6.8,
+       8.8,
+       40.9
+      ],
+      "total_assets": [
+       49.8,
+       63.0,
+       86.6,
+       101.1,
+       120.3
+      ],
+      "fixed_assets": [
+       1.2,
+       1.0,
+       1.0,
+       0.9,
+       1.4
+      ],
+      "investments": [
+       9.5,
+       10.4,
+       57.3,
+       60.6,
+       66.5
+      ],
+      "inventories": [
+       18.7,
+       21.0,
+       2.5,
+       3.8,
+       2.9
+      ],
+      "receivables": [
+       3.1,
+       3.1,
+       1.9,
+       3.2,
+       3.9
+      ],
+      "cash": [
+       5.5,
+       5.7,
+       0.0,
+       1.4,
+       1.4
+      ],
+      "current_assets": [
+       37.8,
+       37.5,
+       26.4,
+       17.0,
+       17.5
+      ],
+      "current_liabilities": [
+       5.1,
+       7.2,
+       2.5,
+       8.8,
+       40.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       5.8,
+       -4.4,
+       32.1,
+       22.8,
+       -12.6
+      ],
+      "investing": [
+       0.8,
+       -0.8,
+       -32.9,
+       -24.0,
+       -14.6
+      ],
+      "financing": [
+       -2.3,
+       5.5,
+       -3.0,
+       0.6,
+       27.2
+      ],
+      "net_cash_flow": [
+       4.3,
+       0.2,
+       -3.8,
+       -0.6,
+       0.0
+      ],
+      "capex": [
+       -0.2,
+       -0.8,
+       null,
+       null,
+       -0.8
+      ],
+      "free_cash_flow": [
+       5.6,
+       -5.2,
+       null,
+       null,
+       -13.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      99.5,
+      -84.5,
+      103.1,
+      166.4,
+      null
+     ],
+     "finance_costs": [
+      0.3,
+      0.5,
+      0.2,
+      0.5,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      24.4,
+      17.2,
+      18.8,
+      24.2,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.3,
+      1.0,
+      null,
+      null,
+      1.2
+     ],
+     "net_debt_cash_only": [
+      -0.6,
+      5.0,
+      4.4,
+      4.1,
+      31.7
+     ],
+     "receivable_days": [
+      17,
+      15,
+      7,
+      13,
+      21
+     ],
+     "inventory_days": [
+      100,
+      98,
+      9,
+      16,
+      16
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.1 beside an investing outflow of 32.9: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.1 beside an investing outflow of 32.9: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 24.0: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 24.0: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "MKEXIM",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "539661",
+   "name": "Ace Men Engg Works Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    2.4,
+    8.5,
+    4.0
+   ],
+   "operating_profit": [
+    0.1,
+    0.2,
+    0.3
+   ],
+   "net_profit": [
+    0.0,
+    0.1,
+    0.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    2.4,
+    8.6,
+    4.0
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11
+   ],
+   "net_profit_yearly": [
+    0
+   ],
+   "operating_profit_yearly": [
+    0
+   ],
+   "op_margin_yearly_pct": [
+    2.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       12.9
+      ],
+      "reserves": [
+       53.9
+      ],
+      "total_equity": [
+       66.8
+      ],
+      "borrowings": [
+       12.6
+      ],
+      "other_liabilities": [
+       6.0
+      ],
+      "total_liabilities": [
+       18.7
+      ],
+      "total_assets": [
+       85.5
+      ],
+      "fixed_assets": [
+       0.1
+      ],
+      "investments": [
+       0.0
+      ],
+      "inventories": [
+       4.1
+      ],
+      "receivables": [
+       13.6
+      ],
+      "cash": [
+       0.1
+      ],
+      "current_assets": [
+       26.4
+      ],
+      "current_liabilities": [
+       18.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -6.0
+      ],
+      "investing": [
+       -0.0
+      ],
+      "financing": [
+       5.8
+      ],
+      "net_cash_flow": [
+       -0.1
+      ],
+      "capex": [
+       -0.0
+      ],
+      "free_cash_flow": [
+       -6.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -3750.0
+     ],
+     "finance_costs": [
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      27.3
+     ],
+     "capex_to_revenue_pct": [
+      0.0
+     ],
+     "net_debt_cash_only": [
+      12.5
+     ],
+     "receivable_days": [
+      457
+     ],
+     "inventory_days": [
+      138
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "543262",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "539519",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "539599",
+   "error": "RuntimeError"
+  },
+  {
+   "symbol": "539673",
+   "error": "RuntimeError"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Rashi Peripherals' profit rose 121% and Entero Healthcare's revenue 33% in Jul–Sep 2026; FinLit has not yet assigned companies here.",
+     "text": "Listed companies 7 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Entero Healthcare Medicine distribution Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Rashi Peripherals posted its highest-ever profit, ₹131 Cr, on 49% higher revenue; Entero grew revenue 33%.",
+     "text": "Nov Rashi Peripherals : revenue ₹6,185 Cr (+48.8%); profit ₹131 Cr against ₹59 Cr. 4 Nov Entero Healthcare : revenue ₹2,087 Cr (+32.9%); operating margin 5.3%; profit margin 2.9%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that buy goods from makers and sell them on to shops, hospitals and businesses across India.",
+     "text": "Rashi Peripherals distributes laptops, PCs, components and networking gear for global brands. Entero Healthcare distributes medicines and medical devices to pharmacies and hospitals. Margins are thin, so scale, credit control and working capital i decide profit. Redington, the largest IT distributor, is classed under trading in FinLit."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 7 distributors; FinLit keeps them without a sub-industry. Both large ones are checked against their reported results.",
+     "text": "Main listed distributors, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Rashi Peripherals ₹6,185 Cr, +48.8% ₹131 Cr, +121% IT hardware distribution Nov Entero Healthcare ₹2,087 Cr, +32.9% About ₹61 Cr (2.9% margin) Medicines and devices 4 Nov Sources: company results, Nov 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Consumer durables output rose 21.4% in October 2026; Rashi's revenue rose 49% and Entero's 33% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Rashi revenue ₹6,185 Cr (+48.8%) Jul–Sep 2026 PC and component demand Entero revenue ₹2,087 Cr (+32.9%) Jul–Sep 2026 Medicine demand Entero operating margin 5.3% Jul–Sep 2026 Thin margins Consumer durables output (IIP) +21.4% Oct 2026 Electronics and appliances Retail inflation (CPI) 6.09% Oct 2026 Prices Sources: company results; MoSPI ; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Distributors earn a few percent on each sale; turning stock fast and collecting cash quickly keeps working capital i and interest low.",
+     "text": "Margins. Usually 2–6% of sales. Volume. Scale spreads warehouse and staff costs. Credit. Retailers and hospitals pay later; Entero's net working capital was 64 days in Jul–Sep 2026. Brand deals. Exclusive rights add margin."
+    },
+    {
+     "key": "read",
+     "title": "How to read a distributor",
+     "lead": "Read revenue growth, margin, working capital days and interest first.",
+     "text": "Check What it tells you Revenue growth Demand and share Margin Mix and pricing Working capital i days Cash tied up Interest Funding cost Receivables Credit risk"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can margins hold as distributors grow this fast? Rashi's profit rose 121% on 49% higher revenue.",
+     "text": "Supporting Pressuring PC and component demand Thin margins Medicine demand Working capital Brand deals Competition What would answer it: margins and working capital in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Rashi's profit doubled: PC demand, medicine demand, brand deals and working capital drive this group.",
+     "text": "Driver What it means for companies here The evidence so far PC and IT demand Laptops, components Rashi +48.8% Healthcare Medicines, devices Entero +32.9% Brand deals Exclusive rights Margins Working capital i Stock and credit Interest"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Entero expects its medical devices business to cross ₹1,000 Cr of revenue in FY27; Rashi gave no numeric guidance here.",
+     "text": "Company What management said When Entero Healthcare Medical devices revenue on track to cross ₹1,000 Cr in FY27 (said in Aug 2026). Results call, Aug 2026 Rashi Peripherals Highest-ever quarterly profit; no numeric guidance. Results, Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Medicine distributors need drug licences from state regulators; GST and electronics import rules set costs for IT distributors.",
+     "text": "Rule What it does Source Medicines Drug licensing and rules. CDSCO Electronics Electronics policy. Ministry of Electronics and IT Tax GST rates. GST rates (PIB) Trade Imports and exports. Ministry of Commerce (PIB)"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Thin margins, bad debts and brands going direct would show first.",
+     "text": "Risk The number that would show it early Margins Profit Bad debts Receivables Brands going direct Revenue Interest Working capital cost"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Rashi Peripherals do in Jul–Sep 2026? Revenue +48.8% to ₹6,185 Cr; profit +121% to ₹131 Cr. How did Entero do? Revenue +32.9% to ₹2,087 Cr, with a 2.9% profit margin. What is working capital? Money tied up in stock and unpaid bills."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "CDSCO Ministry of Electronics and IT Rashi Peripherals and Entero Healthcare results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-23T12:31:16+00:00"
+ }
+}

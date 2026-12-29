@@ -84,10 +84,36 @@ class Client:
         return {"price": 101}
 
 
-def test_the_follow_up_of_each_price_is_inside_the_budget_and_none_is_lost(monkeypatch):
-    """17 November 2026: the screener follow-up ran once after all ~3,000 prices and outside the 7-minute budget, so every run passed its 10-minute limit,
-    was killed ("timeout") and the run's screener numbers were never stored. Now each slice is followed up before the next one starts."""
-    import time
+class VirtualClock:
+    """The worker's time.monotonic, moved only by the work the fakes stand for: the budget is measured in simulated seconds, so a slow or busy
+    runner never changes what the test sees (22 Dec 2026: on a loaded CI runner the 0.3 s wall-clock budget ran out before the first price, and
+    "0 < len(store.saved)" failed on a PR that does not touch quotes)."""
+
+    def __init__(self):
+        self.t = 0.0
+
+    def monotonic(self):
+        return self.t
+
+    def use(self, monkeypatch, module):
+        import time as real
+        monkeypatch.setattr(module, "time", type("T", (), {"monotonic": staticmethod(self.monotonic), "perf_counter": staticmethod(real.perf_counter),
+                                                           "time": staticmethod(real.time)}))
+
+
+class VirtualPricedStore(PricedStore):
+    def __init__(self, n, clock, delay):
+        super().__init__(n, delay=delay)
+        self.clock = clock
+
+    async def get_section(self, symbol, statement, section):
+        self.clock.t += self.delay                     # the stored summary's read, in simulated seconds
+        await asyncio.sleep(0)
+        self.seen.append(symbol)
+        return ('{"quote": {"price": 100}}',)
+
+
+def _priced_run(monkeypatch, clock):
     from finlit import scorelive
     from finlit.screener import jobs as screener_jobs
     # a quote as market.quote gives it, with its trade time (asOf): the fallback guard of #899 never writes a timeless fallback price
@@ -97,16 +123,45 @@ def test_the_follow_up_of_each_price_is_inside_the_budget_and_none_is_lost(monke
     monkeypatch.setattr(scorelive, "apply_live_price", no_score)
     followed = []
     async def slow_follow_up(store, pairs):        # about a millisecond a company, like the real per-company screener update
-        await asyncio.sleep(0.001 * len(pairs))
+        clock.t += 0.001 * len(pairs)
+        await asyncio.sleep(0)
         followed.extend(s for s, _ in pairs)
         return len(pairs)
     monkeypatch.setattr(screener_jobs, "refresh_metrics_for", slow_follow_up)
     monkeypatch.setattr(worker, "QUOTES_SLICE", 50, raising=False)
-    store = PricedStore(2000, delay=0.01)
+    clock.use(monkeypatch, worker)
+    return followed
+
+
+def test_the_follow_up_of_each_price_is_inside_the_budget_and_none_is_lost(monkeypatch):
+    """17 November 2026: the screener follow-up ran once after all ~3,000 prices and outside the 7-minute budget, so every run passed its 10-minute limit,
+    was killed ("timeout") and the run's screener numbers were never stored. Now each slice is followed up before the next one starts."""
+    clock = VirtualClock()
+    followed = _priced_run(monkeypatch, clock)
+    store = VirtualPricedStore(2000, clock, delay=0.01)
     budget = 0.3
-    started = time.monotonic()
     asyncio.run(worker.refresh_quotes(Client(), store, budget_s=budget))
-    took = time.monotonic() - started
+    took = clock.t
     assert 0 < len(store.saved) < 2000                                    # stopped on time
     assert sorted(followed) == sorted(store.saved)                       # every saved price had its screener follow-up
     assert took < budget + 0.5                                            # ends about one slice after the budget, follow-up included
+
+
+def test_a_price_saved_as_its_time_runs_out_still_gets_its_follow_up(monkeypatch):
+    """A company's update is cut off after QUOTES_COMPANY_S (asyncio.wait_for). Cut off inside its save, the price could be stored while the company
+    was never handed to the follow-up, so its screener numbers stayed on the old price until its next change (22 Dec 2026). The company is handed to
+    the follow-up before the save: a follow-up for a save that did not happen only recomputes the numbers from the price held."""
+    clock = VirtualClock()
+    followed = _priced_run(monkeypatch, clock)
+    monkeypatch.setattr(worker, "QUOTES_COMPANY_S", 0.05, raising=False)
+
+    class SlowSaveStore(VirtualPricedStore):
+        async def save_snapshot(self, symbol, statement, sections):
+            self.saved.append(symbol)                  # the write has reached the database ...
+            if symbol == "S001":
+                await asyncio.sleep(1)                 # ... and the reply comes too late: the company's time runs out here
+    store = SlowSaveStore(3, clock, delay=0.001)
+    asyncio.run(worker.refresh_quotes(Client(), store, budget_s=10))
+    assert "S001" in store.saved and "S001" in followed               # stored, and followed up although the save was cut off
+    assert sorted(followed) == sorted(store.saved)
+

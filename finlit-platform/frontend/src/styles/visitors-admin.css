@@ -5,3 +5,15 @@
   .vis .qtt td.n { white-space: nowrap; }
   .vis .qtt .vis-path { word-break: break-all; }
 }
+
+/* Console > Visitors, "Page speed for real visitors" (components/admin/WebVitalsAdmin.tsx, task #672). Each p75 carries its rating in words as well
+   as colour (Google's good / needs improvement / poor), so it reads without colour too. */
+.vit .vit-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.vit .vit-good { color: var(--gain); }
+.vit .vit-needs-improvement { color: var(--warn); }
+.vit .vit-poor { color: var(--loss); }
+.vit .vit-v { font-weight: 600; white-space: nowrap; }
+.vit .vit-r { display: block; font-size: var(--fs-12); color: var(--muted); }
+.vit .vit-none { color: var(--muted); }
+.vit .vit-key { font-size: var(--fs-12); }
+.vit .vit-pick { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; }

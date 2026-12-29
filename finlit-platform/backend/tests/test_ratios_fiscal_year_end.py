@@ -12,7 +12,7 @@ PAYLOAD = {"ratios": [
 
 def test_december_year_end_rows_are_kept_and_labelled_like_the_statements():
     view = ratios.build_ratios({"pr": PAYLOAD}, fy_month=12)
-    assert view["history"]["periods"] == ["FY24", "FY25"]      # year ended Dec 2023 -> FY24, Dec 2024 -> FY25 (fiscal_year_label)
+    assert view["history"]["periods"] == ["FY23", "FY24"]      # #899: year ended Dec 2023 -> FY23, Dec 2024 -> FY24 (the year it ends in; was FY24, FY25)
     assert view["history"]["rows"]["roe"] == [15.0, 20.0]
 
 

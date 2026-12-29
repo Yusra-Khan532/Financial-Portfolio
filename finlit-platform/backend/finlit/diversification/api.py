@@ -67,7 +67,7 @@ def now_ist() -> datetime:
 def unfinished_week(now: datetime) -> str:
     """The ISO week that is not finished yet: always the current one. Saturday and Sunday count too, because the stored Friday close is written by the
     nightly refresh and may not be there yet. The newest week the card uses is therefore the last one completed before this one."""
-    from .calc import iso_week_key
+    from .weeks import iso_week_key        # not .calc: that loads numpy, pandas, scipy and sklearn (diversification/weeks.py)
     return iso_week_key(now.date())
 
 
@@ -218,9 +218,9 @@ async def diversification(request: Request, body: DiversificationIn) -> Response
     # The style tilt depends on the caller's plan and on the live Prism ratings, so it is added after the cache.
     if "score" in result:
         if sees_all(ctx) or has(ctx.plan, STYLE_TILT_TIER):
-            from . import calc
-            tilt = calc.style_tilt(await _prism_universe(app), symbols)
-            tilt["sentence"] = calc.tilt_sentence(tilt["parts"])
+            from . import tilt as tilt_mod      # pandas-free (diversification/tilt.py): this runs on every view, a cache hit included
+            tilt = tilt_mod.style_tilt(await _prism_universe(app), symbols)
+            tilt["sentence"] = tilt_mod.tilt_sentence(tilt["parts"])
             result = {**result, "styleTilt": tilt}
         else:
             result = {**result, "styleTilt": TILT_LOCKED}

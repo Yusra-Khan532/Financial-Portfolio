@@ -75,7 +75,7 @@ describe("the Free plan is unchanged", () => {
     open();
     await askFromHome("Should I buy TCS?");
     expect(ai.sent).toEqual([]);
-    expect(screen.getByText(/part of the combined plan \(60 a month\), Gold \(100 a month\) and Platinum \(300 a month\)/)).toBeTruthy();
+    expect(screen.getByText(/part of the combined plan \(60 a month\), Gold \(500 a month\) and Platinum \(1,000 a month\)/)).toBeTruthy();
   });
   it("a paid member while written answers are switched off on the server keeps the listed questions", async () => {
     ai.user = { id: "m1" }; ai.planKey = "platinum"; ai.quota = { enabled: false, signedIn: true, limit: 300, used: 0, left: 300, resets: "2027-01-01" };
@@ -83,5 +83,22 @@ describe("the Free plan is unchanged", () => {
     await askFromHome("Should I buy TCS?");
     expect(ai.sent).toEqual([]);
     expect(screen.getByText(/FinLit AI answers its listed questions/)).toBeTruthy();
+  });
+});
+
+describe("OWN-AI PR0: with no outside key FinLit still answers a typed question (the owner, 22 Dec 2026)", () => {
+  it.each(["gold", "platinum"])("a %s member's own question is posted to /api/ask when the server says answers: true, mode local", async (key) => {
+    ai.user = { id: "m1" }; ai.planKey = key; ai.events = REFUSED;
+    ai.quota = { enabled: false, answers: true, mode: "local", signedIn: true, limit: 500, used: 0, left: 500, resets: "2027-01-01" };
+    open();
+    await askFromHome("Should I buy TCS?");
+    expectFixed();
+  });
+  it("a Free member still gets the plans note with no key, and nothing is sent", async () => {
+    ai.user = { id: "f1" }; ai.quota = { enabled: false, answers: true, mode: "local", signedIn: true, limit: 0, used: 0, left: 0, resets: "2027-01-01" };
+    open();
+    await askFromHome("Should I buy TCS?");
+    expect(ai.sent).toEqual([]);
+    expect(screen.getByText(/part of the combined plan/)).toBeTruthy();
   });
 });

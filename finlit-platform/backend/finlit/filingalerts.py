@@ -20,6 +20,8 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import quote
 
+from .feed import shown_title
+
 log = logging.getLogger("finlit.filingalerts")
 
 METRIC = "discover_filing"
@@ -182,7 +184,7 @@ def _day(d: Any) -> str:
 def bell_one(hit: Dict[str, Any], where: str) -> Tuple[str, str, str]:
     """One filing: ("Order win · Welspun Corp", "<where> · <subject> (19 Nov) · sent on the evening of the day it is filed", Discover link)."""
     name = hit.get("name") or hit["symbol"]
-    subject = (hit.get("title") or "").strip()
+    subject = (shown_title(hit.get("title")) or "").strip()
     what = f"{subject[:140]} ({_day(hit['item_date'])})" if subject else _day(hit["item_date"])
     body = " · ".join(x for x in (where, what, "Sent on the evening of the day it is filed") if x)
     return f"{KINDS.get(hit['event'], 'Filing')} · {name}", body, details_link(hit["event"], name)

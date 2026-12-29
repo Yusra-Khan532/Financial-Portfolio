@@ -1,0 +1,215 @@
+{
+ "doc_id": "B56",
+ "path": "/learn/economy/china-prices-property-and-the-economy",
+ "title": "China: prices, property and the economy",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "China's official figures on consumer and producer prices, the property slump and monthly activity, and what is not held.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>China property, January–November 2026</b>, released 17 Dec 2026</span><span>Next release <b>Prices for December, Jan 2027</b></span><span>Source: National Bureau of Statistics of China, European Commission</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Deflation": "A sustained fall in the general level of prices; a single month's fall, or falling food prices alone, is not deflation.",
+  "Producer price index": "The prices industrial firms get at the factory gate; in China it is called the PPI for industrial products.",
+  "Fixed-asset investment": "Spending on buildings, machinery and infrastructure; China's statistics bureau reports it from January to the latest month.",
+  "Floor space": "China measures property construction and sales in square metres of floor space as well as in yuan."
+ },
+ "questions": [
+  "Is China facing deflation, and why?",
+  "How deep is China's property crisis, and how exposed are banks and local governments?",
+  "What stimulus has Beijing announced this year, and how big is it?",
+  "What happens to markets if US–China trade tensions escalate?",
+  "Which countries gain from supply chains moving out of China?",
+  "How exposed is the world economy to a slowdown in China?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Is China facing deflation, and why?",
+   "a": "Not on the official index: consumer prices rose 0.6% on a year in Nov 2026 as food fell 3.7%; producer prices rose 5.3%.",
+   "src": "From China › Prices · NBS China"
+  },
+  {
+   "q": "How deep is China's property crisis, and how exposed are banks and local governments?",
+   "a": "Property investment fell 22.1% in Jan–Nov 2026 and new-home sales 14.7% by value; bank and local-government exposure is not held.",
+   "src": "From China › Property · NBS China"
+  },
+  {
+   "q": "What stimulus has Beijing announced this year, and how big is it?",
+   "a": "The European Commission's Autumn 2026 forecast describes China's growth as reliant on policy support and external demand, with weak household consumption and a property sector still weighing on activity; FinLit holds no official list of Beijing's stimulus measures or their sizes.",
+   "src": "From China › Questions people ask · European Commission"
+  },
+  {
+   "q": "What happens to markets if US–China trade tensions escalate?",
+   "a": "When US–China trade tensions escalate, higher tariffs raise costs for importers and cut sales for exporters, firms move supply chains, and investors tend to shift towards safer assets; FinLit makes no forecast of how far any market would move.",
+   "src": "From China › Questions people ask · FinLit"
+  },
+  {
+   "q": "Which countries gain from supply chains moving out of China?",
+   "a": "Countries gain from supply chains leaving China through nearness to a big market or a trade deal with it, lower wages with enough skilled workers, ports and power, and suppliers to build on; FinLit names no winners and holds no country-by-country measure.",
+   "src": "From China › Questions people ask · FinLit"
+  },
+  {
+   "q": "How exposed is the world economy to a slowdown in China?",
+   "a": "The IMF projects China's growth to slow to 4.5% in 2026, after a weaker-than-expected 4.3% in the second quarter amid property-sector strains and slow consumption; FinLit holds no measure of how much the world economy depends on China.",
+   "src": "From China › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "China's consumer prices rose 0.6% on a year in November 2026, producer prices 5.3%, and property investment fell 22.1% in January–November.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Consumer prices</small><b>0.6%</b><span>Nov 2026, on a year · NBS</span></div><div class=\"kd-tile\"><small>Producer prices</small><b>5.3%</b><span>Nov 2026, on a year · NBS</span></div><div class=\"kd-tile\"><small>Property investment</small><b>−22.1%</b><span>Jan–Nov 2026 · NBS</span></div><div class=\"kd-tile\"><small>New-home sales, value</small><b>−14.7%</b><span>Jan–Nov 2026 · NBS</span></div><div class=\"kd-tile\"><small>Industrial output</small><b>4.6%</b><span>Nov 2026, on a year · NBS</span></div><div class=\"kd-tile\"><small>Retail sales</small><b>1.0%</b><span>Jan–Nov 2026 · NBS</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "December's releases showed falling food prices, rising factory-gate prices, a deeper property slump and fast-growing trade.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>17 Dec 2026</time><span>Property, Jan–Nov: investment −22.1%; sales by value −14.7%; new starts −24.8%. <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966111.html\" target=\"_blank\" rel=\"noopener\">NBS China</a></span></li><li><time>15 Dec 2026</time><span>November activity: industrial output +4.6%; goods trade +27.8%; Jan–Nov retail sales +1.0%. <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html\" target=\"_blank\" rel=\"noopener\">NBS China</a></span></li><li><time>10 Dec 2026</time><span>November prices: consumer +0.6% on a year, −0.2% in the month; producer +5.3%. <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html\" target=\"_blank\" rel=\"noopener\">NBS China</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 51
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "Prices",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "China's consumer prices show low inflation, not deflation, in November 2026: food prices fell while producer prices rose with raw materials.",
+   "body_html": "<p><span class=\"kd-term\">Deflation</span><button type=\"button\" class=\"kd-i\" data-g=\"Deflation\" aria-label=\"What is Deflation?\">i</button> means prices falling across the board for a long time. On the National Bureau of Statistics' figures, China's consumer prices rose 0.6% in the year to November 2026, with services up 1.0% and food down 3.7%; its <span class=\"kd-term\">Producer price index</span><button type=\"button\" class=\"kd-i\" data-g=\"Producer price index\" aria-label=\"What is Producer price index?\">i</button> rose 5.3%, led by mining and quarrying (+22.8%) and raw materials (+11.6%), while factory-gate prices of consumer goods fell 0.4%.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Prices (Nov 2026)</th><th>On a year</th><th>In the month</th></tr></thead><tbody><tr><td>Consumer prices</td><td>+0.6%</td><td>−0.2%</td></tr><tr><td>Food</td><td>−3.7%</td><td>−0.6%</td></tr><tr><td>Services</td><td>+1.0%</td><td>−0.1%</td></tr><tr><td>Producer prices</td><td>+5.3%</td><td>−0.3%</td></tr><tr><td>Consumer prices, Jan–Nov average</td><td>+0.9%</td><td></td></tr></tbody></table></div><p>Sources: <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html\" target=\"_blank\" rel=\"noopener\">NBS China, CPI</a> and <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html\" target=\"_blank\" rel=\"noopener\">NBS China, PPI</a>, 10 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 103
+  },
+  {
+   "no": 4,
+   "key": "property",
+   "title": "Property",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "China's property investment fell 22.1% in January–November 2026, and sales of new buildings fell 14.7% by value, while second-hand transactions rose.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Property, Jan–Nov 2026</th><th>Level</th><th>On a year</th></tr></thead><tbody><tr><td>Investment in property development</td><td>6,076.1 bn yuan</td><td>−22.1%</td></tr><tr><td>Sales of newly built buildings, value</td><td>6,347.9 bn yuan</td><td>−14.7%</td></tr><tr><td>New buildings sold, <span class=\"kd-term\">Floor space</span><button type=\"button\" class=\"kd-i\" data-g=\"Floor space\" aria-label=\"What is Floor space?\">i</button></td><td>663.77 mn sq m</td><td>−14.6%</td></tr><tr><td>New construction starts, floor space</td><td>410.25 mn sq m</td><td>−24.8%</td></tr><tr><td>Second-hand homes traded online, floor space</td><td>746.89 mn sq m</td><td>+11.7%</td></tr><tr><td>Unsold new floor space, end-November</td><td>740.42 mn sq m</td><td>−1.8%</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966111.html\" target=\"_blank\" rel=\"noopener\">National Bureau of Statistics of China</a>, 17 Dec 2026 (second-hand data from the Ministry of Housing and Urban-Rural Development). FinLit does not hold official figures on banks' or local governments' exposure to property.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 102
+  },
+  {
+   "no": 5,
+   "key": "activity",
+   "title": "Activity and the outlook",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "China's industry and trade grew fast in November 2026 while retail sales grew 1.0% and investment fell; the Commission sees growth reliant on policy support.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Activity</th><th>Latest</th><th>Source</th></tr></thead><tbody><tr><td>Industrial output</td><td>+4.6% (Nov 2026, on a year)</td><td><a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html\" target=\"_blank\" rel=\"noopener\">NBS China</a>, 15 Dec 2026</td></tr><tr><td>Goods trade, yuan</td><td>+27.8% (Nov); exports +23.4%</td><td>NBS China, 15 Dec 2026</td></tr><tr><td>Retail sales</td><td>+1.0% (Jan–Nov)</td><td>NBS China, 15 Dec 2026</td></tr><tr><td><span class=\"kd-term\">Fixed-asset investment</span><button type=\"button\" class=\"kd-i\" data-g=\"Fixed-asset investment\" aria-label=\"What is Fixed-asset investment?\">i</button></td><td>−8.9% (Jan–Nov); −6.0% excluding property</td><td>NBS China, 15 Dec 2026</td></tr><tr><td>Growth projection</td><td>4.5% in 2026, 4.4% in 2027, 4.3% in 2028</td><td><a class=\"kd-lk2\" href=\"https://economy-finance.ec.europa.eu/document/download/e6bb4d2e-5c46-44e6-a716-6624a57494f3_en\" target=\"_blank\" rel=\"noopener\">European Commission</a>, Nov 2026</td></tr></tbody></table></div><p>The European Commission's Autumn 2026 forecast describes weak domestic demand, cautious private investment amid high indebtedness and a property sector that continues to weigh on activity, leaving growth reliant on policy support and external demand. China's GDP and the IMF's forecasts are in <a class=\"kd-lk2\" href=\"/learn/economy/global-growth-and-china\">Global growth and China</a>. FinLit holds no official list of China's stimulus measures and their sizes.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 127
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read China's consumer and producer prices together, property in both yuan and floor space, and activity against the year before.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>Consumer prices</td><td>Household demand and food supply</td></tr><tr><td>Producer prices</td><td>Factory-gate pricing; raw materials move it most</td></tr><tr><td>Property investment and sales</td><td>The depth of the slump</td></tr><tr><td>Retail sales against trade</td><td>Whether growth comes from home or abroad</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 41
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for India",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "China sets demand and prices for the metals and chemicals that Indian companies buy, sell and compete in.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where</th><th>Why it matters</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/global-growth-and-china\">Global growth and China</a></td><td>China's GDP and the IMF's forecasts</td></tr><tr><td>Metals and mining</td><td>China's construction drives steel and metal demand and prices</td></tr><tr><td>Chemicals and pharmaceuticals</td><td>Chinese supply and raw materials</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 34
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "event",
+   "lead": "China's December prices come in January 2027, followed by December activity and full-year GDP in mid-January.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>Jan 2027</time><span>Consumer and producer prices for December <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html\" target=\"_blank\" rel=\"noopener\">NBS China</a></span></li><li><time>Mid-Jan 2027</time><span><a class=\"kd-lk2\" href=\"/learn/economy/global-growth-and-china\">GDP for Oct–Dec 2026 and the full year</a></span></li><li><time>Mid-Jan 2027</time><span>Property for January–December <a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966111.html\" target=\"_blank\" rel=\"noopener\">NBS China</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 27
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about China's prices, property and economy.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Is China facing deflation, and why?</summary><div><p>China's consumer prices rose 0.6% in the year to November 2026 and 0.9% on average in January–November, so the official index shows low inflation, not deflation; food prices fell 3.7% on a year, led by fresh vegetables down 23.6%, while producer prices rose 5.3%, pushed up by mining and raw materials (National Bureau of Statistics of China, 10 Dec 2026). Consumer prices fell 0.2% in the month.</p></div></details><details class=\"kd-dd\"><summary>How deep is China's property crisis, and how exposed are banks and local governments?</summary><div><p>China's property investment fell 22.1% in January–November 2026 from a year earlier, to 6,076.1 billion yuan; sales of newly built buildings fell 14.7% by value, new construction starts fell 24.8% by floor space, and unsold new floor space was 740.42 million square metres at end-November (National Bureau of Statistics of China, 17 Dec 2026). FinLit does not hold official figures on banks' or local governments' exposure to property.</p></div></details><details class=\"kd-dd\"><summary>What stimulus has Beijing announced this year, and how big is it?</summary><div><p>The European Commission's Autumn 2026 forecast describes China's growth as reliant on policy support and external demand, with weak household consumption and a property sector still weighing on activity; FinLit holds no official list of Beijing's stimulus measures or their sizes. The same forecast, of November 2026, projects China's growth at 4.5% in 2026 and 4.4% in 2027. What to watch: the Commission's next forecast.</p></div></details><details class=\"kd-dd\"><summary>How is China's economy doing now?</summary><div><p>China's industrial output grew 4.6% in the year to November 2026 and goods trade 27.8% in yuan terms, with exports up 23.4%; retail sales grew 1.0% in January–November and fixed-asset investment fell 8.9%, or 6.0% excluding property (National Bureau of Statistics of China, 15 Dec 2026).</p></div></details><details class=\"kd-dd\"><summary>What happens to markets if US–China trade tensions escalate?</summary><div><p>When US–China trade tensions escalate, higher tariffs raise costs for importers and cut sales for exporters, firms move supply chains, and investors tend to shift towards safer assets; FinLit makes no forecast of how far any market would move. Tariffs act like a tax on imported goods: companies that rely on Chinese inputs or the US market see margins squeezed, while producers elsewhere can gain orders as buyers switch suppliers. Chinese goods shut out of the US can be sold at lower prices in other markets, which presses on competing producers there, as the answer on Chinese steel exports explains. China's exports rose 23.4% in yuan terms in the year to November 2026 (National Bureau of Statistics of China). India's own tariffs and trade remedies are on FinLit's Trade policy and tariffs page. What to watch: tariff announcements, China's monthly trade data and the yuan.</p></div></details><details class=\"kd-dd\"><summary>Which countries gain from supply chains moving out of China?</summary><div><p>Countries gain from supply chains leaving China through nearness to a big market or a trade deal with it, lower wages with enough skilled workers, ports and power, and suppliers to build on; FinLit names no winners and holds no country-by-country measure. The IMF's October 2026 outlook looked at where trade went after the US tariffs of April 2025: within a year, China's exports to other markets of the products that lost US sales rose to 52% of that lost trade, 39 points of it due to the tariffs after earlier trends, so much of the trade was rerouted rather than replaced (Box 1.1, 13 Oct 2026). Moving production takes longer than redirecting sales, and a country that only assembles goods from Chinese parts may face rules of origin in the importing country. India's PLI schemes, set out in the answer on how they work, aim at the same shift. What to watch: rules of origin in new trade deals and where new factories are announced.</p></div></details><details class=\"kd-dd\"><summary>How exposed is the world economy to a slowdown in China?</summary><div><p>The IMF projects China's growth to slow to 4.5% in 2026, after a weaker-than-expected 4.3% in the second quarter amid property-sector strains and slow consumption; FinLit holds no measure of how much the world economy depends on China. The IMF's October 2026 outlook (chapter 1, published 13 Oct 2026) adds that policy support is expected to prevent a sharper slowdown. A slowdown reaches other countries through trade, as China buys less from its suppliers; through commodity prices, as it is a large buyer of metals and energy; and through markets and confidence. India's engineering exports to China rose 64.1% to $2.63 billion in Apr–Oct 2026, FinLit's engineering exports page shows (DGCI&amp;S), and India bought 29.5% of its integrated-circuit imports from China in 2025-26, so India is tied to China's supply as well as its demand. What to watch: China's monthly activity data and the IMF's next outlook.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 772
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Prices, property and activity are the National Bureau of Statistics of China's, each dated; the outlook is the European Commission's Autumn 2026 forecast.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966056.html\" target=\"_blank\" rel=\"noopener\">NBS China</a>: Consumer Price Index in November 2026, 10 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261210_1966055.html\" target=\"_blank\" rel=\"noopener\">NBS China</a>: Industrial Producer Price Indexes in November 2026, 10 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261217_1966111.html\" target=\"_blank\" rel=\"noopener\">NBS China</a>: Investment in Real Estate Development from January to November 2026, 17 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html\" target=\"_blank\" rel=\"noopener\">NBS China</a>: National Economy in November 2026, 15 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://economy-finance.ec.europa.eu/document/download/e6bb4d2e-5c46-44e6-a716-6624a57494f3_en\" target=\"_blank\" rel=\"noopener\">European Commission</a>: European Economic Forecast, Autumn 2026, November 2026</li><li>IMF: <a class=\"kd-lk2\" href=\"https://www.imf.org/en/publications/weo/issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">World Economic Outlook, October 2026</a>, Box 1.1 (Where Did Displaced Trade Go?), published 13 Oct 2026</li><li>IMF: <a class=\"kd-lk2\" href=\"https://www.imf.org/en/Publications/WEO/Issues/2026/10/13/world-economic-outlook-october-2026\" target=\"_blank\" rel=\"noopener\">World Economic Outlook, October 2026</a>, chapter 1 (China), published 13 Oct 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 94
+  }
+ ]
+}

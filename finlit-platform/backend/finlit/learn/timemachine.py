@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from fastapi import APIRouter, Request
 
 from ..auth.routes import fail
+from .sanitize import glue
 
 router = APIRouter(prefix="/api/learn", tags=["learn"])
 MAX_LINES = 12                  # sentences added or taken out shown per section
@@ -32,7 +33,7 @@ _SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])")
 
 def plain(body_html: str) -> str:
     """Section HTML as plain text: tags out, entities read, spaces folded. Pure: tested."""
-    t = _TAG.sub(" ", (body_html or "").replace("</p>", "\n").replace("<br>", "\n").replace("</li>", "\n"))
+    t = _TAG.sub(" ", glue(body_html).replace("</p>", "\n").replace("<br>", "\n").replace("</li>", "\n"))
     lines = (re.sub(r"[ \t]+", " ", x).strip() for x in _html.unescape(t).split("\n"))
     return "\n".join(x for x in lines if x)
 

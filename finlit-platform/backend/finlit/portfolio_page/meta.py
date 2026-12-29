@@ -24,7 +24,7 @@ def build_meta(symbols: Iterable[str], facts: Dict[str, dict], sector_of: Dict[s
     (company_classification), so the spread score counts macro sectors, not the screener's mixed column. `nse` carries the three levels for the page
     (macro sector, sector, industry). A company NSE's lists do not place keeps the old label, so it is still counted, as a sector of its own; with no label at
     all it gets none and the engine names it and counts it as one."""
-    from ..diversification import calc
+    from ..sizes import size_of            # what calc.size_band returns; importing calc would load numpy, pandas, scipy and sklearn (21 Dec 2026)
     out: Dict[str, dict] = {}
     for s in symbols:
         f = facts.get(s)
@@ -33,7 +33,7 @@ def build_meta(symbols: Iterable[str], facts: Dict[str, dict], sector_of: Dict[s
         label = (f.get("sector") or "").strip()
         c = (classes or {}).get(s.upper()) or {}
         macro = c.get("macro_sector")
-        out[s] = {"name": f.get("name") or s, "sector": macro or sector_of.get(label, label) or None, "size": size_code(calc.size_band(f.get("mcap"))),
+        out[s] = {"name": f.get("name") or s, "sector": macro or sector_of.get(label, label) or None, "size": size_code(size_of(f.get("mcap"))),
                   "mcap_cr": float(f["mcap"]) if f.get("mcap") else None,
                   "nse": {"macro_sector": macro, "sector": c.get("sector"), "industry": c.get("industry")}}
     return out

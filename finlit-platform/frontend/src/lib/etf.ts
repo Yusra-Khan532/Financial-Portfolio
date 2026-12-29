@@ -3,6 +3,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { apiGet, ApiError } from "./api";
+import { quickDelay, quickRetry } from "./retryRules";
 import { DEMO } from "./demo";
 import { MINUS, dateIN, nf, dateFormat } from "./format";
 import type { PortfolioResult } from "../holdings/types";
@@ -267,12 +268,12 @@ export async function etfGet<T>(path: string, signal?: AbortSignal): Promise<T> 
     throw e;
   }
 }
-const retry = (n: number, e: ApiError) => e.status >= 500 && n < 1;
+const retry = (n: number, e: ApiError) => e.status >= 500 && quickRetry(1)(n, e);
 export const useEtfList = (s: ListState) => useQuery<EtfList, ApiError>({
   queryKey: ["etf", "list", apiQuery(s)], queryFn: ({ signal }) => etfGet<EtfList>("/api/etf?" + apiQuery(s), signal), placeholderData: keepPreviousData, staleTime: 60_000, retry,
 });
 export const useEtf = (symbol: string, range: RangeKey) => useQuery<EtfDetail, ApiError>({
-  queryKey: ["etf", "detail", symbol, range], queryFn: () => etfGet<EtfDetail>(`/api/etf/${encodeURIComponent(symbol)}?range=${range}`), placeholderData: keepPreviousData, staleTime: 60_000, retry,
+  queryKey: ["etf", "detail", symbol, range], queryFn: () => etfGet<EtfDetail>(`/api/etf/${encodeURIComponent(symbol)}?range=${range}`), placeholderData: keepPreviousData, staleTime: 60_000, retry, retryDelay: quickDelay,
 });
 export const useEtfCompare = (symbols: string[], range: RangeKey) => useQuery<EtfCompare, ApiError>({
   queryKey: ["etf", "compare", symbols.join(","), range], enabled: symbols.length >= 2, placeholderData: keepPreviousData, staleTime: 60_000, retry,

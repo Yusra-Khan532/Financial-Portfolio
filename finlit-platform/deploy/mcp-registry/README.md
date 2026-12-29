@@ -1,5 +1,10 @@
 # Official MCP Registry entry
 
+**On hold since 21 Dec 2026:** the server answers administrators only until its plan is decided (the owner, task #905). The entry was still active on
+22 Dec 2026. Do not publish a new version. To withdraw it when the owner says so: steps 1, 2 and 4 below, sign in (step 5's `login`), then
+`mcp-publisher status --status deleted --message "Closed for now" com.finlitventures/finlit 1.0.0`, which hides it from the default lists
+(`deprecated` keeps it visible with a warning; `active` brings it back), then step 6. Not run yet.
+
 `server.json` lists FinLit's AI-assistant connector (`https://finlitventures.com/mcp`) in the official MCP Registry
 (`registry.modelcontextprotocol.io`) as `com.finlitventures/finlit` (task #678, S10). Other MCP directories (PulseMCP,
 Glama and others) read their lists from this registry.

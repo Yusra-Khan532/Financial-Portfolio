@@ -26,6 +26,7 @@ import { MacroOutlookSection } from "./MacroOutlook";
 import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";   // task #647: Global Desk Part 18, inside section 15 (D113)
 import { BusinessSection, DividendsSection, OwnershipSection } from "./Sections2";
 import { NewsSection } from "./NewsSection";
+import { useBseHeld } from "./BseHeld";
 import { WhereStands } from "./pack/WhereStands";
 import { useDocTitle } from "../lib/title";
 import "../styles/report-polish.css";
@@ -50,7 +51,7 @@ import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
 import { activeSection } from "../lib/scrollSpy";
 import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
-import { ServerCopy } from "./ServerCopy";
+import { ServerCopy, WaitingWithText } from "./ServerCopy";
 import { serverPage } from "../lib/serverPage";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
@@ -97,8 +98,12 @@ export function StockPage() {
   const nav = useNavigate();
   const queryClient = useQueryClient();
   useEffect(() => { if (symbol !== raw.toUpperCase()) nav(`/stocks/${symbol}`, { replace: true }); }, [symbol, raw]); // eslint-disable-line react-hooks/exhaustive-deps
+  const loc = useLocation();
   const { showcase } = useAuth();
   const sum = useSummary(symbol);
+  // task #932: an old symbol (a saved list, a link inside the site) is answered with the company's current report; the address follows it, as the server's 301 does
+  const now = sum.data?.meta.formerly?.includes(symbol) ? sum.data.meta.symbol : null;
+  useEffect(() => { if (now && now !== symbol) nav(`/stocks/${encodeURIComponent(now)}${loc.search}${loc.hash}`, { replace: true }); }, [now, symbol]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = useWithLatest(sum.data);   // task #338: the latest price (asked again every 30 s in market hours), the same on every page
   const ready = !!s;
   const names = useSearchIndex(!s);   // the company's name for the waiting page, before its report exists (the list is cached for the search box anyway)
@@ -111,11 +116,12 @@ export function StockPage() {
     return () => clearInterval(id);
   }, [partial, symbol]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (s?.meta.symbol) { recents.add(s.meta.symbol); visits.add({ k: "stock", id: s.meta.symbol, name: s.profile.name }); queryClient.invalidateQueries({ queryKey: ["my-companies"] }); } }, [s?.meta.symbol]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bseHeld = useBseHeld(symbol);   // task #946: the same stored answer the header reads (no request of its own)
   const ratios = useSection<Ratios>(symbol, "ratios", ready).data;
   const fin = useSection<Financials>(symbol, "financials", ready).data;
   const own = useSection<Ownership>(symbol, "ownership", ready).data;
   const ownIns = useSection<OwnInsights>(symbol, "ownership-insights", ready);   // the stored ownership insights: this page never calls the slow premium endpoint
-  const ownInsWhy = ownIns.error ? (ownIns.error.status === 404 ? "The shareholding filings for this company have not been loaded yet." : "The short readings could not be loaded just now; the numbers below are unaffected.") : null;
+  const ownInsWhy = ownIns.error ? (ownIns.error.status === 404 ? ownIns.error.body.reason || "The shareholding filings for this company have not been loaded yet." : "The short readings could not be loaded just now; the numbers below are unaffected.") : null;
   const peers = useSection<Peers>(symbol, "peers", ready).data;
   const seg = useSection<Segments>(symbol, "segments", ready).data;
   const events = useSection<Events>(symbol, "events", ready).data;
@@ -212,9 +218,9 @@ export function StockPage() {
     : null;
   if (mode) {
     const known = names.data?.rows.find((r) => r[0] === symbol);
-    const prep = <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
-    // task #758: the server's text for this company under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
-    return kept ? <>{prep}<ServerCopy page={kept} after={mode === "loading" ? 4000 : 0} /></> : prep;
+    const prep = (textBelow: boolean) => <PreparingReport textBelow={textBelow} symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    // task #758: the server's text for this company right under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
+    return kept ? <WaitingWithText page={kept} after={mode === "loading" ? 4000 : 0} card={prep} /> : prep(false);
   }
   if (sum.isError || !s) {
     const st = (sum.error as ApiError | null)?.status;
@@ -272,7 +278,7 @@ export function StockPage() {
         <PhoneFold page="stock" {...foldOf("peers")}><Defer all={openAll} height={usualHeight("peers")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><PeersSection p={peers} self={symbol} s={s} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("sector")}><Defer all={openAll} height={usualHeight("sector")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Industry"><WhereStands symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("macro")}><Defer all={openAll} height={usualHeight("macro")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Economy and sector"><MacroOutlookSection symbol={symbol} /></ErrorBoundary><ErrorBoundary section="Global links"><GlobalLinksSlot kind="stock" id={symbol} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("news")}><Defer all={openAll} height={usualHeight("news")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><NewsSection e={events} name={s.profile.name} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("news")}><Defer all={openAll} height={usualHeight("news")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><NewsSection e={events} name={s.profile.name} symbol={symbol} bse={bseHeld} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("community")}><Defer all={openAll} height={usualHeight("community")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><CommunitySection symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>
       </div>
       <div className="wrap"><p className="rp-plans" id="plans">The paid plans open more of every report: the scores, the checks and the full statements. <Link to="/plans">Compare the plans</Link></p></div>

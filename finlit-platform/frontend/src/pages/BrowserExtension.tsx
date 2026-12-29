@@ -1,7 +1,8 @@
+import { useState } from "react";
 import { PageHeader } from "../components/PageHeader";
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
-import { EXTENSION, canInstallExtension, installTarget, useExtensionInstalled } from "../lib/extension";
+import { EXTENSION, canInstallExtension, extensionOutdated, installTarget, useExtensionInstalled } from "../lib/extension";
 import "../styles/extension.css";
 
 const TERMS = ["EBITDA", "Return on equity", "Debt to equity", "Reliance Industries", "HDFC Bank"];
@@ -15,6 +16,24 @@ function WhatYouGet() {
     ["lock", "Only what you select", "It never reads the rest of the page."],
   ];
   return <ul className="ext-gets" aria-label="What the extension does">{rows.map(([i, t, d]) => <li key={t}><span className="ext-gi" aria-hidden="true"><Icon name={i} /></span><span><b>{t}</b>{d}</span></li>)}</ul>;
+}
+
+/** An older copy is installed: how to get the store's version now. A page cannot open chrome://extensions, so the address is copied. The last step is for a copy
+ *  loaded by hand from a folder, which the browser never updates, and for two copies side by side. */
+function UpdateSteps() {
+  const [copied, setCopied] = useState(false);
+  const copy = () => { navigator.clipboard?.writeText("chrome://extensions").then(() => setCopied(true), () => setCopied(false)); };
+  return (
+    <>
+      <p>Your browser updates extensions by itself, usually within a few hours. To update now:</p>
+      <ol className="ext-upd">
+        <li>Open <span className="ext-code">chrome://extensions <button type="button" onClick={copy} aria-label="Copy the address chrome://extensions">{copied ? "Copied" : "Copy"}</button></span> in a new tab.</li>
+        <li>Turn on <b>Developer mode</b> (top right) and press <b>Update</b>.</li>
+        <li>Come back and reload this page.</li>
+      </ol>
+      <p>Still on the old version, or FinLit is listed twice? Remove the old copy there, then add FinLit again from the Chrome Web Store.</p>
+    </>
+  );
 }
 
 /** What the card looks like, with example figures (it is a picture of the extension, not live data). Task #631 BE1: the company is a made-up one,
@@ -47,10 +66,13 @@ function Preview() {
 export function BrowserExtensionPage() {
   useDocTitle("Browser extension", "Select any financial term or listed company on any web page and see its FinLit meaning or its FinLit Prism score (Gold) in a small card, without leaving the page. Free.");
   const installed = useExtensionInstalled();
+  const old = extensionOutdated(installed);
   const can = canInstallExtension();
   const target = installTarget();
   // One click from the Chrome Web Store: no download, no unzipping, no Developer mode (the manual install steps are gone).
   const Get = <a className="btn primary lg" href={target.external ? target.href : EXTENSION.chromeStoreUrl} target="_blank" rel="noopener noreferrer"><Icon name="arrow" /> {target.external ? target.label : "Add to Chrome"}</a>;
+  // With the extension installed the store button stays: it is where the person sees the published version, adds it again or removes it.
+  const Store = <a className={old ? "btn primary lg" : "btn lg"} href={target.external ? target.href : EXTENSION.chromeStoreUrl} target="_blank" rel="noopener noreferrer"><Icon name="arrow" /> Open in Chrome Web Store</a>;
 
   return (
     <>
@@ -59,12 +81,20 @@ export function BrowserExtensionPage() {
       <div className="wrap ext">
         <div className="ext-hero">
           <section className="ext-card" aria-labelledby="ext-get">
-            {installed ? (
+            {installed && old ? (
+              <>
+                <span className="ext-badge ext-old">Installed · Version {installed} · {EXTENSION.storeVersion} is available</span>
+                <h2 id="ext-get">Update FinLit to version {EXTENSION.storeVersion}</h2>
+                <UpdateSteps />
+                <div className="ext-btns">{Store}</div>
+              </>
+            ) : installed ? (
               <>
                 <span className="ext-badge ok"><Icon name="check" /> Installed · Version {installed}</span>
                 <h2 id="ext-get">You're all set</h2>
                 <p>Select a word or a company name below, or on any page you read, then press the small green FinLit button that appears beside your selection. You can also right-click and choose <b>Look up on FinLit</b>, or press <b>Alt+Shift+F</b>.</p>
                 <WhatYouGet />
+                <div className="ext-btns">{Store}</div>
               </>
             ) : !can ? (
               <>
@@ -94,7 +124,7 @@ export function BrowserExtensionPage() {
         </section>
 
         <div className="ext-three">
-          <section className="ext-card"><h3>Terms in plain words</h3><p>Select any of 440+ investing terms and see what it means, the formula and why it matters, from the FinLit glossary. No internet request is made for this.</p></section>
+          <section className="ext-card"><h3>Terms in plain words</h3><p>Select any term in the FinLit glossary and see what it means, the formula and why it matters. No internet request is made for this.</p></section>
           <section className="ext-card"><h3>A company's score at a glance</h3><p>Select a listed company's name or ticker to see its FinLit Prism score with its four parts, on a plan that has it (Gold). Plus market value, PE, ROE and debt to equity, then open the full analysis on FinLit.</p></section>
           <section className="ext-card"><h3>Private by design</h3><p>It acts only on text you select. It never reads the page or what is around your selection, and the words you select stay in your browser.</p></section>
         </div>

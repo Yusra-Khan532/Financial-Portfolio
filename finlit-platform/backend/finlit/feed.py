@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import html
 import json
 import re
 import sys
 from datetime import date
+from html.entities import html5
 from typing import Any, Dict, List, Optional, Tuple
 
 FILING_SOURCE = "Exchange filing"
@@ -74,6 +76,35 @@ def truncated_title(category: Optional[str], title: Optional[str]) -> bool:
     """A stored title is cut to 140 characters of the announcement when the announcement was long (see rows_from_announcements)."""
     c, t = (category or "General"), (title or "")
     return t.startswith(f"{c}: ") and len(t) >= len(c) + 2 + 140
+
+
+# The exchanges send some characters as web codes ("ABB wins &#8377;271 crore order"); a cut title may end inside one ("Crosses &#8").
+_CODE = re.compile(r"&(?:#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});")
+_CUT_CODE = re.compile(r"\s*&#(?:[xX][0-9a-fA-F]{0,6}|[0-9]{0,7})(?=…?$)")
+
+
+def _char(m: "re.Match[str]") -> str:
+    """One code's character; a name that is no code ("Q&notes;") stays as written."""
+    code = m.group(0)
+    return html.unescape(code) if code[1] == "#" or code[1:] in html5 else code
+
+
+def shown_title(title: Optional[str], category: Optional[str] = None) -> Optional[str]:
+    """A stored title (or line) as a reader sees it: its web codes as the characters they stand for, read once and never again ("&amp;lt;" shows as
+    "&lt;"). For display only: the stored row, its sorting and its de-duplication keep the exchange's own text. The result is plain text that may hold
+    "<": pages and e-mails escape it, as they do every title. With `category`, a title cut at 140 characters that decoding makes too short for the
+    page to know it was cut (frontend lib/feed.ts headline) gets its "…" here, at a word."""
+    if not title or "&" not in title:
+        return title
+    whole = _CUT_CODE.sub("", title)
+    t = _CODE.sub(_char, whole)
+    if category is None:
+        return t + "…" if whole != title and not t.endswith("…") else t
+    if t != title:
+        least = len(category) + 2 + 137
+        if title.startswith(category + ": ") and len(title) >= least > len(t):
+            t = t.rsplit(" ", 1)[0].rstrip(" ,;:.-–(") + "…"
+    return t
 
 
 def resort(kind: str, category: Optional[str], title: Optional[str]) -> str:

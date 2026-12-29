@@ -124,6 +124,7 @@ export function excludedNotes(d: Diversification): string[] {
   return d.excluded.map((e: Excluded) => {
     const n = nameOf(d, e.symbol);
     if (e.reason === "history") return `${n}: Listed recently: needs 1 year of prices${e.weeks != null ? ` (${plural(e.weeks, "week")} on file)` : e.months != null ? ` (${plural(e.months, "month")} on file)` : ""}. It is counted in the spread by count and left out of the co-movement figures.`;
+    if (e.reason === "flat") return `${n}: its price did not change over the period, so it is counted in the spread by count and left out of the co-movement figures.`;
     if (e.reason === "noPrices") return `${n}: no price history on file yet. It is counted in the spread by count and left out of the co-movement figures.`;
     if (e.reason === "unknown") return `${e.symbol}: not in FinLit's company list, so it has no sector or prices here.`;
     return `${n}: its prices overlap the others for too few weeks to compare.`;

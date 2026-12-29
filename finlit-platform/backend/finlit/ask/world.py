@@ -10,7 +10,7 @@ read FinLit's own stores: no tool makes a live web call.
 While the desk is closed to the caller the tools are not offered at all (FinLit AI: `OPEN` is false, so tools.definitions() leaves them out; MCP:
 the listing leaves them out), and a call that still reaches one answers with the desk's own closed line. A written answer that read the desk is
 checked with the desk's wording checker (world/wording.py, profile "desk") and withheld when it fails; one that passes carries D5's fixed label
-"AI-assisted · not reviewed". The plan's questions allowance (D4: Combined 60, Gold 100, Platinum 300 a month) is the ask route's own
+"AI-assisted · not reviewed". The plan's questions allowance (D4: Combined 60, Gold 500, Platinum 1000 a month since 22 Dec 2026; entitlements.AI_QUESTIONS_BY_PLAN) is the ask route's own
 (ask/quota.py): nothing here counts anything. Pre-answered story questions (every plan, never counted) are world/questions.py."""
 from __future__ import annotations
 

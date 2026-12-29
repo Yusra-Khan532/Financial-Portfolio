@@ -75,3 +75,33 @@ async def test_with_no_model_key_the_summary_is_written_from_the_card(app, monke
     r = await m.post("/api/ask", json={"kind": "summary", "symbol": "INFY"})      # no card: task #771, never a dead end (it was a 503)
     done = next(d for e, d in events_of(r.text) if e == "done")
     assert r.status_code == 200 and done["engine"] == "finlit-data" and done["reason"] == "no_key"
+
+
+@pg
+async def test_in_local_mode_with_a_key_the_summary_is_written_from_the_card_too(app, monkeypatch):  # noqa: F811
+    """OWN-AI (NO-API.md F3, row 2): local mode (the Prism summary's mode, or ai_outside off) with a key set answered from FinLit's data list, not
+    the card's own summary written by rules; now it is the card's summary, as with no key. No card: the data answer, reason local_mode."""
+    from finlit import ai_modes
+    app.state.settings = dataclasses.replace(app.state.settings, anthropic_api_key=app.state.settings.anthropic_api_key or "test-key")
+    m = await signed_in(app, "prism-f3-local@example.com", plan="gold")
+
+    async def card(gw, sym):
+        return dict(CARD) if sym == "TCS" else {"unavailable": "No FinLit Prism report is stored for this company yet."}
+    monkeypatch.setattr(tools, "_prism", card)
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO ai_feature_modes (feature, mode) VALUES ('prism_summary', 'local') "
+                           "ON CONFLICT (feature) DO UPDATE SET mode = EXCLUDED.mode")
+    try:
+        await ai_modes.load(app.state.store.pool, force=True)
+        r = await m.post("/api/ask", json={"kind": "summary", "symbol": "TCS"})
+        ev = events_of(r.text)
+        done = next(d for e, d in ev if e == "done")
+        assert r.status_code == 200 and "".join(d["text"] for e, d in ev if e == "text") == P.summary(CARD)
+        assert done["engine"] == "local" and done["counted"] is False
+        r = await m.post("/api/ask", json={"kind": "summary", "symbol": "INFY"})
+        done = next(d for e, d in events_of(r.text) if e == "done")
+        assert r.status_code == 200 and done["engine"] == "finlit-data" and done["reason"] == "local_mode"
+    finally:
+        async with app.state.store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM ai_feature_modes WHERE feature = 'prism_summary'")
+        await ai_modes.load(app.state.store.pool, force=True)

@@ -1,6 +1,7 @@
 """Errors the website itself hits in a visitor's browser (a page that failed to draw, a file that would not load), sent by the page as it shows its
 "Something went wrong" message. Written to the service log, short and rate-limited, so a recurring problem can be seen and fixed instead of guessed at.
-Nothing personal is kept: the page address without its query, the error text, the top of its stack, the build name and the browser's name."""
+Nothing personal is kept: the page address without its query, the error text, the top of its stack, the build name and the browser's name.
+Task #672: each report is also counted in "errors today" (errortrack.py: Console > Monitoring and the daily mail) by kind, page type and place."""
 from __future__ import annotations
 
 import logging
@@ -9,6 +10,8 @@ import re
 from fastapi import APIRouter, Request
 from fastapi.responses import Response
 from pydantic import BaseModel, Field
+
+from . import errortrack
 
 log = logging.getLogger("finlit.client")
 router = APIRouter(prefix="/api/client-errors")
@@ -39,4 +42,9 @@ async def report(request: Request, body: ClientError) -> Response:
         ua = request.headers.get("user-agent", "")[:120]
         log.warning("client %s error on %s (build %s): %s :: %s :: %s", body.kind, _one_line(body.path.split("?")[0], 120), _one_line(body.build, 40),
                     _one_line(body.message, 300), _one_line(body.stack, 500), _one_line(ua, 120))
+        try:   # task #672: also counted in "errors today" (errortrack.py) by kind, page type and place in the site's code; nothing personal
+            await errortrack.record(request.app.state.store.redis, "browser", body.kind, 0, errortrack.browser_place(body.stack), body.message,
+                                    errortrack.page_type(body.path))
+        except Exception:   # nosec B110 - a report must never turn into an error
+            pass
     return Response(status_code=204, headers={"Cache-Control": "no-store"})

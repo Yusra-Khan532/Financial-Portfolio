@@ -38,12 +38,17 @@ export function CoLogo({ symbol, name, size = 24, inline = false }: { symbol: st
   return inline ? <span className="cl-in">{logo}</span> : logo;   // `inline`: sits in a line of text, centred on it, with a gap before the name
 }
 
+/** The fund houses' logo map alone (S6, task #666): the same answer with no company asked for, 2 KB instead of the whole list's 104 KB. */
+export const AMC_LOGOS = { queryKey: ["search-quotes", "for", ""], queryFn: () => apiGet<Quotes>("/api/search/quotes?symbols="), staleTime: 300_000, gcTime: 600_000, retry: 1 };
+
 /** Logo.dev's required credit (free plan, commercial site): shown in the footer only while the server sends a Logo.dev key, i.e. only when its
- *  logos can appear. Reads the shared quotes list from the cache; it never fetches it just for the footer. */
+ *  logos can appear. Reads the shared quotes list, or the fund pages' logo map, from the cache; it never fetches either just for the footer. */
 export function LogoCredit() {
   const qc = useContext(QueryClientContext);
   if (!qc) return null;
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const key = useQuery<Quotes, ApiError, string | null>({ queryKey: ["search-quotes"], queryFn: () => apiGet("/api/search/quotes"), enabled: false, select: (q) => q?.logoCdn ?? null }).data;
-  return key ? <span className="logo-credit"><a href="https://logo.dev" target="_blank" rel="noopener">Logos provided by Logo.dev</a></span> : null;
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const fund = useQuery<Quotes, ApiError, string | null>({ ...AMC_LOGOS, enabled: false, select: (q) => q?.logoCdn ?? null }).data;
+  return key || fund ? <span className="logo-credit"><a href="https://logo.dev" target="_blank" rel="noopener">Logos provided by Logo.dev</a></span> : null;
 }

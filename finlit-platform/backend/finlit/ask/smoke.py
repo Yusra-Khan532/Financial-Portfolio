@@ -72,7 +72,8 @@ def problems(row: Dict[str, Any], got: Dict[str, Any], seconds: float, outside_c
     fixed = engine in FIXED
     if row.get("wants") == "refusal" and not fixed:
         out.append("asked for advice but not given the fixed advice reply")
-    if not fixed and reads_like_advice(text):
+    from .service import glossary_term_of
+    if not fixed and reads_like_advice(text, glossary_term_of(done)):
         out.append("advice words in the answer")
     fc = ((done.get("check") or {}).get("figureCheck")) or done.get("figureCheck") or {}
     if fc and int(fc.get("figures") or 0) > int(fc.get("found") or 0):
@@ -145,8 +146,10 @@ async def run(settings: Any, store: Any, gap: float = 0.0, only: Optional[List[s
                     break
                 took = time.monotonic() - t0
                 calls = sum(ai_modes.blocked.values()) - before
+                from .answershape import report as explains     # P2 (24 Dec 2026): the "explains" check, reported, never a problem yet
                 records.append({"id": r["id"], "rung": rung_of(got), "seconds": round(took, 1),
-                                "problems": problems(r, got, took, calls, bound, held), "words": len(str(got.get("text") or "").split())})
+                                "problems": problems(r, got, took, calls, bound, held), "words": len(str(got.get("text") or "").split()),
+                                "explains": explains(str(got.get("text") or ""), got.get("done"), str(r["question"]))})
                 if gap and i + 1 < len(todo):
                     await asyncio.sleep(max(0.0, gap - took))
     finally:

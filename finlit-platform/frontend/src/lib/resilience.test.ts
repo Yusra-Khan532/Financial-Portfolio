@@ -28,7 +28,7 @@ describe("withRetry", () => {
 });
 describe("reloadOnce", () => {
   it("reloads at most once every 30 seconds", () => {
-    const reload = vi.fn(); vi.stubGlobal("location", { reload }); vi.stubGlobal("sessionStorage", store());
+    const reload = vi.fn(); vi.stubGlobal("location", { pathname: "/x", search: "", hash: "", replace: reload }); vi.stubGlobal("sessionStorage", store());   // task #673: freshReload
     expect(reloadOnce(1_000_000)).toBe(true); expect(reloadOnce(1_010_000)).toBe(false); expect(reloadOnce(1_031_000)).toBe(true); expect(reload).toHaveBeenCalledTimes(2);
   });
 });

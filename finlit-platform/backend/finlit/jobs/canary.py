@@ -2,7 +2,7 @@
 close, a market value that does not fit the price), which no freshness date can. Confirmed mismatches go to /api/jobs/status (`canary`) and to the admin alert.
 
 Task #837 (18 Dec 2026): until then it re-fetched the same companies from FinEdge, the provider FinLit's figures came from, so it compared FinEdge with
-FinEdge and could not catch a wrong feed; from 20 Dec 2026 (FinEdge's end) it would have read ok: null. The reference is now independent and stored:
+FinEdge and could not catch a wrong feed; from FinEdge's end it would have read ok: null. The reference is now independent and stored:
 the exchange's own close in `daily_candles` (NSE/BSE bhavcopy or Dhan candles, loaded by the candles job), and for the market value that close times
 the diluted share count of the latest annual accounts. No provider call is made for the comparison. The latest quarter's figures are compared by the
 nightly L9 data checks (finlit/datachecks.py, against Upstox), not here. jobs/cli.py keeps one FinEdge call only while FinEdge has a key, to step

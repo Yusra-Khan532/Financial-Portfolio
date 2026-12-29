@@ -23,7 +23,7 @@
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
 | P13 | Structured data: Rich Results Test and Schema.org validator on 7 pages (read only) | Done 18 Dec 2026: all valid, 0 errors; Wellfound added to sameAs (task #765, PR #1736) | 30 min |
-| P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
+| P7 | Chrome Web Store listing on the new logo (full prompt: `P7-CHROME-STORE.md`) | After code stage S9 is live (task #677, PR open 18 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
 ---
@@ -394,6 +394,8 @@ Banners skipped (if any):
 
 ## P6. AI and agent directories (FinLit's MCP server)
 
+**ON HOLD since 21 Dec 2026: do not run any part of P6.** The owner closed the MCP server to everyone but administrators until its plan is decided (task #905), so no directory can connect to it. The texts below describe the server as it was. What to do about the listings already made: `AI-ANSWERS-2026-12-22.md`, "What needs the owner".
+
 FinLit's public MCP server (`https://finlitventures.com/mcp`, 21 read-only tools, no sign-in) lets AI assistants read FinLit's data. *Checked live 13 Dec 2026:* `/mcp` answers `initialize` and lists 21 tools, all read-only; `/.well-known/mcp.json`, `/legal/privacy`, `/legal/terms` and `/brand/icon-512.png` answer 200; Claude's directory still takes submissions at claude.ai/directory/manage, on a paid Claude plan. Listing it puts FinLit inside Claude, ChatGPT and other AI tools. **Part A now. Part B after code stage S10** (which serves ChatGPT's domain check file).
 
 ```
@@ -537,7 +539,7 @@ FINAL REPORT (paste-ready): status; sync result and tool count; saved yes/no and
 
 ## P7. Chrome Web Store listing on the new logo
 
-**Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
+**The full, current prompt is `P7-CHROME-STORE.md` (18 Dec 2026, task #677): use that one; the short version below is kept for the record.** **Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
 
 ```
 You are working in my browser for FinLit's Chrome extension. I am signed in to the Google account that owns the Chrome Web Store developer account.
@@ -1673,6 +1675,45 @@ FINAL REPORT (plain text):
     - **X: no change needed.** Both birth date settings ("Month and day" and "Year") were already "Only you". The date fields were left untouched and nothing was saved.
       - The "Born" line on the signed-in profile is the owner-only view, so the P5-B finding is closed.
     - **LinkedIn** (from P5-G): the button "Visit website" goes to https://finlitventures.com.
+
+
+### P1-F. Search Console: two company pages, "Validate fix" and five indexing requests
+
+  - *Report (22 Dec 2026, about 06:50 IST); the report's data was of 18 Dec:*
+    - **Totals:** 10,037 indexed, 9,649 not indexed, 11 reasons.
+
+      | Reason | Pages |
+      |---|---|
+      | Excluded by a noindex tag | 2,767 |
+      | Discovered, not indexed | 2,248 |
+      | Blocked by robots.txt | 2,038 |
+      | Alternate page with proper canonical | 1,207 |
+      | Page with redirect | 713 |
+      | Duplicate without user-selected canonical | 299 |
+      | Duplicate, Google chose a different canonical | 211 |
+      | Soft 404 | 89 |
+      | Crawled, not indexed | 60 |
+      | Not found (404) | 12 |
+      | Server error (5xx) | 5 |
+
+    - **Company pages** /stocks/539149 and /stocks/TALBROAUTO: the last crawls (14 and 13 Dec) were still "Soft 404". The live tests fetched both, and both showed the company's name and text. Above the text stood "Many reports are being prepared right now" with empty boxes. #2123, live since 22 Dec, puts the text right under that card.
+    - **"Validate fix" started** for Soft 404 and Server error (5xx).
+    - **Indexing requested:** /etfs/NIFTYBEES, /editorial-policy, /data-sources, /corrections and the first data story.
+
+### P1-G. Search Console: example addresses behind eight reasons (read only)
+
+  - *Report (22 Dec 2026, about 07:25 IST):*
+    - **Duplicate without user-selected canonical (299):** the newest 25 are all CSV downloads of `/api/deals`; the oldest are `www` pages last crawled on 5 Nov. API answers carry noindex since #2132, and CSV links are nofollow since #2148.
+    - **Google chose another canonical (211):** mostly fund plan pages. The five inspected:
+      - /funds/152645 went to /funds/120662, and /funds/112347 to /funds/106212;
+      - two /learn/sectors pages went to /learn/tools/discussion-forums;
+      - /stocks/M&MFIN went to its `www` address.
+      - #2154 keeps the page's own text when its data is slow or refused.
+    - **Not found (404), 12:** old, lapsed or mistyped addresses. None has a page that replaces it, so they stay 404.
+    - **noindex and robots.txt:** /funds/compare and /research/stress-lab addresses appear under both. Google cannot read a noindex tag on a page that robots.txt blocks.
+    - **Discovered, not indexed:** ETF, fund, company and A to Z pages, never crawled yet. #2140 links ETFs, investors and Learn pages from other pages; #2152 and #2159 do the same for fund houses and IPO years.
+    - **Sitemap:** Success, read 21 Dec, 11,414 pages.
+    - **Core Web Vitals:** not enough usage data in the last 90 days, on mobile and on desktop.
 
 
 ## P13. Structured data: Google's Rich Results Test and the Schema.org validator on 7 pages (read only)

@@ -29,6 +29,17 @@ API_HEADERS = [
     (b"permissions-policy", b"camera=(), microphone=(), geolocation=(), payment=(), usb=()"),
 ]
 DOCS_PREFIXES = ("/api/docs", "/api/openapi.json")
+NOINDEX = (b"x-robots-tag", b"noindex")
+
+
+def _kept_out_of_search(path: str, status: int, headers: list) -> bool:
+    """One address per page: an answer under /api/ (JSON, a CSV or PDF download) is data for a page, not a page, so search engines are told to leave
+    it out of their results. They may still fetch it (robots.txt is unchanged): Google does when it draws a page, and must, to see this header.
+    Pictures (company logos) may be found in image search, so they are left alone; so is a 304, which carries no type to tell them apart."""
+    if not path.startswith("/api/") or status == 304:
+        return False
+    kind = next((v for k, v in headers if k.lower() == b"content-type"), b"")
+    return not kind.lower().startswith(b"image/")
 
 
 class SecurityHeadersMiddleware:
@@ -51,6 +62,8 @@ class SecurityHeadersMiddleware:
                         continue  # Swagger UI loads its own assets; docs are disabled in production anyway
                     if key not in present:
                         headers.append((key, value))
+                if NOINDEX[0] not in present and _kept_out_of_search(scope.get("path", ""), message.get("status", 200), headers):
+                    headers.append(NOINDEX)
                 message["headers"] = headers
             await send(message)
 

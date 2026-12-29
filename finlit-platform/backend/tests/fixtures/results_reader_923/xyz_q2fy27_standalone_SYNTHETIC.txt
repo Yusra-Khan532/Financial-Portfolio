@@ -1,0 +1,44 @@
+XYZ INDUSTRIES LIMITED
+CIN: L00000MH1990PLC000000
+Regd. Office: 1 Example Road, Mumbai 400001
+STATEMENT OF STANDALONE UNAUDITED FINANCIAL RESULTS FOR THE QUARTER AND HALF YEAR ENDED 30 SEPTEMBER 2026
+(₹ in crore, except per share data)
+                                              Quarter ended                     Half year ended        Year ended
+Sr.  Particulars                   30.09.2026   30.06.2026   30.09.2025    30.09.2026   30.09.2025    31.03.2026
+No.                                (Unaudited)  (Unaudited)  (Unaudited)   (Unaudited)  (Unaudited)   (Audited)
+1   Income
+    (a) Revenue from operations      4,512.30     4,201.75     3,988.10      8,714.05     7,802.40    16,240.55
+    (b) Other income                    85.20        71.45        60.05        156.65       118.30       250.10
+    Total income                     4,597.50     4,273.20     4,048.15      8,870.70     7,920.70    16,490.65
+2   Expenses
+    (a) Cost of materials consumed   2,310.40     2,150.20     2,080.55      4,460.60     4,050.25     8,410.30
+    (b) Purchases of stock-in-trade    120.10       110.35        98.40        230.45       190.20       395.60
+    (c) Changes in inventories of finished goods,
+        work-in-progress and stock-in-trade
+                                       (45.20)       30.15       (12.30)       (15.05)      (20.10)      (35.40)
+    (d) Employee benefits expense      410.25       398.60       372.10        808.85       738.40     1,500.20
+    (e) Finance costs                   55.30        52.10        60.75        107.40       121.30       238.90
+    (f) Depreciation and amortisation expense
+                                       145.60       142.30       135.20        287.90       268.40       545.10
+    (g) Other expenses                 780.35       720.10       690.25      1,500.45     1,360.85     2,780.30
+    Total expenses                   3,776.80     3,603.80     3,424.95      7,380.60     6,709.30    13,835.00
+3   Profit before exceptional items and tax (1-2)
+                                       820.70       669.40       623.20      1,490.10     1,211.40     2,655.65
+4   Exceptional items (refer note 4)   (25.00)          -            -         (25.00)          -        40.00
+5   Profit before tax (3+4)            795.70       669.40       623.20      1,465.10     1,211.40     2,695.65
+6   Tax expense
+    (a) Current tax                    190.20       160.10       150.30        350.30       290.60       640.20
+    (b) Deferred tax                    10.15         8.25         5.10         18.40        12.20        30.15
+    Total tax expense                  200.35       168.35       155.40        368.70       302.80       670.35
+7   Net profit for the period (5-6)    595.35       501.05       467.80      1,096.40       908.60     2,025.30
+8   Other comprehensive income
+    Items that will not be reclassified to profit or loss
+                                        (4.10)        2.30        (1.20)        (1.80)       (2.40)       (6.50)
+    Income tax relating to these items   1.03        (0.58)        0.30          0.45         0.60         1.64
+9   Total comprehensive income (7+8)   592.28       502.77       466.90      1,095.05       906.80     2,020.44
+10  Paid-up equity share capital (Face value of ₹ 10 each)
+                                       250.00       250.00       250.00        250.00       250.00       250.00
+11  Other equity                                                                                      12,450.20
+12  Earnings per share (of ₹ 10 each) (not annualised for quarters and half years)
+    (a) Basic (₹)                       23.81        20.04        18.71         43.86        36.34        81.01
+    (b) Diluted (₹)                     23.79        20.03        18.70         43.83        36.32        80.95

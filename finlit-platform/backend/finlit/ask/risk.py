@@ -36,6 +36,10 @@ LOOKBACK_WORDS = {"6m": "6 months", "1y": "1 year", "2y": "2 years", "3y": "3 ye
 ANNUAL = {"daily": 252, "weekly": 52}
 MIN_RETURNS = {"daily": 60, "weekly": 26}
 MAX_HOLDINGS = 12
+# Task #867 (the owner's check of 22 Dec 2026): the member's own portfolio was read as five names and its risk "cannot be measured yet" (no
+# quantities saved). Their own portfolio is measured on up to 25 shares (the largest by value), and with no quantities saved each share is weighted
+# equally and said so: every share's own beta and volatility are still its own, and the portfolio's figures are for that equal mix.
+MY_MAX_HOLDINGS = 25
 USDINR = "USDINR"
 CODE = re.compile(r"^[A-Z0-9]{2,24}$")
 SOURCE = ("FinLit's market data: NSE daily closes for shares (adjusted for splits and bonuses), FinLit's index data for index levels (price "
@@ -304,17 +308,47 @@ async def my_weights(gw: Gateway) -> Tuple[List[Dict[str, Any]], List[str]]:
         raise ToolError("The member has no shares in their Equity portfolio on FinLit yet (Workspace > Equity portfolio).")
     ov = await gw.json("/api/portfolio/overview", method="POST", body={"symbols": [h["symbol"] for h in held]}, subject="Your Equity portfolio")
     px = {r.get("symbol"): r.get("price") for r in (ov or {}).get("holdings") or []}
-    value = {h["symbol"]: h["quantity"] * px[h["symbol"]] for h in held if h.get("quantity") and isinstance(px.get(h["symbol"]), (int, float)) and px[h["symbol"]] > 0}
-    left = [h["symbol"] for h in held if h["symbol"] not in value]
-    if not value:
-        raise ToolError("No quantities are saved in the member's Equity portfolio, so its weights cannot be worked out. Give the weights to use.")
+    priced = [h["symbol"] for h in held if isinstance(px.get(h["symbol"]), (int, float)) and px[h["symbol"]] > 0]
+    value = {h["symbol"]: h["quantity"] * px[h["symbol"]] for h in held if h.get("quantity") and h["symbol"] in priced}
+    if value:
+        notes = ["Weights are the member's saved quantities x the latest price on FinLit, as a share of the total."]
+        left = [h["symbol"] for h in held if h["symbol"] not in value]
+        if left:
+            notes.append(f"Left out (no quantity or no price saved): {', '.join(left)}.")
+    elif priced:
+        value = {s: 1.0 for s in priced}
+        notes = [f"No quantities are saved in the member's Equity portfolio, so each of its {len(priced)} shares is weighted equally. The portfolio's "
+                 "figures are for that equal mix, not the member's own amounts; each share's beta and volatility are its own."]
+        left = [h["symbol"] for h in held if h["symbol"] not in value]
+        if left:
+            notes.append(f"Left out (no price on FinLit): {', '.join(left)}.")
+    else:
+        raise ToolError("No prices are held for the shares in the member's Equity portfolio, so its risk cannot be worked out.")
     total = sum(value.values())
-    notes = ["Weights are the member's saved quantities x the latest price on FinLit, as a share of the total."]
-    if left:
-        notes.append(f"Left out (no quantity or no price saved): {', '.join(left)}.")
-    if len(value) > MAX_HOLDINGS:
-        notes.append(f"The {MAX_HOLDINGS} largest of the {len(value)} holdings by value are used, re-weighted to 100%.")
-    return [{"symbol": s, "weight": v / total * 100} for s, v in sorted(value.items(), key=lambda x: -x[1])][:MAX_HOLDINGS], notes
+    if len(value) > MY_MAX_HOLDINGS:
+        notes.append(f"The {MY_MAX_HOLDINGS} largest of the {len(value)} holdings by value are used, re-weighted to 100%."
+                     if len(set(value.values())) > 1 else f"The first {MY_MAX_HOLDINGS} of the {len(value)} holdings are used, re-weighted to 100%.")
+    return [{"symbol": s, "weight": v / total * 100} for s, v in sorted(value.items(), key=lambda x: -x[1])][:MY_MAX_HOLDINGS], notes
+
+
+# Task #867 (the coordinator's conditions for the equal mix, 22 Dec 2026): when the member's own portfolio was weighted equally, the answer itself says
+# so in one line (not only the tool's notes), and gives no "Stance:" line: a reading of an equal mix is not a reading of their portfolio.
+EQUAL_NOTE = "weighted equally"
+EQUAL_LABEL = "Equal weights, not your own amounts: no quantities are saved in your Equity portfolio, so each share counts the same."
+_EQUAL_SAID = re.compile(r"\bequal(?:ly)?[- ]weight|\bweighted equally\b|\bequal weights?\b", re.I)
+_STANCE = re.compile(r"^\s*(?:[-•*]\s+)?(?:\*\*|__)?\s*stance\s*:", re.I)
+
+
+def equal_mix_said(text: str, reads: List[Tuple[str, Dict[str, Any], Any]]) -> str:
+    """The answer of a portfolio_risk read that weighted the member's shares equally: the label after its lead line when it does not say so, and no
+    "Stance:" line. Any other answer is returned as it is. Pure: tested."""
+    if not text or not any(name == "portfolio_risk" and EQUAL_NOTE in str(res or "") for name, _a, res in reads):
+        return text
+    lines = [x for x in text.split("\n") if not _STANCE.match(x)]
+    if not _EQUAL_SAID.search(text):
+        lead = next((i for i, x in enumerate(lines) if x.strip()), 0)
+        lines[lead + 1:lead + 1] = ["", EQUAL_LABEL]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).rstrip()
 
 
 async def portfolio_risk(gw: Gateway, a: Dict[str, Any]) -> Out:
@@ -342,8 +376,9 @@ async def portfolio_risk(gw: Gateway, a: Dict[str, Any]) -> Out:
         if c != bench and ("I:" + c) not in kinds and c not in extras:
             extras.append(c)
     keys = list(dict.fromkeys([*w1, *(w2 or {})]))
-    if len([k for k in keys if k.startswith("S:")]) > MAX_HOLDINGS:
-        raise ArgError(f"At most {MAX_HOLDINGS} shares at a time.")
+    most = MY_MAX_HOLDINGS if a.get("use_my_portfolio") else MAX_HOLDINGS
+    if len([k for k in keys if k.startswith("S:")]) > most:
+        raise ArgError(f"At most {most} shares at a time.")
     bench_key = "I:" + bench
     order = [k for k in keys if k != bench_key] + [bench_key] + ["X:" + e for e in extras]
     lookback, freq = a["lookback"], a["frequency"]

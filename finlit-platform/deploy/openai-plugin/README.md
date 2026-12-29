@@ -1,5 +1,7 @@
 # The FinLit plugin for ChatGPT (OpenAI's plugin directory)
 
+**On hold since 21 Dec 2026:** the server answers administrators only until its plan is decided (the owner, task #905). Do not upload this package.
+
 This folder is the package uploaded at platform.openai.com > Plugins ("Upload new or existing plugin"). It covers task #678 (S10) and is
 used in the founder's browser prompt P6 part B. The package connects ChatGPT to FinLit's read-only connector at
 `https://finlitventures.com/mcp`. There is no sign-in, and no secret is in the package.

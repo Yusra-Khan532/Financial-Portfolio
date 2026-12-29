@@ -210,7 +210,7 @@ def test_register_topics_and_the_job():
         assert SEED[sid]["status"] == "active" and SEED[sid]["attribution"], sid
     assert {s["group"] for s in SOURCES} <= set(TOPICS)
     job = {j.name: j for j in build_jobs()}["world-calendar"]
-    assert job.args[0] == "refresh-world-calendar" and job.probe == "world-calendar" and job.min_gap_min == 5 and job.weight_mb <= 150
+    assert job.args[0] == "refresh-world-calendar" and job.probe == "world-calendar" and job.min_gap_min == 5 and job.weight_mb == 180   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert job.sla.kind == "hours" and "world-calendar" in LIMIT_POLICY and LIMIT_POLICY["world-calendar"].startswith("deadline:")
     from finlit.jobs import probes
     assert "world-calendar" in probes.build(None)

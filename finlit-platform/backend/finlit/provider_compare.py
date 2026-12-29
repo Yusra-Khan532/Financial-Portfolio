@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from .normalize import statements
-from .normalize.common import crore, fiscal_year_label, parse_date, to_number
+from .normalize.common import crore, parse_date, to_number, year_end_label
 from .normalize.ratios import _fy
 
 log = logging.getLogger("finlit.provider_compare")
@@ -144,7 +144,7 @@ def raw_figures(symbol: str, payloads: Dict[str, Any], periods: Optional[Dict[st
     pl = _statement_rows(payloads.get("pl_annual"))
     if pl:
         r = pl[-1]
-        label = fiscal_year_label(r.get("period_end"), r.get("year"))
+        label = year_end_label(r.get("period_end"), r.get("year"))   # #899: as the statement tables name the year
         sk = _first_key(r, ("revenueFromOperations", "interestEarned", "operatingIncome", "income")) or "revenueFromOperations"
         out["sales_year"] = _raw(statements._revenue(r), "/financials/{symbol}?statement_code=pl&period=annual", f"financials[{label}].{sk}", "rupees / 1e7 = Rs crore", period=label)
         pk = _first_key(r, ("profitOrLossAttributableToOwners", "profitLossForPeriod", "profitLossForThePeriod", "profitLossAfterTax")) or "profitLossForPeriod"

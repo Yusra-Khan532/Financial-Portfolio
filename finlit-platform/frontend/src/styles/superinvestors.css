@@ -241,3 +241,7 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
   /* the alert choices: the whole label (box and words) is the target, 44 px tall (the box alone was 16 × 16) */
   .si .sx-al label { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ui-ctl-h); }
 }
+/* task #921: the tracked investors by name, for a visitor whose plan does not open the tab */
+.sx-names { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 16px; }
+.sx-names a { display: flex; align-items: center; min-height: var(--ui-ctl-h); color: var(--text); font-size: var(--fs-14); overflow-wrap: anywhere; }
+@media (max-width: 640px) { .sx-names { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; } }

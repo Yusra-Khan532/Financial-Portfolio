@@ -31,3 +31,22 @@ async def test_bad_lists_are_refused(app):  # noqa: F811
     body = (await c.get("/api/batch/stocks/financials", params={"symbols": "RELIANCE"})).content
     assert json.loads(body)["items"]["RELIANCE"]["yearly"]
     await c.aclose()
+
+
+async def test_after_the_feed_ended_each_company_carries_the_results_mark_as_the_single_route_does(app, monkeypatch):  # noqa: F811
+    """Task #923 (22 Dec 2026): the results mark (provider_end.results_mark, Reg 33) went on the single route only; the Dashboard reads this
+    one. After FinEdge's feed ended, a company whose results are due and missing carries the same mark here, and the validator moves with the day."""
+    from datetime import date
+
+    from finlit import provider_end
+    c = new_client(app)
+    before = await c.get("/api/batch/stocks/financials", params={"symbols": "RELIANCE"})
+    monkeypatch.setattr(provider_end, "today_ist", lambda: date(2027, 9, 1))         # long after the feed ended: results are due
+    single = await c.get("/api/stocks/RELIANCE/financials")
+    r = await c.get("/api/batch/stocks/financials", params={"symbols": "RELIANCE,NOSUCHCO1"})
+    item = r.json()["items"]["RELIANCE"]
+    assert single.json().get("provider") and item["provider"] == single.json()["provider"]
+    assert item["provider"]["note"].startswith("provider figures ")
+    assert r.json()["items"]["NOSUCHCO1"] is None
+    assert r.headers["etag"] != before.headers["etag"]
+    await c.aclose()

@@ -1,5 +1,6 @@
 import { JobsBanner } from "../components/JobsBanner";
-import { AiModes } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
+import { AdminDataAlert } from "../components/AdminDataAlert";
+import { AI_OUTSIDE_WARNING, AiModes, confirmOutsideOn } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -26,6 +27,7 @@ import { StorageAdmin } from "../components/admin/StorageAdmin";
 import { VisitorsAdmin } from "../components/admin/VisitorsAdmin";
 import { MailAdmin } from "../components/admin/MailAdmin";
 import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
+import { DataChecks } from "../components/admin/DataChecks";   // task #675 (L9)
 import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
@@ -71,8 +73,8 @@ function NotifyList() {
   );
 }
 
-/** Switches that show a feature to administrators only until they are turned on for everyone. */
-function Features() {
+/** Switches that show a feature to administrators only until they are turned on for everyone. Exported for its test. */
+export function Features() {
   const qc = useQueryClient(); const { toast } = useUI();
   const q = useQuery({ queryKey: ["admin-features"], queryFn: () => apiGet<{ features: { name: string; enabled: boolean; updatedAt: string; updatedBy: string | null }[] }>("/api/admin/features"), retry: false });
   const set = useMutation({
@@ -89,6 +91,7 @@ function Features() {
     world_company_stats: "Global Desk: company-level statistics (each company's betas and event figures; sector figures are shown without it)", world_alerts: "Global Desk: alerts (Part 19; nothing is sent before this is on)", world_public_metrics: "Global Desk: new public metrics (the impact engine v2's gold-set scores on /world/methodology)",
     // task #621 (phase 1 packs): each pack ships behind its own switch; off = admins only
     p1_hide: "Hide amounts: the eye switch on Dashboard, All my investments and the three portfolios (pack 04)", p1_gloss: "Glossary: Where to find it and Worked example (pack 06)", p1_ai_card: "FinLit AI: the can / cannot card and the fixed refusal (pack 07)", p1_season: "Seasonality and cycles page (pack 03)", p1_assume: "What this number assumes (pack 05)", p1_baskets_log: "Basket changes log and alerts (pack 02)", p1_track: "Track record and Changes (pack 01)", p1_listchart: "List + chart: hover preview, names never cut, terminal chart (pack 08)",
+    guard_visitor_room: "Company limit: more room for visitors behind one shared address (off = the usual limits; turn on only when Monitoring shows many visitor addresses turned away)",   // task #720
     ai_cards_open: "FinLit AI: answer cards (no model) for visitors (3 a day) and the Free plan (30 a month); written answers stay paid" };
   if (q.isError) return null;
   return (
@@ -98,8 +101,10 @@ function Features() {
       {!q.data ? <div className="skeleton" style={{ height: 50 }} /> : q.data.features.map((f) => (
         <div key={f.name} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 0" }}>
           <b>{LABEL[f.name] || f.name}</b>
-          <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
-          <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          <span className="muted">{f.enabled ? "On for everyone" : f.name === "guard_visitor_room" ? "Off" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
+          <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending}
+            onClick={() => { if (f.enabled || f.name !== "ai_outside" || confirmOutsideOn()) set.mutate({ name: f.name, enabled: !f.enabled }); }}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          {f.name === "ai_outside" && f.enabled && <p className="aimd-warn" role="alert" style={{ flexBasis: "100%", margin: 0 }}>{AI_OUTSIDE_WARNING}</p>}{/* the owner, 22 Dec 2026 (PR #2163) */}
         </div>))}
     </section>
   );
@@ -119,7 +124,8 @@ export function Console() {
   return (
     <div className="wrap console">
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
-      <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18 }}>
+      {tab !== "data" && <AdminDataAlert onOpen={() => setTab("data")} />}   {/* task #928: on every Console tab; Data health shows the full banner */}
+      <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18, marginTop: 12 }}>
         {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["whatsapp", "WhatsApp"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}
@@ -261,10 +267,11 @@ function Health() {
         {!h.integrity ? <p className="muted">The nightly audit has not run yet. It samples up to 40 companies a night and checks prices, latest quarter, profit and loss sums, declared results and risk figures.</p> : (
           <>
             <p className="muted">Last audit {stamp(h.integrity.at)}, {h.integrity.sampled} companies sampled.</p>
-            <ul style={{ paddingLeft: 18 }}>{h.integrity.checks.map((c) => <li key={c.key}><b style={{ color: c.level === "green" ? "var(--gain)" : c.level === "amber" ? "var(--warn, #b7791f)" : "var(--loss)" }}>{c.level === "green" ? "Green" : c.level === "amber" ? "Amber" : "Red"}</b> · {capFirst(c.label)}: {c.message}{c.examples.length > 0 && <span className="muted mono"> e.g. {c.examples.join(" | ")}</span>}</li>)}</ul>
+            <ul style={{ paddingLeft: 18 }}>{h.integrity.checks.map((c) => <li key={c.key}><b style={{ color: c.level === "green" ? "var(--gain)" : c.level === "amber" ? "var(--warn, #b7791f)" : "var(--loss)" }}>{c.level === "green" ? "Green" : c.level === "amber" ? "Amber" : "Red"}</b> · {capFirst(c.label)}: {c.message}{c.examples.length > 0 && <span className="muted mono"> e.g. {c.examples.join(" | ")}</span>}{(c.all?.length ?? 0) > c.examples.length && <details><summary>{c.all!.length}{c.bad > c.all!.length ? ` of ${c.bad}` : ""} by name</summary><ul>{c.all!.map((x) => <li key={x} className="mono">{x}</li>)}</ul></details>}</li>)}</ul>
           </>
         )}
       </div>
+      <DataChecks r={h.dataChecks} />
       {h.recentProblems.length > 0 && <div className="tw"><table className="qtt"><thead><tr><th>Company</th><th>Result</th><th>When</th><th>Detail</th></tr></thead><tbody>{h.recentProblems.map((p, i) => <tr key={i}><td><b>{codeText(p.symbol)}</b></td><td>{p.status}</td><td>{stamp(p.at)}</td><td className="mono">{p.detail}</td></tr>)}</tbody></table></div>}
     </section>
     </>

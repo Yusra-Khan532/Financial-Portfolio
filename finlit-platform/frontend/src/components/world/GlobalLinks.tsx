@@ -5,7 +5,7 @@
 // screen), from its own cached route (lib/worldLinks.ts). The server cuts each part to the reader's plan and says what it took out; this file
 // prints what it gets and every blank with its reason. "Exposure, not a forecast". Describes; never advises. Styles: wgl-* in
 // styles/world-links.css.
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import { withFixed } from "../../lib/pageDisclaimer";
 import { trueMinus } from "../../lib/format";
@@ -281,7 +281,15 @@ function ReportBody({ v }: { v: LinksView }) {
     { key: "exposure", n: facts, text: facts ? `disclosed ${facts === 1 ? "figure" : "figures"}` : `disclosed figures checked yet${defaults ? ` (${defaults} industry ${defaults === 1 ? "default" : "defaults"} used)` : ""}` },
   ];
   if (hasStats) tiles.push({ key: "stats", n: table?.readable ?? 0, text: `readable ${(table?.readable ?? 0) === 1 ? "statistic" : "statistics"}${table?.tooFew ? `, ${table.tooFew} with too few cases` : ""}` });
-  const pick = (k: string) => { setTab(k); requestAnimationFrame(() => document.getElementById("wgl-parts")?.scrollIntoView({ block: "nearest" })); };
+  // the tabs scroll into view on the next frame; that frame is cancelled when the report goes (or another tile is tapped first), and a browser without
+  // scrollIntoView (jsdom in the tests) is skipped: an uncancelled frame threw there after a test and failed the run (22 Dec 2026)
+  const frame = useRef<number | null>(null);
+  useEffect(() => () => { if (frame.current !== null) cancelAnimationFrame(frame.current); }, []);
+  const pick = (k: string) => {
+    setTab(k);
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => { frame.current = null; document.getElementById("wgl-parts")?.scrollIntoView?.({ block: "nearest" }); });
+  };
 
   const stories = (
     <section className="wgl-sec fx-gcard" aria-label="Stories in the last 7 days">

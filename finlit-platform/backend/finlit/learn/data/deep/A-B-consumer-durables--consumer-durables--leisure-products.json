@@ -1,0 +1,554 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--leisure-products",
+ "path": "/learn/sectors/consumer-durables/consumer-durables/leisure-products",
+ "title": "Leisure Products",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "India's six listed toy, sports-goods and greeting-card companies: what each makes, the toy quality control order, their Jul–Sep 2026 results, margins, working capital, debt and valuation, from FinLit data, BIS's published texts and the companies' own sites.",
+ "as_of": "2026-12-23",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-consumer-durables--consumer-durables--leisure-products.json",
+ "type": "full",
+ "questions": [
+  "Which toy, sports-goods and greeting-card companies are listed in India?",
+  "What does the toy quality control order require?",
+  "How much debt and stock do the leisure-products companies carry?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">6</span> very small listed companies make up Leisure Products, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); in Jul–Sep 2026 the three with five stored quarters had revenue of ₹109 Cr, up 14.8%, and a loss of ₹3 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies in Leisure Products, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.2</span>% of that value.</span></li><li><b>Latest quarter.</b> <span>OK Play India, Cosco (India) and Archies, the three with five stored quarters to Jul–Sep 2026, had revenue of ₹109 Cr, 14.8% more than a year earlier, and a combined net loss of ₹3 Cr; two of the three were in loss.</span></li><li><b>Margins.</b> <span>The three companies' combined operating margin was 7.7% in Jul–Sep 2026, against 9.8% in Apr–Jun 2026 and 7.4% a year earlier.</span></li><li><b>Working capital.</b> <span>Archies held 428 days of inventory in FY26 and Olympic Cards 696 days, on FinLit's stored statements; K V Toys and Striders Impex both had negative operating cash flow in FY26, of ₹14.0 Cr and ₹11.4 Cr.</span></li><li><b>Debt.</b> <span>OK Play India's borrowings were ₹110.0 Cr at 31 Mar 2026 against shareholders' funds of ₹166.7 Cr; Olympic Cards' debt was 13.09 times its small equity.</span></li><li><b>Toy rules.</b> <span>Since the Toys (Quality Control) Order of 25 Feb 2020, toys for children under 14 must meet 7 Indian Standards and carry the ISI mark under a BIS licence; BIS says about 83% of nearly 2500 toy samples it tested to Jan 2023 met the standards.</span></li><li><b>Price.</b> <span>Of the 2 companies worth ₹100 Cr or more, only K V Toys has a one-year price record, and its price moved <span class=\"lv\" data-lv=\"c:544641:return_1y:1s\">−4.3</span>% over the year to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; their median price to book is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 251
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies make toys, sports goods and greeting cards, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.2</span>% of that, and only 2 are worth ₹100 Cr or more.",
+   "body_html": "<p>Leisure products are the things people buy to play, exercise and celebrate with: toys, sports and fitness goods, greeting cards and gifts. FinLit's classification table, which follows NSE Indices' basic industries, places <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies in this sub-industry. All of them are very small. FinLit's Quick view of 11 Dec 2026 describes the group as makers of toys, sports goods and similar products for leisure, and names who does what: K.V. Toys India and OK Play India make toys, Cosco (India) sells sports goods, and Archies and Olympic Cards make greeting cards and gifts. The sixth, Striders Impex, has yearly statements in FinLit's data but is not described in the Quick view, and no source allowed for this report describes its business, so this report gives only its figures.</p><p><b>What each company says it does.</b> The companies' own pages add detail, in words only. K V Toys' annual report for FY26 says it manufactures, brands and distributes impulse toys across plastic moulded, electronic, non-electronic, DIY, board-game and STEM toys, sells under its own brands QUCO and ZOZO, and works through an asset-light model with OEM partners, contract makers that produce to its designs. OK Play India's site says it began with plastic toys and expanded into school furniture, outdoor playground equipment and automotive components. Cosco (India)'s site says it began in rubber goods, grew known for its cricket-tennis ball, and sells sports and fitness equipment under its own brand and for international brands it represents. Archies' site sells greeting cards, gifts, soft toys, flowers and personalised gifts online.</p><p><b>Value chain.</b> The chain runs from raw materials, mainly plastics for toys and sports goods and paper for cards, which FinLit's Quick view names as the main costs, through moulding, assembly and printing, to distributors, shops and online sellers, and finally to families and schools. The companies sit at different points. K V Toys designs, assembles and distributes, and its annual report says contract makers do much of the manufacturing; OK Play India and Cosco run their own factories, their sites say; Archies both makes and retails its own products. A toy sold in India must also pass BIS certification under the Toys (Quality Control) Order, 2020, which adds testing to the chain.</p><p><b>Size and concentration.</b> Together the <span class=\"lv\" data-lv=\"a:companies:0\">6</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), smaller than many single mid-size companies. The largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.2</span>% of the sub-industry's value, and the six together <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%. Only 2 companies are worth ₹100 Cr or more, so every median in this report covers just those 2 and says so. The largest by value is K V Toys at ₹210 Cr, about 40.3% of the total, and the smallest Olympic Cards at ₹<span class=\"lv\" data-lv=\"c:534190:market_cap:0\">4</span> Cr (prices of 23 Dec 2026).</p><p><b>Where it sits.</b> This sub-industry is one part of Consumer Durables, covered in FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/consumer-durables/consumer-durables?view=full\">Consumer Durables industry deep report</a>, which describes the wider industry of appliances, electronics, furniture and the like and is not repeated here. Leisure Products are a very small part of it by value: the sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>) is the whole of what this report covers.</p><p><b>How much FinLit holds.</b> FinLit's data for this group is thinner than for most. Three companies, OK Play India, Cosco (India) and Archies, have five stored quarters to Jul–Sep 2026 and five years of statements. Olympic Cards has five stored quarters ending Apr–Jun 2026. K V Toys and Striders Impex have yearly statements only, one year for K V Toys and two for Striders Impex, and no stored quarters. Three companies' figures are their standalone statements: Cosco (India), Archies and Olympic Cards. The operating environment shows in those figures: revenue grew at the toy and sports-goods makers in Jul–Sep 2026 and fell at Archies, and most of the group carries large inventories and borrowings.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">6</span></td><td><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td>All six companies</td></tr><tr><td>Largest five's share of value</td><td><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.2</span>%</td><td><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td>Almost all of it</td></tr><tr><td>Companies worth ₹100 Cr or more</td><td>2</td><td><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td>K V Toys and Striders Impex; the medians' group</td></tr><tr><td>Revenue of the three with five quarters</td><td>₹109 Cr (+14.8%)</td><td>Jul–Sep 2026</td><td>OK Play India, Cosco (India), Archies</td></tr><tr><td>Their combined net profit</td><td>₹−3 Cr</td><td>Jul–Sep 2026</td><td>Two of the three in loss</td></tr><tr><td>Their combined operating margin</td><td>7.7%</td><td>Jul–Sep 2026</td><td>9.8% in Apr–Jun 2026</td></tr><tr><td>Toy rule</td><td>BIS licence and ISI mark</td><td>In force since 2020</td><td>Toys (Quality Control) Order, 2020</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 641
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand comes from families, schools and gift buyers through shops and online, and peaks around festivals and the school year; OK Play India's FY26 revenue was ₹198 Cr, Cosco's ₹189 Cr and K V Toys' ₹175 Cr.",
+   "body_html": "<p>Demand for leisure products comes from households buying toys, sports goods and gifts, and from institutions: schools buy furniture and playground equipment, sports clubs and gyms buy equipment. FinLit's Quick view says the companies earn on volume through shops and online, and that sales peak around festivals and the school year. No official page allowed for this report gives the size of India's toy, sports-goods or greeting-card market, so the market's size is not given here; the companies' own revenue is the measure FinLit holds.</p><p><b>Toys.</b> Two of the companies are toy makers. OK Play India's revenue was ₹198 Cr in FY26, after ₹168 Cr in FY25 and ₹185 Cr in FY24, and grew 18.2% a year over the four years from FY22, on FinLit's stored statements. Its site says it also sells school furniture, outdoor play equipment and automotive components, so not all of that revenue is toys; FinLit holds no split. K V Toys' FY26 revenue was ₹175 Cr, the one year FinLit holds. Its annual report says its products reach buyers through general trade, modern trade, e-commerce and quick commerce, and that it began exporting during the year.</p><p><b>Sports and fitness goods.</b> Cosco (India)'s revenue was ₹189 Cr in FY26, up from ₹173 Cr in FY25 and ₹136 Cr in FY22, a four-year growth of 8.5% a year. Its site lists balls, rackets, cricket, carrom, skating and table-tennis gear, and fitness machines from treadmills to multi-gyms, under its own brand and for international brands it represents.</p><p><b>Cards and gifts.</b> Demand here has been shrinking at the listed companies. Archies' revenue fell from ₹86 Cr in FY23 to ₹56 Cr in FY26, a fall of 7.7% a year over the four years from FY22. Olympic Cards' revenue was ₹10 Cr in FY26, against ₹14 Cr in FY23. FinLit's data does not say why card and gift revenue fell.</p><p><b>Striders Impex.</b> Its revenue was ₹75 Cr in FY26, up from ₹62 Cr in FY25. Its products and markets are not described in a source allowed for this report.</p><p><b>Capacity.</b> No company's installed capacity or its use is in FinLit's data; FinLit's KPI registry, which reads such figures from filings, does not yet cover this sub-industry. K V Toys' annual report describes assembly and warehousing space and OEM partners rather than its own plants, which fits its fixed assets of only ₹1.3 Cr at 31 Mar 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue by company, five years (₹ Cr, FinLit's stored statements)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">4-year growth</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">101</td><td class=\"kd-r\">181</td><td class=\"kd-r\">185</td><td class=\"kd-r\">168</td><td class=\"kd-r\">198</td><td class=\"kd-r\">18.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a> (standalone)</td><td class=\"kd-r\">136</td><td class=\"kd-r\">153</td><td class=\"kd-r\">177</td><td class=\"kd-r\">173</td><td class=\"kd-r\">189</td><td class=\"kd-r\">8.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">175</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">62</td><td class=\"kd-r\">75</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a> (standalone)</td><td class=\"kd-r\">77</td><td class=\"kd-r\">86</td><td class=\"kd-r\">80</td><td class=\"kd-r\">70</td><td class=\"kd-r\">56</td><td class=\"kd-r\">−7.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a> (standalone)</td><td class=\"kd-r\">7</td><td class=\"kd-r\">14</td><td class=\"kd-r\">12</td><td class=\"kd-r\">9</td><td class=\"kd-r\">10</td><td class=\"kd-r\">11.1%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 397
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "These companies earn on volume through shops and online; Cosco (India) turned Jul–Sep 2026 revenue of ₹51.4 Cr into operating profit of ₹2.7 Cr (5.3%) and net profit of ₹0.8 Cr.",
+   "body_html": "<p>The business model is simple to describe: buy plastics, paper and parts, make or source the product, and sell it through distributors, shops and online at a price above the cost. FinLit's Quick view puts it in five words each: volume, through shops and online, seasons, materials, and imports, where quality rules limit competition. The money is made on turnover, and the margin between price and cost is thin. Across the 2 companies worth ₹100 Cr or more, the median operating margin is 7.9%; Cosco (India)'s trailing operating margin is 3.97% and OK Play India's 8.15%, on FinLit's figures.</p><p><b>A worked example: Cosco (India), Jul–Sep 2026.</b> Cosco's revenue from operations, its sales, was ₹51.4 Cr, 37.8% more than the ₹37.3 Cr of Jul–Sep 2025 and 6.5% less than the ₹55.0 Cr of Apr–Jun 2026, on its standalone statements. After the cost of goods, staff and other operating costs, its operating profit, before interest, depreciation, other income and tax, was ₹2.7 Cr, an operating margin of 5.3%. A year earlier the same line was a loss of ₹0.1 Cr. Other income added ₹0.1 Cr, taking total income to ₹51.5 Cr. After interest, depreciation and tax, its net profit, attributable to shareholders and here on its standalone statements, was ₹0.8 Cr, against a loss of ₹1.4 Cr a year earlier. So of every ₹100 of sales, about ₹5 was left after operating costs and under ₹2 after everything else.</p><p><b>Why interest matters here.</b> Cosco's finance costs were ₹4.8 Cr in FY26, more than its whole-year net profit of ₹1 Cr. Its borrowings were ₹61.5 Cr at 31 Mar 2026, close to its inventory of ₹77.3 Cr. The same pattern runs through the group: large stocks sit beside borrowings, and the interest bill takes a large part of a thin operating profit. OK Play India's finance costs were ₹11.7 Cr in FY26 against operating profit of ₹25 Cr; Archies' were ₹3.9 Cr in a year with an operating loss.</p><p><b>Two models inside the group.</b> K V Toys describes itself in its annual report as moving from a product distributor to a brand-led company, with manufacturing done largely by OEM partners. That needs little fixed capital, ₹1.3 Cr of fixed assets at 31 Mar 2026, but much working capital: its inventories and receivables were ₹22.6 Cr and ₹24.2 Cr. OK Play India is the other way round: fixed assets of ₹148.0 Cr at 31 Mar 2026, built up through capital spending of ₹82.9 Cr in FY25 alone. Its operating margin, 12.4% in FY26, is wider than K V Toys' 7.2%, but its interest and depreciation take more of it.</p><p><b>Unit economics.</b> None of the companies reports revenue per unit, volume sold or price per product in FinLit's data, and the KPI registry does not yet read them, so revenue and profit per unit are not given.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Cosco (India), Jul–Sep 2026, standalone (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Jul–Sep 2025</th><th>What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">51.4</td><td class=\"kd-r\">37.3</td><td>Sales of sports and fitness goods</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">2.7</td><td class=\"kd-r\">−0.1</td><td>Before interest, depreciation, other income and tax</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">−0.3%</td><td>Operating profit over revenue</td></tr><tr><td>Other income</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">0.1</td><td>Outside the main business</td></tr><tr><td>Total income</td><td class=\"kd-r\">51.5</td><td class=\"kd-r\">37.3</td><td>Revenue plus other income</td></tr><tr><td>Net profit</td><td class=\"kd-r\">0.8</td><td class=\"kd-r\">−1.4</td><td>After interest, depreciation and tax</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 472
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the three companies with five stored quarters had revenue of ₹109 Cr, 14.8% more than a year earlier and 0.1% less than in Apr–Jun 2026, and a combined net loss of ₹3 Cr.",
+   "body_html": "<p>The quarter's sums cover the three companies with stored results for all five quarters to Jul–Sep 2026: OK Play India, Cosco (India) and Archies, of the 6 in FinLit's data of 23 Dec 2026. K V Toys and Striders Impex have no stored quarters, and Olympic Cards' stored quarters end in Apr–Jun 2026, so none of the three is in the sums. Net profit is consolidated net profit attributable to shareholders where a company has consolidated statements, and the standalone figure for Cosco (India) and Archies, which FinLit holds on that basis.</p><p><b>The sums.</b> The three companies' revenue was ₹109 Cr in Jul–Sep 2026, 14.8% more than the ₹95 Cr of Jul–Sep 2025 and 0.1% less than in Apr–Jun 2026. Their combined net result was a loss of ₹3 Cr, against a loss of ₹4 Cr a year earlier and a loss of ₹1 Cr in Apr–Jun 2026. Their combined operating margin was 7.7%, down from 9.8% in Apr–Jun 2026 and close to the 7.4% of a year earlier. With losses in both years, growth in profit cannot be given as a percentage.</p><p><b>Who grew and who fell.</b> Revenue grew at two of the three and fell at one. Cosco (India) grew fastest, 37.8%, to ₹51.4 Cr, and turned a loss of ₹1.4 Cr into a profit of ₹0.8 Cr. OK Play India's revenue rose 15.2% to ₹44.8 Cr and its operating margin was 13.3%, but it still made a net loss of ₹2.2 Cr, smaller than the ₹2.9 Cr of a year earlier. Archies' revenue fell 32.5% to ₹12.4 Cr, its operating margin was −2.2% and its net loss ₹1.6 Cr, against ₹0.2 Cr. So two of the three, OK Play India and Archies, were in loss in the quarter.</p><p><b>Olympic Cards.</b> Its latest stored quarter, Apr–Jun 2026, had revenue of ₹2.5 Cr, 16.7% more than a year earlier, an operating loss of ₹0.3 Cr and a net loss of ₹1.1 Cr. Its one profitable quarter in the five, Oct–Dec 2025 with ₹3.3 Cr, came with other income of ₹2.2 Cr; FinLit's data does not say what that income was.</p><p><b>Seasonality.</b> FinLit's Quick view says sales peak around festivals and the school year. Five quarters are too few to show a settled pattern, and the companies differ. OK Play India's highest revenue in the five was Jan–Mar 2026, ₹65.9 Cr, and its lowest Jul–Sep 2025, ₹38.9 Cr. Cosco's peak was Apr–Jun 2026, ₹55.0 Cr. Archies' highest was Jul–Sep 2025, ₹18.4 Cr, and its lowest Apr–Jun 2026, ₹7.9 Cr. For the three together, Jan–Mar 2026 was the largest quarter at ₹129 Cr and Jul–Sep 2025 the smallest at ₹95 Cr.</p><p><b>What management said.</b> None of the companies' quarterly comments is in FinLit's data. K V Toys' annual report for FY26, on its own site, names its first risk in its own words as \"Working capital intensity: rapid revenue growth continues to require funding of inventory and receivables, as reflected in negative operating cash flows in both years under review.\" FinLit's stored statements show the same: its operating cash flow was ₹−14.0 Cr in FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 against a year earlier (₹ Cr, FinLit's stored results)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">A year earlier</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a> (standalone)</td><td class=\"kd-r\">51.4</td><td class=\"kd-r\"><span class=\"kd-up\">+37.8%</span></td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">0.8</td><td class=\"kd-r\">−1.4</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">44.8</td><td class=\"kd-r\"><span class=\"kd-up\">+15.2%</span></td><td class=\"kd-r\">13.3%</td><td class=\"kd-r\">−2.2</td><td class=\"kd-r\">−2.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a> (standalone)</td><td class=\"kd-r\">12.4</td><td class=\"kd-r\"><span class=\"kd-dn\">−32.5%</span></td><td class=\"kd-r\">−2.2%</td><td class=\"kd-r\">−1.6</td><td class=\"kd-r\">−0.2</td></tr><tr><td><b>Total, these three</b></td><td class=\"kd-r\"><b>109</b></td><td class=\"kd-r\"><span class=\"kd-up\">+14.8%</span></td><td class=\"kd-r\"><b>7.7%</b></td><td class=\"kd-r\"><b>−3</b></td><td class=\"kd-r\"><b>−4</b></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 514
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "K V Toys is the largest by value at ₹210 Cr and Olympic Cards the smallest at ₹4 Cr (prices of 23 Dec 2026); only OK Play India and Cosco have a P/E on FinLit's basis.",
+   "body_html": "<p>The table sets all six companies side by side. P/E is FinLit's own: the market value over the last four quarters' net profit, worked out only for a company with four stored quarters and a profit over them. OK Play India and Cosco (India) have one; K V Toys and Striders Impex have no stored quarters, and Archies and Olympic Cards made losses over their last four quarters. P/B is the market value over shareholders' funds; ROE is net profit over those funds; ROCE is operating profit before interest over all the capital employed; sales growth is FinLit's five-year figure where it holds one.</p><p><b>What it shows.</b> The two companies worth ₹100 Cr or more, K V Toys and Striders Impex, also have the highest ROCE in the group, 18.68% and 16.78%, on FinLit's figures. K V Toys trades at <span class=\"lv\" data-lv=\"c:544641:pb:2\">3.84</span>× its book and Striders Impex at <span class=\"lv\" data-lv=\"c:STRIDERS:pb:2\">1.90</span>×; their median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×. OK Play India's ROE is 1.83% and it trades at <span class=\"lv\" data-lv=\"c:526415:pb:2\">0.61</span>× book; Archies, with losses, trades at <span class=\"lv\" data-lv=\"c:ARCHIES:pb:2\">0.28</span>× book. Olympic Cards' P/B of <span class=\"lv\" data-lv=\"c:534190:pb:2\">4.25</span>× rests on shareholders' funds of only ₹1.1 Cr at 31 Mar 2026.</p><p><b>Share moves.</b> Among the three with comparable quarters, Cosco (India)'s revenue grew 37.8% in Jul–Sep 2026 against 14.8% for the three together, so its share of their combined revenue rose; Archies' fell 32.5%, so its share fell, and OK Play India's 15.2% kept its share about level. Over FY22 to FY26, OK Play India's revenue grew 18.2% a year and Cosco's 8.5%, while Archies' shrank 7.7% a year.</p><p><b>Unlisted players.</b> No unlisted toy, sports-goods or card company has figures in a source allowed for this report: rating agencies' sites were not open to this report, and the BIS and company pages read name no unlisted company with figures. So there is no unlisted table, and the listed companies' sums stay listed-only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The six listed companies (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5y</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544641:market_cap:0\">210</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:pb:2\">3.84</span>×</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">18.7%</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:return_1y:1s\">−4.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:STRIDERS:market_cap:0\">102</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STRIDERS:pb:2\">1.90</span>×</td><td class=\"kd-r\">10.4%</td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">21.4%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:526415:market_cap:0\">99</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:pe_ttm:1\">32.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:pb:2\">0.61</span>×</td><td class=\"kd-r\">1.8%</td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:return_1y:1s\">−66.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a> (standalone)</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:530545:market_cap:0\">71</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:pe_ttm:1\">21.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:pb:2\">1.39</span>×</td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:return_1y:1s\">−17.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a> (standalone)</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:ARCHIES:market_cap:0\">34</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:pb:2\">0.28</span>×</td><td class=\"kd-r\">−6.0%</td><td class=\"kd-r\">−3.9%</td><td class=\"kd-r\">−11.4%</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:return_1y:1s\">−45.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a> (standalone)</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:534190:market_cap:0\">4</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:pb:2\">4.25</span>×</td><td class=\"kd-r\">−24.6%</td><td class=\"kd-r\">−11.3%</td><td class=\"kd-r\">−6.7%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:return_1y:1s\">−6.4</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Share of the sub-industry's value (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value</th><th class=\"kd-r\">Share of value</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544641:market_cap:0\">210</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:share_of_value_pct:1\">40.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:STRIDERS:market_cap:0\">102</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STRIDERS:share_of_value_pct:1\">19.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:526415:market_cap:0\">99</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:share_of_value_pct:1\">19.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:530545:market_cap:0\">71</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:share_of_value_pct:1\">13.7</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:ARCHIES:market_cap:0\">34</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:share_of_value_pct:1\">6.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:534190:market_cap:0\">4</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:share_of_value_pct:1\">0.8</span>%</td></tr><tr><td><b>The sub-industry's value, all six</b></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr</td><td class=\"kd-r\">100.0%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 316
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "OK Play India's operating margin was 13.3% in Jul–Sep 2026 and Cosco's 5.3%, while Archies' turned negative; over five years OK Play India's yearly margin narrowed from 18.7% in FY24 to 12.4% in FY26.",
+   "body_html": "<p>Margins differ widely across the group. The toy and sports-goods makers earn positive operating margins; the card and gift makers have slipped into operating losses. The five-quarter table shows each company with stored quarters; the five-year table shows the yearly margins.</p><p><b>Five quarters.</b> OK Play India's operating margin moved between 9.1% and 18.2% over the five quarters, highest in Apr–Jun 2026 and 13.3% in Jul–Sep 2026, yet its net result swung between a profit of ₹3.6 Cr in Jan–Mar 2026 and a loss of ₹2.9 Cr in Jul–Sep 2025, because its interest and depreciation are large against its operating profit. Its Oct–Dec 2025 net profit of ₹1.6 Cr came with other income of ₹6.7 Cr; FinLit's data does not say what that was. Cosco (India)'s margin widened from −0.3% in Jul–Sep 2025 to 5.3% in Jul–Sep 2026. Archies' margin went from 10.9% in Jul–Sep 2025 to −34.4% in Jan–Mar 2026 and −2.2% in Jul–Sep 2026. Olympic Cards had an operating loss in every one of its five stored quarters.</p><p><b>Five years.</b> OK Play India's yearly operating margin rose from 14.3% in FY22 to 18.7% in FY24, then narrowed to 16.5% in FY25 and 12.4% in FY26, even as revenue reached ₹198 Cr. Cosco's stayed between 3.6% and 6.4%, at 3.6% in FY26. Archies' fell from 7.0% in FY22 to −3.2% in FY26, and Olympic Cards' was negative in all five years, −21.3% in FY26. K V Toys' FY26 margin was 7.2% and Striders Impex's 12.6%. FinLit's statements do not split the costs, so the reasons are not given.</p><p><b>Raw materials and other costs.</b> FinLit's Quick view names plastics and paper as the main material costs. FinLit holds no official price series for either for this report, and the companies' stored statements do not split material, staff, power or freight costs, so how much each cost moved the margins cannot be shown. The one cost the statements do give is interest: OK Play India's finance costs fell from ₹17.1 Cr in FY23 to ₹11.7 Cr in FY26, and Cosco's held between ₹4.7 Cr and ₹5.2 Cr a year.</p><p><b>Pricing power.</b> The history suggests little room to pass on costs at the card makers: Archies' revenue fell in three of the last four years and its margin with it. At Cosco, revenue rose from ₹173 Cr in FY25 to ₹189 Cr in FY26 while its margin narrowed from 4.7% to 3.6%, so more sales did not bring a wider margin that year; OK Play India's revenue rose from ₹168 Cr to ₹198 Cr while its margin narrowed from 16.5% to 12.4%. FinLit's Quick view lists online competition as a risk that would show in pricing.</p><p><b>Entry barriers.</b> Two rules and one fact of scale shape entry. Any maker or importer of toys for children under 14 needs a BIS licence and the ISI mark under the Toys (Quality Control) Order, 2020, with factory inspection and testing in BIS or BIS-recognised labs. Capital is not the barrier: K V Toys runs on ₹1.3 Cr of fixed assets through contract makers. Working capital is: the group's inventory days ran from 47 at K V Toys to 428 at Archies in FY26. Brands and distribution matter too; the companies name theirs, from QUCO and Cosco to Archies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters (FinLit's stored results)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">9.1%</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">13.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\">−0.3%</td><td class=\"kd-r\">5.2%</td><td class=\"kd-r\">3.4%</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">5.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">10.9%</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">−34.4%</td><td class=\"kd-r\">−3.2%</td><td class=\"kd-r\">−2.2%</td></tr><tr><td><b>Total, these three</b></td><td class=\"kd-r\">7.4%</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\">7.7%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit, five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">−2.9</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">3.6</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">−2.2</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\">−1.4</td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">1.0</td><td class=\"kd-r\">0.7</td><td class=\"kd-r\">0.8</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">−0.1</td><td class=\"kd-r\">−4.3</td><td class=\"kd-r\">−1.4</td><td class=\"kd-r\">−1.6</td></tr><tr><td><b>Total, these three</b></td><td class=\"kd-r\">−4.5</td><td class=\"kd-r\">2.4</td><td class=\"kd-r\">0.3</td><td class=\"kd-r\">−0.6</td><td class=\"kd-r\">−3.0</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by year (FinLit's stored statements)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\">17.8%</td><td class=\"kd-r\">18.7%</td><td class=\"kd-r\">16.5%</td><td class=\"kd-r\">12.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\">4.7%</td><td class=\"kd-r\">3.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">5.2%</td><td class=\"kd-r\">2.3%</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">−3.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a></td><td class=\"kd-r\">−33.8%</td><td class=\"kd-r\">−10.4%</td><td class=\"kd-r\">−24.4%</td><td class=\"kd-r\">−18.8%</td><td class=\"kd-r\">−21.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">7.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">12.6%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 542
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Stock ties up the cash: Archies held 428 days of inventory in FY26 and Cosco 150; OK Play India's borrowings were ₹110.0 Cr at 31 Mar 2026, and K V Toys and Striders Impex burned operating cash.",
+   "body_html": "<p>For a maker of toys, sports goods or cards the balance sheet is mostly stock and money owed by customers, funded by short-term borrowing. FinLit's stored statements show it for every company. The worked-out lines below, inventory days, receivable days, cash conversion and net debt, are FinLit's own arithmetic on those rows, never estimates.</p><p><b>Working capital.</b> Inventory days measure how long stock sits before it is sold. In FY26 they were 47 at K V Toys, 83 at Striders Impex, 150 at Cosco (India), 160 at OK Play India, 428 at Archies and 696 at Olympic Cards. Archies' rose from 282 in FY23 to 428 in FY26, while its inventory stayed near ₹65.8 Cr and its revenue fell. Receivable days, how long customers take to pay, were 155 at Striders Impex, 59 at Cosco and 51 at K V Toys. OK Play India's stored receivables are 0.0 at 31 Mar 2026, against ₹36.6 Cr a year earlier; FinLit's data does not say why, so its receivable days for FY26 are not read as a real change.</p><p><b>Cash conversion.</b> Cosco turned more cash than profit in each of the five years: operating cash flow of ₹9.2 Cr in FY26 against a net profit of ₹1 Cr. OK Play India's operating cash flow rose from ₹6.8 Cr in FY22 to ₹31.4 Cr in FY26. The two newest listings went the other way: K V Toys' operating cash flow was ₹−14.0 Cr in FY26 and Striders Impex's ₹−11.4 Cr, against profits of ₹9 Cr and ₹6 Cr, so cash conversion was −160.2% and −203.2%. Both funded it from financing inflows of ₹25.1 Cr and ₹31.4 Cr, and K V Toys' annual report names that working capital need as its first risk.</p><p><b>Capital spending.</b> OK Play India spent the most: ₹82.9 Cr in FY25, 49.4% of that year's revenue, and ₹16.0 Cr in FY26, and its fixed assets rose from ₹94.3 Cr at 31 Mar 2024 to ₹148.0 Cr at 31 Mar 2026. Its free cash flow, operating cash flow less capital spending, was ₹−55.4 Cr in FY25 and ₹15.4 Cr in FY26. The others spent little: Cosco ₹1.6 Cr, Striders Impex ₹1.1 Cr, K V Toys ₹0.6 Cr and Archies ₹0.2 Cr in FY26. Archies' fixed assets rose from ₹59.8 Cr to ₹100.3 Cr in FY25 while its capital spending was ₹0.6 Cr and its reserves rose from ₹92.5 Cr to ₹123.5 Cr; FinLit's data does not say what changed. Olympic Cards' fixed assets fell from ₹18.3 Cr to ₹1.5 Cr in FY26, with an investing inflow of ₹18.0 Cr.</p><p><b>Debt.</b> Across the 2 companies worth ₹100 Cr or more the median debt to equity is 0.3. OK Play India carries the largest debt, borrowings of ₹110.0 Cr at 31 Mar 2026 and net debt of ₹104.6 Cr, against shareholders' funds of ₹166.7 Cr, which grew from ₹38.8 Cr in FY22, while its equity capital rose from ₹19.2 Cr to ₹36.3 Cr. Cosco's borrowings of ₹61.5 Cr exceeded its equity of ₹51.7 Cr, a debt to equity of 1.04. Olympic Cards' borrowings fell from ₹24.7 Cr to ₹13.8 Cr in FY26, but its equity is ₹1.1 Cr after years of losses, so its debt to equity is 13.09. K V Toys' borrowings were ₹12.6 Cr and Striders Impex's ₹20.8 Cr, with cash of ₹3.6 Cr and ₹18.9 Cr.</p><p><b>The sub-industry's KPIs.</b> The Consumer Durables family's KPIs are volumes, channel mix and PLI production; FinLit's Quick view adds sales growth, margins, channels (online against shops), debt and exports. FinLit's KPI registry reads capacity, production and sales volume from filings, but does not cover Leisure Products yet, so no company's volumes or channel mix are read. The table gives each KPI with where FinLit stands; the ones FinLit's stored statements answer carry their figure and period.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Working capital, cash and debt, FY26 (₹ Cr, FinLit's stored statements)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Inventory days</th><th class=\"kd-r\">Receivable days</th><th class=\"kd-r\">Operating cash flow</th><th class=\"kd-r\">Capital spending</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Net debt</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">47</td><td class=\"kd-r\">51</td><td class=\"kd-r\">−14.0</td><td class=\"kd-r\">0.6</td><td class=\"kd-r\">12.6</td><td class=\"kd-r\">9.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">83</td><td class=\"kd-r\">155</td><td class=\"kd-r\">−11.4</td><td class=\"kd-r\">1.1</td><td class=\"kd-r\">20.8</td><td class=\"kd-r\">1.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">160</td><td class=\"kd-r\">–</td><td class=\"kd-r\">31.4</td><td class=\"kd-r\">16.0</td><td class=\"kd-r\">110.0</td><td class=\"kd-r\">104.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\">150</td><td class=\"kd-r\">59</td><td class=\"kd-r\">9.2</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">61.5</td><td class=\"kd-r\">58.6</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">428</td><td class=\"kd-r\">34</td><td class=\"kd-r\">3.7</td><td class=\"kd-r\">0.2</td><td class=\"kd-r\">32.1</td><td class=\"kd-r\">31.9</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a></td><td class=\"kd-r\">696</td><td class=\"kd-r\">42</td><td class=\"kd-r\">−5.3</td><td class=\"kd-r\">0.1</td><td class=\"kd-r\">13.8</td><td class=\"kd-r\">13.5</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes</td><td>Units sold or produced</td><td>Not read yet: FinLit's KPI registry does not cover Leisure Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Channel mix</td><td>Online against shops, modern and general trade</td><td>Not read yet: FinLit's KPI registry does not cover Leisure Products yet (the registry's task, UPGRADE-PLAN layer L1a); K V Toys names its channels in words only</td></tr><tr><td>PLI production</td><td>Output under a production-linked incentive scheme</td><td>Not read yet: FinLit's KPI registry does not cover Leisure Products yet (the registry's task, UPGRADE-PLAN layer L1a); FinLit's scheme table names no central scheme for this group</td></tr><tr><td>Installed capacity and its use</td><td>What the plants can make and how much they do</td><td>Not read yet: FinLit's KPI registry does not cover Leisure Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Sales growth</td><td>Change in revenue</td><td>OK Play India +15.2%, Cosco +37.8%, Archies −32.5% in Jul–Sep 2026 (FinLit)</td></tr><tr><td>Operating margin</td><td>Operating profit over revenue</td><td>OK Play India 13.3%, Cosco 5.3%, Archies −2.2% in Jul–Sep 2026 (FinLit)</td></tr><tr><td>Debt</td><td>Borrowings against equity</td><td>Debt to equity from 0.23 (K V Toys) to 13.09 (Olympic Cards), FinLit's latest figures</td></tr><tr><td>Exports</td><td>Sales abroad</td><td>Not read yet: FinLit's KPI registry does not cover Leisure Products yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 631
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things move this group: the toy quality rules (BIS licence for toys for children under 14), festive and school-year demand, the shift to online and quick commerce, and how fast stock turns into cash.",
+   "body_html": "<h3>Toy quality rules and imports</h3><p>Since the Toys (Quality Control) Order, 2020, issued by DPIIT on 25 Feb 2020, every toy for children under 14 sold in India must meet 7 Indian Standards and carry the ISI mark under a BIS licence; goods meant for export are outside it. The Order named 1 Sep 2020 as its start, and BIS says it came into effect on 1 Jan 2021. BIS writes that no one may make, import, sell or distribute toys without the mark, and that it tested nearly 2500 toy samples from factories and markets up to January 2023, finding around 83% met the standards. For the listed toy makers this means licensing and testing costs, and, as FinLit's Quick view puts it, limits on imports competing with them. K V Toys' annual report lists BIS among its certifications.</p><h3>Festivals, school terms and gifting</h3><p>FinLit's Quick view says sales peak around festivals and the school year. The five stored quarters show the timing differs by company: OK Play India's revenue peaked at ₹65.9 Cr in Jan–Mar 2026, Cosco's at ₹55.0 Cr in Apr–Jun 2026 and Archies' at ₹18.4 Cr in Jul–Sep 2025. The companies also hold large stocks through the year: inventories of ₹86.6 Cr at OK Play India and ₹77.3 Cr at Cosco at 31 Mar 2026 sat against FY26 revenue of ₹198 Cr and ₹189 Cr. Gift and card demand at the listed companies has fallen over five years; Archies' revenue was ₹56 Cr in FY26 against ₹77 Cr in FY22.</p><h3>Online and quick commerce</h3><p>Selling is moving online. FinLit's Quick view names channels, online against shops, as one of the measures to read a small maker by, and online competition as a risk that would show first in pricing. Archies sells cards, gifts, cakes and flowers on its own site, and K V Toys' annual report says its products reach buyers through general trade, modern trade, e-commerce and quick commerce, and that it plans to deepen all four. None of the companies' channel split is in FinLit's data, so how much of the ₹175 Cr of K V Toys' FY26 revenue came online is not known here.</p><h3>New listings and brand building</h3><p>The two largest companies by value are the two with the shortest records in FinLit's data. K V Toys says in its annual report that it listed on the BSE SME platform during FY26 and set up or acquired Crayonix Stationery, Indo Manufacturers LLP and Just Bear, a soft-toy business, to widen its range; its equity was ₹54.8 Cr at 31 Mar 2026. Striders Impex's shareholders' funds rose from ₹15.1 Cr in FY25 to ₹53.8 Cr in FY26 and its equity capital to ₹18.6 Cr; FinLit's data does not say how. Neither has a June 2026 shareholding filing in FinLit's data. Their growth and their cash burn, ₹−14.0 Cr and ₹−11.4 Cr of operating cash flow in FY26, now set much of the group's direction.</p><p><b>Cycles.</b> The five-year record shows how the group moved through good and bad years. OK Play India's revenue jumped from ₹101 Cr in FY22 to ₹181 Cr in FY23, dipped to ₹168 Cr in FY25 and reached ₹198 Cr in FY26; it made net losses in three of the five years. Cosco's revenue fell once, in FY25, to ₹173 Cr from ₹177 Cr. Archies' fell in each of the three years after FY23. No period in FinLit's data is long enough to show a full cycle, and this report makes no forecast.</p><p><b>Technology.</b> The changes the companies describe are in selling and design rather than production: online shops, quick commerce and electronic and STEM toys in K V Toys' range, and personalised cards and gifts ordered online at Archies. None of the companies reports spending on research or technology in FinLit's data.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 633
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Toys (Quality Control) Order of 25 Feb 2020 makes BIS certification compulsory for toys for children under 14, against 7 Indian Standards; BIS groups toys into 7 categories and 146 sub-categories to test them.",
+   "body_html": "<p>The rule that matters most for this group is the toy quality order. Its text, published in the Gazette of India on 25 Feb 2020 as S.O. 853(E) by the Department for Promotion of Industry and Internal Trade (DPIIT) of the Ministry of Commerce and Industry, applies to any product designed or clearly intended for use in play by children under 14 years of age. Such toys must conform to the listed Indian Standards and bear the Standard Mark under a licence from BIS, the Bureau of Indian Standards, which is also the certifying and enforcement authority. Goods meant for export are outside the Order.</p><p><b>The standards.</b> BIS lists 7 Indian Standards in the Order: mechanical and physical properties, flammability, migration of certain elements such as cadmium, mercury and selenium, swings and slides and other activity toys, finger paints, certain phthalate esters, and the safety of electric toys. The latest version of each, with its amendments, applies from the date BIS notifies it.</p><p><b>How certification works.</b> BIS's circular of 16 Sep 2020 to its offices sets out the process. A maker applies under one primary standard, mechanical and physical safety for a non-electric toy or electric-toy safety for an electric one, and samples are then tested against every standard that applies. Because makers produce many models, BIS's grouping guidelines put toys into 7 categories and 146 sub-categories by age and purpose; one model can be tested for a series of similar models. Because small makers said in-house labs would be hard to set up, BIS allows tests to be subcontracted to recognised labs, except the mechanical and physical tests and 3 of the 13 requirements of the electric-toy standard.</p><p><b>Enforcement.</b> BIS says it carries out factory and market surveillance and raids on shops selling toys without the ISI mark. Up to January 2023 it had tested nearly 2500 samples, around 83% of which met the standards; around 17% failed on constructional and labelling requirements, and the makers were asked to correct them.</p><p><b>Schemes and taxes.</b> FinLit's scheme table names no central scheme for this group's industry. K V Toys' annual report names the National Action Plan for Toys, One District One Product and Toycathon as government initiatives, but DPIIT's own pages could not be read for this report, so their terms and amounts are not given. The GST rates and customs duties that apply to toys, sports goods and cards are not given either: the official tax pages were not read for this report, and FinLit gives a rate only from an official source.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"https://bis.gov.in/wp-content/uploads/2020/03/Toy_QC_order.pdf\">Toys (Quality Control) Order, 2020</a> (S.O. 853(E))</td><td>25 Feb 2020</td><td>Makers, importers and sellers of toys for children under 14</td></tr><tr><td>Order's stated start</td><td>1 Sep 2020</td><td>As written in the Order</td></tr><tr><td>In effect, as BIS states</td><td>1 Jan 2021</td><td>BIS's blog of 30 Apr 2023</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf\">BIS circular on toy certification</a></td><td>16 Sep 2020</td><td>Applicants for a BIS toy licence</td></tr><tr><td>BIS surveillance and raids</td><td>To Jan 2023</td><td>Licensed makers and shops selling unmarked toys</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 424
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Across the 2 companies worth ₹100 Cr or more the median price to book is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×; OK Play India trades at <span class=\"lv\" data-lv=\"c:526415:pe_ttm:1\">32.8</span>× its last four quarters' profit and Cosco at <span class=\"lv\" data-lv=\"c:530545:pe_ttm:1\">21.3</span>× (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>).",
+   "body_html": "<p>Valuation here rests on very few companies and short records, so it describes, never judges. FinLit's P/E is the market value over the last four quarters' net profit, from its stored results. Neither of the 2 companies worth ₹100 Cr or more has four stored quarters, so there is no median P/E for the group. Of the others, OK Play India and Cosco (India) have a P/E; Archies and Olympic Cards made losses over their last four quarters, so they have none.</p><p><b>P/E and P/B.</b> OK Play India trades at <span class=\"lv\" data-lv=\"c:526415:pe_ttm:1\">32.8</span>× its last four quarters' profit of ₹3.02 Cr, and Cosco (India) at <span class=\"lv\" data-lv=\"c:530545:pe_ttm:1\">21.3</span>× its ₹3.36 Cr (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). On book value, K V Toys trades at <span class=\"lv\" data-lv=\"c:544641:pb:2\">3.84</span>×, Striders Impex at <span class=\"lv\" data-lv=\"c:STRIDERS:pb:2\">1.90</span>×, Cosco at <span class=\"lv\" data-lv=\"c:530545:pb:2\">1.39</span>×, OK Play India at <span class=\"lv\" data-lv=\"c:526415:pb:2\">0.61</span>× and Archies at <span class=\"lv\" data-lv=\"c:ARCHIES:pb:2\">0.28</span>×; the median of the 2 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×. No company pays a dividend: each one's dividend yield is 0.0% in FinLit's data.</p><p><b>Against their own returns.</b> The companies with the higher ROE trade at the higher multiples of book: K V Toys' ROE is 15.97% and Striders Impex's 10.44%, against OK Play India's 1.83% and Archies' −5.98%. Olympic Cards is the exception, because its book is nearly used up by losses. FinLit holds no history of the group's own P/E, so the multiples are not set against past years.</p><p><b>Price moves.</b> OK Play India's share price moved <span class=\"lv\" data-lv=\"c:526415:return_1y:1s\">−66.8</span>% over the year, <span class=\"lv\" data-lv=\"c:526415:ret_6m:1s\">−36.3</span>% over six months and <span class=\"lv\" data-lv=\"c:526415:ret_3m:1s\">−14.5</span>% over three; it is <span class=\"lv\" data-lv=\"c:526415:pct_from_high:1\">68.3</span>% below its 52-week high. Archies moved <span class=\"lv\" data-lv=\"c:ARCHIES:return_1y:1s\">−45.2</span>% over the year and Cosco <span class=\"lv\" data-lv=\"c:530545:return_1y:1s\">−17.3</span>%. K V Toys moved <span class=\"lv\" data-lv=\"c:544641:return_1y:1s\">−4.3</span>% over the year and <span class=\"lv\" data-lv=\"c:544641:ret_6m:1s\">+17.3</span>% over six months, and Striders Impex <span class=\"lv\" data-lv=\"c:STRIDERS:ret_3m:1s\">+3.3</span>% over three months; Striders Impex has no one-year price record in FinLit's data (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>).</p><p><b>Index and breadth.</b> Of the 2 companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> has a one-year price record, and <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell over the year to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. No index tracks the sub-industry.</p><p><b>Ownership.</b> Promoters hold most of the four companies with filings for both Jun 2026 and Sep 2026. At Sep 2026 they held 74.98% of Cosco (India), 61.47% of Archies, 60.77% of Olympic Cards and 46.36% of OK Play India. OK Play India's promoters' share fell 1.11 points in the quarter, and 55.53% of their shares were pledged, up from 51.92%. Archies' promoters added 0.44 points and foreign institutions took 0.07%. Domestic institutions held 0.22% of Archies and 0.02% of OK Play India. Weighted by value, promoters held 58.91% of the four at Sep 2026, against 59.37% at Jun 2026. K V Toys and Striders Impex have no June 2026 filing in FinLit's data.</p><p><b>Fund flows.</b> NSDL reports foreign portfolio investment by sector only, so these are the figures of the whole Consumer Durables sector, not of Leisure Products: foreign investors sold a net ₹661 Cr of its shares over the six fortnights from 16–30 Sep 2026 to 1–15 Dec 2026, buying in 2 and selling in 4, and held ₹1,92,633 Cr at 15 Dec 2026. No official source reports domestic institutions' flows by sector.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 23 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:pb:2\">3.84</span>×</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:return_1y:1s\">−4.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:ret_6m:1s\">+17.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544641:pct_from_high:1\">7.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STRIDERS:pb:2\">1.90</span>×</td><td class=\"kd-r\">10.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STRIDERS:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STRIDERS:ret_6m:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STRIDERS:pct_from_high:1\">32.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:pe_ttm:1\">32.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:pb:2\">0.61</span>×</td><td class=\"kd-r\">1.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:return_1y:1s\">−66.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:ret_6m:1s\">−36.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526415:pct_from_high:1\">68.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:pe_ttm:1\">21.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:pb:2\">1.39</span>×</td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:return_1y:1s\">−17.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:ret_6m:1s\">−16.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530545:pct_from_high:1\">33.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:pb:2\">0.28</span>×</td><td class=\"kd-r\">−6.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:return_1y:1s\">−45.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:ret_6m:1s\">−31.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARCHIES:pct_from_high:1\">46.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:pb:2\">4.25</span>×</td><td class=\"kd-r\">−24.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:return_1y:1s\">−6.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:ret_6m:1s\">−7.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:534190:pct_from_high:1\">27.4</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding, Sep 2026 (% of shares)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Change in quarter</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Pledged (% of promoter shares)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India)</a></td><td class=\"kd-r\">74.98</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies</a></td><td class=\"kd-r\">61.47</td><td class=\"kd-r\">+0.44</td><td class=\"kd-r\">0.07</td><td class=\"kd-r\">0.22</td><td class=\"kd-r\">0.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards</a></td><td class=\"kd-r\">60.77</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.0</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India</a></td><td class=\"kd-r\">46.36</td><td class=\"kd-r\">−1.11</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">0.02</td><td class=\"kd-r\">55.53</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 540
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Debt and stock carry the largest risks: Olympic Cards' debt is 13.09 times its equity, Archies holds 428 days of inventory, and 55.53% of OK Play India's promoter shares were pledged at Sep 2026.",
+   "body_html": "<h3>Working capital and cash</h3><p>Stock and receivables take most of the capital, and when sales slow the cash does not come back. Archies' inventory days reached 428 in FY26 and Olympic Cards' 696. K V Toys and Striders Impex grew with negative operating cash flow, ₹−14.0 Cr and ₹−11.4 Cr in FY26, and Striders Impex's customers took 155 days to pay. K V Toys names working capital intensity as its first risk in its FY26 annual report. Most exposed: Archies, Olympic Cards and the two new listings.</p><h3>Debt and interest</h3><p>Thin margins leave little room for interest. Cosco's finance costs of ₹4.8 Cr in FY26 were larger than its net profit, and its debt to equity is 1.04. OK Play India's borrowings of ₹110.0 Cr cost ₹11.7 Cr in FY26. Olympic Cards' debt to equity of 13.09 reflects equity of ₹1.1 Cr after losses. The RBI's repo rate was 6.0% on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, up 0.75 points from 5.25% at the end of 2025, so borrowing has become dearer over the year. Most exposed: Olympic Cards, Cosco and OK Play India.</p><h3>Shrinking card and gift demand</h3><p>The two card makers have been shrinking. Archies' revenue fell from ₹86 Cr in FY23 to ₹56 Cr in FY26 and its operating margin turned negative at −3.2%; Olympic Cards has made an operating loss in every year FinLit holds. Archies' Jul–Sep 2026 revenue was 32.5% lower than a year earlier. FinLit's data does not say why. Most exposed: Archies and Olympic Cards.</p><h3>Rules, imports and the rupee</h3><p>The toy quality order requires a BIS licence and testing, and BIS's checks to January 2023 found around 17% of samples failing some requirements; a failed sample means corrective action for the maker. Materials and parts bought abroad cost more when the rupee falls: it was at ₹92.65 to the US dollar on 22 Dec 2026, 2.8% weaker than at the end of 2025, on FBIL's reference rate. None of the companies' import share is in FinLit's data. Most exposed, by the rules: the toy makers, K V Toys and OK Play India.</p><h3>Small size, pledges and thin data</h3><p>Every company here is small, so a single bad quarter moves its results and its price far. OK Play India's share price moved <span class=\"lv\" data-lv=\"c:526415:return_1y:1s\">−66.8</span>% over the year (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>), and 55.53% of its promoters' shares were pledged at Sep 2026, up from 51.92%; a pledge can force a sale of shares if the price falls. FinLit's Quick view lists small size and volatile results as a risk. FinLit's data is also thin: two companies have no stored quarters, so problems there show only once a year. Most exposed: OK Play India, K V Toys and Striders Impex.</p><p><b>Currency and rates in short.</b> Rupee per US dollar: ₹92.65 on 22 Dec 2026 against ₹90.09 on 31 Dec 2025 (FBIL). Repo rate: 6.0% against 5.25%. Bank credit growth was 20.3% in the year to 30 Nov 2026, RBI figures show. These touch the companies through imported materials and their short-term borrowing, whose amounts are in the balance sheet section.</p><p><b>Sustainability disclosures.</b> FinLit does not yet hold any of the six companies' Business Responsibility and Sustainability Reports (BRSR), the sustainability disclosure SEBI requires of the largest listed companies, nor their emissions, energy, water, waste or safety measures, so none is given with its year. The toy order's limits on cadmium, mercury, selenium and certain phthalates in toys are product-safety rules, not the companies' own reported measures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 580
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: the Oct–Dec 2026 results of OK Play India, Cosco and Archies, due by 14 Feb 2027; K V Toys' and Striders Impex's next statements; and OK Play India's pledged share, 55.53% at Sep 2026.",
+   "body_html": "<p>The numbers that will show where this group is heading are its results, its working capital and its ownership filings, and the dates are the regular ones of the listing calendar. Nothing here is a forecast.</p><p><b>Results.</b> The Oct–Dec 2026 quarter comes next for OK Play India, Cosco (India) and Archies, due by 14 Feb 2027. Olympic Cards' Jul–Sep 2026 quarter is not yet in FinLit's store. K V Toys and Striders Impex have yearly statements only in FinLit's data; their next figures will show whether operating cash flow, ₹−14.0 Cr and ₹−11.4 Cr in FY26, has turned.</p><p><b>Balance sheets.</b> Inventory days at Archies (428 in FY26) and Olympic Cards (696), OK Play India's borrowings (₹110.0 Cr at 31 Mar 2026) and Cosco's interest against its profit are the lines to read in the next yearly statements.</p><p><b>Ownership and insiders.</b> The Dec 2026 shareholding filings will show whether OK Play India's pledged share, 55.53% at Sep 2026, has moved, and give K V Toys' and Striders Impex's holders for two quarters. Insider and substantial-acquisition (SAST) disclosures are not yet in FinLit's data, so no promoter buying or selling beyond the quarterly filings is shown.</p><p><b>Rules.</b> Any new BIS notification of a revised toy standard applies from the date BIS notifies it, under the toy order.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results of OK Play India, Cosco, Archies</td><td>Revenue and margins after Jul–Sep 2026</td><td>By 14 Feb 2027</td></tr><tr><td>Olympic Cards' Jul–Sep 2026 results</td><td>Not yet in FinLit's store</td><td>When stored</td></tr><tr><td>K V Toys' and Striders Impex's next statements</td><td>Operating cash flow after ₹−14.0 Cr and ₹−11.4 Cr in FY26</td><td>Their next filings</td></tr><tr><td>Dec 2026 shareholding filings</td><td>OK Play India's pledge (55.53% at Sep 2026)</td><td>Quarterly</td></tr><tr><td>BIS toy standard notifications</td><td>Revised standards apply from notification</td><td>As BIS notifies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 215
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "All six companies are profiled, largest first: K V Toys at ₹210 Cr down to Olympic Cards at ₹<span class=\"lv\" data-lv=\"c:534190:market_cap:0\">4</span> Cr (prices of 23 Dec 2026); no unlisted company has figures in an allowed source.",
+   "body_html": "<p>The sub-industry is small enough to profile every listed company. The snapshots run largest first by value; no unlisted company follows, because none has figures in a source allowed for this report. Each snapshot says what the company makes, as the Quick view or the company itself states it, then its latest results on FinLit's stored basis, standalone where marked, its balance sheet's main feature, and its value, multiples and price move on the day of this report's figures.</p><h3>K V Toys India</h3><p>K V Toys manufactures, brands and distributes impulse toys, its FY26 annual report says, across plastic moulded, electronic, DIY, board-game and STEM toys, under its brands QUCO and ZOZO, through contract makers. It listed on the BSE SME platform during FY26. Its FY26 revenue was ₹175 Cr, operating margin 7.2% and net profit ₹9 Cr, but operating cash flow was ₹−14.0 Cr, funded by ₹25.1 Cr of financing. It is worth ₹<span class=\"lv\" data-lv=\"c:544641:market_cap:0\">210</span> Cr, trades at <span class=\"lv\" data-lv=\"c:544641:pb:2\">3.84</span>× book, has an ROE of 15.97% and moved <span class=\"lv\" data-lv=\"c:544641:return_1y:1s\">−4.3</span>% over the year (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). FinLit holds no stored quarters for it. <a class=\"kd-lk2\" href=\"/stocks/544641\">K V Toys India company report</a></p><h3>Striders Impex</h3><p>Striders Impex's business is not described in FinLit's Quick view or in a source allowed for this report, so this snapshot gives only its figures. Its revenue was ₹75 Cr in FY26, against ₹62 Cr in FY25, and its net profit ₹6 Cr, against ₹8 Cr; its FY26 operating margin was 12.6%. Shareholders' funds rose from ₹15.1 Cr to ₹53.8 Cr in FY26, while operating cash flow was ₹−11.4 Cr and receivable days 155. It is worth ₹<span class=\"lv\" data-lv=\"c:STRIDERS:market_cap:0\">102</span> Cr, trades at <span class=\"lv\" data-lv=\"c:STRIDERS:pb:2\">1.90</span>× book and has an ROCE of 16.78% (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). It has no stored quarters and no one-year price record in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/STRIDERS\">Striders Impex company report</a></p><h3>OK Play India</h3><p>OK Play India makes plastic toys and moulded products, FinLit's Quick view says; its site adds school furniture, outdoor playground equipment and automotive components. Its Jul–Sep 2026 revenue rose 15.2% to ₹44.8 Cr with an operating margin of 13.3%, but it made a net loss of ₹2.2 Cr. Its FY26 revenue was ₹198 Cr. It carries borrowings of ₹110.0 Cr, and 55.53% of its promoters' shares were pledged at Sep 2026. It is worth ₹<span class=\"lv\" data-lv=\"c:526415:market_cap:0\">99</span> Cr, trades at <span class=\"lv\" data-lv=\"c:526415:pe_ttm:1\">32.8</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:526415:pb:2\">0.61</span>× book, and moved <span class=\"lv\" data-lv=\"c:526415:return_1y:1s\">−66.8</span>% over the year (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/526415\">OK Play India company report</a></p><h3>Cosco (India)</h3><p>Cosco (India) sells sports goods, FinLit's Quick view says; its site lists balls, rackets, cricket and table-tennis gear and fitness machines under the Cosco brand and international brands it represents, and says the company was listed on the BSE in 1994. On its standalone statements, Jul–Sep 2026 revenue rose 37.8% to ₹51.4 Cr and it earned ₹0.8 Cr against a loss of ₹1.4 Cr. Its finance costs of ₹4.8 Cr in FY26 exceeded its net profit, and its debt to equity is 1.04. It is worth ₹<span class=\"lv\" data-lv=\"c:530545:market_cap:0\">71</span> Cr, trades at <span class=\"lv\" data-lv=\"c:530545:pe_ttm:1\">21.3</span>× earnings and <span class=\"lv\" data-lv=\"c:530545:pb:2\">1.39</span>× book, and moved <span class=\"lv\" data-lv=\"c:530545:return_1y:1s\">−17.3</span>% over the year (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/530545\">Cosco (India) company report</a></p><h3>Archies</h3><p>Archies makes greeting cards and gifts, FinLit's Quick view says, and its own site sells cards, gifts, soft toys, flowers, cakes and personalised gifts online. On its standalone statements, revenue fell 32.5% to ₹12.4 Cr in Jul–Sep 2026 and it lost ₹1.6 Cr; its FY26 revenue of ₹56 Cr was the lowest of the five years FinLit holds, against ₹86 Cr in FY23. Its inventory of ₹65.8 Cr equalled 428 days in FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:ARCHIES:market_cap:0\">34</span> Cr, trades at <span class=\"lv\" data-lv=\"c:ARCHIES:pb:2\">0.28</span>× book, has no P/E because of losses and moved <span class=\"lv\" data-lv=\"c:ARCHIES:return_1y:1s\">−45.2</span>% over the year (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/ARCHIES\">Archies company report</a></p><h3>Olympic Cards</h3><p>Olympic Cards makes greeting cards and gifts, FinLit's Quick view says; its own site could not be read for this report. Its stored statements are standalone. Revenue was ₹10 Cr in FY26 and ₹2.5 Cr in Apr–Jun 2026, its latest stored quarter, with an operating loss in each of its five stored quarters. Losses have cut its shareholders' funds from ₹11.0 Cr in FY22 to ₹1.1 Cr in FY26, so borrowings of ₹13.8 Cr give a debt to equity of 13.09. Its inventory equalled 696 days of FY26 revenue. It is worth ₹<span class=\"lv\" data-lv=\"c:534190:market_cap:0\">4</span> Cr, trades at <span class=\"lv\" data-lv=\"c:534190:pb:2\">4.25</span>× book and moved <span class=\"lv\" data-lv=\"c:534190:return_1y:1s\">−6.4</span>% over the year (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/534190\">Olympic Cards company report</a></p><p><b>Mid-size and new listings.</b> The group has no mid-size companies in the usual sense: K V Toys, the largest, is worth ₹210 Cr (prices of 23 Dec 2026). The newest listing FinLit's sources date is K V Toys, which its annual report says listed on BSE's SME platform during FY26; Striders Impex's stored record also begins in FY25.</p><p><b>Unlisted players.</b> FinLit names no unlisted company here: no rating agency's site was open to this report, and the BIS and company pages read give no unlisted toy, sports-goods or card maker's figures. They will be added when an allowed source gives them.</p><p><b>How they compare.</b> The six fall into three pairs. The two toy makers differ in model: K V Toys runs on contract makers and ₹1.3 Cr of fixed assets, OK Play India on its own plants and ₹148.0 Cr of them, and OK Play India's operating margin, 12.4% in FY26, is wider than K V Toys' 7.2%, while its net profit, ₹3 Cr, was smaller than K V Toys' ₹9 Cr. The sports-goods and unnamed pair, Cosco (India) and Striders Impex, had FY26 revenue of ₹189 Cr and ₹75 Cr; Cosco turned cash into more than its profit every year, Striders Impex used ₹11.4 Cr of cash in FY26. The two card makers, Archies and Olympic Cards, are the ones in operating loss, with inventory of 428 and 696 days. On value, the two newest records, K V Toys and Striders Impex, are also the two largest (prices of 23 Dec 2026).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1010
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight common questions on the <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed leisure-products companies, the toy quality order, margins, working capital, debt and valuation, each answered with a figure.",
+   "body_html": "<details><summary>Which leisure-products companies are listed in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">6</span> in the sub-industry: K V Toys India, Striders Impex, OK Play India, Cosco (India), Archies and Olympic Cards, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0\">522</span> Cr together (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>). The Quick view describes them as toy, sports-goods and greeting-card makers.</p></details><details><summary>What does each company make?</summary><p>K V Toys and OK Play India make toys; OK Play India also makes school furniture, playground equipment and automotive components, its site says. Cosco (India) sells sports and fitness goods; Archies and Olympic Cards make greeting cards and gifts. Striders Impex's business is not described in a source allowed for this report; its FY26 revenue was ₹75 Cr.</p></details><details><summary>What is the toy quality control order?</summary><p>The Toys (Quality Control) Order, 2020, issued by DPIIT on 25 Feb 2020, requires every toy for children under 14 sold in India to meet 7 Indian Standards and carry the ISI mark under a BIS licence. BIS says it came into effect on 1 Jan 2021 and that around 83% of nearly 2500 toy samples it tested to January 2023 met the standards.</p></details><details><summary>Do imported toys need BIS certification?</summary><p>Yes: BIS writes that no one may make, import, sell or distribute toys that do not meet the Indian Standards and bear the ISI mark under a BIS licence. Goods meant for export are outside the Order. BIS's grouping guidelines put toys into 7 categories and 146 sub-categories for testing.</p></details><details><summary>How did the group do in Jul–Sep 2026?</summary><p>OK Play India, Cosco (India) and Archies, the three with five stored quarters, had revenue of ₹109 Cr, up 14.8%, and a combined loss of ₹3 Cr. Cosco grew 37.8% and turned profitable; Archies' revenue fell 32.5%.</p></details><details><summary>What margins do these companies earn?</summary><p>OK Play India's operating margin was 13.3% in Jul–Sep 2026, Cosco's 5.3% and Archies' −2.2%. In FY26, K V Toys' was 7.2%, Striders Impex's 12.6% and Olympic Cards' −21.3%.</p></details><details><summary>How much debt and stock do they carry?</summary><p>OK Play India's borrowings were ₹110.0 Cr at 31 Mar 2026 and Cosco's ₹61.5 Cr; Olympic Cards' debt is 13.09 times its equity. Archies held 428 days of inventory in FY26 and Olympic Cards 696.</p></details><details><summary>What are the companies' valuations?</summary><p>OK Play India trades at <span class=\"lv\" data-lv=\"c:526415:pe_ttm:1\">32.8</span>× its last four quarters' profit and Cosco at <span class=\"lv\" data-lv=\"c:530545:pe_ttm:1\">21.3</span>× (<span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>); the others have no P/E on FinLit's basis. The median price to book of the 2 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 417
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from quality control order and ISI mark to inventory days, cash conversion and price to book, explained in plain English.",
+   "body_html": "<dl><dt>Quality control order (QCO)</dt><dd>A government order under the BIS Act that makes a product's Indian Standard compulsory; the toy order is one.</dd><dt>ISI mark</dt><dd>The Standard Mark a product may carry only under a licence from BIS, the Bureau of Indian Standards.</dd><dt>OEM partner</dt><dd>A contract maker that produces goods to another company's designs, sold under that company's brand.</dd><dt>Operating margin</dt><dd>Operating profit, before interest, depreciation, other income and tax, as a share of revenue.</dd><dt>Inventory days</dt><dd>Inventory as a number of days of revenue: how long stock sits before it is sold.</dd><dt>Receivable days</dt><dd>Money owed by customers as a number of days of revenue.</dd><dt>Cash conversion</dt><dd>Operating cash flow as a share of net profit; negative when the business uses cash while reporting a profit.</dd><dt>Free cash flow</dt><dd>Operating cash flow less capital spending.</dd><dt>Promoter pledge</dt><dd>Promoter shares given as security for a loan; the lender can sell them if the loan is not repaid.</dd><dt>Price to earnings (P/E)</dt><dd>Market value over the last four quarters' net profit.</dd><dt>Price to book (P/B)</dt><dd>Market value over shareholders' funds in the balance sheet.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 184
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, results to Jul–Sep 2026 and statements to FY26; toy rules are from BIS's and DPIIT's published texts of 2020 to 2023; products from the companies' own sites.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 6 listed companies FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Leisure Products, in FinLit's data of 23 Dec 2026. Market value, P/E, P/B, dividend yield and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; returns are price changes without dividends. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. Medians cover the 2 companies worth ₹100 Cr or more, each over those with the figure; neither has four stored quarters, so there is no median P/E.</p><p><b>Results.</b> Revenue is revenue from operations; other income is shown apart. Net profit is consolidated net profit attributable to shareholders, the basis EPS is quoted on, except where FinLit holds only a company's standalone statements: Cosco (India), Archies and Olympic Cards, each marked standalone. The quarter's sums cover the three companies with all five quarters to Jul–Sep 2026, OK Play India, Cosco (India) and Archies; K V Toys and Striders Impex have yearly statements only, and Olympic Cards' stored quarters end in Apr–Jun 2026. No company was not stored: FinLit's store held every company's statements when the fact file was built. The years are April to March.</p><p><b>P/E.</b> FinLit's P/E is the market value over the last four quarters' net profit attributable to shareholders, worked out from its stored results so every company is on one basis. A company without four stored quarters or with a loss over them has none here; the P/E on its stock page may come from a data provider on its own date.</p><p><b>Worked-out lines.</b> Inventory days, receivable days, cash conversion, capital spending as a share of revenue and net debt (borrowings less cash) are FinLit's arithmetic on the companies' stored statements. OK Play India's stored receivables are 0.0 at 31 Mar 2026, so its FY26 receivable days are not shown.</p><p><b>Official figures.</b> The toy rules are from the text of the Toys (Quality Control) Order, 2020 as published on BIS's site, BIS's circular of 16 Sep 2020 on toy certification and BIS's blog of 30 Apr 2023, each downloaded and read on 23 Dec 2026 between 14:39 and 14:40 IST; each figure's page and exact words are kept in FinLit's source file for this report. DPIIT's own site reset the connection and was not used; no rating agency's site was used. Products are described from the companies' own sites and K V Toys' FY26 annual report, read on 23 Dec 2026, in words only; Olympic Cards' site could not be read, and no allowed source describes Striders Impex's business.</p><p><b>Unlisted players.</b> None is named, because no allowed source gives an unlisted company's figures; listed sums and medians are listed-only.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://bis.gov.in/wp-content/uploads/2020/03/Toy_QC_order.pdf\">DPIIT, Toys (Quality Control) Order, 2020</a>: Gazette of India S.O. 853(E), on BIS's site (order dated 25 Feb 2020)</li><li><a class=\"kd-lk2\" href=\"https://services.bis.gov.in/tmp/toys-ppt-bos-circular_3rf8_2020-09-16.pdf\">BIS</a>: circular CMD-2 on certification of safety of toys (16 Sep 2020)</li><li><a class=\"kd-lk2\" href=\"https://www.services.bis.gov.in/php/BIS_2.0/BISBlog/indian-standards-on-toys-ensuring-your-childs-safety/\">BIS</a>: Indian Standards on Toys, ensuring your child's safety (30 Apr 2023)</li><li><a class=\"kd-lk2\" href=\"https://kvtoys.com/wp-content/uploads/2026/08/Annual-Report.pdfsigned.pdf\">K V Toys India</a>: Annual Report 2025-26 (published Aug 2026; page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://okplay.in/pages/about-us\">OK Play India</a>: About us (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.cosco.in/about-us/brand-story\">Cosco (India)</a>: brand story and product range (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://archiesonline.com/pages/about\">Archies</a>: online store and about page (page read 23 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html\">NSDL</a>: FPI investment by sector, fortnight to 15 Dec 2026 (15 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.fbil.org.in\">FBIL</a> and <a class=\"kd-lk2\" href=\"https://www.rbi.org.in\">RBI</a>: rupee reference rate of 22 Dec 2026, repo rate of 23 Dec 2026 (page read 23 Dec 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; stored results to Jul–Sep 2026 and statements to FY26; shareholding filings to Sep 2026; FinLit's Quick view of 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; The sub-industry has 6 listed companies in FinLit's data of 23 Dec 2026, all profiled in full</li><li><b>Named mid-size companies:</b> The sub-industry has 6 listed companies in FinLit's data of 23 Dec 2026, all profiled in full, so there are no companies beyond the top 15 to name</li><li><b>Unlisted and foreign-owned players:</b> No source allowed for this report gives an unlisted toy, sports-goods or card maker's figures: rating agencies' sites were not open to it, and the BIS and company pages read name none with figures</li><li><b>Organised against unorganised:</b> No official page read for this report gives the organised or listed share of India's toy, sports-goods or card market</li><li><b>Market size and growth:</b> No official page read for this report gives the size or growth of India's toy, sports-goods or card market; DPIIT's own pages could not be read (the connection was reset)</li><li><b>Exports and imports:</b> Official trade data was not read for this report: commerce.gov.in is closed to FinLit's writers, DPIIT's site reset the connection, and DGCI&S data is not in FinLit's sources yet</li><li><b>Capacity and its use:</b> No company's installed capacity or utilisation is in FinLit's data, and its KPI registry does not cover Leisure Products yet (UPGRADE-PLAN layer L1a)</li><li><b>Raw materials and input costs:</b> FinLit holds no official price series for plastics or paper for this report, and the companies' stored statements do not split material costs</li><li><b>Energy, labour and logistics:</b> The companies' stored statements in FinLit's data do not split staff, power or freight costs, so their weight in the margins cannot be shown</li><li><b>Unit economics:</b> No company's volumes, units sold or price per product are in FinLit's data, so revenue or profit per unit is not given</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10); they reach the fact files with task #2082</li><li><b>Government schemes:</b> FinLit's scheme table names no central scheme for this group's industry, and the toy initiatives K V Toys names could not be read on DPIIT's own pages (the connection was reset)</li><li><b>Taxes and duties:</b> The GST and customs rates on toys, sports goods and cards were not read from an official page for this report (cbic-gst.gov.in is closed and cbic.gov.in fails TLS)</li><li><b>The world:</b> FinLit holds no global toy, sports-goods or paper price series and no foreign peer figures for this report; K V Toys names the China+1 shift only in words</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold any of the six companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the six companies' BRSR operating measures, so no emissions, energy, water, waste or safety figure is given with its year</li><li><b>Industry KPI table per company:</b> FinLit's KPI registry does not cover Leisure Products yet (UPGRADE-PLAN layer L1a), so no five-quarter KPI table can be shown; the KPIs and where FinLit stands are in the balance sheet section</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1137
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "the three with five stored quarters to Jul–Sep 2026, had revenue of ₹109 Cr"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Leisure products are the things people buy to play, exercise and celebrate with"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs from raw materials, mainly plastics for toys and sports goods and paper for cards"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of the sub-industry's value, and the six together"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "a very small part of it by value"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "OK Play India's revenue was ₹198 Cr in FY26"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Cosco (India)'s revenue was ₹189 Cr in FY26"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Cosco's revenue from operations, its sales, was ₹51.4 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The three companies' revenue was ₹109 Cr in Jul–Sep 2026"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Cosco (India) grew fastest, 37.8%"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "OK Play India's highest revenue in the five was Jan–Mar 2026"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "its operating cash flow was ₹−14.0 Cr in FY26"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "18.68% and 16.78%, on FinLit's figures"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share of their combined revenue rose"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "OK Play India's operating margin moved between 9.1% and 18.2%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "OK Play India's yearly operating margin rose from 14.3% in FY22"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "while its margin narrowed from 4.7% to 3.6%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "K V Toys runs on ₹1.3 Cr of fixed assets through contract makers"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "In FY26 they were 47 at K V Toys"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "OK Play India spent the most: ₹82.9 Cr in FY25"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "OK Play India carries the largest debt"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "OK Play India +15.2%, Cosco +37.8%, Archies −32.5% in Jul–Sep 2026"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "OK Play India's revenue jumped from"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "listed on the BSE SME platform during FY26"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The changes the companies describe are in selling and design rather than production"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Its text, published in the Gazette of India on 25 Feb 2020"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "OK Play India trades at"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "has a one-year price record, and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At Sep 2026 they held 74.98% of"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign investors sold a net ₹661 Cr"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Archies' inventory days reached 428"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "it was at ₹92.65 to the US dollar on 22 Dec 2026"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "The newest listing FinLit's sources date is K V Toys"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; The sub-industry has 6 listed companies in FinLit's data of 23 Dec 2026, all profiled in full"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 6 listed companies in FinLit's data of 23 Dec 2026, all profiled in full, so there are no companies beyond the top 15 to name"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No source allowed for this report gives an unlisted toy, sports-goods or card maker's figures: rating agencies' sites were not open to it, and the BIS and company pages read name none with figures"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official page read for this report gives the organised or listed share of India's toy, sports-goods or card market"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official page read for this report gives the size or growth of India's toy, sports-goods or card market; DPIIT's own pages could not be read (the connection was reset)"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "Official trade data was not read for this report: commerce.gov.in is closed to FinLit's writers, DPIIT's site reset the connection, and DGCI&S data is not in FinLit's sources yet"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "No company's installed capacity or utilisation is in FinLit's data, and its KPI registry does not cover Leisure Products yet (UPGRADE-PLAN layer L1a)"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit holds no official price series for plastics or paper for this report, and the companies' stored statements do not split material costs"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "The companies' stored statements in FinLit's data do not split staff, power or freight costs, so their weight in the margins cannot be shown"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "No company's volumes, units sold or price per product are in FinLit's data, so revenue or profit per unit is not given"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10); they reach the fact files with task #2082"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's scheme table names no central scheme for this group's industry, and the toy initiatives K V Toys names could not be read on DPIIT's own pages (the connection was reset)"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "The GST and customs rates on toys, sports goods and cards were not read from an official page for this report (cbic-gst.gov.in is closed and cbic.gov.in fails TLS)"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no global toy, sports-goods or paper price series and no foreign peer figures for this report; K V Toys names the China+1 shift only in words"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold any of the six companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the six companies' BRSR operating measures, so no emissions, energy, water, waste or safety figure is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Leisure Products yet (UPGRADE-PLAN layer L1a), so no five-quarter KPI table can be shown; the KPIs and where FinLit stands are in the balance sheet section"
+  }
+ },
+ "standard": 2
+}

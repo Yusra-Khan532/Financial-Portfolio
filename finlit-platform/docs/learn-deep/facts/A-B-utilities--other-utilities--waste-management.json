@@ -1,0 +1,5848 @@
+{
+ "doc_id": "A-B-utilities--other-utilities--waste-management",
+ "industry": "Other Utilities",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:18:18+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Waste Management",
+  "column": "basic_industry",
+  "value": "Waste Management",
+  "industry": "Other Utilities",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Waste Management",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "543595",
+    "name": "Ep Biocomposites Ltd",
+    "holders": {
+     "promoter": {
+      "from": 70.08,
+      "to": 70.08,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 29.92,
+      "to": 29.92,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "543997",
+    "name": "Organic Recycling Systems Ltd",
+    "holders": {
+     "promoter": {
+      "from": 15.07,
+      "to": 15.07,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 84.93,
+      "to": 84.93,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544199",
+    "name": "Gem Enviro Management Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544219",
+    "name": "Vvip Infratech Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "AWHCL",
+    "name": "Antony Waste Handling Cell Ltd",
+    "holders": {
+     "promoter": {
+      "from": 46.09,
+      "to": 46.09,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 13.08,
+      "to": 10.76,
+      "change": -2.32
+     },
+     "dii": {
+      "from": 3.38,
+      "to": 3.38,
+      "change": 0.0
+     },
+     "public": {
+      "from": 37.43,
+      "to": 39.76,
+      "change": 2.33
+     },
+     "pledge": {
+      "from": 0.23,
+      "to": 0.23,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CEWATER",
+    "name": "Concord Enviro Systems Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "ECORECO",
+    "name": "Eco Recycling Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "EFFWA",
+    "name": "Effwa Infra & Research Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.03,
+      "to": 73.03,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 3.51,
+      "to": 3.23,
+      "change": -0.28
+     },
+     "public": {
+      "from": 23.45,
+      "to": 23.73,
+      "change": 0.28
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "EMSLIMITED",
+    "name": "EMS Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 21.95,
+      "to": 20.83,
+      "change": -1.12
+     }
+    }
+   },
+   {
+    "symbol": "GREENLEAF",
+    "name": "Greenleaf Envirotech Ltd",
+    "holders": {
+     "promoter": {
+      "from": 56.37,
+      "to": 56.37,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.07,
+      "to": 0.07,
+      "change": 0.0
+     },
+     "public": {
+      "from": 43.56,
+      "to": 43.56,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "HIGREEN",
+    "name": "Hi-Green Carbon Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.92,
+      "to": 71.97,
+      "change": 0.05
+     },
+     "fii": {
+      "from": 0.23,
+      "to": 0.16,
+      "change": -0.07
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.13,
+      "change": 0.13
+     },
+     "public": {
+      "from": 27.85,
+      "to": 27.74,
+      "change": -0.11
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2023 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "NAMOEWASTE",
+    "name": "Namo EWaste Management Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "RACE",
+    "name": "Race Eco Chain Ltd",
+    "holders": {
+     "promoter": {
+      "from": 44.79,
+      "to": 44.79,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.58,
+      "to": 0.0,
+      "change": -0.58
+     },
+     "public": {
+      "from": 54.62,
+      "to": 55.2,
+      "change": 0.58
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 100.0,
+      "change": 100.0
+     }
+    }
+   },
+   {
+    "symbol": "SFCTECH",
+    "name": "SFC Environmental Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "URBAN",
+    "name": "Urban Enviro Waste Management Ltd",
+    "holders": {
+     "promoter": {
+      "from": 51.19,
+      "to": 51.19,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.07,
+      "to": 0.07,
+      "change": 0.0
+     },
+     "public": {
+      "from": 48.74,
+      "to": 48.74,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Mar 2024 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "ZTECH",
+    "name": "Z-Tech (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.54,
+      "to": 52.05,
+      "change": -1.49
+     },
+     "fii": {
+      "from": 4.47,
+      "to": 4.34,
+      "change": -0.13
+     },
+     "dii": {
+      "from": 0.37,
+      "to": 0.61,
+      "change": 0.24
+     },
+     "public": {
+      "from": 41.63,
+      "to": 43.0,
+      "change": 1.37
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 9,
+    "rose": 1,
+    "fell": 1,
+    "held": 7,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 9,
+    "rose": 0,
+    "fell": 3,
+    "held": 6,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 9,
+    "rose": 2,
+    "fell": 2,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 9,
+    "rose": 4,
+    "fell": 1,
+    "held": 4,
+    "medianChange": 0.0,
+    "noData": 7
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 1,
+    "fell": 1,
+    "held": 3,
+    "medianChange": 0.0,
+    "noData": 11,
+    "withPledge": 3,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": 20.83,
+    "largest": [
+     {
+      "symbol": "RACE",
+      "name": "Race Eco Chain Ltd",
+      "pledgedPctOfPromoterShares": 100.0
+     },
+     {
+      "symbol": "EMSLIMITED",
+      "name": "EMS Ltd",
+      "pledgedPctOfPromoterShares": 20.83
+     },
+     {
+      "symbol": "AWHCL",
+      "name": "Antony Waste Handling Cell Ltd",
+      "pledgedPctOfPromoterShares": 0.23
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 52.84,
+    "to": 52.6,
+    "change": -0.25,
+    "companies": 9
+   },
+   "fii": {
+    "from": 4.72,
+    "to": 4.0,
+    "change": -0.73,
+    "companies": 9
+   },
+   "dii": {
+    "from": 1.9,
+    "to": 1.86,
+    "change": -0.04,
+    "companies": 9
+   },
+   "public": {
+    "from": 40.53,
+    "to": 41.55,
+    "change": 1.02,
+    "companies": 9
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Utilities": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -4.0,
+      "equityHoldingsCr": 2467.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": -52.0,
+      "equityHoldingsCr": 2443.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 15.0,
+      "equityHoldingsCr": 2823.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -27.0,
+      "equityHoldingsCr": 2529.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -34.0,
+      "equityHoldingsCr": 2725.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -33.0,
+      "equityHoldingsCr": 2971.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -135.0,
+    "netCrSumText": "−135",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 1,
+    "soldIn": 5,
+    "holdingsCrLatest": 2467.0,
+    "holdingsChangeCr": -504.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Utilities sector, of which Waste Management is a part; never quote them as Waste Management's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "unlisted": {
+  "doc_id": "A-B-utilities--other-utilities--waste-management",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "timarpur",
+    "name": "Timarpur-Okhla Waste Management Company Ltd",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+    "what": "Runs a municipal solid waste processing plant with a 20.89 MW power plant at Okhla, New Delhi, under a 25-year build, own, operate and transfer contract with the NDMC and SDMC; commercial operation from 2012 (CareEdge rationale of 31 Aug 2026, which classes it under power generation).",
+    "aliases": [
+     "TOWMCL",
+     "Timarpur-Okhla"
+    ],
+    "site": null
+   },
+   {
+    "key": "tehkhand",
+    "name": "Tehkhand Waste to Electricity Project Ltd",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+    "what": "Runs a 25 MW waste-to-energy plant at Tehkhand, Delhi, selling its power under 25-year agreements to Delhi's distribution companies and the NDMC; commercial operation from 26 Jan 2023 (CareEdge rationale of 18 Mar 2026, which classes it under power generation).",
+    "aliases": [
+     "TWEPL",
+     "Tehkhand WtE"
+    ],
+    "site": null
+   },
+   {
+    "key": "jvizag",
+    "name": "Jindal Urban Waste Management (Visakhapatnam) Ltd",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+    "what": "Runs a 15 MW waste-to-energy plant at Visakhapatnam, Andhra Pradesh, selling all its power to APEPDCL; commercial operation from 23 Feb 2022 (CareEdge rationale of 11 Mar 2026, which classes it under power generation).",
+    "aliases": [
+     "JUWMVL"
+    ],
+    "site": null
+   },
+   {
+    "key": "jahmedabad",
+    "name": "Jindal Urban Waste Management (Ahmedabad) Ltd",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "JITF Urban Infrastructure Ltd (JUIL), held through JITF Urban Infrastructure Services Ltd by the listed JITF Infralogistics Ltd (P.R. Jindal group)",
+    "what": "Runs a 15 MW waste-to-energy plant at Shahwadi, Ahmedabad, with 30-year waste supply from the Ahmedabad Municipal Corporation and 20-year power agreements with GUVNL and Torrent Power; commercial operation from 13 Oct 2024 (CareEdge rationale of 3 Jun 2026, which classes it under power generation).",
+    "aliases": [
+     "JUWMAL"
+    ],
+    "site": null
+   },
+   {
+    "key": "eastdelhi",
+    "name": "East Delhi Waste Processing Company Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "private"
+    ],
+    "parent": "EverEnviro Resource Management Pvt Ltd (73.98%)",
+    "what": "Runs a 12 MW waste-to-energy plant at Ghazipur, Delhi, with a 25-year waste supply agreement with the MCD; commercial operation from April 2017 (CareEdge rationale of 9 Jan 2026, which classes it under power generation).",
+    "aliases": [
+     "EDWPCPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "uttardilli",
+    "name": "Uttar Dilli C&D Waste Recycling Pvt Ltd",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Ever Enviro Resource Management Pvt Ltd (Ever Enviro group)",
+    "what": "Collects, transports and processes construction and demolition waste in Delhi under a 15-year concession with the NDMC; commissioned on 30 Jun 2023 (CareEdge rationale of 9 Feb 2026).",
+    "aliases": [
+     "UDWRPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "timarpur",
+    "measure": "revenue",
+    "label": "Total operating income, FY26 (₹68.54 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 68.54,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 75.38 68.54"
+   },
+   {
+    "company": "timarpur",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹75.38 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 75.38,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 75.38 68.54"
+   },
+   {
+    "company": "timarpur",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY26 (₹30.90 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 30.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 39.38 30.90"
+   },
+   {
+    "company": "timarpur",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹4.86 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4.86,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) 10.74 4.86"
+   },
+   {
+    "company": "timarpur",
+    "measure": "capacity",
+    "label": "Power plant capacity at Okhla (20.89 MW) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 20.89,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 4,
+    "quote": "integrated with a 20.89-MW power"
+   },
+   {
+    "company": "timarpur",
+    "measure": "plf",
+    "label": "Plant load factor, FY26 (88%) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 88,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 1,
+    "quote": "dip in plant load factor (PLF) to 88% (PY: 92.70%)"
+   },
+   {
+    "company": "timarpur",
+    "measure": "waste_input",
+    "label": "Projected daily municipal solid waste requirement (1,950 tonnes) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1950,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 2,
+    "quote": "The projected daily requirement of MSW would be 1,950 tonnes"
+   },
+   {
+    "company": "timarpur",
+    "measure": "tariff",
+    "label": "Tariff under its BRPL agreement, FY26 (₹3.09 per unit) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3.09,
+    "unit": "rupees per unit",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608130829_Timarpur-Okhla_Waste_Management_Company_Limited.pdf",
+    "page": 2,
+    "quote": "tariff for FY26 stands at ₹3.09 per unit"
+   },
+   {
+    "company": "timarpur",
+    "measure": "capex",
+    "label": "Estimated cost of the 17 MW Timarpur expansion (about ₹380 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY28",
+    "period_end": "2028-04-01",
+    "value": 380,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 2,
+    "quote": "total cost for Timarpur will be ~₹380 crore"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹93.29 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 93.29,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 90.05 93.29 82.37"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "revenue",
+    "label": "Total operating income, Apr–Dec 2025 (₹82.37 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 82.37,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 90.05 93.29 82.37"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (₹57.63 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 57.63,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 60.70 57.63 65.30"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹15.18 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15.18,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 11.97 15.18 NA"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "plf",
+    "label": "Average plant load factor, FY25 (95.50%) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 95.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 2,
+    "quote": "The plant’s average PLF was 95.50% in"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "tariff",
+    "label": "Levelised tariff for 25 years (₹5.13 per kWh) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-18",
+    "value": 5.13,
+    "unit": "rupees per kWh",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 2,
+    "quote": "levelised tariff of ₹5.13 per KWH for 25 years"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "capex",
+    "label": "Project cost of the 25 MW plant (about ₹460 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY23",
+    "period_end": "2023-01-26",
+    "value": 460,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 3,
+    "quote": "The project cost was ~₹460 crore and achieved COD on January 26, 2023"
+   },
+   {
+    "company": "jvizag",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹71.84 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 71.84,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 67.99 71.84 50.81"
+   },
+   {
+    "company": "jvizag",
+    "measure": "revenue",
+    "label": "Total operating income, Apr–Dec 2025 (₹50.81 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 50.81,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 67.99 71.84 50.81"
+   },
+   {
+    "company": "jvizag",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (₹46.37 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 46.37,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT 49.80 46.37 25.32"
+   },
+   {
+    "company": "jvizag",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (₹15.44 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 15.44,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 11.83 15.44 NA"
+   },
+   {
+    "company": "jvizag",
+    "measure": "capex",
+    "label": "Project cost after escalation (about ₹359 Cr, against about ₹220 Cr estimated) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY22",
+    "period_end": "2022-02-23",
+    "value": 359,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120324_Jindal_Urban_Waste_Management_(Visakhapatnam)_Limited.pdf",
+    "page": 3,
+    "quote": "to ~₹359 crore. The project achieved COD on February 23, 2022"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "revenue",
+    "label": "Total operating income, FY26 (₹66.69 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 66.69,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 0.13 25.89 66.69"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹25.89 Cr, part year) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 25.89,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 0.13 25.89 66.69"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY26 (₹47.49 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 47.49,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* -0.62 15.07 47.49"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹11.10 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 11.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) 0.20 0.56 11.10"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "plf",
+    "label": "Plant load factor, FY26 (about 82%) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 82,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 1,
+    "quote": "increasing to ~82% in FY26 against ~78.79% from October 2024 to April 2025"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "tariff",
+    "label": "Tariff under its 20-year power agreements (₹7.07 per kWh) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-06-03",
+    "value": 7.07,
+    "unit": "rupees per kWh",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 2,
+    "quote": "at a tariff of ₹7.07/KwH for 20 years"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "waste_input",
+    "label": "Unsegregated waste supplied free to the site each day (1,000 tonnes) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-06-03",
+    "value": 1000,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 2,
+    "quote": "provide 1000 tonnes unsegregated waste per day directly to the site at no cost to the company"
+   },
+   {
+    "company": "eastdelhi",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹39.62 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 39.62,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 32.64 39.62 26.73"
+   },
+   {
+    "company": "eastdelhi",
+    "measure": "revenue",
+    "label": "Total operating income, Apr–Sep 2025 (₹26.73 Cr, unaudited) (read 22 Dec 2026 04:28 IST)",
+    "period": "H1FY26",
+    "period_end": "2025-09-30",
+    "value": 26.73,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 32.64 39.62 26.73"
+   },
+   {
+    "company": "eastdelhi",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (₹12.08 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12.08,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+    "page": 4,
+    "quote": "PBILDT 9.31 12.08 15.09"
+   },
+   {
+    "company": "eastdelhi",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (a loss of ₹6.68 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -6.68,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+    "page": 4,
+    "quote": "Profit after tax (PAT) -5.26 -6.68 NA"
+   },
+   {
+    "company": "eastdelhi",
+    "measure": "plf",
+    "label": "Plant load factor, FY25 (68.59%) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 68.59,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+    "page": 1,
+    "quote": "Generation further improved to a PLF of 68.59% in FY25"
+   },
+   {
+    "company": "eastdelhi",
+    "measure": "capacity",
+    "label": "Waste-to-energy plant capacity at Ghazipur (12 MW) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY26",
+    "period_end": "2026-01-09",
+    "value": 12,
+    "unit": "MW",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601130127_East_Delhi_Waste_Processing_Company_Private_Limited.pdf",
+    "page": 4,
+    "quote": "establishing and operating a 12MW WtE"
+   },
+   {
+    "company": "uttardilli",
+    "measure": "revenue",
+    "label": "Total operating income, FY25 (₹9.53 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 9.53,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 15.82 9.53 10.97"
+   },
+   {
+    "company": "uttardilli",
+    "measure": "operating_profit",
+    "label": "PBILDT, FY25 (a loss of ₹1.50 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -1.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PBILDT* -1.99 -1.50 2.40"
+   },
+   {
+    "company": "uttardilli",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY25 (a loss of ₹7.95 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -7.95,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Profit after tax (PAT) -6.33 -7.95 -"
+   },
+   {
+    "company": "uttardilli",
+    "measure": "waste_input",
+    "label": "Construction and demolition waste collected, FY25 (722 tonnes a day) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 722,
+    "unit": "tonnes a day",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202602120255_Uttar_Dilli_C%26D_Waste_Recycling_Private_Limited.pdf",
+    "page": 1,
+    "quote": "total waste collection of 722 tonne per day (TPD)"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "debt_repaid",
+    "label": "Debt repaid in FY25, ahead of schedule, funded through MNRE grant proceeds (₹35 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 35,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 2,
+    "quote": "repaid ₹35 crore in FY25, significantly exceeding its repayment obligations for FY25"
+   },
+   {
+    "company": "tehkhand",
+    "measure": "borrowings",
+    "label": "Outstanding term loan at Dec 2025 (₹198.29 Cr) (read 22 Dec 2026 04:28 IST)",
+    "period": "9MFY26",
+    "period_end": "2025-12-31",
+    "value": 198.29,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202603120352_Tehkhand_Waste_to_Electricity_Project_Limited.pdf",
+    "page": 2,
+    "quote": "As on December 2025, outstanding term loan stood at ₹198.29 crore"
+   },
+   {
+    "company": "jahmedabad",
+    "measure": "capex",
+    "label": "Revised total project cost (₹360.52 Cr, against ₹315 Cr first estimated) (read 22 Dec 2026 04:28 IST)",
+    "period": "FY25",
+    "period_end": "2024-10-13",
+    "value": 360.52,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202606120635_Jindal_Urban_Waste_Management_(Ahmedabad)_Limited.pdf",
+    "page": 2,
+    "quote": "The total project cost was revised to ₹360.52 crore from the initial estimate of ₹315 crore"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 16,
+  "companies_100cr_plus": 12,
+  "total_value_cr": 11052,
+  "total_value_text": "11,052",
+  "top5_share_pct": 74.0,
+  "top10_share_pct": 94.0,
+  "median_pe": 23.6,
+  "median_pb": 2.3,
+  "median_roe": 17.1,
+  "median_roce": 18.7,
+  "median_operating_margin": 16.2,
+  "median_sales_cagr": 25.5,
+  "median_profit_cagr": 45.4,
+  "median_return_1y": -19.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 27.6,
+  "with_pe_ttm": 3,
+  "rose_1y": 4,
+  "fell_1y": 7,
+  "with_return_1y": 11,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "AWHCL",
+    "pe_stored": 22.43,
+    "pe_ttm": 21.27,
+    "differs_pct": 5.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    420.4,
+    399.4,
+    486.9,
+    468.3,
+    512.1
+   ],
+   "net_profit": [
+    22.2,
+    15.3,
+    42.2,
+    10.6,
+    6.4
+   ],
+   "revenue_text": [
+    "420",
+    "399",
+    "487",
+    "468",
+    "512"
+   ],
+   "net_profit_text": [
+    "22",
+    "15",
+    "42",
+    "11",
+    "6"
+   ],
+   "revenue_yoy_pct": 21.8,
+   "revenue_qoq_pct": 9.4,
+   "net_profit_yoy_pct": -71.2,
+   "net_profit_qoq_pct": -39.6,
+   "op_margin_pct": [
+    14.5,
+    12.4,
+    15.2,
+    10.7,
+    12.1
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "SFCTECH",
+   "isin": "INE0PKN01028",
+   "name": "SFC Environmental Technologies Ltd",
+   "market_cap": 4421.48,
+   "pe": 27.6,
+   "pb": 5.37,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 15.66,
+   "profit_cagr": 19.11,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 11.14,
+   "sector": "Utilities",
+   "market_cap_text": "4,421",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 40.0
+  },
+  {
+   "symbol": "EMSLIMITED",
+   "isin": "INE0OV601013",
+   "name": "EMS Ltd",
+   "market_cap": 1456.58,
+   "pe": 23.6,
+   "pb": 1.36,
+   "roe": 5.79,
+   "roce": 8.98,
+   "dividend_yield": 0.57,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 10.49,
+   "profit_cagr": -5.96,
+   "operating_margin": 16.39,
+   "return_1y": -39.92,
+   "ret_3m": -26.62,
+   "ret_6m": -21.67,
+   "pct_from_high": 43.47,
+   "sector": "Waste Management",
+   "market_cap_text": "1,457",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.2
+  },
+  {
+   "symbol": "AWHCL",
+   "isin": "INE01BK01022",
+   "name": "Antony Waste Handling Cell Ltd",
+   "market_cap": 913.62,
+   "pe": 22.43,
+   "pb": 1.3,
+   "roe": 5.82,
+   "roce": 8.21,
+   "dividend_yield": 0.16,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 17.76,
+   "profit_cagr": 10.87,
+   "operating_margin": 11.23,
+   "return_1y": -33.59,
+   "ret_3m": -6.47,
+   "ret_6m": -27.31,
+   "pct_from_high": 46.79,
+   "sector": "Waste Management",
+   "market_cap_text": "914",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 42.96,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.27,
+   "pe_stored_vs_ttm_pct": 5.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 8.3
+  },
+  {
+   "symbol": "ECORECO",
+   "isin": "INE316A01038",
+   "name": "Eco Recycling Ltd",
+   "market_cap": 711.47,
+   "pe": 27.69,
+   "pb": 5.62,
+   "roe": 20.3,
+   "roce": 26.17,
+   "dividend_yield": 0.27,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 30.62,
+   "profit_cagr": 38.91,
+   "operating_margin": 58.93,
+   "return_1y": -19.3,
+   "ret_3m": -13.9,
+   "ret_6m": -14.72,
+   "pct_from_high": 34.74,
+   "sector": "Utilities",
+   "market_cap_text": "711",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 25.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.6,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.4
+  },
+  {
+   "symbol": "EFFWA",
+   "isin": "INE0U9101019",
+   "name": "Effwa Infra & Research Ltd",
+   "market_cap": 677.52,
+   "pe": 19.24,
+   "pb": 5.23,
+   "roe": 27.18,
+   "roce": 34.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 29.95,
+   "profit_cagr": 77.24,
+   "operating_margin": 16.19,
+   "return_1y": 29.48,
+   "ret_3m": -19.33,
+   "ret_6m": -16.52,
+   "pct_from_high": 26.82,
+   "sector": "Utilities",
+   "market_cap_text": "678",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.1
+  },
+  {
+   "symbol": "NAMOEWASTE",
+   "isin": "INE08NZ01012",
+   "name": "Namo EWaste Management Ltd",
+   "market_cap": 578.32,
+   "pe": 35.61,
+   "pb": 6.09,
+   "roe": 17.1,
+   "roce": 25.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 38.76,
+   "profit_cagr": 45.38,
+   "operating_margin": 10.87,
+   "return_1y": 40.07,
+   "ret_3m": -3.26,
+   "ret_6m": -5.48,
+   "pct_from_high": 35.06,
+   "sector": "Utilities",
+   "market_cap_text": "578",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.2
+  },
+  {
+   "symbol": "ZTECH",
+   "isin": "INE0ISZ01012",
+   "name": "Z-Tech (India) Ltd",
+   "market_cap": 511.73,
+   "pe": 14.28,
+   "pb": 2.45,
+   "roe": 17.29,
+   "roce": 21.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 81.91,
+   "profit_cagr": 162.61,
+   "operating_margin": 29.95,
+   "return_1y": -41.58,
+   "ret_3m": -14.71,
+   "ret_6m": -41.11,
+   "pct_from_high": 50.91,
+   "sector": "Utilities",
+   "market_cap_text": "512",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.6
+  },
+  {
+   "symbol": "CEWATER",
+   "isin": "INE037Z01029",
+   "name": "Concord Enviro Systems Ltd",
+   "market_cap": 398.74,
+   "pe": null,
+   "pb": 0.74,
+   "roe": 3.99,
+   "roce": 1.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 16.76,
+   "profit_cagr": 60.74,
+   "operating_margin": 2.11,
+   "return_1y": -55.8,
+   "ret_3m": -29.4,
+   "ret_6m": -42.3,
+   "pct_from_high": 60.45,
+   "sector": "Waste Management",
+   "market_cap_text": "399",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.6
+  },
+  {
+   "symbol": "544219",
+   "isin": "INE0MNP01016",
+   "name": "Vvip Infratech Ltd",
+   "market_cap": 384.53,
+   "pe": 9.04,
+   "pb": 1.93,
+   "roe": 21.38,
+   "roce": 25.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": -6.52,
+   "profit_cagr": null,
+   "operating_margin": 19.12,
+   "return_1y": 26.75,
+   "ret_3m": 12.37,
+   "ret_6m": 9.69,
+   "pct_from_high": 6.67,
+   "sector": "Utilities",
+   "market_cap_text": "385",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5
+  },
+  {
+   "symbol": "543997",
+   "isin": "INE0MIO01019",
+   "name": "Organic Recycling Systems Ltd",
+   "market_cap": 330.77,
+   "pe": 10.5,
+   "pb": 2.23,
+   "roe": 23.38,
+   "roce": 18.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 95.5,
+   "profit_cagr": 79.66,
+   "operating_margin": 20.57,
+   "return_1y": 31.45,
+   "ret_3m": 22.59,
+   "ret_6m": 49.59,
+   "pct_from_high": 9.28,
+   "sector": "Utilities",
+   "market_cap_text": "331",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.0
+  },
+  {
+   "symbol": "HIGREEN",
+   "isin": "INE0PIC01017",
+   "name": "Hi-Green Carbon Ltd",
+   "market_cap": 298.63,
+   "pe": 59.49,
+   "pb": 3.51,
+   "roe": 5.9,
+   "roce": 10.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.62,
+   "sales_cagr": 20.96,
+   "profit_cagr": -34.76,
+   "operating_margin": 11.71,
+   "return_1y": -9.02,
+   "ret_3m": 13.65,
+   "ret_6m": -18.2,
+   "pct_from_high": 34.68,
+   "sector": "Utilities",
+   "market_cap_text": "299",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "RACE",
+   "isin": "INE084Q01012",
+   "name": "Race Eco Chain Ltd",
+   "market_cap": 169.36,
+   "pe": 30.63,
+   "pb": 1.79,
+   "roe": 5.76,
+   "roce": 13.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.13,
+   "sales_cagr": 33.44,
+   "profit_cagr": 116.87,
+   "operating_margin": 2.16,
+   "return_1y": -29.68,
+   "ret_3m": -0.49,
+   "ret_6m": -9.44,
+   "pct_from_high": 41.58,
+   "sector": "Waste Management",
+   "market_cap_text": "169",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 5.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.63,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.5
+  },
+  {
+   "symbol": "544199",
+   "isin": "INE0RUJ01013",
+   "name": "Gem Enviro Management Ltd",
+   "market_cap": 69.87,
+   "pe": 45.59,
+   "pb": 1.32,
+   "roe": 8.91,
+   "roce": 12.25,
+   "dividend_yield": 0.8,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 69.6,
+   "profit_cagr": -22.33,
+   "operating_margin": 2.35,
+   "return_1y": -55.6,
+   "ret_3m": -11.09,
+   "ret_6m": -23.96,
+   "pct_from_high": 58.37,
+   "sector": "Utilities",
+   "market_cap_text": "70",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "URBAN",
+   "isin": "INE0O0201019",
+   "name": "Urban Enviro Waste Management Ltd",
+   "market_cap": 63.82,
+   "pe": 4.91,
+   "pb": 1.5,
+   "roe": 30.51,
+   "roce": 34.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 66.61,
+   "profit_cagr": 90.28,
+   "operating_margin": 14.14,
+   "return_1y": -36.73,
+   "ret_3m": -24.18,
+   "ret_6m": -29.99,
+   "pct_from_high": 43.83,
+   "sector": "Utilities",
+   "market_cap_text": "64",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "GREENLEAF",
+   "isin": "INE0PLX01017",
+   "name": "Greenleaf Envirotech Ltd",
+   "market_cap": 52.78,
+   "pe": 7.87,
+   "pb": 3.75,
+   "roe": 47.64,
+   "roce": 56.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": 55.29,
+   "profit_cagr": 57.52,
+   "operating_margin": 15.46,
+   "return_1y": -41.44,
+   "ret_3m": -18.24,
+   "ret_6m": 29.07,
+   "pct_from_high": 52.12,
+   "sector": "Utilities",
+   "market_cap_text": "53",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "543595",
+   "isin": "INE0D2I01014",
+   "name": "Ep Biocomposites Ltd",
+   "market_cap": 12.44,
+   "pe": 13.31,
+   "pb": 1.17,
+   "roe": 8.82,
+   "roce": 12.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 24.14,
+   "profit_cagr": 36.03,
+   "operating_margin": 13.07,
+   "return_1y": -22.88,
+   "ret_3m": -26.0,
+   "ret_6m": -29.76,
+   "pct_from_high": 38.13,
+   "sector": "Utilities",
+   "market_cap_text": "12",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SFCTECH",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "EMSLIMITED",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "AWHCL",
+   "name": "Antony Waste Handling Cell Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    257.6,
+    262.4,
+    285.8,
+    261.0,
+    321.2
+   ],
+   "operating_profit": [
+    49.9,
+    42.7,
+    57.0,
+    37.2,
+    49.2
+   ],
+   "net_profit": [
+    13.7,
+    11.5,
+    32.5,
+    0.8,
+    -1.8
+   ],
+   "other_income": [
+    7.2,
+    6.9,
+    10.5,
+    7.8,
+    9.1
+   ],
+   "total_income": [
+    264.8,
+    269.3,
+    296.3,
+    268.8,
+    330.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.7,
+   "revenue_qoq_pct": 23.1,
+   "net_profit_yoy_pct": -113.3,
+   "op_margin_pct": [
+    19.4,
+    16.3,
+    19.9,
+    14.3,
+    15.3
+   ],
+   "revenue_text": [
+    "258",
+    "262",
+    "286",
+    "261",
+    "321"
+   ],
+   "net_profit_text": [
+    "14",
+    "12",
+    "33",
+    "1",
+    "−2"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "11",
+    "8",
+    "9"
+   ],
+   "total_income_text": [
+    "265",
+    "269",
+    "296",
+    "269",
+    "330"
+   ],
+   "total_income_yoy_pct": 24.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    648,
+    856,
+    873,
+    934,
+    1053
+   ],
+   "net_profit_yearly": [
+    68,
+    68,
+    86,
+    85,
+    75
+   ],
+   "operating_profit_yearly": [
+    148,
+    147,
+    178,
+    195,
+    205
+   ],
+   "op_margin_yearly_pct": [
+    22.8,
+    17.2,
+    20.4,
+    20.9,
+    19.5
+   ],
+   "revenue_cagr_4y_pct": 12.9,
+   "ttm_net_profit": 42.96,
+   "pe_ttm": 21.27,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       14.1,
+       14.1,
+       14.2,
+       14.2,
+       14.2
+      ],
+      "reserves": [
+       402.6,
+       471.6,
+       559.5,
+       645.0,
+       724.7
+      ],
+      "total_equity": [
+       416.8,
+       485.7,
+       573.7,
+       659.2,
+       738.9
+      ],
+      "minority_interest": [
+       115.9,
+       131.1,
+       144.7,
+       160.0,
+       176.3
+      ],
+      "borrowings": [
+       170.3,
+       351.7,
+       414.6,
+       473.0,
+       425.5
+      ],
+      "other_liabilities": [
+       261.8,
+       289.9,
+       329.0,
+       361.7,
+       398.1
+      ],
+      "total_liabilities": [
+       432.1,
+       641.6,
+       743.6,
+       834.7,
+       823.6
+      ],
+      "total_assets": [
+       964.8,
+       1258.4,
+       1462.0,
+       1654.0,
+       1738.8
+      ],
+      "fixed_assets": [
+       114.4,
+       191.9,
+       303.7,
+       417.8,
+       437.1
+      ],
+      "cwip": [
+       8.9,
+       31.3,
+       31.2,
+       38.1,
+       28.8
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.1,
+       0.0
+      ],
+      "inventories": [
+       0.1,
+       0.1,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       165.7,
+       264.2,
+       308.9,
+       333.8,
+       402.5
+      ],
+      "cash": [
+       70.6,
+       51.5,
+       70.9,
+       124.0,
+       109.9
+      ],
+      "current_assets": [
+       342.8,
+       365.4,
+       402.8,
+       449.8,
+       508.8
+      ],
+      "current_liabilities": [
+       237.2,
+       278.6,
+       308.6,
+       368.7,
+       431.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       106.2,
+       90.0,
+       139.8,
+       186.9,
+       139.4
+      ],
+      "investing": [
+       -140.3,
+       -260.4,
+       -152.3,
+       -149.2,
+       -55.6
+      ],
+      "financing": [
+       4.1,
+       148.6,
+       34.7,
+       11.5,
+       -93.0
+      ],
+      "net_cash_flow": [
+       -30.0,
+       -21.9,
+       22.2,
+       49.2,
+       -9.3
+      ],
+      "capex": [
+       -109.2,
+       null,
+       -157.3,
+       -202.4,
+       -59.8
+      ],
+      "free_cash_flow": [
+       -3.0,
+       null,
+       -17.5,
+       -15.5,
+       79.6
+      ],
+      "dividends_paid": [
+       0.0,
+       -2.4,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      156.4,
+      132.2,
+      162.2,
+      219.0,
+      184.8
+     ],
+     "finance_costs": [
+      20.5,
+      26.6,
+      39.5,
+      55.8,
+      60.9
+     ],
+     "effective_tax_rate_pct": [
+      19.8,
+      17.3,
+      8.4,
+      15.0,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      16.8,
+      null,
+      18.0,
+      21.7,
+      5.7
+     ],
+     "net_debt_cash_only": [
+      99.7,
+      300.2,
+      343.7,
+      349.0,
+      315.6
+     ],
+     "receivable_days": [
+      93,
+      113,
+      129,
+      131,
+      139
+     ],
+     "inventory_days": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 267.8 is larger than the year-end fixed assets plus capital work in progress 223.2: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 267.8 is larger than the year-end fixed assets plus capital work in progress 223.2: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ECORECO",
+   "name": "Eco Recycling Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    14.4,
+    5.9,
+    18.6,
+    16.2,
+    16.4
+   ],
+   "operating_profit": [
+    7.2,
+    3.5,
+    12.9,
+    9.1,
+    9.3
+   ],
+   "net_profit": [
+    5.7,
+    2.0,
+    7.7,
+    8.7,
+    7.5
+   ],
+   "other_income": [
+    0.1,
+    1.1,
+    -0.9,
+    2.9,
+    -0.8
+   ],
+   "total_income": [
+    14.5,
+    7.0,
+    17.7,
+    19.1,
+    15.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.9,
+   "revenue_qoq_pct": 1.4,
+   "net_profit_yoy_pct": 30.7,
+   "op_margin_pct": [
+    49.9,
+    59.6,
+    69.5,
+    56.3,
+    56.5
+   ],
+   "revenue_text": [
+    "14",
+    "6",
+    "19",
+    "16",
+    "16"
+   ],
+   "net_profit_text": [
+    "6",
+    "2",
+    "8",
+    "9",
+    "7"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "−1",
+    "3",
+    "−1"
+   ],
+   "total_income_text": [
+    "14",
+    "7",
+    "18",
+    "19",
+    "16"
+   ],
+   "total_income_yoy_pct": 8.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    18,
+    28,
+    44,
+    48
+   ],
+   "net_profit_yearly": [
+    9,
+    6,
+    18,
+    25,
+    23
+   ],
+   "operating_profit_yearly": [
+    3,
+    4,
+    16,
+    31,
+    29
+   ],
+   "op_margin_yearly_pct": [
+    18.4,
+    22.0,
+    58.7,
+    70.5,
+    59.6
+   ],
+   "revenue_cagr_4y_pct": 33.2,
+   "ttm_net_profit": 25.78,
+   "pe_ttm": 27.6,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       19.3,
+       19.3,
+       19.3,
+       19.3,
+       19.3
+      ],
+      "reserves": [
+       30.3,
+       26.5,
+       48.2,
+       68.6,
+       91.3
+      ],
+      "total_equity": [
+       49.6,
+       45.8,
+       67.5,
+       87.9,
+       110.6
+      ],
+      "minority_interest": [
+       0.0,
+       1.3,
+       0.0,
+       1.6,
+       1.4
+      ],
+      "borrowings": [
+       11.3,
+       1.4,
+       1.1,
+       2.7,
+       2.3
+      ],
+      "other_liabilities": [
+       6.2,
+       14.7,
+       11.9,
+       18.3,
+       20.4
+      ],
+      "total_liabilities": [
+       17.5,
+       16.1,
+       13.1,
+       21.0,
+       22.6
+      ],
+      "total_assets": [
+       67.1,
+       63.2,
+       80.6,
+       110.6,
+       134.7
+      ],
+      "fixed_assets": [
+       20.4,
+       33.7,
+       39.3,
+       58.6,
+       56.8
+      ],
+      "investments": [
+       20.1,
+       14.6,
+       17.7,
+       11.8,
+       11.8
+      ],
+      "inventories": [
+       4.4,
+       4.1,
+       6.3,
+       11.8,
+       15.5
+      ],
+      "receivables": [
+       1.0,
+       2.5,
+       4.5,
+       7.6,
+       15.7
+      ],
+      "cash": [
+       9.9,
+       1.2,
+       1.5,
+       2.9,
+       13.4
+      ],
+      "current_assets": [
+       27.3,
+       14.4,
+       30.4,
+       43.2,
+       71.7
+      ],
+      "current_liabilities": [
+       5.1,
+       13.2,
+       5.9,
+       13.5,
+       15.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       2.0,
+       16.3,
+       -2.6,
+       16.9,
+       12.9
+      ],
+      "investing": [
+       6.3,
+       -24.2,
+       3.3,
+       -14.1,
+       -0.9
+      ],
+      "financing": [
+       -0.1,
+       -0.9,
+       -0.4,
+       -1.4,
+       -1.5
+      ],
+      "net_cash_flow": [
+       8.3,
+       -8.7,
+       0.3,
+       1.4,
+       10.5
+      ],
+      "capex": [
+       0.0,
+       null,
+       -2.0,
+       -20.5,
+       -1.1
+      ],
+      "free_cash_flow": [
+       2.0,
+       null,
+       -4.6,
+       -3.6,
+       11.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      21.6,
+      263.3,
+      -14.3,
+      68.7,
+      55.8
+     ],
+     "finance_costs": [
+      0.0,
+      0.1,
+      0.7,
+      0.6,
+      0.7
+     ],
+     "effective_tax_rate_pct": [
+      10.6,
+      6.4,
+      17.9,
+      22.3,
+      26.3
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      null,
+      7.1,
+      46.6,
+      2.3
+     ],
+     "net_debt_cash_only": [
+      1.4,
+      0.2,
+      -0.4,
+      -0.2,
+      -11.1
+     ],
+     "receivable_days": [
+      24,
+      51,
+      59,
+      63,
+      119
+     ],
+     "inventory_days": [
+      105,
+      84,
+      82,
+      98,
+      117
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 21.4 is larger than the year's revenue 17.7 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 21.4 is larger than the year's revenue 17.7 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "EFFWA",
+   "name": "Effwa Infra & Research Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    115,
+    145,
+    185,
+    253
+   ],
+   "net_profit_yearly": [
+    5,
+    14,
+    20,
+    29
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    30,
+    42
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    16.2,
+    16.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       23.1
+      ],
+      "reserves": [
+       null,
+       null,
+       71.7
+      ],
+      "total_equity": [
+       23.6,
+       37.2,
+       94.9
+      ],
+      "borrowings": [
+       null,
+       null,
+       29.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       25.2
+      ],
+      "total_liabilities": [
+       41.2,
+       42.6,
+       54.9
+      ],
+      "total_assets": [
+       64.8,
+       79.8,
+       149.8
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       0.6
+      ],
+      "inventories": [
+       null,
+       null,
+       1.7
+      ],
+      "receivables": [
+       null,
+       null,
+       117.6
+      ],
+      "cash": [
+       null,
+       null,
+       26.1
+      ],
+      "current_assets": [
+       null,
+       null,
+       149.1
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       51.8
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -4.7,
+       4.5,
+       -31.2
+      ],
+      "investing": [
+       -2.4,
+       -0.3,
+       -0.2
+      ],
+      "financing": [
+       4.0,
+       -4.4,
+       39.4
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       8.0
+      ],
+      "capex": [
+       null,
+       null,
+       -0.2
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -31.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -91.4,
+      32.4,
+      -155.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      2.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      26.2
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      0.1
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      3.6
+     ],
+     "receivable_days": [
+      null,
+      null,
+      232
+     ],
+     "inventory_days": [
+      null,
+      null,
+      3
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "NAMOEWASTE",
+   "name": "Namo EWaste Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    101,
+    150,
+    195
+   ],
+   "net_profit_yearly": [
+    7,
+    8,
+    14
+   ],
+   "operating_profit_yearly": [
+    null,
+    13,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    9.0,
+    11.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       22.9,
+       22.9
+      ],
+      "reserves": [
+       null,
+       65.9,
+       80.3
+      ],
+      "total_equity": [
+       35.3,
+       88.8,
+       103.1
+      ],
+      "borrowings": [
+       null,
+       2.8,
+       3.5
+      ],
+      "other_liabilities": [
+       null,
+       8.9,
+       12.4
+      ],
+      "total_liabilities": [
+       27.4,
+       11.7,
+       15.9
+      ],
+      "total_assets": [
+       62.8,
+       100.5,
+       119.0
+      ],
+      "fixed_assets": [
+       null,
+       24.7,
+       38.1
+      ],
+      "cwip": [
+       null,
+       9.0,
+       6.1
+      ],
+      "inventories": [
+       null,
+       33.5,
+       39.8
+      ],
+      "receivables": [
+       null,
+       12.5,
+       19.0
+      ],
+      "cash": [
+       null,
+       0.0,
+       2.0
+      ],
+      "current_assets": [
+       null,
+       66.1,
+       74.0
+      ],
+      "current_liabilities": [
+       null,
+       9.5,
+       12.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -16.2,
+       5.2
+      ],
+      "investing": [
+       -13.6,
+       -12.4
+      ],
+      "financing": [
+       40.1,
+       -3.1
+      ],
+      "net_cash_flow": [
+       10.2,
+       -10.2
+      ],
+      "capex": [
+       -2.1,
+       -12.5
+      ],
+      "free_cash_flow": [
+       -18.3,
+       -7.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -191.5,
+      36.2
+     ],
+     "finance_costs": [
+      1.6,
+      1.1
+     ],
+     "effective_tax_rate_pct": [
+      28.2,
+      28.3
+     ],
+     "capex_to_revenue_pct": [
+      1.4,
+      6.4
+     ],
+     "net_debt_cash_only": [
+      2.8,
+      1.5
+     ],
+     "receivable_days": [
+      30,
+      36
+     ],
+     "inventory_days": [
+      82,
+      75
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "ZTECH",
+   "name": "Z-Tech (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Jun 2026"
+   ],
+   "revenue": [
+    35.0,
+    20.5,
+    34.5,
+    42.0,
+    29.1
+   ],
+   "operating_profit": [
+    12.9,
+    5.0,
+    7.0,
+    11.6,
+    6.7
+   ],
+   "net_profit": [
+    8.5,
+    3.0,
+    6.1,
+    7.6,
+    4.0
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    1.3,
+    0.3,
+    2.0
+   ],
+   "total_income": [
+    35.0,
+    20.6,
+    35.8,
+    42.3,
+    31.2
+   ],
+   "latest_quarter": "Jun 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Mar 2025, Jun 2025, Sep 2025, Dec 2025, Jun 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    36.8,
+    24.5,
+    20.3,
+    27.7,
+    22.8
+   ],
+   "revenue_text": [
+    "35",
+    "20",
+    "34",
+    "42",
+    "29"
+   ],
+   "net_profit_text": [
+    "8",
+    "3",
+    "6",
+    "8",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "35",
+    "21",
+    "36",
+    "42",
+    "31"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    26,
+    67,
+    94,
+    156
+   ],
+   "net_profit_yearly": [
+    2,
+    8,
+    20,
+    36
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    28,
+    43
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    29.5,
+    27.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       14.3,
+       14.5
+      ],
+      "reserves": [
+       null,
+       null,
+       156.5,
+       209.4
+      ],
+      "total_equity": [
+       11.3,
+       22.6,
+       170.9,
+       223.9
+      ],
+      "borrowings": [
+       null,
+       null,
+       1.8,
+       75.0
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       34.2,
+       39.1
+      ],
+      "total_liabilities": [
+       12.6,
+       20.3,
+       36.0,
+       114.0
+      ],
+      "total_assets": [
+       24.0,
+       42.9,
+       206.9,
+       337.9
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       3.0,
+       19.9
+      ],
+      "cwip": [
+       null,
+       null,
+       0.0,
+       24.0
+      ],
+      "inventories": [
+       null,
+       null,
+       2.2,
+       3.4
+      ],
+      "receivables": [
+       null,
+       null,
+       48.9,
+       94.0
+      ],
+      "cash": [
+       null,
+       null,
+       0.1,
+       12.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       159.7,
+       231.4
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       34.2,
+       86.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       0.1,
+       -91.4,
+       -38.4
+      ],
+      "investing": [
+       -1.0,
+       -3.3,
+       -34.8,
+       -41.2
+      ],
+      "financing": [
+       -0.1,
+       3.7,
+       129.2,
+       88.4
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       3.0,
+       8.8
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -45.7
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       -84.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      5.1,
+      1.2,
+      -466.1,
+      -107.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      0.1,
+      1.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      28.6,
+      19.8
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      29.3
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      1.7,
+      62.4
+     ],
+     "receivable_days": [
+      null,
+      null,
+      189,
+      220
+     ],
+     "inventory_days": [
+      null,
+      null,
+      9,
+      8
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 35.7 is larger than the year-end fixed assets plus capital work in progress 3.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 35.7 is larger than the year-end fixed assets plus capital work in progress 3.0: not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "CEWATER",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "544219",
+   "name": "Vvip Infratech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    371,
+    346
+   ],
+   "net_profit_yearly": [
+    36,
+    30
+   ],
+   "operating_profit_yearly": [
+    78,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    21.1,
+    20.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       25.0,
+       25.0
+      ],
+      "reserves": [
+       null,
+       null,
+       174.0,
+       204.1
+      ],
+      "total_equity": [
+       90.6,
+       114.6,
+       199.0,
+       229.1
+      ],
+      "minority_interest": [
+       null,
+       null,
+       18.8,
+       31.4
+      ],
+      "borrowings": [
+       null,
+       null,
+       96.2,
+       190.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       230.6,
+       398.7
+      ],
+      "total_liabilities": [
+       151.0,
+       147.9,
+       326.8,
+       589.4
+      ],
+      "total_assets": [
+       241.6,
+       262.5,
+       544.6,
+       849.9
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       7.5,
+       9.1
+      ],
+      "investments": [
+       null,
+       null,
+       33.8,
+       27.2
+      ],
+      "inventories": [
+       null,
+       null,
+       224.1,
+       462.9
+      ],
+      "receivables": [
+       null,
+       null,
+       116.2,
+       128.1
+      ],
+      "cash": [
+       null,
+       null,
+       55.0,
+       47.9
+      ],
+      "current_assets": [
+       null,
+       null,
+       467.2,
+       768.8
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       227.8,
+       422.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -64.3,
+       -80.3
+      ],
+      "investing": [
+       17.6,
+       2.9
+      ],
+      "financing": [
+       93.7,
+       70.3
+      ],
+      "net_cash_flow": [
+       46.9,
+       -7.1
+      ],
+      "capex": [
+       -3.8,
+       -4.1
+      ],
+      "free_cash_flow": [
+       -68.2,
+       -84.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -179.6,
+      -267.0
+     ],
+     "finance_costs": [
+      5.4,
+      7.0
+     ],
+     "effective_tax_rate_pct": [
+      32.1,
+      34.6
+     ],
+     "capex_to_revenue_pct": [
+      1.0,
+      1.2
+     ],
+     "net_debt_cash_only": [
+      41.2,
+      142.8
+     ],
+     "receivable_days": [
+      114,
+      135
+     ],
+     "inventory_days": [
+      221,
+      488
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "543997",
+   "name": "Organic Recycling Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    27,
+    44,
+    105
+   ],
+   "net_profit_yearly": [
+    8,
+    16,
+    25
+   ],
+   "operating_profit_yearly": [
+    10,
+    16,
+    30
+   ],
+   "op_margin_yearly_pct": [
+    37.6,
+    36.1,
+    28.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.9,
+       8.8,
+       8.8
+      ],
+      "reserves": [
+       73.7,
+       126.5,
+       114.3
+      ],
+      "total_equity": [
+       81.6,
+       135.4,
+       123.1
+      ],
+      "borrowings": [
+       33.0,
+       35.8,
+       44.8
+      ],
+      "other_liabilities": [
+       20.4,
+       22.5,
+       42.4
+      ],
+      "total_liabilities": [
+       53.5,
+       58.2,
+       87.2
+      ],
+      "total_assets": [
+       135.0,
+       193.6,
+       210.3
+      ],
+      "fixed_assets": [
+       54.5,
+       50.7,
+       47.0
+      ],
+      "cwip": [
+       4.1,
+       12.5,
+       27.5
+      ],
+      "inventories": [
+       1.2,
+       3.7,
+       9.7
+      ],
+      "receivables": [
+       35.4,
+       36.5,
+       69.7
+      ],
+      "cash": [
+       8.2,
+       0.0,
+       2.9
+      ],
+      "current_assets": [
+       50.1,
+       78.8,
+       98.3
+      ],
+      "current_liabilities": [
+       18.9,
+       14.1,
+       42.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       2.8,
+       -6.7,
+       18.6
+      ],
+      "investing": [
+       -5.0,
+       -16.6,
+       -23.0
+      ],
+      "financing": [
+       10.2,
+       40.5,
+       -18.1
+      ],
+      "net_cash_flow": [
+       8.0,
+       17.2,
+       -22.6
+      ],
+      "capex": [
+       -3.5,
+       -18.4,
+       -25.2
+      ],
+      "free_cash_flow": [
+       -0.7,
+       -25.1,
+       -6.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      36.0,
+      -42.6,
+      74.2
+     ],
+     "finance_costs": [
+      1.3,
+      0.3,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      7.1,
+      5.3
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      12.7,
+      42.0,
+      24.0
+     ],
+     "net_debt_cash_only": [
+      24.8,
+      35.8,
+      41.9
+     ],
+     "receivable_days": [
+      470,
+      304,
+      242
+     ],
+     "inventory_days": [
+      16,
+      31,
+      34
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "HIGREEN",
+   "name": "Hi-Green Carbon Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    78,
+    71,
+    97,
+    139
+   ],
+   "net_profit_yearly": [
+    12,
+    10,
+    11,
+    3
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    19,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    19.7,
+    16.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       25.0,
+       25.0
+      ],
+      "reserves": [
+       null,
+       null,
+       61.7,
+       65.1
+      ],
+      "total_equity": [
+       24.3,
+       75.5,
+       86.6,
+       90.1
+      ],
+      "borrowings": [
+       null,
+       null,
+       47.3,
+       63.2
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       7.3,
+       20.0
+      ],
+      "total_liabilities": [
+       21.2,
+       29.9,
+       54.6,
+       83.2
+      ],
+      "total_assets": [
+       45.5,
+       105.4,
+       141.3,
+       173.3
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       67.7,
+       66.2
+      ],
+      "cwip": [
+       null,
+       null,
+       8.5,
+       52.1
+      ],
+      "investments": [
+       null,
+       null,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       null,
+       null,
+       19.9,
+       24.0
+      ],
+      "receivables": [
+       null,
+       null,
+       8.5,
+       7.4
+      ],
+      "cash": [
+       null,
+       null,
+       0.0,
+       0.1
+      ],
+      "current_assets": [
+       null,
+       null,
+       41.2,
+       51.4
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       23.1,
+       43.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       9.9,
+       -1.8,
+       12.4,
+       16.0
+      ],
+      "investing": [
+       -6.3,
+       -38.4,
+       -44.3,
+       -30.3
+      ],
+      "financing": [
+       -3.5,
+       50.2,
+       21.9,
+       14.3
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       -10.1,
+       0.1
+      ],
+      "capex": [
+       null,
+       null,
+       -54.0,
+       -52.7
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -41.7,
+       -36.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      80.2,
+      -17.5,
+      111.4,
+      466.5
+     ],
+     "finance_costs": [
+      null,
+      null,
+      1.4,
+      1.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      17.7,
+      54.6
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      55.8,
+      38.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      47.3,
+      63.1
+     ],
+     "receivable_days": [
+      null,
+      null,
+      32,
+      19
+     ],
+     "inventory_days": [
+      null,
+      null,
+      75,
+      63
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "RACE",
+   "name": "Race Eco Chain Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    148.4,
+    131.1,
+    182.5,
+    191.1,
+    174.5
+   ],
+   "operating_profit": [
+    3.7,
+    3.4,
+    4.3,
+    3.6,
+    3.3
+   ],
+   "net_profit": [
+    2.8,
+    1.8,
+    2.0,
+    1.1,
+    0.7
+   ],
+   "other_income": [
+    0.4,
+    0.5,
+    0.5,
+    0.8,
+    1.1
+   ],
+   "total_income": [
+    148.8,
+    131.6,
+    183.0,
+    191.9,
+    175.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.6,
+   "revenue_qoq_pct": -8.7,
+   "net_profit_yoy_pct": -74.6,
+   "op_margin_pct": [
+    2.5,
+    2.6,
+    2.3,
+    1.9,
+    1.9
+   ],
+   "revenue_text": [
+    "148",
+    "131",
+    "182",
+    "191",
+    "175"
+   ],
+   "net_profit_text": [
+    "3",
+    "2",
+    "2",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "149",
+    "132",
+    "183",
+    "192",
+    "176"
+   ],
+   "total_income_yoy_pct": 18.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    347,
+    555,
+    619
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    7
+   ],
+   "operating_profit_yearly": [
+    6,
+    10,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    1.7,
+    1.7,
+    2.3
+   ],
+   "ttm_net_profit": 5.53,
+   "pe_ttm": 30.63,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       16.4,
+       17.3,
+       17.3
+      ],
+      "reserves": [
+       null,
+       5.8,
+       54.3,
+       56.9
+      ],
+      "total_equity": [
+       20.6,
+       22.2,
+       71.6,
+       74.1
+      ],
+      "minority_interest": [
+       null,
+       0.0,
+       6.4,
+       12.4
+      ],
+      "borrowings": [
+       null,
+       42.5,
+       61.5,
+       90.0
+      ],
+      "other_liabilities": [
+       null,
+       18.2,
+       42.9,
+       39.0
+      ],
+      "total_liabilities": [
+       28.6,
+       60.7,
+       104.4,
+       129.0
+      ],
+      "total_assets": [
+       49.2,
+       82.9,
+       182.3,
+       215.5
+      ],
+      "fixed_assets": [
+       null,
+       8.2,
+       10.4,
+       16.5
+      ],
+      "cwip": [
+       null,
+       2.6,
+       0.5,
+       5.1
+      ],
+      "investments": [
+       null,
+       1.4,
+       14.3,
+       0.0
+      ],
+      "inventories": [
+       null,
+       1.0,
+       1.2,
+       2.8
+      ],
+      "receivables": [
+       null,
+       55.1,
+       119.4,
+       99.9
+      ],
+      "cash": [
+       null,
+       0.4,
+       5.3,
+       15.4
+      ],
+      "current_assets": [
+       null,
+       70.3,
+       141.0,
+       155.8
+      ],
+      "current_liabilities": [
+       null,
+       55.4,
+       104.2,
+       127.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -8.5,
+       -42.9,
+       18.9
+      ],
+      "investing": [
+       -18.2,
+       -13.4,
+       -28.8
+      ],
+      "financing": [
+       24.1,
+       61.1,
+       20.2
+      ],
+      "net_cash_flow": [
+       0.4,
+       4.8,
+       10.3
+      ],
+      "capex": [
+       -10.4,
+       null,
+       -12.6
+      ],
+      "free_cash_flow": [
+       -19.0,
+       null,
+       6.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -548.4,
+      -1102.8,
+      259.3
+     ],
+     "finance_costs": [
+      2.9,
+      4.2,
+      8.2
+     ],
+     "effective_tax_rate_pct": [
+      43.2,
+      24.6,
+      20.5
+     ],
+     "capex_to_revenue_pct": [
+      3.0,
+      null,
+      2.0
+     ],
+     "net_debt_cash_only": [
+      42.1,
+      56.2,
+      74.6
+     ],
+     "receivable_days": [
+      58,
+      79,
+      59
+     ],
+     "inventory_days": [
+      1,
+      1,
+      2
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 23.1 is larger than the year-end fixed assets plus capital work in progress 10.9: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 23.1 is larger than the year-end fixed assets plus capital work in progress 10.9: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544199",
+   "name": "Gem Enviro Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    60,
+    102
+   ],
+   "net_profit_yearly": [
+    6,
+    5
+   ],
+   "operating_profit_yearly": [
+    null,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       11.3
+      ],
+      "reserves": [
+       null,
+       41.8
+      ],
+      "total_equity": [
+       48.9,
+       53.1
+      ],
+      "borrowings": [
+       null,
+       5.0
+      ],
+      "other_liabilities": [
+       null,
+       9.6
+      ],
+      "total_liabilities": [
+       9.9,
+       14.6
+      ],
+      "total_assets": [
+       58.8,
+       67.7
+      ],
+      "fixed_assets": [
+       null,
+       0.9
+      ],
+      "investments": [
+       null,
+       0.7
+      ],
+      "inventories": [
+       null,
+       1.2
+      ],
+      "receivables": [
+       null,
+       42.9
+      ],
+      "cash": [
+       null,
+       5.0
+      ],
+      "current_assets": [
+       null,
+       62.2
+      ],
+      "current_liabilities": [
+       null,
+       14.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -8.8,
+       -8.0
+      ],
+      "investing": [
+       -8.8,
+       2.4
+      ],
+      "financing": [
+       8.8,
+       4.2
+      ],
+      "net_cash_flow": [
+       null,
+       -1.5
+      ],
+      "capex": [
+       null,
+       -0.0
+      ],
+      "free_cash_flow": [
+       null,
+       -8.1
+      ],
+      "dividends_paid": [
+       null,
+       -0.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -144.5,
+      -169.1
+     ],
+     "finance_costs": [
+      null,
+      0.3
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      24.9
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      0.0
+     ],
+     "receivable_days": [
+      null,
+      154
+     ],
+     "inventory_days": [
+      null,
+      4
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "URBAN",
+   "name": "Urban Enviro Waste Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2024"
+   ],
+   "revenue": [
+    56.0
+   ],
+   "operating_profit": [
+    9.2
+   ],
+   "net_profit": [
+    3.0
+   ],
+   "other_income": [
+    0.1
+   ],
+   "total_income": [
+    56.1
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    39,
+    102,
+    141,
+    182
+   ],
+   "net_profit_yearly": [
+    2,
+    7,
+    10,
+    15
+   ],
+   "operating_profit_yearly": [
+    null,
+    18,
+    25,
+    32
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    18.0,
+    17.8,
+    17.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       8.7,
+       8.7
+      ],
+      "reserves": [
+       null,
+       null,
+       23.2,
+       38.1
+      ],
+      "total_equity": [
+       5.6,
+       21.6,
+       31.9,
+       46.8
+      ],
+      "borrowings": [
+       null,
+       null,
+       27.1,
+       33.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       34.7,
+       53.9
+      ],
+      "total_liabilities": [
+       32.6,
+       41.0,
+       61.8,
+       87.6
+      ],
+      "total_assets": [
+       38.2,
+       62.6,
+       93.7,
+       134.3
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       28.3,
+       26.3
+      ],
+      "cwip": [
+       null,
+       null,
+       0.0,
+       7.4
+      ],
+      "receivables": [
+       null,
+       null,
+       41.3,
+       64.7
+      ],
+      "cash": [
+       null,
+       null,
+       1.2,
+       0.2
+      ],
+      "current_assets": [
+       null,
+       null,
+       65.3,
+       100.7
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       36.3,
+       57.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       4.5,
+       13.2,
+       4.3
+      ],
+      "investing": [
+       -11.0,
+       -13.1,
+       -12.7
+      ],
+      "financing": [
+       7.0,
+       2.0,
+       6.6
+      ],
+      "net_cash_flow": [
+       0.5,
+       2.1,
+       -1.7
+      ],
+      "capex": [
+       -11.3,
+       -11.1,
+       -12.7
+      ],
+      "free_cash_flow": [
+       -6.9,
+       2.2,
+       -8.3
+      ],
+      "dividends_paid": [
+       -0.2,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      63.8,
+      128.7,
+      28.9
+     ],
+     "finance_costs": [
+      2.5,
+      3.4,
+      4.6
+     ],
+     "effective_tax_rate_pct": [
+      29.9,
+      27.2,
+      28.7
+     ],
+     "capex_to_revenue_pct": [
+      11.0,
+      7.9,
+      7.0
+     ],
+     "net_debt_cash_only": [
+      null,
+      25.9,
+      33.5
+     ],
+     "receivable_days": [
+      null,
+      107,
+      130
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "GREENLEAF",
+   "name": "Greenleaf Envirotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    39,
+    61
+   ],
+   "net_profit_yearly": [
+    5,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    16.9
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       5.9
+      ],
+      "reserves": [
+       null,
+       28.9
+      ],
+      "total_equity": [
+       12.6,
+       34.9
+      ],
+      "borrowings": [
+       null,
+       6.7
+      ],
+      "other_liabilities": [
+       null,
+       18.8
+      ],
+      "total_liabilities": [
+       13.5,
+       25.5
+      ],
+      "total_assets": [
+       26.2,
+       60.4
+      ],
+      "fixed_assets": [
+       null,
+       2.1
+      ],
+      "cwip": [
+       null,
+       3.4
+      ],
+      "inventories": [
+       null,
+       3.0
+      ],
+      "receivables": [
+       null,
+       38.8
+      ],
+      "cash": [
+       null,
+       3.6
+      ],
+      "current_assets": [
+       null,
+       49.0
+      ],
+      "current_liabilities": [
+       null,
+       19.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       5.6,
+       -13.1
+      ],
+      "investing": [
+       -0.2,
+       -5.2
+      ],
+      "financing": [
+       -3.0,
+       18.9
+      ],
+      "net_cash_flow": [
+       null,
+       0.7
+      ],
+      "capex": [
+       null,
+       -1.9
+      ],
+      "free_cash_flow": [
+       null,
+       -14.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      122.0,
+      -181.2
+     ],
+     "finance_costs": [
+      null,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      25.9
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      3.1
+     ],
+     "net_debt_cash_only": [
+      null,
+      3.1
+     ],
+     "receivable_days": [
+      null,
+      234
+     ],
+     "inventory_days": [
+      null,
+      18
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "543595",
+   "name": "Ep Biocomposites Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    11,
+    12,
+    14
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    2,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    13.3,
+    12.3,
+    14.8,
+    16.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       1.7,
+       1.7,
+       1.7,
+       1.7
+      ],
+      "reserves": [
+       6.7,
+       7.9,
+       8.9,
+       10.4
+      ],
+      "total_equity": [
+       8.4,
+       9.6,
+       10.6,
+       12.1
+      ],
+      "borrowings": [
+       1.3,
+       1.8,
+       3.0,
+       2.4
+      ],
+      "other_liabilities": [
+       2.0,
+       3.7,
+       3.0,
+       4.3
+      ],
+      "total_liabilities": [
+       3.3,
+       5.5,
+       6.0,
+       6.7
+      ],
+      "total_assets": [
+       11.7,
+       15.1,
+       16.6,
+       18.7
+      ],
+      "fixed_assets": [
+       0.2,
+       0.2,
+       0.2,
+       0.2
+      ],
+      "cwip": [
+       0.0,
+       0.1,
+       0.1,
+       0.6
+      ],
+      "inventories": [
+       1.0,
+       1.0,
+       1.4,
+       1.3
+      ],
+      "receivables": [
+       5.9,
+       9.0,
+       11.6,
+       11.8
+      ],
+      "cash": [
+       2.2,
+       1.3,
+       0.9,
+       2.1
+      ],
+      "current_assets": [
+       9.3,
+       12.5,
+       14.1,
+       15.7
+      ],
+      "current_liabilities": [
+       2.1,
+       4.4,
+       3.6,
+       4.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -0.8,
+       -1.2,
+       -0.5,
+       2.0
+      ],
+      "investing": [
+       0.0,
+       -0.2,
+       0.0,
+       -0.0
+      ],
+      "financing": [
+       2.8,
+       0.5,
+       0.8,
+       -0.9
+      ],
+      "net_cash_flow": [
+       2.0,
+       -0.9,
+       0.3,
+       1.1
+      ],
+      "capex": [
+       0.0,
+       -0.1,
+       0.0,
+       -0.1
+      ],
+      "free_cash_flow": [
+       -0.8,
+       -1.3,
+       -0.5,
+       1.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -137.9,
+      -104.3,
+      -48.5,
+      137.0
+     ],
+     "finance_costs": [
+      0.2,
+      0.0,
+      0.3,
+      0.3
+     ],
+     "effective_tax_rate_pct": [
+      29.6,
+      26.8,
+      27.5,
+      24.7
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.9,
+      0.0,
+      0.7
+     ],
+     "net_debt_cash_only": [
+      -0.9,
+      0.5,
+      2.1,
+      0.3
+     ],
+     "receivable_days": [
+      302,
+      287,
+      353,
+      316
+     ],
+     "inventory_days": [
+      51,
+      32,
+      43,
+      35
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Antony Waste's revenue rose 25% in Jul–Sep 2026 but it made a small loss; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 16 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Antony Waste Handling Cell Municipal waste Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Antony Waste's revenue rose 25% as collection contracts grew 42%, but it lost about ₹2 Cr after a profit a year earlier.",
+     "text": "5 Nov Antony Waste : revenue ₹321 Cr (+24.7%); a loss of about ₹2 Cr; it handled 1.28 million tonnes of waste (+0.8%). 5 Nov Revenue from municipal solid waste i collection and transport rose 42% to ₹227.5 Cr."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that collect, transport, process and dispose of city and industrial waste, and recycle materials.",
+     "text": "Antony Waste collects municipal solid waste i for cities such as Mumbai and Pune and runs processing and waste-to-energy plants. Eco Recycling handles electronic waste. Cities pay per tonne or per contract, so revenue depends on contract wins and on cities paying on time."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 16 waste management companies; FinLit keeps them without a sub-industry. The largest is below with its reported results.",
+     "text": "Main listed waste management companies, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Antony Waste Handling Cell ₹321 Cr, +24.7% Loss about ₹2 Cr City waste collection and processing 5 Nov Eco Recycling ₹16 Cr, +13.9% ₹7 Cr, +30.7% Electronic waste recycling FinLit Sources: Antony Waste results, 5 Nov 2026, on NSE ; FinLit where marked. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Antony Waste handled 1.28 million tonnes in Jul–Sep 2026, up 0.8%; growth comes from new city contracts more than volume.",
+     "text": "Measure Latest Period What it tells you Antony Waste tonnage 1.28 million tonnes (+0.8%) Jul–Sep 2026 Volumes Collection revenue ₹227.5 Cr (+42%) Jul–Sep 2026 New contracts Antony Waste revenue ₹321 Cr (+24.7%) Jul–Sep 2026 Total Retail inflation (CPI) 6.09% Oct 2026 Contract price escalation Capital goods output (IIP) +22.5% Oct 2026 Equipment costs Sources: Antony Waste; MoSPI ; MoSPI ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Waste companies earn per tonne or per contract from cities for municipal solid waste i , plus power and compost sales; contracts run for years.",
+     "text": "Collection contracts. Paid by cities, often with price escalation. Processing. Composting, recycling and landfill fees. Waste-to-energy. Power sold under long contracts. Receivables. Cities can pay late, tying up cash."
+    },
+    {
+     "key": "read",
+     "title": "How to read a waste management company",
+     "lead": "Read contract wins, tonnage, receivables and provisions first; city payment delays drive cash flow.",
+     "text": "Check What it tells you Contract wins Growth Tonnage Volumes Receivables Cash tied up Credit provisions Payment risk Plant uptime Waste-to-energy"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Why did Antony Waste lose money on 25% revenue growth? Its operating profit slipped 1.5% to ₹49 Cr as costs rose faster than revenue.",
+     "text": "Supporting Pressuring New collection contracts Operating profit flat Cities spending on cleanliness Plant downtime Long contracts Debt What would answer it: margins and cash collection in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Antony Waste grew revenue 25% on 0.8% more tonnage: city contracts, price escalation, processing and cash collection drive this group.",
+     "text": "Driver What it means for companies here The evidence so far City contracts New collection deals Collection revenue +42% Price escalation Contracts linked to inflation CPI 6.09% Processing Composting, recycling, energy Plants Cash collection Cities paying on time Receivables"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Antony Waste gave no numeric guidance with its results.",
+     "text": "Company What management said When Antony Waste Revenue ₹321 Cr (+24.7%); 1.28 million tonnes handled; no numeric guidance. Results, 5 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Solid waste rules, the Swachh Bharat Mission and pollution standards shape this group.",
+     "text": "Rule What it does Source Urban waste Swachh Bharat Mission and city waste programmes. Ministry of Housing and Urban Affairs Pollution Solid waste and e-waste rules. CPCB Environment Waste management rules. Ministry of Environment Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "City payment delays, contract losses and plant shutdowns would show first.",
+     "text": "Risk The number that would show it early City payments Receivables Contract renewals Revenue Plant shutdowns Power income Debt Interest"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget, with urban spending, on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Antony Waste do in Jul–Sep 2026? Revenue +24.7% to ₹321 Cr; a loss of about ₹2 Cr. Why does FinLit show no totals here? FinLit has not yet assigned listed companies to this sub-industry. How do waste companies earn? Cities pay them per tonne or per contract to collect and process rubbish."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Housing and Urban Affairs CPCB Antony Waste Handling Cell results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-23T12:39:12+00:00"
+ }
+}

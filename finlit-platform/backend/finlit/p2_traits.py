@@ -231,6 +231,8 @@ def _month(asof: Optional[str]) -> Optional[str]:
 
 
 _cache: Dict[tuple, bytes] = {}
+from .bytecap import Budget, exact_size  # noqa: E402
+_budget = Budget("p2_traits", 8)   # 22 Dec 2026: also a byte cap (finlit/bytecap.py), CACHE_CAP_P2_TRAITS_MB; the oldest bodies go first
 
 
 def _reply(body: Any, status: int = 200) -> Response:
@@ -272,4 +274,5 @@ async def traits(request: Request, slug: str) -> Response:
         if len(_cache) > 400:
             _cache.clear()
         _cache[ck] = hit
+        _budget.record(_cache, ck, exact_size(hit))
     return _reply(hit)

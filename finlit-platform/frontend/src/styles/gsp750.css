@@ -315,6 +315,8 @@
 .gsp .gsp-th.t-fund span:nth-child(n+5),.gsp .gsp-th.t-etf span:nth-child(n+4){text-align:right}
 .gsp .gsp-row.gsp-tbl{border-bottom:1px solid var(--border-soft);border-radius:0}
 .gsp .gsp-row.gsp-tbl:last-child{border-bottom:0}
+.gsp .gsp-opts.has-more>.gsp-row.gsp-tbl:last-child{border-bottom:1px solid var(--border-soft)}   /* "Show 40 more" follows: the last row keeps its line */
+.gsp .gsp-opts.has-more>.gsp-row.gsp-tbl:last-child:is(:hover,.act){border-bottom-color:transparent}
 .gsp .gsp-row.gsp-tbl:hover,.gsp .gsp-row.gsp-tbl.act{--ui-r-mark:10px;border-radius:var(--ui-r-mark);border-bottom-color:transparent}
 .gsp .c-f{display:flex;align-items:center;gap:8px;font-size:var(--fs-13);font-weight:600;white-space:nowrap}
 .gsp .c-f .gsp-ring{width:30px;height:30px}

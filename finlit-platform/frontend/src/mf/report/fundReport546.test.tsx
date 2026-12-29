@@ -25,7 +25,7 @@ vi.mock("../../lib/mfScoreUp", async (orig) => ({ ...(await orig<typeof import("
   useScoreHistory: () => ({ data: S.hist ?? undefined, isLoading: false }) }));
 vi.mock("../../lib/mfSimilar", async (orig) => ({ ...(await orig<typeof import("../../lib/mfSimilar")>()),
   useSimilar: () => ({ data: { same: [], diff: [], basis: null, truncated: false }, loading: false, failed: false, retry: () => {} }) }));
-vi.mock("../AumWatch", () => ({ AumWatchPanel: ({ code }: { code: number }) => <p>AUM watch for {code}</p>, AumAlert: () => null }));
+vi.mock("../AumWatch", () => ({ AumWatchPanel: ({ code }: { code: number }) => <p>AUM watch for {code}</p>, AumAlert: () => null, useAumWatch: () => ({ isPending: false }) }));
 vi.mock("../ScoreAlertButton", () => ({ ScoreAlertButton: () => <button type="button">Follow this score</button> }));
 vi.mock("../../lib/fundWishlist", () => ({ WISH_MAX: 50, useFundWishlist: () => ({ has: () => false, toggle: () => "sign-in" }) }));
 vi.mock("../../lib/auth", async (orig) => ({ ...(await orig<typeof import("../../lib/auth")>()),
@@ -145,6 +145,20 @@ describe("task #546: the mutual fund report", () => {
     expect(container.textContent).not.toMatch(ADVICE);
     // task #530 (team, 6 Dec 2026): XIRR only in the MF portfolio, so no SIP return here even though the server sends one (7.42 / 13.18 above)
     expect(container.textContent).not.toMatch(/XIRR|SIP|7\.42|13\.18/);
+  });
+
+  it("task #913: every plan of the fund shows its own NAV with its day, or says that none is on file", () => {
+    set({ detail: { ...DETAIL, family: DETAIL.family.map((x, i) => (i === 0 ? x : { ...x, nav: null, navDate: null })) } });
+    const { container } = draw();
+    fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+    const fold = [...container.querySelectorAll<HTMLDetailsElement>("#s-compare details")].find((x) => /payout \(IDCW\) plan/.test(x.querySelector("summary")!.textContent!))!;
+    fold.open = true; fireEvent(fold, new Event("toggle"));   // the payout plans sit in a fold of their own
+    const rows = [...container.querySelectorAll("#s-compare .msr-arow:not(.head) .msr-nm")].map((x) => x.textContent!);
+    const of = (name: string) => rows.find((x) => x.startsWith(name))!;
+    expect(of("Regular, Growth")).toMatch(/NAV ₹87\.66, 4 Dec 2026$/);
+    expect(of("Direct, Growth")).toMatch(/NAV ₹96\.3596, 4 Dec 2026$/);
+    expect(of("Regular, Monthly IDCW Payout")).toMatch(/NAV not on file$/);
+    expect(rows.filter((x) => x.includes("NAV")).length).toBe(DETAIL.family.length + 1);   // the other fund houses' rows carry none
   });
 
   it("a payout (IDCW) option says so once and points to its Growth option", () => {

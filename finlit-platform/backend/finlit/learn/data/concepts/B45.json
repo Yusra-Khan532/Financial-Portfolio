@@ -1,0 +1,190 @@
+{
+ "doc_id": "B45",
+ "path": "/learn/economy/peer-to-peer-lending-rules",
+ "title": "Peer-to-peer lending and the RBI's rules",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "What peer-to-peer lending is, the RBI's limits for lenders, borrowers and loans, and what a P2P platform may and may not do.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>RBI P2P Directions</b>, 28 Nov 2025</span><span>Next release <b>When the RBI amends the Directions</b></span><span>Source: RBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "NBFC-P2P": "A non-banking financial company registered with the RBI to run a peer-to-peer lending platform.",
+  "Escrow account": "A bank account held by a trustee in which money waits on its way between two parties, out of reach of the platform's own funds.",
+  "Net owned fund": "A company's owned funds after deducting certain investments in and loans to group companies, as the RBI defines it."
+ },
+ "questions": [
+  "What is peer-to-peer lending, and what are the RBI's rules for it?",
+  "Does a P2P platform guarantee my money?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What is peer-to-peer lending, and what are the RBI's rules for it?",
+   "a": "Lending through an RBI-registered NBFC-P2P platform; lender cap ₹50 lakh, borrower cap ₹10 lakh, ₹50,000 per lender per borrower, 36 months at most; no guarantees, lenders bear losses.",
+   "src": "From Peer-to-peer lending and the RBI's rules › The limits · RBI"
+  },
+  {
+   "q": "Does a P2P platform guarantee my money?",
+   "a": "No; guarantees and credit enhancement are forbidden and the lender can lose the whole principal.",
+   "src": "From Peer-to-peer lending and the RBI's rules › What a platform may not do · RBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A lender may have ₹50 lakh out across all P2P platforms and ₹50,000 with one borrower; a borrower may owe ₹10 lakh; loans run 36 months at most.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Lender cap</small><b>₹50 lakh</b><span>Across all platforms · RBI</span></div><div class=\"kd-tile\"><small>Borrower cap</small><b>₹10 lakh</b><span>Across all platforms · RBI</span></div><div class=\"kd-tile\"><small>One lender, one borrower</small><b>₹50,000</b><span>At most · RBI</span></div><div class=\"kd-tile\"><small>Longest loan</small><b>36 months</b><span>RBI</span></div><div class=\"kd-tile\"><small>Escrow</small><b>T+1</b><span>Since 15 Nov 2024 · RBI</span></div><div class=\"kd-tile\"><small>Platform's own capital</small><b>₹2 crore</b><span>Net owned fund, minimum · RBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 51
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "On 28 Nov 2025 the RBI gathered all its P2P rules into one set of Directions; the T+1 limit on money in escrow has applied since 15 Nov 2024.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>28 Nov 2025</time><span>RBI issued the NBFC – Peer to Peer Lending Platform Directions, 2025, repealing the earlier directions. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12934\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>15 Nov 2024</time><span>Money may stay in lenders' and borrowers' escrow accounts for at most T+1 bank working day. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12934\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 40
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What P2P lending is",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A P2P platform matches people who lend with people who borrow and earns fees; the loan, and its risk, sits between lender and borrower.",
+   "body_html": "<p>Only a company registered with the RBI as an <span class=\"kd-term\">NBFC-P2P</span><button type=\"button\" class=\"kd-i\" data-g=\"NBFC-P2P\" aria-label=\"What is NBFC-P2P?\">i</button> may run a platform, after receiving a Certificate of Registration and with a <span class=\"kd-term\">Net owned fund</span><button type=\"button\" class=\"kd-i\" data-g=\"Net owned fund\" aria-label=\"What is Net owned fund?\">i</button> of at least ₹2 crore. The platform checks lenders and borrowers, assesses credit, shows each loan's terms, and passes the money and repayments through <span class=\"kd-term\">Escrow account</span><button type=\"button\" class=\"kd-i\" data-g=\"Escrow account\" aria-label=\"What is Escrow account?\">i</button>s run by a trustee promoted by the bank that keeps them. Interest rates are shown as an annualised percentage rate.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 76
+  },
+  {
+   "no": 4,
+   "key": "limits",
+   "title": "The limits",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Every limit applies across all platforms together, and each platform takes a certificate from its lenders and borrowers that they stay within them.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Limit</th><th>Rule (RBI Directions, 28 Nov 2025)</th></tr></thead><tbody><tr><td>One lender, all borrowers</td><td>₹50 lakh at any time, consistent with the lender's net worth; above ₹10 lakh, a chartered accountant's certificate of net worth of at least ₹50 lakh</td></tr><tr><td>One borrower, all lenders</td><td>₹10 lakh at any time</td></tr><tr><td>One lender, one borrower</td><td>₹50,000</td></tr><tr><td>Maturity</td><td>36 months at most</td></tr><tr><td>Platform's leverage</td><td>Outside liabilities at most twice owned funds; lenders' and borrowers' money is not counted</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 72
+  },
+  {
+   "no": 5,
+   "key": "rules",
+   "title": "What a platform may not do",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A platform may not lend itself, take deposits, guarantee loans or promise returns; any loss of principal or interest falls on the lenders.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Not allowed</th><th>Detail</th></tr></thead><tbody><tr><td>Own lending or deposits</td><td>No lending on its own account; no deposits under the RBI Act or the Companies Act</td></tr><tr><td>Guarantees</td><td>No credit enhancement or guarantee, directly or through insurance; it takes no credit risk</td></tr><tr><td>Marketing</td><td>No promoting P2P as an investment with tenure-linked assured minimum returns or liquidity options</td></tr><tr><td>Cross-border money</td><td>No international flow of funds</td></tr><tr><td>Fees</td><td>Disclosed at the start, fixed in amount or as a share of principal, never dependent on repayment</td></tr><tr><td>Disclosure</td><td>Monthly portfolio performance on its website, including the share of non-performing loans by age and losses borne by lenders</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 98
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a P2P platform's figures against the RBI's rules: an annualised rate is not a promised return, and the monthly bad-loan share shows what lenders lost.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Certificate of Registration</td><td>Only RBI-registered NBFC-P2Ps may run a platform; the name on it must be shown</td></tr><tr><td>Monthly bad-loan share</td><td>Platforms publish non-performing loans by age each month</td></tr><tr><td>Annualised rate</td><td>The borrower's rate, not a return the platform can assure</td></tr><tr><td>Exposure limits</td><td>Count every platform together</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 50
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes how P2P lending sits beside other lenders; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/finance\">Finance companies</a></td><td>P2P platforms are NBFCs, but lend no money of their own.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks\">Banks</a></td><td>Bank-promoted trustees run the escrow accounts.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 22
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "live",
+   "lead": "The RBI changes the rules by amending the 2025 Directions; each platform posts its bad-loan figures every month.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>Monthly</time><span>Each platform's portfolio performance and non-performing loans <span class=\"kd-mut kd-sm\">· Platforms</span></span></li><li><time>As issued</time><span>Amendments to the P2P Directions <span class=\"kd-mut kd-sm\">· RBI</span></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 19
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about peer-to-peer lending and the RBI's rules.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is peer-to-peer lending, and what are the RBI's rules for it?</summary><div><p>Peer-to-peer lending is lending between individuals or businesses through an online platform that matches lenders with borrowers. In India only a company registered with the RBI as an NBFC-P2P may run such a platform. Under the RBI's Directions of 28 Nov 2025 a lender may have at most ₹50 lakh out across all platforms, a borrower may owe at most ₹10 lakh, one lender may lend one borrower at most ₹50,000, and loans run at most 36 months. The platform may not lend itself, take deposits or guarantee repayment: lenders bear any loss.</p></div></details><details class=\"kd-dd\"><summary>Does a P2P platform guarantee my money?</summary><div><p>No. The RBI's Directions forbid any credit enhancement or guarantee, and every lender signs a declaration that the platform does not assure principal or interest and that the whole principal can be lost if a borrower defaults.</p></div></details><details class=\"kd-dd\"><summary>How much can one person lend through P2P platforms?</summary><div><p>₹50 lakh at any time across all platforms, in line with the lender's net worth; above ₹10 lakh the lender gives the platform a chartered accountant's certificate of net worth of at least ₹50 lakh. No more than ₹50,000 may go to one borrower.</p></div></details><details class=\"kd-dd\"><summary>Can a P2P platform promise assured returns or liquidity?</summary><div><p>No. The RBI forbids promoting P2P lending as an investment product with features such as tenure-linked assured minimum returns or liquidity options.</p></div></details><details class=\"kd-dd\"><summary>How long can money stay in a P2P platform's escrow account?</summary><div><p>No longer than one bank working day after it arrives (T+1), from 15 Nov 2024. Lenders' and borrowers' money moves only through escrow accounts run by a bank-promoted trustee.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 273
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every rule here is from the RBI's Non-Banking Financial Companies – Peer to Peer Lending Platform Directions, 2025.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12934\" target=\"_blank\" rel=\"noopener\">RBI</a>: Reserve Bank of India (Non-Banking Financial Companies – Peer to Peer Lending Platform) Directions, 2025, RBI/DOR/2025-26/370, 28 Nov 2025</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 21
+  }
+ ]
+}

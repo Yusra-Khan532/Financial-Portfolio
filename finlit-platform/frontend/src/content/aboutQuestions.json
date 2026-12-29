@@ -1,0 +1,21 @@
+{
+ "_about": "Task #784. The questions at the foot of the About page (pages/About.tsx) and in its crawler text and FAQPage data. backend/finlit/about_questions.json is a byte-for-byte copy; backend/tests/test_team_784.py keeps the two equal, the people the same as in seo.py and the first and third answer the site's own words there. Describe, never advise; name nobody without their yes.",
+ "questions": [
+  {
+   "q": "What is FinLit Ventures?",
+   "a": "FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,800+ listed companies and 1,700+ mutual funds from their filings, in plain English, free to start."
+  },
+  {
+   "q": "Who founded FinLit Ventures?",
+   "a": "Nishant Jain is the founder of FinLit Ventures and leads its research. The five co-founders are Pranshu Mishra (Chief Technology Officer), Chinmay Jain (Chief Operating Officer), Rochak Jain (Chief Business Officer), Vedant Borse (Chief Marketing Officer) and Yusra Khan (Product & Analytics)."
+  },
+  {
+   "q": "Is FinLit Ventures connected with other companies called FinLit?",
+   "a": "FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund research platform founded in Jabalpur, India, in 2026. It is not connected with other companies, apps or financial-literacy groups that use a similar name."
+  },
+  {
+   "q": "Is FinLit Ventures registered with SEBI?",
+   "a": "No. FinLit Ventures is a technology company and is not registered with SEBI or AMFI. Its pages describe companies and funds; its scores are research indicators, information only and not investment advice."
+  }
+ ]
+}

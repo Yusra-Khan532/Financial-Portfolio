@@ -183,6 +183,12 @@ OVERLAP: List[Dict[str, str]] = [
                "has been diluted from 50.10% to 44.71% ... The Company will continue to have management control over AVTL and further the "
                "accounts of the AVTL will continue to be consolidated with the Company'): "
                "https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf (read 21 Dec 2026)"},
+    {"leave_out": "NACLIND", "inside": "COROMANDEL",
+     "why": "NACL Industries is a subsidiary of Coromandel International (53.08% since 8 Aug 2025): Coromandel's consolidated results and "
+            "its market value include NACL's.",
+     "source": "Crisil Ratings' rationale on NACL Industries of 7 Nov 2025 ('NACL became subsidary of Coromandel International Limited (CIL) "
+               "post CIL acquiring 53.08% stake in NACL On August 8, 2025'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/"
+               "NACLIndustriesLimited_November%2007_%202025_RR_382593.html (read 21 Dec 2026); found by A3-odd-2"},
     {"leave_out": "INDUSTOWER", "inside": "BHARTIARTL",
      "why": "Indus Towers is a subsidiary of Bharti Airtel (its promoter holds 51.26%): Airtel's consolidated results and its market value "
             "include Indus Towers'.",
@@ -253,6 +259,17 @@ GONE: List[Dict[str, str]] = [
             "reads, so the amalgamation itself is not quoted here.",
      "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): "
                "https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"},
+    {"symbol": "CIGNITITEC", "into": "",
+     "why": "Cigniti Technologies has not traded since 14 May 2026, its last close (₹1,258.9) in FinLit's prices; its stored results stop at "
+            "Oct-Dec 2025. The cause is not quoted here (the exchange archive refuses automated reads), so no merger is named.",
+     "source": "FinLit's own price store: /api/stocks/CIGNITITEC/price-1Y, priceAsOf 2026-05-14 (read 21 Dec 2026): "
+               "https://finlitventures.com/api/stocks/CIGNITITEC; found by A3-odd-2"},
+    {"symbol": "WIMPLAST", "into": "",
+     "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and "
+            "its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no "
+            "merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+     "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y "
+               "(read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"},
     {"symbol": "IEL", "into": "IBULLSLTD",
      "why": "Indiabulls Enterprises has not traded since 27 Oct 2025, its last close in FinLit's prices (no stored results); the exchange's notice "
             "of its amalgamation (record date 28 Oct 2025) sits on the exchange archive, which refuses automated reads, so the amalgamation "

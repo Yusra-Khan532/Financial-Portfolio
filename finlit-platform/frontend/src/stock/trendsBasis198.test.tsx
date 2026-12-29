@@ -2,7 +2,7 @@
 // Task #198: section 07 ("How sales, profit and cash have moved") has its own Consolidated / Standalone switch, with the same rules as section 06
 // (task #190). Fixtures are ABB's live answers of 16-17 Nov 2026: consolidated accounts 4 years (FY12, FY13, FY25, FY26), standalone 8 (FY19..FY26).
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import cons from "./__fixtures__/abb-financials-consolidated.json";
@@ -32,7 +32,9 @@ const open = () => render(
     <MemoryRouter><TrendsSection f={stand as unknown as Financials} r={rStand as unknown as Ratios} /></MemoryRouter>
   </QueryClientProvider>);
 const btn = (name: string) => screen.getByRole("button", { name }) as HTMLButtonElement;
-const settle = async () => { await act(async () => { await new Promise((r) => setTimeout(r, 20)); }); };
+// Each wait is for what the next line checks, never for a number of milliseconds: a fixed 20 ms was too short on a busy machine, and the test then read
+// the page while it still said "Loading consolidated accounts…".
+const loaded = () => waitFor(() => expect(screen.queryByText("Loading consolidated accounts…")).toBeNull());
 const consOnly = (url: string) => url.includes("/financials") && !url.includes("statement=") ? json(200, cons) : url.includes("/ratios") && !url.includes("statement=") ? json(200, rCons) : json(404, {});
 
 describe("section 07: consolidated / standalone switch", () => {
@@ -50,12 +52,13 @@ describe("section 07: consolidated / standalone switch", () => {
     let release: () => void = () => {};
     answer = (url) => (url.includes("/financials") && !url.includes("statement=") ? new Promise((r) => { release = () => r(consOnly(url)); }) : consOnly(url));
     open();
-    fireEvent.click(btn("Consolidated")); await settle();
+    fireEvent.click(btn("Consolidated"));
+    await waitFor(() => expect(asked.some((u) => /\/api\/stocks\/ABB\/ratios$/.test(u))).toBe(true));
     expect(asked.some((u) => /\/api\/stocks\/ABB\/financials$/.test(u))).toBe(true);
     expect(asked.some((u) => /\/api\/stocks\/ABB\/ratios$/.test(u))).toBe(true);
     expect(screen.getByText("Loading consolidated accounts…")).toBeTruthy();
     expect(screen.queryByRole("tablist")).toBeNull();                         // no standalone cards under the consolidated label
-    release(); await settle();
+    release(); await loaded();
     expect(screen.getByText(/^Consolidated accounts\. Quarter by quarter/)).toBeTruthy();
     // the annual cards read the consolidated years (FY12 exists only in ABB's consolidated accounts)
     expect(document.body.textContent).toContain("FY12");
@@ -72,25 +75,25 @@ describe("section 07: consolidated / standalone switch", () => {
     const nothing = { ...cons, yearly: { pl: { periods: [], rows: {} }, bs: { periods: [], rows: {} }, cf: { periods: [], rows: {} } }, quarterly: { pl: { periods: [], rows: {} } } };
     answer = (url) => (url.includes("/financials") ? json(200, nothing) : url.includes("/ratios") ? json(200, rCons) : json(404, {}));
     open();
-    fireEvent.click(btn("Consolidated")); await settle();
-    expect(screen.getByText(/Consolidated statements are not available for this company/)).toBeTruthy();
-    fireEvent.click(btn("Standalone")); await settle();
-    expect(btn("Consolidated").disabled).toBe(true);
+    fireEvent.click(btn("Consolidated"));
+    expect(await screen.findByText(/Consolidated statements are not available for this company/)).toBeTruthy();
+    fireEvent.click(btn("Standalone"));
+    await waitFor(() => expect(btn("Consolidated").disabled).toBe(true));
     expect(btn("Consolidated").title).toContain("Not available for this company");
   });
 
   it("a failed load says why and keeps the way back; failed ratios leave only their charts out, with the reason", async () => {
     answer = (url) => (url.includes("/financials") ? json(503, { status: "build_failed" }) : json(404, {}));
     open();
-    fireEvent.click(btn("Consolidated")); await settle();
-    expect(screen.getByText(/Consolidated accounts could not be loaded right now \(the data provider did not answer\)/)).toBeTruthy();
+    fireEvent.click(btn("Consolidated"));
+    expect(await screen.findByText(/Consolidated accounts could not be loaded right now \(the data provider did not answer\)/)).toBeTruthy();
     fireEvent.click(btn("Standalone"));
     expect(screen.getByRole("tablist")).toBeTruthy();
     cleanup();
     answer = (url) => (url.includes("/financials") && !url.includes("statement=") ? json(200, cons) : url.includes("/ratios") ? json(503, { status: "build_failed" }) : json(404, {}));
     open();
-    fireEvent.click(btn("Consolidated")); await settle();
-    expect(screen.getByText(/The consolidated ratios \(return on equity and capital, payout\) could not be loaded right now/)).toBeTruthy();
+    fireEvent.click(btn("Consolidated"));
+    expect(await screen.findByText(/The consolidated ratios \(return on equity and capital, payout\) could not be loaded right now/)).toBeTruthy();
     expect(screen.getByText(/^Consolidated accounts\. Quarter by quarter/)).toBeTruthy();
   });
 });

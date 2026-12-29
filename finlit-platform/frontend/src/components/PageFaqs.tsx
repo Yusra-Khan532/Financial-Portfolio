@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { usePlanModel } from "../lib/planGate";
 import { Icon } from "../lib/icons";
 import { usePlanLocked } from "./Gate";
@@ -6,6 +6,7 @@ import { reportFaqFor } from "../content/reportFaqPlan";
 import { Link, useLocation } from "react-router";
 import type { PageFaq } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
+import { useUntilFound } from "../lib/untilFound";
 import { faqPoints } from "../lib/faqPoints";
 import { useFaqGroup } from "../lib/p2FaqGroups";
 import { useCompanyAnswers } from "../lib/companyAnswers";
@@ -78,6 +79,31 @@ export function FaqPlan({ plan }: { plan?: string }) {
   return plan && locked ? <span className={"pfq-plan " + k}><Icon name="lock" />Plan: {plan}</span> : null;
 }
 
+/** The folded line with an "All FAQs" link in it (task #656). Task #671: a link inside a <summary> is a control inside a control, which a screen reader
+ *  may not reach, so this line is a button and a link side by side. The button covers the whole line (styles/ai-top.css .pfq-tog), so a click
+ *  anywhere but the link still opens it, and it looks as the <details> card of the other pages does. */
+function LinkFold({ open, onOpen, to, title, children }: { open: boolean; onOpen: (open: boolean) => void; to: string; title: ReactNode; children: ReactNode }) {
+  const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  useUntilFound(box, open, onOpen);   // shut, the questions stay findable with the browser's find-in-page
+  return (
+    <div className="pfq-fold pfq-card" data-open={open || undefined}>
+      <div className="pfq-line">
+        <button type="button" className="pfq-tog" aria-expanded={open} aria-controls={id} onClick={() => onOpen(!open)}>{title}</button>
+        <Link className="pfq-all" to={to}>All FAQs</Link>
+        <span className="pfq-show" aria-hidden="true" />
+      </div>
+      <div id={id} ref={box}>{children}</div>
+    </div>
+  );
+}
+/** LinkFold that keeps its own state; an address ending in #faq opens it. */
+function HashFold({ hash, ...rest }: { hash: string; to: string; title: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(hash === "#faq");
+  useEffect(() => { if (hash === "#faq") setOpen(true); }, [hash]);
+  return <LinkFold open={open} onOpen={setOpen} {...rest} />;
+}
+
 /** "Questions about this page": shown at the bottom of every page that has a set in content/pageFaqs.ts, chosen by the address. Nothing otherwise. */
 /** Pages that place their own "Questions about this page" (the dashboard puts it above its disclaimer, as the final pages pack draws it); the layout's copy skips them. */
 /** Task #722: the forecasting page (/outlook and /outlook/<SYMBOL>, the Forecast studio pack) shows its questions in its own "Questions" card. */
@@ -102,7 +128,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   const co = useCompanyAnswers(faq?.id === "company-report" ? /^\/stocks\/([^/]+)\/?$/.exec(pathname)?.[1] : null).data;
   const coItems = co?.questions ?? [];
   const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0) + coItems.length;
-  useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }), 150); }, [faq, hash]);
+  useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView?.({ behavior: "smooth" }), 150); }, [faq, hash]);
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
   const wide = typeof matchMedia === "function" && matchMedia("(min-width: 721px)").matches;
@@ -133,22 +159,31 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   );
   const inner = body(false);
   // task #656: "All FAQs" in the folded line itself (it opens /faq at this set), so the line is useful without opening it
-  const all = <Link className="pfq-all" to={`/faq#${faq.id}`} onClick={(e) => e.stopPropagation()}>All FAQs</Link>;
+  const all = `/faq#${faq.id}`;
   // The dashboard keeps its questions folded away: one line with the question count, opened on request (or by a #faq link). On a phone every page
   // does the same (docs/MOBILE-APP.md, checklist 23: the questions added 400-1,100px to most pages there).
+  if (fold && allLink) return (
+    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
+      <LinkFold open={fold.open} onOpen={fold.onOpen} to={all} title={<b>Questions about this page · {count}</b>}>{inner}</LinkFold>
+    </section>
+  );
   if (fold) return (
     <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
       <details className="pfq-fold pfq-card" open={fold.open} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== fold.open) fold.onOpen(o); }}>
-        <summary><span><b>Questions about this page · {count}</b></span>{allLink && all}<span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
+        <summary><span><b>Questions about this page · {count}</b></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
     </section>
   );
   const always = FOLD_ALWAYS.has(pathname.replace(/\/+$/, ""));
-  const folded = (
+  if (always) return (
     <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
-      <details className="pfq-fold pfq-card" open={hash === "#faq"}><summary><span><b>Questions about this page</b><small>{faq.title} · {count} questions</small></span>{always && all}<span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
+      <HashFold hash={hash} to={all} title={<><b>Questions about this page</b><small>{faq.title} · {count} questions</small></>}>{inner}</HashFold>
     </section>
   );
-  if (always) return folded;
+  const folded = (
+    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
+      <details className="pfq-fold pfq-card" open={hash === "#faq"}><summary><span><b>Questions about this page</b><small>{faq.title} · {count} questions</small></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
+    </section>
+  );
   const phone = typeof matchMedia === "function" && matchMedia("(max-width: 860px)").matches;
   if (pathname === "/dashboard" || phone) return (folded);
   return (

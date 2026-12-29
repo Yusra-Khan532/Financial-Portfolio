@@ -428,7 +428,7 @@ async def test_the_public_route_answers_every_tile_or_a_dash_and_why(app, anon, 
 def test_the_world_screen_job_is_declared():
     job = next(j for j in build_jobs({}) if j.name == "world-screen")
     assert job.args == ("refresh-world-screen", "--max-minutes", "2") and job.interval_min == 5 and job.max_runtime_min == 5
-    assert job.weight_mb == 70 and job.sla.kind == "hours" and job.sla.hours == 1 and LIMIT_POLICY["world-screen"].startswith("deadline")
+    assert job.weight_mb == 170 and job.sla.kind == "hours" and job.sla.hours == 1 and LIMIT_POLICY["world-screen"].startswith("deadline")   # #899: declared at the gate's measured figure (tests/fixtures/jobs_weights_899.json)
     assert "world-screen" in (Path(__file__).parents[2] / "docs" / "JOBS.md").read_text()
 
 

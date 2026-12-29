@@ -11,7 +11,7 @@ export type ContentItem = {
   category?: "Myth Busters" | "Explainers" | "Hot Topics" | "Investing Basics" | "Industry Insights" | null; featured?: boolean;
 };
 export type PortfolioReport = {
-  sourceFileName: string; generatedAt: string;
+  generatedAt: string;
   profile: { reportPeriod: string; financialYear: string; deployedCapital: string };
   headline: { grossPnl: string; netPnl: string; grossRoi: string; netRoi: string };
   metrics: { key: string; label: string; value: string; tone?: string }[];

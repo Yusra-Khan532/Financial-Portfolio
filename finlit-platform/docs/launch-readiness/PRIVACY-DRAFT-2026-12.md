@@ -49,7 +49,7 @@ Withdrawing consent does not undo what was done before you withdrew it.
 
 ## 4. Cookies and your browser's storage
 
-- **The sign-in cookie** is the only cookie our server sets. It keeps you signed in: for members up to 30 days, or 7 days without use; for administrators 12 hours. It holds a random value, not your details [F7, F34].
+- **The sign-in cookie** is the only cookie our server sets. It keeps you signed in: for members up to 30 days, or 7 days without use; for administrators until they sign out. It holds a random value, not your details [F7, F34].
 - **Google Analytics cookies** (`_ga`, `_ga_5LBVRHGNM0`, up to a year) are set only after Accept [F33].
 - Some things are kept **only in your browser**, not on our server:
   - your FinLit AI conversations (the newest 30);
@@ -90,6 +90,7 @@ The notice should describe only what the providers' contracts confirm.
 
 - **Our server and its databases are in Sydney, Australia** (Amazon Web Services), so your account and what you save are stored **outside India** [F39].
 - **Backups:** copies of our databases are taken every night and copied, over an encrypted connection, to a second server of ours, also in Sydney [F43, F44].
+  - **TO FILL (task #667), only once the second copy is switched on:** "Once a day, one backup copy is also sent, over an encrypted connection, to storage run by **[PROVIDER]** in **[PLACE]**, and deleted there after **[DAYS]** days." The provider then also goes into the table of section 5, and where this draft says backups are removed after 14 days (retention, account deletion), the longer period applies.
 - **Cloudflare** carries each visit through a data centre near you [F42].
 - **Messages through our forms** are kept in MongoDB Atlas, in **[ATLAS REGION]** [F41].
 - **AI services and Google** may process data outside India, including in the United States [F50 to F54].

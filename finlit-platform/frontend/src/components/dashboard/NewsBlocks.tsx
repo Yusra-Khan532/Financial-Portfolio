@@ -134,7 +134,7 @@ export function YourBookmarks({ terms }: { terms: readonly BmTerm[] }) {
   const more = useShowMore(list, 5);
   return (
     <div className="wod-bms" role="region" aria-labelledby="dsh-learn-bm">
-      <h3 id="dsh-learn-bm" className="wod-bms-h">Your bookmark</h3>
+      <h3 id="dsh-learn-bm" className="wod-bms-h" aria-level={2}>Your bookmark</h3>
       {!list.length ? <p className="wod-bms-e">No bookmarks yet. Open Word of the Day in the top bar and choose Bookmark this word.</p> : <>
         <ul className="wod-bms-l" id="dsh-learn-bm-list">{more.visible.map((x) => (
           <li key={x.id} className="wod-bms-i"><span className="wod-bms-t"><Link to={"/glossary#" + x.id}>{x.term}</Link><small>{x.topic}</small></span>

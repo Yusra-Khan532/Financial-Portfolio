@@ -1,0 +1,2079 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--other-capital-market-related-services",
+ "industry": "Capital Markets",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T22:18:22+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Other Capital Market related Services",
+  "column": "basic_industry",
+  "value": "Other Capital Market related Services",
+  "industry": "Capital Markets",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Other Capital Market related Services",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "21STCENMGM",
+    "name": "21st Century Management Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "500069",
+    "name": "Quest Capital Markets Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531176",
+    "name": "Mefcom Capital Markets Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.42,
+      "to": 74.43,
+      "change": 0.01
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.57,
+      "to": 25.57,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539692",
+    "name": "Interactive Financial Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "GCSL",
+    "name": "Gretex Corporate Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": 61.64,
+      "to": 60.54,
+      "change": -1.1
+     },
+     "fii": {
+      "from": 1.99,
+      "to": 2.5,
+      "change": 0.51
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 36.37,
+      "to": 36.96,
+      "change": 0.59
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 2,
+    "rose": 1,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -0.55,
+    "noData": 3
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 2,
+    "rose": 1,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.26,
+    "noData": 3
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 3
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 2,
+    "rose": 1,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.29,
+    "noData": 3
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 5,
+    "rose": 0,
+    "fell": 0,
+    "held": 5,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 5,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 61.91,
+    "to": 60.84,
+    "change": -1.08,
+    "companies": 2
+   },
+   "fii": {
+    "from": 1.95,
+    "to": 2.45,
+    "change": 0.5,
+    "companies": 2
+   },
+   "dii": {
+    "from": 0.0,
+    "to": 0.0,
+    "change": 0.0,
+    "companies": 2
+   },
+   "public": {
+    "from": 36.14,
+    "to": 36.72,
+    "change": 0.58,
+    "companies": 2
+   }
+  }
+ },
+ "results_not_stored": [
+  {
+   "symbol": "21STCENMGM",
+   "name": "21st Century Management Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "500069",
+   "name": "Quest Capital Markets Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "539692",
+   "name": "Interactive Financial Services Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-financial-services--capital-markets--other-capital-market-related-services",
+  "checked_on": "2026-12-22",
+  "companies": [
+   {
+    "key": "gsbl",
+    "name": "Gretex Share Broking Limited",
+    "cin": null,
+    "basic_industry": "Stockbroking & Allied",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Gretex Corporate Services Limited (material subsidiary)",
+    "what": "A SEBI-registered NSE and BSE broker and market maker offering depository participant, market making, institutional broking and retail broking services, the material subsidiary of Gretex Corporate Services.",
+    "aliases": [
+     "GSBL",
+     "Gretex Share Broking"
+    ],
+    "site": "gretexcorporate.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "gsbl",
+    "measure": "revenue",
+    "label": "Consolidated operating revenue (Gretex Corporate Services annual report FY26, Board's report) (read 22 Dec 2026 04:18 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 14541.96,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf",
+    "page": 42,
+    "quote": "it reported a consolidated operating revenue of Rs. 14,541.96/- Lakhs during the current year as compared to Rs."
+   },
+   {
+    "company": "gsbl",
+    "measure": "revenue",
+    "label": "Consolidated operating revenue, the year before (Gretex Corporate Services annual report FY26, Board's report) (read 22 Dec 2026 04:18 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23986.24,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf",
+    "page": 42,
+    "quote": "23,986.24/- Lakhs in the previous year."
+   },
+   {
+    "company": "gsbl",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax (Gretex Corporate Services annual report FY26, Board's report) (read 22 Dec 2026 04:18 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1458.74,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf",
+    "page": 42,
+    "quote": "The consolidated profit after tax for the year is Rs. 1,458.74 Lakhs as compared to Rs. 154.26 Lakhs in the previous year."
+   },
+   {
+    "company": "gsbl",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax, the year before (Gretex Corporate Services annual report FY26, Board's report) (read 22 Dec 2026 04:18 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 154.26,
+    "unit": "₹ lakh",
+    "source_kind": "annual_report",
+    "link": "https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf",
+    "page": 42,
+    "quote": "The consolidated profit after tax for the year is Rs. 1,458.74 Lakhs as compared to Rs. 154.26 Lakhs in the previous year."
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 2,
+  "total_value_cr": 2697,
+  "total_value_text": "2,697",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 49.8,
+  "median_pb": 4.5,
+  "median_roe": 6.3,
+  "median_roce": 9.8,
+  "median_operating_margin": 61.0,
+  "median_sales_cagr": 74.5,
+  "median_profit_cagr": 38.4,
+  "median_return_1y": 69.7,
+  "median_dividend_yield": 0.5,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 96.7,
+  "with_pe_ttm": 1,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 2,
+  "pe_stored_differs": [
+   {
+    "symbol": "GCSL",
+    "pe_stored": 93.69,
+    "pe_ttm": 96.66,
+    "differs_pct": -3.1
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    79.6,
+    42.2,
+    34.8,
+    37.5,
+    75.6
+   ],
+   "net_profit": [
+    11.4,
+    1.6,
+    7.2,
+    9.3,
+    5.5
+   ],
+   "revenue_text": [
+    "80",
+    "42",
+    "35",
+    "38",
+    "76"
+   ],
+   "net_profit_text": [
+    "11",
+    "2",
+    "7",
+    "9",
+    "6"
+   ],
+   "revenue_yoy_pct": -5.0,
+   "revenue_qoq_pct": 101.6,
+   "net_profit_yoy_pct": -51.8,
+   "net_profit_qoq_pct": -40.9,
+   "op_margin_pct": [
+    39.9,
+    -0.7,
+    27.9,
+    45.6,
+    12.7
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "GCSL",
+   "isin": "INE199P01028",
+   "name": "Gretex Corporate Services Ltd",
+   "market_cap": 2289.0,
+   "pe": 93.69,
+   "pb": 8.79,
+   "roe": 9.41,
+   "roce": 15.76,
+   "dividend_yield": 0.08,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 156.41,
+   "profit_cagr": 67.24,
+   "operating_margin": 23.46,
+   "return_1y": 159.28,
+   "ret_3m": 47.89,
+   "ret_6m": 110.17,
+   "pct_from_high": 14.89,
+   "sector": "Financial Services",
+   "market_cap_text": "2,289",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Other Capital Market related Services",
+   "ttm_net_profit": 23.68,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 96.66,
+   "pe_stored_vs_ttm_pct": -3.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 84.9
+  },
+  {
+   "symbol": "500069",
+   "isin": "INE418C01012",
+   "name": "Quest Capital Markets Ltd",
+   "market_cap": 248.7,
+   "pe": 5.89,
+   "pb": 0.19,
+   "roe": 3.28,
+   "roce": 3.94,
+   "dividend_yield": 1.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -7.32,
+   "profit_cagr": 9.56,
+   "operating_margin": 98.5,
+   "return_1y": -19.85,
+   "ret_3m": -4.72,
+   "ret_6m": -10.3,
+   "pct_from_high": 22.04,
+   "sector": "Other Capital Market related Services",
+   "market_cap_text": "249",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Other Capital Market related Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.2
+  },
+  {
+   "symbol": "539692",
+   "isin": "INE064T01018",
+   "name": "Interactive Financial Services Ltd",
+   "market_cap": 59.15,
+   "pe": 18.81,
+   "pb": 1.93,
+   "roe": 10.2,
+   "roce": 13.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 63.03,
+   "profit_cagr": 49.61,
+   "operating_margin": 58.75,
+   "return_1y": -45.09,
+   "ret_3m": -29.03,
+   "ret_6m": -33.33,
+   "pct_from_high": 57.09,
+   "sector": "Financial Services",
+   "market_cap_text": "59",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Other Capital Market related Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.2
+  },
+  {
+   "symbol": "531176",
+   "isin": "INE186C01023",
+   "name": "Mefcom Capital Markets Ltd",
+   "market_cap": 50.27,
+   "pe": null,
+   "pb": 3.02,
+   "roe": -12.52,
+   "roce": -3.21,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.18,
+   "sales_cagr": -48.45,
+   "profit_cagr": null,
+   "operating_margin": 2.08,
+   "return_1y": -18.58,
+   "ret_3m": -8.03,
+   "ret_6m": -1.35,
+   "pct_from_high": 24.14,
+   "sector": "Financial Services",
+   "market_cap_text": "50",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Other Capital Market related Services",
+   "ttm_net_profit": -0.49,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "21STCENMGM",
+   "isin": "INE253B01015",
+   "name": "21st Century Management Services Ltd",
+   "market_cap": 49.87,
+   "pe": null,
+   "pb": 0.82,
+   "roe": -1.27,
+   "roce": 2.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 15.23,
+   "return_1y": 25.36,
+   "ret_3m": 16.5,
+   "ret_6m": 37.47,
+   "pct_from_high": 28.14,
+   "sector": "Other Capital Market related Services",
+   "market_cap_text": "50",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Other Capital Market related Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "GCSL",
+   "name": "Gretex Corporate Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    79.6,
+    42.2,
+    34.8,
+    37.5,
+    75.6
+   ],
+   "operating_profit": [
+    31.8,
+    -0.3,
+    9.7,
+    17.1,
+    9.6
+   ],
+   "net_profit": [
+    11.4,
+    1.6,
+    7.2,
+    9.3,
+    5.5
+   ],
+   "other_income": [
+    -12.2,
+    12.6,
+    -0.6,
+    0.6,
+    0.9
+   ],
+   "total_income": [
+    67.4,
+    54.8,
+    34.2,
+    38.1,
+    76.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -5.0,
+   "revenue_qoq_pct": 101.5,
+   "net_profit_yoy_pct": -51.5,
+   "op_margin_pct": [
+    39.9,
+    -0.8,
+    27.9,
+    45.7,
+    12.7
+   ],
+   "revenue_text": [
+    "80",
+    "42",
+    "35",
+    "38",
+    "76"
+   ],
+   "net_profit_text": [
+    "11",
+    "2",
+    "7",
+    "9",
+    "6"
+   ],
+   "other_income_text": [
+    "−12",
+    "13",
+    "−1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "67",
+    "55",
+    "34",
+    "38",
+    "77"
+   ],
+   "total_income_yoy_pct": 13.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4,
+    13,
+    109,
+    259,
+    179
+   ],
+   "net_profit_yearly": [
+    4,
+    18,
+    27,
+    1,
+    28
+   ],
+   "operating_profit_yearly": [
+    1,
+    6,
+    43,
+    1,
+    43
+   ],
+   "op_margin_yearly_pct": [
+    33.2,
+    51.5,
+    39.4,
+    0.5,
+    24.0
+   ],
+   "revenue_cagr_4y_pct": 156.4,
+   "ttm_net_profit": 23.68,
+   "pe_ttm": 96.66,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       1.1,
+       10.2,
+       11.5,
+       11.9,
+       24.2
+      ],
+      "reserves": [
+       12.4,
+       21.0,
+       97.2,
+       181.4,
+       222.5
+      ],
+      "total_equity": [
+       13.6,
+       31.2,
+       108.7,
+       193.3,
+       246.7
+      ],
+      "minority_interest": [
+       3.1,
+       3.5,
+       40.8,
+       58.4,
+       72.2
+      ],
+      "borrowings": [
+       2.0,
+       0.0,
+       0.0,
+       5.2,
+       10.1
+      ],
+      "other_liabilities": [
+       1.1,
+       6.2,
+       27.0,
+       13.7,
+       15.4
+      ],
+      "total_liabilities": [
+       3.1,
+       6.2,
+       27.0,
+       18.8,
+       25.4
+      ],
+      "total_assets": [
+       19.8,
+       40.9,
+       176.5,
+       270.5,
+       344.3
+      ],
+      "fixed_assets": [
+       3.3,
+       4.0,
+       23.7,
+       24.6,
+       23.5
+      ],
+      "investments": [
+       14.2,
+       31.8,
+       49.6,
+       129.3,
+       159.2
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       51.0,
+       69.2,
+       134.0
+      ],
+      "receivables": [
+       0.5,
+       0.6,
+       2.2,
+       2.3,
+       10.1
+      ],
+      "cash": [
+       0.0,
+       0.1,
+       13.0,
+       11.4,
+       0.8
+      ],
+      "current_assets": [
+       2.1,
+       11.5,
+       85.5,
+       98.0,
+       149.1
+      ],
+      "current_liabilities": [
+       1.0,
+       5.8,
+       17.1,
+       7.7,
+       21.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.9,
+       20.1,
+       -18.6,
+       -31.1,
+       -28.0
+      ],
+      "investing": [
+       -4.3,
+       -17.2,
+       -37.2,
+       1.6,
+       -31.4
+      ],
+      "financing": [
+       2.9,
+       -2.1,
+       67.3,
+       27.9,
+       48.8
+      ],
+      "net_cash_flow": [
+       0.4,
+       0.7,
+       11.5,
+       -1.5,
+       -10.7
+      ],
+      "capex": [
+       -0.3,
+       -1.0,
+       -13.6,
+       -3.6,
+       -42.1
+      ],
+      "free_cash_flow": [
+       1.6,
+       19.0,
+       -32.2,
+       -34.6,
+       -70.1
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       -0.9,
+       -0.7,
+       -0.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      53.2,
+      113.9,
+      -68.5,
+      -2392.3,
+      -100.3
+     ],
+     "finance_costs": [
+      0.2,
+      0.2,
+      0.2,
+      0.6,
+      1.9
+     ],
+     "effective_tax_rate_pct": [
+      3.2,
+      24.2,
+      22.3,
+      63.9,
+      29.9
+     ],
+     "capex_to_revenue_pct": [
+      7.3,
+      7.9,
+      12.5,
+      1.4,
+      23.6
+     ],
+     "net_debt_cash_only": [
+      2.0,
+      -0.1,
+      -13.0,
+      -6.2,
+      9.3
+     ],
+     "receivable_days": [
+      44,
+      17,
+      7,
+      3,
+      21
+     ],
+     "inventory_days": [
+      0,
+      0,
+      171,
+      98,
+      274
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "500069",
+   "name": "Quest Capital Markets Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ],
+      "reserves": [
+       806.8,
+       663.7,
+       976.4,
+       1313.3,
+       1040.6
+      ],
+      "total_equity": [
+       816.8,
+       673.7,
+       986.4,
+       1323.3,
+       1050.6
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       40.7,
+       24.5,
+       49.4,
+       116.7,
+       67.6
+      ],
+      "total_liabilities": [
+       40.7,
+       24.5,
+       49.4,
+       116.7,
+       67.6
+      ],
+      "total_assets": [
+       857.5,
+       698.2,
+       1035.8,
+       1440.0,
+       1118.3
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       754.7,
+       630.4,
+       963.2,
+       1417.1,
+       1111.3
+      ],
+      "inventories": [
+       7.6,
+       0.1,
+       0.1,
+       0.1,
+       0.1
+      ],
+      "receivables": [
+       0.1,
+       0.1,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "cash": [
+       1.0,
+       0.9,
+       0.4,
+       0.1,
+       4.9
+      ],
+      "current_assets": [
+       30.8,
+       4.5,
+       29.8,
+       22.9,
+       7.0
+      ],
+      "current_liabilities": [
+       0.3,
+       0.1,
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -30.2,
+       14.9,
+       19.4,
+       38.1,
+       -7.2
+      ],
+      "investing": [
+       5.2,
+       -12.4,
+       -17.4,
+       -35.9,
+       14.4
+      ],
+      "financing": [
+       -2.5,
+       -2.5,
+       -2.5,
+       -2.5,
+       -2.5
+      ],
+      "net_cash_flow": [
+       -27.5,
+       -0.1,
+       -0.5,
+       -0.3,
+       4.7
+      ],
+      "capex": [
+       -31.1,
+       null,
+       -16.6,
+       null,
+       null
+      ],
+      "free_cash_flow": [
+       -61.3,
+       null,
+       2.8,
+       null,
+       null
+      ],
+      "dividends_paid": [
+       -2.5,
+       -2.5,
+       -2.5,
+       -2.5,
+       -2.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -137.3,
+      79.0,
+      96.3,
+      194.1,
+      -30.6
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "effective_tax_rate_pct": [
+      24.0,
+      20.6,
+      22.7,
+      22.7,
+      23.2
+     ],
+     "capex_to_revenue_pct": [
+      80.3,
+      null,
+      62.7,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      -1.0,
+      -0.9,
+      -0.4,
+      -0.1,
+      -4.9
+     ],
+     "receivable_days": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "inventory_days": [
+      72,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 51.1 is larger than the year's revenue 32.1 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 51.1 is larger than the year's revenue 32.1 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 111.3 is larger than the year's revenue 25.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 111.3 is larger than the year's revenue 25.8 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 79.3 is larger than the year's revenue 31.4 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 79.3 is larger than the year's revenue 31.4 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "539692",
+   "name": "Interactive Financial Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       3.0,
+       3.0,
+       3.0,
+       6.9,
+       6.9
+      ],
+      "reserves": [
+       4.9,
+       5.6,
+       9.5,
+       21.2,
+       24.7
+      ],
+      "total_equity": [
+       7.9,
+       8.6,
+       12.5,
+       28.1,
+       31.6
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       0.0,
+       0.6,
+       1.1
+      ],
+      "other_liabilities": [
+       0.2,
+       0.7,
+       0.9,
+       1.3,
+       1.4
+      ],
+      "total_liabilities": [
+       0.2,
+       0.7,
+       0.9,
+       1.9,
+       2.5
+      ],
+      "total_assets": [
+       8.1,
+       9.3,
+       13.4,
+       29.9,
+       34.1
+      ],
+      "fixed_assets": [
+       0.0,
+       0.0,
+       0.1,
+       0.3,
+       0.2
+      ],
+      "investments": [
+       0.0,
+       4.6,
+       1.0,
+       7.1,
+       12.7
+      ],
+      "receivables": [
+       0.0,
+       0.0,
+       0.2,
+       0.0,
+       0.2
+      ],
+      "cash": [
+       0.4,
+       0.1,
+       0.2,
+       1.3,
+       0.3
+      ],
+      "current_assets": [
+       2.7,
+       4.4,
+       12.2,
+       25.7,
+       24.7
+      ],
+      "current_liabilities": [
+       0.2,
+       0.7,
+       0.9,
+       1.9,
+       2.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.1,
+       0.4,
+       0.4,
+       -1.1,
+       2.4
+      ],
+      "investing": [
+       -0.2,
+       0.2,
+       0.1,
+       -3.1,
+       -11.8
+      ],
+      "financing": [
+       -0.0,
+       -0.0,
+       -0.0,
+       12.1,
+       0.4
+      ],
+      "net_cash_flow": [
+       -0.1,
+       0.6,
+       0.6,
+       7.8,
+       -9.0
+      ],
+      "capex": [
+       null,
+       -0.0,
+       -0.0,
+       -6.2,
+       -7.1
+      ],
+      "free_cash_flow": [
+       null,
+       0.4,
+       0.4,
+       -7.4,
+       -4.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      10.0,
+      33.3,
+      65.6,
+      -38.6,
+      68.8
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.1
+     ],
+     "effective_tax_rate_pct": [
+      17.4,
+      21.6,
+      61.1,
+      27.5,
+      27.5
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      0.0,
+      0.0,
+      83.7,
+      96.3
+     ],
+     "net_debt_cash_only": [
+      -0.4,
+      -0.1,
+      -0.2,
+      -0.7,
+      0.8
+     ],
+     "receivable_days": [
+      null,
+      0,
+      24,
+      0,
+      10
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 2.6 is larger than the year's revenue 0.5 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 2.6 is larger than the year's revenue 0.5 (fixed assets or capital work in progress not stored, so the revenue test applies): not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "receivable_days",
+      "year": "FY22",
+      "reason": "revenue under ₹1 Cr: days not meaningful"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "531176",
+   "name": "Mefcom Capital Markets Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    49.0,
+    17.3,
+    26.0,
+    21.4,
+    50.0
+   ],
+   "operating_profit": [
+    5.3,
+    -1.2,
+    -1.1,
+    -4.5,
+    7.5
+   ],
+   "net_profit": [
+    5.0,
+    -1.3,
+    -1.2,
+    -4.7,
+    6.8
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    0.0,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    49.0,
+    17.5,
+    26.1,
+    21.6,
+    50.1
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": 2.1,
+   "revenue_qoq_pct": 133.9,
+   "net_profit_yoy_pct": 34.7,
+   "op_margin_pct": [
+    10.8,
+    -7.2,
+    -4.4,
+    -21.1,
+    14.9
+   ],
+   "revenue_text": [
+    "49",
+    "17",
+    "26",
+    "21",
+    "50"
+   ],
+   "net_profit_text": [
+    "5",
+    "−1",
+    "−1",
+    "−5",
+    "7"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "49",
+    "17",
+    "26",
+    "22",
+    "50"
+   ],
+   "total_income_yoy_pct": 2.1,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    221,
+    114
+   ],
+   "net_profit_yearly": [
+    -2,
+    -2
+   ],
+   "operating_profit_yearly": [
+    -2,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    -0.9,
+    -1.4
+   ],
+   "ttm_net_profit": -0.49,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       9.1,
+       9.1
+      ],
+      "reserves": [
+       10.3,
+       7.5
+      ],
+      "total_equity": [
+       19.4,
+       16.6
+      ],
+      "minority_interest": [
+       1.7,
+       1.6
+      ],
+      "borrowings": [
+       8.0,
+       19.6
+      ],
+      "other_liabilities": [
+       0.4,
+       0.9
+      ],
+      "total_liabilities": [
+       8.5,
+       20.5
+      ],
+      "total_assets": [
+       29.6,
+       38.7
+      ],
+      "fixed_assets": [
+       0.2,
+       0.2
+      ],
+      "investments": [
+       3.8,
+       2.7
+      ],
+      "inventories": [
+       21.2,
+       29.9
+      ],
+      "receivables": [
+       0.5,
+       1.2
+      ],
+      "cash": [
+       0.8,
+       0.5
+      ],
+      "current_assets": [
+       25.4,
+       35.5
+      ],
+      "current_liabilities": [
+       8.2,
+       0.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -8.2,
+       -11.5
+      ],
+      "investing": [
+       1.8,
+       0.6
+      ],
+      "financing": [
+       7.0,
+       10.5
+      ],
+      "net_cash_flow": [
+       0.6,
+       -0.4
+      ],
+      "capex": [
+       -0.0,
+       -0.1
+      ],
+      "free_cash_flow": [
+       -8.2,
+       -11.7
+      ],
+      "dividends_paid": [
+       0.0,
+       -1.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null
+     ],
+     "finance_costs": [
+      0.4,
+      1.0
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      0.0,
+      0.1
+     ],
+     "net_debt_cash_only": [
+      7.2,
+      19.1
+     ],
+     "receivable_days": [
+      1,
+      4
+     ],
+     "inventory_days": [
+      35,
+      96
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "21STCENMGM",
+   "name": "21st Century Management Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "Five small listed firms sit here; the largest, Gretex Corporate Services, manages SME share issues. Data here is thin: the listed members are very small, and FinLit holds quarterly figures for only some of them.",
+     "text": "Listed companies 5 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name Gretex Corporate SME merchant banking Data Thin Micro-caps; few FinLit figures"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Firms that help companies raise money in the stock market, mainly small and medium companies, and advise on deals.",
+     "text": "Gretex Corporate Services is a SEBI-registered Category-I merchant banker i that has managed dozens of SME IPOs. The other members — Quest Capital Markets, 21st Century Management, Mefcom Capital and Interactive Financial — are much smaller. Income depends on how many issues come to market, so it swings sharply from quarter to quarter."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 5 companies here; FinLit keeps them without a sub-industry, and their quarterly figures are small and volatile.",
+     "text": "Listed members with FinLit figures, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures Gretex Corporate Services ₹76 Cr, −5.0% ₹6 Cr, −51.5% SME merchant banking FinLit Quest Capital Markets ₹25 Cr, +2049.1% ₹19 Cr, +2417.1% Capital market services FinLit Source: FinLit company data; figures are each company's own Jul–Sep 2026 quarter against a year earlier. FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A merchant banker i earns fees on each issue it manages, plus advisory and placement fees; when few companies list, income falls fast.",
+     "text": "Issue fees. A share of money raised. Advisory. Deals and restructuring. Broking and investments. Some members hold securities. Market cycle. Issues dry up when markets fall."
+    },
+    {
+     "key": "read",
+     "title": "How to read a small capital-market firm",
+     "lead": "Small capital-market firms are best judged on the number of issues handled, fee income, investment gains and regulatory record.",
+     "text": "Check What it tells you Issues managed Activity Fee income Core business Investment gains One-off profit Regulatory orders Compliance Market conditions IPO pipeline"
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "SEBI registers merchant bankers and sets the rules for SME and mainboard issues.",
+     "text": "Rule What it does Source Merchant bankers Registration and conduct rules. SEBI SME platforms Listing rules for small companies. NSE Company law Share issue rules. Ministry of Corporate Affairs Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Fewer IPOs, SEBI action and market falls would show first.",
+     "text": "Risk The number that would show it early Fewer IPOs Fee income SEBI action Licence and reputation Market falls Investment losses Small size Volatile results"
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is the largest member? Gretex Corporate Services, an SME merchant banker. Why is data thin? The members are very small and their results swing widely. What is a merchant banker? A firm that manages share issues such as IPOs."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "SEBI : merchant banker rules Gretex Corporate Services company filings Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ },
+ "insider": {
+  "status": "no insider or SAST trade read for these companies in the period",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Other%20Capital%20Market%20related%20Services&days=90",
+  "level": "basic_industry",
+  "name": "Other Capital Market related Services",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 0,
+  "companiesWithTrades": 0,
+  "companies": 4,
+  "byForm": {},
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 0,
+   "disposed": 0,
+   "tradesWithAValue": 0
+  },
+  "most": [],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:18:37+00:00",
+  "insider": "2026-12-23T15:18:37+00:00"
+ }
+}

@@ -18,6 +18,7 @@ const EXTRA: Record<string, string> = {
   "/premium": "Gold dashboards", "/account": "Account", "/portfolio": "Portfolio report", "/leadership-label": "Leadership label",
   "/world/sectors": "Sector heat",   // task #642: Global Desk Part 17 (its name for the page header and FinLit AI)
   "/world/alerts": "Global Desk alerts", "/world/digest": "Exposure digest",   // task #648: Global Desk Part 19 (members; behind world_desk and world_alerts)
+  "/research/data": "Data stories",   // task #921: linked from Company report (no page led to it)
 };
 
 /** Task #751 (B1): pages whose menu words differ from their own name. The Mutual funds menu says "Compare funds" (the change spec's words);

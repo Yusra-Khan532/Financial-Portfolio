@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { GoLiveMarkup } from "./GoLiveMarkup";
+import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
 import { AREAS } from "./goliveData";
 
@@ -27,9 +27,9 @@ beforeAll(() => {
 afterEach(() => cleanup());
 
 function landing() {
-  const { container } = render(<main><GoLiveMarkup tour={TOUR} /></main>);
+  const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive(noop); });
+  act(() => { stop = initGoLive({ redesign: true, ...noop }); });
   return { container, stop: () => stop() };
 }
 const rows = (c: HTMLElement) => [...c.querySelectorAll<HTMLButtonElement>("#lp-ex .lp-ex-t > button[data-tool]")];
@@ -53,8 +53,11 @@ describe("task #531: the explorer's video badge", () => {
         expect(b.firstElementChild!.tagName.toLowerCase(), name).toBe("svg");          // ▶ first ...
         expect(b.querySelector(".lp-vb-t")!.textContent, name).toBe("Video");          // ... then "Video"
         expect(b.textContent, name).toBe("Video");                                     // no stray "i"
-        expect([b.getAttribute("role"), b.getAttribute("tabindex"), b.dataset.rec], name).toEqual(["button", "0", name]);
-        expect(b.getAttribute("aria-label"), name).toBe(`Watch ${name} in a short video`);
+        expect([b.getAttribute("role"), b.getAttribute("tabindex"), b.getAttribute("aria-hidden"), b.dataset.rec], name).toEqual([null, null, "true", name]);
+        // task #671: no control inside a control. The same action is a button of its own right after the row, for a keyboard and a screen reader
+        const k = r.nextElementSibling as HTMLElement;
+        expect(r.querySelector("button,a,[tabindex],[role=button]"), name).toBeNull();
+        expect([k.matches("button.lp-vk"), k.dataset.rec, k.textContent], name).toEqual([true, name, `Watch ${name} in a short video`]);
       }
     }
     expect(seen).toBe(AREAS.reduce((s, a) => s + a.tools.length, 0));
@@ -74,7 +77,7 @@ describe("task #531: the explorer's video badge", () => {
       act(() => {
         if (how === "badge") fireEvent.click(b);
         else if (how === "word") fireEvent.click(b.querySelector(".lp-vb-t")!);
-        else { b.focus(); fireEvent.keyDown(b, { key: "Enter" }); }
+        else { const k = r.nextElementSibling as HTMLElement; k.focus(); fireEvent.keyDown(k, { key: "Enter" }); }
       });
       const vm = document.querySelector<HTMLElement>(".fl-vm");
       expect(vm, how).not.toBeNull();

@@ -24,8 +24,14 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
 from .. import jsonx
+from . import bank_deck as BD
 from . import bank_results as BR
+from . import deck_more as DM
+from . import results_derived as RDV
+from . import deck_results as DR
 from . import insurance_results as IR
+from . import life_deck as LD
+from . import nbfc_deck as ND
 from . import nbfc_results as NR
 from . import registry as R
 
@@ -87,6 +93,22 @@ def _doc(d: Dict[str, Any]) -> Dict[str, Any]:
             **({"title": d["title"]} if d.get("title") else {})}
 
 
+def _is_read(kpi: R.Kpi, d: Dict[str, Any], read: Dict[str, str]) -> bool:
+    """A document is read for a KPI once a reader of that KPI read it: a KPI kept from the segment table (Kpi.segment) counts a results filing as
+    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); a KPI the regulator's format requires counts a
+    results filing as read only once the rule reader read it; every other KPI by its own readers. A document whose row for the KPI is
+    withdrawn (WITHDRAWN) is not read yet for it, until it is read again."""
+    if f"withdrawn:{kpi.id}:{d['link']}" in read:
+        return False
+    if kpi.segment and d["kind"] == R.RESULTS:
+        return ("seg:" + d["link"]) in read
+    if kpi.required and d["kind"] == R.RESULTS:
+        # a ratio the regulator's format requires is read by the rule reader: a filing only the older model reader read is not read yet,
+        # never "could not read by rules" (the owner's member run, 25 Dec 2026, M9 Q2: HDFC Bank)
+        return read.get(d["link"]) == "rules"
+    return d["link"] in read
+
+
 def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[str, Any]], read: Dict[str, str]) -> Dict[str, Any]:
     """Why a cell has no value, from the documents FinLit keeps for that company and quarter and which of them were read. Pure: tested."""
     q = quarter_label(end)
@@ -99,7 +121,7 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
         kept = sorted({d["kind"] for d in docs}, key=lambda k: KIND_RANK.get(k, 9))
         return {"reason": "not_kept", "why": f"{kpi.name} is printed in the {_kinds_said(kpi.filed)}; FinLit keeps only the {_kinds_said(kept)} of "
                                              f"{name} for {q}. {kpi.not_filed}"}
-    done = [d for d in where if d["link"] in read]
+    done = [d for d in where if _is_read(kpi, d, read)]
     if not done:
         d = min(where, key=lambda x: KIND_RANK.get(x["kind"], 9))
         return {"reason": "not_read", "why": f"The {d['kind'].lower()} of {d['filed']:%d %b %Y} is kept but not read for its KPIs yet.",
@@ -112,13 +134,70 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
     return {"reason": "not_printed", "why": f"Not printed in {said}. {kpi.not_filed}", "document": _doc(d)}
 
 
+def derive_cost(values: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Cost per tonne where the company does not print it (the coordinator, 23 Dec 2026, M6-04): its realisation per tonne less its EBITDA per
+    tonne, only when one reader read both from ONE document for ONE quarter, in one unit and on one basis, each read once, and the difference is
+    above zero; never when that document's own cost per tonne was read. The basis says how it was made and the quote holds both lines, so the
+    figure is checked from the page like any other. Pure."""
+    groups: Dict[Tuple[Any, ...], Dict[str, List[Dict[str, Any]]]] = {}
+    for v in values:
+        if v.get("kpi") in ("realisation", "ebitda_per_tonne", "cost_per_tonne"):
+            key = (v["symbol"], v["link"], v["period_end"], v["source"])
+            groups.setdefault(key, {}).setdefault(v["kpi"], []).append(v)
+    printed = {(v["symbol"], v["link"], v["period_end"]) for v in values if v.get("kpi") == "cost_per_tonne"}
+    out: List[Dict[str, Any]] = []
+    for (sym, link, end, _src), g in groups.items():
+        rs, es = g.get("realisation", []), g.get("ebitda_per_tonne", [])
+        if (sym, link, end) in printed or len(rs) != 1 or len(es) != 1:
+            continue
+        r, e = rs[0], es[0]
+        if r["unit"] != "rs_t" or e["unit"] != "rs_t" or (r.get("basis") or "") != (e.get("basis") or ""):
+            continue
+        cost = float(r["value"]) - float(e["value"])
+        if cost <= 0:
+            continue
+        basis = "realisation less EBITDA per tonne, both as printed in this document" + (f"; {r['basis']}" if r.get("basis") else "")
+        out.append({"id": r.get("id"), "symbol": sym, "kpi": "cost_per_tonne", "period": r["period"], "period_end": end, "value": round(cost, 2),
+                    "unit": "rs_t", "basis": basis, "link": link, "kind": r["kind"], "filed": r["filed"], "page": r["page"],
+                    "quote": f"{r.get('quote') or ''} (p.{r['page']}); {e.get('quote') or ''} (p.{e['page']})", "made_at": r.get("made_at"),
+                    "source": "derived"})
+    return out
+
+
+def segment_values(ind: R.Industry, rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The registry values kept from the segment table (company_segment_values, #889) for the industry's KPIs that have a Kpi.segment: the
+    quarterly row of that kind whose whole printed name matches, as its share of the segments' total. Two rows of one filing and quarter that
+    could each be it give none (no guess between them). Pure."""
+    kpis = [k for k in ind.kpis if k.segment]
+    out: List[Dict[str, Any]] = []
+    for k in kpis:
+        kind, pat = k.segment
+        rx = re.compile(pat, re.I)
+        hits: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
+        for r in rows:
+            if r["kind"] == kind and not r.get("annual") and rx.fullmatch(" ".join(r["segment"].split())):
+                hits.setdefault((r["symbol"], r["link"], r["period_end"]), []).append(r)
+        for (_sym, _link, _end), lst in hits.items():
+            if len(lst) != 1:
+                continue
+            r = lst[0]
+            out.append({"id": f"seg-{r['id']}", "symbol": r["symbol"], "kpi": k.id, "period": r["period"], "period_end": r["period_end"],
+                        "value": round(float(r["share"]), 2), "unit": "%",
+                        "basis": f"{r['basis']}; the share of the segments' total of the segment printed as \"{' '.join(r['segment'].split())}\"",
+                        "link": r["link"], "kind": r["kind_doc"], "filed": r["filed"], "page": r["page"], "quote": r["quote"],
+                        "made_at": r.get("made_at"), "source": "rules"})
+    return out
+
+
 def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
-    """One value per company, KPI and quarter: a results filing before a presentation before a call; the rule reader before the model on the
-    same document kind; then the newest filing. Pure."""
+    """One value per company, KPI and quarter: a printed figure before a worked-out one; a results filing before a presentation before a call;
+    the rule reader before the model on the same document kind; then the newest filing. Pure."""
     out: Dict[Tuple[str, str, date], Dict[str, Any]] = {}
 
-    def rank(v: Dict[str, Any]) -> Tuple[int, int, int]:
-        return (KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1, -(v["filed"].toordinal() if v.get("filed") else 0))
+    def rank(v: Dict[str, Any]) -> Tuple[int, int, int, int]:
+        # a figure the company prints always before one FinLit works out (derive_cost, results_derived), whatever the document
+        return (1 if v["source"] == "derived" else 0, KIND_RANK.get(v.get("kind") or "", 9), 0 if v["source"] == "rules" else 1,
+                -(v["filed"].toordinal() if v.get("filed") else 0))
 
     for v in values:
         k = (v["symbol"], v["kpi"], v["period_end"])
@@ -158,6 +237,10 @@ def value_text(value: float, unit: str) -> str:
         return f"₹{_indian(v)}"
     if unit == "x":
         return f"{v:.2f}".rstrip("0").rstrip(".") + "x"
+    if unit == "usd_bbl":
+        return f"US$ {v:.2f}".rstrip("0").rstrip(".") + "/bbl"
+    if unit in ("mmscmd", "bcm"):
+        return f"{v:.2f}".rstrip("0").rstrip(".") + f" {unit}"
     return f"{v:g} {unit}".strip()
 
 
@@ -252,18 +335,160 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
 
 # ---------------------------------------------------------------------------------------------------- the database
 async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
-    col = "basic_industry" if level == "basic_industry" else "industry"
-    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of two constants
+    col = {"basic_industry": "basic_industry", "sector": "sector"}.get(level, "industry")
+    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of three constants
            f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1 ORDER BY c.symbol")
     rows = [dict(r) for r in await conn.fetch(sql, nse)]
     return [r for r in rows if symbols is None or r["symbol"] in symbols]
 
 
-async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date) -> List[Dict[str, Any]]:
+# (KPI, reader version) whose stored rows are never shown: a reader that kept them under the wrong label. A read-time rule only, nothing is
+# deleted; the rows go out of use by themselves once the fixed version reads the document again and rewrites them (kpi_rule_values per link).
+# 26 Dec 2026: bank-deck-1/-2's RoE label `roae?` matched "ROA", so an ROA line was shown as RoE (SBIN's Q2 FY27 "RoE 1.19%").
+WITHDRAWN = {("roe", "bank-deck-1"), ("roe", "bank-deck-2")}
+# single figures found wrong in the live audit of 26 Dec 2026 (every value shown from a presentation or a call, its quote read by hand; the
+# coordinator's check): (symbol, kpi, quarter end, value) -> why. Withdrawn at read time like the RoE rows, nothing deleted; the document reads
+# as not read yet for that KPI. Keyed by the value, so the same wrong figure stays withdrawn if a reader keeps it again.
+WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
+    ("BANKBARODA", "casa", "2026-09-30", 36.37): "domestic CASA, not the whole bank's",
+    ("BANKBARODA", "casa", "2026-06-30", 37.72): "domestic CASA, not the whole bank's",
+    ("BANKBARODA", "casa", "2025-09-30", 38.42): "domestic CASA, not the whole bank's",
+    ("UCOBANK", "casa", "2026-09-30", 8.9): "a three-year growth rate of domestic CASA deposits, not the CASA ratio",
+    ("SBIN", "credit_cost", "2025-09-30", 0.22): "the later column's figure put on the earlier quarter (a bps change column followed)",
+    ("TECHM", "deal_wins", "2026-09-30", 1.0): "\"deal wins above $1B\" over four quarters, read as US$ 1 mn for the quarter",
+    ("SUNPHARMA", "rnd_spend", "2026-09-30", 35500.0): "cumulative R&D spend to date, not the quarter's",
+    ("TMPV", "vol_pv", "2026-09-30", 67000.0): "the average monthly offtake, not the quarter's volume",
+    ("BEML", "order_inflow", "2026-09-30", 20000.0): "the year's guided order inflow quoted in an analyst's question, not the quarter's",
+    ("FLYSBS", "fleet", "2026-09-30", 3.5): "from \"3.5x own-permit fleet\", not a fleet count",
+    ("INDIGO", "fleet", "2026-03-31", 300.0): "\"300+ fleet\": a bound, not the fleet count",
+    ("J&KBANK", "pcr", "2026-09-30", 90.0): "\"above 90%\": a bound, not the bank's PCR",
+    ("AKUMS", "rnd_spend", "2026-09-30", 5.0): "the 5 of \"the last 5 years\", not an R&D spend",
+    ("PIRAMALFIN", "gnpa", "2025-09-30", 29.4): "a \"Stage 3\" row of about 30% (not the lender's gross NPA), and its third column put on Q2 FY26",
+    ("INDIGO", "passengers", "2026-06-30", 10000000.0): "\"over 10 million domestic passengers\": domestic only and not an exact figure",
+    # the results-filing audit (27 Dec 2026, from the live read of 26 Dec 16:07Z): every sentence-type quote and every industry reader's value
+    ("BAJAJ-AUTO", "vol_cv", "2026-09-30", 100.0): "\">100k units\": a bound, and 100 for 100,000",
+    ("LICI", "persistency_13m", "2026-09-30", 61.0): "from \"the 13th month and 61st month were 67.58% and 48.33%\": a month count and two measures read as three quarters",
+    ("LICI", "persistency_13m", "2026-06-30", 67.58): "from \"the 13th month and 61st month were 67.58% and 48.33%\": a month count and two measures read as three quarters",
+    ("LICI", "persistency_13m", "2025-09-30", 48.33): "from \"the 13th month and 61st month were 67.58% and 48.33%\": a month count and two measures read as three quarters",
+    ("CHOLAFIN", "car", "2026-09-30", 30.0): "from \"as of 30th September 2026, was at 20.62%\": the date's 30 read as a figure and 20.62 put on the year-earlier quarter",
+    ("CHOLAFIN", "car", "2025-09-30", 20.62): "from \"as of 30th September 2026, was at 20.62%\": the date's 30 read as a figure and 20.62 put on the year-earlier quarter",
+    ("SAMMAANCAP", "lcr", "2026-09-30", 30.0): "the 30 of \"September 30, 2026\" in a note, not a coverage ratio",
+    ("SAMMAANCAP", "lcr", "2025-09-30", 30.0): "the 30 of \"September 30, 2026\" in a note, not a coverage ratio",
+    ("SHRIRAMFIN", "lcr", "2026-06-30", 30.0): "the 30 of \"September 30, 2026\" in the sentence that gives 303.84% for Q2 FY27",
+    ("SARTELE", "towers", "2026-09-30", 1800.0): "\"crossed 1,800+ towers\": a bound, not the count",
+    ("ISFT", "stores", "2026-09-30", 123.0): "\"123 Stores, Inc.\": a company's name",
+    ("BHARATCOAL", "coal_mt", "2026-09-30", 3.0): "the note number \"3.\" opening the line",
+    ("BHARATCOAL", "coal_mt", "2026-06-30", 3.0): "the note number \"3.\" opening the line",
+    ("BHARATCOAL", "coal_mt", "2026-03-31", 3.0): "the note number \"3.\" opening the line",
+    ("COALINDIA", "coal_offtake_mt", "2025-12-31", 546.0): "\"(546 Mill Te)\": a nine-month figure, not the quarter's",
+    ("ADANIPORTS", "cargo_mt", "2026-09-30", 47.0): "the list number 47 before a subsidiary's name",
+    ("JUBLFOOD", "stores", "2026-06-30", 400.0): "\"upgrading approximately 400 ... stores\": a plan and a bound, not the store count",
+    ("RBA", "stores", "2026-09-30", 137.0): "\"PT SBI operates 137 outlets in Indonesia as on March\": a subsidiary, at another date",
+    ("SAPPHIRE", "stores", "2026-09-30", 5.0): "the note number \"5.\" opening the line",
+    ("SPECIALITY", "stores", "2026-09-30", 2.0): "the note number 2 opening the line",
+    ("TRAVELFOOD", "ssg", "2026-09-30", 4.0): "the note number \"4.\" opening the line",
+    ("WESTLIFE", "stores", "2026-09-30", 2.0): "the list number 2 before a subsidiary's name",
+    ("NMDC", "ore_production_mt", "2026-09-30", 9.0): "\"within 9 months\": a duration",
+    ("NMDC", "ore_production_mt", "2026-06-30", 9.0): "\"within 9 months\": a duration",
+    ("GESHIP", "vessels", "2026-09-30", 2.0): "the note number \"2)\" opening the line",
+    ("GESHIP", "vessels", "2026-06-30", 2.0): "the note number \"2)\" opening the line",
+    ("GESHIP", "vessels", "2025-12-31", 69.2): "\"Impairment on certain ships ... 69.20\": an amount, not a vessel count",
+    ("SHREEJISPG", "vessels", "2026-06-30", 5.0): "the note number \"5.\" opening the line",
+    # the table-row audit (27 Dec 2026): all 380 bank, NBFC and insurer table-row values of the live read, read by eye
+    ("HDFCLIFE", "conservation", "2026-09-30", 81.4): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2026-06-30", 85.5): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2026-03-31", 83.3): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2025-12-31", 85.0): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("HDFCLIFE", "conservation", "2025-09-30", 85.9): "the \"Participating Life- Individual & group\" line: one line of business, not the insurer's conservation ratio",
+    ("BANDHANBNK", "gnpa", "2026-06-30", 5.0): "\"3.1% 5.0% NA 3.1% 5.0% NA\": the half-year columns show 5.0 is the year-earlier quarter's, not Q1 FY27's",
+    ("BANDHANBNK", "nnpa", "2026-06-30", 1.4): "\"0.9% 1.4% NA 0.9% 1.4% NA\": the half-year columns show 1.4 is the year-earlier quarter's, not Q1 FY27's",
+    ("UTKARSHBNK", "car", "2026-09-30", 17.0): "a garbled scan (\"17.0SU/u\"): the filing prints 17.05%",
+    ("UTKARSHBNK", "car", "2026-06-30", 17.4411): "a garbled scan (\"17.4411/\"): the filing prints 17.44%",
+    ("NIVABUPA", "ronw", "2025-12-31", 3.05): "printed in brackets \"(3.05%)\": negative, shown positive",
+    ("NIVABUPA", "ronw", "2025-09-30", 1.19): "printed in brackets \"(1.19%)\": negative, shown positive",
+    # the late presentations (27 Dec 2026, read by eye from their pages through the filing page): a column of another period
+    ("TECHM", "deal_wins", "2026-09-30", 4270.0): "\"LTM DEAL WINS, $ MILLION\" (p.34 of the presentation of 7 Dec 2026): the last twelve months' "
+                                                "deal wins, not the quarter's",
+    ("CENTRALBK", "credit_cost", "2026-09-30", 0.47): "the \"Half Year ended Sep'26\" column (p.15 of the presentation of 7 Dec 2026): the half "
+                                                      "year's credit cost, not Q2 FY27's",
+    ("CENTRALBK", "roe", "2026-09-30", 15.5): "the \"Half Year ended Sep'26\" column (p.15 of the presentation of 7 Dec 2026): the half year's "
+                                              "return on equity, not Q2 FY27's",
+    ("CENTRALBK", "nim", "2026-09-30", 3.07): "\"Net Interest Margin: 3.07%\" in the snapshot \"For the Financial Year ended 31st Mar'2026\" (p.8 of "
+                                             "the presentation of 7 Dec 2026): FY26's margin, not Q2 FY27's",
+    # a year on a timeline slide read as a count (27 Dec 2026, live read of 19:51Z)
+    ("PVSL", "vol_cv", "2026-09-30", 1997.0): "\"• 1997 : Commenced Tata Motors CV dealership in Kerala\" (p.15 of the presentation of 11 Nov "
+                                             "2026): the year the dealership began, not a number of vehicles",
+}
+
+
+_UNPROVEN = "the quote does not show which measure or quarter it is"
+# figures whose quote does not prove them (a chart's bare numbers, more figures than quarters, a head that gives no figure for the document's
+# own quarter): withheld the same way, not deleted; each comes back when its page proves it (the coordinator, 26 Dec 2026)
+WITHHELD_FIGURES: Dict[Tuple[str, str, str, float], str] = {
+    **{("CAPITALSFB", "casa", e, v): _UNPROVEN + " (\"O/s CASA(%): 34.5/33.9/36.7\": no Q2 FY27 figure in a Q2 FY27 deck)"
+       for e, v in (("2026-06-30", 36.7), ("2025-09-30", 33.9))},
+    **{("BANDHANBNK", "credit_cost", e, v): _UNPROVEN + " (seven figures put on five quarters)"
+       for e, v in (("2026-09-30", 1.8), ("2026-06-30", 1.8), ("2026-03-31", 2.0), ("2025-12-31", 3.3), ("2025-09-30", 3.4))},
+    ("CENTRALBK", "casa", "2026-09-30", 44.65): _UNPROVEN + " (a chart's numbers without a label)",
+    ("CENTRALBK", "pcr", "2026-09-30", 97.16): _UNPROVEN + " (a chart's numbers without a label)",
+    ("ALLETEC", "geo_north_america", "2026-09-30", 53.6): _UNPROVEN + " (a chart's numbers without a label)",
+    ("ALLETEC", "geo_europe", "2026-09-30", 4.3): _UNPROVEN + " (a chart's numbers without a label)",
+    ("ALLETEC", "geo_india", "2026-09-30", 25.0): _UNPROVEN + " (a chart's numbers without a label)",
+    ("AKUMS", "india_revenue", "2026-09-30", 132.0): _UNPROVEN + " (a chart's numbers without a label)",
+    **{("WANBURY", "india_revenue", e, v): _UNPROVEN + " (a chart's numbers without a label)"
+       for e, v in (("2026-09-30", 22.0), ("2026-06-30", 17.0), ("2025-09-30", 21.0))},
+    ("SUNPHARMA", "rnd_pct", "2026-09-30", 4.8): _UNPROVEN + " (four figures, none named as the quarter's)",
+    ("UFO", "screens", "2026-09-30", 3946.0): _UNPROVEN + " (the advertising footprint, which may include partners' screens)",
+    ("ROHLTD", "rooms", "2026-09-30", 11000.0): _UNPROVEN + " (\"11,000 rooms.\" with nothing else on the line)",
+    # said in the next year's call as the year-earlier quarter's (p.4 of the call transcript of 17 Nov 2026); FinLit keeps no results filing of
+    # that quarter to check it against (the coordinator, 27 Dec 2026: it stays only if that quarter's results filing gives the same number)
+    ("EICHERMOT", "vol_2w", "2025-09-30", 327067.0): "said only in a later call as the year-earlier quarter's; no results filing of the "
+                                                     "quarter kept to check it",
+    # three figures under five heads ("Q2FY26 Q1FY27 Q2FY27 H1FY26 H1FY27", p.25 of the presentation of 3 Nov 2026): which columns they sit in
+    # is not in the text (the coordinator, 27 Dec 2026: withheld until a person reads the page)
+    **{("SBIN", "roe", e, v): _UNPROVEN + " (the row has fewer figures than its columns: three figures under five heads)"
+       for e, v in (("2025-09-30", 17.87), ("2026-06-30", 20.21), ("2026-09-30", 18.68))},
+}
+# a model row (company_kpis) names its measure; the registry's KPI id it feeds (Kpi.sources) is what the lists above are keyed by
+_KPI_OF_MEASURE: Dict[str, str] = {}
+for _ind in R.INDUSTRIES:
+    for _k in _ind.kpis:
+        for _src in _k.sources:
+            _KPI_OF_MEASURE.setdefault(_src, _k.id)
+
+
+def _figure_withdrawn(r: Dict[str, Any]) -> bool:
+    """Whether a row (a rule reader's, keyed by KPI id; or the model's, by measure name) is a figure withdrawn or withheld above. Pure."""
+    end = r.get("period_end")
+    v = r.get("value")
+    if end is None or v is None:
+        return False
+    day = end.isoformat() if hasattr(end, "isoformat") else str(end)
+    kpis = {r.get("kpi"), _KPI_OF_MEASURE.get(r.get("kpi") or "")}
+    return any(k[0] == r.get("symbol") and k[1] in kpis and k[2] == day and abs(float(v) - k[3]) <= 1e-6 * max(1.0, abs(k[3]))
+               for k in (*WITHDRAWN_FIGURES, *WITHHELD_FIGURES))
+
+
+def withdraw(rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Tuple[str, str]]]:
+    """The rows that may be shown, and (kpi, link) of each row withdrawn, so its document reads as not read yet for that KPI. Pure: tested."""
+    keep, gone = [], []
+    for r in rows:
+        if (r.get("kpi"), r.get("reader")) in WITHDRAWN or _figure_withdrawn(r):
+            gone.append((r["kpi"], r["link"]))
+        else:
+            keep.append(r)
+    return keep, gone
+
+
+async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: date,
+                  withdrawn: Optional[List[Tuple[str, str]]] = None) -> List[Dict[str, Any]]:
     to_kpi = {s: k.id for k in ind.kpis for s in k.sources}
-    out = [dict(r, source="rules") for r in await conn.fetch(
-        "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at FROM kpi_rule_values "
+    rows = [dict(r, source="rules") for r in await conn.fetch(
+        "SELECT id, symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, made_at, reader FROM kpi_rule_values "
         "WHERE symbol = ANY($1::text[]) AND period_end >= $2", list(symbols), since)]
+    out, gone = withdraw(rows)
+    if withdrawn is not None:
+        withdrawn.extend(gone)
     for r in await conn.fetch(
             "SELECT id, symbol, measure, period, period_end, value_std AS value, unit_std AS unit, link, kind, filed, page, quote, made_at FROM company_kpis "
             "WHERE source = 'filing' AND symbol = ANY($1::text[]) AND measure = ANY($2::text[]) AND period_end >= $3 AND period ~ '^Q[1-4] FY[0-9]{2}$'",
@@ -271,7 +496,15 @@ async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: dat
         d = dict(r)
         d["kpi"] = to_kpi[d.pop("measure")]
         d["source"], d["basis"] = "filing", None
+        if _figure_withdrawn(d):                  # the model's reads go through the same withdrawal (WITHDRAWN_FIGURES)
+            if withdrawn is not None:
+                withdrawn.append((d["kpi"], d["link"]))
+            continue
         out.append(d)
+    if any(k.segment for k in ind.kpis):
+        out += segment_values(ind, [dict(r) for r in await conn.fetch(
+            "SELECT id, symbol, kind, segment, period, period_end, annual, share, basis, link, kind_doc, filed, page, quote, made_at "
+            "FROM company_segment_values WHERE symbol = ANY($1::text[]) AND period_end >= $2 AND NOT annual", list(symbols), since)])
     return out
 
 
@@ -283,28 +516,43 @@ async def _docs(conn: Any, symbols: Sequence[str], since: date) -> Tuple[List[Di
     read = {r["link"]: "rules" for r in await conn.fetch("SELECT link FROM kpi_rule_reads WHERE link = ANY($1::text[]) AND status <> 'failed'", links)}
     for r in await conn.fetch("SELECT link FROM doc_kpi_reads WHERE link = ANY($1::text[]) AND status IN ('ok', 'none')", links):
         read.setdefault(r["link"], "model")
+    for r in await conn.fetch("SELECT link FROM company_segment_reads WHERE link = ANY($1::text[]) AND status <> 'failed'", links):
+        read["seg:" + r["link"]] = "segments"      # the segment reader's reads count only for the KPIs kept from the segment table (_is_read)
     return docs, read
 
 
 async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today: Optional[date] = None,
                          symbols: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     today = today or date.today()
+    derived_count: Optional[Dict[str, Any]] = None
     companies = await _companies(conn, level, nse, symbols)
     syms = [c["symbol"] for c in companies]
     since = today - timedelta(days=QUARTERS * 92 + 200)
-    values = await _values(conn, ind, syms, since) if syms else []
+    withdrawn: List[Tuple[str, str]] = []
+    values = await _values(conn, ind, syms, since, withdrawn) if syms else []
+    if "cost_per_tonne" in ind.kpi_ids:
+        values += derive_cost(values)
+    if ind.key in RDV.KEYS and syms:                # worked out from the results filing's own lines (#887, 24 Dec 2026)
+        derived, gaps = RDV.derive(ind.key, [dict(r) for r in await conn.fetch(
+            "SELECT symbol, basis, statement, period_end, row, role, source_link, filed, page, reader, read_at FROM filing_statement_rows "
+            "WHERE symbol = ANY($1::text[]) AND statement = 'pl_quarterly' AND superseded_at IS NULL AND period_end >= $2", syms, since)])
+        values += derived
+        derived_count = {"values": len(derived), "gaps": gaps}     # what the formulas gave and why the rest did not, counted (the coordinator)
     docs, read = await _docs(conn, syms, since) if syms else ([], {})
+    for kpi_id, link in withdrawn:               # a withdrawn row's document is not read yet for that KPI (WITHDRAWN), until it is read again
+        read[f"withdrawn:{kpi_id}:{link}"] = "withdrawn"
     titles = {d["link"]: d["title"] for d in docs if d.get("title")}
     body = table(ind, companies, values, docs, read, today, titles)
     return {"industry": ind.name, "key": ind.key, "level": level, "nseName": nse, "asOf": today.isoformat(),
-            "kpis": R.public(ind)["kpis"], "note": ind.note, **body,
-            "rule": ("Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit); a "
-                     "blank gives its reason. Describes the companies' filings; not a recommendation.")}
+            "kpis": R.public(ind)["kpis"], "note": ind.note, **body, **({"derived": derived_count} if derived_count is not None else {}),
+            "rule": ("Each figure is the company's own, copied from the document, page and line given with it; a figure marked derived is worked "
+                     "out by FinLit from that document's own lines, with its formula in the basis, and only where the company prints none. A blank "
+                     "gives its reason. Describes the companies' filings; not a recommendation.")}
 
 
 async def company_table(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Any]:
-    c = await conn.fetchrow("SELECT industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
-    ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
+    c = await conn.fetchrow("SELECT sector, industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
+    ind = R.for_classification(c["industry"], c["basic_industry"], c["sector"]) if c else None
     if ind is None:
         return {"symbol": symbol, "industry": None,
                 "why": "FinLit's KPI registry does not cover this company's industry yet (the industries follow one by one, "
@@ -317,47 +565,109 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 
 
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
-# (NSE industry, reader id, reader): each rule reader reads the kept results filings of the companies NSE classifies in its industry
-READERS: Tuple[Tuple[str, str, Any], ...] = (("Banks", BR.READER, BR.read), ("Insurance", IR.READER, IR.read),
-                                              ("Finance", NR.READER, NR.read))
+# (NSE industry, reader id, reader, document kinds): each rule reader reads the kept documents of those kinds of the companies NSE classifies in
+# its industry. The banks', insurers' and NBFCs' ratios are in the results filing; IT, pharma and cement print their KPIs in the investor
+# presentation, the results press release (filed as the results) or the call (deck_results.py, task #887, A14). Each company is in one
+# industry, so each document is read by one reader (kpi_rule_reads is keyed by the document's link).
+DECK_KINDS = (R.RESULTS, R.DECK, "Investor day", R.CALL)
+# A13's readers (kpireg/deck_more.py): each registry industry's NSE name at the level it is matched (its first level)
+_NSE_OF = {i.key: (i.levels[0][1] if i.levels[0][0] == "industry" else f"{i.levels[0][0]}:{i.levels[0][1]}") for i in R.INDUSTRIES}
+READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
+    ("Banks", BR.READER, BR.read, (R.RESULTS,)),
+    # a bank's CASA, NIM, PCR, credit cost and RoE are in its presentation, not in SEBI's ratios (the coordinator, 23 Dec; #873 M6-05)
+    ("Banks", BD.READER, BD.read, (R.DECK, "Investor day")),
+    ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    # a lender's Stage 1 and 2 loans and its ECL are in its presentation (the coordinator, 23 Dec; the run 6 gap S10)
+    ("Finance", ND.READER, ND.read, (R.DECK, "Investor day")),
+    # a life insurer's APE, VNB and VNB margin are in its presentation (the coordinator, 23 Dec; the run 6 gap S3)
+    ("Insurance", LD.READER, LD.read, (R.DECK, "Investor day")),
+    ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
+    ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS),
+    *((_NSE_OF[key], DM.READER[key], DM.reader_for(key), DECK_KINDS) for key, _, _ in DM.SETS))
 
 
 async def _symbols(conn: Any, industry: str) -> List[str]:
-    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", industry)]
+    """The companies a reader reads: an NSE industry name, or "sector:<name>" / "basic_industry:<name>" for the registry industries matched at
+    those levels (FMCG and Capital goods by sector; Airline and Hotels & Resorts by basic industry)."""
+    level, _, name = industry.rpartition(":")
+    col = {"sector": "sector", "basic_industry": "basic_industry"}.get(level, "industry")
+    return [r["symbol"] for r in await conn.fetch(f"SELECT symbol FROM company_classification WHERE {col} = $1", name)]   # nosec B608 - col is one of three constants
 
 
-PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
-           "WHERE d.kind = $1 AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
+# a filing of the latest season (filed in the last SEASON_DAYS) before an older one; within the season the largest company first (market value,
+# listing_quotes), so the banks members ask about are read in the first run, not after every smaller bank's later filing (#887, 26 Dec 2026)
+SEASON_DAYS = 120
+ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, (d.kind = '{R.RESULTS}') DESC, "
+         "d.filed DESC NULLS LAST, d.link")
+PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
+           "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        for industry, reader, _ in READERS:
+        for industry, reader, _, kinds in READERS:
             syms = await _symbols(conn, industry)
-            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, syms, reader):   # nosec B608 - a constant fragment
+            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", list(kinds), syms, reader):   # nosec B608 - a constant fragment
                 return True
     return False
+
+
+def _key(t: Any, since: date) -> Tuple[bool, bool, float, int]:
+    filed = t["filed"]
+    season = bool(filed and filed >= since)
+    cap = _get(t, "market_cap") if season else None
+    return (not season, -(float(cap) if cap is not None else -1.0), t["kind"] != R.RESULTS, -(filed or date.min).toordinal())
+
+
+def _get(t: Any, k: str) -> Any:
+    try:
+        return t[k]
+    except (KeyError, IndexError):
+        return None
+
+
+def order(todo: Sequence[Tuple[Any, str, Any]], today: Optional[date] = None) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order. Each reader's own documents: the latest season (filed in the last SEASON_DAYS) first, largest company first
+    (market value; a company without one after those with one); a company's results filing before its presentation and call (the ratios a
+    regulator's format requires), then newest; an older filing after the season's, results first, newest first; no filing date last. So the
+    largest company's presentation is read before a small company's results filing (26 Dec: UltraTech's presentation waited behind every
+    cement results filing). The readers then take turns, one document each, in
+    READERS' order (the banks', insurers' and lenders' formats first; a reader not listed after them), so one industry's newer filings never
+    fill a run and leave another reader's older ones unread (23 Dec 2026: the banks' October results filings were not reached in two runs).
+    Pure: tested."""
+    since = (today or date.today()) - timedelta(days=SEASON_DAYS)
+    rank = {rid: i for i, (_, rid, _, _) in enumerate(READERS)}
+    groups: Dict[str, List[Tuple[Any, str, Any]]] = {}
+    for t in todo:
+        groups.setdefault(t[1], []).append(t)
+    for g in groups.values():
+        g.sort(key=lambda x: _key(x[0], since))
+    turns = sorted(groups, key=lambda rid: (rank.get(rid, len(rank)), rid))
+    out: List[Tuple[Any, str, Any]] = []
+    for i in range(max((len(g) for g in groups.values()), default=0)):
+        out += [groups[rid][i] for rid in turns if i < len(groups[rid])]
+    return out
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
     """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
     their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
     started = time.monotonic()
-    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
+    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
                            "byIndustry": {}}
     todo: List[Tuple[Any, str, Any]] = []
     async with store.pool.acquire() as conn:
-        for industry, reader, fn in READERS:
+        for industry, reader, fn, kinds in READERS:
             syms = await _symbols(conn, industry)
             if not syms:
                 res["byIndustry"][industry] = "no companies classified"
                 continue
-            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608 - constant
-                                    R.RESULTS, syms, reader, limit)
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind, q.market_cap {PENDING} {ORDER} LIMIT $4",   # nosec B608
+                                    list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)
-    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
-    for t, reader, fn in todo[:limit]:
+    for t, reader, fn in order(todo)[:limit]:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
@@ -376,7 +686,8 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                     await conn.execute(
                         "INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, reader) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
-                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], R.RESULTS, t["filed"],
+                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], t["kind"] or R.RESULTS,
+                        t["filed"],
                         v["page"], v["quote"], reader)
                 await conn.execute(
                     "INSERT INTO kpi_rule_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
@@ -418,7 +729,7 @@ async def registry_readers(request: Request) -> Response:
         drops = await conn.fetch("SELECT reader, key, sum(value::text::int) AS n FROM kpi_rule_reads, jsonb_each(checks) "
                                  "WHERE jsonb_typeof(value) = 'number' GROUP BY reader, key ORDER BY n DESC LIMIT 40")
     out: Dict[str, Any] = {}
-    for _, rid, _ in READERS:
+    for _, rid, _, _ in READERS:
         out[rid] = {"files": {r["status"]: r["n"] for r in reads if r["reader"] == rid},
                     "lastRead": max((r["at"] for r in reads if r["reader"] == rid), default=None),
                     "values": next(({"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals if r["reader"] == rid),
@@ -441,6 +752,22 @@ async def registry_industry(request: Request, name: str) -> Response:
     return _resp(body)
 
 
+@router.get("/ops/industry/{name}")
+async def registry_ops_industry(request: Request, name: str) -> Response:
+    """The operating figures (installed capacity, production, sales volume, capacity utilisation) of an industry or basic industry's companies
+    that no registry reader covers (kpireg/ops_results.py, task #887): per company, each figure's newest period with its document, page and line."""
+    from . import ops_results as OPS
+    async with request.app.state.store.pool.acquire() as conn:
+        level, nse, syms = await OPS.group_symbols(conn, name)
+        if nse is None:
+            return _resp({"industry": None, "why": "Not an NSE industry or basic industry FinLit classifies."}, 404)
+        skip = await OPS.covered(conn)
+        rest = [s for s in syms if s not in skip]
+        names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, coalesce(name, symbol) AS name FROM companies WHERE symbol = ANY($1::text[])", rest)}
+        body = await OPS.table(conn, rest, names)
+    return _resp({"nseName": nse, "level": level, "companies_in_group": len(syms), "coveredByRegistry": len(syms) - len(rest), **body})
+
+
 @router.get("/company/{symbol}")
 async def registry_company(request: Request, symbol: str) -> Response:
     """One company's KPI block (a bank's NIM, CASA, GNPA...): five quarters, each with its document, page and date or the reason it is blank."""
@@ -452,17 +779,26 @@ async def registry_company(request: Request, symbol: str) -> Response:
     return _resp(body)
 
 
+SAMPLE_LABELS = {BR.READER: BR.LABELS, BD.READER: BD.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, ND.READER: ND.LABELS, LD.READER: LD.LABELS, DR.IT_READER: DR.IT_LABELS,
+                 DR.PHARMA_READER: DR.PHARMA_LABELS, DR.CEMENT_READER: DR.CEMENT_LABELS,
+                 **{DM.READER[k]: DM.LABELS[k] for k in DM.SPECS}}
+
+
 @router.get("/readers/sample")
 async def registry_reader_sample(request: Request, reason: str = "no column dates", reader: str = BR.READER, n: int = 1) -> Response:
     """For fixing a rule reader (task #887): up to three filings a reader read where a value was dropped for `reason` ("no column dates",
     "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
     before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
     n = max(1, min(int(n), 3))
-    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS}.get(reader)
+    labels = SAMPLE_LABELS.get(reader)
+    if reader == "ops-generic-1":
+        from . import ops_results as OPS
+        labels = OPS.LABELS
     if labels is None:
-        return _resp({"detail": "unknown reader", "readers": [r for _, r, _ in READERS]}, 400)
+        return _resp({"detail": "unknown reader", "readers": [r for _, r, _, _ in READERS]}, 400)
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM kpi_rule_reads r JOIN document_pages d ON d.link = r.link "
+        reads = "ops_reads" if reader == "ops-generic-1" else "kpi_rule_reads"      # the generic reader keeps its own read log (task #887)
+        rows = await conn.fetch(f"SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM {reads} r JOIN document_pages d ON d.link = r.link "   # nosec B608
                                 "WHERE r.reader = $1 AND r.checks ? $2 ORDER BY d.filed DESC NULLS LAST LIMIT $3", reader, reason[:120], n)
     out = []
     for r in rows:

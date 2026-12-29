@@ -3,6 +3,7 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useSyncExternalStore } from "react";
 import { apiGet, type ApiError } from "./api";
+import { quickDelay, quickRetry } from "./retryRules";
 import { DEMO } from "./demo";
 import { MINUS, dateIN, nf } from "./format";
 import { isIdList, loadUi, saveUi } from "./persist";
@@ -516,7 +517,7 @@ export const useFundPortfolios = (codes: number[]) =>
   useQueries({ queries: codes.map((code) => ({ queryKey: ["mf", "portfolio", code], queryFn: () => mfGet<PortfolioResult>(`/api/mf/${code}/portfolio`), staleTime: 3_600_000, retry: 1 })) });
 export const useFundFilters = () => useQuery<FundFilters, ApiError>({ queryKey: ["mf", "filters"], queryFn: () => mfGet<FundFilters>("/api/mf/filters"), staleTime: 3_600_000 });
 export const useFundDetail = (code: number) =>
-  useQuery<FundDetail, ApiError>({ queryKey: ["mf", "detail", code], queryFn: () => mfGet<FundDetail>(`/api/mf/${code}`), staleTime: STALE, retry: (n, e) => e.status >= 500 && n < 2 });
+  useQuery<FundDetail, ApiError>({ queryKey: ["mf", "detail", code], queryFn: () => mfGet<FundDetail>(`/api/mf/${code}`), staleTime: STALE, retry: (n, e) => e.status >= 500 && quickRetry(2)(n, e), retryDelay: quickDelay });
 export const useFundCompare = (codes: number[], range: RangeKey) =>
   useQuery<FundCompare, ApiError>({
     queryKey: ["mf", "compare", codes.join(","), range], queryFn: () => mfGet<FundCompare>(`/api/mf/compare?ids=${codes.join(",")}&range=${range}`),

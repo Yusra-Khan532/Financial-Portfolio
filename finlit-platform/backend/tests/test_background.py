@@ -2,6 +2,7 @@ import asyncio
 import gc
 
 from finlit.background import _running, etag_matches, spawn
+from waits import settled
 
 
 def test_if_none_match_follows_rfc_9110():
@@ -30,7 +31,6 @@ async def test_spawned_tasks_are_kept_until_done_and_failures_are_logged(caplog)
     spawn(boom())
     gc.collect()                                              # nothing else holds the task: it must still run to the end
     assert t in _running
-    await asyncio.wait_for(done.wait(), 1)
-    await asyncio.sleep(0.01)
-    assert not _running
+    await settled(asyncio.gather(*list(_running), return_exceptions=True))   # both ran to the end (before: 1 s for one, then a fixed 0.01 s)
+    assert done.is_set() and not _running
     assert any("provider down" in r.getMessage() for r in caplog.records)

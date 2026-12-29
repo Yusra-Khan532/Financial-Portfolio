@@ -1,0 +1,147 @@
+{
+ "doc_id": "B71",
+ "path": "/learn/economy/listed-private-markets-managers",
+ "title": "Listed private-markets managers: how they make money, and the measures used to value them",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "Where firms like Blackstone and KKR get their earnings, in their own reported figures for 2025, and the measures read when valuing them.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Blackstone and KKR annual reports for 2025</b>, filed 27 Feb 2026</span><span>Next release <b>Annual reports for 2026, about late Feb 2027</b></span><span>Source: Blackstone; KKR (Form 10-K, US SEC)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Assets under management": "The money a manager runs for its clients; fee-earning or fee-paying AUM is the part it charges fees on.",
+  "Fee related earnings": "A manager's profit from its regular fees, after the costs of earning them; a measure the companies define and report.",
+  "Performance revenues": "The manager's share of gains (carried interest and incentive fees), earned when investments are sold or returns are measured.",
+  "Distributable earnings": "Blackstone's measure of the earnings available to pay out, mostly from fee and realized performance income."
+ },
+ "questions": [
+  "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+  "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
+  "Why has PE fundraising slowed, and which strategies are still raising?",
+  "How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How do listed managers like Blackstone and KKR make money, and how are they valued?",
+   "a": "Fees on assets managed plus a share of gains on sales. 2025: Blackstone fee related earnings $5.7 bn of $7.1 bn distributable; KKR fee related earnings $3.7 bn. Each measure is read per share against the price.",
+   "src": "From Listed private-markets managers › Where the money comes from · Blackstone; KKR 10-K 2025"
+  },
+  {
+   "q": "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
+   "a": "IRR is a fund's yearly return on its dated cash flows, TVPI is total value (paid back plus still held) over money paid in, DPI is the part paid back over money paid in, and PME compares it with an index over the same dates.",
+   "src": "From Listed private-markets managers › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why has PE fundraising slowed, and which strategies are still raising?",
+   "a": "Private equity fundraising slows when funds return less cash: fewer sales and listings of portfolio companies leave investors with less to recommit, and higher interest rates make other assets look better; FinLit holds no industry fundraising total.",
+   "src": "From Listed private-markets managers › Questions people ask · FinLit"
+  },
+  {
+   "q": "How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?",
+   "a": "FinLit holds no record of how PE funds exit Indian companies; the routes are a listing, block deals in listed shares, a sale to a company in the same business, or a sale to another fund.",
+   "src": "From Listed private-markets managers › Questions people ask · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "In 2025 regular fees gave Blackstone 81% of its distributable earnings, $5.7 bn of $7.1 bn; KKR's fee related earnings were $3.7 bn.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Blackstone AUM</small><b>$1,274.9 bn</b><span>31 Dec 2025</span></div><div class=\"kd-tile\"><small>Blackstone fee related earnings</small><b>$5.7 bn</b><span>2025</span></div><div class=\"kd-tile\"><small>Blackstone distributable earnings</small><b>$7.1 bn</b><span>2025</span></div><div class=\"kd-tile\"><small>KKR AUM</small><b>$743.9 bn</b><span>31 Dec 2025</span></div><div class=\"kd-tile\"><small>KKR fee related earnings</small><b>$3.7 bn</b><span>2025</span></div><div class=\"kd-tile\"><small>KKR adjusted net income</small><b>$4.4 bn</b><span>2025</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 41
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Where the money comes from",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Two streams: fees charged on <span class=\"kd-term\">Assets under management</span><button type=\"button\" class=\"kd-i\" data-g=\"Assets under management\" aria-label=\"What is Assets under management?\">i</button>, and <span class=\"kd-term\">Performance revenues</span><button type=\"button\" class=\"kd-i\" data-g=\"Performance revenues\" aria-label=\"What is Performance revenues?\">i</button>, a share of gains earned when investments are sold.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Blackstone, 2025 (Total Segment)</th><th>$ bn</th><th>Share</th></tr></thead><tbody><tr><td>Management and advisory fees, net</td><td>8.0 bn</td><td>61%</td></tr><tr><td>Fee-related performance revenues</td><td>1.8 bn</td><td>14%</td></tr><tr><td>Realized performance revenues</td><td>2.8 bn</td><td>22%</td></tr><tr><td>Realized principal investment income</td><td>0.4 bn</td><td>3%</td></tr><tr><td>Total segment revenues</td><td>13.1 bn</td><td>100%</td></tr></tbody></table></div><p>Fee-earning AUM was $921.7 billion of $1,274.9 billion. How fund fees and carried interest work: <a class=\"kd-lk2\" href=\"/learn/economy/private-fund-fees-hurdle-and-carried-interest\">Private fund fees, the hurdle rate and carried interest</a>. Source: <a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1393818/000119312526082531/d48618d10k.htm\" target=\"_blank\" rel=\"noopener\">Blackstone</a>, Form 10-K for 2025.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 72
+  },
+  {
+   "no": 3,
+   "key": "kkr",
+   "title": "KKR's earnings",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "KKR's 2025 operating earnings were $5.0 bn, 85% of its total segment earnings; it also earns from insurance through Global Atlantic.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>KKR, 2025</th><th>$ bn</th></tr></thead><tbody><tr><td>Fee related earnings</td><td>3.7 bn</td></tr><tr><td>Insurance operating earnings</td><td>1.1 bn</td></tr><tr><td>Strategic holdings operating earnings</td><td>0.2 bn</td></tr><tr><td>Total operating earnings</td><td>5.0 bn</td></tr><tr><td>Total investing earnings (realized performance and investment income)</td><td>0.9 bn</td></tr><tr><td>Total segment earnings</td><td>5.9 bn</td></tr><tr><td>Adjusted net income</td><td>4.4 bn</td></tr></tbody></table></div><p>AUM was $743.9 bn and fee-paying AUM $604.1 bn at 31 Dec 2025. Source: <a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm\" target=\"_blank\" rel=\"noopener\">KKR</a>, Form 10-K for 2025.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 65
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "The measures used to value them",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "The companies report <span class=\"kd-term\">Fee related earnings</span><button type=\"button\" class=\"kd-i\" data-g=\"Fee related earnings\" aria-label=\"What is Fee related earnings?\">i</button> and <span class=\"kd-term\">Distributable earnings</span><button type=\"button\" class=\"kd-i\" data-g=\"Distributable earnings\" aria-label=\"What is Distributable earnings?\">i</button> or adjusted net income, and these are read per share against the share price.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Measure</th><th>What it shows</th></tr></thead><tbody><tr><td>Fee related earnings</td><td>Profit from fees measured and received on a recurring basis, not dependent on selling investments (Blackstone's definition)</td></tr><tr><td>Realized performance revenues</td><td>Gains shared when investments are sold; they vary with markets and the timing of sales</td></tr><tr><td>Distributable earnings or adjusted net income</td><td>The two together, after costs and taxes; Blackstone intends to pay about 85% of its share as dividends</td></tr><tr><td>AUM and fee-earning AUM</td><td>The base that future fees are charged on</td></tr></tbody></table></div><p>These are the companies' own measures, not standard accounting figures, and each defines them its own way. FinLit gives no valuation of either share.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 102
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on how listed private-markets managers earn and are valued.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How do listed managers like Blackstone and KKR make money, and how are they valued?</summary><div><p>Mostly from fees on the money they manage, plus a share of gains when investments are sold. In 2025 Blackstone earned $8.0 bn of management and advisory fees and $2.8 bn of realized performance revenues; its fee related earnings were $5.7 bn, 81% of its distributable earnings of $7.1 bn. KKR's fee related earnings were $3.7 bn. Both report these measures, and the steadier fee earnings and the less predictable gains are read separately, often per share against the share price (Blackstone and KKR annual reports for 2025, filed 27 Feb 2026). FinLit gives no view on either share.</p></div></details><details class=\"kd-dd\"><summary>What are IRR, TVPI, DPI and PME, and why can IRR mislead?</summary><div><p>IRR is a fund's yearly return on its dated cash flows, TVPI is total value (paid back plus still held) over money paid in, DPI is the part paid back over money paid in, and PME compares it with an index over the same dates. IRR can mislead because it rewards speed rather than size: as a worked example on assumed figures, ₹100 doubled in one year is an IRR of 100% but a TVPI of only 2.0, while ₹100 turned into ₹300 over ten years is an IRR of about 11.6% with a TVPI of 3.0. Managers can also raise IRR by calling capital late, using short-term borrowing before calling it, or valuing unsold investments generously, and IRR assumes money paid back early could be reinvested at the same rate. TVPI includes unrealised value, the manager's own estimate, while DPI counts only cash returned, so a fund with a TVPI of 1.8 and a DPI of 0.3 has most of its value still on paper. A PME above 1 means the fund did better than the same money put into the index on the same dates. What to watch: DPI against TVPI, and PME beside IRR.</p></div></details><details class=\"kd-dd\"><summary>Why has PE fundraising slowed, and which strategies are still raising?</summary><div><p>Private equity fundraising slows when funds return less cash: fewer sales and listings of portfolio companies leave investors with less to recommit, and higher interest rates make other assets look better; FinLit holds no industry fundraising total. Investors usually commit new money from what earlier funds pay back, so when exits slow, commitments slow too, and big investors also cap the share of their assets in private funds. Among listed managers, Blackstone said in its annual report for 2025 that fundraising for some property strategies aimed at wealthy individuals had been hurt by high interest rates. Its private equity segment still took in $68.1 billion in 2025, led by secondaries ($19.6 billion), corporate private equity ($18.6 billion), infrastructure ($13.3 billion) and its private equity fund for individuals ($8.2 billion) (Form 10-K, filed 27 Feb 2026). Secondaries funds take over existing fund stakes, which gives the investors leaving cash early. What to watch: exits and distributions reported by listed managers.</p></div></details><details class=\"kd-dd\"><summary>How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?</summary><div><p>FinLit holds no record of how PE funds exit Indian companies; the routes are a listing, block deals in listed shares, a sale to a company in the same business, or a sale to another fund. Each route has its own conditions. In a listing, shares held by a Category I or II AIF are exempt from the six-month lock-in that applies to other pre-issue shareholders, but must have been held for at least six months before the issue, as FinLit's page on shareholder events shows (SEBI's ICDR Regulations). After listing, a fund can exit through block deals, usually at a discount to the market price. A sale to a strategic buyer can fetch more for control. A sale to another fund, a secondary, is covered on FinLit's private fund fees page. What to watch: listings and block deals by PE-backed companies.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 649
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Figures are from Blackstone's and KKR's annual reports for 2025 on Form 10-K, both filed with the US SEC on 27 Feb 2026.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1393818/000119312526082531/d48618d10k.htm\" target=\"_blank\" rel=\"noopener\">Blackstone</a>: Form 10-K for the year to 31 Dec 2025, filed 27 Feb 2026</li><li><a class=\"kd-lk2\" href=\"https://www.sec.gov/Archives/edgar/data/1404912/000140491226000007/kkr-20251231.htm\" target=\"_blank\" rel=\"noopener\">KKR</a>: Form 10-K for the year to 31 Dec 2025, filed 27 Feb 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 30
+  }
+ ]
+}

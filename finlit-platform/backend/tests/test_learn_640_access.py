@@ -2,6 +2,7 @@
 run over every published doc, both views and every plan. What each plan receives is decided on the server; nothing paid is sent to be hidden."""
 
 from finlit import jsonx
+import json
 import re
 from pathlib import Path
 
@@ -117,7 +118,8 @@ def test_plans_come_from_the_landing_page_and_finlit_ai_follows_its_row():
     assert names == ["Free", "Mutual Fund + ETF", "Equity Portfolio", "Gold", "Platinum", "Combined"][: len(names)] and len(names) >= 5, names
     row = re.search(r'"n": "FinLit AI",[\s\S]*?"v": \[([^\]]+)\]', block)
     assert row
-    cells = [c.strip().strip('"') for c in row.group(1).split(",")]
+    cells = json.loads("[" + row.group(1) + "]")          # task #875: a cell may carry a thousands comma ("1,000 questions a month")
+    assert len(cells) == 6, cells
     order = ["free", "mfetf", "equity", "gold", "platinum", "combined"]
     with_ai = {order[i] for i, c in enumerate(cells) if c != "N"}
     assert with_ai == set(access.AI_PLANS)

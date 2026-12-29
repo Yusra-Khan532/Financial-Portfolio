@@ -65,6 +65,8 @@ export type StudyFigures = Record<string, any>; // eslint-disable-line @typescri
 export type Board = {
   date: string; groups: number; industries: number; stocks_counted: number;
   date_label?: string; how_to_use?: { title: string; text: string }[]; state_how?: Record<string, string>; leader_flag_text?: string; data_line?: string;
+  /** #898: the newest session the board should already show (the market's calendar; ISO date), or null when unknown */
+  latest_session?: string | null;
   counts: Record<StateName, number>; state_meanings: Record<StateName, string>; market: MarketNow | null; market_note: string | null;
   rows: GroupRow[]; too_few_stocks: { name: string; slug: string; kind: string; stocks_counted: number }[]; universe: Universe;
   leader_flags: LeaderFlag[] | null;

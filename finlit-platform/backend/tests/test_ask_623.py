@@ -17,6 +17,8 @@ from finlit.ask import docstore, funnel as FN, passages as DP, rerank as RR
 from finlit.jobs.registry import build_jobs, limit_policy
 from test_integration import ingested, store  # noqa: F401
 
+pytestmark = pytest.mark.usefixtures("learn_measure_sample")   # the Learn part of passages.evaluate on a sample: see tests/conftest.py
+
 pg = pytest.mark.integration
 
 TOPICS = {"deck": ("Investor presentation", ["Deposits grew 15.1% year on year to Rs 27.1 lakh crore and the CASA ratio was 34%.",

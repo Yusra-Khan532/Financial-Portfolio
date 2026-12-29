@@ -132,18 +132,28 @@ def _hist30(xs: List[float]) -> dict:
     return out
 
 
-def twins(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> Dict[int, str]:
+def twins(rows: List[dict], isins: Optional[Dict[str, str]] = None, moves: Optional[Dict[str, str]] = None) -> Dict[int, str]:
     """The rows that repeat a company another row already stands for, as {id(row): the symbol of the row kept} (task #789).
 
     Task #64 (file 04, data fix 5): a company listed under both its NSE symbol and its BSE code keeps the NSE row; a BSE code (all digits) is a
     twin only when an NSE row carries the very same company name. Task #789 (18 Dec 2026): rows that share a share ISIN are one company too.
     17 ISINs sat under two symbols (Rs 37,057 Cr counted twice in a sum): BSE codes whose name differs from the NSE row's, and old symbols left
     after a rename (BAJAJNIV/MAHSCOOTER, EVONILE/NOVARTIND). The row kept: an NSE symbol before a BSE code, then the one with a stored report,
-    then the newest score, then the larger market value."""
+    then the newest score, then the larger market value.
+
+    Task #933 (26 Dec 2026): `moves` is the old symbols and where each company is now (finlit/renames.py, the rule the pages go by), and it is asked first.
+    The ISIN and the newest score alone kept TAJGVK, LAL and ROML after their renames, and counted SURANI twice (no ISIN on its old row)."""
     def key(r: dict) -> str:
         return " ".join((r.get("name") or "").lower().replace(".", " ").replace("&", " and ").split())
     nse = {key(r): r["symbol"] for r in rows if not str(r["symbol"]).isdigit() and r.get("name")}
-    out: Dict[int, str] = {id(r): nse[key(r)] for r in rows if str(r["symbol"]).isdigit() and r.get("name") and key(r) in nse}
+    held = {r["symbol"] for r in rows}
+    out: Dict[int, str] = {}
+    for r in rows:
+        now = (moves or {}).get(r["symbol"])
+        if now in held:                                 # the current row is in this list: it stands for the company
+            out[id(r)] = now
+        elif str(r["symbol"]).isdigit() and r.get("name") and key(r) in nse:
+            out[id(r)] = nse[key(r)]
     isins = isins or {}
     groups: Dict[str, List[dict]] = {}
     for r in rows:
@@ -162,18 +172,18 @@ def twins(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> Dict[int,
     return out
 
 
-def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None) -> List[dict]:
+def dedupe(rows: List[dict], isins: Optional[Dict[str, str]] = None, moves: Optional[Dict[str, str]] = None) -> List[dict]:
     """One row per company (task #64; task #789: by share ISIN too): the rows `twins` names are left out."""
-    drop = twins(rows, isins)
+    drop = twins(rows, isins, moves)
     return [r for r in rows if id(r) not in drop] if drop else rows
 
 
 class Table:
     def __init__(self, rows: List[dict], members: Dict[str, List[str]], score_move: Dict[str, float], fno: Optional[Dict[str, bool]] = None,
-                 prism: Optional[Dict[str, dict]] = None, isins: Optional[Dict[str, str]] = None):
+                 prism: Optional[Dict[str, dict]] = None, isins: Optional[Dict[str, str]] = None, moves: Optional[Dict[str, str]] = None):
         self.loaded = time.time()
         self.sig: Dict[str, Any] = {}
-        rows = dedupe(rows, isins)
+        rows = dedupe(rows, isins, moves)
         self.symbols: List[str] = []
         self.name: List[str] = []
         self.sector: List[Optional[str]] = []
@@ -522,6 +532,12 @@ async def _fno(store, state: dict, symbols: Optional[List[str]] = None) -> None:
                 state["isin"] = {r["symbol"]: r["isin"] for r in await conn.fetch(SYMBOL_ISIN_SQL) if r["isin"] and valid(r["isin"])}
         except Exception:
             log.warning("screener: share ISINs not read; one company under two symbols may count twice", exc_info=True)
+        try:      # task #933: and which symbols are old, by the one rule the pages go by
+            from .. import renames
+            async with store.pool.acquire() as conn:
+                state["moves"] = {old: m.now for old, m in (await renames.read(conn))[0].items()}
+        except Exception:
+            log.warning("screener: the old symbols were not read; the last known ones stay", exc_info=True)
 
 
 async def _full(store, now: float) -> dict:
@@ -602,7 +618,7 @@ def _build(state: dict) -> Table:
             rows[i] = {**r, "metrics": {**m, **fill}}
     light = [with_listing({**r, **{k: lq.get(r["symbol"], {}).get(k) for k in QUOTE_COLS}}) for r in state["light"].values()]
     # task #789: a listing that no longer trades (missing from the market-wide list for weeks) and a rights entitlement are not companies here
-    t = Table(trading.leave_out(rows + light, state.get("gone") or {}), state["mem"], state["move"], state["fno"], state.get("prism"), state.get("isin"))
+    t = Table(trading.leave_out(rows + light, state.get("gone") or {}), state["mem"], state["move"], state["fno"], state.get("prism"), state.get("isin"), state.get("moves"))
     t.sig = state.get("sig") or {}      # when the newest quote and the newest score were written: the page header names them (task #64, S-9)
     return t
 
