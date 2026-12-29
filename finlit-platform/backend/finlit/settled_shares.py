@@ -18,9 +18,9 @@ To end a row, delete it: the provider's figure is used again from the next quote
 PER SHARE (27 Dec 2026, the FinLit AI coordinator's question). After the row, Bosch's market value is right and its accounts still say Rs 940 a share, on
 the 2.95 crore shares of before. For a row with a record date (`ex`), as long as the newest share count in the company's stored accounts is not the row's
 own (`per_share_old`): earnings per share stay as reported, with words beside them (`perShareNote`); the dividend yield, the Graham value, the screener's
-other figures per share and the 52-week high are left out with that reason. Nothing is divided by us: the provider restates the accounts by itself later
-(it did for Tech Mahindra), and then all of this ends by itself. One exception: the provider's own 52-week high (`quote.high52`) stays out until the row is
-deleted, as nothing says when it is right again; the page's range is then the year of the stored closes.
+other figures per share are left out with that reason. Nothing is divided by us: the provider restates the accounts by itself later (it did for Tech
+Mahindra), and then all of this ends by itself. The 52-week high is left out only when it does not fit the year's prices on today's shares (`top`,
+`high_fits`): Bosch's did not, those of Choice, SBCL, Kapston, VGL and Sobhagya did.
 """
 from __future__ import annotations
 
@@ -44,6 +44,7 @@ class Settled:
     link: str                       # where the filing was read
     until: date                     # the last day this row is used
     price: Optional[float] = None   # the share price when it was settled
+    top: Optional[float] = None     # the highest close of the last year on TODAY's shares, from the price history: what a provider's 52-week high must fit
     partly: int = 0                 # partly paid shares, named and left out
     ex: Optional[date] = None       # the record date of the bonus or split the count is of; the figures per share of accounts from before it are per old share
     what: str = ""                  # "bonus", "split", "split and bonus"
@@ -57,21 +58,21 @@ ROWS: Dict[str, Settled] = {
     # 27 Dec 2026: bonuses and splits whose new shares the provider's count did not have days later. Each count is the one after the action, in the
     # company's own filing to NSE; the price the page showed that day had already changed, so the market value was too low by the same factor
     # "Paid-up Equity share capital (Post-bonus issue) 589,922,000", Rs 2 each: split Rs 10 to Rs 2, then 3:1 bonus, record date 23 Dec. Shown: 8,583 Cr on 2.95 crore
-    "BOSCHLTD": Settled(full=589922000, ex=date(2026, 12, 23), what="split and bonus", day=date(2026, 12, 24), until=date(2027, 3, 31), price=2910.0,
+    "BOSCHLTD": Settled(top=3270.0, full=589922000, ex=date(2026, 12, 23), what="split and bonus", day=date(2026, 12, 24), until=date(2027, 3, 31), price=2910.0,
                         link="https://nsearchives.nseindia.com/corporate/BOSCHLTD2024_24122026083757_Letter2SEintimationofallotment.pdf"),
     # "Post Allotment ... divided into 44,65,67,624 Equity Shares of Rs. 10/- each": 1:1 bonus, record date 18 Dec, allotted 21 Dec. Shown: 8,144 Cr on 22.28 crore
-    "CHOICEIN": Settled(full=446567624, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=365.55,
+    "CHOICEIN": Settled(top=425.15, full=446567624, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=365.55,
                         link="https://nsearchives.nseindia.com/corporate/CHOICE_21122026125232_upload.pdf"),
     # "Post-Bonus paid-up share capital will be Rs. 34,56,25,200/- divided into 17,28,12,600 equity shares of Rs. 2/- each": 2:1 bonus, record date 24 Dec (the
     # price is ex-bonus since that day; the allotment itself was not filed yet when this row was written). Shown: 2,259 Cr on 5.76 crore
-    "SBCL": Settled(full=172812600, ex=date(2026, 12, 24), what="bonus", day=date(2026, 11, 4), until=date(2027, 3, 31), price=392.1,
+    "SBCL": Settled(top=421.06, full=172812600, ex=date(2026, 12, 24), what="bonus", day=date(2026, 11, 4), until=date(2027, 3, 31), price=392.1,
                     link="https://nsearchives.nseindia.com/corporate/SBCL_04112026143830_Outcome_04112026.pdf"),
     # "Issued, paid-up and subscribed Share Capital Rs.15,21,60,915 divided into 15,21,60,915 Equity Shares of face value of Rs. 1/-": split Rs 5 to Re 1, record
     # date 10 Dec, new ISIN active that day (filing of 8 Dec). Shown: 365 Cr on 3.04 crore
-    "KAPSTON": Settled(full=152160915, ex=date(2026, 12, 10), what="split", day=date(2026, 10, 20), until=date(2027, 3, 31), price=120.1,
+    "KAPSTON": Settled(top=152.15, full=152160915, ex=date(2026, 12, 10), what="split", day=date(2026, 10, 20), until=date(2027, 3, 31), price=120.1,
                        link="https://nsearchives.nseindia.com/corporate/KAPSTON_20102026181029_KSLOUTCOME.pdf"),
     # "Paid up capital ... Post Sub-division/Split 12,88,21,695", Rs 2 each: split Rs 5 to Rs 2, record date 27 Nov. Shown: 111 Cr on 5.15 crore
-    "VGL": Settled(full=128821695, ex=date(2026, 11, 27), what="split", day=date(2026, 12, 2), until=date(2027, 3, 31), price=21.56,
+    "VGL": Settled(top=31.07, full=128821695, ex=date(2026, 11, 27), what="split", day=date(2026, 12, 2), until=date(2027, 3, 31), price=21.56,
                    link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
     # "the allotment of 96840000 Equity Shares ... 5 new for every 1 existing": 1,93,68,000 before, 11,62,08,000 after; bonus, record date 8 Dec. The filing
     # names the new shares only, the total is theirs and the ones they were given on. Shown in the lists: 408 Cr at 45.15
@@ -79,7 +80,7 @@ ROWS: Dict[str, Settled] = {
                          link="https://nsearchives.nseindia.com/corporate/CKKRETAIL_09122026125048_Outcome.pdf"),
     # Sobhagya Mercantile (BSE only): "has approved the allotment of 10,39,90,000 Equity Shares ... 10 for every 1 existing", record date 18 Dec: 1,03,99,000
     # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
-    "512014": Settled(full=114389000, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
+    "512014": Settled(top=226.35, full=114389000, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
                       link="https://www.jmfinancialservices.in/market-news-and-insights/1755135"),
     # Not settled, so nothing is shown. Mittal Life Style: 10 shares of Re 1 into 1 of Rs 10, record date 15 Dec, not traded since the 14th; its filing gives
     # the count after it once as 4,40,00,000 and, by the capital in the same line, as 4,44,00,000. Shown: 395 Cr, about ten times too much
@@ -138,6 +139,22 @@ def per_share_old(symbol: Any, count: Optional[float]) -> Optional[str]:
 EPS_WORDS = "Earnings per share are on the shares before the {}; the new shares are not counted yet."
 EPS_OUT = "Earnings per share are not shown here: they are on the shares before the {}."
 HIGH_OUT = "The 52-week high is not shown: it is from before the {}."
+HIGH_UNSURE = "The 52-week high is not shown: it may be from before the {}."
+HIGH_ROOM = 1.25         # a day's high lies above its close; a high further above the row's `top` (or the price now) is one on the old shares
+
+
+def high_fits(symbol: Any, high: Any, price: Any = None) -> bool:
+    """Is this 52-week high one on today's shares? True for every company without a bonus or split here. A provider adjusts some and not others: on
+    28 Dec 2026 Choice's 430.00 was right (highest close 425.15), Bosch's 8,998.47 had the split taken off and the bonus not (3,270). Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    if r is None or r.ex is None or not high:
+        return True
+    return bool(r.top and high <= HIGH_ROOM * max(r.top, price or 0))
+
+
+def high_words(symbol: Any, act: str) -> str:
+    r = ROWS.get(str(symbol or "").upper())
+    return (HIGH_OUT if r and r.top else HIGH_UNSURE).format(act)
 YIELD_OUT = "The dividend yield is not shown: the dividends were paid on the shares before the {}."
 
 
@@ -161,9 +178,9 @@ def on_quote(quote: Dict[str, Any], symbol: Any, today: Optional[date] = None) -
     """The quote with its settled market value (None while it is being checked); the same object for every other company. Pure."""
     if not quote or not covers(symbol):
         return quote
-    out = {**quote, "marketCapCr": value(symbol, quote.get("price"), today)[0]}     # type: ignore[index]
-    if ROWS[str(symbol).upper()].ex and out.get("high52"):
-        out["high52"] = None         # the provider's, from before the day: Bosch's 8,998.47 had the split taken off and the bonus not
+    out = {**{k: v for k, v in quote.items() if k != "capHold"}, "marketCapCr": value(symbol, quote.get("price"), today)[0]}     # type: ignore[index]
+    if not high_fits(symbol, out.get("high52"), out.get("price")):
+        out["high52"] = None
     return out
 
 
@@ -175,6 +192,7 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
         return False
     cap, source, words = value(symbol, q.get("price"), today)      # type: ignore[misc]
     q["marketCapCr"] = cap
+    q.pop("capHold", None)      # a bonus day's hold (capmove): the row is the later word
     if isinstance(summary.get("profile"), dict):
         summary["profile"].update(marketCapCr=cap, marketCapSource=source, marketCapNote=words)
     for m in summary.get("keyMetrics") or []:
@@ -183,12 +201,14 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
     prof = summary.get("profile") if isinstance(summary.get("profile"), dict) else {}
     words = per_share_old(symbol, prof.get("accountsShares"))
     prof.pop("perShareNote", None)
-    if ROWS[str(symbol).upper()].ex and q.get("high52"):
+    if not high_fits(symbol, q.get("high52"), q.get("price")):
         q["high52"] = None
+    year = summary.get("range52") if isinstance(summary.get("range52"), dict) else None
+    if year and (not high_fits(symbol, year.get("high"), q.get("price")) or (words and not q.get("high52"))):
+        year["high"] = None
     if words:
-        prof["perShareNote"] = HIGH_OUT.format(words)
-        if isinstance(summary.get("range52"), dict):
-            summary["range52"]["high"] = None
+        if not (year or q).get("high" if year else "high52"):
+            prof["perShareNote"] = high_words(symbol, words)
         for m in summary.get("keyMetrics") or []:
             if isinstance(m, dict) and m.get("key") == "dividend_yield":
                 m["value"] = None
