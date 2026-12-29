@@ -271,7 +271,7 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
     org = seo.organization(BASE)[0]
     # task #549: the footer's Follow on LinkedIn and Follow on Instagram (frontend/src/content/site.ts COMPANY) are FinLit's profiles, so sameAs names them.
     # Task #690 (13 Dec 2026): sameAs also names the confirmed profiles that have no Follow button (X, YouTube, Crunchbase); it is seo.PROFILES, tested in test_seo_identity.py
-    assert org["sameAs"][:2] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"]["name"] == "Nishant Jain"
+    assert org["sameAs"][:2] == ["https://www.linkedin.com/company/finlitventures/", "https://www.instagram.com/finlit.ventures/"] and org["founder"][0]["name"] == "Nishant Jain"
     site = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "content" / "site.ts").read_text(encoding="utf-8")
     company = site.split("export const COMPANY = {", 1)[1].split("};", 1)[0]                  # FinLit's own block, not the team's personal links
     footer = re.findall(r'(?:linkedin|instagram|x|twitter|youtube|facebook): "(https://[^"]+)"', company)
@@ -293,7 +293,7 @@ def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():
     import datetime
     row = {"name": "Aditya Birla Sun Life Banking & PSU Debt Fund", "amc": "A", "category": "Debt - Banking", "plan": "Direct", "option_class": "Growth", "nav": 1.0, "nav_date": datetime.date(2026, 11, 9), "active": True}
     t = seo.render_fund(BASE, 1, row).title
-    assert len(t) <= 70 and "Debt NAV and Returns" in t and "Fun " not in t
+    assert len(t) <= 70 and "Banking & PSU Debt Fund NAV and Returns" in t   # 26 Dec 2026: the whole name, the words after it give way
 
 
 def test_task_474_the_sharpe_and_sortino_calculators_are_public_indexed_pages_in_the_sitemap():

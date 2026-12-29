@@ -54,7 +54,8 @@ def _f(x: Any) -> Optional[float]:
 
 
 def parse(body: bytes, exch: str, day: date) -> Dict[str, dict]:
-    """The file's share rows: {NSE symbol | BSE scrip code: {"open", "high", "low", "close", "volume", "series"}}. Only rows dated `day` with a close
+    """The file's share rows: {NSE symbol | BSE scrip code: {"open", "high", "low", "close", "volume", "series", "last", "prev"}} ("last": the
+    last trade of the day, which is not the official close; "prev": the previous session's close). Only rows dated `day` with a close
     above zero; for NSE the best series of each symbol. A file of another day raises ValueError (an exchange sometimes serves yesterday's file)."""
     if body[:2] == b"PK":
         with zipfile.ZipFile(io.BytesIO(body)) as z:
@@ -88,7 +89,8 @@ def parse(body: bytes, exch: str, day: date) -> Dict[str, dict]:
             continue
         vol = _f(r.get("TtlTradgVol"))
         out[key] = {"open": _f(r.get("OpnPric")), "high": _f(r.get("HghPric")), "low": _f(r.get("LwPric")), "close": close,
-                    "volume": int(vol) if vol is not None and vol >= 0 else None, "series": series}
+                    "volume": int(vol) if vol is not None and vol >= 0 else None, "series": series,
+                    "last": _f(r.get("LastPric")), "prev": _f(r.get("PrvsClsgPric"))}
     if not out and seen_day and seen_day != day.isoformat():
         raise ValueError(f"the {exch} file is for {seen_day}, not {day.isoformat()}")
     return out
@@ -126,6 +128,27 @@ def make_getter(relay: Optional[Tuple[str, str]] = None, transport: Optional[htt
         return r.status_code, r.content
 
     return get, client.aclose
+
+
+async def last_trades(day: date, get: Optional[Getter] = None) -> Dict[str, Dict[str, float]]:
+    """{"NSE": {symbol: last trade}, "BSE": {scrip code: last trade}} of one day, from the same two files; an exchange that does not answer is left
+    out. Nothing is stored. Never raises for an exchange's answer."""
+    closer = None
+    if get is None:
+        get, closer = make_getter()
+    out: Dict[str, Dict[str, float]] = {}
+    try:
+        for exch, url in urls(day).items():
+            try:
+                code, body = await get(url, REFERER[exch])
+                if code == 200 and body:
+                    out[exch] = {k: r["last"] for k, r in parse(body, exch, day).items() if r["last"]}
+            except Exception:      # noqa: BLE001 - only an explanation is lost
+                log.warning("no last trades from %s for %s", exch, day, exc_info=True)
+    finally:
+        if closer is not None:
+            await closer()
+    return out
 
 
 async def load(store, day: date, get: Optional[Getter] = None, only: Optional[List[str]] = None) -> Dict[str, Any]:
@@ -169,6 +192,13 @@ async def load(store, day: date, get: Optional[Getter] = None, only: Optional[Li
                     [(sym, day, r["open"], r["high"], r["low"], r["close"], r["volume"], exch) for sym, r in pick])
             out[exch] = {"status": "loaded", "rows": len(rows), "companies": len(pick)}
             out["written"] += len(pick)
+            if exch == "NSE":                 # task #660 (W8): the ETFs' closes are in the same file; their own job can wait hours for its turn
+                try:
+                    from .etf import official_closes
+                    if n := await official_closes(store, day, rows):
+                        out[exch]["etfs"] = n
+                except Exception:             # noqa: BLE001 - the ETF job brings them later; the shares' closes are stored all the same
+                    log.warning("end-of-day %s: the ETFs' closes were not taken from the file", day, exc_info=True)
             try:
                 await store.redis.set(DONE_KEY.format(day=day.isoformat(), exch=exch), len(pick), ex=DONE_TTL)
             except Exception:             # noqa: BLE001 - the probe then asks once more; the closes are stored all the same
@@ -179,18 +209,26 @@ async def load(store, day: date, get: Optional[Getter] = None, only: Optional[Li
     return out
 
 
+def _closed(d: date) -> bool:
+    """A weekend day or a listed exchange holiday (finedge_capture.exchange_holidays, the one list): no session, so no file to ask for. For #899
+    (26 Dec 2026): after Christmas the job asked both exchanges for 25 Dec; BSE's answer was not a 404, so each run until Tuesday read "2026-12-25 BSE
+    file failed" (degraded). A holiday that is not listed is still found as before: both exchanges' 404 for a past day marks it."""
+    from .finedge_capture import exchange_holidays
+    return d.weekday() >= 5 or d in exchange_holidays()
+
+
 def looking(now: datetime) -> Optional[date]:
-    """The day whose files the job looks for now: today (IST) on a weekday between 16:30 and 23:30, else None."""
+    """The day whose files the job looks for now: today (IST) on a session day between 16:30 and 23:30, else None."""
     t = now.astimezone(IST)
-    if t.weekday() >= 5 or not (START_IST <= (t.hour, t.minute) < STOP_IST):
+    if _closed(t.date()) or not (START_IST <= (t.hour, t.minute) < STOP_IST):
         return None
     return t.date()
 
 
 def previous_weekday(now: datetime) -> date:
-    """The last weekday before today (IST): the session a missed evening would have loaded."""
+    """The last session day before today (IST), neither a weekend day nor a listed exchange holiday: the session a missed evening would have loaded."""
     d = now.astimezone(IST).date() - timedelta(days=1)
-    while d.weekday() >= 5:
+    while _closed(d):
         d -= timedelta(days=1)
     return d
 

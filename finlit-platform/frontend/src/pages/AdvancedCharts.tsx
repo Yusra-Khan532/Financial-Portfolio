@@ -473,7 +473,7 @@ function Companies({ st, set, lim, plan, upgrade, status, mode, single }: { st: 
   const facets = useFacets();
   const rows = useMemo(() => [...(DEMO ? ((facets.data as { samples?: [string, string][] } | undefined)?.samples ?? []) : []), ...(idx.data?.rows ?? [])], [idx.data, facets.data]);
   const [q, setQ] = useState(""), [act, setAct] = useState(0), [open, setOpen] = useState(false);
-  const searchRows = useMemo(() => (sf.on ? sf.rows : rows), [sf.on, sf.rows, rows]);
+  const searchRows = useMemo(() => (sf.on ? sf.rows : idx.data?.was ? rows.filter((r) => !idx.data!.was![r[0]]) : rows), [sf.on, sf.rows, rows, idx.data]);   // task #932: old symbols are only looked up, never offered
   const hits = useMemo(() => (q.trim() ? rankCompanies(searchRows, q, 8, st.companies, isinMap(idx.data)) : sf.on ? searchRows.filter((r) => !st.companies.includes(r[0])).slice(0, 8).map((r) => ({ symbol: r[0], name: r[1], rank: 0 })) : []), [searchRows, q, st.companies, sf.on]);
   const max = single ? 1 : lim;
   const nameOf = (s: string) => status.find((x) => x.s === s)?.name || rows.find((r) => r[0] === s)?.[1] || s;

@@ -27,6 +27,7 @@ export type QLine = { symbol: string; name: string | null; period: string; reven
 
 /** One company's chosen quarter: its revenue and net profit, against the same quarter a year earlier (YoY, only when that quarter is on file) and
  *  the quarter just before (QoQ, only when it is the quarter three months earlier). Null when the company has not reported that quarter. */
+const sold = (x: number | null) => (x != null && x > 0 ? x : null);   // task #940: no growth to or from a zero or negative revenue
 export function lineFor(symbol: string, name: string | null, f: Financials | undefined, quarter: string): QLine | null {
   const q = f?.quarterly.pl; const k = qKey(quarter);
   if (!q || k == null) return null;
@@ -35,7 +36,7 @@ export function lineFor(symbol: string, name: string | null, f: Financials | und
   const y = at(k - 12), m = at(k - 3);
   const v = (row: string, j: number) => (j < 0 ? null : ((q.rows[row] as (number | null)[] | undefined)?.[j] ?? null));
   const rev = v("revenue", i), np = v("net_profit", i);
-  return { symbol, name, period: q.periods[i], revenue: rev, revYoy: chg(rev, v("revenue", y)), revQoq: chg(rev, v("revenue", m)),
+  return { symbol, name, period: q.periods[i], revenue: rev, revYoy: chg(sold(rev), sold(v("revenue", y))), revQoq: chg(sold(rev), sold(v("revenue", m))),
     profit: np, profitYoy: chg(np, v("net_profit", y)), profitQoq: chg(np, v("net_profit", m)) };
 }
 const mean = (xs: (number | null)[]) => { const v = xs.filter((x): x is number => x != null); return v.length ? { avg: v.reduce((a, b) => a + b, 0) / v.length, n: v.length } : null; };

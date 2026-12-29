@@ -46,7 +46,7 @@
 .sip-fund b { text-align: right; font: 700 var(--fs-14) var(--mono); color: var(--gain); white-space: nowrap; }
 
 .sip-mid { display: grid; justify-items: center; gap: 14px; align-self: center; }
-.sip-donut { position: relative; width: min(240px, 100%); aspect-ratio: 1; }
+.sip-donut { position: relative; width: 240px; max-width: 100%; aspect-ratio: 1; }
 .sip-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .sip-d-bg { fill: none; stroke: var(--s3); stroke-width: 22; }
 .sip-d-gain { fill: none; stroke: url(#sipGain); stroke-width: 22; }

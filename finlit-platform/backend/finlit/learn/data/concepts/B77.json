@@ -31,7 +31,10 @@
  },
  "questions": [
   "What is market capitalisation, and how is it different from enterprise value?",
-  "Why do analysts use enterprise value instead of market cap?"
+  "Why do analysts use enterprise value instead of market cap?",
+  "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
+  "Why is free cash flow more important than accounting profit for valuation?",
+  "How should you value a bank (P/B against ROE) compared with other companies?"
  ],
  "ai_answers": [
   {
@@ -43,6 +46,21 @@
    "q": "Why do analysts use enterprise value instead of market cap?",
    "a": "EV is set against profit before interest (EV/EBITDA); market cap against profit after interest (P/E).",
    "src": "From Market capitalisation and enterprise value › Which ratio uses which · FinLit"
+  },
+  {
+   "q": "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
+   "a": "P/E is the share price divided by earnings per share, P/B the price divided by book value per share, EV/EBITDA enterprise value divided by EBITDA, and PEG the P/E divided by expected yearly earnings growth in per cent.",
+   "src": "From Market capitalisation and enterprise value › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why is free cash flow more important than accounting profit for valuation?",
+   "a": "Free cash flow is what discounted cash flow valuation uses, rather than accounting profit, because it is the cash left after paying for operations and new investment, which can go to shareholders and lenders, while profit includes items that bring in no cash.",
+   "src": "From Market capitalisation and enterprise value › Questions people ask · FinLit"
+  },
+  {
+   "q": "How should you value a bank (P/B against ROE) compared with other companies?",
+   "a": "A bank is usually valued on price to book value (P/B) set against its return on equity (ROE), rather than on enterprise value or cash flow, because its debt, mainly deposits, is the raw material of its business rather than a way of funding it.",
+   "src": "From Market capitalisation and enterprise value › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -110,11 +128,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on market cap and enterprise value.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What is market capitalisation, and how is it different from enterprise value?</summary><div><p>Market capitalisation is the value the share market puts on a company's shares: the share price times the number of shares. Enterprise value adds the company's borrowings and takes away its cash, so it is the value of the whole business whoever funds it. Larsen & Toubro's market cap was ₹5.88 lakh crore at the 23 Dec 2026 close; adding ₹121,683 crore of borrowings and taking away ₹15,391 crore of cash (31 Mar 2026) gives an enterprise value of ₹6.95 lakh crore, 18.1% more (FinLit).</p></div></details><details class=\"kd-dd\"><summary>Why do analysts use enterprise value instead of market cap?</summary><div><p>Because enterprise value can be set against profit before interest, which belongs to lenders and shareholders together, as in EV/EBITDA. Market cap belongs with profit after interest, as in the P/E ratio. Two companies with the same business but different debt can have very different market caps and similar enterprise values.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What is market capitalisation, and how is it different from enterprise value?</summary><div><p>Market capitalisation is the value the share market puts on a company's shares: the share price times the number of shares. Enterprise value adds the company's borrowings and takes away its cash, so it is the value of the whole business whoever funds it. Larsen & Toubro's market cap was ₹5.88 lakh crore at the 23 Dec 2026 close; adding ₹121,683 crore of borrowings and taking away ₹15,391 crore of cash (31 Mar 2026) gives an enterprise value of ₹6.95 lakh crore, 18.1% more (FinLit).</p></div></details><details class=\"kd-dd\"><summary>Why do analysts use enterprise value instead of market cap?</summary><div><p>Because enterprise value can be set against profit before interest, which belongs to lenders and shareholders together, as in EV/EBITDA. Market cap belongs with profit after interest, as in the P/E ratio. Two companies with the same business but different debt can have very different market caps and similar enterprise values.</p></div></details><details class=\"kd-dd\"><summary>How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?</summary><div><p>P/E is the share price divided by earnings per share, P/B the price divided by book value per share, EV/EBITDA enterprise value divided by EBITDA, and PEG the P/E divided by expected yearly earnings growth in per cent. As a worked example on assumed figures, a share at ₹500 with earnings of ₹25 and book value of ₹125 a share has a P/E of 20 and a P/B of 4; with a market value of ₹5,000 crore, debt of ₹1,000 crore and cash of ₹500 crore, enterprise value is ₹5,500 crore, and EBITDA of ₹550 crore gives EV/EBITDA of 10; with 16% expected growth, the PEG is 1.25. P/E suits companies with steady profits, P/B banks and others whose assets are mostly financial, EV/EBITDA comparisons between companies with different debt, and PEG setting a P/E against growth, though it rests on a forecast. What to watch: whose earnings figure is used, trailing or forecast.</p></div></details><details class=\"kd-dd\"><summary>Why is free cash flow more important than accounting profit for valuation?</summary><div><p>Free cash flow is what discounted cash flow valuation uses, rather than accounting profit, because it is the cash left after paying for operations and new investment, which can go to shareholders and lenders, while profit includes items that bring in no cash. As a worked example on assumed figures, a company reports profit of ₹100 crore, with ₹20 crore of depreciation, ₹30 crore more tied up in stock and unpaid customer bills, and ₹60 crore spent on new plant: free cash flow is 100 + 20 − 30 − 60 = ₹30 crore, ₹70 crore less than profit. Over several years profit and cash flow tend to meet; a long gap, with profit rising and cash flow flat, can point to customers slow to pay or to aggressive accounting. Free cash flow also dips in heavy investment years, so a growing company can show little of it while it builds capacity. What to watch: operating cash flow against profit over several years, and capital spending.</p></div></details><details class=\"kd-dd\"><summary>How should you value a bank (P/B against ROE) compared with other companies?</summary><div><p>A bank is usually valued on price to book value (P/B) set against its return on equity (ROE), rather than on enterprise value or cash flow, because its debt, mainly deposits, is the raw material of its business rather than a way of funding it. A bank earning an ROE equal to the return its shareholders require is worth about its book value, and one earning more is worth more: as a worked example on assumed figures, with a required return of 12% and growth of 6%, a bank with a 15% ROE is worth about (15 − 6) ÷ (12 − 6) = 1.5 times book, and one with a 10% ROE about (10 − 6) ÷ (12 − 6) = 0.67 times. Book value is only as good as the loans behind it, so bad loans not yet provided for make a low P/B look cheaper than it is; gross and net NPAs and the provision coverage ratio show how far book value can be trusted. Other companies are more often compared on P/E or EV/EBITDA, as the answer on valuation ratios explains. What to watch: ROE, credit costs and provision coverage beside P/B.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 158
+   "words": 712
   },
   {
    "no": 6,

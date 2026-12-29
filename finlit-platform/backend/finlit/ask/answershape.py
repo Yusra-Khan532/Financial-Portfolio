@@ -36,6 +36,8 @@ FOLLOWUPS_MIN, FOLLOWUPS_MAX = 2, 3
 REASON = re.compile(r"^(?:no|none|nothing|not held|finlit (?:holds no|does not hold|doesn't hold|has no))\b", re.I)
 _HEAD = re.compile(r"^(?:#{1,4}\s*)?\**\s*\d{1,2}[.)]\s+(what it means|context|what to watch)\s*\**\s*:?\s*$", re.I)
 _POINT = re.compile(r"^\s*(?:[-•*·▪–])\s+")
+# The answer's close or a table's source line ("Sources: ...", "**Source:** ..."): never a point of a part (the coordinator, 24 Dec 2026)
+_SOURCES = re.compile(r"^\**\s*sources?\s*:\s*\**\s*(.*)$", re.I)
 _SOURCE = re.compile(r"\[[^\]\n]{3,160}\]")
 _FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|×|x\b|crore|cr\b|lakh|bps|pts?\b)|\b\d{1,3}(?:,\d{2,3})+\b)", re.I)
 _MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*"
@@ -104,15 +106,24 @@ def render(p: Parts) -> str:
 
 def parse(text: str, followups: Optional[Sequence[str]] = None) -> Parts:
     """The parts of an answer's text (the inverse of render, and tolerant of the house heading forms "**1. Context**" and "## 2. Context").
-    A part whose one point is a reason line is read as missing, with that reason."""
+    A part whose one point is a reason line is read as missing, with that reason. A "Source(s):" line (the answer's close, or a table's source) is
+    never a point of a part, and a bare "Sources:" heading takes its list of points with it (the coordinator, 24 Dec 2026)."""
     lead, cur = "", None
     lead_points: List[str] = []
     table: List[str] = []
     got: Dict[str, List[str]] = {k: [] for k, _ in HEADS}
+    in_sources = False      # under a bare "Sources:" heading: its list of points is the close, never a part's
     for raw in (text or "").replace("\r", "").split("\n"):
         line = raw.strip()
         if not line:
             continue
+        s = _SOURCES.match(line)
+        if s and lead:      # a source line (the close, or under a table) is never filed as a point; the lead itself is never one
+            in_sources = not s.group(1).strip()
+            continue
+        if in_sources and _POINT.match(line):
+            continue
+        in_sources = False
         h = _HEAD.match(line)
         if h:
             cur = {"what it means": "meaning", "context": "context", "what to watch": "watch"}[h.group(1).lower()]
@@ -181,6 +192,18 @@ def followup_problems(question: str, followups: Sequence[str]) -> List[str]:
     return out
 
 
+def define_only_term(lead: str) -> Optional[str]:
+    """The DEFINE_ONLY term (service.DEFINE_ONLY: target price, price target) whose own Glossary definition card this lead opens, else None.
+    The card's lead is "<Term>: <meaning> [FinLit Glossary: <Term>]", the same term twice; read without a pattern (no backtracking on a long
+    line). Only that card is judged with the term's own name taken out (service.reads_like_advice); a price figure or a listed company beside
+    the name is still advice. #2606, the coordinator, 26 Dec 2026: the card's source label "[FinLit Glossary: Target price]" alone tripped it."""
+    from .service import DEFINE_ONLY
+    line = " ".join((lead or "").split())[:400]
+    term, sep, rest = line.partition(": ")
+    ok = bool(sep) and 2 <= len(term) <= 80 and not set(term) & set(":[]") and rest.endswith(f"[FinLit Glossary: {term}]")
+    return term if ok and term.lower() in DEFINE_ONLY else None
+
+
 def problems(text: str, followups: Optional[Sequence[str]] = None, question: str = "", glossary_term: Optional[str] = None,
              undated: bool = False) -> List[str]:
     """What keeps an answer from explaining, in words (empty: it explains). The grader's "explains" check (P2) adds these to its notes; it never
@@ -189,6 +212,7 @@ def problems(text: str, followups: Optional[Sequence[str]] = None, question: str
     out: List[str] = []
     if not p.lead:
         return ["no lead line"]
+    glossary_term = glossary_term or define_only_term(p.lead)
     if not _SOURCE.search(p.lead):
         out.append("the lead line names no source")
     if _FIG.search(p.lead) and not DATE.search(p.lead) and not undated:     # undated: a calculation on the member's own figures

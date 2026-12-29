@@ -69,8 +69,10 @@ describe("which tab and chip a page lights", () => {
     expect(app).toMatch(/<Route index element=\{<Home \/>\} \/>/);   // the landing page first, at every width
     expect(app).not.toContain("<MarketsToday home />");
     const home = read("pages/Home.tsx");
-    expect(home).toContain("<PhoneDoors />");
-    expect(home).toContain('<Link to="/dashboard" className="ma-door ma-door--me">');
+    expect(home).toContain("<Landing926 tour={tour}");   // task #926: the doors are in the page's own markup, a member's first one added by Landing926
+    const doors = read("landing/r926/page.html").split('class="ma-doors"')[1].split("</nav>")[0];
+    for (const m of doors.matchAll(/href="([^"#]+)/g)) expect(known.has(m[1]) || m[1].startsWith("/login"), m[1]).toBe(true);
+    expect(read("landing/r926/Landing926.tsx")).toContain('d.className = "ma-door ma-door--me";');
   });
   it("All tools lists every group of tools from the menus", () => {
     expect(TOOL_GROUPS.map((g) => g.title)).toEqual(["Find stocks", "Analyse a company", "Compare & chart", "Valuation & SIP calculators", "Markets & economy", "Mutual funds & ETFs"]);

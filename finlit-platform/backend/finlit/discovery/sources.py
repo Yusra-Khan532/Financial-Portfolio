@@ -27,6 +27,7 @@ import json
 import logging
 import re
 import time
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -460,6 +461,36 @@ async def overview(store, source: str, bucket: Optional[str] = None) -> Dict[str
     return {"source": source, "label": LABEL[source], "document": DOC_WORD[source], "days": LOOKBACK_DAYS, "buckets": out_b, "read": len(rows),
             "statuses": stat, "companies": len({r["symbol"] for r in rows if _js(r["buckets"], {})}), "updated": last.isoformat() if last else None,
             "newest": newest.isoformat() if newest else None, "caution": CAUTION, "method": METHOD[source]}
+
+
+async def topic_pages(store, source: str = "calls") -> Dict[str, Any]:
+    """What the server's own text of the Earnings calls view and of each topic (/discover/calls/<slug>, seo.render_topic) needs, counted as overview()
+    counts it: {"read", "companies", "days", "newest", "topics": {slug: label, companies counted, how many quote a figure, tones, keywords, checks, NSE
+    macro sectors and the days of the transcripts}}. No sentence of a call is in it."""
+    from .board import slug_of
+    lex, out = LEX[source], {}
+    async with store.pool.acquire() as conn:
+        rows = [dict(r) for r in await conn.fetch(ROWS_SQL, source)]
+        macro = await macros(conn, [r["symbol"] for r in rows])
+
+    def work() -> Dict[str, Any]:
+        stored = [(r, _js(r["buckets"], {}) or {}) for r in rows]
+        for name in lex.buckets:
+            entries = []
+            for r, read in stored:
+                b = fit(name, read[name], macro.get(r["symbol"]), lex) if read.get(name) else None
+                if b:
+                    entries.append(_entry(r, b))
+            mine = {e["symbol"] for e in entries}
+            days = sorted(r["doc_date"] for r in rows if r["doc_date"] and r["symbol"] in mine)
+            out[slug_of(label_of(name))] = {
+                "label": label_of(name), "n": len(entries), "figures": sum(1 for e in entries if e["evidence"]), "tones": tone_counts(entries),
+                "keywords": [c["name"] for c in lex.directory[name]], "verify": bucket_verify(name, entries, lex),
+                "sectors": sorted(Counter(macro[e["symbol"]] for e in entries if e["symbol"] in macro).items(), key=lambda x: (-x[1], x[0])),
+                "from": days[0].isoformat() if days else None, "to": days[-1].isoformat() if days else None}
+        newest = max((r["doc_date"] for r in rows if r["doc_date"]), default=None)
+        return {"read": len(rows), "companies": sum(1 for _, read in stored if read), "days": LOOKBACK_DAYS, "newest": newest.isoformat() if newest else None, "topics": out}
+    return await asyncio.to_thread(work)
 
 
 async def company(store, source: str, symbol: str) -> Dict[str, Any]:

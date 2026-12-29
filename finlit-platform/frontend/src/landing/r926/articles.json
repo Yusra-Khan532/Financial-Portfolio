@@ -1,0 +1,997 @@
+{
+ "job-health": {
+  "eb": "Stock health",
+  "title": "Best way to judge a stock’s health in one look",
+  "lede": "Most tools give you either one number with no reason, or a wall of ratios to read yourself. We compared them on whether they show why a score is what it is.",
+  "cols": [
+   "FinLit Prism",
+   "Single-score apps",
+   "Ratio tables",
+   "Star ratings"
+  ],
+  "rows": [
+   [
+    "Shows why the score moved",
+    "y",
+    "n",
+    "n",
+    "n"
+   ],
+   [
+    "Fundamentals and trend kept apart",
+    "1 fundamental + 2 technical scores",
+    "n",
+    "n",
+    "n"
+   ],
+   [
+    "Judged against its industry",
+    "y",
+    "p",
+    "n",
+    "p"
+   ],
+   [
+    "Built from filings, refreshed after every close",
+    "y",
+    "p",
+    "y",
+    "p"
+   ],
+   [
+    "Reads in one look",
+    "y",
+    "y",
+    "n",
+    "y"
+   ]
+  ],
+  "picks": [
+   [
+    "New to stocks",
+    "FinLit Prism"
+   ],
+   [
+    "Ratio-first investor",
+    "Ratio tables, with Prism as a check"
+   ],
+   [
+    "Busy investor",
+    "FinLit Prism"
+   ]
+  ],
+  "bottom": "A single number is quick but tells you nothing when it changes. Prism keeps one fundamental score on four pillars and two technical scores, and shows what moved each."
+ },
+ "job-funds": {
+  "eb": "Mutual funds and ETFs",
+  "title": "Best way to compare mutual funds and ETFs",
+  "lede": "Fund tables mostly sort by past returns. We compared tools on risk, cost and quality, judged against funds of the same category and plan.",
+  "cols": [
+   "Mutual Fund Score",
+   "Return tables",
+   "Category ranks",
+   "One-score ratings"
+  ],
+  "rows": [
+   [
+    "Risk-adjusted, not just returns",
+    "y",
+    "n",
+    "p",
+    "p"
+   ],
+   [
+    "Cost counted in the score",
+    "y",
+    "n",
+    "n",
+    "p"
+   ],
+   [
+    "Same category and plan only",
+    "y",
+    "n",
+    "y",
+    "p"
+   ],
+   [
+    "Shows its pillars and weights",
+    "y",
+    "n",
+    "n",
+    "n"
+   ],
+   [
+    "Covers ETFs too",
+    "y",
+    "p",
+    "p",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "SIP investor",
+    "Mutual Fund Score"
+   ],
+   [
+    "Return chaser",
+    "Return tables, checked against the score"
+   ],
+   [
+    "ETF holder",
+    "Mutual Fund Score"
+   ]
+  ],
+  "bottom": "Past returns alone reward luck. One overall score on four pillars, set against funds like it, is the fairer first look."
+ },
+ "job-sectors": {
+  "eb": "Sectors",
+  "title": "Best way to see which sectors lead or lag",
+  "lede": "Sector pages differ mostly in how often they update and how deep they go. We compared them on both.",
+  "cols": [
+   "Sector Rotation",
+   "Index pages",
+   "Heatmaps",
+   "Ranked sector views"
+  ],
+  "rows": [
+   [
+    "Updated after every close",
+    "y",
+    "y",
+    "y",
+    "p"
+   ],
+   [
+    "Goes down to industries",
+    "22 sectors, 59 industries",
+    "n",
+    "p",
+    "p"
+   ],
+   [
+    "Shows who is turning, not just who is up",
+    "y",
+    "n",
+    "n",
+    "p"
+   ],
+   [
+    "Linked to what you own",
+    "y",
+    "n",
+    "n",
+    "n"
+   ]
+  ],
+  "picks": [
+   [
+    "Sector rotator",
+    "Sector Rotation"
+   ],
+   [
+    "Index investor",
+    "Index pages"
+   ],
+   [
+    "Stock picker",
+    "Sector Rotation, then Prism"
+   ]
+  ],
+  "bottom": "A heatmap shows today’s colour. Rotation shows direction: who leads, who lags and who just changed places."
+ },
+ "job-filings": {
+  "eb": "Filings",
+  "title": "Best way to track results and filings",
+  "lede": "Filings arrive all day. We compared tools on speed, noise and whether they sort by what matters to you.",
+  "cols": [
+   "News & filings",
+   "Exchange feeds",
+   "News apps",
+   "Filing alerts"
+  ],
+  "rows": [
+   [
+    "Arrives as filed",
+    "y",
+    "y",
+    "p",
+    "y"
+   ],
+   [
+    "Sorted by topic",
+    "y",
+    "n",
+    "p",
+    "p"
+   ],
+   [
+    "Tone marked: positive, neutral or negative",
+    "Paid plans",
+    "n",
+    "n",
+    "n"
+   ],
+   [
+    "Only for what you own or watch",
+    "y",
+    "n",
+    "p",
+    "y"
+   ],
+   [
+    "Low noise",
+    "y",
+    "n",
+    "n",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "Long-term holder",
+    "News & filings"
+   ],
+   [
+    "Active trader",
+    "Exchange feeds plus alerts"
+   ],
+   [
+    "Busy investor",
+    "News & filings"
+   ]
+  ],
+  "bottom": "Speed is easy; sorting is the hard part. A feed sorted by topic and tone, for your own holdings, is what saves time."
+ },
+ "job-whatif": {
+  "eb": "What-ifs",
+  "title": "Best way to stress-test a company",
+  "lede": "What happens if rates rise or a key input gets costly? We compared tools on what they let you change and what they explain.",
+  "cols": [
+   "Stress Lab",
+   "Spreadsheets",
+   "Forecast tools"
+  ],
+  "rows": [
+   [
+    "Economic shocks ready to apply",
+    "y",
+    "n",
+    "p"
+   ],
+   [
+    "Compare two companies side by side",
+    "y",
+    "p",
+    "n"
+   ],
+   [
+    "Explains the result in plain words",
+    "y",
+    "n",
+    "p"
+   ],
+   [
+    "No model building needed",
+    "y",
+    "n",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "Deep researcher",
+    "Stress Lab"
+   ],
+   [
+    "Model builder",
+    "Your own spreadsheet"
+   ],
+   [
+    "Team or institution",
+    "Stress Lab (Platinum)"
+   ]
+  ],
+  "bottom": "Spreadsheets can do anything if you build it. Stress Lab gives the common shocks ready-made and says which company holds up better."
+ },
+ "job-free": {
+  "eb": "Beginners",
+  "title": "Best free tools for new investors",
+  "lede": "Free often means a trial or a teaser. We compared what is truly free and how plainly each tool explains.",
+  "cols": [
+   "FinLit Free plan",
+   "Free screeners",
+   "Broker tabs",
+   "Learning sites"
+  ],
+  "rows": [
+   [
+    "Free with no card",
+    "y",
+    "y",
+    "y",
+    "y"
+   ],
+   [
+    "Explains in plain words",
+    "y",
+    "n",
+    "p",
+    "y"
+   ],
+   [
+    "Research and learning together",
+    "y",
+    "n",
+    "p",
+    "n"
+   ],
+   [
+    "Grows into a paid plan when you need it",
+    "y",
+    "p",
+    "n",
+    "n"
+   ]
+  ],
+  "picks": [
+   [
+    "First-time investor",
+    "FinLit Free plan"
+   ],
+   [
+    "Filter fan",
+    "Free screeners"
+   ],
+   [
+    "Already trading",
+    "Broker tabs, with FinLit for research"
+   ]
+  ],
+  "bottom": "{{FREE_TOOLS}} of {{TOOLS}} FinLit tools are free today with no card needed, so you can learn and research in one place before paying for anything."
+ },
+ "sw-screener": {
+  "eb": "Switching",
+  "title": "Coming from a free stock screener",
+  "lede": "You already know filters. Here is what carries over and what you gain.",
+  "cols": [
+   "FinLit",
+   "Free stock screener"
+  ],
+  "rows": [
+   [
+    "Your own filters",
+    "y",
+    "y"
+   ],
+   [
+    "Scores that explain themselves",
+    "y",
+    "n"
+   ],
+   [
+    "Peers and industry context",
+    "y",
+    "p"
+   ],
+   [
+    "Alerts on new filings",
+    "y",
+    "n"
+   ],
+   [
+    "Saved screens with alerts on new matches",
+    "y",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "Keep",
+    "Your filter habits; the Advanced stock screener takes them"
+   ],
+   [
+    "Add",
+    "Prism scores, peers and filing alerts"
+   ]
+  ],
+  "bottom": "Keep your filters; add the why behind each result and get told when something changes."
+ },
+ "sw-broker": {
+  "eb": "Switching",
+  "title": "Coming from your broker app’s research tab",
+  "lede": "Broker research sits next to the buy button. FinLit is research only.",
+  "cols": [
+   "FinLit",
+   "Broker research tab"
+  ],
+  "rows": [
+   [
+    "Research apart from trading",
+    "y",
+    "n"
+   ],
+   [
+    "Stocks, funds and ETFs read together",
+    "y",
+    "p"
+   ],
+   [
+    "Scores that explain themselves",
+    "y",
+    "n"
+   ],
+   [
+    "Works with any broker",
+    "y",
+    "n"
+   ]
+  ],
+  "picks": [
+   [
+    "Keep",
+    "Your broker for buying and selling"
+   ],
+   [
+    "Add",
+    "FinLit for the research before you decide"
+   ]
+  ],
+  "bottom": "Use your broker to trade and FinLit to think. The two do different jobs."
+ },
+ "sw-funds": {
+  "eb": "Switching",
+  "title": "Coming from a fund-ratings site",
+  "lede": "Ratings sites rank funds; FinLit scores them on four pillars and links them to the shares inside.",
+  "cols": [
+   "FinLit",
+   "Fund-ratings site"
+  ],
+  "rows": [
+   [
+    "One overall score on four pillars",
+    "y",
+    "p"
+   ],
+   [
+    "Same category and plan only",
+    "y",
+    "y"
+   ],
+   [
+    "Pillars and weights shown",
+    "y",
+    "n"
+   ],
+   [
+    "Shares inside the fund, scored",
+    "y",
+    "n"
+   ]
+  ],
+  "picks": [
+   [
+    "Keep",
+    "Your shortlist of funds"
+   ],
+   [
+    "Add",
+    "Mutual Fund Score and what each fund holds"
+   ]
+  ],
+  "bottom": "A rating says how a fund ranks; the Mutual Fund Score also shows why, and what you own through it."
+ },
+ "sw-ai": {
+  "eb": "Switching",
+  "title": "Coming from a general AI chatbot",
+  "lede": "Chatbots are great for questions. Research needs sources, checked figures and your own holdings.",
+  "cols": [
+   "FinLit AI",
+   "General AI chatbot"
+  ],
+  "rows": [
+   [
+    "Answers from company filings",
+    "y",
+    "p"
+   ],
+   [
+    "Checked figures, not guesses",
+    "y",
+    "n"
+   ],
+   [
+    "A source line under each answer",
+    "y",
+    "p"
+   ],
+   [
+    "Knows your holdings",
+    "y",
+    "n"
+   ]
+  ],
+  "picks": [
+   [
+    "Keep",
+    "Your chatbot for general questions"
+   ],
+   [
+    "Add",
+    "FinLit AI for anything about a company or fund"
+   ]
+  ],
+  "bottom": "Ask anything anywhere, but check money answers against filings. FinLit AI does that for you."
+ },
+ "vs-screeners": {
+  "eb": "Head-to-head",
+  "title": "FinLit vs stock screeners: which suits you?",
+  "lede": "Screeners filter; FinLit filters and explains.",
+  "cols": [
+   "FinLit",
+   "Stock screeners"
+  ],
+  "rows": [
+   [
+    "Filters and ratios",
+    "y",
+    "y"
+   ],
+   [
+    "Scores that say why",
+    "y",
+    "n"
+   ],
+   [
+    "Formulas built per industry",
+    "y",
+    "n"
+   ],
+   [
+    "Alerts on new filings",
+    "y",
+    "p"
+   ],
+   [
+    "Sector rotation, daily",
+    "y",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "Ratio hunter",
+    "Stock screeners"
+   ],
+   [
+    "Wants the reason",
+    "FinLit"
+   ],
+   [
+    "Busy investor",
+    "FinLit"
+   ]
+  ],
+  "bottom": "If you only need a list, a screener is enough. If you want to know why each name is there, use FinLit."
+ },
+ "vs-broker": {
+  "eb": "Head-to-head",
+  "title": "FinLit vs broker research tabs",
+  "lede": "Built-in research is convenient; a platform made only for research goes deeper.",
+  "cols": [
+   "FinLit",
+   "Broker research tabs"
+  ],
+  "rows": [
+   [
+    "Made only for research",
+    "y",
+    "n"
+   ],
+   [
+    "Stocks, funds and ETFs together",
+    "y",
+    "p"
+   ],
+   [
+    "Scores that explain themselves",
+    "y",
+    "n"
+   ],
+   [
+    "Alerts on filings for what you own",
+    "y",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "Occasional investor",
+    "Broker research tab"
+   ],
+   [
+    "Serious researcher",
+    "FinLit"
+   ]
+  ],
+  "bottom": "Broker tabs are fine for a quick look. For decisions, a separate research platform keeps you away from the buy button."
+ },
+ "vs-funds": {
+  "eb": "Head-to-head",
+  "title": "FinLit vs fund research sites",
+  "lede": "Fund sites rate funds; FinLit scores funds, ETFs and the shares inside them.",
+  "cols": [
+   "FinLit",
+   "Fund research sites"
+  ],
+  "rows": [
+   [
+    "Funds and ETFs scored",
+    "y",
+    "y"
+   ],
+   [
+    "Pillars and weights shown",
+    "y",
+    "n"
+   ],
+   [
+    "Shares inside each fund",
+    "y",
+    "p"
+   ],
+   [
+    "Stocks in the same place",
+    "y",
+    "n"
+   ]
+  ],
+  "picks": [
+   [
+    "Fund-only investor",
+    "Either; the MF + ETF plan covers funds"
+   ],
+   [
+    "Funds and stocks",
+    "FinLit"
+   ]
+  ],
+  "bottom": "If you hold funds and shares, reading them together in one place is the gain."
+ },
+ "vs-ai": {
+  "eb": "Head-to-head",
+  "title": "FinLit AI vs general AI chatbots",
+  "lede": "General chatbots answer from training data. FinLit AI answers from documents and data functions.",
+  "cols": [
+   "FinLit AI",
+   "General AI chatbots"
+  ],
+  "rows": [
+   [
+    "Documents behind the answers",
+    "{{DOCS}} financial documents",
+    "Training data"
+   ],
+   [
+    "Data functions it can call",
+    "{{FUNCTIONS}}",
+    "n"
+   ],
+   [
+    "Checked figures",
+    "y",
+    "n"
+   ],
+   [
+    "Source line under each answer",
+    "y",
+    "p"
+   ]
+  ],
+  "picks": [
+   [
+    "General questions",
+    "General AI chatbots"
+   ],
+   [
+    "Company and fund questions",
+    "FinLit AI"
+   ]
+  ],
+  "bottom": "Use any chatbot to learn concepts; use FinLit AI when the answer is a number you will act on."
+ },
+ "vs-sheet": {
+  "eb": "Head-to-head",
+  "title": "FinLit vs your own spreadsheet",
+  "lede": "Spreadsheets are flexible but need upkeep every quarter.",
+  "cols": [
+   "FinLit",
+   "Your own spreadsheet"
+  ],
+  "rows": [
+   [
+    "Data refreshed after every close",
+    "y",
+    "n"
+   ],
+   [
+    "Peers and industry built in",
+    "y",
+    "n"
+   ],
+   [
+    "Your own ratios and charts",
+    "Chart builder, custom ratios",
+    "y"
+   ],
+   [
+    "Hours of upkeep",
+    "None",
+    "Every quarter"
+   ]
+  ],
+  "picks": [
+   [
+    "Model builder",
+    "Your spreadsheet, fed by FinLit"
+   ],
+   [
+    "Busy investor",
+    "FinLit"
+   ]
+  ],
+  "bottom": "Keep the spreadsheet for your own models; let FinLit keep the data fresh."
+ },
+ "vs-tips": {
+  "eb": "Head-to-head",
+  "title": "Research platforms vs paid tip services",
+  "lede": "A research platform shows readings; a tip service tells you what to buy. They are different things.",
+  "cols": [
+   "FinLit",
+   "Paid tip services"
+  ],
+  "rows": [
+   [
+    "Buy or sell calls",
+    "n",
+    "y"
+   ],
+   [
+    "Shows the reasoning and data",
+    "y",
+    "p"
+   ],
+   [
+    "You make the decision",
+    "y",
+    "n"
+   ],
+   [
+    "Registered as investment adviser",
+    "No: a technology company",
+    "Varies; check before paying"
+   ]
+  ],
+  "picks": [
+   [
+    "Wants to learn and decide",
+    "FinLit"
+   ],
+   [
+    "Wants calls",
+    "Only a SEBI-registered adviser or research analyst"
+   ]
+  ],
+  "bottom": "FinLit gives research, not calls. If you want advice, check that the provider is registered with SEBI."
+ },
+ "pl-compare": {
+  "eb": "Plans",
+  "title": "FinLit plans compared",
+  "lede": "What each plan is for. Prices are announced when paid plans launch.",
+  "cols": [
+   "Free",
+   "Mutual Fund + ETF",
+   "Gold",
+   "Platinum"
+  ],
+  "rows": [
+   [
+    "Tools",
+    "{{FREE_TOOLS}} of {{TOOLS}}",
+    "Funds and ETFs",
+    "Most tools",
+    "Every tool"
+   ],
+   [
+    "FinLit Prism full report",
+    "n",
+    "n",
+    "y",
+    "y"
+   ],
+   [
+    "Sector Pulse and Sector Rotation",
+    "n",
+    "n",
+    "y",
+    "y"
+   ],
+   [
+    "Stress Lab",
+    "n",
+    "n",
+    "n",
+    "y"
+   ],
+   [
+    "News tone",
+    "n",
+    "y",
+    "y",
+    "y"
+   ]
+  ],
+  "picks": [
+   [
+    "Just starting",
+    "Free"
+   ],
+   [
+    "Funds only",
+    "Mutual Fund + ETF"
+   ],
+   [
+    "Stock investor",
+    "Gold"
+   ],
+   [
+    "Teams and institutions",
+    "Platinum"
+   ]
+  ],
+  "bottom": "Start free; move up only when you need a tool the plan table marks as paid.",
+  "link": [
+   "See the full plan table",
+   "/#pricing"
+  ]
+ },
+ "pl-free": {
+  "eb": "Plans",
+  "title": "What the free plan includes",
+  "lede": "The free plan is not a trial. It stays free.",
+  "cols": [
+   "Free plan"
+  ],
+  "rows": [
+   [
+    "Tools",
+    "{{FREE_TOOLS}} of {{TOOLS}}, free today"
+   ],
+   [
+    "Card needed",
+    "No"
+   ],
+   [
+    "Company report",
+    "Core sections"
+   ],
+   [
+    "News and filings",
+    "Without the tone reading"
+   ],
+   [
+    "Calculators",
+    "P/E, EPS and PEG calculator"
+   ]
+  ],
+  "picks": [
+   [
+    "Good for",
+    "Learning and first research"
+   ],
+   [
+    "Upgrade when",
+    "You need Prism in full, sector tools or tone"
+   ]
+  ],
+  "bottom": "Use Free as long as it covers you; the plan table shows exactly where each paid tool starts.",
+  "link": [
+   "See the full plan table",
+   "/#pricing"
+  ]
+ },
+ "pl-gold": {
+  "eb": "Plans",
+  "title": "Gold or Platinum: which suits you?",
+  "lede": "Both include FinLit Prism in full and the sector tools. Platinum adds the deepest tools and is built for teams.",
+  "cols": [
+   "Gold",
+   "Platinum"
+  ],
+  "rows": [
+   [
+    "Suits",
+    "Small and mid portfolios",
+    "Research teams, B2B and institutions"
+   ],
+   [
+    "FinLit Prism full report",
+    "y",
+    "y"
+   ],
+   [
+    "Sector Pulse and Sector Rotation",
+    "y",
+    "y"
+   ],
+   [
+    "Superinvestor portfolios",
+    "y",
+    "y"
+   ],
+   [
+    "Stress Lab",
+    "n",
+    "y"
+   ]
+  ],
+  "picks": [
+   [
+    "Individual investor",
+    "Gold"
+   ],
+   [
+    "Team or firm",
+    "Platinum, or talk to us for seats"
+   ]
+  ],
+  "bottom": "Most individuals need Gold. Choose Platinum for Stress Lab or for a team.",
+  "link": [
+   "See the full plan table",
+   "/#pricing"
+  ]
+ },
+ "pl-sebi": {
+  "eb": "Plans",
+  "title": "Is FinLit SEBI-registered?",
+  "lede": "No. FinLit Ventures is a technology company and is not registered with SEBI or AMFI.",
+  "cols": [
+   "FinLit",
+   "SEBI-registered adviser or research analyst"
+  ],
+  "rows": [
+   [
+    "Gives buy or sell calls",
+    "n",
+    "y"
+   ],
+   [
+    "Gives research readings and data",
+    "y",
+    "y"
+   ],
+   [
+    "Personal advice for you",
+    "n",
+    "y"
+   ],
+   [
+    "Registered with SEBI",
+    "n",
+    "y"
+   ]
+  ],
+  "picks": [
+   [
+    "Want to research yourself",
+    "FinLit"
+   ],
+   [
+    "Want personal advice",
+    "A SEBI-registered adviser"
+   ]
+  ],
+  "bottom": "FinLit is an educational research platform: information only, not investment advice."
+ }
+}

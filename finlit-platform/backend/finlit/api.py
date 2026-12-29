@@ -28,7 +28,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end, renames
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -237,7 +237,7 @@ def accepts_gzip(header: Optional[str]) -> bool:
     return False
 
 
-def _universe_head(rows: list, light: list, isins: Optional[dict] = None) -> tuple:
+def _universe_head(rows: list, light: list, isins: Optional[dict] = None, moves: Optional[dict] = None) -> tuple:
     """The screener list's scored set, score date, all rows and the screener's own count (runs in a worker thread: build_universe)."""
     from .looplag import off_loop
     off_loop("screener universe head")
@@ -249,7 +249,7 @@ def _universe_head(rows: list, light: list, isins: Optional[dict] = None) -> tup
     # in the list for pages that look a code up. Task #789: a share ISIN under two symbols is one company too, and each twin row now says which
     # row stands for its company (`twin_of`), so a page that adds the list up counts each company once
     rows = rows + light
-    tw = twins(rows, isins)
+    tw = twins(rows, isins, moves)        # task #933: an old symbol by the pages' own rule (renames.py) first
     if tw:
         rows = [dict(r, twin_of=tw[id(r)]) if id(r) in tw else r for r in rows]
     listed = len(rows) - len(tw)
@@ -338,7 +338,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         # 11 Dec 2026 (website-wide stalls): the list's Python work (about 5,800 rows shaped, the 5 MB of JSON written and compressed) runs in a
         # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
         isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN; task #789: one row per ISIN
-        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins)
+        moves = {old: m.now for old, m in (await renames.held(app)).items()}
+        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins, moves)
         # task #789: a listing that no longer trades stays for code look-ups, marked `not_trading` (since when) and off the company count; a
         # rights entitlement is not a company
         from .screener import trading
@@ -484,6 +485,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         ai_modes_keep = asyncio.create_task(ai_modes.keep_fresh(app.state.store.pool)) if store is None else None
         from . import modelguard   # task #720: the switch guard_visitor_room, read every 20 seconds
         room_keep = asyncio.create_task(modelguard.keep_room(app.state.store)) if store is None else None
+        live_round = None
+        if store is None:   # 29 Dec 2026 (for #899): the live price round runs here, not in the jobs container (finlit/quotes_live.py)
+            from . import quotes_live
+            live_round = asyncio.create_task(quotes_live.keeper(app))
         pages_keep = None
         if store is None and os.environ.get("SECTOR_PAGES_KEEP", "1") == "1":   # task #753 send-back (18 Dec 2026): Sector Pulse / Rotation's model kept ready
             from .sector_api import pages_keeper
@@ -496,6 +501,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             await _pairs.flush()
         except Exception:   # nosec B110 - never blocks a shutdown
             pass
+        if live_round:
+            live_round.cancel()
         if pages_keep:
             pages_keep.cancel()
         if db_warm:
@@ -525,6 +532,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             await app.state.prism_client.aclose()
         if getattr(app.state, "prism_dhan", None):
             await app.state.prism_dhan.aclose()
+        if getattr(app.state, "quotes_dhan", None):
+            await app.state.quotes_dhan.aclose()
         if warm:
             warm.cancel()
         if store is None:
@@ -569,11 +578,17 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
     @app.middleware("http")
     async def retired_symbols(request: Request, call_next):
-        """/api/stocks/TATAMOTORS is answered from TMPV: old links, bookmarks and saved lists keep working after a demerger or a rename."""
+        """/api/stocks/TATAMOTORS is answered from TMPV: old links, bookmarks and saved lists keep working after a demerger or a rename. Task #932: so is
+        every other old symbol, from the lists finlit/renames.py goes by (the copy at hand: no request waits for it)."""
         parts = request.scope.get("path", "").split("/")
-        if len(parts) > 3 and parts[1] == "api" and parts[2] == "stocks" and parts[3].upper() in SYMBOL_ALIASES:
-            parts[3] = SYMBOL_ALIASES[parts[3].upper()]
-            request.scope["path"] = "/".join(parts)
+        at = 3 if parts[1:3] == ["api", "stocks"] else 4 if parts[1:4] == ["api", "batch", "stocks"] else 0
+        if at and len(parts) > at:
+            sym = parts[at].upper()
+            move = renames.at_hand(app).get(sym)
+            now = SYMBOL_ALIASES.get(sym) or (move.now if move else None)
+            if now:
+                parts[at] = now
+                request.scope["path"] = "/".join(parts)
         return await call_next(request)
 
     @app.exception_handler(Exception)
@@ -985,21 +1000,25 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
     async def with_isin(sym: str, hit):
         """The summary with meta.isin added (the company's current share ISIN from the exchanges' lists), or as it was when none is known.
-        Task #657: and with the company's full name where the stored report still has the provider's 35-character cut (company_names)."""
+        Task #657: and with the company's full name where the stored report still has the provider's 35-character cut (company_names).
+        Task #932: and with the symbols it had before (meta.formerly), so the page can say so and an old address can move to the current one."""
         code = (await isin_mod.symbol_isins(app)).get(sym)
         full = (await company_names.completed(app)).get(sym)
-        if not code and not full:
+        olds = renames.formerly(renames.at_hand(app), sym)
+        if not code and not full and not olds:
             return hit
         try:
             body = jsonx.loads(hit[0])
             if code:
                 body.setdefault("meta", {})["isin"] = code
+            if olds:
+                body.setdefault("meta", {})["formerly"] = olds
             named = company_names.with_full_name(body, full)
         except Exception:
             return hit
-        if not code and not named:
+        if not code and not named and not olds:
             return hit
-        tag = f"{hit[1]}|{code}" + (f"|{full}" if named else "")
+        tag = f"{hit[1]}|{code}" + (f"|{full}" if named else "") + (f"|{olds}" if olds else "")
         return jsonx.dumps(body), '"' + hashlib.sha1(tag.encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
 
     @app.get("/api/stocks/{symbol}")
@@ -1064,6 +1083,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             gone = await listing_trading.status(app.state.store.pool, symbol)
             if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
                 facts["notTrading"] = gone
+            from . import bsefilings
+            bse = (await bsefilings.for_symbols(app.state.store.pool, [symbol])).get(symbol)
+            if bse:     # task #946: a company listed only on BSE: up to which day its BSE filings are held (absent for one on NSE)
+                facts["bseFilings"] = bse
             body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)

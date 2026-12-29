@@ -177,10 +177,14 @@ export function ToolsButton() {
 export const openAI = () => dispatchEvent(new Event(OPEN_AI));
 
 /** The foot of every page on a phone: one line of links, and "Mobile site" when the visitor chose Desktop site. Task #553: "Pricing" reads "Plans", as in the header. */
-export function PhoneFootLinks() {
+/** Task #926: the landing page's own footer links, on computers and phones (its styles: landing/r926/landing.css). */
+export const LandingFootLinks = () => <><Link to="/#pricing">Plans</Link><Link to="/#business">For business</Link><Link className="fx-cmpbtn" to="/#compare-hub">Compare FinLit <span aria-hidden="true">→</span></Link></>;
+
+/** `landing` (task #926): on the landing page, its Compare page and its plans view, the plans open there, with a link for firms and one to the Compare page. */
+export function PhoneFootLinks({ landing = false }: { landing?: boolean } = {}) {
   const desk = useSyncExternalStore(() => () => {}, desktopSiteOn, () => false);
   return <nav className="ma-foot" aria-label="Footer">
-    <Link to="/about">About</Link><Link to="/plans">Plans</Link><Link to="/contact">Contact</Link><Link to="/faq">Help</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink className="" /><Link to="/legal/disclosures">Disclosures</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/status">Status</Link>
+    <Link to="/about">About</Link>{landing ? <LandingFootLinks /> : <Link to="/plans">Plans</Link>}<Link to="/contact">Contact</Link><Link to="/faq">Help</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink className="" /><Link to="/legal/disclosures">Disclosures</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/status">Status</Link>
     {desk && <button type="button" onClick={() => setDesktopSite(false)}>Mobile site</button>}
   </nav>;
 }

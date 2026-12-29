@@ -20,7 +20,7 @@ export type AskEvent =
   | { type: "relation"; tags: AskRelationTag[] }
   | { type: "text"; text: string }
   | { type: "replace"; text: string }
-  | { type: "done"; disclaimer: string; sources: string[]; pages?: AskPage[]; /** the qualitative answer shape (24 Dec 2026): follow-up questions, checked by components/AskFollowups safeFollowups */ followups?: unknown; figures?: string; /** task #762: each figure checked against what the answer read (components/AskFigureCheck.tsx parses it) */ figureCheck?: unknown; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
+  | { type: "done"; disclaimer: string; sources: string[]; /** ANSWER-PRESENTATION.md: the answer as a document of typed blocks (lib/answerDoc.checkDoc checks it); sent only behind ask_explain */ doc?: unknown; pages?: AskPage[]; /** the qualitative answer shape (24 Dec 2026): follow-up questions, checked by components/AskFollowups safeFollowups */ followups?: unknown; figures?: string; /** task #762: each figure checked against what the answer read (components/AskFigureCheck.tsx parses it) */ figureCheck?: unknown; /** who wrote it (Console > FinLit AI > engine) */ engine?: string;
       /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string;
       /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
