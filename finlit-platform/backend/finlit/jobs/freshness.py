@@ -321,6 +321,17 @@ def judge_score_lag(lag: Dict[str, Any], now: datetime, visitors: bool) -> Datas
 CLOSE_RUN_BY = time(16, 50)      # IST: the closing prices' run is due at 15:50 and promised within the hour (registry.py listing, Sla.market_hours)
 
 
+def quotes_newest(f: Dict[str, Any], now: datetime) -> Optional[datetime]:
+    """The time the Stock quotes dataset is judged by (28 Dec 2026, for #899, the coordinator): in market hours the newest shared live price's trade
+    time (livequote), which is what pages and search show, when one is held; the listing table's time is when that table was written, not when a
+    price traded (28 Dec: "09:06 IST" at 09:35 while the live prices were of 09:40, and the other way round once quotes stopped). Outside market
+    hours, and with no shared price held, the listing table's time as before (the closing run's prices trade just before 15:30)."""
+    live = f.get("live_newest")
+    if market_open(now) and live is not None:
+        return live
+    return f.get("listing_newest")
+
+
 def judge_quotes(newest: Optional[datetime], now: datetime, found_target: Optional[date], exp: date) -> Dataset:
     """Stock quotes: during market hours the newest quote must be minutes old; outside them the newest quote must be the last close's."""
     jobs = ["listing", "quotes"]
@@ -540,6 +551,11 @@ async def _one(conn: Any, sql: str, *args: Any) -> Any:
 async def gather(store: Any, now: datetime) -> Dict[str, Any]:
     today = ist(now).date()
     f: Dict[str, Any] = {}
+    try:   # 28 Dec 2026 (for #899): the newest shared live price's trade time (livequote), what pages and search show in market hours
+        from ..livequote import newest as live_newest
+        f["live_newest"] = await live_newest(store.redis)
+    except Exception:
+        f["live_newest"] = None
     async with store.pool.acquire() as conn:
         f["listing_newest"] = await _one(conn, "SELECT max(updated_at) FROM listing_quotes")
         f["price_ref"] = await _one(conn, "SELECT max(day) FROM price_daily WHERE symbol = ANY($1)", list(REFERENCE))
@@ -703,7 +719,7 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     today = ist(now).date()
     exp = effective_expected(now, f.get("found_target"))
     ds: List[Dataset] = []
-    ds.append(judge_quotes(f.get("listing_newest"), now, f.get("found_target"), exp))
+    ds.append(judge_quotes(quotes_newest(f, now), now, f.get("found_target"), exp))
     ds.append(judge_session("daily_prices", "Daily price history", ["technicals", "ingest"], f.get("price_ref"), exp, now, 1.0, 14.0, "newest bar of the large reference companies"))
     ds.append(judge_index(f.get("index_t"), now, bool(f.get("visitors"))))
     ds.append(judge_technicals(int(f.get("tech_total") or 0), int(f.get("tech_behind") or 0), f.get("tech_newest_bar"), exp, now, int(f.get("tech_no_newer") or 0)))

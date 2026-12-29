@@ -576,6 +576,31 @@
     ]
    }
   },
+  "ay.exc.2025": {
+   "value": 459.98,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹460 crore",
+   "short": "460"
+  },
+  "ay.exc.size2025": {
+   "value": 459.98,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s6",
+   "display": "₹460 crore",
+   "short": "460",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "ay.exc.2025"
+    ]
+   }
+  },
   "say0.0": {
    "value": "2.7%",
    "unit": "text",
@@ -784,6 +809,7 @@
      }
     }
    ],
+   "note": "FY25's result held a one-off gain of {ay.exc.size2025} before tax.",
    "sources": [
     "s5",
     "s6"

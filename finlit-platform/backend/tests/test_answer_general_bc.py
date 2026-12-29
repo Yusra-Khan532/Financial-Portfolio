@@ -1,0 +1,965 @@
+"""The coordinator's B and C (27 Dec 2026, after the 623 bank run): a closest pair about something else gets an honest first line naming
+what isn't held, or the asked part; line one is never a page heading nor "Here is what FinLit holds on ..."; a second part left
+unanswered is named. The pieces are the ones the bank run retrieved for each question (FinLit's own Learn text)."""
+import json
+import pathlib
+import re
+
+import pytest
+
+from finlit.ask import answerdoc as D
+from finlit.ask import answergeneral as G
+
+BANK = json.loads((pathlib.Path(__file__).parent / "fixtures" / "answer_general" / "bank623_bc_pieces.json").read_text(encoding="utf-8"))
+
+
+def _doc(qid):
+    x = BANK[qid]
+    return G.general(x["question"], x["pieces"], [])
+
+
+def _line(doc):
+    return D.said(doc["blocks"][0]["text"], doc["cells"])
+
+
+def _nothold(doc):
+    return [b["text"] for b in doc["blocks"] if b["kind"] == "nothold"]
+
+
+# ---- B: a closest pair about something else
+
+def test_a_ranking_not_held_says_so_first_never_the_meaning_of_a_pair_about_another_question():
+    doc = _doc("MFD-07")                    # the pair asks point-to-point against rolling returns; the member asks a ranking
+    assert _line(doc) == "FinLit doesn't hold a ranking of flexi-cap funds by rolling returns."
+    assert any(b["kind"] == "definition" for b in doc["blocks"])     # the meaning held still follows
+
+
+def test_compare_the_x_of_names_the_x_as_not_held_never_what_a_payout_is_made_of():
+    doc = _doc("ALT-02")
+    assert _line(doc) == "FinLit doesn't hold the distribution yields of India's listed REITs."
+
+
+def test_a_difference_asked_with_no_text_on_it_says_so_and_never_shows_one_sides_meaning_alone():
+    doc = _doc("REG-06")
+    assert _line(doc).startswith("FinLit doesn't hold a text on the difference between a SEBI-registered investment adviser and a research")
+    assert "Securities and Exchange Board" not in D.to_text(doc)     # the SEBI definition is no side compared
+
+
+def test_the_parts_of_a_list_not_held_join_line_one_when_it_fits():
+    line = _line(_doc("REG-12"))
+    assert line.startswith("Foreign ownership of insurers of up to 100% is allowed")
+    assert re.search(r"; FinLit doesn't hold an answer for defence and banking\.$", line)
+    assert len(line.split()) <= G.LINE_ONE
+
+
+def test_a_size_shown_on_a_live_page_gives_the_page_never_a_false_not_held():
+    line = _line(_doc("MFD-27"))
+    assert line == ("The mutual fund industry's assets (AUM) and SIP flows each month, with the month before, are on FinLit's Mutual fund "
+                    "insights page, kept up to date: finlitventures.com/funds/insights.")           # point 5: the subject named
+    assert "doesn't hold" not in line
+
+
+def test_figures_for_a_group_together_say_they_are_not_held_one_by_one():
+    assert _line(_doc("M6-6")).endswith("these are for the public sector banks together, and FinLit doesn't hold them bank by bank here.")
+
+
+@pytest.mark.parametrize("question", ["Which flexi-cap funds have beaten their benchmark?", "What are the largest ETFs in the world by assets?"])
+def test_a_ranking_with_nothing_on_it_is_refused_but_never_where_a_ranking_is_said(question):
+    assert G.refused(question)["blocks"][0]["text"].startswith("FinLit doesn't hold")
+    led = [{"kind": "fact", "text": "Bank credit grew 19.3%, led by services at 24.3%.", "source": "FinLit Learn: Banks > Demand", "date": "1 Dec 2026"}]
+    assert G.refused("Which sectors are getting the most new bank credit?", led) is None
+
+
+# ---- C: line one's form
+
+def test_a_page_heading_with_a_count_is_never_line_one():
+    line = _line(_doc("BNK-01"))
+    assert not line.startswith("Bank loans: 8 answers")
+    assert line.startswith("Loans grew 19.3% against deposits at 16.4%")
+
+
+@pytest.mark.parametrize("qid,start", [
+    ("FIS-12", "Income tax slabs are unchanged for 2026-27"),            # the page's own first claim
+    ("ALT-03", "A return of capital is what the Income-tax Act, 2025 calls"),
+    ("FIS-14", "FinLit doesn't hold what changed at the last GST council meeting."),   # two parts: what isn't held leads
+])
+def test_here_is_what_finlit_holds_is_never_line_one(qid, start):
+    line = _line(_doc(qid))
+    assert not line.startswith("Here is what FinLit holds")
+    assert line.startswith(start)
+
+
+@pytest.mark.parametrize("qid,named", [
+    ("CUR-17", "FinLit doesn't hold an answer to the other part asked."),          # "does it predict exchange rates": no one sentence holds it
+    ("MKT-10", "FinLit doesn't hold an answer to the other part asked."),
+    ("CTY-US-03", "FinLit doesn't hold an answer on how much of the index's return came from the Magnificent Seven."),
+    ("CTY-JP-01", "FinLit doesn't hold an answer on why Japanese stocks rallied."),  # the first part asks why; no reason is given
+])
+def test_a_part_left_unanswered_is_named(qid, named):
+    assert named in _nothold(_doc(qid))
+
+
+def test_a_part_the_document_itself_shows_is_never_said_not_held():
+    # the coordinator (28 Dec 2026, #2873 review, point 2, rule i): "France was weakest" is shown, so "which countries are weakest" is held
+    doc = _doc("CTY-EU-01")
+    assert "France was weakest" in D.to_text(doc)
+    assert not any("which countries are weakest" in x for x in _nothold(doc))
+
+
+def test_a_judged_part_needs_one_sentence_that_holds_it_never_its_words_scattered():
+    q = "Is the euro area growing, and which countries are weakest?"
+    scattered = "The euro area grew 0.4%. Countries report on their own dates. Spain was strong; the weakest data came late."
+    held = "Germany and Italy are the weakest countries, with growth of 0.1%."
+    assert not G._covered("which countries are weakest", q, scattered.replace("weakest data", "late data"))
+    assert G._covered("which countries are weakest", q, held)
+
+
+def test_a_reason_is_answered_by_a_reason_never_by_a_date():
+    q = "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?"
+    later = G.later_part(q)
+    assert G._why_unanswered(q, later, "The reforms apply since 31 Mar 2023.") == "FinLit doesn't hold an answer on why Japanese stocks rallied."
+    assert G._why_unanswered(q, later, "Stocks rose on the back of the reforms.") == ""
+
+
+# ---- A2 after the bank run: the part not held is named when the first part asks a figure
+
+@pytest.mark.parametrize("question,named", [
+    ("What is the Nifty's P/E now, and how does it compare with its 10-year average?", "FinLit doesn't hold an answer on what the Nifty's P/E is now."),
+    ("How far is the Nifty from its all-time high?", "FinLit doesn't hold an answer on how far the Nifty is from its all-time high."),
+    ("How large are India's foreign exchange reserves now?", "FinLit doesn't hold an answer on how large India's foreign exchange reserves are now."),
+    ("What is the put-call ratio telling us about the Nifty?", ""),          # a reading asked: never turned into a broken sentence
+    ("What is inflation?", ""),                                             # the meaning asked
+    ("What is the real effective exchange rate (REER)?", ""),               # no figure word: the meaning shown is the answer
+])
+def test_a_figure_asked_of_a_held_term_is_named_as_not_held(question, named):
+    assert G._figure_asked(question, "x", G.later_part(question)) == named
+
+
+def test_a_series_not_read_stays_not_read_and_the_meaning_follows():
+    # the coordinator (27 Dec 2026, 15:28, point 3): a definition never hides a failed read (CBK-01, CUR-07, ECO-01, ECO-05)
+    doc = G.honest("What is the RBI repo rate now, and when did it last change?", [])
+    assert doc is not None and D.validate(doc) == []
+    assert D.said(doc["blocks"][0]["text"], doc["cells"]) == "FinLit couldn't read Repo rate just now; ask again in a few minutes."
+    assert doc["blocks"][1]["kind"] == "definition" and not any(b["kind"] == "nothold" for b in doc["blocks"])
+
+
+@pytest.mark.parametrize("question,line", [
+    ("How quickly do repo rate cuts reach home-loan and deposit rates?", "FinLit doesn't hold how quickly repo rate cuts reach home-loan and deposit rates."),
+    ("How is crypto taxed in India (the flat tax and TDS)?", "FinLit doesn't hold how crypto is taxed in India (the flat tax and TDS)."),
+    ("What do the related-party transaction rules require shareholders to approve?",
+     "FinLit doesn't hold what the related-party transaction rules require shareholders to approve."),
+    ('How much "dry powder" (unspent capital) do global PE funds hold?', 'FinLit doesn\'t hold how much "dry powder" (unspent capital) global PE funds hold.'),
+    ("Should I invest in a REIT or buy a flat?", "FinLit doesn't say whether to invest in a REIT or buy a flat."),   # advice: described, never given
+    # #2873 point B (28 Dec 2026): a Learn FAQ asks about the REER (Purchasing power parity), so never "doesn't hold" it: the plain sentence
+    ("What is the real effective exchange rate (REER), and is the rupee overvalued?", "FinLit doesn't hold an answer to this question."),
+    ("Where is the highest call and put open interest for this week's Nifty expiry?",
+     "FinLit doesn't hold where the highest call and put open interest is for this week's Nifty expiry."),
+    ("Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?",
+     "FinLit doesn't hold which Nifty 500 companies saw promoter pledging rise in the latest quarter."),
+])
+def test_a_figure_or_judgement_asked_names_the_asked_part_first(question, line):
+    # the coordinator (27 Dec 2026, 15:28, points 2 and 4): the meaning leads only when it is asked; the term must be the asked subject
+    doc = G.honest(question, [])
+    assert doc is not None and D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]) == line
+
+
+@pytest.mark.parametrize("question,lead", [("What is Basel III, and why does it matter for banks?", "Basel III: "),
+                                           ("What are the Basel III capital rules in plain words?", "Basel III: ")])
+def test_a_meaning_asked_still_leads_with_the_meaning(question, lead):
+    assert D.said(G.honest(question, [])["blocks"][0]["text"], {}).startswith(lead)
+
+
+def test_the_word_pack_never_reaches_a_member():
+    # the coordinator (27 Dec 2026, 15:28, point 6): XIM-14 "..., FinLit's pack records."
+    doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False, "cells": {},
+           "blocks": [{"kind": "verdict", "text": "The 50% tariff ended from 7 Feb 2026 under an interim India–US trade deal, FinLit's pack records."}]}
+    assert G.no_pack(doc)["blocks"][0]["text"] == "The 50% tariff ended from 7 Feb 2026 under an interim India–US trade deal."
+    doc["blocks"].append({"kind": "scope", "text": "From the data pack."})
+    assert G.no_pack(doc) is None
+
+
+@pytest.mark.parametrize("question", ["Explain that to me like I am a beginner.", "Can you break this down?", "Tell me more about it."])
+def test_a_back_reference_with_nothing_before_it_gets_no_honest_document(question):
+    assert G.honest(question, []) is None
+
+
+def test_explain_a_subject_still_gets_its_honest_document():
+    assert G.honest("Explain the put-call ratio telling us about the Nifty.", []) is not None
+
+
+def test_the_honest_reply_names_the_asked_part_when_it_has_no_subject():
+    # smoke M5-Q9: the reply with the explained answers off names what was asked about, never only "this question"
+    from finlit.ask import ladder
+    q = "Which Nifty 500 companies saw promoter pledging rise by more than 5 percentage points in the latest quarter?"
+    assert ladder._have_line(q) == "FinLit doesn't hold which Nifty 500 companies saw promoter pledging rise in the latest quarter."
+    assert ladder._have_line("What is the outlook for cement?") == "FinLit doesn't hold an answer to this question."   # as before
+
+
+@pytest.mark.parametrize("card,question,gives", [
+    ({"kind": "define", "text": "DuPont analysis: A way of splitting return on equity ..."}, "What is the DuPont breakdown of ROE?", True),
+    ({"kind": "terms", "text": "Fiscal deficit, Revenue deficit and Primary deficit, side by side from the FinLit Glossary. [FinLit Glossary]"},
+     "What is the difference between fiscal deficit, revenue deficit and primary deficit?", True),
+    ({"kind": "section", "text": "Key highlights: Banks (FinLit Learn, Full report)\n- ..."}, "How did the banking industry do?", True),
+    ({"kind": "economy", "text": "What do inflation expectation surveys show?\n\n- ..."}, "What do inflation expectation surveys show?", True),
+    ({"kind": "index_high", "text": "The Nifty 50 closed at 22,888.95 on 19 Oct 2026, 13.06% below ..."}, "How far is the Nifty from its 52-week high?", False),
+    ({"kind": "concept", "text": "The EMI on a loan of ₹50,00,000 at 8.5% a year for 20 years is about ₹43,391 a month."}, "What is the EMI?", False),
+    ({"kind": "compare", "text": "Both compare a futures price with today's price."}, "What is contango versus backwardation?", False),
+])
+def test_a_plain_card_gives_way_to_the_designed_answer_but_a_held_figure_stays(card, question, gives):
+    # the coordinator (27 Dec 2026, 16:01): explain on, a designed answer wins over a plain card, except a card with a held figure asked
+    assert G.card_gives_way(card, question) is gives
+
+
+def test_the_meanings_side_by_side_and_a_meaning_with_figures_are_designed_documents():
+    doc = G.honest("What is the difference between fiscal deficit, revenue deficit and primary deficit?", [])
+    assert D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Fiscal deficit: ")         # FIS-04
+    assert [b["term"] for b in doc["blocks"] if b["kind"] == "definition"][-2:] == ["Revenue deficit", "Primary deficit"]
+    assert doc["blocks"][-2] == {"kind": "nothold", "text": "FinLit holds no text comparing them."}
+    doc = G.honest("What is the 50/30/20 budgeting rule?", [])                                                           # PFT-05
+    assert D.validate(doc) == [] and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith(
+        "50/30/20 budgeting rule: A simple way to split take-home pay: about 50% for needs")
+    assert G.meanings_document("What is the difference between revenue, EBITDA, operating profit and net profit?") is not None   # EDU-02
+    assert G.meanings_document("What is the outlook for cement?") is None
+
+
+@pytest.mark.asyncio
+async def test_this_year_or_last_year_is_never_asked_back_with_the_explained_answers_on(monkeypatch):
+    # the coordinator (27 Dec 2026, 15:36, point 4): CMD-12, XIM-08, XIM-02, VCS-01, VCS-15, DEA-07: the words name the period
+    from datetime import date
+    from finlit.ask import clarify, companies
+
+    async def none(*a, **k):
+        return []
+    monkeypatch.setattr(companies, "named_in", none)
+    monkeypatch.setattr(clarify, "company_options", lambda *a, **k: none())
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    d = date(2026, 12, 18)
+    for q in ("How has gold done this year?", "What was India's export growth last year?"):
+        assert clarify.period(q, d) is not None                          # the choices themselves are unchanged (test_ask_actions_775)
+        assert await clarify.ask_back(None, None, q, None, d) is None, q
+
+
+def test_the_meanings_stand_in_for_a_reply_whose_lead_never_speaks_of_the_term():
+    # the coordinator (27 Dec 2026, 15:36, point 5): BNK-19 opened on an Automobiles risk line for "Basel III"
+    q = "What are the Basel III capital rules in plain words?"
+    off = [{"role": "lead", "kind": "fact", "text": "Automobiles, risks: CAFE III fuel-use rules tighten from 1 Apr 2027."}]
+    on = [{"role": "lead", "kind": "fact", "text": "Basel III sets how much capital banks must hold against their risky loans."}]
+    doc = G.meanings_instead(q, off)
+    assert doc is not None and D.said(doc["blocks"][0]["text"], doc["cells"]).startswith("Basel III: ")
+    assert G.meanings_instead(q, on) is None
+    assert G.meanings_instead("What is the outlook for cement?", off) is None
+
+
+def test_run_five_faults_the_meaning_asked_leads_and_no_broken_reported_line():
+    # run 5 (27 Dec 2026): EDU-04 "What do the three ... show" asks the meaning; DEA-20 "What is a demerger, and ..." has its Glossary term;
+    # FIS-03 never "how much is the government spending"; DEA-03's verb "packs" is no "pack"
+    lead = lambda q: D.said(G.honest(q, [])["blocks"][0]["text"], {})            # noqa: E731
+    assert lead("What do the three financial statements show, and how do they link?").startswith("Financial statements: ")
+    assert lead("What is a demerger, and what happens to shareholders' cost of acquisition?").startswith("Demerger: ")
+    assert "how much is the government" not in G.reported_line("How much is the government spending on capital expenditure?")
+    doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False, "cells": {},
+           "blocks": [{"kind": "verdict", "text": "A bottler makes, packs and distributes drinks under a brand owner's licence."}]}
+    assert G.no_pack(doc) == doc
+
+
+def test_the_reported_line_only_where_nothing_found_speaks_of_the_subject():
+    # the coordinator (27 Dec 2026, 16:33, point C), the two controls: MKT-07 (FinLit's index feed keeps the Nifty's P/E) and the cement
+    # case (pages found); the reported line is sent only when no page found and no feed route speaks of the subject
+    from finlit.ask import ladder
+    q = "What is the Nifty's P/E now, and how does it compare with its 10-year average?"
+    assert D.said(G.honest(q, [])["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."      # the feed route
+    ask = ladder.value_ask(q)
+    lines = ladder.value_lines(ask, None, ladder._value_learn())
+    assert lines[0].startswith("- The Nifty 50's P/E was 20.82 on 22 Dec 2026") and "not 10" in lines[0]               # what it holds leads; the reach in line one (run 6)
+    page = [{"to": "/learn/sectors/materials/cement", "label": "FinLit Learn: Cement"}]
+    q2 = "How quickly do repo rate cuts reach home-loan and deposit rates?"
+    assert D.said(G.honest(q2, page)["blocks"][0]["text"], {}) == "FinLit doesn't hold an answer to this question."   # a page found
+    assert D.said(G.honest(q2, [])["blocks"][0]["text"], {}).startswith("FinLit doesn't hold how quickly")          # nothing found
+    assert ladder._have_line("What is the outlook for cement?") == "FinLit doesn't hold an answer to this question."
+
+
+@pytest.mark.asyncio
+async def test_the_nifty_pe_leads_from_the_feed_even_when_the_route_cannot_be_read(monkeypatch):
+    # MKT-07 (the coordinator, 27 Dec 2026, 16:33, point A): the route failed, so the feed's reading as Learn records it, with its date
+    from finlit.ask import ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+
+    class GW:
+        async def json(self, path, params=None, subject=""):
+            raise RuntimeError("down")
+
+        async def call(self, name, args=None, *a, **k):
+            return {"text": "{}", "error": False}
+    got = await ladder.no_model(GW(), "What is the Nifty's P/E now, and how does it compare with its 10-year average?",
+                                intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "data" and got["text"].startswith("The Nifty 50's P/E was 20.82 on 22 Dec 2026")   # no dash: the ruling of 19:18
+    line_one = got["text"].split("\n")[0]
+    assert "FinLit holds five years of this history, not 10, so no 10-year average is given." in line_one   # run 6: in line one
+
+
+@pytest.mark.parametrize("q", ["Which sectors led and lagged this week?", "Which sectors are gaining relative strength against the Nifty?"])
+def test_the_sector_questions_name_the_page_that_holds_them(q):
+    # the coordinator (27 Dec 2026, 17:48, point 1): MKT-14 and MKT-16 are held on Sector Pulse's Sector Rotation view, never "not held"
+    line = D.to_text(G.honest(q, [])).split("\n")[0]
+    assert "Sector Rotation page (on the Gold and Platinum plans)" in line and "finlitventures.com/sectors/rotation" in line
+    assert ("doesn't hold" not in line) if "led" in q else line.startswith("FinLit doesn't hold each sector's strength against the Nifty; ")
+
+
+@pytest.mark.parametrize("raw,said", [
+    ("- FinLit's market screen holds no current Gold figure: Not connected yet: this series needs a market-data key on the server (Twelve Data); "
+     "nothing is guessed (finlitventures.com/world/markets).", "- FinLit has no current gold price (finlitventures.com/world/markets)."),
+    ("- FinLit's market screen holds no current US 2-year yield figure: No figure stored yet; the world-markets job reads it every hour; nothing "
+     "is guessed (finlitventures.com/world/markets).", "- FinLit has no current US 2-year yield (finlitventures.com/world/markets)."),
+    ("- Rig counts: FinLit's calendar does not hold the weekly rig count; nothing is guessed.", "- Rig counts: FinLit's calendar does not hold the weekly rig count."),
+    ("It may not be in the filings. Nothing is guessed. The nearest figures", "It may not be in the filings. The nearest figures"),
+])
+def test_no_bookkeeping_reaches_the_member(raw, said):
+    # the coordinator (27 Dec 2026, 17:48, point 4): ALT-07, BND-03, CMD-11, CMD-06, ECO-16, NEW-12
+    assert G.member_words(raw) == said
+    for w in ("job reads", "on the server", "Twelve Data", "nothing is guessed", "Nothing is guessed"):
+        assert w not in G.member_words(raw)
+
+
+@pytest.mark.parametrize("q,line", [
+    ("What does the RBI's Financial Stability Report say about bad loans?",
+     "FinLit doesn't hold what the RBI's Financial Stability Report says about bad loans."),
+    ("How much does India expect to raise from disinvestment this year?",
+     "FinLit doesn't hold how much India expects to raise from disinvestment this year."),
+    ("How long does Pidilite take to collect cash from customers (working-capital days)?",
+     "FinLit doesn't hold how long Pidilite takes to collect cash from customers (working-capital days)."),
+    ("What happens to global markets if the yen carry F trade unwinds?", "FinLit doesn't hold an answer to this question."),
+    ("What do Korea's monthly exports say about E global trade?", "FinLit doesn't hold an answer to this question."),
+    ("How is the US deficit projected to change over 10 years?", "FinLit doesn't hold an answer to this question."),
+    # #2873 point B (28 Dec 2026): the Glossary (Option pool) or a Learn FAQ (MiFID II; the term premium in Bond arithmetic) holds something
+    # on each, so never "doesn't hold" it: the plain sentence, with that page linked
+    ("What is an ESOP pool, and how big should it be?", "FinLit doesn't hold an answer to this question."),
+    ("What is MiFID II, and how does it affect research and costs in Europe?", "FinLit doesn't hold an answer to this question."),
+    ("What is the term premium, and why does it matter now?", "FinLit doesn't hold an answer to this question."),
+    ("What are the current interest rates on PPF, SCSS and Sukanya Samriddhi?",
+     "FinLit doesn't hold the current interest rates on PPF, SCSS and Sukanya Samriddhi."),
+])
+def test_the_reported_line_is_clean_english_or_the_old_sentence(q, line):
+    # the coordinator (27 Dec 2026, 17:48, point 2): verb agreement, or the old sentence when it can't be built cleanly; "What is X" unheld
+    # is "an explanation of X"
+    assert D.to_text(G.honest(q, [])).split("\n")[0] == line
+
+
+def test_one_term_of_several_named_in_a_lead_is_no_comparison():
+    # the coordinator (27 Dec 2026, 17:48, point 5): EDU-02's Arka Group line names EBITDA only; the four meanings side by side, as FIS-04
+    q = "What is the difference between revenue, EBITDA, operating profit and net profit?"
+    arka = [{"kind": "fact", "role": "lead", "doc": "Education",
+             "text": "The unlisted Arka Group shows a school and college model: its combined EBITDA was ₹79.26 crore."}]
+    doc = G.meanings_instead(q, arka)
+    assert doc is not None and D.to_text(doc).startswith("Revenue (sales): ")
+    assert "FinLit holds no text comparing them." in D.to_text(doc)
+
+
+
+def test_the_faq_written_for_the_question_is_never_dropped_for_an_attribute():
+    # REG-14 (the coordinator, 27 Dec 2026, 17:48, point 6): "can a company" reads as eligibility; the FAQ written for the question stays
+    from finlit.ask import ladder
+    q = "What can a company do at GIFT City that it cannot do onshore?"
+    faq = ("- **What can a company do at GIFT City that it cannot do onshore?** A company in GIFT City's IFSC is treated as a non-resident. "
+           "(FinLit Learn: Investing outside India › Questions people ask › What can a company do at GIFT City that it cannot do onshore? · "
+           "27 Dec 2026, finlitventures.com/learn/economy/investing-outside-india#faq)")
+    lines = ["From FinLit Learn:", faq]
+    assert ladder.attribute_unheld(lines, [("search_documents", {})], q) == (lines, [])
+
+
+def test_a_sources_list_never_answers_and_a_faq_answer_does(monkeypatch):
+    # EDU-26 (the coordinator, 27 Dec 2026, 17:48, point 6): the NISM FAQ's answer leads, never the doc's list of sources and dates
+    from finlit.ask import explain
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    nism = ("- NISM's Series VIII equity derivatives exam has ten units: what derivatives are and how they trade. (FinLit Learn: Options "
+            "arithmetic › Questions people ask › Explain the NISM Series VIII equity derivatives syllabus in simple terms. · 27 Dec 2026, "
+            "finlitventures.com/learn/economy/options#faq)")
+    src = ("- SEBI: circular of 1 Oct 2024; sebi.gov.in, read 24 Dec 2026. (FinLit Learn: Options arithmetic › Sources and dates · 27 Dec 2026, "
+           "finlitventures.com/learn/economy/options#src)")
+    assert explain.answer_line(["From FinLit Learn:", src, nism]) == nism
+    got = explain.compose("Explain the NISM Series VIII equity derivatives syllabus in simple terms.", ["From FinLit Learn:", nism, src])
+    assert got is not None and got["lines"][0] == nism and not any("Sources and dates" in x for x in got["lines"])
+
+
+def test_each_meaning_side_by_side_says_whose_it_is():
+    # run 6 (EDU-02): the meanings after the first name their term, as the first does
+    text = D.to_text(G.honest("What is the difference between revenue, EBITDA, operating profit and net profit?", []))
+    for term in ("Revenue (sales): ", "EBITDA: ", "Operating profit: ", "Net income (net profit, PAT): "):
+        assert term in text
+
+
+@pytest.mark.parametrize("q", ["What is the outlook for lithium and other battery metals?",
+                               "What is the outlook for global equities over the next 12 months?"])
+def test_an_outlook_is_never_an_explanation(q):
+    # run 6 (CMD-15, MAC-09): "an explanation of the outlook" is no English; the outlook is what isn't held
+    assert "an explanation of" not in D.to_text(G.honest(q, [])).split("\n")[0]
+
+
+def test_a_long_answer_is_cut_but_its_frame_never(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
+    # BNK-16 (run 6): the cut at TEXT_WORDS fell inside "FinLit answers this as: "...?"", which was then framed twice and read as not held
+    from finlit.ask import ladder
+    long = " ".join(["Up to ₹5 lakh per depositor per bank, principal and interest together, by the DICGC."] * 12)
+    p = {"text": long, "heading": "How much of my bank deposit is insured in India?", "section": "Questions people ask",
+         "cite": "FinLit Learn: Why banks fail › Questions people ask › How much of my bank deposit is insured in India? · 27 Dec 2026",
+         "link": "/learn/economy/bank-failures-and-safeguards#faq"}
+    line = ladder.piece_lines([p], "Is my bank deposit insured, and up to how much?")[0]
+    assert 'FinLit answers this as: "How much of my bank deposit is insured in India?" (FinLit Learn:' in line
+    assert line.count("FinLit answers this as") == 1 and "in…" not in line
+
+
+def test_this_weeks_sector_question_says_the_week_is_held():
+    # run 6 (the coordinator, 19:37, d): MKT-14 asks "this week"; the Rotation page ranks each week with the places moved on the week
+    line = D.to_text(G.honest("Which sectors led and lagged this week?", [])).split("\n")[0]
+    assert "places each moved on the week" in line and "doesn't hold" not in line
+
+
+@pytest.mark.parametrize("raw,said", [
+    ("FinLit doesn't hold factor exposures (value.", "FinLit doesn't hold factor exposures."),            # PRT-14: a bracket cut open
+    ("A ratio (e.g. P/E) rose.", "A ratio (e.g. P/E) rose."),                                            # a closed bracket stays
+    ("Banks › Growth drivers · 2026-12-17, finlitventures.com/x", "Banks › Growth drivers · 17 Dec 2026, finlitventures.com/x"),
+    ("this week (2026-12-28 to 2027-01-03)", "this week (28 Dec 2026 to 3 Jan 2027)"),                    # NEW-12: no ISO date
+    ("finlitventures.com/data/2026-12-28.csv", "finlitventures.com/data/2026-12-28.csv"),                # a link's own date is the link's
+])
+def test_member_lines_close_their_brackets_and_write_dates_in_words(raw, said):
+    assert G.member_words(raw) == said
+
+
+def test_an_answer_first_faq_that_holds_its_first_sentence_answers():
+    # XIM-13 (run 6): a later "does not hold the rate" in an answer-first FAQ line says only what it leaves out; its first sentence answers
+    from finlit.ask import explain
+    held = ('The India–US interim trade agreement of 7 Feb 2026 lowered US tariffs on Indian goods. FinLit\'s file does not hold the rate. '
+            'FinLit answers this as: "What tariff does the US charge on Indian garments now?" (FinLit Learn: Garments › Questions people ask '
+            '› What tariff does the US charge on Indian garments now? · 27 Dec 2026, x)')
+    assert explain._faq_holds(held)
+    assert not explain._faq_holds("FinLit holds no official list of them. (FinLit Learn: China › Questions people ask › Q? · 27 Dec 2026, x)")
+    assert not explain._faq_holds("FinLit holds no rate. (FinLit Learn: Garments › Growth drivers · 27 Dec 2026, x)")   # no FAQ: unchanged
+
+
+def test_cross_strait_is_taiwan_and_a_verb_is_no_head_noun():
+    # CTY-TW-04 (run 6): Taiwan's own FAQ answers "cross-strait tensions"; "tensions affect" is no part of "Taiwan affect"
+    from finlit.ask import asksubject as A
+    q, asked = "How would cross-strait tensions affect global chip supply?", "How would a conflict over Taiwan affect chip supply and markets?"
+    assert A.subject(q).words == ("taiwa",)
+    assert not A.place_clash(q, asked) and not A.a_part_for_the_whole(q, asked)
+    assert A.a_part_for_the_whole("How did India's services exports grow?", "Are India's IT exports growing?")      # the rule still stands
+    assert A.place_clash("How is China's economy doing?", "Japan's economy grew 1%.")                              # and the place rule
+
+
+def test_a_lone_letter_is_no_name():
+    # CTY-JP-03 (run 6): the typo "carry F trade" named no "F"; the FAQ asked word for word stays straight
+    from finlit.ask import faqlead as F
+    q, asked = "What happens to global markets if the yen carry F trade unwinds?", "What happens to global markets if the yen carry trade unwinds?"
+    assert not F.names_lacking(asked, q) and F.straight(q, asked, "")
+    assert F.names_lacking("How did Bajaj Finance do?", "How did TCS do?")                     # a real name is still a name
+
+
+def _desk_asks():
+    from finlit.ask import ladder
+    return [(ladder.events_lines, ladder.events_ask("Which data releases are due this week, and what is expected?")),
+            (ladder.policy_lines, ladder.policy_ask("When is the next RBI MPC, FOMC and ECB meeting?")),
+            (ladder.release_lines, ladder.release_ask("When is the next US CPI release?"))]
+
+
+def test_with_the_desk_closed_and_explain_on_the_reply_says_what_is_not_held(monkeypatch):
+    # the coordinator (27 Dec 2026, 19:48 and 20:29): world_desk is off for members; never a link to the calendar, a story page or the desk,
+    # never "the desk is not open"; behind the explained answers only
+    from finlit.ask import ladder
+    from finlit.ask.world import CLOSED
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    for lines, ask in _desk_asks():
+        assert ask, lines.__name__
+        got = lines(ask, None, CLOSED)
+        assert len(got) == 1 and got[0].startswith("- FinLit doesn't hold ") and "finlitventures.com/world" not in got[0], got
+        assert CLOSED not in got[0] and ladder._NOT_HELD_LINE.match(got[0])                  # still the uncounted reply
+    drv = ladder.world_lines({"kind": "driver", "code": "crude"}, None, CLOSED)
+    assert drv == ["- FinLit doesn't hold how this world driver reaches Indian companies."]
+
+
+def test_with_explain_off_the_closed_desk_reads_as_today(monkeypatch):
+    from finlit.ask import ladder
+    from finlit.ask.world import CLOSED
+    monkeypatch.delenv("ASK_EXPLAIN", raising=False)
+    for lines, ask in _desk_asks():
+        assert lines(ask, None, CLOSED) == [f"- {CLOSED} (finlitventures.com/world/calendar)"]
+
+
+def test_with_the_desk_open_the_calendar_still_links(monkeypatch):
+    from finlit.ask import ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    ask = ladder.events_ask("Which data releases are due this week, and what is expected?")
+    ev = {"day": ask["from"], "at": ask["from"] + "T09:00:00Z", "importance": 3, "country": "US", "countryName": "United States",
+          "title": "Initial jobless claims", "prior": "220K"}
+    got = ladder.events_lines(ask, {"events": [ev]})
+    assert "(finlitventures.com/world/calendar)" in got[0] and "Initial jobless claims" in got[1]
+
+
+
+def test_the_fastest_growing_economy_stays_honest_and_names_indias_growth_page():
+    # CTY-IN-01 (the coordinator, 27 Dec 2026, 20:17): no comparison is held; what FinLit holds on India's growth is named
+    line = D.to_text(G.honest("Is India the fastest-growing large economy this year, and on whose numbers?", [])).split("\n")[0]
+    assert line.startswith("FinLit doesn't hold a comparison of the large economies' growth; India's GDP growth each quarter")
+    assert "finlitventures.com/macro" in line
+
+
+@pytest.mark.parametrize("a,b,same", [
+    ("intervene", "interest", False), ("interest", "international", False), ("intervene", "international", False),   # three words
+    ("intervene", "intervention", True), ("interest", "interests", True), ("international", "internationally", True),
+    ("interest-rate", "interest", True),
+    ("invest", "investing", True), ("inflate", "inflation", True),                  # near misses: a longer prefix everywhere would split these
+])
+def test_inter_is_a_prefix_not_a_stem(a, b, same):
+    # the coordinator (27 Dec 2026, 21:46): CUR-08's "intervene" read the CBDC FAQ's "interest" as its subject
+    from finlit.ask.asksubject import stem
+    assert (stem(a) == stem(b)) is same
+
+
+@pytest.mark.parametrize("text,symbol,exchange", [
+    ("What is the difference between NSE and BSE?", "BSE", True),          # MKT-27: an exchange named as an exchange
+    ("How does MCX settle gold futures?", "MCX", True),
+    ("BSE share price today?", "BSE", False),                                # near misses: the company
+    ("How were BSE's results?", "BSE", False),
+    ("Who holds the shares of MCX?", "MCX", False),
+    ("Is BSE Ltd expensive?", "BSE", False),
+    ("What is the difference between NSE and BSE?", "TCS", False),          # no exchange: as before
+])
+def test_an_exchange_named_as_an_exchange_is_no_company(text, symbol, exchange):
+    from finlit.ask import ladder
+    assert ladder.exchange_as_exchange(text, symbol) is exchange
+
+
+async def test_the_exchanges_faq_asks_no_company_back():
+    from finlit.ask import ladder
+
+    class GW:                                          # the company finder reads BSE in the FAQ's question
+        async def json(self, path, params=None, subject=""):
+            return {}
+    line = ("- NSE and BSE are India's two main stock exchanges. FinLit answers this as: \"What is the difference between NSE and BSE?\" "
+            "(FinLit Learn: Stock exchanges › Questions people ask › What is the difference between NSE and BSE? · 27 Dec 2026, x)")
+    import finlit.ask.companies as C
+    async def named_in(gw, q, *a, **k):
+        return ["BSE"] if "BSE" in q else []
+    orig, C.named_in = C.named_in, named_in
+    try:
+        import time
+        assert not await ladder.company_faq_lead(GW(), [line], "What is the difference between price-return and total-return indices?",
+                                                 time.monotonic() + 5)
+        bse = line.replace("What is the difference between NSE and BSE?", "How were BSE's results?")
+        assert await ladder.company_faq_lead(GW(), [bse], "How did results go?", time.monotonic() + 5)
+    finally:
+        C.named_in = orig
+
+
+def test_member_words_keep_an_ellipsis():
+    # test_company_default: "TCS ..." became "TCS.." with the explained answers on
+    assert G.member_words("In the Sep 2026 quarter, TCS ...") == "In the Sep 2026 quarter, TCS ..."
+    assert G.member_words("It rose . Done.. next") == "It rose. Done. next"
+
+
+def test_a_faq_asked_with_a_full_stop_is_read_as_a_faq():
+    # run 7 (BND-18): "Compare a bank fixed deposit, a corporate bond and a debt fund after tax." is the FAQ's own question
+    from finlit.ask import ladder
+    cite = ("- After tax the gap narrows. (FinLit Learn: Bond arithmetic › Questions people ask › Compare a bank fixed deposit, a corporate "
+            "bond and a debt fund after tax. · 27 Dec 2026, finlitventures.com/learn/economy/bond-arithmetic)")
+    assert ladder.faq_question_of(cite) == "Compare a bank fixed deposit, a corporate bond and a debt fund after tax."
+    assert ladder.faq_question_of(cite.replace("after tax.", "after tax?")).endswith("after tax?")
+    # near misses: a stop inside the question is no end, and a line with no FAQ cite is no FAQ
+    us = cite.replace("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", "Is the U.S. market dear?")
+    assert ladder.faq_question_of(us) == "Is the U.S. market dear?"
+    assert ladder.faq_question_of("- After tax the gap narrows. (FinLit Learn: Bond arithmetic › Sources · 27 Dec 2026, x)") is None
+
+
+def test_a_reply_led_by_the_faq_of_this_very_question_is_kept():
+    # run 7 (CUR-18): the rupee page's own FAQ led; the Japan page, picked as the question's page, put its yen FAQ in its place
+    from finlit.ask import general
+    q = "What is the carry trade, and why does it unwind suddenly?"
+    own = ("- **What is the carry trade, and why does it unwind suddenly?** A carry trade is borrowing in a low-interest currency ... "
+           "(FinLit Learn: The rupee › Questions people ask › What is the carry trade, and why does it unwind suddenly? · 27 Dec 2026, x)")
+    assert general.leads_with_its_faq(q, own)
+    cut = "- A carry trade is borrowing ... (FinLit Learn: The rupee › Questions people ask › What is the carry trade, and why does it unwind suddenly? · 27 Dec 2026, x)"
+    assert general.leads_with_its_faq(q, cut)                       # the bold question dropped (drop_asked): the cite still names it
+    # near misses: another FAQ's question, or a question that only shares words, is not this one
+    other = own.replace("What is the carry trade, and why does it unwind suddenly?", "What happens to global markets if the yen carry trade unwinds?")
+    assert not general.leads_with_its_faq(q, other)
+    assert not general.leads_with_its_faq("What is the carry trade?", own)
+    page = {"slug": "/learn/economy/japan-prices-boj-and-market-reforms", "doc_id": "B55"}
+    res = {"rung": "data", "text": own, "calls": [("search_documents", {"query": q})], "question": q}
+    assert not general.replaceable(res, page)
+    assert general.replaceable({**res, "text": other}, page)
+
+
+async def test_a_question_a_page_asks_as_asked_is_not_asked_back(monkeypatch):
+    # run 7 (COM-39): "How does the buyback work, ...?" was asked "Which buyback do you mean?" while B93's FAQ asks it as asked
+    from finlit.ask import cards, clarify
+
+    class P:
+        def __init__(self, q):
+            self.question = q
+
+    class Lib:
+        pairs = [P("How does the buyback work, and what is the acceptance ratio likely to be?")]
+
+    class Pool:
+        def acquire(self):
+            class C:
+                async def __aenter__(s):
+                    return object()
+
+                async def __aexit__(s, *a):
+                    return False
+            return C()
+
+    async def library(conn, fresh=False):
+        return Lib()
+    monkeypatch.setattr(cards, "library", library)
+    assert await clarify.a_page_asks_it(Pool(), "How does the buyback work, and what is the acceptance ratio likely to be?")
+    assert await clarify.a_page_asks_it(Pool(), "how does the buyback work and what is the acceptance ratio likely to be")
+    # near misses: the same "the buyback" in another question is still asked back; no pool, no answer
+    assert not await clarify.a_page_asks_it(Pool(), "How did the buyback go?")
+    assert not await clarify.a_page_asks_it(None, "How does the buyback work, and what is the acceptance ratio likely to be?")
+    assert clarify.unanchored("How did the buyback go?", [], None)
+
+
+def test_mark_passed_never_loses_a_word():
+    # run 7 (ALT-18): a piece with a look-ahead cue ("is due") was rebuilt from sentence matches that could not cross "₹9.8", and lost
+    # "As a worked example ... about 8", leaving "...when the customer pays.3% a year before fees"
+    from datetime import date
+    from finlit.learn.content import _SENTENCE, mark_passed
+    t = ("earning the difference when the customer pays. As a worked example on assumed figures, paying ₹9.8 lakh for a ₹10 lakh invoice "
+         "earns ₹0.2 lakh, about 8.3% a year before fees. The money can't be got back before it is due.")
+    assert mark_passed(t, date(2026, 12, 28), date(2026, 12, 27)) == t
+    for x in (t, "Rs 9.8 lakh?! Yes... ok.  Two spaces.", "e.g. this. And 1.5%.", "No stop at the end 2.5"):
+        assert "".join(m.group(0) for m in _SENTENCE.finditer(x)) == x
+    # near miss: a passed date a cue governs is still noted, and the words around it are all kept
+    got = mark_passed("The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026. After 1.5 years, it ends.", date(2026, 12, 28))
+    assert got.startswith("The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026") and got.endswith("After 1.5 years, it ends.")
+    assert got != "The 2.5% bond pays on 3.1 terms. The next release is due on 5 Jan 2026. After 1.5 years, it ends."
+
+
+_FIS_Q = "What is India's general government debt to GDP?"
+_FIS_OLD = ("- India's General government deficit is among the larger ones; its debt below theirs. India's deficit was 7.8% and its debt 76.5% of "
+            "GDP in 2019. Source: IMF, World Economic Outlook, October 2026. (FinLit Learn: Why rating agencies watch a country's fiscal deficit › "
+            "India beside other economies · 27 Dec 2026, finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#cmp)")
+_FIS_NEW = ("- A deficit adds to debt and its servicing cost. India's general government deficit was 7.4% of GDP in 2025, with debt at 84.3% "
+            "(IMF). (FinLit Learn: Why rating agencies watch a country's fiscal deficit › At a glance · 27 Dec 2026, "
+            "finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#glance)")
+_FIS_GDP = ("- GDP is the value of everything produced in India in a quarter. (FinLit Learn: GDP and GVA › What it measures · 27 Dec 2026, "
+            "finlitventures.com/learn/economy/gdp-and-gva#what)")
+
+
+def test_the_newest_held_year_leads():
+    # the coordinator (28 Dec 2026, FIS-07): B72's 2019 comparison led while its own "At a glance" holds 84.3% for 2025
+    from finlit.ask import ladder
+    assert ladder._figure_year(_FIS_OLD) == 2019 and ladder._figure_year(_FIS_NEW) == 2025      # "October 2026" is a source's date
+    got = ladder.newest_year_leads(["From FinLit Learn:", _FIS_OLD, _FIS_GDP, _FIS_NEW], _FIS_Q)
+    assert got == ["From FinLit Learn:", _FIS_NEW, _FIS_OLD, _FIS_GDP]                              # moved up, nothing taken out
+    # near misses: a newer line from another doc, an older later line, a FAQ that leads: all left as they are
+    other = _FIS_NEW.replace("fiscal-deficit-and-sovereign-ratings#glance", "public-debt#glance")
+    assert ladder.newest_year_leads(["From FinLit Learn:", _FIS_OLD, other], _FIS_Q) == ["From FinLit Learn:", _FIS_OLD, other]
+    assert ladder.newest_year_leads(["From FinLit Learn:", _FIS_NEW, _FIS_OLD], _FIS_Q) == ["From FinLit Learn:", _FIS_NEW, _FIS_OLD]
+    faq = _FIS_OLD.replace("› India beside other economies ·", "› Questions people ask › How big is India's debt? ·")
+    assert ladder.newest_year_leads(["From FinLit Learn:", faq, _FIS_NEW], _FIS_Q) == ["From FinLit Learn:", faq, _FIS_NEW]
+    assert ladder._figure_year("- The 2024-25 budget. (FinLit Learn: x · 27 Dec 2026, x)") is None
+
+
+def test_line_one_never_opens_with_a_bold_faq_question():
+    # the coordinator (28 Dec 2026): ECO-07, MFD-24 opened "**Why did inflation cross 6% in October 2026?** Mainly food: ..."
+    from finlit.ask.ladder import _no_bold_lead
+    t = ("**Why did inflation cross 6% in October 2026?** Mainly food: food inflation rose to 8.94%. (FinLit Learn: CPI › Questions people ask › "
+         "Why did inflation cross 6% in October 2026? · 27 Dec 2026, x)\n\n1. What it means\n- **Bold** later stays.")
+    got = _no_bold_lead(t, "What was India's CPI inflation last month, and what drove food inflation?")
+    assert _no_bold_lead(t, "Why did inflation cross 6% in October 2026?") == t           # the FAQ asked word for word keeps its bold question
+    assert got.startswith('Mainly food: food inflation rose to 8.94%. FinLit answers this as: "Why did inflation cross 6% in October 2026?" (FinLit Learn:')
+    assert not got.startswith("**") and got.endswith("\n\n1. What it means\n- **Bold** later stays.")
+    # near misses: a plain line one, a bold word that is no question, and bold further down: unchanged
+    for x in ("Plain line.\n**Q?** x", "**Note** the rate is 6%.", "- Plain point. (FinLit Learn: x)"):
+        assert _no_bold_lead(x) == x
+
+
+def test_a_heading_over_the_figures_never_stands_as_line_one():
+    # the coordinator (28 Dec 2026, MKT-21): line one ended in ":" and the VIX figure sat under it
+    from finlit.ask.ladder import _no_heading_lead
+    t = ("From FinLit's index prices (finlitventures.com/indices); they describe the latest levels, not where they go next:\n"
+         "- INDIA VIX: 14.77 on 19 Oct 2026 (+5.05%, +0.71 points on the day) (close, FinEdge).\n- What a reading means: x.")
+    assert _no_heading_lead(t) == ("INDIA VIX: 14.77 on 19 Oct 2026 (+5.05%, +0.71 points on the day) (close, FinEdge).\n\nFrom FinLit's index prices "
+                                   "(finlitventures.com/indices); they describe the latest levels, not where they go next.\n- What a reading means: x.")
+    # run 8: the served heading is a point itself ("- From FinLit's index prices ...:"); its dash goes with the colon
+    assert _no_heading_lead("- " + t) == _no_heading_lead(t)
+    # near misses: no figure in the point under it, a gap before the point, no colon: unchanged
+    for x in ("Heading:\n- no figure here", "Heading:\n\n- 14.77 on 19 Oct", "Line one 14.77.\n- 2 more", "- Heading:\n- no figure here"):
+        assert _no_heading_lead(x) == x
+
+
+def test_these_two_funds_ask_which_funds():
+    # MFD-08: "these two funds" named none, and a tool's blurb answered
+    from finlit.ask import clarify
+    assert clarify.unanchored("How much do these two funds' portfolios overlap?", [], None) == "these two funds"
+    assert clarify.which_one("these two funds")["text"].startswith("Which funds do you mean?")
+    assert clarify.unanchored("How much do two funds' portfolios usually overlap?", [], None) in (None, "")
+
+
+def test_a_figure_asked_and_not_held_is_named_before_the_meaning():
+    # the coordinator (28 Dec 2026, definition rule): FIS-03, VCS-15 led with the Glossary's meaning, the asked figure not held
+    from finlit.ask.answergeneral import reported_line
+    assert reported_line("How much is the government spending on capital expenditure, and how much has it spent so far?") == \
+        "FinLit doesn't hold how much the government is spending on capital expenditure."
+    assert reported_line("Which startups did a down round this year, and why?") == "FinLit doesn't hold which startups did a down round this year."
+    # near misses: "did" an auxiliary before a base verb is not turned; a meaning asked is not "not held"
+    assert reported_line("Which company did a fund buy?") == ""
+    assert reported_line("How much is spending rising?") in ("", "FinLit doesn't hold how much spending is rising.")
+
+
+def test_a_fund_figure_asked_of_this_fund_asks_which_fund_first(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
+    # MFD-16: "What is this fund's expense ratio, and ...": the question back leads; a meaning asked of another term still leads (BNK-08)
+    from finlit.ask import clarify
+    q = "What is this fund's expense ratio, and what does it cost me over 20 years?"
+    got = clarify.which_one("this fund", q)["text"]
+    assert got.startswith("Which fund do you mean?")
+    b = clarify.which_one("the bank's", "What is the bank's CASA ratio, and why does it matter?")["text"]
+    assert b.startswith("- CASA ratio:")
+
+
+_KYC_Q = "What are the RBI's KYC rules for opening an account?"
+_RD = ("- Since 12 Nov 2021 an individual can hold government securities in a free account with the RBI. (FinLit Learn: State development loans "
+       "and RBI Retail Direct › RBI Retail Direct · 27 Dec 2026, finlitventures.com/learn/markets/sdl#rd)")
+_KYC = ("- A bank checks identity and address before it opens an account. (FinLit Learn: Banks › KYC and onboarding · 27 Dec 2026, "
+        "finlitventures.com/learn/sectors/banks#kyc)")
+_KYC_LATER = ("- A bank opens an account once papers are checked; the KYC rules set which papers count. (FinLit Learn: Banks › Onboarding · "
+              "27 Dec 2026, finlitventures.com/learn/sectors/banks#on)")
+
+
+def test_the_asked_head_noun_reads_from_the_question():
+    from finlit.ask.asksubject import head_noun
+    assert head_noun("What is the US 10-year Treasury yield, and why has it moved this week?") == "yield"
+    assert head_noun("How do I switch from a regular plan to a direct plan, and is it taxed?") == "switch"
+    assert head_noun("What are the three categories of AIFs, and what does each do?") == "categories"
+    assert head_noun(_KYC_Q) == "KYC"                                                     # "rules" is weak: the word before it
+    assert head_noun("What stimulus has Beijing announced this year, and how big is it?") == "stimulus"
+    assert head_noun("How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?") == "exiting"
+    # near misses: a general head, a shape not read
+    assert head_noun("What is the Nifty now?") == "" and head_noun("Is gold a good hedge?") == ""
+
+
+def test_the_asked_head_noun_leads():
+    # the coordinator (28 Dec 2026, run 7 B, REG-11): a Retail Direct section led the KYC rules asked, on the word "account"
+    from finlit.ask.ladder import head_lead
+    head = ["From FinLit Learn:"]
+    assert head_lead(head + [_RD, _KYC], _KYC_Q) == (head + [_KYC, _RD], [])                 # the line holding KYC leads; nothing goes
+    got, gone = head_lead(head + [_RD], _KYC_Q)
+    assert gone == [_RD] and not any(x.startswith("- ") for x in got)                       # none holds it: the lead goes, the honest line follows
+    # near misses: KYC only past the first sentence keeps a lone lead; the lead holding it stays; no head read, nothing moves
+    assert head_lead(head + [_KYC_LATER], _KYC_Q) == (head + [_KYC_LATER], [])
+    assert head_lead(head + [_KYC, _RD], _KYC_Q) == (head + [_KYC, _RD], [])
+    assert head_lead(head + [_RD, _KYC], "Is it worth opening an account?") == (head + [_RD, _KYC], [])
+
+
+def test_a_weak_head_gives_way_and_either_word_of_two_stands():
+    from finlit.ask.asksubject import head_noun, holds_head
+    h = head_noun("What is the electric vehicle share of two-wheeler sales in India, and which listed companies lead it?")
+    assert h == "electric vehicle" and holds_head("electric models were 6.6% of sales", h)          # past "share": either word stands
+    assert head_noun("How have raw material and fuel costs moved for cement makers over the last two years?") == "fuel costs"   # "moved" is weak; a noun before the head stands with it (run 8)
+    assert head_noun("What did the latest US jobs report show (payrolls, unemployment, wages)?") == "jobs"                 # "report" is weak
+    # near misses: a head nowhere in the text; "the RBI's KYC rules" never takes the RBI as the second word
+    assert not holds_head("Retail Direct accounts open online.", "KYC")
+    assert head_noun("What are the RBI's KYC rules for opening an account?") == "KYC"
+
+
+def test_a_citation_bracket_is_never_dropped_as_a_sentence():
+    # run 7 (BND-18, ALT-06, EDU-26, ETF-08, ALT-13): a FAQ's own question ending in "." inside the citation read as the end of a sentence,
+    # and "(FinLit Learn: ... › Questions people ask › ..." was dropped, leaving "a 7%…. · 27 Dec 2026, finlitventures.com/...#faq)"
+    from finlit.ask.answergeneral import _whole_brackets, member_words
+    t = ("So it turns on tax. As a worked example, a 7%… (FinLit Learn: Bond arithmetic › Questions people ask › FD, bond or debt fund after "
+         "tax. · 27 Dec 2026, finlitventures.com/learn/economy/bond-arithmetic#faq)")
+    assert _whole_brackets(t) == t and "(FinLit Learn: Bond arithmetic › Questions people ask ›" in member_words(t)
+    # near misses: an unclosed bracket still goes whole (PRT-14), and so does an unclosed one holding a link
+    assert _whole_brackets("FinLit doesn't hold factor exposures (value.") == "FinLit doesn't hold factor exposures."
+    assert _whole_brackets("Its revenue (see finlitventures.com/x. Then more.") == "Its revenue. Then more."
+    # the host is read at its place, as the citation's last link (CodeQL): another opener ending on FinLit's link stays whole; an address
+    # that only holds the host further along is no citation
+    cite = "Debt rose (IMF data. Table 1, 27 Dec 2026, finlitventures.com/learn/economy/fiscal#cmp) last year."
+    assert _whole_brackets(cite) == cite
+    assert _whole_brackets("Debt rose (see x.example/finlitventures.com/a. Then more)") != "Debt rose (see x.example/finlitventures.com/a. Then more)"
+
+
+def test_line_one_keeps_whole_sentences_within_45_words():
+    # the coordinator (28 Dec 2026, run 7 A, 2b): no grader change; line one within 45 words, its citation left out
+    from finlit.ask.ladder import cap_line_one
+    s1 = "After tax the gap between the three narrows: fixed-deposit and corporate-bond interest is taxed at your slab rate."
+    s2 = "So the comparison turns on the pre-tax return, the risk and the timing of tax."
+    s3 = "As a worked example on assumed figures, in the 30% slab with 4% cess, a 7% deposit keeps about 4.8% after tax, and a fund held long keeps more."
+    cite = "(FinLit Learn: Bond arithmetic › Questions people ask › Is an FD or a bond better after tax? · 27 Dec 2026, finlitventures.com/x#faq)"
+    got = cap_line_one(f"{s1} {s2} {s3} {cite}\n\n1. What it means\n- x")
+    assert got == f"{s1} {s2} {cite}\n\n{s3}\n\n1. What it means\n- x"            # the cut sentence follows, word for word
+    # near misses: within the cap, unchanged; one sentence over the cap alone, unchanged (named for AI-CONTENT)
+    short = f"{s1} {cite}"
+    assert cap_line_one(short) == short
+    long1 = " ".join(["word"] * 50) + ". Then a second sentence."
+    assert cap_line_one(long1) == long1
+    mid = f"{s1} {cite} {s2}"                                   # a citation mid-line is no word of the answer (MKT-07): within the cap
+    assert cap_line_one(mid) == mid
+
+
+def test_a_faq_asked_with_a_full_stop_is_still_its_own_question():
+    # run 8 (BND-18): the page's own FAQ "Compare a bank fixed deposit, a corporate bond and a debt fund after tax." had no pair (only "?"
+    # opened one), so the document fell to "FinLit doesn't hold an answer to this question"
+    from finlit.ask.faqlead import _pairs, asked_with_a_stop, faq_lead
+    src = ("FinLit Learn: Bond arithmetic › Questions people ask › Compare a bank fixed deposit, a corporate bond and a debt fund after tax.")
+    piece = {"kind": "faq", "role": "lead", "source": src, "text": "After tax the gap between the three narrows. So the comparison turns on the pre-tax return."}
+    assert asked_with_a_stop(src) and _pairs(piece)[0]["q"].endswith("after tax.")
+    assert faq_lead("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", piece)[0] == "straight"
+    # near misses: a section heading ending in "." outside "Questions people ask", and a two-word one, are no question
+    assert not asked_with_a_stop("FinLit Learn: Bond arithmetic › How it works.")
+    assert not asked_with_a_stop("FinLit Learn: Bond arithmetic › Questions people ask › Taxes.")
+
+
+def test_several_meanings_asked_as_one_list_lead_with_the_meanings():
+    # run 8 (MFD-12): "What are the Sharpe ratio, standard deviation and maximum drawdown?" read "FinLit doesn't hold the Sharpe ratio, ..."
+    from finlit.ask.answergeneral import _meanings_listed
+    assert _meanings_listed("What are the Sharpe ratio, standard deviation and maximum drawdown?", ["Sharpe ratio", "Standard deviation", "Drawdown"])
+    assert _meanings_listed("What are contango and backwardation?", ["Contango", "Backwardation"])
+    # near misses: a figure of named funds, a comparison asked, one term only
+    assert not _meanings_listed("What are the Sharpe ratios of the top five flexi-cap funds and their drawdowns?", ["Sharpe ratio", "Drawdown"])
+    assert not _meanings_listed("Which is better, an FD or a debt fund?", ["Fixed deposit", "Debt fund"])
+    assert not _meanings_listed("What is the Sharpe ratio?", ["Sharpe ratio"])
+    assert not _meanings_listed("What are IRR, TVPI, DPI and PME, and why can IRR mislead?", ["IRR", "TVPI", "DPI", "PME"])   # PEQ-12
+    assert not _meanings_listed("What is the market cap to GDP ratio for India and the US?", ["Market capitalisation (market cap)",
+                                                                                             "Gross domestic product (GDP)"])   # MKT-09
+
+
+def test_a_noun_before_the_head_names_it_with_it():
+    # run 8 (XIM-06): "Taiwan's export orders" read "orders" alone, so the Taiwan export lines went and the reply read "not held"
+    from finlit.ask.asksubject import head_noun, holds_head
+    assert head_noun("What were Taiwan's export orders last month, and how much came from AI servers and chips?") == "export orders"
+    assert holds_head("Taiwan's exports grew 44.8% in November 2026", "export orders")
+    # near misses: an adjective before the head is never part of it
+    assert head_noun("What are the biggest risks to the global economy right now?") == "risks"
+    assert head_noun("What are the RBI's KYC rules?") == "KYC"
+
+
+FIS07_LINE = ("- India's General government deficit is among the larger ones, close to the US, China and Brazil, and its debt below theirs; Indonesia "
+              "runs far less of both. India's deficit was 7.8% and its debt 76.5% of GDP in 2019. Source: IMF, World Economic Outlook, October 2026. "
+              "(FinLit Learn: Why rating agencies watch a country's fiscal deficit › India beside other economies · 27 Dec 2026, "
+              "finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#cmp)")
+
+
+def test_the_sentence_that_answers_leads_its_line():
+    # run 8 (FIS-07): the line's first sentence spoke of the deficit, the serve-time check dropped it, and the reply read "not held"
+    from finlit.ask.ladder import answering_sentence_leads
+    out = answering_sentence_leads(["From FinLit Learn:", FIS07_LINE], "What is India's general government debt to GDP?")
+    assert out[1].startswith("- India's deficit was 7.8% and its debt 76.5% of GDP in 2019. India's General government deficit")
+    assert out[1].endswith("fiscal-deficit-and-sovereign-ratings#cmp)") and len(out[1]) == len(FIS07_LINE)     # words unchanged, none lost
+    # near misses: a first sentence on the question stays; a later sentence that points back never leads; the source never leads
+    same = answering_sentence_leads(["From FinLit Learn:", FIS07_LINE], "How does India's general government deficit compare with others?")
+    assert same[1] == FIS07_LINE
+    back = FIS07_LINE.replace("India's deficit was 7.8%", "Its deficit was 7.8%")
+    assert answering_sentence_leads(["From FinLit Learn:", back], "What is India's general government debt to GDP?")[1] == back
+
+
+FIS07_PIECE = {"role": "lead", "kind": "fact", "text": "India's deficit was 7.8% and its debt 76.5% of GDP in 2019. India's General government deficit "
+               "is among the larger ones, close to the US, China and Brazil, and its debt below theirs; Indonesia runs far less of both. Source: "
+               "IMF, World Economic Outlook, October 2026: general government gross debt.",
+               "source": "FinLit Learn: Why rating agencies watch a country's fiscal deficit › India beside other economies",
+               "link": "finlitventures.com/learn/economy/fiscal-deficit-and-sovereign-ratings#cmp", "date": "28 Dec 2026",
+               "doc": "fiscal-deficit-and-sovereign-ratings", "shown": True}
+
+
+def test_no_not_held_document_over_a_lead_that_holds_the_figure_asked():
+    # run 8 (FIS-07): the text led with India's debt to GDP, and the document replaced it with "FinLit doesn't hold ..."
+    from finlit.ask.answergeneral import general
+    assert general("What is India's general government debt to GDP?", [FIS07_PIECE]) is None      # the composed text stands
+    # near misses: another country asked, or a lead with no figure: the rule does not hold, and the honest path runs as before
+    from finlit.ask.answergeneral import _fact_on_the_question
+    assert _fact_on_the_question("What is India's general government debt to GDP?", FIS07_PIECE)
+    assert not _fact_on_the_question("What is China's general government debt to GDP?", FIS07_PIECE)
+    words = {**FIS07_PIECE, "text": "India's debt is high against its peers, and its deficit too."}
+    assert not _fact_on_the_question("What is India's general government debt to GDP?", words)
+
+
+def test_the_page_s_own_question_asked_with_a_full_stop_is_never_line_one():
+    # run 8 (BND-18): the FAQ line came as "**Compare ... after tax.** After tax the gap ...", and the document led with the question
+    from finlit.ask.answergeneral import general
+    src = "FinLit Learn: Bond arithmetic › Questions people ask › Compare a bank fixed deposit, a corporate bond and a debt fund after tax."
+    piece = {"role": "lead", "kind": "faq", "source": src, "link": "finlitventures.com/learn/markets/bond-arithmetic#faq", "date": "28 Dec 2026",
+             "doc": "bond-arithmetic", "shown": True,
+             "text": "**Compare a bank fixed deposit, a corporate bond and a debt fund after tax.** After tax the gap between the three narrows: "
+                     "deposit and bond interest is taxed at your slab rate. So the comparison turns on the pre-tax return, the risk and the timing of tax."}
+    d = general("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", [piece])
+    assert d is not None and D.to_text(d).startswith("After tax the gap between the three narrows"), D.to_text(d)[:200]
+
+
+def test_a_one_word_first_sentence_is_never_line_one_alone():
+    # the coordinator's read of run 8 (2a, M6-1): "Very." stood as line one; it joins the next sentence
+    from finlit.ask.ladder import cap_line_one
+    long = " ".join(["word"] * 30)
+    t = (f"- Very. The largest five make up 86.6% of the value, {long}. The Aditya Birla group and the Adani group are the two largest, {long}. "
+         "(FinLit Learn: Cement › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, finlitventures.com/learn/x#faq)")
+    first = cap_line_one(t).split("\n")[0]
+    assert first.startswith("- Very. The largest five make up 86.6%") and first != "- Very."
+    # near miss: a first sentence of four words or more is cut as before
+    t2 = (f"- Cement is very concentrated. The largest five make up 86.6% of the value, {long} {long}. "
+          "(FinLit Learn: Cement › x · 28 Dec 2026, finlitventures.com/learn/x#faq)")
+    assert cap_line_one(t2).split("\n")[0].startswith("- Cement is very concentrated. (FinLit Learn:")
+
+
+def test_past_a_weak_verb_its_object_is_the_head_asked():
+    # the coordinator's read of run 8 (2b, 2d): TRD-12 asked FII positions in index futures and got cash flows; ECO-11 asked what changed
+    # with the new base year and got what the CPI is
+    from finlit.ask.asksubject import head_noun, holds_head
+    h = head_noun("How are FIIs positioned in index futures and options?")
+    assert h == "futures options" and not holds_head("FIIs bought a net ₹1,35,911.86 Cr in November 2026", h)
+    assert head_noun("How has the CPI basket changed with the new base year?") == "base"
+    # near misses: a strong verb keeps its own word; a weak verb with no such object keeps the subject
+    assert head_noun("How are PE funds exiting their investments?") == "exiting"
+    assert head_noun("How have bond yields moved?") == "bond yields"
+    assert head_noun("How has the rupee moved against the dollar this year?") == "rupee"
+
+
+def test_a_rules_question_in_plain_words_gets_the_name_s_glossary_meaning(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")      # this branch's rule runs with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
+    # the coordinator's read of run 8 (2b, BNK-19): "What are the Basel III capital rules in plain words?" led with an AT1 bond line
+    from finlit.ask import ladder as L
+    q = "What are the Basel III capital rules in plain words?"
+    assert L._asked_term(q, False) == "Basel III capital rules"
+    lead = L.meaning_lead(q, ["- AT1 (Additional Tier 1) bonds are perpetual bank bonds under Basel III."])
+    assert lead and lead.startswith("Basel III, as FinLit's Glossary defines it:")
+    # near misses: another thing asked of a name, a meaning that does not speak of the tail, a lowercase start
+    assert L._glossary_or_name("Nifty 50 rebalancing schedule") is None
+    assert L._glossary_or_name("SEBI margin rules") is None
+    assert (L._glossary_or_name("working capital") or {}).get("term") == "Working capital"
+
+
+def test_a_line_one_with_no_figure_takes_the_figures_that_follow():
+    # the coordinator's read of run 8 (CTY-US-01): "The US figures point in different directions." led and the figures followed
+    from finlit.ask.answergeneral import _figures_in_line_one
+    nxt = ("Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially "
+           "unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together.")
+    line, rest = _figures_in_line_one("The US figures point in different directions.", [nxt, "More."])
+    assert line == nxt and rest == ["The US figures point in different directions.", "More."]          # too long joined: the figures lead
+    line, rest = _figures_in_line_one("Both moved.", ["Real GDP grew 4.3% in Jul–Sep 2026.", "More."])
+    assert line == "Both moved: real GDP grew 4.3% in Jul–Sep 2026." and rest == ["More."]
+    # near misses: a line one with a figure, or one followed by no figure, stays
+    assert _figures_in_line_one("GDP grew 4.3%.", ["Payrolls fell 6,000."])[0] == "GDP grew 4.3%."
+    assert _figures_in_line_one("The figures differ.", ["They point both ways."])[0] == "The figures differ."
+
+
+def test_a_line_that_says_it_cannot_answer_is_never_told_so_twice():
+    # the coordinator's read of run 8 (CTY-IN-05): "... so it cannot say; FinLit doesn't hold rural and urban consumption data."
+    from finlit.ask.answergeneral import general
+    p = {"role": "lead", "kind": "faq", "source": "FinLit Learn: Diversified FMCG › Questions people ask › Is rural or urban demand stronger?",
+         "link": "finlitventures.com/learn/sectors/x#faq", "date": "28 Dec 2026", "doc": "x", "shown": True,
+         "text": "**Is rural or urban demand stronger?** FinLit's data and the companies' Jul–Sep 2026 statements it holds do not split sales "
+                 "into rural and urban, so it cannot say."}
+    first = D.to_text(general("What do rural and urban consumption data show?", [p])).split("\n")[0]
+    assert first.endswith("so it cannot say.") and "doesn't hold" not in first
+
+
+def test_a_share_from_and_a_why_lagging_name_their_head():
+    # the coordinator's read of run 8: M6-13 asked the US-generics share and opened on the industry's total; BNK-03 asked why deposits
+    # lag and opened on margins
+    from finlit.ask.asksubject import head_noun, holds_head
+    h = head_noun("What share of Indian pharma companies' revenue comes from US generics, and how has it changed?")
+    assert h == "generics" and not holds_head("Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026", h)
+    assert head_noun("Why is deposit growth lagging loan growth, and what does it do to bank margins?") == "deposit growth"
+    # near misses: another verb than "comes from", a why with no "-ing" verb: no head read
+    assert head_noun("What share of exports goes to the US?") == ""
+    assert head_noun("Why did the Nifty fall today?") == ""
