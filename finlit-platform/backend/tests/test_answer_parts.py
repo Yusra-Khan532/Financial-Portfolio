@@ -59,9 +59,10 @@ def rates(now, then):
 def test_us_sales_in_dollars_and_rupees_and_what_the_two_show():
     doc = P.us(who("SUNPHARMA", "Sun Pharmaceutical Industries", registry=REG, fx=rates(95.4, 87.3)), SUN)
     text = D.to_text(doc)
-    assert D.validate(doc) == [] and first(doc) == ("Sun Pharma's US sales fell 8.2% in dollars, to $455 million, in Jul\u2013Sep 2026, but were flat in rupees, at \u20b94,347 crore against \u20b94,329 crore. "
+    assert D.validate(doc) == [] and first(doc) == ("FinLit doesn't hold Sun Pharma's US sales for the full year. In Jul\u2013Sep 2026 they fell 8.2% in dollars, to $455 million, but were flat in rupees, at \u20b94,347 crore against \u20b94,329 crore. "
                                                     "Each dollar brought more rupees than a year earlier.")
-    assert "The US brought in 26.8% of all sales" in text and "doesn't hold a US sales figure for the full year" in text and "Organon" not in text
+    # the coordinator, 28 Dec 2026, point 10: the year is asked, so line one says it is not held, once, and gives the quarter
+    assert "The US brought in 26.8% of all sales" in text and text.count("for the full year") == 1 and "Organon" not in text
 
 
 def test_the_rupee_is_named_only_when_the_published_rate_agrees():

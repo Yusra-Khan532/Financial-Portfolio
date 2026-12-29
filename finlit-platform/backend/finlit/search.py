@@ -198,6 +198,8 @@ def latest_change(q: dict, price: Any, chg: Any, on: Optional[str], day: str) ->
     found 113 of a member's 114 shares with a price and no change at 21:40 IST). A row from an earlier day gives no figure: never another day's move."""
     if q.get("changePct") is not None:
         return _num(q["changePct"])
+    if q.get("changeNote"):       # task #935: left out over a bonus or split, never worked out again
+        return None
     p = q.get("previousClose")
     try:
         if p and float(p) > 0:

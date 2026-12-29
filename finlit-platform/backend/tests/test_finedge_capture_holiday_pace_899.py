@@ -38,8 +38,10 @@ def test_the_list_holds_its_source_and_only_dated_days():
     assert "NSE" in fc.EXCHANGE_HOLIDAYS_SOURCE
 
 
-@pytest.mark.parametrize("raw, extra", [("2027-01-26", {"2027-01-26"}), ("2027-01-26, 2027-03-03", {"2027-01-26", "2027-03-03"}),
-                                        ("not-a-date, 2027-01-26", {"2027-01-26"}), ("", set())])
+# 27 Dec 2026 (for #899, the coordinator's written OK): the example day moved from 26 Jan 2027, which NSE's 2027 list puts in the code, to Wed 27 Jan
+# 2027, a day in no list, so each case still proves that the environment adds a day; same assertions
+@pytest.mark.parametrize("raw, extra", [("2027-01-27", {"2027-01-27"}), ("2027-01-27, 2027-03-03", {"2027-01-27", "2027-03-03"}),
+                                        ("not-a-date, 2027-01-27", {"2027-01-27"}), ("", set())])
 def test_an_extra_holiday_can_be_given_without_a_code_change(monkeypatch, raw, extra):
     monkeypatch.setenv("FINEDGE_CAPTURE_HOLIDAYS", raw)
     days = {d.isoformat() for d in fc.exchange_holidays()}

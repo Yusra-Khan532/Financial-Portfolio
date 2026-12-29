@@ -203,7 +203,7 @@ def revenue_growth(h: Hist, years: int) -> Tuple[Optional[float], Optional[str],
     b, e = _at(h.revenue, years), _at(h.revenue, 0)
     if b is None or e is None:
         return None, None, "A year of revenue in this window is missing."
-    g = yoy(b, e) if years == 1 else cagr(b, e, years)
+    g = None if e <= 0 else yoy(b, e) if years == 1 else cagr(b, e, years)   # task #940: no growth to a zero revenue either
     if g is None:
         return None, None, "Revenue was not positive at the start or end of this window."
     return g, "Year on year" if years == 1 else f"Compound yearly growth over {years} years", None

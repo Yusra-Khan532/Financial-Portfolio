@@ -29,6 +29,7 @@ import { INV_SORT_LABEL, KIND_TAG, etfRows, heldWord, sortInv, type InvSort, hea
 import { useEtfPortfolio, type EtfRow } from "../../lib/etfPortfolio";
 import { afterDot } from "../../lib/dots";
 import { financialsOf } from "../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
+import { revenueForRatios } from "../../stock/sanityNotes789";   // task #940: no growth to or from a zero revenue
 
 export type Followed = { symbol: string; name: string | null };
 export type StockTab = "all" | "watchlist" | "portfolio" | "mf" | "etf";   // task #135: Mutual funds and ETFs added; task #248: Portfolio is shown as "Equity" (was "Shares")
@@ -177,7 +178,7 @@ export function MyStocks({ followed, loading, watch = new Set(), held = new Set(
             <span role="columnheader" className="r">Revenue YoY<Tip text="The latest quarter's revenue against the same quarter a year earlier." /></span><span role="columnheader" className="r">Profit YoY<Tip text="The latest quarter's net profit against the same quarter a year earlier." /></span><span role="columnheader" className="r">Alert</span></div>
           {shown.map((f, i) => {
             const q = qm.get(f.symbol), fin = fins[i], pl = fin.data?.quarterly?.pl;
-            const rev = pl ? yoyLabel(pl.rows.revenue, pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
+            const rev = pl ? yoyLabel(revenueForRatios(pl.rows.revenue || []), pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
             const mine = alerts.filter((a) => a.symbol === f.symbol && a.status !== "done");
             const reasonRev = fin.isError ? "Results not available for this company yet" : rev?.reason ?? undefined;
             const reasonNp = fin.isError ? "Results not available for this company yet" : np?.reason ?? undefined;
