@@ -1,0 +1,65 @@
+Three narrow lead rules (claude/lead-particular, on #2785), replayed on the 623-question bank's stored replies of main run 8605 (switched
+off), after #2785's own check: (1) the lead must name the question's particular subject; (2) an asked attribute of a closed list (tax,
+fee or charge, lock-in, lot size, minimum investment, eligibility, penalty) that no line speaks of gives the honest reply; (3) a sector
+report's glossary block ('The terms used here') leads only a question naming its sector, or naming a company (it may be the
+company's sector: none of the three sector cases below names one, so the count is the same).
+Data-rung answers: 225; unchanged 213; the honest reply 9; a line naming the subject leads 2; its own not-held lines 1.
+Graded passes that change: CBK-08 and MFD-03 get a lead naming the subject; DEA-17 keeps its own 'holds no QIP filing' lines; MFD-23,
+ALT-12, BND-05, CBK-16 and PFT-13 are graded pass but none answers (no tax, no minimum, or only a sector's list of terms).
+
+BND-18 (graded partial) — asked attribute (tax): the honest reply
+  Q: Compare a bank fixed deposit, a corporate bond and a debt fund after tax.
+  lead before: 12 terms used in this report, from net interest margin to expected credit loss. Net interest income Interest a bank earns on loans and bonds minus the interest it pays on deposits and borrowings. Net interest margin (N
+
+MFD-03 (graded pass) — particular subject: a line naming the subject leads
+  Q: What are SEBI's fund categories: large cap, flexi cap, mid cap and so on?
+  particular subject: sebi
+  lead before: One of the 100 largest listed companies by market value, on AMFI's list. How is Flexi Cap different from Multi Cap? Flexi Cap can hold any size; Multi Cap must keep at least 25% each in large, mid and small. (FinLit Le
+  lead after: A category fixes what a fund has to keep, so two funds with the same label can be compared; SEBI sets 13 equity, 17 debt and 7 hybrid categories. Large caps are the 100 largest listed companies by market value, mid cap
+
+MFD-23 (graded pass) — asked attribute (tax): the honest reply
+  Q: How are equity and debt mutual funds taxed now?
+  lead before: Debt funds are sorted by duration from one day (Overnight) to over 7 years (Long Term); hybrid funds by their equity share, from 10–25% to 65–80%. (FinLit Learn: Mutual fund categories explained › Debt and hybrid categ
+
+BND-05 (graded pass) — a sector's glossary block: the honest reply
+  Q: What is the term premium, and why does it matter now?
+  lead before: Plain definitions of the insurance terms this report uses, from gross direct premium to the solvency ratio. Gross direct premium The premium an insurer collects directly from its customers in a period, before passing a
+
+CBK-08 (graded pass) — particular subject: a line naming the subject leads
+  Q: What did the RBI project for growth and inflation in its latest policy?
+  particular subject: rbi
+  lead before: The European Commission projects euro area growth of 1.2% in 2026 and 2027 and 1.3% in 2028, with inflation falling to 2.1% in 2028. Source: European Commission, European Economic Forecast, Autumn 2026 (Institutional P
+  lead after: The RBI expects inflation above 6% in Oct–Mar and growth of 7.5% for the year; it raised both in December. Source: MPC resolution, 4 Dec 2026. Core inflation for 2026-27: 4.3%. (FinLit Learn: RBI monetary policy › RBI'
+
+CBK-16 (graded pass) — a sector's glossary block: the honest reply
+  Q: How quickly do repo rate cuts reach home-loan and deposit rates?
+  lead before: 12 terms used in this report, from pre-sales to the repo rate. Pre-sales (bookings) The value of homes or offices sold in a period, usually before they are built. The main measure of a developer's business. Collections
+
+CBK-19 (graded fail) — particular subject: the honest reply
+  Q: How is the People's Bank of China easing policy, and what tools does it use?
+  particular subject: china, people
+  lead before: Other Bank, policy and regulation: The RBI amended its guidelines for small finance banks seeking a universal licence on 3 Dec 2026 and raised the repo rate to 6.00% on 4 Dec 2026; AU Small Finance Bank has held in-pri
+
+CMD-14 (graded fail) — particular subject: the honest reply
+  Q: How do Chinese steel exports affect Indian steel prices and companies?
+  particular subject: chinese
+  lead before: Ferrous Metals, demand and market size: India used 99.4 Mt of finished steel in Apr–Oct 2026, 7.5% more than a year earlier, and made 99.2 Mt of crude steel (+2.6%); imports rose 28.9% to 4.90 Mt. (FinLit Learn: Ferrou
+
+DEA-17 (graded pass) — particular subject: its own not-held lines
+  Q: Which companies raised money through QIPs and block deals this quarter?
+  particular subject: qip
+  lead before: An individual applying for up to ₹2 lakh bids through a broker's app, a depository participant or a registrar, gives a UPI ID, and accepts the UPI mandate in the UPI app by 5 pm on the day the issue closes (T): the mon
+
+ALT-12 (graded pass) — asked attribute (minimum investment): the honest reply
+  Q: What is the minimum investment for PMS and AIFs in India?
+  lead before: ₹17.53 lakh Cr of commitments at end-June 2026. Does this include foreign PE deals? Only money that comes through Indian AIFs; direct foreign PE and VC investment is outside it. Why no deal values? Deal-level PE and VC
+
+PFT-13 (graded pass) — a sector's glossary block: the honest reply
+  Q: How does a floating home-loan rate change when the repo rate moves?
+  lead before: 12 terms used in this report, from pre-sales to the repo rate. Pre-sales (bookings) The value of homes or offices sold in a period, usually before they are built. The main measure of a developer's business. Collections
+
+REG-11 (graded partial) — particular subject: the honest reply
+  Q: What are the RBI's KYC rules for opening an account?
+  particular subject: kyc, rbi
+  lead before: **How long can money stay in a P2P platform's escrow account?** No longer than one bank working day after it arrives (T+1), from 15 Nov 2024. Lenders' and borrowers' money moves only through escrow accounts run by a ba
+

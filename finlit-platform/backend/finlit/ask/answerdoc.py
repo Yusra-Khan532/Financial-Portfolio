@@ -35,9 +35,10 @@ CELL_ID = re.compile(r"^[a-z][a-z0-9_.]*$")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 MINUS = "\u2212"
 RUPEE = "\u20b9"
+# Scope 1, 2 and 3 and CO2 are names, in that exact form only (the emissions answer; the coordinator's ruling, 28 Dec 2026)
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
 _PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:(?:" + "|".join(MONTHS) + r")[a-z]*[\u2013-])?(?:" + "|".join(MONTHS)
-                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12])\b(?![.,]?\d|\s?%)", re.I)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12]|(?-i:Scope [123]|CO2))\b(?![.,]?\d|\s?%)", re.I)
 
 
 def is_private(doc: Any) -> bool:
@@ -237,8 +238,88 @@ def typed_figure(text: Any) -> Optional[str]:
     return m.group(0).strip() if m else None
 
 
+# FinLit's company list, only its names with a digit in them (360 One Wam, 3M India): {symbol: the full name, as listed and as the page shows it}.
+# companies.load fills it. A document that named such a company was not sent, its name read as a typed figure (the coordinator's ruling, 28 Dec 2026)
+_DIGIT_NAMES: Dict[str, Tuple[str, ...]] = {}
+
+
+def shown_name(name: str) -> str:
+    """A listed name as the page shows it: "3M India Ltd" is 3M India, "Dixon Technologies (India) Limited" is Dixon Technologies."""
+    name = " ".join(str(name).split())
+    for end in (" Limited", " Ltd.", " Ltd", " (India)"):
+        name = name.removesuffix(end)
+    return name
+
+
+def know_names(listed: Dict[str, str]) -> None:
+    """Takes the company list {symbol: name}."""
+    names = {str(s).upper(): tuple(dict.fromkeys((" ".join(str(n).split()), shown_name(n)))) for s, n in listed.items() if re.search(r"\d", str(n))}
+    _DIGIT_NAMES.clear()
+    _DIGIT_NAMES.update(names)
+
+
+def _names_of(doc: Dict[str, Any]) -> Optional[re.Pattern]:
+    """The full names with a digit of the companies in this document (its subject, its links, its sources' pages), or None."""
+    subject = doc.get("subject") or {}
+    syms = set(str(subject.get("id") or "").split(",")) if subject.get("kind") in ("company", "companies") else set()
+    pages = [*(doc.get("links") or {}).values(), *(x.get("link") for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or [] if isinstance(x, dict))]
+    syms |= {m[1] for m in (re.match(r"/stocks/([A-Z0-9&_-]+)", str(p or "")) for p in pages) if m}
+    names = sorted({n for s in syms for n in _DIGIT_NAMES.get(s, ())}, key=len, reverse=True)
+    return re.compile(r"(?<![\w.,])(?:" + "|".join(re.escape(n) for n in names) + r")(?!\w)", re.I) if names else None
+
+
 def words_in(text: Any, cells: Dict[str, Any]) -> int:
     return len(said(text, cells).split())
+
+
+# ------------------------------------------------------------------------------------------------ within its length, never dropped for it
+LINE_WORDS = 45                                             # line one and the scope line, as shown
+_STOPS = re.compile(r"(?<=[.?!])(?<!\bNo\.)(?<!\bvs\.)(?<!\bLtd\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bInc\.)(?<!\bCo\.)(?<!\bSt\.)(?<!\b[A-Z]\.)\s+(?=[A-Z0-9{\u20b9\"\u201c(])")
+_CLAUSES = (r"; ", r", (?:and|but|while|so) ", r": ")
+
+
+def _whole(text: str, cells: Dict[str, Any], most: int = LINE_WORDS) -> Tuple[str, List[str]]:
+    """(the whole sentences that fit in `most` words, those that do not), in order. A first sentence too long by itself is parted where a new
+    clause begins; one that cannot be parted stands as it is."""
+    parts = [t.strip() for t in _STOPS.split(text.strip()) if t.strip()]
+    kept: List[str] = []
+    while parts and words_in(" ".join([*kept, parts[0]]), cells) <= most:
+        kept.append(parts.pop(0))
+    if kept or not parts:
+        return " ".join(kept), parts
+    for rx in _CLAUSES:
+        for m in reversed(list(re.finditer(rx, parts[0]))):
+            head, rest = parts[0][:m.start()].rstrip(" ,;:"), parts[0][m.end():].strip()
+            if 6 <= words_in(head, cells) <= most and len(rest.split()) >= 3 and head.count("(") == head.count(")"):
+                return head + ".", [rest[0].upper() + rest[1:], *parts[1:]]
+    return parts[0], parts[1:]
+
+
+def fitted(doc: Any) -> Any:
+    """The document with its line one and its scope within LINE_WORDS (COM-37 was lost for its 46th word, 28 Dec 2026): the whole sentences that fit
+    stay, and what does not fit is told first under them, no word and no figure left out. A document within its length is returned as it is."""
+    if not isinstance(doc, dict):
+        return doc
+    cells, blocks = doc.get("cells") or {}, list(doc.get("blocks") or [])
+    moved: List[str] = []
+    first = blocks[0] if blocks and isinstance(blocks[0], dict) else {}
+    if first.get("kind") == "verdict" and str(first.get("text")).rstrip().endswith(":"):          # line one stands alone: it never leads into the next block
+        blocks[0] = {**first, "text": str(first["text"]).rstrip().rstrip(":").rstrip() + "."}
+        doc = {**doc, "blocks": blocks}
+    for i, b in enumerate(blocks[:2]):
+        if isinstance(b, dict) and b.get("kind") in ("verdict", "scope") and words_in(b.get("text"), cells) > LINE_WORDS:
+            kept, rest = _whole(str(b["text"]), cells)
+            blocks[i] = {**b, "text": kept}
+            moved += rest
+    if not moved:
+        return doc
+    at = next((i for i, b in enumerate(blocks) if b.get("kind") == "points" and len(b.get("items") or []) < 5), None)
+    if at is not None and len(moved) == 1:                 # beside what stands out already, first
+        blocks[at] = {**blocks[at], "items": [claimed(moved[0], cells, "What goes with it"), *blocks[at]["items"]]}
+    else:
+        after = 1 + max(i for i, b in enumerate(blocks) if b.get("kind") in ("verdict", "scope"))
+        blocks.insert(after, {"kind": "howtoread", "title": "What goes with it", "text": " ".join(moved)})
+    return {**doc, "blocks": blocks}
 
 
 # ------------------------------------------------------------------------------------------------ the check
@@ -404,7 +485,7 @@ def _check_plan(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]
 
 
 CHECKS: Dict[str, Callable[..., List[str]]] = {
-    "verdict": _text_block(45), "scope": _text_block(45), "howtoread": _text_block(110), "nothold": _text_block(60),
+    "verdict": _text_block(LINE_WORDS), "scope": _text_block(LINE_WORDS), "howtoread": _text_block(110), "nothold": _text_block(60),
     "plan": _check_plan,
     "definition": _text_block(120, ("text", "detail", "formula", "example")),
     "keyfigures": _items(2, 4, ("name", "cell")), "table": _check_table, "bridge": _check_bridge, "chart": _check_chart, "points": _check_points,
@@ -535,6 +616,8 @@ def validate(doc: Any) -> List[str]:
         return p + [f"unknown block {k}" for k in kinds if k not in BLOCKS]
     if not kinds or kinds[0] != "verdict":
         p.append("the verdict is not first")
+    elif str((doc["blocks"][0] or {}).get("text") or "").rstrip().endswith(":"):
+        p.append("line one ends in a colon")
     for k in ("verdict", "scope", "sources", "followups"):
         if kinds.count(k) > 1:
             p.append(f"more than one {k}")
@@ -585,12 +668,13 @@ def validate(doc: Any) -> List[str]:
                 p.append(f"{b['kind']}: a figure without its own source among the block's")
     if any(not re.match(r"/stocks/[A-Z0-9&_-]+$", str(v)) for v in (doc.get("links") or {}).values()):
         p.append("a name's link that is no company page")
+    names = _names_of(doc)
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
             if b["kind"] == "verdict":
                 text = _without_said(doc, b, text)
-            fig = typed_figure(text) if not (b["kind"] == "definition" and where == "example") else None
+            fig = typed_figure(names.sub(" ", text) if names else text) if not (b["kind"] == "definition" and where == "example") else None
             if fig:
                 p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
             if re.search(r"https?://|www\.|\u2026|\.\.\.", text):
@@ -680,8 +764,8 @@ def _block_text(b: Dict[str, Any], cells: Dict[str, Any]) -> List[str]:
         return head + ["- " + s(x["measure"]) + (f" {s(x['why'])}" if x.get("why") else "") + (f" Next: {day(x['date'])}." if x.get("date") else "")
                        for x in b["items"]]
     if k == "sources":
-        return [head[0] if head else "Sources"] + [f"{i}. " + ", ".join(str(v) for v in (x["name"], day(x.get("date")), f"p.{x['page']}" if x.get("page") else "") if v)
-                                                   for i, x in enumerate(b["items"], 1)]
+        return ["Sources: " + "; ".join(f"{i}. " + ", ".join(str(v) for v in (x["name"], day(x.get("date")), f"p.{x['page']}" if x.get("page") else "") if v)
+                                         for i, x in enumerate(b["items"], 1)) + "."]
     return []              # followups are chips, never part of the answer's text
 
 

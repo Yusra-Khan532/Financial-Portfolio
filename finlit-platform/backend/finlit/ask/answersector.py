@@ -57,6 +57,9 @@ def asked(question: str) -> Optional[Tuple[str, str]]:
     q = question or ""
     if not _WHOLE.search(q) or not _EXPLAINS.search(q) or _OTHER.search(q):
         return None
+    from .ladder import _DEPENDS_ASKED, branch_rules
+    if branch_rules() and _DEPENDS_ASKED.search(q):
+        return None                                        # what it depends on is its drivers, not the whole sector (#2923, the coordinator)
     hits = [(doc, name) for rx, doc, name in REPORTS if rx.search(q)]
     if len(hits) > 1 and hits[1][0] in ("A-I-automobile-and-auto-components--automobiles", "A-S-healthcare", "A-S-chemicals", "A-S-consumer-durables"):
         hits = hits[:1] + hits[2:]                         # "auto components" also reads as "auto"

@@ -29,6 +29,7 @@ from urllib.parse import urlsplit
 
 from fastapi import Request    # at module level: with "from __future__ import annotations" the route's annotation is looked up here
 
+from . import bsefilings
 from .finedge_end import LAST_DAY_TEXT
 
 log = logging.getLogger("finlit.filingfeed")
@@ -168,14 +169,15 @@ def store_verdict(days: List[Dict[str, Any]], today: Optional[date] = None) -> D
 
 
 # ------------------------------------------------------------------------------------------------ the sources
-async def ask_finedge(settings: Any, day: date) -> Tuple[str, Any]:
-    """('ok', payload) | ('refused: ...', None) | ('no answer: ...', None) | ('not configured', None). FinEdge itself, never the platform."""
+async def ask_finedge(settings: Any, day: date, params: Optional[Dict[str, Any]] = None) -> Tuple[str, Any]:
+    """('ok', payload) | ('refused: ...', None) | ('no answer: ...', None) | ('not configured', None). FinEdge itself, never the platform. `params`
+    asks something other than the whole market's list of `day` (bsefilings.look: one company over a window)."""
     if not getattr(settings, "finedge_api_key", "") or getattr(settings, "finedge_mode", "live") != "live":
         return "not configured", None
     from .finedge import FinEdgeClient
     try:
         async with FinEdgeClient(settings, routed=False) as c:
-            return "ok", await c.get(PATH, {"from_date": day.isoformat(), "to_date": day.isoformat()}, timeout=30, retries=2, low=True, max_wait=30)
+            return "ok", await c.get(PATH, params or {"from_date": day.isoformat(), "to_date": day.isoformat()}, timeout=30, retries=2, low=True, max_wait=30)
     except Exception as e:
         msg = str(e)[:160]
         status = getattr(getattr(e, "response", None), "status_code", None) or getattr(e, "status", None)
@@ -184,14 +186,14 @@ async def ask_finedge(settings: Any, day: date) -> Tuple[str, Any]:
         return f"no answer: {type(e).__name__}", None
 
 
-async def ask_platform(settings: Any, day: date, client: Any = None) -> Tuple[str, Any]:
+async def ask_platform(settings: Any, day: date, client: Any = None, params: Optional[Dict[str, Any]] = None) -> Tuple[str, Any]:
     from . import dataplatform as dp
     if client is None and not dp.platform_configured(settings):
         return "not configured", None
     own = client is None
     c = client or dp.platform_client(settings)
     try:
-        status, payload, _src = await dp.ask_platform_full(c, PATH, {"from_date": day.isoformat(), "to_date": day.isoformat()})
+        status, payload, _src = await dp.ask_platform_full(c, PATH, params or {"from_date": day.isoformat(), "to_date": day.isoformat()})
     finally:
         if own:
             await c.aclose()
@@ -454,6 +456,11 @@ async def run(store: Any, settings: Any, today: Optional[date] = None, platform_
         log.exception("filing-feed: the BSE fill failed")
         rep["bse"] = {"state": "error", "error": type(e).__name__}
     async with store.pool.acquire() as conn:
+        try:
+            rep["bseHeld"] = await bsefilings.refresh(conn, today)     # task #946: once a run; every page reads the kept row
+        except Exception as e:
+            log.exception("filing-feed: the BSE-only count failed")
+            rep["bseHeld"] = {"state": "error", "error": type(e).__name__}
         rep["summary"] = await summary(conn, today)
     rep["seconds"] = round(time.monotonic() - started, 1)
     rep["at"] = now.isoformat(timespec="seconds")
@@ -595,7 +602,10 @@ async def summary(conn: Any, today: date, days: int = 7) -> Dict[str, Any]:
                     "finedgeOnlyCompanies": miss, "platformListed": int(y["listed"] or 0), "storedHasOfPlatform": int(y["held"] or 0),
                     "storeLacks": int((y["listed"] or 0) - (y["held"] or 0)), "storeLacksCompanies": lack})
     # for #899: "complete" means members see what the platform answered (the store against the platform); the platform against FinEdge is kept
-    return {"days": out, "verdict": store_verdict(out, today), "platformVsFinedge": verdict(out)}
+    # task #946: ... and never "complete" while the filings of BSE-only companies do not arrive (the source's own hole cannot show in the store
+    # against the source)
+    bse = await bsefilings.read(conn)
+    return {"days": out, "verdict": bsefilings.with_bse(store_verdict(out, today), bse), "platformVsFinedge": verdict(out), "bseOnly": bse or {"state": "not_measured"}}
 
 
 async def has_work(store: Any) -> Optional[bool]:
@@ -622,6 +632,8 @@ async def status(store: Any) -> Dict[str, Any]:
                 "rules": {"sources": "FinEdge itself (while it answers), the FinLit Data platform (the same request), and FinLit's own stored filings",
                           "complete": f"FinLit's feed (what members see) holds at least {COMPLETE_SHARE * 100:.0f}% of the platform's announcements of "
                                       f"companies FinLit lists, by exchange link, over the last {VERDICT_DAYS} full days the platform answered (for #899)",
+                          "bseOnly": f"filings of companies listed only on BSE, counted per trading day: a day is held when they are at least {bsefilings.FLOOR_SHARE * 100:.0f}% of "
+                                     f"that day's NSE filings; {bsefilings.ALARM_DAYS} trading days in a row not held and the feed is not complete (task #946)",
                           "platformVsFinedge": f"the platform held at least {COMPLETE_SHARE * 100:.0f}% of FinEdge's announcements over the last "
                                                f"{VERDICT_DAYS} full days both answered, and was at most {DELAY_SLACK_MIN:.0f} min slower (median from the exchange's time)",
                           "intake": f"filing-intake: every {INTAKE_EVERY_MIN} minutes in market hours, the platform's list of the day (each announcement's "

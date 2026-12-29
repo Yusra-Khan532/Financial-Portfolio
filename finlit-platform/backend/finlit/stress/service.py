@@ -436,6 +436,19 @@ async def build_payload(app, sym: str, *, size: str, statement: str = "consolida
     return (await build_payload_and_pack(app, sym, size=size, statement=statement))[0]
 
 
+async def current_cap(store, sym: str, statement: str = "consolidated") -> Tuple[Optional[float], str]:
+    """(the market value in Rs crore, the day of its price) as the company report shows it now: the report's own, moved with the latest quote, and none
+    while it is being checked (capmove). Raises LookupError when there is no stored report. Task #660 (W5, 29 Dec 2026): the page kept the value of the
+    report it was built from, 9.64 lakh crore for TCS beside 9.02 on the company report."""
+    from .. import livequote
+    got = await store.get_section(sym, statement, "summary")
+    if got is None:
+        raise LookupError(sym)
+    held = json.loads(got[0]).get("quote") or {}
+    q = livequote.overlay(held, (await livequote.read(store.redis, [sym])).get(sym)) or held
+    return q.get("marketCapCr"), str(q.get("asOf") or q.get("date") or "")[:10]
+
+
 # ---------------------------------------------------------------------------------------------------- stored pages (built at night, served as they are)
 async def save_page(store, sym: str, payload: dict, pack: dict, statement: str = "consolidated") -> None:
     async with store.pool.acquire() as conn:

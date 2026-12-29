@@ -413,7 +413,7 @@
    "left": {
     "title": "What stands for it",
     "points": [
-     "Operating profit rose {q.op.by} in the Sep 2026 quarter, on sales that rose {q.rev.by}. It kept {q.opm.now} of its sales, against {q.opm.then} a year earlier.",
+     "Operating profit rose {q.op.by} in the Sep 2026 quarter, on sales that rose {q.rev.by}. Eternal kept {q.opm.now} of its sales, against {q.opm.then} a year earlier.",
      "Eternal's revenue grew from {r12.0} in FY22 to {r12.1} in FY26, {r12.2} a year.",
      "Eternal's revenue rose {r14.0} in Jul–Sep 2026 to {r14.1}, and the order value of its quick-commerce service Blinkit rose {r14.2}."
     ]

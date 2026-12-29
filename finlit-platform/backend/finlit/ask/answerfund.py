@@ -109,6 +109,9 @@ def names_in(question: str) -> List[str]:
             continue                                       # "Is HDFC a large cap?", "SBI fund raising plan": the company, not a fund
         if name.lower() not in (n.lower() for n in out):
             out.append(name)
+    for name in fundnames.from_list(question):             # "Kotak Emerging Equity"
+        if not any(name.lower() in n.lower() or n.lower() in name.lower() for n in out):
+            out.append(name)
     for m in _BEES.finditer(question or ""):
         if not any("bees" in n.lower() for n in out):
             out.append(m.group(1) + " BeES")
@@ -166,6 +169,12 @@ def tidy(name: str) -> str:
     """A fund's name as an answer writes it: without "(erstwhile ...)" and spaces cleaned."""
     n = " ".join(re.sub(r"\s*\((?:erstwhile|formerly)[^)]*\)", "", str(name or "")).split())
     return re.sub(r"^([A-Za-z0-9&.]+(?: [A-Za-z0-9&.]+)?) - ", r"\1 ", n)          # "UTI - Large Cap Fund" -> "UTI Large Cap Fund"
+
+
+def scheme(name: str) -> str:
+    """The scheme alone: "Alpha Flexi Cap Fund - Direct Plan - Growth" -> "Alpha Flexi Cap Fund", since every plan of it holds the same shares."""
+    n = re.sub(r"\s*[-\u2013(]\s*(?:direct|regular|growth|idcw|dividend)\b.*$", "", tidy(name), flags=re.I)
+    return re.sub(r"\s+(?:direct|regular)(?: plan)?(?: growth(?: option)?)?$", "", n, flags=re.I) or tidy(name)
 
 
 def pick(asked_name: str, groups: Sequence[Dict[str, Any]]) -> Tuple[str, Any]:
@@ -1093,6 +1102,7 @@ async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any
     value is not shown: fund sizes are a quarter's average, the holdings a month's end."""
     if pool is None or not re.fullmatch(r"[A-Z0-9&-]{1,20}", symbol or ""):
         return None
+    from .answersend import _listed, _name, _note          # the company's name as every answer writes it
     try:
         async with pool.acquire() as conn:
             rows = await conn.fetch(
@@ -1104,8 +1114,9 @@ async def holders_doc(gw: Any, pool: Any, symbol: str) -> Optional[Dict[str, Any
                                         WHERE s.active GROUP BY s.amc, s.family""")
     except Exception as e:                                 # noqa: BLE001 (the text answer stands alone)
         log.info("ask: the fund holders are not read (%s)", type(e).__name__)
+        _note("funds", e)
         return None
-    from .answersend import _listed, _name                 # the company's name as every answer writes it
+    _note("funds", rows)
     name = _name(None, symbol, await _listed(gw, symbol))
     return holders_from(symbol, name, [dict(r) for r in rows], int(n or 0), houses_missing([dict(f) for f in funds]))
 
@@ -1120,10 +1131,10 @@ def holders_from(symbol: str, name: str, rows: Sequence[Dict[str, Any]], funds: 
     src = d.source(HOLD_SRC, link=f"/stocks/{symbol}", date=days[-1])
     per = f"share of the fund, portfolios of {D.day(days[-1])}" if len(days) == 1 else "share of the fund, each fund's latest portfolio"
     d.put("nfunds", D.cell(funds, "count", "funds, latest portfolios", src))
-    table_rows = [{"cells": {"fund": {"text": tidy(r["name"])}, "pct": {"cell": d.put(f"w{i + 1}", D.cell(round(r["pct"], 2), "pct2", per, src))}}} for i, r in enumerate(rows)]
+    table_rows = [{"cells": {"fund": {"text": scheme(r["name"])}, "pct": {"cell": d.put(f"w{i + 1}", D.cell(round(r["pct"], 2), "pct2", per, src))}}} for i, r in enumerate(rows)]
     gone, big_gone, months = missing
     lead = "Among the funds whose portfolios FinLit holds, " if big_gone else ""
-    v = (f"{lead}{{nfunds}} funds hold {name} in their latest portfolios. {tidy(rows[0]['name'])} holds the most as a share of the fund's own money, "
+    v = (f"{lead}{name} is held by {{nfunds}} funds in their latest portfolios. {scheme(rows[0]['name'])} holds the most as a share of the fund's own money, "
          "{w1}; FinLit doesn't hold the rupee amount each fund holds.")
     blocks: List[Optional[Dict[str, Any]]] = [
         {"kind": "verdict", "text": v[0].upper() + v[1:]},
@@ -1138,7 +1149,7 @@ def holders_from(symbol: str, name: str, rows: Sequence[Dict[str, Any]], funds: 
         d.put("gone", D.cell(named_list([h for h, _ in gone]), "text", f"fund houses with no portfolio held for {months}", src))
         blocks.append({"kind": "nothold", "text": f"Funds of the houses whose portfolios FinLit doesn't hold for {months} are not counted, largest first: {{gone}}. "
                                                   "The funds are ranked by the stock's share of each fund, not by the money in it."})
-    top = tidy(rows[0]["name"])
+    top = scheme(rows[0]["name"])
     return _doc(d, symbol, name, blocks, [f"What are {top}'s top 10 holdings?", f"How has {top} done?"])
 
 
