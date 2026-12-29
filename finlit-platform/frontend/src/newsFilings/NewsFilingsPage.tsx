@@ -21,6 +21,7 @@ import { safeUrl } from "../lib/safe";
 import { useDocTitle } from "../lib/title";
 import { useUIMaybe } from "../lib/ui";
 import { useWatchlist } from "../lib/watchlist";
+import { BseHeld } from "../stock/BseHeld";
 import { CompanySection } from "../newsSentiments/CompanySection";
 import { fromFeed } from "../newsSentiments/model";
 import { filingSummary } from "../newsSentiments/summary";
@@ -546,6 +547,7 @@ function TheFeed({ v }: { v: View }) {
       {v.failed && <div className="card empty" role="alert"><h3 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14)", fontWeight: 600 })}>The filings could not be loaded just now</h3><p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12-5)", color: "var(--tx2)" })}>Please try again in a minute.</p><button type="button" className="btn" onClick={() => void v.desk.refetch()}>Try again</button></div>}
       {v.loading && <div className="nfskel" role="status" aria-label="Loading the filings">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>}
       {v.data && matched === 0 && <div className="card empty"><h3 {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-14)", fontWeight: 600 })}>No filings match</h3><p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12-5)", color: "var(--tx2)" })}>{v.all.length ? "Try another topic or day, or show routine filings." : v.qd ? `No filing in these ${v.range} days matches “${v.qd}”.` : `No filings in these ${v.range} days yet.`}</p>
+        <BseHeld symbol={ui.coF} />
         <button type="button" className="btn" onClick={() => { set({ ...TDEF, hideRtn: true, more: {} }); v.setQ(""); if (ui.coF) v.setCo(null); }}>Clear all filters</button></div>}
       {matched > 0 && <div className="colh" aria-hidden="true"><span>Tone</span><span>Company</span><span>Filing</span><span>Impact</span><span>Save</span><span>PDF</span></div>}
       <div className={ui.dense ? "dense" : ""} {...sx({ display: "flex", flexDirection: "column", gap: 8 })}>

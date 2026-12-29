@@ -31,6 +31,17 @@ def test_spal_split_adjusted_and_already_adjusted_left_alone():
     assert candles.adjust("INFY", s) is s           # no recorded action: never guessed
 
 
+def test_the_two_splits_that_read_as_a_crash_on_28_dec_2026():
+    """Task #942: the stored days before the nightly overlap kept the old price. Exchange closes: VGL 52.81 on 26 Nov (21.12 on today's shares), Kapston 691.90 on 9 Dec (138.38)."""
+    for sym, t, c, first in (("VGL", ["2026-11-18", "2026-11-19", "2026-11-25", "2026-11-26", "2026-11-27"], [55.0, 56.03, 21.61, 21.12, 21.07], [22.0, 22.41]),
+                             ("KAPSTON", ["2026-12-02", "2026-12-03", "2026-12-08", "2026-12-09", "2026-12-10"], [600.0, 602.55, 134.16, 138.38, 152.15], [120.0, 120.51])):
+        s = {"t": t, "o": list(c), "h": list(c), "l": list(c), "c": list(c), "v": [100] * 5}
+        assert candles.falls(t, c)
+        a = candles.adjust(sym, s)
+        assert a["c"] == first + c[2:] and not candles.falls(a["t"], a["c"]) and candles.adjust(sym, a) == a
+        assert a["v"] == [int(100 * candles.ACTIONS[sym][0][1])] * 2 + [100] * 3 and s["c"] == c
+
+
 def test_fall_far_from_the_date_or_wrong_ratio_not_adjusted():
     t = ["2026-06-01", "2026-06-02"]
     s = {"t": t, "o": [100.0, 50.0], "h": [100.0, 50.0], "l": [100.0, 50.0], "c": [100.0, 50.0], "v": [1, 1]}
