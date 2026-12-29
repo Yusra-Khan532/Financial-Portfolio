@@ -139,15 +139,16 @@ function Tile({ to, label, value, sub, art, info, hide, on }: { to: FdId; label:
 export const useIndexCloses = (code: string) => useIndexClosesShared(code);   // task #748 rework: the chart's own query, asked once (lib/fdMarket)
 
 /** The money tile reads section 01's own figures and the alerts tile section 02's own counts, so a tile and its section never disagree. */
-export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean; /** the total of every holding */ total?: number | null;
+export type TileMoney = { /** task #660 (W1): shares, funds or ETFs are still on their way, so no total is shown */ adding?: boolean; today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean; /** the total of every holding */ total?: number | null;
   /** the prices were asked for and did not come (a refusal, a server fault) */ failed?: boolean;
   /** the funds' NAV date ("14 Dec"), for the i */ navOn?: string | null;
   /** section 01's list that could not be loaded ("Your mutual funds could not be loaded"); the total waits for it */ missing?: string | null };
 /** `month`: alert groups this month (one per stock and kind, U-18: the same count as section 02). */
-export type TileAlerts = { nNew: number; own: number; month: number; ready: boolean; failed?: boolean };
+export type TileAlerts = { /** task #660 (W7): the unread notices, the bell's and the Alerts page's own count */ unread: number; own: number; month: number; ready: boolean; failed?: boolean };
 /** "43 of your 114 shares are up · total ₹2,03,16,326"; the reason when nothing is known. */
 export function moneySub(m: TileMoney): string {
   if (m.missing) return m.missing;
+  if (m.adding) return "Adding up…";
   if (!m.shares) return m.today != null ? "Your funds and ETFs" : "Add your investments to see this";
   if (!m.known) return m.loading ? "Loading prices…" : m.failed ? "Prices could not be loaded just now" : "No price for your shares yet";
   const base = `${m.rose} of your ${m.shares} ${m.shares === 1 ? "share is" : "shares are"} up`;
@@ -190,14 +191,15 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   const n50 = idx.data?.items?.find((r) => r.code === "NIF50");
   const asOf = n50?.date ?? idx.data?.asOf ?? null, live = isLive(idx.data, n50);   // task #748 rework: yesterday's close is never labelled live
   const last = [...(closes || []).slice(-20).map((r) => r.c), ...(n50?.close != null && live ? [n50.close] : [])];
+  // task #660 (W6): the feed holds notices (a filing, a board meeting, a press release), not companies that reported, so the whole market's count says so
   // 4. results today (yours first, then the whole market) and IPOs closing today
   const todayRes = (list: typeof res.data) => (list || []).filter((i) => i.date === today);
-  const mineRes = todayRes(res.data), anyRes = todayRes(resAll.data);
+  const mineRes = todayRes(res.data).filter((i, k, l) => l.findIndex((x) => (x.symbol || x.company) === (i.symbol || i.company)) === k), anyRes = todayRes(resAll.data);
   const open = (ipos || []).filter((i) => i.status === "open"), closing = open.filter((i) => i.closeDate === today);
   const resValue = mineRes.length ? `${mineRes.length} of your ${mineRes.length === 1 ? "companies reports" : "companies report"} today` : closing.length ? `IPO closing today: ${closing.length}`
-    : open.length ? `IPO open now: ${open.length}` : anyRes.length ? `${anyRes.length} results today` : ipos && res.data && resAll.data ? "No results or IPO today" : MINUS;   // "none" only once every answer is in
+    : open.length ? `IPO open now: ${open.length}` : anyRes.length ? `${anyRes.length} ${anyRes.length === 1 ? "notice" : "notices"} about results` : ipos && res.data && resAll.data ? "No results or IPO today" : MINUS;   // "none" only once every answer is in
   const resSub = !res.data ? (res.isError ? <span className="ls-note ls-failed" role="alert">Results could not be loaded just now. <RetryButton retry={askResults} status={false} /></span> : <Waiting as="span" retry={askResults}>Loading results…</Waiting>) : mineRes.length ? mineRes.slice(0, 2).map(who).join(" · ") + (mineRes.length > 2 ? ` · ${mineRes.length - 2} more` : "")
-    : follow.length ? "No results from your stocks today" : anyRes.length ? `${anyRes.length} in the whole market` : "No results today";
+    : follow.length ? "No results from your stocks today" : anyRes.length ? `${anyRes.length} ${anyRes.length === 1 ? "notice" : "notices"} about results in the whole market` : "No results today";
   // 5. FII and DII on the latest day with a figure, how long each has bought or sold, and the last 12 sessions of FII
   const l = f?.latest, rf = f?.streaks?.fii, rd = f?.streaks?.dii, bars = (f?.days || []).slice(-12).map((d) => d.fii?.net ?? 0);
   const run = (r: typeof rf, who: string) => r && r.side !== "flat" && r.days ? `${who} ${r.side === "buying" ? "bought" : "sold"} for ${r.days} ${r.days === 1 ? "day" : "days"}` : null;
@@ -206,12 +208,12 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
     <div className="fd-brief-w">
       <span className="fd-bh">Today in five figures</span>
       <nav className="fd-brief" id="fd-five" aria-label="Today in five figures">
-        {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={m.loading && moneySub(m) === "Loading prices…" ? <Waiting as="span">Loading prices…</Waiting> : moneySub(m)}
+        {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={m.adding && !m.missing ? <Waiting as="span">Adding up…</Waiting> : m.loading && moneySub(m) === "Loading prices…" ? <Waiting as="span">Loading prices…</Waiting> : moneySub(m)}
           info={<FdInfo about="Your money today" text={`Shares and ETFs at live prices; funds at the NAV of ${m.navOn ?? "their latest day"}.`} />} />}
         {shown("market") && <Tile to="market" on={onGo} label={live ? "Nifty 50 · live" : `Nifty 50${asOf ? " · close of " + dm(asOf) : ""}`} art={<Spark v={last} />}
           value={n50?.close != null ? <>{nf(n50.close, 2)} <small className={tone(n50.changePct)}>{pct(n50.changePct)}</small></> : MINUS}
           sub={breadth ? <>Whole market: {breadth.up.toLocaleString("en-IN")} up · {breadth.dn.toLocaleString("en-IN")} down</> : idx.isLoading ? <Waiting as="span" retry={() => idx.refetch()}>Loading…</Waiting> : "Not in today's index feed"} />}
-        {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={al.ready && !al.failed ? `${al.nNew} new` : MINUS}
+        {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={al.ready && !al.failed ? `${al.unread} unread` : MINUS}
           sub={!al.ready ? <Waiting as="span">Loading…</Waiting> : al.failed ? "Could not be loaded" : `${al.month} this month · ${al.own} set by you`} />}
         {shown("news") && <Tile to="news" on={onGo} label="Results and IPO" value={resValue} sub={resSub} />}
         {shown("flows") && <Tile to="flows" on={onGo} label={`FII · DII${l ? " · " + dm(l.d) : ""}`} art={<Bars v={bars} />}
