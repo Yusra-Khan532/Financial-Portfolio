@@ -30,16 +30,21 @@ def test_another_wording_reaches_its_row(q, row):
 
 @pytest.mark.parametrize("q", [
     "What is the difference between CAGR and absolute return?",    # never the XIRR row: CAGR is another measure
-    "What is the lock-in period in an IPO?",                       # never the PE block-sale row
     "How much tax do I pay on short-term gains?",                  # the long-term row does not state the short-term rate
     "What is the 10-year bond yield now?",                         # India's: never the US row
     "How many fund houses are there?",                             # never the folio row
     "How many folios do I have?",                                  # one member's own: no row
     "Which stock should I buy?",                                   # advice: no row
-    "Does a high dividend yield mean a good stock?",
 ])
 def test_near_misses_find_no_row(q):
     assert askedas.find(q) is None
+
+
+@pytest.mark.parametrize("q, row", [("What is the lock-in period in an IPO?", "How long are shares locked in after an IPO?"),   # never the
+                                    ("Does a high dividend yield mean a good stock?",                                         # PE block sale
+                                     "Does a high dividend yield make a share a sound purchase?")])                           # batch 18's row
+def test_rows_written_since_reach_their_own_and_no_near_one(q, row):
+    assert askedas.find(q)[1] == row
 
 
 @pytest.mark.parametrize("q", ["What is a demat account?", "What is an ELSS fund?", "What is a rights issue?", "What is free cash flow?"])
@@ -75,3 +80,42 @@ def test_advice_a_page_pointed_at_a_next_date_a_held_row_and_a_part_left_over_st
 
 def test_a_question_that_is_one_part_of_a_row_word_for_word_stays_for_the_part_rules():
     assert askedas.asked_as("How does an iron condor work?") == "How does an iron condor work?"
+
+
+@pytest.mark.parametrize("q, row", [("Why was my order not executed?", "Why didn't my order get executed?"),
+                                    ("What is the retail portion in an IPO?", "What is the retail quota in an IPO?"),
+                                    ("What happens to my shares in a merger?", "What happens to shareholders in a merger?"),
+                                    ("What is CPI inflation now?", "What is CPI inflation?"),
+                                    ("What is a share split?", "What is Stock split?")])
+def test_batch_19_routing_and_the_second_source_reach_their_rows(q, row):
+    assert askedas.asked_as(q) == row
+
+
+@pytest.mark.parametrize("q", ["What is tax?", "What is an offer?", "What is interest?", "What is the Nifty at?",
+                               "Why is the stock market down today?", "Does it pay a dividend?", "What did the management say about demand?",
+                               "What is the dividend yield of the Nifty 50?", "What are my contingent liabilities?"])
+def test_the_second_source_never_meets_an_everyday_alias_a_page_s_own_question_or_a_question_pointed_at(q):
+    assert askedas.asked_as(q) == q
+
+
+def test_a_pack_row_stands_alone_only_when_whole_and_naming_its_page():
+    assert askedas._stands_alone("How many banks are in Nifty Bank?")
+    assert not askedas._stands_alone("Why so high?") and not askedas._stands_alone("What P/E do these companies trade at?")
+    assert askedas._alias_kept("STT") and askedas._alias_kept("share split") and not askedas._alias_kept("tax")
+    assert not askedas._whole("Simple interest") and askedas._whole("Goodwill")
+
+
+@pytest.mark.parametrize("q, own", [("What happens to my shares in a merger?", None), ("How are my shares taxed?", None),
+                                    ("How do my shares get split in a bonus issue?", None),
+                                    ("How are my shares doing?", "portfolio"), ("What happened to my portfolio today?", "portfolio"),
+                                    ("How much are my shares worth?", "portfolio"), ("How are my stocks performing?", "portfolio")])
+def test_my_shares_in_a_general_question_is_any_holder_s_and_the_member_s_own_list_stays_own(q, own, monkeypatch):
+    from finlit.ask import ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    assert ladder.my_ask(q) == own
+
+
+def test_switch_off_my_shares_stays_as_main(monkeypatch):
+    from finlit.ask import ladder
+    monkeypatch.setenv("ASK_EXPLAIN", "off")
+    assert ladder.my_ask("How are my shares taxed?") == "portfolio"

@@ -119,6 +119,91 @@ def _answers() -> Dict[Tuple[str, str], str]:
     return out
 
 
+GLOSSARY = "glossary"
+_SECOND: set = set()                                  # (page, row) of the second source, filled with the index
+
+
+@lru_cache(maxsize=1)
+def _second_source() -> Tuple[Tuple[str, str, Tuple[str, ...], str], ...]:
+    """((page, row question, its texts, its answer), ...): the Learn pack's own FAQ rows, each by its question; and every Glossary term and
+    alias as "What is <term>?" and "What does <term> mean?", whose row is "What is <term>?" (the Glossary's meaning answers it)."""
+    out = []
+    try:
+        from .ladder import _pack_faqs
+        for f in _pack_faqs():
+            if f[3] and _stands_alone(_norm(f[3])) and stems(_norm(f[3])) & stems(str(f[0])):    # it names its page's subject
+                out.append((str(f[0]), _norm(f[3]), (_norm(f[3]),), _norm(f[4])))
+    except Exception:
+        pass
+    try:
+        from .cards import glossary_index
+        done = set()
+        for t in glossary_index().values():
+            term = _norm(t.get("term"))
+            if not term or term.lower() in done:
+                continue
+            done.add(term.lower())
+            names = [n for n in [term, *(_norm(a) for a in t.get("aliases") or [] if _alias_kept(_norm(a)))] if _whole(n)]
+            texts = tuple(x for n in names for x in (f"What is {n}?", f"What does {n} mean?"))
+            answer = " ".join(_norm(t.get(k)) for k in ("meaning", "why", "how"))
+            out.append((GLOSSARY, f"What is {term}?", texts, answer))
+    except Exception:
+        pass
+    return tuple(out)
+
+
+_PAGE_WORDS = re.compile(r"\b(?:here|these|those|them|they|it|its|this|that|there|so|such|their|he|she|his|her|you|your|we|our)\b", re.I)
+
+
+def _stands_alone(question: str) -> bool:
+    """Whether a pack row's question is whole without its page: four words or more, none pointing back at the page ("Why so high?",
+    "Which companies are here?", "What P/E do these companies trade at?")."""
+    return len(question.split()) >= 4 and not _PAGE_WORDS.search(question)
+
+
+@lru_cache(maxsize=1)
+def _listed_wordings() -> Dict[str, Tuple[str, str]]:
+    """Each wording the asked-as file lists, word for word, with its (page, row)."""
+    out: Dict[str, Tuple[str, str]] = {}
+    for page, row, text, _ in index()[0]:
+        if (page, row) not in _SECOND and text != row:
+            out.setdefault(_norm(text).lower(), (page, row))
+    return out
+
+
+def _listed(question: str, got: Optional[Tuple[str, str]]) -> bool:
+    """Whether the asked-as file lists this very question under the row found: its choice stands over another page's row asking the same
+    ("What is the difference between an NBFC and a bank?", listed under B49 and a sector page's own question too)."""
+    return bool(got) and _listed_wordings().get(_norm(question).lower()) == tuple(got)
+
+
+def _alias_kept(alias: str) -> bool:
+    """An alias of two words or more, or an acronym in capitals; one everyday word ("tax", "offer", "delisting") names too much."""
+    words = alias.split()
+    return len(words) > 1 or (len(alias) > 1 and alias.isupper())
+
+
+def _whole(name: str) -> bool:
+    """Whether a name keeps a stem for each of its first two words ("Simple interest", "Nifty IT" lose one to the common words, and would
+    be met by "interest" or "Nifty" alone)."""
+    return len(stems(name)) >= min(2, len(re.findall(r"[A-Za-z0-9]+", name.split("(")[0])))
+
+
+@lru_cache(maxsize=1)
+def _answer_of() -> Dict[Tuple[str, str], str]:
+    return {**{(p, _norm(r)): a for p, r, _, a in _second_source()}, **_answers()}
+
+
+_MEANING_ASKED = re.compile(r"^(?:what(?:'s| is| are)\b|what does\b.{1,80}\bmean\b|meaning of\b)", re.I)
+_POINTED = re.compile(r"\b(?:my|our|this|these|its|their|now|today|latest|right now|at present)\b|\b(?:the|this|that) [a-z]+'s\b", re.I)
+
+
+def _meaning_asked(question: str) -> bool:
+    """Whether a question asks what a thing is, of nothing pointed at and not as of now: the Glossary source's questions."""
+    q = _norm(question)
+    return bool(_MEANING_ASKED.search(q)) and not _POINTED.search(q)
+
+
 @lru_cache(maxsize=1)
 def index() -> Tuple[Tuple[Tuple[str, str, str, FrozenSet[str]], ...], Dict[str, float]]:
     """((page, row question, text, stems), ...) for each row's question and wordings, and each stem's weight. Empty without the file."""
@@ -127,12 +212,23 @@ def index() -> Tuple[Tuple[Tuple[str, str, str, FrozenSet[str]], ...], Dict[str,
     except (OSError, ValueError):
         return (), {}
     entries = []
+    seen = set()
     for page, rows in sorted(asked.items()):
         for row, wordings in rows.items():
+            seen.add(_norm(row).lower())
             for text in [row, *wordings]:
                 st = stems(text)
                 if st:
                     entries.append((page, row, text, st))
+    for page, row, texts, _ in _second_source():          # the second, equal source (the coordinator, 29 Dec 2026, 16:16 IST)
+        if _norm(row).lower() in seen:
+            continue
+        seen.add(_norm(row).lower())
+        _SECOND.add((page, row))
+        for text in texts:
+            st = stems(text)
+            if st:
+                entries.append((page, row, text, st))
     n = len(entries) or 1
     df: Dict[str, int] = {}
     for *_, st in entries:
@@ -161,11 +257,21 @@ def scored(question: str) -> List[Tuple[float, str, str, str]]:
     if not q or not entries:
         return []
     best: Dict[Tuple[str, str], Tuple[float, str]] = {}
+    meaning_asked = _meaning_asked(question)
+    pointed = bool(_PAGE_WORDS.search(_norm(question)))
     for page, row, text, st in entries:
+        if page == GLOSSARY and not meaning_asked:
+            continue                                  # the Glossary answers what a thing is, asked of nothing pointed at, not now
+        second = (page, row) in _SECOND
+        if second and pointed:
+            continue                                  # "Does it pay a dividend?": a page's own question, not a pack row's
         both = q & st
         if not both:
             continue
         s = min(_cover(both, q, weight), _cover(both, st, weight))
+        if second and s < 1.0:
+            continue                                  # the second source is met only word for word in stems: a pack row's answer speaks of its
+                                                      # page, a Glossary alias of its term (held out, near ones there went wrong)
         if s > best.get((page, row), (-1.0, ""))[0]:
             best[(page, row)] = (s, text)
     return sorted(((s, p, r, t) for (p, r), (s, t) in best.items()), key=lambda x: (-x[0], x[1], x[2]))
@@ -174,7 +280,7 @@ def scored(question: str) -> List[Tuple[float, str, str, str]]:
 def _left_over(question: str, page: str, row: str, text: str) -> bool:
     """Whether a word that changes the meaning is left over on either side (the module's note)."""
     q, t = stems(question), stems(text)
-    said = stems(_answers().get((page, _norm(row)), "")) | stems(row)
+    said = stems(_answer_of().get((page, _norm(row)), "")) | stems(row)
     asked_more = _meaning_words(q - t, _caps(question)) - said
     if asked_more:
         return True
@@ -191,7 +297,10 @@ def find(question: str) -> Optional[Tuple[str, str]]:
     second = ranked[1][0] if len(ranked) > 1 else 0.0
     if top[0] >= 1.0 - 1e-9:
         if second >= 1.0 - 1e-9:
-            return None                                   # two rows say it word for word: not clear which
+            own = [r for r in ranked if r[0] >= 1.0 - 1e-9 and (r[1], r[2]) not in _SECOND]
+            if len(own) != 1:
+                return None                               # two rows say it word for word: not clear which
+            top = own[0]                                  # the asked-as file's own row before a Glossary term or pack row saying the same
     elif top[0] < ACCEPT or top[0] - second < MARGIN:
         return None
     if _left_over(question, top[1], top[2], top[3]):
@@ -236,11 +345,11 @@ def asked_as(question: str) -> str:
         got = find(q)
         held = row_answer(q)
         from .ladder import faq_question_of
-        if held and (not got or faq_question_of(next((x for x in held if x.startswith("- ")), "")) != got[1]):
+        if held and (not got or faq_question_of(next((x for x in held if x.startswith("- ")), "")) != got[1]) and not _listed(q, got):
             return q                                  # #2900's own rules reach another held row for this wording: it stands
         if got and any(_norm(x).lower().rstrip("?") == _norm(q).lower().rstrip("?") for x in _parts(got[1])):
             return q                                  # the question is one part of the row, word for word: the part rules answer it
-        if got:
+        if got and got[0] != GLOSSARY:
             from .ladder import _faq_rows
             if not _faq_rows(lambda x, r=" ".join(got[1].split()).lower(): " ".join(x.split()).lower() == r):
                 return q                              # the row must be one the pack serves

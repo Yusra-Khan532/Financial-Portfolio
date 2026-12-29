@@ -2364,12 +2364,30 @@ MY_PLAN_LINE = ("- Your Equity portfolio and watchlists on FinLit are part of th
                 "are not read for this account (finlitventures.com/pricing).")
 
 
+# The coordinator (29 Dec 2026, 16:16 IST, 3): "my shares" in a "what happens / how / can I" question with no company and no word for the
+# member's own list is any holder's shares, never the portfolio. "How are my shares doing?" and "What happened to my portfolio today?" stay own.
+_GENERAL_MINE = re.compile(r"^(?:what happens\b|how (?:do|does|is|are|will|would|can)\b|can i\b)", re.I)
+_MINE_STATE = re.compile(r"\b(?:portfolio|holdings?|watch ?lists?|doing|today|now|performing|perform|worth|value|total|show|list|how many|"
+                         r"how much|did|happened|this (?:week|month|year))\b", re.I)
+
+
+def general_mine(question: str) -> bool:
+    """Whether "my shares" is any holder's: a what-happens, how or can-I question that names no company and no state of the member's own
+    list. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _GENERAL_MINE.search(q) or _MINE_STATE.search(q):
+        return False
+    return not any(w[:1].isupper() for w in re.findall(r"[A-Za-z][\w&'.-]*", q)[1:] if w != "I")
+
+
 def my_ask(question: str) -> Optional[str]:
     """"portfolio" or "watchlist" for a question about the member's own saved list as it stands; None for a hypothetical, advice, a verdict
     or a measure another rung answers. Pure: tested."""
     q = " ".join((question or "")[:300].split())
     if _MY_NOT.search(q):
         return None
+    if branch_rules() and general_mine(q):
+        return None                                   # "What happens to my shares in a merger?": any holder's shares (#2923)
     if _MY_WATCH.search(q):
         return "watchlist"
     return "portfolio" if _MY_PORTFOLIO.search(q) else None
