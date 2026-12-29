@@ -1,0 +1,529 @@
+{
+ "rows": [
+  {
+   "id": "BGD-02",
+   "home": "B58",
+   "q": "Is gold a good hedge against inflation?",
+   "alt": [
+    "Does gold protect against inflation?",
+    "Is gold a hedge against inflation in India?",
+    "Does gold beat inflation?"
+   ],
+   "facts": [
+    "not tied to inflation",
+    "moves with interest rates, the rupee and investors' fears",
+    "earns no interest or dividend",
+    "held nowhere on FinLit"
+   ],
+   "first": "Gold is often called a hedge against inflation, keeping its value when money buys less, but its price is not tied to inflation: it is set by trading in world markets, in dollars, and moves with interest rates, the rupee and investors' fears."
+  },
+  {
+   "id": "BGD-04",
+   "home": "B98",
+   "q": "Why do bank shares matter so much in the Nifty 50?",
+   "alt": [
+    "Why do banks have such a big weight in the Nifty?",
+    "Why does the Nifty move with bank stocks?",
+    "Why are banks so important in the Nifty 50?"
+   ],
+   "facts": [
+    "market value of its shares available for trading",
+    "39.2% at 30 Nov 2026",
+    "banks, other lenders and insurers",
+    "carries the same weights"
+   ],
+   "first": "Bank shares matter so much in the Nifty 50 because the index weights each company by the market value of its shares available for trading, and India's largest banks are among its most valuable companies, so their prices move the index more than most."
+  },
+  {
+   "id": "BGD-05",
+   "home": "B42",
+   "q": "How does the RBI control inflation?",
+   "alt": [
+    "What does the RBI do to control inflation?",
+    "How does the RBI bring down inflation?",
+    "How does the repo rate control inflation?"
+   ],
+   "facts": [
+    "through the repo rate",
+    "only in part and with a delay",
+    "cash reserve ratio",
+    "4% target"
+   ],
+   "first": "The RBI controls inflation mainly through the repo rate, the rate at which it lends to banks: raising it makes loans dearer, which slows borrowing and spending and so eases price rises, and cutting it does the reverse."
+  },
+  {
+   "id": "BGD-09",
+   "home": "B91",
+   "q": "What is the minimum amount for a SIP?",
+   "alt": [
+    "How much money do I need to start a SIP?",
+    "What is the lowest SIP amount allowed?",
+    "Can I start a SIP with a small amount?"
+   ],
+   "facts": [
+    "No single minimum applies to every SIP",
+    "held nowhere on FinLit",
+    "scheme's information document",
+    "SIP calculator"
+   ],
+   "first": "No single minimum applies to every SIP: each mutual fund scheme sets its own smallest instalment in its scheme documents, and the minimum for any one scheme is held nowhere on FinLit."
+  },
+  {
+   "id": "BGD-10",
+   "home": "B93",
+   "q": "Why does a share price fall after a dividend?",
+   "alt": [
+    "Why does the price drop when a dividend is paid?",
+    "Why do shares fall after the dividend is paid?",
+    "Does a share price go down after a dividend?"
+   ],
+   "facts": [
+    "on the ex-date",
+    "cash that leaves the company",
+    "near ₹490",
+    "seldom exactly the dividend"
+   ],
+   "first": "A share price falls by about the dividend on the ex-date because from that day a buyer no longer gets the dividend, cash that leaves the company, so each share is worth that much less."
+  },
+  {
+   "id": "BGD-11",
+   "home": "B100",
+   "q": "What is a good ROE?",
+   "alt": [
+    "Is a 15% ROE good?",
+    "What ROE is considered good?",
+    "What is a healthy return on equity?"
+   ],
+   "facts": [
+    "No single ROE is good for every company",
+    "heavy borrowing, which shrinks equity",
+    "read with debt to equity",
+    "DuPont breakdown"
+   ],
+   "first": "No single ROE is good for every company: return on equity, net profit as a share of the shareholders' money, is read against the company's own past and against others in its industry, since banks, software firms and power utilities earn very different returns."
+  },
+  {
+   "id": "BGD-12",
+   "home": "B98",
+   "q": "Are DIIs net buyers or net sellers now?",
+   "alt": [
+    "Are domestic institutional investors net buyers?",
+    "Are DIIs buying or selling Indian stocks?",
+    "Are DIIs net sellers this week?"
+   ],
+   "facts": [
+    "FII and DII flows page, free on every plan",
+    "provisional net figures from NSDL and the exchanges",
+    "streaks, each run of days in one direction"
+   ],
+   "first": "Whether domestic institutions, mainly mutual funds, insurers, banks and pension funds, are net buyers or sellers is shown day by day on FinLit's FII and DII flows page, free on every plan, as provisional net figures from NSDL and the exchanges."
+  },
+  {
+   "id": "BGD-13",
+   "home": "B99",
+   "q": "What is the difference between trading and investing?",
+   "alt": [
+    "Is trading different from investing?",
+    "Trading vs investing: what is the difference?",
+    "What is the difference between a trader and an investor?"
+   ],
+   "facts": [
+    "from minutes to weeks",
+    "losses can exceed the money put in",
+    "taxed at 20%",
+    "₹1.25 lakh a year"
+   ],
+   "first": "Trading is buying and selling shares or contracts over short periods, from minutes to weeks, to gain from price moves, while investing is putting money into shares or funds for years, to share in businesses' growing profits and dividends."
+  },
+  {
+   "id": "BGD-16",
+   "home": "B99",
+   "q": "Can I lose all my money in shares?",
+   "alt": [
+    "Can you lose everything in the stock market?",
+    "Can I lose everything I put into shares?",
+    "Can I lose more than I invest in shares?"
+   ],
+   "facts": [
+    "fall to zero",
+    "not liable for the company's debts",
+    "many companies seldom fail together",
+    "can lose more than the money put in"
+   ],
+   "first": "Yes: a share can fall to zero if its company fails, so money in one company's shares can be lost in full, but shares paid for in full cannot lose more than was paid, since a shareholder is not liable for the company's debts."
+  },
+  {
+   "id": "BGD-17",
+   "home": "B93",
+   "q": "What happens to my shares if my broker shuts down?",
+   "alt": [
+    "Are my shares safe if my broker goes bankrupt?",
+    "What happens to my demat shares if the broker closes?",
+    "Is my demat account safe if the broker fails?"
+   ],
+   "facts": [
+    "own demat account with a depository",
+    "not yet passed on",
+    "held nowhere on FinLit",
+    "SCORES"
+   ],
+   "first": "Shares bought through a broker are kept in the investor's own demat account with a depository, not with the broker, so if a broker shuts down, closes or goes bankrupt, they stay the investor's and can be moved to another broker or depository participant."
+  },
+  {
+   "id": "BGD-18",
+   "home": "B91",
+   "q": "How are mutual funds taxed?",
+   "alt": [
+    "What is the tax on mutual fund returns?",
+    "How is tax calculated on mutual funds in India?",
+    "Do I pay tax on mutual fund gains?"
+   ],
+   "facts": [
+    "taxed when units are redeemed",
+    "bought from 1 April 2023, at slab rates",
+    "₹9,375 at 12.5% before cess",
+    "counts as a redemption"
+   ],
+   "first": "Mutual fund gains are taxed when units are redeemed: equity fund gains like listed shares', 20% within 12 months and 12.5% after on gains above ₹1.25 lakh a year, and debt fund gains, for units bought from 1 April 2023, at slab rates."
+  },
+  {
+   "id": "BGD-22",
+   "home": "B100",
+   "q": "What is a good profit margin?",
+   "alt": [
+    "What net profit margin is considered good?",
+    "Is a 10% profit margin good?",
+    "What is a healthy profit margin for a company?"
+   ],
+   "facts": [
+    "No single profit margin is good for every company",
+    "net margin of 7.5%",
+    "Operating margin, before interest and tax"
+   ],
+   "first": "No single profit margin is good for every company: net profit margin, net profit as a share of revenue, differs widely by industry and is read against the company's own past and its peers."
+  },
+  {
+   "id": "BGD-23",
+   "home": "B78",
+   "q": "Is a company with high debt risky?",
+   "alt": [
+    "Is high debt bad for a company?",
+    "Should I worry if a company has a lot of debt?",
+    "Why is a highly indebted company risky?"
+   ],
+   "facts": [
+    "though not doomed",
+    "interest must be paid whatever profits do",
+    "regulated fees",
+    "interest coverage"
+   ],
+   "first": "High debt, a lot of borrowing against what a company earns, makes it riskier, though not doomed: interest must be paid whatever profits do, so a fall in earnings hits shareholders harder and, if cash runs short, lenders can force asset sales or a restructuring."
+  },
+  {
+   "id": "BGD-24",
+   "home": "B42",
+   "q": "What does a rate rise do to share prices?",
+   "alt": [
+    "Do share prices fall when interest rates rise?",
+    "Do shares fall when the RBI raises rates?",
+    "Why do share prices fall when interest rates rise?"
+   ],
+   "facts": [
+    "tends to weigh on share prices",
+    "may already be in prices",
+    "property developers and car makers",
+    "Bank shares can go either way"
+   ],
+   "first": "A rate rise tends to weigh on share prices: it makes borrowing dearer for companies and their customers, which can slow profits, and it raises the return on deposits and bonds, so investors pay less for each rupee of future company profit."
+  },
+  {
+   "id": "BGD-25",
+   "home": "B87",
+   "q": "What does a falling rupee mean for exporters and importers?",
+   "alt": [
+    "How does rupee depreciation affect exporters?",
+    "Who gains when the rupee falls?",
+    "Does a weak rupee help exporters?"
+   ],
+   "facts": [
+    "helps exporters and hurts importers",
+    "₹8.8 crore instead of ₹8.5 crore",
+    "forward contracts"
+   ],
+   "first": "A falling rupee, its depreciation against the dollar, helps exporters and hurts importers: each dollar earned abroad turns into more rupees, while each dollar paid for imports costs more rupees."
+  },
+  {
+   "id": "BGD-26",
+   "home": "B72",
+   "q": "What is a recession, and is India in one?",
+   "alt": [
+    "Is India in a recession?",
+    "What does recession mean?",
+    "Is the Indian economy in recession?"
+   ],
+   "facts": [
+    "two quarters in a row of shrinking real GDP",
+    "7.9% in Jul–Sep 2026",
+    "30 Nov 2026",
+    "slowdown, not a recession"
+   ],
+   "first": "A recession is a fall in an economy's output, often taken as two quarters in a row of shrinking real GDP, and India is not in one: its real GDP grew 7.9% in Jul–Sep 2026 from a year earlier (MoSPI, 30 Nov 2026)."
+  },
+  {
+   "id": "BGD-28",
+   "home": "B93",
+   "q": "What does it mean when promoters reduce their stake?",
+   "alt": [
+    "What does it mean when promoters are selling shares?",
+    "Is promoter selling a bad sign?",
+    "Why do promoters cut their holding?"
+   ],
+   "facts": [
+    "sold some shares",
+    "minimum public shareholding rule",
+    "invokes pledged shares",
+    "under Ownership"
+   ],
+   "first": "When promoters reduce their stake, the founders or controlling group have sold some shares, which can signal less faith in the business but often has other reasons: repaying loans, funding other ventures, meeting the minimum public shareholding rule, or family planning."
+  },
+  {
+   "id": "BGD-30",
+   "home": "B98",
+   "q": "Is there a better time of day to purchase shares?",
+   "alt": [
+    "What time of day is good to purchase shares?",
+    "Is the morning or the afternoon better for purchasing shares?",
+    "Does the time of day matter when purchasing a share?"
+   ],
+   "facts": [
+    "No time of day can be known in advance",
+    "limit order",
+    "held nowhere on FinLit"
+   ],
+   "first": "No time of day can be known in advance to give a lower price: a share's price at any moment is set by the orders then waiting on the exchange, and news about the company or the market can arrive at any hour."
+  },
+  {
+   "id": "BGD-32",
+   "home": "B91",
+   "q": "What is the difference between active and passive funds?",
+   "alt": [
+    "Active vs passive mutual funds: what is the difference?",
+    "What is a passive fund?",
+    "Is an index fund active or passive?"
+   ],
+   "facts": [
+    "copies an index",
+    "higher expense ratios",
+    "tracking error"
+   ],
+   "first": "An active fund's manager picks the shares or bonds to try to do better than an index, while a passive fund, an index fund or ETF, copies an index, so it costs less to run and its return stays close to the index's, less costs."
+  },
+  {
+   "id": "BGD-33",
+   "home": "B42",
+   "q": "Which sectors gain when rates fall?",
+   "alt": [
+    "Which sectors do well when interest rates fall?",
+    "Which stocks benefit from rate cuts?",
+    "Who gains from an RBI rate cut?"
+   ],
+   "facts": [
+    "property developers",
+    "car and two-wheeler makers",
+    "Banks can lose as well as gain",
+    "makes no forecast"
+   ],
+   "first": "Sectors whose costs or customers depend on borrowing are the ones usually said to gain when rates fall: property developers, car and two-wheeler makers, lenders such as NBFCs whose borrowers repay more easily, and companies carrying heavy debt."
+  },
+  {
+   "id": "BGD-34",
+   "home": "B98",
+   "q": "Why do some good companies' shares fall after good results?",
+   "alt": [
+    "Why did the share fall despite good results?",
+    "Why do stocks drop after strong earnings?",
+    "Why does a share price fall after good quarterly results?"
+   ],
+   "facts": [
+    "already reflected what investors expected",
+    "taking profits",
+    "expected future profits"
+   ],
+   "first": "Shares of a company with good results can still fall because the price already reflected what investors expected: if profits came in below those hopes, or the outlook given for the coming quarters disappointed, the price can drop even though the results were strong."
+  },
+  {
+   "id": "BGD-35",
+   "home": "B63",
+   "q": "What is a safe withdrawal rate?",
+   "alt": [
+    "What withdrawal rate makes retirement money last?",
+    "How much can I withdraw each year from my retirement money?",
+    "What is the 4% withdrawal rule?"
+   ],
+   "facts": [
+    "raised each year with inflation",
+    "a lower rate lasts longer",
+    "₹4 lakh in the first year",
+    "held nowhere on FinLit",
+    "T+1 settlement"
+   ],
+   "first": "A safe withdrawal rate is the share of a retirement corpus that can be taken out in the first year, then raised each year with inflation, without the money running out over the years it must last."
+  },
+  {
+   "id": "BGD-36",
+   "home": "B64",
+   "q": "How does the monsoon affect the market?",
+   "alt": [
+    "How does the monsoon affect the stock market?",
+    "Why does the monsoon matter for Indian stocks?",
+    "Which stocks gain from a good monsoon?"
+   ],
+   "facts": [
+    "farm output and rural incomes",
+    "tractors, two-wheelers, fertilisers",
+    "the 2026 season"
+   ],
+   "first": "The monsoon affects the market mainly through farm output and rural incomes: a good one lifts harvests and rural spending, which helps makers of tractors, two-wheelers, fertilisers and everyday goods, while a weak one can raise food prices."
+  },
+  {
+   "id": "BGD-38",
+   "home": "B101",
+   "q": "What is a penny stock, and why is it risky?",
+   "alt": [
+    "What are penny stocks?",
+    "Why are penny stocks risky?",
+    "Are very low-priced shares cheap?"
+   ],
+   "facts": [
+    "informal name",
+    "easy to push around",
+    "A very low-priced share is not cheap for that reason",
+    "stock tips and SEBI's rules"
+   ],
+   "first": "A penny stock is an informal name for a very small company's share trading at a very low price; it is risky because few of its shares change hands, little is known about many such companies, and their prices are easy to push around."
+  },
+  {
+   "id": "BGD-40",
+   "home": "B100",
+   "q": "Why do share prices rise in the long run?",
+   "alt": [
+    "What makes a share go up in the long run?",
+    "Why do share prices go up over the long run?",
+    "What makes shares rise in value over the years?"
+   ],
+   "facts": [
+    "follows the company's profits",
+    "the price doubles",
+    "rises only 50%"
+   ],
+   "first": "Over the long run a share's price follows the company's profits: as earnings per share grow, the price tends to grow with them, while dividends add to the return and a change in the P/E investors will pay adds or takes away."
+  }
+ ],
+ "held": [
+  [
+   "1",
+   "How do I start investing in shares?",
+   "B98",
+   "How do I buy my first share: demat, trading account and broker?",
+   false
+  ],
+  [
+   "3",
+   "What is India's fiscal deficit now?",
+   "B17 (pack)",
+   "What is the fiscal deficit so far this year?",
+   false
+  ],
+  [
+   "6",
+   "How big is India's mutual fund industry?",
+   "B91",
+   "How many mutual fund folios are there in India?",
+   true
+  ],
+  [
+   "8",
+   "What is the Nifty's P/E, and is it high against its own past?",
+   "C01 (pack)",
+   "Is the Nifty 50 expensive?",
+   false
+  ],
+  [
+   "14",
+   "How many shares should a portfolio hold to be diversified?",
+   "B91",
+   "How many stocks do I need for diversification?",
+   false
+  ],
+  [
+   "15",
+   "What is the difference between large, mid and small caps?",
+   "B101",
+   "What counts as a small cap in India?",
+   false
+  ],
+  [
+   "19",
+   "What is the difference between a fixed deposit and a debt fund?",
+   "B91",
+   "What is a fixed deposit, and how is it different from a debt fund?",
+   false
+  ],
+  [
+   "20",
+   "Why does a share price change every second?",
+   "B98",
+   "What is the stock market, and how does a share price move?",
+   false
+  ],
+  [
+   "21",
+   "What is the difference between revenue and profit?",
+   "Glossary",
+   "Revenue (sales); Profit",
+   true
+  ],
+  [
+   "27",
+   "What is the difference between FIIs and DIIs?",
+   "Glossary",
+   "Foreign institutional investors (FII / FPI); Domestic institutional investors (DII)",
+   true
+  ],
+  [
+   "29",
+   "What happens to the price after a bonus issue or a split?",
+   "B93",
+   "What does the bonus issue or stock split mean for my holding?",
+   false
+  ],
+  [
+   "31",
+   "How do I read a balance sheet quickly?",
+   "B100",
+   "How do I read a balance sheet?",
+   true
+  ],
+  [
+   "37",
+   "What is the difference between a direct and a regular plan?",
+   "B91",
+   "What is the difference between direct and regular plans?",
+   true
+  ],
+  [
+   "39",
+   "How do IPO shares get allotted?",
+   "B93",
+   "How do I apply for an IPO through UPI, and how is allotment decided?",
+   false
+  ]
+ ],
+ "left_out": [
+  [
+   "7",
+   "How many companies are listed in India?",
+   "No open official count is held: the exchanges' own sites are closed to FinLit's fetcher, and no SEBI text read gives the number."
+  ]
+ ]
+}

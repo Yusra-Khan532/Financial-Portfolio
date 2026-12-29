@@ -32,7 +32,8 @@
  "questions": [
   "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?",
   "How will the monsoon affect food prices and rural demand?",
-  "Which data releases are due this week, and what is expected?"
+  "Which data releases are due this week, and what is expected?",
+  "How does the monsoon affect the market?"
  ],
  "ai_answers": [
   {
@@ -48,6 +49,11 @@
   {
    "q": "Which data releases are due this week, and what is expected?",
    "a": "FinLit's results calendar lists companies' results by date; FinLit gives no list of this week's data releases with their forecasts.",
+   "src": "From High-frequency indicators of demand, read together › Questions people ask · FinLit"
+  },
+  {
+   "q": "How does the monsoon affect the market?",
+   "a": "The monsoon affects the market mainly through farm output and rural incomes: a good one lifts harvests and rural spending, which helps makers of tractors, two-wheelers, fertilisers and everyday goods, while a weak one can raise food prices.",
    "src": "From High-frequency indicators of demand, read together › Questions people ask · FinLit"
   }
  ],
@@ -116,11 +122,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about high-frequency indicators of demand.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?</summary><div><p>In November 2026, most of them rose from a year earlier: gross GST collections 27.2% (against a weak November 2025), electricity use about 11%, petrol sales 9.71%, vehicle retail sales 21.23% and UPI payments 21%. Diesel sales fell 3.21%, after rising 11.69% in October. Two things flatter the year-on-year rises: GST's low base and Diwali falling on 8 Nov 2026 against 20 Oct 2025. FinLit does not hold e-way bill counts. The figures are from FinLit's Learn docs, each from GSTN, Grid-India, PPAC, FADA or NPCI, released 1–7 Dec 2026.</p></div></details><details class=\"kd-dd\"><summary>How will the monsoon affect food prices and rural demand?</summary><div><p>A weak monsoon cuts crop output, which lifts food prices and lowers farm incomes, and the 2026 monsoon was weak: 87% of the long-period average, with the first kharif foodgrain estimate 3.6% below last year's, FinLit's monsoon page shows (IMD; agriculture ministry). Kharif foodgrain output was first put at 167.14 million tonnes on 26 Nov 2026, with rice at 121.91 million tonnes. Food prices were already rising: the CPI's food and beverages group was up 8.64% in November 2026, FinLit's India macro page shows (MoSPI). Rural demand shows in tractor sales, which fell 39.68% in November at retail (FADA), and in two-wheeler sales and fertiliser use. Winter crops can make up part of the loss: reservoir levels and rabi sowing decide how much. What to watch: weekly rabi sowing, the second advance estimate early in 2027 and food prices in the monthly CPI.</p></div></details><details class=\"kd-dd\"><summary>Which data releases are due this week, and what is expected?</summary><div><p>FinLit's results calendar lists companies' results by date; FinLit gives no list of this week's data releases with their forecasts. The expected figure for a release is the forecast that analysts publish beforehand, and markets react to the gap between it and the actual number more than to the number itself. In India the regular releases include monthly CPI inflation and industrial production, quarterly GDP and the RBI's policy decisions; FinLit's India macro page shows each series' latest figure with its month. The high-frequency indicators in the rest of the answers come out between them. What to watch: the gap between each release and its forecast.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?</summary><div><p>In November 2026, most of them rose from a year earlier: gross GST collections 27.2% (against a weak November 2025), electricity use about 11%, petrol sales 9.71%, vehicle retail sales 21.23% and UPI payments 21%. Diesel sales fell 3.21%, after rising 11.69% in October. Two things flatter the year-on-year rises: GST's low base and Diwali falling on 8 Nov 2026 against 20 Oct 2025. FinLit does not hold e-way bill counts. The figures are from FinLit's Learn docs, each from GSTN, Grid-India, PPAC, FADA or NPCI, released 1–7 Dec 2026.</p></div></details><details class=\"kd-dd\"><summary>How will the monsoon affect food prices and rural demand?</summary><div><p>A weak monsoon cuts crop output, which lifts food prices and lowers farm incomes, and the 2026 monsoon was weak: 87% of the long-period average, with the first kharif foodgrain estimate 3.6% below last year's, FinLit's monsoon page shows (IMD; agriculture ministry). Kharif foodgrain output was first put at 167.14 million tonnes on 26 Nov 2026, with rice at 121.91 million tonnes. Food prices were already rising: the CPI's food and beverages group was up 8.64% in November 2026, FinLit's India macro page shows (MoSPI). Rural demand shows in tractor sales, which fell 39.68% in November at retail (FADA), and in two-wheeler sales and fertiliser use. Winter crops can make up part of the loss: reservoir levels and rabi sowing decide how much. What to watch: weekly rabi sowing, the second advance estimate early in 2027 and food prices in the monthly CPI.</p></div></details><details class=\"kd-dd\"><summary>Which data releases are due this week, and what is expected?</summary><div><p>FinLit's results calendar lists companies' results by date; FinLit gives no list of this week's data releases with their forecasts. The expected figure for a release is the forecast that analysts publish beforehand, and markets react to the gap between it and the actual number more than to the number itself. In India the regular releases include monthly CPI inflation and industrial production, quarterly GDP and the RBI's policy decisions; FinLit's India macro page shows each series' latest figure with its month. The high-frequency indicators in the rest of the answers come out between them. What to watch: the gap between each release and its forecast.</p></div></details><details class=\"kd-dd\"><summary>How does the monsoon affect the market?</summary><div><p>The monsoon affects the market mainly through farm output and rural incomes: a good one lifts harvests and rural spending, which helps makers of tractors, two-wheelers, fertilisers and everyday goods, while a weak one can raise food prices. This is why the monsoon matters for Indian stocks, though its effect on share prices is uneven and often comes early, as forecasts and rainfall figures are published through the season. The answer on the monsoon, food prices and rural demand gives the 2026 season.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 372
+   "words": 462
   },
   {
    "no": 6,
