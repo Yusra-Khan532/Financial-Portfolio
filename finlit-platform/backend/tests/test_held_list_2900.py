@@ -484,14 +484,22 @@ def test_a_glossary_term_s_full_name_reads_as_its_short_form_only_to_find_the_ro
 
 
 @pytest.mark.parametrize("q,first,second", [
-    ("How is EBITDA different from net profit?", "EBITDA:", "Net income (net profit, PAT):"),
-    ("How are ETFs different from mutual funds?", "ETF (exchange-traded fund):", "Mutual fund:"),
     ("What is the difference between T+0 and T+1?", "**What is T+0 settlement?**", "**What is T+1 settlement"),
+    ("How is an NRE account different from an NRO account?", "NRE account:", "NRO account:"),
 ])
 def test_a_difference_gives_both_meanings_side_by_side(monkeypatch, q, first, second):
     monkeypatch.setenv("ASK_EXPLAIN", "on")
     facts = [x for x in ladder.row_answer(q) if x.startswith("- ")]
     assert len(facts) == 2 and facts[0][2:].startswith(first) and facts[1][2:].startswith(second)
+
+
+@pytest.mark.parametrize("q", ["How is EBITDA different from net profit?", "How are ETFs different from mutual funds?"])
+def test_a_difference_a_row_of_its_own_answers_leads(monkeypatch, q):
+    """The coordinator (30 Dec 2026): these two were two meanings side by side; a Learn row now asks this very difference (#2931), and a
+    row of its own answering the difference is better than two meanings, so it leads. Pairs with no such row keep both meanings (above)."""
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    facts = [x for x in ladder.row_answer(q) if x.startswith("- ")]
+    assert facts and ladder.faq_question_of(facts[0]) == q
 
 
 def test_a_difference_never_takes_a_row_on_another_thing(monkeypatch):
