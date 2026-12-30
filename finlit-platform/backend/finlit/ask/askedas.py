@@ -371,13 +371,43 @@ def other_kind(question: str, row: str) -> bool:
     return bool(q - r) and bool(r - q)
 
 
+_SMALL_AMOUNT = re.compile(r"\b(?:small|little|low|tiny|any) (?:amount|sum|money|budget)\b|\bhow much (?:money )?(?:do i need|is needed)\b", re.I)
+_MONEY_GIVEN = re.compile(r"(?:\u20b9|\brs\.?|\binr)\s{0,2}\d|\b\d[\d,.]{0,9}\s{0,2}(?:k|rupees?|lakhs?|thousand|hundred|crores?)\b", re.I)
+_AMOUNT_WORD = re.compile(r"^(?:\d[\d,.]{0,9}k?|rupee|rupees|rs|inr|lakh|lakhs|thousand|hundred|crore|crores)$")
+
+
+def _harmless(question: str, row: str, left: FrozenSet[str]) -> FrozenSet[str]:
+    """The left-over words that change nothing (the coordinator, 30 Dec 2026, 12:09 IST, point 2): an amount of money where the row asks of a
+    small amount ("how do i start investing with 500 rupees a month" and "How do I start investing with a small amount?")."""
+    if _SMALL_AMOUNT.search(row) and _MONEY_GIVEN.search(question):
+        left = frozenset(w for w in left if not _AMOUNT_WORD.match(w))
+    return left
+
+
+def _list_mates(question: str, row: str, added: FrozenSet[str]) -> FrozenSet[str]:
+    """The words a row adds that are only the other items of its own list, one item of which is asked ("do i have to pay tax on dividends"
+    and "How are dividends, interest and F&O profits taxed?": interest and F&O profits are the list's other items): taken away (point 2)."""
+    items = [x for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", re.sub(r"\?$", "", row)) if x.strip()]
+    if len(items) < 3:
+        return added
+    q = stems(question)
+    hit = [i for i, x in enumerate(items) if stems(x) & q - _LIST_FRAME]
+    if not hit:
+        return added
+    mates = frozenset().union(*(stems(x) for i, x in enumerate(items) if i not in hit)) - q
+    return frozenset(w for w in added if w not in mates)
+
+
+_LIST_FRAME = frozenset({"how", "are", "is", "what", "the", "a", "an", "of", "do", "does", "tax", "taxed"})
+
+
 def _left_over(question: str, page: str, row: str, text: str) -> bool:
     """Whether a word that changes the meaning is left over on either side (the module's note)."""
     if other_kind(question, row) and other_kind(question, text):
         return True                                   # another kind of investment asked than the row's (point 1)
     q, t = stems(question), stems(text)
     said = stems(_answer_of().get((page, _norm(row)), "")) | stems(row)
-    asked_more = _meaning_words(q - t, _caps(question)) - said
+    asked_more = _harmless(question, row, _meaning_words(q - t, _caps(question)) - said)
     if asked_more:
         return True
     own = _norm(question).lower().rstrip("?") in {_norm(w).lower().rstrip("?") for w in [row, *_row_listed(page, row)]}
@@ -387,8 +417,8 @@ def _left_over(question: str, page: str, row: str, text: str) -> bool:
     counted = _COUNTED.search(question)
     if counted and not own and not stems(counted.group(1).split()[-1]) <= (t | stems(row)):
         return True                                   # "How many fund houses?" is not "How many folios?": the thing counted must be the row's
-    text_more = _meaning_words(t - q, frozenset()) - _COUNT        # the wording adding a measure, a sector, a country ("fiscal deficit and
-    return bool(text_more)                                           # interest rates" for "What is India's fiscal deficit?")
+    text_more = _list_mates(question, row, _meaning_words(t - q, frozenset()) - _COUNT)   # the wording adding a measure, a sector, a country
+    return bool(text_more)                                           # ("fiscal deficit and interest rates" for "What is India's fiscal deficit?")
 
 
 def find(question: str) -> Optional[Tuple[str, str]]:
@@ -470,6 +500,18 @@ def _opposite(question: str, page: str, row: str) -> bool:
     answer = (_answer_of().get((page, _norm(row))) or "") if page != GLOSSARY and not page.startswith(GLOSSARY + ":") else ""
     first = re.split(r"(?<=[.!?]) ", str(answer) + " ", maxsplit=1)[0]
     return _asked_direction(question, f"{row} {first}") is False
+
+
+_TRADE_SIDE = re.compile(r"\b(?:options?|calls?|puts?|futures?|f&o|derivatives?|short|position|premium|covered)\b", re.I)
+
+
+def _side_other(question: str, page: str, row: str) -> bool:
+    """The row's question and its answer's first sentence are of the other side of a trade only (ladder.side_opposite)."""
+    from .ladder import branch_rules, side_opposite
+    if not branch_rules() or not _TRADE_SIDE.search(question):
+        return False                                  # the side of a position: an option, a future or a short (never an order not filled)
+    answer = (_answer_of().get((page, _norm(row))) or "") if page != GLOSSARY and not page.startswith(GLOSSARY + ":") else ""
+    return side_opposite(question, f"{row} {re.split(r'(?<=[.!?]) ', str(answer) + ' ', maxsplit=1)[0]}")
 
 
 _ASKS_BY = re.compile(r"^\s{0,3}(why|how|what|when|where|which|who|can|could|is|are|does|do|should|will)\b", re.I)
@@ -615,8 +657,9 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
             return q                                  # a next date (#2900 o) or a page pointed at: as today
         got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
         asks = " ".join(p for p in _parts(q) if not _why_it_matters(p))   # "why should I care" asks the entry's own why, not advice
+        compared = bool(got and compare_sides(q) and _COMPARES.search(got[1]))   # "is X better than Y": the comparison, never which (point 3)
         if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not _HOW_COUNT.match(" ".join(q.split())) \
-                and not listed:
+                and not listed and not compared:
             return q                                  # advice (the advice guard's), unless the row itself asks it ("How long should money
                                                       # stay in shares?": its answer describes, batch 20 BHA-004)
         if (got and _MEANING_NOW.search(q) and not _MEANING_NOW.search(got[1]) and not _listed(q, got) and not _meaning_asked(q)
@@ -829,7 +872,7 @@ def _asked_left(question: str, page: str, row: str) -> bool:
     the row is not about."""
     q, t = stems(question), stems(row)
     said = stems(_answer_of().get((page, _norm(row)), "")) | t
-    if _meaning_words(q - t, _caps(question)) - said:
+    if _harmless(question, row, _meaning_words(q - t, _caps(question)) - said):
         return True
     when = _TIME_ASKED.search(question)
     if when and when.group(0).lower() not in row.lower():
@@ -850,8 +893,9 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     why_part = two and len(_parts(q)) > 1 and bool(_WHY_IT_MATTERS.match(_parts(q)[1])) and _meaning_asked(_parts(q)[0])
     glossary_ok = (why_part or not two) and _meaning_asked(q) and not re.search(r"\b(?:how)\b|^\s*why\b", q, re.I)
     rows = [r for r in rows or [] if r[0] != "glossary" or glossary_ok]
-    while rows and not _is_glossary(rows[0]) and other_kind(q, rows[0][2]):
-        rows = rows[1:]                               # a nearest row on another kind of investment is never it (point 1); rows below stay
+    while rows and not _is_glossary(rows[0]) and (other_kind(q, rows[0][2]) or _side_other(q, rows[0][1], rows[0][2])):
+        rows = rows[1:]                               # a nearest row on another kind of investment is never it (point 1), nor one saying only
+                                                      # the opposite direction ("selling" a call, the "buyer"'s row); rows below stay
     if not rows or rows[0][3] < MEANING_SCORE - 0.01:
         return None, "score"
     top = rows[0]
@@ -860,6 +904,9 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
         return None, "score"                          # 0.85: only a row far ahead of the next with nothing left over ("bonus share ... richer")
     both = two and top[0] != "glossary" and _carries_all(q, top[1], top[2])
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
+    cmp_row = compare_row(q, [r for r in rows if r[3] >= top[3] - MEANING_GAP])
+    if cmp_row is not None:
+        return (cmp_row[1], cmp_row[2]), "compare"        # "why is X different from Y", "is X better than Y": the row that compares them
     if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
         pair = _same_subject(top, nxt) if nxt[3] >= MEANING_SCORE - 0.01 else None
         if pair is None and _both_fit(q, top, nxt, rows, same):
@@ -908,6 +955,9 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
         if qs & _COUNTRY or re.search(r"\bindia(?:'s|n)?\b", q, re.I):
             return None, "country"                    # "What is India's unemployment rate?" asks a level, not the meaning
         return (GLOSSARY + ":" + page, row), "glossary"
+    fail = _FAILED_ASKED.search(q)
+    if fail and not any(w.startswith(f[:5]) for f in stems(fail.group(1)) for w in stems(row)):
+        return None, "form"                           # "why was my ipo application rejected": a row on why it is rejected, else honest (point 5)
     if two:
         if top[3] < MEANING_SURE or not _carries_all(q, page, row):
             return None, "two"                        # two things asked: one row must carry both, else the part rules answer each
@@ -918,11 +968,66 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
         return None, "left"                           # a word asked that the row and its answer never say; a country, figure, "not" or name
     if re.match(r"\s*why\b", q, re.I) and not re.search(r"\b(?:why|how|what)\b", row, re.I):
         return None, "form"                           # "Why do IPO shares jump ...?" is never "Can allotted IPO shares be sold ...?"
-    added = _meaning_words(stems(row) - stems(q), frozenset()) - _COUNT
+    added = _list_mates(q, row, _meaning_words(stems(row) - stems(q), frozenset()) - _COUNT)
     if _left_over(q, page, row, row) and (len(added) > 1 or (nxt is not None and top[3] - nxt[3] < MEANING_WIDE)):
         return None, "left"                           # the row adds more than one word, or one with another row near: not clearly its question
     return (page, row), "near"
 
+
+_DIFF_ASKED = re.compile(r"^\s{0,3}(?:why (?:is|are|does|do) (?P<a>.{2,60}?) (?:different|differ) from (?P<b>.{2,60}?)"
+                         r"|(?:what is the )?difference between (?P<c>.{2,60}?) and (?P<d>.{2,60}?)"
+                         r"|(?:is|are) (?P<e>.{2,60}?) better than (?P<f>.{2,60}?))\s{0,2}\??$", re.I)
+_COMPARES = re.compile(r"^\s{0,3}(?:compare\b|what is the difference between\b|how (?:is|are|does|do) .{2,60} (?:differ|compare)\b)"
+                       r"|\b(?:vs\.?|versus|or)\b.{2,60}\?$|\b(?:different|differs?) from\b", re.I)
+
+
+def compare_sides(question: str) -> Optional[Tuple[str, str, bool]]:
+    """(one side, the other, whether "better" is asked) for "why is X different from Y", "difference between X and Y", "is X better than Y";
+    None otherwise. Pure: tested."""
+    m = _DIFF_ASKED.match(_norm(str(question or "")))
+    if not m:
+        return None
+    a, b = next((m.group(x), m.group(y)) for x, y in (("a", "b"), ("c", "d"), ("e", "f")) if m.group(x))
+    return a.strip(), b.strip(), bool(m.group("e"))
+
+
+def compare_row(question: str, rows: Sequence[Tuple[str, str, str, float]]) -> Optional[Tuple[str, str, str, float]]:
+    """The Learn row among the near rows that compares the two sides asked (the coordinator, 30 Dec 2026, 12:09 IST, point 3): a difference
+    asked takes a row naming both; "better" takes a comparison row naming one side at least (what it does not compare is named in the
+    reply). None when no such row, or for any other question. Pure apart from the indexes: tested."""
+    sides = compare_sides(question)
+    if not sides:
+        return None
+    a, b, better = sides
+    for r in rows:
+        if _is_glossary(r) or r[3] < MEANING_SCORE - 0.01 or not _COMPARES.search(r[2]):
+            continue
+        t = stems(r[2])
+        said = t | stems(_row_text(r[1], r[2]))           # the row's own text must compare both sides (the coordinator, 30 Dec 2026, 13:20 IST)
+        if not all(bool(stems(x) - _SIDE_STOP) and (stems(x) - _SIDE_STOP) <= said for x in (a, b) if not better):
+            continue
+        has = [bool(stems(x) - _SIDE_STOP) and (stems(x) - _SIDE_STOP) <= t for x in (a, b)]
+        some = [bool((stems(x) - _SIDE_STOP) & t) for x in (a, b)]
+        if all(has) or (better and any(has) and all(some)):      # "better": one side the row names, the other shares its subject
+            return r
+    return None
+
+
+def _row_text(page: str, row: str) -> str:
+    """A row's answer: the concept page's FAQ, or the pack's."""
+    got = _answer_of().get((page, _norm(row)))
+    if got:
+        return got
+    from .wholeanswer import held_answer
+    found = held_answer(row)
+    return found[4] if found else ""
+
+
+_SIDE_STOP = frozenset({"a", "an", "the", "my", "physic", "physical", "real", "normal", "regular", "simpl", "simple", "plain", "ordinar", "ordinary"})
+
+
+_FAILED_ASKED = re.compile(r"^\s{0,3}why (?:was|were|is|are|did|does|do|has|have)\b.{0,80}?\b(rejected|refused|failed|declined|cancelled|"
+                           r"canceled|bounced|denied|blocked|frozen|stuck)\b", re.I)
 
 def _is_glossary(r: Tuple[str, str, str, float]) -> bool:
     """A Glossary row of the meaning search: a term's own names, or a wording asked_as.json attaches to the term."""
@@ -1011,7 +1116,7 @@ def _sure_refused(question: str, page: str, row: str) -> str:
     said = _row_said(page, row)
     if (q & _COUNTRY) - said or (r & _COUNTRY) - q:
         return "country"
-    if any(any(c.isdigit() for c in w) or w in _MONTHS for w in q - said):
+    if any(any(c.isdigit() for c in w) or w in _MONTHS for w in _harmless(question, row, frozenset(q - said))):
         return "figure"
     if bool(q & _NOT) != bool(r & _NOT):
         return "not"
