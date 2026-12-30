@@ -1,9 +1,9 @@
 """FAQ rows, batch 33 (the coordinator, 30 Dec 2026): from AI-CONTENT's fourth fresh 100 (docs/finlit-ai/measured/fresh100d-ai-content-30dec.txt),
 questions on investing, funds, tax and rates under 0.9 from every earlier question, scored strictly before any fitting. Nine writable
-questions become rows, each written to be read whole: its first sentence answers within 45 words, two to four sentences explain, an example of
-its own follows, and "What to watch: ..." is its last sentence. Their figures are FinLit's arithmetic on assumed sums or text FinLit holds.
+questions become rows, with the coordinator's gold ETF against physical gold (ten more writable ones follow in batch 35), each written to be read whole: its first sentence answers within 45 words, two to four
+sentences explain, an example of its own follows, and "What to watch: ..." is its last sentence. Their figures are FinLit's arithmetic on assumed sums or text FinLit holds.
 Batch 31's FD row opens with the coordinator's sentence naming both kinds of FD, and its interest-arithmetic wordings move to the row that
-works the interest out; the bond-yields row gains the rate-cut direction; three older wordings that a new heading drew by a hair are said
+works the interest out; the bond-yields row gains the rate-cut direction; four older wordings that a new heading drew by a hair are said
 more plainly. Each question and its other wordings lead Learn search; test_learn_faq_rows_batch33_ask.py sends each through FinLit AI."""
 import html
 import json
@@ -33,6 +33,7 @@ ROWS = [
     ("BHF-007", "B82", "How is the 4% health and education cess worked out?"),
     ("BHF-008", "B42", "What does a 25 basis point cut mean in rupees for an EMI?"),
     ("BHF-009", "B91", "What is a value fund, and how does it pick shares?"),
+    ("BHF-011", "B58", "How do gold jewellery and coins differ from a gold ETF?"),
 ]
 ADDED_N = 4
 
@@ -68,14 +69,17 @@ def _sentences(row):
 
 
 def test_the_concept_rows_are_the_spec_rows_and_every_gap_has_a_row_or_a_reason():
-    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 9
+    assert [(r["id"], r["home"], r["q"]) for r in SPEC["rows"]] == ROWS and len(ROWS) == 10
     ids = {r["id"] for r in SPEC["rows"]}
     gaps = SPEC["gaps"]
     assert all(g["qs"] for g in gaps) and len({q.lower() for g in gaps for q in g["qs"]}) == sum(len(g["qs"]) for g in gaps)
     assert all(g.get("why") and not g["row"] for g in gaps)
-    assert sum(len(g["qs"]) for g in gaps) == 80                       # the fourth 100's 57 wrong and 23 borderline
+    assert sum(len(g["qs"]) for g in gaps) == 81       # the fourth 100's 57 wrong and 23 borderline, and the coordinator's gold question
     written = next(g for g in gaps if g["why"].startswith("written as rows"))
-    assert len(written["qs"]) == len(ids) and all(i in written["why"] for i in ids)
+    assert len(written["qs"]) == len(ids) - 1 and all(i in written["why"] for i in ids - {"BHF-011"})
+    assert any("BHF-011" in g["why"] for g in gaps)
+    waiting = [g for g in gaps if g["why"].startswith("waiting for a file")]
+    assert sum(len(g["qs"]) for g in waiting) == 26 and len(next(g for g in gaps if g["why"].startswith("advice"))["qs"]) == 5
 
 
 def test_each_row_reads_whole_answer_explanation_example_and_what_to_watch_last():
@@ -115,6 +119,17 @@ def test_the_worked_figures_add_up():
     assert "₹788" in rows["What does a 25 basis point cut mean in rupees for an EMI?"]
     assert "₹22,750" in rows["How is the 4% health and education cess worked out?"]
     assert "₹22,750" in json.dumps(_concept("B82"), ensure_ascii=False).replace(rows["How is the 4% health and education cess worked out?"], "")
+
+
+def test_the_gold_row_and_the_nav_row():
+    rows = {**_rows_of(_concept("B58"))[1], **_rows_of(_concept("B91"))[1]}
+    gold = rows["How do gold jewellery and coins differ from a gold ETF?"]
+    assert 100000 * 10 // 100 == 10000 and 100000 * 5 // 1000 == 500 and "₹10,000" in gold and "₹500" in gold
+    assert "making charge" in gold and "demat" in gold and not re.search(r"\bbetter\b", gold)
+    nav = rows["Is money lost when a fund's NAV falls but no units are redeemed?"]
+    assert _first(nav) == ("When a fund's NAV falls, the units are worth less at once, but the loss becomes final, and counts for tax, only when units "
+                           "are redeemed; until then a later rise can win it back, though nothing assures one.")
+    assert "the value is back where it was" in nav and "nothing has been lost" not in nav
 
 
 def test_the_older_rows_text_changes():

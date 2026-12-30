@@ -27,9 +27,10 @@
    ],
    "facts": [
     "₹2,000",
-    "on paper"
+    "counts for tax",
+    "nothing assures one"
    ],
-   "first": "No money is lost until the units are redeemed: a lower NAV cuts their value on paper, and a later rise can win it back."
+   "first": "When a fund's NAV falls, the units are worth less at once, but the loss becomes final, and counts for tax, only when units are redeemed; until then a later rise can win it back, though nothing assures one."
   },
   {
    "id": "BHF-003",
@@ -138,6 +139,23 @@
     "30%"
    ],
    "first": "A value fund is an equity mutual fund that follows value investing: it looks for companies whose shares trade below the fund manager's estimate of their worth, often those with low price-to-earnings or price-to-book ratios."
+  },
+  {
+   "id": "BHF-011",
+   "home": "B58",
+   "q": "How do gold jewellery and coins differ from a gold ETF?",
+   "alt": [
+    "Is a gold ETF different from owning physical gold?",
+    "Gold ETF vs physical gold: how do they differ?",
+    "How does physical gold compare with a gold ETF?"
+   ],
+   "facts": [
+    "making charge",
+    "₹10,000",
+    "₹500",
+    "hallmark"
+   ],
+   "first": "Physical gold is coins, bars or jewellery the owner keeps and stores, while a gold ETF is a fund unit traded on a stock exchange and kept in a demat account, so they differ in costs, safekeeping and how each is sold."
   }
  ],
  "gaps": [
@@ -159,9 +177,32 @@
   {
    "row": null,
    "qs": [
+    "the bank offers 7 percent for 1 year and 7.25 for 5 years which locks me in more",
+    "what is the difference between 22 carat and 24 carat gold",
+    "how does a gold loan work",
+    "how is gold price in india decided each day",
+    "can a senior citizen get a higher fd rate",
+    "can i take a loan against my fixed deposit",
+    "why does my savings account pay so little interest",
+    "what is ais and why does it show my share trades",
+    "what is the surcharge on income tax",
+    "what is hra exemption"
+   ],
+   "why": "writable (a definition, a mechanism or arithmetic, with one sentence on any figure FinLit does not hold): written in batch 35"
+  },
+  {
+   "row": null,
+   "qs": [
     "my father wants to put his retirement money in one bank fd is that risky"
    ],
    "why": "right row held behind a wrong lead: B49 deposit insurance row"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why does a new fund offer price start at ten rupees"
+   ],
+   "why": "right row held behind a wrong lead: B91 \"What is an NFO in mutual funds?\", which says units usually start at ₹10"
   },
   {
    "row": null,
@@ -175,7 +216,7 @@
    "qs": [
     "why did my fund give a dividend and then its nav dropped"
    ],
-   "why": "right row held behind a wrong lead: B91 growth and IDCW row"
+   "why": "right row held behind a wrong lead: B91 growth and IDCW row; the leading row also says it"
   },
   {
    "row": null,
@@ -243,49 +284,75 @@
    "row": null,
    "qs": [
     "my sip date falls on a holiday what happens",
-    "i got a bonus of 2 lakh where can i put it for a year",
     "my fund house merged two schemes what does that mean for me",
-    "my salary just got credited what portion should go to savings first",
     "can i hold mutual fund units in my demat account",
-    "my bank relationship manager is pushing an insurance plan as investment what should i ask",
-    "why does a new fund offer price start at ten rupees",
     "the fund i hold changed its name and category what happened",
     "how often does a fund publish its holdings",
     "can my mutual fund investment be frozen",
     "my sip amount was debited but units not allotted yet",
     "can i nominate my mother on my mutual fund folio",
     "what happens to mutual fund units when the investor dies",
-    "what is stamp duty on mutual fund purchases",
-    "can i invest in mutual funds without a pan",
-    "the bank offers 7 percent for 1 year and 7.25 for 5 years which locks me in more",
-    "is buying gold coins from a bank a good idea",
-    "what is the difference between 22 carat and 24 carat gold",
+    "can i invest in mutual funds without a pan"
+   ],
+   "why": "waiting for a file that would settle it: SEBI Master Circular for Mutual Funds"
+  },
+  {
+   "row": null,
+   "qs": [
     "can my wife and i hold a joint fd and who pays tax",
-    "how does a gold loan work",
-    "how is gold price in india decided each day",
-    "can a senior citizen get a higher fd rate",
-    "should gold be part of a portfolio and how much do people usually keep",
     "i inherited gold jewellery do i pay tax on it",
-    "can i take a loan against my fixed deposit",
     "i sold old gold jewellery how is the gain taxed",
-    "why does my savings account pay so little interest",
     "how is tax on intraday trading profit calculated",
     "what is grandfathering in capital gains on shares",
     "how do i report share sales in my itr",
     "what is the holding period for long term gains on gold",
     "which itr form do i use if i trade shares",
     "my rent is 20000 a month how much hra exemption do i get",
-    "what is ais and why does it show my share trades",
     "can i claim both home loan interest and hra",
     "when is the last date to file income tax return",
-    "what happens if i file my return late",
-    "what is the surcharge on income tax",
-    "what is hra exemption",
-    "can i invest in ppf for my wife",
+    "what happens if i file my return late"
+   ],
+   "why": "waiting for a file that would settle it: Income-tax Act, 2025"
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is stamp duty on mutual fund purchases"
+   ],
+   "why": "waiting for a file that would settle it: Indian Stamp Act / Finance Act, 2019"
+  },
+  {
+   "row": null,
+   "qs": [
+    "can i invest in ppf for my wife"
+   ],
+   "why": "waiting for a file that would settle it: PPF Scheme, 2019"
+  },
+  {
+   "row": null,
+   "qs": [
     "what is the epf interest rate",
     "can i withdraw my epf when i change jobs"
    ],
-   "why": "no official text held (five are advice-shaped); not written"
+   "why": "waiting for a file that would settle it: EPF scheme"
+  },
+  {
+   "row": null,
+   "qs": [
+    "i got a bonus of 2 lakh where can i put it for a year",
+    "my salary just got credited what portion should go to savings first",
+    "my bank relationship manager is pushing an insurance plan as investment what should i ask",
+    "is buying gold coins from a bank a good idea",
+    "should gold be part of a portfolio and how much do people usually keep"
+   ],
+   "why": "advice: the honest reply says the limit and offers the nearest questions"
+  },
+  {
+   "row": null,
+   "qs": [
+    "is a gold etf better than physical gold"
+   ],
+   "why": "the coordinator's ask, 30 Dec 2026: written as row BHF-011, without \"better\""
   }
  ],
  "added": [
@@ -922,6 +989,12 @@
    "What is rollover in futures?",
    "cost of carry rollover",
    "cost of carry when rolling over futures"
+  ],
+  [
+   "B58",
+   "Compare gold ETFs, gold funds and sovereign gold bonds.",
+   "paper gold options compared",
+   "gold etf, gold fund and sgb compared"
   ]
  ],
  "first_changed": {
