@@ -10,17 +10,19 @@ export const COMPANY = {
     "FinLit Ventures is a technology company and is not registered with SEBI or AMFI. Research shown here is for information only and is not investment advice.",
 };
 
+// Research and education only (the owner, 31 Dec 2026): say what is explained, never an amount, a mix or a stock for the reader. The site server accepts
+// exactly these names (site-api/backend/server.py SERVICE_NAMES; its tests read this list), so change both together.
 export const SERVICES = [
   { n: "01", name: "0 → 1 investing", icon: "sprout", proposition: "Never invested? Start here.",
-    desc: "We explain stocks, ETFs and mutual funds in plain language, work out how much risk you can live with, and help you pick an amount to start with. You leave with a simple plan you can follow on your own." },
-  { n: "02", name: "Wealth planning", icon: "growth", proposition: "A plan for the money you already earn and save.",
-    desc: "We look at your income, savings and goals, then talk through how to split money between equity, debt, gold and cash you can reach in an emergency. We show the trade-offs. We do not promise returns." },
+    desc: "We explain stocks, ETFs and mutual funds in plain language: how each one works, what risk means and what it costs to start. You leave knowing the basics and the questions to ask before you invest." },
+  { n: "02", name: "Wealth planning", icon: "growth", proposition: "How planning works for the money you earn and save.",
+    desc: "We explain how equity, debt, gold and cash behave, what an emergency fund is for, and the trade-offs of different mixes, with worked examples. The mix you choose is your decision. We do not promise returns." },
   { n: "03", name: "Family financial planning", icon: "users", proposition: "One page for the whole family's money.",
-    desc: "Children's education, a home, parents' health cover, retirement. We put your goals, your investments and your insurance side by side and point out what is missing." },
+    desc: "Children's education, a home, parents' health cover, retirement. We show you how to put goals, investments and insurance side by side on one page, and explain the terms and costs you will come across." },
   { n: "04", name: "Global investing", icon: "map", proposition: "Thinking about investing outside India?",
-    desc: "We explain the ways an Indian resident can get foreign exposure, such as international funds and ETFs, what they cost and which tax questions to check with a tax professional. We also help you decide how much, if anything, belongs in your portfolio." },
-  { n: "05", name: "Portfolio review & stock selection", icon: "gauge", proposition: "Already investing? Get a second pair of eyes.",
-    desc: "Send us your holdings. We check how concentrated they are, where funds overlap, and what the numbers say about each company. Then we explain what we see and how we would research a new stock. We do not give buy or sell calls. You decide." },
+    desc: "We explain the ways an Indian resident can get foreign exposure, such as international funds and ETFs, what they cost and which tax questions to check with a tax professional. We do not suggest how much to invest." },
+  { n: "05", name: "Portfolio review & stock research", icon: "gauge", proposition: "Already investing? See what your holdings are made of.",
+    desc: "Send us your holdings. We show how concentrated they are, where funds overlap and what the filings say about each company, and explain how to research a stock yourself. We do not say what to buy, sell or keep. You decide." },
 ] as const;
 export type ServiceName = (typeof SERVICES)[number]["name"];
 
@@ -28,7 +30,7 @@ export type ServiceName = (typeof SERVICES)[number]["name"];
 export const PRICE_TBA = "—";
 /** `months` lets the Services page show the price per month. */
 export const PRICING = [
-  { plan: "First Session", price: PRICE_TBA, months: 0, note: "One conversation, so we can understand your goals" },
+  { plan: "First Session", price: PRICE_TBA, months: 0, note: "One conversation, so we can understand what you want to learn" },
   { plan: "1 Month", price: PRICE_TBA, months: 1, note: "" },
   { plan: "3 Months", price: PRICE_TBA, months: 3, note: "" },
   { plan: "6 Months", price: PRICE_TBA, months: 6, note: "" },
@@ -126,21 +128,21 @@ export const ASSISTANT: Record<string, AssistantNode> = {
   "financial-planning": { answer: "We offer two planning services: Wealth planning (your own money and goals) and Family financial planning (the whole household). Pick one to read more.", backLabel: "Back to Main Menu",
     options: [{ label: "Wealth planning", action: menu("wealth-planning") }, { label: "Family financial planning", action: menu("family-planning") }] },
   services: { answer: "We offer five services, from first-time investing to a review of what you already hold. Pick one to read more.", backLabel: "Back to Main Menu",
-    options: [{ label: "0 → 1 investing", action: menu("zero-to-one") }, { label: "Wealth planning", action: menu("wealth-planning") }, { label: "Family financial planning", action: menu("family-planning") }, { label: "Global investing", action: menu("global-service") }, { label: "Portfolio review & stock selection", action: menu("portfolio-service") }] },
-  "zero-to-one": { answer: "0 → 1 investing is for people who have not started yet. We go through your goals, how much risk you can handle and how much to put in, and end with a simple plan.", backLabel: "Back to Services",
+    options: [{ label: "0 → 1 investing", action: menu("zero-to-one") }, { label: "Wealth planning", action: menu("wealth-planning") }, { label: "Family financial planning", action: menu("family-planning") }, { label: "Global investing", action: menu("global-service") }, { label: "Portfolio review & stock research", action: menu("portfolio-service") }] },
+  "zero-to-one": { answer: "0 → 1 investing is for people who have not started yet. We explain how stocks, ETFs and mutual funds work, what risk means and what it costs to start.", backLabel: "Back to Services",
     options: [{ label: "View Services", action: nav("/services") }, { label: "Enquire About This Service", action: enq("0 → 1 investing") }] },
-  "wealth-planning": { answer: "Wealth planning matches your investments to your goals and to how much risk you can live with, and shows how the pieces fit together.", backLabel: "Back to Services",
+  "wealth-planning": { answer: "Wealth planning explains how equity, debt, gold and cash behave and the trade-offs of different mixes. The mix you choose is your decision.", backLabel: "Back to Services",
     options: [{ label: "View Services", action: nav("/services") }, { label: "Enquire", action: enq("Wealth planning") }] },
-  "family-planning": { answer: "Family financial planning puts the household's goals, investments and insurance on one page: education, a home, retirement, big expenses.", backLabel: "Back to Services",
+  "family-planning": { answer: "Family financial planning shows how to put a household's goals, investments and insurance on one page: education, a home, retirement, big expenses.", backLabel: "Back to Services",
     options: [{ label: "View Services", action: nav("/services") }, { label: "Enquire", action: enq("Family financial planning") }] },
-  "global-investing": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs, and how much of a portfolio it might make up.", backLabel: "Back to Main Menu",
+  "global-investing": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs and which tax questions to check.", backLabel: "Back to Main Menu",
     options: [{ label: "View Global investing Service", action: nav("/services") }, { label: "Enquire", action: enq("Global investing") }] },
-  "global-service": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs, and how much of a portfolio it might make up.", backLabel: "Back to Services",
+  "global-service": { answer: "Global investing explains how Indian residents can get foreign exposure, what it costs and which tax questions to check.", backLabel: "Back to Services",
     options: [{ label: "View Global investing Service", action: nav("/services") }, { label: "Enquire", action: enq("Global investing") }] },
-  "portfolio-service": { answer: "Portfolio review & stock selection looks at what you already hold, flags parts that need attention and shows how to research a new stock. We do not give buy or sell calls.", backLabel: "Back to Services",
-    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Enquire About Portfolio Review", action: enq("Portfolio review & stock selection") }] },
+  "portfolio-service": { answer: "Portfolio review & stock research shows how concentrated your holdings are, where they overlap and what the filings say, and explains how to research a stock yourself. We do not give buy or sell calls.", backLabel: "Back to Services",
+    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Enquire About Portfolio Review", action: enq("Portfolio review & stock research") }] },
   "portfolio-review": { answer: "We can review what you already hold: how much sits in each stock and sector, where holdings overlap, and why you own each one.", backLabel: "Back to Main Menu",
-    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Explore Portfolio Review Service", action: menu("portfolio-service") }, { label: "Enquire", action: enq("Portfolio review & stock selection") }] },
+    options: [{ label: "View Portfolio", action: nav("/portfolio") }, { label: "Explore Portfolio Review Service", action: menu("portfolio-service") }, { label: "Enquire", action: enq("Portfolio review & stock research") }] },
   performance: { answer: "The Portfolio page shows our own realised trades from a broker statement: profit and loss, win rate and holding periods. Past results do not promise future returns.", backLabel: "Back to Main Menu",
     options: [{ label: "View Performance", action: nav("/portfolio") }] },
   about: { answer: "FinLit Ventures does investment research, portfolio reviews and financial planning conversations, mostly around Indian stocks, mutual funds and ETFs.", backLabel: "Back to Main Menu",
