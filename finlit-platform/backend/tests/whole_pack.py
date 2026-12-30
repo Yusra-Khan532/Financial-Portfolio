@@ -22,7 +22,7 @@ def _doc(first: str, sid_name: str, link: str, date: str) -> Dict:
     made.question = "x"
     text = made.named(first, "s1", date)
     return {"v": D.VERSION, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False, "cells": made.cells,
-            "blocks": [{"kind": "verdict", "text": text, "sources": ["s1"], "quoted": {"text": first}},
+            "blocks": [{"kind": "verdict", "text": text, "sources": ["s1"], **({"quoted": {"text": first}} if D.CAUSAL.search(first) else {})},
                        {"kind": "scope", "text": f"From FinLit's Learn pages, as of {date}."},
                        {"kind": "sources", "items": [{"id": "s1", "name": sid_name[:200], "link": link}]}]}
 

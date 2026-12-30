@@ -209,3 +209,13 @@ def test_no_held_sentence_of_the_pack_is_lost(monkeypatch):
     assert rows > 1500
     assert lost == []
     assert causes["page words"] <= 10
+
+
+def test_line_one_in_crore_matches_the_row_in_cr():
+    """A reply's line one says "crore" where the row says "Cr" (and drops a figure's no-break marks): the rest still follows (the coordinator,
+    30 Dec 2026: 141 sentences of industry rows were lost when line one carried no quote)."""
+    row = ("The five largest hold 87.5% of the \u20b967,184 Cr value of the 28 listed companies. Bharat Forge is the largest at \u20b961,000 Cr. "
+           "Most of the rest are small.")
+    shown = "The five largest hold 87.5% of the \u20b967,184 crore value of the 28 listed companies."
+    got = wholeanswer.parts(row, shown)
+    assert got is not None and got["meaning"][0].startswith("Bharat Forge is the largest")
