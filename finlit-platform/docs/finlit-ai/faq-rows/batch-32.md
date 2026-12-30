@@ -80,12 +80,12 @@ Oil and gas companies make money in two different ways: producers earn from the 
 
 Also asked as: How do oil and gas companies make money? / How do oil companies earn? / What drives oil company profits?
 
-### BCU-160: How do mutual fund houses make money?
+### BCU-160: What drives asset management companies' business?
 Page: B64, /learn/economy/high-frequency-indicators-of-demand
 
-Mutual fund houses, the asset management companies that run mutual funds, earn a yearly fee charged as a percentage of the money in their funds, so their earnings grow with the size of their funds, from new money coming in and from markets rising. Their costs are staff, distribution commissions and marketing. Fees differ from one kind of fund to another, so the mix of funds matters. What hurts them: falling markets, money leaving their funds, and pressure on the fees they charge. The sector page is Asset Management Company on FinLit (/learn/sectors/financial-services/capital-markets/asset-management-company). What to watch: assets under management and SIP inflows.
+Listed asset management companies, the businesses that run mutual funds, grow their revenue and profit with the money they manage, which rises with new money coming in and with markets, while staff, distribution and marketing are their main costs. They earn a yearly fee charged as a percentage of the money in each fund, and fees differ from one kind of fund to another, so the mix of funds matters. What hurts them: falling markets, money leaving their funds, and pressure on the fees they charge. The sector page is Asset Management Company on FinLit (/learn/sectors/financial-services/capital-markets/asset-management-company). What to watch: assets under management and SIP inflows.
 
-Also asked as: How do mutual fund houses earn? / How do mutual fund companies make money? / How do fund houses make money?
+Also asked as: What drives asset management companies' profits? / How do asset management companies earn? / What hurts asset management companies?
 
 ### BCU-146: What drives machinery and equipment makers' business?
 Page: B64, /learn/economy/high-frequency-indicators-of-demand

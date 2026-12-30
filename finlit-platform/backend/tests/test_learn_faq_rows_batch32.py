@@ -28,7 +28,7 @@ CALL_WORDS = re.compile(r"over-?valued|under-?valued|fairly valued|attractively 
 ROWS = [
     ("BCU-001", "B100", "What makes a company profitable?"),
     ("BCU-144", "B64", "What drives oil and gas companies' business?"),
-    ("BCU-160", "B64", "How do mutual fund houses make money?"),
+    ("BCU-160", "B64", "What drives asset management companies' business?"),
     ("BCU-146", "B64", "What drives machinery and equipment makers' business?"),
     ("BCU-035", "B46", "What does a credit rating upgrade mean for a company?"),
     ("BCU-166", "B100", "Why does inflation squeeze company profits?"),
