@@ -1060,8 +1060,8 @@ def unheld(question: str, lines: Sequence[str], face: Optional[Dict[str, Any]] =
 
 def describe_only(lines: List[str]) -> List[str]:
     """Every line passes the same advice check as a written answer (service.reads_like_advice); a line that does not is left out."""
-    from .service import reads_like_advice
-    return [x for x in lines if not x.strip() or not reads_like_advice(x)]
+    from .service import answer_reads_like_advice
+    return [x for x in lines if not x.strip() or not answer_reads_like_advice(x)]
 
 
 def asked_about(question: str) -> str:
@@ -6009,6 +6009,22 @@ _EXAMPLE_SAID = re.compile(r"^(?:As an? (?:worked )?example|For example|For inst
                            r"Say |Suppose |Imagine )", re.I)
 
 
+def first_part_meaning(question: str) -> Optional[Tuple[str, str, str, str, str]]:
+    """For "What is X?" asked as the first part of a held row's own question, word for word ("What is averaging down, and what are its
+    risks?"): that row with its answer's first sentence, the meaning; None for any other question. Pure apart from the pack: tested."""
+    from .askedas import _parts
+    q = " ".join(str(question or "").split()).rstrip("?").lower()
+    if not re.match(r"what (?:is|are) ", q):
+        return None
+    for title, path, as_of, fq, a in _pack_faqs():
+        parts = _parts(fq)
+        if len(parts) > 1 and " ".join(parts[0].split()).rstrip("?").lower() == q:
+            first = next(iter(sentences(a, "A-Z₹0-9", ".!?")), "")
+            if first and len(first) <= 400 and not _EXAMPLE_SAID.match(first):
+                return title, path, as_of, fq, first
+    return None
+
+
 def _pack_answer(question: str) -> List[str]:
     """The coordinator (28 Dec 2026, #2873 review, point 2, rule ii): before "not held" is said of an asked term, the Learn pack's own FAQ
     answers are read. The sentence that, with its FAQ's own question, holds the asked head (or the Glossary's spelling of it, "STT":
@@ -6022,6 +6038,9 @@ def _pack_answer(question: str) -> List[str]:
         got = row_answer(question)
         if got:
             return got
+        got = _pack_line(first_part_meaning(question))      # "What is averaging down?": the first part of a row, word for word, is
+        if got:                                             # answered by the row's meaning, never a later figure (the coordinator,
+            return got                                      # 30 Dec 2026: a meaning asked is never led by a figure)
     if _REPORTED.search(question or ""):                    # "What did the RBI say about growth?": what the RBI expects for growth
         question = _REPORTED.sub(" ", re.sub(r"\b(?:has|have|had|did|does|do|is|are|was)\b", " ", question, count=1, flags=re.I))
     judged_asked = bool(_JUDGED.search(question or ""))
@@ -6127,7 +6146,7 @@ def working_note(text: str) -> bool:
     t = " ".join(str(text or "").split())
     if _WORKING_LABEL.match(t):
         return True
-    parts = [p for p in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t) if p.strip()]
+    parts = [p for p in re.split(r"(?<=[.!?]) (?=[A-Z])", t) if p.strip()]   # t's words are joined by one space
     return bool(parts) and all(_WORKING_SAID.search(p) and not _AMOUNT_SAID.search(p) for p in parts)   # a figure held: no note
 
 
@@ -6139,6 +6158,11 @@ _DIRECTIONS = (
     (re.compile(r"\b(?:gains?|gaining|gained|profits? from)\b", re.I), re.compile(r"\b(?:lose|loses|losing|lost|losses)\b", re.I)),
     (re.compile(r"\b(?:rise|rises|rising|rose|go up|goes up|went up|climbs?)\b", re.I),
      re.compile(r"\b(?:fall|falls|falling|fell|go down|goes down|went down|drops?|dropping|dropped)\b", re.I)),
+    # the coordinator (30 Dec 2026, 40 questions, point 1): above/below, high/low, buy/sell, up/down too; a "vs" or neutral wording says both
+    (re.compile(r"\babove\b", re.I), re.compile(r"\bbelow\b", re.I)),
+    (re.compile(r"\b(?:high|higher|highest)\b", re.I), re.compile(r"\b(?:low|lower|lowest)\b", re.I)),
+    (re.compile(r"\b(?:buy|buys|buying|bought)\b", re.I), re.compile(r"\b(?:sell|sells|selling|sold)\b", re.I)),
+    (re.compile(r"\bup\b", re.I), re.compile(r"\bdown\b", re.I)),
 )
 
 
@@ -6162,7 +6186,11 @@ def direction_agrees(lines: Sequence[str], question: str) -> List[str]:
     if not facts or not branch_rules():
         return list(lines)
     def said(x: str) -> str:
-        return re.sub(r"^- \*\*[^*]{1,300}\*\*\s", "- ", x)[2:_cite_at(x)]
+        text = re.sub(r"^- \*\*[^*]{1,300}\*\*\s", "- ", x)[2:_cite_at(x)]
+        row = faq_question_of(x)
+        if row:                                   # a Learn row: its question and its answer's first sentence, as every path judges a row
+            return row + " " + re.split(r"(?<=[.!?]) ", text + " ", maxsplit=1)[0]   # ("... priced below ..." later is no "below")
+        return text
     if _asked_direction(question, said(facts[0])) is not False:
         return list(lines)
     kept = [x for x in facts if _asked_direction(question, said(x)) is None and _DIRECTION_SAID(question, said(x))]
@@ -7818,9 +7846,11 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 question, row, rest = q1, r1, later
     got = await _no_model(gw, question, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
     if rest and isinstance(got, dict) and isinstance(got.get("text"), str) and not str(got["text"]).startswith("FinLit doesn't hold"):
-        from .answergeneral import part_line
+        from .answergeneral import part_line, rest_line
         head, sep, tail = str(got["text"]).partition("\n")
-        got["text"] = head.rstrip() + " " + part_line(rest, asked) + sep + tail      # the part not held, named on line one
+        line = rest_line(rest, str(row or ""), head) if branch_rules() else part_line(rest, asked)
+        if line:                                       # the part not held, named on line one; one the meaning answers, nothing (point 5)
+            got["text"] = head.rstrip() + " " + line + sep + tail
     if (not row and own and isinstance(got, dict)
             and (got.get("rung") == "have" or str(got.get("text") or "").startswith("FinLit doesn't hold an answer"))):
         again = await _row_last_try(plain, question)   # "doesn't hold an answer" only after the asked-as row and the row's own words were tried
@@ -7843,7 +7873,34 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 got = {**got, "rung": "have", "text": text, "pages": links}   # never "FinLit doesn't hold the risk." alone (19:35 IST)
             if str(got.get("text") or "").startswith("FinLit doesn't hold") and not named and not symbol:
                 got["text"] = academy_pointer(question, got["text"])
+            from .advice import advice_intent, general_moment
+            from .answergeneral import NOT_ADVICE as _NO_ADVICE
+            if own and general_moment(plain, advice_intent(plain)) and _NO_ADVICE not in str(got.get("text") or ""):
+                got["text"] = str(got.get("text") or "").rstrip() + "\n\n" + _NO_ADVICE    # investing in general: the no-advice line last
+            if own and str(got.get("text") or "").startswith(NOT_HELD_ANSWER) and not got.get("followups"):
+                near = await _near_offered(plain)
+                if near:
+                    got["followups"] = near           # the nearest held questions, offered after the honest line (30 Dec 2026, point 2)
     return got
+
+
+NOT_HELD_ANSWER = "FinLit doesn't hold an answer to this question."
+
+
+async def _near_offered(plain: str) -> List[str]:
+    """askedas.near_offered on the meaning search's nearest Learn rows; [] without the search or on anything that goes wrong."""
+    try:
+        from . import meaning
+        from .askedas import near_offered
+        if not meaning.available():
+            return []
+        rows = await meaning.nearest(plain, 12, kinds=["asked_as", "faq"])
+        def served(row: str) -> bool:
+            r = " ".join(row.split()).lower()
+            return bool(_faq_rows(lambda x: " ".join(x.split()).lower() == r))
+        return near_offered(plain, rows, served)
+    except Exception:  # noqa: BLE001
+        return []
 
 
 _READ_LEAD = re.compile(r"^[^:\n]{1,160}, how to read it: ", re.I)
@@ -8116,8 +8173,8 @@ def doing_plain(question: str) -> str:
 
 
 _FIRST_MEANING = re.compile(r"^\s{0,3}(what (?:is|are) (?:an? |the )?[A-Za-z][A-Za-z0-9/&().-]{0,30}(?: [A-Za-z0-9/&().-]{1,30}){0,4}?),?"
-                            r" and ((?:who|when|where|can|is|are|does|do|how (?:does|do|can|is|are))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
-_OF_IT = re.compile(r"\b(?:it|its|they|them|their)\b", re.I)
+                            r" and ((?:who|when|where|can|is|are|does|do|how (?:does|do|can|is|are|much))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
+_OF_IT = re.compile(r"\b(?:it|its|they|them|their)\b|\bone$", re.I)        # "how do I open one": the same thing (point B)
 
 
 def meaning_first(question: str) -> Optional[Tuple[str, str]]:

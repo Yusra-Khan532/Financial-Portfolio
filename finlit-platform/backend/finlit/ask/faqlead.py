@@ -590,6 +590,16 @@ def two_named(question: str, heading: str, answer: str = "") -> bool:
                                                 | proper(names_lacking(f"{heading} {answer}", question), question))
 
 
+def _opposite_way(question: str, pair: Dict[str, str]) -> bool:
+    """With the explained answers on: a pair whose question and first sentence say only the opposite of a direction asked ("open far above"
+    for "list below"; the coordinator, 30 Dec 2026: on every path that takes a row). Never for a pair asked word for word."""
+    from .ladder import _asked_direction, branch_rules
+    if not branch_rules():
+        return False
+    first = re.split(r"(?<=[.!?]) ", str(pair.get("a") or "") + " ", maxsplit=1)[0]
+    return _asked_direction(question, f"{pair.get('q') or ''} {first}") is False
+
+
 def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optional[Dict[str, str]]]:
     """How an FAQ leads the answer to a question, one rule for the text answer and the document (the coordinator, 27 Dec 2026):
     ("straight", pair) when a pair's question is the one asked (asks_same or strict_match);
@@ -614,7 +624,7 @@ def faq_lead(question: str, piece: Optional[Dict[str, Any]]) -> Tuple[str, Optio
         return "off", None                                          # not one word of the question in it
     page = _page(piece)
     able = [x for x in pairs if x["q"].endswith("?") and not two_named(question, x["q"], x["a"]) and same_place(question, x["q"], x["a"], page)
-            and shares_subject(question, x["q"], x["a"], page)]
+            and shares_subject(question, x["q"], x["a"], page) and not _opposite_way(question, x)]
     if not able:
         return "off", None                                          # no pair on the question's subject, or each about another named subject
     near = max(able, key=lambda x: (len(marks & _marks(x["q"] + " " + x["a"])), len(want & _stems(x["q"] + " " + x["a"])), -pairs.index(x)))

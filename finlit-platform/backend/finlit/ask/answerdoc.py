@@ -21,6 +21,7 @@ from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 VERSION = 1
+POINTS_MOST = 8          # the most points one box holds (the coordinator, 30 Dec 2026: a held answer's points stay in one box; the page shows six)
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
          "management", "advice", "howto", "figure", "report", "fund")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
@@ -452,13 +453,13 @@ def _items(lo: int, hi: int, needs: Sequence[str]) -> Callable[..., List[str]]:
 
 
 def _check_points(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
-    p = _items(2, 5, ("claim",))(b, cells, src)
+    p = _items(2, POINTS_MOST, ("claim",))(b, cells, src)
     if not b.get("title"):
         p.append("points: no heading")
     for i, x in enumerate(b.get("items") or []):
         if len(re.findall(r"[A-Za-z]{2,}", REF.sub(" ", str(x.get("claim") or "")))) < 3:
             p.append(f"points {i + 1}: only a figure, no claim")
-        if len(said(x.get("claim"), cells)) > CLAIM:
+        if len(said(x.get("claim"), cells)) > CLAIM and x.get("plain") is not True:     # a plain point draws nothing bold: no claim to keep short
             p.append(f"points {i + 1}: a claim of {len(said(x.get('claim'), cells))} characters, at most {CLAIM}: the rest is its meaning")
     return p
 
@@ -804,7 +805,8 @@ def schema() -> Dict[str, Any]:
               rows=arr(obj(["cells"], group=text, solo={"type": "boolean"}, when=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, at={"type": "array", "items": {"type": "number", "minimum": 0}}, stacked={"type": "boolean"}, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
-        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"},
+                                                                         plain={"type": "boolean"}), 2, POINTS_MOST)),   # `plain`: no bold part
         block("twosides", ["left", "right"], title=text, claims={"type": "boolean"}, left=side, right=side),
         block("definition", ["text"], term=text, text=text, detail=text, formula=text,          # `detail`: the rest of the text, one press away
                example=text, source=text),

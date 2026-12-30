@@ -11,7 +11,7 @@ import pytest
 from finlit.ask import askedas, meaning
 from finlit.ask.askedas import GLOSSARY
 
-CACHED = ("_answers", "_second_source", "_listed_wordings", "_answer_of", "index", "_wordings_by_row", "_row_wordings")
+CACHED = ("_answers", "_second_source", "_listed_wordings", "_answer_of", "index", "_wordings_by_row", "_row_wordings", "_rows_naming")
 NONE = lambda a, b: False  # noqa: E731
 
 

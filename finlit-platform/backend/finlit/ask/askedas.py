@@ -235,7 +235,7 @@ def _answer_of() -> Dict[Tuple[str, str], str]:
 
 
 _MEANING_ASKED = re.compile(r"^(?:what(?:'s| is| are)\b|what does\b.{1,80}\bmean\b|meaning of\b|"
-                            r"what (?:does|do) (?:an? |the )?[a-z][\w/&-]{0,30}(?: [a-z][\w/&-]{0,30}){0,3} (?:tell (?:you|me|us)|show|indicate|measure|signify)\s*\??$)",
+                            r"what (?:does|do) (?:an? |the )?[a-z][\w/&-]{0,30}(?: [a-z][\w/&-]{0,30}){0,3} (?:tell (?:you|me|us)|show|indicate|measure|signify)\s{0,3}\??$)",
                             re.I)   # "what does ebitda tell you" asks its meaning (30 Dec 2026, point 6)
 _OWN_ITS = re.compile(r"\b(?:an?|any|every|each|some)\s[a-z]{2,30}\b[^?]{0,60}?\b(?:its|their)\b", re.I)   # "a company ... its shares"
 _POINTED = re.compile(r"\b(?:my|our|this|these|its|their|now|today|latest|right now|at present)\b|\b(?:the|this|that) [a-z]+'s\b", re.I)
@@ -412,10 +412,64 @@ def find(question: str) -> Optional[Tuple[str, str]]:
         return None
     if _left_over(question, top[1], top[2], top[3]):
         return None
+    if top[0] < 1.0 - 1e-9 and _carried_elsewhere(question, top, ranked):
+        return None
     parts = _parts(question)
     if top[0] < 1.0 - 1e-9 and len(parts) > 1 and any(not scored(p) or scored(p)[0][1:3] != top[1:3] or scored(p)[0][0] < ACCEPT for p in parts):
         return None                                       # two things asked: each must reach this row ("... and where should I keep it?")
+    if top[0] < 1.0 - 1e-9 and _opposite(question, top[1], top[2]):
+        return None                                       # the row says the other direction ("list below" is never "open far above")
     return top[1], top[2]
+
+
+NEAR_OFFERED = 0.80                      # the honest reply's follow-ups: held Learn rows this near or nearer (the coordinator, 30 Dec 2026, point 2)
+
+
+_SHARE_FUND = re.compile(r"\b(?:small|mid|large|multi|flexi)[ -]?caps?\b|\b(?:equity|index|elss|sectoral|thematic) funds?\b", re.I)
+
+
+def _offer_kinds(text: str) -> FrozenSet[int]:
+    """_kinds, with a fund of shares (small-cap, index, ELSS ...) both a fund and shares: "How long should money stay in shares?" is near
+    "how long should i stay invested in small cap funds" (the coordinator's own example, point 2)."""
+    k = _kinds(text)
+    return k | {0} if _SHARE_FUND.search(str(text or "")) else k
+
+
+def near_offered(question: str, rows: Sequence[Any], served: Any = None, n: int = 3) -> List[str]:
+    """The follow-ups of "FinLit doesn't hold an answer to this question.": the two or three nearest held Learn rows of the meaning search at
+    NEAR_OFFERED or more, each its own question as printed; never one of the opposite direction, of another kind of investment, or naming a
+    company or country the question does not ("How long should money stay in shares?" for "how long should i stay invested in small cap
+    funds"). Fewer than two: none. Offered, never presented as the answer. `served(row)` says whether the Learn pack serves the row. Pure."""
+    from .ladder import _asked_direction
+    q = str(question or "")
+    asked = stems(q)
+    names = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z&-]{1,30}", _norm(q))}
+    out: List[str] = []
+    for r in rows or []:
+        if len(out) >= n or r[3] < NEAR_OFFERED:
+            break
+        row = " ".join(str(r[2]).split())
+        if r[0] == "glossary" or not row.endswith("?") or row in out or (served is not None and not served(row)):
+            continue
+        if _offer_kinds(q) - _offer_kinds(row) and _offer_kinds(row) - _offer_kinds(q) or _asked_direction(q, row) is False:
+            continue
+        words = re.findall(r"[A-Za-z][A-Za-z&-]{1,30}", row)
+        named = {w.lower() for i, w in enumerate(words) if i > 0 and w[:1].isupper() and not w.isupper()} - names
+        if named or ((stems(row) - asked) & _COUNTRY):
+            continue                      # a company or a country the question does not name
+        out.append(row)
+    return out if len(out) >= 2 else []
+
+
+def _opposite(question: str, page: str, row: str) -> bool:
+    """With the explained answers on: the row's question and its answer's first sentence say only the opposite of a direction the question
+    asks (above/below, rise/fall, gain/lose, high/low, buy/sell, up/down; the coordinator, 30 Dec 2026, on every path that takes a row)."""
+    from .ladder import _asked_direction, branch_rules
+    if not branch_rules():
+        return False
+    answer = (_answer_of().get((page, _norm(row))) or "") if page != GLOSSARY and not page.startswith(GLOSSARY + ":") else ""
+    first = re.split(r"(?<=[.!?]) ", str(answer) + " ", maxsplit=1)[0]
+    return _asked_direction(question, f"{row} {first}") is False
 
 
 _ASKS_BY = re.compile(r"^\s{0,3}(why|how|what|when|where|which|who|can|could|is|are|does|do|should|will)\b", re.I)
@@ -425,6 +479,80 @@ def _asks_by(text: str) -> str:
     """The word a question asks by ("why", "can", "how" ...), or ""; "does" and "do" are one. String work only."""
     m = _ASKS_BY.match(_norm(text))
     return {"does": "do", "are": "is", "could": "can"}.get(m.group(1).lower(), m.group(1).lower()) if m else ""
+
+
+RARE_ROWS = 5          # a stem held by at most this many rows' own questions names a thing asked ("monsoon": 3 of about 2,500 rows)
+
+
+@lru_cache(maxsize=1)
+def _rows_naming() -> Dict[str, int]:
+    """{stem: how many rows' own questions hold it}, over the words index's rows."""
+    out: Dict[str, int] = {}
+    for page, row in {(p, r) for p, r, _t, _st in index()[0]}:
+        for w in stems(row):
+            out[w] = out.get(w, 0) + 1
+    return out
+
+
+def _carried_elsewhere(question: str, top: Tuple[float, str, str, str], ranked: Sequence[Tuple[float, str, str, str]]) -> bool:
+    """Whether a word of the question that the top row leaves unsaid (its question, the wording matched and its answer) is the very word
+    another ranked row carries in its own question or wording: a row that doesn't carry the asked thing ("monsoon") never leads over one
+    that does (the coordinator, 30 Dec 2026: "which sector depends most on the monsoon"). Pure apart from the index: tested."""
+    left = stems(question) - _row_said(top[1], top[2]) - stems(top[3]) - stems(" ".join(_GENERIC))
+    left = frozenset(w for w in left if _rows_naming().get(w, 0) <= RARE_ROWS)    # a word few rows' questions hold names a thing; "good",
+    if not left:                                                                     # "invest" are said by many rows and name none
+        return False
+    return any(left & stems(r[2] + " " + r[3]) for r in ranked[1:] if (r[1], r[2]) != (top[1], top[2]))
+
+
+_ROW_NOT_FIRST = re.compile(r"\d|\b(?:how much|how many|now|today|currently|current|latest|right now|at present|this (?:week|month|quarter|year))\b|^(?:which|should)\b", re.I)
+
+
+def row_first(question: str) -> bool:
+    """The coordinator (30 Dec 2026): a held row's own question, or a wording the asked-as file lists under it, is answered by that row before
+    the Glossary's designed answer, two meanings side by side or a calculator's made-up example. Not when a figure, a date or "now" is asked,
+    nor for "which ...?" and "should ...?", nor for advice; and a plain "What is X?" with a Glossary term keeps the term's meaning unless the
+    row's own question is that very question. A cost, a rate or a return of one's own ("my portfolio's XIRR, given these dated cash flows",
+    "the true interest rate on a no-cost EMI") keeps the calculator's worked result first; two things compared keep both meanings unless the
+    row's first sentence, or its first two within 45 words, names both. Pure apart from the index and the pack: tested."""
+    from . import advice
+    q = " ".join(str(question or "").split())
+    if not q or _ROW_NOT_FIRST.search(q) or _CALC_ASKED.search(q) or advice.advice_intent(q):   # a calculation of one's own: the worked result
+        return False
+    got = find(q)
+    if not got or got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":"):
+        return False
+    own = _norm(got[1]).lower().rstrip("?") == _norm(q).lower().rstrip("?")
+    m = _TERM_ALONE.match(re.sub(r"\s+of (?:a|an|the) [a-z]{2,20}\?$", "?", q))
+    if m and not own:
+        from .cards import term_of
+        if term_of(m.group(1)) is not None:
+            return False
+    if not own and not _listed(q, got):
+        return False
+    from .ladder import _faq_rows
+    rows = _faq_rows(lambda x, r=" ".join(got[1].split()).lower(): " ".join(x.split()).lower() == r)
+    return bool(rows) and _says_both(q, rows[0][4])
+
+
+_CALC_ASKED = re.compile(r"\b(?:true|actual|effective|real) (?:interest |yearly |annual )?(?:rate|cost|return|yield)\b|"
+                         r"\b(?:my|our) (?:[a-z']{2,20} ){0,3}(?:xirr|cagr|irr|returns?|rate|cost|emi|yield)\b|\bgiven (?:these|this|my|the)\b", re.I)
+
+
+def _says_both(question: str, answer: str) -> bool:
+    """For two things compared ("X, and how is it different from Y?"), whether the row's first sentence, the line one its reply shows, names
+    both, by a term's name or a name in its brackets (the coordinator, 30 Dec 2026: else the two meanings stay). Anything else: True."""
+    from . import cards
+    from .answergeneral import _sentences
+    pair = cards.two_terms(question) or ()
+    if len(pair) < 2:
+        return True
+    first = " ".join((_sentences(str(answer or "")) or [""])[0].lower().split())
+
+    def names(term: str) -> List[str]:
+        head, _, inside = term.lower().partition(" (")
+        return [head.strip()] + [n.strip() for n in inside.rstrip(")").split(",") if n.strip()]
+    return all(any(n and n in first for n in names(str(t.get("term") or ""))) for t in pair)
 
 
 def _parts(question: str) -> List[str]:
@@ -486,8 +614,8 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
         if _NEXT_ASKED.search(q) or _POINTS.search(q) or (found is None and _POINTS_ITS.search(q) and not listed):
             return q                                  # a next date (#2900 o) or a page pointed at: as today
         got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
-        asks = " ".join(p for p in _parts(q) if not _WHY_IT_MATTERS.match(p))   # "why should I care" asks the entry's own why, not advice
-        if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not re.match(r"\s*how (?:many|much)\b", q, re.I) \
+        asks = " ".join(p for p in _parts(q) if not _why_it_matters(p))   # "why should I care" asks the entry's own why, not advice
+        if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not _HOW_COUNT.match(" ".join(q.split())) \
                 and not listed:
             return q                                  # advice (the advice guard's), unless the row itself asks it ("How long should money
                                                       # stay in shares?": its answer describes, batch 20 BHA-004)
@@ -514,9 +642,15 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
         if got and (got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":")):
             from .cards import term_of as _term
             from .ladder import _asked_direction, branch_rules
-            entry = _term(re.sub(r"^What is (.+)\?$", r"\1", got[1]))
+            row_q = got[1]
+            entry = _term(row_q[8:-1] if row_q.startswith("What is ") and row_q.endswith("?") else row_q)
             if branch_rules() and entry and _asked_direction(q, got[1] + " " + str(entry.get("meaning") or "")) is False:
                 return q                              # an attached wording, too: the meaning says the other direction (point 4)
+            from .cards import listed_inside
+            word = re.match(r"^\s{0,3}what (?:is|are) (?:an? |the )?([a-z][a-z0-9 &.-]{0,40}?)\s{0,3}\??$", q, re.I)
+            if entry and word and listed_inside(word.group(1), entry):
+                from .cards import _row_asking
+                return _row_asking(word.group(1)) or q     # "STT" is listed inside Trading charges: the Learn row on STT leads (point C)
     except Exception:
         return q
     return got[1] if got else q
@@ -673,6 +807,20 @@ def meaning_pick(question: str, rows: Sequence[Tuple[str, str, str, float]], sam
     return meaning_why(question, rows, same)[0]
 
 
+BOTH_FIT, BOTH_BELOW = 0.93, 0.06        # two rows of one page at 0.93 or more, the next could-answer row at least 0.06 below the second (the coordinator,
+                                         # 30 Dec 2026: "why does gold go up when the market falls", 0.952 and 0.939 on B58, then 0.818)
+
+
+def _both_fit(q: str, top: Any, nxt: Any, rows: Sequence[Any], same: Any = None) -> bool:
+    if top[0] == "glossary" or nxt[0] == "glossary" or top[1] != nxt[1] or nxt[3] < BOTH_FIT:
+        return False
+    if not _asks_by(q) or _asks_by(q) != _asks_by(top[2]):
+        return False                      # the nearer row asks as the question does (a why row for a why); measured: without it wrong rows grow
+    third = next((r for r in rows if r is not top and r is not nxt and not (same and same(top, r)) and not (same and same(nxt, r))
+                  and _could_answer(q, r)), None)
+    return third is None or nxt[3] - third[3] >= BOTH_BELOW
+
+
 MEANING_WIDE = 0.08    # a row this far ahead of the next is clearly the nearest (the coordinator, 29 Dec 2026: B82, B80, B93 at 0.85 to 0.88)
 
 
@@ -714,17 +862,20 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
     if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
         pair = _same_subject(top, nxt) if nxt[3] >= MEANING_SCORE - 0.01 else None
+        if pair is None and _both_fit(q, top, nxt, rows, same):
+            pair = ()                                 # two rows of one page that both fit, far above the rest: the nearer is taken, judged below
         if pair is None:
             return None, "gap"                        # two rows that could each answer it, too close to choose
         # both good, one subject (a Glossary term and the Learn row about it): the meaning when a meaning is asked, the Learn row otherwise,
         # and the Learn row when the meaning's own checks refuse it ("What is a stock split ratio?" asks more than Stock split); each row is
         # then judged alone by every rule below (the coordinator, 30 Dec 2026)
-        for one in ([pair[0], pair[1]] if glossary_ok else [pair[1]]):
+        for one in ([pair[0], pair[1]] if glossary_ok else [pair[1]]) if pair else []:
             one = tuple(one[:3]) + (max(one[3], top[3]),)   # the subject is as sure as the nearer of the two (point 7: the pledge row at 0.856
             got = meaning_why(question, [one], same)        # beside the Glossary entry at 0.885)
             if got[0] is not None:
                 return got[0], got[1] + ", one subject"
-        return None, "gap"
+        if pair:
+            return None, "gap"
     kind, page, row = top[0], top[1], top[2]
     if _MEANING_EVENT.search(q) and not _MEANING_EVENT.search(row) and _MARKET_SUBJECT.search(q) and not _CONDITION_ASKED.search(q):
         return None, "event"                          # "Why did the rupee fall?" asks of an event; a general row is not its answer
@@ -800,7 +951,7 @@ def _same_subject(a: Tuple[str, str, str, float], b: Tuple[str, str, str, float]
     if entry is None:
         return None
     term = str(entry.get("term") or "")
-    names = [term, re.sub(r"\s*\([^()]*\)\s*$", "", term)] + [str(x) for x in entry.get("aliases") or [] if _alias_kept(str(x))]
+    names = [term, re.sub(r" ?\([^()]{0,120}\)$", "", " ".join(term.split()))] + [str(x) for x in entry.get("aliases") or [] if _alias_kept(str(x))]
     return (g, learn) if any(_whole(n) and _stands_in(n, learn[2]) for n in names if n.strip()) else None
 
 
@@ -820,6 +971,16 @@ _MEANING_EVENT = re.compile(r"\bwhy (?:did|has|have)\b|\bwhat (?:caused|made)\b"
 _ROW_MOVES = stems("reduce reduces reduced reducing cut trims trim raise raises")   # a move the row adds ("promoters reduce their stake")
 _WHY_IT_MATTERS = re.compile(r"\s*(?:and\s+)?why (?:should (?:i|we|you) care|does it matter|is it important|it matters|do (?:people|investors) "
                              r"(?:look at|watch|use|track) it)\b", re.I)   # the Glossary entry's own "why"; "why does the RBI change it" is not
+_WHY_JOINED = re.compile(r"(?:and )?why (?:should (?:i|we|you) care|does it matter|is it important|it matters|do (?:people|investors) "
+                         r"(?:look at|watch|use|track) it)\b", re.I)   # _WHY_IT_MATTERS on words joined by one space: no run of spaces to walk
+_HOW_COUNT = re.compile(r"how (?:many|much)\b", re.I)                    # on words joined by one space
+
+
+def _why_it_matters(part: str) -> bool:
+    """_WHY_IT_MATTERS, read on the part's words joined by single spaces (linear on any run of spaces or tabs)."""
+    return bool(_WHY_JOINED.match(" ".join(str(part or "").split())))
+
+
 _MARKET_SUBJECT = re.compile(r"\b(?:rupee|crude|oil|gold|silver|copper|market|markets|nifty|sensex|yields?|inflation|dollar)\b", re.I)
 _CONDITION_ASKED = re.compile(r"\b(?:when|if|after|before|during|while)\b", re.I)
 _ROW_DIRECTION_OK = frozenset(("buy", "buying", "sell", "selling", "bought", "sold", "long", "short", "high", "low", "more", "less", "over", "under", "before", "after", "premium", "discount"))

@@ -59,6 +59,12 @@ def _branch_rules() -> bool:
     return branch_rules()
 
 
+def averaging_rule(question: str) -> Optional[str]:
+    """With #2923's rules on, the advice rule of a question on when or on what to average down (advice.averaging_intent: #2931's B99
+    explains the term, never the moment); None otherwise."""
+    return advice.averaging_intent(question) if _branch_rules() else None
+
+
 from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
@@ -430,7 +436,9 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         try:
             from . import answergeneral
             make = getattr(answergeneral, "honest", None)
-            return answergeneral.no_pack(make(str(reply.get("question") or ""), list(reply.get("links") or []))) if make else None
+            made = make(str(reply.get("question") or ""), list(reply.get("links") or [])) if make else None
+            made = answergeneral.offered(made, list(reply.get("followups") or []))
+            return answergeneral.no_pack(answergeneral.not_advice_last(made, str(reply.get("question") or "")))
         except Exception:  # noqa: BLE001
             log.warning("ask: the honest document could not be made; the text stands", exc_info=True)
             return None
@@ -444,7 +452,7 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         made = answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
         if made is None and getattr(answergeneral, "meanings_document", None):
             made = answergeneral.meanings_instead(question, list(reply["pieces"]))   # a meaning asked that no lead piece speaks of (EDU-02, BNK-19)
-        return answergeneral.no_pack(made)
+        return answergeneral.no_pack(answergeneral.not_advice_last(made, question))
     except Exception:  # noqa: BLE001
         log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
         return None
@@ -574,9 +582,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
     # OWN-AI (the coordinator, 24 Dec 2026, from B7's finding): the no-advice rule is a safety rule, so it runs for every caller whatever the
     # p1_ai_card switch says. That switch staged task #621's pack 07 for release (administrators first); it still releases the pack's other parts.
-    rule = advice.advice_intent(question) if kind == "question" else None
+    rule = advice.advice_intent(question) or averaging_rule(question) if kind == "question" else None
     if rule:
         sym = await advice_company(request, st, ctx, question, body.symbol)
+        from . import explain as _explain
+        if not sym and _explain.on() and ladder.branch_rules() and advice.general_moment(question, rule):
+            rule = None                       # investing in general, nothing named to buy: answered from Learn, the no-advice line last (point 6)
+    if rule:
         # OWN-AI (the coordinator's decision, 24 Dec 2026): behind ASK_EXPLAIN, an advice question on one company is answered with the facts a
         # member weighs, asked again in describing words through the same path as any question (so every figure is FinLit's and the output
         # advice guard runs on it), with one line above saying it is not advice. No company, or the switch off: the fixed refusal, as before.
@@ -1703,7 +1715,8 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                     request.state.general_reply = {"question": fb.get("asked_as") or asked, "pieces": fb["pieces"],   # asked-as: the row's
                                                    "followups": fb.get("followups") or []}                          # own question (#2900 A)
                 elif kind == "question" and fb.get("rung") == "have" and not named and explain_on():     # the honest reply: its document
-                    request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or [])}
+                    request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or []),
+                                                   "followups": list(fb.get("followups") or [])}   # the nearest held questions (point 2)
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
