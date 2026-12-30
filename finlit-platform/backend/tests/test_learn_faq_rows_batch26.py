@@ -104,8 +104,23 @@ BANNED = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should inve
 
 def test_the_added_and_bulk_wordings_are_in_asked_as_and_every_field_row_has_8_to_20():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
+    # batch 28 (the coordinator, 30 Dec 2026) moves four bulk wordings onto its new rows, which answer them, and takes four off rows at 20
+    # to make room for wordings from the second fresh 100; each such wording must be accounted for there, and a moved one is on its new row
+    later = Path(__file__).resolve().parent / "faq_rows_batch28.json"
+    b28 = json.loads(later.read_text(encoding="utf-8")) if later.exists() else {"moved": [], "made_room": []}
+    moved = {(p, q, w): (p2, q2) for p, q, w, p2, q2 in b28["moved"]}
+    made_room = {tuple(x) for x in b28["made_room"]}
+    # and four that ask what their row does not say (a price, how long, whether legal, which is bigger) come out, each with its reason
+    made_room |= {tuple(x[:3]) for x in b28.get("taken_out", [])}
     for page, q, w in SPEC["added"] + SPEC["bulk"]:
-        assert page in FIELD + ["B63", "B88"] and w in asked[page][q] and not BANNED.search(w), (page, q, w)
+        assert page in FIELD + ["B63", "B88"] and not BANNED.search(w), (page, q, w)
+        if (page, q, w) in moved:
+            p2, q2 = moved[(page, q, w)]
+            assert w in asked[p2][q2] and w not in asked[page][q], (page, q, w)
+        elif (page, q, w) in made_room:
+            assert w not in asked[page][q], (page, q, w)
+        else:
+            assert w in asked[page][q], (page, q, w)
     assert len(SPEC["added"]) == ADDED_N and len(SPEC["bulk"]) > 2300
     for page, q, w, why in SPEC["removed"]:
         assert w not in asked[page][q] and why, (page, q, w)

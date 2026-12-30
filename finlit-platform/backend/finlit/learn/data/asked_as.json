@@ -488,7 +488,10 @@
    "Steps to buy government bonds on RBI Retail Direct",
    "Can I buy T-bills through RBI Retail Direct?",
    "Buying government securities on rbiretaildirect.org.in",
-   "What is the minimum to invest in RBI Retail Direct?"
+   "What is the minimum to invest in RBI Retail Direct?",
+   "what is rbi retail direct",
+   "rbi retail direct meaning",
+   "what is the rbi retail direct scheme"
   ],
   "Is there a fee for RBI Retail Direct?": [
    "RBI Retail Direct charges",
@@ -1121,7 +1124,6 @@
    "why did silicon valley bank fail",
    "can an svb type failure happen in india",
    "could indian banks fail like svb",
-   "what causes banks to fail",
    "svb failure explained",
    "past bank failures and india"
   ],
@@ -1273,7 +1275,6 @@
    "Why do banks need capital buffers?",
    "why is bank capital important",
    "bank capital requirements india",
-   "what happens if a bank has low capital",
    "why do regulators want banks to have capital",
    "bank equity capital explained",
    "capital buffer in banks",
@@ -1415,6 +1416,17 @@
    "do small banks pay higher deposit rates",
    "fd in small finance bank risky",
    "why big banks pay lower fd rates"
+  ],
+  "Why do banks fail?": [
+   "What makes a bank fail?",
+   "Why do some banks go under?",
+   "How does a bank go bust?",
+   "why do some banks fail",
+   "what causes a bank to collapse",
+   "how can a bank run out of money",
+   "can a bank fail if people withdraw together",
+   "what causes banks to fail",
+   "what happens if a bank has low capital"
   ]
  },
  "B50": {
@@ -2150,7 +2162,9 @@
    "sovereign gold bond vs gold mutual fund",
    "paper gold options compared",
    "gold etf gold fund sgb difference",
-   "is sgb safer than a gold etf"
+   "how is gold etf taxed",
+   "tax on gold etf",
+   "is gold etf taxed like gold"
   ],
   "Why have some international funds stopped taking new money in India?": [
    "Why have international mutual funds stopped SIPs in India?",
@@ -3519,7 +3533,7 @@
    "do markets recover after war",
    "geopolitical risk and shares",
    "stock market during conflict",
-   "how does war affect nifty",
+   "how did nifty react to wars",
    "does war make markets fall",
    "oil and markets during war",
    "why markets drop on war news"
@@ -5024,7 +5038,6 @@
    "tax under new slabs vs old slabs"
   ],
   "How are dividends, interest and F&O profits taxed?": [
-   "How are F&O profits taxed?",
    "Is F&O income business income?",
    "How is interest income taxed?",
    "Are dividends taxed at slab rate?",
@@ -5035,14 +5048,11 @@
    "tax on dividend and interest income at slab rate",
    "Is dividend income taxed at my slab rate?",
    "is fd interest taxable",
-   "what is f&o tax treatment",
    "how is fd interest taxed",
-   "f&o profit tax",
    "how are f&o gains taxed",
    "dividend income taxed at slab rate",
    "f&o tax in itr",
    "tax on dividend and interest",
-   "f&o trading tax treatment",
    "how is f&o income taxed"
   ],
   "What is tax-loss harvesting, and is it allowed in India?": [
@@ -5083,7 +5093,8 @@
    "is ltcg on shares taxed",
    "ltcg tax on stock market gains",
    "when do share gains count as long term",
-   "long term gains on shares tax"
+   "long term gains on shares tax",
+   "ltcg tax free limit on shares"
   ],
   "Is tax due on shares sold at a loss?": [
    "Is there tax on selling shares at a loss?",
@@ -5126,6 +5137,18 @@
    "sip units ltcg stcg",
    "sip fifo tax",
    "tax on mutual fund sip"
+  ],
+  "How are F&O profits taxed?": [
+   "Is F&O profit taxed like capital gains?",
+   "Is F&O profit taxed as business income?",
+   "How are profits from F&O trading taxed?",
+   "tax on futures and options profit",
+   "how are option trading profits taxed",
+   "how are futures profits taxed",
+   "how is profit from options taxed",
+   "f&o profit tax",
+   "f&o trading tax treatment",
+   "what is f&o tax treatment"
   ]
  },
  "B83": {
@@ -5169,7 +5192,9 @@
    "How do I check a viral stock tip message?",
    "Viral stock tip message: is it genuine?",
    "How to check if a viral stock tip is genuine?",
-   "Is this viral message about a stock tip real?"
+   "Is this viral message about a stock tip real?",
+   "how do i avoid investment fraud",
+   "how to spot an investment scam"
   ],
   "Is a stock tip or \"guaranteed return\" message genuine?": [
    "Can anyone guarantee returns on stocks?",
@@ -5692,8 +5717,7 @@
    "digital rupee kya hai",
    "rbi digital currency",
    "digital rupee vs cash",
-   "what is a central bank digital currency in india",
-   "is the digital rupee legal tender"
+   "what is a central bank digital currency in india"
   ],
   "How does global liquidity affect Indian stocks?": [
    "How does global liquidity affect Indian shares?",
@@ -6231,6 +6255,16 @@
    "mospi cpi",
    "how is retail inflation measured",
    "what does cpi measure"
+  ],
+  "Why do FD rates go up and down?": [
+   "Why do FD rates go down?",
+   "Why do banks change FD rates?",
+   "What makes FD interest rates rise or fall?",
+   "why are fd rates falling",
+   "why did my bank cut fd rates",
+   "will my fd rate change if rates fall",
+   "why do fd rates rise",
+   "do fd rates change after an rbi rate cut"
   ]
  },
  "B91": {
@@ -6522,7 +6556,9 @@
    "how do i change my mf plan to direct",
    "capital gains on regular to direct switch",
    "where to switch to a direct plan",
-   "does switching to direct cost tax"
+   "does switching to direct cost tax",
+   "is switching from one fund to another taxed",
+   "do i pay tax on a fund switch"
   ],
   "What is a fixed deposit, and how is it different from a debt fund?": [
    "What is a fixed deposit?",
@@ -6775,7 +6811,8 @@
    "no balance on sip date what happens",
    "sip missed month",
    "units after missed sip",
-   "missing a sip payment"
+   "what happens if i miss my sip payment one month",
+   "what happens if i miss my sip for a month"
   ],
   "What are STP and SWP in mutual funds?": [
    "What is an STP in mutual funds?",
@@ -7073,8 +7110,8 @@
    "what is consolidated account statement",
    "how to view all funds i own",
    "who sends the cas",
-   "single statement for all mutual funds",
-   "how to check all my mf holdings in one place"
+   "how do i check my mutual fund statement",
+   "where can i get my mf statement"
   ],
   "Can a diversified mutual fund become worthless?": [
    "Can I lose all my money in a mutual fund?",
@@ -7090,7 +7127,8 @@
    "mutual fund going to zero",
    "can diversified fund go to zero",
    "can a mutual fund crash fully",
-   "mutual fund zero value possible?"
+   "mutual fund zero value possible?",
+   "do mutual funds ever lose value"
   ],
   "How is PPF different from a tax-saving mutual fund?": [
    "What is the difference between PPF and ELSS?",
@@ -7110,7 +7148,8 @@
    "does ppf rate change",
    "which is riskier ppf or elss",
    "is ppf a mutual fund",
-   "ppf vs elss tax saving"
+   "ppf vs elss tax saving",
+   "tax saver fund vs ppf"
   ],
   "How is a mutual fund different from an FD?": [
    "What is the difference between a mutual fund and an FD?",
@@ -7132,7 +7171,7 @@
    "mutual fund vs bank fd risk",
    "is mf like an fd",
    "difference between mutual fund and fixed deposit",
-   "fd vs mf for beginners"
+   "fd or mutual fund for five years"
   ],
   "Can an NRI invest in Indian mutual funds?": [
    "Can NRIs invest in mutual funds in India?",
@@ -7155,6 +7194,17 @@
    "how can nri invest in india",
    "nri kyc for mutual funds",
    "can an nri start a mutual fund"
+  ],
+  "What does it mean when two funds overlap?": [
+   "How do I know if two funds overlap?",
+   "What is portfolio overlap between funds?",
+   "Why does overlap between funds matter?",
+   "do my two funds own the same stocks",
+   "fund overlap",
+   "two funds with the same holdings",
+   "do two similar funds overlap",
+   "how to check fund overlap",
+   "same stocks in two mutual funds"
   ]
  },
  "B92": {
@@ -7585,7 +7635,6 @@
    "What is an acquirer's open offer to shareholders?",
    "when does an open offer get triggered",
    "is it compulsory to accept an open offer",
-   "how is open offer price decided",
    "who has to make an open offer in india",
    "open offer acquirer rules sebi",
    "what does open offer price mean for small shareholders",
@@ -8209,6 +8258,16 @@
    "how does a demerger work",
    "does a demerger change my investment value",
    "demerger ratio meaning"
+  ],
+  "Can a share be sold on the day it is bought?": [
+   "Can shares be bought and sold on one day?",
+   "Can a share purchased today be sold today?",
+   "Is a same-day purchase and sale of shares allowed?",
+   "same day purchase and sale of shares",
+   "selling shares on the purchase day",
+   "shares bought and sold the same day",
+   "can i square off a share the same day",
+   "what is a same day share deal"
   ]
  },
  "B94": {
@@ -8739,7 +8798,6 @@
    "nse bse difference",
    "nse or bse which one",
    "why two stock exchanges in india",
-   "is nse bigger than bse",
    "can i trade on bse and nse both",
    "does nse and bse price differ",
    "are nse and bse regulated by sebi",
@@ -8758,7 +8816,8 @@
    "nifty vs sensex difference",
    "which exchange runs the sensex",
    "why do people track nifty and sensex",
-   "sensex and nifty explained simply"
+   "sensex and nifty explained simply",
+   "how is the sensex worked out"
   ],
   "How do I buy my first share: demat, trading account and broker?": [
    "How do I buy my first share?",
@@ -8775,7 +8834,8 @@
    "can i purchase shares without demat",
    "how to purchase shares online in india",
    "how do i place my first share order",
-   "which accounts do i need for shares"
+   "which accounts do i need for shares",
+   "can i buy an etf without demat"
   ],
   "What is a market order, and what is a limit order?": [
    "Market order vs limit order",
@@ -8978,8 +9038,9 @@
    "online share transfer between demat",
    "can i transfer shares to my wife",
    "transfer shares to family demat",
-   "how long does demat transfer take",
-   "shares transfer one demat to other"
+   "shares transfer one demat to other",
+   "can i have two demat accounts",
+   "can one person have more than one demat account"
   ],
   "Why didn't my order get executed?": [
    "Why was my order not executed?",
@@ -9248,6 +9309,18 @@
    "Is MTF risky?",
    "mtf vs delivery",
    "margin funding interest daily"
+  ],
+  "How is the Nifty calculated?": [
+   "How is the Nifty index calculated?",
+   "How is the Nifty 50 calculated?",
+   "How is the Nifty 50's level calculated?",
+   "how is nifty calculated",
+   "how is the nifty value decided",
+   "what is free float in nifty",
+   "how are nifty weights decided",
+   "how are the nifty 50 companies weighted",
+   "how does the nifty work out its level",
+   "what decides nifty weightage"
   ]
  },
  "B99": {
