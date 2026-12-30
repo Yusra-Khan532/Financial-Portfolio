@@ -59,6 +59,12 @@ def _branch_rules() -> bool:
     return branch_rules()
 
 
+def averaging_rule(question: str) -> Optional[str]:
+    """With #2923's rules on, the advice rule of a question on when or on what to average down (advice.averaging_intent: #2931's B99
+    explains the term, never the moment); None otherwise."""
+    return advice.averaging_intent(question) if _branch_rules() else None
+
+
 from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
@@ -574,7 +580,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
     # OWN-AI (the coordinator, 24 Dec 2026, from B7's finding): the no-advice rule is a safety rule, so it runs for every caller whatever the
     # p1_ai_card switch says. That switch staged task #621's pack 07 for release (administrators first); it still releases the pack's other parts.
-    rule = advice.advice_intent(question) if kind == "question" else None
+    rule = advice.advice_intent(question) or averaging_rule(question) if kind == "question" else None
     if rule:
         sym = await advice_company(request, st, ctx, question, body.symbol)
         # OWN-AI (the coordinator's decision, 24 Dec 2026): behind ASK_EXPLAIN, an advice question on one company is answered with the facts a
