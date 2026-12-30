@@ -37,6 +37,7 @@ MOVED_ONTO_NEW_ROWS = {
     "what happens if a bank has low capital": ("B49", "Why do banks fail?"),
     "f&o profit tax": ("B82", "How are F&O profits taxed?"),
     "f&o trading tax treatment": ("B82", "How are F&O profits taxed?"),
+    "what is f&o tax treatment": ("B82", "How are F&O profits taxed?"),
 }
 
 

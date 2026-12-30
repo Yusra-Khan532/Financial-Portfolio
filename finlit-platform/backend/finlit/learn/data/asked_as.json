@@ -4837,7 +4837,6 @@
    "tax on dividend and interest income at slab rate",
    "Is dividend income taxed at my slab rate?",
    "is fd interest taxable",
-   "what is f&o tax treatment",
    "how is fd interest taxed",
    "how are f&o gains taxed",
    "dividend income taxed at slab rate",
@@ -4937,7 +4936,8 @@
    "how are futures profits taxed",
    "how is profit from options taxed",
    "f&o profit tax",
-   "f&o trading tax treatment"
+   "f&o trading tax treatment",
+   "what is f&o tax treatment"
   ]
  },
  "B83": {

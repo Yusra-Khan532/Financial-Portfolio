@@ -13,7 +13,7 @@
     "run out of cash",
     "₹100 crore of capital"
    ],
-   "first": "Banks fail when they run out of cash or of capital: depositors who fear losses can withdraw together faster than a bank can turn its long-term loans into cash, and large unpaid loans can wipe out the capital that absorbs losses."
+   "first": "Banks fail when they run out of cash or of capital: depositors who fear for their money can withdraw together faster than a bank can turn its long-term loans into cash, and large unpaid loans can wipe out the capital that takes the first hit."
   },
   {
    "id": "BHD-002",
@@ -29,7 +29,7 @@
     "eight years",
     "₹32,000"
    ],
-   "first": "Profits and losses from exchange-traded futures and options are generally taxed as the profit of a non-speculative business, not as capital gains, FinLit's F&O Academy explains: they are added to what the person earns otherwise and taxed at the slab rate that applies."
+   "first": "Profits and losses from futures and options on an exchange are generally taxed as the profit of a non-speculative business, not as capital gains, FinLit's F&O Academy explains: they are added to what the person earns otherwise, at the slab rate that applies."
   },
   {
    "id": "BHD-003",
@@ -359,6 +359,13 @@
    "B82",
    "How are dividends, interest and F&O profits taxed?",
    "f&o trading tax treatment",
+   "B82",
+   "How are F&O profits taxed?"
+  ],
+  [
+   "B82",
+   "How are dividends, interest and F&O profits taxed?",
+   "what is f&o tax treatment",
    "B82",
    "How are F&O profits taxed?"
   ]
