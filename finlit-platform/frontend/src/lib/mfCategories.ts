@@ -93,10 +93,10 @@ export function keyLabel(key: string): string {
 export type Card = { key: string; tab: TabKey; title: string; lines: [string, string]; icon: string; note?: string };
 /** Task #130 (14 Nov 2026, mutual funds page): the cards describe the risk, never promise a return ("consistent returns", "high growth potential" and
  *  "higher return than FD" are gone); the ELSS tax note is one footnote beside the section heading (ELSS_FOOTNOTE). */
-export const ELSS_FOOTNOTE = "* Old tax regime: 30% tax plus 4% cess on the ₹1.5 lakh 80C limit. The new regime has no 80C deduction.";
+export const ELSS_FOOTNOTE = "* Old tax regime: 30% tax plus 4% cess on the ₹1.5 lakh limit of section 123 of the Income-tax Act, 2025 (earlier 80C). The new regime has no such deduction.";
 export const CARDS: Card[] = [
-  { key: "elss", tab: "equity", title: "ELSS (Tax Savings)", lines: ["Lock-in for three years.", "Tax savings of up to ₹46,800 under 80C"], icon: "percent",
-    note: "Under the old tax regime: 30% tax plus 4% cess on the ₹1.5 lakh Section 80C limit is ₹46,800. The new tax regime has no 80C deduction." },
+  { key: "elss", tab: "equity", title: "ELSS (Tax Savings)", lines: ["Lock-in for three years.", "Tax savings of up to ₹46,800 under section 123 (earlier 80C)"], icon: "percent",
+    note: "Under the old tax regime: 30% tax plus 4% cess on the ₹1.5 lakh limit of section 123 of the Income-tax Act, 2025 (earlier Section 80C) is ₹46,800. The new tax regime has no such deduction." },
   { key: "large-cap", tab: "equity", title: "Large-Cap Funds", lines: ["Established companies.", "Usually swing less than smaller companies."], icon: "building" },
   { key: "flexi-cap", tab: "equity", title: "Flexi Cap Funds", lines: ["Moderate risk.", "Long-term (over 5 years) investments."], icon: "layers" },
   { key: "small-cap", tab: "equity", title: "Small-Cap Funds", lines: ["Bigger ups and downs than large caps.", "Higher volatility and risk."], icon: "sprout" },

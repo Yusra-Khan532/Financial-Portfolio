@@ -60,6 +60,21 @@ export type FundEq = {
 };
 export type StockInfo = { key: string; name: string; short: string; symbol: string | null; isin: string | null };
 
+/** Above this share of a fund's share part without a usable ISIN, the fund is left out of the overlap (backend spread.NO_ISIN_MAX: the same). */
+export const NO_ISIN_MAX = 0.05;
+export const noIsinWhy = (share: number) => `${Math.round(share * 100)}% of its shares have no ISIN in the file, so FinLit can't match them yet.`;
+/** The share (0 to 1) of a fund's share part whose lines carry no usable ISIN, by weight (backend spread.no_isin_weight: the same). */
+export function noIsinShare(holdings: Pick<Holding, "isin" | "assetClass" | "name" | "pct">[], fundCode: number): number {
+  let total = 0, without = 0;
+  for (const h of holdings) {
+    const k = stockKey(h, fundCode);
+    if (!k || h.pct == null || h.pct <= 0) continue;
+    total += h.pct;
+    if (!k.byIsin) without += h.pct;
+  }
+  return total > 0 ? without / total : 0;
+}
+
 /** The key one share line is matched on, or null when the line is not a share (non-equity). */
 export function stockKey(h: Pick<Holding, "isin" | "assetClass" | "name" | "pct">, fundCode: number): { key: string; byIsin: boolean } | null {
   if (h.assetClass !== "equity") return null;
@@ -108,6 +123,10 @@ export function readFund(f: FundIn, index: number, info: Map<string, StockInfo>)
   for (const [key, l] of lines) if (l.n > 1) out.combined.push({ key, name: info.get(key)?.name ?? l.names[0], lines: l.n, isins: [...l.isins] });
   for (const [k, v] of out.w) out.w.set(k, r4(v));
   out.equityPct = r4(out.equityPct); out.excludedPct = r4(out.excludedPct); out.noIsinPct = r4(out.noIsinPct);
+  // 27 Dec 2026 (the coordinator, the same rule as My mutual funds): share lines without a usable ISIN above 5% of the fund's share part would understate
+  // every overlap, so the fund is left out of every figure and named with that weight; at 5% or less they stay the fund's own lines
+  const without = out.equityPct > 0 ? out.noIsinPct / out.equityPct : 0;
+  if (without > NO_ISIN_MAX) return { ...out, state: "missing", why: noIsinWhy(without) };
   return out;
 }
 

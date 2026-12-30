@@ -319,7 +319,7 @@ function FlowsByGroup({ d }: { d: InsightsOk }) {
           );
         })}
       </ul>
-      <p className="faint mf-fine">Money put in minus money taken out during the month: right and green, more came in; left and red, more went out.</p>
+      <p className="faint mf-fine">Money put in minus money taken out during the month: right and green, more came in; left and red, more went out. Equity here counts every equity scheme AMFI lists, close-ended and interval schemes too; SIP Pulse counts open-ended equity funds only, so its figure differs a little.</p>
       </ChartZoom>
     </section>
   );

@@ -1,7 +1,7 @@
 // /etfs: every ETF listed on the NSE. Search that forgives spaces and typos, filters, sortable columns you can choose, and a compare tray.
 // Task #656: the filters (the left panel of task #351, and the search) moved to the shared filter bar above the table (EtfBar).
 import { PageHeader } from "../components/PageHeader";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
@@ -13,6 +13,8 @@ import { Blank, DataNote, ErrorState, GlossInfo, Skeleton, Tone } from "./common
 import { isIdList, loadUi, saveUi } from "../lib/persist";
 import { EtfBar } from "./EtfBar";
 import { useOutside } from "../lib/outside";
+import { useMedia } from "../components/header/shared";
+import { Sheet } from "../components/filterbar/FilterBar";
 import "../styles/fgx.css";
 import "../styles/task359.css";   // task #359: Hide filters in the box, the scrollbar inside it, the toolbar card
 import "../styles/etf351.css";
@@ -68,12 +70,14 @@ export function EtfListPage() {
   // task #660 (SW-23, the 13 Dec v2 pack: "every menu closes on a click/tap anywhere outside it and on Esc"): the Columns menu stayed open until its
   // own button was pressed again; the shared outside-press rule (lib/outside.ts) and Escape (focus back on the button) now close it
   const colWrap = useRef<HTMLDivElement>(null), colBtn = useRef<HTMLButtonElement>(null);
-  useOutside(openCols, [colWrap], () => setOpenCols(false));
+  const phone = useMedia("(max-width: 767px)");   // the filter bar's own width for its sheet
+  const closeCols = useCallback(() => setOpenCols(false), []);
+  useOutside(openCols && !phone, [colWrap], closeCols);   // the sheet is outside the button's box and closes by its own scrim, × and Done
   useEffect(() => {
-    if (!openCols) return;
+    if (!openCols || phone) return;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpenCols(false); colBtn.current?.focus(); } };
     document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k);
-  }, [openCols]);
+  }, [openCols, phone]);
   const update = (patch: Partial<ListState>) => setSp(toParams({ ...state, offset: 0, ...patch }), { replace: true });
   const shown = useMemo(() => COLUMNS.filter((c) => cols.includes(c.key)), [cols]);
   const setCol = (k: ColKey, on: boolean) => { const n = COLUMNS.map((c) => c.key).filter((x) => (x === k ? on : cols.includes(x))); setCols(n); saveCols(n); };
@@ -93,6 +97,10 @@ export function EtfListPage() {
   const filtered = nOn > 0 || !!state.q;
   const resetFilters = () => setSp(toParams({ ...DEFAULT_STATE, sort: state.sort, order: state.order }), { replace: true });   // the search too (the bar's Reset)
 
+  const colReset = <button type="button" className="alx-link" onClick={() => { setCols(DEFAULT_COLS); saveCols(DEFAULT_COLS); }}>Reset</button>;
+  const colChecks = COLUMNS.map((c) => (
+    <label key={c.key} className="etf-check"><input type="checkbox" checked={cols.includes(c.key)} onChange={(e) => setCol(c.key, e.target.checked)} /><span><b>{c.label}</b><small>{c.help}</small></span></label>));
+
   return (
     <>
       <PageHeader wrap plan="free" title="ETFs" art="funds" links={["/etfs/compare", { to: "/etfs/compare-index-funds", gold: true }, "/funds"]}
@@ -110,11 +118,12 @@ export function EtfListPage() {
               {filtered && <button type="button" className="fgx-link" onClick={resetFilters}>Clear search and filters</button>}
               <div className="etf-colwrap" ref={colWrap}>
                 <button type="button" ref={colBtn} className={"btn sm" + (openCols ? " is-on" : "")} aria-expanded={openCols} aria-controls="etf-cols" onClick={() => setOpenCols((o) => !o)}><Icon name="table" />Columns</button>
-                {openCols && (
-                  <div className="etf-pop" id="etf-cols" role="group" aria-label="Choose the columns">
-                    <div className="etf-pop-h"><b>Columns</b><button className="alx-link" onClick={() => { setCols(DEFAULT_COLS); saveCols(DEFAULT_COLS); }}>Reset</button></div>
-                    {COLUMNS.map((c) => (
-                      <label key={c.key} className="etf-check"><input type="checkbox" checked={cols.includes(c.key)} onChange={(e) => setCol(c.key, e.target.checked)} /><span><b>{c.label}</b><small>{c.help}</small></span></label>))}
+                {openCols && (phone
+                  // task #660 (X2): on a phone the panel hung under the whole toolbar, about 650 px below the screen; it opens in the filters' own bottom sheet
+                  ? <Sheet id="etf-cols" label="Columns" onClose={closeCols} reset={colReset}>{colChecks}</Sheet>
+                  : <div className="etf-pop" id="etf-cols" role="group" aria-label="Choose the columns">
+                    <div className="etf-pop-h"><b>Columns</b>{colReset}</div>
+                    {colChecks}
                   </div>)}
               </div>
             </div>

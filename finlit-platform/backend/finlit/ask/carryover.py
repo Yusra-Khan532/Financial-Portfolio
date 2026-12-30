@@ -82,13 +82,16 @@ def points_back_first(text: str) -> bool:
 def subject_of(earlier: str, names: Sequence[Tuple[str, str, bool]], symbols: set) -> Dict[str, Any]:
     """The earlier question's subject: {"companies": [...], "symbols": [...]} or {"topic": "..."}; {} when it has none to lend or was about the
     member's saved lists. Pure (given FinLit's company list): tested."""
-    from . import companies, ladder
+    from . import companies, fundnames, ladder
     e = " ".join((earlier or "").split())[:CAP]
     if not e or ladder.my_ask(e):
         return {}
     found = companies.find(e, list(names), symbols, 3)
     if not found and points_back_first(e) and not ladder.industry_doc(e):
         return {}                                           # itself a follow-up: the subject is further back
+    fund = fundnames.named(e)
+    if fund and not found:                                 # "HDFC Flexi Cap returns?" then "And its cost?": the fund, never HDFC Bank
+        return {"topic": " and ".join(fund[:2])}
     if found:
         return {"companies": _company_names(found, names, e), "symbols": list(found), "compare": bool(_COMPARE.search(e)) or len(found) == 2}
     doc = ladder.industry_doc(e)
@@ -104,9 +107,9 @@ def subject_of(earlier: str, names: Sequence[Tuple[str, str, bool]], symbols: se
 def names_subject(question: str, names: Sequence[Tuple[str, str, bool]], symbols: set) -> bool:
     """Whether the question names a subject of its own: a company, an industry or an economy topic; or, when it points back to nothing
     ("its profit margin" needs an owner), a Glossary term. Pure: tested."""
-    from . import companies, ladder, pages
+    from . import companies, fundnames, ladder, pages
     q = question or ""
-    if companies.find(q, list(names), symbols, 1) or ladder.industry_doc(q) or ladder.economy_docs(q):
+    if fundnames.named(q) or companies.find(q, list(names), symbols, 1) or ladder.industry_doc(q) or ladder.economy_docs(q):
         return True
     if _BACK.search(q):
         return False
@@ -161,15 +164,23 @@ LOAD_SECONDS = 2.0
 async def carry_in(gw: Any, question: str, history: Sequence[Any]) -> Tuple[str, Optional[str]]:
     """carry() for the ask routes' two no-model calls (the engine-failure fallback and the no-key answer), behind ASK_EXPLAIN: switch off, or
     no history, or FinLit's company list not read within LOAD_SECONDS, the question as it is (nothing borrowed, never an error)."""
-    import asyncio
-    from . import companies, explain
+    from . import explain
     if not explain.on() or not history:
         return question, None
+    return await resolve(gw, question, history)
+
+
+async def resolve(gw: Any, question: str, history: Sequence[Any]) -> Tuple[str, Optional[str]]:
+    """carry_in whatever the switch says: ask/explainswitch.py reads it to learn which company a follow-up is about."""
+    import asyncio
+    from . import companies
     turns = user_turns(history)
     if not turns:
         return question, None
     try:
         names, symbols = await asyncio.wait_for(companies.load(gw), LOAD_SECONDS)
+        for text in [question, *turns[:3]]:                # a scheme the words alone do not settle ("Kotak Emerging Equity")
+            await companies.named_in(gw, text, 1)
         return carry(question, turns, names, symbols)
     except Exception:
         return question, None

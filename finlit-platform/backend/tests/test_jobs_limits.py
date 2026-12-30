@@ -72,6 +72,19 @@ def test_a_job_close_to_its_limit_is_reported_before_it_fails():
     assert NEAR_LIMIT_SHARE == 0.70
 
 
+def test_the_note_says_when_a_job_stopped_itself_by_design():
+    """27 Dec 2026: quotes stops itself at 7 of its 10 minutes, exactly the 70% of the warning. The note stays; it now says what the job's own stop is."""
+    quotes, test = (next(j for j in JOBS if j.name == n) for n in ("quotes", "doc-search-test"))
+    w = near_limit(quotes, [("ok", 468), ("ok", 460), ("ok", 300)])
+    assert w == {"name": "quotes", "usePct": 78, "limitMin": 10, "timedOut": False, "ownDeadlineMin": 7.0, "byDesign": True, "longestMin": 7.8, "leftMin": 2.2}
+    assert near_limit(quotes, [("ok", 510), ("ok", 460)])["byDesign"] is False            # 8.5 minutes: far past its own stop
+    assert near_limit(quotes, [("timeout", 600), ("ok", 460)])["byDesign"] is False       # it hit the limit
+    assert near_limit(quotes, [("ok", 460), ("ok", 455), ("timeout", 600)])["byDesign"] is False   # ... or did so in a recent run
+    late = near_limit(test, [("ok", 1770), ("ok", 1770)])                                  # 29.5 of 35 minutes with its own stop at 25
+    assert late["ownDeadlineMin"] == 25 and late["byDesign"] is False
+    assert "ownDeadlineMin" not in near_limit(_job(limit=20), [("ok", 900), ("ok", 900)])   # no stop of its own: the note as it was
+
+
 def test_resumable_jobs_and_always_on_lanes_are_never_judged():
     assert near_limit(_job(resumable=True), [("timeout", 1200), ("timeout", 1200)]) is None
     assert near_limit(Job("d", ("x",), cls="ondemand"), [("timeout", 1200)]) is None

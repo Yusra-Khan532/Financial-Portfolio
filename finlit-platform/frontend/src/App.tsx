@@ -191,6 +191,7 @@ export default function App() {
             <Route path="etfs/compare-index-funds" element={<EtfVsIndexPage />} />
             <Route path="etfs/:symbol" element={<EtfDetailPage />} />
             {/* Task #317 (developer file 23): Commodity prices is off the site; its old address goes to India economy (a 301 on the server). */}
+            <Route path="team" element={<Navigate to="/about" replace />} />{/* task #784: the team is on the About page (seo.REDIRECTS) */}
             <Route path="commodities" element={<Navigate to="/macro" replace />} />
             <Route path="fund-score-screener" element={<FundScoreScreener />} />
             <Route path="methodology/mf-score" element={<MfScoreMethod />} />

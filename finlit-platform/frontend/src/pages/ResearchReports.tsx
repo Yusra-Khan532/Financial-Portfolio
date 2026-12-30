@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiSend } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
+import { StockPicker } from "../components/AlertComposer";
 import { AnswerText } from "../components/AnswerText";
 
 export type ResearchKind = "company" | "compare" | "industry";
@@ -14,8 +15,6 @@ export type ResearchReport = { id: number; again?: boolean; title: string; kind:
   audit: { figures: number; found: number; cut: number; advice: number }; disclaimer: string; builtWith: string; builtAt?: string };
 export const INDUSTRIES: { id: string; label: string }[] = [{ id: "banks", label: "Banks" }, { id: "cement", label: "Cement" }, { id: "it", label: "IT - Software" },
   { id: "pharma", label: "Pharmaceuticals" }, { id: "autos", label: "Automobiles" }];
-/** The symbols typed (comma or space separated), upper case, each once. Pure: tested. */
-export const symbolsOf = (s: string): string[] => [...new Set(s.toUpperCase().split(/[\s,]+/).map((x) => x.trim()).filter((x) => /^[A-Z0-9&.-]{1,20}$/.test(x)))];
 /** The line under a report: how many of its figures were traced to what FinLit read. Pure: tested. */
 export const auditLine = (a: ResearchReport["audit"]): string =>
   `${a.found} of ${a.figures} figures traced to the FinLit data this report read` + (a.cut ? `; ${a.cut} line${a.cut > 1 ? "s" : ""} left out (figure not found)` : "");
@@ -25,7 +24,7 @@ export function ResearchReports() {
   const { user } = useAuth();
   const qc = useQueryClient();
   const [kind, setKind] = useState<ResearchKind>("company");
-  const [syms, setSyms] = useState("");
+  const [one, setOne] = useState(""), [many, setMany] = useState<string[]>([]);   // task #660 (X3): companies are picked by name, no symbol to know
   const [industry, setIndustry] = useState("banks");
   const [shown, setShown] = useState<ResearchReport | null>(null);
   const list = useQuery({ queryKey: ["research-mine"], queryFn: () => apiGet<{ reports: { id: number; title: string; builtAt: string }[] }>("/api/research"), enabled: !!user, retry: false });
@@ -36,7 +35,7 @@ export function ResearchReports() {
   const open = async (id: number) => { setShown(await apiGet<ResearchReport>(`/api/research/${id}`)); };
   if (!user) return <div className="wrap state"><h1 className="ui-title">Research reports</h1><p className="muted">Sign in to build a sourced report on any company, a comparison or an industry.</p>
     <Link className="btn primary" to="/login?next=%2Fresearch-reports">Sign in</Link></div>;
-  const s = symbolsOf(syms);
+  const s = kind === "compare" ? many : one ? [one] : [];
   const ok = kind === "industry" || (kind === "company" ? s.length === 1 : s.length >= 2 && s.length <= 4);
   const send = () => make.mutate(kind === "industry" ? { kind, industry } : { kind, symbols: s });
   return (
@@ -50,8 +49,10 @@ export function ResearchReports() {
         </div>
         {kind === "industry"
           ? <label className="rsr-field">Industry <select value={industry} onChange={(e) => setIndustry(e.target.value)}>{INDUSTRIES.map((i) => <option key={i.id} value={i.id}>{i.label}</option>)}</select></label>
-          : <label className="rsr-field">{kind === "company" ? "NSE symbol" : "2 to 4 NSE symbols"}
-            <input value={syms} onChange={(e) => setSyms(e.target.value)} placeholder={kind === "company" ? "TCS" : "TCS, INFY, WIPRO"} maxLength={90} /></label>}
+          : <div className="rsr-field"><label htmlFor="rsr-co">{kind === "company" ? "Company" : "2 to 4 companies"}</label>
+            {kind === "company" ? <StockPicker id="rsr-co" value={one} onChange={setOne} />
+              : many.length < 4 && <StockPicker key={many.join()} id="rsr-co" value="" onChange={(x) => { if (x && !many.includes(x)) setMany([...many, x]); }} />}
+            {kind === "compare" && many.length > 0 && <div className="rsr-picked">{many.map((x) => <button key={x} type="button" className="chip" aria-label={`Remove ${x}`} onClick={() => setMany(many.filter((y) => y !== x))}>{x} ×</button>)}</div>}</div>}
         <button className="btn primary" type="submit" disabled={!ok || make.isPending}>{make.isPending ? "Building…" : "Build the report"}</button>
         {make.isError && <p className="rsr-err" role="alert">The report could not be built just now. Please try again. <button type="button" className="btn" onClick={send}>Try again</button></p>}
       </form>

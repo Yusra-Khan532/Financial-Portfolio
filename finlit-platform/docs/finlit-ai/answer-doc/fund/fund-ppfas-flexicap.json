@@ -1,0 +1,1147 @@
+{
+ "v": 1,
+ "type": "fund",
+ "subject": {
+  "kind": "fund",
+  "id": "122639",
+  "name": "Parag Parikh Flexi Cap Fund"
+ },
+ "private": false,
+ "cells": {
+  "r1y": {
+   "value": 0.31,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "0.3%"
+  },
+  "g1y": {
+   "value": -4.61,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "−4.6%"
+  },
+  "m1y": {
+   "value": 4.9,
+   "unit": "pct",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "4.9%",
+   "derived": {
+    "formula": "the fund's return less its gap to the category median",
+    "op": "difference",
+    "inputs": [
+     "r1y",
+     "g1y"
+    ]
+   }
+  },
+  "k1y": {
+   "value": "29th of 36",
+   "unit": "text",
+   "period": "1 year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "29th of 36"
+  },
+  "r3y": {
+   "value": 11.14,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.1%"
+  },
+  "g3y": {
+   "value": 0.0,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "0.0%"
+  },
+  "m3y": {
+   "value": 11.1,
+   "unit": "pct",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "11.1%",
+   "derived": {
+    "formula": "the fund's return less its gap to the category median",
+    "op": "difference",
+    "inputs": [
+     "r3y",
+     "g3y"
+    ]
+   }
+  },
+  "k3y": {
+   "value": "17th of 33",
+   "unit": "text",
+   "period": "3 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "17th of 33"
+  },
+  "r5y": {
+   "value": 12.34,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.3%"
+  },
+  "g5y": {
+   "value": 0.19,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "0.2%"
+  },
+  "m5y": {
+   "value": 12.2,
+   "unit": "pct",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "12.2%",
+   "derived": {
+    "formula": "the fund's return less its gap to the category median",
+    "op": "difference",
+    "inputs": [
+     "r5y",
+     "g5y"
+    ]
+   }
+  },
+  "k5y": {
+   "value": "12th of 25",
+   "unit": "text",
+   "period": "5 years, a year to 24 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "12th of 25"
+  },
+  "r10y": {
+   "value": 17.99,
+   "unit": "pct",
+   "period": "10 years, a year, 23 Dec 2016 to 24 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "18.0%"
+  },
+  "bench": {
+   "value": "Nifty 500 TRI",
+   "unit": "text",
+   "period": "benchmark",
+   "basis": null,
+   "source": "s4",
+   "display": "Nifty 500 TRI"
+  },
+  "risk": {
+   "value": "Very High",
+   "unit": "text",
+   "period": "risk-o-meter level",
+   "basis": null,
+   "source": "s4",
+   "display": "Very High"
+  },
+  "terreg": {
+   "value": 1.29,
+   "unit": "pct2",
+   "period": "a year, Regular plan, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "1.29%"
+  },
+  "nav": {
+   "value": 95.64,
+   "unit": "inr",
+   "period": "NAV, 24 Dec 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹95.64"
+  },
+  "dcap": {
+   "value": 44,
+   "unit": "pctn",
+   "period": "the last 3 years, months the category median fell",
+   "basis": null,
+   "source": "s2",
+   "display": "44%"
+  },
+  "fall3y": {
+   "value": -9.97,
+   "unit": "pct",
+   "period": "largest fall, month-end NAVs, the last 3 years",
+   "basis": null,
+   "source": "s1",
+   "display": "−10.0%"
+  },
+  "mfall": {
+   "value": -16.62,
+   "unit": "pct",
+   "period": "largest fall, median of flexi cap funds, the last 3 years",
+   "basis": null,
+   "source": "s2",
+   "display": "−16.6%"
+  },
+  "outside": {
+   "value": 11.5,
+   "unit": "pct",
+   "period": "outside shares, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "11.5%"
+  },
+  "mx.0": {
+   "value": 79.1,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "79.1%"
+  },
+  "mx.1": {
+   "value": 9.4,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "9.4%"
+  },
+  "mx.2": {
+   "value": 3.0,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "3.0%"
+  },
+  "mx.3": {
+   "value": 2.7,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "2.7%"
+  },
+  "mx.4": {
+   "value": 5.8,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.8%"
+  },
+  "ter": {
+   "value": 0.68,
+   "unit": "pct2",
+   "period": "a year, as of 8 Nov 2026",
+   "basis": null,
+   "source": "s5",
+   "display": "0.68%"
+  },
+  "mter": {
+   "value": 0.96,
+   "unit": "pct2",
+   "period": "a year, median of flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "0.96%"
+  },
+  "lump": {
+   "value": 100000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,00,000"
+  },
+  "gross": {
+   "value": 10.0,
+   "unit": "pctn",
+   "period": "made-up return a year, before costs",
+   "basis": null,
+   "source": "s2",
+   "display": "10%"
+  },
+  "v0": {
+   "value": 672750,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹6,72,750"
+  },
+  "vown": {
+   "value": 594282,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,94,282"
+  },
+  "lown": {
+   "value": 78468,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹78,468"
+  },
+  "vmed": {
+   "value": 564569,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹5,64,569"
+  },
+  "lmed": {
+   "value": 108181,
+   "unit": "inr0",
+   "period": "after 20 years",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,08,181"
+  },
+  "gap1abs": {
+   "value": 4.6,
+   "unit": "pp",
+   "period": "1 year to 24 Dec 2026, against the median",
+   "basis": null,
+   "source": "s2",
+   "display": "4.6 percentage points"
+  },
+  "top10": {
+   "value": 53.2,
+   "unit": "pct",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "53.2%"
+  },
+  "k10": {
+   "value": 10000,
+   "unit": "inr0",
+   "period": "made-up sum",
+   "basis": null,
+   "source": "s2",
+   "display": "₹10,000"
+  },
+  "h1": {
+   "value": 8.59,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "8.59%"
+  },
+  "h2": {
+   "value": 6.0,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "6.00%"
+  },
+  "h3": {
+   "value": 5.83,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.83%"
+  },
+  "h4": {
+   "value": 5.4,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.40%"
+  },
+  "h5": {
+   "value": 5.19,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "5.19%"
+  },
+  "h6": {
+   "value": 4.97,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "4.97%"
+  },
+  "h7": {
+   "value": 4.9,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "4.90%"
+  },
+  "h8": {
+   "value": 4.36,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "4.36%"
+  },
+  "h9": {
+   "value": 4.14,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "4.14%"
+  },
+  "h10": {
+   "value": 3.87,
+   "unit": "pct2",
+   "period": "share of the fund, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "3.87%"
+  },
+  "hcount": {
+   "value": 102,
+   "unit": "count",
+   "period": "holdings without cash, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "102"
+  },
+  "nshares": {
+   "value": 56,
+   "unit": "count",
+   "period": "shares held, 30 Nov 2026",
+   "basis": null,
+   "source": "s6",
+   "display": "56"
+  },
+  "exitpct": {
+   "value": 2.0,
+   "unit": "pctn",
+   "period": "exit load",
+   "basis": null,
+   "source": "s2",
+   "display": "2%"
+  },
+  "exitdays": {
+   "value": 730,
+   "unit": "days",
+   "period": "exit load",
+   "basis": null,
+   "source": "s2",
+   "display": "730 days"
+  },
+  "aum": {
+   "value": 147064.47,
+   "unit": "inr_cr",
+   "period": "quarterly average to 30 Sep 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "₹1,47,064 crore",
+   "short": "1,47,064"
+  },
+  "aumof": {
+   "value": 40,
+   "unit": "count",
+   "period": "flexi cap funds, Direct plans",
+   "basis": null,
+   "source": "s2",
+   "display": "40"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Parag Parikh Flexi Cap Fund returned {r5y} a year over five years to 24 Dec 2026, about level with the median flexi cap fund ({m5y}), and well behind it over the last year: {r1y} against {m1y}.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Direct plan, Growth option. NAV {nav}. Compared with other flexi cap funds, Direct plans. Benchmark: {bench}. Risk level {risk}, by the fund house. The Regular plan returns less, because it costs more: {terreg} a year.",
+   "sources": [
+    "s1",
+    "s4",
+    "s5"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "Returns against the median flexi cap fund",
+   "columns": [
+    {
+     "key": "period",
+     "label": "Period",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "own",
+     "label": "This fund",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "med",
+     "label": "Median flexi cap fund",
+     "type": "percent",
+     "priority": 2
+    },
+    {
+     "key": "rank",
+     "label": "Rank",
+     "type": "text",
+     "priority": 3
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "period": {
+       "text": "1 year"
+      },
+      "own": {
+       "cell": "r1y"
+      },
+      "med": {
+       "cell": "m1y"
+      },
+      "rank": {
+       "cell": "k1y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "period": {
+       "text": "3 years, a year"
+      },
+      "own": {
+       "cell": "r3y"
+      },
+      "med": {
+       "cell": "m3y"
+      },
+      "rank": {
+       "cell": "k3y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "period": {
+       "text": "5 years, a year"
+      },
+      "own": {
+       "cell": "r5y"
+      },
+      "med": {
+       "cell": "m5y"
+      },
+      "rank": {
+       "cell": "k5y"
+      }
+     }
+    },
+    {
+     "cells": {
+      "period": {
+       "text": "10 years, a year"
+      },
+      "own": {
+       "cell": "r10y"
+      },
+      "med": {
+       "text": "not worked out"
+      },
+      "rank": {
+       "blank": "no rank"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What stands out",
+   "items": [
+    {
+     "claim": "Over the last year it was {gap1abs} behind the median.",
+     "meaning": "Over five years it was about level with the median flexi cap fund."
+    },
+    {
+     "claim": "It costs {ter} a year; the median costs {mter}.",
+     "meaning": "The median flexi cap fund, Direct plans."
+    },
+    {
+     "claim": "Its ten largest holdings are {top10} of the fund."
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5",
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "What {k10} put in five years ago is worth now",
+   "form": "line",
+   "unit": "inr0",
+   "x": [
+    "24 Dec 2021",
+    "Dec 2021",
+    "Jan 2022",
+    "Feb 2022",
+    "Mar 2022",
+    "Apr 2022",
+    "May 2022",
+    "Jun 2022",
+    "Jul 2022",
+    "Aug 2022",
+    "Sep 2022",
+    "Oct 2022",
+    "Nov 2022",
+    "Dec 2022",
+    "Jan 2023",
+    "Feb 2023",
+    "Mar 2023",
+    "Apr 2023",
+    "May 2023",
+    "Jun 2023",
+    "Jul 2023",
+    "Aug 2023",
+    "Sep 2023",
+    "Oct 2023",
+    "Nov 2023",
+    "Dec 2023",
+    "Jan 2024",
+    "Feb 2024",
+    "Mar 2024",
+    "Apr 2024",
+    "May 2024",
+    "Jun 2024",
+    "Jul 2024",
+    "Aug 2024",
+    "Sep 2024",
+    "Oct 2024",
+    "Nov 2024",
+    "Dec 2024",
+    "Jan 2025",
+    "Feb 2025",
+    "Mar 2025",
+    "Apr 2025",
+    "May 2025",
+    "Jun 2025",
+    "Jul 2025",
+    "Aug 2025",
+    "Sep 2025",
+    "Oct 2025",
+    "Nov 2025",
+    "Dec 2025",
+    "Jan 2026",
+    "Feb 2026",
+    "Mar 2026",
+    "Apr 2026",
+    "May 2026",
+    "Jun 2026",
+    "Jul 2026",
+    "Aug 2026",
+    "Sep 2026",
+    "Oct 2026",
+    "Nov 2026",
+    "24 Dec 2026"
+   ],
+   "series": [
+    {
+     "name": "Value",
+     "values": [
+      10000,
+      10106,
+      9825,
+      9056,
+      9781,
+      9493,
+      9275,
+      8743,
+      9295,
+      9606,
+      9308,
+      9642,
+      9783,
+      9546,
+      9705,
+      9722,
+      9801,
+      10479,
+      10930,
+      11096,
+      11476,
+      11445,
+      11761,
+      11671,
+      12530,
+      13146,
+      13470,
+      13997,
+      14011,
+      14404,
+      14555,
+      15357,
+      15764,
+      16006,
+      16769,
+      16092,
+      16238,
+      16408,
+      16156,
+      15626,
+      16179,
+      16359,
+      16803,
+      17387,
+      17198,
+      17045,
+      17286,
+      17669,
+      17753,
+      17729,
+      17585,
+      17210,
+      16179,
+      17106,
+      17016,
+      16790,
+      17095,
+      17064,
+      16604,
+      16700,
+      17940,
+      17900
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What it holds: the largest of its {hcount} holdings, {nshares} of them shares, 30 Nov 2026",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Holding",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "pct",
+     "label": "Share of the fund",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "sector",
+     "label": "Sector",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "HDFC Bank"
+      },
+      "pct": {
+       "cell": "h1"
+      },
+      "sector": {
+       "text": "Financial Services"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "ICICI Bank"
+      },
+      "pct": {
+       "cell": "h2"
+      },
+      "sector": {
+       "text": "Financial Services"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "ITC"
+      },
+      "pct": {
+       "cell": "h3"
+      },
+      "sector": {
+       "text": "Fast Moving Consumer Goods"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Power Grid Corporation of India"
+      },
+      "pct": {
+       "cell": "h4"
+      },
+      "sector": {
+       "text": "Power"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Bajaj Holdings & Investment"
+      },
+      "pct": {
+       "cell": "h5"
+      },
+      "sector": {
+       "text": "Financial Services"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Coal India"
+      },
+      "pct": {
+       "cell": "h6"
+      },
+      "sector": {
+       "text": "Oil, Gas & Consumable Fuels"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Kotak Mahindra Bank"
+      },
+      "pct": {
+       "cell": "h7"
+      },
+      "sector": {
+       "text": "Financial Services"
+      }
+     },
+     "detail": true
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Mahindra & Mahindra"
+      },
+      "pct": {
+       "cell": "h8"
+      },
+      "sector": {
+       "text": "Automobile and Auto Components"
+      }
+     },
+     "detail": true
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "HCL Technologies"
+      },
+      "pct": {
+       "cell": "h9"
+      },
+      "sector": {
+       "text": "Information Technology"
+      }
+     },
+     "detail": true
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "DLF"
+      },
+      "pct": {
+       "cell": "h10"
+      },
+      "sector": {
+       "text": "Realty"
+      }
+     },
+     "detail": true
+    }
+   ],
+   "note": "The ten largest are {top10} of the fund.",
+   "sources": [
+    "s6"
+   ]
+  },
+  {
+   "kind": "chart",
+   "title": "Its largest sectors, 30 Nov 2026",
+   "form": "bar",
+   "unit": "pct",
+   "x": [
+    "Financial Services",
+    "Information Technology",
+    "Listed abroad",
+    "Oil, Gas & Consumable Fuels",
+    "Automobile and Auto Components",
+    "Fast Moving Consumer Goods"
+   ],
+   "series": [
+    {
+     "name": "Share of the fund",
+     "values": [
+      29.0,
+      10.1,
+      9.4,
+      7.8,
+      7.3,
+      7.0
+     ]
+    }
+   ],
+   "source": "s6",
+   "note": "What its money is in: {mx.0} Indian shares, {mx.1} shares abroad, {mx.2} debt and deposits, {mx.3} cash, {mx.4} other.",
+   "sources": [
+    "s6"
+   ]
+  },
+  {
+   "kind": "table",
+   "title": "What costs take from {lump} in 20 years, at a made-up {gross} a year before costs",
+   "note": "Costs as of 8 Nov 2026, from AMFI's expense ratio file.",
+   "columns": [
+    {
+     "key": "what",
+     "label": "Fund",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "rate",
+     "label": "Cost a year",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "value",
+     "label": "Value after 20 years",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "lost",
+     "label": "Lost to costs",
+     "type": "money",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "what": {
+       "text": "No cost, for comparison"
+      },
+      "rate": {
+       "text": "none"
+      },
+      "value": {
+       "cell": "v0"
+      },
+      "lost": {
+       "blank": "nothing"
+      }
+     },
+     "detail": true
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "This fund, Direct plan"
+      },
+      "rate": {
+       "cell": "ter"
+      },
+      "value": {
+       "cell": "vown"
+      },
+      "lost": {
+       "cell": "lown"
+      }
+     },
+     "detail": true
+    },
+    {
+     "cells": {
+      "what": {
+       "text": "Median flexi cap fund"
+      },
+      "rate": {
+       "cell": "mter"
+      },
+      "value": {
+       "cell": "vmed"
+      },
+      "lost": {
+       "cell": "lmed"
+      }
+     },
+     "detail": true
+    }
+   ],
+   "sources": [
+    "s2",
+    "s5"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "Other costs and its size",
+   "items": [
+    {
+     "claim": "An exit load of up to {exitpct} if sold within {exitdays}.",
+     "meaning": "The fund house's terms set the steps; after that none is charged.",
+     "detail": true
+    },
+    {
+     "claim": "It manages {aum}, the largest of {aumof} flexi cap funds.",
+     "meaning": "A quarterly average to 30 Sep 2026, all plans together.",
+     "detail": true
+    }
+   ],
+   "sources": [
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "In market falls: fell less than similar funds",
+   "items": [
+    {
+     "claim": "It fell about {dcap} as much as the median.",
+     "meaning": "In the months the median flexi cap fund fell, over three years."
+    },
+    {
+     "claim": "Its largest fall over three years was {fall3y}.",
+     "meaning": "The median flexi cap fund's was {mfall}."
+    },
+    {
+     "claim": "On 30 Nov 2026, {outside} of the fund was outside shares."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s6"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "Why it trailed similar funds over the last year: FinLit doesn't hold the fund house's own explanation. Its benchmark's returns: FinLit doesn't hold the benchmark's total-return series, so the comparison is with similar funds."
+  },
+  {
+   "kind": "howtoread",
+   "text": "Returns over three years or more are yearly rates. The median fund is the middle one of its group: half did better, half worse. Past returns don't tell what comes next.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "AMFI NAV file, on FinLit's fund page",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit fund list (AMFI NAVs, figures worked out by FinLit)",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s3",
+     "name": "Worked out by FinLit from the fund's NAVs",
+     "link": "/funds/122639",
+     "date": "2026-12-24"
+    },
+    {
+     "id": "s4",
+     "name": "AMFI fund performance",
+     "link": "https://www.amfiindia.com/otherdata/fund-performance",
+     "date": "2026-12-23"
+    },
+    {
+     "id": "s5",
+     "name": "AMFI expense ratio (TER) file",
+     "link": "/funds/122639",
+     "date": "2026-11-08"
+    },
+    {
+     "id": "s6",
+     "name": "PPFAS Mutual Fund, monthly portfolio disclosure",
+     "link": "https://amc.ppfas.com/downloads/portfolio-disclosure/2026/PPFAS_Monthly_Portfolio_Report_November_30_2026.xls",
+     "date": "2026-11-30"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What are Parag Parikh Flexi Cap Fund's top 10 holdings?"
+    },
+    {
+     "text": "How did Parag Parikh Flexi Cap Fund do in market falls?"
+    },
+    {
+     "text": "What is the expense ratio of Parag Parikh Flexi Cap Fund?"
+    }
+   ]
+  }
+ ]
+}
