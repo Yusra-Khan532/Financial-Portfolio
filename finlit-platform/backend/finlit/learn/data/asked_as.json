@@ -2250,8 +2250,7 @@
    "why does gst data show demand",
    "how do i track demand with monthly data",
    "is demand strong going by gst and fuel",
-   "what if diesel sales fall but gst rises",
-   "vehicle sales and upi data demand signal"
+   "what if diesel sales fall but gst rises"
   ],
   "How will the monsoon affect food prices and rural demand?": [
    "Will a weak monsoon raise food prices?",
@@ -2524,6 +2523,40 @@
    "What shapes Indian IT services' growth?",
    "Why does the IT sector go up and down?",
    "What drives the IT sector?"
+  ],
+  "What drives auto companies' sales?": [
+   "What drives demand for cars and two-wheelers?",
+   "Why does demand for vehicles rise and fall?",
+   "What drives car and two-wheeler sales?",
+   "auto demand drivers india",
+   "car and bike demand depends on",
+   "vehicle demand kis par depend",
+   "what drives two wheeler demand",
+   "demand for cars and loan rates",
+   "what affects demand for vehicles",
+   "auto companies demand meaning",
+   "auto sales kis par depend",
+   "car sales depend on",
+   "two wheeler demand drivers",
+   "auto sector drivers",
+   "what affects automobile demand",
+   "auto loan rates and car sales",
+   "tractor sales depend on",
+   "What makes people buy more cars?",
+   "What decides how many vehicles auto companies sell?"
+  ],
+  "Why are paint companies hit by dearer crude oil?": [
+   "Why do oil prices affect paint companies?",
+   "Why do crude oil prices affect paint companies?",
+   "How does crude oil affect paint makers?",
+   "paint companies crude oil link",
+   "crude oil paint raw material",
+   "paint shares and oil prices",
+   "paint company margins and crude",
+   "what affects paint demand",
+   "crude badhne se paint company ko nuksan kyu",
+   "Why do paint shares fall when oil rises?",
+   "What drives paint companies' costs?"
   ]
  },
  "B65": {
@@ -2580,7 +2613,6 @@
    "price erosion in us generics",
    "how indian pharma earns in america",
    "us generics business in simple words",
-   "generic medicine meaning",
    "how do generic drug makers make profit",
    "why do generics need fda approval",
    "what happens when a drug patent ends",
@@ -3020,7 +3052,6 @@
    "Why do loss-making companies have high valuations?",
    "why are loss making companies worth so much",
    "loss making company valuation in simple words",
-   "why does a company losing money have high price",
    "company loss mein phir bhi value zyada kyu",
    "why do loss making shares trade high",
    "how are loss making companies valued",
@@ -3603,7 +3634,8 @@
    "how banks earn in simple words",
    "how does a bank earn from fees",
    "how do banks profit from deposits",
-   "bank earnings sources explained"
+   "bank earnings sources explained",
+   "how do companies make money from interest"
   ],
   "Is a big cash reserve good for a company?": [
    "Is a large cash pile good for a company?",
@@ -6071,7 +6103,7 @@
    "f&o expiry kya hota hai",
    "what happens to an option on expiry",
    "expiry settlement of futures and options",
-   "what if i don't exit f&o before expiry"
+   "what is physical settlement in f&o"
   ],
   "What is a lot size in futures and options?": [
    "What does lot size mean in F&O?",
@@ -6313,6 +6345,19 @@
    "how much money to start option trading",
    "How do I start F&O trading in India?",
    "What do I need to trade options?"
+  ],
+  "What is a covered call?": [
+   "What is a covered call strategy?",
+   "How does a covered call work?",
+   "Why do people write covered calls?",
+   "covered call meaning",
+   "covered call strategy india",
+   "covered call risk",
+   "call writing on own shares",
+   "covered call example",
+   "how does covered call make money",
+   "covered call downside",
+   "What is writing a call on shares I own?"
   ]
  },
  "B98": {
@@ -7790,6 +7835,49 @@
    "Why do companies make acquisitions?",
    "What is an acquisition?",
    "Why do companies take over other companies?"
+  ],
+  "How do I check if a company is growing?": [
+   "How do I know if a company is growing?",
+   "How do I check a company's growth?",
+   "What shows that a company is growing?",
+   "company growth kaise check kare",
+   "is the company growing or not",
+   "how to see company sales growth",
+   "company growth over years",
+   "how do i measure a company's growth",
+   "sales and profit growth check",
+   "growth of a company meaning",
+   "how to know business is growing",
+   "How can I tell if a company's business is growing?"
+  ],
+  "What makes a company run at a loss?": [
+   "Why does a company run at a loss?",
+   "Why do companies run at a loss?",
+   "What makes companies run at a loss?",
+   "why does a company make losses",
+   "reasons for company loss",
+   "why is a company loss making",
+   "what causes a company loss",
+   "how can a company make a loss",
+   "Why would a company run at a loss?",
+   "Why does a company make a loss?",
+   "What causes a company to make a loss?",
+   "What makes a company lose money?",
+   "Why is a company in loss?",
+   "How does a company end up making a loss?"
+  ],
+  "What does EBITDA add back to operating profit?": [
+   "What does EBITDA add to operating profit?",
+   "What is the difference between EBITDA and operating profit?",
+   "Why is EBITDA higher than operating profit?",
+   "ebitda vs operating profit",
+   "ebitda aur operating profit mein farak",
+   "is ebit the same as operating profit",
+   "operating profit vs ebitda difference",
+   "why ebitda is more than ebit",
+   "depreciation added back ebitda",
+   "Why is EBITDA bigger than operating profit?",
+   "How do I get EBITDA from operating profit?"
   ]
  },
  "B101": {
