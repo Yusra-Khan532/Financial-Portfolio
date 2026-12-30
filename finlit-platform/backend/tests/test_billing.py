@@ -209,6 +209,7 @@ async def test_a_payment_starts_one_year_once(app, rzp):  # noqa: F811
     await c.post(url, json={"paymentId": pay["id"], "signature": good})
     assert (await sql(app, "SELECT plan_until FROM users WHERE email = $1", ME))["plan_until"] == u["plan_until"]
     mails = await sql(app, "SELECT subject, body FROM outbox WHERE to_email = $1 AND subject LIKE '%receipt%'", ME, one=False)
+    assert "nsubscribe" not in mails[0]["body"]                            # an account mail: it reaches a member who stopped the alert mails too
     assert len(mails) == 1 and service.rupees(P["gold"] * 100) in mails[0]["body"] and "TEST PAYMENT" in mails[0]["body"] and "Bodhvest" in mails[0]["body"]
     mine = (await c.get("/api/me/billing")).json()
     assert len(mine["payments"]) == 1 and mine["current"]["ref"] == o["ref"]
