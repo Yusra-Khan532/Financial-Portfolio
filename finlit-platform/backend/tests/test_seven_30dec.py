@@ -177,3 +177,34 @@ def test_an_owner_the_meaning_does_not_name_is_no_meaning(on, q):
 def test_off_no_owner_rule(monkeypatch):
     monkeypatch.setattr(ladder, "branch_rules", lambda: False)
     assert cards.define_term("what is a company's order book") is None
+
+
+# from C2: a bull call spread with the asker's own strikes and premiums ------------------------------------------------------------------------
+
+def test_the_numbers_given_are_the_ones_used():
+    from finlit.ask import answercalc
+    q = "what is the payoff of a bull call spread with a 24000 call bought at 300 and a 24500 call sold at 100"
+    assert answercalc.spread_given(q) == (24000.0, 300.0, 24500.0, 100.0)
+    kind, s, made_up = answercalc.worked(q)
+    assert kind == "spread" and not made_up
+    steps = {cid: v for cid, _, v, _ in s.steps}
+    assert (steps["lose"], steps["gain"], steps["be"]) == (200.0, 300.0, 24200.0)      # net premium 200, most 300, break-even 24,200 a unit
+    doc = answercalc.document(q)
+    said = answerdoc.to_text(doc)
+    assert "made-up" not in said.split("\n")[0] and "\u20b9180" not in said and "Worked out from the figures in your question." in said
+    assert not answerdoc.validate(doc)
+
+
+@pytest.mark.parametrize("q, made_up", [
+    ("calculate the payoff of a bull call spread", True),                                 # no numbers: the row's own example
+    ("payoff of a bull call spread: buy 22,000 call at 250, sell 22,500 call at 90", False),
+])
+def test_a_spread_with_or_without_figures(q, made_up):
+    from finlit.ask import answercalc
+    assert answercalc.worked(q)[2] is made_up
+
+
+def test_figures_the_sum_cannot_read_get_no_example_as_theirs():
+    from finlit.ask import answercalc
+    assert answercalc.worked("bull call spread payoff with 24000 and 24500 strikes") is None
+    assert answercalc.spread_given("a 24500 call bought at 100 and a 24000 call sold at 300") is None       # no bull call spread
