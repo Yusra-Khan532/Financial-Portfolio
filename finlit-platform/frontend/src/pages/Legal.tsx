@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
-import { COMPANY } from "../content/site";
+import { COMPANY, GRIEVANCE_LINE, REGISTERED } from "../content/site";
 import { SECOND_COPY, secondCopyText } from "../content/secondBackup";
 import { useDocTitle } from "../lib/title";
 import { CookieSettingsLink } from "../components/CookieBanner";
@@ -10,17 +10,19 @@ import "../styles/cookie.css";
 type Section = [heading: string, text: string, id?: string];
 
 const COPY = secondCopyText(SECOND_COPY);   // task #667: empty until the place of the second backup copy is filled in (content/secondBackup.ts)
+const WHO = `${COMPANY.name} ("FinLit") is run by ${REGISTERED.name}, a company registered in India (CIN ${REGISTERED.cin}). Registered office: ${REGISTERED.office}.`;
 const DOCS: Record<string, { title: string; updated?: string; body: Section[] }> = {
-  terms: { title: "Terms of use", body: [
-    ["Who we are", `${COMPANY.name} ("FinLit") provides investment research information, portfolio reviews and planning conversations through this website.`],
+  terms: { title: "Terms of use", updated: "31 December 2026", body: [
+    ["Who we are", WHO + " FinLit provides investment research information, portfolio reviews and planning conversations through this website."],
     ["Information, not advice", COMPANY.disclaimer + " Nothing on this site is an offer or recommendation to buy, sell or hold any security."],
     ["Using the site", "You may use the site for your own personal, lawful purposes. Do not scrape it, attempt to break its security, or resell its data."],
     ["Accuracy", "Figures come from company filings and market data providers. Our software runs automated consistency checks before a report is published, but data can still be delayed, incomplete or wrong, and prices may lag the exchange. Verify against the company's own filings before you act."],
     ["Plans and payments", "Paid website plans are not on sale yet. Sessions and reviews listed on the Services page are arranged with our team directly. Prices and features may change; changes are announced before they apply."],
     ["Liability", "To the extent the law allows, FinLit is not liable for losses arising from decisions made using the site."],
-    ["Contact", `Questions: ${COMPANY.email}.`],
+    ["Contact", `Questions: ${COMPANY.email}.` + (GRIEVANCE_LINE && " " + GRIEVANCE_LINE)],
   ] },
-  privacy: { title: "Privacy notice", updated: "27 December 2026", body: [
+  privacy: { title: "Privacy notice", updated: "31 December 2026", body: [
+    ["Who we are", WHO + " The company decides why and how your personal data is used."],
     ["What we collect", "Details you give us (name, email, mobile, messages) when you contact us, enquire about a service or create an account, and basic usage data needed to run and secure the site."],
     ["Why", "To reply to you, deliver services, keep the site secure and improve it. We ask for your consent where the law requires it, and you can withdraw it at any time."],
     ["Counting visits", "We count how often each page is opened, on our own server and without cookies or anything that identifies you: the page address, the name of the site you came from (for example Google), and whether your screen is phone- or desktop-sized. Your internet address is used only for about a minute, to stop one script inflating the counts, and is not kept. Pages opened by administrators or by automated tools are not counted."],
@@ -34,11 +36,11 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     ["AI assistants that connect to FinLit", "FinLit runs a read-only connector for AI assistants, at finlitventures.com/mcp. For now only FinLit's administrators can use it, and it never asks the assistant for anything about you. When you ask your assistant a question, the assistant decides what to send us: only what its tools need, such as a company or fund name or symbol. We answer with the same market and company data the website shows. We do not keep a record of who asked what. We count how many times each tool is used each day, and how often each fund is opened, with nothing that identifies you. Your internet address is used only to limit how many requests one address can make, in counters that clear themselves after a minute, an hour or a day. What you type into the assistant stays with that assistant's provider, under its own privacy policy.", "ai-assistants"],
     ["Who sees it", "Service providers who help us run the site: hosting (Amazon Web Services, which runs our server and its databases, and Cloudflare, whose network every visit to the site passes through), a content database (MongoDB Atlas, for blog content and the messages you send through our contact and service enquiry forms), email delivery (Resend, and Amazon Web Services for emails we send to many members at once), WhatsApp (Meta) only if you switch on WhatsApp alerts (your WhatsApp number and the alerts sent to it pass through WhatsApp; you can stop them at any time by replying STOP), an outside AI service, for the FinLit AI chat as described above, and Google Analytics if you accept analytics cookies. They process data on our behalf under their standard terms. We do not sell personal data." + COPY.who],
     ["Where it is stored", "Our server and its databases, which keep your account and what you save on the site, run on Amazon Web Services in Sydney, Australia, so your account data is stored outside India. Visits reach the server through Cloudflare's network, which carries each page through a Cloudflare data centre near you. Blog content and the messages you send through our contact and service enquiry forms are kept in MongoDB Atlas. Backup copies of our databases are kept on our server and copied, over an encrypted connection, to a second server of ours on Amazon Web Services in Sydney." + COPY.where],
-    ["Your rights", `You can ask to access, correct, export or delete your data, or withdraw consent, by writing to ${COMPANY.email}.`],
+    ["Your rights", `You can ask to access, correct, export or delete your data, or withdraw consent, by writing to ${COMPANY.email}.` + (GRIEVANCE_LINE && " " + GRIEVANCE_LINE)],
     ["Retention", "We keep data only as long as needed for the purposes above or as the law requires."],
   ] },
-  disclosures: { title: "Research disclosures", body: [
-    ["Not a registered adviser", COMPANY.disclaimer],
+  disclosures: { title: "Research disclosures", updated: "31 December 2026", body: [
+    ["Not a registered adviser", COMPANY.disclaimer + ` The same is true of ${REGISTERED.name}, the company that runs FinLit.`],
     ["How scores are made", "Research scores, pros and cons, and notes are generated automatically by fixed rules in our software from company filings and market data. They are not individually reviewed by an analyst and can be wrong or out of date. The FinLit AI chat is separate: its answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes."],
     ["Model", "FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score. The score has not been back-tested against future returns and does not predict them. The method is explained on every company page and on the FinLit Prism page."],
     ["Conflicts", "Team members may hold, or may trade, securities discussed on this site, and may do so before or after anything is published. The Portfolio page shows realised results from one broker statement. It is a record of past trades, not a recommendation, not audited, and not a promise or indication of future returns."],

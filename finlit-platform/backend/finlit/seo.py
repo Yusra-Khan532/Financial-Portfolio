@@ -419,7 +419,7 @@ COFOUNDERS = (
 
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
-    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
+    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "legalName": seo_pages.COMPANY["name"], "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},

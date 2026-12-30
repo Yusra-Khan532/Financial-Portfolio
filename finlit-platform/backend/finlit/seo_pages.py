@@ -16,6 +16,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+# The company that runs the site, as its certificate of incorporation of 30 Dec 2026 gives it; frontend content/site.ts REGISTERED says the same
+# (tests/test_company_details.py). Never the PAN, the TAN or a director's details.
+COMPANY = {"name": "Bodhvest Ventures Private Limited", "cin": "U66190MP2026PTC089185",
+           "office": "P No 1040, New Adarsh Colony, Jabalpur 482002, Madhya Pradesh, India"}
+RUN_BY = f"FinLit Ventures (FinLit) is run by {COMPANY['name']}, a company registered in India (CIN {COMPANY['cin']}). Registered office: {COMPANY['office']}."
+GRIEVANCE = "Divyanshi Shrivastava"   # who answers complaints, named by the owner on 31 Dec 2026; site.ts REGISTERED.grievance
+GRIEVANCE_LINE = f"Complaints: {GRIEVANCE}, Grievance Officer, contact@finlitventures.com. We acknowledge a complaint within 48 hours and resolve it within one month."
+
 
 @dataclass(frozen=True)
 class PageText:
@@ -529,6 +537,7 @@ TEXT: Dict[str, PageText] = {
             ("Write to us.", ("Under the Contact label: tell us what you need; a person reads every message, and the team usually replies within one working day.",)),
             ("Send message", ("Fields for Name, Email, Mobile (optional), Subject (optional) and Message, with a Send message button.", "The form checks the entries first, for example a valid email address and a message of at least 10 characters, and shows Message sent once it goes through.",)),
             ("Prefer email?", ("The team's address, contact@finlitventures.com, with links to FinLit on LinkedIn and FinLit on Instagram.", "A note says the team cannot give personal investment advice and asks visitors not to send account numbers or passwords, and that FinLit Ventures is a technology company not registered with SEBI or AMFI.",)),
+            ("Company details", (RUN_BY, GRIEVANCE_LINE)),
         ),
         ()),
     "learn": PageText(
@@ -575,13 +584,13 @@ TEXT: Dict[str, PageText] = {
     "legal/terms": PageText(
         "FinLit's Terms of use are the conditions for anyone visiting the FinLit Ventures site. They cover who runs it, that its research is information rather than advice, permitted use, how far the data can be relied on, where plans and payments stand, the limit of liability and whom to contact. The page is marked as a draft.",
         (
-            ("Who we are", ("FinLit Ventures (FinLit) offers investment research information, portfolio reviews and planning conversations through this website.",)),
+            ("Who we are", (RUN_BY, "FinLit offers investment research information, portfolio reviews and planning conversations through this website.",)),
             ("Information, not advice", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, its research is information only and not investment advice, and nothing on the site is an offer, or advice to trade or keep, any security.",)),
             ("Using the site", ("You may use the site for your own personal, lawful purposes, but not scrape it, try to break its security or resell its data.",)),
             ("Accuracy", ("Figures come from company filings and market data providers and pass automated checks before a report is published, but data can still be late, incomplete or wrong and prices may lag the exchange, so the terms ask you to check the company's own filings before acting.",)),
             ("Plans and payments", ("Paid website plans are not on sale yet, sessions and reviews from the Services page are arranged with the team directly, and changes to prices or features are announced before they apply.",)),
             ("Liability", ("As far as the law allows, FinLit is not liable for losses from decisions made using the site.",)),
-            ("Contact", ("Questions go to contact@finlitventures.com.",)),
+            ("Contact", ("Questions go to contact@finlitventures.com.", GRIEVANCE_LINE)),
         ),
         (("Privacy notice", "/legal/privacy"), ("Research disclosures", "/legal/disclosures"),)),
     "legal/privacy": PageText(
@@ -595,14 +604,14 @@ TEXT: Dict[str, PageText] = {
             ("AI assistant", ("If you use the FinLit AI chat, its answers are built from FinLit's own data, filings and reports, with sources. Your question, the recent messages in that chat and the FinLit data needed to answer it may be sent to an outside AI service, which writes the answer for us. Your name, email, phone number, watchlist, portfolio, alerts and the facts you asked FinLit AI to remember are not sent with it; questions about them are answered on FinLit's own server. The same applies to questions you ask on the Global Desk. Do not type personal details or account numbers into the chat.",)),
             ("Who sees it", ("The service providers that help run the site (Amazon Web Services and Cloudflare for hosting, MongoDB Atlas for blog content and form messages, Resend and Amazon Web Services for email, an outside AI service, for the FinLit AI chat as described above, and Google for accepted analytics) process data on FinLit's behalf under their standard terms; personal data is not sold." + second_copy_text(SECOND_COPY)[0],)),
             ("Where it is stored", ("FinLit's server and its databases run on Amazon Web Services in Sydney, Australia, so account data is stored outside India; visits pass through Cloudflare's network, blog content and form messages are kept in MongoDB Atlas, and backups are copied over an encrypted connection to a second FinLit server in Sydney." + second_copy_text(SECOND_COPY)[1],)),
-            ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.",)),
+            ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.", GRIEVANCE_LINE, RUN_BY, "The company decides why and how your personal data is used.")),   # the page's "Who we are"; a page has ten parts at most
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),
         (("Terms of use", "/legal/terms"), ("Research disclosures", "/legal/disclosures"),)),
     "legal/disclosures": PageText(
         "FinLit's Research disclosures page states the limits of the research shown on the site. It says FinLit is not a registered adviser, explains that scores and notes come from fixed software rules, describes the FinLit Prism model and what it cannot do, lists possible conflicts, explains how company logos are used, and repeats the market risk warning.",
         (
-            ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.",)),
+            ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.", f"The same is true of {COMPANY['name']}, the company that runs FinLit.")),
             ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes.",)),
             ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
             ("Conflicts", ("Team members may own or trade securities discussed on the site, before or after anything is published, and the Portfolio page's realised results from one broker statement are an unaudited record of past trades that says nothing about future returns.",)),
