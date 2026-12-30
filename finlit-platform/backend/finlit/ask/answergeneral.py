@@ -1767,6 +1767,17 @@ _SETTING = re.compile(r"^(?:in|of|on|for|under)\s(?!the\s(?!(?:stock\s|share\s|b
 _SETTING_NAMED = re.compile(r"\b(?:all|every|each|this|that|my|our|its|their|today|now|current|latest)\b|(?-i:\b[A-Z][a-z]+\b)", re.I)
 
 
+def _meaning_unasked(question: str, defs: Sequence[Dict[str, Any]]) -> bool:
+    """With the explained answers on: one term's meaning is shown, but the question asks something else of it ("is interest from a savings
+    account taxed"), so line one is the honest line and the meaning follows (the coordinator, 30 Dec 2026: a meaning leads only when the
+    meaning is asked). Pure: tested."""
+    from . import ladder as _ladder
+    if not _ladder.branch_rules() or len(defs) != 1:
+        return False
+    from .askedas import _meaning_asked as asks_a_meaning
+    return not _meaning_asked(question, str(defs[0].get("term") or "")) and not asks_a_meaning(question)
+
+
 def _meaning_asked(question: str, term: str) -> bool:
     """The meaning is asked ("What is X", "explain X", "How does X work", "What is X, and ..."): only then does the meaning lead."""
     if not term:
@@ -2734,7 +2745,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         blocks[0] = {"kind": "verdict", "text": held_line(q, "", False)}   # A2: a held term whose meaning can't be shown is still never "not held" (TRD-03)
     from .answerseries import asked as _series
     asked_line = "" if _meaning_asked(q, defs[0]["term"] if len(defs) == 1 else "") else \
-        (report(q) or (held_line(q, "", False) if on_subject or fed or (ladder.branch_rules() and _HOW_OFTEN.match(q)) else ""))
+        (report(q) or (held_line(q, "", False) if on_subject or fed or (ladder.branch_rules() and _HOW_OFTEN.match(q))
+                       or _meaning_unasked(q, defs) else ""))
     # "How often does the RBI change the repo rate?" asks how often: never the meaning first (the coordinator, 29 Dec 2026, B)
     if not between and not several and len(defs) == 1 and (_series(q) or asked_line):
         # the coordinator (27 Dec 2026, 15:28, points 2 and 3): the meaning leads only when the meaning is asked; a figure or a judgement
@@ -2743,7 +2755,8 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
         later = later_part(q)
         rest = part_line(later, q) if later else ""
         first = blocks[0]["text"] if _series(q) else asked_line
-        blocks = [{"kind": "verdict", "text": first}, *defs,
+        named = [{**d, "text": f"{d['term']}: {d['text']}"} for d in defs] if _meaning_unasked(q, defs) and not _series(q) else defs
+        blocks = [{"kind": "verdict", "text": first}, *named,      # a meaning not asked follows, saying whose it is ("Repo rate: ...")
                   *([{"kind": "nothold", "text": rest}] if rest and not rest.endswith("the other part asked.") and not _series(q) else [])]
     elif not between and not several and len(defs) == 1 and "{held." in defs[0]["text"] and not _meaning_asked(q, str(defs[0]["term"])):
         blocks = [{"kind": "verdict", "text": held_line(q, "", False)}, *defs]   # TRD-03: "which stocks crossed ...": the meaning follows, never leads

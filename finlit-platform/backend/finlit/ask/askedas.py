@@ -412,6 +412,8 @@ def find(question: str) -> Optional[Tuple[str, str]]:
         return None
     if _left_over(question, top[1], top[2], top[3]):
         return None
+    if top[0] < 1.0 - 1e-9 and _carried_elsewhere(question, top, ranked):
+        return None
     parts = _parts(question)
     if top[0] < 1.0 - 1e-9 and len(parts) > 1 and any(not scored(p) or scored(p)[0][1:3] != top[1:3] or scored(p)[0][0] < ACCEPT for p in parts):
         return None                                       # two things asked: each must reach this row ("... and where should I keep it?")
@@ -425,6 +427,30 @@ def _asks_by(text: str) -> str:
     """The word a question asks by ("why", "can", "how" ...), or ""; "does" and "do" are one. String work only."""
     m = _ASKS_BY.match(_norm(text))
     return {"does": "do", "are": "is", "could": "can"}.get(m.group(1).lower(), m.group(1).lower()) if m else ""
+
+
+RARE_ROWS = 5          # a stem held by at most this many rows' own questions names a thing asked ("monsoon": 3 of about 2,500 rows)
+
+
+@lru_cache(maxsize=1)
+def _rows_naming() -> Dict[str, int]:
+    """{stem: how many rows' own questions hold it}, over the words index's rows."""
+    out: Dict[str, int] = {}
+    for page, row in {(p, r) for p, r, _t, _st in index()[0]}:
+        for w in stems(row):
+            out[w] = out.get(w, 0) + 1
+    return out
+
+
+def _carried_elsewhere(question: str, top: Tuple[float, str, str, str], ranked: Sequence[Tuple[float, str, str, str]]) -> bool:
+    """Whether a word of the question that the top row leaves unsaid (its question, the wording matched and its answer) is the very word
+    another ranked row carries in its own question or wording: a row that doesn't carry the asked thing ("monsoon") never leads over one
+    that does (the coordinator, 30 Dec 2026: "which sector depends most on the monsoon"). Pure apart from the index: tested."""
+    left = stems(question) - _row_said(top[1], top[2]) - stems(top[3]) - stems(" ".join(_GENERIC))
+    left = frozenset(w for w in left if _rows_naming().get(w, 0) <= RARE_ROWS)    # a word few rows' questions hold names a thing; "good",
+    if not left:                                                                     # "invest" are said by many rows and name none
+        return False
+    return any(left & stems(r[2] + " " + r[3]) for r in ranked[1:] if (r[1], r[2]) != (top[1], top[2]))
 
 
 def _parts(question: str) -> List[str]:
