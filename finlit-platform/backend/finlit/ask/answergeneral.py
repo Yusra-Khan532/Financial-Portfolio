@@ -917,7 +917,26 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
         return None                       # #2900 (29 Dec, points 2 and 5): the second part's line, or the meaning after a level, stands in the text
     if doc is not None:
         doc = _shown_not_unheld(question, doc)
-    return doc
+    return _whole_held(question, doc, pieces)
+
+
+def _whole_held(question: str, doc: Optional[Dict[str, Any]], pieces: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """With the explained answers on: a reply whose line one is a Learn FAQ row's first sentence shows the rest of the row's held answer
+    (wholeanswer; the coordinator, 30 Dec 2026). Never fails the reply: any trouble leaves the document as it was."""
+    from .ladder import branch_rules as _rules
+    if doc is None or not _rules():
+        return doc
+    lead = next((p for p in pieces or [] if isinstance(p, dict) and p.get("role") == "lead" and p.get("kind") == "faq"), None)
+    row = _pair_q(lead) if lead else ""
+    if not row:
+        return doc
+    try:
+        from . import wholeanswer
+        return wholeanswer.extend(doc, question, lead, row)
+    except Exception:  # noqa: BLE001
+        import logging
+        logging.getLogger(__name__).warning("ask: the whole held answer could not be added; the reply stands", exc_info=True)
+        return doc
 
 
 def _drops_asked_part(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[str, Any]]) -> bool:
