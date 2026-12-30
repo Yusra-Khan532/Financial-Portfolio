@@ -1393,7 +1393,8 @@
    "how bad loans eat into bank profits",
    "impact of bad loans on a bank",
    "what happens when loans go bad",
-   "bad loan write off effect on bank"
+   "bad loan write off effect on bank",
+   "why do rising bad loans hit bank shares"
   ],
   "Why do smaller banks often pay higher FD rates?": [
    "Why do small finance banks give higher interest on FDs?",
@@ -2285,7 +2286,8 @@
    "where is digital gold kept",
    "can i get physical gold from digital gold",
    "is digital gold risky",
-   "who stores digital gold"
+   "who stores digital gold",
+   "how do i invest in digital gold"
   ],
   "Why does gold rise during wars and scares?": [
    "Why does gold rise when there is fear in markets?",
@@ -2330,6 +2332,16 @@
    "why gold and equity behave differently",
    "how gold balances shares",
    "gold vs equity movement"
+  ],
+  "What is hallmarking of gold jewellery?": [
+   "What does a hallmark on gold mean?",
+   "What is HUID on gold jewellery?",
+   "How is gold purity certified in India?",
+   "what is hallmarking of gold",
+   "gold hallmark meaning",
+   "how to check huid on jewellery",
+   "bis hallmark on gold",
+   "is hallmarking mandatory"
   ]
  },
  "B59": {
@@ -5023,7 +5035,7 @@
    "new regime vs old regime salary",
    "how much deduction makes old regime worth it",
    "tax regime choice salaried employees",
-   "new or old regime for my deductions"
+   "which investments give a tax deduction under the old regime"
   ],
   "How do I compare the two tax regimes?": [
    "How do I compare the two tax regimes step by step?",
@@ -5048,7 +5060,6 @@
    "tax on dividend and interest income at slab rate",
    "Is dividend income taxed at my slab rate?",
    "is fd interest taxable",
-   "how is fd interest taxed",
    "how are f&o gains taxed",
    "dividend income taxed at slab rate",
    "f&o tax in itr",
@@ -5149,6 +5160,27 @@
    "f&o profit tax",
    "f&o trading tax treatment",
    "what is f&o tax treatment"
+  ],
+  "How much can I save under section 123 (earlier 80C)?": [
+   "How much tax does 80C save?",
+   "What is the limit under section 123, earlier 80C?",
+   "How much can I claim under 80C?",
+   "how much can i save under 80c",
+   "80c limit",
+   "section 80c deduction limit",
+   "tax saved by 80c",
+   "80c in new tax regime"
+  ],
+  "Why is tax deducted at source on a fixed deposit?": [
+   "Why did the bank deduct tax at source on my FD?",
+   "What is TDS on FD interest?",
+   "Is TDS on FD interest an extra tax?",
+   "tds deducted on fd",
+   "can i get tds on fd back",
+   "why is tds cut on my fixed deposit",
+   "why did the bank cut tax from my fd interest",
+   "how is tds on fd adjusted",
+   "how is fd interest taxed"
   ]
  },
  "B83": {
@@ -6265,6 +6297,38 @@
    "will my fd rate change if rates fall",
    "why do fd rates rise",
    "do fd rates change after an rbi rate cut"
+  ],
+  "What difference does starting to invest earlier make?": [
+   "Does starting to invest early make a big difference?",
+   "Why does an earlier start matter in investing?",
+   "How much difference does starting to invest early make?",
+   "starting early vs starting late investing",
+   "how much more do i get by starting early",
+   "effect of starting investing late",
+   "start at 25 or 35 investing difference",
+   "does starting 10 years earlier double the money"
+  ],
+  "What interest do post office savings schemes pay?": [
+   "What rates do post office schemes pay?",
+   "What rate does PPF pay?",
+   "What interest does the Senior Citizens Savings Scheme pay?",
+   "post office scheme interest rates",
+   "sukanya samriddhi interest rate",
+   "post office fd rate",
+   "nsc interest rate",
+   "post office mis interest rate"
+  ],
+  "What is the difference between a cumulative and a non-cumulative FD?": [
+   "How does a cumulative FD pay interest?",
+   "How is FD interest calculated, simple or compounded?",
+   "How does a non-cumulative FD pay interest?",
+   "how is fd interest calculated",
+   "How is FD interest worked out?",
+   "cumulative vs non cumulative fd",
+   "How do cumulative and non-cumulative FDs pay interest?",
+   "what is a cumulative fd",
+   "fd interest compounding quarterly",
+   "fd interest formula"
   ]
  },
  "B91": {
@@ -7205,6 +7269,27 @@
    "do two similar funds overlap",
    "how to check fund overlap",
    "same stocks in two mutual funds"
+  ],
+  "How does an AMC earn from the expense ratio?": [
+   "Who is paid out of a mutual fund's expense ratio?",
+   "How does a fund house profit from the expense ratio?",
+   "What does a fund house keep from the expense ratio?",
+   "how do fund houses earn profit",
+   "what does a fund house earn from my sip",
+   "is the expense ratio the fund house income",
+   "fund house income from expense ratio",
+   "who gets the expense ratio of a mutual fund",
+   "expense ratio goes to whom"
+  ],
+  "Does investing at an all-time high lose money?": [
+   "Is it risky to invest when the market is at an all-time high?",
+   "Should I wait for a fall before investing at a market high?",
+   "Can money put in at an all-time high lose value?",
+   "is it good to invest when market is at all time high",
+   "investing at all time high",
+   "market at record high should i wait",
+   "investing at record highs",
+   "putting money in at a market high"
   ]
  },
  "B92": {
@@ -7599,6 +7684,26 @@
    "reasons to invest in government securities",
    "why do investors like gilt bonds",
    "why choose govt bonds"
+  ],
+  "Where is money parked for about three months?": [
+   "Where can I park money for three months?",
+   "Where is money kept for 90 days?",
+   "Where can money be kept for three months?",
+   "park money for 3 months",
+   "short term parking of money",
+   "where to keep money for 90 days",
+   "safe place for money needed soon",
+   "short term options for 3 months money"
+  ],
+  "How is a liquid fund different from a savings account?": [
+   "Liquid fund vs savings account: how do they differ?",
+   "Is a liquid fund like a savings account?",
+   "What is the difference between a liquid fund and a bank account?",
+   "liquid fund vs savings account",
+   "liquid fund or savings bank",
+   "is liquid fund better than savings account",
+   "liquid fund returns vs savings account interest",
+   "can a liquid fund replace a savings account"
   ]
  },
  "B93": {
@@ -7616,10 +7721,8 @@
    "ipo upi apply process",
    "how do i apply ipo with upi id",
    "upi mandate kab accept karna hai",
-   "what if i miss the upi mandate for an ipo",
    "is money debited when i apply for an ipo via upi",
    "can i apply for an ipo without a broker",
-   "when is the ipo upi block released",
    "how do i increase my chance of ipo allotment"
   ],
   "What is an open offer, and when must an acquirer make one in India?": [
@@ -8268,6 +8371,29 @@
    "shares bought and sold the same day",
    "can i square off a share the same day",
    "what is a same day share deal"
+  ],
+  "Why was my IPO application rejected?": [
+   "Why did my IPO bid get rejected?",
+   "Why was my IPO application turned down?",
+   "What happens if the IPO UPI mandate is not accepted?",
+   "ipo application rejected reason",
+   "why was my ipo bid not counted",
+   "upi mandate not accepted ipo",
+   "ipo mandate expired",
+   "ipo application cancelled why",
+   "what if i miss the upi mandate for an ipo"
+  ],
+  "Is IPO money released if no shares are allotted?": [
+   "Is IPO money released when shares are not allotted?",
+   "When is blocked IPO money released if no shares are allotted?",
+   "Do I get my IPO money back if not allotted?",
+   "what happens to my money if i dont get ipo allotment",
+   "What happens to my money if I don't get IPO shares?",
+   "ipo money unblocked when",
+   "ipo not allotted refund",
+   "ipo money blocked but not allotted",
+   "asba money release after ipo",
+   "when is ipo money unblocked after allotment"
   ]
  },
  "B94": {
@@ -8443,7 +8569,7 @@
    "f&o margin requirement per lot",
    "nifty lot size and margin required",
    "f&o lot size kahan dekhe",
-   "margin for nifty options lot",
+   "margin needed per f&o lot",
    "stock f&o lot size where to find",
    "present f&o lot sizes and margins"
   ],
@@ -8755,6 +8881,26 @@
    "cost of carry rollover",
    "rolling futures contract meaning",
    "Why do traders roll over futures?"
+  ],
+  "What is mark to market in futures?": [
+   "What does mark to market mean in futures trading?",
+   "What does mark to market mean for a futures trader?",
+   "Why is mark to market in futures paid daily?",
+   "mark to market loss in futures",
+   "daily settlement of futures",
+   "mark to market meaning in f&o",
+   "daily mtm on a futures lot",
+   "futures mark to market example"
+  ],
+  "How are Bank Nifty options different from Nifty options?": [
+   "Do Bank Nifty options expire like Nifty options?",
+   "Bank Nifty options vs Nifty options: how do they differ?",
+   "Does Bank Nifty have weekly expiry like Nifty?",
+   "bank nifty vs nifty options",
+   "difference between banknifty and nifty",
+   "bank nifty option expiry vs nifty",
+   "nifty bank options monthly expiry",
+   "bank nifty monthly expiry only"
   ]
  },
  "B98": {
@@ -9038,9 +9184,7 @@
    "online share transfer between demat",
    "can i transfer shares to my wife",
    "transfer shares to family demat",
-   "shares transfer one demat to other",
-   "can i have two demat accounts",
-   "can one person have more than one demat account"
+   "shares transfer one demat to other"
   ],
   "Why didn't my order get executed?": [
    "Why was my order not executed?",
@@ -9321,6 +9465,26 @@
    "how are the nifty 50 companies weighted",
    "how does the nifty work out its level",
    "what decides nifty weightage"
+  ],
+  "What is brokerage, and how much does it cost?": [
+   "How much is brokerage on a share trade?",
+   "How is brokerage worked out on a trade?",
+   "Is brokerage a percentage or a flat fee?",
+   "what is brokerage in share market",
+   "brokerage charges on delivery",
+   "brokerage as a percentage of trade value",
+   "flat fee brokerage per order",
+   "how much brokerage on intraday trades"
+  ],
+  "How big is a 500-point move in the Sensex?": [
+   "What does Sensex up 500 points mean?",
+   "Is a 500-point rise in the Sensex a big move?",
+   "What does it mean when the Sensex rises 500 points?",
+   "sensex up 500 points meaning",
+   "sensex points vs percentage change",
+   "sensex rise in points vs percent",
+   "sensex points to percent",
+   "how big is a 1000 point fall in sensex"
   ]
  },
  "B99": {
@@ -9374,7 +9538,6 @@
    "how much emergency fund",
    "emergency fund how many months",
    "where to keep emergency fund",
-   "emergency fund in fd",
    "is emergency fund needed",
    "emergency fund for job loss",
    "emergency fund size india",
@@ -9594,6 +9757,17 @@
    "does averaging work",
    "risks of lowering average price",
    "averaging in share market"
+  ],
+  "Should emergency money be in a liquid fund or an FD?": [
+   "Liquid fund or FD for an emergency fund?",
+   "Is an FD or a liquid fund used for emergency money?",
+   "Where is an emergency fund kept, a liquid fund or a fixed deposit?",
+   "emergency fund in liquid fund or fd",
+   "liquid fund vs fd for emergency",
+   "where to keep emergency money fd or mutual fund",
+   "keeping emergency savings in an fd",
+   "is a liquid fund safe for emergency money",
+   "emergency fund in fd"
   ]
  },
  "B100": {
