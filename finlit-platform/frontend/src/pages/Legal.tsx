@@ -1,18 +1,26 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { COMPANY, GRIEVANCE_LINE, REGISTERED } from "../content/site";
 import { SECOND_COPY, secondCopyText } from "../content/secondBackup";
 import { useDocTitle } from "../lib/title";
 import { CookieSettingsLink } from "../components/CookieBanner";
 import "../styles/cookie.css";
+import "../styles/legal.css";
+import type { LegalDoc } from "./LegalFull";
+
+const LegalFull = lazy(() => import("./LegalFull"));   // the documents in full: about 70 KB of text, fetched only here
 
 /** A section: its heading, its text, and (optional) the id it can be linked to (/legal/privacy#google-analytics). */
 type Section = [heading: string, text: string, id?: string];
 
 const COPY = secondCopyText(SECOND_COPY);   // task #667: empty until the place of the second backup copy is filled in (content/secondBackup.ts)
 const WHO = `${COMPANY.name} ("FinLit") is run by ${REGISTERED.name}, a company registered in India (CIN ${REGISTERED.cin}). Registered office: ${REGISTERED.office}.`;
-const DOCS: Record<string, { title: string; updated?: string; body: Section[] }> = {
-  terms: { title: "Terms of use", updated: "31 December 2026", body: [
+const TODAY = "Last updated 31 December 2026.";
+/** `intro` and `body`: the main points in plain words, as the site works today. `full`: the company's own document (content/legalDocs.json), shown under them. */
+type Doc = { title: string; updated: string; intro?: string; body: Section[]; full?: { doc: LegalDoc; heading: string } };
+const DOCS: Record<string, Doc> = {
+  terms: { title: "Terms of use", updated: TODAY, intro: "The main points in plain words, as the site works today. The full terms are below them, and they are what you agree to.",
+    full: { doc: "terms", heading: "The full terms of use" }, body: [
     ["Who we are", WHO + " FinLit provides investment research information, portfolio reviews and planning conversations through this website."],
     ["Information, not advice", COMPANY.disclaimer + " Nothing on this site is an offer or recommendation to buy, sell or hold any security."],
     ["Using the site", "You may use the site for your own personal, lawful purposes. Do not scrape it, attempt to break its security, or resell its data."],
@@ -21,7 +29,8 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     ["Liability", "To the extent the law allows, FinLit is not liable for losses arising from decisions made using the site."],
     ["Contact", `Questions: ${COMPANY.email}.` + (GRIEVANCE_LINE && " " + GRIEVANCE_LINE)],
   ] },
-  privacy: { title: "Privacy notice", updated: "31 December 2026", body: [
+  privacy: { title: "Privacy policy", updated: TODAY, intro: "First, what FinLit does with your data today, in plain words. The full privacy policy is below; it is written more widely, so it also covers things the site does not do yet.",
+    full: { doc: "privacy", heading: "The full privacy policy" }, body: [
     ["Who we are", WHO + " The company decides why and how your personal data is used."],
     ["What we collect", "Details you give us (name, email, mobile, messages) when you contact us, enquire about a service or create an account, and basic usage data needed to run and secure the site."],
     ["Why", "To reply to you, deliver services, keep the site secure and improve it. We ask for your consent where the law requires it, and you can withdraw it at any time."],
@@ -39,7 +48,7 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     ["Your rights", `You can ask to access, correct, export or delete your data, or withdraw consent, by writing to ${COMPANY.email}.` + (GRIEVANCE_LINE && " " + GRIEVANCE_LINE)],
     ["Retention", "We keep data only as long as needed for the purposes above or as the law requires."],
   ] },
-  disclosures: { title: "Research disclosures", updated: "31 December 2026", body: [
+  disclosures: { title: "Research disclosures", updated: "Draft for review by FinLit's legal adviser before launch. " + TODAY, body: [
     ["Not a registered adviser", COMPANY.disclaimer + ` The same is true of ${REGISTERED.name}, the company that runs FinLit.`],
     ["How scores are made", "Research scores, pros and cons, and notes are generated automatically by fixed rules in our software from company filings and market data. They are not individually reviewed by an analyst and can be wrong or out of date. The FinLit AI chat is separate: its answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes."],
     ["Model", "FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score. The score has not been back-tested against future returns and does not predict them. The method is explained on every company page and on the FinLit Prism page."],
@@ -47,7 +56,21 @@ const DOCS: Record<string, { title: string; updated?: string; body: Section[] }>
     ["Company names and logos", "Company names, logos and trademarks belong to their owners. FinLit shows a company's logo only beside its name, unchanged, to identify the company being described (from the company's own website, or from Logo.dev where its site offers none); this does not mean the company endorses, sponsors or is connected with FinLit. A company that wants its logo changed or removed can write to us through the contact page, and we will act on it."],
     ["Risk", "Investments in securities markets are subject to market risks, including the loss of your capital. Read all related documents carefully before investing."],
   ] },
+  disclaimer: { title: "Disclaimer", updated: TODAY, body: [], full: { doc: "disclaimer", heading: "" } },
+  // What it says is what the code does: the one cookie the server sets (backend/finlit/auth/routes.py set_cookie) and lib/analytics.ts.
+  cookies: { title: "Cookie policy", updated: TODAY, intro: "First, the cookies this site uses today. The full cookie policy is below; it is written more widely, so it also covers things the site does not do yet.",
+    full: { doc: "cookies", heading: "The full cookie policy" }, body: [
+    ["The sign-in cookie, always needed", "When you sign in, we set one cookie (__Host-fl_session) that keeps you signed in. It holds a random code, not your name, email address or password. For members it lasts up to 30 days, and ends sooner after 7 days without a visit or when you sign out."],
+    ["Google Analytics, only if you accept", "If you choose Accept on the cookie banner, Google Analytics sets two cookies (_ga and _ga_5LBVRHGNM0), kept for up to a year. If you choose Decline, or make no choice, neither is set.", "google-analytics"],
+    ["Advertising cookies", "There are none on the site today, and Google's advertising features are off."],
+    ["Your settings", "Choices such as the light or dark theme, and your cookie choice, are kept in your own browser's storage, not in a cookie."],
+  ] },
+  refunds: { title: "Refund and cancellation policy", updated: TODAY, body: [
+    ["Where things stand today", `Paid website plans are not on sale yet, so there is no subscription to cancel or renew on the site. Sessions and reviews listed on the Services page are arranged with our team directly. For any payment question, write to ${COMPANY.email}.`],
+  ], full: { doc: "refunds", heading: "The policy" } },
 };
+/** The order of the links between the legal pages. */
+const ORDER = ["terms", "privacy", "cookies", "refunds", "disclaimer", "disclosures"];
 
 export function Legal() {
   const { doc = "terms" } = useParams();
@@ -59,9 +82,11 @@ export function Legal() {
   return (
     <section className="sec"><div className="wrap legal">
       <div className="eyebrow">Legal</div><h1 className="ui-title ui-title--read" style={{ margin: "8px 0 8px" }}>{d.title}</h1>
-      <p className="faint">Draft for review by FinLit's legal adviser before launch. Last updated {d.updated || "October 2026"}.</p>
+      <p className="faint">{d.updated}</p>
+      {d.intro && <p>{d.intro}</p>}
       {d.body.map(([h, t, id]) => <div key={h} id={id}><h2>{h}</h2><p>{t}</p>{id === "google-analytics" && <p><CookieSettingsLink label="Change your cookie choice" /></p>}</div>)}
-      <p style={{ marginTop: 32 }}>{Object.keys(DOCS).filter((k) => k !== doc).map((k) => <Link key={k} to={`/legal/${k}`} style={{ marginRight: 16 }}>{DOCS[k].title}</Link>)}</p>
+      {d.full && <section className="legal-full">{d.full.heading && <h2>{d.full.heading}</h2>}<Suspense fallback={<p role="status">Loading the full text…</p>}><LegalFull doc={d.full.doc} /></Suspense></section>}
+      <nav className="legal-more" aria-label="Legal pages">{ORDER.filter((k) => k !== doc).map((k) => <Link key={k} to={`/legal/${k}`}>{DOCS[k].title}</Link>)}</nav>
     </div></section>
   );
 }

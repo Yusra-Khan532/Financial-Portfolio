@@ -1,0 +1,12 @@
+/* The legal pages (pages/Legal.tsx, LegalFull.tsx): the short points first, then the company's own document in full. */
+.legal-full { margin-top: 40px; padding-top: 8px; border-top: 1px solid var(--border); }
+.legal-full h3 { font: var(--ui-fw-semibold) var(--ui-fs-h3)/var(--lh-16) var(--font-sans); margin: 2em 0 .4em; color: var(--text); }
+.legal-full h4 { font-size: var(--fs-14); font-weight: var(--ui-fw-semibold); line-height: 1.5; margin: 1.4em 0 .3em; color: var(--text); }
+.legal-full p { white-space: pre-line; overflow-wrap: anywhere; }   /* the documents' own line breaks in an address */
+.legal-full ul { margin: .4em 0 1em; padding-left: 1.4em; }
+.legal-toc { margin: 16px 0; border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.legal-toc summary { cursor: pointer; padding: 12px 16px; min-height: 44px; box-sizing: border-box; font-weight: var(--ui-fw-semibold); }
+.legal-toc ol { list-style: none; margin: 0; padding: 0 16px 12px; }
+.legal-toc a { display: inline-block; padding: 6px 0; line-height: 1.5; }
+.legal-more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 32px; }
+.legal-more a { display: inline-flex; align-items: center; min-height: 40px; }

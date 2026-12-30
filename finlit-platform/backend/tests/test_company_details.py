@@ -50,3 +50,23 @@ def test_the_search_data_gives_the_legal_name():
 def test_no_pan_or_tan_is_written_anywhere():
     text = SITE + json.dumps(seo_pages.COMPANY) + (SRC / "pages" / "Legal.tsx").read_text() + (SRC / "pages" / "Contact.tsx").read_text()
     assert not re.search(r"\b[A-Z]{5}\d{4}[A-Z]\b|\b[A-Z]{4}\d{5}[A-Z]\b", text)
+
+
+def test_the_companys_own_documents_have_a_page_each_that_search_engines_can_read():
+    """The owner's documents of 31 Dec 2026, in full on the site (frontend content/legalDocs.json); the text for crawlers sums each one up."""
+    docs = json.loads((SRC / "content" / "legalDocs.json").read_text(encoding="utf-8"))
+    assert set(docs) == {"terms", "privacy", "cookies", "refunds", "disclaimer"}
+    for doc in docs:
+        page = seo.render_static("https://finlitventures.com", f"legal/{doc}")
+        assert page.status == 200 and f"legal/{doc}" in seo_pages.TEXT, doc
+    assert "36 numbered parts" in seo_pages.TEXT["legal/terms"].answer and len(docs["terms"]) == 36
+    assert not re.search(r"\b[A-Z]{5}\d{4}[A-Z]\b|\b[A-Z]{4}\d{5}[A-Z]\b", json.dumps(docs))      # no PAN or TAN
+
+
+def test_the_cookie_page_names_the_cookies_the_site_sets():
+    package = Path(seo.__file__).parent
+    assert '"__Host-fl_session"' in (package / "auth" / "service.py").read_text()
+    assert sum(f.read_text(encoding="utf-8").count(".set_cookie(") for f in package.rglob("*.py")) == 1      # the server sets the sign-in cookie and no other
+    ga = re.search(r'GA_ID = "G-(\w+)"', (SRC / "lib" / "analytics.ts").read_text()).group(1)
+    for text in (_said("legal/cookies"), (SRC / "pages" / "Legal.tsx").read_text()):
+        assert "__Host-fl_session" in text and f"_ga_{ga}" in text
