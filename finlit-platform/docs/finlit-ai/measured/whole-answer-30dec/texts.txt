@@ -1,0 +1,148 @@
+=== s17 (why): Why does the rupee fall when crude oil rises?
+The rupee tends to fall when crude oil prices rise because India imports most of the crude it uses and pays for it in dollars, so a higher price means more rupees changed into dollars for the same oil, and a wider current account deficit.
+
+From FinLit's Learn pages, as of 24 Dec 2026.
+
+What it means
+- At India's 2026 import pace a $10 rise in crude adds roughly $18 billion a year to the crude import bill, as FinLit's answer on a $10 rise in crude works out from PPAC's figures.
+- Oil companies needing more dollars push up the price of a dollar in rupees, which is a fall in the rupee, unless more dollars come in from exports, foreign investment or the RBI's reserves.
+- Oil prices and the Indian rupee affect each other both ways: a weaker rupee makes each barrel cost more in rupees, which reaches fuel costs and inflation if retail prices are raised.
+- Other forces, such as the dollar's own strength and foreign investors' flows, can move the rupee as much in a given month.
+- What to watch: crude prices, the trade deficit and the RBI's reserves.
+
+Sources: 1. FinLit Learn: The rupee against the dollar, euro and yuan over ten years › Questions people ask › Why does the rupee fall when crude oil prices rise?.
+
+=== s272 (how): How does the RBI control inflation?
+The RBI controls inflation mainly through the repo rate, the rate at which it lends to banks: raising it makes loans dearer, which slows borrowing and spending and so eases price rises, and cutting it does the reverse.
+
+From FinLit's Learn pages, as of 22 Dec 2026.
+
+What it means
+- Banks pass the change on to the rates on loans and deposits, though only in part and with a delay.
+- The RBI also manages how much cash is in the banking system, through the cash reserve ratio and its liquidity operations, explained in the answer on the tools the RBI uses to manage liquidity. Its Monetary Policy Committee sets the repo rate to keep inflation at the 4% target.
+- Prices that rise for reasons rates do not reach, such as a poor harvest or dearer crude oil, respond less.
+
+Sources: 1. FinLit Learn: Central bank meetings and the neutral rate › Questions people ask › How does the RBI control inflation?.
+
+=== s70 (difference): What is the difference between a rights issue and a bonus issue?
+A bonus issue gives shareholders extra shares free, out of the company's reserves, so no money comes in and each share is worth less; a rights issue offers them new shares for money, in proportion to what they own, so the company raises cash.
+
+From FinLit's Learn pages, as of 24 Dec 2026.
+
+What it means
+- Under SEBI's ICDR regulations a bonus issue can be made only out of free reserves, the securities premium account or the capital redemption reserve, not out of reserves from revaluing assets, and not in place of a dividend (regulation 294(3) and (4)).
+- What to watch: the ratio, price and record date in the announcement.
+
+Example, on made-up figures
+As a worked example on assumed figures, a holder of 100 shares at ₹300 has ₹30,000. A 1:1 bonus makes it 200 shares at about ₹150, still ₹30,000. A 1-for-4 rights issue at ₹200 offers 25 shares for ₹5,000; after it the theoretical price is (100 × 300 + 25 × 200) ÷ 125 = ₹280, so taking it up gives 125 shares worth ₹35,000, while letting it lapse leaves 100 shares worth ₹28,000, unless the entitlements are sold.
+
+Sources: 1. FinLit Learn: Shareholder events: IPO applications, open offers, delisting, QIPs, bonus issues and splits › Questions people ask › What is the difference between a rights issue and a bonus issue?.
+
+=== s92 (tax-rule): What is the tax on F&O profit?
+Dividends and interest are added to your other income and taxed at your slab rate, FinLit's Income tax and capital gains tax page shows; FinLit's F&O Academy describes F&O gains and losses as generally treated as non-speculative business income, also taxed at the slab rate.
+
+From FinLit's Learn pages, as of 23 Dec 2026.
+
+What it means
+The Academy's lesson on how F&O results are taxed adds that expenses linked to trading, such as brokerage, are generally deductible, and that a non-speculative business loss can generally be set off against other income except salary in the same year and carried forward for up to eight years against business income, if the return is filed on time; it gives these rules in general terms and says to check your own case with a tax professional.
+
+Example, on made-up figures
+As a worked example on assumed figures, someone in the 30% slab receiving ₹50,000 of dividends pays ₹15,000 plus cess, about ₹15,600. F&O trades also pay securities transaction tax: from 1 Apr 2026 it is 0.05% on futures, 0.15% on option premium and 0.15% on exercised options. What to watch: the 2027-28 Budget on 1 Feb 2027.
+
+Sources: 1. FinLit Learn: Old or new tax regime: how to compare them, with worked break-even figures › Questions people ask › How are dividends, interest and F&O profits taxed?.
+
+=== s34 (worked-sum): What is free cash flow, with an example?
+Free cash flow is the cash a business makes from its operations after paying for new investment such as plant and machines: operating cash flow minus capital spending.
+
+From FinLit's Learn pages, as of 26 Dec 2026.
+
+What it means
+- Negative free cash flow is not a fault in itself, since a company building capacity often shows it, while profit rising year after year with free cash flow flat can point to customers slow to pay.
+- Some measure it before interest, for the whole business, and some after interest, for shareholders; FinLit's answer on why free cash flow matters more than profit for valuation works a second example.
+- What to watch: operating cash flow and capital spending in the cash flow statement.
+
+Example, on made-up figures
+In the made-up company FinLit uses for its beginner statements, operating cash flow is ₹60 crore and new machines cost ₹70 crore, so free cash flow is 60 − 70 = −₹10 crore, although net profit is ₹90 crore: customers owe ₹90 crore more, and the investment came out of cash.
+
+Sources: 1. FinLit Learn: Company statements for beginners: ROE and ROCE, book value and P/B, profit and cash, equity and debt › Questions people ask › What is free cash flow, with a worked example?.
+
+=== s257 (five-plus-sentences): How do I start investing in shares?
+To buy a share in India, a person needs a trading account with a SEBI-registered stockbroker, which places the orders, and a demat account with a depository participant, which holds the shares once bought.
+
+From FinLit's Learn pages, as of 26 Dec 2026.
+
+What it means
+- Most brokers open both together.
+- Opening them needs KYC: PAN, proof of address, a bank account and a few personal details, usually checked online.
+- The trading account and the demat account are linked through the PAN.
+- To buy, the investor adds money to the trading account, chooses the share and the number to buy, and places either a market order (at the price available now) or a limit order (only at a set price or better).
+- The exchange matches the order, and after settlement the shares appear in the demat account in the investor's name, recorded with a depository (NSDL or CDSL).
+
+More on what it means
+- Costs include the broker's fee and charges set by the exchange and government.
+- Shares are bought in whole numbers, so the smallest purchase is one share at its current price.
+
+Example, on made-up figures
+Example (round, made-up numbers): buying 5 shares at ₹200 costs ₹1,000 plus the charges.
+
+Sources: 1. FinLit Learn: Shares and the stock market: what a share is, how prices move, NSE and BSE, the Nifty 50 and the Sensex › Questions people ask › How do I buy my first share: demat, trading account and broker?.
+
+=== s15 (why-2): How do rising bond yields hurt bank profits?
+Rising bond yields hurt bank profits because banks own many government bonds, whose prices fall when yields rise; losses on bonds a bank values at market prices reach its profit at once, while the rest stay unrealised unless it has to part with them early.
+
+From FinLit's Learn pages, as of 23 Dec 2026.
+
+What it means
+- Silicon Valley Bank had put deposits mostly into longer-term securities; when rates rose in 2022 deposits flowed out and its unrealised losses grew, as the Federal Reserve's review of 28 Apr 2023 records.
+- Rising yields can also help later: new loans and bonds earn more, while deposit rates follow with a lag, so the effect on profit turns on how fast each side reprices.
+- What to watch: treasury income in bank results.
+
+Example, on made-up figures
+As a worked example using the duration arithmetic on FinLit's page on bond arithmetic, a bond with a modified duration of 7 loses about 7% of its price when yields rise by 1 point, so ₹1,000 crore of such bonds loses about ₹70 crore.
+
+Sources: 1. FinLit Learn: Why banks fail: Silicon Valley Bank and India's safeguards › Questions people ask › How do rising bond yields hurt bank profits?.
+
+=== s54 (what-and-why): What is a stock buyback and why do companies do it?
+A stock buyback is a company buying back some of its own shares from its shareholders, shares that are then extinguished, so each remaining share is a larger part of the company; companies use it to return spare cash, as an alternative to a dividend.
+
+From FinLit's Learn pages, as of 24 Dec 2026.
+
+What it means
+- A buyback is also called a share repurchase.
+- What to watch: the price, method and record date in the announcement.
+
+Example, on made-up figures
+As a worked example on assumed figures, a company with 10 crore shares and ₹500 crore of profit that takes back 1 crore shares raises earnings per share from ₹50 to about ₹55.6 on the same profit, though the cash spent no longer earns interest. Buyback proceeds are taxed as capital gains from 2026-27, as FinLit's Income tax and capital gains tax page records.
+
+Sources: 1. FinLit Learn: Shareholder events: IPO applications, open offers, delisting, QIPs, bonus issues and splits › Questions people ask › What is a stock buyback, and why do companies do it?.
+
+=== s126 (tax-rule-2): How is long-term capital gain on shares taxed?
+Long-term capital gains tax on listed shares is 12.5% of the gain on shares kept more than 12 months, on a year's long-term gains above ₹1.25 lakh, plus cess, and surcharge at higher incomes; gains within 12 months are taxed at 20%.
+
+From FinLit's Learn pages, dated 13 Dec 2026 to 30 Dec 2026.
+
+Tax on investment gains
+- Rates in force since 23 July 2024; surcharge on equity gains is capped at 15%.
+- The new-regime rebate covers tax at slab rates only.
+
+What it means
+The rates apply to listed shares and equity mutual funds on which STT was paid, and carried over unchanged when the Income-tax Act, 2025 came into force on 1 Apr 2026.
+
+Example, on made-up figures
+As a worked example on assumed figures, with long-term gains of ₹3 lakh in a year, ₹1.75 lakh is taxed at 12.5%, which is ₹21,875, and the 4% health and education cess makes it ₹22,750, before any surcharge. The rebate that makes income up to ₹12 lakh tax-free under the new regime does not cover this tax, which is at a flat rate, not the slabs. What to watch: the 2027-28 Union Budget, on 1 Feb 2027.
+
+Sources: 1. FinLit Learn: Old or new tax regime: how to compare them, with worked break-even figures › Questions people ask › What is long-term capital gains tax on shares?; 2. FinLit Learn: Income tax and capital gains tax › Tax on investment gains.
+
+=== s137 (how-2): How do banks make money?
+A bank makes money mainly from the gap between the interest it earns on loans and investments and the interest it pays on deposits and borrowings, called net interest income, plus fees for services such as cards, payments and selling insurance or funds.
+
+From FinLit's Learn pages, as of 23 Dec 2026.
+
+What it means
+- Net interest margin is that gap as a share of the bank's loans and investments; a bank with many current and savings accounts, which pay little interest, usually keeps a wider margin.
+- Out of this the bank pays its staff and branches and sets money aside for loans that may go bad.
+
+Example, on made-up figures
+As a worked example on assumed figures, a bank earning 9% on ₹1 lakh crore of loans and paying 5% on the deposits that fund them makes ₹4,000 crore of net interest income before costs. Its return on equity is broken down in the answer on the DuPont breakdown of ROE, and bad loans' effect on profit in the answer on why bad loans hurt a bank's profit and capital.
+
+Sources: 1. FinLit Learn: The DuPont breakdown of ROE: margin, turnover and leverage, with worked examples › Questions people ask › How does a bank make money?.
