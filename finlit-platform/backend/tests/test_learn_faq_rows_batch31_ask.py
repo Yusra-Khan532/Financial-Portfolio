@@ -14,6 +14,8 @@ from test_integration import TEST_REDIS, ingested, store  # noqa: F401
 
 pg = pytest.mark.integration
 SPEC = json.loads((Path(__file__).resolve().parent / "faq_rows_batch31.json").read_text(encoding="utf-8"))
+LATER = json.loads((Path(__file__).resolve().parent / "faq_rows_batch33.json").read_text(encoding="utf-8"))   # batch 33's first sentences
+FIRST = {r["id"]: LATER["first_changed"].get(r["id"], r["first"]) for r in SPEC["rows"]}
 ROUTED_ELSEWHERE = set()
 OTHER_WORDING_ROUTED_ELSEWHERE = set()
 
@@ -34,6 +36,6 @@ async def test_each_question_and_one_other_wording_reach_the_row_through_finlit_
             for k in limiter.scan_iter("*ask:min*"):   # the 6-a-minute limit for one member; 34 questions here
                 limiter.delete(k)
             resp, ev = await ask(m, q)
-            if resp.status_code != 200 or r["first"][:60] not in _text(ev):
+            if resp.status_code != 200 or FIRST[r["id"]][:60] not in _text(ev):
                 missed.append((r["id"], q, _text(ev)[:120]))
     assert not missed, missed

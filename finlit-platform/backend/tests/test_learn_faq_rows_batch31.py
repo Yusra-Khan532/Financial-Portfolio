@@ -19,6 +19,11 @@ from test_learn_concepts import _seed, pg, store  # noqa: F401
 DATA = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data"
 TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-31.md"
 SPEC = json.loads((Path(__file__).resolve().parent / "faq_rows_batch31.json").read_text(encoding="utf-8"))
+# batch 33 (the coordinator, 30 Dec 2026) gives BHE-020 a first sentence naming both kinds of FD, and moves its interest-arithmetic
+# wordings to the row that works the interest out; each is checked here as batch 33 left it
+LATER = json.loads((Path(__file__).resolve().parent / "faq_rows_batch33.json").read_text(encoding="utf-8"))
+FIRST = {r["id"]: LATER["first_changed"].get(r["id"], r["first"]) for r in SPEC["rows"]}
+MOVED_LATER = {(p, q, w) for p, q, w, _, _ in LATER["moved"]}
 ADVICE = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should invest|recommend)\b", re.I)
 POINTER = re.compile(r"\b(this page|here)\b|\b(see|shown|listed|mentioned|as) (above|below)\b|\b(above|below)\.", re.I)
 CALL_WORDS = re.compile(r"over-?valued|under-?valued|fairly valued|attractively valued", re.I)
@@ -90,7 +95,7 @@ def test_each_row_reads_whole_answer_explanation_example_and_what_to_watch_last(
         d = _concept(r["home"])
         row = _rows_of(d)[1][r["q"]]
         first = _first(row)
-        assert first == r["first"] and len(first.split()) <= 45, (r["id"], len(first.split()))
+        assert first == FIRST[r["id"]] and len(first.split()) <= 45, (r["id"], len(first.split()))
         parts = _sentences(row)
         ex = next(i for i, s in enumerate(parts) if s.startswith("For example"))
         assert 3 <= ex <= 5, (r["id"], ex)                                   # the answer, then two to four that explain
@@ -102,7 +107,7 @@ def test_each_row_reads_whole_answer_explanation_example_and_what_to_watch_last(
         assert not ANSWER_GUARD.search(row) and not ADVICE.search(r["q"]), r["id"]
         assert len(r["alt"]) == 3 and len(set(r["alt"])) == 3 and not any(ADVICE.search(a) for a in r["alt"]), r["id"]
         short = next(x for x in d["ai_answers"] if x["q"] == r["q"])["a"]
-        assert short == r["first"] and not re.search(r"&\w+;", short), r["id"]
+        assert short == FIRST[r["id"]] and not re.search(r"&\w+;", short), r["id"]
         assert r["q"] in d["questions"], r["id"]
 
 
@@ -157,7 +162,8 @@ def test_wordings_moved_reworded_and_taken_out():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     for r in SPEC["rows"]:
         ws = asked[r["home"]][r["q"]]
-        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 20, r["id"]
+        kept = [a for a in r["alt"] if (r["home"], r["q"], a) not in MOVED_LATER]
+        assert ws[:len(kept)] == kept and len(kept) >= 2 and 8 <= len(ws) <= 20, r["id"]
     for page, q, w, p2, q2 in SPEC["moved"]:
         where = [(p, k) for p, qs in asked.items() for k, ws in qs.items() if w in ws]
         assert where == [(p2, q2)], (w, where)

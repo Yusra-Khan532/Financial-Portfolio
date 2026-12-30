@@ -1,0 +1,106 @@
+# AI-CONTENT's fourth fresh 100, 30 Dec 2026: questions on investing, funds, tax and rates, each under 0.9 from every earlier question
+# (all asked-as wordings and headings, the Glossary terms, the three earlier fresh 100s and the coverage 250), written before reading any row
+# and sent through FinLit AI's meaning search on batches 24 to 32 joined (1231231e4), before any fitting.
+# (question | where the top match is | its score | the top match | strict reading | class of a miss). 20 right, 23 borderline, 57 wrong;
+# 6 wrong lead at 0.86 or more. The 80 misses: 21 right row first at a low score, 8 right row held behind a wrong lead, 9 writable
+# (batch 33's rows), 42 no official text (five of them advice-shaped).
+1 | my sip date falls on a holiday what happens | asked_as B91 | 0.845 | What happens if I miss a SIP instalment? | wrong | class: no official text
+2 | i invested 50000 in a fund last year and it shows 46000 should i worry | asked_as B91 | 0.794 | Why is my mutual fund falling when the market is rising? | borderline | class: right row, low score
+3 | can i change the amount of my running sip | asked_as B91 | 0.869 | Can I top up or step up a systematic investment plan? | borderline | class: right row, low score
+4 | my father wants to put his retirement money in one bank fd is that risky | asked_as B91 | 0.835 | Is it risky to put all my savings in one mutual fund? | wrong | class: right row held, wrong lead
+5 | what does it cost to switch from one fund to another | asked_as B91 | 0.882 | How do I switch from a regular plan to a direct plan, and is it taxed? | borderline | class: right row, low score
+6 | i got a bonus of 2 lakh where can i put it for a year | asked_as B90 | 0.753 | How much do I need to save each month to have ₹2 crore in 20 years? | wrong | class: no official text
+7 | my fund house merged two schemes what does that mean for me | asked_as B91 | 0.836 | What does it mean when two funds overlap? | wrong | class: no official text
+8 | my salary just got credited what portion should go to savings first | asked_as B91 | 0.768 | Is it risky to put all my savings in one mutual fund? | wrong | class: no official text
+9 | can i hold mutual fund units in my demat account | asked_as B98 | 0.845 | How do I buy my first share: demat, trading account and broker? | wrong | class: no official text
+10 | my bank relationship manager is pushing an insurance plan as investment what should i ask | asked_as B49 | 0.743 | How do rising bond yields hurt bank profits? | wrong | class: no official text
+11 | why does a new fund offer price start at ten rupees | asked_as B91 | 0.835 | Why is my fund's NAV different from another fund's NAV? | wrong | class: no official text
+12 | i am 23 and just started working how do i begin with mutual funds | asked_as B99 | 0.864 | How do I start investing with a small amount? | right
+13 | how do i know if my debt fund holds risky bonds | asked_as B92 | 0.838 | Can I lose money in a debt fund? | borderline | class: right row, low score
+14 | my sip has been negative for 8 months is something wrong with the fund | asked_as B91 | 0.821 | Why does my SIP show a loss? | right
+15 | what does a fund's portfolio turnover tell me | glossary asset-turnover | 0.816 | What is Asset turnover? | wrong | class: right row held, wrong lead
+16 | the fund i hold changed its name and category what happened | asked_as B91 | 0.821 | Why is my fund's NAV different from another fund's NAV? | wrong | class: no official text
+17 | how often does a fund publish its holdings | asked_as B100 | 0.803 | How often do listed companies publish their results? | wrong | class: no official text
+18 | i see exit load 1 percent if redeemed within 365 days what does that cost me | asked_as B98 | 0.735 | What charges are deducted when selling shares? | wrong | class: writable
+19 | what does sharpe ratio mean in a fund factsheet | glossary sharpe-ratio | 0.833 | What is Sharpe ratio? | right
+20 | my nav was 52 yesterday and 50 today did i lose money | asked_as B92 | 0.812 | Can I lose money in a debt fund? | wrong | class: writable
+21 | why do two nifty index funds give slightly different returns | asked_as B91 | 0.825 | Why is my fund's NAV different from another fund's NAV? | wrong | class: writable
+22 | why did my fund give a dividend and then its nav dropped | asked_as B91 | 0.894 | Why is my mutual fund falling when the market is rising? | wrong | class: right row held, wrong lead
+23 | can my mutual fund investment be frozen | asked_as B91 | 0.853 | Can a diversified mutual fund become worthless? | wrong | class: no official text
+24 | my elss shows lock in till 2028 but i started sip in 2025 why | asked_as B91 | 0.806 | What is the lock-in for ELSS funds? | right
+25 | my elss lock in ends next month what can i do with the units | asked_as B91 | 0.829 | What is the lock-in for ELSS funds? | borderline | class: right row, low score
+26 | how many units do i get if i invest 10000 at nav 25 | asked_as B91 | 0.776 | What is NAV, and does a low NAV make a fund cheap? | borderline | class: right row, low score
+27 | how does an arbitrage fund make money | glossary arbitrage-fund | 0.866 | What is Arbitrage fund? | right
+28 | my sip amount was debited but units not allotted yet | asked_as B91 | 0.839 | What happens if I miss a SIP instalment? | wrong | class: no official text
+29 | is a hybrid fund taxed like equity or debt | glossary hybrid-fund | 0.841 | What is Hybrid fund? | borderline | class: right row, low score
+30 | can i nominate my mother on my mutual fund folio | asked_as B98 | 0.796 | What is a nominee in a demat account, and why add one? | borderline | class: no official text
+31 | what is a value fund | glossary value-investing | 0.866 | What is Value investing? | borderline | class: writable
+32 | what happens to mutual fund units when the investor dies | asked_as B91 | 0.864 | What happens to my mutual fund if the fund house shuts down? | wrong | class: no official text
+33 | what does direct plan mean when buying a fund online | asked_as B91 | 0.869 | What is the difference between direct and regular plans? | right
+34 | i lost track of an old mutual fund how do i find it | asked_as B91 | 0.864 | How do I see all my mutual funds in one place? | right
+35 | what is stamp duty on mutual fund purchases | asked_as B98 | 0.897 | What charges are added when purchasing shares? | wrong | class: no official text
+36 | can i invest in mutual funds without a pan | asked_as B93 | 0.808 | How do I apply for an IPO through UPI, and how is allotment decided? | wrong | class: no official text
+37 | how long does redemption money take to reach my bank | asked_as B91 | 0.822 | How do I redeem my mutual fund units? | right
+38 | what kyc documents does a mutual fund need | asked_as B91 | 0.825 | Can an NRI invest in Indian mutual funds? | wrong | class: right row held, wrong lead
+39 | can i set up a sip in a gold etf | asked_as B58 | 0.800 | Compare gold ETFs, gold funds and sovereign gold bonds. | borderline | class: right row, low score
+40 | my bank fd matured and auto renewed at a lower rate why | asked_as B90 | 0.827 | Why do FD rates go up and down? | borderline | class: right row, low score
+41 | what happens when a sovereign gold bond matures | asked_as B58 | 0.875 | What is a sovereign gold bond? | right
+42 | the bank offers 7 percent for 1 year and 7.25 for 5 years which locks me in more | asked_as B92 | 0.755 | If yields fall 1%, how much does a bond with a duration of 7 years gain? | wrong | class: no official text
+43 | is buying gold coins from a bank a good idea | asked_as B50 | 0.828 | Why are central banks buying so much gold? | wrong | class: no official text
+44 | my fd interest got credited to savings is that taxed again | asked_as B82 | 0.853 | Why is tax deducted at source on a fixed deposit? | borderline | class: right row, low score
+45 | what is the difference between 22 carat and 24 carat gold | asked_as B85 | 0.711 | What drives the gold-silver ratio, and where is it now? | wrong | class: no official text
+46 | can my wife and i hold a joint fd and who pays tax | asked_as B92 | 0.790 | Compare a bank fixed deposit, a corporate bond and a debt fund after tax. | wrong | class: no official text
+47 | why is jewellery gold priced higher than the gold rate | asked_as B64 | 0.869 | What drives jewellers' business? | borderline | class: right row, low score
+48 | my fd receipt says cumulative what does that mean at maturity | asked_as B90 | 0.856 | What is the difference between a cumulative and a non-cumulative FD? | right
+49 | how does a gold loan work | asked_as B58 | 0.819 | What is a sovereign gold bond? | wrong | class: no official text
+50 | what does quarterly payout on an fd mean for my monthly income | asked_as B90 | 0.783 | What is the difference between a cumulative and a non-cumulative FD? | right
+51 | what are making charges on jewellery | asked_as B64 | 0.821 | What drives jewellers' business? | borderline | class: right row, low score
+52 | how much interest will 5 lakh earn in an fd at 7 percent in a year | asked_as B90 | 0.781 | What is the present value of ₹10 lakh received in 10 years at 7%? | wrong | class: writable
+53 | how is interest on a recurring deposit calculated | glossary recurring-deposit | 0.832 | What is Recurring deposit? | right
+54 | how is gold price in india decided each day | asked_as B58 | 0.805 | Is gold a good hedge against inflation? | wrong | class: no official text
+55 | can a senior citizen get a higher fd rate | asked_as B90 | 0.806 | Why do FD rates go up and down? | wrong | class: no official text
+56 | should gold be part of a portfolio and how much do people usually keep | asked_as B91 | 0.831 | Am I over-concentrated if one stock is 30% of my portfolio? | wrong | class: no official text
+57 | what is the penalty for breaking an fd early | asked_as B90 | 0.747 | How quickly do repo rate cuts reach home-loan and deposit rates? | wrong | class: right row held, wrong lead
+58 | i inherited gold jewellery do i pay tax on it | asked_as B64 | 0.763 | What drives jewellers' business? | wrong | class: no official text
+59 | can i take a loan against my fixed deposit | asked_as B94 | 0.844 | Can I take a loan against shares I own? | wrong | class: no official text
+60 | i sold old gold jewellery how is the gain taxed | asked_as B58 | 0.794 | Compare gold ETFs, gold funds and sovereign gold bonds. | wrong | class: no official text
+61 | are company fds safer than bank fds | asked_as B92 | 0.866 | What is a corporate FD (fixed deposit)? | right
+62 | can i sell sovereign gold bonds before maturity | asked_as B92 | 0.876 | What are the risks of buying bonds on online bond platforms? | wrong | class: right row held, wrong lead
+63 | how does an fd ladder work | asked_as B92 | 0.759 | What is a corporate FD (fixed deposit)? | wrong | class: writable
+64 | i hold shares for 11 months and want to sell what tax applies | asked_as B82 | 0.875 | What is long-term capital gains tax on shares? | right
+65 | what is the difference between a savings account and a current account | glossary current-account | 0.831 | What is Current account? | wrong | class: writable
+66 | i sold shares at a profit and bought them back next day is that allowed | asked_as B93 | 0.865 | Can a share be sold on the day it is bought? | borderline | class: right row, low score
+67 | why does my savings account pay so little interest | asked_as B49 | 0.798 | Why do smaller banks often pay higher FD rates? | wrong | class: no official text
+68 | how is tax on intraday trading profit calculated | asked_as B82 | 0.821 | How are F&O profits taxed? | wrong | class: no official text
+69 | what happens to bond prices when rbi cuts rates | asked_as B42 | 0.873 | How does a Fed rate cut affect the rupee and Indian stocks? | wrong | class: right row held, wrong lead
+70 | do i pay tax on dividend received in my demat account | asked_as B82 | 0.831 | How are dividends, interest and F&O profits taxed? | right
+71 | what are state development loans | asked_as B43 | 0.849 | What are state development loans, and why do they yield more than G-secs? | right
+72 | my broker deducted tds on dividend how do i claim it | asked_as B98 | 0.801 | What charges are deducted when selling shares? | wrong | class: right row held, wrong lead
+73 | what is a treasury bill auction | glossary treasury-bill-t-bill | 0.874 | What is Treasury bill (T-bill)? | borderline | class: right row, low score
+74 | what is grandfathering in capital gains on shares | asked_as B82 | 0.862 | What is long-term capital gains tax on shares? | wrong | class: no official text
+75 | what is credit rating of a bond and what does aaa mean | asked_as B46 | 0.885 | What does a credit rating agency do? | right
+76 | i bought shares in 2017 how is my long term gain worked out | asked_as B82 | 0.861 | What is long-term capital gains tax on shares? | borderline | class: right row, low score
+77 | what happens if a company defaults on its bonds | asked_as B92 | 0.861 | Are government bonds safer than company bonds? | borderline | class: right row, low score
+78 | how do i report share sales in my itr | asked_as B64 | 0.794 | How do I see how a sector is doing? | wrong | class: no official text
+79 | what is the holding period for long term gains on gold | asked_as B82 | 0.829 | What is long-term capital gains tax on shares? | wrong | class: no official text
+80 | which itr form do i use if i trade shares | asked_as B98 | 0.813 | How do I buy my first share: demat, trading account and broker? | wrong | class: no official text
+81 | can i carry forward a loss on shares to next year | asked_as B82 | 0.838 | Is tax due on shares sold at a loss? | borderline | class: right row, low score
+82 | my rent is 20000 a month how much hra exemption do i get | asked_as B82 | 0.715 | How much can I save under section 123 (earlier 80C)? | wrong | class: no official text
+83 | what is ais and why does it show my share trades | asked_as B98 | 0.792 | Why does a share's price on a website differ from my broker's app? | wrong | class: no official text
+84 | can i claim both home loan interest and hra | asked_as B90 | 0.741 | What is the EMI on a ₹50 lakh loan at 8.5% for 20 years? | wrong | class: no official text
+85 | when is the last date to file income tax return | asked_as B91 | 0.782 | How are mutual funds taxed? | wrong | class: no official text
+86 | is the new regime better if i have no deductions | asked_as B82 | 0.859 | Old or new tax regime: which is better for my salary and deductions? | right
+87 | what happens if i file my return late | asked_as B99 | 0.794 | Why don't past returns show what future returns will be? | wrong | class: no official text
+88 | how much tax will i pay on a salary of 12 lakh | asked_as B82 | 0.757 | Old or new tax regime: which is better for my salary and deductions? | borderline | class: right row, low score
+89 | is the standard deduction available in the new regime | asked_as B82 | 0.815 | Old or new tax regime: which is better for my salary and deductions? | borderline | class: right row, low score
+90 | what is the surcharge on income tax | asked_as B82 | 0.768 | How much can I save under section 123 (earlier 80C)? | wrong | class: no official text
+91 | what is hra exemption | glossary pension-liability | 0.691 | What is Pension liability? | wrong | class: no official text
+92 | what is cess on income tax | glossary elss-equity-linked-savings-scheme | 0.788 | What is ELSS (equity-linked savings scheme)? | wrong | class: writable
+93 | what is the difference between tax deduction and tax exemption | glossary tax-deduction | 0.829 | What is Tax deduction? | borderline | class: right row, low score
+94 | what is tax harvesting of long term gains | asked_as B82 | 0.889 | What is tax-loss harvesting, and is it allowed in India? | borderline | class: right row, low score
+95 | can i invest in ppf for my wife | asked_as B91 | 0.815 | How is PPF different from a tax-saving mutual fund? | wrong | class: no official text
+96 | how are reits taxed in my hands | asked_as B102 | 0.896 | How is a REIT payout taxed? | right
+97 | what is the epf interest rate | glossary real-interest-rate | 0.785 | What is Real interest rate? | wrong | class: no official text
+98 | what does a 25 basis point rate cut mean in rupees | asked_as B42 | 0.788 | How does a Fed rate cut affect the rupee and Indian stocks? | wrong | class: writable
+99 | can i withdraw my epf when i change jobs | asked_as B91 | 0.728 | How do I redeem my mutual fund units? | wrong | class: no official text
+100 | how does a rate cut change my fd rates | asked_as B90 | 0.897 | Why do FD rates go up and down? | right

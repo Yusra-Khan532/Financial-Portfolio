@@ -113,8 +113,10 @@ def test_the_added_and_bulk_wordings_are_in_asked_as_and_every_field_row_has_8_t
     reworded = {}
     # and four that ask what their row does not say (a price, how long, whether legal, which is bigger) come out, each with its reason
     made_room |= {tuple(x[:3]) for x in b28.get("taken_out", [])}
-    later31 = Path(__file__).resolve().parent / "faq_rows_batch31.json"
-    if later31.exists():   # batch 31 does the same with the wordings it takes out or moves off a row at 20
+    for later31 in (Path(__file__).resolve().parent / f"faq_rows_batch{n}.json" for n in (31, 33)):
+        if not later31.exists():
+            continue
+        # batches 31 and 33 do the same with the wordings they take out or move off a row at 20 (33: the yes/no audit)
         b31 = json.loads(later31.read_text(encoding="utf-8"))
         made_room |= {tuple(x[:3]) for x in b31.get("taken_out", [])} | {tuple(x) for x in b31.get("made_room", [])}
         moved |= {(p, q, w): (p2, q2) for p, q, w, p2, q2 in b31.get("moved", [])}
