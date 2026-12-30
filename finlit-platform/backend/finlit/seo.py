@@ -188,7 +188,10 @@ PUBLIC: Dict[str, Page] = {
                         "Learning paths", "Five ordered reading lists through the FinLit glossary.", "Learning paths"),   # task #786 (seo.render_paths_hub)
     "learn/sector-rotation": Page("How to Read Sector Rotation: Four Corners | FinLit", "A step-by-step guide to the four corners of the sector rotation chart and the rotation rank, and what each position describes.", "How to use Sector Rotation", "Reading the four corners and the rotation rank.", "Sector Rotation guide"),
     "legal/terms": Page("Terms of Use of the FinLit Website | FinLit Ventures", "The terms for using the FinLit Ventures website: who we are, what the information is and is not, accuracy, plans and liability.", "Terms of use", "The terms for using this website.", "Terms"),
-    "legal/privacy": Page("Privacy Notice: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy notice", "What we collect and why.", "Privacy"),
+    "legal/privacy": Page("Privacy Policy: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy policy", "What we collect and why.", "Privacy"),
+    "legal/cookies": Page("Cookie Policy: What This Site Sets | FinLit Ventures", "The cookies the FinLit Ventures website sets: one that keeps you signed in, and Google Analytics cookies only after you accept them. How to change your choice.", "Cookie policy", "The cookies this website sets and how to change your choice.", "Cookies"),
+    "legal/refunds": Page("Refund and Cancellation Policy | FinLit Ventures", "When a payment to FinLit Ventures can be refunded, how to ask for a cancellation, when it takes effect and how an approved refund is paid back to you.", "Refund and cancellation policy", "When a payment can be refunded and how to cancel.", "Refunds"),
+    "legal/disclaimer": Page("Disclaimer: Information Only, Not Advice | FinLit Ventures", "What FinLit's scores, research, tools and AI answers are for: information, education and analysis only. The limits of the data and the market risk.", "Disclaimer", "What the site's information is for, and its limits.", "Disclaimer"),
     "legal/disclosures": Page("Research Disclosures | FinLit Ventures", "How FinLit scores are made, the limits of the model and any conflicts, disclosed in plain words.", "Research disclosures", "How the scores are made and their limits.", "Disclosures"),
 }
 
@@ -389,7 +392,7 @@ def is_known(path: str) -> Optional[bool]:
         return fno_item(value) is not None
     if head == "learn/paths":           # task #786: the learning paths are fixed (data/learning_paths.json)
         return learning_path(value) is not None
-    if head in ("funds", "legal"):       # a fund is a number (above); the three legal documents are pages of their own (PUBLIC)
+    if head in ("funds", "legal"):       # a fund is a number (above); the legal documents are pages of their own (PUBLIC)
         return False
     if head == "blog" and blog_article(value):
         return True

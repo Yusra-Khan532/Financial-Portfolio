@@ -562,7 +562,7 @@ async def register(request: Request, body: SignUp):
     if not email:
         raise fail(422, "invalid_email", "Enter a valid email address.")
     if not body.accept_terms:
-        raise fail(422, "terms_required", "Please accept the Terms and Privacy notice to create an account.")
+        raise fail(422, "terms_required", "Please accept the Terms and Privacy policy to create an account.")
     problem = crypto.password_problem(body.password, email)
     if problem:
         raise fail(422, "weak_password", problem)

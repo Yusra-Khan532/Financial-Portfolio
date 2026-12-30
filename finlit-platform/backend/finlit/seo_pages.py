@@ -582,7 +582,7 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Sector Pulse", "/sectors"), ("Rotation corners (glossary)", "/glossary/rotation-corners"), ("Rotation rank (glossary)", "/glossary/rotation-rank"),)),
     "legal/terms": PageText(
-        "FinLit's Terms of use are the conditions for anyone visiting the FinLit Ventures site. They cover who runs it, that its research is information rather than advice, permitted use, how far the data can be relied on, where plans and payments stand, the limit of liability and whom to contact. The page is marked as a draft.",
+        "FinLit's Terms of use are the conditions for anyone visiting the FinLit Ventures site. The page opens with the main points in plain words: who runs it, that its research is information rather than advice, permitted use, how far the data can be relied on and where payments stand. The full terms, in 36 numbered parts, follow.",
         (
             ("Who we are", (RUN_BY, "FinLit offers investment research information, portfolio reviews and planning conversations through this website.",)),
             ("Information, not advice", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, its research is information only and not investment advice, and nothing on the site is an offer, or advice to trade or keep, any security.",)),
@@ -591,10 +591,11 @@ TEXT: Dict[str, PageText] = {
             ("Plans and payments", ("Paid website plans are not on sale yet, sessions and reviews from the Services page are arranged with the team directly, and changes to prices or features are announced before they apply.",)),
             ("Liability", ("As far as the law allows, FinLit is not liable for losses from decisions made using the site.",)),
             ("Contact", ("Questions go to contact@finlitventures.com.", GRIEVANCE_LINE)),
+            ("The full terms of use", ("The complete document covers accounts and security, permitted and prohibited use, intellectual property, FinLit Prism and the other scoring models, calculators, market data, AI answers, subscriptions, payments, the browser extension, liability, suspension, and changes to the terms.", "Indian law applies, with the courts at Jabalpur, Madhya Pradesh, subject to consumer rights.")),
         ),
-        (("Privacy notice", "/legal/privacy"), ("Research disclosures", "/legal/disclosures"),)),
+        (("Privacy policy", "/legal/privacy"), ("Refund and cancellation policy", "/legal/refunds"), ("Disclaimer", "/legal/disclaimer"),)),
     "legal/privacy": PageText(
-        "FinLit's Privacy notice explains what personal data the FinLit Ventures website collects, why, and what happens to it. It covers counting visits without cookies, Google Analytics only after consent, sign-in, the AI chat, the service providers involved, where data is stored, your rights and how long data is kept. The page is marked as a draft.",
+        "FinLit's Privacy policy explains what personal data the FinLit Ventures website collects, why, and what happens to it. It opens with today's facts in plain words: visit counts without cookies, Google Analytics only after consent, sign-in, the AI chat, the service providers and where data is stored. The full policy follows.",
         (
             ("What we collect", ("Details you give (name, email, mobile, messages) when you contact FinLit, enquire about a service or create an account, plus basic usage data needed to run and secure the site.",)),
             ("Why", ("To reply to you, deliver services, keep the site secure and improve it; consent is asked where the law requires it and can be withdrawn at any time.",)),
@@ -607,7 +608,36 @@ TEXT: Dict[str, PageText] = {
             ("Your rights", ("You can ask to access, correct, export or delete your data, or withdraw consent, by writing to contact@finlitventures.com.", GRIEVANCE_LINE, RUN_BY, "The company decides why and how your personal data is used.")),   # the page's "Who we are"; a page has ten parts at most
             ("Retention", ("Data is kept only as long as the stated purposes or the law require.",)),
         ),
-        (("Terms of use", "/legal/terms"), ("Research disclosures", "/legal/disclosures"),)),
+        (("Terms of use", "/legal/terms"), ("Cookie policy", "/legal/cookies"), ("Research disclosures", "/legal/disclosures"),)),
+    "legal/cookies": PageText(
+        "FinLit's Cookie policy lists the small files the FinLit Ventures website stores in a browser. It names the one cookie that keeps a member signed in and the two that Google Analytics sets after a visitor accepts them, says that no advertising cookies are used today, and explains how to change the choice later.",
+        (
+            ("The sign-in cookie, always needed", ("Signing in sets one cookie, __Host-fl_session, holding a random code and no name, email address or password; for members it lasts up to 30 days and ends sooner after 7 days without a visit or on signing out.",)),
+            ("Google Analytics, only if you accept", ("Accept on the cookie banner lets Google Analytics set two cookies, _ga and _ga_5LBVRHGNM0, kept for up to a year; Decline, or no choice, sets neither.",)),
+            ("Advertising cookies", ("There are none on the site today, and Google's advertising features are off.",)),
+            ("Your settings", ("Choices such as the light or dark theme, and the cookie choice itself, stay in the browser's own storage, not in a cookie.",)),
+            ("The full cookie policy", ("The policy explains what cookies are, the uses FinLit may make of them, that consent is asked for non-essential cookies where the law requires it, and that a visitor can change or withdraw a choice at any time.",)),
+        ),
+        (("Privacy policy", "/legal/privacy"), ("Terms of use", "/legal/terms"),)),
+    "legal/refunds": PageText(
+        "FinLit's Refund and cancellation policy sets out what happens after a payment to FinLit Ventures. It says which payments can be returned, how a member asks to end a subscription and when that takes effect, how each request is reviewed, and which route an approved refund takes back to the person who paid.",
+        (
+            ("Where things stand today", ("Paid website plans are not on sale yet, so there is no subscription to cancel or renew on the site; sessions and reviews from the Services page are arranged with the team directly, and payment questions go to contact@finlitventures.com.",)),
+            ("The policy", (
+                "Purchases and subscriptions are generally final and non-refundable, except for duplicate payments, verified billing errors, technical failures attributable to FinLit, or where the law requires a refund.",
+                "A cancellation can be requested through the site or by email. It ordinarily takes effect from the next billing cycle, with no refund for the unused part of an active subscription, subject to the law.",
+                "Eligible refund requests are reviewed case by case, and an approved refund ordinarily goes back by the original payment method, in the time the payment gateway or bank takes.",)),
+        ),
+        (("Terms of use", "/legal/terms"), ("Plans", "/plans"),)),
+    "legal/disclaimer": PageText(
+        "FinLit's Disclaimer states what the content of the FinLit Ventures website is for: information, education and analysis. It explains how FinLit Prism and the Mutual Fund Health Score are meant to be read, where data and AI answers can fall short, and that every investment decision remains the reader's own responsibility.",
+        (
+            ("What the content is for", ("Data, research, tools, screeners, calculators, scores and insights are provided strictly for informational, educational and analytical purposes, and none of it is investment advice, financial planning, portfolio management or an offer to trade.",)),
+            ("The scores", ("FinLit Prism, the Mutual Fund Health Score, rankings and AI-generated insights rest on methods, assumptions and data sources that can have limits, errors or changes; they help a reader understand a company or fund, are not a guarantee of performance, and are not meant to be the sole or main basis of a decision.",)),
+            ("Risk", ("Investments are subject to market risks, including possible loss of capital, and past performance does not indicate future results; the page asks readers to check all information themselves and to consult a SEBI-registered investment adviser or another qualified professional before deciding.",)),
+            ("Third-party data", ("FinLit does not guarantee the accuracy, completeness, reliability or timeliness of information obtained from other sources.",)),
+        ),
+        (("Research disclosures", "/legal/disclosures"), ("Terms of use", "/legal/terms"),)),
     "legal/disclosures": PageText(
         "FinLit's Research disclosures page states the limits of the research shown on the site. It says FinLit is not a registered adviser, explains that scores and notes come from fixed software rules, describes the FinLit Prism model and what it cannot do, lists possible conflicts, explains how company logos are used, and repeats the market risk warning.",
         (
@@ -618,7 +648,7 @@ TEXT: Dict[str, PageText] = {
             ("Company names and logos", ("Names, logos and trademarks belong to their owners; a logo appears unchanged beside its company's name only to identify it and implies no endorsement or link, and a company can ask through the contact page to change or remove it.",)),
             ("Risk", ("Investments in securities markets carry market risks, including the loss of your capital, and the page asks you to read all related documents carefully before investing.",)),
         ),
-        (("Terms of use", "/legal/terms"), ("Privacy notice", "/legal/privacy"),)),
+        (("Terms of use", "/legal/terms"), ("Disclaimer", "/legal/disclaimer"), ("Privacy policy", "/legal/privacy"),)),
     "pricing": PageText(
         "FinLit's Plans page sets Free beside Gold, Platinum and the two one-area plans, Mutual Fund + ETF and Equity Portfolio, in one table of tools grouped by area. Visitors open an area to see which tools and limits each plan includes. Paid plans read Launching soon, and anyone can start on Free without a card.",
         (
