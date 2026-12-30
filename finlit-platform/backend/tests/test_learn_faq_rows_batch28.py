@@ -132,7 +132,13 @@ def test_each_row_has_its_asked_as_wordings_and_the_moved_ones_are_on_the_new_ro
 def test_the_added_wordings_are_in_asked_as_once():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     assert len(SPEC["added"]) == 22
+    # batch 31 (the coordinator, 30 Dec 2026) takes out two of these, which ask what their row does not say; each is recorded there
+    later = Path(__file__).resolve().parent / "faq_rows_batch31.json"
+    out = {tuple(x[:3]) for x in json.loads(later.read_text(encoding="utf-8")).get("taken_out", [])} if later.exists() else set()
     for page, q, w in SPEC["added"]:
+        if (page, q, w) in out:
+            assert all(w not in ws for qs in asked.values() for ws in qs.values()), w
+            continue
         assert w in asked[page][q] and 8 <= len(asked[page][q]) <= 20, (page, q)
         assert sum(x.lower() == w.lower() for qs in asked.values() for ws in qs.values() for x in ws) == 1, w
     for page, q, w in SPEC["made_room"]:
