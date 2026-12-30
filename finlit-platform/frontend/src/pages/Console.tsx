@@ -20,6 +20,7 @@ import { FundFiles } from "../components/admin/FundFiles";
 import { MacroAdmin } from "../components/admin/MacroAdmin";
 import { BriefAdmin } from "../components/admin/BriefAdmin";
 import { MilestonesAdmin } from "../components/admin/MilestonesAdmin";
+import { PaymentsAdmin } from "../components/admin/PaymentsAdmin";   // docs/PAYMENTS.md
 import { WhatsAppAdmin } from "../components/admin/WhatsAppAdmin";
 import { NewsJournalAdmin } from "../components/admin/NewsJournalAdmin";   // task #535
 import { Monitoring } from "../components/admin/Monitoring";
@@ -82,7 +83,7 @@ export function Features() {
     onSuccess: (_d, v) => { qc.invalidateQueries({ queryKey: ["admin-features"] }); qc.removeQueries({ queryKey: ["leadership"] }); toast(v.enabled ? "Switched on for everyone." : "Switched off: only administrators see it."); },
     onError: (e) => toast(msg(e)),
   });
-  const LABEL: Record<string, string> = { leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)", ask_trace: "FinLit AI: keep what each answer read for 30 days, so it can be replayed on the same data (about 12 KB an answer before sharing; /api/ask/trace/<id>)",
+  const LABEL: Record<string, string> = { payments: "Payments: members can pay for a plan (needs live keys; test keys stay with administrators and test accounts either way)", leadership: "Leader / In line / Laggard label", macro_sectors: "Macro backdrop per sector (tailwind / headwind)", ask_answer_v2: "FinLit AI: the new answer shape (v2; compare first in Console > FinLit AI)", ask_figure_check_hold: "FinLit AI: leave out a point whose figure was not found in what the answer read (every figure is checked and shown either way)", learn_version_trim: "Learn: take out old section versions each night, copied and checked first (keeps the last 5 and one a quarter; counts at /api/admin/learn/versions)", ai_outside: "Outside AI models (off = every AI feature runs locally, no outside AI host is called; per feature: FinLit AI modes below)", broker_link: "Equity portfolio: link a broker to bring in holdings, read-only (Upstox first; needs BROKER_UPSTOX_API_KEY and _SECRET in the server's settings)", world_desk: "Global Desk: the World menu and pages for members (Sources page is public)", ask_trace: "FinLit AI: keep what each answer read for 30 days, so it can be replayed on the same data (about 12 KB an answer before sharing; /api/ask/trace/<id>)",
     // task #773 (FinLit AI plan C0): the filing feed's gap fill from NSE's own list, off until the team switches it on (20 Dec 2026)
     // task #793 (FinLit AI plan C5, part 2): BSE's own announcement list for the companies FinLit lists only on BSE
     filing_feed_bse: "Filing feed, BSE-only companies: BSE's own announcement list added where FinLit's feed lacks a filing of a company listed only on BSE",
@@ -113,10 +114,10 @@ export function Features() {
 export function Console() {
   useDocTitle("Admin console", "FinLit administrators: manage members, plans and the audit log.");
   const { user, ready, isAdmin } = useAuth();
-  type Tab = "users" | "requests" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "whatsapp" | "source" | "world" | "names" | "rules" | "wcal" | "exposure" | "whealth" | "impact" | "ai" | "aiq" | "audit";
+  type Tab = "users" | "requests" | "payments" | "lab" | "content" | "data" | "storage" | "visitors" | "monitoring" | "macro" | "brief" | "history" | "journal" | "mail" | "whatsapp" | "source" | "world" | "names" | "rules" | "wcal" | "exposure" | "whealth" | "impact" | "ai" | "aiq" | "audit";
   const [sp] = useSearchParams();   // task #281 round 7: /console?tab=data opens Data health directly (a link, or a browser assistant following steps)
   const asked = sp.get("tab");
-  const [tab, setTab] = useState<Tab>((["users", "requests", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "whatsapp", "source", "world", "names", "rules", "wcal", "exposure", "whealth", "impact", "ai", "aiq", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
+  const [tab, setTab] = useState<Tab>((["users", "requests", "payments", "lab", "content", "data", "storage", "visitors", "monitoring", "macro", "brief", "history", "journal", "mail", "whatsapp", "source", "world", "names", "rules", "wcal", "exposure", "whealth", "impact", "ai", "aiq", "audit"] as Tab[]).includes(asked as Tab) ? (asked as Tab) : "requests");
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to="/login?next=%2Fconsole" replace />;
   if (!isAdmin) return <div className="wrap state"><h1 className="ui-title">Administrators only</h1><p className="muted">This area is for the FinLit team.</p><Link className="btn" to="/dashboard">Back to your dashboard</Link></div>;
@@ -126,10 +127,11 @@ export function Console() {
       <header className="dash-h"><div><div className="eyebrow">Admin</div><h1 className="ui-title">Console</h1><p className="muted">Members, plan requests and the audit trail. Blog posts and website enquiries are in the <Link to="/admin">content tools</Link> (no second sign-in).</p></div></header>
       {tab !== "data" && <AdminDataAlert onOpen={() => setTab("data")} />}   {/* task #928: on every Console tab; Data health shows the full banner */}
       <div className="seg" role="tablist" aria-label="Console sections" style={{ marginBottom: 18, marginTop: 12 }}>
-        {([["requests", "Plan requests"], ["users", "Members"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["whatsapp", "WhatsApp"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
+        {([["requests", "Plan requests"], ["users", "Members"], ["payments", "Payments"], ["lab", "Trading Lab access"], ["content", "Calendar & news"], ["data", "Data health"], ["storage", "Storage"], ["visitors", "Visitors"], ["monitoring", "Monitoring"], ["macro", "Macro outlook"], ["brief", "Company brief"], ["history", "Company history"], ["journal", "News journal"], ["mail", "Email"], ["whatsapp", "WhatsApp"], ["source", "Data source"], ["world", "World sources"], ["names", "World names"], ["rules", "Driver rules"], ["wcal", "World calendar"], ["exposure", "Company exposure"], ["whealth", "World health"], ["impact", "Impact cards"], ["ai", "FinLit AI"], ["aiq", "AI quotas"], ["audit", "Audit log"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
       </div>
       {tab === "requests" && <Requests />}
       {tab === "users" && <Users />}
+      {tab === "payments" && <PaymentsAdmin />}
       {tab === "lab" && <LabAccess />}
       {tab === "content" && <ContentAdmin />}
       {tab === "data" && <><Health /><OffloadAdmin /><ScoreAdminPanel /><FundLoads /><FundChecksAdmin /><AmfiImport /><FundFiles /><LogoCoverage /><Features /><AiModes /><NotifyList /></>}
