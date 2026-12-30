@@ -7959,9 +7959,12 @@ def attribute_doc(doc: Optional[Dict[str, Any]], asked: str, row: str) -> Option
         if b.get("kind") != "points":
             continue
         items = list(b.get("items") or [])
+        cells = doc.get("cells") or {}
+        shown = lambda t: re.sub(r"\{([a-z]{1,12}\.\d{1,3})\}",          # noqa: E731  a cell read as it shows ("{held.1}" is "2.50%")
+                                 lambda m: str((cells.get(m.group(1)) or {}).get("display") or m.group(0)), t)
         for ii, it in enumerate(items):
             claim = str(it.get("claim") or "")
-            if not cue.search(claim):
+            if not cue.search(shown(claim)):
                 continue
             line = re.sub(r"[;,:]\s*$", ".", claim.strip())
             rest = str(it.get("meaning") or "").strip()

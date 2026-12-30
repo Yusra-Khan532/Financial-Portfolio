@@ -75,3 +75,33 @@ def test_the_it_row_is_not_taken_on_the_meaning_path_for_a_question_naming_no_se
     rows = [("asked_as", "B70", "What does a weak rupee do to IT companies?", 0.925)]
     assert askedas.meaning_why("how does a weak rupee affect me", rows, None)[0] is None
     assert "rupee" in askedas._head_words("rupee dollar rate and why it matters")       # a money word counts unless an amount is given
+
+
+# ---- corrections on #2948 (the coordinator, 30 Dec 2026, 14:08 IST)
+
+def test_only_a_small_sum_is_a_small_amount():
+    assert askedas._amount_of("how do i start investing with 500 rupees a month") == 500
+    assert askedas._amount_of("how do i start investing with 5 crore rupees") == 5e7
+    rows = [("asked_as", "B91", "How do I start investing with a small amount?", 0.937)]
+    assert askedas.meaning_why("how do i start investing with 5 crore rupees", rows, None)[0] is None
+    assert askedas.meaning_why("how do i start investing with 500 rupees a month", rows, None)[0] is not None
+
+
+def test_a_product_asked_must_be_in_the_row_on_the_words_path():
+    assert askedas.find("why was my loan application rejected") is None
+    assert askedas.find("how is interest on my home loan taxed") is None
+
+
+def test_the_attribute_is_found_through_a_cell():
+    doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "sgb", "name": "What is a sovereign gold bond?"}, "private": False,
+           "cells": {"held.1": {"value": "2.50%", "unit": "text", "period": "as of 23 Dec 2026", "basis": None, "source": "s1",
+                                "display": "2.50%"}},
+           "blocks": [{"kind": "verdict", "text": "A sovereign gold bond is a government security that pays a fixed interest rate.",
+                       "sources": ["s1"]},
+                      {"kind": "scope", "text": "From FinLit's Learn pages, as of 23 Dec 2026."},
+                      {"kind": "points", "title": "What it means", "sources": ["s1"], "items": [
+                          {"claim": "Under the 2022-23 scheme a bond paid {held.1} a year on its nominal value.", "plain": True},
+                          {"claim": "Later tranches are held nowhere on FinLit.", "plain": True}]},
+                      {"kind": "sources", "items": [{"id": "s1", "name": "FinLit Learn: Gold", "link": "/learn/economy/gold#faq"}]}]}
+    out = ladder.attribute_doc(doc, "what is sovereign gold bond interest rate", "What is a sovereign gold bond?")
+    assert out["blocks"][0]["text"].startswith("Under the 2022-23 scheme a bond paid {held.1} a year")

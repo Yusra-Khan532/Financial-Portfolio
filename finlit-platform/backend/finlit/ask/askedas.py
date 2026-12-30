@@ -379,9 +379,26 @@ _AMOUNT_WORD = re.compile(r"^(?:\d[\d,.]{0,9}k?|rupee|rupees|rs|inr|lakh|lakhs|t
 def _harmless(question: str, row: str, left: FrozenSet[str]) -> FrozenSet[str]:
     """The left-over words that change nothing (the coordinator, 30 Dec 2026, 12:09 IST, point 2): an amount of money where the row asks of a
     small amount ("how do i start investing with 500 rupees a month" and "How do I start investing with a small amount?")."""
-    if _SMALL_AMOUNT.search(row) and _MONEY_GIVEN.search(question):
+    if _SMALL_AMOUNT.search(row) and _MONEY_GIVEN.search(question) and _amount_of(question) < SMALL_SUM:
         left = frozenset(w for w in left if not _AMOUNT_WORD.match(w))
     return left
+
+
+SMALL_SUM = 10_000       # the coordinator (30 Dec 2026, 14:08 IST, 1): only a small sum is "a small amount"; "5 crore rupees" is left over
+_SUM = re.compile(r"(?:\u20b9|\brs\.?|\binr)?\s{0,2}(\d[\d,]{0,12}(?:\.\d{1,2})?)\s{0,2}(k|thousand|hundred|lakhs?|l|crores?|cr)?\b", re.I)
+_TIMES = {"k": 1e3, "thousand": 1e3, "hundred": 1e2, "lakh": 1e5, "lakhs": 1e5, "l": 1e5, "crore": 1e7, "crores": 1e7, "cr": 1e7}
+
+
+def _amount_of(question: str) -> float:
+    """The largest sum of money the question gives, in rupees; infinity when none can be read. Pure: tested."""
+    got = []
+    for m in _SUM.finditer(str(question or "")[:300]):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        got.append(v * _TIMES.get((m.group(2) or "").lower(), 1))
+    return max(got) if got else float("inf")
 
 
 def _list_mates(question: str, row: str, added: FrozenSet[str]) -> FrozenSet[str]:
@@ -457,6 +474,9 @@ def find(question: str) -> Optional[Tuple[str, str]]:
         return None                                       # two things asked: each must reach this row ("... and where should I keep it?")
     if top[0] < 1.0 - 1e-9 and _opposite(question, top[1], top[2]):
         return None                                       # the row says the other direction ("list below" is never "open far above")
+    if top[0] < 1.0 - 1e-9 and HEADS_ON and top[1] != GLOSSARY and _head_missing(question, top[1], top[2]) & _products():
+        return None                                       # a product asked must be in the row ("loan" is never "IPO"; the coordinator, 14:10 IST:
+                                                          # all asked words cost 157 right rows for 5 wrong held out, so products only)
     return top[1], top[2]
 
 
@@ -1139,8 +1159,20 @@ def _head_missing(question: str, page: str, row: str) -> FrozenSet[str]:
     coordinator, 30 Dec 2026, 13:30 IST, A): the thing asked and its happening must both be there. Pure apart from the indexes."""
     answer = _row_text(page, row)
     first = re.split(r"(?<=[.!?]) ", str(answer) + " ", maxsplit=1)[0]
-    said = stems(row) | stems(first) | _row_wordings(row)
+    said = stems(row) | stems(first) | _row_wordings(row) | frozenset(re.findall(r"[a-z]{3,30}", (row + " " + first).lower()))
+    from .ladder import _ATTRIBUTES
+    for asked, cue in _ATTRIBUTES:                    # an attribute asked of the row's subject that its answer states ("sovereign gold bond
+        if asked.search(question or "") and cue.search(str(answer)):   # maturity period": "a bond ran eight years") is the row's, too
+            question = re.sub(r"\b(?:period|rate|amount)\b", " ", asked.sub(" ", question))
     return frozenset(w for w in _head_words(question) if not _said_has(w, said))
+
+
+_PRODUCT_WORDS = "loan loans bond bonds fund funds deposit deposits card cards ipo ipos policy policies gold"   # "share" is every stock word
+
+
+@lru_cache(maxsize=1)
+def _products() -> FrozenSet[str]:
+    return frozenset(stems(_PRODUCT_WORDS)) | frozenset(_PRODUCT_WORDS.split())
 
 
 def _said_has(word: str, said: FrozenSet[str]) -> bool:
