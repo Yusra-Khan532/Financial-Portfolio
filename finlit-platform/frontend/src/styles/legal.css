@@ -11,7 +11,7 @@
 .lgl-lead { margin: 0 0 8px; font-size: var(--fs-16); }
 .lgl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin: 0; font-size: var(--fs-13); }
 .lgl-ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: var(--r-ctl); background: var(--gold-soft); color: var(--gold); }
-.lgl-ic svg { width: 18px; height: 18px; }
+.lgl-ic svg { width: 20px; height: 20px; }
 
 .lgl-facts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .lgl-facts li, .lgl-ask { display: flex; gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
@@ -77,7 +77,7 @@
 @media print {
   body:has(.lgl) > #root#root { display: block !important; }
   body:has(.lgl) :is(header.nav, footer, .ma-hub, .ma-bar, .ma-fab, .ma-fabp, .pf-tab, .tape, .skip) { display: none !important; }
-  .lgl { --text: #1C1A15; --muted: #332F27; --faint: #675F50; --gold: #7A5B16; --gold-soft: #F7F3EA; --border: #DBD2BE; --s1: #fff; max-width: none; padding: 0; }
+  .lgl { color-scheme: light; --text: CanvasText; --muted: CanvasText; --faint: color-mix(in srgb, CanvasText 70%, Canvas); --gold: CanvasText; --gold-soft: Canvas; --border: color-mix(in srgb, CanvasText 25%, Canvas); --s1: Canvas; max-width: none; padding: 0; }   /* the printer's own black on white */
   .lgl :is(h1, h2) { color: var(--text) !important; }
   .lgl-tabs, .lgl-toc, .lgl-meta button, .lgl-h button, .lgl-main .ck-link, .lgl-cookies + p, .lgl-sign { display: none !important; }
   .lgl-grid { display: block; } .lgl-main { max-width: none; }

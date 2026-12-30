@@ -64,7 +64,7 @@ const DOCS: Record<string, Doc> = {
     ["Your rights", `You can ask to access, correct, export or delete your data, or withdraw consent, by writing to ${COMPANY.email}.` + (GRIEVANCE_LINE && " " + GRIEVANCE_LINE)],
     ["Retention", "We keep data only as long as needed for the purposes above or as the law requires."],
   ] },
-  disclosures: { title: "Research disclosures", tab: "Disclosures", updated: "Draft for review by FinLit's legal adviser before launch. " + TODAY, lead: "How FinLit's scores are made, what they cannot do, and any conflicts.",
+  disclosures: { title: "Research disclosures", tab: "Disclosures", updated: "Draft for review by FinLit's legal adviser before launch. " + TODAY, lead: "How the scores on FinLit are made, what they cannot do, and any conflicts.",
     facts: [["gear", "Made by fixed rules", "Scores are worked out by software from company filings and market data."],
       ["clock", "Not a forecast", "The score has not been back-tested against future returns and does not predict them."],
       ["users", "Our own holdings", "Team members may hold, or may trade, securities discussed on this site."],
