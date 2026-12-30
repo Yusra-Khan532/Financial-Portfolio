@@ -112,6 +112,16 @@ def _as_question(name: str) -> Optional[str]:
     return best if score >= 0.7 else None
 
 
+def _form(text: str) -> str:
+    """A sentence in one form for comparing line one with the row's own first sentence: units in full ("Cr" is "crore", as the document
+    writes it), no no-break marks, one minus sign, figures without their commas, one space (the coordinator, 30 Dec 2026: without it a reply
+    whose line one says "crore" lost the whole rest of its row)."""
+    from .answergeneral import crore
+    t = crore(str(text or "")).replace("\u2060", "").replace("\u00a0", " ").replace("\u2212", "-").replace("\u2013", "-")
+    t = re.sub(r"(?<=\d),(?=\d)", "", t)
+    return " ".join(t.split())
+
+
 def figures(text: str) -> set:
     return {m.group(0).rstrip(".,") for m in _FIGURE.finditer(text)}
 
@@ -125,10 +135,10 @@ def parts(answer: str, shown: str) -> Optional[Dict[str, Any]]:
     ss = [" ".join(s.split()) for s in _sentences(answer)]
     if len(ss) < 2:
         return None
-    first = " ".join(str(shown or "").split())
-    if first and not first.startswith(ss[0][:40]):
+    first = _form(shown)
+    if first and not first.startswith(_form(ss[0])[:40]):
         return None
-    lead = 2 if len(ss) > 2 and ss[1][:40] in first else 1          # line one already holds two sentences (two parts named)
+    lead = 2 if len(ss) > 2 and _form(ss[1])[:40] in first else 1   # line one already holds two sentences (two parts named)
     meaning: List[str] = []
     watch: List[str] = []
     follow: List[str] = []
