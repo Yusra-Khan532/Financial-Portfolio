@@ -172,6 +172,23 @@ def advice_intent(question: str) -> Optional[str]:
     return None
 
 
+# The coordinator (29 Dec 2026, #2931's B99): "averaging down" is a term FinLit explains, so its meaning is answered; a question about the
+# member's own moment or share to do it on is advice. Behind the explained answers (ladder.branch_rules, read by api.py): with them off the
+# rules above are main's, word for word. Bounded alternations over single spaces.
+_AVG = r"averag(?:e|ing) down"
+AVERAGING = re.compile(rf"\b(?:time|moment|point|idea|wise|right|smart|okay|ok|safe|good|better) to {_AVG}\b"
+                       rf"|\b(?:should|shall|must|can|could|would|do|will) (?:i|we|you|one) (?:still |now |just |really )?{_AVG}\b"
+                       rf"|\bwhen (?:to|should|do|can|is) (?:\w+ ){{0,3}}?{_AVG}\b"
+                       rf"|\b{_AVG} (?:on|here|now|today|this|it|my)\b", re.I)
+
+
+def averaging_intent(question: str) -> Optional[str]:
+    """"averaging" for a question that asks whether, when or on what to average down ("Is it time to average down?", "average down on ITC"),
+    else None; what averaging down is stays a meaning. Pure: tested."""
+    q = " ".join((question or "").replace("’", "'").split())[:500]
+    return "averaging" if q and AVERAGING.search(q) else None
+
+
 _GENERAL_RULES = frozenset({"should_i", "good_time", "worth", "good_buy", "entry_point"})
 # The coordinator (30 Dec 2026, A): the other way round. A question passes only when, its rule's own words and the words of a moment taken
 # away, nothing is left: never a sector, an index, a house, or selling, exiting, holding or "the dip".
