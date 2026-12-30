@@ -40,7 +40,8 @@ _SENT = re.compile(r"(?<=[.!?])(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)(?<!\bNo\.)(
                    r"(?<!\b[ap]\.m\.(?=\s(?:Eastern|Pacific|Central|IST|ET|EST|EDT|GMT|UTC|India|Indian|local|Tokyo|London|New York)\b))"
                    r"\s+(?=[A-Z₹0-9\"'(])")
 _FRAC = "¼½¾⅓⅔⅛⅜⅝⅞"                                 # "1¾–2¼%": a fraction is part of its figure, and a range is one figure
-_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*[" + _FRAC + r"]?(?:[–-]\d[\d,.]*[" + _FRAC + r"]?)?\s?(?:%|crore|lakh|bn|billion|million|trillion|cc|kg|km|mt|gw|mw|gb|x)?(?![\w])")
+_FIG = re.compile(r"[" + D.RUPEE + r"]?\d[\d,.]*[" + _FRAC + r"]?(?:[–-]\d[\d,.]*[" + _FRAC + r"]?)?\s?(?:%|crore|lakh|bn|billion|million|trillion|cc|kg|km|mt|gw|mw|gb|x)?"
+                  r"[\u00b2\u00b3]?(?![\w])")        # a power kept with its figure ("1.058\u00b2"), never a figure cut inside
 _HOST = re.compile(r"^(?:https?://)?(?:www\.)?finlitventures\.com", re.I)
 
 
@@ -166,9 +167,30 @@ _HIDE = str.maketrans("0123456789", "".join(chr(0xE000 + i) for i in range(10)))
 _SHOW = str.maketrans("".join(chr(0xE000 + i) for i in range(10)), "0123456789")
 
 
+# A law's own number with a letter, after "section", "regulation" or "rule" (77A, 80C, 115BAC, 194-I), and a name with a digit (3M India, M3M
+# India, E2E Networks, NBFC-P2P): one cell each, by exact form, never a typed figure (the coordinator, 30 Dec 2026, points 1 and 3)
+_LAW_NUMBER = re.compile(r"(?<=\b[Ss]ection )\d{1,4}(?:[A-Z]{1,4}(?:-[A-Z]{1,3})?|-[A-Z]{1,3})\b|(?<=\b[Ss]ections )\d{1,4}(?:[A-Z]{1,4}(?:-[A-Z]{1,3})?|-[A-Z]{1,3})\b"
+                         r"|(?<=\b[Rr]egulation )\d{1,4}(?:[A-Z]{1,4}(?:-[A-Z]{1,3})?|-[A-Z]{1,3})\b|(?<=\b[Rr]ule )\d{1,4}(?:[A-Z]{1,4}(?:-[A-Z]{1,3})?|-[A-Z]{1,3})\b")
+_DIGIT_NAME = re.compile(r"\b(?:M3M India|3M India|E2E Networks|7seas Entertainment|NBFC-P2P)\b")
+_LAW_ALONE = re.compile(r"(?<![\w{])\d{2,4}[A-Z]{1,4}(?:\(\d{1,2}[A-Z]{0,2}\))?(?![\w}])")     # "earlier 80C" in a sentence on a section
+
+
+_LAW_LIST = re.compile(r"\b(?:[Ss]ections?|[Rr]egulations?|[Rr]ules?) \d{1,4}[A-Z]{0,4}(?:-[A-Z]{1,3})?(?:(?:, | and | or |/)\d{1,4}[A-Z]{1,4}"
+                       r"(?:-[A-Z]{1,3})?(?:\(\d{1,2}[A-Z]{0,2}\))?){1,8}")
+_LAW_ITEM = re.compile(r"(?<![\w{])\d{1,4}(?:[A-Z]{1,4}(?:-[A-Z]{1,3})?|-[A-Z]{1,3})(?:\(\d{1,2}[A-Z]{0,2}\))?(?![\w}])")
+
+
 def _names(text: str, question: str, mark: Any) -> str:
-    rxs = (_HYPHEN_NAME, _ISIN, _INDEX_NAME, _ORDINAL)
-    return re.sub("|".join(f"(?:{rx.pattern})" for rx in rxs), mark, text)
+    text = _LAW_LIST.sub(lambda m: _LAW_ITEM.sub(mark, m.group(0)), text)     # "sections 80C, 80D and 80CCD": each its cell
+    if re.search(r"\b(?:[Ss]ections?|[Rr]egulations?)\b", text):
+        text = _LAW_ALONE.sub(mark, text)                                      # a sentence on a law: its numbers with a letter
+    rxs = (_LAW_NUMBER, _DIGIT_NAME, _HYPHEN_NAME, _ISIN, _INDEX_NAME, _ORDINAL)
+    listed = [n for names in D._DIGIT_NAMES.values() for n in names if n]       # FinLit's own list's names with a digit (companies.load)
+    out = re.sub("|".join(f"(?:{rx.pattern})" for rx in rxs), mark, text)
+    for n in sorted(set(listed), key=len, reverse=True):
+        if n in out and not re.search(r"\{[a-z][a-z0-9_.]*\}", n):
+            out = re.sub(r"(?<![\w{])" + re.escape(n) + r"(?![\w}])", mark, out)
+    return out
 
 
 def _show(text: str) -> str:

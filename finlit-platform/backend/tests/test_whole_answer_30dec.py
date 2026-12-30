@@ -119,3 +119,93 @@ def test_on_the_row_grows_off_it_stays(monkeypatch):
     assert not answerdoc.validate(on)
     follow = next((b for b in on["blocks"] if b["kind"] == "followups"), {"items": []})
     assert all("answer on" not in answerdoc.to_text(on) for _ in [0]) and isinstance(follow["items"], list)
+
+
+# ------------------------------------------------------------------------------------------------ the coordinator's corrections (30 Dec 2026, 09:17)
+
+def _doc(first, cells=None):
+    return {"v": answerdoc.VERSION, "type": "concept", "subject": {"kind": "concept", "id": "x", "name": "x"}, "private": False,
+            "cells": dict(cells or {}), "blocks": [{"kind": "verdict", "text": first, "sources": ["s1"], "quoted": {"text": first}},
+                                                   {"kind": "scope", "text": "From FinLit's Learn pages, as of 26 Dec 2026."},
+                                                   {"kind": "sources", "items": [{"id": "s1", "name": "FinLit Learn: x", "link": "/learn/x"}]}]}
+
+
+def test_one_point_left_is_the_box_text(monkeypatch):
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    pair = ("Buybacks", "/learn/x", "2026-12-26", "How does a buyback work?",
+            "A buyback is a company buying back its own shares. Under SEBI's rules a tender offer is open to every holder in proportion. "
+            "Some point the check refuses with a typed 12 figure in {braces}.")
+    monkeypatch.setattr(wholeanswer, "held_answer", lambda q, link="": pair)
+    out = wholeanswer.extend(_doc("A buyback is a company buying back its own shares."), "How does a buyback work?",
+                             {"link": "/learn/x", "date": "26 Dec 2026"}, "How does a buyback work?")
+    said = answerdoc.to_text(out)
+    assert "tender offer is open to every holder" in said                       # never lost with the point the check refused
+    assert not answerdoc.validate(out)
+
+
+@pytest.mark.parametrize("text", ["Under regulation 77A of the Companies Act a buyback needs a special resolution.",
+                                  "Section 80C allows a deduction; section 194-I sets the TDS on rent.",
+                                  "Deductions under sections 80C, 80D and 80CCD(1B) count, and section 115BAC sets the new regime.",
+                                  "3M India, M3M India, E2E Networks and 7seas Entertainment are listed; NBFC-P2P lenders pool loans."])
+def test_law_numbers_and_names_with_a_digit_are_cells_by_exact_form(text):
+    made = answergeneral._Made()
+    made.question = "x"
+    named = made.named(text, "s1", "26 Dec 2026")
+    assert answerdoc.typed_figure(named) is None
+    shown = {c["display"] for c in made.cells.values()}
+    assert shown & {"77A", "80C", "194-I", "80CCD(1B)", "115BAC", "3M India", "M3M India", "E2E Networks", "7seas Entertainment", "NBFC-P2P"}
+
+
+@pytest.mark.parametrize("sentence, pointer", [
+    ("This page quotes the company.", True),
+    ("The peer table shows debt to equity for each.", True),
+    ("The steps are in the table above.", True),
+    ("FinLit's grouping and its 32 codes are listed here.", True),
+    ("Gains are taxed at 12.5% above \u20b91.25 lakh a year.", False),
+    ("A P/B below 1 means the price is under the book value.", False),
+    ("In a bad year operating cash flow is below net profit.", False),
+    ("A payout above 100% means it paid more than it earned.", False),
+    ("Only 2 of 14 stocks were above their 50-day average.", False),
+])
+def test_only_a_pointer_at_the_page_goes(sentence, pointer):
+    assert bool(wholeanswer._PAGE_WORDS.search(sentence)) is pointer
+
+
+def test_a_long_text_is_parted_never_dropped():
+    long = " ".join(["The first sentence of a long worked example runs on with words."] * 9 + ["A last one ends it; with a clause after."])
+    paras = wholeanswer.paragraphs(long)
+    assert len(paras) >= 2 and all(len(p.split()) <= wholeanswer.PARAGRAPH for p in paras)
+    assert " ".join(paras).replace(".", "").replace(";", "").split() == long.replace(".", "").replace(";", "").split()
+
+
+def test_an_aside_pointer_goes_alone():
+    assert wholeanswer.unpointed("A limit order, explained in the answer on market and limit orders, sets the most a buyer will pay.")[0] == \
+        "A limit order sets the most a buyer will pay."
+
+
+def test_seven_points_stay_in_one_box(monkeypatch):
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    rest = " ".join(f"Point number {w} says a different thing about buybacks." for w in ("one", "two", "three", "four", "five", "six", "seven"))
+    pair = ("Buybacks", "/learn/x", "2026-12-26", "How does a buyback work?", "A buyback is a company buying back its own shares. " + rest)
+    monkeypatch.setattr(wholeanswer, "held_answer", lambda q, link="": pair)
+    out = wholeanswer.extend(_doc("A buyback is a company buying back its own shares."), "How does a buyback work?",
+                             {"link": "/learn/x", "date": "26 Dec 2026"}, "How does a buyback work?")
+    boxes = [b for b in out["blocks"] if b["kind"] == "points"]
+    assert len(boxes) == 1 and len(boxes[0]["items"]) == 7 and [i.get("detail") for i in boxes[0]["items"]][-1] is True
+
+
+def test_a_follow_up_on_the_page_name_only_goes():
+    assert not wholeanswer._on_subject("What limits apply to Indian mutual funds investing abroad?", "why does gold go up when the market falls",
+                                       "Why does gold rise during wars and scares?")
+
+
+def test_no_held_sentence_of_the_pack_is_lost(monkeypatch):
+    """Every Learn FAQ pair of the pack with two or more sentences, line one fed as the lead: no held sentence reaches neither the document nor
+    its follow-ups, except pointers, advice, "pack" and pointers at the page (the coordinator, 30 Dec 2026, point 6; before: 39 lost and 116
+    comparisons dropped as page words)."""
+    import whole_pack
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+    rows, causes, lost = whole_pack.run()
+    assert rows > 1500
+    assert lost == []
+    assert causes["page words"] <= 10
