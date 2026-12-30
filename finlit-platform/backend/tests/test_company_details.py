@@ -33,6 +33,15 @@ def test_terms_privacy_and_contact_say_who_runs_the_site():
     assert seo_pages.COMPANY["name"] in _said("legal/disclosures")
 
 
+def test_the_same_grievance_officer_is_named_everywhere():
+    assert f'grievance: "{seo_pages.GRIEVANCE}"' in SITE
+    line = SITE[SITE.index("export const GRIEVANCE_LINE"):].split("`")[1]
+    said = line.replace("${REGISTERED.grievance}", seo_pages.GRIEVANCE).replace("${COMPANY.email}", "contact@finlitventures.com")
+    assert said == seo_pages.GRIEVANCE_LINE
+    for page in ("legal/terms", "legal/privacy", "contact"):
+        assert seo_pages.GRIEVANCE_LINE in _said(page), page
+
+
 def test_the_search_data_gives_the_legal_name():
     org = seo.organization("https://finlitventures.com")[0]
     assert org["name"] == seo.BRAND and org["legalName"] == seo_pages.COMPANY["name"]

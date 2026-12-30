@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// The company that runs the site is named on the legal pages and the Contact page, and no grievance officer is shown before the founders name one.
+// The company that runs the site is named on the legal pages and the Contact page, with the grievance officer the owner named (31 Dec 2026).
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
@@ -18,9 +18,9 @@ describe("the registered company", () => {
     for (const v of [REGISTERED.name, REGISTERED.cin, REGISTERED.office]) expect(text).toContain(v);
   });
   it("is covered by the research disclosures", () => expect(page("/legal/disclosures")).toContain(`The same is true of ${REGISTERED.name}`));
-  it("shows a grievance officer only once one is named", () => {
-    if (REGISTERED.grievance) return expect(page("/contact")).toContain(GRIEVANCE_LINE);
-    expect(GRIEVANCE_LINE).toBe("");
-    for (const p of ["/legal/terms", "/legal/privacy", "/contact"]) expect(page(p)).not.toMatch(/grievance/i);
+  it.each(["/legal/terms", "/legal/privacy", "/contact"])("names the grievance officer on %s", (path) => {
+    expect(REGISTERED.grievance).not.toBe("");
+    expect(GRIEVANCE_LINE).toContain(`Complaints: ${REGISTERED.grievance}, Grievance Officer, `);
+    expect(page(path)).toContain(GRIEVANCE_LINE);
   });
 });

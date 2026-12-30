@@ -17,8 +17,8 @@ export const REGISTERED = {
   name: "Bodhvest Ventures Private Limited",
   cin: "U66190MP2026PTC089185",
   office: "P No 1040, New Adarsh Colony, Jabalpur 482002, Madhya Pradesh, India",
-  /** The person who answers complaints. Empty until the founders name one: nothing about a grievance officer is shown before that. */
-  grievance: "",
+  /** The person who answers complaints, named by the owner on 31 Dec 2026 (backend/finlit/seo_pages.py GRIEVANCE says the same). Empty: no line is shown. */
+  grievance: "Divyanshi Shrivastava",
 };
 export const GRIEVANCE_LINE = REGISTERED.grievance
   ? `Complaints: ${REGISTERED.grievance}, Grievance Officer, ${COMPANY.email}. We acknowledge a complaint within 48 hours and resolve it within one month.` : "";
