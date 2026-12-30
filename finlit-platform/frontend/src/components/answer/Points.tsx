@@ -1,7 +1,7 @@
 import type { Points as P } from "../../lib/answerDoc";
 import { Cites, Words, sourcesOf, useDoc, srcOf, useDepth } from "./Words";
 
-/** A heading that states a finding, then 2 to 5 points: the claim in bold, then what it means. */
+/** A heading that states a finding, then 2 to 8 points (the rest past six one press away): the claim in bold, then what it means. */
 export function Points({ b }: { b: P }) {
   const doc = useDoc();
   const depth = useDepth();

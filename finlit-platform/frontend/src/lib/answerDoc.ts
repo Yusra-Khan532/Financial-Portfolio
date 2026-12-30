@@ -245,7 +245,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
         .filter((i): i is NonNullable<typeof i> => !!i);
       if (items.length < arr(b.items).length) why(`points: ${arr(b.items).length - items.length} point(s) left out`);
         const title = TT(b.title, 160);
-        return title && items.length >= 2 && items.length <= 5 ? { kind, title, items } : no("a title and 2 to 5 points");
+        return title && items.length >= 2 && items.length <= 8 ? { kind, title, items } : no("a title and 2 to 8 points");
       }
       case "twosides": {
         const side = (x: unknown): Side | null => {
