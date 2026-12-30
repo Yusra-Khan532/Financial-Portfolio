@@ -1394,7 +1394,7 @@ def _feed_topics(topic: str) -> List[str]:
 def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, category: str) -> Tuple[List[str], List[Any]]:
     """The WHERE parts shared by the feed list and its counts: kinds, filings only, companies, search, topic, exchange category."""
     from ..feed import FILING_SOURCE
-    syms = [x.strip().upper() for x in symbol.split(",") if x.strip()][:60]
+    syms = list(dict.fromkeys(x.strip().upper() for x in symbol.split(",") if x.strip()))[:60]   # a name given twice counts once
     if any(not SYMBOL.match(x) for x in syms):
         raise fail(400, "invalid_symbol")
     topics = _feed_topics(topic)
@@ -1403,7 +1403,14 @@ def _feed_filters(kind: str, symbol: str, q: str, filed: bool, topic: str, categ
     if filed and "result" in kinds:
         args.append(FILING_SOURCE)
         where.append(f"(kind <> 'result' OR (auto AND source = ${len(args)}))")   # results filings, not the calendar's dates
-    if syms:
+    if len(syms) == 1:
+        # 26 Dec 2026 (OWN-AI's finding, measured by MEM): one company is `symbol = $n`, not `= ANY($n::text[])`. asyncpg prepares each SQL text and,
+        # after five runs on a connection, Postgres may keep a generic plan. With ANY over an unknown array it then walks feed_kind_newest_idx
+        # newest first for every company and filters, so a small company's page took about 150 ms against about 1 ms; with a single value the
+        # generic plan keeps feed_symbol_idx (symbol, item_date DESC). Same rows, same order. A watchlist (several companies) keeps ANY.
+        args.append(syms[0])
+        where.append(f"symbol = ${len(args)}")
+    elif syms:
         args.append(syms)
         where.append(f"symbol = ANY(${len(args)}::text[])")
     if q.strip():

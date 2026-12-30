@@ -320,7 +320,7 @@ async def store(monkeypatch):
     monkeypatch.setattr(etf, "MIN_INSTRUMENTS", 10)        # the fixtures hold 17 ETFs; the real floor is 100 (tested below)
     s = Settings(database_url=TEST_DB, redis_url=TEST_REDIS)
     try:
-        st = await Store.connect(s)
+        st = await Store.connect(s, migrate=True)      # as test_etf_vs_index: this file may be the first on an empty database
         await st.redis.ping()
     except Exception as exc:  # pragma: no cover
         pytest.skip(f"postgres/redis not available: {exc}")
@@ -330,6 +330,8 @@ async def store(monkeypatch):
         await conn.execute((MIGRATIONS / "034_etf.sql").read_text())
         await conn.execute((MIGRATIONS / "038_etf_hot.sql").read_text())
         await conn.execute((MIGRATIONS / "039_etf_fetched.sql").read_text())
+        # the later columns too (242, 243): without them test_fundcheck_656 fails when it runs after this file in the same database
+        await conn.execute("ALTER TABLE etf_funds ADD COLUMN IF NOT EXISTS ret_hold jsonb, ADD COLUMN IF NOT EXISTS premium_review jsonb")
     async for k in st.redis.scan_iter("etf:*"):
         await st.redis.delete(k)
     yield st
@@ -833,3 +835,39 @@ async def test_a_resumed_run_brings_amfis_newer_nav_to_the_etfs_it_skips(store):
     # never an older NAV: a later pass with the same file changes nothing
     r2 = await etf.refresh(store, S(), transport=httpx.MockTransport(Provider()), now=NOW + timedelta(minutes=90), resume=True)
     assert r2["nav_updated"] == 0, r2
+
+
+# ------------------------------------------------------------------- task #660 (W8): the day's official closes from NSE's end-of-day file
+def _bhav(prev, close, **over):
+    return {"open": prev, "high": max(prev, close), "low": min(prev, close), "close": close, "prev": prev, "volume": 1000, **over}
+
+
+def test_the_files_close_is_taken_only_when_it_follows_the_close_held_660():
+    old, day = {"dates": [D("2026-12-23"), D("2026-12-24")], "closes": [287.0, 288.53]}, D("2026-12-28")
+    assert etf.official_candle(old, _bhav(288.53, 290.0), day) == (day, 288.53, 290.0, 288.53, 290.0, 1000.0)
+    assert etf.official_candle(old, _bhav(28.85, 29.0), day) is None                      # a split since: the ETF job reads the whole history
+    assert etf.official_candle(old, _bhav(292.0, 293.0), day) is None                     # a session is missing in between
+    assert etf.official_candle(old, _bhav(288.53, 290.0), D("2026-12-24")) is None        # held already
+    assert etf.official_candle(old, {**_bhav(288.53, 290.0), "prev": None}, day) is None and etf.official_candle(old, None, day) is None
+
+
+async def test_the_etfs_take_the_days_close_from_the_exchanges_file_660(store):
+    await etf.refresh(store, S(), transport=httpx.MockTransport(Provider()), now=NOW)
+    before = await fund(store, "NIFTYBEES")
+    day = D("2026-10-22")
+    assert before["price_date"] == D("2026-10-21")
+    async with store.pool.acquire() as conn:
+        full_at = await conn.fetchval("SELECT full_at FROM etf_history WHERE symbol = 'NIFTYBEES'")
+        others = {r["symbol"]: r["price"] for r in await conn.fetch("SELECT symbol, price FROM etf_funds WHERE symbol <> 'NIFTYBEES'")}
+    rows = {"NIFTYBEES": _bhav(259.57, 262.0), "RELIANCE": _bhav(1500, 1512)}
+    assert await etf.official_closes(store, day, rows) == 1
+    nb = await fund(store, "NIFTYBEES")
+    assert (nb["price"], nb["prev_close"], nb["price_date"]) == (262.0, 259.57, day) and round(nb["change_pct"], 2) == 0.94
+    assert nb["nav"] == before["nav"] and nb["nav_premium"] == before["nav_premium"] and nb["fetched_at"] == before["fetched_at"]   # the ETF job is still due
+    async with store.pool.acquire() as conn:
+        h = await conn.fetchrow("SELECT dates, closes, full_at FROM etf_history WHERE symbol = 'NIFTYBEES'")
+        assert h["dates"][-1] == day and h["closes"][-1] == 262.0 and h["full_at"] == full_at
+        assert {r["symbol"]: r["price"] for r in await conn.fetch("SELECT symbol, price FROM etf_funds WHERE symbol <> 'NIFTYBEES'")} == others
+    listed = {r["symbol"]: r for r in etf._unpack_rows(await store.redis.get(etf.ALL_KEY))}
+    assert listed["NIFTYBEES"]["price_date"] == day                                        # the list the page reads is rebuilt too
+    assert await etf.official_closes(store, day, rows) == 0                                # the same file again changes nothing

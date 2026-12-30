@@ -1,0 +1,205 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "market",
+  "id": "reit",
+  "name": "REITs"
+ },
+ "private": false,
+ "cells": {
+  "fd.now": {
+   "value": "6.80%",
+   "unit": "text",
+   "period": "4 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "6.80%"
+  },
+  "fd.then": {
+   "value": "6.60%",
+   "unit": "text",
+   "period": "a year before 4 Dec 2026",
+   "basis": null,
+   "source": "s2",
+   "display": "6.60%"
+  },
+  "cover": {
+   "value": "₹5 lakh",
+   "unit": "text",
+   "period": "rule as on 23 Dec 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹5 lakh"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "A bank deposit fixes your interest and returns your money. A REIT owns rented buildings and pays you a share of the rent: that share can change, and so does the price of its units."
+  },
+  {
+   "kind": "scope",
+   "text": "What a REIT is, from FinLit's Learn page of 11 Dec 2026; deposit rates as on 4 Dec 2026."
+  },
+  {
+   "kind": "table",
+   "title": "A REIT beside a bank fixed deposit",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Question",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "reit",
+     "label": "REIT",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "fd",
+     "label": "Fixed deposit",
+     "type": "text",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "What you hold"
+      },
+      "reit": {
+       "text": "Units of a trust that owns rented property."
+      },
+      "fd": {
+       "text": "Money lent to a bank for a set time."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What you are paid"
+      },
+      "reit": {
+       "text": "A share of the rent left after costs. It can go up or down."
+      },
+      "fd": {
+       "text": "Interest agreed at the start."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What you get back"
+      },
+      "reit": {
+       "text": "The market price on the day you sell."
+      },
+      "fd": {
+       "text": "The money you put in. If the bank fails, up to {cover} for each person at each bank is insured, interest included."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "What can go wrong"
+      },
+      "reit": {
+       "text": "Empty offices, lower rents, dearer loans, a lower unit price."
+      },
+      "fd": {
+       "text": "Rates may rise after you have locked yours."
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Who sets the rules"
+      },
+      "reit": {
+       "text": "SEBI"
+      },
+      "fd": {
+       "text": "RBI"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s3"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "How to compare the two yourself",
+   "items": [
+    {
+     "claim": "Start from the deposit rate.",
+     "meaning": "The top rate for deposits over one year at major banks was {fd.now} on 4 Dec 2026, against {fd.then} a year earlier."
+    },
+    {
+     "claim": "Then work out the REIT's payout.",
+     "meaning": "Add up what it paid for each unit over a year, from its filings on the exchange, and divide by the unit's price on the day."
+    },
+    {
+     "claim": "Add what happened to the unit's price.",
+     "meaning": "A good payout can be undone by a lower price. A deposit has no such swing."
+    },
+    {
+     "claim": "Compare them after tax.",
+     "meaning": "A REIT's payout has parts that are taxed in different ways, while interest is added to your income."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold payout figures for the Embassy Office Parks REIT, so the two are compared by how they work and not by what they paid."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Real Estate Investment Trusts (REITs)",
+     "date": "2026-12-11",
+     "link": "/learn/sectors/realty/realty/real-estate-investment-trusts"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Interest rates and bond yields",
+     "date": "2026-12-13",
+     "link": "/learn/economy/interest-rates-and-bond-yields"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Why banks fail: Silicon Valley Bank and India's safeguards",
+     "date": "2026-12-23",
+     "link": "/learn/economy/bank-failures-and-safeguards"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is dividend yield?"
+    },
+    {
+     "text": "Where are bank deposit rates now?"
+    }
+   ]
+  }
+ ]
+}

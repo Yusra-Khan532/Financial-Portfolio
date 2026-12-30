@@ -61,7 +61,8 @@ import { WatchToday } from "../components/dashboard/Watch";
 import { DxProvider, PaneCtx, SegDd, XSlot, useDashUi } from "../components/dashboard/dx";
 import { useMfPortfolio } from "../lib/mfPortfolio";
 import { useEtfPortfolio } from "../lib/etfPortfolio";
-import { PLAN_FOR_PORTFOLIO, PLAN_FOR_WATCHLIST } from "../lib/planGates";
+import { useNotices } from "../lib/alerts";
+import { PLAN_FOR_FUND_PORTFOLIO, PLAN_FOR_WATCHLIST } from "../lib/planGates";
 import { SetupChip, useSetup } from "../components/dashboard/Setup";
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { ShowingBar } from "../components/dashboard/ShowingBar";
@@ -122,7 +123,7 @@ export function Dashboard() {
     return out;
   }, [mine.companies, wl, pf.holdings, bySym]);
   // task #248: Step 1 reads only the portfolios picked in its Showing bar; Steps 2 to 5 keep reading everything followed and held
-  const pick = useDashPick(has(PLAN_FOR_PORTFOLIO));
+  const pick = useDashPick(has(PLAN_FOR_FUND_PORTFOLIO));
   const followedPick = useMemo<Followed[]>(() => {
     if (pick.choice.equity === "all") return followed;
     const keep = new Set([...mine.companies.filter((c) => c.followed).map((c) => c.symbol), ...wl.lists.flatMap((l) => l.symbols), ...pick.holdings.map((h) => h.symbol)]);
@@ -146,7 +147,7 @@ export function Dashboard() {
   const [tour, setTour] = useState(false);
   const [panel, setPanel] = useState<"all" | "cust" | null>(params.get("edit") === "1" ? "cust" : null);   // task #748: the side panel (All sections, Customise); ?edit=1 opens Customise
   // task #616 (pack 01): Your money's figures (asked once for its five tabs), its tab (the persona's default), the expanded view and the account chooser
-  const money = useMoney({ pick, held: heldPick, followed: followedPick, watch: watchSet, rows, funds: has(PLAN_FOR_PORTFOLIO) });
+  const money = useMoney({ pick, held: heldPick, followed: followedPick, watch: watchSet, rows, funds: has(PLAN_FOR_FUND_PORTFOLIO) });
   // Task #748 (team, 18 Dec 2026, point 1): the portfolio picker in Your money changes only Your money's summary, table and movers (the FAQ's words). With one
   // portfolio picked, the top line and the first figure counted only that one ("2 shares, 0 funds, 0 ETFs") while Sectors and the heatmap counted all 102.
   // Everything outside section 01 (top line, five figures, Market brief, Alerts' "What you hold", Week ahead's order, Dividends, the heatmap's names) now reads
@@ -154,7 +155,7 @@ export function Dashboard() {
   const pickAll = useMemo<DashPick>(() => (pick.choice.equity === "all" && pick.choice.mf === "all" && pick.choice.etf === "all" ? pick
     : { ...pick, choice: { equity: "all", mf: "all", etf: "all" }, param: { equity: "all", mf: "all", etf: "all" }, holdings: pf.holdings, showing: null }), [pick, pf.holdings]);
   const heldAll = useMemo(() => new Set(pf.holdings.map((h) => h.symbol.toUpperCase())), [pf.holdings]);
-  const moneyAll = useMoney({ pick: pickAll, held: heldAll, followed, watch: watchSet, rows, funds: has(PLAN_FOR_PORTFOLIO) });
+  const moneyAll = useMoney({ pick: pickAll, held: heldAll, followed, watch: watchSet, rows, funds: has(PLAN_FOR_FUND_PORTFOLIO) });
   const [mTab, setMTab] = useState<MoneyTab>(L.tab);
   useEffect(() => setMTab(L.tab), [L.person, L.tab]);
   const [mx, setMx] = useState(false), [accts, setAccts] = useState(false);
@@ -163,14 +164,15 @@ export function Dashboard() {
   // task #616 (pack 05): Dividends this financial year, from the chosen portfolios' own dated buys and sales; "of your N companies" counts the shares held now
   const heldNow = useMemo(() => { const m = new Set<string>(); for (const s of heldAll) if (aggOf(pf.holdings, s, "all")?.qty) m.add(s); return m; }, [pf.holdings, heldAll]);
   const income = useIncome(pf.holdings, heldNow, week.d?.records);   // task #748 (18 Dec, point 1): all portfolios, as Sectors and the heatmap
-  const funds = useFunds(has(PLAN_FOR_PORTFOLIO), pick.param.mf);   // task #616 (pack 06): the same cached fund list Your money reads; task #748: its weekly checks head the Mutual funds tab
+  const funds = useFunds(has(PLAN_FOR_FUND_PORTFOLIO), pick.param.mf);   // task #616 (pack 06): the same cached fund list Your money reads; task #748: its weekly checks head the Mutual funds tab
   // task #616 (pack 03): Alerts opens by itself on an alert since the last look; otherwise as the member left it (Hide / Show, kept with the layout)
   const al = useAlertsSection();
+  const bell = useNotices();   // task #660 (W7): one unread count for the bell, the Alerts page and this page
   const alMonth = useMemo(() => alertGroups(al.list, istMonth(new Date())).length, [al.list]);   // task #748 (U-18): alert groups this month, as section 02 counts them
   // task #616 rework (11 Dec 2026): the money tile shows section 01's own total for today and its shares' moves, never a second count
   // task #748 (18 Dec, point 1): all portfolios, whatever Your money's picker shows
   const tileMoney: TileMoney = { today: moneyAll.classes.total.today, todayPct: moneyAll.classes.total.todayPct, rose: moneyAll.eq.filter((r) => (r.today ?? 0) > 0).length,
-    shares: moneyAll.eq.length, known: moneyAll.eq.filter((r) => r.today != null).length, loading: moneyAll.loading, failed: moneyAll.pricesFailed, missing: missingShort(moneyAll.failed),
+    shares: moneyAll.eq.length, known: moneyAll.eq.filter((r) => r.today != null).length, loading: moneyAll.loading, adding: moneyAll.adding, failed: moneyAll.pricesFailed, missing: missingShort(moneyAll.failed),
     total: moneyAll.classes.total.value, navOn: moneyAll.navOn ? dayMonth(moneyAll.navOn) : null };
   // task #748 P3: section 02's "What you hold" and its company names come from Your money's own rows (one source; a BSE code is never a name)
   const alHeld = useMemo<Held>(() => ({ value: new Map(moneyAll.eq.filter((r) => r.value != null).map((r) => [r.sym, r.value as number])),
@@ -180,8 +182,8 @@ export function Dashboard() {
   // task #748: Learn is not one of the pack's 11 sections; "Your bookmark" (task #315) moved to the glossary, so an old /dashboard#dsh-learn link lands there
   const { hash } = useLocation();
   // task #316: the counts on the portfolio switch (the same cached answers the panes read)
-  const mfN = useMfPortfolio(has(PLAN_FOR_PORTFOLIO), pick.param.mf).data?.count ?? null;
-  const etfN = useEtfPortfolio(has(PLAN_FOR_PORTFOLIO), pick.param.etf).data?.items.filter((e) => !e.gone).length ?? null;
+  const mfN = useMfPortfolio(has(PLAN_FOR_FUND_PORTFOLIO), pick.param.mf).data?.count ?? null;
+  const etfN = useEtfPortfolio(has(PLAN_FOR_FUND_PORTFOLIO), pick.param.etf).data?.items.filter((e) => !e.gone).length ?? null;
   // In the demo there is no server: the first nine largest companies stand in for a watchlist.
   useEffect(() => { if (DEMO && !wl.seeded && rows.length) watch.seed([...rows].sort((a, b) => (b.market_cap || 0) - (a.market_cap || 0)).slice(0, 9).map((r) => r.symbol)); }, [rows, wl.seeded]);
   const globalNote = useGlobalNote();   // pack 10: "3 of 7 open · 9 overseas indices: 7 down, 2 up"
@@ -234,7 +236,7 @@ export function Dashboard() {
       default: return null;
     }
   };
-  const kinds: PickKind[] = has(PLAN_FOR_PORTFOLIO) ? ["equity", "mf", "etf"] : ["equity"];   // the MF and ETF portfolios are Silver and up
+  const kinds: PickKind[] = has(PLAN_FOR_FUND_PORTFOLIO) ? ["equity", "mf", "etf"] : ["equity"];   // the MF and ETF portfolios are Silver and up
   const name = firstName(user.name, user.email);
   // task #748 (01 §1.3): row 2 of the top box, "Tue, 15 Dec · Live 10:25 IST · 114 shares · 7 funds · 4 ETFs · 2 followed"
   const asOf = idx.data?.asOf ?? null, closeDay = dayWord(new Date(), asOf);
@@ -274,7 +276,7 @@ export function Dashboard() {
   const newsScope: "mine" | "market" = symbols.length > 0 ? ui.who : "market";
   // task #748: what each section says right now: its header line while folded, and its line in the All sections panel
   const sums: Partial<Record<FdId, string>> = { money: moneyNote(mTab, money), week: weekLine(week), news: newsNote(newsScope), market: marketNote(rows, priceOn, liveNow),
-    sectors: SECTORS_NOTE, flows: FLOWS_NOTE, global: globalNote, heat: heatNote(heat.label, heat.total || null), alerts: al.ready ? `${al.nNew} new · ${alMonth} this month` : undefined };
+    sectors: SECTORS_NOTE, flows: FLOWS_NOTE, global: globalNote, heat: heatNote(heat.label, heat.total || null), alerts: al.ready ? `${bell.ready ? `${bell.unread} unread · ` : ""}${alMonth} this month` : undefined };
   const folded = (id: FdId) => L.collapsed.includes(id);
   const setFold = (id: FdId, v: boolean) => { const c = L.collapsed.filter((x) => x !== id); setL({ ...L, collapsed: v ? [...c, id] : c }); };
   // a pill, a figure or a line in All sections: open the section if folded, then bring its top under the sticky header and section bar
@@ -301,7 +303,7 @@ export function Dashboard() {
       <FdHead greeting={greetingWord(istHour())} name={name} line={heroLine} open={idx.data ? idx.data.marketOpen : null} layout={L}
         onPerson={(k) => setL(k === "own" ? { ...L, person: "own" } : fdPreset(k, L))} onDensity={(d) => setL({ ...L, density: d })} onCustomise={() => setPanel("cust")} onTour={() => setTour(true)}
         setup={<SetupChip steps={setup.steps} n={setup.n} />} />
-      <FiveFigures money={tileMoney} alerts={{ nNew: al.nNew, own: al.own, month: alMonth, ready: al.ready, failed: al.failed }} follow={symbols} shown={shownFd} onGo={jump} />
+      <FiveFigures money={tileMoney} alerts={{ unread: bell.unread, own: al.own, month: alMonth, ready: al.ready && (bell.ready || bell.failed), failed: al.failed || bell.failed }} follow={symbols} shown={shownFd} onGo={jump} />
       <DashProviderMarks followed={followed} />{/* task #923: results due and not in FinLit's data after the feed ended */}
       {rowsFd.length > 0 && <SectionBar list={rowsFd} onJump={jump} onAll={() => setPanel("all")} />}
       <HiddenRestore />
@@ -341,7 +343,7 @@ export function Dashboard() {
               {r.id === "money" && <>
                 {accts && <div className="dsh-grid fd-in"><div className="dsh-cell full" data-block="show"><ShowingBar pick={pick} kinds={kinds} /></div></div>}
                 <MoneyBody d={money} tab={mTab} onTab={setMTab} compact={L.density === "compact"} pick={pick} onKinds={() => setAccts(!accts)} onAll={() => setMx(true)}
-                  strip={has(PLAN_FOR_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined} /></>}
+                  strip={has(PLAN_FOR_FUND_PORTFOLIO) ? <FundsWeekStrip d={funds} /> : undefined} /></>}
               {r.id === "week" && <WeekBody w={week} h={alHeld} />}
               {r.id === "brief" && <BriefBody money={moneyAll} week={week} rows={rows} onMoney={() => jump("money")} />}
               {r.id === "alerts" && <AlertsBody d={al} h={alHeld} />}

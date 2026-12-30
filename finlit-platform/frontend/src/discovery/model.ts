@@ -55,15 +55,15 @@ export const useBoardFor = (symbols: string[], enabled = true) => {
 
 export const STAGES = ["Operating", "Under execution", "Planned", "MoU / pilot", "Not stated"] as const;
 export const STAGE_CLASS: Record<string, string> = { Operating: "op", "Under execution": "ex", Planned: "pl", "MoU / pilot": "mou", "Not stated": "ns" };
-export const EVENTS: { k: string; t: string; d: string; short: string }[] = [
-  { k: "order", t: "Order wins", d: "filed an order or contract win", short: "order" },
-  { k: "capacity", t: "Capacity and commissioning", d: "filed a new plant, line or capacity", short: "capacity" },
-  { k: "partnership", t: "Partnerships and MoUs", d: "signed a partnership or MoU", short: "partnership" },
-  { k: "mna", t: "Acquisitions and mergers", d: "bought, merged or sold a business", short: "M&A" },
-  { k: "fundraise", t: "Fund raising", d: "raised money through shares, a QIP or debt", short: "fund raise" },
-  { k: "rating", t: "Credit ratings", d: "had a credit rating action", short: "rating" },
-  { k: "management", t: "Management changes", d: "had a key person join or leave", short: "management" },
-  { k: "legal", t: "Legal and regulatory", d: "received an order, penalty or notice", short: "legal" },
+export const EVENTS: { k: string; t: string; short: string }[] = [
+  { k: "order", t: "Order wins", short: "order" },
+  { k: "capacity", t: "Capacity and commissioning", short: "capacity" },
+  { k: "partnership", t: "Partnerships and MoUs", short: "partnership" },
+  { k: "mna", t: "Acquisitions and mergers", short: "M&A" },
+  { k: "fundraise", t: "Fund raising", short: "fund raise" },
+  { k: "rating", t: "Credit ratings", short: "rating" },
+  { k: "management", t: "Management changes", short: "management" },
+  { k: "legal", t: "Legal and regulatory", short: "legal" },
 ];
 export const BRIEF_CARDS = [{ k: "order-book", t: "Order book (₹)" }, { k: "plans", t: "Guidance and dated plans" }] as const;
 export const CORNERS: Record<Corner, string> = { ahead_gaining: "Ahead and gaining", ahead_slowing: "Ahead but slowing", behind_gaining: "Behind but gaining", behind_slipping: "Behind and slowing" };

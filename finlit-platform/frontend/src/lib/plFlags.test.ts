@@ -155,6 +155,9 @@ describe("plInsights: latest quarter and latest year together", () => {
     expect(k.views.annual!.growth).toEqual({ revenue: 10, profit: -10, operating: null });
     const only = plInsights({ lender: true, annual: tbl({ period: "yearly", periods: ["FY25", "FY26"], periodEnds: ["2025-03-31", "2026-03-31"], rows: { total_income: [200, 230], net_profit: [10, 9] } }) })[0];
     expect(only.views.annual!.growth.revenue).toBe(15);   // no Revenue line: total income stands in
+    // task #944: the second source gives total income only, so nothing is called revenue
+    const known = { ...tbl({ period: "yearly", periods: ["FY25", "FY26"], periodEnds: ["2025-03-31", "2026-03-31"], rows: { total_income: [200, 230], net_profit: [10, 9] } }), flagged: [{ period: "FY25", rule: "total_only" }, { period: "FY26", rule: "total_only" }] } as unknown as ReturnType<typeof tbl>;
+    expect(plInsights({ lender: true, annual: known })).toEqual([]);
     expect(k.lender).toBe(true);
   });
   it("the quarterly series is read from the same table, so a new quarter changes the headline without a code change", () => {

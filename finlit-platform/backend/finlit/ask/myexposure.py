@@ -31,6 +31,8 @@ import logging
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from ..normalize.sanity import total_only_of, total_only_text, with_no_sales
+
 log = logging.getLogger("finlit.ask")
 
 SOURCE = "The member's own Equity portfolio on FinLit, joined with what FinLit stores about each company (its results, its disclosed exposures, its filings)"
@@ -255,6 +257,7 @@ async def quarter_facts(conn: Any, symbols: Sequence[str], row: str) -> Dict[str
     from .. import jsonx
     what = "net profit" if row == "net_profit" else "revenue"
     out: Dict[str, Dict[str, Any]] = {}
+    unknown: Dict[str, Dict[str, Any]] = {}
     for r in rep:
         qpl = r["qpl"]
         if isinstance(qpl, str):
@@ -262,7 +265,12 @@ async def quarter_facts(conn: Any, symbols: Sequence[str], row: str) -> Dict[str
                 qpl = jsonx.loads(qpl)
             except ValueError:
                 qpl = None
-        got = from_quarterly(qpl or {}, row)
+        qpl = with_no_sales(qpl or {})
+        only = total_only_of(qpl).get(str((qpl.get("periods") or [None])[-1])) if row == "revenue" else None
+        if only:     # task #944: the newest quarter has a total income and no known revenue: said so, never an older quarter in its place
+            unknown[r["symbol"]] = only
+            continue
+        got = from_quarterly(qpl, row)
         if not got:
             continue
         unit = (r["unit"] or "Cr").strip()
@@ -272,7 +280,7 @@ async def quarter_facts(conn: Any, symbols: Sequence[str], row: str) -> Dict[str
                             "updated": r["generated_at"].date().isoformat() if r["generated_at"] else None}
     for r in light:
         s, end = r["symbol"], r["period_end"]
-        have = out.get(s)
+        have = out.get(s) or ({"end": _d(unknown[s].get("periodEnd")) or end} if s in unknown else None)
         if r["now"] is None or (have is not None and have["end"] >= end):
             continue
         out[s] = {"end": end, "now": float(r["now"]), "ago": None, "agoEnd": None, "yoy": None if r["yoy"] is None else float(r["yoy"]),
@@ -281,6 +289,9 @@ async def quarter_facts(conn: Any, symbols: Sequence[str], row: str) -> Dict[str
     facts: Dict[str, Dict[str, Any]] = {}
     for s in syms:
         f = out.get(s)
+        if f is None and s in unknown:
+            facts[s] = {"status": "no_data", "why": f"{unknown[s].get('period')}: {total_only_text(unknown[s])}."}
+            continue
         if f is None:
             facts[s] = {"status": "no_data", "why": f"FinLit stores no quarterly {what} for this company yet."}
             continue

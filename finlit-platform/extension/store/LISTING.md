@@ -15,6 +15,8 @@ A website cannot install an extension into someone's browser by itself: Chrome a
 5. **Distribution**: Public, all regions. Press **Submit for review**.
 6. When it is approved, copy the listing address (looks like `https://chromewebstore.google.com/detail/finlit-ventures/<id>`) and send it to Claude (or put it in `frontend/src/lib/extension.ts` as `chromeStoreUrl`). The website's buttons then say **Add to Chrome** and open the listing.
 
+7. **Every new version, once the store shows it as published:** raise `storeVersion` in `frontend/src/lib/extension.ts`. `/browser-extension` then tells people on an older copy that the new version is available. Never raise it before: they would be sent to an update the store does not have yet.
+
 ## B. Microsoft Edge Add-ons (free, same zip)
 
 1. https://partner.microsoft.com/dashboard/microsoftedge/overview, register (free), **Create new extension**, upload the same zip.

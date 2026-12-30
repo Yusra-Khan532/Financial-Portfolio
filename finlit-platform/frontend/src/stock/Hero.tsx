@@ -81,6 +81,7 @@ function PriceBlock({ s }: { s: Summary }) {
     <div className="hxd-px">
       <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
       {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {capFirst(signed(q.changePct))}</span>}
+      {q.change == null && q.changeNote && <span className="cov-note" role="note">{q.changeNote}</span>}
       {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
       {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
@@ -115,7 +116,7 @@ function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => vo
       <div className="tbs-top">
         <span className="hx-logo"><span className="badge"><CoLogo symbol={p.symbol} name={p.name} size={46} /></span></span>
         <div className="tbs-n"><h1 className="hx-name ui-title">{p.name}</h1>
-          <p className="tbs-m"><span>{[p.nse || p.symbol, "NSE", p.bse ? `BSE ${p.bse}` : null].filter(Boolean).map(afterDot).join(" · ")}</span><span title={marketCapText(p.marketCapCr) ?? undefined}>{cap}</span></p></div>
+          <p className="tbs-m"><span>{[p.nse || p.symbol, "NSE", p.bse ? `BSE ${p.bse}` : null, s.meta.formerly?.length ? `Formerly ${s.meta.formerly.join(", ")}` : null].filter(Boolean).map(afterDot).join(" · ")}</span><span title={marketCapText(p.marketCapCr) ?? undefined}>{cap}</span></p></div>
         <PriceBlock s={s} />
       </div>
       <div className="tbs-row">{acts}</div>
@@ -167,7 +168,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
             <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
             <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><CapValue p={p} /></div>
-            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
+            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}{!!s.meta.formerly?.length && <span className="tag">Formerly {s.meta.formerly.join(", ")}</span>}</div></div>
           </div>
           <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
           <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}

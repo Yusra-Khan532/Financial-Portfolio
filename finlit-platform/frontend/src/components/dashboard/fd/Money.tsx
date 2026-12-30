@@ -34,6 +34,7 @@ import {
 import type { Resolved } from "../../../lib/dashPick";
 import { DrawerList, FdInfo, SeeAll, useFdDrawer } from "./Kit";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
+import { revenueForRatios } from "../../../stock/sanityNotes789";   // task #940: no growth to or from a zero revenue
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 const pc = (v: number | null | undefined, d = 2) => (v == null ? MINUS : sign(v) + nf(Math.abs(v), d) + "%");
@@ -90,7 +91,7 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     const q = qm.get(s), r = bySym.get(s), v = scoreView(pm[s]), p = pm[s] && pm[s] !== "error" ? pm[s] : null;
     const score = v.score != null && p?.final != null ? prism1(p.final) : null;   // the stored score to one decimal (scoreView rounds it to a whole number)
     const pl = fins[i]?.data?.quarterly?.pl, l = leadRows?.[s];
-    const rev = pl ? yoyLabel(pl.rows.revenue, pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
+    const rev = pl ? yoyLabel(revenueForRatios(pl.rows.revenue || []), pl.periodEnds) : null, np = pl ? yoyLabel(pl.rows.net_profit, pl.periodEnds) : null;
     const finWhy = fins[i]?.isError ? "Results not available for this company yet" : null;
     return {
       sym: s, name: nameOf.get(s) ?? r?.name ?? null, ind: r?.cls_industry ?? r?.nse_industry ?? null, size: (capBucket(r?.market_cap ?? null)?.short as Size | undefined) ?? null,
@@ -153,11 +154,14 @@ export function useMoney({ pick, held, followed, watch, rows, funds: fundsOn }: 
     const t = setInterval(() => { if (failed.mf) void refetchMf(); if (failed.etf) void refetchEtf(); }, RELOAD_MS);
     return () => clearInterval(t);
   }, [missing, failed.mf, failed.etf, refetchMf, refetchEtf]);
-  const shown = missing ? { rows: classes.rows.map((r) => ({ ...r, share: null })), total: { ...classes.total, value: null, today: null, todayPct: null, week: null, month: null, y1: null } } : classes;
+  // Task #660 (W1, 29 Dec 2026): the total, its percentage, Dragging and Lifting stood on the page before the ETFs were in, so a day's gain could read as a
+  // loss for some seconds. Until every kind of holding the plan has is in (or has failed, which `missing` says), nothing is added up: "Adding up…".
+  const adding = !missing && (loading || (fundsOn && has.mf && mf.isPending) || (fundsOn && has.etf && etf.isPending));
+  const shown = missing || adding ? { rows: classes.rows.map((r) => ({ ...r, share: null })), total: { ...classes.total, value: null, today: null, todayPct: null, week: null, month: null, y1: null } } : classes;
   const etfHeld = etfRows.filter((e) => e.held).length;
   const closes = useIndexCloses("NIF50");   // task #748 rework: the chart's own query, asked once for the page (lib/fdMarket)
   const ud = { eq: upDown(eq.map((r) => r.today)), mf: upDown(mfRows.map((f) => f.chg)), etf: upDown(etfRows.filter((e) => e.held).map((e) => e.chg)) };
-  return { model, eq, wl, watch, mfRows, etfRows, ud, nifty1y: yearReturn(closes.data), classes: shown, failed, missing, mfHold, etfItems, periods: P, priced, liveAt, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, pricesFailed, fundsLoading: mf.isLoading || etf.isLoading,
+  return { model, eq, wl, watch, mfRows, etfRows, ud, nifty1y: yearReturn(closes.data), classes: shown, failed, missing, adding, sharesOnly: !fundsOn, mfHold, etfItems, periods: P, priced, liveAt, navOn, quarter: quarter ? quarterEndLabel(quarter) : null, loading, pricesFailed, fundsLoading: mf.isLoading || etf.isLoading,
     /** task #660 (01-ph5): a fund or ETF book still on its way (its count is not known yet, so it is never shown as 0) */ booksLoading: { mf: has.mf && mf.isLoading, etf: has.etf && etf.isLoading },
     counts: { all: heldSyms.length + mfHold.length + etfHeld, eq: heldSyms.length, mf: mfHold.length, etf: etfItems.length, watch: watch.size, etfHeld } as Record<MoneyTab | "etfHeld", number> };
 }
@@ -227,11 +231,11 @@ function UdCell({ u }: { u: { up: number; dn: number; n: number } }) {
 }
 
 /** §1 The summary bar: Value · Today · 1 year · Holdings (held ETFs only; a followed ETF is not a holding). Phone: 2 × 2. */
-function SumBar({ d, pickName }: { d: MoneyData; pickName: string }) {
+export function SumBar({ d, pickName }: { d: MoneyData; pickName: string }) {
   const t = d.classes.total, all = d.ud.eq.up + d.ud.mf.up + d.ud.etf.up, alldn = d.ud.eq.dn + d.ud.mf.dn + d.ud.etf.dn;
   return (
     <div className="fd-sumbar">
-      <div className="fd-sumc fd-sumc1"><span className="k">Value</span><b data-p1-hide="">{rs(t.value)}</b><small>{pickName}</small></div>
+      <div className="fd-sumc fd-sumc1"><span className="k">Value</span>{d.adding ? <b className="fd-adding" role="status">Adding up…</b> : <b data-p1-hide="">{rs(t.value)}</b>}<small>{pickName}</small></div>
       <div className="fd-sumc"><span className="k">Today</span><b className={tone(t.today)} data-p1-hide="">{t.today == null ? MINUS : rs(t.today, true)}</b>
         <small><span className={tone(t.todayPct)}>{pc(t.todayPct)}</span> · <span className="fd-up">{all} up</span> · <span className="fd-dn">{alldn} down</span></small></div>
       <div className="fd-sumc"><span className="k">1 year</span><b className={tone(t.y1)}>{pc(t.y1, 1)}</b><small>{d.nifty1y == null ? "Nifty 50 needs a year of stored closes" : <>Nifty 50 <span className={tone(d.nifty1y)}>{pc(d.nifty1y, 1)}</span></>}</small></div>
@@ -296,7 +300,7 @@ function AllTab({ d, onTab, picked }: { d: MoneyData; onTab: (t: MoneyTab) => vo
             <td className="fd-hs fd-shc"><span className="fd-share"><span><i className={CLASS_DOT[r.k]} style={{ width: `${(r.share ?? 0).toFixed(1)}%` }} /></span>{r.share == null ? MINUS : Math.max(1, Math.round(r.share)) + "%"}</span></td>
             <td className="fd-hs fd-gocell" aria-hidden="true">›</td>
           </tr>))}
-          <tr className="fd-total"><td className="l">Total</td><td>{rs(total.value)}<span className={"s2 fd-ss " + tone(total.today)}>{total.today == null ? MINUS : rs(total.today, true)} · {pc(total.todayPct)}</span></td>
+          <tr className="fd-total"><td className="l">Total</td><td>{d.adding ? "Adding up…" : rs(total.value)}<span className={"s2 fd-ss " + tone(total.today)}>{total.today == null ? MINUS : rs(total.today, true)} · {pc(total.todayPct)}</span></td>
             <td className={"fd-hs " + tone(total.today)}>{total.today == null ? MINUS : rs(total.today, true)}<span className="s2">{pc(total.todayPct)}</span></td>
             <td className="fd-hs"><UdCell u={U} /></td><td className="fd-hs fd-fa fd-tnote">{when}</td><td className={"fd-hs " + tone(total.y1)}>{pc(total.y1, 1)}</td><td className="fd-hs fd-shc">{total.value ? "100%" : MINUS}</td><td className="fd-hs" /></tr>
         </tbody>
@@ -545,6 +549,7 @@ export function MoneyBody({ d, tab, onTab, compact, full = false, pick, onKinds,
   return (
     <div className="fd-m">
       <SumBar d={d} pickName={pickName} />
+      {d.sharesOnly && d.counts.eq > 0 && <p className="fd-note">These totals are your shares. Mutual fund and ETF portfolios are part of the Mutual Fund + ETF, combined, Gold and Platinum plans. <Link to="/plans">See plans</Link></p>}
       <TabRow d={d} tab={tab} onTab={onTab} pick={pick} onKinds={onKinds} />
       <div id="fd-m-panel" role="tabpanel" aria-labelledby={"fd-mt-" + tab}>
         {tab === "all" && <AllTab d={d} onTab={onTab} picked={sel !== "all"} />}

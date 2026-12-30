@@ -1,0 +1,252 @@
+{
+ "v": 1,
+ "type": "report",
+ "subject": {
+  "kind": "company",
+  "id": "SUNPHARMA",
+  "name": "Sun Pharmaceutical Industries"
+ },
+ "private": false,
+ "cells": {
+  "usd": {
+   "value": "$455 million",
+   "unit": "text",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "$455 million"
+  },
+  "usd.by": {
+   "value": 8.2,
+   "unit": "pct",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s1",
+   "display": "8.2%"
+  },
+  "usd.chg": {
+   "value": -8.2,
+   "unit": "pct",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "−8.2%"
+  },
+  "total": {
+   "value": 16199.0,
+   "unit": "inr_cr",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹16,199 crore",
+   "short": "16,199"
+  },
+  "total.chg": {
+   "value": 11.9,
+   "unit": "pct",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+11.9%"
+  },
+  "india": {
+   "value": 5552.0,
+   "unit": "inr_cr",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s1",
+   "display": "₹5,552 crore",
+   "short": "5,552"
+  },
+  "india.chg": {
+   "value": 17.3,
+   "unit": "pct",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s1",
+   "signed": true,
+   "display": "+17.3%"
+  },
+  "once": {
+   "value": 1269.0,
+   "unit": "inr_cr",
+   "period": "Jul–Sep 2026",
+   "basis": null,
+   "source": "s3",
+   "display": "₹1,269 crore",
+   "short": "1,269"
+  },
+  "india.by": {
+   "value": 17.3,
+   "unit": "pct",
+   "period": "Jul–Sep 2026 against a year earlier",
+   "basis": null,
+   "source": "s1",
+   "display": "17.3%"
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Sun Pharma's US sales fell {usd.by} in dollars, to {usd}, in Jul–Sep 2026; its sales of medicines in India rose {india.by}. FinLit holds no reason for the fall.",
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Sun Pharmaceutical Industries, Jul–Sep 2026 against the same quarter a year earlier."
+  },
+  {
+   "kind": "table",
+   "title": "The US beside the rest",
+   "columns": [
+    {
+     "key": "name",
+     "label": "Sales",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "now",
+     "label": "Jul–Sep 2026",
+     "type": "money",
+     "priority": 1
+    },
+    {
+     "key": "chg",
+     "label": "Change on the year",
+     "type": "percent",
+     "priority": 1
+    }
+   ],
+   "rows": [
+    {
+     "cells": {
+      "name": {
+       "text": "US sales, in dollars"
+      },
+      "now": {
+       "cell": "usd"
+      },
+      "chg": {
+       "cell": "usd.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "Medicines sold in India"
+      },
+      "now": {
+       "cell": "india"
+      },
+      "chg": {
+       "cell": "india.chg"
+      }
+     }
+    },
+    {
+     "cells": {
+      "name": {
+       "text": "All sales"
+      },
+      "now": {
+       "cell": "total"
+      },
+      "chg": {
+       "cell": "total.chg"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "Why the US business matters",
+   "items": [
+    {
+     "claim": "India grew while the US shrank in dollars.",
+     "meaning": "The two businesses can move apart, as they did here.",
+     "about": "india",
+     "source": "s1"
+    },
+    {
+     "claim": "Its US specialty brands earn more than its plain generics.",
+     "meaning": "So what it sells there matters as much as how much.",
+     "about": "mix",
+     "source": "s2"
+    },
+    {
+     "claim": "US law can cost it too.",
+     "meaning": "A US antitrust settlement was part of {once} of one-time charges in the quarter.",
+     "about": "law"
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  },
+  {
+   "kind": "watch",
+   "title": "What to watch next",
+   "items": [
+    {
+     "measure": "Next quarter's US sales in dollars, against {usd}, and the part that comes from specialty brands if it is reported."
+    }
+   ],
+   "sources": [
+    "s1"
+   ]
+  },
+  {
+   "kind": "nothold",
+   "text": "FinLit doesn't hold a US sales figure for the full year; the latest quarter is used."
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit Learn: Pharmaceuticals, company snapshots",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals?view=full"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit Learn: Pharmaceuticals & Biotechnology, risks and who is most exposed",
+     "date": "2026-12-17",
+     "link": "/learn/sectors/healthcare/pharmaceuticals-biotechnology?view=full"
+    },
+    {
+     "id": "s3",
+     "name": "FinLit Learn: Pharmaceuticals, the latest quarter in numbers",
+     "date": "2026-12-18",
+     "link": "/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals?view=full"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What went well and what did not in Sun Pharmaceutical Industries' latest results?"
+    },
+    {
+     "text": "What are Sun Pharmaceutical Industries' strengths and risks?"
+    },
+    {
+     "text": "How has Sun Pharmaceutical Industries changed over the last five years?"
+    }
+   ]
+  }
+ ]
+}

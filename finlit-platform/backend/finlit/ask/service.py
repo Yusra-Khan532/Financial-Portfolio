@@ -9,10 +9,13 @@ from __future__ import annotations
 
 from ..lazymod import lazy
 
+from . import meter                 # the daily cap, request by request (26 Dec 2026)
 import asyncio
+import functools
 import logging
 import re
 from dataclasses import dataclass
+from pathlib import Path
 import time
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional
@@ -427,6 +430,78 @@ def reads_like_advice(text: str, glossary_term: Optional[str] = None) -> bool:
     return bool(ADVICE.search(_DEFINE_ONLY_NAME.sub(" the term ", body)))
 
 
+# Learn rows approved to explain a term whose bare name reads as advice (the coordinator, 29 Dec 2026: "averaging down", #2931's B99). Their own
+# words, word for word (question, answer, worked example), are taken out before the advice check; anything else in the text is judged as always.
+APPROVED_ROWS = (("B99", "What is averaging down, and what are its risks?"),)
+ROWS_DIR = Path(__file__).resolve().parents[1] / "learn" / "data" / "concepts"
+
+
+def _strings(x: Any):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
+
+
+@functools.lru_cache(maxsize=1)
+def _approved_said() -> tuple:
+    """The approved rows' own words: each question, and each sentence of its answer on the Learn page (the FAQ block and the short answer),
+    longest first. Empty for a row not in the data."""
+    import html
+    import json
+    said = set()
+    for doc, q in APPROVED_ROWS:
+        try:
+            d = json.loads((ROWS_DIR / f"{doc}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        answers = [str(x.get("a") or "") for x in d.get("ai_answers") or [] if isinstance(x, dict) and x.get("q") == q]
+        opener = "<summary>" + html.escape(q, quote=False) + "</summary>"
+        for page in _strings(d):
+            at = page.find(opener)
+            if at >= 0:
+                end = page.find("</details>", at)
+                block = page[at + len(opener):end if end > 0 else at + 4000]
+                answers.append(html.unescape(re.sub(r"<[^<>]{0,200}>", " ", block)))
+        said.add(q)
+        for a in answers:
+            for part in re.split(r"(?<=[.!?])\s+(?=[A-Z₹0-9])", " ".join(a.split())):
+                if len(part) > 20:
+                    said.add(part.strip())
+    return tuple(sorted(said, key=len, reverse=True))
+
+
+_ROW_TOPIC = re.compile(r"\baverag", re.I)          # the approved rows' subject, said in other words than theirs
+
+
+def approved_row_only(text: str) -> bool:
+    """Whether every advice match in the text stands inside an approved Learn row's own words, word for word: once those are taken out, what
+    is left (the header, the cite) holds no advice, no listed company, no price figure and no other words on the row's subject. Its worked
+    example's assumed figures pass only as its own. Never true for a text the rows' words do not appear in."""
+    t = " ".join(str(text or "").split())
+    if not ADVICE.search(t):
+        return False
+    body = t
+    for s in _approved_said():
+        body = body.replace(s, " ")
+    if body == t or _names_a_company(body) or _PRICE_FIGURE.search(body) or _ROW_TOPIC.search(body):
+        return False
+    return not ADVICE.search(body)
+
+
+def answer_reads_like_advice(text: str) -> bool:
+    """The answer path's advice check: reads_like_advice, but for an approved Learn row's own words with the explained answers on
+    (ladder.branch_rules). The graders call reads_like_advice itself, unchanged."""
+    if not reads_like_advice(text):
+        return False
+    from .ladder import branch_rules
+    return not (branch_rules() and approved_row_only(text))
+
+
 SUMMARY_VERSION = "v6"   # task #404: a 3-4 sentence stance, no scores; a new version is not served an older cached summary
 OLD_SUMMARY_VERSIONS = ("v5",)   # task #404: a member who summarised a company today in the old form gets the new form once without using a summary
 
@@ -663,6 +738,7 @@ async def _stream_round(client: anthropic.AsyncAnthropic, params: Dict[str, Any]
                 sink.append(event.text)
                 await emit("text", {"text": event.text})
             elif event.type == "content_block_start" and getattr(event.content_block, "type", "") == "server_tool_use":
+                meter.searched()
                 await emit("status", {"text": "Searching the web"})
         return await stream.get_final_message()
 
@@ -755,6 +831,7 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
                                       output_config={"effort": effort}, cache_control={"type": "ephemeral"})
         if rescue or rounds >= budget.rounds or elapsed >= budget.tools_until:
             params["tool_choice"] = {"type": "none"}          # out of rounds, time or room: write the answer from what has been read
+        await meter.before(messages, max_tokens, thinking=True)              # the daily cap, request by request (ask/meter.py): refused, nothing is sent
         msg = None
         timed_out = False
         for attempt in range(2):
@@ -792,6 +869,9 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
         usage["cache_write"] += getattr(u, "cache_creation_input_tokens", 0) or 0
         st = getattr(u, "server_tool_use", None)
         usage["web_searches"] += getattr(st, "web_search_requests", 0) or 0
+        meter.long_round(usage, str(params.get("model") or ""), u.input_tokens or 0, u.output_tokens or 0,
+                         getattr(u, "cache_read_input_tokens", 0) or 0, getattr(u, "cache_creation_input_tokens", 0) or 0)
+        meter.spent(usage)
         stop = msg.stop_reason or "end_turn"
         calls = [b for b in msg.content if b.type == "tool_use"]
         log.info("ask: request %d stop=%s output tokens=%s tool calls=%d", requests, stop, u.output_tokens, len(calls))
@@ -840,10 +920,13 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
         params = dict(model=model, max_tokens=max_tokens, system=system, tools=defs, messages=with_write_now(messages), tool_choice={"type": "none"},
                       output_config={"effort": "low"}, cache_control={"type": "ephemeral"})
         try:
+            await meter.before(params["messages"], max_tokens, thinking=True)
             msg = await asyncio.wait_for(_stream_round(client, params, current, emit), timeout=WRITE_RESERVE)
             requests += 1
             usage["input"] += msg.usage.input_tokens or 0
             usage["output"] += msg.usage.output_tokens or 0
+            meter.long_round(usage, model, msg.usage.input_tokens or 0, msg.usage.output_tokens or 0)
+            meter.spent(usage)
         except asyncio.TimeoutError:
             log.warning("ask: the answer from what was read did not finish in %ss either", int(WRITE_RESERVE))
         except anthropic.APIError as e:
@@ -857,7 +940,7 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
     text = "".join(current).strip()
     if text and stop == "deadline" and not marker and not text.startswith("FinLit AI ran out of time"):
         marker = CUT_SHORT
-    if text and reads_like_advice(text):
+    if text and answer_reads_like_advice(text):
         log.warning("ask: an answer was withdrawn as advice-like")
         await emit("replace", {"text": WITHDRAWN})
         text = WITHDRAWN

@@ -89,7 +89,9 @@ function Body({ c, kpi }: { c: CalViewData; kpi: QResp | undefined }) {
   const day = picked ?? picker[0]?.date ?? today;
   const setDay = (d: string) => { const n = new URLSearchParams(params); n.set("day", d); setParams(n, { replace: true }); setMonth(monthOf(d)); };
   const goToday = () => setDay(today);
-  const dayQ = useQuarterResults({ date: day, sort: "marketCap", dir: "desc", limit: 100 });
+  // Task #660 (W3): a day to come has no results to look up, so the server refused it ("future_date") and the page showed an error that Retry could not
+  // mend. For such a day the board meetings are asked for: "upcoming", the same companies the calendar counts as due.
+  const dayQ = useQuarterResults({ date: day, ...(day > today ? { status: "upcoming" } : {}), sort: "marketCap", dir: "desc", limit: 100 });
   const watchedSet = useMemo(() => new Set(watched.map((s) => s.toUpperCase())), [watched]);
   const rows = ((dayQ.data?.rows ?? []) as DRow[]).filter((r) => !onlyMine || watchedSet.has(r.symbol.toUpperCase()));
   const total = onlyMine ? rows.length : dayQ.data?.total ?? rows.length;
@@ -108,7 +110,7 @@ function Body({ c, kpi }: { c: CalViewData; kpi: QResp | undefined }) {
     <div className="b7-kd-h"><h3>{!dayQ.data && !monthQ.data ? `${dayTitle(day)} · –` : dayListTitle(day, counts)}</h3>{dueLine && <span className="b7-mut">{dueLine}</span>}</div>
     {dayQ.isError ? <p className="b7-mut" role="alert">The day's companies could not be loaded. <RetryButton retry={() => dayQ.refetch()} /></p>
       : !dayQ.data ? <Waiting className="b7-mut" retry={() => dayQ.refetch()}>Loading…</Waiting>
-      : !rows.length ? <p className="b7-mut b7-empty">{onlyMine ? "None of your watchlist companies on this day." : "No results on this day. Pick a day with a coloured mark."}</p>
+      : !rows.length ? <p className="b7-mut b7-empty">{onlyMine ? "None of your watchlist companies on this day." : day > today ? "No board meeting on results is announced for this day yet." : "No results on this day. Pick a day with a coloured mark."}</p>
       : <>{rows.map((r) => <DayRow key={r.symbol} r={r} locked={locked} phone={phone} />)}
         {total > rows.length && <p className="b7-mut b7-more">The {rows.length} largest by market value are listed; {total.toLocaleString("en-IN")} companies are on this day.</p>}</>}
   </section>;

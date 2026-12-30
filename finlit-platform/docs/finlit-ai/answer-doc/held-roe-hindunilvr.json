@@ -1,0 +1,920 @@
+{
+ "v": 1,
+ "type": "measure",
+ "subject": {
+  "kind": "company",
+  "id": "HINDUNILVR",
+  "name": "Hindustan Unilever"
+ },
+ "private": false,
+ "cells": {
+  "net_profit.y0": {
+   "value": 7995.0,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹7,995 crore",
+   "short": "7,995"
+  },
+  "revenue.y0": {
+   "value": 47028.0,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹47,028 crore",
+   "short": "47,028"
+  },
+  "total_equity.y0": {
+   "value": 47674.0,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹47,674 crore",
+   "short": "47,674"
+  },
+  "total_assets.y0": {
+   "value": 68757.0,
+   "unit": "inr_cr",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹68,757 crore",
+   "short": "68,757"
+  },
+  "roe.y0": {
+   "value": 16.8,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "16.8%",
+   "derived": {
+    "formula": "net profit as a share of shareholders' money at the year's end",
+    "op": "share",
+    "inputs": [
+     "net_profit.y0",
+     "total_equity.y0"
+    ]
+   }
+  },
+  "kept.y0": {
+   "value": 17.0,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "17.0%",
+   "derived": {
+    "formula": "net profit as a share of sales",
+    "op": "share",
+    "inputs": [
+     "net_profit.y0",
+     "revenue.y0"
+    ]
+   }
+  },
+  "turn.y0": {
+   "value": 68.4,
+   "unit": "pct",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "68.4%",
+   "derived": {
+    "formula": "sales as a share of total assets at the year's end",
+    "op": "share",
+    "inputs": [
+     "revenue.y0",
+     "total_assets.y0"
+    ]
+   }
+  },
+  "lev.y0": {
+   "value": 1.44,
+   "unit": "x2",
+   "period": "FY21",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "1.44 times",
+   "derived": {
+    "formula": "total assets over shareholders' money, at the year's end",
+    "op": "times",
+    "inputs": [
+     "total_assets.y0",
+     "total_equity.y0"
+    ]
+   }
+  },
+  "net_profit.y1": {
+   "value": 8879.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹8,879 crore",
+   "short": "8,879"
+  },
+  "revenue.y1": {
+   "value": 52446.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹52,446 crore",
+   "short": "52,446"
+  },
+  "total_equity.y1": {
+   "value": 49061.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹49,061 crore",
+   "short": "49,061"
+  },
+  "total_assets.y1": {
+   "value": 70517.0,
+   "unit": "inr_cr",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹70,517 crore",
+   "short": "70,517"
+  },
+  "roe.y1": {
+   "value": 18.1,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "18.1%",
+   "derived": {
+    "formula": "net profit as a share of shareholders' money at the year's end",
+    "op": "share",
+    "inputs": [
+     "net_profit.y1",
+     "total_equity.y1"
+    ]
+   }
+  },
+  "kept.y1": {
+   "value": 16.9,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "16.9%",
+   "derived": {
+    "formula": "net profit as a share of sales",
+    "op": "share",
+    "inputs": [
+     "net_profit.y1",
+     "revenue.y1"
+    ]
+   }
+  },
+  "turn.y1": {
+   "value": 74.4,
+   "unit": "pct",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "74.4%",
+   "derived": {
+    "formula": "sales as a share of total assets at the year's end",
+    "op": "share",
+    "inputs": [
+     "revenue.y1",
+     "total_assets.y1"
+    ]
+   }
+  },
+  "lev.y1": {
+   "value": 1.44,
+   "unit": "x2",
+   "period": "FY22",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "1.44 times",
+   "derived": {
+    "formula": "total assets over shareholders' money, at the year's end",
+    "op": "times",
+    "inputs": [
+     "total_assets.y1",
+     "total_equity.y1"
+    ]
+   }
+  },
+  "net_profit.y2": {
+   "value": 10120.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹10,120 crore",
+   "short": "10,120"
+  },
+  "revenue.y2": {
+   "value": 60580.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹60,580 crore",
+   "short": "60,580"
+  },
+  "total_equity.y2": {
+   "value": 50304.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹50,304 crore",
+   "short": "50,304"
+  },
+  "total_assets.y2": {
+   "value": 73087.0,
+   "unit": "inr_cr",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹73,087 crore",
+   "short": "73,087"
+  },
+  "roe.y2": {
+   "value": 20.1,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "20.1%",
+   "derived": {
+    "formula": "net profit as a share of shareholders' money at the year's end",
+    "op": "share",
+    "inputs": [
+     "net_profit.y2",
+     "total_equity.y2"
+    ]
+   }
+  },
+  "kept.y2": {
+   "value": 16.7,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "16.7%",
+   "derived": {
+    "formula": "net profit as a share of sales",
+    "op": "share",
+    "inputs": [
+     "net_profit.y2",
+     "revenue.y2"
+    ]
+   }
+  },
+  "turn.y2": {
+   "value": 82.9,
+   "unit": "pct",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "82.9%",
+   "derived": {
+    "formula": "sales as a share of total assets at the year's end",
+    "op": "share",
+    "inputs": [
+     "revenue.y2",
+     "total_assets.y2"
+    ]
+   }
+  },
+  "lev.y2": {
+   "value": 1.45,
+   "unit": "x2",
+   "period": "FY23",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "1.45 times",
+   "derived": {
+    "formula": "total assets over shareholders' money, at the year's end",
+    "op": "times",
+    "inputs": [
+     "total_assets.y2",
+     "total_equity.y2"
+    ]
+   }
+  },
+  "net_profit.y3": {
+   "value": 10277.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹10,277 crore",
+   "short": "10,277"
+  },
+  "revenue.y3": {
+   "value": 61896.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹61,896 crore",
+   "short": "61,896"
+  },
+  "total_equity.y3": {
+   "value": 51218.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹51,218 crore",
+   "short": "51,218"
+  },
+  "total_assets.y3": {
+   "value": 78499.0,
+   "unit": "inr_cr",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹78,499 crore",
+   "short": "78,499"
+  },
+  "roe.y3": {
+   "value": 20.1,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "20.1%",
+   "derived": {
+    "formula": "net profit as a share of shareholders' money at the year's end",
+    "op": "share",
+    "inputs": [
+     "net_profit.y3",
+     "total_equity.y3"
+    ]
+   }
+  },
+  "kept.y3": {
+   "value": 16.6,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "16.6%",
+   "derived": {
+    "formula": "net profit as a share of sales",
+    "op": "share",
+    "inputs": [
+     "net_profit.y3",
+     "revenue.y3"
+    ]
+   }
+  },
+  "turn.y3": {
+   "value": 78.8,
+   "unit": "pct",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "78.8%",
+   "derived": {
+    "formula": "sales as a share of total assets at the year's end",
+    "op": "share",
+    "inputs": [
+     "revenue.y3",
+     "total_assets.y3"
+    ]
+   }
+  },
+  "lev.y3": {
+   "value": 1.53,
+   "unit": "x2",
+   "period": "FY24",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "1.53 times",
+   "derived": {
+    "formula": "total assets over shareholders' money, at the year's end",
+    "op": "times",
+    "inputs": [
+     "total_assets.y3",
+     "total_equity.y3"
+    ]
+   }
+  },
+  "net_profit.y4": {
+   "value": 10649.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹10,649 crore",
+   "short": "10,649"
+  },
+  "revenue.y4": {
+   "value": 63121.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹63,121 crore",
+   "short": "63,121"
+  },
+  "total_equity.y4": {
+   "value": 49402.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹49,402 crore",
+   "short": "49,402"
+  },
+  "total_assets.y4": {
+   "value": 79880.0,
+   "unit": "inr_cr",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹79,880 crore",
+   "short": "79,880"
+  },
+  "roe.y4": {
+   "value": 21.6,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "21.6%",
+   "derived": {
+    "formula": "net profit as a share of shareholders' money at the year's end",
+    "op": "share",
+    "inputs": [
+     "net_profit.y4",
+     "total_equity.y4"
+    ]
+   }
+  },
+  "kept.y4": {
+   "value": 16.9,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "16.9%",
+   "derived": {
+    "formula": "net profit as a share of sales",
+    "op": "share",
+    "inputs": [
+     "net_profit.y4",
+     "revenue.y4"
+    ]
+   }
+  },
+  "turn.y4": {
+   "value": 79.0,
+   "unit": "pct",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "79.0%",
+   "derived": {
+    "formula": "sales as a share of total assets at the year's end",
+    "op": "share",
+    "inputs": [
+     "revenue.y4",
+     "total_assets.y4"
+    ]
+   }
+  },
+  "lev.y4": {
+   "value": 1.62,
+   "unit": "x2",
+   "period": "FY25",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "1.62 times",
+   "derived": {
+    "formula": "total assets over shareholders' money, at the year's end",
+    "op": "times",
+    "inputs": [
+     "total_assets.y4",
+     "total_equity.y4"
+    ]
+   }
+  },
+  "net_profit.y5": {
+   "value": 15040.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "loss": true,
+   "display": "₹15,040 crore",
+   "short": "15,040"
+  },
+  "revenue.y5": {
+   "value": 64468.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹64,468 crore",
+   "short": "64,468"
+  },
+  "total_equity.y5": {
+   "value": 48739.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹48,739 crore",
+   "short": "48,739"
+  },
+  "total_assets.y5": {
+   "value": 79752.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "₹79,752 crore",
+   "short": "79,752"
+  },
+  "discontinued_profit.y5": {
+   "value": 4407.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹4,407 crore",
+   "short": "4,407"
+  },
+  "own.y5": {
+   "value": 10633.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹10,633 crore",
+   "short": "10,633",
+   "derived": {
+    "formula": "net profit less the profit of a business since sold or separated",
+    "op": "difference",
+    "inputs": [
+     "net_profit.y5",
+     "discontinued_profit.y5"
+    ]
+   }
+  },
+  "roe.y5": {
+   "value": 21.8,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "21.8%",
+   "derived": {
+    "formula": "net profit as a share of shareholders' money at the year's end",
+    "op": "share",
+    "inputs": [
+     "own.y5",
+     "total_equity.y5"
+    ]
+   }
+  },
+  "kept.y5": {
+   "value": 16.5,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "16.5%",
+   "derived": {
+    "formula": "net profit as a share of sales",
+    "op": "share",
+    "inputs": [
+     "own.y5",
+     "revenue.y5"
+    ]
+   }
+  },
+  "turn.y5": {
+   "value": 80.8,
+   "unit": "pct",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "80.8%",
+   "derived": {
+    "formula": "sales as a share of total assets at the year's end",
+    "op": "share",
+    "inputs": [
+     "revenue.y5",
+     "total_assets.y5"
+    ]
+   }
+  },
+  "lev.y5": {
+   "value": 1.64,
+   "unit": "x2",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s2",
+   "display": "1.64 times",
+   "derived": {
+    "formula": "total assets over shareholders' money, at the year's end",
+    "op": "times",
+    "inputs": [
+     "total_assets.y5",
+     "total_equity.y5"
+    ]
+   }
+  },
+  "gone.y5": {
+   "value": 4407.0,
+   "unit": "inr_cr",
+   "period": "FY26",
+   "basis": "consolidated",
+   "source": "s1",
+   "display": "₹4,407 crore",
+   "short": "4,407",
+   "derived": {
+    "formula": "the size of the amount",
+    "op": "size",
+    "inputs": [
+     "discontinued_profit.y5"
+    ]
+   }
+  }
+ },
+ "blocks": [
+  {
+   "kind": "verdict",
+   "text": "Hindustan Unilever's return on equity (ROE) was {roe.y5} in FY26, up from {roe.y4} the year before. It kept {kept.y5} of its sales as profit, and had assets {lev.y5} its shareholders' money.",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "scope",
+   "text": "Hindustan Unilever, years FY21 to FY26; consolidated. Worked out on each year's closing balance sheet. Profit here leaves out a business since sold or separated (FY26)."
+  },
+  {
+   "kind": "table",
+   "title": "What makes Hindustan Unilever's ROE, FY21 to FY26",
+   "columns": [
+    {
+     "key": "when",
+     "label": "Year",
+     "type": "text",
+     "priority": 1
+    },
+    {
+     "key": "roe",
+     "label": "ROE",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "kept",
+     "label": "Profit kept of sales",
+     "type": "percent",
+     "priority": 1
+    },
+    {
+     "key": "turn",
+     "label": "Sales for assets",
+     "type": "percent",
+     "priority": 3
+    },
+    {
+     "key": "lev",
+     "label": "Assets to own money",
+     "type": "multiple",
+     "priority": 2
+    }
+   ],
+   "rows": [
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY21"
+      },
+      "roe": {
+       "cell": "roe.y0"
+      },
+      "kept": {
+       "cell": "kept.y0"
+      },
+      "turn": {
+       "cell": "turn.y0"
+      },
+      "lev": {
+       "cell": "lev.y0"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY22"
+      },
+      "roe": {
+       "cell": "roe.y1"
+      },
+      "kept": {
+       "cell": "kept.y1"
+      },
+      "turn": {
+       "cell": "turn.y1"
+      },
+      "lev": {
+       "cell": "lev.y1"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY23"
+      },
+      "roe": {
+       "cell": "roe.y2"
+      },
+      "kept": {
+       "cell": "kept.y2"
+      },
+      "turn": {
+       "cell": "turn.y2"
+      },
+      "lev": {
+       "cell": "lev.y2"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY24"
+      },
+      "roe": {
+       "cell": "roe.y3"
+      },
+      "kept": {
+       "cell": "kept.y3"
+      },
+      "turn": {
+       "cell": "turn.y3"
+      },
+      "lev": {
+       "cell": "lev.y3"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY25"
+      },
+      "roe": {
+       "cell": "roe.y4"
+      },
+      "kept": {
+       "cell": "kept.y4"
+      },
+      "turn": {
+       "cell": "turn.y4"
+      },
+      "lev": {
+       "cell": "lev.y4"
+      }
+     }
+    },
+    {
+     "good": "none",
+     "cells": {
+      "when": {
+       "text": "FY26"
+      },
+      "roe": {
+       "cell": "roe.y5"
+      },
+      "kept": {
+       "cell": "kept.y5"
+      },
+      "turn": {
+       "cell": "turn.y5"
+      },
+      "lev": {
+       "cell": "lev.y5"
+      }
+     }
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "chart",
+   "form": "line",
+   "unit": "pct",
+   "title": "Hindustan Unilever's ROE went up from {roe.y0} to {roe.y5}, FY21 to FY26",
+   "x": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "series": [
+    {
+     "name": "ROE",
+     "values": [
+      16.8,
+      18.1,
+      20.1,
+      20.1,
+      21.6,
+      21.8
+     ]
+    }
+   ],
+   "source": "s1",
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "points",
+   "title": "What drives it",
+   "items": [
+    {
+     "claim": "Since FY21, the part that moved it most was the sales its assets bring in.",
+     "meaning": "That went from {turn.y0} to {turn.y5}, while ROE went from {roe.y0} to {roe.y5}."
+    },
+    {
+     "claim": "A business since sold or separated is left out of these figures.",
+     "meaning": "In FY26 it added {gone.y5}. It won't come again, so ROE is worked out without it."
+    },
+    {
+     "claim": "Three things multiply to make it.",
+     "meaning": "How much of each rupee of sales is kept, how much sales the assets bring, and how many rupees of assets stand on each rupee of the owners' money."
+    },
+    {
+     "claim": "More borrowing lifts ROE, and the risk with it.",
+     "meaning": "The same profit on less of the owners' money shows a higher ROE. Look at debt beside it."
+    }
+   ],
+   "sources": [
+    "s1",
+    "s2"
+   ]
+  },
+  {
+   "kind": "sources",
+   "items": [
+    {
+     "id": "s1",
+     "name": "FinLit company report, yearly results, Hindustan Unilever, FY21 to FY26",
+     "link": "/stocks/HINDUNILVR#financials"
+    },
+    {
+     "id": "s2",
+     "name": "FinLit company report, balance sheet, Hindustan Unilever, FY21 to FY26",
+     "link": "/stocks/HINDUNILVR#financials"
+    }
+   ]
+  },
+  {
+   "kind": "followups",
+   "items": [
+    {
+     "text": "What is return on equity?"
+    },
+    {
+     "text": "What went well and what did not in Hindustan Unilever's latest results?"
+    }
+   ]
+  }
+ ]
+}

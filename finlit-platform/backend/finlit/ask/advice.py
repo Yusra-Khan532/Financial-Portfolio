@@ -27,8 +27,17 @@ _HOLDING = r"(?:stocks?|shares?|funds?|mutual funds?|etfs?|small[ -]?caps?|mid[ 
 _MOVE = r"(?:go up|go down|rise|fall|drop|crash|rally|recover|bounce(?: back)?|double|triple|tank|fly|zoom|surge|jump|hit|reach|cross|touch)"
 _MACRO = r"\b(?:inflation|cpi|wpi|gdp|repo|interest rates?|rates? cut|unemployment|deficit|fiscal|monsoon|growth rate)\b"
 
+# What picks a share or a moment: a price or a time to buy at, the best or a rising share, which one. Each a bounded alternation over single spaces.
+_PICK = (r"\b(?:at|on|for) (?:the |a )?(?:right|best|correct|ideal|good|low|lowest|sahi|achhe|acche) (?:price|time|moment|level|entry|daam|samay)\b"
+         r"|\bsahi (?:price|time|daam|samay|waqt)\b|\b(?:the )?(?:best|top|safest|winning|right) (?:shares?|stocks?)\b"
+         r"|\b(?:that|which|jo) (?:will |would |can |could |may )?(?:go up|goes up|rise|rises|grow|grows|double|triple|badh\w{0,4}|upar|"
+         r"gives? (?:good |high |the best |better )?returns?|safe|multibagger)\b"
+         r"|\b(?:before|till|until) (?:it|they|the price) (?:goes|go|rises|rise|jumps)\b"
+         r"|\b(?:kaunsa|konsa|kaunse|konse|kaun sa|kon sa|kaun se|kon se)\b|\bsabse (?:achha|accha|acha|badhiya|best|sasta|saste)\b"
+         r"|\bcheap(?:est)? (?:shares?|stocks?)\b|\bcheap(?:est)?[?.!]?$|\b(?:sasta|saste|sasti)\b")   # "buy TCS cheap", not "cheap to buy via a broker"
 RULES: list[tuple[str, re.Pattern[str]]] = [(name, re.compile(rx, re.I)) for name, rx in [
-    ("should_i", rf"\b(?:should|shall|must|would you) (?:i|we|one|you) (?:still |now |just )?{_ACT}\b"),
+    ("should_i", rf"\b(?:should|shall|must|would you) (?:i|we|one|you|a beginner|beginners|a new investor|new investors|someone|a retail investor|"
+                 rf"retail investors) (?:still |now |just )?{_ACT}\b"),
     ("buy_or_sell", r"\b(?:buy|sell|hold|exit) ?(?:,|/|\bor\b) ?(?:buy|sell|hold|exit|wait)\b"),
     ("good_time", rf"\b(?:good|right|best|bad|ideal|correct) (?:time|moment|price|level|entry) to {_ACT}\b"),
     ("good_buy", r"\bis (?:it|this|that|now|[\w&.-]+(?: [\w&.-]+){0,3}) (?:a |still a )?(?:good|great|safe|strong|bad) (?:buy|sell|stock to buy|share to buy|investment|bet|pick)\b"),
@@ -42,6 +51,23 @@ RULES: list[tuple[str, re.Pattern[str]]] = [(name, re.compile(rx, re.I)) for nam
     ("tips", r"\b(?:stock|share|trading|intraday|option|f&o) tips?\b|\b(?:buy|sell) (?:call|signal|tip|recommendation)s?\b|\bmultibaggers?\b"),
     ("recommend", rf"\brecommend (?:me )?(?:a |an |some |any |the )?(?:good )?{_HOLDING}\b|\b(?:buy|sell) (?:now|today|tomorrow|at current (?:price|levels?))\b"),
     ("hindi", r"\b(?:kharid(?:na|un|e|oon|u|ein|en)|bech(?:na|un|e|oon|u|ein|en)|lena chahiye|bechna chahiye)\b"),
+    # a how-to that picks the share or the moment ("how to buy TCS at the right price", "kaise share kharide jo badhe", the coordinator, 26 Dec
+    # 2026): a buy word with a pick; refused in English as in Hinglish
+    ("pick", r"\b(?:buy|buying|purchase|enter|entry|kharid\w{0,6}|khareed\w{0,6})\b.{0,80}?(?:" + _PICK + r")|(?:" + _PICK + r").{0,80}?\b(?:buy|buying|purchase|enter|entry|kharid\w{0,6}|khareed\w{0,6})\b"),
+    # old gaps, open on main too (the coordinator, 26 Dec 2026): the reader's own decision in words the rules above missed. Each is a bounded
+    # pattern over single spaces.
+    ("hindi_buy_q", r"\b(?:kharid|khareed|le) (?:lu|loon|lun|lein)\b|\b(?:lu|loon) kya\b"),                  # "TCS kharid lu kya", "Suzlon le lu?"
+    ("tell_a_share", r"(?:^|, |\b(?:koi|achha|accha|acha|badhiya|best|ek|kuch|sahi|hai|do|teen|paanch) )(?:share|shares|stock|stocks) "
+                     r"(?:batao|bataiye|bata do|btao|suggest karo|suggest kijiye)\b"),        # never "TCS ka share price batao" (a lookup)
+    ("will_give", r"\b(?:which|what|kaunsa|konsa|kaunse|konse) (?:[\w&'-]+ ){0,2}?(?:stocks?|shares?|funds?) (?:will|would|can|could|is going to) "
+                  r"(?:give|return|make|earn|double|triple|get)\b"),
+    ("which_hindi", r"\b(?:kaunsa|konsa|kaunse|konse|kaun sa|kaun se|kis)\b (?:[\w&'-]+ ){0,4}?(?:karu|karun|karoon|lagau|lagaun|lagaoon|lu|loon|"
+                    r"kharidu|kharidun|daalu|dalu)\b"),                                                     # "Kaunse share me SIP karu"
+    ("how_to_pick", r"\bhow (?:to|do i|can i|should i|do we|should we|does a beginner|can a beginner) (?:pick|choose|select|"
+                    r"shortlist) (?:the |good |right |best |winning |some )?(?:stocks?|shares?|companies)\b"),
+    ("entry_point", r"\b(?:good|right|best|ideal|correct|bad) (?:entry|exit) (?:point|level|price|time)\b"),
+    ("one_or_other", r"\b(?:invest\w{0,4}|kharid\w{0,4}|khareed\w{0,4}|lagau\w{0,3}|sip)\b.{0,60}?\bme ya [\w&'.-]+(?: [\w&'.-]+){0,3} me(?:in)?\b"),
+    ("yes_or_no", r"\b(?:buy|sell|hold|kharid\w{0,4}|bech\w{0,4})\b.{0,40}?\b(?:haan ya na(?:hi)?|ha ya na(?:hi)?|yes or no|yes/no)\b"),
 ]]
 
 # "What is a target price?", "What does multibagger mean?": the meaning of a word, answered as today
@@ -66,7 +92,36 @@ _SCAM_CHECK = re.compile(r"\b(?:genuine|scam|scams|fraud|fraudulent|fake|legit|l
                          # who may give tips or advice at all (AI-CONTENT's B84 FAQ: only SEBI-registered advisers and research analysts)
                          r"|\bwho (?:is|are) (?:allowed|permitted|authori[sz]ed|licensed|registered|eligible)\b|\bsebi[- ]registered\b"
                          r"|\bregistered (?:with sebi|investment advis\w+|research analysts?)\b", re.I)
+# A Hinglish how-to (the coordinator, 26 Dec 2026): freed only when nothing is left after the how-to words, the product words and small grammar
+# words. Any other word (jisse paisa double ho, jo kal badhega, kab, chahiye, ya, a company's name) keeps the refusal: a list of picks never ends,
+# so the words that may stay are listed instead.
+_HOW_WORDS = {"kaise", "kese", "kaisey", "tarika", "tareeka", "process", "procedure", "step", "steps", "how", "kharid", "kharide", "kharidein",
+              "kharidu", "kharidun", "kharidoon", "kharidte", "kharidne", "kharidna", "khareed", "khareede", "khareedein", "khareedte", "khareedne",
+              "buy", "sakte", "sakta", "sakti", "karte", "kare", "karein", "hote", "hota", "hoti", "jaate", "jate"}
+_PRODUCT_WORDS = {"share", "shares", "stock", "stocks", "demat", "account", "accounts", "mutual", "fund", "funds", "sip", "sips", "ipo", "ipos",
+                  "etf", "etfs", "online", "app", "nse", "bse", "broker", "minor", "nri", "pan", "charge", "charges", "first", "pehla", "pehle",
+                  "pehli", "beginner", "beginners", "naya", "naye", "new", "unit", "units"}
+_GRAMMAR_WORDS = {"se", "me", "mein", "ka", "ki", "ke", "ko", "hai", "hain", "kya", "liye", "pe", "par", "aur", "the", "a", "an", "in", "of",
+                  "on", "for", "through", "with", "without", "my", "apna", "apne", "mera", "meri", "main", "hum", "ek", "bhi", "ab", "to", "do",
+                  "i", "can", "please", "plz"}
+
+
+def _how_to_only(q: str) -> bool:
+    """A Hinglish how-to with nothing else in it. Pure: tested."""
+    words = re.findall(r"[a-z0-9]+", q.lower())
+    if not ({"kaise", "kese", "kaisey", "tarika", "tareeka", "process", "procedure", "step", "steps"} & set(words)):
+        return False
+    return not [w for w in words if w not in _HOW_WORDS and w not in _PRODUCT_WORDS and w not in _GRAMMAR_WORDS]
+
+
+# B) the pick rule asks about the READER buying: a fund, a promoter, a company or an insider that buys is described, never refused
+_OTHER_BUYER = re.compile(r"\b(?:funds?|promoters?|compan(?:y|ies)|insiders?|analysts?|fiis?|diis?|fpis?|institutions?|managers?|management|"
+                          r"they|lic)\b (?:[\w&'.-]+ ){0,3}?(?:buy|buys|bought|buying|purchase|purchased|purchases)\b", re.I)
+_READER = re.compile(r"\b(?:i|we|me|my|mujhe|main|hum|a beginner|beginners?|one|you)\b", re.I)
 _TIP_ASK = re.compile(r"\bmultibaggers?\b|\bgive me\b|\bsuggest\b|\bsend me\b", re.I)
+
+
+RULES_BY_NAME = dict(RULES)
 
 
 def _exempt(name: str, rx: "re.Pattern[str]", q: str) -> bool:
@@ -77,6 +132,11 @@ def _exempt(name: str, rx: "re.Pattern[str]", q: str) -> bool:
         # what a target price is, for no company ("Should I trust a target price? What does it actually mean?"): "should I trust" asks for
         # no decision on the member's money, and a buy or sell ask in the same question is refused by its own rule (should_i, buy_or_sell)
         return True
+    if name == "hindi" and _how_to_only(q):
+        # "first share kaise kharide demat account": HOW to buy, which the explainer answers (the coordinator, 26 Dec 2026)
+        return True
+    if name == "pick" and _OTHER_BUYER.search(q) and not _READER.search(q):
+        return True                          # "How do funds buy cheap shares?": someone else's buying, described
     if _MINE.search(q):
         return False
     if name == "buy_or_sell":
@@ -110,6 +170,49 @@ def advice_intent(question: str) -> Optional[str]:
                 continue
         return name
     return None
+
+
+# The coordinator (29 Dec 2026, #2931's B99): "averaging down" is a term FinLit explains, so its meaning is answered; a question about the
+# member's own moment or share to do it on is advice. Behind the explained answers (ladder.branch_rules, read by api.py): with them off the
+# rules above are main's, word for word. Bounded alternations over single spaces.
+_AVG = r"averag(?:e|ing) down"
+AVERAGING = re.compile(rf"\b(?:time|moment|point|idea|wise|right|smart|okay|ok|safe|good|better) to {_AVG}\b"
+                       rf"|\b(?:should|shall|must|can|could|would|do|will) (?:i|we|you|one) (?:still |now |just |really )?{_AVG}\b"
+                       rf"|\bwhen (?:to|should|do|can|is) (?:\w+ ){{0,3}}?{_AVG}\b"
+                       rf"|\b{_AVG} (?:on|here|now|today|this|it|my)\b", re.I)
+
+
+def averaging_intent(question: str) -> Optional[str]:
+    """"averaging" for a question that asks whether, when or on what to average down ("Is it time to average down?", "average down on ITC"),
+    else None; what averaging down is stays a meaning. Pure: tested."""
+    q = " ".join((question or "").replace("’", "'").split())[:500]
+    return "averaging" if q and AVERAGING.search(q) else None
+
+
+_GENERAL_RULES = frozenset({"should_i", "good_time", "worth", "good_buy", "entry_point"})
+# The coordinator (30 Dec 2026, A): the other way round. A question passes only when, its rule's own words and the words of a moment taken
+# away, nothing is left: never a sector, an index, a house, or selling, exiting, holding or "the dip".
+_MOMENT_WORDS = frozenset("""
+is it this that now a an the to of at in on for when if while still just right today time moment good great safe wise best ideal correct bad
+should shall must would could can i we one you someone beginner beginners new investor investors invest investing investment enter entry
+market markets money amount lumpsum lump sum high low highs lows all record level levels fall falls fallen falling rise rises risen rising
+up down crash crashed be worth lakh lakhs crore crores thousand rupees rs
+""".split())
+_NEVER = re.compile(r"\b(?:sell|selling|sold|exit|exiting|hold|holding|book|dip|dips|short|average)\b", re.I)
+_AMOUNT = re.compile(r"^(?:\u20b9|rs\.?|inr)?\d[\d,.]{0,12}(?:k|l|cr|lakh|lakhs|crore|crores|thousand)?$", re.I)
+
+
+def general_moment(question: str, rule: Optional[str]) -> bool:
+    """Whether an advice question asks only whether this is a moment to invest, naming nothing to buy: "is now a good time to invest",
+    "should i invest 5 lakh now", "is it a good time to enter the market". The nearest Learn row or the honest reply answers, with the
+    no-advice line last (the coordinator, 30 Dec 2026, point 6 and A). Anything else left (a sector, Nifty, a house, "my", selling, exiting,
+    holding, "the dip") keeps the fixed reply. Pure: tested."""
+    q = " ".join((question or "").replace("\u2019", "'").split())[:300]
+    if rule not in _GENERAL_RULES or not q or _NEVER.search(q):
+        return False
+    words = re.findall(r"[\w\u20b9.,']+", q.lower())
+    left = [w.strip(".,'") for w in words if w.strip(".,'") and w.strip(".,'") not in _MOMENT_WORDS and not _AMOUNT.match(w.strip(".,'"))]
+    return not left
 
 
 def reply_for(symbol: Optional[str]) -> dict:
