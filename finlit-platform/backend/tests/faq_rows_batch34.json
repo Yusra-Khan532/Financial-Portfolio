@@ -1,0 +1,817 @@
+{
+ "rows": [
+  {
+   "id": "BCV-040",
+   "home": "B94",
+   "q": "What is a bull put spread?",
+   "alt": [
+    "How does a bull put spread work?",
+    "What is a credit put spread?",
+    "Bull put spread explained"
+   ],
+   "facts": [
+    "₹4,875",
+    "₹8,125",
+    "23,925",
+    "writes a put"
+   ],
+   "first": "A bull put spread is a credit spread: the trader writes a put and pays for a cheaper put at a lower strike, collecting a net premium that is kept in full if the price stays at or over the higher strike at expiry."
+  },
+  {
+   "id": "BCV-085",
+   "home": "B94",
+   "q": "How does a one-by-two option spread work?",
+   "alt": [
+    "What is a one-by-two call spread?",
+    "What is a ratio spread?",
+    "What is a ratio spread in options?"
+   ],
+   "facts": [
+    "two calls at a higher strike",
+    "without a cap",
+    "₹13,000"
+   ],
+   "first": "A one-by-two spread, also called a ratio spread, is the buyer of one call who writes two calls at a higher strike with the same expiry, so the written premium pays for much or all of the bought call."
+  },
+  {
+   "id": "BCV-086",
+   "home": "B94",
+   "q": "What is the breakeven of a bought call option?",
+   "alt": [
+    "What is the breakeven of a long call?",
+    "What is the breakeven of a call option?",
+    "How do I work out a call option's breakeven?"
+   ],
+   "facts": [
+    "strike price plus the premium",
+    "24,180",
+    "₹11,700",
+    "₹20,800"
+   ],
+   "first": "The breakeven of a bought call is its strike price plus the premium paid: at expiry the call makes money for its buyer only once the price rises past that level, and below the strike the loss stops at the premium."
+  },
+  {
+   "id": "BCV-092",
+   "home": "B94",
+   "q": "What are SEBI's position limits for index options?",
+   "alt": [
+    "What are position limits for index options?",
+    "What is the intraday position limit for options?",
+    "What are SEBI's intraday position limits?"
+   ],
+   "facts": [
+    "₹1,500 crore net",
+    "₹5,000 crore net",
+    "26,000 futures-equivalent units",
+    "₹62.4 crore"
+   ],
+   "first": "SEBI's position limits cap how large a position one entity can carry in index options, counted on a futures-equivalent basis, and since April 2025 they are checked during the day as well as at the close."
+  },
+  {
+   "id": "BCV-097",
+   "home": "B94",
+   "q": "How much of a portfolio does a hedge cover?",
+   "alt": [
+    "How much of my portfolio does a hedge cover?",
+    "What is a hedge ratio?",
+    "How do I work out a hedge ratio?"
+   ],
+   "facts": [
+    "value of the hedge divided by the value of the portfolio",
+    "a hedge ratio of 1",
+    "₹78,000"
+   ],
+   "first": "A hedge covers the share of a portfolio equal to the value of the hedge divided by the value of the portfolio: hedging all of it with index futures gives a hedge ratio of 1, and hedging half gives 0.5."
+  },
+  {
+   "id": "BCV-042",
+   "home": "B100",
+   "q": "Why do margins shrink when sales grow?",
+   "alt": [
+    "What makes margins shrink as a company grows?",
+    "Why is the margin falling as sales grow?",
+    "Why do profit margins shrink when sales grow?"
+   ],
+   "facts": [
+    "costs climb faster than sales",
+    "₹65 crore",
+    "one-time gain"
+   ],
+   "first": "Margins shrink while sales grow when costs climb faster than sales, for example dearer raw materials, wage rises, interest on new loans or discounts given to win customers, so each rupee of sales leaves less profit."
+  },
+  {
+   "id": "BCV-052",
+   "home": "B100",
+   "q": "Why do companies build up stock before festivals?",
+   "alt": [
+    "Why do companies stock up before the festive season?",
+    "Why do companies increase inventory before festivals?",
+    "Why do companies build stock ahead of festivals?"
+   ],
+   "facts": [
+    "most of their sales in the festive season",
+    "₹4.5 crore",
+    "written down"
+   ],
+   "first": "Companies build up stock before festivals because many consumer goods, from clothes and jewellery to appliances and cars, see most of their sales in the festive season, so they make and store goods ahead to meet that demand."
+  },
+  {
+   "id": "BCV-060",
+   "home": "B78",
+   "q": "When is a bond cheaper than a bank loan for a company?",
+   "alt": [
+    "Why do companies issue bonds instead of bank loans?",
+    "When do companies prefer bonds to bank loans?",
+    "Why do companies issue bonds instead of taking bank loans?"
+   ],
+   "facts": [
+    "investors may lend to it",
+    "₹5 crore of interest a year",
+    "repay the whole amount at the end"
+   ],
+   "first": "A bond can be cheaper than a bank loan for a large, highly rated company, since investors may lend to it for less and for longer than a bank would, at a rate fixed for years."
+  },
+  {
+   "id": "BCV-070",
+   "home": "B64",
+   "q": "What is constant currency growth in IT results?",
+   "alt": [
+    "What does constant currency growth mean?",
+    "What is constant currency growth?",
+    "What is constant currency revenue growth?"
+   ],
+   "facts": [
+    "clients abroad",
+    "Constant currency growth",
+    "3.6%"
+   ],
+   "first": "Constant currency growth is an IT company's revenue growth worked out as if exchange rates had not moved, so it shows how much more work the company did for clients abroad, apart from moves in the dollar, euro and pound."
+  },
+  {
+   "id": "BCV-071",
+   "home": "B64",
+   "q": "What is attrition in IT companies?",
+   "alt": [
+    "What does attrition mean in IT results?",
+    "Why does attrition matter for IT companies?",
+    "What is employee attrition?"
+   ],
+   "facts": [
+    "share of employees who leave",
+    "attrition of 15%",
+    "squeezes margins"
+   ],
+   "first": "Attrition in IT companies is the share of employees who leave over a period, often stated for the last twelve months, and it matters because their people are both their main cost and what they offer clients."
+  },
+  {
+   "id": "BCV-072",
+   "home": "B64",
+   "q": "What is total contract value (TCV) in IT deal wins?",
+   "alt": [
+    "What is total contract value in IT?",
+    "What is TCV in IT deal wins?",
+    "What is a deal win in IT results?"
+   ],
+   "facts": [
+    "over the whole life",
+    "$100 million a year",
+    "Renewals"
+   ],
+   "first": "Total contract value (TCV) is what a client will pay over the whole life of a new IT contract, often several years, so a deal win's TCV shows future revenue in hand rather than revenue earned in the quarter."
+  },
+  {
+   "id": "BCV-077",
+   "home": "B64",
+   "q": "What is the combined ratio of a general insurer?",
+   "alt": [
+    "What is combined ratio in general insurance?",
+    "What does a combined ratio above 100% mean?",
+    "Combined ratio explained"
+   ],
+   "facts": [
+    "below 100%",
+    "claims ratio to the expense ratio",
+    "105%"
+   ],
+   "first": "A general insurer's combined ratio is its claims plus its operating costs and commissions, taken as a share of the premiums it earns: below 100% means it made money on the insurance itself, and above 100% means it paid out more than it collected."
+  },
+  {
+   "id": "BCV-078",
+   "home": "B64",
+   "q": "What is the persistency ratio of a life insurer?",
+   "alt": [
+    "What is persistency ratio?",
+    "What does persistency mean in life insurance?",
+    "Persistency ratio explained"
+   ],
+   "facts": [
+    "still paying premiums",
+    "lapse early",
+    "85%"
+   ],
+   "first": "A life insurer's persistency ratio is the share of its policies whose holders are still paying premiums some time after they were sold, measured at set points such as one year or five years later, and a high ratio means customers keep their policies."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "why does a company report two sets of results standalone and consolidated",
+   "held_reached",
+   "Glossary \"Consolidated and standalone results\""
+  ],
+  [
+   2,
+   "what is a one time loss in quarterly results",
+   "held_not_reached",
+   "B100 \"Why do one-time gains matter when reading results?\""
+  ],
+  [
+   3,
+   "how do i know if a company's sales growth is real",
+   "held_reached",
+   "B100 \"How can I tell if a company's profits are not real?\""
+  ],
+  [
+   4,
+   "what is deferred tax in a balance sheet",
+   "held_reached",
+   "Glossary \"Deferred tax asset\""
+  ],
+  [
+   5,
+   "why would a company's debt go up even when it is profitable",
+   "held_not_reached",
+   "B100 \"What does rising debt with flat profit mean?\""
+  ],
+  [
+   6,
+   "what is the difference between short term and long term debt",
+   "held_not_reached",
+   "Glossary \"Short-term borrowings\""
+  ],
+  [
+   7,
+   "what does it mean when a company's inventory keeps rising",
+   "held_not_reached",
+   "Glossary \"Inventory turnover\""
+  ],
+  [
+   8,
+   "what does capex mean in an annual report",
+   "held_not_reached",
+   "B100 \"What is the difference between capital expenditure and operating expenditure?\""
+  ],
+  [
+   9,
+   "why do analysts look at return on capital employed",
+   "held_not_reached",
+   "Glossary \"Return on capital employed (ROCE)\""
+  ],
+  [
+   10,
+   "what are reserves and surplus in a balance sheet",
+   "held_reached",
+   "Glossary \"Reserves and surplus\""
+  ],
+  [
+   11,
+   "why does a company keep cash in fixed deposits",
+   "held_not_reached",
+   "B78 \"Is a big cash reserve good for a company?\""
+  ],
+  [
+   12,
+   "what does a negative net worth mean for a company",
+   "held_reached",
+   "B100 \"What does negative net worth mean for a company?\""
+  ],
+  [
+   13,
+   "why do some companies trade at very high pe ratios",
+   "held_reached",
+   "B100 \"Is a high P/E bad?\""
+  ],
+  [
+   14,
+   "what does operating leverage mean",
+   "held_reached",
+   "B78 \"Why does a company's profit rise and fall faster than its sales?\""
+  ],
+  [
+   15,
+   "what does it mean when promoters sell their stake",
+   "held_reached",
+   "B93 \"What does it mean when promoters reduce their stake?\""
+  ],
+  [
+   16,
+   "why does a company buy back its own shares",
+   "held_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   17,
+   "what is a demerger",
+   "held_reached",
+   "B93 \"What happens to shareholders in a demerger?\""
+  ],
+  [
+   18,
+   "what happens to shareholders in a merger",
+   "held_reached",
+   "B93 \"What happens to shareholders in a merger?\""
+  ],
+  [
+   19,
+   "what is delisting of a company",
+   "held_not_reached",
+   "B93 \"What happens to my shares if the company delists?\""
+  ],
+  [
+   20,
+   "what is a stock split and does it change my holding value",
+   "held_reached",
+   "B93 \"What does the bonus issue or stock split mean for my holding?\""
+  ],
+  [
+   21,
+   "what is earnings per share and how is it calculated",
+   "held_reached",
+   "Glossary \"Earnings per share (EPS)\""
+  ],
+  [
+   22,
+   "what is a concall and why do investors listen to it",
+   "held_not_reached",
+   "Glossary \"Earnings call (concall) and transcript\""
+  ],
+  [
+   23,
+   "what is corporate governance in simple words",
+   "held_reached",
+   "B46 \"What is corporate governance, and why does it matter to shareholders?\""
+  ],
+  [
+   24,
+   "why do independent directors matter",
+   "held_not_reached",
+   "B46 \"What is corporate governance, and why does it matter to shareholders?\""
+  ],
+  [
+   25,
+   "what is gross npa and net npa",
+   "held_reached",
+   "B49 \"What is an NPA?\""
+  ],
+  [
+   26,
+   "what is provision coverage ratio",
+   "held_reached",
+   "Glossary \"Provision coverage ratio\""
+  ],
+  [
+   27,
+   "what drives cement company profits",
+   "held_reached",
+   "B64 \"What drives the cement sector?\""
+  ],
+  [
+   28,
+   "what drives it companies revenue",
+   "held_reached",
+   "B64 \"What drives IT companies' profits?\""
+  ],
+  [
+   29,
+   "how do fmcg companies grow sales",
+   "held_reached",
+   "B64 \"What affects FMCG companies' sales?\""
+  ],
+  [
+   30,
+   "what is arpu in telecom",
+   "held_reached",
+   "B64 \"What drives telecom companies' business?\""
+  ],
+  [
+   31,
+   "why are bank shares sensitive to interest rates",
+   "held_not_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   32,
+   "what is a cyclical stock",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   33,
+   "how does a weak rupee help it companies",
+   "held_reached",
+   "B85 \"What does a weak rupee do to IT companies?\""
+  ],
+  [
+   34,
+   "what happens when a futures contract expires",
+   "held_reached",
+   "B94 \"How long does a futures or options contract last?\""
+  ],
+  [
+   35,
+   "what is time decay in options",
+   "held_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   36,
+   "what is a straddle strategy",
+   "held_reached",
+   "B61 \"What is a straddle in options?\""
+  ],
+  [
+   37,
+   "what is physical settlement in stock futures",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   38,
+   "what is the expiry day for nifty options",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   39,
+   "what is put call ratio",
+   "held_reached",
+   "Glossary \"Put-call ratio (PCR)\""
+  ],
+  [
+   40,
+   "what is a bull put spread",
+   "not_held_written",
+   "BCV-040"
+  ],
+  [
+   41,
+   "my company's profit went up but share price fell what does that mean",
+   "held_not_reached",
+   "B98 \"Why do some good companies' shares fall after good results?\""
+  ],
+  [
+   42,
+   "company ka revenue badha par profit kam hua kyu",
+   "not_held_written",
+   "BCV-042"
+  ],
+  [
+   43,
+   "why did the company's other income jump this quarter",
+   "held_not_reached",
+   "Glossary \"Other income\""
+  ],
+  [
+   44,
+   "is it bad if a company keeps raising money from shareholders",
+   "held_not_reached",
+   "Glossary \"Dilution\""
+  ],
+  [
+   45,
+   "what does it mean when a company changes its auditor suddenly",
+   "held_reached",
+   "B46 \"Why does it matter when a company's auditor resigns?\""
+  ],
+  [
+   46,
+   "what is the difference between revenue from operations and total income",
+   "not_held_left_out",
+   "revenue from operations against total income: its row's heading took the Learn search place of batch 15's \"How to understand a company's income statement?\" (the word income), so it waits for a later batch"
+  ],
+  [
+   47,
+   "what does finance cost in the profit and loss mean",
+   "held_not_reached",
+   "Glossary \"Finance cost\""
+  ],
+  [
+   48,
+   "why is a company's tax rate lower than 25 percent",
+   "not_held_left_out",
+   "why a company's tax rate is below 25%: the corporate tax rates are not held as official text, so it is not written"
+  ],
+  [
+   49,
+   "what does cash and cash equivalents include",
+   "held_reached",
+   "Glossary \"Cash and cash equivalents\""
+  ],
+  [
+   50,
+   "why is free cash flow negative for growing companies",
+   "held_reached",
+   "B100 \"What does negative cash flow mean for a company?\""
+  ],
+  [
+   51,
+   "what is working capital loan for a company",
+   "held_reached",
+   "Glossary \"Working capital loan\""
+  ],
+  [
+   52,
+   "why do companies keep a lot of inventory before festivals",
+   "not_held_written",
+   "BCV-052"
+  ],
+  [
+   53,
+   "what is capacity utilisation",
+   "held_reached",
+   "Glossary \"Capacity utilisation\""
+  ],
+  [
+   54,
+   "why do companies give bonus shares instead of dividend",
+   "held_reached",
+   "B93 \"What does the bonus issue or stock split mean for my holding?\""
+  ],
+  [
+   55,
+   "what happens to share price after bonus issue",
+   "held_reached",
+   "B93 \"What does the bonus issue or stock split mean for my holding?\""
+  ],
+  [
+   56,
+   "what is a preferential allotment",
+   "held_reached",
+   "Glossary \"Preferential allotment\""
+  ],
+  [
+   57,
+   "what is the ofs route for selling shares",
+   "held_not_reached",
+   "Glossary \"Offer for sale (OFS)\""
+  ],
+  [
+   58,
+   "what is a scheme of arrangement",
+   "not_held_left_out",
+   "a scheme of arrangement: the Companies Act sections are not held, so it is not written"
+  ],
+  [
+   59,
+   "what does a company's credit rating outlook negative mean",
+   "held_not_reached",
+   "B46 \"What does a credit rating upgrade mean for a company?\""
+  ],
+  [
+   60,
+   "why do companies issue bonds instead of taking bank loans",
+   "not_held_written",
+   "BCV-060"
+  ],
+  [
+   61,
+   "what are contingent liabilities in a big lawsuit",
+   "held_reached",
+   "Glossary \"Contingent liability\""
+  ],
+  [
+   62,
+   "what is goodwill impairment and why does it hit profit",
+   "held_not_reached",
+   "Glossary \"Goodwill\""
+  ],
+  [
+   63,
+   "what is the difference between depreciation and amortisation",
+   "held_reached",
+   "Glossary \"Depreciation and amortisation\""
+  ],
+  [
+   64,
+   "what is a segment result in quarterly numbers",
+   "held_not_reached",
+   "Glossary \"Segment reporting\""
+  ],
+  [
+   65,
+   "what is same store sales growth",
+   "held_reached",
+   "Glossary \"Same-store sales growth\""
+  ],
+  [
+   66,
+   "what is the volume growth vs price growth in fmcg results",
+   "held_reached",
+   "B64 \"What affects FMCG companies' sales?\""
+  ],
+  [
+   67,
+   "how do cement companies price their product",
+   "held_not_reached",
+   "B64 \"What drives the cement sector?\""
+  ],
+  [
+   68,
+   "how do airlines report load factor",
+   "held_not_reached",
+   "B64 \"How do airlines make money?\""
+  ],
+  [
+   69,
+   "what is the order book to sales ratio",
+   "held_reached",
+   "B100 \"What does a company's order book show?\""
+  ],
+  [
+   70,
+   "why do it companies report results in dollar terms",
+   "not_held_written",
+   "BCV-070"
+  ],
+  [
+   71,
+   "what is attrition in it companies",
+   "not_held_written",
+   "BCV-071"
+  ],
+  [
+   72,
+   "what is deal win tcv in it results",
+   "not_held_written",
+   "BCV-072"
+  ],
+  [
+   73,
+   "what is slippage in bank results",
+   "held_not_reached",
+   "Glossary \"Slippage ratio\""
+  ],
+  [
+   74,
+   "what is loan growth and deposit growth for banks",
+   "held_reached",
+   "Glossary \"Bank credit growth\""
+  ],
+  [
+   75,
+   "what is aum growth for an nbfc",
+   "held_not_reached",
+   "Glossary \"Assets under management (AUM)\""
+  ],
+  [
+   76,
+   "what is the yield on advances",
+   "held_reached",
+   "Glossary \"Yield on advances\""
+  ],
+  [
+   77,
+   "what is combined ratio in general insurance",
+   "not_held_written",
+   "BCV-077"
+  ],
+  [
+   78,
+   "what is persistency ratio",
+   "not_held_written",
+   "BCV-078"
+  ],
+  [
+   79,
+   "what is a lot size change by nse",
+   "held_not_reached",
+   "B94 \"What are the current F&O lot sizes and margin requirements?\""
+  ],
+  [
+   80,
+   "what happens to option price on expiry day",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   81,
+   "can i exit my option before expiry",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   82,
+   "what is open interest build up long or short",
+   "held_not_reached",
+   "Glossary \"Build-up (long build-up, short build-up, short covering, long unwinding)\""
+  ],
+  [
+   83,
+   "what is short covering in futures",
+   "held_reached",
+   "Glossary \"Build-up (long build-up, short build-up, short covering, long unwinding)\""
+  ],
+  [
+   84,
+   "what is long unwinding",
+   "held_reached",
+   "Glossary \"Build-up (long build-up, short build-up, short covering, long unwinding)\""
+  ],
+  [
+   85,
+   "what is a ratio spread in options",
+   "not_held_written",
+   "BCV-085"
+  ],
+  [
+   86,
+   "what is the breakeven of a long call",
+   "not_held_written",
+   "BCV-086"
+  ],
+  [
+   87,
+   "why does my option lose value even if the stock does not move",
+   "held_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   88,
+   "what is theta decay per day",
+   "held_not_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   89,
+   "what does atm iv mean",
+   "held_not_reached",
+   "Glossary \"Implied volatility (IV)\""
+  ],
+  [
+   90,
+   "what is the margin needed to sell a nifty option",
+   "held_not_reached",
+   "B94 \"What are the current F&O lot sizes and margin requirements?\""
+  ],
+  [
+   91,
+   "why did sebi increase f&o contract size",
+   "held_reached",
+   "B94 \"What changed in SEBI's F&O rules for individual traders, and when do they apply?\""
+  ],
+  [
+   92,
+   "what is intraday position limit for options",
+   "not_held_written",
+   "BCV-092"
+  ],
+  [
+   93,
+   "how do brokers calculate option selling margin",
+   "not_held_left_out",
+   "how option-selling margin is worked out: no held text sets out the margin rule for written options, so it waits"
+  ],
+  [
+   94,
+   "can f&o losses be set off against salary",
+   "held_not_reached",
+   "B82 \"How are F&O profits taxed?\""
+  ],
+  [
+   95,
+   "do i need an audit if i trade f&o with losses",
+   "held_not_reached",
+   "B82 \"How are F&O profits taxed?\""
+  ],
+  [
+   96,
+   "why does nifty futures trade at a premium",
+   "held_reached",
+   "B94 \"What is the futures premium (basis) on the Nifty, and what does it signal?\""
+  ],
+  [
+   97,
+   "what is a hedge ratio",
+   "not_held_written",
+   "BCV-097"
+  ],
+  [
+   98,
+   "how to hedge a stock portfolio with nifty puts",
+   "held_not_reached",
+   "B94 \"How can a put option or futures protect shares I own?\""
+  ],
+  [
+   99,
+   "what is a naked option",
+   "held_not_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   100,
+   "what is pcr above 1 meaning",
+   "held_not_reached",
+   "Glossary \"Put-call ratio (PCR)\""
+  ]
+ ]
+}

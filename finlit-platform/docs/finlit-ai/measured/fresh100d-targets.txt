@@ -1,0 +1,107 @@
+# Targets for the fourth fresh 100 (docs/finlit-ai/measured/fresh100d-c2-30dec.txt): for each question, the row or Glossary term FinLit AI
+# should answer it from, and main's reply on 30 Dec 2026 through POST /api/ask (ASK_EXPLAIN=on, no model key, meaning index built on batches
+# 24 to 32 joined, with batch 31; main's code before #2951). "right": the reply carries the row's or term's own answer; "right, other way": another
+# FinLit surface answers it rightly, on reading; rows marked (batch 34) are in #2953 and were not in the tree measured.
+# main: 44 right (strict), 2 right other way, 46 on reading; 54 not right. #2951 (45e7ecc9b), same tree and reading: 38 strict, 40 on reading.
+# Columns: n | question | row or term it should reach | main's reply.
+
+1 | why does a company report two sets of results standalone and consolidated | Glossary "Consolidated and standalone results" | not right
+2 | what is a one time loss in quarterly results | B100 "Why do one-time gains matter when reading results?" | not right
+3 | how do i know if a company's sales growth is real | B100 "How can I tell if a company's profits are not real?" | not right
+4 | what is deferred tax in a balance sheet | Glossary "Deferred tax asset" | not right
+5 | why would a company's debt go up even when it is profitable | B100 "What does rising debt with flat profit mean?" | right
+6 | what is the difference between short term and long term debt | Glossary "Short-term borrowings" | right
+7 | what does it mean when a company's inventory keeps rising | Glossary "Inventory turnover" | not right
+8 | what does capex mean in an annual report | B100 "What is the difference between capital expenditure and operating expenditure?" | not right
+9 | why do analysts look at return on capital employed | Glossary "Return on capital employed (ROCE)" | not right
+10 | what are reserves and surplus in a balance sheet | Glossary "Reserves and surplus" | right
+11 | why does a company keep cash in fixed deposits | B78 "Is a big cash reserve good for a company?" | not right
+12 | what does a negative net worth mean for a company | B100 "What does negative net worth mean for a company?" | right
+13 | why do some companies trade at very high pe ratios | B100 "Is a high P/E bad?" | right
+14 | what does operating leverage mean | B78 "Why does a company's profit rise and fall faster than its sales?" | right, other way: Glossary "Operating leverage"
+15 | what does it mean when promoters sell their stake | B93 "What does it mean when promoters reduce their stake?" | right
+16 | why does a company buy back its own shares | B93 "What is a stock buyback, and why do companies do it?" | right
+17 | what is a demerger | B93 "What happens to shareholders in a demerger?" | right, other way: Glossary "Demerger"
+18 | what happens to shareholders in a merger | B93 "What happens to shareholders in a merger?" | right
+19 | what is delisting of a company | B93 "What happens to my shares if the company delists?" | right
+20 | what is a stock split and does it change my holding value | B93 "What does the bonus issue or stock split mean for my holding?" | not right (answered as a portfolio question)
+21 | what is earnings per share and how is it calculated | Glossary "Earnings per share (EPS)" | right
+22 | what is a concall and why do investors listen to it | Glossary "Earnings call (concall) and transcript" | not right
+23 | what is corporate governance in simple words | B46 "What is corporate governance, and why does it matter to shareholders?" | right
+24 | why do independent directors matter | B46 "What is corporate governance, and why does it matter to shareholders?" | not right
+25 | what is gross npa and net npa | B49 "What is an NPA?" | right
+26 | what is provision coverage ratio | Glossary "Provision coverage ratio" | right
+27 | what drives cement company profits | B64 "What drives the cement sector?" | right
+28 | what drives it companies revenue | B64 "What drives IT companies' profits?" | right
+29 | how do fmcg companies grow sales | B64 "What affects FMCG companies' sales?" | right
+30 | what is arpu in telecom | B64 "What drives telecom companies' business?" | right
+31 | why are bank shares sensitive to interest rates | B42 "What does a rate rise do to share prices?" | not right
+32 | what is a cyclical stock | Glossary "Defensive and cyclical sectors" | right
+33 | how does a weak rupee help it companies | B85 "What does a weak rupee do to IT companies?" | right
+34 | what happens when a futures contract expires | B94 "How long does a futures or options contract last?" | right
+35 | what is time decay in options | B94 "Why does an option lose value every day?" | right
+36 | what is a straddle strategy | B61 "What is a straddle in options?" | right
+37 | what is physical settlement in stock futures | B94 "What happens at F&O expiry?" | right
+38 | what is the expiry day for nifty options | B94 "What happens at F&O expiry?" (or batch 31's weekly-options row) | not right (Glossary expiry, no day given)
+39 | what is put call ratio | Glossary "Put-call ratio (PCR)" | right
+40 | what is a bull put spread | B94 "What is a bull put spread?" (batch 34) | not right
+41 | my company's profit went up but share price fell what does that mean | B98 "Why do some good companies' shares fall after good results?" | not right
+42 | company ka revenue badha par profit kam hua kyu | B100 "Why do margins shrink when sales grow?" (batch 34) | not right
+43 | why did the company's other income jump this quarter | Glossary "Other income" | not right (asked which company)
+44 | is it bad if a company keeps raising money from shareholders | Glossary "Dilution" | not right
+45 | what does it mean when a company changes its auditor suddenly | B46 "Why does it matter when a company's auditor resigns?" | right
+46 | what is the difference between revenue from operations and total income | none held (revenue from operations against total income: its row's heading took the Learn search plac) | not right
+47 | what does finance cost in the profit and loss mean | Glossary "Finance cost" | right
+48 | why is a company's tax rate lower than 25 percent | none held (why a company's tax rate is below 25%: the corporate tax rates are not held as official te) | not right
+49 | what does cash and cash equivalents include | Glossary "Cash and cash equivalents" | right
+50 | why is free cash flow negative for growing companies | B100 "What does negative cash flow mean for a company?" | not right
+51 | what is working capital loan for a company | Glossary "Working capital loan" | right
+52 | why do companies keep a lot of inventory before festivals | B100 "Why do companies build up stock before festivals?" (batch 34) | not right
+53 | what is capacity utilisation | Glossary "Capacity utilisation" | right
+54 | why do companies give bonus shares instead of dividend | B93 "What does the bonus issue or stock split mean for my holding?" | not right (QIP row)
+55 | what happens to share price after bonus issue | B93 "What does the bonus issue or stock split mean for my holding?" | right
+56 | what is a preferential allotment | Glossary "Preferential allotment" | right
+57 | what is the ofs route for selling shares | Glossary "Offer for sale (OFS)" | not right
+58 | what is a scheme of arrangement | none held (a scheme of arrangement: the Companies Act sections are not held, so it is not written) | not right
+59 | what does a company's credit rating outlook negative mean | B46 "What does a credit rating upgrade mean for a company?" | not right
+60 | why do companies issue bonds instead of taking bank loans | B78 "When is a bond cheaper than a bank loan for a company?" (batch 34) | not right
+61 | what are contingent liabilities in a big lawsuit | Glossary "Contingent liability" | right
+62 | what is goodwill impairment and why does it hit profit | Glossary "Goodwill" | right
+63 | what is the difference between depreciation and amortisation | Glossary "Depreciation and amortisation" | right
+64 | what is a segment result in quarterly numbers | Glossary "Segment reporting" | not right
+65 | what is same store sales growth | Glossary "Same-store sales growth" | right
+66 | what is the volume growth vs price growth in fmcg results | B64 "What affects FMCG companies' sales?" | not right
+67 | how do cement companies price their product | B64 "What drives the cement sector?" | not right
+68 | how do airlines report load factor | B64 "How do airlines make money?" | not right
+69 | what is the order book to sales ratio | B100 "What does a company's order book show?" | right
+70 | why do it companies report results in dollar terms | B64 "What is constant currency growth in IT results?" (batch 34) | not right
+71 | what is attrition in it companies | B64 "What is attrition in IT companies?" (batch 34) | not right
+72 | what is deal win tcv in it results | B64 "What is total contract value (TCV) in IT deal wins?" (batch 34) | not right
+73 | what is slippage in bank results | Glossary "Slippage ratio" | not right
+74 | what is loan growth and deposit growth for banks | Glossary "Bank credit growth" | right
+75 | what is aum growth for an nbfc | Glossary "Assets under management (AUM)" | not right
+76 | what is the yield on advances | Glossary "Yield on advances" | right
+77 | what is combined ratio in general insurance | B64 "What is the combined ratio of a general insurer?" (batch 34) | not right
+78 | what is persistency ratio | B64 "What is the persistency ratio of a life insurer?" (batch 34) | not right
+79 | what is a lot size change by nse | B94 "What are the current F&O lot sizes and margin requirements?" | not right (IPO market lot)
+80 | what happens to option price on expiry day | B94 "What happens at F&O expiry?" | right
+81 | can i exit my option before expiry | B94 "What happens at F&O expiry?" | not right
+82 | what is open interest build up long or short | Glossary "Build-up (long build-up, short build-up, short covering, long unwinding)" | not right
+83 | what is short covering in futures | Glossary "Build-up (long build-up, short build-up, short covering, long unwinding)" | right
+84 | what is long unwinding | Glossary "Build-up (long build-up, short build-up, short covering, long unwinding)" | right
+85 | what is a ratio spread in options | B94 "How does a one-by-two option spread work?" (batch 34) | not right
+86 | what is the breakeven of a long call | B94 "What is the breakeven of a bought call option?" (batch 34) | not right
+87 | why does my option lose value even if the stock does not move | B94 "Why does an option lose value every day?" | right
+88 | what is theta decay per day | B94 "Why does an option lose value every day?" | not right
+89 | what does atm iv mean | Glossary "Implied volatility (IV)" | not right
+90 | what is the margin needed to sell a nifty option | B94 "What are the current F&O lot sizes and margin requirements?" | not right
+91 | why did sebi increase f&o contract size | B94 "What changed in SEBI's F&O rules for individual traders, and when do they apply?" | right
+92 | what is intraday position limit for options | B94 "What are SEBI's position limits for index options?" (batch 34) | not right
+93 | how do brokers calculate option selling margin | none held (how option-selling margin is worked out: no held text sets out the margin rule for written) | not right
+94 | can f&o losses be set off against salary | B82 "How are F&O profits taxed?" | not right
+95 | do i need an audit if i trade f&o with losses | B82 "How are F&O profits taxed?" | not right
+96 | why does nifty futures trade at a premium | B94 "What is the futures premium (basis) on the Nifty, and what does it signal?" | right
+97 | what is a hedge ratio | B94 "How much of a portfolio does a hedge cover?" (batch 34) | not right
+98 | how to hedge a stock portfolio with nifty puts | B94 "How can a put option or futures protect shares I own?" | not right
+99 | what is a naked option | B61 "What is the risk for an option seller?" | not right
+100 | what is pcr above 1 meaning | Glossary "Put-call ratio (PCR)" | not right

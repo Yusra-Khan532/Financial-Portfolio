@@ -1,0 +1,106 @@
+# A fourth strict fresh 100 in C2's field (companies, accounts, sectors, F&O), written 30 Dec 2026 as members type them, each under 0.9 from
+# all 650 earlier questions (the three fresh 100s and the coverage 250), then scored with finlit/ask/meaning.py on an index of batches 24 to 32
+# joined (with batch 31; before WRITER's new matching rules), counted before any fitting and read by hand.
+# Columns: n | question | best score | best row or Glossary term | reading. Right 50 (39 strict, 11 borderline, named); misses 50:
+# right row but low score (under 0.86) 19; wrong lead 14; writable 15; no text 2.
+
+1 | why does a company report two sets of results standalone and consolidated | 0.878 | g:consolidated-and-standalone-results:What is Consolidated and standalone results? (0.878) | right
+2 | what is a one time loss in quarterly results | 0.856 | a:B100:Why do one-time gains matter when reading results? (0.856) | right row, low score (B100 one-time gains row answers it)
+3 | how do i know if a company's sales growth is real | 0.903 | a:B100:How can I tell if a company's profits are not real? (0.903) | right (borderline: the profits-not-real row covers sales booked but not paid)
+4 | what is deferred tax in a balance sheet | 0.882 | g:deferred-tax-asset:What is Deferred tax asset? (0.882) | right (borderline: Glossary deferred tax asset)
+5 | why would a company's debt go up even when it is profitable | 0.924 | a:B100:What does rising debt with flat profit mean? (0.924) | wrong lead (rising-debt-with-flat-profit row; B78 'Why do companies take on debt?' answers why a profitable company borrows)
+6 | what is the difference between short term and long term debt | 0.854 | g:short-term-borrowings:What is Short-term borrowings? (0.854) | right row, low score (Glossary short-term borrowings)
+7 | what does it mean when a company's inventory keeps rising | 0.799 | g:inventory-stock:What is Inventory (stock)? (0.799) | right row, low score (Glossary inventory; rising stock against sales is in the inventory turnover term)
+8 | what does capex mean in an annual report | 0.836 | a:B100:What is the difference between capital expenditure and operating expenditure? (0.836) | right row, low score (B100 capex against opex row)
+9 | why do analysts look at return on capital employed | 0.829 | g:return-on-capital-employed-roce:What is Return on capital employed (ROCE)? (0.829) | right row, low score (Glossary ROCE)
+10 | what are reserves and surplus in a balance sheet | 0.923 | g:reserves-and-surplus:What is Reserves and surplus? (0.923) | right
+11 | why does a company keep cash in fixed deposits | 0.889 | a:B100:Why does a company need cash? (0.889) | wrong lead (cash-need row; B78 'Is a big cash reserve good for a company?' answers it)
+12 | what does a negative net worth mean for a company | 0.991 | a:B100:What does negative net worth mean for a company? (0.991) | right
+13 | why do some companies trade at very high pe ratios | 0.874 | a:B100:Is a high P/E bad? (0.874) | right
+14 | what does operating leverage mean | 0.982 | a:B78:Why does a company's profit rise and fall faster than its sales? (0.982) | right
+15 | what does it mean when promoters sell their stake | 0.928 | a:B93:What does it mean when promoters reduce their stake? (0.928) | right
+16 | why does a company buy back its own shares | 0.984 | a:B93:What is a stock buyback, and why do companies do it? (0.984) | right
+17 | what is a demerger | 0.996 | a:B93:What happens to shareholders in a demerger? (0.996) | right
+18 | what happens to shareholders in a merger | 0.990 | a:B93:What happens to shareholders in a merger? (0.990) | right
+19 | what is delisting of a company | 0.874 | g:going-private-transaction:What is Going-private transaction? (0.874) | wrong lead (Glossary going-private transaction; B93 'What happens to my shares if the company delists?' (0.854) answers it)
+20 | what is a stock split and does it change my holding value | 0.971 | a:B93:What does the bonus issue or stock split mean for my holding? (0.971) | right
+21 | what is earnings per share and how is it calculated | 0.950 | g:earnings-per-share-eps:What is Earnings per share (EPS)? (0.950) | right
+22 | what is a concall and why do investors listen to it | 0.827 | g:earnings-call-concall-and-transcript:What is Earnings call (concall) and transcript? (0.827) | right row, low score (Glossary earnings call (concall))
+23 | what is corporate governance in simple words | 0.959 | a:B46:What is corporate governance, and why does it matter to shareholders? (0.959) | right
+24 | why do independent directors matter | 0.846 | a:B46:How many independent directors must a listed company have? (0.846) | right row, low score (B46 independent directors rows)
+25 | what is gross npa and net npa | 1.000 | a:B49:What is an NPA? (1.000) | right
+26 | what is provision coverage ratio | 0.997 | g:provision-coverage-ratio:What is Provision coverage ratio? (0.997) | right
+27 | what drives cement company profits | 0.912 | a:B64:What drives the cement sector? (0.912) | right
+28 | what drives it companies revenue | 0.913 | a:B64:What drives IT companies' profits? (0.913) | right
+29 | how do fmcg companies grow sales | 0.881 | a:B64:What affects FMCG companies' sales? (0.881) | right
+30 | what is arpu in telecom | 0.945 | a:B64:What drives telecom companies' business? (0.945) | right (borderline: telecom sector row; Glossary ARPU second)
+31 | why are bank shares sensitive to interest rates | 0.826 | a:B42:What does a rate rise do to share prices? (0.826) | right row, low score (B42 rate rise and share prices)
+32 | what is a cyclical stock | 0.991 | g:defensive-and-cyclical-sectors:What is Defensive and cyclical sectors? (0.991) | right
+33 | how does a weak rupee help it companies | 0.999 | a:B85:What does a weak rupee do to IT companies? (0.999) | right
+34 | what happens when a futures contract expires | 0.926 | a:B94:How long does a futures or options contract last? (0.926) | right (borderline: contract-life row; B94 expiry row (0.918) second)
+35 | what is time decay in options | 0.998 | a:B94:Why does an option lose value every day? (0.998) | right
+36 | what is a straddle strategy | 0.947 | a:B61:What is a straddle in options? (0.947) | right
+37 | what is physical settlement in stock futures | 0.878 | a:B94:What happens at F&O expiry? (0.878) | right (borderline: B94 expiry row describes settlement)
+38 | what is the expiry day for nifty options | 0.899 | a:B94:Which has weekly options on NSE, Nifty or Bank Nifty? (0.899) | right
+39 | what is put call ratio | 0.982 | g:put-call-ratio-pcr:What is Put-call ratio (PCR)? (0.982) | right
+40 | what is a bull put spread | 0.874 | a:B94:What is a bear put spread? (0.874) | writable (bear put spread row leads; a bull put spread (credit) row can be written from arithmetic)
+41 | my company's profit went up but share price fell what does that mean | 0.865 | a:B100:Why can a company's profit rise while its cash falls? (0.865) | wrong lead (profit-rise-cash-fall row; B98 'Why do some good companies' shares fall after good results?' (0.841) answers it)
+42 | company ka revenue badha par profit kam hua kyu | 0.887 | a:B100:Why can a company's profit rise while its cash falls? (0.887) | writable (profit-rise-cash-fall row leads; no row on revenue up and profit down (margins), writable from arithmetic)
+43 | why did the company's other income jump this quarter | 0.800 | a:B100:Why did a company's tax bill go up? (0.800) | wrong lead (tax-bill row leads; Glossary 'Other income' answers it)
+44 | is it bad if a company keeps raising money from shareholders | 0.814 | a:B93:What happens to my shares if the company delists? (0.814) | wrong lead (delisting row leads; Glossary 'Dilution' answers it)
+45 | what does it mean when a company changes its auditor suddenly | 0.867 | a:B46:Why does it matter when a company's auditor resigns? (0.867) | right
+46 | what is the difference between revenue from operations and total income | 0.844 | g:net-sales:What is Net sales? (0.844) | writable (Glossary net sales leads; no row on revenue from operations against total income (other income), writable)
+47 | what does finance cost in the profit and loss mean | 0.835 | g:interest-coverage-ratio:What is Interest coverage ratio? (0.835) | wrong lead (Glossary interest coverage leads; Glossary 'Finance cost' (0.824) answers it)
+48 | why is a company's tax rate lower than 25 percent | 0.826 | a:B100:Why did a company's tax bill go up? (0.826) | no text (why a company's tax rate is below 25%: the corporate tax rates are not held as official text)
+49 | what does cash and cash equivalents include | 0.954 | g:cash-and-cash-equivalents:What is Cash and cash equivalents? (0.954) | right
+50 | why is free cash flow negative for growing companies | 0.878 | a:B100:What does negative cash flow mean for a company? (0.878) | right (borderline: negative cash flow row)
+51 | what is working capital loan for a company | 0.939 | g:working-capital-loan:What is Working capital loan? (0.939) | right
+52 | why do companies keep a lot of inventory before festivals | 0.720 | a:B100:What does a company's order book show? (0.720) | writable (no row on stock built before festivals; writable as seasonal working capital)
+53 | what is capacity utilisation | 0.992 | g:capacity-utilisation:What is Capacity utilisation? (0.992) | right
+54 | why do companies give bonus shares instead of dividend | 0.914 | a:B93:What does the bonus issue or stock split mean for my holding? (0.914) | right (borderline: bonus row says what a bonus does, not why instead of a dividend)
+55 | what happens to share price after bonus issue | 0.938 | a:B93:What does the bonus issue or stock split mean for my holding? (0.938) | right
+56 | what is a preferential allotment | 0.992 | g:preferential-allotment:What is Preferential allotment? (0.992) | right
+57 | what is the ofs route for selling shares | 0.797 | g:offer-for-sale-ofs:What is Offer for sale (OFS)? (0.797) | right row, low score (Glossary OFS)
+58 | what is a scheme of arrangement | 0.820 | g:fund-category-sebi-scheme-category:What is Fund category (SEBI scheme category)? (0.820) | no text (scheme of arrangement: the Companies Act sections are not held)
+59 | what does a company's credit rating outlook negative mean | 0.827 | a:B92:What does a credit rating downgrade from AA to A mean for a bond? (0.827) | wrong lead (bond downgrade row leads; B46 credit rating upgrade row (batch 32) explains the outlook)
+60 | why do companies issue bonds instead of taking bank loans | 0.839 | a:B78:Why do companies take on debt? (0.839) | writable (why companies take on debt leads; bonds against bank loans can be written)
+61 | what are contingent liabilities in a big lawsuit | 0.884 | g:contingent-liability:What is Contingent liability? (0.884) | right
+62 | what is goodwill impairment and why does it hit profit | 0.777 | g:goodwill:What is Goodwill? (0.777) | right row, low score (Glossary goodwill)
+63 | what is the difference between depreciation and amortisation | 0.944 | g:depreciation-and-amortisation:What is Depreciation and amortisation? (0.944) | right
+64 | what is a segment result in quarterly numbers | 0.833 | g:quarterly-results:What is Quarterly results? (0.833) | wrong lead (Glossary quarterly results leads; Glossary 'Segment reporting' answers it)
+65 | what is same store sales growth | 0.971 | g:same-store-sales-growth:What is Same-store sales growth? (0.971) | right
+66 | what is the volume growth vs price growth in fmcg results | 0.893 | a:B64:What affects FMCG companies' sales? (0.893) | right (borderline: FMCG sales row)
+67 | how do cement companies price their product | 0.835 | a:B64:What drives the cement sector? (0.835) | right row, low score (B64 cement row)
+68 | how do airlines report load factor | 0.749 | a:B64:What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand? (0.749) | wrong lead (high-frequency indicators row leads; B64 airline row (how full the planes fly) answers it at 0.722)
+69 | what is the order book to sales ratio | 0.902 | a:B100:What does a company's order book show? (0.902) | right (borderline: order book row)
+70 | why do it companies report results in dollar terms | 0.831 | a:B85:What does a weak rupee do to IT companies? (0.831) | writable (weak rupee IT row leads; why IT companies report in dollars can be written)
+71 | what is attrition in it companies | 0.822 | g:churn-rate:What is Churn rate? (0.822) | writable (Glossary churn leads; attrition in IT services can be written)
+72 | what is deal win tcv in it results | 0.718 | g:win-rate:What is Win rate? (0.718) | writable (no row or term for deal wins (total contract value); writable as a definition)
+73 | what is slippage in bank results | 0.840 | g:slippage-ratio:What is Slippage ratio? (0.840) | right row, low score (Glossary slippage ratio)
+74 | what is loan growth and deposit growth for banks | 0.864 | g:bank-credit-growth:What is Bank credit growth? (0.864) | right (borderline: Glossary bank credit growth)
+75 | what is aum growth for an nbfc | 0.801 | g:assets-under-management-aum:What is Assets under management (AUM)? (0.801) | right row, low score (Glossary AUM)
+76 | what is the yield on advances | 0.973 | g:yield-on-advances:What is Yield on advances? (0.973) | right
+77 | what is combined ratio in general insurance | 0.810 | g:interest-coverage-ratio:What is Interest coverage ratio? (0.810) | writable (no row or term for the combined ratio of general insurers; writable as a definition with arithmetic)
+78 | what is persistency ratio | 0.791 | g:retention-ratio-profit-retained:What is Retention ratio (profit retained)? (0.791) | writable (no row or term for the persistency ratio of life insurers; writable as a definition)
+79 | what is a lot size change by nse | 0.779 | a:B94:What is a lot size in futures and options? (0.779) | right row, low score (B94 lot size row)
+80 | what happens to option price on expiry day | 0.930 | a:B94:What happens at F&O expiry? (0.930) | right
+81 | can i exit my option before expiry | 0.881 | a:B94:What happens at F&O expiry? (0.881) | right (borderline: B94 expiry row)
+82 | what is open interest build up long or short | 0.833 | g:open-interest-oi:What is Open interest (OI)? (0.833) | wrong lead (Glossary open interest leads; Glossary build-up term answers it)
+83 | what is short covering in futures | 0.869 | g:build-up-long-build-up-short-build-up-short-covering-long-unwinding:What is Build-up (long build-up, short build-up, short covering, long unwinding)? (0.869) | right
+84 | what is long unwinding | 0.996 | g:build-up-long-build-up-short-build-up-short-covering-long-unwinding:What is Build-up (long build-up, short build-up, short covering, long unwinding)? (0.996) | right
+85 | what is a ratio spread in options | 0.823 | g:put-call-ratio-pcr:What is Put-call ratio (PCR)? (0.823) | writable (Glossary PCR leads; a ratio spread row can be written from arithmetic)
+86 | what is the breakeven of a long call | 0.805 | a:B94:Calculate the payoff of a bull call spread at expiry. (0.805) | writable (bull call spread payoff leads; a long call's breakeven can be written from the F&O Academy's payoff lesson)
+87 | why does my option lose value even if the stock does not move | 0.891 | a:B94:Why does an option lose value every day? (0.891) | right
+88 | what is theta decay per day | 0.841 | a:B94:Why does an option lose value every day? (0.841) | right row, low score (B94 option-loses-value row)
+89 | what does atm iv mean | 0.811 | g:in-the-money-at-the-money-and-out-of-the-money:What is In the money, at the money and out of the money? (0.811) | wrong lead (Glossary moneyness leads; Glossary implied volatility answers it)
+90 | what is the margin needed to sell a nifty option | 0.827 | a:B94:What are the current F&O lot sizes and margin requirements? (0.827) | right row, low score (B94 lot sizes and margin row)
+91 | why did sebi increase f&o contract size | 0.904 | a:B94:What changed in SEBI's F&O rules for individual traders, and when do they apply? (0.904) | right
+92 | what is intraday position limit for options | 0.816 | a:B94:What are SEBI's intraday peak margin checks? (0.816) | writable (peak margin row leads; intraday position limits can be written from the F&O Academy's position-limits lesson)
+93 | how do brokers calculate option selling margin | 0.813 | a:B94:Can losses on a futures trade exceed the margin paid? (0.813) | writable (losses-exceed-margin row leads; option-selling margin (SPAN and exposure) can be written from the Academy)
+94 | can f&o losses be set off against salary | 0.867 | a:B61:Why do most individual traders lose money in F&O? (0.867) | wrong lead (traders-lose-money row leads; B82 F&O tax row says business loss is not set off against salary)
+95 | do i need an audit if i trade f&o with losses | 0.815 | a:B61:Why do most individual traders lose money in F&O? (0.815) | wrong lead (traders-lose-money row leads; B82 F&O tax row says books or an audit can apply)
+96 | why does nifty futures trade at a premium | 0.911 | a:B94:What is the futures premium (basis) on the Nifty, and what does it signal? (0.911) | right
+97 | what is a hedge ratio | 0.820 | g:valuation-multiple:What is Valuation multiple? (0.820) | writable (no row on a hedge ratio; writable from arithmetic)
+98 | how to hedge a stock portfolio with nifty puts | 0.843 | a:B94:How can a put option or futures protect shares I own? (0.843) | right row, low score (B94 put-or-futures protection row)
+99 | what is a naked option | 0.782 | a:B61:What is the risk for an option seller? (0.782) | right row, low score (B61 option seller risk row)
+100 | what is pcr above 1 meaning | 0.812 | g:put-call-ratio-pcr:What is Put-call ratio (PCR)? (0.812) | right row, low score (Glossary PCR)
