@@ -1,0 +1,102 @@
+# AI-CONTENT's second fresh 100, 30 Dec 2026: questions written before reading any row, sent through FinLit AI's meaning search on batch 26
+# (question | where the top match is | its score | the top match | strict reading). 75 right, 14 borderline, 8 wrong, 3 not held.
+1 | how much money do i need to start a sip | asked_as B91 | 0.934 | What is the minimum amount for a SIP? | right
+2 | can i stop my sip anytime | asked_as B91 | 0.992 | Can I stop my SIP anytime? | right
+3 | what happens if i miss a sip payment | asked_as B91 | 0.920 | What happens if I miss a SIP instalment? | right
+4 | is sip better than fd for 5 years | glossary xirr | 0.839 | What is XIRR? | wrong
+5 | how are mutual fund returns calculated | asked_as B91 | 0.858 | How are mutual funds taxed? | wrong
+6 | what is cagr in mutual funds | asked_as glossary | 0.951 | CAGR (compound annual growth rate) | right
+7 | what is xirr | glossary xirr | 0.997 | What is XIRR? | right
+8 | what is a large cap fund | asked_as B91 | 0.997 | What do large cap, mid cap and smaller company mutual funds invest in? | right
+9 | what is a flexi cap fund | asked_as B91 | 0.994 | What are multi cap and flexi cap funds? | right
+10 | what is a small cap fund and is it risky | asked_as B99 | 0.925 | What are the risks of small caps? | right
+11 | can mutual funds give negative returns | asked_as B92 | 0.901 | Can I lose money in a debt fund? | borderline
+12 | who manages my money in a mutual fund | asked_as glossary | 0.946 | Mutual fund | right
+13 | what is an amc | glossary fund-house-amc | 0.977 | What is Fund house (AMC)? | right
+14 | are mutual funds safe if the amc shuts down | asked_as B91 | 0.963 | What happens to my mutual fund if the fund house shuts down? | right
+15 | what is a regular plan | asked_as B91 | 0.999 | What is the difference between direct and regular plans? | right
+16 | direct vs regular mutual fund difference | asked_as B91 | 0.985 | What is the difference between direct and regular plans? | right
+17 | what is the lock in period for elss | asked_as B91 | 0.984 | What is the lock-in for ELSS funds? | right
+18 | what is a tax saving mutual fund | asked_as B91 | 0.885 | How are mutual funds taxed? | borderline
+19 | how is a debt fund taxed | asked_as B91 | 0.931 | How are mutual funds taxed? | right
+20 | what is a gilt fund | glossary debt-fund | 0.987 | What is Debt fund? | borderline
+21 | what is an etf and how is it different from index fund | asked_as B91 | 0.935 | How are ETFs different from mutual funds? | right
+22 | can i buy an etf without demat | asked_as B98 | 0.889 | How do I buy my first share: demat, trading account and broker? | borderline
+23 | what is a fund of funds | glossary fund-of-funds-fof | 0.987 | What is Fund of funds (FoF)? | right
+24 | what is idcw in mutual fund | asked_as B91 | 1.005 | What is the difference between growth and IDCW options? | right
+25 | growth or idcw option difference | asked_as B91 | 0.967 | What is the difference between growth and IDCW options? | right
+26 | how do i check my mutual fund statement | asked_as B91 | 0.883 | How do I choose a mutual fund, and what should I compare? | wrong
+27 | what is a folio number | glossary folio | 0.997 | What is Folio? | right
+28 | what is kyc for mutual funds | asked_as glossary | 0.972 | KYC (know your customer) | right
+29 | how long does it take to open a demat account | asked_as B98 | 0.875 | How do I transfer shares from one demat account to another? | not held
+30 | can i have two demat accounts | asked_as glossary | 0.869 | Demat account | borderline
+31 | what is a dp id | asked_as B98 | 0.997 | What is a DP ID and client ID? | right
+32 | what are brokerage charges | asked_as glossary | 0.952 | Trading charges (brokerage, STT, stamp duty and others) | right
+33 | what is a market order | asked_as B98 | 0.993 | What is a market order, and what is a limit order? | right
+34 | what is a limit order | asked_as B98 | 0.998 | What is a market order, and what is a limit order? | right
+35 | why did my order not execute | asked_as B98 | 0.967 | Why didn't my order get executed? | right
+36 | what is upper circuit | glossary circuit-limit | 0.992 | What is Circuit limit? | right
+37 | what is pre open session | asked_as B98 | 0.933 | When is the Indian share market open for trading? | right
+38 | what are market timings in india | asked_as B98 | 0.987 | When is the Indian share market open for trading? | right
+39 | what is a stock exchange holiday | asked_as B98 | 0.880 | Can I trade shares on a Saturday or a market holiday? | right
+40 | what is a share | asked_as B98 | 0.989 | What is a share, and what do I own when I buy one? | right
+41 | why do share prices change every second | asked_as B100 | 0.855 | Why do shares jump or fall on results day? | wrong
+42 | what is a stock market index | asked_as glossary | 0.940 | Index | right
+43 | how is nifty calculated | asked_as B98 | 0.832 | What are the Nifty 50 and the Sensex? | borderline
+44 | what is face value of a share | asked_as B100 | 0.998 | What is face value, and why does it differ from the share price? | right
+45 | what is a rights issue | glossary rights-issue | 0.983 | What is Rights issue? | right
+46 | what is a buyback of shares | asked_as B93 | 0.933 | What is a stock buyback, and why do companies do it? | right
+47 | what is record date | glossary record-date | 0.991 | What is Record date? | right
+48 | how do i get dividend in my bank account | asked_as B93 | 0.986 | Why didn't my dividend arrive in my bank account? | right
+49 | what is dividend yield | glossary dividend-yield | 0.989 | What is Dividend yield? | right
+50 | what is an sme ipo | glossary sme-ipo | 0.991 | What is SME IPO? | right
+51 | what is listing gain | glossary listing-date-and-listing-gain | 0.995 | What is Listing date and listing gain? | right
+52 | what is oversubscription in ipo | glossary oversubscription-and-undersubscription | 0.885 | What is Oversubscription and undersubscription? | right
+53 | what is anchor investor | glossary anchor-investor | 0.995 | What is Anchor investor? | right
+54 | what is a ofs offer for sale | glossary offer-for-sale-ofs | 0.954 | What is Offer for sale (OFS)? | right
+55 | what is ltcg exemption limit | asked_as B82 | 0.807 | What is long-term capital gains tax on shares? | borderline
+56 | how is stcg calculated on shares | asked_as B82 | 0.855 | What is long-term capital gains tax on shares? | borderline
+57 | do i pay tax if i sell shares at a loss | asked_as B82 | 0.977 | Is tax due on shares sold at a loss? | right
+58 | what is tax harvesting | asked_as B82 | 0.921 | What is tax-loss harvesting, and is it allowed in India? | right
+59 | how is interest on savings account taxed | asked_as B82 | 0.887 | How are dividends, interest and F&O profits taxed? | right
+60 | what is tds on fd | asked_as glossary | 0.876 | TDS (tax deducted at source) | right
+61 | what is section 80c | asked_as glossary | 0.851 | Tax deduction | borderline
+62 | old vs new tax regime which is better | asked_as B82 | 0.977 | Old or new tax regime: which is better for my salary and deductions? | right
+63 | what is real interest rate | glossary real-interest-rate | 0.992 | What is Real interest rate? | right
+64 | what is cpi inflation | glossary cpi-and-wpi-consumer-and-wholesale-price-indices | 0.992 | What is CPI and WPI (consumer and wholesale price indices)? | right
+65 | why does inflation reduce my savings | asked_as B90 | 0.962 | What is inflation, and why does it eat into savings? | right
+66 | what is rbi monetary policy | glossary monetary-policy-committee-mpc | 0.934 | What is Monetary Policy Committee (MPC)? | right
+67 | what is reverse repo rate | glossary reverse-repo-rate | 1.002 | What is Reverse repo rate? | right
+68 | what is crr | glossary cash-reserve-ratio-crr | 0.993 | What is Cash reserve ratio (CRR)? | right
+69 | what happens when rbi cuts repo rate | asked_as B90 | 0.874 | How does a floating home-loan rate change when the repo rate moves? | borderline
+70 | why do fd rates go down | asked_as B49 | 0.840 | Why do smaller banks often pay higher FD rates? | wrong
+71 | what is a floating rate bond | glossary floating-rate-bond | 0.982 | What is Floating-rate bond? | right
+72 | what is credit rating of a bond | asked_as B46 | 0.943 | What does a credit rating agency do? | right
+73 | what is a bond coupon | asked_as B92 | 0.975 | What is the coupon of a bond? | right
+74 | what is yield to maturity | glossary yield-to-maturity-ytm | 0.992 | What is Yield to maturity (YTM)? | right
+75 | what is rbi retail direct | asked_as B43 | 0.903 | Is there a fee for RBI Retail Direct? | borderline
+76 | what are t bills | glossary treasury-bill-t-bill | 0.929 | What is Treasury bill (T-bill)? | right
+77 | what is a tax free bond | asked_as B92 | 0.811 | Are government bonds safer than company bonds? | wrong
+78 | what is sgb interest rate | asked_as B58 | 0.988 | What is a sovereign gold bond? | right
+79 | how is gold etf taxed | asked_as glossary | 0.896 | Gold ETF and silver ETF | borderline
+80 | digital gold vs gold etf | asked_as B58 | 0.939 | What is digital gold? | right
+81 | why does gold rise in a crisis | asked_as B58 | 0.991 | Why does gold rise during wars and scares? | right
+82 | why is the rupee weak against the dollar | asked_as B87 | 0.882 | Why is a rise in rupees per dollar a fall in the rupee? | borderline
+83 | what happens if the rupee falls | asked_as B87 | 0.890 | What drags the rupee down? | right
+84 | what is a trade deficit | asked_as B80 | 0.825 | What does an oil surplus or deficit mean? | wrong
+85 | what is gdp growth rate | glossary gross-domestic-product-gdp | 0.938 | What is Gross domestic product (GDP)? | right
+86 | what is a fiscal deficit and why does it matter | glossary fiscal-deficit | 0.912 | What is Fiscal deficit? | right
+87 | what is a recession and how does it affect stocks | asked_as B72 | 0.870 | What is a recession, and is India in one? | right
+88 | how does crude oil affect the rupee | asked_as B87 | 0.968 | Why does the rupee fall when crude oil prices rise? | right
+89 | why do fpi sell in indian markets | asked_as B58 | 0.833 | What is the FPI framework, and what are the investment limits per inve | wrong
+90 | what is a ponzi scheme | glossary open-interest-oi | 0.720 | What is Open interest (OI)? | not held
+91 | how do i avoid investment fraud | asked_as B84 | 0.870 | Where do I report a fake stock tip or investment scheme? | borderline
+92 | where do people keep an emergency fund | asked_as B99 | 0.950 | What is an emergency fund, and how big should it be? | right
+93 | how much insurance do i need | asked_as B69 | 0.920 | How much term life cover do I need? | right
+94 | what is the rule of 72 | asked_as B90 | 0.992 | Use the rule of 72: how long does money take to double at 9%? | right
+95 | how do i plan for retirement | asked_as B99 | 0.989 | How do I plan for a goal like retirement or a child's education? | right
+96 | what is asset allocation by age | asked_as B63 | 0.891 | How much of my money should be in equity at age 30, 45 and 60? | right
+97 | how often should i rebalance my portfolio | asked_as B91 | 0.924 | How often should I rebalance, and what does it cost in tax? | right
+98 | what is the difference between saving and investing | asked_as B99 | 0.996 | What is the difference between saving and investing? | right
+99 | what is risk tolerance | glossary risk-tolerance | 0.995 | What is Risk tolerance? | right
+100 | what is the difference between nps tier 1 and tier 2 | asked_as B98 | 0.744 | What is the difference between NSE and BSE? | not held

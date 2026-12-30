@@ -1,0 +1,798 @@
+{
+ "rows": [
+  {
+   "id": "BCR-006",
+   "home": "B100",
+   "q": "How can I tell if a company pays its suppliers on time?",
+   "alt": [
+    "How do I check if a company pays its bills on time?",
+    "How do I know if a company delays paying suppliers?",
+    "What are payable days?"
+   ],
+   "facts": [
+    "about 61 days",
+    "trade payables divided by",
+    "bargaining power"
+   ],
+   "first": "Whether a company pays its suppliers on time shows in its payable days, its trade payables divided by its yearly purchases or cost of goods, times 365: a figure rising year after year means it is taking longer to pay."
+  },
+  {
+   "id": "BCR-015",
+   "home": "B100",
+   "q": "How often do Indian companies pay dividends?",
+   "alt": [
+    "How many dividends does a company pay in a year?",
+    "Do companies pay dividends more than once a year?",
+    "How many times is a dividend paid in a year?"
+   ],
+   "facts": [
+    "dividend distribution policy",
+    "top 1,000",
+    "per share"
+   ],
+   "first": "Indian companies differ in how many dividends they pay in a year: the board can declare one or more interim dividends during the year as well as propose a final one, so the number of payments differs from company to company."
+  },
+  {
+   "id": "BCR-021",
+   "home": "B100",
+   "q": "Why do some companies have no P/E?",
+   "alt": [
+    "Why do some loss-making companies have no P/E?",
+    "Why can some companies have no P/E at all?",
+    "Why is there no P/E for some companies?"
+   ],
+   "facts": [
+    "over the last twelve months",
+    "price-to-sales",
+    "no P/E"
+   ],
+   "first": "Some companies have no P/E because they made a loss over the last twelve months: dividing the share price by a loss per share gives a negative figure with no meaning, so most sites leave it blank."
+  },
+  {
+   "id": "BCR-037",
+   "home": "B100",
+   "q": "How do I read an annual report quickly?",
+   "alt": [
+    "How do I read an annual report?",
+    "What should I read first in an annual report?",
+    "Which parts of an annual report matter most?"
+   ],
+   "facts": [
+    "management discussion and analysis",
+    "auditor's report",
+    "top 1,000"
+   ],
+   "first": "An annual report is read quickly by going to five parts in turn: the management discussion and analysis, the directors' report, the auditor's report, the financial statements with their cash flow statement, and the notes on related parties and contingent liabilities."
+  },
+  {
+   "id": "BCR-038",
+   "home": "B100",
+   "q": "What does the directors' report in an annual report cover?",
+   "alt": [
+    "What is a directors' report in an annual report?",
+    "What does a directors' report contain?",
+    "Why read the directors' report in an annual report?"
+   ],
+   "facts": [
+    "management discussion and analysis",
+    "opportunities and threats",
+    "internal controls"
+   ],
+   "first": "The directors' report covers the board's own account to shareholders of the year's business, results, dividend and main events, and sits in the annual report alongside the management discussion and analysis."
+  },
+  {
+   "id": "BCR-040",
+   "home": "B46",
+   "q": "What is a company's annual general meeting for?",
+   "alt": [
+    "What is an annual general meeting?",
+    "What happens at a company's annual general meeting?",
+    "Why does a company have an annual general meeting?"
+   ],
+   "facts": [
+    "vote electronically",
+    "audit committee",
+    "without attending"
+   ],
+   "first": "A company's annual general meeting is where shareholders can vote on the year's main resolutions, such as appointing the auditors, and question the board on the year; the chair of the audit committee must attend to answer their queries."
+  },
+  {
+   "id": "BCR-048",
+   "home": "B44",
+   "q": "What does a SEBI order against a company mean?",
+   "alt": [
+    "What is a SEBI order?",
+    "What can a SEBI order against a company do?",
+    "Why does SEBI pass an order against a company?"
+   ],
+   "facts": [
+    "debarment",
+    "the effect on the business",
+    "settle the case"
+   ],
+   "first": "A SEBI order against a company is a ruling by the market regulator after it looks into a possible breach of its rules: it can fine, suspend, bar the company or its people from the market, or settle the case."
+  },
+  {
+   "id": "BCR-049",
+   "home": "B44",
+   "q": "What does it mean if a company is under investigation?",
+   "alt": [
+    "What happens when an authority investigates a listed company?",
+    "Does an investigation mean a company did wrong?",
+    "Is a company under investigation guilty?"
+   ],
+   "facts": [
+    "search or seizure",
+    "forensic audit",
+    "not yet a finding"
+   ],
+   "first": "A company under investigation is being examined by an authority, such as SEBI, the tax authorities or the government under company law, over a possible breach; it is not yet a finding that anything was wrong."
+  },
+  {
+   "id": "BCR-054",
+   "home": "B64",
+   "q": "What shapes the outlook for the IT sector?",
+   "alt": [
+    "What is the IT sector's outlook?",
+    "How is the outlook for the IT sector shaped?",
+    "What decides the IT sector's outlook?"
+   ],
+   "facts": [
+    "the rupee against the dollar",
+    "Sector Pulse",
+    "automation"
+   ],
+   "first": "The outlook for India's IT services sector is shaped mainly by technology spending in the US and Europe, where most of its clients are, the rupee against the dollar, and the pace at which work moves to automation and new technologies."
+  },
+  {
+   "id": "BCR-062",
+   "home": "B100",
+   "q": "What does adding capacity mean for a company?",
+   "alt": [
+    "What does capacity expansion mean for a company?",
+    "What does capacity expansion mean?",
+    "Why do companies expand capacity?"
+   ],
+   "facts": [
+    "capital expenditure",
+    "Capacity utilisation",
+    "adds depreciation"
+   ],
+   "first": "Adding capacity means a company is raising how much it can make or serve, with new plants, production lines, stores or offices, so that it can supply more once demand is there."
+  },
+  {
+   "id": "BCR-066",
+   "home": "B100",
+   "q": "Why do companies acquire other companies?",
+   "alt": [
+    "Why do companies acquire others?",
+    "What do companies gain by acquiring other companies?",
+    "Why would companies acquire other companies?"
+   ],
+   "facts": [
+    "goodwill",
+    "the buyer's own shares",
+    "fit badly"
+   ],
+   "first": "Companies acquire other companies to grow faster than they could on their own, to enter a new product, market or region, to gain technology, brands or customers, or to cut costs by combining the two."
+  },
+  {
+   "id": "BCR-069",
+   "home": "B94",
+   "q": "How does someone start trading options in India?",
+   "alt": [
+    "How does a beginner start trading options in India?",
+    "What is needed to start option trading?",
+    "How do I start trading options?"
+   ],
+   "facts": [
+    "futures and options segment",
+    "a lot of the option",
+    "F&O Academy"
+   ],
+   "first": "Someone starts trading options in India through a broker: they need a trading and demat account with the futures and options segment turned on, which the broker activates on request after its own checks."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "how do i know if a company is making money",
+   "held_not_reached",
+   "B100 \"How can I tell if a company is financially sound?\""
+  ],
+  [
+   2,
+   "company ka profit kaise check kare",
+   "held_reached",
+   "B100 \"How can I tell if a company is financially sound?\""
+  ],
+  [
+   3,
+   "what does it mean when a company has more debt than equity",
+   "held_reached",
+   "B100 \"What is the difference between equity and debt?\""
+  ],
+  [
+   4,
+   "is it bad if a company keeps borrowing every year",
+   "held_not_reached",
+   "B78 \"Is a company with high debt risky?\""
+  ],
+  [
+   5,
+   "why would a company with good sales still go bankrupt",
+   "held_not_reached",
+   "B100 \"Why can a company's profit rise while its cash falls?\""
+  ],
+  [
+   6,
+   "how do i check if a company pays its bills on time",
+   "not_held_written",
+   "BCR-006"
+  ],
+  [
+   7,
+   "what is the difference between profit and earnings",
+   "held_not_reached",
+   "Glossary \"Net income (net profit, PAT)\""
+  ],
+  [
+   8,
+   "what does ebitda margin tell me",
+   "held_reached",
+   "Glossary \"EBITDA margin\""
+  ],
+  [
+   9,
+   "why does a company show a loss even though sales went up",
+   "held_reached",
+   "B78 \"Why does a company's profit rise and fall faster than its sales?\""
+  ],
+  [
+   10,
+   "how to tell if a company is growing",
+   "held_not_reached",
+   "B100 \"How can I tell if a company is financially sound?\""
+  ],
+  [
+   11,
+   "what is a healthy debt level for a company",
+   "held_not_reached",
+   "B78 \"Is a company with high debt risky?\""
+  ],
+  [
+   12,
+   "why is cash important for a company",
+   "held_not_reached",
+   "B78 \"Is a big cash reserve good for a company?\""
+  ],
+  [
+   13,
+   "what does it mean if a company has no cash",
+   "held_not_reached",
+   "B100 \"What does negative cash flow mean for a company?\""
+  ],
+  [
+   14,
+   "can a company with losses pay dividends",
+   "held_reached",
+   "B100 \"Can a company refuse to pay a dividend?\""
+  ],
+  [
+   15,
+   "how often do indian companies pay dividends",
+   "not_held_written",
+   "BCR-015"
+  ],
+  [
+   16,
+   "what does a dividend cut mean",
+   "held_reached",
+   "B100 \"Can a company refuse to pay a dividend?\""
+  ],
+  [
+   17,
+   "why did my company stop paying dividend",
+   "held_reached",
+   "B100 \"Can a company refuse to pay a dividend?\""
+  ],
+  [
+   18,
+   "what does book value mean for a share",
+   "held_reached",
+   "B100 \"What is book value, and what is price-to-book?\""
+  ],
+  [
+   19,
+   "what is pe ratio of a share and how to use it",
+   "held_not_reached",
+   "B77 \"How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?\""
+  ],
+  [
+   20,
+   "is a share with pe 50 expensive",
+   "held_not_reached",
+   "B100 \"Is a high P/E bad?\""
+  ],
+  [
+   21,
+   "why is the pe of some companies negative",
+   "not_held_written",
+   "BCR-021"
+  ],
+  [
+   22,
+   "what does roe of 20 percent mean",
+   "held_not_reached",
+   "B100 \"What is a good ROE?\""
+  ],
+  [
+   23,
+   "what is a good roce for a company",
+   "held_not_reached",
+   "B100 \"What is ROE, and what is ROCE?\""
+  ],
+  [
+   24,
+   "how do i compare two companies in the same industry",
+   "held_reached",
+   "B77 \"How do I tell if a share is costly compared with others in its sector?\""
+  ],
+  [
+   25,
+   "what is valuation of a company",
+   "held_reached",
+   "Glossary \"Valuation\""
+  ],
+  [
+   26,
+   "how is a share price related to company profit",
+   "held_not_reached",
+   "B100 \"Why do share prices rise in the long run?\""
+  ],
+  [
+   27,
+   "why do share prices go up when profit goes up",
+   "held_reached",
+   "B100 \"Why do share prices rise in the long run?\""
+  ],
+  [
+   28,
+   "what does it mean when results are better than expected",
+   "held_not_reached",
+   "B100 \"What makes a company's quarterly results good or bad?\""
+  ],
+  [
+   29,
+   "why did my share fall after the results",
+   "held_reached",
+   "B98 \"Why do some good companies' shares fall after good results?\""
+  ],
+  [
+   30,
+   "what is quarterly growth in sales",
+   "held_reached",
+   "Glossary \"Quarter-on-quarter (QoQ) growth\""
+  ],
+  [
+   31,
+   "what does margin expansion mean",
+   "held_reached",
+   "Glossary \"Margin expansion\""
+  ],
+  [
+   32,
+   "why did the company's margin fall",
+   "held_not_reached",
+   "B100 \"Why do raw material prices change a company's margins?\""
+  ],
+  [
+   33,
+   "what are other expenses in results",
+   "held_not_reached",
+   "Glossary \"Expenses\""
+  ],
+  [
+   34,
+   "what is finance cost in results",
+   "held_reached",
+   "Glossary \"Finance cost\""
+  ],
+  [
+   35,
+   "what does exceptional loss mean in results",
+   "held_not_reached",
+   "Glossary \"Exceptional items\""
+  ],
+  [
+   36,
+   "what are the main things to check in a company's results",
+   "held_not_reached",
+   "B100 \"What makes a company's quarterly results good or bad?\""
+  ],
+  [
+   37,
+   "how do i read an annual report quickly",
+   "not_held_written",
+   "BCR-037"
+  ],
+  [
+   38,
+   "what is a director's report",
+   "not_held_written",
+   "BCR-038"
+  ],
+  [
+   39,
+   "what is a company's board meeting",
+   "held_reached",
+   "Glossary \"Board meeting\""
+  ],
+  [
+   40,
+   "why do companies hold agm",
+   "not_held_written",
+   "BCR-040"
+  ],
+  [
+   41,
+   "who are the promoters of a company",
+   "held_not_reached",
+   "Glossary \"Promoter holding and promoter pledge\""
+  ],
+  [
+   42,
+   "why does promoter pledging matter",
+   "held_not_reached",
+   "B93 \"What is a promoter pledge, and is there a limit?\""
+  ],
+  [
+   43,
+   "what happens if promoters sell all their shares",
+   "held_reached",
+   "B93 \"What does it mean when promoters reduce their stake?\""
+  ],
+  [
+   44,
+   "what is a related party deal",
+   "held_reached",
+   "Glossary \"Related-party disclosure\""
+  ],
+  [
+   45,
+   "how do i know if management is honest",
+   "held_not_reached",
+   "B46 \"What governance red flags matter most for Indian companies?\""
+  ],
+  [
+   46,
+   "what is a red flag in a company",
+   "held_not_reached",
+   "Glossary \"Red flags\""
+  ],
+  [
+   47,
+   "why do auditors qualify accounts",
+   "held_not_reached",
+   "Glossary \"Auditor qualification\""
+  ],
+  [
+   48,
+   "what is a sebi order against a company",
+   "not_held_written",
+   "BCR-048"
+  ],
+  [
+   49,
+   "what does it mean if a company is under investigation",
+   "not_held_written",
+   "BCR-049"
+  ],
+  [
+   50,
+   "what is a sector fund",
+   "held_reached",
+   "Glossary \"Sectoral and thematic funds\""
+  ],
+  [
+   51,
+   "which sectors are most affected by interest rates",
+   "held_reached",
+   "B42 \"Which sectors gain when rates fall?\""
+  ],
+  [
+   52,
+   "why does the auto sector slow down",
+   "held_not_reached",
+   "B64 \"What does a sector's business depend on?\""
+  ],
+  [
+   53,
+   "why do cement prices go up",
+   "held_not_reached",
+   "B64 \"What drives the cement sector?\""
+  ],
+  [
+   54,
+   "what is the outlook for the it sector",
+   "not_held_written",
+   "BCR-054"
+  ],
+  [
+   55,
+   "why do bank shares fall",
+   "held_reached",
+   "B49 \"Why do bad loans hurt a bank's profit and capital?\""
+  ],
+  [
+   56,
+   "how do steel prices affect steel companies",
+   "held_not_reached",
+   "B64 \"What drives metal companies' profits?\""
+  ],
+  [
+   57,
+   "why do pharma shares go up",
+   "held_not_reached",
+   "B65 \"How do pharma companies earn from US generics?\""
+  ],
+  [
+   58,
+   "what does a good monsoon mean for companies",
+   "held_reached",
+   "B64 \"How does the monsoon affect the market?\""
+  ],
+  [
+   59,
+   "what does a weak rupee mean for indian companies",
+   "held_not_reached",
+   "B87 \"What does a falling rupee mean for exporters and importers?\""
+  ],
+  [
+   60,
+   "how does inflation affect company profits",
+   "held_not_reached",
+   "B100 \"Why do raw material prices change a company's margins?\""
+  ],
+  [
+   61,
+   "why do fmcg companies raise prices",
+   "held_not_reached",
+   "B64 \"What affects FMCG companies' sales?\""
+  ],
+  [
+   62,
+   "what does capacity expansion mean for a company",
+   "not_held_written",
+   "BCR-062"
+  ],
+  [
+   63,
+   "why do companies merge",
+   "held_not_reached",
+   "B93 \"What happens to shareholders in a merger?\""
+  ],
+  [
+   64,
+   "what happens to a company when it demerges",
+   "held_not_reached",
+   "Glossary \"Demerger\""
+  ],
+  [
+   65,
+   "what is a holding company",
+   "held_not_reached",
+   "the holding-company sub-industry page, \"What is a holding company, and what is a core investment company?\" (A-B-financial-services--finance--holding-company, Full report; sector page (pack))"
+  ],
+  [
+   66,
+   "why does a company buy another company",
+   "not_held_written",
+   "BCR-066"
+  ],
+  [
+   67,
+   "what is goodwill and why does it matter",
+   "held_reached",
+   "Glossary \"Goodwill\""
+  ],
+  [
+   68,
+   "what is a futures contract for beginners",
+   "held_reached",
+   "Glossary \"Futures contract\""
+  ],
+  [
+   69,
+   "how do i start trading options",
+   "not_held_written",
+   "BCR-069"
+  ],
+  [
+   70,
+   "what is a call option example",
+   "held_reached",
+   "Glossary \"Option (call and put)\""
+  ],
+  [
+   71,
+   "what is a put option example",
+   "held_reached",
+   "Glossary \"Option (call and put)\""
+  ],
+  [
+   72,
+   "can i lose all my money in options",
+   "held_reached",
+   "B94 \"Can an option buyer lose the whole premium?\""
+  ],
+  [
+   73,
+   "what is the safest way to trade f&o",
+   "not_held_left_out",
+   "a row for it (ways that cap an F&O loss) drew the wordings of the older F&O risk rows nearer than their own, so it was left; the older rows on why most traders lose money in F&O and on protecting shares with a put answer it"
+  ],
+  [
+   74,
+   "why do options expire worthless",
+   "held_not_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   75,
+   "what happens if my option is in profit at expiry",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   76,
+   "what is option writing",
+   "held_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   77,
+   "how do brokers calculate margin for f&o",
+   "held_not_reached",
+   "B94 \"What are the current F&O lot sizes and margin requirements?\""
+  ],
+  [
+   78,
+   "what is span margin",
+   "not_held_left_out",
+   "SPAN margin is set by the clearing corporations' margin rules, which FinLit holds no open text of"
+  ],
+  [
+   79,
+   "what is a stop loss in f&o",
+   "held_reached",
+   "Glossary \"Stop-loss order\""
+  ],
+  [
+   80,
+   "why is f&o banned for some stocks",
+   "not_held_left_out",
+   "the F&O ban on a stock follows the market-wide position limit set by SEBI's circulars, which FinLit holds no text of"
+  ],
+  [
+   81,
+   "how is f&o income taxed in india",
+   "held_not_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   82,
+   "what is the difference between intraday and f&o",
+   "held_not_reached",
+   "Glossary \"Intraday and delivery trades\""
+  ],
+  [
+   83,
+   "what is an index future",
+   "held_not_reached",
+   "Glossary \"Futures contract\""
+  ],
+  [
+   84,
+   "what is nifty option",
+   "held_not_reached",
+   "B94 \"What are call and put options, explained simply?\""
+  ],
+  [
+   85,
+   "what is bank nifty",
+   "held_reached",
+   "Glossary \"Sectoral index (Nifty Bank, Nifty IT and others)\""
+  ],
+  [
+   86,
+   "why does open interest matter",
+   "held_reached",
+   "Glossary \"Open interest (OI)\""
+  ],
+  [
+   87,
+   "what is implied volatility in simple words",
+   "held_reached",
+   "Glossary \"Implied volatility (IV)\""
+  ],
+  [
+   88,
+   "what is an option greek",
+   "held_not_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   89,
+   "what is theta in options",
+   "held_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   90,
+   "what is delta in options",
+   "held_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   91,
+   "why does vix matter for options",
+   "held_reached",
+   "B61 \"Why do option sellers lose money in a sudden spike in volatility?\""
+  ],
+  [
+   92,
+   "what is hedging a portfolio",
+   "held_reached",
+   "Glossary \"Hedging\""
+  ],
+  [
+   93,
+   "how do i protect my shares from a crash",
+   "held_reached",
+   "B94 \"How can a put option or futures protect shares I own?\""
+  ],
+  [
+   94,
+   "what is a covered call strategy",
+   "held_not_reached",
+   "B94 \"How can a put option or futures protect shares I own?\""
+  ],
+  [
+   95,
+   "what is an iron condor",
+   "held_reached",
+   "B94 \"How does an iron condor work, and what is its maximum loss?\""
+  ],
+  [
+   96,
+   "what is a bull call spread",
+   "held_reached",
+   "B94 \"Calculate the payoff of a bull call spread at expiry.\""
+  ],
+  [
+   97,
+   "what is expiry day trading",
+   "held_reached",
+   "Glossary \"Expiry (expiry date)\""
+  ],
+  [
+   98,
+   "why do most option buyers lose",
+   "held_not_reached",
+   "B94 \"Can an option buyer lose the whole premium?\""
+  ],
+  [
+   99,
+   "is selling options better than buying",
+   "held_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   100,
+   "how much money do i need to start options trading",
+   "held_not_reached",
+   "B94 \"What is a lot size in futures and options?\""
+  ]
+ ]
+}
