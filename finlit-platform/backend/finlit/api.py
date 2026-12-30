@@ -1315,6 +1315,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return response
 
     app.include_router(auth_routes.router)
+    app.include_router(__import__("finlit.billing.api", fromlist=["router"]).router)   # /api/billing/*, /api/me/billing*, /api/admin/billing*: payments (docs/PAYMENTS.md), off as shipped
     app.include_router(alertapi.router)
     app.include_router(premium.router)
     app.include_router(indices.router)

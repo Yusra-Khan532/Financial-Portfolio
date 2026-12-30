@@ -23,9 +23,11 @@ import { dateFormat } from "../lib/format";
 import { personName } from "../lib/personName";
 import { capFirst } from "../lib/dots";
 import { useWorldStatus } from "../lib/world";
+import { AccountBilling } from "../billing/AccountBilling";   // docs/PAYMENTS.md
+import { checkoutHref, isPaidPlan, paise, useBilling } from "../lib/billing";
 import { WorldAlertPrefs } from "../components/world/WorldAlertPrefs";   // task #648: Global Desk Part 19
 
-const TABS = [["", "Profile", "users"], ["security", "Security", "lock"], ["appearance", "Appearance", "spark"], ["ai", "FinLit AI", "chat"], ["plan", "Plan", "crown"]] as const;
+const TABS = [["", "Profile", "users"], ["security", "Security", "lock"], ["appearance", "Appearance", "spark"], ["ai", "FinLit AI", "chat"], ["plan", "Plan", "crown"], ["billing", "Payments", "wallet"]] as const;
 const msg = (e: unknown) => e instanceof ApiError ? e.body.detail || "Something went wrong." : "We could not reach FinLit. Check your connection.";
 const when = (iso: string) => dateFormat({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 
@@ -37,6 +39,7 @@ export function Account() {
   useDocTitle("Your account", "Manage your FinLit profile, security, appearance and plan.");
   const { tab = "" } = useParams();
   const { user, ready } = useAuth();
+  const billing = useBilling();   // the Payments tab is listed once payments are open to this account (its address always works)
   if (!ready) return <div className="wrap state" role="status"><div className="skeleton" style={{ height: 14, width: 200, margin: "40px auto" }} /></div>;
   if (!user) return <Navigate to={`/login?next=${encodeURIComponent("/account" + (tab ? "/" + tab : ""))}`} replace />;
   return (
@@ -46,7 +49,7 @@ export function Account() {
         <div><h1 className="ui-title">{personName(user.name) || "Your account"}</h1><p className="muted">{user.email} · <span className={"tier " + tierOf(user.plan)}>{planName(keyOf(user.plan))}</span></p></div>
       </header>
       <nav className="acct-tabs" aria-label="Account sections">
-        {TABS.filter(([to]) => !DEMO || to === "appearance").map(([to, label, ic]) => <NavLink key={to} to={to ? `/account/${to}` : "/account"} end className={({ isActive }) => (isActive ? "on" : "")}><Icon name={ic} />{label}</NavLink>)}
+        {TABS.filter(([to]) => (!DEMO || to === "appearance") && (to !== "billing" || billing.open || tab === "billing")).map(([to, label, ic]) => <NavLink key={to} to={to ? `/account/${to}` : "/account"} end className={({ isActive }) => (isActive ? "on" : "")}><Icon name={ic} />{label}</NavLink>)}
         <Link to="/dashboard"><Icon name="table" />Dashboard</Link>
       </nav>
       {DEMO && <div className="card acct-c callout"><b>Demo preview.</b> Sign-in, security, sessions and plan requests are live on the real site; here you can try the appearance settings and the dashboard.</div>}
@@ -57,8 +60,9 @@ export function Account() {
       {tab === "ai" && !DEMO && <AccountAiHistory />}
       {tab === "ai" && !DEMO && <AccountAiFacts />}{/* task #781 (D18): what FinLit AI remembers about the member, editable */}
       {tab === "plan" && !DEMO && <PlanTab />}
+      {tab === "billing" && !DEMO && <AccountBilling />}
       {DEMO && tab !== "appearance" && <Navigate to="/account/appearance" replace />}
-      {!["", "security", "appearance", "ai", "plan"].includes(tab) && <Navigate to="/account" replace />}
+      {!["", "security", "appearance", "ai", "plan", "billing"].includes(tab) && <Navigate to="/account" replace />}
     </div>
   );
 }
@@ -230,22 +234,25 @@ function PlanTab() {
   const [note, setNote] = useState("");
   const req = useMutation({ mutationFn: (p: PlanKey) => acct.requestPlan(p, note.trim() || undefined), onSuccess: () => refresh() });
   const offers = planOffers();
+  const pay = useBilling().status;
   return (
     <section className="card acct-c">
       <h2>Your plan: {planName(planKey)}</h2>
-      <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>
+      {pay?.open ? <p className="muted">One payment gives you the plan for a year, and it does not renew by itself. Your payments and receipts are under <Link to="/account/billing">Payments</Link>; <Link to="/plans">see what each plan includes</Link>.</p>
+        : <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>}
       <ul className="lim"><li>Watchlists <b>{watchlistsShown(planKey, limits).lists}</b></li><li>Stocks across your watchlists <b>{watchlistsShown(planKey, limits).stocks}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li>{aiQuestionsShown(planKey) !== null && <li>FinLit AI questions a month <b>{aiQuestionsShown(planKey)}</b></li>}</ul>
       <div className="pgrid2">
         {offers.map((o) => (
           <div key={o.key} className={"plan2" + (planKey === o.key ? " cur" : "") + (want === o.key ? " want" : "")}>
             <b>{o.name}</b>
-            <p className="muted" style={{ margin: "4px 0 10px" }}>{offerPriceText(o)}</p>
+            <p className="muted" style={{ margin: "4px 0 10px" }}>{pay?.open && isPaidPlan(o.key) ? `${paise(pay.prices[o.key] * 100)} for a year` : <>{offerPriceText(o)}</>}</p>
             {planKey === o.key ? <span className="chip gold">Your plan</span>
+              : pay?.open && isPaidPlan(o.key) && !planIncludes(planKey, o.key) ? <a className="btn primary" href={checkoutHref(o.key)}>Choose {o.name}</a>
               : o.key !== "free" && !planIncludes(planKey, o.key) ? <button className="btn" disabled={req.isPending || (req.isSuccess && req.variables === o.key)} onClick={() => req.mutate(o.key)}>{req.isSuccess && req.variables === o.key ? "Requested" : `Ask for ${o.name}`}</button>
               : o.key !== "free" ? <span className="muted" style={{ fontSize: "var(--fs-13)" }}>Included in your plan</span> : null}
           </div>))}
       </div>
-      <label className="form" style={{ display: "block", marginTop: 14 }}><span className="muted" style={{ fontSize: "var(--fs-13)" }}>Anything we should know? (optional)</span><textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} rows={2} style={{ width: "100%" }} /></label>
+      {!pay?.open && <label className="form" style={{ display: "block", marginTop: 14 }}><span className="muted" style={{ fontSize: "var(--fs-13)" }}>Anything we should know? (optional)</span><textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} rows={2} style={{ width: "100%" }} /></label>}
       <Status m={req} ok="Request sent. We will confirm by email once your plan is switched on." />
     </section>
   );

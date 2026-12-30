@@ -9,6 +9,7 @@ import { notifyPlan } from "../lib/account";
 import { planName } from "../lib/planNames";
 import { planOffers, rupees } from "../lib/planOffer";
 import { useDocTitle } from "../lib/title";
+import { useBilling } from "../lib/billing";
 import { SHOW_PRICES } from "../lib/config";
 import { GoLiveCompare } from "../landing/GoLiveMarkup";
 import { COMBINED, PLANS } from "../landing/goliveData.js";
@@ -40,6 +41,7 @@ export function PlansPage() {
   useDocTitle(SHOW_PRICES ? "Plans and prices" : "Plans", plansDescription());
   const navigate = useNavigate();
   const { user, planKey } = useAuth();
+  const { open } = useBilling();
   // the landing page's plan table, filled from the same data; the company check and the recordings are not on this page, so their parts do nothing
   useEffect(() => initGoLive({
     navigate: (to: string) => { void navigate(to); },
@@ -57,7 +59,8 @@ export function PlansPage() {
         <p className="pl410-lede">{plansLede()}</p></>} />
       <section className="sec pl410-now" aria-label="Your plan">
         <div className="wrap">
-          {user
+          {open ? <p><b>Your plan: {planName(planKey)}.</b> <Link to="/account/plan">Choose a plan and pay from your account</Link>. One payment gives you a year, and it does not renew by itself.</p>
+            : user
             ? <p><b>Your plan: {planName(planKey)}.</b> Payments are not live yet: <Link to="/account/plan">ask for a plan from your account</Link> and the FinLit team switches it on and confirms by email.</p>
             : <p><b>Start on Free, no card needed.</b> Payments are not live yet: <Link to="/login?mode=signup">create a free account</Link>, then ask for a plan from your account; the FinLit team switches it on and confirms by email.</p>}
           <p className="pl410-fine">{SHOW_PRICES ? "Prices are yearly and before GST; the monthly figure is the yearly price spread over 12 months." : "Plans will be yearly; their prices are announced when paid plans launch."} Features and limits can change. Information only, not investment advice.</p>

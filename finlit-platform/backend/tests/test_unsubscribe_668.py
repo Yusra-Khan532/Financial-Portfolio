@@ -193,8 +193,9 @@ def test_account_mails_carry_no_unsubscribe():
 def test_every_member_mail_goes_through_member_mail():
     """No mail goes out around the unsubscribe: a direct mailer.send(...) is allowed only for the account mails and the team's own notices
     (a member's query, the daily list of errors of task #672 and the server alert of task #674: all go to the team's address from the settings,
-    never to a member; the daily data-health digest of task #928 goes only to accounts with role admin and status active, Notifier.admins)."""
-    allowed = {"auth/routes.py", "page_feedback.py", "member_mail.py", "errortrack.py", "hostalerts.py", "jobs/alerts.py"}
+    never to a member; the daily data-health digest of task #928 goes only to accounts with role admin and status active, Notifier.admins; the receipt of a payment the
+    member made is an account mail, docs/launch-readiness/CHECKLIST.md section 5: "Login OTPs and receipts are exempt", and it is the only mail billing sends)."""
+    allowed = {"auth/routes.py", "page_feedback.py", "member_mail.py", "errortrack.py", "hostalerts.py", "jobs/alerts.py", "billing/service.py"}
     found = []
     for f in SRC.rglob("*.py"):
         rel = str(f.relative_to(SRC))

@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
+import { COMBINED, PLANS } from "./src/landing/goliveData.js";
 import { landingFiles, type BuiltFile } from "./src/landing/r926/files";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
@@ -18,6 +19,16 @@ const version = fromEnv && fromEnv !== "unknown" ? fromEnv : gitSha() || builtAt
 const versionFile = (): Plugin => ({
   name: "finlit-version-json",
   generateBundle() { this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ version, builtAt }) + "\n" }); },
+});
+
+// The plans' yearly prices for the server that takes payments (backend finlit/billing/prices.py), from the one price source, so what is charged is what this
+// build shows. In rupees; the server refuses a list that is not whole.
+const planPrices = (): Plugin => ({
+  name: "finlit-plan-prices",
+  generateBundle() {
+    const y = (name: string) => PLANS.P.find((p) => p[0] === name)?.[4]?.y;
+    this.emitFile({ type: "asset", fileName: "plan-prices.json", source: JSON.stringify({ mfetf: y("Mutual Fund + ETF"), equity: y("Equity Portfolio"), combined: COMBINED.y, gold: y("Gold"), platinum: y("Platinum") }) + "\n" });
+  },
 });
 
 // The theme script runs before the first paint, so the page waits for it. As /theme-init.js it was cached at Cloudflare for only four hours and
@@ -60,7 +71,7 @@ const RESEARCH = process.env.RESEARCH_API || "http://127.0.0.1:8000";
 const SITE = process.env.SITE_API || "http://127.0.0.1:8001";
 const proxy: Record<string, ProxyOptions> = {
   "^/api/stocks/admin": { target: SITE, changeOrigin: true },
-  "^/api/(stocks|screener|results|health|ping|auth|me|admin|ipos|deals|feed|alerts|notifications|premium|notify|feedback|indices|compare|forum|graphs|advanced|etf|mf|dcf|search|logos|client-errors|macro|markets|flows|options|commodity-prices|prism|earnings-calls|sectors|technicals|isin|ask|discovery|mail|news-journal|world|features|learn|kpis|kpi-registry|visits|vitals)": { target: RESEARCH, changeOrigin: true },
+  "^/api/(stocks|screener|results|health|ping|auth|me|admin|ipos|deals|feed|alerts|notifications|premium|notify|feedback|indices|compare|forum|graphs|advanced|etf|mf|dcf|search|logos|client-errors|billing|macro|markets|flows|options|commodity-prices|prism|earnings-calls|sectors|technicals|isin|ask|discovery|mail|news-journal|world|features|learn|kpis|kpi-registry|visits|vitals)": { target: RESEARCH, changeOrigin: true },
   "^/mcp$": { target: RESEARCH, changeOrigin: true, bypass: (req) => (req.method === "GET" && (req.headers.accept || "").includes("text/html") ? "/index.html" : undefined) },   // MCP endpoint for AI assistants; a browser opening /mcp gets the page
   "^/.well-known/mcp.json": { target: RESEARCH, changeOrigin: true },
   "/api": { target: SITE, changeOrigin: true },
@@ -91,7 +102,7 @@ const INLINE_SHARED_BYTES = 32 * 1024;
 
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
-  plugins: [react(), versionFile(), themeInit(), glossaryParts()],
+  plugins: [react(), versionFile(), planPrices(), themeInit(), glossaryParts()],
   define: { __APP_VERSION__: JSON.stringify(version), __BUILT_AT__: JSON.stringify(builtAt) },
   server: { port: 5173, proxy },
   preview: { port: 4173, proxy },

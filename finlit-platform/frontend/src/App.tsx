@@ -19,6 +19,8 @@ const EditorialPolicyPage = lazy(() => import("./pages/Trust").then((m) => ({ de
 const CorrectionsPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.CorrectionsPage })));
 const DataSourcesPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.DataSourcesPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
+const CheckoutPage = lazy(() => import("./billing/Checkout").then((m) => ({ default: m.CheckoutPage })));   // docs/PAYMENTS.md
+const ReceiptPage = lazy(() => import("./billing/ReceiptPage").then((m) => ({ default: m.ReceiptPage })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
 const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
 const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
@@ -149,6 +151,9 @@ export default function App() {
     <UpdateBanner />
     <Suspense fallback={<Fallback />}>
       <Routes>
+        {/* docs/PAYMENTS.md: pages of their own, without the site's menus, tape, chat or cookie banner around a payment */}
+        <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="receipt/:ref" element={<ReceiptPage />} />
         <Route element={<Layout />}>
           <Route index element={<Home />} />   {/* the landing page first, on a phone too (owner, 25 Nov 2026); Markets today is the Markets tab */}
           <Route element={<AppShell />}>

@@ -68,6 +68,23 @@ SITE_HEADERS = {
                                 "manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"),
 }
 
+# The payment page alone (docs/PAYMENTS.md) may load Razorpay's one script and talk to Razorpay: the member's browser gives the card straight to it, and
+# FinLit's server never sees it. In exchange that page loads nobody else's code: no widgets, no analytics. Hosts read from razorpay.js on 31 Dec 2026.
+# form-action: a card payment leaves by a form to the bank's step. Every other page keeps SITE_HEADERS unchanged.
+PAY_HEADERS = {
+    **SITE_HEADERS,
+    "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+    "Referrer-Policy": "strict-origin",
+    "Content-Security-Policy": ("default-src 'self'; script-src 'self' https://checkout.razorpay.com; style-src 'self' 'unsafe-inline'; font-src 'self'; "
+                                "img-src 'self' data: https://cdn.razorpay.com; connect-src 'self' https://*.razorpay.com; frame-src https://*.razorpay.com; "
+                                "worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; "
+                                "form-action 'self' https://*.razorpay.com"),
+}
+
+
+def headers_for(path: str) -> Dict[str, str]:
+    return PAY_HEADERS if path.strip("/") == "checkout" else SITE_HEADERS
+
 
 FUND_KIN_MAX = 6
 SHARE_QUEUE = 8     # task #919: share pictures being drawn or waiting; past it the general picture goes out
@@ -622,7 +639,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
             return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
-        headers = {"Cache-Control": edgecache.page_cache(request.scope, path, r), **SITE_HEADERS}   # task #673: who may keep this page
+        headers = {"Cache-Control": edgecache.page_cache(request.scope, path, r), **headers_for(path)}   # task #673: who may keep this page
         if r is None and getattr(request.state, "seo_busy", False):   # task #708: a crawler, the database busy twice (rendered())
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",
                             headers={"Retry-After": str(BUSY_RETRY_AFTER_S), "Cache-Control": "no-store", **SITE_HEADERS})
