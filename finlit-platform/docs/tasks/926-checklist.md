@@ -6,6 +6,8 @@ Evidence is a test or a measured check of the real page, never a reading of the 
 ## Founder decisions (25 Dec 2026, on the workspace task)
 - D1. Keep all six plans: the new design plus the Business & Enterprise card, with Equity Portfolio and Combined still in the table.
 - D2. The Compare page keeps the pack's words ("best", "Our pick" included).
+- D3 (26 Dec 2026). The two "show more" buttons of the score cards on phones take the site's outlined button look. The approved page had recorded the
+  browser's own grey button for them. **done: both cards, both themes, 390 px: clear background, thin border, words at 16 to 1 or better**
 
 ## Standing rules
 - S1. Numbers are correct and current; every blank says why. **done: 60,000+ documents is now 11,800+, 44 functions 50+, funds scored 8,500+ is 1,200+, mutual funds 8,500+ is 8,300+, all from the live site; tools are counted (20 of 44 Free, 40 Gold, 44 Platinum, 24 Mutual Fund + ETF)**
