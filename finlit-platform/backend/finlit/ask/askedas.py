@@ -417,7 +417,59 @@ def find(question: str) -> Optional[Tuple[str, str]]:
     parts = _parts(question)
     if top[0] < 1.0 - 1e-9 and len(parts) > 1 and any(not scored(p) or scored(p)[0][1:3] != top[1:3] or scored(p)[0][0] < ACCEPT for p in parts):
         return None                                       # two things asked: each must reach this row ("... and where should I keep it?")
+    if top[0] < 1.0 - 1e-9 and _opposite(question, top[1], top[2]):
+        return None                                       # the row says the other direction ("list below" is never "open far above")
     return top[1], top[2]
+
+
+NEAR_OFFERED = 0.80                      # the honest reply's follow-ups: held Learn rows this near or nearer (the coordinator, 30 Dec 2026, point 2)
+
+
+_SHARE_FUND = re.compile(r"\b(?:small|mid|large|multi|flexi)[ -]?caps?\b|\b(?:equity|index|elss|sectoral|thematic) funds?\b", re.I)
+
+
+def _offer_kinds(text: str) -> FrozenSet[int]:
+    """_kinds, with a fund of shares (small-cap, index, ELSS ...) both a fund and shares: "How long should money stay in shares?" is near
+    "how long should i stay invested in small cap funds" (the coordinator's own example, point 2)."""
+    k = _kinds(text)
+    return k | {0} if _SHARE_FUND.search(str(text or "")) else k
+
+
+def near_offered(question: str, rows: Sequence[Any], served: Any = None, n: int = 3) -> List[str]:
+    """The follow-ups of "FinLit doesn't hold an answer to this question.": the two or three nearest held Learn rows of the meaning search at
+    NEAR_OFFERED or more, each its own question as printed; never one of the opposite direction, of another kind of investment, or naming a
+    company or country the question does not ("How long should money stay in shares?" for "how long should i stay invested in small cap
+    funds"). Fewer than two: none. Offered, never presented as the answer. `served(row)` says whether the Learn pack serves the row. Pure."""
+    from .ladder import _asked_direction
+    q = str(question or "")
+    asked = stems(q)
+    names = {w.lower() for w in re.findall(r"[A-Za-z][A-Za-z&-]{1,30}", _norm(q))}
+    out: List[str] = []
+    for r in rows or []:
+        if len(out) >= n or r[3] < NEAR_OFFERED:
+            break
+        row = " ".join(str(r[2]).split())
+        if r[0] == "glossary" or not row.endswith("?") or row in out or (served is not None and not served(row)):
+            continue
+        if _offer_kinds(q) - _offer_kinds(row) and _offer_kinds(row) - _offer_kinds(q) or _asked_direction(q, row) is False:
+            continue
+        words = re.findall(r"[A-Za-z][A-Za-z&-]{1,30}", row)
+        named = {w.lower() for i, w in enumerate(words) if i > 0 and w[:1].isupper() and not w.isupper()} - names
+        if named or ((stems(row) - asked) & _COUNTRY):
+            continue                      # a company or a country the question does not name
+        out.append(row)
+    return out if len(out) >= 2 else []
+
+
+def _opposite(question: str, page: str, row: str) -> bool:
+    """With the explained answers on: the row's question and its answer's first sentence say only the opposite of a direction the question
+    asks (above/below, rise/fall, gain/lose, high/low, buy/sell, up/down; the coordinator, 30 Dec 2026, on every path that takes a row)."""
+    from .ladder import _asked_direction, branch_rules
+    if not branch_rules():
+        return False
+    answer = (_answer_of().get((page, _norm(row))) or "") if page != GLOSSARY and not page.startswith(GLOSSARY + ":") else ""
+    first = re.split(r"(?<=[.!?]) ", str(answer) + " ", maxsplit=1)[0]
+    return _asked_direction(question, f"{row} {first}") is False
 
 
 _ASKS_BY = re.compile(r"^\s{0,3}(why|how|what|when|where|which|who|can|could|is|are|does|do|should|will)\b", re.I)

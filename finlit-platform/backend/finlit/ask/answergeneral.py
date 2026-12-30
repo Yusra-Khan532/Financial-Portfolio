@@ -724,6 +724,25 @@ def _branch_on() -> bool:
     return branch_rules()
 
 
+SECOND_PART = "FinLit doesn't hold an answer on the second part of this question."
+_COST_WORDS = frozenset({"pay", "paid", "payin", "charg", "cost", "costs", "fee", "fees", "levy", "levie", "deduc"})
+_PART_STOP = frozenset({"when", "what", "why", "how", "who", "where", "which", "do", "does", "did", "i", "my", "me", "it", "its", "they",
+                        "them", "is", "are", "can", "should", "will", "the", "a", "an", "and", "of", "to", "on", "in", "for", "be"})
+
+
+def rest_line(rest: str, subject: str, meaning: str) -> str:
+    """The line for the second part of "What is X and ...?" under X's meaning (the coordinator, 30 Dec 2026, point 5): "" when its subject words
+    stand in the meaning led ("when do i pay it" under Exit load's "a fee ... if you sell units within a stated period": a fee is paid), else
+    "FinLit doesn't hold an answer on the second part of this question." (never a clause quoted back half-turned). Pure: tested."""
+    from .faqlead import _GENERAL, _stems
+    words = {w for w in _stems(" ".join(x for x in re.findall(r"[A-Za-z][A-Za-z'-]{0,30}", str(rest or "")) if x.lower() not in _PART_STOP))}
+    words -= _GENERAL | _stems(subject)
+    said = _stems(meaning)
+    if words and all(w in said or (w in _COST_WORDS and said & _COST_WORDS) for w in words):
+        return ""
+    return SECOND_PART
+
+
 def part_line(part: str, question: str) -> str:
     """ "FinLit doesn't hold an answer on how reliable the figures are." for a part not held, in reported form, its pronoun naming the
     question's subject; a part that doesn't turn plainly is not quoted back: "FinLit doesn't hold an answer to the other part asked." """
@@ -2617,6 +2636,34 @@ def page_holding(question: str) -> Optional[Dict[str, str]]:
 _BACK_REF = re.compile(r"^\s{0,3}(?:please\s|can you\s|could you\s)?(?:explain|simplify|expand on|elaborate on|tell me more about|say more about|"
                        r"go deeper on|break down)\s(?:that|this|it|them|those|these)\b|"
                        r"^\s{0,3}(?:please\s|can you\s|could you\s)?break\s(?:that|this|it|them)\sdown\b", re.I)
+
+
+NOT_ADVICE = ("This is not advice. FinLit doesn't know your goals, your other money or how much of a loss you could take; a SEBI-registered "
+              "investment adviser can look at those with you.")        # the advice document's own line (answeradvice)
+
+
+def not_advice_last(doc: Optional[Dict[str, Any]], question: str) -> Optional[Dict[str, Any]]:
+    """For a question on investing in general that asks for a decision ("is now a good time to invest"; advice.general_moment), the no-advice
+    line closes what is said, before the sources and follow-ups (the coordinator, 30 Dec 2026, point 6). Any other question, or a document the
+    check refuses with it: as it was. Pure: tested."""
+    from .advice import advice_intent, general_moment
+    if not doc or not general_moment(question, advice_intent(question)):
+        return doc
+    blocks = list(doc.get("blocks") or [])
+    if any(b.get("kind") == "nothold" and b.get("text") == NOT_ADVICE for b in blocks):
+        return doc
+    at = next((i for i, b in enumerate(blocks) if b.get("kind") in ("sources", "followups")), len(blocks))
+    out = {**doc, "blocks": [*blocks[:at], {"kind": "nothold", "text": NOT_ADVICE}, *blocks[at:]]}
+    return doc if D.validate(out) else out
+
+
+def offered(doc: Optional[Dict[str, Any]], asks: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """The honest document with the nearest held questions as its follow-ups (2 or 3; the coordinator, 30 Dec 2026, point 2), when it has
+    none; the document as it was if they are too few or the check refuses them. Pure: tested."""
+    if not doc or len(asks) < 2 or any(b.get("kind") == "followups" for b in doc.get("blocks") or []):
+        return doc
+    out = {**doc, "blocks": [*doc["blocks"], {"kind": "followups", "items": [{"text": str(a)} for a in list(asks)[:3]]}]}
+    return doc if D.validate(out) else out
 
 
 def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") -> Optional[Dict[str, Any]]:

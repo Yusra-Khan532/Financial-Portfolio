@@ -172,6 +172,21 @@ def advice_intent(question: str) -> Optional[str]:
     return None
 
 
+_GENERAL_RULES = frozenset({"should_i", "good_time", "worth", "good_buy", "entry_point"})
+_NAMES_HOLDING = re.compile(rf"\b{_HOLDING}\b|\b(?:my|our|gold|silver|bonds?|crypto|bitcoin|fds?|ppf|nps|reits?|options?|futures?|property|"
+                            r"real estate|[A-Z][A-Za-z&.-]{1,20}(?: [A-Z][A-Za-z&.-]{1,20}){0,2})\b")
+
+
+def general_moment(question: str, rule: Optional[str]) -> bool:
+    """Whether an advice question names nothing to buy: "is now a good time to invest", "is it good to invest when market is at all time
+    high" ask of investing in general, so the nearest Learn row or the honest reply answers, with the no-advice line last (the coordinator,
+    30 Dec 2026, point 6). "Should I buy Infosys?", a fund, gold or "my shares" named: the fixed reply, as before. Pure: tested."""
+    q = " ".join((question or "").replace("’", "'").split())[:500]
+    if rule not in _GENERAL_RULES or not q:
+        return False
+    return not _NAMES_HOLDING.search(q[1:])           # a capitalised name after the first letter: a company or a fund
+
+
 def reply_for(symbol: Optional[str]) -> dict:
     """The fixed reply's words, its link and its note. With a company: its report; with none, the list of companies."""
     sym = (symbol or "").upper() if symbol and re.fullmatch(r"[A-Za-z0-9&.-]{1,20}", symbol) else None

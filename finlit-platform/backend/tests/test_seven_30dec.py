@@ -1,0 +1,161 @@
+"""The coordinator's seven points on 40 questions of the evening tree (30 Dec 2026), with the explained answers on (ladder.branch_rules):
+the opposite direction refused on every path that takes a row; the nearest held questions offered after "FinLit doesn't hold an answer to
+this question."; two rows of one page that both fit; the second part of "What is X and ...?"; investing in general asked as a decision;
+and "What is a company's order book?" asking the meaning."""
+import pytest
+
+from finlit.ask import advice, answerdoc, answergeneral, askedas, cards, faqlead, ladder
+
+
+@pytest.fixture
+def on(monkeypatch):
+    monkeypatch.setattr(ladder, "branch_rules", lambda: True)
+
+
+# 1. the opposite direction, on every path ---------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("q, text, want", [
+    ("why do ipos list below their issue price", "Why do some IPOs open far above their issue price?", False),
+    ("why do ipos open above their issue price", "Why do some IPOs open far above their issue price?", None),
+    ("why are bond yields low", "Why are bond yields high?", False),
+    ("when do FIIs sell", "Why do FIIs buy Indian shares?", False),
+    ("why did the market go down", "Why does the market go up?", False),
+    ("ipo listing above vs below issue price", "Why do some IPOs open far above their issue price?", None),   # both asked: neutral
+    ("why do ipos list below their issue price", "How is an IPO's price band decided?", None),                 # no direction said
+])
+def test_the_new_direction_pairs(q, text, want):
+    assert ladder._asked_direction(q, text) is want
+
+
+def test_word_matching_never_takes_the_opposite_row(on):
+    assert askedas.find("why do ipos list below their issue price") is None
+    assert askedas.find("why do some ipos open above issue price") == ("B93", "Why do some IPOs open far above their issue price?")
+
+
+def test_a_closest_pair_of_the_opposite_way_is_never_chosen(on):
+    pair = {"q": "Why do some IPOs open far above their issue price?",
+            "a": "Some IPOs open far above their issue price when demand is large. An issue priced below what buyers pay adds to the jump."}
+    assert faqlead._opposite_way("why do ipos list below their issue price", pair)          # the later "below" is no answer to "below"
+    assert not faqlead._opposite_way("why do ipos open above their issue price", pair)
+
+
+def test_a_row_line_is_judged_by_its_question_and_first_sentence(on):
+    cite = (" (FinLit Learn: Shareholder events › Questions people ask › Why do some IPOs open far above their issue price? · 30 Dec 2026,"
+            " finlitventures.com/learn/economy/ipo#faq)")
+    lines = ["From FinLit Learn:", "- Some IPOs open far above their issue price when demand is large. An issue priced below what buyers"
+             " pay adds to the jump." + cite]
+    assert ladder.direction_agrees(lines, "why do ipos list below their issue price") == []
+    assert ladder.direction_agrees(lines, "why do ipos open above their issue price") == lines
+
+
+def test_off_the_rule_stands(monkeypatch):
+    monkeypatch.setattr(ladder, "branch_rules", lambda: False)
+    pair = {"q": "Why do some IPOs open far above their issue price?", "a": "Some IPOs open far above their issue price."}
+    assert not faqlead._opposite_way("why do ipos list below their issue price", pair)
+
+
+# 2. the honest reply offers the nearest held questions ---------------------------------------------------------------------------------------
+
+def _rows(*xs):
+    return [("asked_as", "B1", q, s) for q, s in xs]
+
+
+def test_the_nearest_held_questions_are_offered(on):
+    rows = _rows(("How long should money stay in shares?", 0.863), ("What are the risks of small caps?", 0.806),
+                 ("Is an index fund better than an active large-cap fund over 10 years?", 0.801), ("What is a SIP?", 0.79))
+    got = askedas.near_offered("how long should i stay invested in small cap funds", rows)
+    assert got == ["How long should money stay in shares?", "What are the risks of small caps?",
+                   "Is an index fund better than an active large-cap fund over 10 years?"]
+
+
+@pytest.mark.parametrize("q, rows", [
+    ("why do ipos list below their issue price", _rows(("Why do some IPOs open far above their issue price?", 0.98),
+                                                       ("How is an IPO's price band decided?", 0.82))),          # the opposite goes: one left
+    ("what happens to gold in a war", _rows(("Why does silver rise in a scare?", 0.85), ("What is a gold ETF?", 0.81))),   # another kind
+    ("what is the GDP growth rate", _rows(("What is Japan's GDP growth rate?", 0.88), ("What is India's GDP?", 0.84))),   # a country unasked
+    ("why do banks fail", _rows(("Why did Yes Bank fail?", 0.86), ("Why do banks need capital?", 0.83))),       # a company unasked
+    ("what is a sip", _rows(("What is a SIP?", 0.79), ("Can I stop my SIP anytime?", 0.78))),                   # under 0.80
+])
+def test_never_offered(on, q, rows):
+    assert askedas.near_offered(q, rows) == []
+
+
+def test_only_rows_the_pack_serves(on):
+    rows = _rows(("What happens if I miss a SIP instalment?", 0.86), ("Why does my SIP show a loss?", 0.83), ("Can I stop my SIP anytime?", 0.81))
+    got = askedas.near_offered("what happens if i miss my sip payment one month", rows, served=lambda r: "loss" not in r)
+    assert got == ["What happens if I miss a SIP instalment?", "Can I stop my SIP anytime?"]
+
+
+def test_the_honest_document_carries_them_and_line_one_is_unchanged():
+    doc = {"v": answerdoc.VERSION, "type": "concept", "subject": {"kind": "concept", "id": "not-held", "name": "x"}, "private": False,
+           "cells": {}, "blocks": [{"kind": "verdict", "text": "FinLit doesn't hold an answer to this question."}]}
+    out = answergeneral.offered(doc, ["What happens if I miss a SIP instalment?", "Can I stop my SIP anytime?"])
+    assert out["blocks"][0] == doc["blocks"][0]
+    assert [i["text"] for i in out["blocks"][-1]["items"]] == ["What happens if I miss a SIP instalment?", "Can I stop my SIP anytime?"]
+    assert answergeneral.offered(doc, ["What happens if I miss a SIP instalment?"]) is doc     # one is too few
+
+
+# 5. the second part of "What is X and ...?" ---------------------------------------------------------------------------------------------------
+
+EXIT = "A fee a fund charges, as a percentage of the amount, if you sell units within a stated period after buying them."
+
+
+def test_a_second_part_the_meaning_answers_says_nothing_more():
+    assert answergeneral.rest_line("when do i pay it", "Exit load", EXIT) == ""
+
+
+@pytest.mark.parametrize("rest, subject, meaning", [
+    ("who can buy it", "Treasury bill (T-bill)", "A short-term Government of India security issued at a discount and repaid at face value."),
+    ("how is it taxed", "Exit load", EXIT),
+    ("", "Exit load", EXIT),
+])
+def test_else_the_second_part_is_named_plainly(rest, subject, meaning):
+    assert answergeneral.rest_line(rest, subject, meaning) == answergeneral.SECOND_PART
+
+
+# 6. investing in general, asked as a decision -------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("q", ["is it good to invest when market is at all time high", "is now a good time to invest", "should i invest now"])
+def test_nothing_named_to_buy_is_general(q):
+    assert advice.advice_intent(q)                                     # the advice rule still matches: unchanged
+    assert advice.general_moment(q, advice.advice_intent(q))
+
+
+@pytest.mark.parametrize("q", ["Should I buy Infosys?", "is now a good time to buy TCS", "is it a good time to buy gold",
+                               "should I invest in small cap funds now", "is this a good time to sell my shares",
+                               "Is it a good time to invest in Nifty?", "What is the target price of TCS?"])
+def test_a_share_fund_or_holding_named_keeps_the_fixed_reply(q):
+    assert not advice.general_moment(q, advice.advice_intent(q))
+
+
+def test_the_no_advice_line_closes_the_honest_document():
+    doc = {"v": answerdoc.VERSION, "type": "concept", "subject": {"kind": "concept", "id": "not-held", "name": "x"}, "private": False,
+           "cells": {}, "blocks": [{"kind": "verdict", "text": "FinLit doesn't hold an answer to this question."},
+                                   {"kind": "followups", "items": [{"text": "Is there a better time of day to purchase shares?"},
+                                                                   {"text": "SIP or lump sum: which works better when markets are high?"}]}]}
+    out = answergeneral.not_advice_last(doc, "is now a good time to invest")
+    assert [b["kind"] for b in out["blocks"]] == ["verdict", "nothold", "followups"]
+    assert out["blocks"][1]["text"] == answergeneral.NOT_ADVICE
+    assert answergeneral.not_advice_last(doc, "what is a sip") is doc
+
+
+# 7. "What is a company's order book?" asks the meaning --------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("q, term", [
+    ("what is a company's order book", "Order book"),
+    ("What is a company's order book?", "Order book"),
+    ("what is a fund's expense ratio?", "Expense ratio"),
+])
+def test_an_owner_the_meaning_names_asks_the_meaning(on, q, term):
+    assert (cards.define_term(q) or {}).get("term") == term
+
+
+@pytest.mark.parametrize("q", ["What is India's GDP?", "what is a bank's NPA ratio?", "what is TCS's order book?",
+                               "What is India's unemployment rate?", "what is india's unemployment rate"])   # a place asks its level
+def test_an_owner_the_meaning_does_not_name_is_no_meaning(on, q):
+    assert cards.define_term(q) is None
+
+
+def test_off_no_owner_rule(monkeypatch):
+    monkeypatch.setattr(ladder, "branch_rules", lambda: False)
+    assert cards.define_term("what is a company's order book") is None

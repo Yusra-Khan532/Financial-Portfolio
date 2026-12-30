@@ -393,7 +393,11 @@ def _first_part(question: str, real: Optional[Dict[str, Any]] = None) -> Optiona
     blocks = doc.get("blocks")
     if not isinstance(blocks, list) or not blocks:
         return None
-    blocks.insert(1, {"kind": "scope", "text": part_line(split[1], question)})
+    from .answergeneral import rest_line
+    from .ladder import branch_rules
+    line = rest_line(split[1], str(t.get("term") or ""), str(t.get("meaning") or "")) if branch_rules() else part_line(split[1], question)
+    if line:
+        blocks.insert(1, {"kind": "scope", "text": line})
     return doc
 
 

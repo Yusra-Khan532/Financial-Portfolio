@@ -301,7 +301,21 @@ def define_term(question: str) -> Optional[Dict[str, Any]]:
         t = define_term(plain)                       # a place or a time asks the level ("the repo rate in India"), never the meaning
         if t and _context_is_its_own(_IN_CONTEXT.match(q).group(2), t):
             return t                                 # "in an IPO": GMP's own meaning names IPOs; never "the lock-in period for ELSS funds"
+    owned = _OWNED.match(q)
+    if owned:                                        # "What is a company's order book?" asks the meaning of Order book, whose meaning names
+        from .ladder import branch_rules             # companies (the coordinator, 30 Dec 2026, point 7); never "a bank's NPA ratio now"
+        t = define_term(f"{owned.group(1)} {owned.group(3)}{owned.group(4) or ''}?") if branch_rules() else None
+        if t and owned.group(2).lower() in _OWNERS and _context_is_its_own(owned.group(2), t):
+            return t                                 # a generic owner only: "India's unemployment rate" asks India's level
     return None
+
+
+_OWNERS = frozenset({"company", "companies", "fund", "funds", "bank", "banks", "firm", "firms", "business", "businesses", "stock", "stocks",
+                     "share", "shares", "scheme", "schemes", "bond", "bonds", "investor", "investors", "portfolio", "etf", "insurer", "nbfc"})
+
+
+_OWNED = re.compile(r"^((?:what|wat)(?:'s|\s(?:is|are|does))\s)(?:an?\s|the\s)?([a-z]{2,20})(?:'s|s')\s([a-z][a-z-]{1,30}(?:\s[a-z][a-z-]{1,30}){0,2})"
+                    r"(\smean)?\s?\??$", re.I)
 
 
 def _context_is_its_own(context: str, t: Dict[str, Any]) -> bool:
