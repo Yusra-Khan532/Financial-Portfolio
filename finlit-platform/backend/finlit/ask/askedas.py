@@ -235,7 +235,7 @@ def _answer_of() -> Dict[Tuple[str, str], str]:
 
 
 _MEANING_ASKED = re.compile(r"^(?:what(?:'s| is| are)\b|what does\b.{1,80}\bmean\b|meaning of\b|"
-                            r"what (?:does|do) (?:an? |the )?[a-z][\w/&-]{0,30}(?: [a-z][\w/&-]{0,30}){0,3} (?:tell (?:you|me|us)|show|indicate|measure|signify)\s*\??$)",
+                            r"what (?:does|do) (?:an? |the )?[a-z][\w/&-]{0,30}(?: [a-z][\w/&-]{0,30}){0,3} (?:tell (?:you|me|us)|show|indicate|measure|signify)\s{0,3}\??$)",
                             re.I)   # "what does ebitda tell you" asks its meaning (30 Dec 2026, point 6)
 _OWN_ITS = re.compile(r"\b(?:an?|any|every|each|some)\s[a-z]{2,30}\b[^?]{0,60}?\b(?:its|their)\b", re.I)   # "a company ... its shares"
 _POINTED = re.compile(r"\b(?:my|our|this|these|its|their|now|today|latest|right now|at present)\b|\b(?:the|this|that) [a-z]+'s\b", re.I)
@@ -486,8 +486,8 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
         if _NEXT_ASKED.search(q) or _POINTS.search(q) or (found is None and _POINTS_ITS.search(q) and not listed):
             return q                                  # a next date (#2900 o) or a page pointed at: as today
         got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
-        asks = " ".join(p for p in _parts(q) if not _WHY_IT_MATTERS.match(p))   # "why should I care" asks the entry's own why, not advice
-        if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not re.match(r"\s*how (?:many|much)\b", q, re.I) \
+        asks = " ".join(p for p in _parts(q) if not _why_it_matters(p))   # "why should I care" asks the entry's own why, not advice
+        if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not _HOW_COUNT.match(" ".join(q.split())) \
                 and not listed:
             return q                                  # advice (the advice guard's), unless the row itself asks it ("How long should money
                                                       # stay in shares?": its answer describes, batch 20 BHA-004)
@@ -514,7 +514,8 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
         if got and (got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":")):
             from .cards import term_of as _term
             from .ladder import _asked_direction, branch_rules
-            entry = _term(re.sub(r"^What is (.+)\?$", r"\1", got[1]))
+            row_q = got[1]
+            entry = _term(row_q[8:-1] if row_q.startswith("What is ") and row_q.endswith("?") else row_q)
             if branch_rules() and entry and _asked_direction(q, got[1] + " " + str(entry.get("meaning") or "")) is False:
                 return q                              # an attached wording, too: the meaning says the other direction (point 4)
     except Exception:
@@ -800,7 +801,7 @@ def _same_subject(a: Tuple[str, str, str, float], b: Tuple[str, str, str, float]
     if entry is None:
         return None
     term = str(entry.get("term") or "")
-    names = [term, re.sub(r"\s*\([^()]*\)\s*$", "", term)] + [str(x) for x in entry.get("aliases") or [] if _alias_kept(str(x))]
+    names = [term, re.sub(r" ?\([^()]{0,120}\)$", "", " ".join(term.split()))] + [str(x) for x in entry.get("aliases") or [] if _alias_kept(str(x))]
     return (g, learn) if any(_whole(n) and _stands_in(n, learn[2]) for n in names if n.strip()) else None
 
 
@@ -820,6 +821,16 @@ _MEANING_EVENT = re.compile(r"\bwhy (?:did|has|have)\b|\bwhat (?:caused|made)\b"
 _ROW_MOVES = stems("reduce reduces reduced reducing cut trims trim raise raises")   # a move the row adds ("promoters reduce their stake")
 _WHY_IT_MATTERS = re.compile(r"\s*(?:and\s+)?why (?:should (?:i|we|you) care|does it matter|is it important|it matters|do (?:people|investors) "
                              r"(?:look at|watch|use|track) it)\b", re.I)   # the Glossary entry's own "why"; "why does the RBI change it" is not
+_WHY_JOINED = re.compile(r"(?:and )?why (?:should (?:i|we|you) care|does it matter|is it important|it matters|do (?:people|investors) "
+                         r"(?:look at|watch|use|track) it)\b", re.I)   # _WHY_IT_MATTERS on words joined by one space: no run of spaces to walk
+_HOW_COUNT = re.compile(r"how (?:many|much)\b", re.I)                    # on words joined by one space
+
+
+def _why_it_matters(part: str) -> bool:
+    """_WHY_IT_MATTERS, read on the part's words joined by single spaces (linear on any run of spaces or tabs)."""
+    return bool(_WHY_JOINED.match(" ".join(str(part or "").split())))
+
+
 _MARKET_SUBJECT = re.compile(r"\b(?:rupee|crude|oil|gold|silver|copper|market|markets|nifty|sensex|yields?|inflation|dollar)\b", re.I)
 _CONDITION_ASKED = re.compile(r"\b(?:when|if|after|before|during|while)\b", re.I)
 _ROW_DIRECTION_OK = frozenset(("buy", "buying", "sell", "selling", "bought", "sold", "long", "short", "high", "low", "more", "less", "over", "under", "before", "after", "premium", "discount"))

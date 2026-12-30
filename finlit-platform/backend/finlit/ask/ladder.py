@@ -6127,7 +6127,7 @@ def working_note(text: str) -> bool:
     t = " ".join(str(text or "").split())
     if _WORKING_LABEL.match(t):
         return True
-    parts = [p for p in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t) if p.strip()]
+    parts = [p for p in re.split(r"(?<=[.!?]) (?=[A-Z])", t) if p.strip()]   # t's words are joined by one space
     return bool(parts) and all(_WORKING_SAID.search(p) and not _AMOUNT_SAID.search(p) for p in parts)   # a figure held: no note
 
 

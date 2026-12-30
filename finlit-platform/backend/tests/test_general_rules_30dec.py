@@ -152,3 +152,19 @@ def test_a_listed_wording_stands_over_the_economy_page_its_and_the_advice_guard(
     monkeypatch.setattr(ladder, "_faq_rows", lambda pred: [("t", "p", "d", "Is it better to repay a loan or invest the money?", "It depends.")])
     assert askedas.asked_as("Should I pay off my loan or invest?") == "Is it better to repay a loan or invest the money?"
     assert askedas.asked_as("Should I buy Reliance?") == "Should I buy Reliance?"
+
+
+def test_the_new_patterns_are_linear_on_long_runs_of_tabs_and_spaces(on):
+    """CodeQL (30 Dec 2026): each new pattern reads words joined by single spaces or is bounded, so a long run of tabs costs no time."""
+    import time
+    runs = ["\t" * 20000, " \t" * 10000, "\t" * 20000 + "x", "a." + "\t" * 20000 + "B", "how" + "\t" * 20000 + "many"]
+    calls = [lambda u: askedas._why_it_matters(u), lambda u: askedas._HOW_COUNT.match(" ".join(u.split())),
+             lambda u: ladder.working_note(u), lambda u: askedas._meaning_asked("what does " + u + " tell you"),
+             lambda u: cards.inside_term("the" + u + "futures"), lambda u: askedas._same_subject(
+                 ("glossary", "x", "What is" + u + "(x)?", 0.9), ("asked_as", "B1", "What is" + u + "?", 0.9)),
+             lambda u: askedas.asked_as("Should I" + u + "buy?"), lambda u: askedas._asks_by(u + "why")]
+    for call in calls:
+        for u in runs:
+            t = time.perf_counter()
+            call(u)
+            assert time.perf_counter() - t < 0.5, (call, len(u))

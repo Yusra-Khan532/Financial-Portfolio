@@ -322,13 +322,13 @@ def inside_term(text: str) -> Optional[Dict[str, Any]]:
     ("Futures contract", "Futures price"), the one whose meaning names none of the others (a futures price is defined through the contract).
     With the explained answers on (the coordinator, 30 Dec 2026, point 8). Pure over the data file: tested."""
     from .ladder import branch_rules
-    t = re.sub(r"^(?:an?|the)\s+", "", (text or "").strip().strip("?.!\"' ").lower())
+    t = re.sub(r"^(?:an?|the) ", "", " ".join((text or "").split()).strip("?.!\"' ").lower())   # words joined by one space: linear
     if not branch_rules() or not re.fullmatch(r"[a-z][a-z-]{2,30}", t):
         return None
     heads = {t, t[:-1] if t.endswith("s") else t + "s"}
     found: Dict[str, Dict[str, Any]] = {}
     for e in glossary_index().values():
-        bare = re.sub(r"\s*\([^()]*\)\s*$", "", str(e.get("term") or "")).lower()
+        bare = re.sub(r" ?\([^()]{0,120}\)$", "", " ".join(str(e.get("term") or "").split())).lower()
         words = bare.split()
         if len(words) == 2 and words[0] in heads:
             found[bare] = e
