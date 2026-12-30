@@ -10,8 +10,6 @@ export const COMPANY = {
     "FinLit Ventures is a technology company and is not registered with SEBI or AMFI. Research shown here is for information only and is not investment advice.",
 };
 
-// Research and education only (the owner, 31 Dec 2026): say what is explained, never an amount, a mix or a stock for the reader. The site server accepts
-// exactly these names (site-api/backend/server.py SERVICE_NAMES; its tests read this list), so change both together.
 export const SERVICES = [
   { n: "01", name: "0 → 1 investing", icon: "sprout", proposition: "Never invested? Start here.",
     desc: "We explain stocks, ETFs and mutual funds in plain language: how each one works, what risk means and what it costs to start. You leave knowing the basics and the questions to ask before you invest." },
@@ -25,6 +23,8 @@ export const SERVICES = [
     desc: "Send us your holdings. We show how concentrated they are, where funds overlap and what the filings say about each company, and explain how to research a stock yourself. We do not say what to buy, sell or keep. You decide." },
 ] as const;
 export type ServiceName = (typeof SERVICES)[number]["name"];
+// SERVICES: research and education only (the owner, 31 Dec 2026): say what is explained, never an amount, a mix or a stock for the reader. The site server accepts
+// exactly these names (site-api/backend/server.py SERVICE_NAMES; its tests read this list), so change both together.
 
 // Session prices are not decided yet: every price shows "—" until they are set here (a price is "₹…" text; per-month figures are worked out from it).
 export const PRICE_TBA = "—";
