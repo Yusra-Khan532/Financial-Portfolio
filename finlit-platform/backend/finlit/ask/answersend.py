@@ -107,6 +107,12 @@ async def build(gw: Any, question: str, page_symbol: Optional[str] = None, pool:
     return _renamed(await _build(gw, question, page_symbol, pool, levels, tier, showcase, page), question)
 
 
+def _row_first(question: str) -> bool:
+    from .askedas import row_first
+    from .ladder import branch_rules
+    return branch_rules() and row_first(question)
+
+
 def _renamed(doc: Optional[Dict[str, Any]], question: str) -> Optional[Dict[str, Any]]:
     """"Eternal, the former Zomato, trades at ...": the old name asked about stands in line one, once; before a possessive as a sentence of its own,
     and in the scope where line one has no room or uses the old name for something it still means (its app)."""
@@ -148,6 +154,8 @@ async def _build(gw: Any, question: str, page_symbol: Optional[str] = None, pool
         seen.append(c)
         return c
     named = [s.upper() for s in await companies.named_in(gw, question, answercompare.MOST + 1)]
+    if not named and not page_symbol and _row_first(question):
+        return None                                        # a held row's own question or a listed wording: the row's document, made later
     split = ""
     if companies.demerger_note(question):                  # one name, two listed companies since a demerger: both, whichever the list matched
         _, listed = await companies.load(gw)

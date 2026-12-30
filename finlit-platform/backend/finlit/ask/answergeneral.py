@@ -65,6 +65,17 @@ def _part_not_held(question: str, lead: Dict[str, Any]) -> str:
     return part_not_held(question, {"q": asked, "a": _plain(lead)}) or ""
 
 
+def _row_first_lead(question: str, lead: Dict[str, Any]) -> bool:
+    """An FAQ lead that is the held row the question asks, as its own question or a wording listed under it (askedas.row_first; the coordinator,
+    30 Dec 2026): it answers, like its own question asked word for word."""
+    from . import askedas
+    from .ladder import branch_rules as _rules
+    if lead.get("kind") != "faq" or not _rules() or not askedas.row_first(question):
+        return False
+    got = askedas.find(question)
+    return bool(got) and " ".join(got[1].split()).lower() == " ".join((_pair_q(lead) or _heading(lead.get("source") or "")).split()).lower()
+
+
 def _answers(question: str, lead: Dict[str, Any]) -> bool:
     """A lead that answers the question asked: an FAQ whose own question is the one asked, or a definition of a term the question names."""
     heading = str(lead.get("asked") or "") or _heading(lead.get("source") or "")
@@ -886,7 +897,8 @@ def general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequence
     doc = _general(question, pieces, followups, other_company, _second)
     if doc is not None and _example_of_another(question, pieces) and not _meaning_leads(doc, pieces):
         return None                       # rule F: the Glossary's meaning leads the text; another question's worked figure is no example of it
-    if doc is not None and _two_compared(question) and not _lead_names_both(question, pieces):
+    row_led = any(_row_first_lead(question, p) for p in pieces[:1] if isinstance(p, dict))     # the held row asked leads (askedas.row_first)
+    if doc is not None and _two_compared(question) and not _lead_names_both(question, pieces) and not row_led:
         side = meanings_document(question)
         if side is not None and any(b.get("kind") == "nothold" for b in side.get("blocks") or []):
             return None                   # "Rights issue vs bonus issue?": both meanings side by side (meanings_instead), never a line on one side (#2900)
@@ -920,6 +932,9 @@ def _drops_asked_part(question: str, doc: Dict[str, Any], pieces: Sequence[Dict[
     def shown(p: Dict[str, Any]) -> bool:
         words = str(p.get("text") or "").split(": ", 1)[-1][:60]
         return bool(words) and words in told
+    said = lambda p: re.sub(r"^\*\*[^*]{1,300}\*\*", "", str(p.get("text") or "")).strip()[:40]          # noqa: E731
+    if any(_row_first_lead(question, p) and said(p) and said(p) in told for p in pieces[:1] if isinstance(p, dict)):
+        return False              # the held row asked leads: it answers both parts (askedas.row_first; the coordinator, 30 Dec 2026)
     if _TWO_PARTS.match(" ".join(str(question or "").split())) or level_row(question):
         if any(p.get("kind") == "definition" and not shown(p) for p in pieces if isinstance(p, dict)):
             return True
@@ -1203,7 +1218,7 @@ def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequenc
     from .ladder import branch_rules as _rules, which_unanswered
     if lead is not None and _rules() and which_unanswered(question, str(lead.get("text") or "")):
         return honest(question, [])                               # #2900 B3: "Which countries ...?" and no row names them: not held
-    if lead is None or not _answers(question, lead):
+    if lead is None or not (_answers(question, lead) or _row_first_lead(question, lead)):
         # an FAQ about a company the member did not name never leads (B7's company_faq_lead, the caller's, on the gateway's company list)
         return closest(question, pieces) or (None if other_company else
                                              (None if RANKING.search(question) and _MEANING_PAIR.match(_pair_q(first)) else neighbour(question, first))

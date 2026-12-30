@@ -453,6 +453,33 @@ def _carried_elsewhere(question: str, top: Tuple[float, str, str, str], ranked: 
     return any(left & stems(r[2] + " " + r[3]) for r in ranked[1:] if (r[1], r[2]) != (top[1], top[2]))
 
 
+_ROW_NOT_FIRST = re.compile(r"\d|\b(?:how much|how many|now|today|currently|current|latest|right now|at present|this (?:week|month|quarter|year))\b|^(?:which|should)\b", re.I)
+
+
+def row_first(question: str) -> bool:
+    """The coordinator (30 Dec 2026): a held row's own question, or a wording the asked-as file lists under it, is answered by that row before
+    the Glossary's designed answer, two meanings side by side or a calculator's made-up example. Not when a figure, a date or "now" is asked,
+    nor for "which ...?" and "should ...?", nor for advice; and a plain "What is X?" with a Glossary term keeps the term's meaning unless the
+    row's own question is that very question. Pure apart from the index and the pack: tested."""
+    from . import advice
+    q = " ".join(str(question or "").split())
+    if not q or _ROW_NOT_FIRST.search(q) or advice.advice_intent(q):
+        return False
+    got = find(q)
+    if not got or got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":"):
+        return False
+    own = _norm(got[1]).lower().rstrip("?") == _norm(q).lower().rstrip("?")
+    m = _TERM_ALONE.match(re.sub(r"\s+of (?:a|an|the) [a-z]{2,20}\?$", "?", q))
+    if m and not own:
+        from .cards import term_of
+        if term_of(m.group(1)) is not None:
+            return False
+    if not own and not _listed(q, got):
+        return False
+    from .ladder import _faq_rows
+    return bool(_faq_rows(lambda x, r=" ".join(got[1].split()).lower(): " ".join(x.split()).lower() == r))
+
+
 def _parts(question: str) -> List[str]:
     """The parts of a question asking two things (", and why ...", "? How ..."); one part for any other. String work only."""
     q = _norm(question)
