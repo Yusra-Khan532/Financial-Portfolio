@@ -203,6 +203,57 @@ def _real(doc: F._Doc, held: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             "sources": [doc.cells[f"real.{sym.lower()}"]["source"] for _, sym, *_ in got]}
 
 
+_PRICE_JUDGED = re.compile(r"\b(?:cheap|expensive|undervalued|overvalued)\b", re.I)
+_ILLUSTRATED = re.compile(r"\s?\((?:for example|for instance|e\.g\.|such as|say)\b[^()]{0,160}\)|,\s(?:such as|for example|for instance|e\.g\.|like)\s[^.;()]{1,160}(?=[.;]|$)",
+                          re.I)
+_FIGURE_BRACKET = re.compile(r"\s?\([^()]{0,160}\)")
+
+
+def _first_meaning(text: Any) -> str:
+    """The first sentence of a Glossary meaning, which says what the term is (the coordinator, 28 Dec 2026, #2900 j: "Face value: it has nothing to do
+    with the market price" had lost "The nominal value of a share ..."). An example it gives ("such as ₹1, ₹2 or ₹10", "(for example 5%, 10% or
+    20%)") or a bracket with a figure is taken out, never the sentence; "buy" or "sell" in a meaning describes, it judges no price. "" when a figure or
+    a judgement of a price is left. Pure: tested."""
+    parts = _sentences(text)
+    if not parts:
+        return ""
+    first = _ILLUSTRATED.sub(lambda m: "" if D.typed_figure(m.group(0)) else m.group(0), parts[0])
+    first = _FIGURE_BRACKET.sub(lambda m: "" if D.typed_figure(m.group(0)) else m.group(0), first)
+    first = " ".join(first.split()).replace(" ,", ",").replace(" .", ".")
+    if D.typed_figure(first) or _EXAMPLE.match(first) or _PRICE_JUDGED.search(first):
+        return ""
+    return first if first.endswith((".", "!", "?")) else first.rstrip(",;: ") + "."
+
+
+def _after_colon(text: str) -> str:
+    """A meaning after "Term: ", its first letter small ("Nifty 50 and Sensex: the two ...") unless it starts an abbreviation; with the
+    explained answers on, a name keeps its capital too (#2900 B6: "India's two headline indices"): a possessive, or a word the text
+    capitalises again later. Pure."""
+    t = str(text or "")
+    if not t or t[:2].isupper():
+        return t
+    from .ladder import branch_rules
+    word = re.match(r"[A-Za-z]{1,30}(?:'s|\u2019s)?", t)
+    w = word.group(0) if word else ""
+    if branch_rules() and w:
+        base, toks = w.split("'")[0].split("\u2019")[0], t[len(w):].split()
+        later = any(toks[i].strip(".,;:()") in (base, base + "'s") for i in range(1, len(toks)) if not toks[i - 1].endswith((".", "!", "?")))
+        if w.endswith(("'s", "\u2019s")) or later:      # string work only: no pattern from the text
+            return t
+    return t[0].lower() + t[1:]
+
+
+_CALC_ASKED = re.compile(r"^how (?:is|are|do (?:you|i|we)|does one|can i|to) (?:the )?[a-z0-9/&().' -]{1,60}? (?:calculated|computed|worked out|"
+                         r"measured|derived|calculate|compute|work out|measure)\b", re.I)
+
+
+def calc_asked(question: str) -> bool:
+    """#2900 (the coordinator, 29 Dec 2026, B4): "How is P/E calculated?" asks the way a measure is worked out. Explained answers on only.
+    Pure: tested."""
+    from .ladder import branch_rules
+    return bool(branch_rules() and _CALC_ASKED.match(" ".join(str(question or "").split())))
+
+
 def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """What a term means: the answer in one line, the way it is worked out with an example, how to read it, and for the best-known measures how each
     kind of company is read. None when the entry has no line without a figure."""
@@ -210,6 +261,12 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
     src, short = _source(doc, t), _short_name(t)
     held = READING.get(str(t.get("id")))
     meaning, why, how = _plain(t.get("meaning")), _plain(t.get("why")), _plain(t.get("how"))
+    first = _first_meaning(t.get("meaning"))
+    if not first:                                          # the sentence that says what it is cannot be shown: no document of ours; the
+        return None                                        # meaning is answered whole elsewhere (answergeneral), never without it (#2900 j)
+    if not meaning.startswith(first):                      # the sentence that says what it is always leads its meaning (#2900 j)
+        rest = [x for x in _sentences(meaning) if x != _sentences(t.get("meaning"))[0]]
+        meaning = " ".join([first] + rest)
     if not meaning:
         return None
     table = None
@@ -220,7 +277,7 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
         table = _table("How to read it", (("kind", "Company"), ("tells", f"What {short} tells you"), ("with", "What to read with it")), rows if len(rows) >= 2 else kinds)
         both = _table(f"What a high or a low {short} can mean" if short != "OPM" else "What a rising or a falling margin can mean", (("kind", "It can mean"), ("one", "One reading"), ("two", "Another reading")), ends)
     else:
-        lead, both = f"{t['term']}: {meaning[0].lower() + meaning[1:] if not meaning[:2].isupper() else meaning}", None
+        lead, both = f"{t['term']}: {_after_colon(meaning)}", None
     if D.words_in(lead, {}) > F.VERDICT_WORDS:
         lead = _sentences(lead)[0]
     if D.words_in(lead, {}) > F.VERDICT_WORDS:
@@ -231,6 +288,11 @@ def term(t: Dict[str, Any], question: str = "", real: Optional[Dict[str, Any]] =
     # the entry's own meaning where the opening line is ours; else why it matters, as the meaning is already said
     given = _definition(t, src, meaning if held else why or how)
     read = " ".join(x for x in ((why, how) if held else (how,)) if x and x != (given or {}).get("text"))
+    if given and given.get("formula") and not quoted and calc_asked(question):   # #2900 B4, switch on only: "How is P/E calculated?" opens
+        formula = f"{t['term']}: {given['formula']}."                             # on the way it is worked out; the line that led follows
+        if D.words_in(formula, {}) <= F.VERDICT_WORDS:
+            read = " ".join(x for x in (lead, read) if x)
+            lead, given = formula, {k: v for k, v in given.items() if k != "formula"}
     case = _real(doc, real) if real and t.get("id") == "price-to-earnings-ratio-p-e" else None
     return _close(doc, str(t["id"]), str(t["term"]), [{"kind": "verdict", "text": lead, **({"quoted": quoted} if quoted else {})}, {"kind": "scope", "text": "The real companies' figures are for the last 12 months, at the latest price."} if case else None, given, table, case, both, {"kind": "howtoread", "text": read} if read else None],
                   [f"Show {short} over five years for a company", f"Which other measures are read with {short}?"] if held else [f"Show me an example of {short} from a listed company", f"Why does {short} matter to an investor?"])
@@ -271,7 +333,7 @@ def difference(a: Dict[str, Any], b: Dict[str, Any], real: Optional[Dict[str, An
 
     def said(n: int) -> str:
         first = _sentences(means[n])[0].rstrip(".")
-        return f"{names[n]}: {first[0].lower() + first[1:] if not first[:2].isupper() else first}."
+        return f"{names[n]}: {_after_colon(first)}."
     lead = f"{said(0)} {said(1)}"
     if D.words_in(lead, {}) > F.VERDICT_WORDS:
         lead = _lead(names) or f"{names[0]} and {names[1]} are not the same thing. The table sets out what each one is and how it is read."
@@ -297,13 +359,42 @@ def about(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict
     from . import cards
     q = " ".join((question or "").split())
     pair = cards.two_terms(q)
-    if pair and pair[0].get("id") != pair[1].get("id"):
+    if pair:
+        from .ladder import branch_rules, diff_row
+        if branch_rules() and diff_row(q):
+            return None                    # explained answers on: the Learn row that asks this very difference answers it (#2900, 29 Dec;
+    if pair and pair[0].get("id") != pair[1].get("id"):   # B6: also when the Glossary holds both under one entry, "Nifty 50 and Sensex")
         return difference(*pair, real)
     t = pair[0] if pair else cards.define_term(q)
     if t is None:
         m = _ASKS.search(q)
         t = cards.term_of(m.group("t")) if m and _READS.match(m.group("rest")) else None
+    if t is None:
+        return _first_part(q, real)
     return term(t, q, real) if t else None
+
+
+def _first_part(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """"What is a T-bill and who can buy it?": the term's meaning leads, and the later part, which the Glossary does not answer, is named
+    not held under it (the coordinator, 30 Dec 2026, point 5). Explained answers on (ladder.meaning_first); None for any other question."""
+    from . import cards
+    from .answergeneral import part_line
+    from .ladder import meaning_first
+    split = meaning_first(question)
+    if split:
+        from .askedas import asked_as
+        from .ladder import row_answer
+        if asked_as(split[0]) != split[0] or row_answer(split[0]):
+            return None                                    # a Learn row asks the first part: its answer leads, as today
+    t = cards.define_term(split[0]) if split else None
+    doc = term(t, split[0], real) if t else None
+    if not doc or not split:
+        return None
+    blocks = doc.get("blocks")
+    if not isinstance(blocks, list) or not blocks:
+        return None
+    blocks.insert(1, {"kind": "scope", "text": part_line(split[1], question)})
+    return doc
 
 
 # ------------------------------------------------------------------------------------------------ one company's results on both bases

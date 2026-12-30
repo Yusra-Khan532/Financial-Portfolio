@@ -53,6 +53,12 @@ from . import answermeasure, answermix, answersend, answertopic, companyblock, e
 from .gateway import MemberGateway
 from . import nodata   # 21 Dec 2026: FinLit keeps no analysts' estimates (the fixed reply)
 from . import memory   # task #349 PR 2: question memory (stores what was asked; changes no answer)
+def _branch_rules() -> bool:
+    """#2923's rules: the explained answers on, never through ask_explain_company alone (ladder.branch_rules)."""
+    from .ladder import branch_rules
+    return branch_rules()
+
+
 from . import carryover   # OWN-AI (M9/M10 C1 to C3): a follow-up takes the subject of the member's last question (behind ASK_EXPLAIN)
 from . import ownwriter   # task #814 (F6): the most-asked questions (bank ids only)
 from . import shapedcards   # the qualitative shape (24 Dec 2026): a shaped card reports its own answer level
@@ -339,14 +345,57 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
 
 
 def with_document(handler):
-    """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response."""
+    """The answer with its answer document beside the text when the new answers are on (ask/answersend.py); off, the handler's own response.
+    One document at most, in this order: ANSWER-FORMAT's (a company, a report, a calculator, a series, a concept); then, for a FinLit-data
+    reply, WRITER's general document once the reply is composed; then, only where neither made one and the reply says nothing answers it,
+    the honest document about the one company asked (answersend.honest, through with_doc's `instead`)."""
     @functools.wraps(handler)
     async def answered(request: Request, body: AskIn, ctx: Ctx):
+        request.state.general_reply = None              # the FinLit-data reply's question and pieces, once composed (data_answer)
+        request.state.general_ready = ready = asyncio.Event()
         resp = await handler(request, body, ctx)
+        reads: Dict[str, str] = {}                          # what became of each read while the document was made
+        plain = body.question.strip()
+        from . import explainswitch
+        data_reply = bool(getattr(resp, "finlit_data", False)) and explainswitch.on()
+        if data_reply:                                  # a FinLit-data reply is known by its `done` (or the stream's end): the general document
+            inner = resp.body_iterator                  # waits for it, never longer; a written answer's stream is never held for it
+
+            async def watched() -> AsyncIterator[Any]:
+                try:
+                    async for chunk in inner:
+                        raw = chunk if isinstance(chunk, (bytes, bytearray)) else str(chunk).encode()
+                        if raw.startswith((b"event: done\n", b"event: error\n")):
+                            ready.set()
+                        yield chunk
+                finally:
+                    ready.set()
+                    close = getattr(inner, "aclose", None)
+                    if close is not None:
+                        await close()
+            resp.body_iterator = watched()
+
+        async def instead() -> Optional[Dict[str, Any]]:   # FinLit's data says only that nothing answers it: what is not held, named
+            if body.kind != "question":
+                return None
+            gw = gateway_of(request, request.app.state.settings, ctx)
+            try:
+                return await answersend.honest(gw, plain, body.symbol, reads)
+            finally:
+                await gw.aclose()
 
         async def make() -> Optional[Dict[str, Any]]:
             if body.kind != "question":
                 return None
+            doc = await company_side()
+            if doc is not None or not data_reply:       # ANSWER-FORMAT's documents first (company, report, calculator, series, concept)
+                return doc
+            await ready.wait()
+            return general_document(request.state.general_reply)
+
+        async def company_side() -> Optional[Dict[str, Any]]:
+            nonlocal plain
+            answersend.READS.set(reads)
             from ..learn.access import doc_plan
             from ..learn.search import access_levels
             gw = gateway_of(request, request.app.state.settings, ctx)
@@ -356,13 +405,49 @@ def with_document(handler):
                 asked, back = (asked, None) if asked != body.question.strip() else await carried(request, gw, asked, body)
                 asked = answermeasure.carried(asked, turns)       # "how does that compare with ...": on the measure asked before
                 asked = answermix.carried(asked, turns)           # "which sectors am I missing?": on the companies the member named before (B3)
-                return None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
+                plain = asked
+                doc = None if back else await answersend.build(gw, asked, body.symbol, request.app.state.store.pool, access_levels(doc_plan(ctx)),
                                                                         tier="all" if sees_all(ctx) else ctx.plan, showcase=request.app.state.settings.showcase_symbols,
                                                                         page=body.page)
+                return doc if doc is not None or back else await answersend.why_moved(gw, asked, body.symbol)          # what a share did, and that no reason for it is held
             finally:
                 await gw.aclose()
-        return answersend.with_doc(resp, make)
+        return answersend.with_doc(resp, make, instead, body.question if body.kind == "question" else "")
     return answered
+
+
+def explain_on() -> bool:
+    """Whether the explained answers are on (ASK_EXPLAIN): the honest document only then, as WRITER built it."""
+    from . import explain
+    return explain.on()
+
+
+def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """WRITER's general answer document (ask/answergeneral.py), last in the order, from the pieces of the FinLit-data reply just composed: no
+    second search, and the same line one as the text (the one FAQ-lead rule, faqlead, framed both). None (the text stands as it is) for no
+    reply, a reply without pieces, or a document the check refuses. Never raises. Pure: tested."""
+    if reply and reply.get("honest"):                   # WRITER's honest document: what is not held, the Glossary's meanings, links on the subject
+        try:
+            from . import answergeneral
+            make = getattr(answergeneral, "honest", None)
+            return answergeneral.no_pack(make(str(reply.get("question") or ""), list(reply.get("links") or []))) if make else None
+        except Exception:  # noqa: BLE001
+            log.warning("ask: the honest document could not be made; the text stands", exc_info=True)
+            return None
+    if not reply or not reply.get("pieces"):
+        return None
+    try:
+        from . import answergeneral
+        from .explain import pieces_for_document
+        question = str(reply.get("question") or "")
+        pieces = pieces_for_document(question, list(reply["pieces"]))
+        made = answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
+        if made is None and getattr(answergeneral, "meanings_document", None):
+            made = answergeneral.meanings_instead(question, list(reply["pieces"]))   # a meaning asked that no lead piece speaks of (EDU-02, BNK-19)
+        return answergeneral.no_pack(made)
+    except Exception:  # noqa: BLE001
+        log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
+        return None
 
 
 @router.post("")
@@ -384,7 +469,19 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
     checking = bool(body.check and is_admin and kind == "question")
     from . import explainswitch   # the explained answer shape's release switch, read once for this question (Console > Feature switches)
-    await explainswitch.enter(store.pool)
+
+    async def company_question() -> bool:
+        if kind != "question":
+            return False
+        gw = gateway_of(request, st, ctx)
+        try:
+            return await explainswitch.about_company(gw, question, body.symbol, body.history or ())
+        finally:
+            await gw.aclose()
+    ladder._RULES.set(None)            # #2923's gate is read from this request's switch: a value left by an earlier answer never stays
+    await explainswitch.enter(store.pool, company_question)
+    await explainswitch.note_company(company_question)   # #2923's rules are for general questions only (the coordinator, 30 Dec 2026)
+    branch = _branch_rules()           # read once for this request's two card checks
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
@@ -524,7 +621,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if kind == "question" and nodata.asks_estimates(question):
         n_e = await used_safe(store.pool, ctx.user_id, month, kind)
         sym = await advice_company(request, st, ctx, question, body.symbol)
-        nd = nodata.reply_for(sym)
+        nd = nodata.reply_for(sym, claims=await nodata.has_claims(store.pool, sym))
         await served(store, "refusal", checking)
 
         async def no_estimates() -> AsyncIterator[bytes]:
@@ -581,6 +678,14 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             and not evidence.answers(cd, question):
         log.info("ask: the %s card does not answer the question; the written answer runs", cd.get("kind"))
         cd = None
+    if cd is not None and kind == "question" and explainswitch.on() and not owndata.asks(question, body.history, wn):
+        from . import answergeneral
+        if answergeneral.card_gives_way(cd, question):              # WRITER (the coordinator, 27 Dec 2026, 16:01): the designed answer wins
+            log.info("ask: the %s card gives way to the designed answer", cd.get("kind"))
+            cd = None
+    if cd is not None and branch:                                     # WRITER (the coordinator, 28 Dec 2026): a header never stands in line one
+        from . import answergeneral
+        cd = answergeneral.card_line_one(cd, question)
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -1179,6 +1284,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             except Exception:
                 log.warning("ask: the answer card after the daily cap could not be read", exc_info=True)
                 cd_late = None
+            if cd_late is not None and branch:
+                from . import answergeneral
+                cd_late = answergeneral.card_line_one(cd_late, question)
             if cd_late is not None:
                 await gw.aclose()
                 await ladder.count(store.redis, why, "card", checking=checking)
@@ -1577,14 +1685,25 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 if not named and body.symbol and not routing.off_company(question):
                     named = [body.symbol]
             phrase = clarify.unanchored(question, named, body.symbol) if kind == "question" and not body.history and not whats_new else None
+            asked_on_page = None
+            if phrase and await clarify.a_page_asks_it(store.pool, question):   # run 7 (COM-39): a page answers it as asked
+                asked_on_page, phrase = phrase, None
             if whats_new:
                 pass        # answered above, from the member's own companies
             elif back:      # two companies the member's last question named, and "its": asked back once, never guessed
                 fb = {"rung": "clarify", "text": back, "pages": [], "tools": []}
             elif phrase:    # COM-31: "this stock" with no company named and no company's page: ask which, never guess (no model, not counted)
-                fb = {"rung": "clarify", **clarify.which_one(phrase), "tools": []}
+                fb = {"rung": "clarify", **clarify.which_one(phrase, question), "tools": []}
             else:
                 fb = await ladder.no_model(gw, question if kind == "summary" else asked, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+                if asked_on_page and fb.get("rung") == "have":     # run 8 (ESG-02): the page's FAQ did not answer here: which company, as before
+                    fb = {"rung": "clarify", **clarify.which_one(asked_on_page, question), "tools": []}
+                if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
+                    # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
+                    request.state.general_reply = {"question": fb.get("asked_as") or asked, "pieces": fb["pieces"],   # asked-as: the row's
+                                                   "followups": fb.get("followups") or []}                          # own question (#2900 A)
+                elif kind == "question" and fb.get("rung") == "have" and not named and explain_on():     # the honest reply: its document
+                    request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or [])}
         finally:
             await gw.aclose()
         if fb["rung"] == "clarify":
@@ -1612,7 +1731,9 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                                          "kind": None, "stop": "clarify" if fb["rung"] == "clarify" else "fallback", "usage": {},
                                          "fallback": fb["rung"], "reason": reason, **shaped_check(fb)}} if checking else {}),
                            **({"upgrade": True} if upgrade else {})})
-    return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    resp = StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    resp.finlit_data = True                         # with_document: this reply may carry the general document, built from its own pieces
+    return resp
 
 
 def shaped_done(fb: Dict[str, Any]) -> Dict[str, Any]:

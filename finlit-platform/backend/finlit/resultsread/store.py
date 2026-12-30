@@ -25,6 +25,7 @@ from .. import finedge_end as FE
 from ..kpireg import bank_pl as BPL
 from ..kpireg import insurer_pl as IPL
 from ..kpireg import nbfc_pl as NPL
+from ..normalize.statements import TOTAL_ONLY
 from . import bs as BS
 from . import cf as CF
 from . import pl as PL
@@ -136,6 +137,21 @@ def plan(tables: Sequence[Dict[str, Any]], sections: Dict[str, Optional[Dict[str
     return rows, changes
 
 
+SAME_CR = 0.02     # crore: two figures of two decimals
+
+
+def same_quarter(second: Dict[str, Any], filing: Dict[str, Any]) -> bool:
+    """Is the filing's quarter the one the second source gives? Its total income and its net profit equal (for the owners, or the whole profit), and it
+    states a revenue from operations. Pure."""
+    def f(row: Dict[str, Any], *keys: str) -> List[float]:
+        return [float(row[k]) / 1e7 for k in keys if isinstance(row.get(k), (int, float)) and not isinstance(row.get(k), bool)]
+
+    def near(xs: List[float], ys: List[float]) -> bool:
+        return any(abs(x - y) <= SAME_CR + 1e-9 for x in xs for y in ys)
+    return (bool(f(filing, "revenueFromOperations")) and near(f(second, "income"), f(filing, "income"))
+            and near(f(second, "profitLossForPeriod"), f(filing, "profitOrLossAttributableToOwners", "profitLossForPeriod")))
+
+
 def merge(provider_rows: Sequence[Dict[str, Any]], filing_rows: Sequence[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], Dict[str, List[str]]]:
     """The provider's quarterly rows with the filing rows merged (pure): a quarter the provider lacks is added whole; a quarter it has changes
     only in the filing row's overrides. Returns (rows, {"filled": [period ends], "changed": [period end: fields]})."""
@@ -151,6 +167,15 @@ def merge(provider_rows: Sequence[Dict[str, Any]], filing_rows: Sequence[Dict[st
             out.append(new)
             at[pe] = new
             done["filled"].append(fr["period_end"].isoformat())
+        elif cur.get(TOTAL_ONLY):
+            # task #944: the second source's quarter states total income only. The filing's own quarter takes its place whole when it is proved to be
+            # the same one: total income and net profit both equal, and its revenue is there. Otherwise the quarter stays as it is.
+            if same_quarter(cur, fr["row"]):
+                cur.clear()
+                cur.update(fr["row"])
+                cur["period_end"] = int(pe)
+                done["changed"].append(f"{fr['period_end'].isoformat()}: the whole quarter (the second source gave total income only)"
+                                       + (f", {fr['link']}" if fr.get("link") else ""))
         elif fr.get("overrides") == ["*"]:
             cur.clear()
             cur.update(fr["row"])
@@ -166,10 +191,10 @@ def merge(provider_rows: Sequence[Dict[str, Any]], filing_rows: Sequence[Dict[st
 
 
 async def rows_for(conn: Any, symbol: str, basis: str) -> List[Dict[str, Any]]:
-    got = await conn.fetch("SELECT period_end, row, overrides FROM filing_statement_rows WHERE symbol = $1 AND basis = $2 AND statement = $3 "
+    got = await conn.fetch("SELECT period_end, row, overrides, source_link FROM filing_statement_rows WHERE symbol = $1 AND basis = $2 AND statement = $3 "
                            "AND superseded_at IS NULL ORDER BY period_end", symbol, basis, STATEMENT)
     return [{"period_end": r["period_end"], "row": json.loads(r["row"]) if isinstance(r["row"], str) else dict(r["row"]),
-             "overrides": list(r["overrides"] or [])} for r in got]
+             "overrides": list(r["overrides"] or []), "link": r["source_link"]} for r in got]
 
 
 IST = timezone(timedelta(hours=5, minutes=30))

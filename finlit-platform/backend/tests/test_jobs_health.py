@@ -11,7 +11,7 @@ from finlit import results_light as L
 from finlit import worker
 from finlit.finedge import FinEdgeClient, FinEdgeError, backoff_delay, parse_retry_after
 from finlit.jobs import canary, freshness as fr
-from finlit.jobs.due import DEGRADED_RETRY_MIN, HELD_MAX_WAIT_MIN, JobState, effective_retry_at
+from finlit.jobs.due import DEGRADED_RETRY_MIN, HELD_MAX_WAIT_MIN, JobState, degraded_retry_min, effective_retry_at
 from finlit.jobs.reasons import PARTIAL_EXIT, essential_ok, explain, failed_steps
 from finlit.jobs.registry import Job, Sla
 from finlit.jobs.state import MemoryState
@@ -396,6 +396,32 @@ async def test_partial_with_the_essential_step_ok_is_degraded_with_its_own_messa
     clock.advance(minutes=DEGRADED_RETRY_MIN, seconds=5)
     await sup.step()
     assert sup.runner.started.count("facts") == 2                      # and it is tried again, without waiting for the next window
+
+
+async def test_a_degraded_job_is_tried_again_inside_its_own_promise():
+    """27 Dec 2026 (for #899): offload-dispatch, every 30 minutes and promised every 2 hours, ended degraded and sat out the 4 hours of every degraded job:
+    overdue after two, and none of its passes ran meanwhile."""
+    box = {}
+
+    async def detail(cmd):
+        return box.get("rec")
+    j = Job("offload-dispatch", ("offload-dispatch",), interval_min=30, sla=Sla("hours", 2))
+    sup, clock = make([j], detail)
+    await sup.step()
+    sup.runner.of("offload-dispatch").finish(PARTIAL_EXIT)
+    await sup.poll()
+    s = (await sup.state.load_all())["offload-dispatch"]
+    assert s.state == "degraded" and s.retry_at == clock.now() + timedelta(minutes=60)
+    clock.advance(minutes=61)
+    await sup.step()
+    assert sup.runner.started.count("offload-dispatch") == 2
+
+
+def test_the_degraded_wait_is_only_shorter_where_the_promise_is():
+    assert degraded_retry_min(Job("a", ("a",), sla=Sla("hours", 26))) == DEGRADED_RETRY_MIN
+    assert degraded_retry_min(Job("a", ("a",))) == DEGRADED_RETRY_MIN                       # no promise in hours: as before
+    assert degraded_retry_min(Job("a", ("a",), interval_min=30, sla=Sla("hours", 6))) == 180
+    assert degraded_retry_min(Job("a", ("a",), interval_min=50, sla=Sla("hours", 1))) == 50   # never more often than its own rhythm
 
 
 async def test_a_nonzero_exit_whose_stored_result_says_partial_is_also_degraded():

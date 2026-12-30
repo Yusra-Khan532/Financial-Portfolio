@@ -16,7 +16,7 @@ import time
 from typing import Dict, List, Optional, Tuple, Sequence
 
 from ..mcp.gateway import Gateway, ToolError
-from . import fundnames
+from . import answerdoc, fundnames
 
 TTL = 3600.0
 _cache: Dict[str, object] = {"at": 0.0, "names": [], "symbols": set(), "codes": {}}
@@ -112,6 +112,16 @@ ALIASES = {"reliance": "RELIANCE", "ril": "RELIANCE", "tvs": "TVSMOTOR", "tvs mo
            # Vehicles (NSE: TMPV), whose results and calls report it
            "jaguar land rover": "TMPV", "land rover": "TMPV", "jlr": "TMPV"}
 
+# A name a listed company no longer carries, which people still use: the answer says once that it is the same company (the coordinator, 28 Dec 2026)
+FORMER = {"zomato": ("ETERNAL", "Zomato")}
+
+
+def former(question: str) -> Dict[str, str]:
+    """{symbol: the old name the question uses}, for a company that has changed its name. Pure: tested."""
+    q = f" {norm(question)} "
+    return {sym: old for name, (sym, old) in FORMER.items() if re.search(rf" {re.escape(name)}(?:'?s)? ", q)}
+
+
 # Task #867 (the owner's signed-in check of 21 Dec 2026): "What changed for Tata Motors this quarter?" was answered for Tata Motors Commercial
 # Vehicles alone, without saying so, because "tata motors" pointed at TMCV only. A name that the market now uses for two listed companies after a
 # demerger reads both (ALIASES gives both symbols), and the note asks the answer to say which company each figure is for, or to cover both.
@@ -205,6 +215,7 @@ async def load(gw: Gateway) -> Tuple[List[Tuple[str, str, bool]], set]:
     idx = await gw.json("/api/stocks/search-index", subject="The company list")
     names, symbols = index_from(idx.get("rows") or [])
     _cache.update(at=time.monotonic(), names=names, symbols=symbols, codes=codes_from(idx.get("rows") or []))
+    answerdoc.know_names({str(r[0]): str(r[1] or "") for r in idx.get("rows") or [] if len(r) > 1})
     return names, symbols
 
 
@@ -343,7 +354,48 @@ async def named_in(gw: Gateway, question: str, limit: int = 2, skip: Optional[st
         names, symbols = await load(gw)
     except ToolError:
         return []
-    return [s for s in find(question, names, symbols, limit + (1 if skip else 0)) if s != skip][:limit]
+    if group_word(question, names) or find(question, names, symbols, 1):          # a name that reads as a company: a fund's, if the fund list has it
+        await fundnames.settle(gw, question)
+    most = limit + (1 if skip else 0)
+    found = find(question, names, symbols, most)
+    if any(_exchange(question, s) or _tax(question, s) for s in found):          # an exchange or a tax took a company's place: read on for the companies
+        found = [s for s in find(question, names, symbols, most + 3) if not _exchange(question, s) and not _tax(question, s)]
+    if found:                                              # a state or city in an economy question is a place (#2900, switch on only)
+        from . import ladder
+        rule = getattr(ladder, "place_as_place", None)
+        if rule:
+            found = [s for s in found if not rule(question, s, [k for k, sym, *_ in names if sym == s])]
+    return [s for s in found if s != skip][:limit]
+
+
+# "TCS" is also the tax collected at source: on money sent abroad, a tour, a car. A word of such a payment, of income tax or of claiming it back beside
+# TCS means the tax; "apply" or "charged" alone says nothing. The company stands wherever its shares, figures or doings do
+_PAID_ON = (r"(?:(?:an? |my |the |any |your )?(?:foreign|overseas|international) (?:tours?|travel|trips?|holidays?|remittances?|transfers?|education|stud(?:y|ies)|spend\w*|payments?|packages?|cards?)|"
+            r"(?:sending |transferring )?(?:the |my )?money (?:sent |to be sent )?(?:abroad|overseas|outside india)|(?:buying |purchas\w+ (?:of )?|sales? of |selling )?(?:an? |my |the |any )?(?:\w+ )?(?:cars?|vehicles?|suvs?)|"
+            r"(?:an? |the |my )?tours?(?: packages?)?|remit\w*)\b")
+_TAX = re.compile(r"\bLRS\b|\bliberali[sz]ed remittance\b|\bremittances?\b|\bcollected at source\b|\bTDS\b|\bincome[- ]tax\b(?! (?:notices?|demands?|cases?|disputes?|raids?|orders?|expenses?))|"
+                  r"\b(?:send\w*|sent|transfer\w*|remit\w*)\b.{0,30}\b(?:abroad|overseas|outside india)\b|"
+                  r"\bTCS rates?(?= (?:on|for|in|under|of)\b|\W*$)|\bTCS (?:thresholds?|certificates?)\b|\bTCS\b.{0,20}\brefund\w*|\brefund\w*\b.{0,20}\bTCS\b|"
+                  r"\bclaim\w*\b.{0,15}\bTCS\b|\bget\b.{0,10}\bTCS\b.{0,10}\bback\b|\bTCS\b.{0,25}\bclaim\w* (?:it )?back\b|"
+                  r"\bTCS (?:(?:is|be|gets?|will|to) ){0,2}(?:charged |collected |levied |deducted |paid |payable |due |appl(?:y|ies|icable) )?(?:on|for|to|when|if) " + _PAID_ON +
+                  r"|\b(?:I|we|buyers?|travellers?)\b.{0,25}\bpay\w*\b.{0,15}\bTCS\b(?! for)|\bhow much TCS (?:will|would|do|should|must|can|is|applies|on|to)\b", re.I)
+_TCS_ITSELF = re.compile(r"\bTCS(?:'s|\u2019s)|\btata consultancy\b|\bTCS (?:ltd|limited|shares?|stock|results?|profits?|sales|revenue|earnings|dividends?|margins?|q[1-4]|quarter\w*|market cap\w*|valuation|"
+                         r"p/?e|employees|management|ipo|buybacks?|spend\w*|costs?|fees)\b|\b(?:shares?|stock|results?|profits?|revenue|earnings|margins?|management) (?:of|at|in) TCS\b|"
+                         r"\b(?:do|does|did|has|had|have|will|would|can|could|should) TCS (?:pay|paid|earn\w*|collect|spend|spent|send|sent|transfer|remit|make|made|have|report\w*|claim\w*|get|got|buy|sell|hire|bill|charge)\b", re.I)
+
+
+def _tax(question: str, symbol: str) -> bool:
+    """Whether "TCS" in a question is the tax collected at source, not Tata Consultancy Services (PFT-24, 28 Dec 2026). Pure: tested."""
+    q = question or ""
+    return symbol == "TCS" and bool(_TAX.search(q)) and not _TCS_ITSELF.search(q)
+
+
+def _exchange(question: str, symbol: str) -> bool:
+    """Whether the question means a listed exchange as the exchange ("futures on MCX"), not as the company: ladder.exchange_as_exchange is the one
+    rule for it (CMD-21, 28 Dec 2026). Until that rule is in ladder.py the company stands, as before."""
+    from . import ladder
+    rule = getattr(ladder, "exchange_as_exchange", None)
+    return bool(rule and rule(question, symbol))
 
 
 # Task #279: the business groups people name with one word ("adani group debt", "tata results", "icici"): several listed companies start with it, so
