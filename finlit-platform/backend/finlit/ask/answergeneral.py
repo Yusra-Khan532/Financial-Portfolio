@@ -2365,6 +2365,10 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
         subject = ""                                              # "the CPI basket changed": no subject that reads as one
     plain = lambda t: _stems(re.sub(r"(?:'s|\u2019s)\b", "", t))                                     # noqa: E731
     missing = plain(subject) - _GENERAL - plain(f"{said} {line}") - _stems("India Indian the")
+    from .ladder import _ATTRIBUTES
+    for asked, cue in _ATTRIBUTES:                                # "ppf interest rate" with "PPF at 7.1% a year" in the line: the rate is said
+        if asked.search(subject) and cue.search(f"{said} {line}"):
+            missing -= plain(" ".join(m.group(0) for m in asked.finditer(subject)) + " period rate")
     squash = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:an?|the|funds?|shares?|stocks?|schemes?)\b", "", t.lower()))   # noqa: E731
     if subject and len(squash(subject)) >= 4 and squash(subject) in squash(f"{said} {line}"):
         missing = set()                                           # "a multicap fund" is the "Multi Cap" the line explains (19:35 IST)

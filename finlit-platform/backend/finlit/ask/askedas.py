@@ -973,7 +973,11 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
         return None, "score"                          # 0.85: only a row far ahead of the next with nothing left over ("bonus share ... richer")
     both = two and top[0] != "glossary" and _carries_all(q, top[1], top[2])
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
-    cmp_row = compare_row(q, [r for r in rows if r[3] >= top[3] - MEANING_GAP])
+    served = [r for r in rows if _is_glossary(r) or _pack_serves(r[2])]   # a comparison only the concept page holds cannot be answered
+    near_rows = [r for r in served if r[3] >= top[3] - MEANING_GAP]
+    cmp_row = compare_row(q, near_rows, whole=True) \
+        or compare_row(q, [r for r in served if r[3] >= LOW_FLOOR and _two_sides(q, r)], floor=LOW_FLOOR, whole=True) \
+        or compare_row(q, near_rows)                  # a row naming both sides first, then one naming one (better: the other not compared)
     if cmp_row is not None:
         return (cmp_row[1], cmp_row[2]), "compare"        # "why is X different from Y", "is X better than Y": the row that compares them
     if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
@@ -1071,7 +1075,23 @@ def compare_sides(question: str) -> Optional[Tuple[str, str, bool]]:
     return a.strip(), b.strip(), bool(m.group("e"))
 
 
-def compare_row(question: str, rows: Sequence[Tuple[str, str, str, float]]) -> Optional[Tuple[str, str, str, float]]:
+def _pack_serves(row: str) -> bool:
+    from .ladder import _faq_rows
+    r = " ".join(str(row).split()).lower()
+    return bool(_faq_rows(lambda x: " ".join(x.split()).lower() == r))
+
+
+def _two_sides(question: str, r: Tuple[str, str, str, float]) -> bool:
+    """Whether the row's question names both sides compared ("What is a fixed deposit, and how is it different from a debt fund?")."""
+    sides = compare_sides(question)
+    if not sides:
+        return False
+    said = stems(r[2]) | frozenset(re.findall(r"[a-z]{2,30}", r[2].lower()))
+    return all(bool(stems(x) - _SIDE_STOP) and all(_said_has(w, said) for w in stems(x) - _SIDE_STOP) for x in sides[:2])
+
+
+def compare_row(question: str, rows: Sequence[Tuple[str, str, str, float]], floor: float = 0.0,
+                whole: bool = False) -> Optional[Tuple[str, str, str, float]]:
     """The Learn row among the near rows that compares the two sides asked (the coordinator, 30 Dec 2026, 12:09 IST, point 3): a difference
     asked takes a row naming both; "better" takes a comparison row naming one side at least (what it does not compare is named in the
     reply). None when no such row, or for any other question. Pure apart from the indexes: tested."""
@@ -1080,7 +1100,7 @@ def compare_row(question: str, rows: Sequence[Tuple[str, str, str, float]]) -> O
         return None
     a, b, better = sides
     for r in rows:
-        if _is_glossary(r) or r[3] < MEANING_SCORE - 0.01 or not _COMPARES.search(r[2]):
+        if _is_glossary(r) or r[3] < (floor or MEANING_SCORE - 0.01) or not _COMPARES.search(r[2]):
             continue
         t = stems(r[2])
         said = t | stems(_row_text(r[1], r[2]))           # the row's own text must compare both sides (the coordinator, 30 Dec 2026, 13:20 IST)
@@ -1088,7 +1108,7 @@ def compare_row(question: str, rows: Sequence[Tuple[str, str, str, float]]) -> O
             continue
         has = [bool(stems(x) - _SIDE_STOP) and (stems(x) - _SIDE_STOP) <= t for x in (a, b)]
         some = [bool((stems(x) - _SIDE_STOP) & t) for x in (a, b)]
-        if all(has) or (better and any(has) and all(some)):      # "better": one side the row names, the other shares its subject
+        if all(has) or (better and not whole and any(has) and all(some)):   # "better": one side the row names, the other shares its subject
             return r
     return None
 
@@ -1189,6 +1209,9 @@ def _skip_stems(amount: bool = False) -> FrozenSet[str]:
     return frozenset(stems(" ".join(words))) | words
 
 
+_A_ONLY_SKIP = frozenset(("company", "companies", "compani"))   # part A only: "a company pledges its shares" is the promoter pledge row
+
+
 def _head_words(question: str) -> FrozenSet[str]:
     amount = bool(re.search(r"\d|\u20b9", question or ""))
     return frozenset(w for w in stems(question) - _GENERIC - _skip_stems(amount) if len(w) > 2 and not any(c.isdigit() for c in w))
@@ -1204,7 +1227,7 @@ def _head_missing(question: str, page: str, row: str) -> FrozenSet[str]:
     for asked, cue in _ATTRIBUTES:                    # an attribute asked of the row's subject that its answer states ("sovereign gold bond
         if asked.search(question or "") and cue.search(str(answer)):   # maturity period": "a bond ran eight years") is the row's, too
             question = re.sub(r"\b(?:period|rate|amount)\b", " ", asked.sub(" ", question))
-    return frozenset(w for w in _head_words(question) if not _said_has(w, said))
+    return frozenset(w for w in _head_words(question) - _A_ONLY_SKIP - stems("company") if not _said_has(w, said))
 
 
 _PRODUCT_WORDS = "loan loans bond bonds fund funds deposit deposits card cards ipo ipos policy policies gold"   # "share" is every stock word
