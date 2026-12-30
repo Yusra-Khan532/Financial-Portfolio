@@ -503,11 +503,11 @@ TEXT: Dict[str, PageText] = {
     "services": PageText(
         "FinLit's Services page describes five conversations with the FinLit team, from a first investment to a second look at an existing portfolio, each with an Enquire button. It lists the session options, whose prices are still to be announced, introduces the DCF calculator from the Gold plan, and states plainly what the team does not do.",
         (
-            ("Talk to someone about your money.", ("Under the Services label, the opening line runs from a first investment to a portfolio review and offers a first session to anyone unsure which fits.",)),
-            ("Five services", ("Numbered cards for 0 → 1 investing, Wealth planning, Family financial planning, Global investing, and Portfolio review & stock selection, each with a short description.", "Each Enquire button opens a short form, Tell us what you need.",)),
+            ("Talk to someone about investing.", ("Under the Services label, the opening line runs from a first investment to a portfolio review and offers a first session to anyone unsure which fits.",)),
+            ("Five services", ("Numbered cards for 0 → 1 investing, Wealth planning, Family financial planning, Global investing, and Portfolio review & stock research, each with a short description.", "Each Enquire button opens a short form, Tell us what you need.",)),
             ("What a session costs", ("First Session, 1 Month, 3 Months, 6 Months and 1 Year, each with an Enquire button; every price reads Price to be announced.", "A note says the website tools (screener, scores, watchlists) are separate and are on the Plans page.",)),
             ("DCF calculator", ("Labelled Gold tool: it works out a company's value from the cash it is expected to generate, with every step shown, sensitivity grids, reverse DCF, and bear, base and bull cases.", "It links to the DCF calculator, part of the Gold plan.",)),
-            ("What we do not do", ("The team does not pick stocks for anyone or make claims about returns, does not manage money or place trades, and is not registered with SEBI or AMFI.", "Investments in securities markets carry market risks, and money can be lost.",)),
+            ("What we do not do", ("The team does not pick stocks or amounts for anyone or make claims about returns, does not manage money or place trades, and is not registered with SEBI or AMFI.", "Investments in securities markets carry market risks, and money can be lost.",)),
         ),
         (("Plans page", "/plans"), ("DCF calculator", "/dcf-calculator"),)),
     "about": PageText(
