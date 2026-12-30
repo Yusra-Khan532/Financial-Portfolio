@@ -2508,6 +2508,18 @@ def _term_phrase(term: Dict[str, Any], written: str, at: int) -> str:
 _PROPER = {"India", "Indian", "Nifty", "Sensex", "Reserve", "Brent", "Dow", "Nasdaq", "Bharat", "Sovereign", "Basel", "SEBI", "RBI"}
 
 
+_SAYS_ITSELF = re.compile(r"^(?:the |an? )?[A-Za-z0-9()/&' -]{1,40}? (?:is|are|means|refers to) ", re.I)
+
+
+def _side_said(b: Dict[str, Any]) -> str:
+    """One term's side of "X is ...; Y is ...": its first clause after "X is", or as it stands when it already says what something is ("The
+    LTP is the price of the most recent trade", never "the last traded price ... is the LTP is ..."). Pure: tested."""
+    clause = _sentences(b["text"])[0].split("; ")[0].rstrip(".")
+    if _SAYS_ITSELF.match(clause):
+        return clause
+    return f"{_short(b['term'])} is {_lower_first(clause)}"
+
+
 def _short(term: str) -> str:
     """"Gross domestic product (GDP)" is GDP; "Fiscal deficit" is the fiscal deficit."""
     m = re.search(r"\(([A-Z][A-Za-z/&-]{1,9})\)$", str(term or ""))
@@ -2886,7 +2898,7 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             defs = [b for b in blocks if b["kind"] == "definition"]
     things = [x for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()] if between and m else []
     if between and len(defs) >= 2 and len(defs) == len(things):     # every term held: the meanings side by side, then only that no text compares them
-        side = "; ".join(f"{_short(b['term'])} is {_lower_first(_sentences(b['text'])[0].split('; ')[0].rstrip('.'))}" for b in defs) + "."
+        side = "; ".join(x if not i else _lower_first(x) for i, x in enumerate(_side_said(b) for b in defs)) + "."
         side = side[:1].upper() + side[1:]
         if D.words_in(side, {}) <= LINE_ONE:
             blocks = [{"kind": "verdict", "text": side, "sources": [b["source"] for b in defs]},
