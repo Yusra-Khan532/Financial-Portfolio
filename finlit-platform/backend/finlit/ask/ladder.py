@@ -6009,6 +6009,22 @@ _EXAMPLE_SAID = re.compile(r"^(?:As an? (?:worked )?example|For example|For inst
                            r"Say |Suppose |Imagine )", re.I)
 
 
+def first_part_meaning(question: str) -> Optional[Tuple[str, str, str, str, str]]:
+    """For "What is X?" asked as the first part of a held row's own question, word for word ("What is averaging down, and what are its
+    risks?"): that row with its answer's first sentence, the meaning; None for any other question. Pure apart from the pack: tested."""
+    from .askedas import _parts
+    q = " ".join(str(question or "").split()).rstrip("?").lower()
+    if not re.match(r"what (?:is|are) ", q):
+        return None
+    for title, path, as_of, fq, a in _pack_faqs():
+        parts = _parts(fq)
+        if len(parts) > 1 and " ".join(parts[0].split()).rstrip("?").lower() == q:
+            first = next(iter(sentences(a, "A-Z₹0-9", ".!?")), "")
+            if first and len(first) <= 400 and not _EXAMPLE_SAID.match(first):
+                return title, path, as_of, fq, first
+    return None
+
+
 def _pack_answer(question: str) -> List[str]:
     """The coordinator (28 Dec 2026, #2873 review, point 2, rule ii): before "not held" is said of an asked term, the Learn pack's own FAQ
     answers are read. The sentence that, with its FAQ's own question, holds the asked head (or the Glossary's spelling of it, "STT":
@@ -6022,6 +6038,9 @@ def _pack_answer(question: str) -> List[str]:
         got = row_answer(question)
         if got:
             return got
+        got = _pack_line(first_part_meaning(question))      # "What is averaging down?": the first part of a row, word for word, is
+        if got:                                             # answered by the row's meaning, never a later figure (the coordinator,
+            return got                                      # 30 Dec 2026: a meaning asked is never led by a figure)
     if _REPORTED.search(question or ""):                    # "What did the RBI say about growth?": what the RBI expects for growth
         question = _REPORTED.sub(" ", re.sub(r"\b(?:has|have|had|did|does|do|is|are|was)\b", " ", question, count=1, flags=re.I))
     judged_asked = bool(_JUDGED.search(question or ""))

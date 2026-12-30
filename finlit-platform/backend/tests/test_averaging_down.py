@@ -125,3 +125,19 @@ def test_the_question_rule_runs_only_with_the_rules_on(monkeypatch):
     _rules(monkeypatch, False)
     assert _rule("Is it time to average down?") is None             # main's, word for word
     assert _rule("Should I average down on ITC?") == "should_i"
+
+
+ROW = ("Saving", "economy/saving", "26 Dec 2026", "What is averaging down, and what are its risks?",
+       "Averaging a falling share means buying more of it after its price has fallen, which lowers the average cost. As a worked example "
+       "on assumed figures, 100 shares at ₹200 and 100 more at ₹100 give an average cost of ₹150. A share that falls 50% needs a 100% gain "
+       "to recover.")
+
+
+def test_a_meaning_asked_as_a_row_s_first_part_leads_with_its_meaning_never_a_figure(monkeypatch):
+    """The coordinator (30 Dec 2026): "What is averaging down?" is led by the row's meaning, not its third sentence."""
+    monkeypatch.setattr(ladder, "_pack_faqs", lambda: [ROW])
+    got = ladder.first_part_meaning("What is averaging down?")
+    assert got is not None and got[4].startswith("Averaging a falling share means")
+    assert ladder.first_part_meaning("what is averaging down") == got
+    assert ladder.first_part_meaning("What are its risks?") is None          # the second part: the part rules, as before
+    assert ladder.first_part_meaning("Is averaging down risky?") is None
