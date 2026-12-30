@@ -19,12 +19,12 @@
 
 Each row's own question and its first other wording were sent through FinLit AI (POST /api/ask, ASK_EXPLAIN=on, no model key). Learn search finds every row; these did not open with the row's first words:
 
-- BHC-001, own question, "How is PPF different from ELSS?": answered with the Glossary's side-by-side of the two terms ("- PPF: PPF, the Public Provident Fund, is a long-term savings scheme …"), which is FinLit's comparison path for two Glossary terms; the row adds that ELSS units are locked in for three years and that PPF's figures are in the government's notices.
+- BHC-001, own question, "How is PPF different from a tax-saving mutual fund?": answered with the Glossary's side-by-side of the two terms ("- PPF: PPF, the Public Provident Fund, is a long-term savings scheme …"), which is FinLit's comparison path for two Glossary terms; the row adds that ELSS units are locked in for three years and that PPF's figures are in the government's notices.
 - BHC-003, other wording, "What is the difference between a mutual fund and an FD?": answered with the Glossary's side-by-side ("Mutual fund and Fixed deposit are not the same thing. The table sets out what each one is…"), the same comparison path; the row's own question reaches it.
 
 ## The rows
 
-### BHC-001: How is PPF different from ELSS?
+### BHC-001: How is PPF different from a tax-saving mutual fund?
 Page: B91, /learn/economy/mutual-fund-basics
 
 PPF, the Public Provident Fund, is a government savings scheme that pays interest at a rate the government sets, while ELSS is an equity mutual fund whose value moves with share prices and whose units are locked in for three years. PPF's rate, deposit limits and terms are set by the government and change over time; the current figures are in the government's small savings notices, which are not on FinLit. An ELSS fund's three years run from each instalment's own date, and what is put into it counts toward a tax deduction only in the old income tax regime, as the answer on the ELSS lock-in explains.

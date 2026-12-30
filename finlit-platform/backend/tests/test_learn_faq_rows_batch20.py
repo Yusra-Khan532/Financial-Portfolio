@@ -148,7 +148,8 @@ def test_each_row_has_its_asked_as_wordings():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     for r in SPEC["rows"]:
         ws = asked[r["home"]][r["q"]]
-        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 12, r["id"]
+        # 8 to 20 since batch 26 (the coordinator, 30 Dec 2026: more beginner wordings per row raised right answers in a fresh 100)
+        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 20, r["id"]
 
 
 def test_the_texts_file_lists_every_row_and_every_question_in_its_group():

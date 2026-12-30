@@ -3,7 +3,7 @@
   {
    "id": "BHC-001",
    "home": "B91",
-   "q": "How is PPF different from ELSS?",
+   "q": "How is PPF different from a tax-saving mutual fund?",
    "alt": [
     "What is the difference between PPF and ELSS?",
     "PPF or ELSS: how do they differ?",
@@ -11,9 +11,9 @@
    ],
    "facts": [
     "Public Provident Fund",
-    "locked in for three years"
+    "redeemed for three years"
    ],
-   "first": "PPF, the Public Provident Fund, is a government savings scheme that pays interest at a rate the government sets, while ELSS is an equity mutual fund whose value moves with share prices and whose units are locked in for three years."
+   "first": "PPF, the Public Provident Fund, is a government savings scheme that pays interest at a rate the government sets, while ELSS is an equity mutual fund whose value moves with share prices and whose units can't be redeemed for three years."
   },
   {
    "id": "BHC-002",
@@ -26,7 +26,7 @@
    ],
    "facts": [
     "bond yields",
-    "past Budget days"
+    "the whole market"
    ],
    "first": "The Union Budget moves share prices through what it changes: taxes on gains and on company profits, government spending on sectors, and how much the government plans to borrow, which moves bond yields."
   },
