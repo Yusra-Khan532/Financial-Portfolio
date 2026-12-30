@@ -19,7 +19,8 @@ def on(monkeypatch):
     "What is an earnings call and why does it matter?",                          # BCP-070: a listed wording
     "How do I plan for a goal like retirement or a child's education?",          # BHB-032: the calculator's example before
     "Why are small company shares on the SME platform riskier?",                 # BHB-005: no figure asked
-    "What is market capitalisation, and how is it different from enterprise value?",
+    "What is the difference between EBITDA and net profit?",                     # the first sentence names both (net profit: in the term's brackets)
+    "What is a mutual fund, and how is it different from buying stocks directly?",
 ])
 def test_the_row_asked_comes_first(on, q):
     assert askedas.row_first(q)
@@ -34,6 +35,9 @@ def test_the_row_asked_comes_first(on, q):
     "Should I buy Infosys?",                                 # the advice reply
     "Which sector depends most on the monsoon?",             # "which ...?"
     "What is the difference between an ETF and an index fund?",   # no row asks just that
+    "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?",   # a rate of one's own: the worked result first
+    "What is my portfolio's XIRR, given these dated cash flows?",                       # a return of one's own: the same
+    "What is market capitalisation, and how is it different from enterprise value?",    # the row's line one names only one of the two
 ])
 def test_the_near_misses_keep_their_answer(on, q):
     assert not askedas.row_first(q)
@@ -70,14 +74,11 @@ def test_off_the_listed_wording_leaves_the_text(monkeypatch):
     assert not answergeneral._row_first_lead("What is an earnings call and why does it matter?", LEAD)
 
 
-def test_the_row_asked_comes_before_two_meanings_side_by_side(on):
-    q = "What is market capitalisation, and how is it different from enterprise value?"
-    lead = {"role": "lead", "kind": "faq", "date": "23 Dec 2026",
-            "text": f"**{q}** Market capitalisation is the value the share market puts on a company's shares: the share price times the number of shares.",
-            "source": f"FinLit Learn: Market capitalisation and enterprise value: what each measures, with worked examples › Questions people ask › {q}",
-            "link": "finlitventures.com/learn/economy/market-cap-vs-enterprise-value#faq"}
-    doc = answergeneral.general(q, [lead])
-    assert doc is not None and answerdoc.to_text(doc).startswith("Market capitalisation is the value the share market puts")
+def test_two_compared_need_both_in_the_rows_first_sentence():
+    pair = "What is the difference between EBITDA and net profit?"
+    assert askedas._says_both(pair, "EBITDA is what operations earn before interest; net profit is what is left after all of them. More.")
+    assert not askedas._says_both(pair, "EBITDA is what operations earn before interest. Net profit is what is left after all of them.")
+    assert askedas._says_both("What does the riskometer mean?", "Anything.")          # one thing asked
 
 
 def test_how_much_keeps_the_figure_or_the_calculator(on):

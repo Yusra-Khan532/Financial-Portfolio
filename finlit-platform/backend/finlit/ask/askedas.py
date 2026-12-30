@@ -460,10 +460,12 @@ def row_first(question: str) -> bool:
     """The coordinator (30 Dec 2026): a held row's own question, or a wording the asked-as file lists under it, is answered by that row before
     the Glossary's designed answer, two meanings side by side or a calculator's made-up example. Not when a figure, a date or "now" is asked,
     nor for "which ...?" and "should ...?", nor for advice; and a plain "What is X?" with a Glossary term keeps the term's meaning unless the
-    row's own question is that very question. Pure apart from the index and the pack: tested."""
+    row's own question is that very question. A cost, a rate or a return of one's own ("my portfolio's XIRR, given these dated cash flows",
+    "the true interest rate on a no-cost EMI") keeps the calculator's worked result first; two things compared keep both meanings unless the
+    row's first sentence, or its first two within 45 words, names both. Pure apart from the index and the pack: tested."""
     from . import advice
     q = " ".join(str(question or "").split())
-    if not q or _ROW_NOT_FIRST.search(q) or advice.advice_intent(q):
+    if not q or _ROW_NOT_FIRST.search(q) or _CALC_ASKED.search(q) or advice.advice_intent(q):   # a calculation of one's own: the worked result
         return False
     got = find(q)
     if not got or got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":"):
@@ -477,7 +479,28 @@ def row_first(question: str) -> bool:
     if not own and not _listed(q, got):
         return False
     from .ladder import _faq_rows
-    return bool(_faq_rows(lambda x, r=" ".join(got[1].split()).lower(): " ".join(x.split()).lower() == r))
+    rows = _faq_rows(lambda x, r=" ".join(got[1].split()).lower(): " ".join(x.split()).lower() == r)
+    return bool(rows) and _says_both(q, rows[0][4])
+
+
+_CALC_ASKED = re.compile(r"\b(?:true|actual|effective|real) (?:interest |yearly |annual )?(?:rate|cost|return|yield)\b|"
+                         r"\b(?:my|our) (?:[a-z']{2,20} ){0,3}(?:xirr|cagr|irr|returns?|rate|cost|emi|yield)\b|\bgiven (?:these|this|my|the)\b", re.I)
+
+
+def _says_both(question: str, answer: str) -> bool:
+    """For two things compared ("X, and how is it different from Y?"), whether the row's first sentence, the line one its reply shows, names
+    both, by a term's name or a name in its brackets (the coordinator, 30 Dec 2026: else the two meanings stay). Anything else: True."""
+    from . import cards
+    from .answergeneral import _sentences
+    pair = cards.two_terms(question) or ()
+    if len(pair) < 2:
+        return True
+    first = " ".join((_sentences(str(answer or "")) or [""])[0].lower().split())
+
+    def names(term: str) -> List[str]:
+        head, _, inside = term.lower().partition(" (")
+        return [head.strip()] + [n.strip() for n in inside.rstrip(")").split(",") if n.strip()]
+    return all(any(n and n in first for n in names(str(t.get("term") or ""))) for t in pair)
 
 
 def _parts(question: str) -> List[str]:
