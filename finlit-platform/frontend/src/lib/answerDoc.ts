@@ -31,7 +31,7 @@ export type Row = { cells: Record<string, TCell>; group?: string; good?: Good; b
 export type Table = { kind: "table"; sources?: string[]; title?: string; note?: Line; columns: Column[]; rows: Row[] };
 export type Chart = { kind: "chart"; sources?: string[]; title: string; form: "bar" | "line"; unit: Unit; x: string[]; series: { name: string; values: (number | null)[]; loss?: boolean }[];
   source: string; note?: Line; marks?: number[]; /** each point's place on the time axis, in years from the first */ at?: number[]; /** a bar's series stand on each other */ stacked?: boolean };
-export type Points = { kind: "points"; sources?: string[]; title: string; items: { claim: Line; meaning?: Line; source?: string; detail?: boolean }[] };
+export type Points = { kind: "points"; sources?: string[]; title: string; items: { claim: Line; meaning?: Line; source?: string; detail?: boolean; plain?: boolean }[] };   // `plain`: nothing drawn bold
 export type Side = { title: string; points: Line[]; emptyWhy?: Line };
 /** `claims`: true, every point opens with a short claim (bold); false, none is bold; unset, the page decides as one form for the whole block */
 export type TwoSides = { kind: "twosides"; sources?: string[]; title?: string; left: Side; right: Side; claims?: boolean };
@@ -241,7 +241,7 @@ function checkBlock(raw: unknown, cells: Record<string, Cell>, sources: Map<stri
           ...(atOk ? { at } : {}), ...(b.stacked === true && b.form !== "line" ? { stacked: true } : {}) };
       }
       case "points": {
-        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300), source: src(r.source), ...(r.detail === true ? { detail: true } : {}) } : null; })
+        const items = arr(b.items).map((i) => { const r = rec(i), claim = L(r.claim, 300); return claim ? { claim, meaning: opt(r.meaning, 300), source: src(r.source), ...(r.detail === true ? { detail: true } : {}), ...(r.plain === true ? { plain: true } : {}) } : null; })
         .filter((i): i is NonNullable<typeof i> => !!i);
       if (items.length < arr(b.items).length) why(`points: ${arr(b.items).length - items.length} point(s) left out`);
         const title = TT(b.title, 160);

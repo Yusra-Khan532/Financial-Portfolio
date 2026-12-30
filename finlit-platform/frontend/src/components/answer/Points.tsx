@@ -8,7 +8,7 @@ export function Points({ b }: { b: P }) {
   const items = depth.detailed ? b.items : b.items.filter((i) => !i.detail);
   const hidden = b.items.length - items.length;
   return <section className="ans-points"><h4 className="ans-h">{b.title}<Cites ids={srcOf(b, sourcesOf(doc, items.flatMap((i) => [i.claim, i.meaning]), items.map((i) => i.source)))} /></h4>
-    <ul>{items.map((p, i) => <li key={i}><b><Words l={p.claim} /></b>{p.meaning && <> <Words l={p.meaning} /></>}</li>)}</ul>
+    <ul>{items.map((p, i) => <li key={i}>{p.plain ? <Words l={p.claim} /> : <b><Words l={p.claim} /></b>}{p.meaning && <> <Words l={p.meaning} /></>}</li>)}</ul>
     {hidden > 0 && depth.onDetailed && <p className="ans-more-rows"><button type="button" onClick={depth.onDetailed}>{hidden} more {hidden === 1 ? "point" : "points"} in Detailed</button></p>}
   </section>;
 }

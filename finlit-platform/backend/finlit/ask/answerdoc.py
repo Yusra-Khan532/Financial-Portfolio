@@ -458,7 +458,7 @@ def _check_points(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[st
     for i, x in enumerate(b.get("items") or []):
         if len(re.findall(r"[A-Za-z]{2,}", REF.sub(" ", str(x.get("claim") or "")))) < 3:
             p.append(f"points {i + 1}: only a figure, no claim")
-        if len(said(x.get("claim"), cells)) > CLAIM:
+        if len(said(x.get("claim"), cells)) > CLAIM and x.get("plain") is not True:     # a plain point draws nothing bold: no claim to keep short
             p.append(f"points {i + 1}: a claim of {len(said(x.get('claim'), cells))} characters, at most {CLAIM}: the rest is its meaning")
     return p
 
@@ -804,7 +804,8 @@ def schema() -> Dict[str, Any]:
               rows=arr(obj(["cells"], group=text, solo={"type": "boolean"}, when=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, at={"type": "array", "items": {"type": "number", "minimum": 0}}, stacked={"type": "boolean"}, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
-        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"},
+                                                                         plain={"type": "boolean"}), 2, 5)),   # `plain`: no bold part
         block("twosides", ["left", "right"], title=text, claims={"type": "boolean"}, left=side, right=side),
         block("definition", ["text"], term=text, text=text, detail=text, formula=text,          # `detail`: the rest of the text, one press away
                example=text, source=text),
