@@ -35,18 +35,18 @@
   {
    "id": "BCS-038",
    "home": "B100",
-   "q": "What does EBITDA add back to operating profit?",
+   "q": "How is EBITDA different from operating profit?",
    "alt": [
-    "What does EBITDA add to operating profit?",
     "What is the difference between EBITDA and operating profit?",
-    "Why is EBITDA higher than operating profit?"
+    "Is EBITDA the same as operating profit?",
+    "Is operating profit the same as EBITDA on FinLit?"
    ],
    "facts": [
     "₹220 crore",
-    "adds depreciation",
-    "always the larger"
+    "before depreciation",
+    "larger by exactly those charges"
    ],
-   "first": "EBITDA adds depreciation and amortisation back to operating profit, also called EBIT: operating profit counts the wear on plants and other assets as a cost, while EBITDA leaves it out, so EBITDA is always the larger of the two."
+   "first": "On FinLit, operating profit is counted before depreciation, so it is close to EBITDA; some companies and textbooks use operating profit to mean EBIT, which is after depreciation and amortisation, and there EBITDA is larger by exactly those charges."
   },
   {
    "id": "BCS-053",

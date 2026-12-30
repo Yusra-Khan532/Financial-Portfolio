@@ -30,7 +30,7 @@
     "2.5 times",
     "cash from operations against interest"
    ],
-   "first": "Whether a company's profit covers its interest cost is read mainly from interest coverage, its operating profit divided by its interest cost: the more times profit covers interest, the larger the fall in profit it can take before interest goes unpaid."
+   "first": "Whether a company's profit covers its interest cost is read mainly from interest coverage, its profit before interest and tax (EBIT) divided by its interest cost: the more times profit covers interest, the larger the fall in profit it can take before interest goes unpaid."
   },
   {
    "id": "BCO-005",
@@ -558,7 +558,7 @@
     "0.5%",
     "number of shares times their face value"
    ],
-   "first": "Face value is the fixed amount set on each share at issue, such as ₹1, ₹2 or ₹10, while the share price is what buyers pay on the exchange; they differ because the price follows the company's earnings and prospects and face value does not."
+   "first": "Face value is the fixed amount written on each share when it is issued, its nominal value, while the share price is what buyers pay for it on the exchange."
   },
   {
    "id": "BCO-312",

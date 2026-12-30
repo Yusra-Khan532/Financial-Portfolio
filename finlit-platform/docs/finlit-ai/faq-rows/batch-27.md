@@ -1,6 +1,6 @@
 # FAQ rows, batch 27: companies, accounts, sectors and derivatives, the new fresh 100's gaps (30 Dec 2026)
 
-The new fresh 100 of this field (docs/finlit-ai/measured/fresh100b-c2-30dec.txt), written before batch 25 and read by hand at 72 right, falls in the four groups below; a question that reached the wrong row is listed under held but not reached, with the row that answers it. Rows are written for the questions no row answered, where a row does not draw older rows' wordings nearer than their own; three spent questions go under the held rows that answer them, and "generic medicine meaning" leaves the US generics row, which does not answer it (the coordinator's read of batch 25). Two of batch 25's own helper wordings that sat between two rows leave too.
+The new fresh 100 of this field (docs/finlit-ai/measured/fresh100b-c2-30dec.txt), written before batch 25 and read by hand at 72 right, falls in the four groups below; a question that reached the wrong row is listed under held but not reached, with the row that answers it. Rows are written for the questions no row answered, where a row does not draw older rows' wordings nearer than their own; three spent questions go under the held rows that answer them, and "generic medicine meaning" leaves the US generics row, which does not answer it (the coordinator's read of batch 25). Five of batch 25's own helper wordings that sat between two rows leave too.
 
 Not in this batch: a general "Why do banks fail?" row on B78 waits until B49's wording "Why do banks fail?" moves to it (AI-CONTENT's page); the comparing-companies, EPS against P/E and profit-falls-while-sales-rise rows drew held rows' wordings nearer than their own.
 
@@ -116,6 +116,31 @@ Not in this batch: a general "Why do banks fail?" row on B78 waits until B49's w
 
 - 2 "what does it mean when profit falls but sales rise": a row for it (profit falling while sales rise) drew the operating-leverage row's wordings nearer than their own, so it was left; the margins row and the operating-leverage row answer parts of it
 
+## Corrections to held rows (the coordinator, 30 Dec 2026)
+
+FinLit's operating profit is before depreciation (Glossary "Operating profit"; the company page's P&L table). Held rows that used it for EBIT now say so, and interest cover and ROCE are on EBIT, profit before interest and tax, as the Glossary says:
+
+- B100 "What is the difference between equity and debt?": "In a good year, with ₹160 crore of operating profit, that leaves" now reads "In a good year, with ₹160 crore of profit before interest and tax, that leaves"
+- B100 "What is the difference between equity and debt?": "In a bad year, with ₹30 crore of operating profit, the" now reads "In a bad year, with ₹30 crore of profit before interest and tax, the"
+- B100 "How do I read a profit and loss account?": "with revenue of ₹1,000 crore and operating costs of ₹840 crore, the made-up company FinLit uses for its beginner statements has operating profit (EBIT) of ₹160 crore, a 16% operating margin;" now reads "with revenue of ₹1,000 crore and operating costs of ₹840 crore including depreciation, the made-up company FinLit uses for its beginner statements has EBIT, profit before interest and tax, of ₹160 crore, a 16% margin (FinLit's company page shows operating profit before depreciation, so its figure there is higher by the depreciation);"
+- B100 "Why is net profit smaller than operating profit?": "Net profit is smaller than operating profit because interest, tax and one-time items come out of it: operating profit counts what the main business earns before them, and net profit is what is left for shareholders." now reads "Net profit is smaller than operating profit because depreciation, interest, tax and one-time items come out of it, while other income is added: on FinLit, operating profit counts what the main business earns before them, and net profit is what is left for shareholders."
+- B100 "Why is net profit smaller than operating profit?": "operating profit of ₹200 crore, less ₹50 crore of interest and ₹40 crore of tax, leaves net profit of ₹110 crore." now reads "operating profit of ₹200 crore, less ₹30 crore of depreciation and ₹50 crore of interest, plus ₹10 crore of other income, leaves ₹130 crore before tax, and after ₹33 crore of tax a net profit of ₹97 crore."
+- B100 "Why is net profit smaller than operating profit?": "EBITDA, a measure before depreciation as well, is compared with net profit" now reads "EBITDA, which FinLit's operating profit is close to, is compared with net profit"
+- B100 "What is face value, and why does it differ from the share price?": "Face value is the fixed amount set on each share at issue, such as ₹1, ₹2 or ₹10, while the share price is what buyers pay on the exchange; they differ because the price follows the company's earnings and prospects and face value does not." now reads "Face value is the fixed amount written on each share when it is issued, its nominal value, while the share price is what buyers pay for it on the exchange. Face values are small, such as ₹1, ₹2 or ₹10, and the two differ because the price follows the company's earnings and prospects while face value stays fixed."
+- B100 "How do I read a profit and loss account?": "how many times operating profit covers interest" now reads "how many times EBIT covers interest"
+- B100 "What is ROE, and what is ROCE?": "ROCE, return on capital employed, is operating profit before interest and tax (EBIT) as a share of" now reads "ROCE, return on capital employed, is profit before interest and tax (EBIT), after depreciation, as a share of"
+- B100 "How do I check if a company is in debt trouble?": "Interest coverage is operating profit divided by interest." now reads "Interest coverage is profit before interest and tax (EBIT) divided by interest."
+- B100 "How do I check if a company is in debt trouble?": "operating profit of ₹160 crore covers interest of ₹40 crore 4 times" now reads "EBIT of ₹160 crore covers interest of ₹40 crore 4 times"
+- B100 "How do I know if a company's profit covers its interest cost?": "interest coverage, its operating profit divided by its interest cost:" now reads "interest coverage, its profit before interest and tax (EBIT) divided by its interest cost:"
+- B100 "How do I know if a company's profit covers its interest cost?": "operating profit of ₹300 crore against interest of ₹60 crore" now reads "EBIT of ₹300 crore against interest of ₹60 crore"
+- B78 "What should a company's debt-to-equity be, and how do CFOs decide?": "interest cover, operating profit divided by interest." now reads "interest cover, profit before interest and tax (EBIT) divided by interest."
+- B78 "Quiz me on accounting ratios, harder each time.": "operating profit before interest ₹180 crore" now reads "profit before interest and tax ₹180 crore"
+
+Batch 23's spec (tests/faq_rows_batch23.json) follows BCP-073's corrected first sentence and its worked example (₹97 crore, was ₹110 crore): FinLit's operating profit is before depreciation, 30 Dec 2026.
+Batch 21's spec (tests/faq_rows_batch21.json) follows BCO-008's corrected first sentence: interest coverage is EBIT divided by interest, as the Glossary says (the coordinator, 30 Dec 2026).
+Batch 21's spec also follows BCO-311's first sentence, now the meaning of face value without figures or a cause (the coordinator, 30 Dec 2026: the document check refuses figures beside a cause there).
+Batch 15's spec (tests/faq_rows_batch15.json) needle for BGB-04 reads "a 16% margin" (was "a 16% operating margin"): the ₹160 crore is EBIT, after depreciation, and FinLit's operating margin is before depreciation, 30 Dec 2026.
+
 ## Older wordings moved to a new row
 
 Each was nearer the new row than its own in scripts/asked_as_check.py, and the new row answers it more nearly:
@@ -141,12 +166,12 @@ A company runs at a loss in a year or quarter when everything it spends, includi
 
 Also asked as: Why does a company run at a loss? / Why do companies run at a loss? / What makes companies run at a loss?
 
-### BCS-038: What does EBITDA add back to operating profit?
+### BCS-038: How is EBITDA different from operating profit?
 Page: B100, /learn/economy/company-statements-for-beginners
 
-EBITDA adds depreciation and amortisation back to operating profit, also called EBIT: operating profit counts the wear on plants and other assets as a cost, while EBITDA leaves it out, so EBITDA is always the larger of the two. As a worked example on assumed figures, EBITDA of ₹300 crore less depreciation of ₹80 crore leaves an operating profit of ₹220 crore. The gap matters most for companies with many plants or networks, where depreciation is large; how EBITDA differs from net profit is in the answer on how EBITDA is different from net profit.
+On FinLit, operating profit is counted before depreciation, so it is close to EBITDA; some companies and textbooks use operating profit to mean EBIT, which is after depreciation and amortisation, and there EBITDA is larger by exactly those charges. FinLit's company page shows operating profit in its profit and loss table the first way, before depreciation, interest, tax and other income. As a worked example on assumed figures, EBITDA of ₹300 crore less depreciation and amortisation of ₹80 crore leaves EBIT of ₹220 crore. The gap matters most for companies with many plants or networks, where depreciation is large; how EBITDA differs from net profit is in the answer on how EBITDA is different from net profit.
 
-Also asked as: What does EBITDA add to operating profit? / What is the difference between EBITDA and operating profit? / Why is EBITDA higher than operating profit?
+Also asked as: What is the difference between EBITDA and operating profit? / Is EBITDA the same as operating profit? / Is operating profit the same as EBITDA on FinLit?
 
 ### BCS-053: What drives auto companies' sales?
 Page: B64, /learn/economy/high-frequency-indicators-of-demand

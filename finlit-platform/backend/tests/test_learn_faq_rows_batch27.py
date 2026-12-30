@@ -1,6 +1,6 @@
 """FAQ rows, batch 27 (the coordinator, 30 Dec 2026): companies, accounts, sectors and derivatives. The new fresh 100 of this
 field (docs/finlit-ai/measured/fresh100b-c2-30dec.txt, 72 right by reading) in four groups; 6 rows for questions no row answered (how to
-check a company's growth, why a company loses money, what EBITDA adds back to operating profit, what drives auto companies' sales, why
+check a company's growth, why a company loses money, how EBITDA differs from operating profit, what drives auto companies' sales, why
 dearer crude hits paint companies, covered calls), the sector ones citing FinLit's macro outlook by sector; three spent questions under
 the held rows that answer them; "generic medicine meaning" off the US generics row (it does not answer it). Each new row answers in its
 first sentence within 45 words, leads Learn search for its own question, and for three other ways a member asks it is among the first
@@ -27,7 +27,7 @@ CALL_WORDS = re.compile(r"over-?valued|under-?valued|fairly valued|attractively 
 ROWS = [
     ("BCS-003", "B100", "How do I check if a company is growing?"),
     ("BCS-005", "B100", "What makes a company run at a loss?"),
-    ("BCS-038", "B100", "What does EBITDA add back to operating profit?"),
+    ("BCS-038", "B100", "How is EBITDA different from operating profit?"),
     ("BCS-053", "B64", "What drives auto companies' sales?"),
     ("BCS-054", "B64", "Why are paint companies hit by dearer crude oil?"),
     ("BCS-093", "B94", "What is a covered call?"),

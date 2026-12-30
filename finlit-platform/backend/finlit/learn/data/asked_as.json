@@ -6874,11 +6874,8 @@
    "Difference between ROE and ROCE",
    "How are ROE and ROCE calculated?",
    "ROE aur ROCE kya hai",
-   "roe in simple words",
    "roce in simple words",
-   "what does roce tell about a company",
    "roe and roce kaise nikale",
-   "why does roe differ from roce",
    "what is roe and roce in shares",
    "profit on owners money and total capital meaning"
   ],
@@ -7157,7 +7154,6 @@
    "is interest coverage of 2 times low",
    "Does the company earn enough to cover its interest?",
    "What does interest coverage tell me?",
-   "can profit pay the interest on loans",
    "what if profit does not cover interest",
    "operating profit divided by interest meaning",
    "how safe is company interest payment",
@@ -7472,13 +7468,11 @@
    "ebitda in simple words",
    "ebitda and net profit difference simply",
    "why is net profit lower than ebitda",
-   "what is taken out between ebitda and profit",
    "ebitda vs pat meaning",
    "ebitda or profit after tax kya farak",
    "ebitda meaning vs net profit",
    "how do i go from ebitda to net profit",
-   "is ebitda same as earnings",
-   "ebitda aur pat ka difference"
+   "is ebitda same as earnings"
   ],
   "What does negative net worth mean for a company?": [
    "What is negative net worth?",
@@ -7713,7 +7707,6 @@
    "what comes out between operating and net profit",
    "operating profit to net profit in simple words",
    "why does interest cut net profit",
-   "what is deducted from operating profit",
    "net profit vs operating profit kya hota hai",
    "how do i go from operating to net profit",
    "operating profit minus interest and tax meaning"
@@ -7866,18 +7859,18 @@
    "Why is a company in loss?",
    "How does a company end up making a loss?"
   ],
-  "What does EBITDA add back to operating profit?": [
-   "What does EBITDA add to operating profit?",
+  "How is EBITDA different from operating profit?": [
    "What is the difference between EBITDA and operating profit?",
-   "Why is EBITDA higher than operating profit?",
+   "Is EBITDA the same as operating profit?",
+   "Is operating profit the same as EBITDA on FinLit?",
    "ebitda vs operating profit",
    "ebitda aur operating profit mein farak",
    "is ebit the same as operating profit",
    "operating profit vs ebitda difference",
    "why ebitda is more than ebit",
-   "depreciation added back ebitda",
-   "Why is EBITDA bigger than operating profit?",
-   "How do I get EBITDA from operating profit?"
+   "operating profit before depreciation meaning",
+   "ebitda minus depreciation is ebit",
+   "Why is EBITDA more than EBIT?"
   ]
  },
  "B101": {
