@@ -152,7 +152,7 @@ async def settle(app, c: Conf, gateway_order_id: str, pay: Dict[str, Any]) -> st
 
 
 async def check(app, c: Conf, o: Any) -> str:
-    """Ask the gateway about an order that is still open (the page came back without an answer, or a webhook was lost)."""
+    """Ask the gateway how an order went, and settle it. Asked by the order's own id from the database, never by an id a browser sent."""
     items = await Gateway(c).order_payments(o["gateway_order_id"])
     best = next((p for s in ("captured", "refunded", "authorized") for p in items if p.get("status") == s), None) or (items[0] if items else None)
     return await settle(app, c, o["gateway_order_id"], best) if best else "waiting"

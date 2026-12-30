@@ -280,6 +280,9 @@ async def test_the_banks_page_sends_the_browser_back(app, anon, rzp):  # noqa: F
     assert (await sql(app, "SELECT status, method FROM billing_orders WHERE ref = $1", o["ref"]))["status"] == "paid"
     r = await anon.post("/api/billing/return?order=https://evil.test", data=form)
     assert r.headers["location"] == "/account/billing"                    # never sent anywhere but FinLit's own pages
+    for odd in ("FL-ZZZZZZZZZZ", o["ref"] + "%0A", o["ref"].lower()):     # no such order, or not written as FinLit writes it
+        assert (await anon.post(f"/api/billing/return?order={odd}", data=form)).headers["location"] == "/account/billing"
+    assert not any(pay["id"] in path for _, path, _ in rzp.calls)         # an id a browser sent is never part of an address asked for
 
 
 async def test_a_wrong_amount_starts_nothing_and_asks_for_the_team(app, anon, rzp):  # noqa: F811

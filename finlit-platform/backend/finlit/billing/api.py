@@ -27,7 +27,7 @@ from ..auth.routes import NO_STORE, Ctx, admin_ctx, fail, ip_of, limit, secure_c
 from ..auth.service import audit, current
 from . import prices, service
 from .conf import conf, open_to, switched_on
-from .gateway import Gateway, GatewayError, hook_signature_ok, payment_signature_ok
+from .gateway import GatewayError, hook_signature_ok, payment_signature_ok
 
 log = logging.getLogger("finlit.billing")
 router = APIRouter()
@@ -70,7 +70,7 @@ async def may_pay(request: Request, ctx: Ctx = Depends(secure_ctx)) -> Ctx:
 
 async def _own(request: Request, ctx: Ctx, ref: str) -> Any:
     async with request.app.state.store.pool.acquire() as conn:
-        o = await conn.fetchrow("SELECT * FROM billing_orders WHERE ref = $1 AND user_id = $2", ref, ctx.user_id) if REF.match(ref) else None
+        o = await conn.fetchrow("SELECT * FROM billing_orders WHERE ref = $1 AND user_id = $2", ref, ctx.user_id) if REF.fullmatch(ref) else None
     if o is None:
         raise fail(404, "not_found", "There is no such payment on your account.")
     return o
@@ -136,7 +136,7 @@ async def verify(request: Request, ref: str, body: VerifyIn, ctx: Ctx = Depends(
     if o["mode"] != c.mode or not payment_signature_ok(c, o["gateway_order_id"], body.paymentId, body.signature):
         raise fail(400, "bad_signature", "This payment could not be confirmed. If money was taken, it will show here within a few minutes.")
     try:                                            # the signature says who sent it; the gateway says whether the money is there, and how much
-        await service.settle(request.app, c, o["gateway_order_id"], await Gateway(c).payment(body.paymentId))
+        await service.check(request.app, c, o)
     except GatewayError:
         pass
     return _json(order_view(await _own(request, ctx, ref)))
@@ -146,19 +146,21 @@ async def verify(request: Request, ref: str, body: VerifyIn, ctx: Ctx = Depends(
 async def came_back(request: Request, order: str = Query("", max_length=20)):
     """The bank's page posts the browser here (another site, so no session cookie comes with it). Nothing in the post is believed without its signature; the
     order's own page then shows how it went."""
-    c, ref = conf(), order if REF.match(order) else ""
+    c, o = conf(), None
+    if REF.fullmatch(order):
+        async with request.app.state.store.pool.acquire() as conn:
+            o = await conn.fetchrow("SELECT * FROM billing_orders WHERE ref = $1", order)
+    if o is None:
+        return RedirectResponse("/account/billing", status_code=303, headers=NO_STORE)
     raw = await request.body() if int(request.headers.get("content-length") or 0) <= MAX_BODY else b""
     form = {k: v[0] for k, v in parse_qs(raw.decode("utf-8", "replace")).items()}
     pid, sig = form.get("razorpay_payment_id", ""), form.get("razorpay_signature", "")
-    if ref and c.mode and re.fullmatch(r"pay_[A-Za-z0-9]{6,40}", pid):
-        async with request.app.state.store.pool.acquire() as conn:
-            gid = await conn.fetchval("SELECT gateway_order_id FROM billing_orders WHERE ref = $1 AND mode = $2", ref, c.mode)
-        if gid and payment_signature_ok(c, gid, pid, sig):
-            try:
-                await service.settle(request.app, c, gid, await Gateway(c).payment(pid))
-            except GatewayError:
-                pass
-    return RedirectResponse(f"/checkout?order={ref}&back=1" if ref else "/account/billing", status_code=303, headers=NO_STORE)
+    if c.mode and o["mode"] == c.mode and payment_signature_ok(c, o["gateway_order_id"], pid, sig):
+        try:
+            await service.check(request.app, c, o)
+        except GatewayError:
+            pass
+    return RedirectResponse(f"/checkout?order={o['ref']}&back=1", status_code=303, headers=NO_STORE)      # the reference as FinLit wrote it, not as it was sent
 
 
 @router.post("/api/billing/webhook", include_in_schema=False)

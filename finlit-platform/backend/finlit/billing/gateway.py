@@ -69,9 +69,6 @@ class Gateway:
             raise GatewayError("The payment service gave an answer FinLit cannot use.", sure=False)
         return d["id"]
 
-    async def payment(self, payment_id: str) -> Dict[str, Any]:
-        return await self._call("GET", f"/payments/{payment_id}")
-
     async def order_payments(self, order_id: str) -> List[Dict[str, Any]]:
         return [p for p in (await self._call("GET", f"/orders/{order_id}/payments")).get("items") or [] if isinstance(p, dict)]
 
