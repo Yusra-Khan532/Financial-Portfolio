@@ -211,8 +211,30 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
     for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
         hit = idx.get(_gkey(cand))
         if hit:
-            return None if qualified_bare(cand, hit) else hit
+            return None if qualified_bare(cand, hit) or listed_inside(cand, hit) else hit
     return None
+
+
+def listed_inside(asked: str, entry: Dict[str, Any]) -> bool:
+    """The coordinator (30 Dec 2026, point C): a word listed inside a bigger entry's brackets ("STT" in "Trading charges (brokerage, STT,
+    stamp duty and others)") is not that entry's meaning when a Learn row asks of the word itself ("What is STT, and how much is it ...?"):
+    the row leads. With the explained answers on only. Pure over the data files: tested."""
+    from .ladder import branch_rules
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", str(entry.get("term") or ""))
+    if not m or not branch_rules() or "," not in m.group(2) or _gkey(asked) == _gkey(m.group(1)):
+        return False
+    inside = {_gkey(x.strip()) for x in re.split(r",|\band\b", m.group(2)) if x.strip()}
+    if _gkey(asked) not in inside:
+        return False
+    return bool(_row_asking(asked))
+
+
+def _row_asking(word: str) -> Optional[str]:
+    """A Learn row whose own question asks what the word is ("What is STT, and ...?"), or None."""
+    from .ladder import _pack_faqs
+    w = re.escape(" ".join(str(word or "").split()))
+    rx = re.compile(r"^what (?:is|are) (?:an? |the )?" + w + r"\b", re.I)          # the word from the Glossary's own names, never member text
+    return next((f[3] for f in _pack_faqs() if rx.match(f[3])), None)
 
 
 def qualified_bare(asked: str, entry: Dict[str, Any]) -> bool:

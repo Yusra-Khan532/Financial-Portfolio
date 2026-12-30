@@ -646,6 +646,11 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
             entry = _term(row_q[8:-1] if row_q.startswith("What is ") and row_q.endswith("?") else row_q)
             if branch_rules() and entry and _asked_direction(q, got[1] + " " + str(entry.get("meaning") or "")) is False:
                 return q                              # an attached wording, too: the meaning says the other direction (point 4)
+            from .cards import listed_inside
+            word = re.match(r"^\s{0,3}what (?:is|are) (?:an? |the )?([a-z][a-z0-9 &.-]{0,40}?)\s{0,3}\??$", q, re.I)
+            if entry and word and listed_inside(word.group(1), entry):
+                from .cards import _row_asking
+                return _row_asking(word.group(1)) or q     # "STT" is listed inside Trading charges: the Learn row on STT leads (point C)
     except Exception:
         return q
     return got[1] if got else q

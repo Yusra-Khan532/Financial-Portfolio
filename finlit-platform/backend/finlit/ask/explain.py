@@ -422,6 +422,11 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
     t = find(question)               # the question's own measure only: one the answer merely mentions read off-point on the bank
     if not t or str(t.get("term") or "").lower() in DEFINE_ONLY:
         return None
+    from .answergeneral import _ASKED_WORD
+    from .cards import listed_inside
+    asked = _ASKED_WORD.match(question or "")
+    if asked and listed_inside(asked.group(1), t):
+        return None                  # "STT" listed inside Trading charges: not STT's meaning; the Learn row on STT leads (30 Dec 2026, point C)
     text = " ".join(f"{t.get('meaning') or ''} {t.get('why') or ''}".split())
     if not text or figures_in(text) or CAUSE.search(text) or reads_like_advice(text):
         return None

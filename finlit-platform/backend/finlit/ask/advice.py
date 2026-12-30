@@ -173,18 +173,29 @@ def advice_intent(question: str) -> Optional[str]:
 
 
 _GENERAL_RULES = frozenset({"should_i", "good_time", "worth", "good_buy", "entry_point"})
-_NAMES_HOLDING = re.compile(rf"\b{_HOLDING}\b|\b(?:my|our|gold|silver|bonds?|crypto|bitcoin|fds?|ppf|nps|reits?|options?|futures?|property|"
-                            r"real estate|[A-Z][A-Za-z&.-]{1,20}(?: [A-Z][A-Za-z&.-]{1,20}){0,2})\b")
+# The coordinator (30 Dec 2026, A): the other way round. A question passes only when, its rule's own words and the words of a moment taken
+# away, nothing is left: never a sector, an index, a house, or selling, exiting, holding or "the dip".
+_MOMENT_WORDS = frozenset("""
+is it this that now a an the to of at in on for when if while still just right today time moment good great safe wise best ideal correct bad
+should shall must would could can i we one you someone beginner beginners new investor investors invest investing investment enter entry
+market markets money amount lumpsum lump sum high low highs lows all record level levels fall falls fallen falling rise rises risen rising
+up down crash crashed be worth lakh lakhs crore crores thousand rupees rs
+""".split())
+_NEVER = re.compile(r"\b(?:sell|selling|sold|exit|exiting|hold|holding|book|dip|dips|short|average)\b", re.I)
+_AMOUNT = re.compile(r"^(?:\u20b9|rs\.?|inr)?\d[\d,.]{0,12}(?:k|l|cr|lakh|lakhs|crore|crores|thousand)?$", re.I)
 
 
 def general_moment(question: str, rule: Optional[str]) -> bool:
-    """Whether an advice question names nothing to buy: "is now a good time to invest", "is it good to invest when market is at all time
-    high" ask of investing in general, so the nearest Learn row or the honest reply answers, with the no-advice line last (the coordinator,
-    30 Dec 2026, point 6). "Should I buy Infosys?", a fund, gold or "my shares" named: the fixed reply, as before. Pure: tested."""
-    q = " ".join((question or "").replace("’", "'").split())[:500]
-    if rule not in _GENERAL_RULES or not q:
+    """Whether an advice question asks only whether this is a moment to invest, naming nothing to buy: "is now a good time to invest",
+    "should i invest 5 lakh now", "is it a good time to enter the market". The nearest Learn row or the honest reply answers, with the
+    no-advice line last (the coordinator, 30 Dec 2026, point 6 and A). Anything else left (a sector, Nifty, a house, "my", selling, exiting,
+    holding, "the dip") keeps the fixed reply. Pure: tested."""
+    q = " ".join((question or "").replace("\u2019", "'").split())[:300]
+    if rule not in _GENERAL_RULES or not q or _NEVER.search(q):
         return False
-    return not _NAMES_HOLDING.search(q[1:])           # a capitalised name after the first letter: a company or a fund
+    words = re.findall(r"[\w\u20b9.,']+", q.lower())
+    left = [w.strip(".,'") for w in words if w.strip(".,'") and w.strip(".,'") not in _MOMENT_WORDS and not _AMOUNT.match(w.strip(".,'"))]
+    return not left
 
 
 def reply_for(symbol: Optional[str]) -> dict:

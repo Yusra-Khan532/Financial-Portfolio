@@ -759,10 +759,58 @@ def rest_line(rest: str, subject: str, meaning: str) -> str:
     from .faqlead import _GENERAL, _stems
     words = {w for w in _stems(" ".join(x for x in re.findall(r"[A-Za-z][A-Za-z'-]{0,30}", str(rest or "")) if x.lower() not in _PART_STOP))}
     words -= _GENERAL | _stems(subject)
+    if re.search(r"\bone\s{0,2}\??$", str(rest or ""), re.I):
+        words.discard("one")                              # "how do I open one": the thing itself
     said = _stems(meaning)
+    said |= {w for w in words if len(w) >= 4 and any(x.startswith(w) for x in said)}     # "open" in "opened"
+    if _HOW_WORKED.match(str(rest or "")):
+        return "" if _FORMULA_SAID.search(str(meaning or "")) else SECOND_PART      # "how is it calculated": a formula or a worked figure (point B)
+    if _HOW_MUCH.match(str(rest or "")):
+        return "" if _PRICED.search(str(meaning or "")) else SECOND_PART      # "how much": an amount, in rupees or a rate
     if words and all(w in said or (w in _COST_WORDS and said & _COST_WORDS) for w in words):
         return ""
     return SECOND_PART
+
+
+_HOW_WORKED = re.compile(r"^\s{0,3}how (?:is|are|do you|does one|can i|do i|to)\s(?:it |they |this |that |one |its value )?(?:calculated|computed|"
+                         r"worked out|measured|arrived at|derived|calculate|compute|work out|measure|set|fixed|decided)\b", re.I)
+_HOW_MUCH = re.compile(r"^\s{0,3}how much\b", re.I)
+_FORMULA_SAID = re.compile(r"[\u00f7\u00d7=]|\b(?:divided by|minus|multiplied by|times|less|plus|subtract\w{0,3}|for example|example|worked)\b", re.I)
+_PRICED = re.compile(r"[\u20b9%]|\b(?:rs\.?|inr) ?\d|\d ?(?:per ?cent|percent|bps|basis points)\b", re.I)
+
+
+_ASKED_WORD = re.compile(r"^\s{0,3}what (?:is|are) (?:an? |the )?([A-Za-z][A-Za-z0-9&.-]{0,20}(?: [A-Za-z0-9&.-]{1,20}){0,3}?)\s{0,2}(?:,|\?|$| and )", re.I)
+
+
+def _bigger_entry(question: str, piece: Dict[str, Any]) -> bool:
+    """A Glossary entry that only lists the word asked inside its brackets ("Trading charges (brokerage, STT, ...)" for "What is STT ...?") is
+    not that word's meaning, where a Learn row asks of the word itself (the coordinator, 30 Dec 2026, point C). Explained answers on."""
+    from .cards import listed_inside
+    m = _ASKED_WORD.match(str(question or ""))
+    name = re.sub(r"^FinLit Glossary:\s{0,3}", "", str(piece.get("source") or ""))
+    if not m or not str(piece.get("source") or "").startswith("FinLit Glossary"):
+        return False
+    return listed_inside(m.group(1), {"term": name})
+
+
+def rest_row(rest: str, word: str) -> Optional[Tuple[str, str, str, str, str]]:
+    """The Learn row that holds the second part of "What is X and ...?", asked with X in place of its pronoun ("how is it calculated" ->
+    "how is NAV calculated?"), by the asked-as layer's word matching: (page title, path, date, the row's question, its answer), or None. Never
+    a Glossary row: the meaning already leads (the coordinator, 30 Dec 2026, point B). Pure over the data files: tested."""
+    from .askedas import GLOSSARY, find
+    from .wholeanswer import held_answer
+    w = " ".join(str(word or "").split())
+    r = " ".join(str(rest or "").split()).rstrip("?")
+    if not w or not r:
+        return None
+    asked = re.sub(r"\b(?:it|them|they)\b", w, r, count=1)
+    asked = re.sub(r"\b(?:one)\b(?=\s*$)", "a " + w, asked, count=1) if asked == r else asked     # "how do I open one"
+    got = find(asked + "?")
+    if not got and _HOW_WORKED.match(r):
+        got = find(f"how is {w} calculated?")             # "how is it worked out", "how is it measured": the row on how it is worked out
+    if not got or got[0] == GLOSSARY or got[0].startswith(GLOSSARY + ":"):
+        return None
+    return held_answer(got[1])
 
 
 def part_line(part: str, question: str) -> str:
@@ -1352,7 +1400,8 @@ def _general(question: str, pieces: Sequence[Dict[str, Any]], followups: Sequenc
     said_above = " ".join([line, *rest])
     look = next((p for p in others if p.get("kind") == "table" and _about(question, p) and _table_subject(question, p) and made.source(p)), None)
     others = [p for p in others if p.get("kind") != "table" or p is look]       # a table not about the question is left out, not read as words
-    defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look and not _repeats(p, said_above, question, lead)]
+    defs = [p for p in others if p.get("kind") in ("definition", "formula") and p is not look and not _repeats(p, said_above, question, lead)
+            and not _bigger_entry(question, p)]
     others = [p for p in others if p.get("kind") not in ("definition", "formula") or p in defs[:1]]
     if rest:                                                     # the lead's own further sentences: read first, under its heading
         example = re.search(r"\bexample\b", question, re.I) and any(_WORKED.search(x) for x in rest)

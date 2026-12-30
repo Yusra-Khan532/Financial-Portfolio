@@ -208,3 +208,61 @@ def test_figures_the_sum_cannot_read_get_no_example_as_theirs():
     from finlit.ask import answercalc
     assert answercalc.worked("bull call spread payoff with 24000 and 24500 strikes") is None
     assert answercalc.spread_given("a 24500 call bought at 100 and a 24000 call sold at 300") is None       # no bull call spread
+
+
+# ---- the coordinator's corrections A-C (30 Dec 2026, 10:14 IST)
+
+@pytest.mark.parametrize("q", ["is defence sector a good buy", "should i invest in it sector", "should i invest in nifty now",
+                               "is it a good time to buy a house", "should i sell everything now", "should i exit the market now",
+                               "should i buy the dip", "Should I buy Infosys?", "is it a good time to buy gold"])
+def test_a_moment_naming_something_or_asking_to_act_keeps_the_fixed_reply(q):
+    from finlit.ask import advice
+    assert advice.general_moment(q, advice.advice_intent(q)) is False
+
+
+@pytest.mark.parametrize("q", ["is now a good time to invest", "should i invest now", "is it good to invest when market is at all time high",
+                               "should i invest 5 lakh now", "should i invest lumpsum now", "is it a good time to enter the market"])
+def test_only_a_moment_to_invest_passes(q):
+    from finlit.ask import advice
+    assert advice.general_moment(q, advice.advice_intent(q)) is True
+
+
+def test_how_it_is_calculated_is_answered_only_by_a_formula_or_a_worked_figure(monkeypatch):
+    from finlit.ask import answergeneral as G
+    monkeypatch.setattr("finlit.ask.ladder.branch_rules", lambda: True)
+    nav = "The value of one unit of a mutual fund, calculated at the end of each business day."
+    assert G.rest_line("how is it calculated", "Net asset value (NAV)", nav) == G.SECOND_PART
+    assert G.rest_line("how is it calculated", "NAV", "The fund's net assets divided by the units outstanding.") == ""
+    assert G.rest_line("how much does it cost", "Trading charges", "The costs of a trade on top of the price: brokerage, STT.") == G.SECOND_PART
+    assert G.rest_line("how much does it cost", "Brokerage", "Most discount brokers charge \u20b920 an order.") == ""
+    demat = "An electronic account that holds your shares. It is opened through a broker or bank with a depository (NSDL or CDSL)."
+    assert G.rest_line("how do I open one", "Demat account", demat) == ""
+
+
+def test_the_second_part_comes_from_the_learn_row_that_holds_it(monkeypatch):
+    from finlit.ask import answerconcept as C, answerdoc as D
+    monkeypatch.setattr("finlit.ask.ladder.branch_rules", lambda: True)
+    doc = C.about("What is NAV and how is it calculated?")
+    assert doc and not D.validate(doc)
+    kinds = [b["kind"] for b in doc["blocks"]]
+    assert "howtoread" in kinds and not any(b["kind"] == "scope" and "doesn't hold" in b["text"] for b in doc["blocks"])
+    read = next(b for b in doc["blocks"] if b["kind"] == "howtoread")
+    assert read["title"] == "How it is calculated" and "divided by the units outstanding" in read["text"]
+    assert any("What is NAV" in s["name"] for s in next(b for b in doc["blocks"] if b["kind"] == "sources")["items"])
+
+
+def test_a_word_listed_inside_a_bigger_entry_is_not_its_meaning(monkeypatch):
+    from finlit.ask import askedas, cards, explain
+    monkeypatch.setattr("finlit.ask.ladder.branch_rules", lambda: True)
+    assert cards.define_term("What is STT?") is None
+    assert askedas.asked_as("What is STT?") == "What is STT, and how much is it when I sell shares?"
+    assert explain.glossary_meaning("What is STT and who pays it?", "") is None
+    assert (cards.define_term("What is trading charges?") or {}).get("term", "").startswith("Trading charges")
+    assert (cards.define_term("What is brokerage?") or {}).get("term", "").startswith("Trading charges")   # no Learn row asks it: the entry stays
+
+
+def test_how_it_is_worked_out_finds_the_row_on_how_it_is_calculated(monkeypatch):
+    from finlit.ask import answerconcept as C
+    monkeypatch.setattr("finlit.ask.ladder.branch_rules", lambda: True)
+    doc = C.about("What is NAV and how is it worked out?")
+    assert any(b.get("title") == "How it is worked out" for b in doc["blocks"])

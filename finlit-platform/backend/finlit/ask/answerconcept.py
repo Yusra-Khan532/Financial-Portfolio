@@ -7,6 +7,7 @@ calls a price cheap or expensive is left out. Pure: tested (tests/test_answer_co
 from __future__ import annotations
 
 import re
+from datetime import datetime
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import answerdoc as D
@@ -365,6 +366,12 @@ def about(question: str, real: Optional[Dict[str, Any]] = None) -> Optional[Dict
             return None                    # explained answers on: the Learn row that asks this very difference answers it (#2900, 29 Dec;
     if pair and pair[0].get("id") != pair[1].get("id"):   # B6: also when the Glossary holds both under one entry, "Nifty 50 and Sensex")
         return difference(*pair, real)
+    if not pair:
+        from .ladder import meaning_first
+        if meaning_first(q):                  # "What is NAV and how is it calculated?": the meaning, then the later part answered or named
+            doc = _first_part(q, real)        # (the coordinator, 30 Dec 2026, point B), before the plain card that reads it as a meaning
+            if doc:
+                return doc
     t = pair[0] if pair else cards.define_term(q)
     if t is None:
         m = _ASKS.search(q)
@@ -396,9 +403,50 @@ def _first_part(question: str, real: Optional[Dict[str, Any]] = None) -> Optiona
     from .answergeneral import rest_line
     from .ladder import branch_rules
     line = rest_line(split[1], str(t.get("term") or ""), str(t.get("meaning") or "")) if branch_rules() else part_line(split[1], question)
+    if line and branch_rules():
+        held = _rest_from_row(doc, split[1], split[0], t)
+        if held:
+            return held
     if line:
         blocks.insert(1, {"kind": "scope", "text": line})
     return doc
+
+
+def _rest_from_row(doc: Dict[str, Any], rest: str, first: str, t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The second part answered from the Learn row that holds it, under the meaning ("What is NAV and how is it calculated?": the row "What is
+    NAV, ...?" says it is net assets divided by the units), when that row answers it (the coordinator, 30 Dec 2026, point B); None otherwise."""
+    from . import answerdoc as D
+    from .answergeneral import _Made, _sentences, rest_line, rest_row
+    word = re.sub(r"^\s{0,3}what (?:is|are) (?:an? |the )?", "", first, flags=re.I).strip(" ?")
+    row = rest_row(rest, word)
+    if not row:
+        return None
+    title, path, date, rq, answer = row
+    said = [x for x in _sentences(answer)[:3] if len(x.split()) >= 4 and not rest_line(rest, str(t.get("term") or ""), x)][:1]
+    if not said:
+        return None                                        # the row does not answer it either: named not held, as before
+    made = _Made()
+    made.cells = dict(doc.get("cells") or {})
+    made.question = rq
+    blocks = list(doc.get("blocks") or [])
+    srcs = next((b for b in blocks if b.get("kind") == "sources"), None)
+    have = list((srcs or {}).get("items") or [])
+    sid = f"s{len(have) + 1}"
+    head = re.sub(r"^how (is|are) (it|they)\b", r"how \2 \1", rest.strip(" ?"), flags=re.I)
+    head = re.sub(r"^how do (?:i|you|we)\b", "how to", head, flags=re.I)
+    head = (head[:1].upper() + head[1:]) if len(head) <= 60 else "The other part asked"
+    text = made.named(" ".join(said), sid, date)
+    try:
+        day = datetime.strptime(str(date), "%Y-%m-%d").strftime("%d %b %Y").lstrip("0")
+    except ValueError:
+        day = ""
+    scope = [{"kind": "scope", "text": f"From FinLit's Glossary and Learn pages, as of {day}." if day else "From FinLit's Glossary and Learn pages."}]
+    new = blocks[:1] + (scope if made.cells else []) + [{"kind": "howtoread", "title": head, "text": text, "sources": [sid]}] + blocks[1:]
+    if srcs is not None:
+        at = new.index(srcs)
+        new[at] = {**srcs, "items": have + [{"id": sid, "name": f"FinLit Learn: {title} › Questions people ask › {rq}", "link": f"{path}#faq"}]}
+    out = {**doc, "cells": made.cells, "blocks": new}
+    return out if not D.validate(out) else None
 
 
 # ------------------------------------------------------------------------------------------------ one company's results on both bases

@@ -8154,8 +8154,8 @@ def doing_plain(question: str) -> str:
 
 
 _FIRST_MEANING = re.compile(r"^\s{0,3}(what (?:is|are) (?:an? |the )?[A-Za-z][A-Za-z0-9/&().-]{0,30}(?: [A-Za-z0-9/&().-]{1,30}){0,4}?),?"
-                            r" and ((?:who|when|where|can|is|are|does|do|how (?:does|do|can|is|are))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
-_OF_IT = re.compile(r"\b(?:it|its|they|them|their)\b", re.I)
+                            r" and ((?:who|when|where|can|is|are|does|do|how (?:does|do|can|is|are|much))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
+_OF_IT = re.compile(r"\b(?:it|its|they|them|their)\b|\bone$", re.I)        # "how do I open one": the same thing (point B)
 
 
 def meaning_first(question: str) -> Optional[Tuple[str, str]]:
