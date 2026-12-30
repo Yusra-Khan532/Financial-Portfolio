@@ -122,12 +122,12 @@ Mark to market in futures means each day's gain or loss is paid in cash at that 
 
 Also asked as: What does mark to market mean in futures trading? / What does mark to market mean for a futures trader? / Why is mark to market in futures paid daily?
 
-### BHE-012: How are Bank Nifty options different from Nifty options?
+### BHE-012: Which has weekly options on NSE, Nifty or Bank Nifty?
 Page: B94, /learn/economy/options-payoffs-greeks-and-sebi-fo-rules
 
 On NSE, Nifty 50 options have weekly as well as monthly expiries, while Nifty Bank options, on an index of bank shares, have only monthly ones. After SEBI's measures of 1 October 2024, each exchange offers weekly expiries on one benchmark index only, and NSE's is the Nifty 50. NSE's monthly contracts expire on the last Tuesday of the month for contracts expiring from 1 September 2025, and both indices' options are settled in cash. For example, with illustrative lot sizes of 30 for the Nifty Bank and 65 for the Nifty 50, a ₹100 rise in an option's premium is worth ₹3,000 on a Nifty Bank lot and ₹6,500 on a Nifty 50 lot. What to watch: NSE's current lot sizes and expiry calendar, which change and which FinLit holds only as illustrations.
 
-Also asked as: Do Bank Nifty options expire like Nifty options? / Bank Nifty options vs Nifty options: how do they differ? / Does Bank Nifty have weekly expiry like Nifty?
+Also asked as: How are Bank Nifty options different from Nifty options? / Do Bank Nifty options expire like Nifty options? / Does Bank Nifty have weekly expiry like Nifty?
 
 ### BHE-013: What interest do post office savings schemes pay?
 Page: B90, /learn/economy/money-arithmetic

@@ -33,7 +33,7 @@ ROWS = [
     ("BHE-009", "B93", "Why was my IPO application rejected?"),
     ("BHE-010", "B99", "Should emergency money be in a liquid fund or an FD?"),
     ("BHE-011", "B94", "What is mark to market in futures?"),
-    ("BHE-012", "B94", "How are Bank Nifty options different from Nifty options?"),
+    ("BHE-012", "B94", "Which has weekly options on NSE, Nifty or Bank Nifty?"),
     ("BHE-013", "B90", "What interest do post office savings schemes pay?"),
     ("BHE-014", "B58", "What is hallmarking of gold jewellery?"),
     ("BHE-015", "B82", "How much can I save under section 123 (earlier 80C)?"),
