@@ -48,7 +48,7 @@ class _Side:
     """One company's lines, with its cells under its own letter in the shared document."""
 
     def __init__(self, doc: F._Doc, letter: str, who: Dict[str, Any], asked: Any) -> None:
-        self.more = bool(who.get("more"))
+        self.more, self.unread = bool(who.get("more")), bool(who.get("registry_broke"))
         self.sym, self.name, self.kind = who["symbol"], who["name"], who.get("lender") or "company"
         self.short = who.get("short") or self.name
         self.letter, self.doc, self.own = letter, doc, F._Doc(who["symbol"])
@@ -256,11 +256,11 @@ DECIDES = ("rev.y", "nii.y", "opm.y", "roe", "debt_to_equity", "gnpa", "pe", "np
 ASKED_ROWS = {BUSINESS: ("business",), GROUPS[0]: ("rev.y", "nii.y", "rev.chg", "nii.chg", "revenue_cagr_5y"), GROUPS[1]: ("opm.y", "roe"), GROUPS[2]: ("debt_to_equity", "gnpa"), GROUPS[3]: ("pe", "pb")}
 
 
-def _short(rows: Sequence[Dict[str, Any]], topics: Sequence[str]) -> set:
+def _short(rows: Sequence[Dict[str, Any]], topics: Sequence[str], named: Sequence[str] = ()) -> set:
     """The keys of the rows a short answer keeps: one for each thing the question names, then those that settle a comparison. A row whose cells all
     say the same thing settles nothing."""
     held = [r["key"] for r in rows if len({str(c.get("text") or c.get("blank") or c.get("cell")) for c in r["cells"]}) > 1]
-    keep = [k for t in topics for k in [next((k for k in ASKED_ROWS.get(t, ()) if k in held), None)] if k]
+    keep = [k for k in named if k in held] + [k for t in topics for k in [next((k for k in ASKED_ROWS.get(t, ()) if k in held), None)] if k]
     keep += [k for k in (*DECIDES, *held) if k in held and k not in keep]
     return set(list(dict.fromkeys(keep))[:SHORT_ROWS])
 
@@ -283,6 +283,8 @@ def _headed(rows: List[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """The groups under the words the question used for them."""
     for g in (BUSINESS, *GROUPS):
         said = next((w for of, rx, w in WORDS if of == g and rx.search(question or "")), None)
+        if said == "Margins" and not any(r["key"] == "opm.y" for r in rows):          # a lender's returns are no margin
+            said = None
         for r in rows if said else ():
             if r["group"] == g or r["group"].startswith(g + ", "):
                 r["group"] = f"{said}{r['group'][len(g):]}"
@@ -313,7 +315,7 @@ def _aside(who: Dict[str, Any], asked: Any, doc: F._Doc) -> Optional[Dict[str, A
     return out
 
 
-def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str] = ()) -> List[Dict[str, Any]]:
+def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str] = (), keep: Sequence[str] = ()) -> List[Dict[str, Any]]:
     """The rows in their groups, each held for at least two companies (a loss counts as an answer for a P/E), at most ten."""
     lender, two = kind in ("bank", "nbfc"), len(sides) == 2
     er, est = ("er", "more") if two else ("est", "most")
@@ -421,7 +423,7 @@ def _table(sides: Sequence[_Side], kind: str, doc: F._Doc, topics: Sequence[str]
         order = [*topics, *(g for g in (BUSINESS, *GROUPS) if g not in topics)]
         rows.sort(key=lambda r: order.index(r["group"]))
     for key in GIVE_WAY:
-        if named.get(key) in topics:
+        if named.get(key) in topics or key in keep:         # a measure the question names stays
             continue
         if len(rows) > F.MOST_ROWS and not (key == "opm.then" and len(rows) <= F.MOST_ROWS):
             rows = [r for r in rows if r["key"] != key]
@@ -544,7 +546,88 @@ def _low(text: str) -> str:
     return text if text[:2].isupper() else text[0].lower() + text[1:]
 
 
-def _verdict(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], cells: Dict[str, Any]) -> str:
+# what a question can ask of companies side by side, and how line one tells it: (its words, the group, the rows that answer it in turn, for lenders
+# alone or companies alone or both, the clause for three and for two, whether the lowest is meant)
+_ASKS = (
+    (re.compile(r"\bgr[eo]w\w*", re.I), GROUPS[0], "company", ("revenue_cagr_5y",), "{whose} sales grew the fastest over five years", "{whose} sales grew faster over five years", False),
+    (re.compile(r"\bgr[eo]w\w*", re.I), GROUPS[0], "lender", ("profit_cagr_5y",), "{whose} profit grew the fastest over five years", "{whose} profit grew faster over five years", False),
+    (re.compile(r"\b(?:roa|returns? on assets)\b", re.I), GROUPS[1], "lender", ("roa",), "{who} earns the most on its assets", "{who} earns more on its assets", False),
+    (re.compile(r"\bprofitab\w*", re.I), GROUPS[1], "lender", ("roe",), "{who} earns the most on its shareholders' money", "{who} earns more on its shareholders' money", False),
+    (re.compile(r"\b(?:roe|returns? on equity)\b", re.I), GROUPS[1], "", ("roe",), "{who} earns the most on its shareholders' money", "{who} earns more on its shareholders' money", False),
+    (re.compile(r"\bprofitab\w*|\b(?:operating )?margins?\b", re.I), GROUPS[1], "company", ("opm.y",), "{who} keeps the most of each rupee of sales", "{who} keeps more of each rupee of sales", False),
+    (re.compile(r"\b(?:asset quality|bad loans?|npas?)\b", re.I), GROUPS[2], "lender", F.BAD_LOANS, "{who} has the smallest share of bad loans", "{who} has the smaller share of bad loans", True),
+    (re.compile(r"\b(?:debt|borrow\w*|leverage)\b", re.I), GROUPS[2], "company", ("debt_to_equity",), "{who} owes the least for each rupee of its owners' money", "{who} owes less for each rupee of its owners' money", True),
+    (re.compile(r"\b(?:valuations?|p/?e|expensive|cheap\w*)\b", re.I), GROUPS[3], "", ("pe",), "{who} costs the most against a year's profit", "{who} costs more against a year's profit", False),
+)
+_NIM = re.compile(r"\b(?:margins?|nims?)\b", re.I)
+_LOANS = re.compile(r"\b(?:asset quality|bad loans?|npas?)\b", re.I)
+
+
+def _asked_line(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], question: str) -> str:
+    """Line one for a question that names two measures or more ("on growth, margins and valuation"): one clause for each, in its own order, the
+    leader with its figure; what isn't held or couldn't be read is named with it. "" when it names fewer, or the businesses differ, or a measure is there but can't be ranked."""
+    if not _alike(sides) or kind == "mixed":
+        return ""
+    by, two, lender = {r["key"]: r for r in rows}, len(sides) == 2, kind != "company"
+    found: List[Tuple[int, str]] = []
+    gone: List[Tuple[int, str]] = []
+    unread = any(s.unread for s in sides)
+    told: List[Any] = []
+    for rx, g, of, keys, most, more, low in _ASKS:
+        m = rx.search(question)
+        if not m or (of == "lender") != lender and of:
+            continue
+        r = next((by[k] for k in keys if k in by), None)
+        if any(r is t for t in told):                      # "profitability and return on equity": one clause for one row
+            continue
+        hit = _far(sides, [_value(s, c) for s, c in zip(sides, r["cells"])]) if r else None
+        if not hit and keys[0] == "revenue_cagr_5y" and "rev.chg" in by:          # five years that can't be set side by side: the newest quarter's growth is
+            r, most, more = by["rev.chg"], "{whose} sales grew the fastest in the latest quarter", "{whose} sales grew faster in the latest quarter"
+            hit = _far(sides, [_value(s, c) for s, c in zip(sides, r["cells"])])
+        told.append(r)
+        if r and hit and not (r["key"] == "opm.y" and _duty(sides)):
+            w = hit[1 if low else 0]
+            if g == GROUPS[0] and (_value(w, next(c for s, c in zip(sides, r["cells"]) if s is w)) or 0) <= 0:
+                return ""                                  # none of them grew: "grew faster" would be untrue
+            if r["key"] == "rev.chg":
+                found.append((m.start(), f"{(more if two else most).format(whose=F.whose(w.short))} ({w.by('rev')})"))
+                continue
+            cid = next((c.get("cell") for s, c in zip(sides, r["cells"]) if s is w), None)
+            found.append((m.start(), (more if two else most).format(who=w.short, whose=F.whose(w.short)) + (f" ({{{cid}}})" if cid else "")))
+        elif rx.pattern == _LOANS.pattern and not r:
+            gone.append((m.start(), "bad loans"))
+        else:
+            return ""
+    m = _NIM.search(question) if lender else None
+    if m:                                                  # each bank works its margin out on its own base: told, never ranked
+        r = by.get("nim")
+        if r and all("cell" in c for c in r["cells"]):
+            found.append((m.start(), "their net interest margins are " + _and([f"{{{c['cell']}}} ({s.short})" for s, c in zip(sides, r["cells"])])))
+        else:
+            gone.append((m.start(), "net interest margins"))
+    if len(found) + len(gone) < 2 or not found:
+        return ""
+    m = re.search(r"\bbusiness(?:es)?\b", question, re.I)
+    if m and sides[0].industry and sides[0].industry == sides[-1].industry:
+        found.append((m.start(), f"{'both' if two else 'all three'} are listed under {sides[0].industry}"))
+    names = [s.short for s in sides]
+    parts: List[str] = []
+    for t in (t for _, t in sorted(found)):                # one company twice running is named once
+        same = next((n for n in names if t.startswith(n + " ") and parts and parts[-1].startswith(n + " ")), "")
+        if same and " and " not in parts[-1].removeprefix(same):
+            parts[-1] += " and" + t.removeprefix(same)
+        else:
+            parts.append(t)
+    said = "; ".join(parts)
+    lost = _and([t for _, t in sorted(gone)])
+    return said[:1].upper() + said[1:] + "." + ("" if not gone else f" FinLit couldn't read their {lost} just now." if unread else f" FinLit doesn't hold {'both' if two else 'all three'} {'banks' if all(s.kind == 'bank' for s in sides) else 'companies'}' {lost} for this quarter.")
+
+
+def _and(items: Sequence[str]) -> str:
+    return ", ".join(items[:-1]) + " and " + items[-1] if len(items) > 1 else "".join(items)
+
+
+def _verdict(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], cells: Dict[str, Any], question: str = "") -> str:
     """The answer over the groups (who is larger, who keeps more, who grew faster, what costs more against its profit), then the quarter in
     half a sentence; different kinds of business say so instead of being ranked. Facts with their names, never which is better."""
     two, by = len(sides) == 2, {r["key"]: r for r in rows}
@@ -592,10 +675,13 @@ def _verdict(sides: Sequence[_Side], kind: str, rows: Sequence[Dict[str, Any]], 
         parts = [one(s, s in why) for s in sides]
         return f"In the {sides[0].x.period('now')} quarter, " + (" and ".join(parts) if two and not why else "; ".join(parts)) + "."
     quarter = told([])
+    direct = _asked_line(sides, kind, rows, question or "")      # before the sides close: it reads their figures
     unlike = "" if _alike(sides) else ("These are not all one kind of business, so " if len({s.industry for s in sides}) < len(sides) else
                                            f"These are {F.NUMBERS[len(sides)]} different businesses, so ") + ("only their profits can be set side by side. " if kind == "mixed" else "their margins can't be compared. ")
     for s in sides:
         s.close()
+    if direct and D.words_in(direct, cells) <= F.VERDICT_WORDS:          # each measure asked, answered; the quarter is in the table
+        return direct
     # with the reason held for each one's quarter where they fit beside at least one finding; they stand under the table either way
     held = sorted((s for s in sides if s.why), key=lambda s: D.words_in(s.why, cells))          # where not all of them fit, the longest is left to the list
     reasons = [unlike + lead(n) + told(held[:k]) for k in range(len(held), 0, -1) for n in range(len(said), 0 if said else -1, -1)]
@@ -627,7 +713,7 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
             vals = [round(a / b * 100, 1) if a is not None and b is not None and b > 0 else None for a, b in pairs]
         else:
             # a quarter bent by a large one-off flattens every other point: it is left out, with a gap and a note
-            odd = [i for i, (k, v) in enumerate(zip(idx, np)) if k is not None and v and max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v)]
+            odd = [i for i, (k, v) in enumerate(zip(idx, np)) if k is not None and v and F.large(q["rows"], k)]
             if 0 in odd or len(np) - 1 in odd or len(np) - len(odd) < 4:
                 odd = []
             np = [None if i in odd else v for i, v in enumerate(np)]
@@ -662,7 +748,7 @@ def _picture(sides: Sequence[_Side], kind: str, doc: F._Doc) -> Optional[Dict[st
             q = s.q or {}
             idx, _, np = F._series(q, "net_profit")
             odd = [q["periods"][k] for k, v in zip(idx, np) if k is not None and v and
-                   max(abs(F._at(q["rows"], f, k) or 0) for f in ("exceptional_items", "discontinued_profit")) >= F.MATERIAL * abs(v) and f"{F.whose(s.short)} {q['periods'][k]}" not in left]
+                   F.large(q["rows"], k) and f"{F.whose(s.short)} {q['periods'][k]}" not in left]
             if odd:
                 note += f" {F.whose(s.short)} {' and '.join(', '.join(odd).rsplit(', ', 1))} holds a large one-off gain or charge."
     if left:
@@ -714,7 +800,8 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if kind == "nbfc":                                 # a bank beside a finance company: one name for what both keep after interest
         for s in sides:
             s.x.names["nii"] = "Income after interest paid"
-    rows = _headed(_table(sides, kind, doc, topics), question)
+    keep = [k for rx, _, of, keys, *_ in _ASKS if (of != "lender") == (kind == "company") or not of for k in keys[:1] if rx.search(question or "")] if kind != "mixed" else []
+    rows = _headed(_table(sides, kind, doc, topics, keep), question)
     if len(rows) < 2:
         return None
     points = _points(sides, rows)
@@ -731,7 +818,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     for r in rows:
         r["best"] = _best(sides, r)
     follow, picture = _next(sides, rows, kind), _picture(sides, kind, doc)
-    verdict = _verdict(sides, kind, rows, doc.cells)         # closes each side: its cells are in the shared document from here on
+    verdict = _verdict(sides, kind, rows, doc.cells, question)         # closes each side: its cells are in the shared document from here on
     for cid, c in list(doc.cells.items()):
         if "_times" in c:
             doc.cells[cid] = D.derive("times", "the larger figure divided by the smaller", list(c["_times"]), doc.cells, "x", c["period"])
@@ -743,7 +830,7 @@ def compare(who: Sequence[Dict[str, Any]], question: str = "", next_dates: Optio
     if len(sides) > 2:
         title = title.replace("two ", "")
     how = {"kind": "howtoread", "title": title, "text": text, "source": doc.source(f"FinLit Glossary: {term_name}", link=f"/glossary/{term}")}
-    unit, short = {"unit": "\u20b9 crore"}, _short(rows, topics)
+    unit, short = {"unit": "\u20b9 crore"}, _short(rows, topics, () if " quarter, " in verdict else keep)          # a line one that tells the quarter keeps the quarter's row in the short view
     columns = [{"key": "name", "label": "Measure", "type": "text", "priority": 1}] + \
         [{"key": s.letter, "label": s.short, "type": "number", "priority": 1 if i < 2 else 2, **unit} for i, s in enumerate(sides)] + \
         [{"key": "means", "label": "What it means", "type": "text", "priority": 3}]

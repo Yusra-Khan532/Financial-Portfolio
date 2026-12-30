@@ -18,6 +18,7 @@ class Split(NamedTuple):
     gone: str = ""         # the quarter whose result holds the gain on the separation, and what it came from
     gain: str = ""
     filing: Dict[str, Any] = {}          # where the line was read, when it is a company's own filing: the line then stands in a block of its own with that page
+    apart: tuple = ()      # the years whose own figures hold what left on a line of its own, so that year alone stands beside a peer's
     older: str = ""        # what the quarters before `quarter` are, for the answer's scope: "still hold its ice cream business"
 
 
@@ -33,12 +34,19 @@ SPLITS: Dict[str, Split] = {
     "KWIL": Split("2025-12-31", "The ice cream business came over from Hindustan Unilever when the demerger took effect on 1 Dec 2025; the company listed on 16 Feb 2026, and quarters before the demerger are pro forma.",
                   "Hindustan Unilever", "HINDUNILVR", filing=_KWIL, older="are pro forma"),
     "HINDUNILVR": Split("2025-12-31", "Its ice cream business moved to a separate company, Kwality Wall's (India), on 1 Dec 2025, listed since 16 Feb 2026.", "Kwality Wall's (India)", "KWIL",
-                        "2025-12-31", "separating its ice cream business", _KWIL, "still hold its ice cream business"),
+                        "2025-12-31", "separating its ice cream business", _KWIL, older="still hold its ice cream business", apart=("FY26",)),
     "ENRIN": Split("", "Siemens Limited's energy business came over under a scheme the company law tribunal approved on 25 Mar 2025; the accounts count it from 7 Feb 2024, with the Dec 2024 quarter restated.",
                    "Siemens Limited", "SIEMENS", filing=_ENRIN),
     "SIEMENS": Split("2025-06-30", "Its energy business moved to a separate company, Siemens Energy India, under a scheme approved on 25 Mar 2025. FinLit compares from the Jun 2025 quarter, the first to start after the approval.", "Siemens Energy India", "ENRIN",
                      filing=_ENRIN, older="still hold its energy business"),
 }
+
+
+def one_year(symbol: Any, year: str) -> bool:
+    """Whether a single year of the company may stand beside a peer's: always for one that did not split; for one that did, only a year whose own
+    figures leave out what left (Hindustan Unilever's FY26: its sales are below the sum of its four quarters as first filed)."""
+    s = SPLITS.get(str(symbol or ""))
+    return s is None or year in s.apart
 
 
 def own_from(symbol: Any) -> str:

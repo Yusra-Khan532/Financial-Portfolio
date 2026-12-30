@@ -16,6 +16,7 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from ..normalize.sanity import no_sales_of, no_sales_text, total_only_of, total_only_text
 from ..report_format import fmt_unit
 from .resultscard import LENDER_OP, MEASURES, _num
 
@@ -91,6 +92,7 @@ def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
             year_ago = None
     before = latest - 1 if latest > 0 else None
     basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+    none = no_sales_of(q)   # task #940: a quarter without revenue from operations is said to have none
     out: List[Dict[str, Any]] = []
     for key, label in MEASURES:
         vals = rows.get(key) or []
@@ -103,7 +105,11 @@ def quarter_rows(fin: Dict[str, Any], lender: bool) -> List[Dict[str, Any]]:
                     "now": now, "year_ago": ya, "before": qb, "yoy": _pct(now, ya), "qoq": _pct(now, qb),
                     "period": per[latest], "year_period": per[year_ago] if year_ago is not None else None,
                     "before_period": per[before] if before is not None else None, "basis": basis,
-                    "end": str(end)[:10] if end else None})
+                    "end": str(end)[:10] if end else None,
+                    **({"none": no_sales_text(none[str(per[latest])])} if key == "revenue" and str(per[latest]) in none else {})})
+    only = total_only_of(q).get(str(per[latest]))
+    if out and only:   # task #944: said with the first figure, as this quarter has no revenue row
+        out[0]["only"] = total_only_text(only)
     return out
 
 
@@ -159,6 +165,10 @@ def verdict(name: str, rows: Sequence[Dict[str, Any]]) -> Optional[str]:
     rev = by.get("revenue")
     if main is not rev and rev and rev["yoy"] is not None:
         line += f", on revenue {'up' if rev['yoy'] >= 0 else 'down'} {abs(rev['yoy']):.1f}%"
+    if rows and rows[0].get("only"):   # task #944
+        line += f". Its {rows[0]['only']}"
+    if rev and rev.get("none"):
+        line += f". It had {rev['none']}"
     return line + f". {_cite(rows)}"
 
 
@@ -177,13 +187,27 @@ def table(rows: Sequence[Dict[str, Any]]) -> List[str]:
     return out + [f"Source: {_cite(rows)[1:-1]}"]
 
 
-def well_and_not(rows: Sequence[Dict[str, Any]]) -> Dict[str, List[str]]:
+def well_and_not(rows: Sequence[Dict[str, Any]], table_shown: bool = False) -> Dict[str, List[str]]:
     """What rose and what fell, each with its figure, on a year earlier first and then on the quarter before (the run's Q2 headings). A sign is
-    a fact about the figure; nothing here judges the company. Pure: tested."""
+    a fact about the figure; nothing here judges the company. `table_shown`: the quarter's table (a year earlier, its change) is printed above,
+    so a point that only says a row again is left out and only the quarter-before comparison the table does not hold stays (the coordinator,
+    27 Dec 2026). Pure: tested."""
     up: List[str] = []
     down: List[str] = []
+    if table_shown:
+        # a part the question asks for by name is never dropped (the coordinator, 27 Dec 2026): one short line names the table's rows that
+        # rose (or fell) on a year earlier without saying each again, or says that none did
+        def names(rs: Sequence[Dict[str, Any]]) -> str:
+            n = [str(r["short"]) if str(r["short"]).isupper() else str(r["short"]).lower() for r in rs]
+            return (", ".join(n[:-1]) + " and " + n[-1]) if len(n) > 1 else n[0]
+        rose = [r for r in rows if r["yoy"] is not None and r["yoy"] > 0]
+        fell = [r for r in rows if r["yoy"] is not None and r["yoy"] < 0]
+        said = names(rose) if rose else ""
+        up.append(f"{said[:1].upper()}{said[1:]} rose on a year earlier, as the table shows." if rose else "Nothing in this table rose on a year earlier.")
+        said = names(fell) if fell else ""
+        down.append(f"{said[:1].upper()}{said[1:]} fell on a year earlier, as the table shows." if fell else "Nothing in this table fell on a year earlier.")
     for r in rows:
-        if r["yoy"] is not None:
+        if r["yoy"] is not None and not table_shown:
             (up if r["yoy"] >= 0 else down).append(
                 f"{r['short']} {'rose' if r['yoy'] >= 0 else 'fell'} {abs(r['yoy']):.1f}% on a year earlier, to {_shown(r['key'], r['now'])}. "
                 f"{_cite(rows)}")
@@ -238,7 +262,7 @@ def pack(question: str, name: str, sym: str, fin: Dict[str, Any], lender: bool, 
         if t:
             items.append({"part": "table", "text": "\n".join(t), "source": SRC, "date": end})
         if asks_well_and_not(question):
-            split = well_and_not(rows)
+            split = well_and_not(rows, table_shown=bool(t))
             items += [{"part": "well", "text": x, "source": SRC, "date": end} for x in split["well"]]
             items += [{"part": "not", "text": x, "source": SRC, "date": end} for x in split["not"]]
     items += [{"part": "growth", "text": x, "source": page, "date": as_of} for x in growth_lines(metrics, sym, as_of)]
@@ -320,10 +344,9 @@ def render(pack_: Dict[str, Any], question: str, lead_kind: Optional[str] = None
                               ("context", "Context", f"No earlier period, peer or driver is held beside {name}'s figures."),
                               ("watch", "What to watch", None)):
         items = parts[key]
-        if not items and reason is None:
-            continue
-        if not items:                        # the coordinator (sealed set 4, F): an empty section is left out, its reason kept for the graders
-            parts["missing"][key] = reason
+        if not items:                   # no heading with nothing under it; the reason stays in parts["missing"], never in the text (27 Dec 2026)
+            if reason is not None:
+                parts["missing"][key] = reason
             continue
         n += 1
         lines += ["", f"{n}. {head}"] + [f"- {x}" for x in items]
@@ -1925,6 +1948,8 @@ def claim_items(name: str, fin: Dict[str, Any], lender: bool, question: str, met
         fig = ("fig", "borrowings" if c["kind"] == "debtfree" else "net_profit")
     if fig is None and c["kind"] == "level":
         return []                                        # a level of a figure this answer doesn't hold: the usual answer, not a claim line
+    if fig is None and phrase.split()[0].lower() in ("are", "is", "was", "were", "they", "them", "these", "those", "do", "does", "did"):
+        return []                                        # ESG-01: "... and are they falling?" names no claim: the usual answer, no claim line
     if fig is None:
         return nv(f"this answer can't check {phrase}")
     if c["kind"] in ("level", "debtfree", "losing"):

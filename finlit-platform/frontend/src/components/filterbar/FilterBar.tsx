@@ -106,7 +106,7 @@ function FunnelIcon() {
 }
 
 /** The phone's bottom sheet: every filter in one scrolling sheet, Reset and Done at its foot. Escape or the scrim closes it. */
-function Sheet({ id, label, onClose, reset, count, children }: { id: string; label: string; onClose: () => void; reset: ReactNode; count?: ReactNode; children: ReactNode }) {
+export function Sheet({ id, label, onClose, reset, count, children }: { id: string; label: string; onClose: () => void; reset: ReactNode; count?: ReactNode; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;

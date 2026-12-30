@@ -16,6 +16,7 @@ from typing import Dict, List, Optional, Tuple
 import asyncpg
 
 from .. import jsonx
+from ..normalize.sanity import no_sales_section
 from . import accuracy as A
 from . import backtest as BT
 
@@ -68,7 +69,7 @@ async def load_companies(pool, sizes: Dict[str, str]) -> Tuple[List[BT.CompanyDa
                     "FROM snapshots f WHERE f.section = 'financials' AND f.statement = $1 AND f.symbol = ANY($2::text[])", st, chunk)
             for r in rows:
                 try:
-                    fin = jsonx.loads(r["body"])
+                    fin = no_sales_section(jsonx.loads(r["body"]))     # tasks #940 and #944: as the forecast itself reads it
                 except Exception:
                     unreadable += 1
                     continue

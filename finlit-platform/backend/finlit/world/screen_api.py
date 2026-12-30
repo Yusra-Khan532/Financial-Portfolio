@@ -49,9 +49,12 @@ async def forget(store=None) -> None:
 
 async def build(app, now: Optional[datetime] = None) -> Dict[str, Any]:
     now = now or _now()
+    from ..indices import saved_close
+    day = screen.nifty_session(now)
+    close = await saved_close(getattr(app.state.store, "redis", None), "NIF50", day, now.astimezone(screen.IST))     # the Dashboard's own Nifty 50 close (task #660, W4)
     async with app.state.store.pool.acquire() as conn:
         reg = await register(conn)
-        out = await screen.board(conn, reg, now)
+        out = await screen.board(conn, reg, now, nifty_close=(day, close) if close else None)
     for g in out["gauges"]:          # the screen shows each gauge compact; its worked inputs are on /world/gauges
         g.pop("explain", None)
     return out

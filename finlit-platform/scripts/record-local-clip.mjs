@@ -4,6 +4,7 @@
 //
 //   NODE_PATH=$(npm root -g) node scripts/record-local-clip.mjs <local-url> <state.json> <slug> <page address> [out-dir]
 //   e.g. ... http://127.0.0.1:8000 state.json reverse-valuation "/reverse-valuation?symbol=RELIANCE"
+//        ANSWERS=./clip-answers-market-events.mjs ... market-events-index /premium/markets
 //        SCROLL=420 ... correlation-charts "/graphs/advanced/valuation?mode=history&c=RELIANCE"
 //
 // <local-url>: the backend (finlit.api.create_app) serving frontend/dist, its database filled from the saved answers in backend/tests/fixtures/finedge
@@ -29,6 +30,12 @@ await ctx.addInitScript(OVERLAY);
 const LOGO_CSS = fs.readFileSync(path.join(FE, "src/styles/search.css"), "utf8").split("\n").filter((l) => /^\.(gs-logo|cl-in)/.test(l)).join("\n");
 await ctx.addInitScript((css) => document.addEventListener("DOMContentLoaded", () => { const st = document.createElement("style"); st.textContent = css; document.head.append(st); }), LOGO_CSS);
 await ctx.route((u) => u.origin !== LOCAL, (r) => r.abort());
+// ANSWERS=<module>: made-up answers for a page whose data the local copy does not hold; a name ending in "/" answers everything under it
+const ANSWERS = process.env.ANSWERS ? (await import(new URL(process.env.ANSWERS, import.meta.url))).default : {};
+await ctx.route((u) => u.origin === LOCAL && u.pathname.startsWith("/api/"), (r) => {
+  const p = new URL(r.request().url()).pathname, hit = ANSWERS[p] ?? Object.entries(ANSWERS).find(([k]) => k.endsWith("/") && p.startsWith(k))?.[1];
+  return hit ? r.fulfill({ json: hit }) : r.fallback();
+});
 await ctx.route("**/version.json*", (r) => r.fulfill({ status: 404, body: "" }));   // no "new version" bar
 
 const page = await ctx.newPage(), t0 = Date.now(), errors = [];
