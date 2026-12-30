@@ -488,7 +488,10 @@
    "Steps to buy government bonds on RBI Retail Direct",
    "Can I buy T-bills through RBI Retail Direct?",
    "Buying government securities on rbiretaildirect.org.in",
-   "What is the minimum to invest in RBI Retail Direct?"
+   "What is the minimum to invest in RBI Retail Direct?",
+   "what is rbi retail direct",
+   "rbi retail direct meaning",
+   "what is the rbi retail direct scheme"
   ],
   "Is there a fee for RBI Retail Direct?": [
    "RBI Retail Direct charges",
@@ -884,7 +887,6 @@
    "material rpt investor vote rule",
    "can promoters vote on related party deals",
    "related party transaction rules in simple words",
-   "audit committee approval related party deals",
    "related party vote rule sebi",
    "what rpt needs investor approval",
    "rpt approval rules for listed companies",
@@ -940,12 +942,10 @@
    "credit rating agency in simple words",
    "what does a bond rating mean",
    "what is a d rating default",
-   "why do companies get credit ratings",
    "credit rating meaning for bonds",
    "credit rating agency work kya hai",
    "what does a credit rating tell investors",
-   "rating agency role in simple words",
-   "what do credit rating letters mean"
+   "rating agency role in simple words"
   ],
   "What does a company's auditor check, and can it catch fraud?": [
    "What does an auditor check?",
@@ -984,6 +984,32 @@
    "What is an AGM?",
    "What happens at an annual general meeting?",
    "What is the purpose of an AGM?"
+  ],
+  "What does a credit rating upgrade mean for a company?": [
+   "What does a rating upgrade mean?",
+   "What does a credit rating upgrade mean?",
+   "What happens when a company's rating is upgraded?",
+   "credit rating upgrade meaning",
+   "rating upgrade kya hota hai",
+   "rating outlook positive meaning",
+   "why do rating agencies upgrade companies",
+   "rating upgrade and borrowing cost",
+   "credit rating change effect on company"
+  ],
+  "What does a company's audit committee do?": [
+   "What does the audit committee do?",
+   "What is an audit committee?",
+   "What is the role of the audit committee?",
+   "audit committee approval related party deals",
+   "audit committee meaning",
+   "audit committee kya karti hai",
+   "audit committee members rules",
+   "how often does the audit committee meet",
+   "audit committee independent directors",
+   "role of audit committee in a company",
+   "who chairs the audit committee",
+   "audit committee kaun hota hai",
+   "Who sits on a company's audit committee?"
   ]
  },
  "B47": {
@@ -1121,7 +1147,6 @@
    "why did silicon valley bank fail",
    "can an svb type failure happen in india",
    "could indian banks fail like svb",
-   "what causes banks to fail",
    "svb failure explained",
    "past bank failures and india"
   ],
@@ -1273,7 +1298,6 @@
    "Why do banks need capital buffers?",
    "why is bank capital important",
    "bank capital requirements india",
-   "what happens if a bank has low capital",
    "why do regulators want banks to have capital",
    "bank equity capital explained",
    "capital buffer in banks",
@@ -1415,6 +1439,17 @@
    "do small banks pay higher deposit rates",
    "fd in small finance bank risky",
    "why big banks pay lower fd rates"
+  ],
+  "Why do banks fail?": [
+   "What makes a bank fail?",
+   "Why do some banks go under?",
+   "How does a bank go bust?",
+   "why do some banks fail",
+   "what causes a bank to collapse",
+   "how can a bank run out of money",
+   "can a bank fail if people withdraw together",
+   "what causes banks to fail",
+   "what happens if a bank has low capital"
   ]
  },
  "B50": {
@@ -2150,7 +2185,9 @@
    "sovereign gold bond vs gold mutual fund",
    "paper gold options compared",
    "gold etf gold fund sgb difference",
-   "is sgb safer than a gold etf"
+   "how is gold etf taxed",
+   "tax on gold etf",
+   "is gold etf taxed like gold"
   ],
   "Why have some international funds stopped taking new money in India?": [
    "Why have international mutual funds stopped SIPs in India?",
@@ -2966,7 +3003,6 @@
    "real estate company sales depend on what",
    "real estate business in simple words",
    "why do interest rates matter for real estate companies",
-   "property developer profit depends on what",
    "land cost effect on real estate companies",
    "what drives home sales for builders",
    "realty companies growth drivers"
@@ -2985,7 +3021,6 @@
    "What drives power company profits?",
    "What affects power sector companies?",
    "power company revenue depends on what",
-   "how do power plants earn money",
    "electricity company business in simple words",
    "why does fuel cost matter for power companies",
    "electricity demand and power company profits",
@@ -3055,9 +3090,9 @@
    "metal prices and company earnings link",
    "metal business in simple words",
    "coal cost effect on metal companies",
-   "why does world growth affect metal companies",
-   "fixed costs metal company profits meaning",
-   "raw material cost and metal profits"
+   "How do steel companies earn?",
+   "What drives steel companies' profits?",
+   "how do steel companies earn money"
   ],
   "What shapes the outlook for the IT sector?": [
    "What is the IT sector's outlook?",
@@ -3138,7 +3173,6 @@
    "what drives hospital profits",
    "hospital revenue per bed meaning",
    "how hospital companies make money",
-   "diagnostics and hospitals earnings",
    "What drives hospital companies' earnings?",
    "How do hospital companies earn?",
    "What do hospitals' profits depend on?"
@@ -3150,7 +3184,6 @@
    "hotel company revenue kaise",
    "hotel business model",
    "what drives hotel profits",
-   "hotel sector drivers",
    "why hotel profits swing",
    "hotel income sources",
    "What drives hotel companies' earnings?",
@@ -3214,7 +3247,6 @@
    "how do online brokers earn",
    "stockbroker revenue meaning",
    "how brokers earn from trading",
-   "how do broking firms earn",
    "How do stockbroking companies make money?",
    "How do broking companies earn?",
    "What drives stockbroker profits?"
@@ -3253,9 +3285,168 @@
    "chemical sector drivers",
    "chemical company margins depend on",
    "chemical business model",
-   "crude oil and chemical makers",
    "How do chemical companies earn?",
    "crude oil and chemical companies"
+  ],
+  "What drives oil and gas companies' business?": [
+   "How do oil and gas companies make money?",
+   "How do oil companies earn?",
+   "What drives oil company profits?",
+   "how do refiners make money",
+   "oil producers vs refiners",
+   "oil sector drivers",
+   "how do petrol pump companies earn",
+   "crude price and oil company profit"
+  ],
+  "What drives asset management companies' business?": [
+   "What drives asset management companies' profits?",
+   "How do asset management companies earn?",
+   "What hurts asset management companies?",
+   "how do asset management companies make money",
+   "asset management sector drivers",
+   "asset management company earnings drivers",
+   "what drives asset management companies",
+   "asset management company profit",
+   "asset management companies business model",
+   "what drives asset management company profits",
+   "how do asset management firms earn",
+   "asset management company income",
+   "what moves asset management company earnings",
+   "How do Indian asset management companies earn?"
+  ],
+  "What drives machinery and equipment makers' business?": [
+   "What drives machinery makers' business?",
+   "What drives machinery and equipment makers?",
+   "How do equipment makers make money?",
+   "machinery makers business model",
+   "electrical equipment companies earnings",
+   "engineering companies business",
+   "how do machinery companies earn",
+   "electrical equipment makers business",
+   "what drives machinery makers",
+   "machinery and equipment makers profit",
+   "how do engineering goods makers make money",
+   "how do heavy equipment makers earn",
+   "what hurts machinery makers",
+   "How do machinery and equipment makers earn?",
+   "What drives capital goods makers' business?",
+   "How do machinery makers make money?",
+   "What drives capital goods companies' business?",
+   "How do capital goods companies earn?"
+  ],
+  "What drives infrastructure companies' business?": [
+   "What drives infrastructure companies?",
+   "What drives the infrastructure business?",
+   "What drives infrastructure company profits?",
+   "how do infrastructure companies make money",
+   "how do road builders make money",
+   "construction company business model",
+   "what hurts construction companies",
+   "how do road construction companies make money",
+   "how do infra builders earn",
+   "what drives construction companies",
+   "infrastructure builders business model",
+   "road builders profit depends on",
+   "How do construction companies earn?",
+   "What hurts infrastructure companies?"
+  ],
+  "What drives textile companies' business?": [
+   "What drives the textile business?",
+   "What drives textile makers' business?",
+   "What drives textile company profits?",
+   "how do textile companies make money",
+   "cotton prices and textile companies",
+   "garment exporters business",
+   "textile sector drivers",
+   "what hurts textile companies",
+   "yarn and fabric makers profit",
+   "apparel makers business model",
+   "textile shares and cotton",
+   "What affects textile companies' profits?",
+   "How do textile companies earn?"
+  ],
+  "What drives sugar companies' business?": [
+   "What drives the sugar business?",
+   "What drives sugar mills' profits?",
+   "What drives sugar company profits?",
+   "how do sugar companies make money",
+   "cane price and sugar companies",
+   "ethanol and sugar mills",
+   "sugar sector drivers",
+   "what hurts sugar mills",
+   "sugar season and mills",
+   "What affects sugar companies' profits?",
+   "How do sugar mills earn?",
+   "What hurts sugar companies?"
+  ],
+  "What drives fertiliser companies' business?": [
+   "What drives the fertiliser business?",
+   "What drives fertiliser makers' profits?",
+   "What drives fertiliser company profits?",
+   "how do fertiliser companies make money",
+   "fertilizer company kaise kamati hai",
+   "fertiliser subsidy and companies",
+   "urea makers business",
+   "gas prices and fertiliser makers",
+   "fertiliser sector drivers",
+   "what hurts fertilizer companies",
+   "dap urea companies profit",
+   "What affects fertiliser companies' profits?",
+   "How do fertilizer companies earn?",
+   "What hurts fertiliser companies?"
+  ],
+  "What drives logistics companies' business?": [
+   "What drives the logistics business?",
+   "What drives logistics firms' profits?",
+   "What drives logistics company profits?",
+   "how do logistics companies make money",
+   "transport companies business model",
+   "diesel prices and logistics",
+   "logistics sector drivers",
+   "what hurts transport companies",
+   "courier companies earnings",
+   "freight companies profit",
+   "warehousing business meaning",
+   "shipping companies earn how",
+   "What affects logistics companies' profits?",
+   "How do logistics companies earn?",
+   "What hurts logistics companies?"
+  ],
+  "What drives media companies' business?": [
+   "How do media companies earn?",
+   "What drives media company profits?",
+   "What hurts media companies?",
+   "how do media companies make money",
+   "tv channels earn how",
+   "advertising and media companies",
+   "media sector drivers",
+   "subscription revenue media",
+   "broadcasters earnings meaning",
+   "ad spending slowdown media"
+  ],
+  "What drives consumer durables companies' business?": [
+   "How do consumer durable companies make money?",
+   "What drives consumer durables profits?",
+   "What hurts consumer durable companies?",
+   "consumer durables company kaise kamati hai",
+   "ac and fridge makers business",
+   "appliance companies profit",
+   "consumer durables sector drivers",
+   "summer and ac companies",
+   "what hurts consumer durables",
+   "How do consumer durables companies earn?"
+  ],
+  "What drives jewellers' business?": [
+   "How do jewellers make money?",
+   "How do jewellers earn?",
+   "What drives jewellery company profits?",
+   "how do jewellery companies make money",
+   "gold price and jewellers",
+   "jewellery sector drivers",
+   "what hurts jewellers",
+   "wedding season and jewellery sales",
+   "gold import duty and jewellers",
+   "What hurts jewellery companies?"
   ]
  },
  "B65": {
@@ -3519,7 +3710,7 @@
    "do markets recover after war",
    "geopolitical risk and shares",
    "stock market during conflict",
-   "how does war affect nifty",
+   "how did nifty react to wars",
    "does war make markets fall",
    "oil and markets during war",
    "why markets drop on war news"
@@ -5024,7 +5215,6 @@
    "tax under new slabs vs old slabs"
   ],
   "How are dividends, interest and F&O profits taxed?": [
-   "How are F&O profits taxed?",
    "Is F&O income business income?",
    "How is interest income taxed?",
    "Are dividends taxed at slab rate?",
@@ -5035,14 +5225,11 @@
    "tax on dividend and interest income at slab rate",
    "Is dividend income taxed at my slab rate?",
    "is fd interest taxable",
-   "what is f&o tax treatment",
    "how is fd interest taxed",
-   "f&o profit tax",
    "how are f&o gains taxed",
    "dividend income taxed at slab rate",
    "f&o tax in itr",
    "tax on dividend and interest",
-   "f&o trading tax treatment",
    "how is f&o income taxed"
   ],
   "What is tax-loss harvesting, and is it allowed in India?": [
@@ -5083,7 +5270,8 @@
    "is ltcg on shares taxed",
    "ltcg tax on stock market gains",
    "when do share gains count as long term",
-   "long term gains on shares tax"
+   "long term gains on shares tax",
+   "ltcg tax free limit on shares"
   ],
   "Is tax due on shares sold at a loss?": [
    "Is there tax on selling shares at a loss?",
@@ -5126,6 +5314,18 @@
    "sip units ltcg stcg",
    "sip fifo tax",
    "tax on mutual fund sip"
+  ],
+  "How are F&O profits taxed?": [
+   "Is F&O profit taxed like capital gains?",
+   "Is F&O profit taxed as business income?",
+   "How are profits from F&O trading taxed?",
+   "tax on futures and options profit",
+   "how are option trading profits taxed",
+   "how are futures profits taxed",
+   "how is profit from options taxed",
+   "f&o profit tax",
+   "f&o trading tax treatment",
+   "what is f&o tax treatment"
   ]
  },
  "B83": {
@@ -5169,7 +5369,9 @@
    "How do I check a viral stock tip message?",
    "Viral stock tip message: is it genuine?",
    "How to check if a viral stock tip is genuine?",
-   "Is this viral message about a stock tip real?"
+   "Is this viral message about a stock tip real?",
+   "how do i avoid investment fraud",
+   "how to spot an investment scam"
   ],
   "Is a stock tip or \"guaranteed return\" message genuine?": [
    "Can anyone guarantee returns on stocks?",
@@ -5692,8 +5894,7 @@
    "digital rupee kya hai",
    "rbi digital currency",
    "digital rupee vs cash",
-   "what is a central bank digital currency in india",
-   "is the digital rupee legal tender"
+   "what is a central bank digital currency in india"
   ],
   "How does global liquidity affect Indian stocks?": [
    "How does global liquidity affect Indian shares?",
@@ -6231,6 +6432,16 @@
    "mospi cpi",
    "how is retail inflation measured",
    "what does cpi measure"
+  ],
+  "Why do FD rates go up and down?": [
+   "Why do FD rates go down?",
+   "Why do banks change FD rates?",
+   "What makes FD interest rates rise or fall?",
+   "why are fd rates falling",
+   "why did my bank cut fd rates",
+   "will my fd rate change if rates fall",
+   "why do fd rates rise",
+   "do fd rates change after an rbi rate cut"
   ]
  },
  "B91": {
@@ -6522,7 +6733,9 @@
    "how do i change my mf plan to direct",
    "capital gains on regular to direct switch",
    "where to switch to a direct plan",
-   "does switching to direct cost tax"
+   "does switching to direct cost tax",
+   "is switching from one fund to another taxed",
+   "do i pay tax on a fund switch"
   ],
   "What is a fixed deposit, and how is it different from a debt fund?": [
    "What is a fixed deposit?",
@@ -6775,7 +6988,8 @@
    "no balance on sip date what happens",
    "sip missed month",
    "units after missed sip",
-   "missing a sip payment"
+   "what happens if i miss my sip payment one month",
+   "what happens if i miss my sip for a month"
   ],
   "What are STP and SWP in mutual funds?": [
    "What is an STP in mutual funds?",
@@ -7073,8 +7287,8 @@
    "what is consolidated account statement",
    "how to view all funds i own",
    "who sends the cas",
-   "single statement for all mutual funds",
-   "how to check all my mf holdings in one place"
+   "how do i check my mutual fund statement",
+   "where can i get my mf statement"
   ],
   "Can a diversified mutual fund become worthless?": [
    "Can I lose all my money in a mutual fund?",
@@ -7090,7 +7304,8 @@
    "mutual fund going to zero",
    "can diversified fund go to zero",
    "can a mutual fund crash fully",
-   "mutual fund zero value possible?"
+   "mutual fund zero value possible?",
+   "do mutual funds ever lose value"
   ],
   "How is PPF different from a tax-saving mutual fund?": [
    "What is the difference between PPF and ELSS?",
@@ -7110,7 +7325,8 @@
    "does ppf rate change",
    "which is riskier ppf or elss",
    "is ppf a mutual fund",
-   "ppf vs elss tax saving"
+   "ppf vs elss tax saving",
+   "tax saver fund vs ppf"
   ],
   "How is a mutual fund different from an FD?": [
    "What is the difference between a mutual fund and an FD?",
@@ -7132,7 +7348,7 @@
    "mutual fund vs bank fd risk",
    "is mf like an fd",
    "difference between mutual fund and fixed deposit",
-   "fd vs mf for beginners"
+   "fd or mutual fund for five years"
   ],
   "Can an NRI invest in Indian mutual funds?": [
    "Can NRIs invest in mutual funds in India?",
@@ -7155,6 +7371,17 @@
    "how can nri invest in india",
    "nri kyc for mutual funds",
    "can an nri start a mutual fund"
+  ],
+  "What does it mean when two funds overlap?": [
+   "How do I know if two funds overlap?",
+   "What is portfolio overlap between funds?",
+   "Why does overlap between funds matter?",
+   "do my two funds own the same stocks",
+   "fund overlap",
+   "two funds with the same holdings",
+   "do two similar funds overlap",
+   "how to check fund overlap",
+   "same stocks in two mutual funds"
   ]
  },
  "B92": {
@@ -7585,7 +7812,6 @@
    "What is an acquirer's open offer to shareholders?",
    "when does an open offer get triggered",
    "is it compulsory to accept an open offer",
-   "how is open offer price decided",
    "who has to make an open offer in india",
    "open offer acquirer rules sebi",
    "what does open offer price mean for small shareholders",
@@ -8209,6 +8435,16 @@
    "how does a demerger work",
    "does a demerger change my investment value",
    "demerger ratio meaning"
+  ],
+  "Can a share be sold on the day it is bought?": [
+   "Can shares be bought and sold on one day?",
+   "Can a share purchased today be sold today?",
+   "Is a same-day purchase and sale of shares allowed?",
+   "same day purchase and sale of shares",
+   "selling shares on the purchase day",
+   "shares bought and sold the same day",
+   "can i square off a share the same day",
+   "what is a same day share deal"
   ]
  },
  "B94": {
@@ -8696,6 +8932,71 @@
    "cost of carry rollover",
    "rolling futures contract meaning",
    "Why do traders roll over futures?"
+  ],
+  "What is a bear put spread?": [
+   "How does a bear put spread work?",
+   "What is a put spread?",
+   "Bear put spread explained",
+   "bear put spread kya hai",
+   "debit put spread meaning",
+   "bear put spread max loss",
+   "bear put spread breakeven",
+   "put spread strategy",
+   "bear put spread example",
+   "bearish options spread",
+   "bear put spread payoff",
+   "how to make a bear put spread"
+  ],
+  "What is arbitrage in F&O?": [
+   "What is cash and futures arbitrage?",
+   "How does F&O arbitrage work?",
+   "What is arbitrage trading?",
+   "arbitrage kya hota hai",
+   "cash futures arbitrage meaning",
+   "arbitrage in stock market",
+   "futures arbitrage example",
+   "spot and futures gap arbitrage",
+   "what do arbitrageurs do",
+   "risk free arbitrage f&o",
+   "arbitrage meaning in derivatives"
+  ],
+  "What are SPAN and exposure margin in futures?": [
+   "What is SPAN margin?",
+   "What does SPAN margin mean?",
+   "What is exposure margin?",
+   "span margin kya hai",
+   "exposure margin kya hai",
+   "span margin meaning",
+   "exposure margin meaning",
+   "span margin for futures",
+   "how span margin is calculated",
+   "span margin and initial margin",
+   "initial margin span plus exposure",
+   "span margin example",
+   "span margin vs exposure margin",
+   "why span margin changes",
+   "what is initial margin in futures",
+   "What is exposure margin in futures?",
+   "exposure margin in futures meaning",
+   "span and exposure margin meaning",
+   "span aur exposure margin kya hai",
+   "What are SPAN and exposure margin?"
+  ],
+  "What are SEBI's intraday peak margin checks?": [
+   "What is peak margin?",
+   "What are peak margin rules?",
+   "What is peak margin in F&O?",
+   "peak margin kya hai",
+   "peak margin rules meaning",
+   "peak margin intraday",
+   "peak margin penalty",
+   "why peak margin was brought in",
+   "peak margin snapshots",
+   "peak margin sebi",
+   "peak margin for intraday traders",
+   "What does peak margin mean?",
+   "What are SEBI's peak margin rules?",
+   "Peak margin explained"
   ]
  },
  "B98": {
@@ -8739,7 +9040,6 @@
    "nse bse difference",
    "nse or bse which one",
    "why two stock exchanges in india",
-   "is nse bigger than bse",
    "can i trade on bse and nse both",
    "does nse and bse price differ",
    "are nse and bse regulated by sebi",
@@ -8758,7 +9058,8 @@
    "nifty vs sensex difference",
    "which exchange runs the sensex",
    "why do people track nifty and sensex",
-   "sensex and nifty explained simply"
+   "sensex and nifty explained simply",
+   "how is the sensex worked out"
   ],
   "How do I buy my first share: demat, trading account and broker?": [
    "How do I buy my first share?",
@@ -8775,7 +9076,8 @@
    "can i purchase shares without demat",
    "how to purchase shares online in india",
    "how do i place my first share order",
-   "which accounts do i need for shares"
+   "which accounts do i need for shares",
+   "can i buy an etf without demat"
   ],
   "What is a market order, and what is a limit order?": [
    "Market order vs limit order",
@@ -8978,8 +9280,9 @@
    "online share transfer between demat",
    "can i transfer shares to my wife",
    "transfer shares to family demat",
-   "how long does demat transfer take",
-   "shares transfer one demat to other"
+   "shares transfer one demat to other",
+   "can i have two demat accounts",
+   "can one person have more than one demat account"
   ],
   "Why didn't my order get executed?": [
    "Why was my order not executed?",
@@ -9248,6 +9551,18 @@
    "Is MTF risky?",
    "mtf vs delivery",
    "margin funding interest daily"
+  ],
+  "How is the Nifty calculated?": [
+   "How is the Nifty index calculated?",
+   "How is the Nifty 50 calculated?",
+   "How is the Nifty 50's level calculated?",
+   "how is nifty calculated",
+   "how is the nifty value decided",
+   "what is free float in nifty",
+   "how are nifty weights decided",
+   "how are the nifty 50 companies weighted",
+   "how does the nifty work out its level",
+   "what decides nifty weightage"
   ]
  },
  "B99": {
@@ -9535,8 +9850,7 @@
    "ROE aur ROCE kya hai",
    "roce in simple words",
    "roe and roce kaise nikale",
-   "what is roe and roce in shares",
-   "profit on owners money and total capital meaning"
+   "what is roe and roce in shares"
   ],
   "What is book value, and what is price-to-book?": [
    "What is book value of a share?",
@@ -9876,7 +10190,6 @@
    "profit badh raha hai cash kyu ghat raha",
    "what if profit rises but cash falls",
    "why is profit on paper but no cash",
-   "customers paying late and cash flow",
    "why does stock build up cut cash",
    "how can profit rise and cash fall"
   ],
@@ -10620,6 +10933,71 @@
    "tax expense increase reason",
    "why tax rate changed in results",
    "Why does a company's tax rise?"
+  ],
+  "What makes a company profitable?": [
+   "What makes companies profitable?",
+   "How do companies make profit?",
+   "How does a company make its profit?",
+   "how does a company make profit",
+   "how do businesses make profit",
+   "how companies earn profit",
+   "how does a firm make money and profit",
+   "where does profit come from in a business",
+   "how do companies earn more profit",
+   "what is the source of a company's profit",
+   "How does a company make a profit?",
+   "What makes a business profitable?",
+   "Where does a company's profit come from?",
+   "How does a business earn a profit?"
+  ],
+  "Why does inflation squeeze company profits?": [
+   "How does inflation affect company profits?",
+   "Why does inflation hurt company profits?",
+   "Does inflation affect company profits?",
+   "how does inflation affect companies",
+   "inflation and profit margins",
+   "which companies gain from inflation",
+   "inflation squeeze margins",
+   "how companies handle inflation",
+   "how does inflation hit company margins",
+   "inflation effect on business profits",
+   "does inflation help companies",
+   "why inflation hurts company profits",
+   "inflation and company earnings",
+   "How does inflation affect businesses?",
+   "How does inflation affect a company's profit?",
+   "What does inflation do to companies?",
+   "Does inflation hurt company profits?"
+  ],
+  "What does it mean when a company restates its accounts?": [
+   "What does restating accounts mean?",
+   "What is a restatement of accounts?",
+   "Why do companies restate their accounts?",
+   "restated accounts meaning",
+   "restatement of financial statements",
+   "company ne accounts restate kiye matlab",
+   "restated profit meaning",
+   "what is a restatement in accounts",
+   "why would a company change past figures",
+   "restated numbers in annual report",
+   "accounts restated for earlier years",
+   "What are restated financial results?"
+  ],
+  "Why is operating cash flow lower than profit?": [
+   "Why is operating cash flow less than profit?",
+   "Why is cash from operations lower than net profit?",
+   "Why is my company's operating cash flow below its profit?",
+   "operating cash flow less than net profit meaning",
+   "cfo lower than pat",
+   "cash from operations vs profit gap",
+   "operating cash flow kam kyu hai profit se",
+   "why ocf is below profit",
+   "receivables and operating cash flow",
+   "other income and operating cash flow",
+   "profit high but operating cash low",
+   "why cash from operations is less than profit",
+   "Why is operating cash flow lower than net profit?",
+   "Why does operating cash flow lag profit?"
   ]
  },
  "B101": {
