@@ -10,6 +10,19 @@ export const COMPANY = {
     "FinLit Ventures is a technology company and is not registered with SEBI or AMFI. Research shown here is for information only and is not investment advice.",
 };
 
+/** The company that runs the website, as its certificate of incorporation of 30 December 2026 gives it. One place to edit: the terms, the privacy
+ *  notice, the disclosures, the Contact page and both footers read it, and backend/finlit/seo_pages.py COMPANY says the same to crawlers
+ *  (backend/tests/test_company_details.py keeps the two equal). Never put the PAN, the TAN or a director's details here. */
+export const REGISTERED = {
+  name: "Bodhvest Ventures Private Limited",
+  cin: "U66190MP2026PTC089185",
+  office: "P No 1040, New Adarsh Colony, Jabalpur 482002, Madhya Pradesh, India",
+  /** The person who answers complaints. Empty until the founders name one: nothing about a grievance officer is shown before that. */
+  grievance: "",
+};
+export const GRIEVANCE_LINE = REGISTERED.grievance
+  ? `Complaints: ${REGISTERED.grievance}, Grievance Officer, ${COMPANY.email}. We acknowledge a complaint within 48 hours and resolve it within one month.` : "";
+
 export const SERVICES = [
   { n: "01", name: "0 → 1 investing", icon: "sprout", proposition: "Never invested? Start here.",
     desc: "We explain stocks, ETFs and mutual funds in plain language, work out how much risk you can live with, and help you pick an amount to start with. You leave with a simple plan you can follow on your own." },
