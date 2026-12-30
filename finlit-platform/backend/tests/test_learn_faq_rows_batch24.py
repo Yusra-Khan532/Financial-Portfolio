@@ -108,13 +108,15 @@ def test_each_row_has_its_asked_as_wordings():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     for r in SPEC["rows"]:
         ws = asked[r["home"]][r["q"]]
-        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 12, r["id"]
+        # 8 to 20 since batch 26 (the coordinator, 30 Dec 2026: more beginner wordings per row raised right answers in a fresh 100)
+        assert ws[:3] == r["alt"] and 8 <= len(ws) <= 20, r["id"]
 
 
 def test_the_added_wordings_are_in_asked_as():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     for page, q, w in ADDED:
-        assert w in asked[page][q] and 8 <= len(asked[page][q]) <= 12, (page, q)
+        # 8 to 20 since batch 26 (the coordinator, 30 Dec 2026: more beginner wordings per row raised right answers in a fresh 100)
+        assert w in asked[page][q] and 8 <= len(asked[page][q]) <= 20, (page, q)
     for page, q, w in MOVED:
         assert w not in asked[page][q] and all(w not in ws for qs in asked.values() for ws in qs.values()), (page, q)
 
