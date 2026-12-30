@@ -131,7 +131,7 @@ def test_each_row_has_its_asked_as_wordings_and_the_moved_ones_are_on_the_new_ro
 
 def test_the_added_wordings_are_in_asked_as_once():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
-    assert len(SPEC["added"]) == 20
+    assert len(SPEC["added"]) == 22
     for page, q, w in SPEC["added"]:
         assert w in asked[page][q] and 8 <= len(asked[page][q]) <= 20, (page, q)
         assert sum(x.lower() == w.lower() for qs in asked.values() for ws in qs.values() for x in ws) == 1, w
@@ -139,6 +139,17 @@ def test_the_added_wordings_are_in_asked_as_once():
         assert w not in asked[page][q], (page, q, w)
     for page, q, old, new in SPEC["reworded"]:
         assert new in asked[page][q] and old not in asked[page][q] and [page, q, old] in SPEC["made_room"], (page, q, old)
+
+
+def test_the_wordings_that_ask_what_their_row_does_not_say_are_out_and_the_qip_row_names_a_preferential_allotment():
+    asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
+    assert len(SPEC["taken_out"]) == 4
+    for page, q, w, why in SPEC["taken_out"]:
+        assert why and all(w not in ws for qs in asked.values() for ws in qs.values()), w
+        assert q in _rows_of(_concept(page))[1], (page, q)
+    qip = _rows_of(_concept("B93"))[1]["What is a QIP, and why do companies use it instead of a rights issue?"]
+    assert "a preferential allotment issues shares or convertible securities to a select group of investors" in qip
+    assert qip.startswith("A QIP (qualified institutions placement) sells new shares only to qualified institutional buyers")
 
 
 def test_the_texts_file_lists_every_row_every_gap_and_every_wording_change():

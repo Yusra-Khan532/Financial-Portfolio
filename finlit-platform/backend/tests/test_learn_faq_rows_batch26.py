@@ -110,6 +110,8 @@ def test_the_added_and_bulk_wordings_are_in_asked_as_and_every_field_row_has_8_t
     b28 = json.loads(later.read_text(encoding="utf-8")) if later.exists() else {"moved": [], "made_room": []}
     moved = {(p, q, w): (p2, q2) for p, q, w, p2, q2 in b28["moved"]}
     made_room = {tuple(x) for x in b28["made_room"]}
+    # and four that ask what their row does not say (a price, how long, whether legal, which is bigger) come out, each with its reason
+    made_room |= {tuple(x[:3]) for x in b28.get("taken_out", [])}
     for page, q, w in SPEC["added"] + SPEC["bulk"]:
         assert page in FIELD + ["B63", "B88"] and not BANNED.search(w), (page, q, w)
         if (page, q, w) in moved:

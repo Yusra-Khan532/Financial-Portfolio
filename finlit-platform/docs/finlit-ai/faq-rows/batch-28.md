@@ -40,6 +40,8 @@ From AI-CONTENT's second fresh 100 (docs/finlit-ai/measured/fresh100b-ai-content
 - B91 "How is PPF different from a tax-saving mutual fund?": "tax saver fund vs ppf"
 - B84 "Is this viral message about a stock tip or a "guaranteed return" scheme genuine?": "how do i avoid investment fraud"
 - B84 "Is this viral message about a stock tip or a "guaranteed return" scheme genuine?": "how to spot an investment scam"
+- B91 "What happens if I miss a SIP instalment?": "what happens if i miss my sip payment one month"
+- B91 "What happens if I miss a SIP instalment?": "what happens if i miss my sip for a month"
 
 ## A wording swapped (batch 26's bulk)
 
@@ -52,6 +54,18 @@ From AI-CONTENT's second fresh 100 (docs/finlit-ai/measured/fresh100b-ai-content
 - B91 "How do I see all my mutual funds in one place?": "how to check all my mf holdings in one place"
 - B91 "How do I see all my mutual funds in one place?": "single statement for all mutual funds"
 - B58 "Compare gold ETFs, gold funds and sovereign gold bonds.": "is sgb safer than a gold etf"
+- B91 "What happens if I miss a SIP instalment?": "missing a sip payment"
+
+## Wordings taken out: they ask what their row does not say
+
+- B93 "What is an open offer, and when must an acquirer make one in India?": "how is open offer price decided" (the row does not say how the offer price is set)
+- B98 "How do I transfer shares from one demat account to another?": "how long does demat transfer take" (the row does not say how long a transfer takes)
+- B87 "What is a central bank digital currency, and how does the e-rupee work?": "is the digital rupee legal tender" (the row does not say whether the e-rupee is legal tender)
+- B98 "What is the difference between NSE and BSE?": "is nse bigger than bse" (the row does not compare the two exchanges' size)
+
+## Text changed on an older row
+
+- B93: "A rights issue offers new shares to every shareholder in proportion to what each holds." became "A rights issue offers new shares to every shareholder in proportion to what each holds, and a preferential allotment issues shares or convertible securities to a select group of investors, such as promoters or strategic partners, at a price set under SEBI's pricing rules."
 
 ## The rows
 
