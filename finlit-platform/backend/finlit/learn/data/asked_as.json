@@ -2600,7 +2600,8 @@
    "option writer risk in simple words",
    "why is writing options risky",
    "short put loss in a crash",
-   "risk of writing call options"
+   "risk of writing call options",
+   "how does an option seller make money"
   ],
   "Why do most individual traders lose money in F&O?": [
    "Why do most people lose money in F&O?",
@@ -2654,7 +2655,6 @@
    "short straddle risk",
    "straddle strategy explained",
    "straddle breakeven",
-   "straddle vs strangle",
    "why sell a straddle",
    "What is a short straddle?",
    "straddle in simple words",
@@ -2665,6 +2665,19 @@
    "long and short straddle difference",
    "straddle for beginners",
    "what is a straddle trade"
+  ],
+  "What is a strangle in options?": [
+   "What is a strangle?",
+   "How does a strangle work?",
+   "What is a long strangle?",
+   "straddle vs strangle",
+   "strangle strategy meaning",
+   "strangle vs straddle",
+   "short strangle risk",
+   "long strangle example",
+   "strangle options india",
+   "strangle break even meaning",
+   "strangle payoff"
   ]
  },
  "B62": {
@@ -2808,8 +2821,7 @@
    "why does gst data show demand",
    "how do i track demand with monthly data",
    "is demand strong going by gst and fuel",
-   "what if diesel sales fall but gst rises",
-   "vehicle sales and upi data demand signal"
+   "what if diesel sales fall but gst rises"
   ],
   "How will the monsoon affect food prices and rural demand?": [
    "Will a weak monsoon raise food prices?",
@@ -3082,6 +3094,83 @@
    "What shapes Indian IT services' growth?",
    "Why does the IT sector go up and down?",
    "What drives the IT sector?"
+  ],
+  "What drives auto companies' sales?": [
+   "What drives demand for cars and two-wheelers?",
+   "Why does demand for vehicles rise and fall?",
+   "What drives car and two-wheeler sales?",
+   "auto demand drivers india",
+   "car and bike demand depends on",
+   "vehicle demand kis par depend",
+   "what drives two wheeler demand",
+   "demand for cars and loan rates",
+   "what affects demand for vehicles",
+   "auto companies demand meaning",
+   "auto sales kis par depend",
+   "car sales depend on",
+   "two wheeler demand drivers",
+   "auto sector drivers",
+   "what affects automobile demand",
+   "auto loan rates and car sales",
+   "tractor sales depend on",
+   "What makes people buy more cars?",
+   "What decides how many vehicles auto companies sell?"
+  ],
+  "Why are paint companies hit by dearer crude oil?": [
+   "Why do oil prices affect paint companies?",
+   "Why do crude oil prices affect paint companies?",
+   "How does crude oil affect paint makers?",
+   "paint companies crude oil link",
+   "crude oil paint raw material",
+   "paint shares and oil prices",
+   "paint company margins and crude",
+   "what affects paint demand",
+   "crude badhne se paint company ko nuksan kyu",
+   "Why do paint shares fall when oil rises?",
+   "What drives paint companies' costs?",
+   "crude oil and paint companies",
+   "crude oil and chemical companies"
+  ],
+  "What drives IT companies' profits?": [
+   "What drives IT services companies' profits?",
+   "What drives the profits of Indian IT companies?",
+   "What drives the profits of IT services companies?",
+   "what affects it company profits",
+   "it company profit kis par depend",
+   "it services margins drivers",
+   "it company salary cost",
+   "what drives it profits",
+   "it company earnings drivers",
+   "What do IT companies' profits depend on?"
+  ],
+  "How do hospitals make money?": [
+   "How do hospital companies make money?",
+   "How do hospitals make their money?",
+   "How do private hospitals make money?",
+   "how do hospitals get their revenue",
+   "hospital company revenue kaise",
+   "hospital business model",
+   "what drives hospital profits",
+   "hospital revenue per bed meaning",
+   "how hospital companies make money",
+   "diagnostics and hospitals earnings",
+   "What drives hospital companies' earnings?",
+   "How do hospital companies earn?",
+   "What do hospitals' profits depend on?"
+  ],
+  "How do hotels make money?": [
+   "How do hotel companies make money?",
+   "How do hotels make their money?",
+   "How do hotel chains make money?",
+   "hotel company revenue kaise",
+   "hotel business model",
+   "what drives hotel profits",
+   "hotel sector drivers",
+   "why hotel profits swing",
+   "hotel income sources",
+   "What drives hotel companies' earnings?",
+   "How do hotel companies earn?",
+   "What do hotels' profits depend on?"
   ]
  },
  "B65": {
@@ -3138,7 +3227,6 @@
    "price erosion in us generics",
    "how indian pharma earns in america",
    "us generics business in simple words",
-   "generic medicine meaning",
    "how do generic drug makers make profit",
    "why do generics need fda approval",
    "what happens when a drug patent ends",
@@ -3632,7 +3720,6 @@
    "Why do loss-making companies have high valuations?",
    "why are loss making companies worth so much",
    "loss making company valuation in simple words",
-   "why does a company losing money have high price",
    "company loss mein phir bhi value zyada kyu",
    "why do loss making shares trade high",
    "how are loss making companies valued",
@@ -4231,8 +4318,7 @@
    "compare share with sector",
    "peer comparison pe",
    "how to compare stocks in same sector",
-   "sector pe vs stock pe",
-   "how to do peer comparison"
+   "sector pe vs stock pe"
   ]
  },
  "B78": {
@@ -4349,7 +4435,6 @@
    "downside of zero debt",
    "can no debt mean slower growth",
    "is it ok if a company has no loans",
-   "why some good companies take loans",
    "debt free company in simple words",
    "no debt lower roe why"
   ],
@@ -4409,7 +4494,8 @@
    "how banks earn in simple words",
    "how does a bank earn from fees",
    "how do banks profit from deposits",
-   "bank earnings sources explained"
+   "bank earnings sources explained",
+   "how do companies make money from interest"
   ],
   "Is a big cash reserve good for a company?": [
    "Is a large cash pile good for a company?",
@@ -4475,6 +4561,20 @@
    "what makes a business asset light",
    "asset light vs factory heavy business",
    "asset light business examples india"
+  ],
+  "Why do companies take on debt?": [
+   "Why do businesses take on debt?",
+   "Why would a company take on debt?",
+   "What do companies take on debt for?",
+   "why do companies borrow money",
+   "why companies take debt",
+   "company debt purpose",
+   "why do firms take bank loans",
+   "Why does a company take on debt?",
+   "Why do companies take loans?",
+   "Why does a company borrow money?",
+   "Why do businesses borrow?",
+   "What do companies use loans for?"
   ]
  },
  "B79": {
@@ -4674,12 +4774,10 @@
    "crude oil impact on indian companies",
    "oil prices and indian shares",
    "why oil matters for indian stocks",
-   "crude oil and paint companies",
    "oil price and tyre companies",
    "crude oil effect on airlines",
    "why india's companies care about crude",
-   "crude oil cost for companies",
-   "crude oil and chemical companies"
+   "crude oil cost for companies"
   ]
  },
  "B81": {
@@ -5731,6 +5829,17 @@
    "how is market share measured",
    "market share by volume or revenue",
    "big market share pricing power"
+  ],
+  "What are economies of scale?": [
+   "What is economies of scale?",
+   "How do economies of scale work?",
+   "What does scale mean for a company's costs?",
+   "economies of scale meaning",
+   "economies of scale kya hai",
+   "scale benefits for a company",
+   "scale advantage meaning",
+   "economies of scale example",
+   "diseconomies of scale meaning"
   ]
  },
  "B90": {
@@ -8070,7 +8179,7 @@
    "bull call spread expiry value calculation",
    "bull call spread ka payoff kya hota hai",
    "payoff of debit call spread at expiry",
-   "how to calculate call spread payoff"
+   "how does a bull call spread work"
   ],
   "How does an iron condor work, and what is its maximum loss?": [
    "iron condor meaning",
@@ -8245,7 +8354,8 @@
    "call option and put option difference simple",
    "what does a put option do",
    "what does a call option do",
-   "call and put explained with example"
+   "call and put explained with example",
+   "how does an option buyer make money"
   ],
   "What happens at F&O expiry?": [
    "What happens to my options on expiry day?",
@@ -8267,7 +8377,7 @@
    "f&o expiry kya hota hai",
    "what happens to an option on expiry",
    "expiry settlement of futures and options",
-   "what if i don't exit f&o before expiry"
+   "what happens if i dont close my futures on expiry"
   ],
   "What is a lot size in futures and options?": [
    "What does lot size mean in F&O?",
@@ -8454,7 +8564,6 @@
    "who stands between futures traders",
    "is a futures trade with another trader",
    "who settles futures trades",
-   "clearing house in futures meaning",
    "what does clearing corporation do in futures"
   ],
   "How long does a futures or options contract last?": [
@@ -8509,6 +8618,31 @@
    "how much money to start option trading",
    "How do I start F&O trading in India?",
    "What do I need to trade options?"
+  ],
+  "What is a covered call?": [
+   "What is a covered call strategy?",
+   "How does a covered call work?",
+   "Why do people write covered calls?",
+   "covered call meaning",
+   "covered call strategy india",
+   "covered call risk",
+   "call writing on own shares",
+   "covered call example",
+   "how does covered call make money",
+   "covered call downside",
+   "What is writing a call on shares I own?"
+  ],
+  "What is rollover in futures?": [
+   "What is futures rollover?",
+   "How does rollover work in futures?",
+   "What does rolling over a futures position mean?",
+   "futures rollover meaning",
+   "rollover cost futures",
+   "how to roll over futures",
+   "rollover percentage meaning",
+   "cost of carry rollover",
+   "rolling futures contract meaning",
+   "Why do traders roll over futures?"
   ]
  },
  "B98": {
@@ -9362,11 +9496,8 @@
    "Difference between ROE and ROCE",
    "How are ROE and ROCE calculated?",
    "ROE aur ROCE kya hai",
-   "roe in simple words",
    "roce in simple words",
-   "what does roce tell about a company",
    "roe and roce kaise nikale",
-   "why does roe differ from roce",
    "what is roe and roce in shares",
    "profit on owners money and total capital meaning"
   ],
@@ -9381,7 +9512,6 @@
    "book value vs price-to-book ratio meaning",
    "book value in simple words",
    "book value kya hota hai",
-   "what does price to book tell me",
    "book value per share kaise nikale",
    "why does share price differ from book value",
    "price to book value in simple words",
@@ -9645,7 +9775,6 @@
    "is interest coverage of 2 times low",
    "Does the company earn enough to cover its interest?",
    "What does interest coverage tell me?",
-   "can profit pay the interest on loans",
    "what if profit does not cover interest",
    "operating profit divided by interest meaning",
    "how safe is company interest payment",
@@ -9960,13 +10089,11 @@
    "ebitda in simple words",
    "ebitda and net profit difference simply",
    "why is net profit lower than ebitda",
-   "what is taken out between ebitda and profit",
    "ebitda vs pat meaning",
    "ebitda or profit after tax kya farak",
    "ebitda meaning vs net profit",
    "how do i go from ebitda to net profit",
-   "is ebitda same as earnings",
-   "ebitda aur pat ka difference"
+   "is ebitda same as earnings"
   ],
   "What does negative net worth mean for a company?": [
    "What is negative net worth?",
@@ -9987,8 +10114,7 @@
    "is it ok if company net worth is negative",
    "how does a company get negative net worth",
    "negative owners equity meaning",
-   "net worth negative hona kya batata hai",
-   "company owes more than it owns meaning"
+   "net worth negative hona kya batata hai"
   ],
   "What is the difference between revenue and profit?": [
    "What is the difference between sales and profit?",
@@ -10201,7 +10327,6 @@
    "what comes out between operating and net profit",
    "operating profit to net profit in simple words",
    "why does interest cut net profit",
-   "what is deducted from operating profit",
    "net profit vs operating profit kya hota hai",
    "how do i go from operating to net profit",
    "operating profit minus interest and tax meaning"
@@ -10323,6 +10448,93 @@
    "Why do companies make acquisitions?",
    "What is an acquisition?",
    "Why do companies take over other companies?"
+  ],
+  "How do I check if a company is growing?": [
+   "How do I know if a company is growing?",
+   "How do I check a company's growth?",
+   "What shows that a company is growing?",
+   "company growth kaise check kare",
+   "is the company growing or not",
+   "how to see company sales growth",
+   "company growth over years",
+   "how do i measure a company's growth",
+   "sales and profit growth check",
+   "growth of a company meaning",
+   "how to know business is growing",
+   "How can I tell if a company's business is growing?",
+   "how do i see if profits are growing every year"
+  ],
+  "What makes a company run at a loss?": [
+   "Why does a company run at a loss?",
+   "Why do companies run at a loss?",
+   "What makes companies run at a loss?",
+   "why does a company make losses",
+   "reasons for company loss",
+   "why is a company loss making",
+   "what causes a company loss",
+   "how can a company make a loss",
+   "Why would a company run at a loss?",
+   "Why does a company make a loss?",
+   "What causes a company to make a loss?",
+   "What makes a company lose money?",
+   "Why is a company in loss?",
+   "How does a company end up making a loss?"
+  ],
+  "How is EBITDA different from operating profit?": [
+   "What is the difference between EBITDA and operating profit?",
+   "Is EBITDA the same as operating profit?",
+   "Is operating profit the same as EBITDA on FinLit?",
+   "ebitda vs operating profit",
+   "ebitda aur operating profit mein farak",
+   "is ebit the same as operating profit",
+   "operating profit vs ebitda difference",
+   "why ebitda is more than ebit",
+   "operating profit before depreciation meaning",
+   "ebitda minus depreciation is ebit",
+   "Why is EBITDA more than EBIT?"
+  ],
+  "What does rising debt with flat profit mean?": [
+   "What does it mean when a company's debt rises but its profit does not?",
+   "What does it mean when debt rises but profit does not?",
+   "Why would a company's debt rise when its profit does not?",
+   "what does it mean when debt is rising but profit is not",
+   "debt up profit flat meaning",
+   "borrowing rising without profit growth",
+   "why debt grows but profit does not",
+   "rising loans flat earnings meaning",
+   "company debt increasing profit same",
+   "debt growth vs profit growth",
+   "more loans same profit meaning",
+   "What does it mean when a company's debt rises faster than its profit?",
+   "Why is a company's debt rising while profit stays flat?",
+   "Is it bad if debt rises but profit does not?",
+   "What if a company's borrowings grow faster than its profit?"
+  ],
+  "How do I compare two companies of different sizes?": [
+   "How do I compare a big company with a small one?",
+   "How can I compare companies of different sizes?",
+   "How do I compare a large company and a small company?",
+   "how do i compare two companies of different size",
+   "big vs small company comparison",
+   "compare large and small companies",
+   "ratios to compare companies of different size",
+   "how to compare companies fairly",
+   "compare companies using ratios",
+   "size difference company comparison",
+   "Which numbers compare two companies of different sizes?",
+   "how to do peer comparison"
+  ],
+  "What does a company's order book show?": [
+   "What is a company's order book?",
+   "Why does a company's order book matter?",
+   "What is order book to sales?",
+   "order book meaning",
+   "order book kya hota hai",
+   "order book to revenue meaning",
+   "why order book matters for infra companies",
+   "order backlog meaning",
+   "how many years of sales in order book",
+   "What is an order book?"
   ]
  },
  "B101": {

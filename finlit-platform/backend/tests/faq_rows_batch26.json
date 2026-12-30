@@ -365,6 +365,24 @@
    "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
    "Why do banks fail?",
    "a general question; the row's first sentence is about one bank (C2, 30 Dec 2026), and C2's batch 27 writes a general row"
+  ],
+  [
+   "B80",
+   "Why do crude oil prices matter for Indian companies?",
+   "crude oil and paint companies",
+   "nearer C2's row B64 \"Why are paint companies hit by dearer crude oil?\", which answers it more nearly; moved there in C2's batch 29 (the coordinator, 30 Dec 2026 03:43 UTC)"
+  ],
+  [
+   "B80",
+   "Why do crude oil prices matter for Indian companies?",
+   "crude oil and chemical companies",
+   "nearer C2's row B64 \"Why are paint companies hit by dearer crude oil?\", which answers it more nearly; moved there in C2's batch 29 (the coordinator, 30 Dec 2026 03:43 UTC)"
+  ],
+  [
+   "B77",
+   "How do I tell if a share is costly compared with others in its sector?",
+   "how to do peer comparison",
+   "nearer C2's row B100 \"How do I compare two companies of different sizes?\", which answers it more nearly; moved there in C2's batch 29 (the coordinator, 30 Dec 2026 03:43 UTC)"
   ]
  ],
  "bulk": [
@@ -4309,11 +4327,6 @@
    "sector pe vs stock pe"
   ],
   [
-   "B77",
-   "How do I tell if a share is costly compared with others in its sector?",
-   "how to do peer comparison"
-  ],
-  [
    "B80",
    "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?",
    "oil surplus forecast"
@@ -4631,11 +4644,6 @@
   [
    "B80",
    "Why do crude oil prices matter for Indian companies?",
-   "crude oil and paint companies"
-  ],
-  [
-   "B80",
-   "Why do crude oil prices matter for Indian companies?",
    "oil price and tyre companies"
   ],
   [
@@ -4652,11 +4660,6 @@
    "B80",
    "Why do crude oil prices matter for Indian companies?",
    "crude oil cost for companies"
-  ],
-  [
-   "B80",
-   "Why do crude oil prices matter for Indian companies?",
-   "crude oil and chemical companies"
   ],
   [
    "B82",

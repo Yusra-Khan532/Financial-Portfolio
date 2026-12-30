@@ -234,11 +234,11 @@
     "What is operating profit vs net profit?"
    ],
    "facts": [
-    "₹110 crore",
+    "₹97 crore",
     "earns before them",
     "carries much more debt"
    ],
-   "first": "Net profit is smaller than operating profit because interest, tax and one-time items come out of it: operating profit counts what the main business earns before them, and net profit is what is left for shareholders."
+   "first": "Net profit is smaller than operating profit because depreciation, interest, tax and one-time items come out of it, while other income is added: on FinLit, operating profit counts what the main business earns before them, and net profit is what is left for shareholders."
   },
   {
    "id": "BCP-104",
