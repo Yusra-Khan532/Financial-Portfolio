@@ -2365,6 +2365,10 @@ def _neighbour_named(line: str, question: str, held: str, said: str, page: str =
         subject = ""                                              # "the CPI basket changed": no subject that reads as one
     plain = lambda t: _stems(re.sub(r"(?:'s|\u2019s)\b", "", t))                                     # noqa: E731
     missing = plain(subject) - _GENERAL - plain(f"{said} {line}") - _stems("India Indian the")
+    from .ladder import _ATTRIBUTES
+    for asked, cue in _ATTRIBUTES:                                # "ppf interest rate" with "PPF at 7.1% a year" in the line: the rate is said
+        if asked.search(subject) and cue.search(f"{said} {line}"):
+            missing -= plain(" ".join(m.group(0) for m in asked.finditer(subject)) + " period rate")
     squash = lambda t: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:an?|the|funds?|shares?|stocks?|schemes?)\b", "", t.lower()))   # noqa: E731
     if subject and len(squash(subject)) >= 4 and squash(subject) in squash(f"{said} {line}"):
         missing = set()                                           # "a multicap fund" is the "Multi Cap" the line explains (19:35 IST)
@@ -2506,6 +2510,18 @@ def _term_phrase(term: Dict[str, Any], written: str, at: int) -> str:
 
 
 _PROPER = {"India", "Indian", "Nifty", "Sensex", "Reserve", "Brent", "Dow", "Nasdaq", "Bharat", "Sovereign", "Basel", "SEBI", "RBI"}
+
+
+_SAYS_ITSELF = re.compile(r"^(?:the |an? )?[A-Za-z0-9()/&' -]{1,40}? (?:is|are|means|refers to) ", re.I)
+
+
+def _side_said(b: Dict[str, Any]) -> str:
+    """One term's side of "X is ...; Y is ...": its first clause after "X is", or as it stands when it already says what something is ("The
+    LTP is the price of the most recent trade", never "the last traded price ... is the LTP is ..."). Pure: tested."""
+    clause = _sentences(b["text"])[0].split("; ")[0].rstrip(".")
+    if _SAYS_ITSELF.match(clause):
+        return clause
+    return f"{_short(b['term'])} is {_lower_first(clause)}"
 
 
 def _short(term: str) -> str:
@@ -2886,7 +2902,7 @@ def honest(question: str, links: Sequence[Dict[str, Any]] = (), what: str = "") 
             defs = [b for b in blocks if b["kind"] == "definition"]
     things = [x for x in re.split(r",\s{0,2}(?:and\s|or\s)?|\s(?:and|or)\s", m.group(1)) if x.strip()] if between and m else []
     if between and len(defs) >= 2 and len(defs) == len(things):     # every term held: the meanings side by side, then only that no text compares them
-        side = "; ".join(f"{_short(b['term'])} is {_lower_first(_sentences(b['text'])[0].split('; ')[0].rstrip('.'))}" for b in defs) + "."
+        side = "; ".join(x if not i else _lower_first(x) for i, x in enumerate(_side_said(b) for b in defs)) + "."
         side = side[:1].upper() + side[1:]
         if D.words_in(side, {}) <= LINE_ONE:
             blocks = [{"kind": "verdict", "text": side, "sources": [b["source"] for b in defs]},

@@ -109,9 +109,23 @@ def test_why_is_x_different_from_y_takes_the_difference_row():
 
 @pytest.mark.parametrize("q, why", [("is gold etf better than physical gold", "compare"), ("is a gold fund better than gold etf", "compare"),
                                     ("is gold etf better than sip", "gap")])
-def test_is_x_better_than_y_takes_the_comparison_row_of_their_subject(q, why):
+def test_is_x_better_than_y_takes_the_comparison_row_of_their_subject(q, why, monkeypatch):
+    monkeypatch.setattr(askedas, "_pack_serves", lambda row: True)      # once the pack serves B58's comparison (AI-CONTENT's batch 33)
     rows = _rows([("Compare gold ETFs, gold funds and sovereign gold bonds.", 0.893), ("What is digital gold?", 0.866)])
     assert askedas.meaning_why(q, rows)[1] == why
+
+
+def test_a_comparison_the_pack_does_not_serve_is_never_the_one_taken(monkeypatch):
+    unserved = "Compare gold ETFs, gold funds and sovereign gold bonds."
+    monkeypatch.setattr(askedas, "_pack_serves", lambda row: row != unserved)
+    rows = _rows([(unserved, 0.917), ("What is digital gold?", 0.866)])
+    assert askedas.meaning_why("is gold etf better than physical gold", rows)[1] != "compare"
+    fd = _rows([("Compare a bank fixed deposit, a corporate bond and a debt fund after tax.", 0.917),
+                ("How is a mutual fund different from an FD?", 0.905),
+                ("What is a fixed deposit, and how is it different from a debt fund?", 0.804)])
+    monkeypatch.setattr(askedas, "_pack_serves", lambda row: not row.startswith("Compare a bank"))
+    got, why = askedas.meaning_why("is an fd better than a debt fund", fd)
+    assert why == "compare" and got[1] == "What is a fixed deposit, and how is it different from a debt fund?"   # both sides named first
 
 
 def test_better_is_never_answered_and_what_is_not_compared_is_named():
