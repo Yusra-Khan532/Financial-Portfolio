@@ -34,7 +34,7 @@ import re
 import time
 import datetime as _dt
 from datetime import datetime
-from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Awaitable, Callable, Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 
 from .faqlead import CLOSEST_QUESTION, answer_line, straight as _faqlead_straight     # the one FAQ framing rule (WRITER, #2836)
 
@@ -7873,6 +7873,12 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             got2 = await _no_model(gw, again, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
             if isinstance(got2, dict) and got2.get("rung") != "have" and not str(got2.get("text") or "").startswith("FinLit doesn't hold"):
                 got, row, question = got2, again, again
+    if own and not row and isinstance(got, dict) and str(got.get("text") or "").startswith("FinLit doesn't hold"):
+        held_row = await _attribute_row(plain)    # "doesn't hold X's period" never goes out when a near row's answer states it (6b)
+        if held_row:
+            got2 = await _no_model(gw, held_row, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
+            if isinstance(got2, dict) and not str(got2.get("text") or "").startswith("FinLit doesn't hold"):
+                got, row, question = got2, held_row, held_row
     if own and row and isinstance(got, dict):
         attribute_lead(plain, row, got)           # "what is sovereign gold bond maturity period": the row's sentence on its period leads
     if row and isinstance(got, dict):
@@ -7943,6 +7949,9 @@ def attribute_lead(question: str, row: str, got: Dict[str, Any]) -> None:
         return
 
 
+_LEANS_BACK = re.compile(r"^\s{0,3}(?:it|its|they|their|this|these|that|those|also|both)\b|^\s{0,3}\w{1,20} also\b", re.I)
+
+
 def attribute_doc(doc: Optional[Dict[str, Any]], asked: str, row: str) -> Optional[Dict[str, Any]]:
     """The document of a row taken for "What is X's Y" with the point that says Y as its line one, and the row's own line one as the first
     point (the coordinator, 30 Dec 2026, 12:09 IST, point 6). The document as it is when Y is the row's own question, line one says it,
@@ -7953,19 +7962,19 @@ def attribute_doc(doc: Optional[Dict[str, Any]], asked: str, row: str) -> Option
     cue = next((c for a, c in _ATTRIBUTES if a.search(asked) and not a.search(row or "")), None)
     blocks = list(doc.get("blocks") or [])
     verdict = next((b for b in blocks if b.get("kind") == "verdict"), None)
-    if cue is None or verdict is None or cue.search(str(verdict.get("text") or "")):
-        return doc
+    cells = doc.get("cells") or {}
+    shown = lambda t: re.sub(r"\{([a-z]{1,12}\.\d{1,3})\}",              # noqa: E731  a cell read as it shows ("{held.1}" is "2.50%")
+                             lambda m: str((cells.get(m.group(1)) or {}).get("display") or m.group(0)), t)
+    if cue is None or verdict is None or cue.search(shown(str(verdict.get("text") or ""))):
+        return doc                                # line one already gives the kind of figure asked ("PPF ... 7.1%"): it stands
     for bi, b in enumerate(blocks):
         if b.get("kind") != "points":
             continue
         items = list(b.get("items") or [])
-        cells = doc.get("cells") or {}
-        shown = lambda t: re.sub(r"\{([a-z]{1,12}\.\d{1,3})\}",          # noqa: E731  a cell read as it shows ("{held.1}" is "2.50%")
-                                 lambda m: str((cells.get(m.group(1)) or {}).get("display") or m.group(0)), t)
         for ii, it in enumerate(items):
             claim = str(it.get("claim") or "")
-            if not cue.search(shown(claim)):
-                continue
+            if not cue.search(shown(claim)) or _LEANS_BACK.match(claim):
+                continue                          # never a point that leans on the one before ("It also lists the RD at 6.7%")
             line = re.sub(r"[;,:]\s*$", ".", claim.strip())
             rest = str(it.get("meaning") or "").strip()
             new_items = items[:ii] + [{"claim": str(verdict.get("text") or ""), "plain": True}] \
@@ -7988,7 +7997,7 @@ def cue_first(text: str, cue: "re.Pattern[str]") -> str:
     lines = [ln for ln in tail.split("\n")]
     if parts and cue.search(parts[0]):
         return text
-    at = next((i for i, x in enumerate(parts) if cue.search(x)), None)
+    at = next((i for i, x in enumerate(parts) if cue.search(x) and not _LEANS_BACK.match(x)), None)
     if at is not None:
         parts = [parts[at], *parts[:at], *parts[at + 1:]]
         return pre + " ".join(parts) + end + sep + tail
@@ -7996,7 +8005,7 @@ def cue_first(text: str, cue: "re.Pattern[str]") -> str:
         x = re.sub(r"^\s{0,3}-\s", "", ln)
         if ln.strip().startswith("- ") and cue.search(x):
             first = re.split(r"(?<=[.!?])\s(?=[A-Z])", x.strip())
-            hit = next((s for s in first if cue.search(s)), "")
+            hit = next((s for s in first if cue.search(s) and not _LEANS_BACK.match(s)), "")
             if not hit:
                 break
             rest = " ".join(s for s in first if s != hit)
@@ -8017,9 +8026,42 @@ def better_line(question: str, row: str) -> str:
     found = held_answer(row)
     concept = " ".join(a for (_, r), a in _answer_of().items() if r == _norm(row))
     said = f"{row} {found[4] if found else ''} {concept}"
+    from .askedas import stems
+    near = f"{row} " + re.split(r"(?<=[.!?])\s", f"{found[4] if found else concept} ", maxsplit=1)[0]   # the row and its first sentence
+    said_stems = stems(near) | frozenset(re.findall(r"[a-z]{2,30}", near.lower()))
     out = [x for x in sides[:2] if not _stands_in(re.sub(r"^(?:an?|the|my)\s", "", x), said)
-           and not _stands_in(re.sub(r"^(?:an?|the|my)\s", "", x) + "s", said)]
+           and not _stands_in(re.sub(r"^(?:an?|the|my)\s", "", x) + "s", said)
+           and not _side_said(x, said_stems)]                                     # "an fd": "fixed deposit"
     return "FinLit doesn't say which is better" + (f"; its comparison does not cover {' or '.join(out)}." if out else ".")
+
+
+def _side_said(side: str, said: FrozenSet[str]) -> bool:
+    """Whether every word of a compared side is said, by stem or as written ("an fd" in "a fixed deposit"; "physical gold" needs "physical")."""
+    from .askedas import _STOP, _said_has, stems
+    words = {w for w in re.findall(r"[a-z]{2,30}", side.lower()) if w not in _STOP}   # "physical" counts here
+    if not words:
+        return False
+    return all(_said_has(w, said) or any(_said_has(x, said) for x in stems(w)) for w in words)
+
+
+async def _attribute_row(plain: str) -> str:
+    """For an attribute asked ("sovereign gold bond maturity period"), the nearest served Learn row, at askedas.LOW_FLOOR or nearer, whose
+    answer states the attribute and whose question or answer names every other word asked; "" without one (the coordinator, 30 Dec 2026,
+    15:44 IST, 6b). Never raises."""
+    try:
+        from . import meaning
+        from .askedas import LOW_FLOOR, _head_missing
+        if not any(a.search(plain) for a, _c in _ATTRIBUTES) or not meaning.available():
+            return ""
+        for kind, page, row, score in await meaning.nearest(plain, 8, kinds=["asked_as", "faq"]):
+            if score < LOW_FLOOR:
+                break
+            r = " ".join(str(row).split()).lower()
+            if _faq_rows(lambda x, r=r: " ".join(x.split()).lower() == r) and not _head_missing(plain, page, row):
+                return str(row)
+    except Exception:  # noqa: BLE001
+        return ""
+    return ""
 
 
 async def _near_offered(plain: str) -> List[str]:

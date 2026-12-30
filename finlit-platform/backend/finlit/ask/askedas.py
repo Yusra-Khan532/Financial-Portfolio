@@ -389,6 +389,14 @@ _SUM = re.compile(r"(?:\u20b9|\brs\.?|\binr)?\s{0,2}(\d[\d,]{0,12}(?:\.\d{1,2})?
 _TIMES = {"k": 1e3, "thousand": 1e3, "hundred": 1e2, "lakh": 1e5, "lakhs": 1e5, "l": 1e5, "crore": 1e7, "crores": 1e7, "cr": 1e7}
 
 
+def big_for_small(question: str, row: str) -> bool:
+    """A sum of SMALL_SUM or more asked of a row on a small amount: never that row, on any path (the coordinator, 30 Dec 2026, 16:33 IST, b)."""
+    return bool(_SMALL_ONLY.search(row or "") and _MONEY_GIVEN.search(question or "") and SMALL_SUM <= _amount_of(question) < float("inf"))
+
+
+_SMALL_ONLY = re.compile(r"\b(?:small|little|low|tiny) (?:amount|sum|money|budget)\b", re.I)   # never "how much do I need ... 2 crore"
+
+
 def _amount_of(question: str) -> float:
     """The largest sum of money the question gives, in rupees; infinity when none can be read. Pure: tested."""
     got = []
@@ -474,6 +482,8 @@ def find(question: str) -> Optional[Tuple[str, str]]:
         return None                                       # two things asked: each must reach this row ("... and where should I keep it?")
     if top[0] < 1.0 - 1e-9 and _opposite(question, top[1], top[2]):
         return None                                       # the row says the other direction ("list below" is never "open far above")
+    if big_for_small(question, top[2]):
+        return None                                       # "5 crore rupees" is never the small-amount row, word for word or not
     if top[0] < 1.0 - 1e-9 and HEADS_ON and top[1] != GLOSSARY and _head_missing(question, top[1], top[2]) & _products():
         return None                                       # a product asked must be in the row ("loan" is never "IPO"; the coordinator, 14:10 IST:
                                                           # all asked words cost 157 right rows for 5 wrong held out, so products only)
@@ -684,6 +694,8 @@ def asked_as(question: str, found: Optional[Tuple[str, str]] = None, rows: Seque
         if _NEXT_ASKED.search(q) or _POINTS.search(q) or (found is None and _POINTS_ITS.search(q) and not listed):
             return q                                  # a next date (#2900 o) or a page pointed at: as today
         got = found if found is not None else find(q)   # found: the meaning search's row (meaning_pick), held to the same gates
+        if got and big_for_small(q, got[1]):
+            return q                                  # a big sum is never the small-amount row (b)
         asks = " ".join(p for p in _parts(q) if not _why_it_matters(p))   # "why should I care" asks the entry's own why, not advice
         compared = bool(got and compare_sides(q) and _COMPARES.search(got[1]))   # "is X better than Y": the comparison, never which (point 3)
         if _ADVICE.search(asks) and not (got and _ROW_ASKS_SHOULD.search(got[1])) and not _HOW_COUNT.match(" ".join(q.split())) \
@@ -895,6 +907,31 @@ def _both_fit(q: str, top: Any, nxt: Any, rows: Sequence[Any], same: Any = None)
     return third is None or nxt[3] - third[3] >= BOTH_BELOW
 
 
+LOW_FLOOR = 0.78         # under MEANING_SCORE, a row is taken only when part A holds for it and the next other row is well behind (measured)
+LOW_GAP = 0.03
+
+
+def _low_ok(q: str, rows: Sequence[Tuple[str, str, str, float]], same=None) -> bool:
+    """A top row under MEANING_SCORE that may still be taken (the coordinator, 30 Dec 2026, 15:41 IST, 5): every content word asked is in its
+    question, wordings or first sentence (a Glossary term: its own name or an alias stands in the question), and the next other row is
+    LOW_GAP or more behind or fails the same test; every later refusal still applies. Pure apart from the indexes."""
+    top = rows[0]
+    if top[0] == "glossary":
+        from .cards import term_of
+        entry = term_of(top[2][8:-1] if top[2].startswith("What is ") and top[2].endswith("?") else top[2])
+        names = [str((entry or {}).get("term") or "")] + [str(a) for a in (entry or {}).get("aliases") or []]
+        ql = " " + " ".join(re.findall(r"[a-z0-9]+", q.lower())) + " "
+        if not entry or not any(n and " " + " ".join(re.findall(r"[a-z0-9]+", re.sub(r"\s*\([^()]*\)", "", n).lower())) + " " in ql
+                                for n in names):
+            return False
+    elif _head_missing(q, top[1], top[2]):
+        return False
+    nxt = next((r for r in rows[1:] if not (same and same(top, r)) and r[2] != top[2]), None)
+    if nxt is None or top[3] - nxt[3] >= LOW_GAP:
+        return True
+    return nxt[0] != "glossary" and bool(_head_missing(q, nxt[1], nxt[2]))
+
+
 MEANING_WIDE = 0.08    # a row this far ahead of the next is clearly the nearest (the coordinator, 29 Dec 2026: B82, B80, B93 at 0.85 to 0.88)
 
 
@@ -927,11 +964,12 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     while rows and not _is_glossary(rows[0]) and (other_kind(q, rows[0][2]) or _side_other(q, rows[0][1], rows[0][2])):
         rows = rows[1:]                               # a nearest row on another kind of investment is never it (point 1), nor one saying only
                                                       # the opposite direction ("selling" a call, the "buyer"'s row); rows below stay
-    if not rows or rows[0][3] < MEANING_SCORE - 0.01:
+    low = bool(rows) and LOW_FLOOR < MEANING_SCORE and LOW_FLOOR <= rows[0][3] < MEANING_SCORE and _low_ok(q, rows, same)
+    if not rows or rows[0][3] < MEANING_SCORE - 0.01 and not low:
         return None, "score"
     top = rows[0]
-    if top[3] < MEANING_SCORE and not (top[0] != "glossary" and (len(rows) < 2 or top[3] - rows[1][3] >= MEANING_WIDE)
-                                       and not _left_over(q, top[1], top[2], top[2]) and not _sure_refused(q, top[1], top[2])):
+    if top[3] < MEANING_SCORE and not low and not (top[0] != "glossary" and (len(rows) < 2 or top[3] - rows[1][3] >= MEANING_WIDE)
+                                                   and not _left_over(q, top[1], top[2], top[2]) and not _sure_refused(q, top[1], top[2])):
         return None, "score"                          # 0.85: only a row far ahead of the next with nothing left over ("bonus share ... richer")
     both = two and top[0] != "glossary" and _carries_all(q, top[1], top[2])
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
@@ -997,6 +1035,8 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     if two:
         if top[3] < MEANING_SURE or not _carries_all(q, page, row):
             return None, "two"                        # two things asked: one row must carry both, else the part rules answer each
+    if big_for_small(q, row):
+        return None, "figure"                         # "5 crore rupees" is never the small-amount row
     head = HEADS_ON and (bool(_head_missing(q, page, row))  # the thing asked or its happening is not in the row's question or first sentence,
                          or bool(_IT_ROW.search(row) and not _IT_ASKED.search(q)))   # or the row is on the IT sector the question never names
     if top[3] >= MEANING_SURE:

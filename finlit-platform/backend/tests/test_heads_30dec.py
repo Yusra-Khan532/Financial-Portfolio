@@ -105,3 +105,47 @@ def test_the_attribute_is_found_through_a_cell():
                       {"kind": "sources", "items": [{"id": "s1", "name": "FinLit Learn: Gold", "link": "/learn/economy/gold#faq"}]}]}
     out = ladder.attribute_doc(doc, "what is sovereign gold bond interest rate", "What is a sovereign gold bond?")
     assert out["blocks"][0]["text"].startswith("Under the 2022-23 scheme a bond paid {held.1} a year")
+
+
+# ---- 5. under 0.86 only with part A and the next row well behind (the coordinator, 30 Dec 2026, 15:41 IST)
+
+def test_a_row_under_the_score_is_taken_only_with_part_a_and_a_gap():
+    row = ("asked_as", "B99", "What are the risks of small caps?")
+    q = "what are the risks of small company shares"
+    assert askedas.meaning_why(q, [(*row, 0.80), ("asked_as", "B93", "Another row?", 0.60)], None)[0] == row[1:]
+    assert askedas.meaning_why(q, [(*row, 0.77), ("asked_as", "B93", "Another row?", 0.60)], None)[0] is None      # under the floor
+    near = ("asked_as", "B93", "What risks do small company shares carry?", 0.79)
+    assert askedas.meaning_why(q, [(*row, 0.80), near], None)[0] is None          # the next row within 0.03 and it carries the words too
+    lacks = ("asked_as", "B92", "What is a corporate FD (fixed deposit)?", 0.79)
+    assert askedas.meaning_why(q, [(*row, 0.80), lacks], None)[0] == row[1:]      # the next row fails part A: no gap refusal
+    assert askedas.meaning_why("what are the risks of small company shares in a crash",
+                               [(*row, 0.80), ("asked_as", "B93", "Another row?", 0.60)], None)[0] is None   # part A fails: "crash"
+
+
+def test_better_than_names_only_the_side_the_row_does_not_cover():
+    assert ladder.better_line("is an fd better than a debt fund",
+                              "What is a fixed deposit, and how is it different from a debt fund?") == "FinLit doesn't say which is better."
+
+
+# ---- (a) and (b) of 16:33 IST
+
+def test_a_big_sum_never_takes_the_small_amount_row():
+    row = "How do I start investing with a small amount?"
+    assert askedas.big_for_small("how do i start investing with 5 crore rupees", row)
+    assert not askedas.big_for_small("how do i start investing with 500 rupees a month", row)
+    assert askedas.meaning_why("how do i start investing with 5 crore rupees", [("asked_as", "B91", row, 0.95)], None)[0] is None
+
+
+def test_a_point_leaning_on_the_one_before_never_leads_and_a_line_one_with_the_figure_stands():
+    doc = {"v": 1, "type": "concept", "subject": {"kind": "concept", "id": "ppf", "name": "What is PPF?"}, "private": False,
+           "cells": {"held.1": {"value": "7.1%", "unit": "text", "period": "as of 23 Dec 2026", "basis": None, "source": "s1", "display": "7.1%"},
+                     "held.2": {"value": "6.7%", "unit": "text", "period": "as of 23 Dec 2026", "basis": None, "source": "s1", "display": "6.7%"}},
+           "blocks": [{"kind": "verdict", "text": "The PPF pays {held.1} a year, set each quarter by the government.", "sources": ["s1"]},
+                      {"kind": "scope", "text": "From FinLit's Learn pages, as of 23 Dec 2026."},
+                      {"kind": "points", "title": "What it means", "sources": ["s1"], "items": [
+                          {"claim": "It also lists the Recurring Deposit at {held.2} compounded quarterly.", "plain": True},
+                          {"claim": "The rates change each quarter.", "plain": True}]},
+                      {"kind": "sources", "items": [{"id": "s1", "name": "FinLit Learn: Small savings", "link": "/learn/economy/x#faq"}]}]}
+    assert ladder.attribute_doc(doc, "what is ppf interest rate", "What is PPF?") is doc
+    doc2 = {**doc, "blocks": [{**doc["blocks"][0], "text": "The PPF is a government savings scheme."}, *doc["blocks"][1:]]}
+    assert ladder.attribute_doc(doc2, "what is ppf interest rate", "What is PPF?") is doc2     # "It also ..." never leads

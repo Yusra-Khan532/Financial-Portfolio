@@ -191,7 +191,15 @@ def test_a_how_to_read_line_never_leads_its_figure_does():
 def test_a_meaning_row_needs_the_score_and_the_gap():
     row = ("asked_as", "B99", "What are the risks of small caps?")
     assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.90), ("asked_as", "B93", "Another row?", 0.80)]) == row[1:]
-    assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.84), ("asked_as", "B93", "Another row?", 0.70)]) is None
+    # Under 0.86 a row is taken only when every word asked is in it and the next other row is well behind (the coordinator, 30 Dec 2026,
+    # 16:33 IST: small company shares are small caps; floor askedas.LOW_FLOOR set on the held-out and whole-row-left-out measures).
+    assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.84), ("asked_as", "B93", "Another row?", 0.70)]) == row[1:]
+    below = round(askedas.LOW_FLOOR - 0.01, 2)
+    assert askedas.meaning_pick("what are the risks of small company shares", [(*row, below), ("asked_as", "B93", "Another row?", 0.60)]) is None
+    assert askedas.meaning_pick("what are the risks of small company shares in a crash",
+                                [(*row, 0.84), ("asked_as", "B93", "Another row?", 0.70)]) is None          # "crash": a word the row lacks
+    assert askedas.meaning_pick("what are the risks of small company shares",
+                                [(*row, 0.84), ("asked_as", "B93", "What risks do small company shares carry?", 0.82)]) is None   # too close
     assert askedas.meaning_pick("what are the risks of small company shares", [(*row, 0.90), ("asked_as", "B93", "Another row?", 0.89)]) is None
 
 
