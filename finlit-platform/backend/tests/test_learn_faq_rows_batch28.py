@@ -29,7 +29,7 @@ ROWS = [
     ("BHD-002", "B82", "How are F&O profits taxed?"),
     ("BHD-003", "B93", "Can a share be sold on the day it is bought?"),
     ("BHD-004", "B91", "What does it mean when two funds overlap?"),
-    ("BHD-005", "B98", "How is the Nifty 50 calculated?"),
+    ("BHD-005", "B98", "How is the Nifty calculated?"),
     ("BHD-006", "B90", "Why do FD rates go up and down?"),
 ]
 MOVED_ONTO_NEW_ROWS = {
@@ -136,6 +136,8 @@ def test_the_added_wordings_are_in_asked_as_once():
         assert sum(x.lower() == w.lower() for qs in asked.values() for ws in qs.values() for x in ws) == 1, w
     for page, q, w in SPEC["made_room"]:
         assert w not in asked[page][q], (page, q, w)
+    for page, q, old, new in SPEC["reworded"]:
+        assert new in asked[page][q] and old not in asked[page][q] and [page, q, old] in SPEC["made_room"], (page, q, old)
 
 
 def test_the_texts_file_lists_every_row_every_gap_and_every_wording_change():

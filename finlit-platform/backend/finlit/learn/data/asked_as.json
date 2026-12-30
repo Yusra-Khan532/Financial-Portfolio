@@ -1419,7 +1419,7 @@
   ],
   "Why do banks fail?": [
    "What makes a bank fail?",
-   "What causes a bank to fail?",
+   "Why do some banks go under?",
    "How does a bank go bust?",
    "why do some banks fail",
    "what causes a bank to collapse",
@@ -3346,7 +3346,7 @@
    "do markets recover after war",
    "geopolitical risk and shares",
    "stock market during conflict",
-   "how does war affect nifty",
+   "how did nifty react to wars",
    "does war make markets fall",
    "oil and markets during war",
    "why markets drop on war news"
@@ -4931,7 +4931,7 @@
   "How are F&O profits taxed?": [
    "Is F&O profit taxed like capital gains?",
    "Is F&O profit taxed as business income?",
-   "How is futures and options profit taxed?",
+   "How are profits from F&O trading taxed?",
    "tax on futures and options profit",
    "how are option trading profits taxed",
    "how are futures profits taxed",
@@ -6039,11 +6039,11 @@
    "Why do FD rates go down?",
    "Why do banks change FD rates?",
    "What makes FD interest rates rise or fall?",
-   "why do fd rates go down",
    "why are fd rates falling",
    "why did my bank cut fd rates",
    "will my fd rate change if rates fall",
-   "why do fd rates rise"
+   "why do fd rates rise",
+   "do fd rates change after an rbi rate cut"
   ]
  },
  "B91": {
@@ -9066,14 +9066,15 @@
    "mtf vs delivery",
    "margin funding interest daily"
   ],
-  "How is the Nifty 50 calculated?": [
-   "How are the Nifty 50's companies weighted?",
+  "How is the Nifty calculated?": [
    "How is the Nifty index calculated?",
-   "What decides how much a company moves the Nifty 50?",
+   "How is the Nifty 50 calculated?",
+   "How is the Nifty 50's level calculated?",
    "how is nifty calculated",
    "how is the nifty value decided",
    "what is free float in nifty",
    "how are nifty weights decided",
+   "how are the nifty 50 companies weighted",
    "how does the nifty work out its level",
    "what decides nifty weightage"
   ]

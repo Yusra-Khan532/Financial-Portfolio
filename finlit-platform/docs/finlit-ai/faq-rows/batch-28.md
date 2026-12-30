@@ -41,8 +41,13 @@ From AI-CONTENT's second fresh 100 (docs/finlit-ai/measured/fresh100b-ai-content
 - B84 "Is this viral message about a stock tip or a "guaranteed return" scheme genuine?": "how do i avoid investment fraud"
 - B84 "Is this viral message about a stock tip or a "guaranteed return" scheme genuine?": "how to spot an investment scam"
 
-## Wordings taken off a row at 20 to make room (batch 26's bulk)
+## A wording swapped (batch 26's bulk)
 
+- B67 "How have markets historically reacted to wars and geopolitical shocks?": "how does war affect nifty" became "how did nifty react to wars"
+
+## Wordings taken off a row (batch 26's bulk): to make room on a row at 20, or swapped as above
+
+- B67 "How have markets historically reacted to wars and geopolitical shocks?": "how does war affect nifty"
 - B91 "How is a mutual fund different from an FD?": "fd vs mf for beginners"
 - B91 "How do I see all my mutual funds in one place?": "how to check all my mf holdings in one place"
 - B91 "How do I see all my mutual funds in one place?": "single statement for all mutual funds"
@@ -55,14 +60,14 @@ Page: B49, /learn/economy/bank-failures-and-safeguards
 
 Banks fail when they run out of cash or of capital: depositors who fear losses can withdraw together faster than a bank can turn its long-term loans into cash, and large unpaid loans can wipe out the capital that absorbs losses. A loss of confidence can feed on itself, so a bank with enough capital on paper can still fail if it runs out of cash. A bank lends most of what it takes in for years at a time, while depositors can ask for their money back at short notice, so it never holds all of it as cash. For example, on assumed figures, a bank with ₹100 crore of capital and ₹1,000 crore of loans is wiped out if a tenth of the loans go bad and cannot be recovered. What to watch: a bank's bad loans against its capital, and how much of its deposits could leave quickly.
 
-Also asked as: What makes a bank fail? / What causes a bank to fail? / How does a bank go bust?
+Also asked as: What makes a bank fail? / Why do some banks go under? / How does a bank go bust?
 
 ### BHD-002: How are F&O profits taxed?
 Page: B82, /learn/economy/old-vs-new-tax-regime
 
 Profits and losses from exchange-traded futures and options are generally taxed as the profit of a non-speculative business, not as capital gains, FinLit's F&O Academy explains: they are added to what the person earns otherwise and taxed at the slab rate that applies. Brokerage and other charges directly linked to trading are generally deductible, and STT paid is generally allowed as a deduction when working out taxable business profit. A loss can generally be set off against other earnings except salary in the same year, and the rest carried forward for up to eight years against later business profits, if the return is filed on time. For example, a trader with ₹2,40,000 of F&O gains, ₹1,90,000 of losses and ₹18,000 of charges has net F&O business profit of ₹32,000, added to the rest of the year's earnings and taxed at the slab rate. What to watch: advance tax, books of account or a tax audit can apply depending on turnover and profit, and a professional confirms the details for each case.
 
-Also asked as: Is F&O profit taxed like capital gains? / Is F&O profit taxed as business income? / How is futures and options profit taxed?
+Also asked as: Is F&O profit taxed like capital gains? / Is F&O profit taxed as business income? / How are profits from F&O trading taxed?
 
 ### BHD-003: Can a share be sold on the day it is bought?
 Page: B93, /learn/economy/ipo-open-offer-delisting-qip-bonus
@@ -78,12 +83,12 @@ Two mutual funds overlap when they own many of the same shares, so money split b
 
 Also asked as: How do I know if two funds overlap? / What is portfolio overlap between funds? / Why does overlap between funds matter?
 
-### BHD-005: How is the Nifty 50 calculated?
+### BHD-005: How is the Nifty calculated?
 Page: B98, /learn/economy/shares-and-the-stock-market
 
 The Nifty 50's level comes from the share prices of the large companies in it, each counted by its free-float value: the value of its shares that are free to trade, leaving out those kept by promoters and others who do not trade them. A company with a larger free-float value moves the index more, and the list of companies is reviewed twice a year. The Nifty 50 started at a base of 1,000 on 3 November 1995, and its level shows how its companies' free-float value has moved since. For example, on assumed figures, a company worth ₹1,00,000 crore with 40% of its shares free to trade counts as ₹40,000 crore in the index. What to watch: the review dates, when companies can enter or leave the index.
 
-Also asked as: How are the Nifty 50's companies weighted? / How is the Nifty index calculated? / What decides how much a company moves the Nifty 50?
+Also asked as: How is the Nifty index calculated? / How is the Nifty 50 calculated? / How is the Nifty 50's level calculated?
 
 ### BHD-006: Why do FD rates go up and down?
 Page: B90, /learn/economy/money-arithmetic

@@ -6,7 +6,7 @@
    "q": "Why do banks fail?",
    "alt": [
     "What makes a bank fail?",
-    "What causes a bank to fail?",
+    "Why do some banks go under?",
     "How does a bank go bust?"
    ],
    "facts": [
@@ -22,7 +22,7 @@
    "alt": [
     "Is F&O profit taxed like capital gains?",
     "Is F&O profit taxed as business income?",
-    "How is futures and options profit taxed?"
+    "How are profits from F&O trading taxed?"
    ],
    "facts": [
     "non-speculative business",
@@ -64,11 +64,11 @@
   {
    "id": "BHD-005",
    "home": "B98",
-   "q": "How is the Nifty 50 calculated?",
+   "q": "How is the Nifty calculated?",
    "alt": [
-    "How are the Nifty 50's companies weighted?",
     "How is the Nifty index calculated?",
-    "What decides how much a company moves the Nifty 50?"
+    "How is the Nifty 50 calculated?",
+    "How is the Nifty 50's level calculated?"
    ],
    "facts": [
     "free-float value",
@@ -300,6 +300,11 @@
  ],
  "made_room": [
   [
+   "B67",
+   "How have markets historically reacted to wars and geopolitical shocks?",
+   "how does war affect nifty"
+  ],
+  [
    "B91",
    "How is a mutual fund different from an FD?",
    "fd vs mf for beginners"
@@ -318,6 +323,14 @@
    "B58",
    "Compare gold ETFs, gold funds and sovereign gold bonds.",
    "is sgb safer than a gold etf"
+  ]
+ ],
+ "reworded": [
+  [
+   "B67",
+   "How have markets historically reacted to wars and geopolitical shocks?",
+   "how does war affect nifty",
+   "how did nifty react to wars"
   ]
  ],
  "moved": [
