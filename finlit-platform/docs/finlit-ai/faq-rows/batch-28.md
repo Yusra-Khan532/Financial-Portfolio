@@ -1,6 +1,6 @@
 # FAQ rows, batch 28 (30 Dec 2026)
 
-From AI-CONTENT's second fresh 100 (written before reading any row; read strictly: 75 right, 14 borderline, 8 wrong, 3 not held) and the coordinator's reads of 30 Dec 2026. Each row is written to be read whole: its first sentence answers, two to four sentences explain, an example of its own follows, and "What to watch" is its last sentence.
+From AI-CONTENT's second fresh 100 (docs/finlit-ai/measured/fresh100b-ai-content-30dec.txt; written before reading any row; read strictly: 75 right, 14 borderline, 8 wrong, 3 not held) and the coordinator's reads of 30 Dec 2026. Each row is written to be read whole: its first sentence answers, two to four sentences explain, an example of its own follows, and "What to watch" is its last sentence.
 
 ## The questions and what was done
 
