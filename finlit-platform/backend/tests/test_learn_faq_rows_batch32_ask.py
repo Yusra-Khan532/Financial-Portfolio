@@ -1,4 +1,4 @@
-"""FAQ rows, batch 30: each row's own question, and one other everyday wording, reach the row through FinLit AI itself (POST /api/ask with the
+"""FAQ rows, batch 32: each row's own question, and one other everyday wording, reach the row through FinLit AI itself (POST /api/ask with the
 explained answer shape on, ASK_EXPLAIN=on, no model key: the answer from FinLit's own data). "Reach" means the answer opens with the row's first
 words. The rows answered from other FinLit data (ROUTED_ELSEWHERE for the own question, OTHER_WORDING_ROUTED_ELSEWHERE for the other wording) are
 routing cases for WRITER, listed in the texts file; Learn search finds every row (test_learn_faq_rows_batch32.py)."""

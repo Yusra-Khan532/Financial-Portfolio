@@ -3201,7 +3201,8 @@
    "How do airline companies make money?",
    "How do airlines earn?",
    "What drives airline profits?",
-   "What hurts airline companies?"
+   "What hurts airline companies?",
+   "how do airlines report load factor"
   ],
   "How do insurance companies make money?": [
    "How do insurance companies earn?",
@@ -3209,7 +3210,6 @@
    "What hurts insurance companies?",
    "how do insurers earn money",
    "how insurance companies earn from premiums",
-   "life insurers earnings meaning",
    "insurance company income sources",
    "how do insurance firms profit",
    "why insurance companies invest premiums",
@@ -3447,6 +3447,70 @@
    "wedding season and jewellery sales",
    "gold import duty and jewellers",
    "What hurts jewellery companies?"
+  ],
+  "What is constant currency growth in IT results?": [
+   "What does constant currency growth mean?",
+   "What is constant currency growth?",
+   "What is constant currency revenue growth?",
+   "constant currency growth meaning",
+   "cc growth meaning it companies",
+   "dollar revenue growth it",
+   "it companies usd reporting",
+   "What does CC growth mean for IT companies?",
+   "constant currency kya hota hai",
+   "growth in constant currency terms",
+   "why it companies give constant currency growth",
+   "constant currency vs reported growth"
+  ],
+  "What is attrition in IT companies?": [
+   "What does attrition mean in IT results?",
+   "Why does attrition matter for IT companies?",
+   "What is employee attrition?",
+   "attrition rate meaning",
+   "it attrition and margins",
+   "employee attrition it sector",
+   "high attrition impact it company",
+   "attrition rate formula",
+   "ltm attrition meaning",
+   "why it companies report attrition",
+   "attrition and headcount"
+  ],
+  "What is total contract value (TCV) in IT deal wins?": [
+   "What is total contract value in IT?",
+   "What is TCV in IT deal wins?",
+   "What is a deal win in IT results?",
+   "what is deal win tcv in it results",
+   "tcv meaning",
+   "total contract value meaning",
+   "it deal wins meaning",
+   "large deal tcv it",
+   "tcv kya hai",
+   "deal wins and revenue",
+   "acv vs tcv meaning",
+   "why tcv matters for it companies",
+   "What does TCV mean?"
+  ],
+  "What is the combined ratio of a general insurer?": [
+   "What is combined ratio in general insurance?",
+   "What does a combined ratio above 100% mean?",
+   "Combined ratio explained",
+   "combined ratio meaning",
+   "claims ratio plus expense ratio",
+   "combined ratio above 100",
+   "general insurer profitability ratio",
+   "insurance claims ratio meaning"
+  ],
+  "What is the persistency ratio of a life insurer?": [
+   "What is persistency ratio?",
+   "What does persistency mean in life insurance?",
+   "Persistency ratio explained",
+   "persistency ratio meaning",
+   "13th month persistency meaning",
+   "life insurance persistency ratio",
+   "why persistency matters",
+   "persistency ratio formula",
+   "61st month persistency",
+   "low persistency meaning"
   ]
  },
  "B65": {
@@ -4865,6 +4929,16 @@
    "refinancing risk meaning",
    "refinance loan company benefit",
    "What is refinancing of debt?"
+  ],
+  "When is a bond cheaper than a bank loan for a company?": [
+   "Why do companies issue bonds instead of bank loans?",
+   "When do companies prefer bonds to bank loans?",
+   "Why do companies issue bonds instead of taking bank loans?",
+   "company bonds vs bank loans",
+   "corporate bond vs bank loan cost",
+   "bank loan or bond for company",
+   "fixed rate bonds vs floating rate loans",
+   "Bonds or bank loans, why do companies choose bonds?"
   ]
  },
  "B79": {
@@ -8997,6 +9071,77 @@
    "What does peak margin mean?",
    "What are SEBI's peak margin rules?",
    "Peak margin explained"
+  ],
+  "What is a bull put spread?": [
+   "How does a bull put spread work?",
+   "What is a credit put spread?",
+   "Bull put spread explained",
+   "bull put spread kya hai",
+   "credit put spread meaning",
+   "bull put spread max loss",
+   "bull put spread breakeven",
+   "bull put spread example",
+   "bullish credit spread with puts",
+   "bull put spread payoff",
+   "put credit spread meaning"
+  ],
+  "How does a one-by-two option spread work?": [
+   "What is a one-by-two call spread?",
+   "What is a ratio spread?",
+   "What is a ratio spread in options?",
+   "ratio spread kya hai",
+   "call ratio spread meaning",
+   "1 by 2 call spread",
+   "ratio spread risk",
+   "ratio spread payoff",
+   "front ratio spread meaning",
+   "ratio spread example",
+   "why is a ratio spread risky",
+   "ratio spread unlimited loss",
+   "How does a ratio spread work?",
+   "What is a call ratio spread?",
+   "Ratio spread explained"
+  ],
+  "What is the breakeven of a bought call option?": [
+   "What is the breakeven of a long call?",
+   "What is the breakeven of a call option?",
+   "How do I work out a call option's breakeven?",
+   "call option breakeven kya hai",
+   "breakeven point of call option",
+   "long call breakeven formula",
+   "call breakeven strike plus premium",
+   "call buyer breakeven example",
+   "When does a bought call make money?"
+  ],
+  "What are SEBI's position limits for index options?": [
+   "What are position limits for index options?",
+   "What is the intraday position limit for options?",
+   "What are SEBI's intraday position limits?",
+   "what is intraday position limit for options",
+   "position limits kya hai",
+   "index options position limit sebi",
+   "futures equivalent position limit",
+   "delta based position limits",
+   "intraday position monitoring options",
+   "who do position limits apply to",
+   "sebi position limit circular 2025",
+   "position limits for large traders",
+   "What are F&O position limits?"
+  ],
+  "How much of a portfolio does a hedge cover?": [
+   "How much of my portfolio does a hedge cover?",
+   "What is a hedge ratio?",
+   "How do I work out a hedge ratio?",
+   "hedge ratio kya hai",
+   "hedge ratio meaning",
+   "how much to hedge a portfolio",
+   "hedge ratio formula",
+   "full hedge vs half hedge",
+   "hedge ratio example",
+   "partial hedge meaning",
+   "hedge ratio and portfolio value",
+   "What does a hedge ratio of 1 mean?",
+   "Hedge ratio explained"
   ]
  },
  "B98": {
@@ -10128,8 +10273,7 @@
    "What does interest coverage tell me?",
    "what if profit does not cover interest",
    "operating profit divided by interest meaning",
-   "how safe is company interest payment",
-   "interest coverage ratio meaning"
+   "how safe is company interest payment"
   ],
   "What are the warning signs of a weak company?": [
    "What are the warning signs that a company is weak?",
@@ -10858,7 +11002,8 @@
    "What does it mean when a company's debt rises faster than its profit?",
    "Why is a company's debt rising while profit stays flat?",
    "Is it bad if debt rises but profit does not?",
-   "What if a company's borrowings grow faster than its profit?"
+   "What if a company's borrowings grow faster than its profit?",
+   "why would a company's debt go up even when it is profitable"
   ],
   "How do I compare two companies of different sizes?": [
    "How do I compare a big company with a small one?",
@@ -10998,6 +11143,38 @@
    "why cash from operations is less than profit",
    "Why is operating cash flow lower than net profit?",
    "Why does operating cash flow lag profit?"
+  ],
+  "Why do margins shrink when sales grow?": [
+   "What makes margins shrink as a company grows?",
+   "Why is the margin falling as sales grow?",
+   "Why do profit margins shrink when sales grow?",
+   "why margins fall when sales rise",
+   "why net profit fell though sales grew",
+   "margins falling while sales grow",
+   "why margin shrinks with higher sales",
+   "sales up margins down meaning",
+   "why operating margin fell despite growth",
+   "margin squeeze with growing sales",
+   "why is margin lower though sales are higher",
+   "Why do margins fall when sales rise?"
+  ],
+  "Why do companies build up stock before festivals?": [
+   "Why do companies stock up before the festive season?",
+   "Why do companies increase inventory before festivals?",
+   "Why do companies build stock ahead of festivals?",
+   "why do companies keep a lot of inventory before festivals",
+   "festive season inventory build up",
+   "diwali stock build up companies",
+   "why inventory rises in september quarter",
+   "festival demand and inventory",
+   "inventory before festive season meaning",
+   "companies stocking up for festivals",
+   "festive inventory and borrowing",
+   "why stock levels rise before festivals",
+   "Why do companies make extra stock before Diwali?",
+   "Why does inventory rise before the festive season?",
+   "Why do companies stock up before Diwali?",
+   "Why is inventory high before festivals?"
   ]
  },
  "B101": {
