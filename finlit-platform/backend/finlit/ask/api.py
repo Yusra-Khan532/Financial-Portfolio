@@ -452,6 +452,8 @@ def general_document(reply: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]
         made = answergeneral.general(question, pieces, list(reply.get("followups") or [])) if pieces else None
         if made is None and getattr(answergeneral, "meanings_document", None):
             made = answergeneral.meanings_instead(question, list(reply["pieces"]))   # a meaning asked that no lead piece speaks of (EDU-02, BNK-19)
+        from .ladder import attribute_doc
+        made = attribute_doc(made, str(reply.get("asked") or ""), question)   # an attribute asked of the row's subject leads (point 6)
         return answergeneral.no_pack(answergeneral.not_advice_last(made, question))
     except Exception:  # noqa: BLE001
         log.warning("ask: the general answer document could not be made; the text stands", exc_info=True)
@@ -490,6 +492,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     await explainswitch.enter(store.pool, company_question)
     await explainswitch.note_company(company_question)   # #2923's rules are for general questions only (the coordinator, 30 Dec 2026)
     branch = _branch_rules()           # read once for this request's two card checks
+    if kind == "question" and branch and not body.history:
+        taken = await ladder.glossary_taken(question)   # the Glossary row the asked-as layer, or the meaning search, takes is what is served:
+        if taken:                                       # its card and its document, never a later step's other row or "doesn't hold" (the
+            question = body.question = taken            # coordinator, 30 Dec 2026, 12:09 IST, point 1); the document reads it too
     v2 = (body.variant == "v2") if (body.variant and is_admin) else await variant.answer_v2_on(request.app.state.store.pool)
     # Which engine writes this answer (ask/engine.py): the Console's switch, a member kept on one engine; never one without its key.
     cfg = await engines.setting(store.pool)
@@ -1713,7 +1719,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
                 if kind == "question" and fb.get("rung") == "data" and fb.get("pieces") and not named:   # the general document (with_document):
                     # never for a question naming a company: that one is ANSWER-FORMAT's document, or the text (COM-01, COM-07)
                     request.state.general_reply = {"question": fb.get("asked_as") or asked, "pieces": fb["pieces"],   # asked-as: the row's
-                                                   "followups": fb.get("followups") or []}                          # own question (#2900 A)
+                                                   "followups": fb.get("followups") or [], "asked": asked}          # own question (#2900 A)
                 elif kind == "question" and fb.get("rung") == "have" and not named and explain_on():     # the honest reply: its document
                     request.state.general_reply = {"question": asked, "honest": True, "links": list(fb.get("pages") or []),
                                                    "followups": list(fb.get("followups") or [])}   # the nearest held questions (point 2)

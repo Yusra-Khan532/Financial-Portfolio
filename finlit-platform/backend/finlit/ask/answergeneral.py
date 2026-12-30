@@ -763,6 +763,11 @@ def rest_line(rest: str, subject: str, meaning: str) -> str:
         words.discard("one")                              # "how do I open one": the thing itself
     said = _stems(meaning)
     said |= {w for w in words if len(w) >= 4 and any(x.startswith(w) for x in said)}     # "open" in "opened"
+    good = re.match(r"^\s{0,3}what level of it counts as good(?P<y>[^?]{0,60})", str(rest or ""), re.I)
+    if good:                                          # no good level is held (the coordinator, 30 Dec 2026, 12:09 IST, point 4)
+        name = re.sub(r"\s*\([^()]*\)\s*$", "", str(subject or "")).strip()
+        name = name if re.search(r"[A-Z]{2}", name) else name[:1].lower() + name[1:]
+        return f"FinLit doesn't hold what level of {name} counts as good{good.group('y').rstrip()}."
     if _HOW_WORKED.match(str(rest or "")):
         return "" if _FORMULA_SAID.search(str(meaning or "")) else SECOND_PART      # "how is it calculated": a formula or a worked figure (point B)
     if _HOW_MUCH.match(str(rest or "")):

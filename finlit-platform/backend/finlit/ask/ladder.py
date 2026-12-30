@@ -6166,10 +6166,11 @@ _DIRECTIONS = (
 )
 
 
-def _asked_direction(question: str, text: str) -> Optional[bool]:
-    """None when the question asks no direction of a pair or the text says it; False when the text says only the opposite one."""
+def _asked_direction(question: str, text: str, pairs: Sequence[Tuple[Any, Any]] = ()) -> Optional[bool]:
+    """None when the question asks no direction of a pair or the text says it; False when the text says only the opposite one. `pairs`: only
+    these (the buy/sell side alone, askedas's meaning rows); all of _DIRECTIONS by default."""
     q, t = str(question or ""), str(text or "")
-    for a, b in _DIRECTIONS:
+    for a, b in pairs or _DIRECTIONS:
         for asked, other in ((a, b), (b, a)):
             if asked.search(q) and not other.search(q):
                 if asked.search(t):
@@ -6177,6 +6178,15 @@ def _asked_direction(question: str, text: str) -> Optional[bool]:
                 if other.search(t):
                     return False
     return None
+
+
+def side_opposite(question: str, text: str) -> bool:
+    """Whether the text is only of the other side of a trade than the one asked ("selling" a call, the "buyer"'s row; the coordinator, 30 Dec
+    2026, 12:09 IST, point 5): the buy/sell pair alone, so an agreeing "lose" never hides it. Pure: tested."""
+    return _asked_direction(question, text, (_SIDES,)) is False
+
+
+_SIDES = (re.compile(r"\b(?:buy|buys|buying|bought|buyers?)\b", re.I), re.compile(r"\b(?:sell|sells|selling|sold|sellers?|writers?|writing)\b", re.I))
 
 
 def direction_agrees(lines: Sequence[str], question: str) -> List[str]:
@@ -7851,6 +7861,11 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         line = rest_line(rest, str(row or ""), head) if branch_rules() else part_line(rest, asked)
         if line:                                       # the part not held, named on line one; one the meaning answers, nothing (point 5)
             got["text"] = head.rstrip() + " " + line + sep + tail
+    if own and row and isinstance(got, dict) and isinstance(got.get("text"), str) and not str(got["text"]).startswith("FinLit doesn't hold"):
+        line = better_line(plain, row)
+        if line:                                       # "is gold etf better than physical gold": the comparison row, never which is better
+            head, sep, tail = str(got["text"]).partition("\n")
+            got["text"] = head.rstrip() + " " + line + sep + tail
     if (not row and own and isinstance(got, dict)
             and (got.get("rung") == "have" or str(got.get("text") or "").startswith("FinLit doesn't hold an answer"))):
         again = await _row_last_try(plain, question)   # "doesn't hold an answer" only after the asked-as row and the row's own words were tried
@@ -7858,9 +7873,11 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             got2 = await _no_model(gw, again, named=named, symbol=symbol, reads=reads, intro=intro, seconds=seconds, read_more=read_more)
             if isinstance(got2, dict) and got2.get("rung") != "have" and not str(got2.get("text") or "").startswith("FinLit doesn't hold"):
                 got, row, question = got2, again, again
+    if own and row and isinstance(got, dict):
+        attribute_lead(plain, row, got)           # "what is sovereign gold bond maturity period": the row's sentence on its period leads
     if row and isinstance(got, dict):
         got["asked_as"] = row                     # the document is made for the row's own question too (api), as word for word
-    elif own and isinstance(got, dict) and (nearest_unasked(question, got) or await _meaning_vetoed(plain, got)):
+    elif own and isinstance(got, dict) and (nearest_unasked(question, got) or why_by_label(plain, got) or await _meaning_vetoed(plain, got)):
         text, links = have_text(question, [], written=intro != DATA_INTRO_NO_MODEL, opener=_have_opener(question))
         got = {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}   # a nearest row of another verb or event: honest
     if explain.on() and isinstance(got, dict) and isinstance(got.get("text"), str):
@@ -7885,6 +7902,121 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
 
 
 NOT_HELD_ANSWER = "FinLit doesn't hold an answer to this question."
+
+_SECTION_LABEL = re.compile(r"^(?:- )?(?:\*\*)?[A-Z][A-Za-z0-9&' -]{1,40}, (?:[a-z][a-z' -]{1,30}):(?:\*\*)? ")
+_WHY_ASKED = re.compile(r"^\s{0,3}why\b", re.I)
+
+
+def why_by_label(question: str, got: Dict[str, Any]) -> bool:
+    """A "why" question whose reply opens with a page's section label ("Banks, growth drivers: ...") is answered by no row on its cause:
+    the honest line, with the nearest held questions offered (the coordinator, 30 Dec 2026, 12:09 IST, point 5). Pure: tested."""
+    text = str(got.get("text") or "")
+    two = re.search(r",? and (?:what|how|why|which|is|are|does|do)\b", str(question or ""), re.I)
+    return bool(_WHY_ASKED.match(question or "") and not two and got.get("rung") == "data" and _SECTION_LABEL.match(text))
+
+
+_ATTRIBUTES = (
+    (re.compile(r"\b(?:maturity|tenure|term|duration|lock-?in|how long)\b", re.I),
+     re.compile(r"\b(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)[- ](?:years?|months?|days?)\b"
+                r"|\bmatur\w{0,4}\b|\block-?in\b", re.I)),
+    (re.compile(r"\b(?:interest rate|coupon|yield)\b", re.I), re.compile(r"\d(?:\.\d{1,2})?\s?%|\bper cent\b", re.I)),
+    (re.compile(r"\b(?:minimum|maximum|limit)\b", re.I), re.compile(r"\b(?:minimum|maximum|at least|up to|limit)\b", re.I)),
+)
+
+
+def attribute_lead(question: str, row: str, got: Dict[str, Any]) -> None:
+    """"What is X's Y" / "X maturity period" taken as the row "What is X?": the row's own sentence on Y leads, line one of the text and of
+    its FAQ piece, the rest after it in order (the coordinator, 30 Dec 2026, 12:09 IST, point 6). Nothing changes when the row's question
+    asks Y itself or no sentence of its answer says Y."""
+    for asked, cue in _ATTRIBUTES:
+        if not asked.search(question or "") or asked.search(row or ""):
+            continue
+        text = str(got.get("text") or "")
+        moved = cue_first(text, cue)
+        if moved == text:
+            return
+        got["text"] = moved
+        for p in got.get("pieces") or []:
+            if isinstance(p, dict) and p.get("kind") == "faq":
+                p["text"] = cue_first(str(p.get("text") or ""), cue)
+                break
+        return
+
+
+def attribute_doc(doc: Optional[Dict[str, Any]], asked: str, row: str) -> Optional[Dict[str, Any]]:
+    """The document of a row taken for "What is X's Y" with the point that says Y as its line one, and the row's own line one as the first
+    point (the coordinator, 30 Dec 2026, 12:09 IST, point 6). The document as it is when Y is the row's own question, line one says it,
+    no point says it, or the check refuses the change. Pure: tested."""
+    from . import answerdoc as D
+    if not doc or not asked:
+        return doc
+    cue = next((c for a, c in _ATTRIBUTES if a.search(asked) and not a.search(row or "")), None)
+    blocks = list(doc.get("blocks") or [])
+    verdict = next((b for b in blocks if b.get("kind") == "verdict"), None)
+    if cue is None or verdict is None or cue.search(str(verdict.get("text") or "")):
+        return doc
+    for bi, b in enumerate(blocks):
+        if b.get("kind") != "points":
+            continue
+        items = list(b.get("items") or [])
+        for ii, it in enumerate(items):
+            claim = str(it.get("claim") or "")
+            if not cue.search(claim):
+                continue
+            line = re.sub(r"[;,:]\s*$", ".", claim.strip())
+            rest = str(it.get("meaning") or "").strip()
+            new_items = items[:ii] + [{"claim": str(verdict.get("text") or ""), "plain": True}] \
+                + ([{"claim": rest[:1].upper() + rest[1:], "plain": True}] if rest else []) + items[ii + 1:]
+            out = {**doc, "blocks": [({**x, "text": line} if x is verdict else ({**x, "items": new_items[:D.POINTS_MOST]} if j == bi else x))
+                                     for j, x in enumerate(blocks)]}
+            return out if not D.validate(out) else doc
+    return doc
+
+
+def cue_first(text: str, cue: "re.Pattern[str]") -> str:
+    """The first paragraph's sentences with the first one the cue matches put first; a cited tail and a question in bold stay in place.
+    The text as it is when its first sentence already says it or none does. Pure: tested."""
+    head, sep, tail = str(text or "").partition("\n")
+    q = re.match(r"^(?:- )?\*\*[^*]{1,300}\*\*\s", head)
+    pre, body = (head[:q.end()], head[q.end():]) if q else ("", head)
+    cite = re.search(r"\s\((?:FinLit|Source)[^()]{0,400}\)\s*$", body)
+    body, end = (body[:cite.start()], body[cite.start():]) if cite else (body, "")
+    parts = re.split(r"(?<=[.!?])\s(?=[A-Z])", body.strip())
+    lines = [ln for ln in tail.split("\n")]
+    if parts and cue.search(parts[0]):
+        return text
+    at = next((i for i, x in enumerate(parts) if cue.search(x)), None)
+    if at is not None:
+        parts = [parts[at], *parts[:at], *parts[at + 1:]]
+        return pre + " ".join(parts) + end + sep + tail
+    for i, ln in enumerate(lines):                  # the sentence is a point below line one: it leads, line one follows it
+        x = re.sub(r"^\s{0,3}-\s", "", ln)
+        if ln.strip().startswith("- ") and cue.search(x):
+            first = re.split(r"(?<=[.!?])\s(?=[A-Z])", x.strip())
+            hit = next((s for s in first if cue.search(s)), "")
+            if not hit:
+                break
+            rest = " ".join(s for s in first if s != hit)
+            lines[i] = ("- " + rest) if rest else ""
+            return pre + hit + " " + " ".join(parts) + end + sep + "\n".join(x for x in lines if x != "")
+    return text
+
+
+def better_line(question: str, row: str) -> str:
+    """For "is X better than Y" answered by a comparison row: "FinLit doesn't say which is better.", naming a side its comparison does not
+    cover ("; its comparison does not cover physical gold") (the coordinator, 30 Dec 2026, 12:09 IST, point 3); "" for any other question.
+    Pure over the pack: tested."""
+    from .askedas import _answer_of, _norm, _stands_in, compare_sides
+    from .wholeanswer import held_answer
+    sides = compare_sides(question)
+    if not sides or not sides[2]:
+        return ""
+    found = held_answer(row)
+    concept = " ".join(a for (_, r), a in _answer_of().items() if r == _norm(row))
+    said = f"{row} {found[4] if found else ''} {concept}"
+    out = [x for x in sides[:2] if not _stands_in(re.sub(r"^(?:an?|the|my)\s", "", x), said)
+           and not _stands_in(re.sub(r"^(?:an?|the|my)\s", "", x) + "s", said)]
+    return "FinLit doesn't say which is better" + (f"; its comparison does not cover {' or '.join(out)}." if out else ".")
 
 
 async def _near_offered(plain: str) -> List[str]:
@@ -8047,6 +8179,76 @@ async def _row_last_try(plain: str, question: str) -> str:
         return ""
 
 
+def glossary_row(row: str) -> str:
+    """The Glossary's own "What is <term>?" when the row taken is a Glossary row (the term resolves and no Learn row of that wording answers
+    it), else "". Pure over the data files: tested."""
+    from . import cards
+    r = " ".join(str(row or "").split())
+    if not r or not re.match(r"^What (?:is|are) ", r) or row_answer(r):
+        return ""
+    return r if cards.define_term(r) else ""
+
+
+async def glossary_taken(question: str) -> str:
+    """The Glossary term's question that the asked-as layer, or else the meaning search, takes for the member's wording ("what is an auditor's
+    qualified opinion" -> "What is Qualified opinion?", "what is casa ratio in banks" -> "What is CASA ratio?"), or "": what is taken is what is
+    served, so the card is looked up for it (the coordinator, 30 Dec 2026, 12:09 IST, point 1). With the explained answers on."""
+    if not branch_rules():
+        return ""
+    from .askedas import asked_as
+    plain = depends_plain(doing_plain(latest_plain(question)))
+    if asked_as(plain) != plain or row_answer(plain):
+        return ""                                 # the words took a row, or #2900's rules reach one: the reply serves it, as before
+    row = (await _meaning_row(plain, plain))[1] if not pronoun_unnamed(plain, []) else ""
+    taken = glossary_row(row) if row and row != plain else ""
+    good = _good_level(plain) if not row or taken else ""      # a Learn row the meaning search took stands ("What should ...")
+    if good and not taken and not _meaning_on():
+        good = ""                                 # only once the meaning search has looked and found no row: without it a page's FAQ can
+                                                  # still answer ("What should a company's debt-to-equity be ...?")
+    if good and (not taken or _good_term(good) == _good_term(taken)):
+        taken = good                              # the term taken, and that no good level of it is held (point 4)
+    return "" if _same_words(taken, question) else taken
+
+
+_GOOD_ASKED = re.compile(r"^\s{0,3}what (?:is|are) (?:a |an )?(?:good|ideal|healthy|reasonable|normal) (?P<x>[a-z][a-z0-9/&' -]{1,40}?)"
+                         r"(?P<y> (?:for|in|of) (?:an? |the )?[a-z][a-z0-9&' -]{1,40}?)?\s{0,2}\??$", re.I)
+
+
+def _meaning_on() -> bool:
+    try:
+        from . import meaning
+        return bool(meaning.available())
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _good_term(question: str) -> str:
+    m = re.match(r"^What is (.{1,80}?)(?: and what level of it counts as good.*)?\?$", str(question or ""))
+    return re.sub(r"\s*\([^()]*\)\s*$", "", m.group(1)).lower() if m else ""
+
+
+def _good_level(question: str) -> str:
+    """"what is a good expense ratio for an index fund", no row taking it: the term's meaning, then that no good level is held, asked as
+    "What is Expense ratio and what level of it counts as good for an index fund?" (the coordinator, 30 Dec 2026, 12:09 IST, point 4); ""
+    when the words name no Glossary term. Pure over the data files: tested."""
+    from . import cards
+    from .askedas import find
+    m = _GOOD_ASKED.match(" ".join(str(question or "").split()))
+    if not m or find(question):
+        return ""                                 # "what is a good roe": the Learn row asks it word for word and answers it
+    t = cards.define_term(f"What is {m.group('x')}?")
+    if not t or row_answer(f"What is {m.group('x')}?"):
+        return ""
+    name = re.sub(r"\s*\([^()]*\)\s*$", "", str(t.get("term") or ""))
+    from .answerplan import plan
+    full = f"What is {name} and what level of it counts as good{(m.group('y') or '').rstrip()}?"
+    return full if plan(full) else f"What is {name} and what level of it counts as good?"   # the concept document's plan must take it
+
+
+def _same_words(a: str, b: str) -> bool:
+    return " ".join(re.findall(r"[a-z0-9]+", str(a or "").lower())) == " ".join(re.findall(r"[a-z0-9]+", str(b or "").lower()))
+
+
 async def _meaning_row(plain: str, question: str) -> Tuple[str, str]:
     """(question, row): the meaning search's row (askedas.meaning_pick, through asked_as's gates) when word matching took none; else the
     question as it is and no row. Never raises: no meaning search, nothing changes."""
@@ -8173,7 +8375,7 @@ def doing_plain(question: str) -> str:
 
 
 _FIRST_MEANING = re.compile(r"^\s{0,3}(what (?:is|are) (?:an? |the )?[A-Za-z][A-Za-z0-9/&().-]{0,30}(?: [A-Za-z0-9/&().-]{1,30}){0,4}?),?"
-                            r" and ((?:who|when|where|can|is|are|does|do|how (?:does|do|can|is|are|much))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
+                            r" and ((?:who|when|where|can|is|are|does|do|what level|how (?:does|do|can|is|are|much))\b[^?]{2,100}?)\s{0,2}\??$", re.I)
 _OF_IT = re.compile(r"\b(?:it|its|they|them|their)\b|\bone$", re.I)        # "how do I open one": the same thing (point B)
 
 
