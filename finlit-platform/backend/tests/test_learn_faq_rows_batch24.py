@@ -19,6 +19,9 @@ from test_learn_concepts import _seed, pg, store  # noqa: F401
 DATA = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data"
 GLOSSARY = Path(__file__).resolve().parents[1] / "finlit" / "normalize" / "glossary_data.json"
 TEXTS = Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "faq-rows" / "batch-24.md"
+# BHC-001's ELSS units "can't be redeemed for three years" since batch 26 (the coordinator, 30 Dec 2026): "locked in for three years" made
+# test_held_answer_2873 pick this row over the ELSS lock-in row; and its question names "a tax-saving mutual fund", not ELSS, since a third FAQ
+# question naming ELSS changed what that test's question is about (asksubject weighs a word by how many Learn FAQ questions carry it)
 SPEC = json.loads((Path(__file__).resolve().parent / "faq_rows_batch24.json").read_text(encoding="utf-8"))
 ADVICE = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should invest|recommend)\b", re.I)
 POINTER = re.compile(r"\b(this page|here)\b|\b(see|shown|listed|mentioned|as) (above|below)\b|\b(above|below)\.", re.I)
@@ -26,7 +29,7 @@ CALL_WORDS = re.compile(r"over-?valued|under-?valued|fairly valued|attractively 
 
 # the concept rows, as the form test reads every batch's rows
 ROWS = [
-    ("BHC-001", "B91", "How is PPF different from ELSS?"),
+    ("BHC-001", "B91", "How is PPF different from a tax-saving mutual fund?"),
     ("BHC-002", "B81", "How do share prices react to the Union Budget?"),
     ("BHC-003", "B91", "How is a mutual fund different from an FD?"),
     ("BHC-004", "B91", "Can an NRI invest in Indian mutual funds?"),
@@ -101,7 +104,8 @@ def test_what_finlit_does_not_hold_is_named_exactly():
     row = _rows_of(_concept(r["home"]))[1][r["q"]]
     assert row.startswith("Whether a non-resident Indian (NRI) can invest in Indian mutual funds") and "held nowhere on FinLit" in row
     budget = _rows_of(_concept("B81"))[1]["How do share prices react to the Union Budget?"]
-    assert budget.endswith("FinLit holds no record of how the market moved on past Budget days.")
+    # its last sentence, on past Budget days, came out in batch 26 (the coordinator, 30 Dec 2026: FinLit holds the index's daily closes)
+    assert budget.endswith("touches the whole market.") and "past Budget days" not in budget
 
 
 def test_each_row_has_its_asked_as_wordings():

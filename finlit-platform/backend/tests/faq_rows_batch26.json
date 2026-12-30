@@ -81,10 +81,62 @@
     "what is pe ratio",
     "what is a current account deficit"
    ],
-   "why": "Glossary terms; their wordings are in docs/finlit-ai/faq-rows/glossary-wordings-ai-content.json, in WRITER's \"glossary\" shape, to go in once WRITER's change that reads the key is in"
+   "why": "Glossary terms: 75 terms take their wordings in asked_as.json's \"glossary\" key, read by WRITER's #2933; the full drafted set is docs/finlit-ai/faq-rows/glossary-wordings-ai-content.json, and a wording nearer a row than its term is left out"
+  },
+  {
+   "row": null,
+   "qs": [
+    "is it better to invest all at once or little by little"
+   ],
+   "why": "B91 SIP or lump sum: the coordinator's 40; seven wordings tried, each nearer the small-amount or one-fund row: the row's first sentence names neither way of putting money in, and answergeneral.py reads that sentence, so it changes in its own step"
+  },
+  {
+   "row": null,
+   "qs": [
+    "is interest from a savings account taxed"
+   ],
+   "why": "B82 dividends, interest and F&O: the coordinator's 40; four wordings tried, each nearer B92's deposit comparison; the row's first sentence is pinned by batch 9 and does not name a savings account"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how do i find out what my portfolio really earned"
+   ],
+   "why": "B88 XIRR: the coordinator's 40; the row is a formula, and seven everyday wordings fell nearer other rows; two went on B88's XIRR-against-simple-return row"
+  },
+  {
+   "row": null,
+   "qs": [
+    "which sector depends most on the monsoon"
+   ],
+   "why": "B64 monsoon (C2's page): C2's page, left to C2"
+  },
+  {
+   "row": null,
+   "qs": [
+    "do i have to pay tax if i just switch from one fund to another",
+    "what happens to my mutual fund if i die",
+    "can i sell a share the same day i buy it",
+    "what is stt and who pays it",
+    "are gold bonds still being sold by the government",
+    "how many mutual funds should one person have"
+   ],
+   "why": "the coordinator's 40, rows or wider rows: each needs a row and, for tax, nominee, settlement and new issues, a held official text; the next batch"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why do some banks fail"
+   ],
+   "why": "B49 SVB row: \"Why do banks fail?\" taken off the row on Silicon Valley Bank (C2, 30 Dec 2026), for the general row in C2's batch 27"
   }
  ],
  "added": [
+  [
+   "B91",
+   "What is the lock-in for ELSS funds?",
+   "Does ELSS or PPF have a lock-in?"
+  ],
   [
    "B93",
    "What happens to my shares if my broker shuts down?",
@@ -117,12 +169,12 @@
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "elss or ppf for tax saving"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "which is better for tax elss or ppf"
   ],
   [
@@ -164,6 +216,155 @@
    "B93",
    "How do I apply for an IPO through UPI, and how is allotment decided?",
    "ipo eligibility"
+  ],
+  [
+   "B91",
+   "Why is my mutual fund falling when the market is rising?",
+   "why did my fund's nav fall when the market went up"
+  ],
+  [
+   "B91",
+   "Why is my mutual fund falling when the market is rising?",
+   "my fund is down but market is up why"
+  ],
+  [
+   "B91",
+   "Why is my mutual fund falling when the market is rising?",
+   "market went up but my fund went down"
+  ],
+  [
+   "B91",
+   "Why is my mutual fund falling when the market is rising?",
+   "fund falling even though market rising"
+  ],
+  [
+   "B99",
+   "How long should money stay in shares?",
+   "how many years should i keep money in stocks"
+  ],
+  [
+   "B99",
+   "How long should money stay in shares?",
+   "how long should i stay in the stock market"
+  ],
+  [
+   "B99",
+   "How long should money stay in shares?",
+   "how long should i keep my shares"
+  ],
+  [
+   "B99",
+   "How long should money stay in shares?",
+   "how long do i keep money in equity funds"
+  ],
+  [
+   "B63",
+   "How much do I need to retire at 50, given my expenses and inflation?",
+   "money needed to retire at 45"
+  ],
+  [
+   "B91",
+   "What is the lock-in for ELSS funds?",
+   "how long should i keep an elss fund"
+  ],
+  [
+   "B91",
+   "What is the lock-in for ELSS funds?",
+   "how long must elss money stay"
+  ],
+  [
+   "B91",
+   "What is the lock-in for ELSS funds?",
+   "when can i take money out of elss"
+  ],
+  [
+   "B91",
+   "What is the lock-in for ELSS funds?",
+   "can i withdraw elss before 3 years"
+  ],
+  [
+   "B91",
+   "What is the lock-in for ELSS funds?",
+   "how long do i have to keep elss"
+  ],
+  [
+   "B98",
+   "Who gets a person's shares after they die?",
+   "what happens to shares after death"
+  ],
+  [
+   "B98",
+   "Who gets a person's shares after they die?",
+   "who gets my demat account after i die"
+  ],
+  [
+   "B98",
+   "Who gets a person's shares after they die?",
+   "what happens to my demat if i die"
+  ],
+  [
+   "B98",
+   "Who gets a person's shares after they die?",
+   "my father died what happens to his shares"
+  ],
+  [
+   "B98",
+   "What is a nominee in a demat account, and why add one?",
+   "do i need a nominee for my shares"
+  ],
+  [
+   "B49",
+   "Is my bank deposit insured, and up to how much?",
+   "how much fd is insured"
+  ],
+  [
+   "B91",
+   "Why does my SIP show a loss?",
+   "why is my sip in loss after a year"
+  ],
+  [
+   "B91",
+   "Why does my SIP show a loss?",
+   "my monthly investment is showing a loss why"
+  ],
+  [
+   "B90",
+   "What is the real return if my fund earned 12% and inflation was 6%?",
+   "what did my fund really earn after inflation"
+  ],
+  [
+   "B99",
+   "How do I start investing with a small amount?",
+   "can i start with a little money each month"
+  ],
+  [
+   "B99",
+   "How do I start investing with a small amount?",
+   "how to begin investing with very little money"
+  ],
+  [
+   "B88",
+   "Why is XIRR different from the simple return?",
+   "why does my app show two different returns"
+  ],
+  [
+   "B88",
+   "Why is XIRR different from the simple return?",
+   "why is my return different in two places"
+  ]
+ ],
+ "removed": [
+  [
+   "B91",
+   "How is PPF different from a tax-saving mutual fund?",
+   "Does ELSS or PPF have a lock-in?",
+   "nearer the ELSS lock-in row once BHC-001's question named a tax-saving mutual fund; moved there"
+  ],
+  [
+   "B49",
+   "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
+   "Why do banks fail?",
+   "a general question; the row's first sentence is about one bank (C2, 30 Dec 2026), and C2's batch 27 writes a general row"
   ]
  ],
  "bulk": [
@@ -225,11 +426,6 @@
   [
    "B42",
    "What is the neutral interest rate, and where do central banks think it is?",
-   "what is the neutral rate"
-  ],
-  [
-   "B42",
-   "What is the neutral interest rate, and where do central banks think it is?",
    "neutral rate of interest explained"
   ],
   [
@@ -266,11 +462,6 @@
    "B42",
    "What is the neutral interest rate, and where do central banks think it is?",
    "neutral policy rate explained"
-  ],
-  [
-   "B42",
-   "What is the neutral interest rate, and where do central banks think it is?",
-   "what is the long run neutral rate"
   ],
   [
    "B42",
@@ -510,11 +701,6 @@
   [
    "B42",
    "Is the repo rate above or below the neutral rate?",
-   "repo above neutral meaning"
-  ],
-  [
-   "B42",
-   "Is the repo rate above or below the neutral rate?",
    "is india's repo rate too high"
   ],
   [
@@ -530,16 +716,6 @@
   [
    "B42",
    "What is the difference between monetary and fiscal policy?",
-   "what is monetary policy"
-  ],
-  [
-   "B42",
-   "What is the difference between monetary and fiscal policy?",
-   "what is fiscal policy"
-  ],
-  [
-   "B42",
-   "What is the difference between monetary and fiscal policy?",
    "who decides fiscal policy"
   ],
   [
@@ -551,11 +727,6 @@
    "B42",
    "What is the difference between monetary and fiscal policy?",
    "rbi vs government policy role"
-  ],
-  [
-   "B42",
-   "What is the difference between monetary and fiscal policy?",
-   "fiscal and monetary policy meaning"
   ],
   [
    "B42",
@@ -620,32 +791,12 @@
   [
    "B42",
    "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
-   "fed balance sheet shrinking meaning"
-  ],
-  [
-   "B42",
-   "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
-   "qt meaning in economics"
-  ],
-  [
-   "B42",
-   "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
-   "what is fed quantitative tightening"
-  ],
-  [
-   "B42",
-   "What is quantitative tightening, and how fast is the Fed shrinking its balance sheet?",
    "fed shrinking balance sheet speed"
   ],
   [
    "B42",
    "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?",
    "how does rbi manage liquidity"
-  ],
-  [
-   "B42",
-   "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?",
-   "rbi fx swap meaning"
   ],
   [
    "B42",
@@ -666,11 +817,6 @@
    "B42",
    "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?",
    "rbi liquidity operations explained"
-  ],
-  [
-   "B42",
-   "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?",
-   "what is liquidity adjustment facility"
   ],
   [
    "B42",
@@ -1045,16 +1191,6 @@
   [
    "B42",
    "Are global financial conditions tight or loose right now?",
-   "financial conditions meaning"
-  ],
-  [
-   "B42",
-   "Are global financial conditions tight or loose right now?",
-   "what are financial conditions"
-  ],
-  [
-   "B42",
-   "Are global financial conditions tight or loose right now?",
    "how to tell if financial conditions are loose"
   ],
   [
@@ -1080,16 +1216,6 @@
   [
    "B42",
    "Are global financial conditions tight or loose right now?",
-   "loose financial conditions meaning"
-  ],
-  [
-   "B42",
-   "Are global financial conditions tight or loose right now?",
-   "tight financial conditions meaning"
-  ],
-  [
-   "B42",
-   "Are global financial conditions tight or loose right now?",
    "how do financial conditions affect markets"
   ],
   [
@@ -1105,32 +1231,12 @@
   [
    "B42",
    "What is the CRR now?",
-   "what is the crr rate"
-  ],
-  [
-   "B42",
-   "What is the CRR now?",
    "cash reserve ratio rate"
   ],
   [
    "B42",
    "What is the CRR now?",
    "rbi crr"
-  ],
-  [
-   "B42",
-   "What is the CRR now?",
-   "crr meaning"
-  ],
-  [
-   "B42",
-   "What is the CRR now?",
-   "what is cash reserve ratio"
-  ],
-  [
-   "B42",
-   "What is the CRR now?",
-   "crr cut meaning"
   ],
   [
    "B42",
@@ -1315,16 +1421,6 @@
   [
    "B42",
    "What does the RBI do as India's central bank?",
-   "what is the reserve bank of india"
-  ],
-  [
-   "B42",
-   "What does the RBI do as India's central bank?",
-   "what is rbi's job"
-  ],
-  [
-   "B42",
-   "What does the RBI do as India's central bank?",
    "rbi as central bank"
   ],
   [
@@ -1335,17 +1431,7 @@
   [
    "B42",
    "What does the RBI do as India's central bank?",
-   "what are rbi's main functions"
-  ],
-  [
-   "B42",
-   "What does the RBI do as India's central bank?",
    "does rbi regulate banks"
-  ],
-  [
-   "B42",
-   "What does the RBI do as India's central bank?",
-   "rbi meaning"
   ],
   [
    "B49",
@@ -1366,11 +1452,6 @@
    "B49",
    "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
    "what causes banks to fail"
-  ],
-  [
-   "B49",
-   "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
-   "bank failure causes"
   ],
   [
    "B49",
@@ -1519,11 +1600,6 @@
   ],
   [
    "B49",
-   "How are NBFCs funded, and what happens when funding markets tighten?",
-   "nbfc funding squeeze meaning"
-  ],
-  [
-   "B49",
    "Is my bank deposit insured, and up to how much?",
    "is my savings account insured"
   ],
@@ -1559,11 +1635,6 @@
   ],
   [
    "B49",
-   "Is my bank deposit insured, and up to how much?",
-   "dicgc insured amount"
-  ],
-  [
-   "B49",
    "Is unsecured retail lending (personal loans, credit cards) a risk?",
    "unsecured loans risk"
   ],
@@ -1571,11 +1642,6 @@
    "B49",
    "Is unsecured retail lending (personal loans, credit cards) a risk?",
    "credit card loan risk"
-  ],
-  [
-   "B49",
-   "Is unsecured retail lending (personal loans, credit cards) a risk?",
-   "unsecured retail lending meaning"
   ],
   [
    "B49",
@@ -1591,11 +1657,6 @@
    "B49",
    "Is unsecured retail lending (personal loans, credit cards) a risk?",
    "personal loan defaults risk"
-  ],
-  [
-   "B49",
-   "Is unsecured retail lending (personal loans, credit cards) a risk?",
-   "what is unsecured lending"
   ],
   [
    "B49",
@@ -1680,11 +1741,6 @@
   [
    "B49",
    "Why do banks need capital?",
-   "what is bank capital"
-  ],
-  [
-   "B49",
-   "Why do banks need capital?",
    "why is bank capital important"
   ],
   [
@@ -1755,11 +1811,6 @@
   [
    "B49",
    "How do rising bond yields hurt bank profits?",
-   "what are treasury losses in banks"
-  ],
-  [
-   "B49",
-   "How do rising bond yields hurt bank profits?",
    "yield rise impact on bank earnings"
   ],
   [
@@ -1791,11 +1842,6 @@
    "B49",
    "What does a bank merger mean for its shareholders?",
    "what happens to my shares in a bank merger"
-  ],
-  [
-   "B49",
-   "What does a bank merger mean for its shareholders?",
-   "bank merger swap ratio meaning"
   ],
   [
    "B49",
@@ -1835,11 +1881,6 @@
   [
    "B49",
    "What is an NPA?",
-   "what is non performing asset"
-  ],
-  [
-   "B49",
-   "What is an NPA?",
    "npa full form"
   ],
   [
@@ -1855,22 +1896,7 @@
   [
    "B49",
    "What is an NPA?",
-   "what is gross npa"
-  ],
-  [
-   "B49",
-   "What is an NPA?",
-   "what is net npa"
-  ],
-  [
-   "B49",
-   "What is an NPA?",
    "npa in banking"
-  ],
-  [
-   "B49",
-   "What is an NPA?",
-   "non performing loan meaning"
   ],
   [
    "B49",
@@ -1881,16 +1907,6 @@
    "B49",
    "What is an NPA?",
    "non performing asset in simple words"
-  ],
-  [
-   "B49",
-   "What is an NPA?",
-   "what is an npa loan"
-  ],
-  [
-   "B49",
-   "What is the difference between a cooperative bank and a commercial bank?",
-   "cooperative bank meaning"
   ],
   [
    "B49",
@@ -1910,17 +1926,7 @@
   [
    "B49",
    "What is the difference between a cooperative bank and a commercial bank?",
-   "commercial bank meaning"
-  ],
-  [
-   "B49",
-   "What is the difference between a cooperative bank and a commercial bank?",
    "is a cooperative bank like a normal bank"
-  ],
-  [
-   "B49",
-   "What is the difference between a cooperative bank and a commercial bank?",
-   "urban cooperative bank meaning"
   ],
   [
    "B49",
@@ -1941,11 +1947,6 @@
    "B49",
    "How is an NBFC different from a bank?",
    "difference between nbfc and bank"
-  ],
-  [
-   "B49",
-   "How is an NBFC different from a bank?",
-   "what is an nbfc"
   ],
   [
    "B49",
@@ -1984,18 +1985,8 @@
   ],
   [
    "B49",
-   "How is an NBFC different from a bank?",
-   "non banking financial company meaning"
-  ],
-  [
-   "B49",
    "Why do bad loans hurt a bank's profit and capital?",
    "why do bad loans hurt banks"
-  ],
-  [
-   "B49",
-   "Why do bad loans hurt a bank's profit and capital?",
-   "loan loss provisions meaning"
   ],
   [
    "B49",
@@ -2303,11 +2294,6 @@
    "why do central banks like gold"
   ],
   [
-   "B50",
-   "Why are central banks buying so much gold?",
-   "central bank gold reserves meaning"
-  ],
-  [
    "B51",
    "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?",
    "what causes a bop crisis"
@@ -2326,11 +2312,6 @@
    "B51",
    "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?",
    "1991 economic crisis reasons"
-  ],
-  [
-   "B51",
-   "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?",
-   "forex crisis meaning"
   ],
   [
    "B51",
@@ -2456,11 +2437,6 @@
    "B51",
    "What signs show a country's external position is weakening?",
    "how to tell a country's external position is weak"
-  ],
-  [
-   "B51",
-   "What signs show a country's external position is weakening?",
-   "import cover of reserves meaning"
   ],
   [
    "B51",
@@ -2605,17 +2581,7 @@
   [
    "B58",
    "What is the FPI framework, and what are the investment limits per investor?",
-   "foreign portfolio investor meaning"
-  ],
-  [
-   "B58",
-   "What is the FPI framework, and what are the investment limits per investor?",
    "fpi limit in a company"
-  ],
-  [
-   "B58",
-   "What is the FPI framework, and what are the investment limits per investor?",
-   "what is an fpi investor group"
   ],
   [
    "B58",
@@ -2635,11 +2601,6 @@
   [
    "B58",
    "What is the FPI framework, and what are the investment limits per investor?",
-   "fpi regulations meaning"
-  ],
-  [
-   "B58",
-   "What is the FPI framework, and what are the investment limits per investor?",
    "can a foreign investor own a big stake through fpi route"
   ],
   [
@@ -2655,16 +2616,6 @@
   [
    "B58",
    "What can a company do at GIFT City that it cannot do onshore?",
-   "gift city meaning"
-  ],
-  [
-   "B58",
-   "What can a company do at GIFT City that it cannot do onshore?",
-   "what is ifsc in gift city"
-  ],
-  [
-   "B58",
-   "What can a company do at GIFT City that it cannot do onshore?",
    "why is gift city treated as non-resident"
   ],
   [
@@ -2676,11 +2627,6 @@
    "B58",
    "What can a company do at GIFT City that it cannot do onshore?",
    "can gift city firms deal in dollars"
-  ],
-  [
-   "B58",
-   "What can a company do at GIFT City that it cannot do onshore?",
-   "what is special about gift city"
   ],
   [
    "B58",
@@ -2709,11 +2655,6 @@
   ],
   [
    "B58",
-   "What can a company do at GIFT City that it cannot do onshore?",
-   "ifsca meaning"
-  ],
-  [
-   "B58",
    "Compare gold ETFs, gold funds and sovereign gold bonds.",
    "gold etf vs sgb"
   ],
@@ -2726,16 +2667,6 @@
    "B58",
    "Compare gold ETFs, gold funds and sovereign gold bonds.",
    "sgb vs gold etf difference"
-  ],
-  [
-   "B58",
-   "Compare gold ETFs, gold funds and sovereign gold bonds.",
-   "gold fund meaning"
-  ],
-  [
-   "B58",
-   "Compare gold ETFs, gold funds and sovereign gold bonds.",
-   "what is a gold fund of funds"
   ],
   [
    "B58",
@@ -2870,11 +2801,6 @@
   [
    "B58",
    "How do Gulf economies' sovereign wealth funds invest in India and abroad?",
-   "sovereign wealth fund meaning"
-  ],
-  [
-   "B58",
-   "How do Gulf economies' sovereign wealth funds invest in India and abroad?",
    "do gulf funds invest in indian shares"
   ],
   [
@@ -2891,11 +2817,6 @@
    "B58",
    "How do Gulf economies' sovereign wealth funds invest in India and abroad?",
    "gulf money in indian companies"
-  ],
-  [
-   "B58",
-   "How do Gulf economies' sovereign wealth funds invest in India and abroad?",
-   "what is a sovereign wealth fund"
   ],
   [
    "B58",
@@ -2941,11 +2862,6 @@
    "B58",
    "What is a sovereign gold bond?",
    "sgb in grams of gold"
-  ],
-  [
-   "B58",
-   "What is a sovereign gold bond?",
-   "what is a gold bond"
   ],
   [
    "B58",
@@ -3056,11 +2972,6 @@
    "B58",
    "What is digital gold?",
    "is digital gold risky"
-  ],
-  [
-   "B58",
-   "What is digital gold?",
-   "buying small amounts of gold online meaning"
   ],
   [
    "B58",
@@ -3240,11 +3151,6 @@
   [
    "B67",
    "Why do correlations rise in a crisis?",
-   "correlation spike meaning"
-  ],
-  [
-   "B67",
-   "Why do correlations rise in a crisis?",
    "why do investors raise cash in a crisis"
   ],
   [
@@ -3260,22 +3166,12 @@
   [
    "B67",
    "Why do correlations rise in a crisis?",
-   "correlation rise in crisis meaning"
-  ],
-  [
-   "B67",
-   "Why do correlations rise in a crisis?",
    "what makes everything drop in a panic"
   ],
   [
    "B67",
    "What is a head-and-shoulders pattern, and how reliable is it?",
    "head and shoulders chart"
-  ],
-  [
-   "B67",
-   "What is a head-and-shoulders pattern, and how reliable is it?",
-   "head and shoulders neckline meaning"
   ],
   [
    "B67",
@@ -3300,16 +3196,6 @@
   [
    "B67",
    "What is a head-and-shoulders pattern, and how reliable is it?",
-   "inverse head and shoulders meaning"
-  ],
-  [
-   "B67",
-   "What is a head-and-shoulders pattern, and how reliable is it?",
-   "three peaks chart pattern meaning"
-  ],
-  [
-   "B67",
-   "What is a head-and-shoulders pattern, and how reliable is it?",
    "how to read head and shoulders pattern"
   ],
   [
@@ -3321,11 +3207,6 @@
    "B67",
    "What does a golden cross mean, and how often has it worked on the Nifty?",
    "golden cross explained"
-  ],
-  [
-   "B67",
-   "What does a golden cross mean, and how often has it worked on the Nifty?",
-   "death cross meaning"
   ],
   [
    "B67",
@@ -3345,16 +3226,6 @@
   [
    "B67",
    "What does a golden cross mean, and how often has it worked on the Nifty?",
-   "golden cross signal meaning"
-  ],
-  [
-   "B67",
-   "What does a golden cross mean, and how often has it worked on the Nifty?",
-   "golden cross moving average meaning"
-  ],
-  [
-   "B67",
-   "What does a golden cross mean, and how often has it worked on the Nifty?",
    "is golden cross reliable"
   ],
   [
@@ -3366,11 +3237,6 @@
    "B67",
    "What does a golden cross mean, and how often has it worked on the Nifty?",
    "how often has golden cross worked"
-  ],
-  [
-   "B67",
-   "What does a golden cross mean, and how often has it worked on the Nifty?",
-   "short average crossing long average meaning"
   ],
   [
    "B67",
@@ -3460,16 +3326,6 @@
   [
    "B67",
    "What is a bull market and a bear market?",
-   "what is a bear market"
-  ],
-  [
-   "B67",
-   "What is a bull market and a bear market?",
-   "what is a bull market"
-  ],
-  [
-   "B67",
-   "What is a bull market and a bear market?",
    "bull and bear market explained"
   ],
   [
@@ -3485,11 +3341,6 @@
   [
    "B67",
    "What is a bull market and a bear market?",
-   "what does bull market mean"
-  ],
-  [
-   "B67",
-   "What is a bull market and a bear market?",
    "when does a bear market start"
   ],
   [
@@ -3501,11 +3352,6 @@
    "B67",
    "What is a bull market and a bear market?",
    "why is it called bull and bear"
-  ],
-  [
-   "B67",
-   "What is a bull market and a bear market?",
-   "bear phase meaning"
   ],
   [
    "B71",
@@ -3525,32 +3371,12 @@
   [
    "B71",
    "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
-   "irr meaning"
-  ],
-  [
-   "B71",
-   "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
    "irr vs tvpi"
   ],
   [
    "B71",
    "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
    "why irr misleads"
-  ],
-  [
-   "B71",
-   "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
-   "what is dpi"
-  ],
-  [
-   "B71",
-   "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
-   "what is tvpi"
-  ],
-  [
-   "B71",
-   "What are IRR, TVPI, DPI and PME, and why can IRR mislead?",
-   "what is irr in private equity"
   ],
   [
    "B71",
@@ -3650,11 +3476,6 @@
   [
    "B71",
    "How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?",
-   "what is a pe exit"
-  ],
-  [
-   "B71",
-   "How are PE funds exiting Indian investments: IPOs, block deals or sales to strategics?",
    "how do pe investors cash out in india"
   ],
   [
@@ -3725,22 +3546,7 @@
   [
    "B72",
    "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
-   "what is soft landing"
-  ],
-  [
-   "B72",
-   "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
    "soft landing explained"
-  ],
-  [
-   "B72",
-   "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
-   "soft landing economy meaning"
-  ],
-  [
-   "B72",
-   "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
-   "hard landing meaning"
   ],
   [
    "B72",
@@ -3756,11 +3562,6 @@
    "B72",
    "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
    "soft landing inflation and growth"
-  ],
-  [
-   "B72",
-   "I keep hearing \"soft landing\". What does it mean, and are we getting one?",
-   "what is a hard landing in economics"
   ],
   [
    "B72",
@@ -3826,11 +3627,6 @@
    "B72",
    "What is the global growth outlook for 2027?",
    "advanced economies growth 2027"
-  ],
-  [
-   "B72",
-   "What is the global growth outlook for 2027?",
-   "what is the imf world growth forecast"
   ],
   [
    "B72",
@@ -4135,11 +3931,6 @@
   [
    "B72",
    "What is India's general government debt to GDP?",
-   "general government debt meaning"
-  ],
-  [
-   "B72",
-   "What is India's general government debt to GDP?",
    "how much does india owe"
   ],
   [
@@ -4235,17 +4026,7 @@
   [
    "B72",
    "What is a recession, and is India in one?",
-   "what is a recession"
-  ],
-  [
-   "B72",
-   "What is a recession, and is India in one?",
    "what counts as a recession"
-  ],
-  [
-   "B72",
-   "What is a recession, and is India in one?",
-   "technical recession meaning"
   ],
   [
    "B72",
@@ -4305,27 +4086,12 @@
   [
    "B72",
    "What is a debt trap for a country?",
-   "debt trap meaning"
-  ],
-  [
-   "B72",
-   "What is a debt trap for a country?",
    "country debt trap"
   ],
   [
    "B72",
    "What is a debt trap for a country?",
-   "what is a debt trap"
-  ],
-  [
-   "B72",
-   "What is a debt trap for a country?",
    "how countries fall into debt traps"
-  ],
-  [
-   "B72",
-   "What is a debt trap for a country?",
-   "sovereign debt trap meaning"
   ],
   [
    "B72",
@@ -4405,11 +4171,6 @@
   [
    "B77",
    "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
-   "peg ratio meaning"
-  ],
-  [
-   "B77",
-   "How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful?",
    "ev to ebitda formula"
   ],
   [
@@ -4460,11 +4221,6 @@
   [
    "B77",
    "How should you value a bank (P/B against ROE) compared with other companies?",
-   "roe meaning for banks"
-  ],
-  [
-   "B77",
-   "How should you value a bank (P/B against ROE) compared with other companies?",
    "how is a bank valued differently"
   ],
   [
@@ -4486,16 +4242,6 @@
    "B77",
    "What does it mean when a share trades at a premium?",
    "trading at premium to book value"
-  ],
-  [
-   "B77",
-   "What does it mean when a share trades at a premium?",
-   "what is premium in share price"
-  ],
-  [
-   "B77",
-   "What does it mean when a share trades at a premium?",
-   "listing at premium meaning"
   ],
   [
    "B77",
@@ -4630,67 +4376,7 @@
   [
    "B80",
    "What does an oil surplus or deficit mean?",
-   "oil surplus meaning"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "oil deficit meaning"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "oil glut meaning"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "stock build meaning oil"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "stock draw meaning oil"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "oil supply more than demand meaning"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
    "what happens in an oil surplus"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "oil inventories rise meaning"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "oil market balance meaning"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "what is oversupply in oil"
-  ],
-  [
-   "B80",
-   "What does an oil surplus or deficit mean?",
-   "what is a draw in oil stocks"
-  ],
-  [
-   "B80",
-   "What is the difference between Brent and WTI, and why does the spread change?",
-   "brent crude meaning"
-  ],
-  [
-   "B80",
-   "What is the difference between Brent and WTI, and why does the spread change?",
-   "wti meaning"
   ],
   [
    "B80",
@@ -4701,11 +4387,6 @@
    "B80",
    "What is the difference between Brent and WTI, and why does the spread change?",
    "why brent and wti prices differ"
-  ],
-  [
-   "B80",
-   "What is the difference between Brent and WTI, and why does the spread change?",
-   "what is west texas intermediate"
   ],
   [
    "B80",
@@ -4765,22 +4446,12 @@
   [
    "B80",
    "What is driving LNG and natural gas prices in Asia?",
-   "spot lng price meaning"
-  ],
-  [
-   "B80",
-   "What is driving LNG and natural gas prices in Asia?",
    "asia vs europe lng demand"
   ],
   [
    "B80",
    "What is driving LNG and natural gas prices in Asia?",
    "winter lng prices"
-  ],
-  [
-   "B80",
-   "What is driving LNG and natural gas prices in Asia?",
-   "what is lng"
   ],
   [
    "B80",
@@ -4936,11 +4607,6 @@
    "B80",
    "Why does the price of crude oil fall?",
    "what pushes oil prices down"
-  ],
-  [
-   "B80",
-   "Why does the price of crude oil fall?",
-   "crude falling meaning"
   ],
   [
    "B80",
@@ -5110,11 +4776,6 @@
   [
    "B82",
    "What is tax-loss harvesting, and is it allowed in India?",
-   "what is tax loss harvesting"
-  ],
-  [
-   "B82",
-   "What is tax-loss harvesting, and is it allowed in India?",
    "tax harvesting india"
   ],
   [
@@ -5141,11 +4802,6 @@
    "B82",
    "What is tax-loss harvesting, and is it allowed in India?",
    "tax loss harvesting legal in india"
-  ],
-  [
-   "B82",
-   "What is tax-loss harvesting, and is it allowed in India?",
-   "booking a loss to cut tax meaning"
   ],
   [
    "B82",
@@ -5340,21 +4996,6 @@
   [
    "B85",
    "What makes an industry cyclical?",
-   "cyclical industry meaning"
-  ],
-  [
-   "B85",
-   "What makes an industry cyclical?",
-   "what is a cyclical sector"
-  ],
-  [
-   "B85",
-   "What makes an industry cyclical?",
-   "cyclical stocks meaning"
-  ],
-  [
-   "B85",
-   "What makes an industry cyclical?",
    "why are metals cyclical"
   ],
   [
@@ -5371,11 +5012,6 @@
    "B85",
    "What makes an industry cyclical?",
    "what makes a business cyclical"
-  ],
-  [
-   "B85",
-   "What makes an industry cyclical?",
-   "cyclical business meaning"
   ],
   [
    "B85",
@@ -5484,18 +5120,8 @@
   ],
   [
    "B85",
-   "Why is copper called a barometer of the economy, and what is it signalling?",
-   "copper price meaning for economy"
-  ],
-  [
-   "B85",
    "What drives the gold-silver ratio, and where is it now?",
    "gold silver ratio"
-  ],
-  [
-   "B85",
-   "What drives the gold-silver ratio, and where is it now?",
-   "gold to silver ratio meaning"
   ],
   [
    "B85",
@@ -5511,16 +5137,6 @@
    "B85",
    "What drives the gold-silver ratio, and where is it now?",
    "how to calculate gold silver ratio"
-  ],
-  [
-   "B85",
-   "What drives the gold-silver ratio, and where is it now?",
-   "high gold silver ratio meaning"
-  ],
-  [
-   "B85",
-   "What drives the gold-silver ratio, and where is it now?",
-   "low gold silver ratio meaning"
   ],
   [
    "B85",
@@ -5590,11 +5206,6 @@
   [
    "B85",
    "How do Chinese steel exports affect Indian steel prices and companies?",
-   "steel safeguard duty meaning"
-  ],
-  [
-   "B85",
-   "How do Chinese steel exports affect Indian steel prices and companies?",
    "indian steel margins china"
   ],
   [
@@ -5641,11 +5252,6 @@
    "B85",
    "What does the energy transition mean for commodity demand?",
    "which metals gain from clean energy"
-  ],
-  [
-   "B85",
-   "What does the energy transition mean for commodity demand?",
-   "energy transition meaning"
   ],
   [
    "B85",
@@ -6095,32 +5701,12 @@
   [
    "B87",
    "Why is a rise in rupees per dollar a fall in the rupee?",
-   "rupees per dollar rising meaning"
-  ],
-  [
-   "B87",
-   "Why is a rise in rupees per dollar a fall in the rupee?",
-   "usd inr going up meaning"
-  ],
-  [
-   "B87",
-   "Why is a rise in rupees per dollar a fall in the rupee?",
    "why is a higher dollar rate bad for rupee"
   ],
   [
    "B87",
    "Why is a rise in rupees per dollar a fall in the rupee?",
-   "more rupees per dollar meaning"
-  ],
-  [
-   "B87",
-   "Why is a rise in rupees per dollar a fall in the rupee?",
    "dollar rate rise and rupee"
-  ],
-  [
-   "B87",
-   "What is the impossible trinity in international economics?",
-   "trilemma meaning"
   ],
   [
    "B87",
@@ -6165,17 +5751,7 @@
   [
    "B87",
    "What is the impossible trinity in international economics?",
-   "what is the policy trilemma"
-  ],
-  [
-   "B87",
-   "What is the impossible trinity in international economics?",
    "impossible trinity explained"
-  ],
-  [
-   "B87",
-   "What is the dollar index (DXY), and why is it rising?",
-   "dollar index meaning"
   ],
   [
    "B87",
@@ -6186,11 +5762,6 @@
    "B87",
    "What is the dollar index (DXY), and why is it rising?",
    "why dxy rises"
-  ],
-  [
-   "B87",
-   "What is the dollar index (DXY), and why is it rising?",
-   "what is dxy"
   ],
   [
    "B87",
@@ -6210,27 +5781,12 @@
   [
    "B87",
    "What is the dollar index (DXY), and why is it rising?",
-   "what does a rising dollar index mean"
-  ],
-  [
-   "B87",
-   "What is the dollar index (DXY), and why is it rising?",
    "dollar index basket"
   ],
   [
    "B87",
    "What is the dollar index (DXY), and why is it rising?",
-   "dxy index meaning"
-  ],
-  [
-   "B87",
-   "What is the dollar index (DXY), and why is it rising?",
    "dollar index six currencies"
-  ],
-  [
-   "B87",
-   "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
-   "forward premium meaning"
   ],
   [
    "B87",
@@ -6250,17 +5806,7 @@
   [
    "B87",
    "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
-   "what is a currency forward"
-  ],
-  [
-   "B87",
-   "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
    "forward premium and interest rate difference"
-  ],
-  [
-   "B87",
-   "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
-   "dollar forward rate meaning"
   ],
   [
    "B87",
@@ -6276,11 +5822,6 @@
    "B87",
    "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
    "forward contract rupee"
-  ],
-  [
-   "B87",
-   "What is the forward premium on dollar-rupee, and what does it cost to hedge?",
-   "annualised forward premium meaning"
   ],
   [
    "B87",
@@ -6310,11 +5851,6 @@
   [
    "B87",
    "How do currency futures on NSE work?",
-   "what is a usd inr future"
-  ],
-  [
-   "B87",
-   "How do currency futures on NSE work?",
    "currency futures settlement"
   ],
   [
@@ -6339,16 +5875,6 @@
   ],
   [
    "B87",
-   "How do currency futures on NSE work?",
-   "what is a currency derivative"
-  ],
-  [
-   "B87",
-   "What is a central bank digital currency, and how does the e-rupee work?",
-   "digital rupee meaning"
-  ],
-  [
-   "B87",
    "What is a central bank digital currency, and how does the e-rupee work?",
    "rbi digital currency"
   ],
@@ -6366,11 +5892,6 @@
    "B87",
    "What is a central bank digital currency, and how does the e-rupee work?",
    "is the digital rupee legal tender"
-  ],
-  [
-   "B87",
-   "How does global liquidity affect Indian stocks?",
-   "global liquidity meaning"
   ],
   [
    "B87",
@@ -6435,11 +5956,6 @@
   [
    "B87",
    "Does the RBI intervene in the currency market, and how can you tell?",
-   "rbi intervention meaning"
-  ],
-  [
-   "B87",
-   "Does the RBI intervene in the currency market, and how can you tell?",
    "why rbi sells dollars"
   ],
   [
@@ -6451,11 +5967,6 @@
    "B87",
    "Does the RBI intervene in the currency market, and how can you tell?",
    "how rbi manages exchange rate"
-  ],
-  [
-   "B87",
-   "What is the carry trade, and why does it unwind suddenly?",
-   "what is carry trade"
   ],
   [
    "B87",
@@ -6486,11 +5997,6 @@
    "B87",
    "What is the carry trade, and why does it unwind suddenly?",
    "how carry trade works"
-  ],
-  [
-   "B87",
-   "What is the carry trade, and why does it unwind suddenly?",
-   "carry trade unwind meaning"
   ],
   [
    "B87",
@@ -6705,11 +6211,6 @@
   [
    "B90",
    "What is compounding, explained with a simple example?",
-   "compound interest meaning"
-  ],
-  [
-   "B90",
-   "What is compounding, explained with a simple example?",
    "power of compounding"
   ],
   [
@@ -6731,11 +6232,6 @@
    "B90",
    "What is compounding, explained with a simple example?",
    "compounding formula"
-  ],
-  [
-   "B90",
-   "What is compounding, explained with a simple example?",
-   "what is compound interest"
   ],
   [
    "B90",
@@ -6766,16 +6262,6 @@
    "B90",
    "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?",
    "how to calculate cagr"
-  ],
-  [
-   "B90",
-   "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?",
-   "cagr meaning"
-  ],
-  [
-   "B90",
-   "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?",
-   "cagr meaning in simple words"
   ],
   [
    "B90",
@@ -6880,32 +6366,12 @@
   [
    "B90",
    "What is the present value of ₹10 lakh received in 10 years at 7%?",
-   "present value meaning in finance"
-  ],
-  [
-   "B90",
-   "What is the present value of ₹10 lakh received in 10 years at 7%?",
-   "what is 10 lakh in 10 years worth"
-  ],
-  [
-   "B90",
-   "What is the present value of ₹10 lakh received in 10 years at 7%?",
    "present value 10 lakh 7%"
   ],
   [
    "B90",
    "What is the present value of ₹10 lakh received in 10 years at 7%?",
-   "present value meaning"
-  ],
-  [
-   "B90",
-   "What is the present value of ₹10 lakh received in 10 years at 7%?",
    "value of future money in present terms"
-  ],
-  [
-   "B90",
-   "Use the rule of 72: how long does money take to double at 9%?",
-   "rule of 72 meaning"
   ],
   [
    "B90",
@@ -7010,11 +6476,6 @@
   [
    "B90",
    "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?",
-   "no cost emi meaning"
-  ],
-  [
-   "B90",
-   "What is the true interest rate on a \"no-cost EMI\" or credit card instalment?",
    "credit card emi interest"
   ],
   [
@@ -7061,11 +6522,6 @@
    "B90",
    "What is the real return if my fund earned 12% and inflation was 6%?",
    "inflation adjusted return"
-  ],
-  [
-   "B90",
-   "What is the real return if my fund earned 12% and inflation was 6%?",
-   "real return meaning"
   ],
   [
    "B90",
@@ -7315,11 +6771,6 @@
   [
    "B90",
    "What is inflation, and why does it eat into savings?",
-   "what is inflation in simple words"
-  ],
-  [
-   "B90",
-   "What is inflation, and why does it eat into savings?",
    "inflation eating savings"
   ],
   [
@@ -7365,11 +6816,6 @@
   [
    "B90",
    "What is a credit score, and why does it matter?",
-   "what is a good credit score"
-  ],
-  [
-   "B90",
-   "What is a credit score, and why does it matter?",
    "how lenders use credit score"
   ],
   [
@@ -7396,16 +6842,6 @@
    "B90",
    "How is inflation measured in India?",
    "how cpi is calculated"
-  ],
-  [
-   "B90",
-   "How is inflation measured in India?",
-   "what is cpi"
-  ],
-  [
-   "B90",
-   "How is inflation measured in India?",
-   "cpi inflation meaning"
   ],
   [
    "B90",
@@ -7450,32 +6886,12 @@
   [
    "B91",
    "What is a mutual fund, and how is it different from buying stocks directly?",
-   "what is a fund unit"
-  ],
-  [
-   "B91",
-   "What is a mutual fund, and how is it different from buying stocks directly?",
    "how do mutual funds pool money"
   ],
   [
    "B91",
    "What is the difference between direct and regular plans?",
    "direct vs regular mf"
-  ],
-  [
-   "B91",
-   "What is the difference between direct and regular plans?",
-   "what is a direct plan"
-  ],
-  [
-   "B91",
-   "What is the difference between direct and regular plans?",
-   "what is a regular plan"
-  ],
-  [
-   "B91",
-   "What is the difference between direct and regular plans?",
-   "regular plan meaning"
   ],
   [
    "B91",
@@ -7540,11 +6956,6 @@
   [
    "B91",
    "What is NAV, and does a low NAV make a fund cheap?",
-   "what is net asset value of a fund"
-  ],
-  [
-   "B91",
-   "What is NAV, and does a low NAV make a fund cheap?",
    "how often is nav calculated"
   ],
   [
@@ -7561,11 +6972,6 @@
    "B91",
    "What is the difference between growth and IDCW options?",
    "idcw full form"
-  ],
-  [
-   "B91",
-   "What is the difference between growth and IDCW options?",
-   "what is idcw in mutual fund"
   ],
   [
    "B91",
@@ -7605,16 +7011,6 @@
   [
    "B91",
    "What is the difference between point-to-point and rolling returns?",
-   "what are rolling returns"
-  ],
-  [
-   "B91",
-   "What is the difference between point-to-point and rolling returns?",
-   "point to point return meaning"
-  ],
-  [
-   "B91",
-   "What is the difference between point-to-point and rolling returns?",
    "what does point-to-point return show"
   ],
   [
@@ -7635,11 +7031,6 @@
   [
    "B91",
    "What does the riskometer mean?",
-   "what is riskometer"
-  ],
-  [
-   "B91",
-   "What does the riskometer mean?",
    "riskometer levels"
   ],
   [
@@ -7650,17 +7041,7 @@
   [
    "B91",
    "What does the riskometer mean?",
-   "what does low to moderate risk mean"
-  ],
-  [
-   "B91",
-   "What does the riskometer mean?",
    "who decides the riskometer level"
-  ],
-  [
-   "B91",
-   "What does the riskometer mean?",
-   "highest riskometer level meaning"
   ],
   [
    "B91",
@@ -7729,11 +7110,6 @@
   ],
   [
    "B91",
-   "SIP or lump sum: which works better when markets are high?",
-   "lump sum investment at peak meaning"
-  ],
-  [
-   "B91",
    "Am I over-concentrated if one stock is 30% of my portfolio?",
    "one stock 30% of portfolio"
   ],
@@ -7746,11 +7122,6 @@
    "B91",
    "Am I over-concentrated if one stock is 30% of my portfolio?",
    "how much in one share is too much"
-  ],
-  [
-   "B91",
-   "Am I over-concentrated if one stock is 30% of my portfolio?",
-   "what is over-concentration in stocks"
   ],
   [
    "B91",
@@ -7770,32 +7141,12 @@
   [
    "B91",
    "Am I over-concentrated if one stock is 30% of my portfolio?",
-   "over concentrated portfolio meaning"
-  ],
-  [
-   "B91",
-   "Am I over-concentrated if one stock is 30% of my portfolio?",
    "is a 30% single stock weight safe"
   ],
   [
    "B91",
    "What are the core-and-satellite and bucket approaches to building a portfolio?",
    "core satellite strategy"
-  ],
-  [
-   "B91",
-   "What are the core-and-satellite and bucket approaches to building a portfolio?",
-   "bucket strategy meaning"
-  ],
-  [
-   "B91",
-   "What are the core-and-satellite and bucket approaches to building a portfolio?",
-   "what is a core portfolio"
-  ],
-  [
-   "B91",
-   "What are the core-and-satellite and bucket approaches to building a portfolio?",
-   "what are satellite funds"
   ],
   [
    "B91",
@@ -7870,11 +7221,6 @@
   [
    "B91",
    "What is a 60/40 portfolio, and how has it performed over time?",
-   "what is 60 40 portfolio"
-  ],
-  [
-   "B91",
-   "What is a 60/40 portfolio, and how has it performed over time?",
    "60/40 rule investing"
   ],
   [
@@ -7919,26 +7265,6 @@
   ],
   [
    "B91",
-   "What is a 60/40 portfolio, and how has it performed over time?",
-   "60/40 asset allocation meaning"
-  ],
-  [
-   "B91",
-   "What is a 60/40 portfolio, and how has it performed over time?",
-   "what is a 60 40 split"
-  ],
-  [
-   "B91",
-   "How correlated are Indian stocks with US stocks, gold and bonds?",
-   "what is correlation in investing"
-  ],
-  [
-   "B91",
-   "How correlated are Indian stocks with US stocks, gold and bonds?",
-   "correlation meaning in stocks"
-  ],
-  [
-   "B91",
    "How correlated are Indian stocks with US stocks, gold and bonds?",
    "sensex vs us market correlation"
   ],
@@ -7951,16 +7277,6 @@
    "B91",
    "How correlated are Indian stocks with US stocks, gold and bonds?",
    "correlation of gold with sensex"
-  ],
-  [
-   "B91",
-   "How correlated are Indian stocks with US stocks, gold and bonds?",
-   "what does a correlation of zero mean"
-  ],
-  [
-   "B91",
-   "What are factor exposures (value, momentum, size, quality) in my portfolio?",
-   "momentum factor meaning"
   ],
   [
    "B91",
@@ -7985,27 +7301,12 @@
   [
    "B91",
    "What are factor exposures (value, momentum, size, quality) in my portfolio?",
-   "what are investment factors"
-  ],
-  [
-   "B91",
-   "What are factor exposures (value, momentum, size, quality) in my portfolio?",
    "factor exposure explained simply"
-  ],
-  [
-   "B91",
-   "What are factor exposures (value, momentum, size, quality) in my portfolio?",
-   "what does value investing factor mean"
   ],
   [
    "B91",
    "How often should I rebalance, and what does it cost in tax?",
    "how often to rebalance"
-  ],
-  [
-   "B91",
-   "How often should I rebalance, and what does it cost in tax?",
-   "rebalancing meaning"
   ],
   [
    "B91",
@@ -8016,11 +7317,6 @@
    "B91",
    "How often should I rebalance, and what does it cost in tax?",
    "is rebalancing taxable"
-  ],
-  [
-   "B91",
-   "How often should I rebalance, and what does it cost in tax?",
-   "what is rebalancing a portfolio"
   ],
   [
    "B91",
@@ -8041,16 +7337,6 @@
    "B91",
    "How often should I rebalance, and what does it cost in tax?",
    "rebalance once a year?"
-  ],
-  [
-   "B91",
-   "How often should I rebalance, and what does it cost in tax?",
-   "what is a rebalancing band"
-  ],
-  [
-   "B91",
-   "How often should I rebalance, and what does it cost in tax?",
-   "calendar rebalancing meaning"
   ],
   [
    "B91",
@@ -8155,17 +7441,7 @@
   [
    "B91",
    "What is a fixed deposit, and how is it different from a debt fund?",
-   "fixed deposit meaning"
-  ],
-  [
-   "B91",
-   "What is a fixed deposit, and how is it different from a debt fund?",
    "debt fund vs fixed deposit difference"
-  ],
-  [
-   "B91",
-   "What is a fixed deposit, and how is it different from a debt fund?",
-   "what is a bank fixed deposit"
   ],
   [
    "B91",
@@ -8175,37 +7451,12 @@
   [
    "B91",
    "What is a SIP?",
-   "what is sip investment"
-  ],
-  [
-   "B91",
-   "What is a SIP?",
-   "what is a monthly sip"
-  ],
-  [
-   "B91",
-   "What is a SIP?",
-   "systematic investment plan meaning"
-  ],
-  [
-   "B91",
-   "What is a SIP?",
    "is sip automatic"
   ],
   [
    "B91",
    "What is a SIP?",
-   "what is sip in share market"
-  ],
-  [
-   "B91",
-   "What is a SIP?",
    "what does a sip do"
-  ],
-  [
-   "B91",
-   "What is a SIP?",
-   "sip auto debit meaning"
   ],
   [
    "B91",
@@ -8264,11 +7515,6 @@
   ],
   [
    "B91",
-   "What happens to my mutual fund if the fund house shuts down?",
-   "mutual fund amc wound up meaning"
-  ],
-  [
-   "B91",
    "What is the lock-in for ELSS funds?",
    "elss lock in period"
   ],
@@ -8291,36 +7537,6 @@
    "B91",
    "What is the lock-in for ELSS funds?",
    "can i redeem elss early"
-  ],
-  [
-   "B91",
-   "What is the lock-in for ELSS funds?",
-   "elss lock in years"
-  ],
-  [
-   "B91",
-   "What is the lock-in for ELSS funds?",
-   "equity linked savings scheme lock in"
-  ],
-  [
-   "B91",
-   "What is the lock-in for ELSS funds?",
-   "when can i withdraw elss"
-  ],
-  [
-   "B91",
-   "What is the lock-in for ELSS funds?",
-   "elss under old tax regime"
-  ],
-  [
-   "B91",
-   "What is the lock-in for ELSS funds?",
-   "elss lock in rules"
-  ],
-  [
-   "B91",
-   "What is the lock-in for ELSS funds?",
-   "when does elss lock in end"
   ],
   [
    "B91",
@@ -8361,11 +7577,6 @@
    "B91",
    "How do I choose a mutual fund, and what should I compare?",
    "does expense ratio matter when choosing a fund"
-  ],
-  [
-   "B91",
-   "How do I choose a mutual fund, and what should I compare?",
-   "mutual fund category and riskometer meaning"
   ],
   [
    "B91",
@@ -8491,26 +7702,6 @@
    "B91",
    "How many mutual fund folios are there in India?",
    "total folios in india"
-  ],
-  [
-   "B91",
-   "How many mutual fund folios are there in India?",
-   "what is a folio"
-  ],
-  [
-   "B91",
-   "How many mutual fund folios are there in India?",
-   "folio meaning mutual fund"
-  ],
-  [
-   "B91",
-   "How many mutual fund folios are there in India?",
-   "folio number meaning"
-  ],
-  [
-   "B91",
-   "How many mutual fund folios are there in India?",
-   "how many folios in equity funds"
   ],
   [
    "B91",
@@ -8650,31 +7841,6 @@
   [
    "B91",
    "What is the difference between active and passive funds?",
-   "what is an active fund"
-  ],
-  [
-   "B91",
-   "What is the difference between active and passive funds?",
-   "active fund meaning"
-  ],
-  [
-   "B91",
-   "What is the difference between active and passive funds?",
-   "passive fund meaning"
-  ],
-  [
-   "B91",
-   "What is the difference between active and passive funds?",
-   "what is passive investing"
-  ],
-  [
-   "B91",
-   "What is the difference between active and passive funds?",
-   "what is active investing"
-  ],
-  [
-   "B91",
-   "What is the difference between active and passive funds?",
    "index fund vs active fund"
   ],
   [
@@ -8691,11 +7857,6 @@
    "B91",
    "What is the difference between active and passive funds?",
    "active fund vs index fund difference"
-  ],
-  [
-   "B91",
-   "What is the difference between active and passive funds?",
-   "passive mutual fund meaning"
   ],
   [
    "B91",
@@ -8805,26 +7966,6 @@
   [
    "B91",
    "What are STP and SWP in mutual funds?",
-   "stp meaning"
-  ],
-  [
-   "B91",
-   "What are STP and SWP in mutual funds?",
-   "swp meaning"
-  ],
-  [
-   "B91",
-   "What are STP and SWP in mutual funds?",
-   "what is stp"
-  ],
-  [
-   "B91",
-   "What are STP and SWP in mutual funds?",
-   "what is swp"
-  ],
-  [
-   "B91",
-   "What are STP and SWP in mutual funds?",
    "stp vs swp"
   ],
   [
@@ -8841,11 +7982,6 @@
    "B91",
    "What are STP and SWP in mutual funds?",
    "how does swp work"
-  ],
-  [
-   "B91",
-   "What are STP and SWP in mutual funds?",
-   "what is a systematic transfer plan"
   ],
   [
    "B91",
@@ -9014,16 +8150,6 @@
   ],
   [
    "B91",
-   "Why is my mutual fund falling when the market is rising?",
-   "why fund and index move differently"
-  ],
-  [
-   "B91",
-   "Why is my mutual fund falling when the market is rising?",
-   "my fund fell when market went up"
-  ],
-  [
-   "B91",
    "Why does my SIP show a loss?",
    "sip in loss"
   ],
@@ -9074,26 +8200,6 @@
   ],
   [
    "B91",
-   "Why does my SIP show a loss?",
-   "why is my sip down"
-  ],
-  [
-   "B91",
-   "Why does my SIP show a loss?",
-   "sip losing money"
-  ],
-  [
-   "B91",
-   "What are multi cap and flexi cap funds?",
-   "multi cap fund meaning"
-  ],
-  [
-   "B91",
-   "What are multi cap and flexi cap funds?",
-   "what is flexi cap"
-  ],
-  [
-   "B91",
    "What are multi cap and flexi cap funds?",
    "multicap vs flexicap"
   ],
@@ -9130,21 +8236,6 @@
   [
    "B91",
    "What do large cap, mid cap and smaller company mutual funds invest in?",
-   "large cap fund meaning"
-  ],
-  [
-   "B91",
-   "What do large cap, mid cap and smaller company mutual funds invest in?",
-   "mid cap fund meaning"
-  ],
-  [
-   "B91",
-   "What do large cap, mid cap and smaller company mutual funds invest in?",
-   "what is a large cap mutual fund"
-  ],
-  [
-   "B91",
-   "What do large cap, mid cap and smaller company mutual funds invest in?",
    "what do small cap funds own"
   ],
   [
@@ -9170,22 +8261,7 @@
   [
    "B91",
    "What do large cap, mid cap and smaller company mutual funds invest in?",
-   "what is a small cap company fund"
-  ],
-  [
-   "B91",
-   "What do large cap, mid cap and smaller company mutual funds invest in?",
    "large mid small cap funds explained"
-  ],
-  [
-   "B91",
-   "What is a balanced advantage fund?",
-   "balanced advantage fund in simple words meaning"
-  ],
-  [
-   "B91",
-   "What is a balanced advantage fund?",
-   "dynamic asset allocation fund meaning"
   ],
   [
    "B91",
@@ -9215,16 +8291,6 @@
   [
    "B91",
    "How are ETFs different from mutual funds?",
-   "what is an etf"
-  ],
-  [
-   "B91",
-   "How are ETFs different from mutual funds?",
-   "etf meaning"
-  ],
-  [
-   "B91",
-   "How are ETFs different from mutual funds?",
    "etf vs mutual fund difference"
   ],
   [
@@ -9236,11 +8302,6 @@
    "B91",
    "How are ETFs different from mutual funds?",
    "mutual fund vs etf price"
-  ],
-  [
-   "B91",
-   "How are ETFs different from mutual funds?",
-   "etf meaning in stock market"
   ],
   [
    "B91",
@@ -9300,32 +8361,12 @@
   [
    "B91",
    "What is an international fund?",
-   "overseas mutual fund meaning"
-  ],
-  [
-   "B91",
-   "What is an international fund?",
    "international fund in india"
   ],
   [
    "B91",
    "What is an international fund?",
-   "global fund meaning"
-  ],
-  [
-   "B91",
-   "What is an international fund?",
-   "foreign fund meaning"
-  ],
-  [
-   "B91",
-   "What is an international fund?",
    "how do international funds work"
-  ],
-  [
-   "B91",
-   "What is an international fund?",
-   "what is a foreign shares fund"
   ],
   [
    "B91",
@@ -9340,27 +8381,12 @@
   [
    "B91",
    "Can I top up or step up a systematic investment plan?",
-   "step up sip meaning"
-  ],
-  [
-   "B91",
-   "Can I top up or step up a systematic investment plan?",
-   "sip top up meaning"
-  ],
-  [
-   "B91",
-   "Can I top up or step up a systematic investment plan?",
    "how to increase sip amount"
   ],
   [
    "B91",
    "Can I top up or step up a systematic investment plan?",
    "can i add a second sip in the same fund"
-  ],
-  [
-   "B91",
-   "Can I top up or step up a systematic investment plan?",
-   "what is a top up sip"
   ],
   [
    "B91",
@@ -9410,11 +8436,6 @@
   [
    "B91",
    "What do alpha, beta and standard deviation say about a fund?",
-   "alpha meaning"
-  ],
-  [
-   "B91",
-   "What do alpha, beta and standard deviation say about a fund?",
    "alpha and beta explained"
   ],
   [
@@ -9429,23 +8450,8 @@
   ],
   [
    "B91",
-   "What do alpha, beta and standard deviation say about a fund?",
-   "standard deviation of returns meaning"
-  ],
-  [
-   "B91",
-   "What is an NFO in mutual funds?",
-   "what is nfo"
-  ],
-  [
-   "B91",
    "What is an NFO in mutual funds?",
    "nfo full form"
-  ],
-  [
-   "B91",
-   "What is an NFO in mutual funds?",
-   "nfo unit price meaning"
   ],
   [
    "B91",
@@ -9456,11 +8462,6 @@
    "B91",
    "What is an NFO in mutual funds?",
    "how to invest in an nfo"
-  ],
-  [
-   "B91",
-   "What is an NFO in mutual funds?",
-   "new fund offer meaning"
   ],
   [
    "B91",
@@ -9476,11 +8477,6 @@
    "B91",
    "What is an NFO in mutual funds?",
    "is an nfo a good deal because it is cheap"
-  ],
-  [
-   "B91",
-   "What is an NFO in mutual funds?",
-   "new mutual fund launch meaning"
   ],
   [
    "B91",
@@ -9564,48 +8560,43 @@
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "ppf vs elss difference"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
-   "what is ppf"
-  ],
-  [
-   "B91",
-   "How is PPF different from ELSS?",
-   "ppf meaning"
-  ],
-  [
-   "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "elss vs ppf"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "is ppf safer than elss"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "ppf interest vs elss returns"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
+   "How is PPF different from a tax-saving mutual fund?",
    "does ppf rate change"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
-   "ppf or elss lock in"
+   "How is PPF different from a tax-saving mutual fund?",
+   "which is riskier ppf or elss"
   ],
   [
    "B91",
-   "How is PPF different from ELSS?",
-   "which is riskier ppf or elss"
+   "How is PPF different from a tax-saving mutual fund?",
+   "is ppf a mutual fund"
+  ],
+  [
+   "B91",
+   "How is PPF different from a tax-saving mutual fund?",
+   "ppf vs elss tax saving"
   ],
   [
    "B91",
@@ -9745,11 +8736,6 @@
   [
    "B92",
    "If yields fall 1%, how much does a bond with a duration of 7 years gain?",
-   "modified duration 7 meaning price change"
-  ],
-  [
-   "B92",
-   "If yields fall 1%, how much does a bond with a duration of 7 years gain?",
    "how do i estimate bond gain from duration"
   ],
   [
@@ -9795,11 +8781,6 @@
   [
    "B92",
    "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?",
-   "yield to maturity bond at 98 meaning"
-  ],
-  [
-   "B92",
-   "What is the yield to maturity of a bond priced at 98 with a 7% coupon and 5 years left?",
    "what yield do i get on a bond priced at 98 with 7% coupon"
   ],
   [
@@ -9835,11 +8816,6 @@
   [
    "B92",
    "What does a credit rating downgrade from AA to A mean for a bond?",
-   "aa to a rating cut meaning"
-  ],
-  [
-   "B92",
-   "What does a credit rating downgrade from AA to A mean for a bond?",
    "what if my bond is downgraded"
   ],
   [
@@ -9865,11 +8841,6 @@
   [
    "B92",
    "What does a credit rating downgrade from AA to A mean for a bond?",
-   "credit rating cut on bond meaning"
-  ],
-  [
-   "B92",
-   "What does a credit rating downgrade from AA to A mean for a bond?",
    "does a downgrade mean the issuer will default"
   ],
   [
@@ -9886,11 +8857,6 @@
    "B92",
    "What does a credit rating downgrade from AA to A mean for a bond?",
    "bond rating lowered from aa to a"
-  ],
-  [
-   "B92",
-   "What are target maturity funds, and how do they reduce interest-rate risk?",
-   "target maturity fund meaning"
   ],
   [
    "B92",
@@ -9936,11 +8902,6 @@
    "B92",
    "What are target maturity funds, and how do they reduce interest-rate risk?",
    "target maturity funds explained simply"
-  ],
-  [
-   "B92",
-   "What are target maturity funds, and how do they reduce interest-rate risk?",
-   "fixed maturity date debt fund meaning"
   ],
   [
    "B92",
@@ -9991,11 +8952,6 @@
    "B92",
    "Why do bond prices fall when yields rise?",
    "why do bonds lose value when rates go up"
-  ],
-  [
-   "B92",
-   "Why do bond prices fall when yields rise?",
-   "rising yields falling bond prices meaning"
   ],
   [
    "B92",
@@ -10065,27 +9021,12 @@
   [
    "B92",
    "How do perpetual bonds (AT1) work, and what happened in past write-downs?",
-   "at1 bonds meaning"
-  ],
-  [
-   "B92",
-   "How do perpetual bonds (AT1) work, and what happened in past write-downs?",
    "how do at1 bonds work"
   ],
   [
    "B92",
    "How do perpetual bonds (AT1) work, and what happened in past write-downs?",
    "perpetual bonds explained"
-  ],
-  [
-   "B92",
-   "How do perpetual bonds (AT1) work, and what happened in past write-downs?",
-   "what is an at1 bond"
-  ],
-  [
-   "B92",
-   "How do perpetual bonds (AT1) work, and what happened in past write-downs?",
-   "at1 bond write down meaning"
   ],
   [
    "B92",
@@ -10115,11 +9056,6 @@
   [
    "B92",
    "What are invoice-discounting platforms, and what risks do they carry?",
-   "invoice discounting meaning"
-  ],
-  [
-   "B92",
-   "What are invoice-discounting platforms, and what risks do they carry?",
    "how do invoice discounting platforms work"
   ],
   [
@@ -10131,11 +9067,6 @@
    "B92",
    "What are invoice-discounting platforms, and what risks do they carry?",
    "is invoice discounting safe"
-  ],
-  [
-   "B92",
-   "What are invoice-discounting platforms, and what risks do they carry?",
-   "what is invoice discounting in india"
   ],
   [
    "B92",
@@ -10175,27 +9106,12 @@
   [
    "B92",
    "What is the term premium, and why does it matter now?",
-   "term premium meaning"
-  ],
-  [
-   "B92",
-   "What is the term premium, and why does it matter now?",
-   "what is term premium in bonds"
-  ],
-  [
-   "B92",
-   "What is the term premium, and why does it matter now?",
    "why does term premium matter"
   ],
   [
    "B92",
    "What is the term premium, and why does it matter now?",
    "how does term premium affect long bond yields"
-  ],
-  [
-   "B92",
-   "What is the term premium, and why does it matter now?",
-   "what is the bond term premium"
   ],
   [
    "B92",
@@ -10211,11 +9127,6 @@
    "B92",
    "What is the term premium, and why does it matter now?",
    "what drives the term premium"
-  ],
-  [
-   "B92",
-   "What is the term premium, and why does it matter now?",
-   "term premium simple meaning"
   ],
   [
    "B92",
@@ -10385,22 +9296,12 @@
   [
    "B92",
    "What does an inverted yield curve mean?",
-   "what is an inverted yield curve"
-  ],
-  [
-   "B92",
-   "What does an inverted yield curve mean?",
    "why does the yield curve invert"
   ],
   [
    "B92",
    "What does an inverted yield curve mean?",
    "what happens when the yield curve inverts"
-  ],
-  [
-   "B92",
-   "What does an inverted yield curve mean?",
-   "short term yields higher than long term meaning"
   ],
   [
    "B92",
@@ -10420,32 +9321,7 @@
   [
    "B92",
    "What does an inverted yield curve mean?",
-   "yield curve inverted what does it mean"
-  ],
-  [
-   "B92",
-   "What does an inverted yield curve mean?",
-   "negative yield curve meaning"
-  ],
-  [
-   "B92",
-   "What does an inverted yield curve mean?",
    "why is an inverted curve a warning"
-  ],
-  [
-   "B92",
-   "What does an inverted yield curve mean?",
-   "inverted g-sec yield curve meaning"
-  ],
-  [
-   "B92",
-   "What does an inverted yield curve mean?",
-   "yield curve upside down meaning"
-  ],
-  [
-   "B92",
-   "What is the coupon of a bond?",
-   "what is coupon rate"
   ],
   [
    "B92",
@@ -10470,17 +9346,7 @@
   [
    "B92",
    "What is the coupon of a bond?",
-   "what is coupon payment"
-  ],
-  [
-   "B92",
-   "What is the coupon of a bond?",
    "how is the coupon of a bond paid"
-  ],
-  [
-   "B92",
-   "What is the coupon of a bond?",
-   "coupon in a g-sec meaning"
   ],
   [
    "B92",
@@ -10495,17 +9361,7 @@
   [
    "B92",
    "What is the coupon of a bond?",
-   "fixed coupon bond meaning"
-  ],
-  [
-   "B92",
-   "What is the coupon of a bond?",
    "bond coupon vs price"
-  ],
-  [
-   "B92",
-   "What is modified duration in a debt fund?",
-   "modified duration meaning"
   ],
   [
    "B92",
@@ -10540,11 +9396,6 @@
   [
    "B92",
    "What is modified duration in a debt fund?",
-   "higher modified duration means"
-  ],
-  [
-   "B92",
-   "What is modified duration in a debt fund?",
    "how does modified duration affect returns"
   ],
   [
@@ -10556,11 +9407,6 @@
    "B92",
    "What is modified duration in a debt fund?",
    "why does modified duration matter in debt funds"
-  ],
-  [
-   "B92",
-   "What is modified duration in a debt fund?",
-   "debt fund duration meaning"
   ],
   [
    "B92",
@@ -10620,16 +9466,6 @@
   [
    "B92",
    "What is a corporate FD (fixed deposit)?",
-   "company fixed deposit meaning"
-  ],
-  [
-   "B92",
-   "What is a corporate FD (fixed deposit)?",
-   "what is a company fd"
-  ],
-  [
-   "B92",
-   "What is a corporate FD (fixed deposit)?",
    "how does a corporate fd work"
   ],
   [
@@ -10651,11 +9487,6 @@
    "B92",
    "What is a corporate FD (fixed deposit)?",
    "corporate fixed deposit explained"
-  ],
-  [
-   "B92",
-   "What is a corporate FD (fixed deposit)?",
-   "fixed deposit with a company meaning"
   ],
   [
    "B92",
@@ -10798,11 +9629,6 @@
    "why choose govt bonds"
   ],
   [
-   "B92",
-   "Why do people invest in government bonds?",
-   "what is the point of government bonds"
-  ],
-  [
    "B93",
    "How do I apply for an IPO through UPI, and how is allotment decided?",
    "ipo upi apply process"
@@ -10840,32 +9666,12 @@
   [
    "B93",
    "How do I apply for an IPO through UPI, and how is allotment decided?",
-   "asba ipo application meaning"
-  ],
-  [
-   "B93",
-   "How do I apply for an IPO through UPI, and how is allotment decided?",
    "how do i increase my chance of ipo allotment"
   ],
   [
    "B93",
    "What is an open offer, and when must an acquirer make one in India?",
-   "what is an open offer in shares"
-  ],
-  [
-   "B93",
-   "What is an open offer, and when must an acquirer make one in India?",
-   "open offer for shareholders meaning"
-  ],
-  [
-   "B93",
-   "What is an open offer, and when must an acquirer make one in India?",
    "when does an open offer get triggered"
-  ],
-  [
-   "B93",
-   "What is an open offer, and when must an acquirer make one in India?",
-   "what is takeover open offer"
   ],
   [
    "B93",
@@ -10910,17 +9716,7 @@
   [
    "B93",
    "What happens to my shares if the company delists?",
-   "what is delisting of a company"
-  ],
-  [
-   "B93",
-   "What happens to my shares if the company delists?",
    "what happens to my demat shares on delisting"
-  ],
-  [
-   "B93",
-   "What happens to my shares if the company delists?",
-   "delisting offer meaning"
   ],
   [
    "B93",
@@ -10946,11 +9742,6 @@
    "B93",
    "What happens to my shares if the company delists?",
    "delisting exit option for shareholders"
-  ],
-  [
-   "B93",
-   "What is a QIP, and why do companies use it instead of a rights issue?",
-   "what is qip in share market"
   ],
   [
    "B93",
@@ -10990,11 +9781,6 @@
   [
    "B93",
    "What is a QIP, and why do companies use it instead of a rights issue?",
-   "qip issue price meaning"
-  ],
-  [
-   "B93",
-   "What is a QIP, and why do companies use it instead of a rights issue?",
    "why not a rights issue instead of qip"
   ],
   [
@@ -11020,11 +9806,6 @@
   [
    "B93",
    "What does the bonus issue or stock split mean for my holding?",
-   "bonus shares meaning in simple words"
-  ],
-  [
-   "B93",
-   "What does the bonus issue or stock split mean for my holding?",
    "what is the difference between split and bonus for me"
   ],
   [
@@ -11040,11 +9821,6 @@
   [
    "B93",
    "Why do PE-backed IPOs often see large block sales after the lock-in ends?",
-   "what is a block deal after ipo"
-  ],
-  [
-   "B93",
-   "Why do PE-backed IPOs often see large block sales after the lock-in ends?",
    "private equity exit after listing"
   ],
   [
@@ -11056,11 +9832,6 @@
    "B93",
    "Why do PE-backed IPOs often see large block sales after the lock-in ends?",
    "why do big investors exit after lock in"
-  ],
-  [
-   "B93",
-   "Why do PE-backed IPOs often see large block sales after the lock-in ends?",
-   "pe stake sale after ipo meaning"
   ],
   [
    "B93",
@@ -11091,11 +9862,6 @@
    "B93",
    "What is the minimum public shareholding rule, and who is exempt?",
    "government companies public shareholding rule"
-  ],
-  [
-   "B93",
-   "How does the buyback work, and what is the acceptance ratio likely to be?",
-   "what is buyback acceptance ratio"
   ],
   [
    "B93",
@@ -11145,16 +9911,6 @@
   [
    "B93",
    "What is T+1 settlement, and how does it affect when I get my money?",
-   "t+1 meaning share market"
-  ],
-  [
-   "B93",
-   "What is T+1 settlement, and how does it affect when I get my money?",
-   "what is t+1 in stock market"
-  ],
-  [
-   "B93",
-   "What is T+1 settlement, and how does it affect when I get my money?",
    "when are shares credited after purchase t+1"
   ],
   [
@@ -11185,11 +9941,6 @@
   [
    "B93",
    "What is the difference between a stock exchange, a broker and a depository?",
-   "what is a depository in share market"
-  ],
-  [
-   "B93",
-   "What is the difference between a stock exchange, a broker and a depository?",
    "is my broker the same as the depository"
   ],
   [
@@ -11205,17 +9956,7 @@
   [
    "B93",
    "What does the red herring prospectus say about the use of proceeds and risks?",
-   "objects of the issue meaning"
-  ],
-  [
-   "B93",
-   "What does the red herring prospectus say about the use of proceeds and risks?",
    "how do i read a red herring prospectus"
-  ],
-  [
-   "B93",
-   "What does the red herring prospectus say about the use of proceeds and risks?",
-   "risk factors in ipo meaning"
   ],
   [
    "B93",
@@ -11240,32 +9981,12 @@
   [
    "B93",
    "How do tender-offer and open-market buybacks differ, and how are they taxed now?",
-   "tender offer buyback meaning"
-  ],
-  [
-   "B93",
-   "How do tender-offer and open-market buybacks differ, and how are they taxed now?",
    "who can take part in an open market buyback"
   ],
   [
    "B93",
    "How do tender-offer and open-market buybacks differ, and how are they taxed now?",
    "tender vs open market buyback for small investors"
-  ],
-  [
-   "B93",
-   "What is the short-selling and pledge-margin framework in India?",
-   "what is short selling"
-  ],
-  [
-   "B93",
-   "What is the short-selling and pledge-margin framework in India?",
-   "naked short selling meaning"
-  ],
-  [
-   "B93",
-   "What is the short-selling and pledge-margin framework in India?",
-   "short selling meaning in india"
   ],
   [
    "B93",
@@ -11305,11 +10026,6 @@
   [
    "B93",
    "How is an IPO's price band decided?",
-   "ipo price band meaning in hindi"
-  ],
-  [
-   "B93",
-   "How is an IPO's price band decided?",
    "how is ipo price fixed"
   ],
   [
@@ -11320,17 +10036,7 @@
   [
    "B93",
    "How is an IPO's price band decided?",
-   "what is upper end of price band"
-  ],
-  [
-   "B93",
-   "How is an IPO's price band decided?",
    "how many days before issue is price band announced"
-  ],
-  [
-   "B93",
-   "How is an IPO's price band decided?",
-   "cut off price meaning ipo"
   ],
   [
    "B93",
@@ -11355,11 +10061,6 @@
   [
    "B93",
    "What is a stock buyback, and why do companies do it?",
-   "buyback meaning in share market"
-  ],
-  [
-   "B93",
-   "What is a stock buyback, and why do companies do it?",
    "is a buyback good for shareholders"
   ],
   [
@@ -11375,32 +10076,12 @@
   [
    "B93",
    "What is a stock buyback, and why do companies do it?",
-   "what is a company repurchase"
-  ],
-  [
-   "B93",
-   "What is a stock buyback, and why do companies do it?",
    "how does a buyback return cash"
   ],
   [
    "B93",
    "What is a stock buyback, and why do companies do it?",
    "buyback reason companies"
-  ],
-  [
-   "B93",
-   "What is the grey market premium in an IPO?",
-   "gmp meaning"
-  ],
-  [
-   "B93",
-   "What is the grey market premium in an IPO?",
-   "ipo grey market meaning"
-  ],
-  [
-   "B93",
-   "What is the grey market premium in an IPO?",
-   "what is grey market in ipo"
   ],
   [
    "B93",
@@ -11435,32 +10116,7 @@
   [
    "B93",
    "What is the grey market premium in an IPO?",
-   "grey market premium meaning"
-  ],
-  [
-   "B93",
-   "What is the grey market premium in an IPO?",
    "ipo gmp accurate or not"
-  ],
-  [
-   "B93",
-   "What is the grey market premium in an IPO?",
-   "gmp kya hai ipo mein"
-  ],
-  [
-   "B93",
-   "What is the record date, and what is the ex-date?",
-   "ex date meaning"
-  ],
-  [
-   "B93",
-   "What is the record date, and what is the ex-date?",
-   "record date meaning in shares"
-  ],
-  [
-   "B93",
-   "What is the record date, and what is the ex-date?",
-   "what is ex dividend"
   ],
   [
    "B93",
@@ -11471,11 +10127,6 @@
    "B93",
    "What is the record date, and what is the ex-date?",
    "what happens on ex date"
-  ],
-  [
-   "B93",
-   "What is the record date, and what is the ex-date?",
-   "ex bonus date meaning"
   ],
   [
    "B93",
@@ -11494,21 +10145,6 @@
   ],
   [
    "B93",
-   "What is the record date, and what is the ex-date?",
-   "record date rights issue meaning"
-  ],
-  [
-   "B93",
-   "What is a promoter pledge, and is there a limit?",
-   "promoter pledge meaning in hindi"
-  ],
-  [
-   "B93",
-   "What is a promoter pledge, and is there a limit?",
-   "pledged shares meaning"
-  ],
-  [
-   "B93",
    "What is a promoter pledge, and is there a limit?",
    "is promoter pledge bad"
   ],
@@ -11516,11 +10152,6 @@
    "B93",
    "What is a promoter pledge, and is there a limit?",
    "why is promoter pledge risky"
-  ],
-  [
-   "B93",
-   "What is a promoter pledge, and is there a limit?",
-   "what is pledge invocation"
   ],
   [
    "B93",
@@ -11560,11 +10191,6 @@
   [
    "B93",
    "What is the difference between a rights issue and a bonus issue?",
-   "bonus issue meaning"
-  ],
-  [
-   "B93",
-   "What is the difference between a rights issue and a bonus issue?",
    "is rights issue good"
   ],
   [
@@ -11580,37 +10206,12 @@
   [
    "B93",
    "What is the difference between a rights issue and a bonus issue?",
-   "rights issue dilution meaning"
-  ],
-  [
-   "B93",
-   "What is the difference between a rights issue and a bonus issue?",
-   "what is the renunciation of rights"
-  ],
-  [
-   "B93",
-   "What is the difference between a rights issue and a bonus issue?",
    "can i skip a rights issue"
   ],
   [
    "B93",
    "What is the difference between a rights issue and a bonus issue?",
    "rights vs bonus which brings money to company"
-  ],
-  [
-   "B93",
-   "What is the difference between a rights issue and a bonus issue?",
-   "bonus issue from reserves meaning"
-  ],
-  [
-   "B93",
-   "What is T+0 settlement?",
-   "t+0 meaning"
-  ],
-  [
-   "B93",
-   "What is T+0 settlement?",
-   "same day settlement meaning"
   ],
   [
    "B93",
@@ -11645,11 +10246,6 @@
   [
    "B93",
    "What is T+0 settlement?",
-   "t0 settlement meaning share market"
-  ],
-  [
-   "B93",
-   "What is T+0 settlement?",
    "same day settlement shares india"
   ],
   [
@@ -11665,17 +10261,7 @@
   [
    "B93",
    "What is book building in an IPO?",
-   "what is book building"
-  ],
-  [
-   "B93",
-   "What is book building in an IPO?",
    "book building process explained"
-  ],
-  [
-   "B93",
-   "What is book building in an IPO?",
-   "book built issue meaning"
   ],
   [
    "B93",
@@ -11701,11 +10287,6 @@
    "B93",
    "What is book building in an IPO?",
    "what is the cut off price in book building"
-  ],
-  [
-   "B93",
-   "What is book building in an IPO?",
-   "book building method meaning"
   ],
   [
    "B93",
@@ -11760,11 +10341,6 @@
   [
    "B93",
    "Why does a share price fall after a dividend?",
-   "ex dividend price drop meaning"
-  ],
-  [
-   "B93",
-   "Why does a share price fall after a dividend?",
    "does dividend reduce share value"
   ],
   [
@@ -11805,17 +10381,7 @@
   [
    "B93",
    "What does it mean when promoters reduce their stake?",
-   "promoter stake reduce meaning"
-  ],
-  [
-   "B93",
-   "What does it mean when promoters reduce their stake?",
    "why do promoters cut stake"
-  ],
-  [
-   "B93",
-   "What does it mean when promoters reduce their stake?",
-   "promoter holding decrease meaning"
   ],
   [
    "B93",
@@ -11840,11 +10406,6 @@
   [
    "B93",
    "What does it mean when promoters reduce their stake?",
-   "promoter offloading shares meaning"
-  ],
-  [
-   "B93",
-   "What does it mean when promoters reduce their stake?",
    "does promoter stake cut mean trouble"
   ],
   [
@@ -11860,11 +10421,6 @@
   [
    "B93",
    "How long are shares locked in after an IPO?",
-   "ipo lock in meaning"
-  ],
-  [
-   "B93",
-   "How long are shares locked in after an IPO?",
    "how long is promoter lock in"
   ],
   [
@@ -11876,11 +10432,6 @@
    "B93",
    "How long are shares locked in after an IPO?",
    "when can promoters exit after ipo"
-  ],
-  [
-   "B93",
-   "How long are shares locked in after an IPO?",
-   "ipo lock in kya hai"
   ],
   [
    "B93",
@@ -11920,17 +10471,7 @@
   [
    "B93",
    "What happens to shareholders in a merger?",
-   "merger share swap meaning"
-  ],
-  [
-   "B93",
-   "What happens to shareholders in a merger?",
    "amalgamation effect on shares"
-  ],
-  [
-   "B93",
-   "What happens to shareholders in a merger?",
-   "what is share swap in merger"
   ],
   [
    "B93",
@@ -11995,26 +10536,6 @@
   [
    "B93",
    "What is the retail quota in an IPO?",
-   "retail quota meaning"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
-   "what is retail investor in ipo"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
-   "rii quota meaning"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
-   "retail category ipo meaning"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
    "how much ipo is for retail"
   ],
   [
@@ -12036,21 +10557,6 @@
    "B93",
    "What is the retail quota in an IPO?",
    "retail investor ipo limit"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
-   "ipo retail portion kya hai"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
-   "retail quota subscription meaning"
-  ],
-  [
-   "B93",
-   "What is the retail quota in an IPO?",
-   "retail category meaning in ipo"
   ],
   [
    "B93",
@@ -12099,23 +10605,8 @@
   ],
   [
    "B93",
-   "Can allotted IPO shares be sold on their first trading day?",
-   "ipo listing date meaning"
-  ],
-  [
-   "B93",
-   "Why does a company split its shares?",
-   "why stock split"
-  ],
-  [
-   "B93",
    "Why does a company split its shares?",
    "reason for share split"
-  ],
-  [
-   "B93",
-   "Why does a company split its shares?",
-   "stock split meaning"
   ],
   [
    "B93",
@@ -12141,11 +10632,6 @@
    "B93",
    "Why does a company split its shares?",
    "does a split change company value"
-  ],
-  [
-   "B93",
-   "Why does a company split its shares?",
-   "split shares meaning"
   ],
   [
    "B93",
@@ -12186,16 +10672,6 @@
    "B93",
    "How much money is needed to apply for an IPO?",
    "can i apply for ipo with small money"
-  ],
-  [
-   "B93",
-   "How much money is needed to apply for an IPO?",
-   "ipo lot price meaning"
-  ],
-  [
-   "B93",
-   "How much money is needed to apply for an IPO?",
-   "what is minimum bid lot"
   ],
   [
    "B93",
@@ -12285,11 +10761,6 @@
   [
    "B93",
    "Why are small company shares on the SME platform riskier?",
-   "sme platform meaning"
-  ],
-  [
-   "B93",
-   "Why are small company shares on the SME platform riskier?",
    "sme shares liquidity"
   ],
   [
@@ -12370,47 +10841,7 @@
   [
    "B93",
    "What happens to shareholders if a company goes bankrupt?",
-   "shares of bankrupt company meaning"
-  ],
-  [
-   "B93",
-   "What happens to shareholders if a company goes bankrupt?",
    "nclt insolvency what happens to shareholders"
-  ],
-  [
-   "B98",
-   "What is a share, and what do I own when I buy one?",
-   "what is a share in simple words"
-  ],
-  [
-   "B98",
-   "What is a share, and what do I own when I buy one?",
-   "what does owning shares mean"
-  ],
-  [
-   "B98",
-   "What is a share, and what do I own when I buy one?",
-   "what is a shareholder"
-  ],
-  [
-   "B98",
-   "What is a share, and what do I own when I buy one?",
-   "share of a company meaning"
-  ],
-  [
-   "B98",
-   "What is a share, and what do I own when I buy one?",
-   "stock vs share meaning"
-  ],
-  [
-   "B98",
-   "What is the stock market, and how does a share price move?",
-   "share market meaning"
-  ],
-  [
-   "B98",
-   "What is the stock market, and how does a share price move?",
-   "what is share market"
   ],
   [
    "B98",
@@ -12436,16 +10867,6 @@
    "B98",
    "What is the difference between NSE and BSE?",
    "nse bse difference"
-  ],
-  [
-   "B98",
-   "What is the difference between NSE and BSE?",
-   "what is national stock exchange"
-  ],
-  [
-   "B98",
-   "What is the difference between NSE and BSE?",
-   "what is bombay stock exchange"
   ],
   [
    "B98",
@@ -12484,28 +10905,8 @@
   ],
   [
    "B98",
-   "What is the difference between NSE and BSE?",
-   "nse bse meaning"
-  ],
-  [
-   "B98",
-   "What are the Nifty 50 and the Sensex?",
-   "sensex meaning"
-  ],
-  [
-   "B98",
-   "What are the Nifty 50 and the Sensex?",
-   "what is nifty"
-  ],
-  [
-   "B98",
    "What are the Nifty 50 and the Sensex?",
    "nifty vs sensex difference"
-  ],
-  [
-   "B98",
-   "What are the Nifty 50 and the Sensex?",
-   "what does sensex going up mean"
   ],
   [
    "B98",
@@ -12550,17 +10951,7 @@
   [
    "B98",
    "What is a market order, and what is a limit order?",
-   "limit order meaning in hindi"
-  ],
-  [
-   "B98",
-   "What is a market order, and what is a limit order?",
    "market vs limit order which to use"
-  ],
-  [
-   "B98",
-   "What is a market order, and what is a limit order?",
-   "limit price meaning"
   ],
   [
    "B98",
@@ -12570,27 +10961,12 @@
   [
    "B98",
    "What is a market order, and what is a limit order?",
-   "how does a limit order work"
-  ],
-  [
-   "B98",
-   "What is a market order, and what is a limit order?",
    "limit order vs market order for new investors"
   ],
   [
    "B98",
    "What are circuit limits (price bands) in stocks?",
-   "price band meaning in shares"
-  ],
-  [
-   "B98",
-   "What are circuit limits (price bands) in stocks?",
    "what is circuit breaker in stock market"
-  ],
-  [
-   "B98",
-   "What are circuit limits (price bands) in stocks?",
-   "market wide circuit breaker meaning"
   ],
   [
    "B98",
@@ -12610,16 +10986,6 @@
   [
    "B98",
    "What is a primary market, and what is a secondary market?",
-   "primary market meaning"
-  ],
-  [
-   "B98",
-   "What is a primary market, and what is a secondary market?",
-   "secondary market meaning"
-  ],
-  [
-   "B98",
-   "What is a primary market, and what is a secondary market?",
    "primary vs secondary market"
   ],
   [
@@ -12631,11 +10997,6 @@
    "B98",
    "What is a primary market, and what is a secondary market?",
    "stock exchange is primary or secondary market"
-  ],
-  [
-   "B98",
-   "What is a primary market, and what is a secondary market?",
-   "primary market kya hai"
   ],
   [
    "B98",
@@ -12661,11 +11022,6 @@
    "B98",
    "What is a primary market, and what is a secondary market?",
    "difference primary secondary market shares"
-  ],
-  [
-   "B98",
-   "What is a primary market, and what is a secondary market?",
-   "what is primary issue"
   ],
   [
    "B98",
@@ -12700,32 +11056,7 @@
   [
    "B98",
    "Are DIIs net buyers or net sellers now?",
-   "what is dii in share market"
-  ],
-  [
-   "B98",
-   "Are DIIs net buyers or net sellers now?",
-   "dii net purchase meaning"
-  ],
-  [
-   "B98",
-   "Are DIIs net buyers or net sellers now?",
-   "dii net sales meaning"
-  ],
-  [
-   "B98",
-   "Are DIIs net buyers or net sellers now?",
-   "fii dii data meaning"
-  ],
-  [
-   "B98",
-   "Are DIIs net buyers or net sellers now?",
    "where to see dii data"
-  ],
-  [
-   "B98",
-   "Are DIIs net buyers or net sellers now?",
-   "dii provisional data meaning"
   ],
   [
    "B98",
@@ -12736,11 +11067,6 @@
    "B98",
    "Are DIIs net buyers or net sellers now?",
    "what do dii figures show"
-  ],
-  [
-   "B98",
-   "Are DIIs net buyers or net sellers now?",
-   "dii net flow figure meaning"
   ],
   [
    "B98",
@@ -12840,11 +11166,6 @@
   [
    "B98",
    "What charges are deducted when selling shares?",
-   "what is stt on selling shares"
-  ],
-  [
-   "B98",
-   "What charges are deducted when selling shares?",
    "what is deducted when i exit shares"
   ],
   [
@@ -12865,16 +11186,6 @@
   [
    "B98",
    "What charges are deducted when selling shares?",
-   "gst on brokerage meaning"
-  ],
-  [
-   "B98",
-   "What charges are deducted when selling shares?",
-   "sebi turnover fee meaning"
-  ],
-  [
-   "B98",
-   "What charges are deducted when selling shares?",
    "depository charge on sale"
   ],
   [
@@ -12885,27 +11196,7 @@
   [
    "B98",
    "What is a DP ID and client ID?",
-   "dp id meaning in hindi"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
-   "client id meaning"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
    "where to find dp id"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
-   "what is bo id"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
-   "dp id kya hai"
   ],
   [
    "B98",
@@ -12916,31 +11207,6 @@
    "B98",
    "What is a DP ID and client ID?",
    "dp id and client id same as demat number"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
-   "what is depository participant id"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
-   "depository participant meaning"
-  ],
-  [
-   "B98",
-   "What is a DP ID and client ID?",
-   "beneficiary owner id meaning"
-  ],
-  [
-   "B98",
-   "What is a nominee in a demat account, and why add one?",
-   "nominee meaning demat"
-  ],
-  [
-   "B98",
-   "What is a nominee in a demat account, and why add one?",
-   "demat nominee kya hai"
   ],
   [
    "B98",
@@ -12979,21 +11245,6 @@
   ],
   [
    "B98",
-   "What is a nominee in a demat account, and why add one?",
-   "demat nomination meaning"
-  ],
-  [
-   "B98",
-   "What is a discount broker?",
-   "discount broker meaning in hindi"
-  ],
-  [
-   "B98",
-   "What is a discount broker?",
-   "what is full service broker"
-  ],
-  [
-   "B98",
    "What is a discount broker?",
    "discount broker vs full service"
   ],
@@ -13010,27 +11261,7 @@
   [
    "B98",
    "What is a discount broker?",
-   "zero brokerage broker meaning"
-  ],
-  [
-   "B98",
-   "What is a discount broker?",
-   "flat brokerage meaning"
-  ],
-  [
-   "B98",
-   "What is a discount broker?",
    "does discount broker give advice"
-  ],
-  [
-   "B98",
-   "What is a discount broker?",
-   "online broker meaning"
-  ],
-  [
-   "B98",
-   "What is a discount broker?",
-   "low brokerage broker meaning"
   ],
   [
    "B98",
@@ -13120,22 +11351,7 @@
   [
    "B98",
    "Why didn't my order get executed?",
-   "order not filled meaning"
-  ],
-  [
-   "B98",
-   "Why didn't my order get executed?",
    "why did my purchase order not execute"
-  ],
-  [
-   "B98",
-   "What is an after market order (AMO)?",
-   "amo meaning share market"
-  ],
-  [
-   "B98",
-   "What is an after market order (AMO)?",
-   "what is after market order"
   ],
   [
    "B98",
@@ -13170,17 +11386,7 @@
   [
    "B98",
    "What is an after market order (AMO)?",
-   "after hours order meaning"
-  ],
-  [
-   "B98",
-   "What is an after market order (AMO)?",
    "does amo get executed at open"
-  ],
-  [
-   "B98",
-   "What are the annual charges on a demat account?",
-   "demat amc meaning"
   ],
   [
    "B98",
@@ -13205,11 +11411,6 @@
   [
    "B98",
    "What are the annual charges on a demat account?",
-   "demat amc kya hai"
-  ],
-  [
-   "B98",
-   "What are the annual charges on a demat account?",
    "demat account maintenance fee"
   ],
   [
@@ -13221,11 +11422,6 @@
    "B98",
    "What are the annual charges on a demat account?",
    "who sets demat amc"
-  ],
-  [
-   "B98",
-   "What are the annual charges on a demat account?",
-   "demat charges per year meaning"
   ],
   [
    "B98",
@@ -13285,11 +11481,6 @@
   [
    "B98",
    "Why do share prices fall on bad news?",
-   "market reaction to bad news meaning"
-  ],
-  [
-   "B98",
-   "Why do share prices fall on bad news?",
    "why do shares crash on news"
   ],
   [
@@ -13315,47 +11506,12 @@
   [
    "B98",
    "What charges are added when purchasing shares?",
-   "exchange transaction charge meaning"
-  ],
-  [
-   "B98",
-   "What charges are added when purchasing shares?",
-   "what is contract note charges"
-  ],
-  [
-   "B98",
-   "What charges are added when purchasing shares?",
    "fees when purchasing stocks"
   ],
   [
    "B98",
    "What is the closing auction, and how does it set a share's closing price?",
-   "closing auction meaning"
-  ],
-  [
-   "B98",
-   "What is the closing auction, and how does it set a share's closing price?",
    "how closing price is set"
-  ],
-  [
-   "B98",
-   "What is the closing auction, and how does it set a share's closing price?",
-   "closing price meaning share market"
-  ],
-  [
-   "B98",
-   "What is the closing auction, and how does it set a share's closing price?",
-   "what is closing auction session"
-  ],
-  [
-   "B98",
-   "What is the closing auction, and how does it set a share's closing price?",
-   "vwap closing price meaning"
-  ],
-  [
-   "B98",
-   "What is the closing auction, and how does it set a share's closing price?",
-   "closing auction nse meaning"
   ],
   [
    "B98",
@@ -13406,11 +11562,6 @@
    "B98",
    "When is the Indian share market open for trading?",
    "market hours nse bse"
-  ],
-  [
-   "B98",
-   "When is the Indian share market open for trading?",
-   "what is pre open market"
   ],
   [
    "B98",
@@ -13520,11 +11671,6 @@
   [
    "B98",
    "Who gets a person's shares after they die?",
-   "transmission of shares meaning"
-  ],
-  [
-   "B98",
-   "Who gets a person's shares after they die?",
    "who gets shares after death"
   ],
   [
@@ -13545,22 +11691,7 @@
   [
    "B98",
    "Who gets a person's shares after they die?",
-   "transmission of shares kya hai"
-  ],
-  [
-   "B98",
-   "Who gets a person's shares after they die?",
    "demat after death of holder"
-  ],
-  [
-   "B98",
-   "Who gets a person's shares after they die?",
-   "how to claim shares of dead father"
-  ],
-  [
-   "B98",
-   "Who gets a person's shares after they die?",
-   "what if no nominee after death"
   ],
   [
    "B98",
@@ -13635,11 +11766,6 @@
   [
    "B98",
    "Why can't I get out of a share that is stuck falling every day?",
-   "lower circuit queue meaning"
-  ],
-  [
-   "B98",
-   "Why can't I get out of a share that is stuck falling every day?",
    "exit from lower circuit share"
   ],
   [
@@ -13680,16 +11806,6 @@
   [
    "B98",
    "What is the margin trading facility (MTF), and what is a margin call?",
-   "mtf meaning"
-  ],
-  [
-   "B98",
-   "What is the margin trading facility (MTF), and what is a margin call?",
-   "mtf interest meaning"
-  ],
-  [
-   "B98",
-   "What is the margin trading facility (MTF), and what is a margin call?",
    "mtf vs delivery"
   ],
   [
@@ -13701,21 +11817,6 @@
    "B99",
    "What is the difference between saving and investing?",
    "saving vs investing difference"
-  ],
-  [
-   "B99",
-   "What is the difference between saving and investing?",
-   "what is saving"
-  ],
-  [
-   "B99",
-   "What is the difference between saving and investing?",
-   "saving meaning"
-  ],
-  [
-   "B99",
-   "What is the difference between saving and investing?",
-   "investing meaning"
   ],
   [
    "B99",
@@ -13749,16 +11850,6 @@
   ],
   [
    "B99",
-   "What is the difference between saving and investing?",
-   "saving vs investment meaning"
-  ],
-  [
-   "B99",
-   "What is risk, and why does a higher return come with more risk?",
-   "risk meaning in investing"
-  ],
-  [
-   "B99",
    "What is risk, and why does a higher return come with more risk?",
    "high return high risk"
   ],
@@ -13775,11 +11866,6 @@
   [
    "B99",
    "What is risk, and why does a higher return come with more risk?",
-   "what is investment risk"
-  ],
-  [
-   "B99",
-   "What is risk, and why does a higher return come with more risk?",
    "can i get high returns without risk"
   ],
   [
@@ -13791,11 +11877,6 @@
    "B99",
    "What is risk, and why does a higher return come with more risk?",
    "risk vs reward"
-  ],
-  [
-   "B99",
-   "What is risk, and why does a higher return come with more risk?",
-   "what is risk in shares"
   ],
   [
    "B99",
@@ -13890,21 +11971,6 @@
   [
    "B99",
    "Why should I diversify, and how does it lower risk?",
-   "what is diversification"
-  ],
-  [
-   "B99",
-   "Why should I diversify, and how does it lower risk?",
-   "diversify meaning"
-  ],
-  [
-   "B99",
-   "Why should I diversify, and how does it lower risk?",
-   "what is portfolio diversification"
-  ],
-  [
-   "B99",
-   "Why should I diversify, and how does it lower risk?",
    "benefits of diversifying"
   ],
   [
@@ -13935,22 +12001,7 @@
   [
    "B99",
    "What are the risks of small caps?",
-   "what is small cap"
-  ],
-  [
-   "B99",
-   "What are the risks of small caps?",
-   "small cap stocks meaning"
-  ],
-  [
-   "B99",
-   "What are the risks of small caps?",
    "small cap volatility"
-  ],
-  [
-   "B99",
-   "What are the risks of small caps?",
-   "what is a small cap share"
   ],
   [
    "B99",
@@ -13971,11 +12022,6 @@
    "B99",
    "What are the risks of small caps?",
    "are small cap stocks safe"
-  ],
-  [
-   "B99",
-   "What are the risks of small caps?",
-   "small cap company meaning"
   ],
   [
    "B99",
@@ -14014,33 +12060,13 @@
   ],
   [
    "B99",
-   "How do I start investing with a small amount?",
-   "can a beginner invest small amounts"
-  ],
-  [
-   "B99",
-   "How do I start investing with a small amount?",
-   "do i need kyc to invest"
-  ],
-  [
-   "B99",
    "What is the difference between trading and investing?",
    "trading vs investing difference"
   ],
   [
    "B99",
    "What is the difference between trading and investing?",
-   "what is trading"
-  ],
-  [
-   "B99",
-   "What is the difference between trading and investing?",
    "trader vs investor"
-  ],
-  [
-   "B99",
-   "What is the difference between trading and investing?",
-   "trading meaning"
   ],
   [
    "B99",
@@ -14061,11 +12087,6 @@
    "B99",
    "What is the difference between trading and investing?",
    "is trading same as investing"
-  ],
-  [
-   "B99",
-   "What is the difference between trading and investing?",
-   "what is short term trading"
   ],
   [
    "B99",
@@ -14175,11 +12196,6 @@
   [
    "B99",
    "Why don't past returns show what future returns will be?",
-   "past performance meaning"
-  ],
-  [
-   "B99",
-   "Why don't past returns show what future returns will be?",
    "past returns not indicative of future"
   ],
   [
@@ -14211,11 +12227,6 @@
    "B99",
    "What is the safest investment in India?",
    "risk free investment india"
-  ],
-  [
-   "B99",
-   "What is the safest investment in India?",
-   "what is the safest investment option"
   ],
   [
    "B99",
@@ -14340,11 +12351,6 @@
   [
    "B99",
    "What is averaging down, and what are its risks?",
-   "what is averaging in stocks"
-  ],
-  [
-   "B99",
-   "What is averaging down, and what are its risks?",
    "averaging a falling stock"
   ],
   [
@@ -14365,27 +12371,12 @@
   [
    "B99",
    "What is averaging down, and what are its risks?",
-   "what does averaging mean"
-  ],
-  [
-   "B99",
-   "What is averaging down, and what are its risks?",
-   "averaging cost meaning"
-  ],
-  [
-   "B99",
-   "What is averaging down, and what are its risks?",
    "average out loss in shares"
   ],
   [
    "B99",
    "What is averaging down, and what are its risks?",
    "does averaging work"
-  ],
-  [
-   "B99",
-   "What is averaging down, and what are its risks?",
-   "averaging a falling share meaning"
   ],
   [
    "B99",

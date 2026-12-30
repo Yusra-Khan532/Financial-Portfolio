@@ -30,7 +30,6 @@
    "How high is the neutral interest rate according to central banks?",
    "Is there a rate that neither speeds up nor slows the economy?",
    "neutral interest rate kya hai",
-   "what is the neutral rate",
    "neutral rate of interest explained",
    "where is the neutral rate in india",
    "what do central banks think the neutral rate is",
@@ -39,7 +38,6 @@
    "why does the neutral rate matter",
    "how do central banks estimate the neutral rate",
    "neutral policy rate explained",
-   "what is the long run neutral rate",
    "neutral rate rbi and fed view"
   ],
   "How does fiscal policy affect inflation and interest rates?": [
@@ -143,7 +141,6 @@
    "is the repo rate restrictive",
    "repo rate compared with neutral rate",
    "where does the repo rate sit against neutral",
-   "repo above neutral meaning",
    "is india's repo rate too high",
    "repo rate against neutral rate india"
   ],
@@ -158,12 +155,9 @@
    "What is fiscal policy in simple words?",
    "What is monetary policy in simple words?",
    "difference between monetary and fiscal policy",
-   "what is monetary policy",
-   "what is fiscal policy",
    "who decides fiscal policy",
    "monetary policy and fiscal policy explained",
    "rbi vs government policy role",
-   "fiscal and monetary policy meaning",
    "monetary policy vs fiscal policy india",
    "is the budget fiscal policy",
    "how do monetary and fiscal policy differ",
@@ -186,9 +180,6 @@
    "effect of quantitative tightening on bonds",
    "is the fed still doing qt",
    "quantitative tightening explained simply",
-   "fed balance sheet shrinking meaning",
-   "qt meaning in economics",
-   "what is fed quantitative tightening",
    "fed shrinking balance sheet speed"
   ],
   "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?": [
@@ -201,12 +192,10 @@
    "RBI OMO purchase and FX swap to add liquidity",
    "How does RBI inject liquidity through VRR and OMOs?",
    "how does rbi manage liquidity",
-   "rbi fx swap meaning",
    "open market operations rbi",
    "how does rbi add money to banks",
    "how does rbi drain liquidity",
    "rbi liquidity operations explained",
-   "what is liquidity adjustment facility",
    "rbi forex swap for liquidity",
    "why does rbi do open market operations",
    "rbi liquidity management tools"
@@ -369,15 +358,11 @@
    "Are global credit conditions tight?",
    "How are credit spreads and the dollar shaping financial conditions?",
    "global financial conditions tight or loose",
-   "financial conditions meaning",
-   "what are financial conditions",
    "how to tell if financial conditions are loose",
    "is borrowing easy globally",
    "credit spreads and financial conditions",
    "are global markets easy or tight",
    "what makes financial conditions tight",
-   "loose financial conditions meaning",
-   "tight financial conditions meaning",
    "how do financial conditions affect markets",
    "tight vs loose financial conditions"
   ],
@@ -392,12 +377,8 @@
    "Who sets the CRR in India?",
    "current cash reserve ratio of RBI",
    "crr rate",
-   "what is the crr rate",
    "cash reserve ratio rate",
    "rbi crr",
-   "crr meaning",
-   "what is cash reserve ratio",
-   "crr cut meaning",
    "why does rbi change crr",
    "crr in banking",
    "cash reserve ratio explained",
@@ -477,13 +458,9 @@
    "rbi role",
    "role of rbi in india",
    "functions of rbi",
-   "what is the reserve bank of india",
-   "what is rbi's job",
    "rbi as central bank",
    "why does india have a central bank",
-   "what are rbi's main functions",
-   "does rbi regulate banks",
-   "rbi meaning"
+   "does rbi regulate banks"
   ]
  },
  "B43": {
@@ -1135,7 +1112,6 @@
   "What caused past bank failures like Silicon Valley Bank, and could it happen here?": [
    "What caused the Silicon Valley Bank collapse?",
    "Could an SVB-type bank failure happen in India?",
-   "Why do banks fail?",
    "Can Indian banks collapse like Silicon Valley Bank?",
    "What made Silicon Valley Bank fail, and is India at risk?",
    "Reasons behind bank failures like SVB",
@@ -1146,7 +1122,6 @@
    "can an svb type failure happen in india",
    "could indian banks fail like svb",
    "what causes banks to fail",
-   "bank failure causes",
    "svb failure explained",
    "past bank failures and india"
   ],
@@ -1221,8 +1196,7 @@
    "tight funding markets and nbfcs",
    "nbfc refinancing risk",
    "how do nbfcs get money to lend",
-   "where do nbfcs borrow from",
-   "nbfc funding squeeze meaning"
+   "where do nbfcs borrow from"
   ],
   "Is my bank deposit insured, and up to how much?": [
    "Is my savings account insured in India?",
@@ -1237,14 +1211,14 @@
    "Are my bank deposits insured up to ₹5 lakh?",
    "Is my money in the bank insured, and how much of it?",
    "Is my FD covered by deposit insurance?",
+   "how much fd is insured",
    "is my savings account insured",
    "bank deposit insurance india",
    "dicgc cover limit",
    "how much of my money in bank is protected",
    "deposit insurance amount per bank",
    "bank fd insurance cover",
-   "which deposits does dicgc cover",
-   "dicgc insured amount"
+   "which deposits does dicgc cover"
   ],
   "Is unsecured retail lending (personal loans, credit cards) a risk?": [
    "Are personal loans risky for banks?",
@@ -1257,11 +1231,9 @@
    "Do lenders lose more on unsecured personal loans?",
    "unsecured loans risk",
    "credit card loan risk",
-   "unsecured retail lending meaning",
    "why are unsecured loans riskier",
    "rbi concern on unsecured loans",
    "personal loan defaults risk",
-   "what is unsecured lending",
    "risk in credit card lending",
    "unsecured credit growth risk",
    "are banks lending too much unsecured",
@@ -1299,7 +1271,6 @@
    "Why is a thin capital layer dangerous for a bank?",
    "Why do banks need capital to absorb loan losses?",
    "Why do banks need capital buffers?",
-   "what is bank capital",
    "why is bank capital important",
    "bank capital requirements india",
    "what happens if a bank has low capital",
@@ -1325,7 +1296,6 @@
    "mtm losses on bank bonds",
    "how bond yields affect banks",
    "banks and government bond losses",
-   "what are treasury losses in banks",
    "yield rise impact on bank earnings",
    "why do banks lose when yields go up",
    "bank bond portfolio losses",
@@ -1345,7 +1315,6 @@
    "swap ratio in a bank merger",
    "bank merger shareholders",
    "what happens to my shares in a bank merger",
-   "bank merger swap ratio meaning",
    "bank amalgamation effect on shareholders",
    "do i get new shares after a bank merger",
    "bank merger impact on share price",
@@ -1363,17 +1332,12 @@
    "When does a loan become an NPA?",
    "How many days overdue makes a loan an NPA?",
    "NPA kya hota hai",
-   "what is non performing asset",
    "npa full form",
    "when does a loan become npa",
    "gross npa vs net npa",
-   "what is gross npa",
-   "what is net npa",
    "npa in banking",
-   "non performing loan meaning",
    "npa explained simply",
-   "non performing asset in simple words",
-   "what is an npa loan"
+   "non performing asset in simple words"
   ],
   "What is the difference between a cooperative bank and a commercial bank?": [
    "How is a cooperative bank different from a commercial bank?",
@@ -1386,13 +1350,10 @@
    "Difference between co-op bank and commercial bank",
    "Is a cooperative bank owned by its customers, unlike a commercial bank?",
    "Cooperative bank vs commercial bank: who owns and regulates them?",
-   "cooperative bank meaning",
    "are cooperative banks safe",
    "who regulates cooperative banks",
    "co-operative bank explained",
-   "commercial bank meaning",
    "is a cooperative bank like a normal bank",
-   "urban cooperative bank meaning",
    "cooperative bank vs private bank",
    "how do cooperative banks work",
    "co-op bank vs normal bank difference"
@@ -1409,15 +1370,13 @@
    "Where does an NBFC get its money?",
    "NBFC aur bank mein kya fark hai",
    "difference between nbfc and bank",
-   "what is an nbfc",
    "nbfc vs bank differences",
    "nbfc full form",
    "nbfc explained simply",
    "why is an nbfc not a bank",
    "nbfc lending vs bank lending",
    "what makes nbfcs different from banks",
-   "nbfc vs bank which takes deposits",
-   "non banking financial company meaning"
+   "nbfc vs bank which takes deposits"
   ],
   "Why do bad loans hurt a bank's profit and capital?": [
    "Why do bad loans eat into a bank's capital?",
@@ -1430,7 +1389,6 @@
    "bad loans and bank capital",
    "How do bad loans affect a bank's results?",
    "why do bad loans hurt banks",
-   "loan loss provisions meaning",
    "how bad loans eat into bank profits",
    "impact of bad loans on a bank",
    "what happens when loans go bad",
@@ -1558,8 +1516,7 @@
    "central bank gold accumulation",
    "why does rbi keep gold",
    "gold as reserve asset",
-   "why do central banks like gold",
-   "central bank gold reserves meaning"
+   "why do central banks like gold"
   ]
  },
  "B51": {
@@ -1578,7 +1535,6 @@
    "bop crisis causes",
    "balance of payments crisis example",
    "1991 economic crisis reasons",
-   "forex crisis meaning",
    "what led to the 1991 balance of payments crisis",
    "balance of payments problem explained",
    "why do balance of payments crises happen",
@@ -1641,7 +1597,6 @@
    "What external sector signs did RBI track after 1991?",
    "country ki external position kamzor hone ke signs",
    "how to tell a country's external position is weak",
-   "import cover of reserves meaning",
    "what indicators show external stress",
    "how does rbi judge external vulnerability"
   ]
@@ -2151,13 +2106,10 @@
    "What is the FPI investment limit per investor under SEBI rules?",
    "What is the 10% limit per FPI under SEBI FPI Regulations 2019?",
    "What is the limit on a foreign investor's stake in a listed company?",
-   "foreign portfolio investor meaning",
    "fpi limit in a company",
-   "what is an fpi investor group",
    "sebi fpi rules explained",
    "fpi stake limit india",
    "fpi vs fdi limit",
-   "fpi regulations meaning",
    "can a foreign investor own a big stake through fpi route",
    "fpi cap per investor",
    "who counts as a foreign portfolio investor"
@@ -2171,18 +2123,14 @@
    "Who regulates GIFT City IFSC?",
    "Can GIFT City companies deal in foreign currency?",
    "GIFT City vs onshore India for companies",
-   "gift city meaning",
-   "what is ifsc in gift city",
    "why is gift city treated as non-resident",
    "gift city rules for companies",
    "can gift city firms deal in dollars",
-   "what is special about gift city",
    "gift ifsc vs mainland india",
    "who is the regulator for gift city",
    "gift city foreign currency dealings",
    "what can companies do in gift city",
-   "why set up a unit in gift ifsc",
-   "ifsca meaning"
+   "why set up a unit in gift ifsc"
   ],
   "Compare gold ETFs, gold funds and sovereign gold bonds.": [
    "Gold ETF vs gold fund vs SGB",
@@ -2196,8 +2144,6 @@
    "gold etf vs sgb",
    "gold etf vs gold fund of funds",
    "sgb vs gold etf difference",
-   "gold fund meaning",
-   "what is a gold fund of funds",
    "which gold option pays interest",
    "gold etf or gold bond",
    "how is a gold etf different from a gold fund",
@@ -2254,12 +2200,10 @@
    "Gulf SWF investment routes into India",
    "gulf sovereign fund investment india",
    "how do middle east wealth funds invest",
-   "sovereign wealth fund meaning",
    "do gulf funds invest in indian shares",
    "gulf sovereign funds as fpis",
    "how do sovereign wealth funds invest abroad",
    "gulf money in indian companies",
-   "what is a sovereign wealth fund",
    "gcc sovereign fund routes into india",
    "do sovereign funds purchase indian bonds",
    "how gulf states invest their oil money",
@@ -2281,7 +2225,6 @@
    "is sgb backed by government",
    "how is an sgb repaid",
    "sgb in grams of gold",
-   "what is a gold bond",
    "who guarantees sovereign gold bonds",
    "sgb vs physical gold",
    "sgb maturity payout",
@@ -2328,7 +2271,6 @@
    "where is digital gold kept",
    "can i get physical gold from digital gold",
    "is digital gold risky",
-   "buying small amounts of gold online meaning",
    "who stores digital gold"
   ],
   "Why does gold rise during wars and scares?": [
@@ -2796,7 +2738,8 @@
    "How much do I need to retire at 50 with my expenses?",
    "retire at 50 corpus with inflation",
    "How much money to retire at 50 given today's expenses?",
-   "How do I calculate the money needed to retire at 50?"
+   "How do I calculate the money needed to retire at 50?",
+   "money needed to retire at 45"
   ],
   "How does inflation change the amount needed for retirement?": [
    "inflation effect on retirement corpus",
@@ -3330,11 +3273,9 @@
    "correlation going up in crisis",
    "asset correlation during market stress",
    "why do stocks move together in a panic",
-   "correlation spike meaning",
    "why do investors raise cash in a crisis",
    "market crash correlation explained",
    "why correlations jump in bad markets",
-   "correlation rise in crisis meaning",
    "what makes everything drop in a panic"
   ],
   "What is a head-and-shoulders pattern, and how reliable is it?": [
@@ -3349,13 +3290,10 @@
    "Is head and shoulders a bearish reversal signal?",
    "Can I trust the head and shoulders technical pattern?",
    "head and shoulders chart",
-   "head and shoulders neckline meaning",
    "how reliable is head and shoulders",
    "what does head and shoulders signal",
    "head and shoulders pattern explained",
    "does head and shoulders predict a fall",
-   "inverse head and shoulders meaning",
-   "three peaks chart pattern meaning",
    "how to read head and shoulders pattern",
    "head and shoulders technical analysis"
   ],
@@ -3370,16 +3308,12 @@
    "golden cross kya hota hai",
    "What does a golden cross on the Nifty mean?",
    "golden cross explained",
-   "death cross meaning",
    "does golden cross work",
    "golden cross vs death cross",
    "what happens after a golden cross on nifty",
-   "golden cross signal meaning",
-   "golden cross moving average meaning",
    "is golden cross reliable",
    "golden cross nifty history",
-   "how often has golden cross worked",
-   "short average crossing long average meaning"
+   "how often has golden cross worked"
   ],
   "How have markets historically reacted to wars and geopolitical shocks?": [
    "How does war affect the stock market?",
@@ -3429,16 +3363,12 @@
    "bull market aur bear market kya hai",
    "What is a bull run in the stock market?",
    "bull market vs bear market",
-   "what is a bear market",
-   "what is a bull market",
    "bull and bear market explained",
    "bear market definition",
    "bull market definition",
-   "what does bull market mean",
    "when does a bear market start",
    "bullish vs bearish market",
-   "why is it called bull and bear",
-   "bear phase meaning"
+   "why is it called bull and bear"
   ]
  },
  "B68": {
@@ -3721,12 +3651,8 @@
    "What do IRR, TVPI and DPI mean for a PE fund?",
    "IRR TVPI DPI PME kya hote hain?",
    "Why can a PE fund's IRR mislead?",
-   "irr meaning",
    "irr vs tvpi",
    "why irr misleads",
-   "what is dpi",
-   "what is tvpi",
-   "what is irr in private equity",
    "irr vs multiple",
    "tvpi vs dpi difference"
   ],
@@ -3768,7 +3694,6 @@
    "pe exit via block deal",
    "how private equity exits stakes in india",
    "pe exits block deals india",
-   "what is a pe exit",
    "how do pe investors cash out in india",
    "private equity exit methods",
    "pe funds exit through listing"
@@ -3808,14 +3733,10 @@
    "What does soft landing mean?",
    "Are we getting a soft landing or a recession?",
    "soft landing in the economy explained",
-   "what is soft landing",
    "soft landing explained",
-   "soft landing economy meaning",
-   "hard landing meaning",
    "is a soft landing happening",
    "soft landing and recession",
    "soft landing inflation and growth",
-   "what is a hard landing in economics",
    "soft landing definition",
    "is the economy getting a soft landing"
   ],
@@ -3838,8 +3759,7 @@
    "imf weo 2027 growth",
    "global growth 2027 vs last year",
    "will world growth pick up in 2027",
-   "advanced economies growth 2027",
-   "what is the imf world growth forecast"
+   "advanced economies growth 2027"
   ],
   "Which major economies are growing fastest this year?": [
    "fastest growing major economy 2026",
@@ -3977,7 +3897,6 @@
    "india debt gdp",
    "india government debt ratio",
    "india public debt",
-   "general government debt meaning",
    "how much does india owe",
    "is india's debt too high",
    "india debt to gdp imf",
@@ -4018,9 +3937,7 @@
    "Is India heading for a recession?",
    "is india in recession",
    "recession definition",
-   "what is a recession",
    "what counts as a recession",
-   "technical recession meaning",
    "is india's economy shrinking",
    "signs of a recession",
    "recession in india",
@@ -4054,11 +3971,8 @@
    "debt trap kya hota hai",
    "How do countries get stuck in debt?",
    "When does a country's debt become a trap?",
-   "debt trap meaning",
    "country debt trap",
-   "what is a debt trap",
    "how countries fall into debt traps",
-   "sovereign debt trap meaning",
    "what happens when a country cannot pay its debt",
    "why do countries get trapped in debt",
    "is india in a debt trap",
@@ -4224,7 +4138,6 @@
    "When to use EV/EBITDA instead of P/E?",
    "How do you calculate the PEG ratio?",
    "pe ratio formula",
-   "peg ratio meaning",
    "ev to ebitda formula",
    "how to calculate pb ratio",
    "when to use peg ratio"
@@ -4257,7 +4170,6 @@
    "why banks valued on book value",
    "p/b and roe for banks",
    "bank stock valuation p/b",
-   "roe meaning for banks",
    "how is a bank valued differently",
    "higher roe higher p/b why",
    "bank valuation kaise kare",
@@ -4273,8 +4185,6 @@
    "trades at a premium to peers",
    "trading at a premium to similar companies",
    "trading at premium to book value",
-   "what is premium in share price",
-   "listing at premium meaning",
    "share at premium to issue price",
    "why investors pay a premium for a share"
   ],
@@ -4639,17 +4549,7 @@
    "Meaning of a deficit in the oil market",
    "What is a surplus in the oil market?",
    "What does an oil deficit mean for oil stocks?",
-   "oil surplus meaning",
-   "oil deficit meaning",
-   "oil glut meaning",
-   "stock build meaning oil",
-   "stock draw meaning oil",
-   "oil supply more than demand meaning",
-   "what happens in an oil surplus",
-   "oil inventories rise meaning",
-   "oil market balance meaning",
-   "what is oversupply in oil",
-   "what is a draw in oil stocks"
+   "what happens in an oil surplus"
   ],
   "What is the difference between Brent and WTI, and why does the spread change?": [
    "Brent vs WTI",
@@ -4660,11 +4560,8 @@
    "What is Brent crude?",
    "Why is Brent priced higher than WTI?",
    "Brent WTI difference kya hai",
-   "brent crude meaning",
-   "wti meaning",
    "brent wti spread",
    "why brent and wti prices differ",
-   "what is west texas intermediate",
    "brent vs wti price difference",
    "why is wti cheaper than brent",
    "brent crude vs us crude",
@@ -4686,10 +4583,8 @@
    "natural gas price in asia",
    "lng price linked to oil",
    "what moves lng prices",
-   "spot lng price meaning",
    "asia vs europe lng demand",
    "winter lng prices",
-   "what is lng",
    "why are gas prices high in asia",
    "lng shipping routes and prices"
   ],
@@ -4751,7 +4646,6 @@
    "why oil gets cheap",
    "oil oversupply and prices",
    "what pushes oil prices down",
-   "crude falling meaning",
    "why does oil price crash"
   ],
   "Why do crude oil prices matter for Indian companies?": [
@@ -4953,14 +4847,12 @@
    "tax loss harvesting kya hai",
    "selling losing investments to offset gains, tax-loss harvesting",
    "is tax loss harvesting allowed in india",
-   "what is tax loss harvesting",
    "tax harvesting india",
    "tax loss harvesting rules india",
    "is tax loss harvesting legal",
    "tax loss harvesting explained",
    "harvesting losses capital gains tax",
-   "tax loss harvesting legal in india",
-   "booking a loss to cut tax meaning"
+   "tax loss harvesting legal in india"
   ],
   "What is long-term capital gains tax on shares?": [
    "How much tax do I pay on long-term gains from shares?",
@@ -5178,14 +5070,10 @@
    "Why do cyclical companies' profits swing so much?",
    "What causes an industry to be cyclical?",
    "What features make an industry cyclical?",
-   "cyclical industry meaning",
-   "what is a cyclical sector",
-   "cyclical stocks meaning",
    "why are metals cyclical",
    "why auto is cyclical",
    "why steel is cyclical",
-   "what makes a business cyclical",
-   "cyclical business meaning"
+   "what makes a business cyclical"
   ],
   "How do stocks, bonds and gold usually behave in a slowdown?": [
    "How do stocks, bonds and gold perform in a slowdown?",
@@ -5226,8 +5114,7 @@
    "why is copper called doctor copper",
    "copper and industrial activity",
    "copper as leading indicator",
-   "does copper predict recession",
-   "copper price meaning for economy"
+   "does copper predict recession"
   ],
   "What drives the gold-silver ratio, and where is it now?": [
    "gold silver ratio meaning",
@@ -5240,12 +5127,9 @@
    "What does a high gold-silver ratio mean?",
    "gold silver ratio kya hai",
    "gold silver ratio",
-   "gold to silver ratio meaning",
    "what drives gold silver ratio",
    "gold silver ratio explained",
    "how to calculate gold silver ratio",
-   "high gold silver ratio meaning",
-   "low gold silver ratio meaning",
    "why gold silver ratio changes",
    "gold vs silver price ratio",
    "ounces of silver per ounce of gold",
@@ -5269,7 +5153,6 @@
    "why chinese steel hurts indian mills",
    "steel imports from china",
    "china steel and indian steel companies",
-   "steel safeguard duty meaning",
    "indian steel margins china",
    "china steel oversupply"
   ],
@@ -5290,7 +5173,6 @@
    "will oil demand fall with evs",
    "energy transition and coal demand",
    "which metals gain from clean energy",
-   "energy transition meaning",
    "energy transition impact on oil",
    "clean energy and metals"
   ],
@@ -5509,10 +5391,7 @@
    "Why does more rupees per dollar mean a weaker rupee?",
    "Why is ₹92 per dollar a weaker rupee than ₹67 per dollar?",
    "rupee per dollar up means rupee down why",
-   "rupees per dollar rising meaning",
-   "usd inr going up meaning",
    "why is a higher dollar rate bad for rupee",
-   "more rupees per dollar meaning",
    "dollar rate rise and rupee"
   ],
   "What is the impossible trinity in international economics?": [
@@ -5525,7 +5404,6 @@
    "What is the trilemma of fixed exchange rate, free capital and own interest rate?",
    "How does the impossible trinity apply to India?",
    "impossible trinity kya hai",
-   "trilemma meaning",
    "impossible trinity india",
    "fixed exchange rate free capital trilemma",
    "monetary policy trilemma",
@@ -5534,7 +5412,6 @@
    "trilemma in economics",
    "impossible trinity rbi",
    "exchange rate capital flows interest rate trilemma",
-   "what is the policy trilemma",
    "impossible trinity explained"
   ],
   "What is the dollar index (DXY), and why is it rising?": [
@@ -5546,16 +5423,12 @@
    "dollar index explained",
    "Why is DXY going up?",
    "What currencies are in the dollar index?",
-   "dollar index meaning",
    "dxy explained",
    "why dxy rises",
-   "what is dxy",
    "dollar index currencies",
    "us dollar index rising",
    "euro weight in dollar index",
-   "what does a rising dollar index mean",
    "dollar index basket",
-   "dxy index meaning",
    "dollar index six currencies"
   ],
   "What is the forward premium on dollar-rupee, and what does it cost to hedge?": [
@@ -5567,17 +5440,13 @@
    "forward premium and hedging cost for rupee",
    "How is the dollar-rupee forward premium set by interest rate gap?",
    "Why is the dollar more expensive in a forward contract?",
-   "forward premium meaning",
    "usd inr forward premium",
    "cost of hedging dollar",
    "rupee hedging cost",
-   "what is a currency forward",
    "forward premium and interest rate difference",
-   "dollar forward rate meaning",
    "how is forward premium calculated",
    "why forward dollar costs more",
    "forward contract rupee",
-   "annualised forward premium meaning",
    "forward premium usd inr explained"
   ],
   "How do currency futures on NSE work?": [
@@ -5594,13 +5463,11 @@
    "how currency futures work",
    "currency futures explained",
    "nse currency derivatives",
-   "what is a usd inr future",
    "currency futures settlement",
    "how are currency futures settled",
    "currency futures india",
    "trading currency futures",
-   "currency futures cash settled in rupees",
-   "what is a currency derivative"
+   "currency futures cash settled in rupees"
   ],
   "What is a central bank digital currency, and how does the e-rupee work?": [
    "What is the e-rupee?",
@@ -5612,7 +5479,6 @@
    "Is the e-rupee a CBDC?",
    "How does the RBI's e-rupee CBDC work?",
    "digital rupee kya hai",
-   "digital rupee meaning",
    "rbi digital currency",
    "digital rupee vs cash",
    "what is a central bank digital currency in india",
@@ -5627,7 +5493,6 @@
    "How does easy global money affect Indian markets?",
    "global liquidity and foreign portfolio flows into Indian stocks",
    "impact of global liquidity on the Indian share market",
-   "global liquidity meaning",
    "global liquidity indian stocks",
    "how global money affects indian markets",
    "liquidity and stock markets",
@@ -5652,7 +5517,6 @@
    "forex reserves and rupee",
    "does rbi control the rupee",
    "rbi dollar sales",
-   "rbi intervention meaning",
    "why rbi sells dollars",
    "rbi rupee defence",
    "how rbi manages exchange rate"
@@ -5667,14 +5531,12 @@
    "Why do carry trades collapse quickly?",
    "carry trade unwinding meaning",
    "Why does a carry trade suddenly reverse?",
-   "what is carry trade",
    "carry trade explained",
    "carry trade unwind",
    "why carry trades reverse",
    "carry trade risk",
    "carry trade unwinding effect",
    "how carry trade works",
-   "carry trade unwind meaning",
    "why carry trade unwinds fast",
    "carry trade and markets",
    "what triggers a carry trade unwind"
@@ -5779,7 +5641,9 @@
    "Why does XIRR give a different number from total return?",
    "Is XIRR better than simple return?",
    "XIRR vs absolute return explained",
-   "Why does my XIRR not match my percentage gain?"
+   "Why does my XIRR not match my percentage gain?",
+   "why does my app show two different returns",
+   "why is my return different in two places"
   ]
  },
  "B89": {
@@ -5856,13 +5720,11 @@
    "compounding formula with example",
    "What is compounding, with a simple example?",
    "compounding example",
-   "compound interest meaning",
    "power of compounding",
    "compounding explained",
    "compounding simple example",
    "how compounding grows money",
    "compounding formula",
-   "what is compound interest",
    "compound interest example",
    "compounding in investing",
    "compounding vs simple interest"
@@ -5879,8 +5741,6 @@
    "cagr 1 lakh to 3 lakh 8 years",
    "cagr calculation",
    "how to calculate cagr",
-   "cagr meaning",
-   "cagr meaning in simple words",
    "cagr example",
    "cagr formula example",
    "1 lakh to 3 lakh in 8 years return",
@@ -5921,10 +5781,7 @@
    "PV of ₹10 lakh at 7% discount rate",
    "present value",
    "present value calculation",
-   "present value meaning in finance",
-   "what is 10 lakh in 10 years worth",
    "present value 10 lakh 7%",
-   "present value meaning",
    "value of future money in present terms"
   ],
   "Use the rule of 72: how long does money take to double at 9%?": [
@@ -5936,7 +5793,6 @@
    "How to calculate doubling time of money?",
    "In how many years will my money double?",
    "rule of 72 example",
-   "rule of 72 meaning",
    "money double at 9%",
    "rule of 72 9%",
    "how long to double money",
@@ -5977,7 +5833,6 @@
    "effective annual rate on credit card EMI",
    "Is no-cost EMI actually zero interest?",
    "no cost emi interest",
-   "no cost emi meaning",
    "credit card emi interest",
    "true interest rate emi",
    "is no cost emi free",
@@ -5995,10 +5850,10 @@
    "Is real return just return minus inflation?",
    "What is my return after inflation?",
    "How to adjust mutual fund returns for inflation?",
+   "what did my fund really earn after inflation",
    "real return",
    "real return calculation",
    "inflation adjusted return",
-   "real return meaning",
    "return after inflation",
    "real vs nominal return",
    "12% return 6% inflation",
@@ -6112,7 +5967,6 @@
    "What is inflation and how does it affect savings?",
    "How does inflation eat into my savings?",
    "inflation and savings",
-   "what is inflation in simple words",
    "inflation eating savings",
    "inflation explained",
    "how inflation erodes savings"
@@ -6133,7 +5987,6 @@
    "credit score importance",
    "credit score for loan",
    "how credit score works",
-   "what is a good credit score",
    "how lenders use credit score",
    "why is credit score important"
   ],
@@ -6151,8 +6004,6 @@
    "cpi india",
    "consumer price index india",
    "how cpi is calculated",
-   "what is cpi",
-   "cpi inflation meaning",
    "retail inflation india",
    "who publishes cpi",
    "mospi cpi",
@@ -6174,7 +6025,6 @@
    "mutual fund vs shares",
    "how is a mutual fund different from stocks",
    "what does a mutual fund do with my money",
-   "what is a fund unit",
    "how do mutual funds pool money"
   ],
   "What is the difference between direct and regular plans?": [
@@ -6189,9 +6039,6 @@
    "Direct vs regular plan: what is the difference?",
    "What is the difference between direct and regular mutual fund plans?",
    "direct vs regular mf",
-   "what is a direct plan",
-   "what is a regular plan",
-   "regular plan meaning",
    "why is a regular plan costlier",
    "is a direct plan cheaper",
    "where do i get a direct plan",
@@ -6216,7 +6063,6 @@
    "does a cheap nav mean more units",
    "how is nav worked out",
    "is a fund with a small nav cheap",
-   "what is net asset value of a fund",
    "how often is nav calculated",
    "does nav show if a fund is cheap",
    "why low nav does not mean cheap"
@@ -6233,7 +6079,6 @@
    "What is the difference between growth and IDCW plans?",
    "IDCW vs growth: which option keeps gains in the NAV?",
    "idcw full form",
-   "what is idcw in mutual fund",
    "dividend option renamed idcw",
    "is idcw payout extra income",
    "growth or idcw difference",
@@ -6251,8 +6096,6 @@
    "Rolling returns vs point-to-point returns in mutual funds",
    "What is the difference between point-to-point and rolling returns in a fund?",
    "What are rolling returns vs point to point returns?",
-   "what are rolling returns",
-   "point to point return meaning",
    "what does point-to-point return show",
    "can point to point returns mislead",
    "what is a start date to end date return",
@@ -6268,12 +6111,9 @@
    "What does moderately high risk mean on the riskometer?",
    "SEBI riskometer meaning",
    "What does the riskometer level on a mutual fund mean?",
-   "what is riskometer",
    "riskometer levels",
    "how many levels in riskometer",
-   "what does low to moderate risk mean",
    "who decides the riskometer level",
-   "highest riskometer level meaning",
    "riskometer explained in simple words",
    "does riskometer show what the scheme owns"
   ],
@@ -6296,8 +6136,7 @@
    "can a lump sum go in at a high",
    "sip or lumpsum when market is expensive",
    "what if markets fall after a lump sum",
-   "is staggering money better than lump sum",
-   "lump sum investment at peak meaning"
+   "is staggering money better than lump sum"
   ],
   "Am I over-concentrated if one stock is 30% of my portfolio?": [
    "Is 30% in one stock too much?",
@@ -6312,11 +6151,9 @@
    "one stock 30% of portfolio",
    "is 30% in a single share risky",
    "how much in one share is too much",
-   "what is over-concentration in stocks",
    "too much money in one stock",
    "is one share at 30% too concentrated",
    "why is putting 30% in one stock risky",
-   "over concentrated portfolio meaning",
    "is a 30% single stock weight safe"
   ],
   "What are the core-and-satellite and bucket approaches to building a portfolio?": [
@@ -6329,9 +6166,6 @@
    "Bucket strategy for retirement savings",
    "What is a satellite holding in a portfolio?",
    "core satellite strategy",
-   "bucket strategy meaning",
-   "what is a core portfolio",
-   "what are satellite funds",
    "core and satellite investing explained",
    "how does the bucket strategy work",
    "bucket approach for retirement",
@@ -6367,7 +6201,6 @@
    "How is a 60/40 portfolio rebalanced?",
    "What is a 60:40 equity-debt allocation?",
    "60/40 portfolio returns over time",
-   "what is 60 40 portfolio",
    "60/40 rule investing",
    "does a 60/40 mix work over long periods",
    "60/40 portfolio in india",
@@ -6376,9 +6209,7 @@
    "60/40 portfolio rebalancing",
    "does 60/40 reduce losses",
    "60/40 stocks bonds split explained",
-   "how has the 60 40 portfolio done over time",
-   "60/40 asset allocation meaning",
-   "what is a 60 40 split"
+   "how has the 60 40 portfolio done over time"
   ],
   "How correlated are Indian stocks with US stocks, gold and bonds?": [
    "Correlation between Indian stocks and US stocks",
@@ -6391,12 +6222,9 @@
    "Correlation of Indian stocks with gold and bonds",
    "How correlated are Indian stocks with gold?",
    "Indian stocks vs US stocks, gold and bonds correlation",
-   "what is correlation in investing",
-   "correlation meaning in stocks",
    "sensex vs us market correlation",
    "indian stocks and bonds correlation",
-   "correlation of gold with sensex",
-   "what does a correlation of zero mean"
+   "correlation of gold with sensex"
   ],
   "What are factor exposures (value, momentum, size, quality) in my portfolio?": [
    "What are factor exposures?",
@@ -6408,14 +6236,11 @@
    "What does the size factor mean in a portfolio?",
    "What are factor exposures in my portfolio?",
    "Value, momentum, size, quality factor exposures",
-   "momentum factor meaning",
    "value factor in stocks",
    "what does momentum mean in investing",
    "how to know factor exposure of my funds",
    "value vs momentum investing",
-   "what are investment factors",
-   "factor exposure explained simply",
-   "what does value investing factor mean"
+   "factor exposure explained simply"
   ],
   "How often should I rebalance, and what does it cost in tax?": [
    "Rebalancing frequency: yearly or by band?",
@@ -6428,16 +6253,12 @@
    "How often to rebalance a portfolio and is it taxed?",
    "Rebalance frequency and tax cost",
    "how often to rebalance",
-   "rebalancing meaning",
    "tax on rebalancing",
    "is rebalancing taxable",
-   "what is rebalancing a portfolio",
    "yearly rebalancing vs band",
    "when should i rebalance",
    "does rebalancing trigger capital gains",
-   "rebalance once a year?",
-   "what is a rebalancing band",
-   "calendar rebalancing meaning"
+   "rebalance once a year?"
   ],
   "Is an index fund better than an active large-cap fund over 10 years?": [
    "Index fund vs active large cap fund",
@@ -6490,9 +6311,7 @@
    "Fixed deposit or debt fund: how do they differ?",
    "Is a debt fund like a fixed deposit?",
    "Is a debt fund the same as a fixed deposit?",
-   "fixed deposit meaning",
-   "debt fund vs fixed deposit difference",
-   "what is a bank fixed deposit"
+   "debt fund vs fixed deposit difference"
   ],
   "What is a SIP?": [
    "SIP meaning",
@@ -6504,13 +6323,8 @@
    "Is SIP a mutual fund?",
    "What does SIP stand for?",
    "sip in simple words",
-   "what is sip investment",
-   "what is a monthly sip",
-   "systematic investment plan meaning",
    "is sip automatic",
-   "what is sip in share market",
    "what does a sip do",
-   "sip auto debit meaning",
    "sip means what"
   ],
   "What happens to my mutual fund if the fund house shuts down?": [
@@ -6531,8 +6345,7 @@
    "what if my mutual fund company goes bankrupt",
    "amc closure effect on investors",
    "are mutual fund assets safe if amc fails",
-   "does sebi protect mf investors if amc shuts",
-   "mutual fund amc wound up meaning"
+   "does sebi protect mf investors if amc shuts"
   ],
   "What is the lock-in for ELSS funds?": [
    "How long is the lock-in period of a tax saver mutual fund?",
@@ -6544,17 +6357,17 @@
    "Does each ELSS SIP instalment have its own lock-in?",
    "Is ELSS tax benefit available in the new tax regime?",
    "ELSS lock-in kitne saal ka hai?",
+   "Does ELSS or PPF have a lock-in?",
+   "how long should i keep an elss fund",
+   "how long must elss money stay",
+   "when can i take money out of elss",
+   "can i withdraw elss before 3 years",
+   "how long do i have to keep elss",
    "elss lock in period",
    "how long is elss locked",
    "tax saver fund lock in",
    "elss withdrawal before lock in",
-   "can i redeem elss early",
-   "elss lock in years",
-   "equity linked savings scheme lock in",
-   "when can i withdraw elss",
-   "elss under old tax regime",
-   "elss lock in rules",
-   "when does elss lock in end"
+   "can i redeem elss early"
   ],
   "How do I choose a mutual fund, and what should I compare?": [
    "What should I look at before investing in a mutual fund?",
@@ -6575,7 +6388,6 @@
    "how do i choose a fund for my goal",
    "choosing a mutual fund for beginners",
    "does expense ratio matter when choosing a fund",
-   "mutual fund category and riskometer meaning",
    "what to look at in a mutual fund"
   ],
   "Is the fund manager important when choosing a fund?": [
@@ -6635,10 +6447,6 @@
    "Number of mutual fund folios in India",
    "mf folio count india",
    "total folios in india",
-   "what is a folio",
-   "folio meaning mutual fund",
-   "folio number meaning",
-   "how many folios in equity funds",
    "are folios same as investors",
    "can one person have many folios",
    "number of mutual fund accounts in india",
@@ -6698,16 +6506,10 @@
    "Difference between actively managed and passive funds",
    "Difference between active and passive funds",
    "active vs passive fund",
-   "what is an active fund",
-   "active fund meaning",
-   "passive fund meaning",
-   "what is passive investing",
-   "what is active investing",
    "index fund vs active fund",
    "why are passive funds cheaper",
    "is an etf passive",
    "active fund vs index fund difference",
-   "passive mutual fund meaning",
    "does an active fund try to beat the index"
   ],
   "Can I stop my SIP anytime?": [
@@ -6763,15 +6565,10 @@
    "How does an STP work?",
    "SWP for monthly income from mutual funds",
    "STP and SWP meaning",
-   "stp meaning",
-   "swp meaning",
-   "what is stp",
-   "what is swp",
    "stp vs swp",
    "stp from debt to equity fund",
    "swp monthly income",
    "how does swp work",
-   "what is a systematic transfer plan",
    "stp in mutual fund explained",
    "swp in mutual fund explained"
   ],
@@ -6828,6 +6625,10 @@
    "Why does my fund lag the index?",
    "Why is my fund red when the index is green?",
    "Why did my fund drop while the Sensex went up?",
+   "why did my fund's nav fall when the market went up",
+   "my fund is down but market is up why",
+   "market went up but my fund went down",
+   "fund falling even though market rising",
    "fund down market up",
    "mutual fund falling while sensex rising",
    "why my mutual fund is down when nifty is up",
@@ -6835,9 +6636,7 @@
    "mf down but market up",
    "why is my mutual fund underperforming the index",
    "fund falling despite market rally",
-   "why does my fund move differently from the market",
-   "why fund and index move differently",
-   "my fund fell when market went up"
+   "why does my fund move differently from the market"
   ],
   "Why does my SIP show a loss?": [
    "Why is my SIP in loss even after paying in every month?",
@@ -6848,6 +6647,8 @@
    "mera SIP loss mein kyun hai",
    "Does a SIP lose money in a falling market?",
    "Why is my SIP worth less than I paid in?",
+   "why is my sip in loss after a year",
+   "my monthly investment is showing a loss why",
    "sip in loss",
    "why sip is negative",
    "sip showing loss",
@@ -6857,9 +6658,7 @@
    "why sip value is less than invested",
    "can sip show loss",
    "sip loss after market fall",
-   "sip average price vs nav",
-   "why is my sip down",
-   "sip losing money"
+   "sip average price vs nav"
   ],
   "What are multi cap and flexi cap funds?": [
    "What is a multi cap fund?",
@@ -6873,8 +6672,6 @@
    "What does a multi cap fund invest in?",
    "How is a large-cap fund different from a flexi-cap fund?",
    "large cap vs flexi cap fund",
-   "multi cap fund meaning",
-   "what is flexi cap",
    "multicap vs flexicap",
    "flexi cap vs multi cap difference",
    "multi cap fund rules",
@@ -6894,15 +6691,11 @@
    "What does a mid cap fund invest in?",
    "Are small cap funds riskier than large cap funds?",
    "How much does a large cap fund keep in large caps?",
-   "large cap fund meaning",
-   "mid cap fund meaning",
-   "what is a large cap mutual fund",
    "what do small cap funds own",
    "what do large cap funds own",
    "mid cap mutual fund invests in",
    "how much does a mid cap fund keep in mid caps",
    "how much does a small cap fund keep in small caps",
-   "what is a small cap company fund",
    "large mid small cap funds explained"
   ],
   "What is a balanced advantage fund?": [
@@ -6914,8 +6707,6 @@
    "balanced advantage vs hybrid fund",
    "What is a balanced advantage fund in simple words?",
    "Is a balanced advantage fund a hybrid fund?",
-   "balanced advantage fund in simple words meaning",
-   "dynamic asset allocation fund meaning",
    "does balanced advantage fund change equity",
    "balanced advantage fund equity debt mix",
    "balanced advantage fund explained",
@@ -6932,12 +6723,9 @@
    "Is an index fund the same as an ETF?",
    "Is an ETF better than a mutual fund?",
    "How does an ETF trade on the exchange?",
-   "what is an etf",
-   "etf meaning",
    "etf vs mutual fund difference",
    "how is etf different from a fund",
-   "mutual fund vs etf price",
-   "etf meaning in stock market"
+   "mutual fund vs etf price"
   ],
   "Why is my fund's NAV different from another fund's NAV?": [
    "Why are NAVs of two funds different?",
@@ -6971,12 +6759,8 @@
    "What does an overseas fund invest in?",
    "Does the rupee affect international funds?",
    "international fund explained",
-   "overseas mutual fund meaning",
    "international fund in india",
-   "global fund meaning",
-   "foreign fund meaning",
    "how do international funds work",
-   "what is a foreign shares fund",
    "international mutual fund risk"
   ],
   "Can I top up or step up a systematic investment plan?": [
@@ -6991,11 +6775,8 @@
    "Can I raise my SIP every year?",
    "Can I add more money to my SIP?",
    "sip top up",
-   "step up sip meaning",
-   "sip top up meaning",
    "how to increase sip amount",
    "can i add a second sip in the same fund",
-   "what is a top up sip",
    "increase sip every year",
    "sip step up option",
    "can i raise my sip amount",
@@ -7029,11 +6810,9 @@
    "What is a good alpha for a fund?",
    "What does beta mean for a fund?",
    "How do I read a fund's risk ratios?",
-   "alpha meaning",
    "alpha and beta explained",
    "alpha beta sd of a fund",
-   "how to read alpha of a fund",
-   "standard deviation of returns meaning"
+   "how to read alpha of a fund"
   ],
   "What is an NFO in mutual funds?": [
    "What is a new fund offer?",
@@ -7046,16 +6825,12 @@
    "Why do fund houses launch NFOs?",
    "Is an NFO better than an existing fund?",
    "What is the NFO price of a fund?",
-   "what is nfo",
    "nfo full form",
-   "nfo unit price meaning",
    "is nfo cheap",
    "how to invest in an nfo",
-   "new fund offer meaning",
    "nfo vs old fund",
    "why is an nfo price low",
-   "is an nfo a good deal because it is cheap",
-   "new mutual fund launch meaning"
+   "is an nfo a good deal because it is cheap"
   ],
   "How do I see all my mutual funds in one place?": [
    "How do I track all my mutual funds?",
@@ -7095,7 +6870,7 @@
    "can a mutual fund crash fully",
    "mutual fund zero value possible?"
   ],
-  "How is PPF different from ELSS?": [
+  "How is PPF different from a tax-saving mutual fund?": [
    "What is the difference between PPF and ELSS?",
    "PPF or ELSS: how do they differ?",
    "Is PPF the same as ELSS?",
@@ -7104,18 +6879,16 @@
    "How is ELSS different from PPF?",
    "Is ELSS riskier than PPF?",
    "PPF and ELSS compared",
-   "Does ELSS or PPF have a lock-in?",
    "elss or ppf for tax saving",
    "which is better for tax elss or ppf",
    "ppf vs elss difference",
-   "what is ppf",
-   "ppf meaning",
    "elss vs ppf",
    "is ppf safer than elss",
    "ppf interest vs elss returns",
    "does ppf rate change",
-   "ppf or elss lock in",
-   "which is riskier ppf or elss"
+   "which is riskier ppf or elss",
+   "is ppf a mutual fund",
+   "ppf vs elss tax saving"
   ],
   "How is a mutual fund different from an FD?": [
    "What is the difference between a mutual fund and an FD?",
@@ -7177,7 +6950,6 @@
    "how much does a 7 duration bond rise",
    "what happens to bond price when yield drops 1%",
    "if yield falls 1% what is bond return",
-   "modified duration 7 meaning price change",
    "how do i estimate bond gain from duration",
    "yield fall 1% duration 7 gain",
    "how much will my bond price go up if rates fall 1%",
@@ -7198,7 +6970,6 @@
    "ytm of bond at 98 with 7% coupon",
    "bond priced 98 coupon 7% 5 years ytm",
    "how do i work out ytm for a bond at 98",
-   "yield to maturity bond at 98 meaning",
    "what yield do i get on a bond priced at 98 with 7% coupon",
    "why is ytm higher than coupon when price is 98",
    "how to find yield of a bond priced 98",
@@ -7216,13 +6987,11 @@
    "Is an A-rated bond much riskier than AA?",
    "AA vs A bond rating on SEBI's scale: what changes on a downgrade?",
    "bond downgrade from AA to A: what should I understand?",
-   "aa to a rating cut meaning",
    "what if my bond is downgraded",
    "bond downgrade aa to a",
    "what happens when a bond rating falls",
    "is a downgraded bond risky",
    "why does a rating downgrade matter",
-   "credit rating cut on bond meaning",
    "does a downgrade mean the issuer will default",
    "what does a lower credit rating mean for bond investors",
    "rating agency downgrade aa to a explained",
@@ -7237,7 +7006,6 @@
    "How does a target maturity fund work?",
    "target maturity fund vs regular debt fund interest rate risk",
    "target maturity debt fund kya hai",
-   "target maturity fund meaning",
    "how do target maturity funds work",
    "do target maturity funds reduce rate risk",
    "why are target maturity funds less risky",
@@ -7247,7 +7015,6 @@
    "is a target maturity fund safe",
    "how does a target maturity fund lower interest rate risk",
    "target maturity funds explained simply",
-   "fixed maturity date debt fund meaning",
    "why do target maturity funds have less rate risk"
   ],
   "Why do bond prices fall when yields rise?": [
@@ -7268,7 +7035,6 @@
    "bond price yield relationship explained",
    "what happens to my bond when interest rates rise",
    "why do bonds lose value when rates go up",
-   "rising yields falling bond prices meaning",
    "how do yields affect bond prices",
    "how rising rates cut bond prices"
   ],
@@ -7303,11 +7069,8 @@
    "Can AT1 bonds be written off?",
    "risks of perpetual AT1 bank bonds",
    "AT1 bonds kya hote hain",
-   "at1 bonds meaning",
    "how do at1 bonds work",
    "perpetual bonds explained",
-   "what is an at1 bond",
-   "at1 bond write down meaning",
    "what happened in at1 write downs",
    "why were at1 bonds written down",
    "additional tier 1 bonds explained",
@@ -7323,11 +7086,9 @@
    "What risks do invoice discounting investments carry?",
    "What happens if the buyer does not pay an invoice on a discounting platform?",
    "Can I lose money on invoice discounting platforms?",
-   "invoice discounting meaning",
    "how do invoice discounting platforms work",
    "invoice discounting risks",
    "is invoice discounting safe",
-   "what is invoice discounting in india",
    "can i lose money in invoice discounting",
    "invoice discounting platform risk",
    "what happens if the customer does not pay the invoice",
@@ -7346,15 +7107,11 @@
    "term premium on long bonds meaning",
    "Why is the term premium important for bond yields now?",
    "Why do investors ask a term premium to lend long term?",
-   "term premium meaning",
-   "what is term premium in bonds",
    "why does term premium matter",
    "how does term premium affect long bond yields",
-   "what is the bond term premium",
    "term premium and yield curve",
    "does term premium matter for debt funds",
-   "what drives the term premium",
-   "term premium simple meaning"
+   "what drives the term premium"
   ],
   "Compare a bank fixed deposit, a corporate bond and a debt fund after tax.": [
    "FD vs corporate bond vs debt fund after tax",
@@ -7429,18 +7186,12 @@
    "yield curve inversion explained",
    "What does it signal when short-term bonds yield more than long-term bonds?",
    "inverted yield curve: short-term bonds yielding more than long-term",
-   "what is an inverted yield curve",
    "why does the yield curve invert",
    "what happens when the yield curve inverts",
-   "short term yields higher than long term meaning",
    "what does yield curve inversion signal",
    "inverted curve in bonds",
    "is an inverted yield curve bad",
-   "yield curve inverted what does it mean",
-   "negative yield curve meaning",
-   "why is an inverted curve a warning",
-   "inverted g-sec yield curve meaning",
-   "yield curve upside down meaning"
+   "why is an inverted curve a warning"
   ],
   "What is the coupon of a bond?": [
    "What does coupon rate mean for a bond?",
@@ -7451,17 +7202,13 @@
    "Does a bond's coupon change with its price?",
    "coupon rate vs face value of a bond",
    "bond ka coupon kya hota hai",
-   "what is coupon rate",
    "coupon of a bond explained",
    "what does coupon mean in bonds",
    "how does a bond coupon work",
    "does the coupon change with bond price",
-   "what is coupon payment",
    "how is the coupon of a bond paid",
-   "coupon in a g-sec meaning",
    "is coupon the same as yield",
    "what is the coupon on a government bond",
-   "fixed coupon bond meaning",
    "bond coupon vs price"
   ],
   "What is modified duration in a debt fund?": [
@@ -7473,18 +7220,15 @@
    "debt fund modified duration explained",
    "What does a modified duration of 5 years mean for a debt fund?",
    "modified duration vs Macaulay duration in mutual funds",
-   "modified duration meaning",
    "modified duration debt fund",
    "what does modified duration tell me",
    "how to read modified duration of a debt fund",
    "modified duration explained",
    "modified duration and nav",
    "what is a simple way to understand modified duration",
-   "higher modified duration means",
    "how does modified duration affect returns",
    "modified duration vs macaulay duration",
-   "why does modified duration matter in debt funds",
-   "debt fund duration meaning"
+   "why does modified duration matter in debt funds"
   ],
   "Are government bonds safer than company bonds?": [
    "Is a government bond safer than a corporate bond?",
@@ -7518,14 +7262,11 @@
    "company fixed deposit risks",
    "What is a company deposit?",
    "corporate FD meaning",
-   "company fixed deposit meaning",
-   "what is a company fd",
    "how does a corporate fd work",
    "corporate fd vs bank fd",
    "are corporate fds insured",
    "risks of corporate fixed deposits",
    "corporate fixed deposit explained",
-   "fixed deposit with a company meaning",
    "company fd vs fixed deposit in bank"
   ],
   "Can I lose money in a debt fund?": [
@@ -7585,8 +7326,7 @@
    "benefits of government bonds",
    "reasons to invest in government securities",
    "why do investors like gilt bonds",
-   "why choose govt bonds",
-   "what is the point of government bonds"
+   "why choose govt bonds"
   ]
  },
  "B93": {
@@ -7608,7 +7348,6 @@
    "is money debited when i apply for an ipo via upi",
    "can i apply for an ipo without a broker",
    "when is the ipo upi block released",
-   "asba ipo application meaning",
    "how do i increase my chance of ipo allotment"
   ],
   "What is an open offer, and when must an acquirer make one in India?": [
@@ -7622,10 +7361,7 @@
    "When must an acquirer make an open offer?",
    "open offer under SEBI takeover rules explained",
    "What is an acquirer's open offer to shareholders?",
-   "what is an open offer in shares",
-   "open offer for shareholders meaning",
    "when does an open offer get triggered",
-   "what is takeover open offer",
    "is it compulsory to accept an open offer",
    "how is open offer price decided",
    "who has to make an open offer in india",
@@ -7646,9 +7382,7 @@
    "What happens to my shares when a company delists?",
    "delisted shares what happens",
    "can i still trade delisted shares",
-   "what is delisting of a company",
    "what happens to my demat shares on delisting",
-   "delisting offer meaning",
    "how do i exit shares after delisting",
    "do delisted shares stay in demat",
    "what if a company gets compulsorily delisted",
@@ -7665,7 +7399,6 @@
    "Does a QIP dilute existing shareholders?",
    "Why choose a QIP over a rights issue to raise funds?",
    "QIP matlab kya hai shares mein?",
-   "what is qip in share market",
    "qip full form",
    "how does a qip work",
    "qip vs preferential allotment",
@@ -7673,7 +7406,6 @@
    "what is a qualified institutional buyer",
    "is qip good or bad for shareholders",
    "does qip reduce share price",
-   "qip issue price meaning",
    "why not a rights issue instead of qip",
    "who gets shares in a qip"
   ],
@@ -7694,7 +7426,6 @@
    "bonus issue effect on share price",
    "does my share value change after bonus",
    "will i get more shares in a bonus issue",
-   "bonus shares meaning in simple words",
    "what is the difference between split and bonus for me",
    "does my investment value stay same after split"
   ],
@@ -7708,11 +7439,9 @@
    "private equity block sales after IPO lock-in expiry",
    "Why do private equity funds sell big blocks after IPO lock-in?",
    "why do pe funds exit after ipo lock-in",
-   "what is a block deal after ipo",
    "private equity exit after listing",
    "what happens when ipo lock-in ends",
    "why do big investors exit after lock in",
-   "pe stake sale after ipo meaning",
    "large block deals after listing why"
   ],
   "What is the minimum public shareholding rule, and who is exempt?": [
@@ -7739,7 +7468,6 @@
    "How does a tender buyback acceptance ratio work?",
    "buyback acceptance ratio for small shareholders",
    "How much of my holding gets accepted in a buyback?",
-   "what is buyback acceptance ratio",
    "how does a share buyback work",
    "tender offer buyback process",
    "how many shares will the company take in buyback",
@@ -7760,8 +7488,6 @@
    "T+1 settlement one working day after the trade",
    "When does sale money reach me with T+1 settlement in India?",
    "Does T+1 mean I get my money the next day?",
-   "t+1 meaning share market",
-   "what is t+1 in stock market",
    "when are shares credited after purchase t+1",
    "what does t+1 settlement mean for me",
    "does t+1 count holidays",
@@ -7778,7 +7504,6 @@
    "What is the role of a depository like NSDL or CDSL versus a broker?",
    "How are a stock exchange, a broker and a depository different?",
    "what does a depository do",
-   "what is a depository in share market",
    "is my broker the same as the depository",
    "exchange vs depository difference",
    "how does a trade go from broker to exchange to depository"
@@ -7792,9 +7517,7 @@
    "risk factors in an IPO red herring prospectus",
    "What are objects of the issue in a red herring prospectus?",
    "red herring prospectus mein kya hota hai?",
-   "objects of the issue meaning",
    "how do i read a red herring prospectus",
-   "risk factors in ipo meaning",
    "why is it called red herring prospectus",
    "ipo prospectus use of money",
    "where to find risk factors in an ipo document"
@@ -7810,7 +7533,6 @@
    "How does an open-market buyback differ from a tender offer?",
    "How is the tender-offer buyback taxed now?",
    "how is open market buyback different",
-   "tender offer buyback meaning",
    "who can take part in an open market buyback",
    "tender vs open market buyback for small investors"
   ],
@@ -7824,9 +7546,6 @@
    "short selling and margin pledge rules India",
    "How do I pledge my shares for margin under SEBI rules?",
    "short selling aur pledge margin rules kya hain?",
-   "what is short selling",
-   "naked short selling meaning",
-   "short selling meaning in india",
    "is short selling legal in india",
    "short selling rules sebi"
   ],
@@ -7856,12 +7575,9 @@
    "IPO price band kaise tay hota hai?",
    "How is the IPO price band set by lead managers?",
    "IPO price band 120% of floor price rule",
-   "ipo price band meaning in hindi",
    "how is ipo price fixed",
    "who sets the ipo price",
-   "what is upper end of price band",
    "how many days before issue is price band announced",
-   "cut off price meaning ipo",
    "ipo price range rule sebi",
    "how wide can an ipo price band be",
    "when is the price band announced",
@@ -7877,11 +7593,9 @@
    "Why do companies buy back shares and cancel them?",
    "What is a stock buyback in simple words?",
    "What is a share repurchase or buyback?",
-   "buyback meaning in share market",
    "is a buyback good for shareholders",
    "share buyback in simple terms",
    "why buyback instead of dividend",
-   "what is a company repurchase",
    "how does a buyback return cash",
    "buyback reason companies"
   ],
@@ -7894,18 +7608,13 @@
    "How is grey market premium calculated?",
    "IPO GMP kya hota hai",
    "What is kostak rate in the grey market?",
-   "gmp meaning",
-   "ipo grey market meaning",
-   "what is grey market in ipo",
    "is gmp official",
    "is grey market legal",
    "gmp vs listing price",
    "why does gmp change",
    "where does gmp come from",
    "is gmp an exchange price",
-   "grey market premium meaning",
-   "ipo gmp accurate or not",
-   "gmp kya hai ipo mein"
+   "ipo gmp accurate or not"
   ],
   "What is the record date, and what is the ex-date?": [
    "What is the difference between record date and ex-date?",
@@ -7918,16 +7627,11 @@
    "record date aur ex date kya hai",
    "Who is eligible for a dividend: buyers before ex-date?",
    "When must I buy to get the dividend: ex-date or record date?",
-   "ex date meaning",
-   "record date meaning in shares",
-   "what is ex dividend",
    "ex-date and record date same day",
    "what happens on ex date",
-   "ex bonus date meaning",
    "record date for bonus shares",
    "do i get dividend if i make a sale on ex date",
-   "is ex date same as record date",
-   "record date rights issue meaning"
+   "is ex date same as record date"
   ],
   "What is a promoter pledge, and is there a limit?": [
    "What does pledging of promoter shares mean?",
@@ -7939,11 +7643,8 @@
    "Why do promoters pledge their shares?",
    "promoter pledge kya hota hai",
    "invocation of pledged promoter shares explained",
-   "promoter pledge meaning in hindi",
-   "pledged shares meaning",
    "is promoter pledge bad",
    "why is promoter pledge risky",
-   "what is pledge invocation",
    "promoter pledge limit sebi",
    "how much promoter pledge is too much",
    "where to see promoter pledge",
@@ -7962,15 +7663,11 @@
    "Is a rights issue paid and a bonus issue free?",
    "How is a rights issue different from a bonus issue?",
    "rights issue vs bonus",
-   "bonus issue meaning",
    "is rights issue good",
    "what happens if i ignore a rights issue",
    "rights issue price discount why",
-   "rights issue dilution meaning",
-   "what is the renunciation of rights",
    "can i skip a rights issue",
-   "rights vs bonus which brings money to company",
-   "bonus issue from reserves meaning"
+   "rights vs bonus which brings money to company"
   ],
   "What is T+0 settlement?": [
    "What is same-day settlement in the stock market?",
@@ -7981,15 +7678,12 @@
    "Can I get my sale money the same day with T+0?",
    "optional T+0 settlement SEBI explained",
    "T+0 settlement kya hai",
-   "t+0 meaning",
-   "same day settlement meaning",
    "t+0 settlement in india",
    "which shares have t+0",
    "is t+0 compulsory",
    "how is t+0 different from next-day settlement",
    "t+0 settlement sebi",
    "does every broker offer t+0",
-   "t0 settlement meaning share market",
    "same day settlement shares india",
    "is t+0 optional",
    "what does same-day settlement mean for investors"
@@ -8005,15 +7699,12 @@
    "book building in IPO meaning",
    "How are IPO bids used to fix the price in book building?",
    "What is the book building method of IPO pricing?",
-   "what is book building",
    "book building process explained",
-   "book built issue meaning",
    "how does book building work",
    "fixed price issue vs book building",
    "book building in simple words",
    "why use book building for ipo",
    "what is the cut off price in book building",
-   "book building method meaning",
    "book building kya hota hai"
   ],
   "Why does a share price fall after a dividend?": [
@@ -8035,7 +7726,6 @@
    "stock price down after dividend why",
    "why share falls by dividend amount",
    "what happens to share price after dividend",
-   "ex dividend price drop meaning",
    "does dividend reduce share value"
   ],
   "What happens to my shares if my broker shuts down?": [
@@ -8070,14 +7760,11 @@
    "What does a promoter stake reduction mean?",
    "promoter stake reduction ka matlab kya hai?",
    "What does it mean if promoters cut their stake?",
-   "promoter stake reduce meaning",
    "why do promoters cut stake",
-   "promoter holding decrease meaning",
    "is promoter stake cut a bad sign",
    "promoter stake fall reason",
    "why would promoters reduce holding",
    "promoter stake sale effect on share price",
-   "promoter offloading shares meaning",
    "does promoter stake cut mean trouble",
    "promoters reducing holding what does it signal",
    "why do founders cut their stake"
@@ -8094,11 +7781,9 @@
    "What is the lock-in period after an IPO?",
    "SEBI lock-in rules for promoters",
    "lock-in for pre-IPO shareholders",
-   "ipo lock in meaning",
    "how long is promoter lock in",
    "lock in period of pre ipo shares",
    "when can promoters exit after ipo",
-   "ipo lock in kya hai",
    "lock in for anchor investors",
    "pre ipo shares lock-in rule",
    "when does ipo lock in expire",
@@ -8117,9 +7802,7 @@
    "do i lose shares in a merger",
    "how many new shares do i get in a merger",
    "what happens to acquiring company shareholders",
-   "merger share swap meaning",
    "amalgamation effect on shares",
-   "what is share swap in merger",
    "what happens to the absorbed company shares",
    "merger good or bad for shareholders"
   ],
@@ -8154,18 +7837,11 @@
    "What are the RII, NII and QIB quotas in an IPO?",
    "35% retail quota IPO",
    "Who counts as a retail investor in an IPO?",
-   "retail quota meaning",
-   "what is retail investor in ipo",
-   "rii quota meaning",
-   "retail category ipo meaning",
    "how much ipo is for retail",
    "retail portion ipo",
    "retail quota limit for application",
    "who can apply in retail quota",
-   "retail investor ipo limit",
-   "ipo retail portion kya hai",
-   "retail quota subscription meaning",
-   "retail category meaning in ipo"
+   "retail investor ipo limit"
   ],
   "Can allotted IPO shares be sold on their first trading day?": [
    "Can I exit IPO shares on the first day of trading?",
@@ -8186,8 +7862,7 @@
    "listing day ipo shares exit",
    "ipo shares first day trading",
    "when do allotted shares reach demat",
-   "can allotted shares be traded immediately",
-   "ipo listing date meaning"
+   "can allotted shares be traded immediately"
   ],
   "Why does a company split its shares?": [
    "Why do companies split shares?",
@@ -8198,15 +7873,12 @@
    "share split ka reason",
    "Is a stock split good for shareholders?",
    "What is the benefit of a share split?",
-   "why stock split",
    "reason for share split",
-   "stock split meaning",
    "does split make shares cheaper",
    "stock split benefits",
    "why do companies reduce share price by split",
    "is split good for small investors",
    "does a split change company value",
-   "split shares meaning",
    "why split shares into smaller face value",
    "why companies split expensive shares"
   ],
@@ -8226,9 +7898,7 @@
    "ipo one lot cost",
    "how much to apply for ipo one lot",
    "ipo minimum bid amount",
-   "can i apply for ipo with small money",
-   "ipo lot price meaning",
-   "what is minimum bid lot"
+   "can i apply for ipo with small money"
   ],
   "Why do some IPOs open far above their issue price?": [
    "Why do some IPOs list at a big premium?",
@@ -8279,7 +7949,6 @@
    "Why are SME stocks so volatile?",
    "sme ipo risky",
    "why sme stocks risky",
-   "sme platform meaning",
    "sme shares liquidity",
    "is sme ipo safe",
    "sme vs main board risk",
@@ -8306,7 +7975,6 @@
    "company goes bust what happens to shares",
    "are shareholders paid last",
    "can i lose all my money if company goes bankrupt",
-   "shares of bankrupt company meaning",
    "nclt insolvency what happens to shareholders"
   ],
   "What happens to shareholders in a demerger?": [
@@ -8793,12 +8461,7 @@
    "What do I own when I buy a share of a company?",
    "What does a share give its owner?",
    "What does owning a share of a company mean?",
-   "What do shareholders own when they buy a share?",
-   "what is a share in simple words",
-   "what does owning shares mean",
-   "what is a shareholder",
-   "share of a company meaning",
-   "stock vs share meaning"
+   "What do shareholders own when they buy a share?"
   ],
   "What is the stock market, and how does a share price move?": [
    "What is the stock market?",
@@ -8811,8 +8474,6 @@
    "How do buyers and sellers move a share price?",
    "How are share prices set in the stock market?",
    "why does the stock market move up and down",
-   "share market meaning",
-   "what is share market",
    "how does stock price change",
    "how does stock market work for beginners",
    "what moves a share price",
@@ -8829,16 +8490,13 @@
    "Is the share price same on NSE and BSE?",
    "Why is a share's price slightly different on NSE and BSE?",
    "nse bse difference",
-   "what is national stock exchange",
-   "what is bombay stock exchange",
    "nse or bse which one",
    "why two stock exchanges in india",
    "is nse bigger than bse",
    "can i trade on bse and nse both",
    "does nse and bse price differ",
    "are nse and bse regulated by sebi",
-   "same share on nse and bse",
-   "nse bse meaning"
+   "same share on nse and bse"
   ],
   "What are the Nifty 50 and the Sensex?": [
    "What is the Sensex?",
@@ -8850,10 +8508,7 @@
    "Sensex kya hai?",
    "What are Nifty and Sensex?",
    "What is the Nifty 50 index and what is the Sensex index?",
-   "sensex meaning",
-   "what is nifty",
    "nifty vs sensex difference",
-   "what does sensex going up mean",
    "which exchange runs the sensex",
    "why do people track nifty and sensex",
    "sensex and nifty explained simply"
@@ -8885,11 +8540,8 @@
    "Does a market order fill at the lowest price on offer?",
    "market order vs limit order meaning",
    "What is a limit price in an order?",
-   "limit order meaning in hindi",
    "market vs limit order which to use",
-   "limit price meaning",
    "what order type for beginners",
-   "how does a limit order work",
    "limit order vs market order for new investors"
   ],
   "What are circuit limits (price bands) in stocks?": [
@@ -8902,9 +8554,7 @@
    "Stock circuit limits explained",
    "What is a circuit in the share market?",
    "Price band and circuit limit in shares",
-   "price band meaning in shares",
    "what is circuit breaker in stock market",
-   "market wide circuit breaker meaning",
    "why can't price move beyond circuit",
    "who sets circuit limits",
    "daily price limit on shares"
@@ -8918,18 +8568,14 @@
    "Primary and secondary market meaning",
    "Primary vs secondary market in shares",
    "What is the difference between primary market and secondary market in India?",
-   "primary market meaning",
-   "secondary market meaning",
    "primary vs secondary market",
    "is ipo primary or secondary market",
    "stock exchange is primary or secondary market",
-   "primary market kya hai",
    "where does ipo money go primary market",
    "does company get money in secondary market",
    "primary market examples",
    "secondary market examples",
-   "difference primary secondary market shares",
-   "what is primary issue"
+   "difference primary secondary market shares"
   ],
   "Why do bank shares matter so much in the Nifty 50?": [
    "Why do banks have such a big weight in the Nifty?",
@@ -8958,15 +8604,9 @@
    "Did DIIs buy or sell in November 2026?",
    "What is DII net investment now?",
    "DII buying and selling data",
-   "what is dii in share market",
-   "dii net purchase meaning",
-   "dii net sales meaning",
-   "fii dii data meaning",
    "where to see dii data",
-   "dii provisional data meaning",
    "dii flows nse data",
-   "what do dii figures show",
-   "dii net flow figure meaning"
+   "what do dii figures show"
   ],
   "Is there a better time of day to purchase shares?": [
    "What time of day is good to purchase shares?",
@@ -9016,13 +8656,10 @@
    "What is the DP charge when selling shares?",
    "selling shares charges in India",
    "charges on share sale",
-   "what is stt on selling shares",
    "what is deducted when i exit shares",
    "brokerage on selling shares",
    "what fees on exit from shares",
    "transaction charges on selling",
-   "gst on brokerage meaning",
-   "sebi turnover fee meaning",
    "depository charge on sale",
    "charges when making a sale of shares"
   ],
@@ -9037,16 +8674,9 @@
    "client ID meaning in a demat account",
    "DP ID and client ID difference",
    "What is a beneficiary owner ID?",
-   "dp id meaning in hindi",
-   "client id meaning",
    "where to find dp id",
-   "what is bo id",
-   "dp id kya hai",
    "how to find client id in demat",
-   "dp id and client id same as demat number",
-   "what is depository participant id",
-   "depository participant meaning",
-   "beneficiary owner id meaning"
+   "dp id and client id same as demat number"
   ],
   "What is a nominee in a demat account, and why add one?": [
    "What is a nominee in a demat account?",
@@ -9059,16 +8689,14 @@
    "Should I add a nominee to my demat account?",
    "Who is a nominee for shares?",
    "nomination in a demat account",
-   "nominee meaning demat",
-   "demat nominee kya hai",
+   "do i need a nominee for my shares",
    "why add nominee in demat",
    "how to add nominee in demat account",
    "what if no nominee in demat",
    "can i add more than one nominee",
    "nominee in demat account rules",
    "who can be a demat nominee",
-   "what does a nominee get",
-   "demat nomination meaning"
+   "what does a nominee get"
   ],
   "What is a discount broker?": [
    "What is a discount stockbroker?",
@@ -9081,16 +8709,10 @@
    "low-cost broker meaning",
    "Discount broker or full-service broker: which charges less?",
    "What does a full-service broker offer?",
-   "discount broker meaning in hindi",
-   "what is full service broker",
    "discount broker vs full service",
    "are discount brokers safe",
    "why discount brokers charge less",
-   "zero brokerage broker meaning",
-   "flat brokerage meaning",
-   "does discount broker give advice",
-   "online broker meaning",
-   "low brokerage broker meaning"
+   "does discount broker give advice"
   ],
   "How do I transfer shares from one demat account to another?": [
    "How do I move shares to another demat account?",
@@ -9131,7 +8753,6 @@
    "order pending reason",
    "order executed nahi hua",
    "why is my limit order stuck",
-   "order not filled meaning",
    "why did my purchase order not execute"
   ],
   "What is an after market order (AMO)?": [
@@ -9143,15 +8764,12 @@
    "When does an AMO get executed?",
    "AMO order kya hai",
    "order after 3:30 pm meaning",
-   "amo meaning share market",
-   "what is after market order",
    "how to place amo order",
    "when does amo order go to exchange",
    "amo order timing",
    "amo vs normal order",
    "is amo order safe",
    "what price does an amo get",
-   "after hours order meaning",
    "does amo get executed at open"
   ],
   "What are the annual charges on a demat account?": [
@@ -9164,16 +8782,13 @@
    "Is there a free demat account?",
    "annual maintenance charge meaning",
    "Why does my broker charge an annual fee?",
-   "demat amc meaning",
    "demat account charges yearly",
    "amc charges demat",
    "is demat account free",
    "annual fee for demat account",
-   "demat amc kya hai",
    "demat account maintenance fee",
    "does every demat have amc",
    "who sets demat amc",
-   "demat charges per year meaning",
    "why does my demat have yearly fee"
   ],
   "Why do share prices fall on bad news?": [
@@ -9195,7 +8810,6 @@
    "why do investors exit on bad news",
    "how news moves share price",
    "why share falls on profit warning",
-   "market reaction to bad news meaning",
    "why do shares crash on news"
   ],
   "What charges are added when purchasing shares?": [
@@ -9211,8 +8825,6 @@
    "what charges when purchasing stock",
    "stt on purchase of shares",
    "extra charges on share purchase",
-   "exchange transaction charge meaning",
-   "what is contract note charges",
    "fees when purchasing stocks"
   ],
   "What is the closing auction, and how does it set a share's closing price?": [
@@ -9226,12 +8838,7 @@
    "What decides the closing price on NSE?",
    "closing auction session meaning",
    "Who decides the closing price of a stock?",
-   "closing auction meaning",
    "how closing price is set",
-   "closing price meaning share market",
-   "what is closing auction session",
-   "vwap closing price meaning",
-   "closing auction nse meaning",
    "how is close price calculated",
    "who sets closing price",
    "what is weighted average closing price",
@@ -9253,8 +8860,7 @@
    "bse timing",
    "market open time",
    "market close time india",
-   "market hours nse bse",
-   "what is pre open market"
+   "market hours nse bse"
   ],
   "Can I trade shares on a Saturday or a market holiday?": [
    "Is the stock market open on Saturday?",
@@ -9311,16 +8917,16 @@
    "What documents are needed to claim a dead person's shares?",
    "How does a nominee get the shares after death?",
    "How do legal heirs claim shares?",
+   "what happens to shares after death",
+   "who gets my demat account after i die",
+   "what happens to my demat if i die",
+   "my father died what happens to his shares",
    "shares after death",
-   "transmission of shares meaning",
    "who gets shares after death",
    "shares of deceased person",
    "nominee gets shares after death",
    "legal heir shares claim",
-   "transmission of shares kya hai",
-   "demat after death of holder",
-   "how to claim shares of dead father",
-   "what if no nominee after death"
+   "demat after death of holder"
   ],
   "Why does a share's price on a website differ from my broker's app?": [
    "Why is the share price different on my app and on Google?",
@@ -9359,7 +8965,6 @@
    "can't exit share lower circuit",
    "why can't i exit falling stock",
    "stock falling daily can't exit",
-   "lower circuit queue meaning",
    "exit from lower circuit share",
    "lower circuit share kaise niklen"
   ],
@@ -9394,8 +8999,6 @@
    "margin funding meaning",
    "How much interest is charged on MTF?",
    "Is MTF risky?",
-   "mtf meaning",
-   "mtf interest meaning",
    "mtf vs delivery",
    "margin funding interest daily"
   ]
@@ -9411,16 +9014,12 @@
    "Is keeping money in the bank saving or investing?",
    "Saving vs investing: which can lose money?",
    "saving vs investing difference",
-   "what is saving",
-   "saving meaning",
-   "investing meaning",
    "is fd saving or investing",
    "why invest instead of save",
    "saving or investing which can lose money",
    "difference between saving money and investing money",
    "is a savings account an investment",
-   "can savings grow like investments",
-   "saving vs investment meaning"
+   "can savings grow like investments"
   ],
   "What is risk, and why does a higher return come with more risk?": [
    "What is risk in investing?",
@@ -9431,15 +9030,12 @@
    "risk vs return explained",
    "Is higher return always more risky?",
    "Why can't I get high return without risk?",
-   "risk meaning in investing",
    "high return high risk",
    "why more return means more risk",
    "risk return tradeoff",
-   "what is investment risk",
    "can i get high returns without risk",
    "why are safe investments low return",
    "risk vs reward",
-   "what is risk in shares",
    "why riskier assets pay more",
    "risk return relationship explained",
    "is low risk low return"
@@ -9480,9 +9076,6 @@
    "diversification benefit",
    "how diversification lowers risk",
    "does diversification work",
-   "what is diversification",
-   "diversify meaning",
-   "what is portfolio diversification",
    "benefits of diversifying",
    "how does diversifying help",
    "why spread money across investments",
@@ -9499,15 +9092,11 @@
    "Why are small caps riskier than large caps?",
    "small cap risk",
    "are small caps risky",
-   "what is small cap",
-   "small cap stocks meaning",
    "small cap volatility",
-   "what is a small cap share",
    "risk of small cap shares",
    "small cap liquidity risk",
    "small caps vs large caps risk",
-   "are small cap stocks safe",
-   "small cap company meaning"
+   "are small cap stocks safe"
   ],
   "How do I start investing with a small amount?": [
    "Can I invest with very little money?",
@@ -9521,15 +9110,15 @@
    "How much money do I need to start investing?",
    "minimum money needed to start investing",
    "How do I start investing with 5,000 rupees?",
+   "can i start with a little money each month",
+   "how to begin investing with very little money",
    "how to start investing",
    "start investing small amount",
    "invest small money",
    "what do i need to start investing",
    "investing for beginners",
    "how to begin investing",
-   "first step to start investing",
-   "can a beginner invest small amounts",
-   "do i need kyc to invest"
+   "first step to start investing"
   ],
   "What is the difference between trading and investing?": [
    "Is trading different from investing?",
@@ -9541,14 +9130,11 @@
    "How is trading shares different from investing in shares?",
    "Is short-term buying and selling of shares trading or investing?",
    "trading vs investing difference",
-   "what is trading",
    "trader vs investor",
-   "trading meaning",
    "intraday vs investing",
    "short term trading vs long term investing",
    "difference between trading and investing in stocks",
    "is trading same as investing",
-   "what is short term trading",
    "trading or investing for beginners",
    "how trading is different from investing"
   ],
@@ -9581,6 +9167,10 @@
    "How long do I need to stay in the share market?",
    "Should money needed in two years be in shares?",
    "How long can money safely stay in shares?",
+   "how many years should i keep money in stocks",
+   "how long should i stay in the stock market",
+   "how long should i keep my shares",
+   "how long do i keep money in equity funds",
    "how long to stay in shares",
    "how long to keep money in stocks",
    "money needed soon in shares",
@@ -9601,7 +9191,6 @@
    "why past returns don't predict future",
    "do past returns repeat",
    "can past returns predict future",
-   "past performance meaning",
    "past returns not indicative of future",
    "can i trust past returns",
    "why past performance is not future",
@@ -9621,7 +9210,6 @@
    "safest investment",
    "safest place to invest money in india",
    "risk free investment india",
-   "what is the safest investment option",
    "least risky investment india",
    "are small savings schemes safe",
    "is any investment fully safe",
@@ -9678,16 +9266,12 @@
    "Is averaging down a good idea?",
    "What is averaging in shares?",
    "What happens if I keep averaging a falling share?",
-   "what is averaging in stocks",
    "averaging a falling stock",
    "lowering average cost of shares",
    "risk of averaging shares",
    "is averaging shares risky",
-   "what does averaging mean",
-   "averaging cost meaning",
    "average out loss in shares",
    "does averaging work",
-   "averaging a falling share meaning",
    "risks of lowering average price",
    "averaging in share market"
   ]

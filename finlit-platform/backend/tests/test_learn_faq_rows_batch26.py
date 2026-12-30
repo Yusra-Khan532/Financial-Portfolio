@@ -85,6 +85,8 @@ def test_what_finlit_does_not_hold_is_named_exactly():
     r = next(r for r in SPEC["rows"] if r["id"] == "BHC-005")
     row = _rows_of(_concept(r["home"]))[1][r["q"]]
     assert row.endswith("How the cost is divided between the two for tax is held nowhere on FinLit.")
+    budget = _rows_of(_concept("B81"))[1]["How do share prices react to the Union Budget?"]
+    assert "past Budget days" not in budget   # the coordinator, 30 Dec 2026, on #2937
 
 
 def test_each_row_has_its_asked_as_wordings():
@@ -94,6 +96,7 @@ def test_each_row_has_its_asked_as_wordings():
         assert ws[:3] == r["alt"] and 8 <= len(ws) <= 12, r["id"]
 
 
+ADDED_N = 44
 FIELD = "B42 B49 B50 B51 B58 B67 B71 B72 B77 B80 B82 B85 B87 B90 B91 B92 B93 B98 B99".split()
 BANNED = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should invest|recommend)\b|averaging down|stay invested"
                     r"|\b(now|today|latest|current)\b", re.I)
@@ -102,13 +105,17 @@ BANNED = re.compile(r"\b(buy|sell|hold|target price|best|multibagger|should inve
 def test_the_added_and_bulk_wordings_are_in_asked_as_and_every_field_row_has_8_to_20():
     asked = json.loads((DATA / "asked_as.json").read_text(encoding="utf-8"))
     for page, q, w in SPEC["added"] + SPEC["bulk"]:
-        assert page in FIELD and w in asked[page][q] and not BANNED.search(w), (page, q, w)
-    assert len(SPEC["added"]) == 16 and len(SPEC["bulk"]) > 2800
+        assert page in FIELD + ["B63", "B88"] and w in asked[page][q] and not BANNED.search(w), (page, q, w)
+    assert len(SPEC["added"]) == ADDED_N and len(SPEC["bulk"]) > 2300
+    for page, q, w, why in SPEC["removed"]:
+        assert w not in asked[page][q] and why, (page, q, w)
     for page in FIELD:
         for q, ws in asked[page].items():
             assert 8 <= len(ws) <= 20, (page, q, len(ws))
     seen = [w.lower() for qs in asked.values() for ws in qs.values() for w in ws]
     assert len(seen) == len(set(seen))
+    # the Glossary terms' wordings stay in the ready file: in the key, WRITER's routing tests moved, so WRITER brings them in with its own tests
+    assert "glossary" not in asked
 
 
 def test_the_glossary_wordings_are_ready_in_writers_shape():
