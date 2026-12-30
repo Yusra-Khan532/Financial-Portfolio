@@ -95,6 +95,24 @@ def test_the_honest_document_carries_them_and_line_one_is_unchanged():
     assert answergeneral.offered(doc, ["What happens if I miss a SIP instalment?"]) is doc     # one is too few
 
 
+# 3. two rows of one page that both fit --------------------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("rows, want", [
+    ([("asked_as", "B58", "Why does gold rise during wars and scares?", 0.952), ("asked_as", "B58", "Why do gold and shares often move differently?", 0.939),
+      ("asked_as", "B58", "Is gold a good hedge against inflation?", 0.818)], True),
+    ([("asked_as", "B58", "Why does gold rise during wars and scares?", 0.952), ("asked_as", "B60", "Why do gold and shares often move differently?", 0.939),
+      ("asked_as", "B58", "Is gold a good hedge against inflation?", 0.818)], False),                       # two pages
+    ([("asked_as", "B58", "Why does gold rise during wars and scares?", 0.952), ("asked_as", "B58", "Why do gold and shares often move differently?", 0.925),
+      ("asked_as", "B58", "Is gold a good hedge against inflation?", 0.818)], False),                       # the second under 0.93
+    ([("asked_as", "B58", "Why does gold rise during wars and scares?", 0.952), ("asked_as", "B58", "Why do gold and shares often move differently?", 0.939),
+      ("asked_as", "B58", "Why is gold priced in dollars?", 0.90)], False),                                 # the third too near
+    ([("asked_as", "B58", "How does gold rise during wars and scares?", 0.952), ("asked_as", "B58", "Why do gold and shares often move differently?", 0.939),
+      ("asked_as", "B58", "Is gold a good hedge against inflation?", 0.818)], False),                       # the nearer asks another way
+])
+def test_both_fit(on, rows, want):
+    assert askedas._both_fit("why does gold go up when the market falls", rows[0], rows[1], rows) is want
+
+
 # 5. the second part of "What is X and ...?" ---------------------------------------------------------------------------------------------------
 
 EXIT = "A fee a fund charges, as a percentage of the amount, if you sell units within a stated period after buying them."

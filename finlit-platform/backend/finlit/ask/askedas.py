@@ -802,6 +802,20 @@ def meaning_pick(question: str, rows: Sequence[Tuple[str, str, str, float]], sam
     return meaning_why(question, rows, same)[0]
 
 
+BOTH_FIT, BOTH_BELOW = 0.93, 0.06        # two rows of one page at 0.93 or more, the next could-answer row at least 0.06 below the second (the coordinator,
+                                         # 30 Dec 2026: "why does gold go up when the market falls", 0.952 and 0.939 on B58, then 0.818)
+
+
+def _both_fit(q: str, top: Any, nxt: Any, rows: Sequence[Any], same: Any = None) -> bool:
+    if top[0] == "glossary" or nxt[0] == "glossary" or top[1] != nxt[1] or nxt[3] < BOTH_FIT:
+        return False
+    if not _asks_by(q) or _asks_by(q) != _asks_by(top[2]):
+        return False                      # the nearer row asks as the question does (a why row for a why); measured: without it wrong rows grow
+    third = next((r for r in rows if r is not top and r is not nxt and not (same and same(top, r)) and not (same and same(nxt, r))
+                  and _could_answer(q, r)), None)
+    return third is None or nxt[3] - third[3] >= BOTH_BELOW
+
+
 MEANING_WIDE = 0.08    # a row this far ahead of the next is clearly the nearest (the coordinator, 29 Dec 2026: B82, B80, B93 at 0.85 to 0.88)
 
 
@@ -843,17 +857,20 @@ def meaning_why(question: str, rows: Sequence[Tuple[str, str, str, float]], same
     nxt = next((r for r in rows[1:] if not (same and same(top, r)) and _could_answer(q, r) and not (both and r[0] == "glossary")), None)
     if nxt is not None and top[3] - nxt[3] < MEANING_GAP:
         pair = _same_subject(top, nxt) if nxt[3] >= MEANING_SCORE - 0.01 else None
+        if pair is None and _both_fit(q, top, nxt, rows, same):
+            pair = ()                                 # two rows of one page that both fit, far above the rest: the nearer is taken, judged below
         if pair is None:
             return None, "gap"                        # two rows that could each answer it, too close to choose
         # both good, one subject (a Glossary term and the Learn row about it): the meaning when a meaning is asked, the Learn row otherwise,
         # and the Learn row when the meaning's own checks refuse it ("What is a stock split ratio?" asks more than Stock split); each row is
         # then judged alone by every rule below (the coordinator, 30 Dec 2026)
-        for one in ([pair[0], pair[1]] if glossary_ok else [pair[1]]):
+        for one in ([pair[0], pair[1]] if glossary_ok else [pair[1]]) if pair else []:
             one = tuple(one[:3]) + (max(one[3], top[3]),)   # the subject is as sure as the nearer of the two (point 7: the pledge row at 0.856
             got = meaning_why(question, [one], same)        # beside the Glossary entry at 0.885)
             if got[0] is not None:
                 return got[0], got[1] + ", one subject"
-        return None, "gap"
+        if pair:
+            return None, "gap"
     kind, page, row = top[0], top[1], top[2]
     if _MEANING_EVENT.search(q) and not _MEANING_EVENT.search(row) and _MARKET_SUBJECT.search(q) and not _CONDITION_ASKED.search(q):
         return None, "event"                          # "Why did the rupee fall?" asks of an event; a general row is not its answer
