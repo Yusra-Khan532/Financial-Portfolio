@@ -1,0 +1,258 @@
+# Coverage push (the coordinator, 30 Dec 2026): 250 questions a beginner types about investing, funds, tax, rates, deposits, gold, IPOs and
+# the market, written before looking at any row; scored with finlit/ask/meaning.py on an index with batch 28 and read by hand (AI-CONTENT).
+# Columns: n | reading (row: a held row or Glossary term answers it; none: no answer held but writable from held text or arithmetic;
+# none_nosource: no answer and no official text held) | question [| the batch 31 row, or the older row, that now answers it].
+# With a row 146; none 49; none_nosource 55. Batch 31 answers 9 of them with new rows and one with an older
+# row; hallmarking rests on BIS's Brief on Hallmarking Scheme, read on 30 Dec 2026. Batch 33 takes the rest of the writable ones. The
+# none_nosource questions wait for the official texts on the download list sent to the coordinator; no row says "held nowhere".
+
+1 | none | how do mutual funds make money for themselves | batch 31 BHE-002
+2 | none | do i have to pay tax if i dont sell my shares
+3 | none | how long should i stay invested in small cap funds
+4 | none | what is the best age to start investing | batch 31 BHE-004
+5 | none | is it good to invest when market is at all time high | batch 31 BHE-005
+6 | none | where can i park money for three months | batch 31 BHE-006
+7 | none | how can i save tax legally on my share profit
+8 | none_nosource | do nris have to pay tax on indian shares
+9 | none | why do ipos list below their issue price | an older row: B93's row on IPOs opening far above their issue price says a weak market or a high issue price can bring a fall
+10 | row | what happens if i miss my sip payment one month
+11 | none | what is brokerage and how much does it cost | batch 31 BHE-001
+12 | none | how much should i invest every month
+13 | none | how do i start a sip online
+14 | row | can i change my sip amount later
+15 | row | what is a step up sip
+16 | none | can i have more than one sip in the same fund
+17 | none | what date should i choose for my sip
+18 | row | what happens to my sip when i stop it
+19 | row | how do i redeem my mutual fund
+20 | row | how many days does it take to get money after redeeming a mutual fund
+21 | none_nosource | what is the cut off time for mutual fund purchase
+22 | row | what is nav and how is it calculated
+23 | row | why is nav of one fund 10 and another 500
+24 | row | is a low nav fund cheaper
+25 | row | what is a direct plan
+26 | row | why are direct plans cheaper than regular plans
+27 | row | what is a fund house
+28 | row | what is an amc
+29 | row | who regulates mutual funds in india
+30 | row | are mutual funds safe if the amc goes bankrupt
+31 | row | what is a large cap fund
+32 | row | what is a mid cap fund
+33 | row | what is a small cap fund
+34 | row | what is a flexi cap fund
+35 | row | what is a multi cap fund
+36 | row | what is a sectoral fund
+37 | row | what is a thematic fund
+38 | row | what is an international fund
+39 | row | can i invest in us stocks from india
+40 | row | what is a fund of funds
+41 | row | what is a debt fund
+42 | none | what is a gilt fund
+43 | none | what is a short duration fund
+44 | none | what is a credit risk fund
+45 | row | what is an arbitrage fund
+46 | row | what is an equity savings fund
+47 | row | what is an aggressive hybrid fund
+48 | row | what is a conservative hybrid fund
+49 | row | what is a multi asset fund
+50 | row | what is a retirement fund in mutual funds
+51 | row | what is a children fund in mutual funds
+52 | row | what is an nfo
+53 | row | should i invest in an nfo
+54 | row | what is aum of a fund
+55 | row | does a bigger fund mean a better fund
+56 | row | what is a fund benchmark
+57 | none | what does it mean when a fund beats its benchmark
+58 | row | what is tracking error
+59 | row | what is rolling return
+60 | row | what is cagr
+61 | row | what is xirr
+62 | row | what is absolute return
+63 | row | how do i check my mutual fund returns
+64 | row | what is a cas statement
+65 | none | how do i update my nominee in mutual funds
+66 | none_nosource | how do i change my bank account in mutual funds
+67 | none | what is kyc for mutual funds
+68 | row | what is a folio number
+69 | none_nosource | can a minor invest in mutual funds
+70 | none_nosource | what happens when a minor turns 18 in a mutual fund
+71 | row | what is a systematic withdrawal plan used for
+72 | none | what is dividend reinvestment in mutual funds
+73 | row | what is an index fund
+74 | none | which index do index funds follow
+75 | none | what is a nifty next 50 fund
+76 | row | what is an etf
+77 | row | how do i buy an etf
+78 | row | what is a gold etf
+79 | row | what is a gold mutual fund
+80 | row | how much tax on gold etf
+81 | none | what is the price of gold decided by
+82 | none | why do people buy gold in india
+83 | row | is gold jewellery a good investment
+84 | none_nosource | what is hallmarking of gold | batch 31 BHE-014
+85 | none_nosource | what is making charge on gold
+86 | none_nosource | can i get a loan against gold
+87 | none_nosource | what is a gold loan interest rate
+88 | row | what is silver as an investment
+89 | row | what is an fd
+90 | none | how is fd interest calculated | batch 31 BHE-020
+91 | none | what is cumulative fd | batch 31 BHE-020
+92 | none | what is non cumulative fd | batch 31 BHE-020
+93 | row | what is the difference between simple and compound interest
+94 | none_nosource | what happens if i break my fd early
+95 | none_nosource | what is premature withdrawal penalty on fd
+96 | none_nosource | what is a tax saver fd
+97 | none_nosource | how long is the lock in on a tax saver fd
+98 | none_nosource | what is form 15g
+99 | none_nosource | what is form 15h
+100 | none | is fd interest added to my income
+101 | none_nosource | what is a sweep in fd
+102 | none_nosource | what is a flexi fd
+103 | none | what is an rd
+104 | row | how is rd interest taxed
+105 | row | what is a savings account interest rate
+106 | none | is savings account interest taxable
+107 | none_nosource | what is section 80tta
+108 | none_nosource | what is a post office fd
+109 | none_nosource | what is a post office monthly income scheme
+110 | none_nosource | what is kisan vikas patra
+111 | none_nosource | what is nsc national savings certificate
+112 | row | what is ppf
+113 | none_nosource | how long is the ppf lock in
+114 | none_nosource | how much can i put in ppf every year
+115 | none_nosource | can i take a loan against ppf
+116 | none_nosource | can i withdraw from ppf before 15 years
+117 | none_nosource | what is epf
+118 | none_nosource | how is epf interest decided
+119 | none_nosource | can i withdraw my pf
+120 | none_nosource | what is vpf
+121 | none_nosource | what is the difference between epf and ppf
+122 | row | what is nps
+123 | none | what is the difference between nps and ppf
+124 | none_nosource | how much pension will nps give
+125 | none_nosource | what is an annuity
+126 | none_nosource | what is atal pension yojana
+127 | row | how much money do i need to retire
+128 | row | what is the 4 percent rule
+129 | row | how do i plan for retirement
+130 | row | what is an emergency fund
+131 | row | how much should my emergency fund be
+132 | row | where should i keep my emergency fund
+133 | row | what is asset allocation
+134 | row | how much equity should i have
+135 | row | what is rebalancing
+136 | row | what is diversification
+137 | row | why should i not put all money in one stock
+138 | row | what is risk profile
+139 | row | what is a financial goal
+140 | row | how do i invest for my child's education
+141 | none | how do i save for a house down payment
+142 | row | what is compounding
+143 | row | what is the rule of 72
+144 | row | how does inflation affect my investments
+145 | row | what is real interest rate
+146 | row | what is the repo rate
+147 | row | what is the reverse repo rate
+148 | row | what is crr
+149 | row | what is slr
+150 | row | what is monetary policy
+151 | none | how often does rbi meet
+152 | none | what is a rate cut
+153 | row | how does a rate cut affect my home loan
+154 | row | what is a home loan emi
+155 | row | how is emi calculated
+156 | row | what is a floating rate loan
+157 | row | what is a fixed rate loan
+158 | row | should i prepay my home loan
+159 | none_nosource | what is the tax benefit on a home loan
+160 | none_nosource | what is section 24 on home loan interest
+161 | none_nosource | what is a personal loan
+162 | row | what is a credit score
+163 | none | how do i improve my credit score
+164 | row | what is a cibil score
+165 | none | what is a credit card interest rate
+166 | none_nosource | what is the minimum due on a credit card
+167 | row | what is a loan against mutual funds
+168 | row | what is a loan against shares
+169 | none | what is ulip
+170 | none | what is the difference between ulip and mutual fund
+171 | none | what is an endowment policy
+172 | none | what is term insurance
+173 | none | is insurance an investment
+174 | none_nosource | what is a money back policy
+175 | none_nosource | what is the surrender value of a policy
+176 | none_nosource | is maturity of life insurance taxable
+177 | none_nosource | what is section 10 10d
+178 | none_nosource | what is section 80d
+179 | none_nosource | what is health insurance tax benefit
+180 | row | what is the new tax regime slab
+181 | none | what is the standard deduction
+182 | none | what is income tax rebate under 87a
+183 | none | what is taxable income
+184 | none_nosource | what is gross total income
+185 | none_nosource | what is an itr
+186 | none_nosource | when is the last date to file itr
+187 | none_nosource | what happens if i file itr late
+188 | none_nosource | what is advance tax
+189 | none_nosource | who has to pay advance tax
+190 | row | what is tds
+191 | none_nosource | what is form 26as
+192 | none_nosource | what is ais in income tax
+193 | row | what is capital gains
+194 | row | what is short term capital gains tax on equity
+195 | row | what is long term capital gains tax on equity
+196 | none_nosource | what is indexation
+197 | row | how is debt fund taxed now
+198 | none_nosource | what is grandfathering in ltcg
+199 | none | what is the 1.25 lakh exemption on ltcg
+200 | row | can i carry forward capital losses
+201 | row | what is tax loss harvesting
+202 | row | how are dividends taxed
+203 | none | what is tds on dividends
+204 | row | how is interest from bonds taxed
+205 | none_nosource | are tax free bonds really tax free
+206 | row | what is stt
+207 | row | what is stamp duty on shares
+208 | row | what is gst on brokerage
+209 | row | what are dp charges
+210 | row | what is a demat account maintenance charge
+211 | row | what is a trading account
+212 | row | what is a bank account linked to demat
+213 | row | what is upi for ipo
+214 | row | what is asba
+215 | none | what is a mandate in ipo
+216 | row | what is cut off price in ipo
+217 | row | what is retail quota in ipo
+218 | row | what is the grey market premium
+219 | row | what is a sme ipo
+220 | row | what is an fpo
+221 | row | what is a rights issue
+222 | row | what is a share
+223 | row | what is a stock exchange
+224 | row | what is sebi
+225 | row | what is a stock index
+226 | row | what is nifty 50
+227 | row | what is sensex
+228 | row | what is a bull market
+229 | row | what is a bear market
+230 | row | what is a market correction
+231 | row | what is a stock market crash
+232 | row | why does the stock market go up and down
+233 | row | what is volatility
+234 | row | what is liquidity of a share
+235 | row | what is a blue chip stock
+236 | row | what is a penny stock
+237 | row | what is a dividend yield
+238 | row | what is earnings per share
+239 | row | what is book value of a share
+240 | row | what is face value of a share
+241 | row | what is a 52 week high
+242 | row | what is intraday trading
+243 | row | what is delivery trading
+244 | row | what is margin trading
+245 | row | what is short selling
+246 | row | what is a futures contract
+247 | none | what is an options contract
+248 | row | what is a lumpsum investment
+249 | row | how do i choose a mutual fund
+250 | none | what is the risk in a liquid fund

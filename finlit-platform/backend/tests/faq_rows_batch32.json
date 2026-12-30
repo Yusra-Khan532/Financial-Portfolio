@@ -1,0 +1,502 @@
+{
+ "rows": [
+  {
+   "id": "BCU-001",
+   "home": "B100",
+   "q": "What makes a company profitable?",
+   "alt": [
+    "What makes companies profitable?",
+    "How do companies make profit?",
+    "How does a company make its profit?"
+   ],
+   "facts": [
+    "₹11 crore",
+    "selling more, charging more or spending less",
+    "net profit left for shareholders"
+   ],
+   "first": "A company makes a profit when the money it earns from selling its goods or services is more than everything it spends to make and deliver them, including materials, wages, rent, interest, depreciation and tax."
+  },
+  {
+   "id": "BCU-144",
+   "home": "B64",
+   "q": "What drives oil and gas companies' business?",
+   "alt": [
+    "How do oil and gas companies make money?",
+    "How do oil companies earn?",
+    "What drives oil company profits?"
+   ],
+   "facts": [
+    "two different ways",
+    "the margin between crude's cost",
+    "fuel prices held down"
+   ],
+   "first": "Oil and gas companies make money in two different ways: producers earn from the crude oil and gas they pump and gain when prices rise, while refiners and fuel retailers earn the margin between crude's cost and the price of the fuels they make."
+  },
+  {
+   "id": "BCU-160",
+   "home": "B64",
+   "q": "What drives asset management companies' business?",
+   "alt": [
+    "What drives asset management companies' profits?",
+    "How do asset management companies earn?",
+    "What hurts asset management companies?"
+   ],
+   "facts": [
+    "percentage of the money in each fund",
+    "fees differ from one kind of fund to another",
+    "money leaving their funds"
+   ],
+   "first": "Listed asset management companies, the businesses that run mutual funds, grow their revenue and profit with the money they manage, which rises with new money coming in and with markets, while staff, distribution and marketing are their main costs."
+  },
+  {
+   "id": "BCU-146",
+   "home": "B64",
+   "q": "What drives machinery and equipment makers' business?",
+   "alt": [
+    "What drives machinery makers' business?",
+    "What drives machinery and equipment makers?",
+    "How do equipment makers make money?"
+   ],
+   "facts": [
+    "the capital goods companies",
+    "after the price is fixed",
+    "delays in payments"
+   ],
+   "first": "Makers of machinery and electrical equipment, the capital goods companies, build them for factories, power plants and other businesses, usually on contracts that take months or years, so their revenue follows the orders they win and how fast they deliver them."
+  },
+  {
+   "id": "BCU-035",
+   "home": "B46",
+   "q": "What does a credit rating upgrade mean for a company?",
+   "alt": [
+    "What does a rating upgrade mean?",
+    "What does a credit rating upgrade mean?",
+    "What happens when a company's rating is upgraded?"
+   ],
+   "facts": [
+    "₹5 crore a year",
+    "raised its grade",
+    "stable, positive or negative"
+   ],
+   "first": "A credit rating upgrade means a rating agency has raised its grade on a company's debt because it now judges the company more likely to repay on time, usually after its profits, cash flows or balance sheet have strengthened, so lenders may charge it less."
+  },
+  {
+   "id": "BCU-166",
+   "home": "B100",
+   "q": "Why does inflation squeeze company profits?",
+   "alt": [
+    "How does inflation affect company profits?",
+    "Why does inflation hurt company profits?",
+    "Does inflation affect company profits?"
+   ],
+   "facts": [
+    "costs rise 8%",
+    "raise its own prices",
+    "margin squeezed"
+   ],
+   "first": "Inflation squeezes a company's profit when its materials, wages and energy get dearer faster than it can raise its own prices, which strong brands and leaders often manage and weaker companies cannot."
+  },
+  {
+   "id": "BCU-013",
+   "home": "B100",
+   "q": "What does it mean when a company restates its accounts?",
+   "alt": [
+    "What does restating accounts mean?",
+    "What is a restatement of accounts?",
+    "Why do companies restate their accounts?"
+   ],
+   "facts": [
+    "₹8 crore lower",
+    "correct a mistake or to apply a new accounting method",
+    "notes to its accounts"
+   ],
+   "first": "When a company restates its accounts, it changes figures it has already published for earlier years, either to correct a mistake or to apply a new accounting method to the past so that the years can be compared."
+  },
+  {
+   "id": "BCU-101",
+   "home": "B46",
+   "q": "What does a company's audit committee do?",
+   "alt": [
+    "What does the audit committee do?",
+    "What is an audit committee?",
+    "What is the role of the audit committee?"
+   ],
+   "facts": [
+    "at least three members",
+    "two-thirds",
+    "120 days",
+    "at least four independent directors"
+   ],
+   "first": "A listed company's audit committee goes over its quarterly and annual results before the board approves them and approves its deals with related parties, with most of its members independent directors."
+  },
+  {
+   "id": "BCU-149",
+   "home": "B64",
+   "q": "What drives infrastructure companies' business?",
+   "alt": [
+    "What drives infrastructure companies?",
+    "What drives the infrastructure business?",
+    "What drives infrastructure company profits?"
+   ],
+   "facts": [
+    "paid in stages as the work is done",
+    "fix the price early",
+    "late payments"
+   ],
+   "first": "Infrastructure builders take on contracts to construct roads, highways, bridges, railways, ports and airports and are paid in stages as the work is done, so their revenue follows the projects they win and how fast they finish them."
+  },
+  {
+   "id": "BCU-152",
+   "home": "B64",
+   "q": "What drives textile companies' business?",
+   "alt": [
+    "What drives the textile business?",
+    "What drives textile makers' business?",
+    "What drives textile company profits?"
+   ],
+   "facts": [
+    "man-made fibres",
+    "a weaker rupee raises",
+    "weak orders from overseas buyers"
+   ],
+   "first": "Textile companies make money by turning cotton and man-made fibres into yarn, fabric and garments for clothing brands and retailers, so their revenue depends on orders and on the gap between the price of fibre and the price of what they make."
+  },
+  {
+   "id": "BCU-153",
+   "home": "B64",
+   "q": "What drives sugar companies' business?",
+   "alt": [
+    "What drives the sugar business?",
+    "What drives sugar mills' profits?",
+    "What drives sugar company profits?"
+   ],
+   "facts": [
+    "largest cost",
+    "fair and remunerative price",
+    "draw on that stock"
+   ],
+   "first": "Sugar mills earn from crushing sugarcane into sugar, and many also make ethanol and power from the cane, so their earnings depend on the prices of sugar and ethanol, on how much cane they crush and on how much sugar each tonne gives."
+  },
+  {
+   "id": "BCU-154",
+   "home": "B64",
+   "q": "What drives fertiliser companies' business?",
+   "alt": [
+    "What drives the fertiliser business?",
+    "What drives fertiliser makers' profits?",
+    "What drives fertiliser company profits?"
+   ],
+   "facts": [
+    "holds down the price the farmer pays",
+    "much of their output is priced or subsidised",
+    "late subsidy payments"
+   ],
+   "first": "Fertiliser companies turn natural gas, ammonia, phosphoric acid, rock phosphate and potash into urea, DAP and other nutrients for farmers, and earn under government pricing: the government holds down the price the farmer pays and pays the makers a subsidy."
+  },
+  {
+   "id": "BCU-156",
+   "home": "B64",
+   "q": "What drives logistics companies' business?",
+   "alt": [
+    "What drives the logistics business?",
+    "What drives logistics firms' profits?",
+    "What drives logistics company profits?"
+   ],
+   "facts": [
+    "by weight, distance or container",
+    "cannot pass on to customers quickly",
+    "slower factory output"
+   ],
+   "first": "Logistics companies make money by moving and storing goods for other businesses by road, rail, sea and air, charging by weight, distance or container, so their revenue rises and falls with how much the economy makes and trades."
+  },
+  {
+   "id": "BCU-157",
+   "home": "B64",
+   "q": "What drives media companies' business?",
+   "alt": [
+    "How do media companies earn?",
+    "What drives media company profits?",
+    "What hurts media companies?"
+   ],
+   "facts": [
+    "subscriptions, tickets and content",
+    "Content, rights and staff",
+    "audiences moving to other platforms"
+   ],
+   "first": "Media companies make money from advertising and from what viewers, readers and listeners pay through subscriptions, tickets and content sold to platforms, so their earnings follow how much companies spend on ads and how many people watch, read or listen."
+  },
+  {
+   "id": "BCU-158",
+   "home": "B64",
+   "q": "What drives consumer durables companies' business?",
+   "alt": [
+    "How do consumer durable companies make money?",
+    "What drives consumer durables profits?",
+    "What hurts consumer durable companies?"
+   ],
+   "facts": [
+    "use for years",
+    "copper, aluminium and steel",
+    "a mild summer"
+   ],
+   "first": "Consumer durables companies make money by selling goods people use for years, such as fans, air conditioners, refrigerators, washing machines and televisions, through dealers and online, so their sales follow household incomes, the weather and how easily buyers get loans."
+  },
+  {
+   "id": "BCU-159",
+   "home": "B64",
+   "q": "What drives jewellers' business?",
+   "alt": [
+    "How do jewellers make money?",
+    "How do jewellers earn?",
+    "What drives jewellery company profits?"
+   ],
+   "facts": [
+    "the day's gold price plus a making charge",
+    "borrow gold or hedge",
+    "studded pieces"
+   ],
+   "first": "Jewellers make money by selling gold and diamond jewellery at the day's gold price plus a making charge, so they earn little on the gold itself and their margin sits in the making charge and in the stones of studded pieces."
+  },
+  {
+   "id": "BCU-201",
+   "home": "B94",
+   "q": "What is a bear put spread?",
+   "alt": [
+    "How does a bear put spread work?",
+    "What is a put spread?",
+    "Bear put spread explained"
+   ],
+   "facts": [
+    "₹4,875",
+    "₹8,125",
+    "23,925",
+    "a written put at a lower strike"
+   ],
+   "first": "A bear put spread is an options position that gains when the price falls, made of a bought put at one strike and a written put at a lower strike with the same expiry, so its largest loss and largest gain are both capped."
+  },
+  {
+   "id": "BCU-217",
+   "home": "B94",
+   "q": "What is arbitrage in F&O?",
+   "alt": [
+    "What is cash and futures arbitrage?",
+    "How does F&O arbitrage work?",
+    "What is arbitrage trading?"
+   ],
+   "facts": [
+    "opposite positions in a share and its future",
+    "shrinks to zero by expiry",
+    "about 0.7% for the month"
+   ],
+   "first": "Arbitrage in F&O means taking opposite positions in a share and its future at the same time to capture the gap between their prices, whichever way the price then moves."
+  },
+  {
+   "id": "BCU-221",
+   "home": "B94",
+   "q": "What are SPAN and exposure margin in futures?",
+   "alt": [
+    "What is SPAN margin?",
+    "What does SPAN margin mean?",
+    "What is exposure margin?"
+   ],
+   "facts": [
+    "largest one-day loss",
+    "extra buffer on top",
+    "₹1,43,325",
+    "₹31,850",
+    "₹1,75,175"
+   ],
+   "first": "SPAN and exposure margin are the two parts of the initial margin a trader puts up before a futures position is opened: SPAN covers the largest one-day loss the clearing corporation's risk model finds, and exposure margin is an extra buffer on top."
+  },
+  {
+   "id": "BCU-223",
+   "home": "B94",
+   "q": "What are SEBI's intraday peak margin checks?",
+   "alt": [
+    "What is peak margin?",
+    "What are peak margin rules?",
+    "What is peak margin in F&O?"
+   ],
+   "facts": [
+    "several times during the day",
+    "2020 and 2021",
+    "about ₹1.75 lakh"
+   ],
+   "first": "Peak margin refers to SEBI's rules under which the clearing corporation checks, at several times during the day and not only at the close, that a broker has collected the full margin for each client's positions."
+  },
+  {
+   "id": "BCU-901",
+   "home": "B100",
+   "q": "Why is operating cash flow lower than profit?",
+   "alt": [
+    "Why is operating cash flow less than profit?",
+    "Why is cash from operations lower than net profit?",
+    "Why is my company's operating cash flow below its profit?"
+   ],
+   "facts": [
+    "₹40 crore",
+    "suppliers paid sooner",
+    "other income"
+   ],
+   "first": "A company's operating cash flow is often lower than its profit because the cash from customers comes in later than the sales are booked, while cash for stock and suppliers goes out sooner."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "how does a company make profit",
+   "not_held_written",
+   "BCU-001"
+  ],
+  [
+   11,
+   "why do companies cut costs",
+   "not_held_left_out",
+   "its row drew two of B78's wordings on fixed costs nearer than their own, so it waits for a later batch"
+  ],
+  [
+   13,
+   "what does it mean when a company restates its accounts",
+   "not_held_written",
+   "BCU-013"
+  ],
+  [
+   35,
+   "what does a rating upgrade mean",
+   "not_held_written",
+   "BCU-035"
+  ],
+  [
+   101,
+   "what does the audit committee do",
+   "not_held_written",
+   "BCU-101"
+  ],
+  [
+   144,
+   "how do oil and gas companies make money",
+   "not_held_written",
+   "BCU-144"
+  ],
+  [
+   145,
+   "what hurts oil marketing companies",
+   "not_held_written",
+   "BCU-144"
+  ],
+  [
+   146,
+   "how do capital goods companies make money",
+   "not_held_written",
+   "BCU-146"
+  ],
+  [
+   147,
+   "what hurts capital goods companies",
+   "not_held_written",
+   "BCU-146"
+  ],
+  [
+   149,
+   "how do infrastructure companies make money",
+   "not_held_written",
+   "BCU-149"
+  ],
+  [
+   152,
+   "how do textile companies make money",
+   "not_held_written",
+   "BCU-152"
+  ],
+  [
+   153,
+   "how do sugar companies make money",
+   "not_held_written",
+   "BCU-153"
+  ],
+  [
+   154,
+   "how do fertiliser companies make money",
+   "not_held_written",
+   "BCU-154"
+  ],
+  [
+   156,
+   "how do logistics companies make money",
+   "not_held_written",
+   "BCU-156"
+  ],
+  [
+   157,
+   "how do media companies make money",
+   "not_held_written",
+   "BCU-157"
+  ],
+  [
+   158,
+   "how do consumer durable companies make money",
+   "not_held_written",
+   "BCU-158"
+  ],
+  [
+   159,
+   "how do jewellery companies make money",
+   "not_held_written",
+   "BCU-159"
+  ],
+  [
+   160,
+   "how do asset management companies make money",
+   "not_held_written",
+   "BCU-160"
+  ],
+  [
+   166,
+   "how does inflation affect companies",
+   "not_held_written",
+   "BCU-166"
+  ],
+  [
+   201,
+   "what is a bear put spread",
+   "not_held_written",
+   "BCU-201"
+  ],
+  [
+   217,
+   "what is arbitrage in f&o",
+   "not_held_written",
+   "BCU-217"
+  ],
+  [
+   220,
+   "what is the f&o ban period",
+   "not_held_left_out",
+   "no official text on the ban period is held (the exchange circulars are not reachable), so it is not written"
+  ],
+  [
+   221,
+   "what is span margin",
+   "not_held_written",
+   "BCU-221"
+  ],
+  [
+   222,
+   "what is exposure margin",
+   "not_held_written",
+   "BCU-221"
+  ],
+  [
+   223,
+   "what is peak margin",
+   "not_held_written",
+   "BCU-223"
+  ],
+  [
+   230,
+   "what is a market wide position limit",
+   "not_held_left_out",
+   "no official text on the market-wide position limit is held (the exchange circulars are not reachable), so it is not written"
+  ]
+ ]
+}

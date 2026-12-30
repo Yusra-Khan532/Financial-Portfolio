@@ -1,0 +1,103 @@
+# AI-CONTENT's third fresh 100, 30 Dec 2026: questions written before reading any row, sent through FinLit AI's meaning search on batch 28
+# (question | where the top match is | its score | the top match | strict reading). 62 right, 10 borderline, 27 wrong, 1 not held.
+# The misses' classes went to the coordinator; batch 31 writes rows for those that held text answers.
+1 | can i withdraw from my sip whenever i want | asked_as B91 | 0.900 | Can I stop my SIP anytime? | right
+2 | what is the lock in period for a normal mutual fund | asked_as B91 | 0.876 | What is the lock-in for ELSS funds? | wrong
+3 | is it ok to start sip in a falling market | asked_as B91 | 0.887 | Why does my SIP show a loss? | wrong
+4 | how do i choose between growth and idcw option | asked_as B91 | 0.939 | What is the difference between growth and IDCW options? | right
+5 | what is exit load in mutual funds | glossary exit-load | 0.847 | What is Exit load? | borderline
+6 | why did my mutual fund nav drop today | asked_as B91 | 0.908 | Why is my mutual fund falling when the market is rising? | wrong
+7 | can i transfer my mutual funds to my wife | asked_as B98 | 0.911 | How do I transfer shares from one demat account to another? | wrong
+8 | how do i know if my fund manager changed | asked_as B91 | 0.909 | Is the fund manager important when choosing a fund? | wrong
+9 | what is an expense ratio and how much is normal | glossary expense-ratio | 0.909 | What is Expense ratio? | right
+10 | do mutual funds pay dividends | asked_as B100 | 0.859 | Why do some companies never pay dividends? | wrong
+11 | what is the difference between index fund and etf | asked_as B91 | 0.978 | How are ETFs different from mutual funds? | right
+12 | why is my etf price different from nav | asked_as B79 | 0.992 | How does an ETF keep its price close to its NAV (creation and redemption)? | right
+13 | how is a liquid fund different from a savings account | asked_as B91 | 0.833 | How are ETFs different from mutual funds? | wrong
+14 | can i lose money in a liquid fund | asked_as B92 | 0.996 | Can I lose money in a debt fund? | right
+15 | what is a hybrid fund | glossary hybrid-fund | 0.992 | What is Hybrid fund? | right
+16 | what is a balanced advantage fund | asked_as B91 | 0.994 | What is a balanced advantage fund? | right
+17 | how does an sip in a debt fund work | asked_as B91 | 0.867 | What is a SIP? | right
+18 | what happens to my sip if the market crashes | asked_as B91 | 0.936 | Why does my SIP show a loss? | right
+19 | can i pause my sip for a few months | asked_as B91 | 0.925 | Can I stop my SIP anytime? | right
+20 | what is stp in mutual funds | asked_as B91 | 0.993 | What are STP and SWP in mutual funds? | right
+21 | what is swp and how does it work | asked_as B91 | 0.979 | What are STP and SWP in mutual funds? | right
+22 | how much tax on mutual fund redemption after 1 year | asked_as B91 | 0.913 | How are mutual funds taxed? | right
+23 | is there tax on sip every month | asked_as B82 | 0.932 | How are units from a systematic investment plan taxed? | right
+24 | how is tax calculated on each sip instalment | asked_as B82 | 0.922 | How are units from a systematic investment plan taxed? | right
+25 | do i need to show mutual funds in my itr | asked_as B91 | 0.823 | How do I see all my mutual funds in one place? | wrong
+26 | which investments give a tax deduction under the old regime | asked_as B82 | 0.859 | Old or new tax regime: which is better for my salary and deductions? | borderline
+27 | how much can i save under 80c | asked_as B90 | 0.789 | How much do I need to save each month to have ₹2 crore in 20 years? | wrong
+28 | is elss the only mutual fund that saves tax | glossary elss-equity-linked-savings-scheme | 0.856 | What is ELSS (equity-linked savings scheme)? | borderline
+29 | how is interest on fd taxed | asked_as B82 | 0.984 | How are dividends, interest and F&O profits taxed? | right
+30 | why did the bank cut tax from my fd interest | asked_as B90 | 0.924 | Why do FD rates go up and down? | wrong
+31 | how do i avoid tds on fd interest | asked_as B91 | 0.795 | How is a mutual fund different from an FD? | wrong
+32 | is ppf interest taxable | asked_as B82 | 0.847 | How are dividends, interest and F&O profits taxed? | wrong
+33 | can i open ppf for my child | glossary ppf | 0.755 | What is PPF? | wrong
+34 | what is the current ppf interest rate | asked_as B91 | 0.833 | How is PPF different from a tax-saving mutual fund? | borderline
+35 | what happens when my ppf matures | asked_as B91 | 0.804 | How is PPF different from a tax-saving mutual fund? | wrong
+36 | is nps good for retirement | glossary nps | 0.775 | What is NPS? | wrong
+37 | can i withdraw from nps before 60 | asked_as B91 | 0.781 | What is the lock-in for ELSS funds? | wrong
+38 | what is sukanya samriddhi | glossary serviceable-available-market-sam | 0.586 | What is Serviceable available market (SAM)? | not held
+39 | what is a senior citizen savings scheme | glossary elss-equity-linked-savings-scheme | 0.785 | What is ELSS (equity-linked savings scheme)? | wrong
+40 | how does a recurring deposit work | glossary recurring-deposit | 0.938 | What is Recurring deposit? | right
+41 | is it safe to keep money in a small finance bank | asked_as B49 | 0.898 | Why do smaller banks often pay higher FD rates? | right
+42 | what happens to my fd if the bank shuts down | asked_as B91 | 0.822 | What happens to my mutual fund if the fund house shuts down? | wrong
+43 | how much of my deposit is insured by dicgc | asked_as B49 | 0.937 | Is my bank deposit insured, and up to how much? | right
+44 | what is a corporate fd | asked_as B92 | 0.957 | What is a corporate FD (fixed deposit)? | right
+45 | are company fds safe | asked_as B92 | 0.914 | What is a corporate FD (fixed deposit)? | right
+46 | what is a bond and how does it pay | asked_as B92 | 0.902 | What is the coupon of a bond? | right
+47 | why do bond prices fall when rates rise | asked_as B92 | 0.958 | Why do bond prices fall when yields rise? | right
+48 | what return do i get if i keep a bond till it ends | asked_as B92 | 0.813 | What does a credit rating downgrade from AA to A mean for a bond? | wrong
+49 | how can a normal person buy government bonds | asked_as B43 | 0.860 | How can I buy government bonds through RBI Retail Direct? | right
+50 | what is a treasury bill | glossary treasury-bill-t-bill | 0.991 | What is Treasury bill (T-bill)? | right
+51 | what is the repo rate in simple words | glossary repo-rate | 0.924 | What is Repo rate? | right
+52 | why does rbi increase interest rates | asked_as B42 | 0.921 | How does the RBI control inflation? | right
+53 | how does inflation eat my savings | asked_as B90 | 0.974 | What is inflation, and why does it eat into savings? | right
+54 | how is inflation measured in india | asked_as B90 | 0.990 | How is inflation measured in India? | right
+55 | what is the difference between nominal and real return | asked_as B90 | 0.968 | What is the real return if my fund earned 12% and inflation was 6%? | right
+56 | why is gold price going up | asked_as B58 | 0.888 | Why do gold and shares often move differently? | wrong
+57 | how do i invest in digital gold | asked_as B58 | 0.850 | What is digital gold? | borderline
+58 | is a gold etf better than physical gold | asked_as B58 | 0.886 | Compare gold ETFs, gold funds and sovereign gold bonds. | right
+59 | what is a sovereign gold bond | asked_as B58 | 0.992 | What is a sovereign gold bond? | right
+60 | how is gold taxed when i sell it | asked_as B58 | 0.872 | Compare gold ETFs, gold funds and sovereign gold bonds. | right
+61 | what is silver etf | glossary gold-etf-and-silver-etf | 0.995 | What is Gold ETF and silver ETF? | right
+62 | how do i start investing in shares with no experience | asked_as B99 | 0.875 | How do I start investing with a small amount? | right
+63 | what is a demat account and why do i need it | glossary demat-account | 0.926 | What is Demat account? | right
+64 | which documents are needed to open a demat account | asked_as B98 | 0.831 | How do I buy my first share: demat, trading account and broker? | borderline
+65 | what is the difference between nse and bse | asked_as B98 | 0.996 | What is the difference between NSE and BSE? | right
+66 | what does a stock broker do | asked_as B98 | 0.842 | What charges are deducted when selling shares? | wrong
+67 | what is a discount broker | asked_as B98 | 0.996 | What is a discount broker? | right
+68 | what are brokerage charges on delivery | glossary trading-charges-brokerage-stt-stamp-duty-and-others | 0.850 | What is Trading charges (brokerage, STT, stamp duty and others)? | borderline
+69 | what is the difference between a limit order and a market order | asked_as B98 | 0.978 | What is a market order, and what is a limit order? | right
+70 | what is a stop loss order | glossary stop-loss-order | 0.978 | What is Stop-loss order? | right
+71 | what is an ipo and how do i apply | glossary ipo-initial-public-offering | 0.879 | What is IPO (initial public offering)? | right
+72 | how is ipo allotment decided | asked_as B93 | 0.910 | How do I apply for an IPO through UPI, and how is allotment decided? | right
+73 | what is the listing day of an ipo | asked_as B93 | 0.909 | Can allotted IPO shares be sold on their first trading day? | right
+74 | what happens to my money if i dont get ipo allotment | asked_as B93 | 0.822 | Why do PE-backed IPOs often see large block sales after the lock-in ends? | wrong
+75 | what is a dividend and when do i get it | glossary dividend | 0.891 | What is Dividend? | right
+76 | what is the record date for dividend | asked_as B93 | 0.892 | What is the record date, and what is the ex-date? | right
+77 | what is ex dividend date | glossary ex-dividend-date | 0.989 | What is Ex-dividend date? | right
+78 | how are dividends taxed in india | asked_as B82 | 0.909 | How are dividends, interest and F&O profits taxed? | right
+79 | what is a stock split and does it change my value | asked_as B93 | 0.939 | What does the bonus issue or stock split mean for my holding? | right
+80 | what is a bonus issue | glossary bonus-issue | 0.981 | What is Bonus issue? | right
+81 | should i tender my shares in a buyback | asked_as B93 | 0.938 | How does the buyback work, and what is the acceptance ratio likely to be? | right
+82 | what does it mean when a stock hits upper circuit | asked_as B98 | 0.806 | What are circuit limits (price bands) in stocks? | borderline
+83 | why do share prices fall after good results | asked_as B98 | 0.927 | Why do some good companies' shares fall after good results? | right
+84 | what is market capitalisation | asked_as B77 | 0.996 | What is market capitalisation, and how is it different from enterprise value? | right
+85 | what is a large cap company | glossary large-cap-mid-cap-and-small-cap | 0.890 | What is Large cap, mid cap, small cap and micro cap? | right
+86 | what is pe ratio in simple terms | asked_as B77 | 0.911 | How are P/E, P/B, EV/EBITDA and PEG calculated, and when is each useful? | right
+87 | what does sensex up 500 points mean | asked_as B42 | 0.804 | What does a rate rise do to share prices? | wrong
+88 | why does the market fall when fii sell | glossary fii-and-dii-flows | 0.840 | What is FII and DII flows? | borderline
+89 | what is the vix | glossary volatility-index | 0.978 | What is Volatility index? | right
+90 | what is the rupee dollar rate and why does it matter | asked_as B42 | 0.888 | How do interest-rate differences between India and the US affect the rupee? | wrong
+91 | how does a weak rupee affect me | asked_as B85 | 0.925 | What does a weak rupee do to IT companies? | wrong
+92 | what is a current account deficit | glossary current-account | 0.846 | What is Current account? | borderline
+93 | what is gdp growth and why does it matter for stocks | glossary gross-domestic-product-gdp | 0.880 | What is Gross domestic product (GDP)? | right
+94 | how does the union budget affect my taxes | asked_as B81 | 0.829 | How do share prices react to the Union Budget? | wrong
+95 | what is the new tax regime | asked_as B82 | 0.917 | Old or new tax regime: which is better for my salary and deductions? | right
+96 | old vs new tax regime which one for me | asked_as B82 | 0.964 | Old or new tax regime: which is better for my salary and deductions? | right
+97 | what is capital gains tax on property | glossary capital-gains-tax-stcg-and-ltcg | 0.926 | What is Capital gains tax (STCG and LTCG)? | right
+98 | how is short term capital gain on shares taxed | asked_as B82 | 0.884 | What is long-term capital gains tax on shares? | right
+99 | what is the tax on selling shares after one year | asked_as B82 | 0.992 | What is long-term capital gains tax on shares? | right
+100 | can i set off losses from shares against salary | asked_as B82 | 0.847 | Is tax due on shares sold at a loss? | wrong
