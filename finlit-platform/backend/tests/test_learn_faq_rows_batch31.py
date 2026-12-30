@@ -43,7 +43,7 @@ ROWS = [
     ("BHE-019", "B98", "How big is a 500-point move in the Sensex?"),
     ("BHE-020", "B90", "What is the difference between a cumulative and a non-cumulative FD?"),
 ]
-ADDED_N = 3
+ADDED_N = 4
 
 
 def _text(h):

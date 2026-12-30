@@ -37,6 +37,7 @@ From AI-CONTENT's coverage list of 250 beginner questions (docs/finlit-ai/measur
 - B49 "Why do bad loans hurt a bank's profit and capital?": "why do rising bad loans hit bank shares"
 - B82 "Old or new tax regime: which is better for my salary and deductions?": "which investments give a tax deduction under the old regime"
 - B58 "What is digital gold?": "how do i invest in digital gold"
+- B90 "How quickly do repo rate cuts reach home-loan and deposit rates?": "what does a repo rate cut mean for my home loan"
 
 ## Wordings taken out: they ask what their row does not say
 
@@ -96,7 +97,7 @@ Also asked as: Is it risky to invest when the market is at an all-time high? / S
 ### BHE-006: Where is money parked for about three months?
 Page: B92, /learn/economy/bond-arithmetic
 
-Money needed in about three months is commonly kept where its value barely moves: a savings account, a fixed deposit of three months, a liquid fund, or a 91-day Treasury bill. A savings account pays interest and allows withdrawals at any time, and an FD pays a rate fixed at the start, with a penalty if it is broken early; both are bank deposits covered by deposit insurance up to ₹5 lakh per depositor per bank. A liquid fund holds securities maturing in up to 91 days and is low-risk but not risk-free, with a small exit load in the first week. A Treasury bill is a government security issued at a discount and repaid at face value. For example, on assumed rates, ₹1 lakh for three months earns about ₹750 in a savings account at 3% and about ₹1,750 in an FD at 7%, before tax. What to watch: whether the money may be needed sooner, which brings an FD's penalty or a liquid fund's exit load.
+Money needed in about three months is commonly kept where its value barely moves: a savings account, a fixed deposit of three months, a liquid fund, or a 91-day Treasury bill. A savings account pays interest and allows withdrawals at any time, and an FD pays a rate fixed at the start, with a penalty if it is broken early; both are bank deposits, insured by the DICGC up to ₹5 lakh per depositor per bank (DICGC Annual Report 2025-26). A liquid fund holds securities maturing in up to 91 days and is low-risk but not risk-free, with a small exit load in the first week. A Treasury bill is a government security issued at a discount and repaid at face value. For example, on assumed rates, ₹1 lakh for three months earns about ₹750 in a savings account at 3% and about ₹1,750 in an FD at 7%, before tax. What to watch: whether the money may be needed sooner, which brings an FD's penalty or a liquid fund's exit load.
 
 Also asked as: Where can I park money for three months? / Where is money kept for 90 days? / Where can money be kept for three months?
 
@@ -110,7 +111,7 @@ Also asked as: Why did my IPO bid get rejected? / Why was my IPO application tur
 ### BHE-010: Should emergency money be in a liquid fund or an FD?
 Page: B99, /learn/economy/saving-investing-risk-and-return
 
-In an FD, emergency money earns a rate fixed at the start, with a penalty if it is broken early; in a liquid fund its value moves a little each day and it can be redeemed without that penalty after the first week. An FD with a bank is covered by deposit insurance up to ₹5 lakh per depositor per bank; money in a liquid fund is not. A liquid fund holds securities maturing in up to 91 days, so it is low-risk but not risk-free, and it charges a small exit load in its first week. For example, on assumed figures, ₹3 lakh in an FD at 7% broken after six months with a 1% penalty earns 6% for those months, ₹9,000 instead of ₹10,500. What to watch: how quickly each can be reached on the day it is needed, and the bank's own penalty for breaking an FD.
+In an FD, emergency money earns a rate fixed at the start, with a penalty if it is broken early; in a liquid fund its value moves a little each day and it can be redeemed without that penalty after the first week. An FD with a bank is insured by the DICGC up to ₹5 lakh per depositor per bank (DICGC Annual Report 2025-26); money in a liquid fund is not. A liquid fund holds securities maturing in up to 91 days, so it is low-risk but not risk-free, and it charges a small exit load in its first week. For example, on assumed figures, ₹3 lakh in an FD at 7% broken after six months with a 1% penalty earns 6% for those months, ₹9,000 instead of ₹10,500. What to watch: how quickly each can be reached on the day it is needed, and the bank's own penalty for breaking an FD.
 
 Also asked as: Liquid fund or FD for an emergency fund? / Is an FD or a liquid fund used for emergency money? / Where is an emergency fund kept, a liquid fund or a fixed deposit?
 
@@ -131,7 +132,7 @@ Also asked as: Do Bank Nifty options expire like Nifty options? / Bank Nifty opt
 ### BHE-013: What interest do post office savings schemes pay?
 Page: B90, /learn/economy/money-arithmetic
 
-India Post's savings page, updated on 28 December 2026, lists PPF at 7.1% a year, the Senior Citizens Savings Scheme and Sukanya Samriddhi at 8.2%, NSC at 7.7%, KVP at 7.5% and the post office savings account at 4%. It also lists the Recurring Deposit at 6.7% compounded quarterly, the Monthly Income Scheme at 7.4% paid monthly, Time Deposits at 6.9% to 7.5% by period and the Mahila Samman Savings Certificate at 7.5%. The government sets these rates and can change them, so a figure is only as good as its date. For example, money in a KVP at 7.5% compounded yearly doubles in 115 months, 9 years and 7 months, as the page states. What to watch: the date beside each rate, since the government revises them.
+India Post's savings page, updated on 28 December 2026, lists PPF at 7.1% a year, the Senior Citizens Savings Scheme and Sukanya Samriddhi at 8.2%, NSC at 7.7%, KVP at 7.5% and the post office savings account at 4%. It also lists the Recurring Deposit at 6.7% compounded quarterly, the Monthly Income Scheme at 7.4% paid monthly and Time Deposits at 6.9% to 7.5% by period. The government sets these rates and can change them, so a figure is only as good as its date. For example, money in a KVP at 7.5% compounded yearly doubles in 115 months, 9 years and 7 months, as the page states. What to watch: the date beside each rate, since the government revises them.
 
 Also asked as: What rates do post office schemes pay? / What rate does PPF pay? / What interest does the Senior Citizens Savings Scheme pay?
 
@@ -159,7 +160,7 @@ Also asked as: Why did the bank deduct tax at source on my FD? / What is TDS on 
 ### BHE-017: How is a liquid fund different from a savings account?
 Page: B92, /learn/economy/bond-arithmetic
 
-A liquid fund is a debt fund whose value moves a little each day, while a savings account is a bank deposit that pays a stated interest rate and is covered by deposit insurance up to ₹5 lakh per depositor per bank. A liquid fund holds securities maturing in up to 91 days, so it is low-risk but not risk-free, and it charges a small exit load in its first week. A savings account allows withdrawals at any time, and its rate is set by the bank. For example, on assumed rates, ₹1 lakh earns about ₹3,000 a year in a savings account at 3%, and about ₹6,500 in a liquid fund returning 6.5%, a return that is not fixed. What to watch: the credit quality of what a liquid fund holds.
+A liquid fund is a debt fund whose value moves a little each day, while a savings account is a bank deposit that pays a stated interest rate. A liquid fund holds securities maturing in up to 91 days, so it is low-risk but not risk-free, and it charges a small exit load in its first week. A savings account allows withdrawals at any time, its rate is set by the bank, and it is insured by the DICGC up to ₹5 lakh per depositor per bank (DICGC Annual Report 2025-26). For example, on assumed rates, ₹1 lakh earns about ₹3,000 a year in a savings account at 3%, and about ₹6,500 in a liquid fund returning 6.5%, a return that is not fixed. What to watch: the credit quality of what a liquid fund holds.
 
 Also asked as: Liquid fund vs savings account: how do they differ? / Is a liquid fund like a savings account? / What is the difference between a liquid fund and a bank account?
 
