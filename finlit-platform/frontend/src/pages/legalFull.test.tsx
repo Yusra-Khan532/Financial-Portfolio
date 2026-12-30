@@ -68,6 +68,14 @@ describe("the full legal documents", () => {
     expect(parts().some((p) => p.open)).toBe(false);
   });
 
+  it("prints in full: every part opens before printing, and the page is let through the site's rule that hides pages on paper", async () => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
+    const box = open("/legal/terms"); await loaded();
+    window.dispatchEvent(new Event("beforeprint"));
+    expect(box.querySelectorAll("details.lgl-part:not([open])").length).toBe(0);
+    expect(readFileSync(join(__dirname, "../styles/legal.css"), "utf8")).toContain("body:has(.lgl) > #root#root { display: block !important; }");
+  });
+
   it("never hides a short document: the refund policy, the disclaimer and the disclosures are open on a phone too", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
     for (const doc of ["refunds", "disclaimer", "cookies", "disclosures"]) { const box = open(`/legal/${doc}`); await loaded(); expect(box.querySelectorAll("details:not([open])").length, doc).toBe(0); cleanup(); }

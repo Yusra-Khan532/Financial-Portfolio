@@ -73,4 +73,13 @@
   .lgl-fields div { grid-template-columns: minmax(0, 1fr); }
   .lgl-clause { grid-template-columns: 38px minmax(0, 1fr); } .lgl-clause + ul { margin-left: 38px; }
 }
-@media print { .lgl-tabs, .lgl-toc, .lgl-meta button, .lgl-h button, .lgl-sign { display: none; } .lgl-grid { display: block; } }
+/* Printing: the site hides every page on paper (finlit.css, @media print); a legal page shows itself: the text alone, dark on white in both themes. */
+@media print {
+  body:has(.lgl) > #root#root { display: block !important; }
+  body:has(.lgl) :is(header.nav, footer, .ma-hub, .ma-bar, .ma-fab, .ma-fabp, .pf-tab, .tape, .skip) { display: none !important; }
+  .lgl { --text: #1C1A15; --muted: #332F27; --faint: #675F50; --gold: #7A5B16; --gold-soft: #F7F3EA; --border: #DBD2BE; --s1: #fff; max-width: none; padding: 0; }
+  .lgl :is(h1, h2) { color: var(--text) !important; }
+  .lgl-tabs, .lgl-toc, .lgl-meta button, .lgl-h button, .lgl-main .ck-link, .lgl-cookies + p, .lgl-sign { display: none !important; }
+  .lgl-grid { display: block; } .lgl-main { max-width: none; }
+  .lgl-part > summary { break-after: avoid; } .lgl-facts li, .lgl-cookies > li, .lgl-fields, .lgl-ask { break-inside: avoid; }
+}

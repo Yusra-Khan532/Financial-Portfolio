@@ -179,11 +179,11 @@ function LegalPage({ doc, d }: { doc: string; d: Doc }) {
   return (
     <section className="sec"><div className="wrap lgl">
       <nav className="ui-tabs lgl-tabs" aria-label="Legal pages">{ORDER.map((k) => <Link key={k} to={`/legal/${k}`} className={tabClass()} aria-current={k === doc ? "page" : undefined}>{DOCS[k].tab}</Link>)}</nav>
-      <header className="lgl-head">
+      <div className="lgl-head">
         <div className="eyebrow">Legal</div><h1 className="ui-title ui-title--read">{d.title}</h1>
         <p className="lgl-lead">{d.lead}</p>
         <p className="lgl-meta"><span>{d.updated}</span><button type="button" className="ck-link" onClick={() => print()}>Print or save as PDF</button></p>
-      </header>
+      </div>
       {d.facts.length > 0 && <ul className="lgl-facts" aria-label="The main points">{d.facts.map(([icon, t, x]) => <li key={t}><span className="lgl-ic"><Icon name={icon} /></span><div><b>{t}</b><p>{x}</p></div></li>)}</ul>}
       {doc === "cookies" && <CookieCards />}
       <div className="lgl-grid">
