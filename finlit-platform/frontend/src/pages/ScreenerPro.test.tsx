@@ -1102,3 +1102,40 @@ describe("task #500: an (i) in the Save screen box says what Save screen does (t
     expect(rules).toMatch(/\.ssw-savebx > \.info \{ position: absolute; top: 50%; right: 12px; transform: translateY\(-50%\); \}/);
   });
 });
+
+describe("task #660 (F1): on a phone the first company comes on the first screen", () => {
+  const phone = () => { window.matchMedia = ((q: string) => ({ matches: /max-width: (720|1000)px/.test(q), media: q, addEventListener() {}, removeEventListener() {} })) as never; };
+  const bar = () => screen.getByRole("group", { name: "Filter, sort and columns" });
+  const sheet = () => document.getElementById("ssw-rules") as HTMLElement;
+  it("shows the name, the price and the day's change of each company, and a tap opens its report", async () => {
+    phone(); mount();
+    const a = await screen.findByRole("link", { name: /^Alpha/ });
+    expect(a.getAttribute("href")).toBe("/stocks/AAA");
+    expect(a.textContent).toContain("₹12.00"); expect(a.textContent).toContain("▲ +1.50%"); expect(a.textContent).toContain("Market cap");
+    expect(screen.getByRole("link", { name: /^Beta/ }).textContent).toContain("▼ −0.40%");
+    expect(table()).toBeNull();
+    expect(last().columns).toEqual(expect.arrayContaining(["price", "ret_1d"]));
+  });
+  it("opens one sheet from Filters, Sort and Columns, whose button says how many companies are left", async () => {
+    phone(); mount(); await screen.findByRole("link", { name: /^Alpha/ });
+    expect(sheet().className).not.toContain(" open");
+    fireEvent.click(within(bar()).getByRole("button", { name: "Sort" }));
+    expect(sheet().className).toContain(" open");
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Day's change" }));
+    await waitFor(() => expect(last().sort).toEqual({ key: "ret_1d", dir: "desc" }));
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Columns" }));
+    expect(within(sheet()).getByRole("checkbox", { name: "Share price" })).toBeTruthy();
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Filters" }));
+    expect(within(sheet()).getByRole("searchbox", { name: "Search the results by name or symbol" })).toBeTruthy();
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Show 2 companies" }));
+    expect(sheet().className).not.toContain(" open");
+    fireEvent.click(within(bar()).getByRole("button", { name: "Filters" })); fireEvent.keyDown(document, { key: "Escape" });
+    expect(sheet().className).not.toContain(" open");
+  });
+  it("keeps Save, the messages, the accounting checks and the other screeners, under the list", async () => {
+    phone(); mount(); await screen.findByRole("link", { name: /^Alpha/ });
+    const list = screen.getByRole("list", { name: "Companies" });
+    for (const el of [screen.getByRole("button", { name: "Save screen" }), screen.getByRole("button", { name: /Tell me when a company joins/ }), screen.getByRole("navigation", { name: "Screeners" })])
+      expect(list.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});

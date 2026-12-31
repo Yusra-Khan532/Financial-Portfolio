@@ -20,6 +20,8 @@ import { screens, useSavedScreens, type SavedScreen } from "../lib/screens";
 import { CAP_BUCKETS } from "../lib/capBuckets";
 import { SizeNote } from "../components/SizeNote";
 import { useDocTitle } from "../lib/title";
+import { useMedia } from "../components/header/shared";
+import { DayMove, LIST_PHONE, ListBar, ListHead, ListRow, SheetTabs, SortList, type SheetTab } from "../components/listpage/ListPage";
 import { TIER, useUI, type Plan } from "../lib/ui";
 import { RowSkeleton } from "../components/ui";
 import { techBandOf, trendWord } from "../lib/scoreScreen";
@@ -28,7 +30,7 @@ import { Safe3D } from "../three/Safe3D";
 import { supports3d, whenIdle } from "../three/support";
 import { rankMetrics } from "../lib/metricSearch";
 import { CheckRow, SearchBox } from "../components/screener/FilterGroup";
-import { ScreenerHead, STOCK_DESC } from "../components/screener/ScreenerHead";
+import { ScreenerHead, STOCK_DESC, ScreenerBoxes, whichAnchor, WHICH_Q } from "../components/screener/ScreenerHead";
 import { ChartPanel, type PanelRow } from "../components/screener/ChartPanel";
 import { PanelTabs, ReadyOn, ReadyScreens, type PanelTab } from "../components/screener/ReadyScreens";
 import { RuleCard, startRange } from "../components/screener/RuleCard";
@@ -165,6 +167,8 @@ export function ScreenerPro() {
   const [folds, setFolds] = useState<Record<string, boolean>>({});
   const [ptab, setPtab] = useState<PanelTab>("rules");   // task #243 (pack S): the left panel's three tabs, Your rules open on load
   // Your rules can be minimized (task #140): on a phone it starts closed; on a wide screen it starts open unless the reader minimized it last time (kept in this browser).
+  // task #660 (F1): on a phone the filters, the sort and the columns are three tabs of one bottom sheet (the filters' own panel), and the list is rows
+  const phone = useMedia(LIST_PHONE), [tab, setTab] = useState<SheetTab>("filters");
   const colBox = useRef<HTMLSpanElement>(null); useCloseOutside(colMenu, colBox, () => setColMenu(false));
   const [rulesOpen, setRulesOpenState] = useState(() => !narrow() && !rulesMinStored());
   const setRulesOpen = (open: boolean) => {
@@ -179,12 +183,14 @@ export function ScreenerPro() {
   useEffect(() => {
     if (!rulesOpen || !window.matchMedia?.("(max-width: 720px)").matches) return;
     const was = document.body.style.overflow; document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = was; };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setRulesOpenState(false); };
+    document.addEventListener("keydown", key);
+    return () => { document.body.style.overflow = was; document.removeEventListener("keydown", key); };
   }, [rulesOpen]);
   const minimizeRules = () => {
     setRulesOpen(false);
-    requestAnimationFrame(() => document.querySelector<HTMLElement>(".ssw-rtoggle")?.focus({ preventScroll: true }));
-    if (narrow()) requestAnimationFrame(() => document.querySelector(".ssw-res")?.scrollIntoView({ block: "start" }));
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(".lp660-bar button, .ssw-rtoggle")?.focus({ preventScroll: true }));
+    if (narrow()) requestAnimationFrame(() => document.querySelector(".ssw-res")?.scrollIntoView?.({ block: "start" }));
   };
   const saved = useSavedScreens();
   // One company score (task #283): the server sends Gold the FinLit Prism group, columns and rating words; below Gold the Prism words come locked and no score group.
@@ -210,7 +216,7 @@ export function ScreenerPro() {
   // Phase 2 pack 05: while an accounting-check chip is on, its three columns come after the live ones
   const columns = useMemo(() => tableColumns(base, F.ranges, accOn.length ? [...ruleCols, ...P2_KEYS] : ruleCols, (k) => !data || byKey.has(k)), [base, F.ranges, ruleCols.join(","), data, byKey, accOn.length]); // eslint-disable-line react-hooks/exhaustive-deps
   // LTP carries the day's change under it: ask for it with the price, without a column of its own
-  const asked0 = useMemo(() => (columns.includes("price") && !columns.includes("ret_1d") && byKey.get("ret_1d") && !byKey.get("ret_1d")!.locked ? [...columns, "ret_1d"] : columns), [columns, byKey]);
+  const asked0 = useMemo(() => (phone ? [...new Set([...columns, ...["price", "ret_1d"].filter((k) => byKey.get(k) && !byKey.get(k)!.locked)])] : columns.includes("price") && !columns.includes("ret_1d") && byKey.get("ret_1d") && !byKey.get("ret_1d")!.locked ? [...columns, "ret_1d"] : columns), [columns, byKey, phone]);
   // Phase 2 pack 05: M and Z say "n/a" for a lender, so the lender figure is asked for with them (no column of its own)
   const asked = useMemo(() => ((asked0.includes("beneish_m") || asked0.includes("altman_z")) && !asked0.includes("is_bank") && byKey.get("is_bank") && !byKey.get("is_bank")!.locked ? [...asked0, "is_bank"] : asked0), [asked0, byKey]);
 
@@ -423,21 +429,57 @@ export function ScreenerPro() {
     : `match all ${nRun} ${nRun === 1 ? "rule" : "rules"} · Of ${listed} listed${onScreens.length ? ` · ${capFirst(onScreens.length)} ready-made ${onScreens.length === 1 ? "screen" : "screens"} on` : ""}${from ? ` · Started from ${from}` : ""}`;
   const stdCount = shown.filter((k) => base.includes(k)).length, ruleCount = shown.length - stdCount;
 
+  // the pieces a phone shows in another place than a computer (task #660, F1): Save and the messages, the accounting checks, the list of columns
+  const saveActs = (
+              <div className="ssw-acts">
+                <span className="ssw-pop">{/* task #500: the (i) sits in the Save screen box, beside the button (not inside it), so it still opens while the button waits for a rule */}
+                  <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="star" />Save screen</button>
+                    <SaveScreenInfo max={limitsFor(uiPlan).screens} signedIn={!!user} /></span>
+                  <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="bell" />Tell me when a company joins</button>
+                  {/* task #660 T (08-ab2): why the two buttons wait, in view (it was only a hover title, which a phone never shows) */}
+                  {!nRun && !cat.isError && <small className={"ssw-saveh" + (data ? "" : " room-kept")} id="ssw-saveh" data-testid="ssw-saveh">Add a rule first to save this screen or get messages.</small>}
+                  {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
+                    {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}
+                    <input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="Name this screen" aria-label="Screen name" maxLength={40} autoFocus onKeyDown={(e) => { if (e.key === "Enter") save(); if (e.key === "Escape") setSaveOpen(null); }} />
+                    <button type="button" className="btn primary" onClick={save}>{saveOpen === "tell" ? "Save and tell me" : "Save"}</button></span>}</span>
+              </div>
+  );
+  const checksBar = <>
+            {cat.isLoading && <div className="room-kept" aria-hidden="true"><ChecksBar on={[]} n={null} of={null} locked toggle={() => {}} /></div>}{/* task #918: the checks' room, so the table keeps its place when they come */}
+            {data?.p2Checks && <ChecksBar on={accOn} n={res.data ? total : null} of={data.total} locked={P2_KEYS.some((k) => byKey.get(k)?.locked)}
+              toggle={(id) => { if (P2_KEYS.some((k) => byKey.get(k)?.locked)) { ask(PLAN_FOR_SCREENER, "The accounting checks are part of every paid plan."); return; } setAcc((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id])); setPg({ k: "", p: 0 }); }} />}
+  </>;
+  const columnList = data && <>
+                  <label className="scr-find sm" style={{ margin: "0 0 8px" }}><Icon name="search" /><input value={colFind} onChange={(e) => setColFind(e.target.value)} placeholder="Find a column" aria-label="Find a column" /></label>
+                  {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || m.p2 || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
+  </>;
+  const pricesDay = asOfLine?.split(" · ").find((x) => x.startsWith("Prices")), whichTo = whichAnchor("/screener");
+
   return (
     <>
-      <div className="wrap ssw" style={{ paddingTop: 22 }}>
+      <div className={"wrap ssw" + (phone ? " lp660-page" : "")} style={{ paddingTop: phone ? 12 : 22 }}>
         {/* task #243 (pack H): the site's page header with the four screener boxes */}
-        <ScreenerHead title="Stock screener" desc={STOCK_DESC} date={asOfLine} dateLoading={datesLoading} />
+        {phone ? <>
+          <ListHead title="Stock screener" about={STOCK_DESC} line={<span aria-live="polite">{res.data ? `${nf(total, 0)} ${total === 1 ? "company" : "companies"}${nRun ? ` of ${listed}` : ""}` : "Loading the companies"}{pricesDay ? ` · ${pricesDay}` : ""}</span>} />
+          <ListBar on={nFiltersOn + (q.trim() ? 1 : 0)} open={rulesOpen ? tab : null} controls="ssw-rules" onOpen={(t) => { setTab(t); setRulesOpen(true); }} />
+        </> : <ScreenerHead title="Stock screener" desc={STOCK_DESC} date={asOfLine} dateLoading={datesLoading} />}
 
 
-        <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
-          <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${capFirst(onScreens.length)} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {capFirst(res.data ? `${nf(total, 0)} companies` : "Loading")} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>
+        {!phone && <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
+          <span className="ssw-rt-ico" aria-hidden="true"><Icon name="layers" /></span><b>Filters</b>{nActive + nWaiting ? ` (${nActive + nWaiting})` : ""}{onScreens.length ? ` · ${capFirst(onScreens.length)} ${onScreens.length === 1 ? "screen" : "screens"} on` : ""} · {capFirst(res.data ? `${nf(total, 0)} companies` : "Loading")} <i aria-hidden="true">{rulesOpen ? "▴" : "▾"}</i></button>}
 
         {notHeld && <TraitsFrom slug={notHeld} />}
         <div className={"ssw-work" + (rulesOpen ? "" : " rules-min")} style={{ "--side-w": `${sideW || SIDE.def}px` } as React.CSSProperties}>
           {/* task #383: hidden filters leave a slim vertical "Show filters" on the left (wide screens), as on the Mutual Fund Screener; the table takes the width */}
           {!rulesOpen && <button type="button" className="ssw-showf" onClick={() => setRulesOpen(true)} aria-expanded="false" aria-controls="ssw-rules"><Icon name="panel" /><span>Show filters</span>{nFiltersOn > 0 && <b aria-label={`${nFiltersOn} on`}>{nFiltersOn}</b>}</button>}
-          <aside id="ssw-rules" className={"card ssw-rules" + (rulesOpen ? " open" : "")} aria-label="Filters">
+          {phone && rulesOpen && <div className="fb-scrim" aria-hidden="true" onClick={() => setRulesOpen(false)} />}
+          <aside id="ssw-rules" className={"card ssw-rules" + (rulesOpen ? " open" : "") + (phone ? " lp660-sheet" : "")} aria-label={phone ? "Filters, sort and columns" : "Filters"}>
+            {phone && <SheetTabs tab={tab} onTab={setTab} onClose={() => setRulesOpen(false)} />}
+            {phone && tab === "sort" && <SortList value={sort.key} dir={sort.dir} onPick={sortBy}
+              items={[...new Set(["market_cap", "ret_1d", "price", "name", ...shown])].filter((k) => k === "name" || (byKey.get(k) && !byKey.get(k)!.locked)).map((k) => ({ v: k, label: k === "name" ? "Name" : k === "ret_1d" ? "Day's change" : k === "price" ? "Price" : SHORT[k] ?? TECH_HEAD[k] ?? byKey.get(k)!.label }))} />}
+            {phone && tab === "columns" && <div className="scr-colmenu lp660-cols" role="group" aria-label="Columns">{columnList}</div>}
+            <div className="lp660-filters" hidden={phone && tab !== "filters"}>
+            {phone && <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search the results by name or symbol</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Company name or symbol" /></label>}
             {/* task #243 (pack S, v3): a calm header row (the label and the minimise button), then the three tabs on their own row */}
             {/* task #383: on a wide screen "Hide filters", as on the Mutual Fund Screener; on a phone the drawer keeps its × */}
             <div className="ssw-rh xsp-rh"><h2>Filters</h2>
@@ -528,49 +570,41 @@ export function ScreenerPro() {
                   <Link to="/plans#gold" className="btn ssw-rb">See what Gold adds</Link>
                 </div>}
             </div>
+            </div>
             <button type="button" className="btn primary ssw-rdone" onClick={minimizeRules}>Show {res.data ? `${nf(total, 0)} companies` : "the results"}</button>
           </aside>
           {rulesOpen && <SplitDivider width={sideW || SIDE.def} set={resizeRules} />}
 
           <section className="card ssw-res" aria-label="Results">
             {pausedRatios > 0 && <p className="ssw-crnote" role="status">This screen uses a custom ratio, which comes with Gold and Platinum. The rest of its rules are applied.</p>}
-            <div className="ssw-rhd">
+            {!phone && <div className="ssw-rhd">
               <div className="ssw-ttl"><h2 aria-live="polite">{res.isLoading || !res.data ? "Companies" : <><b>{nf(total, 0)}</b> {total === 1 ? "company" : "companies"}</>}</h2><p className="ssw-sub">{sub}</p></div>
-              <div className="ssw-acts">
-                <span className="ssw-pop">{/* task #500: the (i) sits in the Save screen box, beside the button (not inside it), so it still opens while the button waits for a rule */}
-                  <span className="ssw-savebx"><button type="button" className="btn" aria-expanded={saveOpen === "save"} onClick={() => openSave("save")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="star" />Save screen</button>
-                    <SaveScreenInfo max={limitsFor(uiPlan).screens} signedIn={!!user} /></span>
-                  <button type="button" className="btn" aria-expanded={saveOpen === "tell"} onClick={() => openSave("tell")} disabled={!nRun} aria-describedby={nRun ? undefined : "ssw-saveh"}><Icon name="bell" />Tell me when a company joins</button>
-                  {/* task #660 T (08-ab2): why the two buttons wait, in view (it was only a hover title, which a phone never shows) */}
-                  {!nRun && !cat.isError && <small className={"ssw-saveh" + (data ? "" : " room-kept")} id="ssw-saveh" data-testid="ssw-saveh">Add a rule first to save this screen or get messages.</small>}
-                  {saveOpen && <span className="ssw-popb" role="group" aria-label={saveOpen === "tell" ? "Tell me when a company joins" : "Save screen"}>
-                    {saveOpen === "tell" && <small className="ssw-popn">After each close you get a message in the site's inbox (the bell) naming the companies that joined or left this screen. Messages only; turn them off under My screens.</small>}
-                    <input value={saveName} onChange={(e) => setSaveName(e.target.value)} placeholder="Name this screen" aria-label="Screen name" maxLength={40} autoFocus onKeyDown={(e) => { if (e.key === "Enter") save(); if (e.key === "Escape") setSaveOpen(null); }} />
-                    <button type="button" className="btn primary" onClick={save}>{saveOpen === "tell" ? "Save and tell me" : "Save"}</button></span>}</span>
-              </div>
-            </div>
+              {saveActs}
+            </div>}
             {chips.length > 0 && <div className="ssw-actv" aria-label="Your rules">{chips.map((c) => <span key={c.label} className={"ssw-a" + (c.label.startsWith("Screen: ") ? " is-screen" : "")} title={c.title}>{c.label}<button type="button" onClick={c.clear} aria-label={`Remove ${c.label}`}>×</button></span>)}
               {nOn >= 2 && <button type="button" className="ssw-clear" onClick={clearAll} aria-label={`Clear all ${nOn} filters`}>Clear all</button>}</div>}
-            {cat.isLoading && <div className="room-kept" aria-hidden="true"><ChecksBar on={[]} n={null} of={null} locked toggle={() => {}} /></div>}{/* task #918: the checks' room, so the table keeps its place when they come */}
-            {data?.p2Checks && <ChecksBar on={accOn} n={res.data ? total : null} of={data.total} locked={P2_KEYS.some((k) => byKey.get(k)?.locked)}
-              toggle={(id) => { if (P2_KEYS.some((k) => byKey.get(k)?.locked)) { ask(PLAN_FOR_SCREENER, "The accounting checks are part of every paid plan."); return; } setAcc((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id])); setPg({ k: "", p: 0 }); }} />}
-            <div className="ssw-tbar">
+            {!phone && checksBar}
+            {!phone && <div className="ssw-tbar">
               <input className="ssw-srch" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or symbol" aria-label="Search the results by name or symbol" />
               <span className="ssw-sp" />
               {res.data && total > 0 && <span className="ssw-pg">{nf(page * PAGE + 1, 0)}–{nf(Math.min(total, page * PAGE + rows.length), 0)} of {nf(total, 0)}</span>}
               <span className="scr-cm" ref={colBox}><button type="button" className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}><Icon name="table" />Columns{data ? ` · ${columns.length}` : ""} ▾</button>
                 {colMenu && data && <div className="scr-colmenu pl-colmenu" role="menu">
-                  <label className="scr-find sm" style={{ margin: "0 0 8px" }}><Icon name="search" /><input value={colFind} onChange={(e) => setColFind(e.target.value)} placeholder="Find a column" aria-label="Find a column" /></label>
-                  {data.groups.map((g) => { const ms = (colFind.trim() ? rankMetrics(g.metrics, colFind) : g.metrics).filter((m) => !m.hidden || m.p2 || columns.includes(m.key)); return ms.length ? <div key={g.id}><div className="label">{g.label}</div>{ms.map((m) => <label key={m.key} className={m.locked ? "is-locked" : ""}><input type="checkbox" checked={columns.includes(m.key)} disabled={m.locked} onChange={() => toggleCol(m.key)} />{m.label}{m.locked && <Icon name="lock" />}</label>)}</div> : null; })}
+                  {columnList}
                   <div className="scr-cm-f"><button className="alx-link" onClick={() => pickCols(null)}>Back to the standard set</button><button type="button" className="btn primary" onClick={() => setColMenu(false)}>Done</button></div></div>}</span>
-            </div>
+            </div>}
             {res.isError && err?.status !== 403 ? <div className="state"><h2>The screener is unavailable right now</h2><p>Please try again in a moment.</p><button className="btn" onClick={() => res.refetch()}>Try again</button></div>
               : res.isError ? <div className="state"><h2>That rule is part of a higher plan</h2><p>{err?.body?.detail}</p><button className="btn primary" onClick={() => ask((err?.body?.plan as Plan) || PLAN_FOR_SCREENER, err?.body?.detail || "")}>See the plan</button></div>
               : !res.data ? <RowSkeleton label="Loading the companies and their figures…" rows={9} rowHeight={44} /> : (
                 <>
                   {total === 0 && tight && <div className="ssw-zero" role="status"><b>No company passes every rule.</b> {stepName(tight.key)} is the tightest: it leaves none of the {nf(tight.before, 0)} companies before it.
                     <button type="button" className="btn" onClick={() => removeStep(tight.key)}>Remove {stepName(tight.key)}</button></div>}
-                  <TableZoom label="Stock screener results"><HScroll className={"scr-tw ssw-tw" + (res.isFetching ? " is-busy" : "")} label="results table" tall><table className="scr-t ssw-t">
+                  {phone ? <ul className="pl660 lp660-list" aria-label="Companies">{rows.map((r) => <ListRow key={r.symbol} to={`/stocks/${encodeURIComponent(r.symbol)}`} name={r.name || r.symbol}
+                    value={r.v.price == null ? <span title="No price yet">–</span> : "₹" + nf(r.v.price, 2)} right={<DayMove v={r.v.ret_1d} />}
+                    small={[...shown.filter((k) => k !== "price" && k !== "ret_1d").map((k) => { const m = byKey.get(k), v = r.v[k]; return `${SHORT[k] ?? TECH_HEAD[k] ?? m?.label ?? k} ${v == null || !m ? "–" : TECH_COLS.includes(k) ? trendWord(v) : k === "prism_final" ? `${Math.round(v)}${r.pband ? ` ${BAND_WORD[r.pband] ?? r.pband}` : ""}` : fmtMetric(m, v)}`; }),
+                      ...ratios.map((x) => `${ratioLabel(x)} ${r.r?.[x.id] == null ? "–" : nf(r.r[x.id]!, 2) + (x.show === "pct" ? "%" : "×")}`)].join(" · ")} />)}
+                    {!rows.length && !tight && <li className="pl660-call">No companies match all of these rules. <button type="button" className="alx-link" onClick={clearAll}>Clear them all</button></li>}</ul>
+                  : <TableZoom label="Stock screener results"><HScroll className={"scr-tw ssw-tw" + (res.isFetching ? " is-busy" : "")} label="results table" tall><table className="scr-t ssw-t">
                     <thead>
                       {bandRowShows(bandsOf(shown.filter((k) => base.includes(k))), ruleCount, ratios.length) && <tr className="ssw-band"><th className="stick fp-l">Company</th>{bandsOf(shown.filter((k) => base.includes(k))).map((b, i) => <th key={i} colSpan={b.n} className={"xst-b-" + b.kind}>{
                         b.kind === "size" ? "Market cap" : b.kind === "tech" ? <>{prismOnly ? "FinLit Prism · " : ""}{b.n} technical {b.n === 1 ? "pillar" : "pillars"}<small>−100 to +100</small></> : b.kind === "score" ? "FinLit Prism" : `${b.n} ${b.n === 1 ? "column" : "columns"}`}</th>)}{ruleCount > 0 && <th colSpan={ruleCount} className="rb">Your rules</th>}{ratios.length > 0 && <th colSpan={ratios.length} className="cr-th">Custom ratios</th>}<th aria-label="Report" /></tr>}
@@ -592,7 +626,7 @@ export function ScreenerPro() {
                         <td className="ssw-rep"><Link to={`/stocks/${encodeURIComponent(r.symbol)}`} aria-label={`Open the report of ${r.name || r.symbol}`} title="Open the company report"><Icon name="notes" /></Link></td>
                       </tr>))}
                       {!rows.length && !tight && <tr><td colSpan={shown.length + ratios.length + 2} className="empty">No companies match all of these rules. Try loosening one, or <button className="alx-link" onClick={clearAll}>clear them all</button>.</td></tr>}
-                    </tbody></table></HScroll></TableZoom>
+                    </tbody></table></HScroll></TableZoom>}
                   {(shown.includes("beneish_m") || shown.includes("altman_z")) && <ChecksFoot />}
                   {res.data.capped ? (
                     <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.data.limit} of {nf(total, 0)} matches.</b> Every paid plan shows every match and opens more filters.</span>
@@ -605,7 +639,9 @@ export function ScreenerPro() {
                     <CubeMeaning n={cloud.pts.length} axes={cloud.axes} />
                   </div>}
                 </>)}
-            {coloured.length > 0 && <Plain>{colourNote(coloured, "all")}</Plain>}
+            {phone && <div className="lp660-after">{saveActs}{checksBar}
+              <div className="card lp660-which"><h2>Other screeners</h2><ScreenerBoxes />{whichTo && <Link className="sp-link" to={{ pathname: "/screener", search: params.toString(), hash: whichTo }}>{WHICH_Q} →</Link>}</div></div>}
+            {!phone && coloured.length > 0 && <Plain>{colourNote(coloured, "all")}</Plain>}
             <p className="ssw-legend">{ruleCount > 0 && <><span className="ssw-lg rb" /> Your rules: the columns your rules use · </>}– means no figure yet · The Prism chip is coloured by its rating word. FinLit scores describe a company's financial health and its price trend. They are not advice to buy, sell or hold any share.</p>
           </section>
         </div>
