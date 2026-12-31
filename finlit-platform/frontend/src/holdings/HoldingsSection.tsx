@@ -115,6 +115,7 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
   const [showAll, setShowAll] = useState(false);
   const [allChanges, setAllChanges] = useState(false), [allHoldings, setAllHoldings] = useState(false);
   const [kind, setKind] = useState<ChangeKind | null>(null), [allIndustries, setAllIndustries] = useState(false);   // fundPage: the count that filters the change table; every industry
+  const indFold = useFold(industries.length, "industries", fundPage);   // task #660 (F3): the ETF page shows 8 on a phone
 
   if (!p || !g) {
     return (
@@ -130,7 +131,6 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
   const COUNT_KINDS = ["new", "exited", "increased", "decreased"] as const;
   const countOf = (k: ChangeKind) => moved.filter((c) => c.kind === k).length;
   const listed = fundPage ? (kind ? moved.filter((c) => c.kind === kind) : moved) : showAll ? changes || [] : moved;
-  const indFold = useFold(industries.length, "industries", fundPage);   // task #660 (F3): the ETF page shows 8 on a phone
   const INDUSTRIES_FIRST = 10, industryList = fundPage && !allIndustries ? industries.slice(0, INDUSTRIES_FIRST) : industries;
   const byMove = firstChanges ? [...listed].sort((a, b) => Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0)) : listed;   // the biggest moves first when the list is cut
   const shownChanges = firstChanges && !allChanges ? byMove.slice(0, firstChanges) : byMove;
