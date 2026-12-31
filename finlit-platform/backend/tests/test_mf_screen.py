@@ -6,7 +6,7 @@ Expected answers are worked out here, in plain Python, from the same seeded arra
 import json
 import math
 import statistics
-from datetime import date, datetime, timezone
+from datetime import date, datetime
 
 import httpx
 import pytest
@@ -193,9 +193,19 @@ def test_exit_load_states():
 
 # ---------------------------------------------------------------------------------------------- end to end on the seeded funds
 
+RUN_DAY = date(2026, 12, 20)       # after the funds' last NAV (20 Oct 2026), same year: from 1 January the year before would be 2026, which they do not fill
+
+
+class RunClock(datetime):
+    @classmethod
+    def now(cls, tz=None):
+        return cls(RUN_DAY.year, RUN_DAY.month, RUN_DAY.day, 12, tzinfo=tz)
+
+
 @pytest.fixture
-async def world(store):
+async def world(store, monkeypatch):
     funds = build()
+    monkeypatch.setattr(job, "datetime", RunClock)
     await seed(store, funds)
     res = await job.run(store)
     assert res["status"] == "ok", res
@@ -207,7 +217,7 @@ async def world(store):
     app.state.settings = None
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
         c.funds, c.job = funds, res
-        c.job_run = datetime.now(timezone.utc).date()     # the job's run day picks the calendar years
+        c.job_run = RUN_DAY     # the job's run day picks the calendar years
         yield c
 
 
