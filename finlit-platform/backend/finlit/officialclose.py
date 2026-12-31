@@ -5,7 +5,7 @@ close; 2,354 showed exactly BSE's last trade, because the provider sends BSE's f
 closes the same evening (`daily_candles`, eod_bhav.py), from the exchanges' own files, with no provider.
 
 THE RULE (`beats`). The official close of day D takes the place of any price of day D or earlier, whatever its clock time; any price of a later day takes
-the place of the close. So a price of market hours is never touched. The close is one only
+the place of the close. So a price of market hours is never touched. The closing auction's price (15:38 to 15:40, task of 29 Dec) is a price of day D like any other. The close is one only
   - when its candle was stored after 16:00 IST of its own day (a part-day candle is no close), and
   - with the figures of ONE exchange: close, previous close, open, high, low and volume all come from the company's own rows (NSE where it has a code there,
     else BSE); two rows of different exchanges give the close without a day's change.
@@ -120,8 +120,8 @@ async def unfinished(store) -> bool:
 
 
 async def lay_on_reports(store, budget_s: float = REPORTS_S, free_mb: Optional[Callable[[], int]] = None) -> dict:
-    """The stored reports and the screener's scored companies follow the closes the same evening: the quotes job runs once after the session (15:47 IST),
-    before the files are out. No provider and no Dhan call (refresh_quotes, closes_only: a company whose close is already there, or whose price is of a
+    """The stored reports and the screener's scored companies follow the closes the same evening: the quotes job runs once after the session (15:47 IST)
+    and the closing auction's rounds end at 15:50 (quotes_live.py), both before the files are out. No provider and no Dhan call (refresh_quotes, closes_only: a company whose close is already there, or whose price is of a
     later session, is not written). REPORTS_AT_ONCE companies at a time, each part finished with its screener rows and followed by a short pause.
 
     It stops early, and says so, after `budget_s` or when the jobs' own measure finds no memory free above what is kept for the website

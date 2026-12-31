@@ -1,0 +1,702 @@
+{
+ "rows": [
+  {
+   "id": "BCS-003",
+   "home": "B100",
+   "q": "How do I check if a company is growing?",
+   "alt": [
+    "How do I know if a company is growing?",
+    "How do I check a company's growth?",
+    "What shows that a company is growing?"
+   ],
+   "facts": [
+    "about 10% a year",
+    "compound annual growth rate",
+    "Trends"
+   ],
+   "first": "A company's growth rate is how fast its sales, operating profit and earnings per share rise over several years, read year on year and as a compound annual growth rate, rather than from a single good quarter."
+  },
+  {
+   "id": "BCS-005",
+   "home": "B100",
+   "q": "What makes a company run at a loss?",
+   "alt": [
+    "Why does a company run at a loss?",
+    "Why do companies run at a loss?",
+    "What makes companies run at a loss?"
+   ],
+   "facts": [
+    "writing down an asset",
+    "use no cash",
+    "still too small"
+   ],
+   "first": "A company runs at a loss in a year or quarter when everything it spends, including interest, depreciation and tax, is more than it earns from selling, because demand fell, costs rose, prices were cut, or a new business is still too small."
+  },
+  {
+   "id": "BCS-038",
+   "home": "B100",
+   "q": "How is EBITDA different from operating profit?",
+   "alt": [
+    "What is the difference between EBITDA and operating profit?",
+    "Is EBITDA the same as operating profit?",
+    "Is operating profit the same as EBITDA on FinLit?"
+   ],
+   "facts": [
+    "₹220 crore",
+    "before depreciation",
+    "larger by exactly those charges"
+   ],
+   "first": "On FinLit, operating profit is counted before depreciation, so it is close to EBITDA; some companies and textbooks use operating profit to mean EBIT, which is after depreciation and amortisation, and there EBITDA is larger by exactly those charges."
+  },
+  {
+   "id": "BCS-053",
+   "home": "B64",
+   "q": "What drives auto companies' sales?",
+   "alt": [
+    "What drives demand for cars and two-wheelers?",
+    "Why does demand for vehicles rise and fall?",
+    "What drives car and two-wheeler sales?"
+   ],
+   "facts": [
+    "vehicle loans",
+    "consumer durables",
+    "farm incomes"
+   ],
+   "first": "Demand for auto companies' cars, two-wheelers and trucks is driven mainly by households' incomes and confidence, the cost and ease of vehicle loans, and fuel prices, with rural demand for tractors and two-wheelers following farm incomes."
+  },
+  {
+   "id": "BCS-054",
+   "home": "B64",
+   "q": "Why are paint companies hit by dearer crude oil?",
+   "alt": [
+    "Why do oil prices affect paint companies?",
+    "Why do crude oil prices affect paint companies?",
+    "How does crude oil affect paint makers?"
+   ],
+   "facts": [
+    "petrochemicals",
+    "Brent crude price",
+    "repainting"
+   ],
+   "first": "Paint companies' costs rise with crude oil because solvents, resins and many other paint ingredients are petrochemicals made from oil, so dearer crude narrows their margins until they raise paint prices."
+  },
+  {
+   "id": "BCS-093",
+   "home": "B94",
+   "q": "What is a covered call?",
+   "alt": [
+    "What is a covered call strategy?",
+    "How does a covered call work?",
+    "Why do people write covered calls?"
+   ],
+   "facts": [
+    "₹10,000",
+    "gives up any rise",
+    "softens the loss"
+   ],
+   "first": "A covered call is writing a call option on shares already held: the holder earns the premium, but gives up any rise in the share above the strike price, because the shares may have to be given up at that price."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "is it bad if a company has a lot of loans",
+   "held_reached",
+   "B78 \"Is a company with high debt risky?\""
+  ],
+  [
+   2,
+   "what does it mean when profit falls but sales rise",
+   "not_held_left_out",
+   "a row for it (profit falling while sales rise) drew the operating-leverage row's wordings nearer than their own, so it was left; the margins row and the operating-leverage row answer parts of it"
+  ],
+  [
+   3,
+   "how do i check if a company is growing",
+   "not_held_written",
+   "BCS-003"
+  ],
+  [
+   4,
+   "what is a good profit margin for a company",
+   "held_reached",
+   "B100 \"What is a good profit margin?\""
+  ],
+  [
+   5,
+   "why does a company make losses",
+   "not_held_written",
+   "BCS-005"
+  ],
+  [
+   6,
+   "can a company with losses be a good share",
+   "held_not_reached",
+   "B70 \"Why are some loss-making companies valued so highly?\""
+  ],
+  [
+   7,
+   "what does free cash flow tell me",
+   "held_reached",
+   "Glossary \"Free cash flow (FCF)\""
+  ],
+  [
+   8,
+   "how do i compare two companies in the same sector",
+   "held_not_reached",
+   "B77 \"How do I tell if a share is costly compared with others in its sector?\""
+  ],
+  [
+   9,
+   "what does it mean when a company cuts its dividend",
+   "held_reached",
+   "B100 \"Can a company refuse to pay a dividend?\""
+  ],
+  [
+   10,
+   "why do companies issue new shares",
+   "held_not_reached",
+   "B100 \"How does a company raise money to grow?\""
+  ],
+  [
+   11,
+   "what happens to my shares if a company goes bankrupt",
+   "held_reached",
+   "B93 \"What happens to shareholders if a company goes bankrupt?\""
+  ],
+  [
+   12,
+   "how do i know if a company is cheap or expensive",
+   "held_reached",
+   "B77 \"How do I tell if a share is costly or cheap?\""
+  ],
+  [
+   13,
+   "what is the meaning of pe 20",
+   "held_not_reached",
+   "Glossary \"Price-to-earnings ratio (P/E)\""
+  ],
+  [
+   14,
+   "why do some companies never pay dividends",
+   "held_reached",
+   "B100 \"Why do some companies never pay dividends?\""
+  ],
+  [
+   15,
+   "what is the difference between net profit and operating profit",
+   "held_reached",
+   "B100 \"Why is net profit smaller than operating profit?\""
+  ],
+  [
+   16,
+   "how do companies make money from interest",
+   "held_not_reached",
+   "B78 \"How does a bank make money?\""
+  ],
+  [
+   17,
+   "what happens when promoters sell shares",
+   "held_reached",
+   "B93 \"What does it mean when promoters reduce their stake?\""
+  ],
+  [
+   18,
+   "why do promoters pledge shares",
+   "held_reached",
+   "B93 \"What is a promoter pledge, and is there a limit?\""
+  ],
+  [
+   19,
+   "what does high promoter holding mean",
+   "held_reached",
+   "Glossary \"Promoter holding and promoter pledge\""
+  ],
+  [
+   20,
+   "what is fii holding in a company",
+   "held_reached",
+   "Glossary \"Shareholding pattern\""
+  ],
+  [
+   21,
+   "why does a share price fall after good results",
+   "held_reached",
+   "B98 \"Why do some good companies' shares fall after good results?\""
+  ],
+  [
+   22,
+   "what is the difference between eps and pe",
+   "held_not_reached",
+   "Glossary \"Price-to-earnings ratio (P/E)\""
+  ],
+  [
+   23,
+   "how do i read quarterly results of a company",
+   "held_reached",
+   "B100 \"What makes a company's quarterly results good or bad?\""
+  ],
+  [
+   24,
+   "what does yoy and qoq mean in results",
+   "held_not_reached",
+   "Glossary \"Year-on-year (YoY) growth\""
+  ],
+  [
+   25,
+   "what are the warning signs in company accounts",
+   "held_reached",
+   "B100 \"What are the warning signs of a weak company?\""
+  ],
+  [
+   26,
+   "how do i know if a company is cooking its books",
+   "held_not_reached",
+   "B100 \"How can I tell if a company's profits are not real?\""
+  ],
+  [
+   27,
+   "what does auditor resignation mean",
+   "held_reached",
+   "B46 \"Why does it matter when a company's auditor resigns?\""
+  ],
+  [
+   28,
+   "what is related party transaction in simple words",
+   "held_reached",
+   "Glossary \"Related-party transaction\""
+  ],
+  [
+   29,
+   "why is debt to equity important",
+   "held_reached",
+   "Glossary \"Debt-to-equity ratio (D/E)\""
+  ],
+  [
+   30,
+   "what is a good current ratio",
+   "held_reached",
+   "Glossary \"Current ratio\""
+  ],
+  [
+   31,
+   "how much debt is too much for a company",
+   "held_reached",
+   "B78 \"Is a company with high debt risky?\""
+  ],
+  [
+   32,
+   "what is working capital and why does it matter",
+   "held_reached",
+   "Glossary \"Working capital\""
+  ],
+  [
+   33,
+   "why do companies keep inventory",
+   "held_not_reached",
+   "Glossary \"Inventory (stock)\""
+  ],
+  [
+   34,
+   "what does it mean if receivables are rising",
+   "held_reached",
+   "B100 \"Why can a company's profit rise while its cash falls?\""
+  ],
+  [
+   35,
+   "how do i calculate roe",
+   "held_reached",
+   "Glossary \"DuPont analysis\""
+  ],
+  [
+   36,
+   "why is roce better than roe for some companies",
+   "held_reached",
+   "B100 \"What is ROE, and what is ROCE?\""
+  ],
+  [
+   37,
+   "what is ebitda used for",
+   "held_reached",
+   "Glossary \"EBITDA\""
+  ],
+  [
+   38,
+   "what is the difference between ebitda and operating profit",
+   "not_held_written",
+   "BCS-038"
+  ],
+  [
+   39,
+   "what is book value of a share",
+   "held_reached",
+   "B100 \"What is book value, and what is price-to-book?\""
+  ],
+  [
+   40,
+   "why do banks trade at price to book",
+   "held_not_reached",
+   "B77 \"How should you value a bank (P/B against ROE) compared with other companies?\""
+  ],
+  [
+   41,
+   "what does market cap tell me",
+   "held_reached",
+   "Glossary \"Market capitalisation (market cap)\""
+  ],
+  [
+   42,
+   "what is enterprise value used for",
+   "held_reached",
+   "Glossary \"Enterprise value (EV)\""
+  ],
+  [
+   43,
+   "what is a bonus share and is it free money",
+   "held_not_reached",
+   "B93 \"What is the difference between a rights issue and a bonus issue?\""
+  ],
+  [
+   44,
+   "what happens to share price after a split",
+   "held_not_reached",
+   "B93 \"What does the bonus issue or stock split mean for my holding?\""
+  ],
+  [
+   45,
+   "why do companies do buybacks",
+   "held_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   46,
+   "what is the record date for a dividend",
+   "held_reached",
+   "B93 \"What is the record date, and what is the ex-date?\""
+  ],
+  [
+   47,
+   "what is ex date",
+   "held_reached",
+   "Glossary \"Ex-dividend date\""
+  ],
+  [
+   48,
+   "how do i find out when a company announces results",
+   "held_not_reached",
+   "B100 \"How often do listed companies publish their results?\""
+  ],
+  [
+   49,
+   "what is a stock exchange filing",
+   "held_reached",
+   "Glossary \"Exchange filing (announcement)\""
+  ],
+  [
+   50,
+   "what does a rating downgrade mean for a company",
+   "held_reached",
+   "B92 \"What does a credit rating downgrade from AA to A mean for a bond?\""
+  ],
+  [
+   51,
+   "what does the cement sector depend on",
+   "held_reached",
+   "B64 \"What drives the cement sector?\""
+  ],
+  [
+   52,
+   "why do bank shares fall when interest rates rise",
+   "held_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   53,
+   "what affects auto company sales",
+   "not_held_written",
+   "BCS-053"
+  ],
+  [
+   54,
+   "why do oil prices affect paint companies",
+   "not_held_written",
+   "BCS-054"
+  ],
+  [
+   55,
+   "what drives pharma company profits",
+   "held_reached",
+   "B65 \"How do pharma companies earn from US generics?\""
+  ],
+  [
+   56,
+   "how does the monsoon affect companies",
+   "held_reached",
+   "B64 \"How does the monsoon affect the market?\""
+  ],
+  [
+   57,
+   "what is a cyclical company",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   58,
+   "why are fmcg companies expensive",
+   "held_reached",
+   "B85 \"Why do FMCG shares have higher P/Es than other shares?\""
+  ],
+  [
+   59,
+   "what affects real estate companies",
+   "held_reached",
+   "B64 \"What drives real estate companies' business?\""
+  ],
+  [
+   60,
+   "how does the rupee affect exporters",
+   "held_reached",
+   "B87 \"What does a falling rupee mean for exporters and importers?\""
+  ],
+  [
+   61,
+   "what is sector rotation",
+   "held_reached",
+   "Glossary \"Sector rotation\""
+  ],
+  [
+   62,
+   "how does government spending help infra companies",
+   "held_reached",
+   "B85 \"Which sectors gain most from higher infrastructure spending?\""
+  ],
+  [
+   63,
+   "what is a psu company",
+   "held_reached",
+   "B81 \"What are PSU stocks?\""
+  ],
+  [
+   64,
+   "why do psu shares trade cheap",
+   "held_reached",
+   "B81 \"What are PSU stocks?\""
+  ],
+  [
+   65,
+   "what is a conglomerate",
+   "held_reached",
+   "Glossary \"Conglomerate\""
+  ],
+  [
+   66,
+   "what is a subsidiary company",
+   "held_reached",
+   "Glossary \"Subsidiary\""
+  ],
+  [
+   67,
+   "what happens when two companies merge",
+   "held_reached",
+   "B93 \"What happens to shareholders in a merger?\""
+  ],
+  [
+   68,
+   "what is an open offer",
+   "held_reached",
+   "B93 \"What is an open offer, and when must an acquirer make one in India?\""
+  ],
+  [
+   69,
+   "what is delisting of a share",
+   "held_reached",
+   "B93 \"What happens to my shares if the company delists?\""
+  ],
+  [
+   70,
+   "what happens in a demerger to my shares",
+   "held_not_reached",
+   "Glossary \"Demerger\""
+  ],
+  [
+   71,
+   "what is a futures contract in simple words",
+   "held_reached",
+   "Glossary \"Futures contract\""
+  ],
+  [
+   72,
+   "how is profit made in futures",
+   "held_reached",
+   "B94 \"How is profit or loss on a futures contract worked out?\""
+  ],
+  [
+   73,
+   "what is margin in f&o",
+   "held_not_reached",
+   "B94 \"What are the current F&O lot sizes and margin requirements?\""
+  ],
+  [
+   74,
+   "what is mark to market in futures",
+   "held_not_reached",
+   "B94 \"Can losses on a futures trade exceed the margin paid?\""
+  ],
+  [
+   75,
+   "what is the difference between futures and options",
+   "held_reached",
+   "Glossary \"Derivatives (futures and options, F&O)\""
+  ],
+  [
+   76,
+   "what is a call option with example",
+   "held_reached",
+   "Glossary \"Option (call and put)\""
+  ],
+  [
+   77,
+   "what is a put option with example",
+   "held_reached",
+   "B94 \"What are call and put options, explained simply?\""
+  ],
+  [
+   78,
+   "what is option premium",
+   "held_reached",
+   "B94 \"What is an option's premium made of?\""
+  ],
+  [
+   79,
+   "why do option prices fall near expiry",
+   "held_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   80,
+   "what is the strike price in options",
+   "held_reached",
+   "B94 \"What are call and put options, explained simply?\""
+  ],
+  [
+   81,
+   "what is in the money and out of the money",
+   "held_reached",
+   "Glossary \"In the money, at the money and out of the money\""
+  ],
+  [
+   82,
+   "what is option selling",
+   "held_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   83,
+   "why is option selling risky",
+   "held_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   84,
+   "what is a lot in options",
+   "held_reached",
+   "B94 \"What is a lot size in futures and options?\""
+  ],
+  [
+   85,
+   "what happens if i do not square off on expiry",
+   "held_not_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   86,
+   "what is physical settlement in f&o",
+   "held_not_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   87,
+   "what is open interest in simple words",
+   "held_not_reached",
+   "Glossary \"Open interest (OI)\""
+  ],
+  [
+   88,
+   "what is implied volatility in options",
+   "held_reached",
+   "Glossary \"Implied volatility (IV)\""
+  ],
+  [
+   89,
+   "what is india vix",
+   "held_reached",
+   "Glossary \"India VIX\""
+  ],
+  [
+   90,
+   "what is the greek delta in options",
+   "held_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   91,
+   "what is theta decay",
+   "held_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   92,
+   "what is hedging with futures",
+   "held_reached",
+   "Glossary \"Hedging\""
+  ],
+  [
+   93,
+   "what is a covered call",
+   "not_held_written",
+   "BCS-093"
+  ],
+  [
+   94,
+   "what is a bull call spread",
+   "held_reached",
+   "B94 \"Calculate the payoff of a bull call spread at expiry.\""
+  ],
+  [
+   95,
+   "what is an iron condor",
+   "held_reached",
+   "B94 \"How does an iron condor work, and what is its maximum loss?\""
+  ],
+  [
+   96,
+   "what is f&o tax treatment",
+   "held_not_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   97,
+   "do most f&o traders lose money",
+   "held_reached",
+   "B61 \"Why do most individual traders lose money in F&O?\""
+  ],
+  [
+   98,
+   "what is weekly expiry",
+   "held_reached",
+   "Glossary \"Expiry (expiry date)\""
+  ],
+  [
+   99,
+   "what is nifty futures",
+   "held_reached",
+   "B94 \"What is the futures premium (basis) on the Nifty, and what does it signal?\""
+  ],
+  [
+   100,
+   "what are stock futures",
+   "held_not_reached",
+   "Glossary \"Futures contract\""
+  ]
+ ]
+}

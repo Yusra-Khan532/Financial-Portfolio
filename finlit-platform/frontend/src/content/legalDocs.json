@@ -1,0 +1,950 @@
+{
+ "terms": [
+  [
+   "1. Introduction and acceptance of terms",
+   [
+    "1.1. These Terms of Use (\"Terms\") constitute a legally binding agreement between FinLit Ventures (\"FinLit\") and any person, individual, entity or organisation accessing, browsing, registering on or using the website https://finlitventures.com, its browser extensions, applications, digital platforms, research tools, analytical products, databases, content and associated services (collectively referred to as the \"Platform\").",
+    "1.2. These Terms govern and regulate all access to and use of the Platform, including free and paid services, financial information, company research, analytical tools, scoring mechanisms, calculators, screeners, educational content, AI-assisted features and other facilities made available by FinLit.",
+    "1.3. By accessing, browsing, registering on or using any part of the Platform, the User expressly acknowledges that they have read, understood and agreed to be bound by these Terms, the Privacy Policy, Disclaimer and all other applicable policies, guidelines and conditions published on the Platform.",
+    "1.4. If the User does not agree with any provision of these Terms, the User shall immediately discontinue access to and use of the Platform.",
+    "1.5. FinLit reserves the right to modify, amend, supplement or replace these Terms from time to time. The revised Terms shall become effective upon publication on the Platform, unless a different effective date is specified or applicable law requires additional notice or acceptance.",
+    "1.6. Continued use of the Platform following publication of revised Terms shall constitute acceptance of such revisions, to the extent permitted by applicable law. Where affirmative acceptance is legally required, FinLit may require the User to expressly accept the revised Terms before continuing to access the relevant services."
+   ]
+  ],
+  [
+   "2. Details of the platform operator",
+   [
+    "The Platform is operated under the name:",
+    "FinLit Ventures",
+    "Registered Legal Entity: Bodhvest Ventures Private Limited",
+    "Registered Office: P No. 1040, New Adarsh Colony, Jabalpur (M.P.) - 482002",
+    "Email: contact@finlitventures.com",
+    "Website: https://finlitventures.com",
+    "For purposes of these Terms, references to FinLit shall include the operating legal entity and its respective directors, officers, employees, consultants, authorised representatives, affiliates, successors and permitted assigns, wherever applicable."
+   ]
+  ],
+  [
+   "3. Nature and scope of services",
+   [
+    "3.1. FinLit operates a financial information, research and technology platform providing information, tools, analytical facilities and educational resources relating to financial markets, listed companies, securities, mutual funds, exchange-traded funds, commodities and other financial instruments.",
+    "3.2. The Platform may include, without limitation:",
+    "# A. Company Information and Financial Research",
+    [
+     "Company profiles and business information;",
+     "Financial statements and historical financial data;",
+     "Balance sheets, profit and loss statements and cash flow statements;",
+     "Financial ratios and valuation parameters;",
+     "Shareholding patterns;",
+     "Peer and sector comparisons;",
+     "Company reports and analytical summaries."
+    ],
+    "# B. Analytical and Scoring Tools",
+    [
+     "FinLit Prism;",
+     "Mutual Fund Health Score;",
+     "Financial health indicators;",
+     "Growth, profitability, quality and risk indicators;",
+     "Valuation indicators;",
+     "Technical indicators and other quantitative outputs."
+    ],
+    "# C. Screening and Comparison Facilities",
+    [
+     "Stock screeners;",
+     "Advanced stock screeners;",
+     "Query builders;",
+     "Mutual fund screeners;",
+     "ETF screeners;",
+     "Saved screens;",
+     "Company and instrument comparison tools."
+    ],
+    "# D. Financial Calculators",
+    [
+     "Discounted Cash Flow (DCF) calculator;",
+     "EPS calculator;",
+     "SIP calculator;",
+     "XIRR calculator;",
+     "Sharpe ratio calculator;",
+     "Sortino ratio calculator;",
+     "P/E and PEG calculators;",
+     "Other financial and valuation calculators."
+    ],
+    "# E. Market Information",
+    [
+     "Stock market information;",
+     "IPO information;",
+     "FII and DII activity;",
+     "Market indices;",
+     "Commodity information;",
+     "Global market information;",
+     "Economic indicators;",
+     "Derivatives and option-chain information;",
+     "Market news and corporate announcements."
+    ],
+    "# F. User Account Facilities",
+    [
+     "Watchlists;",
+     "Portfolio scorecards;",
+     "Saved research;",
+     "Saved screens;",
+     "Alerts and notifications;",
+     "Notes and preferences;",
+     "Other account-based facilities."
+    ],
+    "# G. Educational and Informational Services",
+    [
+     "FinLit Learn;",
+     "F&O Academy;",
+     "Articles, videos and tutorials;",
+     "Financial literacy resources;",
+     "Glossaries and explanatory material."
+    ],
+    "# H. Other Services",
+    [
+     "AI-assisted financial information;",
+     "Global Desk;",
+     "Portfolio review and financial education sessions;",
+     "Other products or services introduced by FinLit from time to time."
+    ],
+    "3.3. FinLit reserves complete discretion, subject to applicable contractual and statutory obligations, to determine the nature, scope, availability, functionality, features and manner of delivery of its services.",
+    "3.4. The listing of any feature or service on the Platform shall not constitute a commitment that such feature or service will remain continuously available."
+   ]
+  ],
+  [
+   "4. Eligibility and user representations",
+   [
+    "4.1. By using the Platform, the User represents and warrants that:",
+    [
+     "The User has the legal capacity and authority to enter into a binding agreement under applicable law.",
+     "All information supplied by the User is true, accurate, complete and not misleading.",
+     "The User shall maintain and update the information provided to FinLit wherever necessary.",
+     "The User shall use the Platform only for lawful purposes.",
+     "The User shall not use the Platform in violation of applicable Indian or foreign laws.",
+     "The User is not using the Platform for fraudulent, deceptive or unauthorised activities."
+    ],
+    "4.2. The User shall be solely responsible for ensuring that their use of the Platform complies with all applicable laws, rules, regulations and contractual obligations.",
+    "4.3. FinLit shall be entitled to refuse registration or restrict access where it reasonably considers that the User does not satisfy the eligibility requirements or has provided false, misleading or incomplete information."
+   ]
+  ],
+  [
+   "5. User account and security",
+   [
+    "5.1. Certain features of the Platform may require registration and creation of a User account.",
+    "5.2. The User shall be solely responsible for:",
+    [
+     "Maintaining the confidentiality of login credentials;",
+     "Preventing unauthorised access to the account;",
+     "Ensuring that the account is not shared or misused;",
+     "Maintaining the security of the device and email account used for registration;",
+     "Immediately notifying FinLit of any suspected unauthorised access, compromise or misuse."
+    ],
+    "5.3. FinLit shall not be responsible for any loss, damage or unauthorised activity arising from the User's failure to protect their login credentials or secure their devices, except to the extent such loss results from FinLit's own breach of applicable law or other liability that cannot lawfully be excluded.",
+    "5.4. FinLit reserves the right to verify account information and request additional information where reasonably necessary for security, compliance or service administration.",
+    "5.5. FinLit may suspend, restrict or terminate an account where it reasonably suspects:",
+    [
+     "Fraudulent or suspicious activity;",
+     "Unauthorised account sharing;",
+     "Misrepresentation of identity;",
+     "Breach of these Terms;",
+     "Violation of applicable law;",
+     "Compromise of account security; or",
+     "Conduct that may adversely affect FinLit, its Users or its Platform."
+    ]
+   ]
+  ],
+  [
+   "6. Permitted and prohibited use",
+   [
+    "6.1. The User is granted a limited, personal, non-exclusive, non-transferable and revocable right to access and use the Platform strictly for lawful purposes and in accordance with these Terms.",
+    "6.2. The User shall not, directly or indirectly:",
+    [
+     "Copy, reproduce, republish, distribute, commercially exploit or resell any part of the Platform without FinLit's prior written permission.",
+     "Scrape, crawl, extract, download or systematically collect data, reports, scores or information from the Platform through automated or manual means for unauthorised purposes.",
+     "Use bots, scripts, crawlers, spiders, automated tools or other technologies to access or extract Platform information without prior written authorisation.",
+     "Reverse engineer, decompile, disassemble, modify or attempt to derive the source code, algorithms, proprietary methodologies or underlying technology of the Platform, except to the extent such restriction is prohibited by applicable law.",
+     "Circumvent authentication systems, security mechanisms, usage restrictions or subscription limitations.",
+     "Access restricted portions of the Platform without authorisation.",
+     "Interfere with the operation, security, availability or performance of the Platform.",
+     "Introduce malware, viruses, malicious scripts or other harmful code.",
+     "Upload or transmit unlawful, defamatory, obscene, fraudulent, infringing or otherwise prohibited material.",
+     "Use FinLit information to create or operate a competing financial information, research or analytical platform without written permission.",
+     "Redistribute proprietary scores, research reports, analytical outputs or paid content to third parties.",
+     "Misrepresent FinLit or its services as being endorsed, approved or authorised by any regulator, stock exchange or financial institution.",
+     "Use the Platform to facilitate insider trading, market manipulation, fraudulent securities transactions or any other unlawful activity.",
+     "Use the Platform in a manner that infringes the rights of FinLit or any third party."
+    ],
+    "6.3. Any violation of this Clause may result in immediate suspension or termination of access, without prejudice to FinLit's right to pursue appropriate legal remedies."
+   ]
+  ],
+  [
+   "7. Ownership and intellectual property rights",
+   [
+    "7.1. All intellectual property rights in and relating to the Platform shall remain the exclusive property of FinLit or the respective third-party rights holders.",
+    "7.2. Such rights include, without limitation:",
+    [
+     "Website design, layout, user interface and visual elements;",
+     "Software, source code, databases and technological infrastructure;",
+     "FinLit Prism and other proprietary scoring frameworks;",
+     "Algorithms, analytical models, formulas and methodologies;",
+     "Reports, research summaries, written content and educational material;",
+     "Logos, trademarks, brand names, graphics and designs;",
+     "Original compilations, presentations and analytical outputs;",
+     "Other proprietary materials and developments."
+    ],
+    "7.3. Access to the Platform shall not confer upon the User any ownership, licence or proprietary interest in any intellectual property except the limited right to use the Platform as expressly permitted under these Terms.",
+    "7.4. The User shall not reproduce, modify, adapt, publish, distribute, transmit, commercially exploit, license or otherwise use FinLit's proprietary materials without prior written consent.",
+    "7.5. FinLit reserves the right to initiate appropriate civil, criminal or other legal proceedings against any person found infringing its intellectual property rights, subject to applicable law.",
+    "7.6. Third-party trademarks, names, logos, exchange data and other materials displayed on the Platform shall remain the property of their respective owners and shall be subject to applicable third-party rights and licences."
+   ]
+  ],
+  [
+   "8. Financial information and no investment advisory relationship",
+   [
+    "8.1. FinLit operates as a financial information and technology platform.",
+    "8.2. Unless a particular service is expressly offered under the necessary regulatory registration or authorisation, FinLit does not provide personalised investment advice, discretionary portfolio management, stockbroking, execution of securities transactions or mutual fund distribution services.",
+    "8.3. The User expressly acknowledges that:",
+    [
+     "The Platform is not intended to determine the investment suitability of any security for the User.",
+     "No information, score, ranking, report, analysis or financial indicator constitutes a direction or recommendation to buy, sell or hold any security.",
+     "No investment decision shall be made solely on the basis of information available on the Platform.",
+     "FinLit does not undertake to manage, supervise or monitor the User's investments.",
+     "FinLit does not hold or control the User's investment funds or securities."
+    ],
+    "8.4. The User shall remain solely responsible for evaluating the merits, risks and suitability of any investment decision.",
+    "8.5. Nothing in these Terms shall be interpreted as a representation that FinLit is registered with SEBI as an Investment Adviser or Research Analyst or is authorised to undertake any regulated financial activity.",
+    "8.6. Any service requiring registration, approval or authorisation under applicable laws shall be undertaken only after obtaining the requisite registration or authorisation."
+   ]
+  ],
+  [
+   "9. FinLit Prism and proprietary scoring models",
+   [
+    "9.1. The Platform may provide proprietary analytical products and scoring systems, including FinLit Prism, Mutual Fund Health Score and other financial evaluation tools.",
+    "9.2. Such products are developed using selected financial parameters, quantitative methodologies, historical information, company disclosures, market data and automated analytical processes.",
+    "9.3. The User acknowledges and agrees that:",
+    [
+     "Scores and ratings are analytical outputs and not investment recommendations.",
+     "The scoring methodology may be modified, updated or refined by FinLit at its sole discretion.",
+     "FinLit shall not be obligated to disclose the complete underlying algorithms, proprietary formulas, source code or commercially sensitive methodologies.",
+     "Different scoring models may produce different results for the same company or instrument.",
+     "Scores may change due to revised financial statements, changes in market prices, new disclosures or changes in methodology.",
+     "The availability of a score shall not be interpreted as a certification of financial health, creditworthiness, investment quality or future performance.",
+     "FinLit does not warrant that any score will accurately predict future financial or market outcomes."
+    ],
+    "9.4. FinLit shall not be responsible for investment decisions taken by Users on the basis of such scores, subject always to liability that cannot legally be excluded."
+   ]
+  ],
+  [
+   "10. Financial calculators and analytical outputs",
+   [
+    "10.1. The Platform may provide various financial calculators, valuation tools and quantitative models.",
+    "10.2. The outputs of such tools are based on information and assumptions entered by the User or incorporated into the relevant tool.",
+    "10.3. The User acknowledges that:",
+    [
+     "Calculations may vary depending on the inputs and assumptions used.",
+     "Different assumptions may produce materially different outputs.",
+     "Outputs are illustrative and are not guarantees of actual financial results.",
+     "The accuracy of calculations depends on the completeness and correctness of the underlying information.",
+     "FinLit does not undertake to independently verify every input entered by the User."
+    ],
+    "10.4. FinLit shall not be liable for losses arising from reliance on illustrative calculations, except to the extent such liability cannot lawfully be excluded."
+   ]
+  ],
+  [
+   "11. Market data and third-party information",
+   [
+    "11.1. FinLit may obtain, process, compile, display or refer to information from various official, public, licensed and third-party sources, including NSE, BSE, SEBI, AMFI, NSDL, RBI, company filings, mutual fund houses and other data providers.",
+    "11.2. Such information may be subject to delays, errors, revisions, omissions, technical interruptions or limitations imposed by the relevant source.",
+    "11.3. FinLit does not warrant that all market information, financial statements, historical prices, corporate actions, IPO details or other data shall be accurate, complete, uninterrupted or updated in real time.",
+    "11.4. FinLit reserves the right to modify, correct, remove, suspend or discontinue the display of any third-party information without prior notice where reasonably necessary.",
+    "11.5. In case of any discrepancy, the original official filing, exchange publication, regulatory disclosure or relevant source document shall prevail.",
+    "11.6. The User shall independently verify material information before relying upon it.",
+    "11.7. The User acknowledges that access to third-party data may be subject to additional terms, restrictions, licensing requirements and usage limitations."
+   ]
+  ],
+  [
+   "12. AI-assisted services and automated outputs",
+   [
+    "12.1. The Platform may provide AI-assisted tools, including FinLit AI, Global Desk and other automated information or research facilities.",
+    "12.2. Such services may process User queries and generate outputs using databases, public information, financial filings, software models, artificial intelligence and third-party technologies.",
+    "12.3. The User expressly acknowledges that AI-generated content may contain inaccurate, incomplete, outdated, misleading or unsupported information.",
+    "12.4. FinLit does not warrant that any AI-generated answer shall be accurate, exhaustive, suitable or fit for any particular purpose.",
+    "12.5. The User shall independently verify all material information before relying upon it.",
+    "12.6. The User shall not use AI-generated information as the sole basis for any financial, legal, taxation or investment decision.",
+    "12.7. FinLit reserves the right to introduce usage limits, credit limits, query restrictions, content restrictions and other controls for AI-assisted features.",
+    "12.8. FinLit may suspend, modify or discontinue any AI-assisted feature at its discretion, subject to applicable contractual and statutory obligations.",
+    "12.9. Users shall not submit passwords, UPI PINs, banking credentials, trading account credentials or other highly confidential information through AI prompts."
+   ]
+  ],
+  [
+   "13. User-generated content and information",
+   [
+    "13.1. Users may enter, upload, save or submit information through account facilities, watchlists, portfolio tools, feedback forms, notes, queries and other features.",
+    "13.2. The User shall retain responsibility for the accuracy, legality and ownership of all information submitted by them.",
+    "13.3. The User represents that they have the necessary rights, permissions and authority to submit such information.",
+    "13.4. The User grants FinLit a limited, non-exclusive, royalty-free right to host, store, reproduce, process, display and use such information solely to the extent reasonably necessary for:",
+    [
+     "Providing the relevant Platform feature;",
+     "Maintaining and administering User accounts;",
+     "Providing technical support;",
+     "Maintaining security and preventing misuse;",
+     "Complying with applicable legal obligations."
+    ],
+    "13.5. FinLit shall not acquire ownership of a User's private portfolio information merely because such information is entered or stored on the Platform.",
+    "13.6. FinLit may remove or restrict access to any content where it reasonably believes that such content violates these Terms, applicable law or the rights of any third party."
+   ]
+  ],
+  [
+   "14. Subscriptions, plans and access rights",
+   [
+    "14.1. FinLit may offer free and paid subscription plans, including Free, Gold, Platinum, Equity Portfolio, Mutual Fund + ETF and other plans.",
+    "14.2. Access to specific features shall depend upon the applicable plan, account status, usage limits and commercial conditions.",
+    "14.3. The availability of a plan or feature on the Platform shall not constitute an unconditional obligation on FinLit to provide such feature to every User.",
+    "14.4. Certain paid features may be introduced or activated manually by the FinLit team.",
+    "14.5. A User's enquiry, request or application for a subscription shall not constitute a confirmed subscription unless expressly accepted by FinLit and the applicable payment or activation conditions have been fulfilled.",
+    "14.6. FinLit reserves the right, subject to existing contractual commitments and applicable law, to:",
+    [
+     "Introduce new subscription plans;",
+     "Modify existing plans;",
+     "Change feature availability;",
+     "Prescribe usage and access limits;",
+     "Introduce additional charges;",
+     "Discontinue any plan or feature prospectively."
+    ],
+    "14.7. Any material change affecting an existing paid subscription shall be dealt with in accordance with the applicable subscription terms and mandatory consumer protection requirements."
+   ]
+  ],
+  [
+   "15. Payment terms",
+   [
+    "15.1. Where paid services are introduced, the applicable fees, taxes, payment methods and billing conditions shall be disclosed to the User before completion of the transaction.",
+    "15.2. Payments may be processed through authorised third-party payment gateways or service providers.",
+    "15.3. FinLit shall not ordinarily collect or store complete debit card, credit card, CVV, UPI PIN or internet banking passwords.",
+    "15.4. The User shall ensure that all payments are made through lawful and authorised payment methods.",
+    "15.5. FinLit shall not be responsible for payment failures, bank-side errors, payment gateway interruptions or delays attributable to third-party payment providers, except where otherwise required under applicable law.",
+    "15.6. Any payment dispute shall be examined with reference to the applicable payment records, transaction references and relevant service terms."
+   ]
+  ],
+  [
+   "16. Cancellation and refunds",
+   [
+    "16.1. Cancellation and refund requests shall be governed by the specific cancellation and refund policy applicable to the relevant product or subscription.",
+    "16.2. Unless otherwise expressly agreed or required under applicable law, cancellation of a subscription shall ordinarily take effect in accordance with the applicable billing cycle and renewal conditions.",
+    "16.3. FinLit reserves the right to reject refund requests that do not satisfy the applicable refund policy, subject to mandatory consumer rights.",
+    "16.4. Where a User is entitled to a refund under the applicable terms or law, the refund shall be processed through the original payment method or such other lawful method as may be agreed.",
+    "16.5. FinLit shall not be liable for delays in crediting refunds caused by banks, payment gateways or other third-party payment service providers, provided FinLit has duly initiated the approved refund.",
+    "16.6. No provision of this Clause shall operate to exclude any refund or remedy mandatorily available to a consumer under applicable law."
+   ]
+  ],
+  [
+   "17. Availability, modification and discontinuation of services",
+   [
+    "17.1. FinLit reserves the right, at its sole discretion and subject to applicable law, to modify, upgrade, suspend, restrict, replace or discontinue any feature, service, tool, report, database or functionality of the Platform.",
+    "17.2. Such action may be taken for reasons including:",
+    [
+     "Technical maintenance;",
+     "Security requirements;",
+     "Data provider restrictions;",
+     "Changes in business operations;",
+     "Regulatory or legal requirements;",
+     "Software upgrades;",
+     "Commercial considerations;",
+     "Operational or infrastructure limitations."
+    ],
+    "17.3. FinLit does not guarantee uninterrupted or error-free access to the Platform.",
+    "17.4. Temporary suspension or interruption of services shall not, by itself, constitute a breach of these Terms, subject to applicable contractual and statutory obligations.",
+    "17.5. FinLit shall not be required to maintain any particular feature or functionality permanently."
+   ]
+  ],
+  [
+   "18. Browser extension",
+   [
+    "18.1. FinLit may provide a browser extension for accessing selected company and financial information.",
+    "18.2. The extension shall be used in accordance with its published functionality, permissions, applicable browser requirements and Privacy Policy.",
+    "18.3. The User shall not:",
+    [
+     "Modify or interfere with the extension;",
+     "Extract or reverse engineer its source code;",
+     "Use the extension for unauthorised data extraction;",
+     "Circumvent its technical restrictions;",
+     "Distribute modified or unauthorised copies."
+    ],
+    "18.4. FinLit may update, suspend or discontinue the browser extension at any time, subject to applicable law and existing contractual obligations."
+   ]
+  ],
+  [
+   "19. Third-party websites and services",
+   [
+    "19.1. The Platform may contain hyperlinks, integrations, references or access facilities relating to third-party websites, applications, APIs, financial institutions, data providers and external services.",
+    "19.2. Such third-party services are independently operated and controlled by their respective providers.",
+    "19.3. FinLit does not control and shall not be responsible for the independent content, policies, security, accuracy, availability or practices of such third parties, subject to applicable law.",
+    "19.4. The User's access to third-party services shall be governed by the relevant third-party terms and conditions.",
+    "19.5. The inclusion of any third-party link or information shall not be construed as an endorsement, guarantee, sponsorship or recommendation by FinLit."
+   ]
+  ],
+  [
+   "20. Privacy and data protection",
+   [
+    "20.1. The collection, processing, storage and use of personal data shall be governed by FinLit's Privacy Policy.",
+    "20.2. The User acknowledges that certain personal information may be necessary for account registration, authentication, service delivery, security, support and legal compliance.",
+    "20.3. FinLit shall process personal data in accordance with applicable Indian data protection laws and the disclosures contained in its Privacy Policy.",
+    "20.4. The User shall ensure that any personal data of another individual submitted through the Platform is provided with lawful authority and any consent required under applicable law.",
+    "20.5. FinLit reserves the right to retain information to the extent required for legal, regulatory, accounting, security or legitimate operational purposes, subject to applicable data protection obligations."
+   ]
+  ],
+  [
+   "21. Security and unauthorised activities",
+   [
+    "21.1. FinLit may implement technical and organisational security measures to protect the Platform and its users.",
+    "21.2. The User shall not attempt to compromise, disrupt, damage or interfere with the security or integrity of the Platform.",
+    "21.3. Any suspected security incident, unauthorised access or misuse may be investigated by FinLit.",
+    "21.4. FinLit may preserve relevant information and take appropriate action, including suspension, account restriction, reporting to competent authorities and initiation of legal proceedings, where warranted.",
+    "21.5. The User shall cooperate with reasonable security and verification procedures."
+   ]
+  ],
+  [
+   "22. Disclaimer of warranties",
+   [
+    "22.1. The Platform and its contents are provided on an \"AS AVAILABLE\" and \"AS PRESENTED\" basis, subject to applicable law.",
+    "22.2. To the maximum extent legally permissible, FinLit makes no express or implied warranty concerning:",
+    [
+     "Accuracy or completeness of financial information;",
+     "Availability or continuity of the Platform;",
+     "Accuracy of third-party data;",
+     "Correctness of analytical scores or ratings;",
+     "Reliability of AI-generated outputs;",
+     "Suitability of any information for a particular User;",
+     "Future financial or investment outcomes;",
+     "Freedom from all technical errors or interruptions."
+    ],
+    "22.3. FinLit does not warrant that use of the Platform shall result in profits, financial gains, successful investments or any particular commercial outcome.",
+    "22.4. The User expressly acknowledges that the use of financial information and analytical tools involves inherent risks and uncertainties.",
+    "22.5. Nothing in this Clause shall exclude any warranty or liability that cannot lawfully be excluded under applicable Indian law."
+   ]
+  ],
+  [
+   "23. Limitation and exclusion of liability",
+   [
+    "23.1. To the maximum extent permitted under applicable law, FinLit, its operating entity, directors, officers, employees, consultants, representatives, affiliates, successors and permitted assigns shall not be liable for any indirect, incidental, special, exemplary, punitive or consequential loss or damage arising out of or in connection with the access to, use of or inability to use the Platform.",
+    "23.2. Without limiting the generality of the foregoing, FinLit shall not be responsible for:",
+    [
+     "Loss of profits, anticipated returns or investment opportunities;",
+     "Loss of business, revenue or commercial opportunities;",
+     "Loss of data, goodwill or reputation;",
+     "Investment or trading losses independently incurred by Users;",
+     "Decisions taken on the basis of research reports, financial scores or analytical outputs;",
+     "Errors, omissions or delays in third-party data;",
+     "Inaccuracies in financial statements or information obtained from external sources;",
+     "Incorrect assumptions or inputs entered into financial calculators;",
+     "AI-generated errors or unsupported outputs;",
+     "Temporary interruption, downtime or unavailability of the Platform;",
+     "Failures of internet services, telecommunications, hosting infrastructure or third-party providers;",
+     "Unauthorised access arising from circumstances beyond FinLit's reasonable control;",
+     "Any act or omission of third-party websites, financial institutions or service providers."
+    ],
+    "23.3. To the maximum extent permitted by applicable law, the aggregate liability of FinLit arising out of or in connection with a particular paid service shall not exceed the amount actually paid by the User to FinLit for that specific service during the three (3) months immediately preceding the event giving rise to the claim.",
+    "23.4. Where the User has not paid any consideration for the relevant service, no monetary liability shall be assumed by FinLit merely because the User accessed a free informational feature, except where liability arises under a mandatory provision of applicable law.",
+    "23.5. The limitations contained in this Clause shall apply regardless of the legal basis of the claim, whether contractual, tortious or otherwise, to the extent legally permissible.",
+    "23.6. Nothing in these Terms shall exclude or limit liability arising from fraud, wilful misconduct or any other liability which cannot be excluded or limited under applicable law."
+   ]
+  ],
+  [
+   "24. Indemnification by the user",
+   [
+    "24.1. The User shall indemnify, defend and hold harmless FinLit, its operating entity, directors, officers, employees, consultants, authorised representatives and affiliates against third-party claims, demands, proceedings, liabilities, damages, losses, penalties and reasonable legal expenses arising directly from:",
+    [
+     "The User's breach of these Terms;",
+     "The User's violation of applicable law;",
+     "Fraudulent, unlawful or unauthorised use of the Platform;",
+     "Infringement of intellectual property, privacy or other third-party rights;",
+     "Unauthorised submission or distribution of third-party information;",
+     "Misuse of account credentials;",
+     "Attempts to disrupt, damage or compromise the Platform;",
+     "Any false, misleading or unlawful information submitted by the User."
+    ],
+    "24.2. FinLit shall be entitled to participate in the defence of any claim for which indemnification is sought.",
+    "24.3. The User shall not settle any claim in a manner that imposes liability, admission, obligation or restriction upon FinLit without FinLit's prior written consent.",
+    "24.4. This indemnity shall not apply to the extent that the relevant loss is directly attributable to FinLit's own breach of law or liability that cannot legally be excluded."
+   ]
+  ],
+  [
+   "25. Suspension, restriction and termination",
+   [
+    "25.1. FinLit reserves the right to suspend, restrict, disable or terminate a User's account or access to any part of the Platform, with or without prior notice, where:",
+    [
+     "The User breaches these Terms;",
+     "Fraudulent, suspicious or unauthorised activities are identified;",
+     "The User infringes FinLit's intellectual property;",
+     "The User attempts to extract or misuse proprietary data;",
+     "The User compromises the security of the Platform;",
+     "The User violates applicable laws or regulations;",
+     "A direction is received from a competent authority;",
+     "Such action is reasonably necessary to protect FinLit, its Users, systems or commercial interests."
+    ],
+    "25.2. Where reasonably practicable and legally permissible, FinLit may provide notice or an opportunity to remedy the relevant breach.",
+    "25.3. FinLit may immediately suspend access where prior notice may compromise security, facilitate misuse or be inconsistent with legal requirements.",
+    "25.4. The User may discontinue use of the Platform at any time and may request account deletion in accordance with the Privacy Policy and applicable law.",
+    "25.5. Suspension or termination shall not extinguish any payment obligations, accrued rights or liabilities arising prior to termination.",
+    "25.6. Provisions relating to intellectual property, confidentiality, indemnification, limitation of liability, dispute resolution and other provisions intended by their nature to survive shall continue to remain effective after termination."
+   ]
+  ],
+  [
+   "26. Force majeure",
+   [
+    "26.1. FinLit shall not be responsible for any delay, interruption or failure to perform its obligations to the extent caused by circumstances beyond its reasonable control.",
+    "26.2. Such circumstances may include:",
+    [
+     "Natural disasters;",
+     "Floods, earthquakes, pandemic, endemic, fire or other unforeseen events;",
+     "War, terrorism, civil unrest or governmental action;",
+     "Internet or telecommunications failures;",
+     "Cyberattacks or security incidents;",
+     "Electricity or infrastructure failures;",
+     "Failure of hosting, cloud or third-party service providers;",
+     "Regulatory restrictions or legal prohibitions;",
+     "Exchange, data provider or financial infrastructure interruptions."
+    ],
+    "26.3. FinLit shall be entitled to suspend or modify the affected services for the duration of such circumstances, subject to applicable law."
+   ]
+  ],
+  [
+   "27. Modification of platform and terms",
+   [
+    "27.1. FinLit reserves the right to modify, update, amend or replace any feature, content, service, pricing structure, functionality or provision of the Platform.",
+    "27.2. FinLit may revise these Terms to reflect changes in technology, business operations, services, commercial arrangements or applicable law.",
+    "27.3. The updated version shall be published on the Platform along with its revised effective date.",
+    "27.4. Where required by applicable law or the nature of an existing contractual commitment, FinLit shall provide appropriate notice or obtain affirmative acceptance."
+   ]
+  ],
+  [
+   "28. Governing law and jurisdiction",
+   [
+    "28.1. These Terms shall be governed by and interpreted in accordance with the laws of India.",
+    "28.2. Subject to applicable statutory rights, consumer protection provisions and the jurisdiction of competent regulatory authorities, disputes arising out of or relating to these Terms shall be subject to the jurisdiction of competent courts at Jabalpur, Madhya Pradesh.",
+    "28.3. Nothing in this Clause shall restrict any non-waivable right of a consumer to approach a competent consumer commission or other statutory forum having jurisdiction under applicable law."
+   ]
+  ],
+  [
+   "29. Dispute resolution",
+   [
+    "29.1. The User shall, wherever reasonably practicable, first communicate the nature of any dispute or grievance to FinLit through the official contact channels.",
+    "29.2. FinLit may attempt to resolve the matter through discussions and written correspondence.",
+    "29.3. Nothing in this Clause shall prevent either party from approaching a competent court, consumer commission, regulatory authority or other statutory forum."
+   ]
+  ],
+  [
+   "30. Severability",
+   [
+    "If any provision of these Terms is held invalid, illegal or unenforceable by a competent court or authority, such provision shall be modified or severed to the minimum extent necessary.",
+    "The remaining provisions shall continue in full force and effect, to the extent legally permissible."
+   ]
+  ],
+  [
+   "31. No waiver",
+   [
+    "Any failure, delay or omission by FinLit in exercising any right or remedy under these Terms shall not constitute a waiver of such right or remedy.",
+    "Any waiver shall be effective only when expressly communicated in writing by an authorised representative of FinLit."
+   ]
+  ],
+  [
+   "32. Assignment",
+   [
+    "32.1. FinLit shall be entitled to assign, transfer, novate or otherwise delegate its rights and obligations under these Terms to its affiliates, successors, acquiring entities or permitted assigns, subject to applicable law and contractual obligations.",
+    "32.2. The User shall not assign, transfer, sublicense or delegate any rights or obligations under these Terms without FinLit's prior written consent.",
+    "Any purported assignment by the User without such consent shall be void to the extent permitted by law."
+   ]
+  ],
+  [
+   "33. Entire agreement and precedence",
+   [
+    "33.1. These Terms, together with the Privacy Policy, Disclaimer, applicable subscription conditions, refund policy and other expressly incorporated policies, constitute the entire agreement governing the User's access to and use of the Platform.",
+    "33.2. In case of any inconsistency:",
+    [
+     "Mandatory statutory and regulatory provisions shall prevail;",
+     "A specific written agreement governing a particular service shall prevail for that service;",
+     "The applicable subscription conditions shall govern the relevant subscription;",
+     "These Terms shall govern general access and use of the Platform;",
+     "The Privacy Policy and Disclaimer shall govern their respective subject matters."
+    ],
+    "33.3. No statement, representation or assurance made outside the above documents shall bind FinLit unless expressly confirmed in writing by an authorised representative."
+   ]
+  ],
+  [
+   "34. Notices and communications",
+   [
+    "34.1. FinLit may communicate with Users through registered email addresses, Platform notifications, website announcements or other communication channels.",
+    "34.2. The User shall ensure that their registered contact details remain accurate and accessible.",
+    "34.3. Notices sent to the registered email address or published on the Platform shall be treated as delivered in accordance with applicable law and the nature of the communication.",
+    "34.4. Any legal notice, complaint or formal communication to FinLit shall be sent to the contact details specified below."
+   ]
+  ],
+  [
+   "35. Grievance redressal",
+   [
+    "For any grievance concerning these Terms, services or the Platform, the User may contact:",
+    "FinLit Ventures",
+    "Email: contact@finlitventures.com",
+    "Website: https://finlitventures.com/contact",
+    "Grievance Officer: Ms. Divyanshi Shrivastava",
+    "Designation: Grievance Redressal Officer",
+    "Registered Office: P No. 1040, New Adarsh Colony, Jabalpur (M.P.) - 482002",
+    "FinLit shall address grievances in accordance with the applicable legal and regulatory requirements."
+   ]
+  ],
+  [
+   "36. Contact information",
+   [
+    "For all matters relating to these Terms:",
+    "FinLit Ventures",
+    "Email: contact@finlitventures.com",
+    "Website: https://finlitventures.com",
+    "Contact Page: https://finlitventures.com/contact",
+    "Registered Legal Entity: Bodhvest Ventures Private Limited",
+    "Registered Office: P No. 1040, New Adarsh Colony, Jabalpur (M.P.) - 482002",
+    "BY ACCESSING OR USING THE PLATFORM, THE USER ACKNOWLEDGES THAT THEY HAVE READ AND AGREED TO THESE TERMS OF USE."
+   ]
+  ]
+ ],
+ "privacy": [
+  [
+   "1. Introduction",
+   [
+    "This Privacy Policy (“Policy”) describes how FinLit Ventures collects, receives, accesses, uses, processes, stores, shares and protects information relating to users (“User”, “you” or “your”) who access or use our website, applications, browser extensions, platforms, tools, products, features and services (collectively, the “Platform”).",
+    "This Policy forms an integral part of the Terms of Use governing your access to and use of the Platform. By accessing or using the Platform, creating an account, subscribing to any service, submitting information or otherwise interacting with FinLit, you acknowledge that you have read and understood this Policy.",
+    "If you do not agree with this Policy, you should discontinue accessing or using the Platform."
+   ]
+  ],
+  [
+   "2. Information we collect",
+   [
+    "Depending on the nature of your interaction with the Platform, we may collect the following categories of information:",
+    "# 2.1 Personal and Identification Information",
+    "We may collect information such as:",
+    [
+     "Name, email address, mobile number and other contact details;",
+     "Age or date of birth, where required for eligibility or verification;",
+     "City, state, country and other location-related information;",
+     "Account username, login credentials and profile details;",
+     "Information submitted through registration forms, enquiry forms, feedback forms, surveys or customer-support requests; and",
+     "Any other information voluntarily provided by you."
+    ],
+    "# 2.2 Financial and Investment-Related Information",
+    "Where you use our financial tools, portfolio-related features, research services, screeners or other investment-related facilities, we may collect or process information such as:",
+    [
+     "Investment preferences, financial objectives and risk-related inputs;",
+     "Details of securities, stocks, mutual funds, investment products or other financial instruments selected or entered by you;",
+     "Portfolio holdings, asset allocation, transaction-related information and investment history, where provided by you or made accessible through an authorised integration;",
+     "Financial figures, investment amounts, returns, valuations and other data entered into our calculators or analytical tools;",
+     "Information relating to your use of FinLit Prism, Mutual Fund Health Score and other proprietary analytical or scoring tools; and",
+     "Any documents, statements, reports or other financial information voluntarily uploaded or shared by you."
+    ],
+    "FinLit does not require you to provide information that is unnecessary for the relevant service. You are responsible for ensuring that information submitted by you is accurate, complete and lawfully shared.",
+    "# 2.3 Technical and Device Information",
+    "When you access the Platform, we may automatically collect certain technical information, including:",
+    [
+     "IP address;",
+     "Browser type and version;",
+     "Device type, operating system and device identifiers;",
+     "Date, time, duration and frequency of access;",
+     "Pages viewed, features used, clicks, navigation patterns and interactions;",
+     "Referring websites, URLs and approximate location derived from technical information; and",
+     "Error reports, diagnostic information, performance data and security logs."
+    ],
+    "# 2.4 Usage and Interaction Information",
+    "We may collect information regarding your use of the Platform, including the tools accessed, searches performed, screeners used, calculations generated, reports viewed, subscription activity, preferences, feedback and interactions with customer support.",
+    "# 2.5 Payment and Transaction Information",
+    "Where you purchase a paid service or subscription, we may collect or receive information relating to the transaction, including payment status, transaction reference, subscription plan, billing details and payment history.",
+    "Payments may be processed through third-party payment gateways or service providers. FinLit does not intend to store complete payment card details, banking passwords, UPI PINs or similar sensitive payment credentials on its own systems. Such information may be collected and processed directly by the relevant payment service provider in accordance with its policies.",
+    "# 2.6 Information Received from Third Parties",
+    "We may receive information from third-party service providers, analytics providers, publicly available sources, market-data providers, authorised integrations and other lawful sources, where relevant to providing or improving our services.",
+    "Where you choose to connect or use a third-party service, the information received will depend on the permissions granted by you and the terms governing that third-party service."
+   ]
+  ],
+  [
+   "3. Purposes for which we use information",
+   [
+    "FinLit may use the information collected for the following purposes:",
+    [
+     "To create, administer and maintain User accounts;",
+     "To provide access to the Platform, its features, tools, products and services;",
+     "To generate analytical outputs, scores, reports, calculations, screeners and other results requested by Users;",
+     "To provide portfolio-related analysis, financial information, educational content and research-related features, as applicable;",
+     "To process subscriptions, payments, renewals, invoices and related transactions;",
+     "To communicate account updates, service notifications, security alerts, technical notices and other operational information;",
+     "To respond to enquiries, complaints, support requests and feedback;",
+     "To monitor, analyse and improve the performance, functionality, accuracy, usability and reliability of the Platform;",
+     "To develop new products, features, tools, analytical models and services;",
+     "To personalise the User experience and provide relevant content, recommendations relating to Platform features and service-related communications;",
+     "To detect, prevent, investigate and address fraud, unauthorised access, security incidents, misuse and violations of the Terms of Use;",
+     "To conduct internal research, statistical analysis, service evaluation and business analytics, including through aggregated or de-identified information;",
+     "To comply with applicable laws, regulations, court orders, governmental directions and lawful requests;",
+     "To establish, exercise or defend legal rights and claims; and",
+     "For any other purpose disclosed to you at the time of collection or otherwise permitted by applicable law."
+    ],
+    "FinLit may also use aggregated, anonymised or de-identified information for research, statistical analysis, product development, benchmarking and other legitimate business purposes, provided such information does not identify an individual."
+   ]
+  ],
+  [
+   "4. Cookies and similar technologies",
+   [
+    "The Platform may use cookies, pixels, tags, local storage, analytics tools and similar technologies to:",
+    [
+     "Maintain User sessions and account functionality;",
+     "Remember User preferences and settings;",
+     "Understand how Users interact with the Platform;",
+     "Analyse traffic, usage patterns and Platform performance;",
+     "Improve security and prevent fraudulent activity; and",
+     "Support relevant advertising, marketing and measurement activities, where applicable."
+    ],
+    "You may manage or disable cookies through your browser settings. However, disabling certain cookies may affect the availability, functionality or performance of some Platform features.",
+    "Where required by applicable law, FinLit will obtain the necessary consent before placing or using non-essential cookies or similar technologies."
+   ]
+  ],
+  [
+   "5. Sharing and disclosure of information",
+   [
+    "FinLit does not sell personal information to third parties as a standalone commercial product. However, FinLit may share, disclose or make information available in the following circumstances, subject to applicable law:",
+    "# 5.1 Service Providers and Vendors",
+    "We may share information with third-party service providers, vendors, contractors and business partners who assist us in operating the Platform and providing our services, including:",
+    [
+     "Cloud hosting, server and infrastructure providers;",
+     "Data storage, backup and cybersecurity providers;",
+     "Payment gateways and billing service providers;",
+     "Website analytics and performance-monitoring providers;",
+     "Communication, email, SMS and customer-support service providers;",
+     "Software, technology and AI service providers; and",
+     "Other vendors engaged for operational, technical or administrative purposes."
+    ],
+    "Such parties may process information on our behalf and are expected to use it in accordance with their contractual obligations and applicable law.",
+    "# 5.2 Data and Technology Partners",
+    "Certain Platform features may depend on information obtained from external market-data providers, financial-data providers, APIs, public sources and technology partners.",
+    "Where necessary, information may be shared with such providers to enable the relevant feature or integration. The availability and use of third-party data may also be governed by the terms and policies of the relevant provider.",
+    "# 5.3 Legal and Regulatory Disclosures",
+    "FinLit may disclose information where it reasonably considers such disclosure necessary or appropriate to:",
+    [
+     "Comply with applicable law, regulation, legal process or governmental direction;",
+     "Respond to a lawful request from a court, regulator, law-enforcement agency or other competent authority;",
+     "Protect the rights, property, safety or interests of FinLit, its Users or any other person;",
+     "Investigate suspected fraud, unauthorised activity or violations of the Terms of Use; or",
+     "Establish, exercise or defend legal claims."
+    ],
+    "# 5.4 Business Transfers and Corporate Transactions",
+    "In the event of a merger, acquisition, restructuring, sale of assets, financing, investment, transfer of business or similar corporate transaction, information held by FinLit may be transferred, disclosed or made available to the relevant prospective or actual purchaser, investor, successor or transaction participant, subject to applicable law.",
+    "# 5.5 With Your Consent or Direction",
+    "We may share information with third parties where you have specifically requested, authorised or consented to such sharing, including through integrations or features that you choose to activate."
+   ]
+  ],
+  [
+   "6. Third-party websites and services",
+   [
+    "The Platform may contain links to, or enable access to, third-party websites, applications, services, APIs and integrations.",
+    "FinLit does not own, control or operate such third-party services and shall not be responsible for their privacy practices, security measures, content, terms or policies.",
+    "Your access to and use of third-party services will be governed by the applicable terms and privacy policies of those third parties. You are advised to review such policies independently before sharing information with them."
+   ]
+  ],
+  [
+   "7. AI-enabled features and automated processing",
+   [
+    "Certain features of the Platform may use artificial intelligence, machine-learning systems, automated analytical tools or similar technologies to process information and generate outputs, summaries, insights, explanations, scores or other results.",
+    "For these purposes:",
+    [
+     "Information submitted by you may be processed through internal or third-party AI and technology systems;",
+     "AI-generated outputs may be based on available data, statistical models, algorithms and other computational methods;",
+     "Such outputs may contain inaccuracies, omissions, incomplete information or errors;",
+     "FinLit may use aggregated or de-identified usage information to assess and improve the performance of its systems, subject to applicable law and contractual restrictions; and",
+     "You should not submit passwords, OTPs, banking credentials, payment PINs or other highly confidential authentication information through AI prompts or general input fields."
+    ],
+    "Where third-party AI providers are used, the processing of information may also be subject to their applicable terms, privacy policies and contractual arrangements.",
+    "FinLit will not intentionally permit third-party AI providers to use personal information submitted through the Platform for their independent model training purposes unless such use is disclosed and permitted under applicable law and the relevant contractual arrangements."
+   ]
+  ],
+  [
+   "8. Data retention",
+   [
+    "FinLit may retain information for as long as reasonably necessary to fulfil the purposes for which it was collected, including:",
+    [
+     "Maintaining and operating User accounts;",
+     "Providing requested services and features;",
+     "Maintaining transaction, payment and subscription records;",
+     "Resolving disputes and responding to complaints;",
+     "Maintaining security, audit and operational records;",
+     "Complying with applicable legal, regulatory, accounting and reporting requirements; and",
+     "Establishing, exercising or defending legal claims."
+    ],
+    "The retention period may vary depending on the nature of the information, the purpose of processing, applicable legal requirements and the circumstances of the relevant User interaction.",
+    "Upon expiry of the applicable retention period, information may be deleted, anonymised or securely disposed of, unless continued retention is required or permitted by applicable law.",
+    "Deletion of a User account or withdrawal of consent will not necessarily result in the immediate deletion of all information, particularly where retention is required for legal compliance, security, dispute resolution or legitimate record-keeping purposes."
+   ]
+  ],
+  [
+   "9. Data security",
+   [
+    "FinLit takes reasonable technical and organisational measures designed to protect information against unauthorised access, disclosure, alteration, loss, misuse or destruction.",
+    "Depending on the nature of the information and the risks involved, such measures may include:",
+    [
+     "Access controls and authentication mechanisms;",
+     "Encryption or other appropriate security measures;",
+     "Monitoring of systems and suspicious activity;",
+     "Backup and recovery procedures;",
+     "Restricted access to information on a need-to-know basis; and",
+     "Internal security practices and vendor-related safeguards."
+    ],
+    "However, no website, online platform, electronic transmission or storage system can be guaranteed to be completely secure. Accordingly, FinLit does not warrant or guarantee absolute security of information transmitted to or stored through the Platform.",
+    "You acknowledge that you use the Platform and transmit information at your own discretion and subject to the inherent risks associated with electronic communication and internet-based services."
+   ]
+  ],
+  [
+   "10. User responsibilities",
+   [
+    "You are responsible for:",
+    [
+     "Providing accurate, complete and updated information;",
+     "Ensuring that you have the necessary rights and authority to provide any information, documents or financial data submitted through the Platform;",
+     "Maintaining the confidentiality of your account credentials;",
+     "Not sharing passwords, OTPs, banking credentials, UPI PINs or similar authentication information with unauthorised persons;",
+     "Not uploading or transmitting information relating to another person without lawful authority;",
+     "Reviewing the privacy policies and terms of third-party services that you choose to access; and",
+     "Informing FinLit if you become aware of any suspected unauthorised access to your account or information."
+    ],
+    "FinLit shall not be responsible for consequences arising from inaccurate information supplied by you, unauthorised sharing of your credentials or your failure to follow reasonable account-security practices, except to the extent such responsibility cannot be excluded under applicable law."
+   ]
+  ],
+  [
+   "11. Your rights and choices",
+   [
+    "Subject to applicable law, you may have certain rights in relation to your personal information, including:",
+    [
+     "The right to access information about the personal data being processed by FinLit;",
+     "The right to request correction or updating of inaccurate or incomplete personal information;",
+     "The right to request erasure of personal information, subject to applicable retention requirements and legal exceptions;",
+     "The right to withdraw consent where processing is based on your consent;",
+     "The right to raise a grievance in relation to the processing of your personal information; and",
+     "The right to nominate another individual, where such right is available under applicable law."
+    ],
+    "Requests may be submitted using the contact details provided in this Policy.",
+    "FinLit may require reasonable information to verify your identity and the authenticity of a request before acting upon it. We may decline or limit a request where permitted by applicable law, including where the request is unlawful, excessive, technically impracticable or conflicts with a legal retention obligation.",
+    "Withdrawal of consent will not affect the lawfulness of processing undertaken before such withdrawal. It may also affect our ability to provide certain features, tools or services that depend on the relevant information.",
+    "Where a grievance is not satisfactorily resolved, you may exercise any further rights or remedies available under applicable law before the appropriate authority or forum."
+   ]
+  ],
+  [
+   "12. Marketing and communications",
+   [
+    "FinLit may send you service-related communications, including account confirmations, subscription information, payment updates, security notifications, policy changes and other operational messages.",
+    "Where permitted by applicable law and subject to any required consent, FinLit may also send newsletters, product updates, promotional communications, offers and information regarding its services.",
+    "You may opt out of promotional communications by using the unsubscribe facility in the relevant communication or by contacting us.",
+    "Opting out of promotional communications will not prevent FinLit from sending essential service-related, transactional, legal or security communications."
+   ]
+  ],
+  [
+   "13. Children's privacy",
+   [
+    "The Platform is not intended to be used by individuals who are legally ineligible to enter into a binding agreement under applicable law.",
+    "FinLit does not knowingly collect personal information from children in violation of applicable legal requirements. Where processing of children's personal data is subject to parental or guardian consent or other statutory requirements, FinLit will take such measures as may be required by applicable law.",
+    "If you believe that information relating to a child has been submitted to FinLit in violation of applicable law, please contact us so that the matter may be reviewed and appropriate action may be taken."
+   ]
+  ],
+  [
+   "14. International processing and transfer of information",
+   [
+    "FinLit may use service providers, cloud infrastructure, software platforms and technology partners that operate in India or other jurisdictions.",
+    "Accordingly, information may be processed or stored outside India, where permitted under applicable law and subject to applicable restrictions, contractual arrangements and safeguards.",
+    "By using the Platform, you acknowledge that such processing or transfer may occur where legally permissible."
+   ]
+  ],
+  [
+   "15. Data breach and security incidents",
+   [
+    "In the event of a personal data breach or security incident, FinLit will assess the incident and take such reasonable steps as may be required under applicable law, which may include investigation, containment, mitigation, remedial measures and notifications to affected individuals or competent authorities.",
+    "Nothing in this Policy shall be interpreted as a guarantee that security incidents or unauthorised access will never occur."
+   ]
+  ],
+  [
+   "16. Changes to this privacy policy",
+   [
+    "FinLit reserves the right to amend, modify, update or replace this Policy from time to time to reflect changes in its business operations, Platform features, technology, legal requirements or data-processing practices.",
+    "Any updated version will be published on the Platform with the revised “Last Updated” date.",
+    "Where required by applicable law, FinLit will provide additional notice or obtain fresh consent before implementing material changes to the manner or purposes of processing personal information.",
+    "Your continued use of the Platform after publication of an updated Policy shall be subject to the revised Policy, to the extent permitted by applicable law. Where fresh consent is legally required, continued use alone shall not be treated as a substitute for such consent."
+   ]
+  ],
+  [
+   "17. Limitation of responsibility",
+   [
+    "To the maximum extent permitted under applicable law, FinLit shall not be responsible for:",
+    [
+     "Information voluntarily disclosed by you to third parties;",
+     "The privacy practices, security measures or data-processing activities of independent third-party websites, platforms, integrations or service providers, except to the extent responsibility is imposed on FinLit by applicable law;",
+     "Unauthorised access resulting from your failure to safeguard account credentials or comply with reasonable security practices;",
+     "Inaccurate, incomplete or misleading information supplied by you; or",
+     "Events beyond FinLit's reasonable control, subject always to applicable legal obligations."
+    ],
+    "Nothing in this Policy shall exclude or restrict any liability, obligation or right that cannot lawfully be excluded or restricted under applicable law."
+   ]
+  ],
+  [
+   "18. Governing law",
+   [
+    "This Policy shall be governed by and interpreted in accordance with the laws of India.",
+    "Subject to any mandatory statutory rights, remedies and jurisdictional protections available to Users under applicable law, the courts at Jabalpur, Madhya Pradesh, India shall have jurisdiction over disputes arising out of or in connection with this Policy."
+   ]
+  ],
+  [
+   "19. Grievance redressal",
+   [
+    "For any queries, complaints, requests or grievances relating to the collection, use, processing, storage or disclosure of personal information, you may contact the designated Grievance Officer at the details mentioned below.",
+    "Grievance Officer: Ms. Divyanshi Shrivastava",
+    "Designation: Grievance Redressal Officer\nEmail: contact@finlitventures.com",
+    "Postal Address: P No. 1040, New Adarsh Colony, Jabalpur (M.P.) - 482002",
+    "FinLit will acknowledge and address grievances within the timelines prescribed under applicable law."
+   ]
+  ],
+  [
+   "20. Contact information",
+   [
+    "For questions, concerns or requests relating to this Privacy Policy or the processing of your information, please contact:",
+    "FinLit Ventures\nEntity Name: Bodhvest Ventures Private Limited",
+    "Registered Office: P No. 1040, New Adarsh Colony, Jabalpur (M.P.) - 482002\nEmail: contact@finlitventures.com\nWebsite: https://finlitventures.com/",
+    "BY ACCESSING OR USING THE PLATFORM, YOU ACKNOWLEDGE THAT YOU HAVE READ THIS PRIVACY POLICY. WHERE PROCESSING REQUIRES YOUR CONSENT UNDER APPLICABLE LAW, SUCH CONSENT WILL BE OBTAINED THROUGH AN APPROPRIATE AND VALID CONSENT MECHANISM."
+   ]
+  ]
+ ],
+ "disclaimer": [
+  [
+   "",
+   [
+    "The information, data, research, analysis, tools, screeners, calculators, proprietary scores, insights and other content available on FinLit Ventures (“Platform”) are provided strictly for informational, educational and analytical purposes only.",
+    "Nothing on this Platform constitutes investment advice, investment recommendations, financial planning, portfolio management services, or any offer or solicitation to buy, sell or hold any securities or financial instruments.",
+    "FinLit's proprietary scores, including FinLit Prism and Mutual Fund Health Score, along with any AI-generated insights, analytical outputs, rankings or calculations, are based on methodologies, assumptions and data sources that may be subject to limitations, errors or changes. They should not be construed as guarantees of performance or future returns.",
+    "The scores, ratings, rankings, insights and other information displayed under FinLit Prism are provided strictly for educational, informational and analytical purposes only. These scores are intended to facilitate users' understanding and awareness of the financial products, instruments or entities being evaluated.",
+    "The FinLit Prism Scores do not constitute, and shall not be construed as, investment advice, financial advice, trading advice, a recommendation, solicitation or offer to buy, sell, hold or otherwise deal in any security, financial instrument or investment product.",
+    "The scores are not intended to serve as the sole or primary basis for making any investment or financial decision. Users are advised to independently evaluate all relevant information and consult a SEBI-registered investment adviser or other qualified professional, wherever necessary, before making any financial or investment decision.",
+    "Investments in securities and financial instruments are subject to market risks, including possible loss of capital. Past performance is not indicative of future results. Users should independently evaluate all information and consult a SEBI-registered investment adviser or other appropriately qualified professional before making any investment decision.",
+    "FinLit does not guarantee the accuracy, completeness, reliability or timeliness of information obtained from third-party sources and shall not be responsible for investment decisions made solely on the basis of information available on the Platform, subject to applicable law.",
+    "By proceeding, you acknowledge that you have read and understood this disclaimer and agree to use the Platform at your own discretion and responsibility."
+   ]
+  ]
+ ],
+ "cookies": [
+  [
+   "",
+   [
+    "FinLit Ventures uses cookies and similar technologies on its website to ensure proper functioning, enhance user experience, analyse website traffic, remember user preferences, improve website performance and support security and marketing activities.",
+    "Cookies are small text files stored on your device when you visit a website. We may use both first-party and third-party cookies for essential website functions, analytics, personalisation and advertising, where applicable.",
+    "You may accept, reject or manage non-essential cookies through the cookie consent banner or your browser settings. Please note that disabling certain cookies may affect the availability or functionality of some website features.",
+    "Where required under applicable law, FinLit Ventures will obtain your consent before using non-essential cookies. You may modify or withdraw your cookie preferences at any time through the available settings.",
+    "For further information regarding the collection and use of your personal information, please refer to our Privacy Policy and Terms of Use."
+   ]
+  ]
+ ],
+ "refunds": [
+  [
+   "",
+   [
+    "All purchases and subscriptions made through FinLit Ventures are generally final and non-refundable, except in cases of duplicate payments, verified billing errors, technical failures attributable to FinLit, or where a refund is required under applicable law.",
+    "Users may request cancellation of their subscriptions through the Platform or by contacting FinLit at contact@finlitventures.com. Cancellation shall ordinarily take effect from the next billing cycle, and no refund shall be provided for the unused portion of an active subscription, subject to applicable law.",
+    "Refund requests, wherever eligible, shall be reviewed by FinLit on a case-to-case basis. Approved refunds shall ordinarily be processed through the original payment method, subject to the timelines of the relevant payment gateway or financial institution.",
+    "FinLit reserves the right to modify, suspend or discontinue its products and services in accordance with its Terms of Use and applicable law.",
+    "By purchasing or subscribing to any paid service, the User acknowledges and agrees to this Refund and Cancellation Policy."
+   ]
+  ]
+ ]
+}

@@ -21,6 +21,7 @@ from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 VERSION = 1
+POINTS_MOST = 8          # the most points one box holds (the coordinator, 30 Dec 2026: a held answer's points stay in one box; the page shows six)
 TYPES = ("results", "overview", "change", "comparison", "valuation", "sector", "concept", "move", "lately", "ranking", "measure",
          "management", "advice", "howto", "figure", "report", "fund")
 BLOCKS = ("verdict", "scope", "keyfigures", "table", "bridge", "chart", "points", "twosides", "definition", "timeline", "quote", "howtoread", "watch",
@@ -35,9 +36,10 @@ CELL_ID = re.compile(r"^[a-z][a-z0-9_.]*$")
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 MINUS = "\u2212"
 RUPEE = "\u20b9"
+# Scope 1, 2 and 3 and CO2 are names, in that exact form only (the emissions answer; the coordinator's ruling, 28 Dec 2026)
 # a figure typed into the words: a digit that is no part of a period (Q2 FY27, Sep 2026, 30 Sep 2026, 2026) or of a name (52-week, 5-year)
 _PERIOD = re.compile(r"\bQ[1-4](?:\s?FY\s?\d{2,4})?\b|\bFY\s?\d{2,4}(?:-\d{2,4})?\b|\b(?:\d{1,2}\s+)?(?:(?:" + "|".join(MONTHS) + r")[a-z]*[\u2013-])?(?:" + "|".join(MONTHS)
-                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12])\b(?![.,]?\d|\s?%)", re.I)
+                     + r")[a-z]*\s+(?:19|20)\d{2}\b|\b(?:19|20)\d{2}(?:[\u2013-]\d{2})?\b|\b\d{1,2}[- ](?:year|quarter|month|week|day)s?\b|\bNifty (?:(?:Smallcap|Midcap|Next) )?\d+\b|\b(?:CET[- ]?1|(?:Additional )?Tier[- ]?[12]|(?-i:Scope [123]|CO2))\b(?![.,]?\d|\s?%)", re.I)
 
 
 def is_private(doc: Any) -> bool:
@@ -237,6 +239,36 @@ def typed_figure(text: Any) -> Optional[str]:
     return m.group(0).strip() if m else None
 
 
+# FinLit's company list, only its names with a digit in them (360 One Wam, 3M India): {symbol: the full name, as listed and as the page shows it}.
+# companies.load fills it. A document that named such a company was not sent, its name read as a typed figure (the coordinator's ruling, 28 Dec 2026)
+_DIGIT_NAMES: Dict[str, Tuple[str, ...]] = {}
+
+
+def shown_name(name: str) -> str:
+    """A listed name as the page shows it: "3M India Ltd" is 3M India, "Dixon Technologies (India) Limited" is Dixon Technologies."""
+    name = " ".join(str(name).split())
+    for end in (" Limited", " Ltd.", " Ltd", " (India)"):
+        name = name.removesuffix(end)
+    return name
+
+
+def know_names(listed: Dict[str, str]) -> None:
+    """Takes the company list {symbol: name}."""
+    names = {str(s).upper(): tuple(dict.fromkeys((" ".join(str(n).split()), shown_name(n)))) for s, n in listed.items() if re.search(r"\d", str(n))}
+    _DIGIT_NAMES.clear()
+    _DIGIT_NAMES.update(names)
+
+
+def _names_of(doc: Dict[str, Any]) -> Optional[re.Pattern]:
+    """The full names with a digit of the companies in this document (its subject, its links, its sources' pages), or None."""
+    subject = doc.get("subject") or {}
+    syms = set(str(subject.get("id") or "").split(",")) if subject.get("kind") in ("company", "companies") else set()
+    pages = [*(doc.get("links") or {}).values(), *(x.get("link") for b in doc.get("blocks") or [] if b.get("kind") == "sources" for x in b.get("items") or [] if isinstance(x, dict))]
+    syms |= {m[1] for m in (re.match(r"/stocks/([A-Z0-9&_-]+)", str(p or "")) for p in pages) if m}
+    names = sorted({n for s in syms for n in _DIGIT_NAMES.get(s, ())}, key=len, reverse=True)
+    return re.compile(r"(?<![\w.,])(?:" + "|".join(re.escape(n) for n in names) + r")(?!\w)", re.I) if names else None
+
+
 def words_in(text: Any, cells: Dict[str, Any]) -> int:
     return len(said(text, cells).split())
 
@@ -421,13 +453,13 @@ def _items(lo: int, hi: int, needs: Sequence[str]) -> Callable[..., List[str]]:
 
 
 def _check_points(b: Dict[str, Any], cells: Dict[str, Any], src: set) -> List[str]:
-    p = _items(2, 5, ("claim",))(b, cells, src)
+    p = _items(2, POINTS_MOST, ("claim",))(b, cells, src)
     if not b.get("title"):
         p.append("points: no heading")
     for i, x in enumerate(b.get("items") or []):
         if len(re.findall(r"[A-Za-z]{2,}", REF.sub(" ", str(x.get("claim") or "")))) < 3:
             p.append(f"points {i + 1}: only a figure, no claim")
-        if len(said(x.get("claim"), cells)) > CLAIM:
+        if len(said(x.get("claim"), cells)) > CLAIM and x.get("plain") is not True:     # a plain point draws nothing bold: no claim to keep short
             p.append(f"points {i + 1}: a claim of {len(said(x.get('claim'), cells))} characters, at most {CLAIM}: the rest is its meaning")
     return p
 
@@ -637,12 +669,13 @@ def validate(doc: Any) -> List[str]:
                 p.append(f"{b['kind']}: a figure without its own source among the block's")
     if any(not re.match(r"/stocks/[A-Z0-9&_-]+$", str(v)) for v in (doc.get("links") or {}).values()):
         p.append("a name's link that is no company page")
+    names = _names_of(doc)
     for b in blocks:
         p += CHECKS[b["kind"]](b, cells, src)
         for where, text in _texts(b):
             if b["kind"] == "verdict":
                 text = _without_said(doc, b, text)
-            fig = typed_figure(text) if not (b["kind"] == "definition" and where == "example") else None
+            fig = typed_figure(names.sub(" ", text) if names else text) if not (b["kind"] == "definition" and where == "example") else None
             if fig:
                 p.append(f"{b['kind']} {where}: the figure {fig} is typed, not a cell")
             if re.search(r"https?://|www\.|\u2026|\.\.\.", text):
@@ -772,7 +805,8 @@ def schema() -> Dict[str, Any]:
               rows=arr(obj(["cells"], group=text, solo={"type": "boolean"}, when=text, best=text, detail={"type": "boolean"}, good={"enum": list(GOOD)}, cells={"type": "object", "additionalProperties": value}), 2, 10)),
         block("chart", ["title", "form", "unit", "x", "series", "source"], title=text, form={"enum": ["bar", "line"]}, unit={"enum": list(UNITS)},
               x={"type": "array", "minItems": 3, "items": text}, series=arr(series, 1, 3), source=text, note=text, at={"type": "array", "items": {"type": "number", "minimum": 0}}, stacked={"type": "boolean"}, marks={"type": "array", "items": {"type": "integer", "minimum": 0}}),
-        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"}), 2, 5)),
+        block("points", ["title", "items"], title=text, items=arr(obj(["claim"], claim=text, meaning=text, about=text, row=text, source=text, detail={"type": "boolean"},
+                                                                         plain={"type": "boolean"}), 2, POINTS_MOST)),   # `plain`: no bold part
         block("twosides", ["left", "right"], title=text, claims={"type": "boolean"}, left=side, right=side),
         block("definition", ["text"], term=text, text=text, detail=text, formula=text,          # `detail`: the rest of the text, one press away
                example=text, source=text),

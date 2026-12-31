@@ -31,13 +31,25 @@
  },
  "questions": [
   "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?",
-  "Why isn't this the paint market's share?"
+  "Why isn't this the paint market's share?",
+  "What is market share, and why does it matter?",
+  "What are economies of scale?"
  ],
  "ai_answers": [
   {
    "q": "Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?",
    "a": "Of the ten listed paint makers' revenue, FY24 to FY26: Berger +0.81 pts, Kansai Nerolac +0.21 pts; Asian Paints −0.76 pts, JSW Dulux −0.69 pts (FinLit's results; not the whole market).",
    "src": "From Paint makers' revenue share › Who gained and who lost · FinLit"
+  },
+  {
+   "q": "What is market share, and why does it matter?",
+   "a": "Market share is a company's part of all the sales in its market, measured by revenue or volume; it matters because a company gaining share is growing faster than its rivals, and a large share can bring pricing power and lower costs per unit.",
+   "src": "From Paint makers' revenue share › Questions people ask · FinLit"
+  },
+  {
+   "q": "What are economies of scale?",
+   "a": "Economies of scale are the cost savings a company gets as it grows, because fixed costs such as plants, research, brands and head offices are spread over more units, and a bigger buyer gets better prices from its suppliers.",
+   "src": "From Paint makers' revenue share › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -91,11 +103,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on paint makers' revenue share.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?</summary><div><p>Market share by revenue, among India's ten listed paint makers, FY24 to FY26: Berger Paints gained +0.81 pts (to 19.19%), Sirca Paints +0.28 pts, Kansai Nerolac +0.21 pts and Indigo Paints +0.13 pts; Asian Paints lost 0.76 pts (to 57.47%), JSW Dulux 0.69 pts (it sold a business in Jul–Sep 2025) and Kamdhenu Ventures 0.08 pts. The ten's revenue rose +1.6% to ₹61,915 Cr. This is a share of the listed companies' revenue, from FinLit's own results; no official source measures India's whole paint market, and Grasim Industries' paint business and JSW Paints (unlisted) are outside it.</p></div></details><details class=\"kd-dd\"><summary>Why isn't this the paint market's share?</summary><div><p>Because no regulator or industry body publishes the size of India's paint market, listed and unlisted. The figure here is each company's share of the ten listed makers' combined revenue (₹61,915 Cr in FY26). It leaves out Grasim Industries' paint business, JSW Paints and foreign groups' unlisted Indian arms, and a company's revenue includes its non-paint and overseas businesses.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which companies in the paints industry gained or lost market share over the last two years, judged from their revenues?</summary><div><p>Market share by revenue, among India's ten listed paint makers, FY24 to FY26: Berger Paints gained +0.81 pts (to 19.19%), Sirca Paints +0.28 pts, Kansai Nerolac +0.21 pts and Indigo Paints +0.13 pts; Asian Paints lost 0.76 pts (to 57.47%), JSW Dulux 0.69 pts (it sold a business in Jul–Sep 2025) and Kamdhenu Ventures 0.08 pts. The ten's revenue rose +1.6% to ₹61,915 Cr. This is a share of the listed companies' revenue, from FinLit's own results; no official source measures India's whole paint market, and Grasim Industries' paint business and JSW Paints (unlisted) are outside it.</p></div></details><details class=\"kd-dd\"><summary>Why isn't this the paint market's share?</summary><div><p>Because no regulator or industry body publishes the size of India's paint market, listed and unlisted. The figure here is each company's share of the ten listed makers' combined revenue (₹61,915 Cr in FY26). It leaves out Grasim Industries' paint business, JSW Paints and foreign groups' unlisted Indian arms, and a company's revenue includes its non-paint and overseas businesses.</p></div></details><details class=\"kd-dd\"><summary>What is market share, and why does it matter?</summary><div><p>Market share is a company's part of all the sales in its market, measured by revenue or volume; it matters because a company gaining share is growing faster than its rivals, and a large share can bring pricing power and lower costs per unit. Share is only as good as the market it is measured in: FinLit's figures for paint makers are shares of the ten listed companies' revenue, not of India's whole paint market, which no official source measures. Among those ten, Asian Paints had 57.47% of revenue in FY26, 0.76 points less than in FY24, and Berger Paints 19.19%, 0.81 points more. As a worked example on assumed figures, a company with ₹200 crore of a ₹1,000 crore market has a 20% share; if the market grows 10% and its sales grow 20%, its share rises to about 21.8%. Pricing power is explained in FinLit's Glossary.</p></div></details><details class=\"kd-dd\"><summary>What are economies of scale?</summary><div><p>Economies of scale are the cost savings a company gets as it grows, because fixed costs such as plants, research, brands and head offices are spread over more units, and a bigger buyer gets better prices from its suppliers. Scale is one reason market leaders often earn higher margins than smaller rivals. Beyond a point, costs can rise again as a company becomes harder to run. As a worked example on assumed figures, a plant with ₹100 crore of fixed costs adds ₹10 to each unit at 10 crore units but only ₹5 at 20 crore units. What to watch: whether margins rise as a company's sales grow, which shows scale at work.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 183
+   "words": 458
   },
   {
    "no": 5,

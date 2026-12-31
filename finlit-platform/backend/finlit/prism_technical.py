@@ -69,6 +69,14 @@ async def dhan_answers(app, now: datetime) -> bool:
             return True
     return False
 FAIL_STREAK = 5
+# 29 Dec 2026 (for #899, the coordinator): the 10:25 IST run stopped after 1,374 of 2,500 companies on five site-backend failures in a row (no answer
+# within prism.GENERATE_SECONDS, site_backend_0), 44 minutes into its 45, and the rest waited for the next run. A busy or restarting site backend
+# is usually back within a minute: after five such failures the run waits BACKEND_WAIT_S, asks the site backend's root (prism._reachable, 3 s)
+# and, when it answers, goes on inside the same time budget, at most BACKEND_WAITS times a run. A refusal (400/401/403), Dhan not answering, a
+# site backend that still does not answer after the wait, or a fourth stretch of failures ends the run as before, so an outage is still reported.
+BACKEND_WAIT_S = 60.0
+BACKEND_WAITS = 3
+BACKEND_TRANSIENT = ("site_backend_0", "site_backend_502", "site_backend_503")
 PAGE_REFRESH_SLOTS = 2                   # page-open refreshes at once, in this process
 _page_tasks: "set[asyncio.Task]" = set()
 
@@ -298,7 +306,8 @@ async def refresh(store, settings, *, limit: int = 2500, max_minutes: float = 45
             skip = []
         todo = prism.in_shard(await pending(store, target, limit, [] if force else skip, force=force, symbols=symbols), shard)
         out["queued"] = len(todo)
-        streak = blanks = 0
+        streak = blanks = waits = 0
+        last_failure = None
         for symbol in todo:
             if time.monotonic() - started > max_minutes * 60:
                 out["status"] = "partial"
@@ -313,8 +322,21 @@ async def refresh(store, settings, *, limit: int = 2500, max_minutes: float = 45
                     out.update(status="partial", stopped=f"{NO_CANDLE_STREAK} companies in a row with no candles, and Dhan gave none for the large companies either (Dhan is not answering)")
                     break
             if streak >= FAIL_STREAK:
-                out.update(status="partial", stopped="five failures in a row (Dhan or the site backend is not answering)")
-                break
+                left_s = max_minutes * 60 - (time.monotonic() - started)
+                if last_failure in BACKEND_TRANSIENT and waits < BACKEND_WAITS and left_s > BACKEND_WAIT_S + prism.PING_SECONDS:
+                    waits += 1
+                    out["backend_waits"] = waits
+                    await asyncio.sleep(BACKEND_WAIT_S)
+                    app.state.prism_ping = None              # ask afresh, not the remembered answer
+                    if await prism._reachable(app):
+                        streak = 0                           # it answers again: the run goes on with this company
+                    else:
+                        out.update(status="partial", stopped=f"five failures in a row, and the site backend still did not answer after a {BACKEND_WAIT_S:.0f} s wait")
+                        break
+                else:
+                    out.update(status="partial", stopped="five failures in a row (Dhan or the site backend is not answering)"
+                           + (f" after {waits} waits for the site backend" if waits else ""))
+                    break
             if await prism._members_busy(redis):         # a member is calculating a report: the machine is theirs for now
                 out["paused_for_members"] += 1
                 await asyncio.sleep(prism.RETRY_AFTER_BACKGROUND)
@@ -327,6 +349,8 @@ async def refresh(store, settings, *, limit: int = 2500, max_minutes: float = 45
             # in every run, so each run stopped after 4 seconds and 679 companies stayed on 9 Nov)
             # a refusal by the site backend (400/401/403: on 26 Nov "Invalid host header" for every company) is as systemic as an outage: five in a row stop
             # the run instead of sending 2,500 requests that cannot succeed
+            if outcome == Outcome.FAILED:
+                last_failure = reason
             streak = streak + 1 if outcome == Outcome.FAILED and reason in ("candles_error", "site_backend_0", "site_backend_400", "site_backend_401",
                                                                              "site_backend_403", "site_backend_502", "site_backend_503") else 0
             blanks = blanks + 1 if outcome == Outcome.UNAVAILABLE else 0

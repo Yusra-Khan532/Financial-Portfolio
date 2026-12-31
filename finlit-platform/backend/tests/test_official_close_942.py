@@ -43,6 +43,7 @@ def test_a_quote_made_of_two_closes_of_one_exchange():
 
 @pytest.mark.parametrize("held,taken", [
     (at(74.66, "2026-12-24T15:30:00"), True), (at(74.66, "2026-12-24T15:59:58"), True), (at(75.2, "2026-12-24T14:02:00"), True),      # last trade, after-hours trade, midday
+    (at(73.31, "2026-12-24T15:40:00"), True), (at(73.4, "2026-12-24T15:50:00"), True),                        # the closing auction's price (quotes_live, 15:38 to 15:50)
     (at(74.73, "2026-12-23T15:30:00"), True), ({"price": 74.0}, True), ({}, True), (None, True),
     (at(72.0, "2026-12-28T09:15:01"), False), (at(72.0, "2026-12-28T09:16:00"), False)])                      # the next trading day: never touched
 def test_the_close_of_a_day_beats_every_price_up_to_that_day(held, taken):
