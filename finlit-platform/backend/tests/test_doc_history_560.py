@@ -69,6 +69,14 @@ def test_the_history_is_the_last_8_quarters_and_two_annual_reports():
     assert DH.candidate("ZZ", "Annual Report", "Annual Report", "https://x/1.pdf", date(2024, 8, 1), "feed", TODAY) is None   # FY24: a third report
 
 
+def test_a_filing_of_a_quarters_first_two_days_is_kept_though_its_quarter_is_not_in_the_eight_yet():
+    """1 Jan 2027: a deck filed today is dated to Q3 FY27 (ended yesterday), which `wanted` holds from 3 January only. It was dropped, and the feed is read once."""
+    for d in (1, 2, 3):
+        got = DH.candidate("ZZ", "Investor Presentation", "Investor Presentation", "https://x/1.pdf", date(2027, 1, d), "feed", date(2027, 1, d))
+        assert got and (got["fy"], got["quarter"]) == (2027, 3), d
+    assert DH.wanted(date(2027, 1, 1))[0][0] == (2027, 2) and DH.wanted(date(2027, 1, 3))[0][0] == (2027, 3)       # the eight themselves are unchanged
+
+
 def test_the_providers_weekly_announcements_and_transcripts_are_read_for_the_companies_asked_only():
     week = [{"stock_symbol": "HDFCLIFE", "nse_code": "HDFCLIFE", "category": "Investor Presentation", "description": "HDFC Life has informed the Exchange about Investor Presentation",
              "announcement_date": "2026-07-15 18:01:00", "pdf_file_link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE_15072026_IP.pdf"},
