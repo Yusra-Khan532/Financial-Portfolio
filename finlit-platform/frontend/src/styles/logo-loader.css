@@ -17,6 +17,10 @@ html[data-theme="dark"] .ll { --ll-f1: #8EDDB4; --ll-f2: #52AF80; --ll-f3: #2E8B
 #ll-boot .ll-stack { transition: opacity .2s ease; } #ll-boot.ll-out .ll-stack { opacity: 0; }
 #ll-boot { transition: opacity .25s ease .2s; } #ll-boot.ll-out { opacity: 0; pointer-events: none; }
 html[data-splash="seen"] #ll-boot { display: none; }
+/* task #666: the logo comes before the page in the markup (it is painted first), so it says that it lies over it: styles/luxe.css puts both on layer 1 */
+#ll-boot { position: relative; z-index: 2; }
+/* the server's text waits under the logo; a table wider than a phone stretched the whole page, and the logo stood right of and below the middle until the app came */
+#root > main[data-seo] { overflow-x: auto; }
 @media (prefers-reduced-motion: reduce) { #ll-boot, #ll-boot .ll-stack { transition: none; } }
 .ll-inline { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; }
 .ll-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

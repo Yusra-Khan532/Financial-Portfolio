@@ -12,6 +12,12 @@
   if (d === "compact") root.setAttribute("data-density", d);
   // The opening logo animation plays once per browser session: a visitor who has already seen it this session goes straight in.
   try { if (sessionStorage.getItem("finlit-splash") === "1") root.setAttribute("data-splash", "seen"); } catch (e) {}
+  // Task #666: the page behind the logo waits, unseen, for the style sheet (src/lib/logoFirst.ts). Said here, by a running script, and nowhere in the page
+  // itself; the style sheet lifts it, and so does its failure, or 10 s without it.
+  root.setAttribute("data-sheet-wait", "");
+  var show = function () { root.removeAttribute("data-sheet-wait"); };
+  document.addEventListener("error", function (e) { if (e.target && e.target.rel === "stylesheet") show(); }, true);
+  setTimeout(show, 10000);
   // "Desktop site" chosen in the phone Menu (lib/mobileNav.ts): lay the page out 1180px wide before the first paint, so the desktop site shows
   try { if (localStorage.getItem("finlit-desktop-site") === "1") { var vp = document.querySelector('meta[name="viewport"]'); if (vp) vp.setAttribute("content", "width=1180"); } } catch (e) {}
   // The landing page's main picture is the product tour's poster (the dark recording's on the light page, the light one's on the dark: pages/Home.tsx
