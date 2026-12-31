@@ -346,6 +346,21 @@
   --ui-nv-hi: rgba(255, 255, 255, .04); --ui-nv-gold-text: #e8c46a;
   --ui-nv-wod-ink: #5fd09a; --ui-nv-badge-plat-bg: #e9ebee; --ui-nv-badge-plat-fg: #1c1a15;   /* the ink Platinum badge would sink into the dark page: it turns light */
 }
+/* 26 Dec 2026, the top menu and the side menu. --ui-fi-*: the menus' icon family (components/nav/pageIcons.tsx, styles/flh.css): one deep green and its tints
+   (g deep, m mid, a and l lighter, o darker mid, b pale, n a needle's ink), w the surface an icon stands on (set again by each panel); near white on dark.
+   gold and gold2: the Gold plan's crown; plat: the Platinum plan's diamond. --ui-menu-*: the lighter sheet an open menu is on the dark theme, and its lines.
+   --ui-ld-*: the Leader, In line and Laggard chips on the dark theme (styles/leadership.css). */
+:root {
+  --ui-fi-g: #1c5941; --ui-fi-m: #5b9a7d; --ui-fi-l: #cfe1d6; --ui-fi-a: #8bbaa3; --ui-fi-o: #3e7d61; --ui-fi-b: #dfece4; --ui-fi-w: #fcfaf5; --ui-fi-n: #0f3325;
+  --ui-fi-gold: #c0902f; --ui-fi-gold2: #7d5712; --ui-fi-plat: #5d6b80;
+}
+:root[data-theme="dark"] {
+  --ui-fi-g: #dcebe3; --ui-fi-m: #8cc2a7; --ui-fi-l: #558570; --ui-fi-a: #6ba389; --ui-fi-o: #b3d8c5; --ui-fi-b: #2a4a3b; --ui-fi-w: #1b3127; --ui-fi-n: #ffffff;
+  --ui-fi-gold: #dfb75f; --ui-fi-gold2: #7a5514; --ui-fi-plat: #93a5bf;
+  --ui-menu-sheet: #1b3127; --ui-menu-line: #3f6654; --ui-menu-line2: #6f9b87;
+  --ui-ld-lead-bg: #16324b; --ui-ld-lead: #a9d2f5; --ui-ld-lead-bd: #3d6c95; --ui-ld-in-bg: #2b2f2a; --ui-ld-in: #dcd8ca; --ui-ld-in-bd: #5a5d52;
+  --ui-ld-lag-bg: #40281a; --ui-ld-lag: #f3bd8c; --ui-ld-lag-bd: #8a5a35;
+}
 
 /* Task #502, dev pack 44 Part D (D-style): the company report's edge for a box that sits on the page in light (B1: #CEC1A4, the tiles and lines inside a
    box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */

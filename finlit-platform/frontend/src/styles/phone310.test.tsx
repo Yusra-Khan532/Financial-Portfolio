@@ -68,8 +68,9 @@ describe("fixes 1 and 2: the header (task #553: the one header's phone bar)", ()
   it("on a phone: the logo, Word of the Day, AI, search and Start free (or the bell); no theme switch, no system controls, no account, no burger", () => {
     const header = read("components/header/SiteHeader.tsx");
     const phoneBar = header.slice(header.indexOf("{phone ? <div className=\"flh-bar\">"), header.indexOf("</div> : <div className=\"flh-bar\">"));
-    expect(phoneBar).toMatch(/<Logo phone \/>\s*<WordOfDayButton phone \/>\s*<AskAI phone member=\{member\} \/>/);
-    expect(phoneBar).toMatch(/\{member \? <NotificationBell \/> : <Link/);
+    // 26 Dec 2026: the small buttons stand in one tray; a visitor's Start free is beside it, a member's bell inside it
+    expect(phoneBar).toMatch(/<Logo phone \/>\s*<div className="flh-tray">\s*<WordOfDayButton phone \/>\s*<AskAI phone member=\{member\} \/>/);
+    expect(phoneBar).toMatch(/\{member && <NotificationBell \/>\}\s*<\/div>\s*\{!member && startFree\}/);
     expect(phoneBar).not.toMatch(/ThemeTile|AccountMenu|SystemControl|Burger/);
     const flh = strip(read("styles/flh.css"));
     expect(flh).toMatch(/\.flh \.flh-tile \{[^}]*width: 40px; height: 40px;/);

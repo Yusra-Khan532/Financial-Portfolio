@@ -67,8 +67,8 @@ describe("the header button (checklist 1)", () => {
   });
   it("task #553: sits in the one header on every page, the sign-in pages included: after Ask FinLit AI on a computer, after the logo on a phone", () => {
     const src = readFileSync(resolve(__dirname, "header/SiteHeader.tsx"), "utf8");
-    expect(src).toMatch(/<AskAI phone=\{false\} member=\{member\} \/>\n\s*<WordOfDayButton \/>/);
-    expect(src).toMatch(/<Logo phone \/>\n\s*<WordOfDayButton phone \/>/);
+    expect(src).toMatch(/<AskAI phone=\{false\} member=\{member\} \/>[^]*?<div className="flh-tray">\n\s*<WordOfDayButton \/>/);   // 26 Dec 2026: first in the tray of small buttons
+    expect(src).toMatch(/<Logo phone \/>\n\s*<div className="flh-tray">\n\s*<WordOfDayButton phone \/>/);
     expect(readFileSync(resolve(__dirname, "WordOfDay.tsx"), "utf8")).not.toMatch(/WordOfDayMenuItem/);
   });
 });

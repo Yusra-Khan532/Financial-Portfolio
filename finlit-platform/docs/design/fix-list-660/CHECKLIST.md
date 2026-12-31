@@ -53,7 +53,7 @@ Not in this group: P6 (#659), P11 (preview first), P16 (#751). The Global Desk's
 
 | Point | Cause | Change | Proof |
 |---|---|---|---|
-| O1 | FinEdge files the BSE indices days late, and Dhan's closing levels were dropped at midnight | The closing levels are kept until the next ones and used for every index whose FinEdge row is older; when they were not read after the bell they are asked for again until 23:00; a level older than the page's date shows its own date | test_indices_dhan (660), list660p.test; the live page on the evening after the merge |
+| O1 | FinEdge files the BSE indices days late, and Dhan's closing levels were dropped at midnight | The closing levels are kept until the next ones and used for every index whose FinEdge row is older; only a level read from 15:50 on, once the closing auction is over, counts as a closing one (task #960); while it is missing it is asked for again until 23:00; a level older than the page's date shows its own date | test_indices_dhan (660), list660p.test; the live page on the evening after the merge |
 
 ## Group 3: X6, pages that slide sideways at 320 px
 

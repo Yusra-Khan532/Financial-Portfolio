@@ -355,6 +355,14 @@ async def test_saved_state_and_plan_limits(app):
     assert {k: (await basic.get("/api/me/state")).json()["prefs"][k] for k in ("navPosition", "navV")} == {"navPosition": "side", "navV": 2}
     for bad in ({"navPosition": "left"}, {"navPosition": "TOP"}, {"navPosition": 1}, {"navV": -1}, {"navV": 100}):
         assert (await basic.put("/api/me/prefs", json=bad)).status_code == 422, bad
+    # the menus of 26 Dec 2026: the pages pinned in the menu follow the member; at most eight, and only addresses inside the site
+    pins = ["/compare", "/sectors/rotation", "/learn#economy"]
+    assert (await basic.put("/api/me/prefs", json={"navPins": pins})).status_code == 200
+    assert (await basic.get("/api/me/state")).json()["prefs"]["navPins"] == pins
+    assert (await basic.put("/api/me/prefs", json={})).status_code == 200   # a save from an older page names none
+    assert (await basic.get("/api/me/state")).json()["prefs"]["navPins"] == []
+    for bad in ({"navPins": ["https://example.com"]}, {"navPins": ["compare"]}, {"navPins": ["/Compare"]}, {"navPins": ["/a?b=1"]}, {"navPins": "/compare"}, {"navPins": [f"/p{i}" for i in range(9)]}):
+        assert (await basic.put("/api/me/prefs", json=bad)).status_code == 422, bad
     # one user never sees another's state
     assert (await silver.get("/api/me/state")).json()["prefs"] == {}
     for c in (basic, silver):

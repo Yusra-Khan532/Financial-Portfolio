@@ -42,7 +42,9 @@ export function useMenuIntent(timing: { readonly [K in keyof typeof TIMING]: num
       hoverIn(id: string) {
         if (t.current.quiet === id) return;   // task #732 (QA Q01): just closed by Esc or a click: a hover never opens it again straight away
         window.clearTimeout(t.current.close);
+        if (isTop(id)) window.clearTimeout(t.current.open);
         if ((cur.current.pinned && !isTop(id)) || cur.current.open === id) return;
+        if (cur.current.open && isTop(id)) { t.current.open = window.setTimeout(() => { t.current.hoverAt = Date.now(); openNow(id); }, 70); return; }   // the pointer may only be crossing this word on its way into the open panel
         if (cur.current.open) { t.current.hoverAt = Date.now(); openNow(id); return; }          // a menu is open: switch at once, no second wait
         window.clearTimeout(t.current.open);
         t.current.open = window.setTimeout(() => { t.current.hoverAt = Date.now(); openNow(id); }, isTop(id) ? timing.openTop : timing.openSide);

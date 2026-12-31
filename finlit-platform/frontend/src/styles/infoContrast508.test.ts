@@ -26,7 +26,7 @@ describe("task #508: every i button reads clearly", () => {
     if (sel !== ".dth-i") expect(r).toMatch(/color: var\(--ui-info-ink\)/);   // Discover themes' i already used the full text colour
     expect(r).not.toMatch(/color: var\(--faint\)/);
   });
-  it("task #553: the old header menus' i (.ddq-b) is gone with them; the one header shows a row's line in its footer line", () => {
+  it("the old header menus' i (.ddq-b) is gone with them; every menu's row has the shared one (.nv-i, 26 Dec 2026)", () => {
     expect(css("styles/tools.css")).not.toMatch(/\.ddq-b/);
   });
   it("no other (i) button style is left on the faint colours", () => {

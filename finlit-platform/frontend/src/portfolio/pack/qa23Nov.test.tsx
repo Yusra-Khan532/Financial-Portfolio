@@ -75,10 +75,12 @@ describe("item 15: several alerts at once are one card", () => {
 });
 
 describe("item 20: a menu row keeps room for its (i)", () => {
-  // task #553: the header menus' rows have no (i) any more (the line is in the panel's footer line); a long label still wraps inside its row
-  it("a long label wraps inside the row of the one header's menus", () => {
-    const css = readFileSync(resolve(__dirname, "../../styles/flh.css"), "utf8");
-    expect(css).toMatch(/\.flh \.flh-il \{ display: flex; align-items: center; flex-wrap: wrap;[^}]*min-width: 0;/);
+  // 26 Dec 2026: one row for every menu (components/nav/Row.tsx): the name on one line, the marks and the (i) at the right, each with its own room
+  it("the name takes the free room, the marks and the (i) keep theirs, so they never touch", () => {
+    const css = readFileSync(resolve(__dirname, "../../styles/nav43.css"), "utf8");
+    expect(css).toMatch(/\.nv-row \{ all: unset; box-sizing: border-box; flex: 1 1 auto; min-width: 0;/);
+    expect(css).toMatch(/\.nv-row-t \{ min-width: 0; white-space: nowrap;/);
+    expect(css).toMatch(/^\.nv-i \{ flex: none;/m);
     expect(readFileSync(resolve(__dirname, "../../styles/tools.css"), "utf8")).not.toMatch(/\.ddr > a/);
   });
 });

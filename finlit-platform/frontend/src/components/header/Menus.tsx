@@ -1,15 +1,18 @@
 // Task #553 (HEADER-SPEC "Menus (computer)", Header.dc.html): one header menu: its 40 px button (chevron that turns over when open; the section of the
-// current page in weight 600 with the 2 px gold underline) and its panel (columns of groups, rows with their 32 px icon tile and badges, and the footer
-// line: the menu's one-liner, or the hovered or focused row's description). Hover intent and the click guard live in nav/useMenuIntent ("top:" ids).
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router";
-import { isNew, type HeaderGroup, type HeaderMenu as Menu, type NavItem } from "../../lib/nav";
-import { HIcon, ModelMark, OWN_MODEL_LABEL } from "./icons";
-import { loadPlans, planLine, planMeta, plansLine, plansNow, type PlanRow, type PlansInfo } from "./plansMenu";
+// current page in weight 600 with the 2 px line on the bar's edge) and its panel (columns of groups, rows with their 24 px icon and marks, and, only where
+// it tells this reader something, a foot: what the marks mean, the plans, related pages). Hover intent and the click guard live in nav/useMenuIntent ("top:" ids).
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router";
+import { DASHBOARD, type HeaderGroup, type HeaderMenu as Menu, type NavItem } from "../../lib/nav";
+import { PAGES } from "../../lib/navMenu";
+import { Crown, Row, usePins } from "../nav/Row";
+import { PageIcon, PlanIcon } from "../nav/pageIcons";
+import { openSearch } from "../nav/parts";
+import { ModelMark, OWN_MODEL_LABEL } from "./icons";
+import { loadPlans, planLine, planMeta, plansNow, type PlanRow, type PlansInfo } from "./plansMenu";
 import { useMenuReader } from "./shared";
 import type { PlanKey } from "../../lib/auth";
-
-export type Foot = { label: string; sub: string } | null;
+import { visits } from "../../lib/recentVisits";
 
 /** The rows of a panel, in reading order, for the arrow keys. */
 const rowsOf = (el: HTMLElement | null) => [...(el?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
@@ -34,49 +37,23 @@ export function panelKeys(e: React.KeyboardEvent<HTMLElement>, panel: HTMLElemen
   }
 }
 
-function Badges({ it, lockPill, count }: { it: NavItem; lockPill: boolean; count?: number }) {
-  return <>
-    {it.model && <ModelMark />}
-    {it.gold && lockPill && <span className="flh-pill flh-pill-gold" title="Gold plan">GOLD</span>}
-    {isNew(it) && <span className="flh-pill flh-pill-new">NEW</span>}
-    {!!count && count > 0 && <span className="flh-count" aria-label={`${count} new`}>{count > 99 ? "99+" : count}</span>}
-  </>;
-}
-
-/** One row: a real link (middle-click and "open in a new tab" work), aria-current on the current page's row. */
-export function MenuRow({ it, current, onFoot, onPick, count }: { it: NavItem; current: boolean; onFoot: (f: Foot) => void; onPick: () => void; count?: number }) {
-  const { lockPill } = useMenuReader();
-  const foot = () => onFoot({ label: it.label, sub: it.sub });
-  return <Link to={it.to} role="menuitem" className={"flh-i" + (current ? " is-cur" : "")} aria-current={current ? "page" : undefined} onMouseEnter={foot} onFocus={foot}
-    onClick={(e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) onPick(); }}>
-    <span className="flh-it" aria-hidden="true"><HIcon name={it.icon} size={16} /></span>
-    <span className="flh-il">{it.label}<Badges it={it} lockPill={lockPill} count={count} /></span>
-    <span className="flh-sr">{it.sub}</span>
-  </Link>;
-}
-
-function Group({ g, id, here, counts, onFoot, onPick }: { g: HeaderGroup; id: string; here: string | null; counts: Record<string, number>; onFoot: (f: Foot) => void; onPick: () => void }) {
+/** One group: its heading (left out where the menu's own name says it) and its rows, each with the few words that say what the page is for. */
+function Group({ g, title = g.title, id, here, counts, onPick }: { g: HeaderGroup; /** a heading for a group the menu's own name says, when another column stands beside it */ title?: string; id: string; here: string | null; counts: Record<string, number>; onPick: () => void }) {
   const { shown } = useMenuReader();
   const items = g.items.filter(shown);
   if (!items.length) return null;
-  const hid = g.title ? id : undefined;
-  return <div className={"flh-grp" + (g.highlight ? " is-hl" : "")} role="group" aria-labelledby={hid} aria-label={g.title ? undefined : "Dashboard"}>
-    {g.title && <span role="none" id={hid} className="flh-gt">{g.title}{g.badge && <span className="flh-move">{g.badge}</span>}</span>}
-    {items.map((it) => <MenuRow key={it.label} it={it} current={here === it.to && it.label !== "Mutual Fund Score"} onFoot={onFoot} onPick={onPick} count={counts[it.to]} />)}
+  return <div className="flh-grp" role="group" aria-labelledby={title ? id : undefined}>
+    {title && <span role="none" id={id} className="flh-gt">{title}</span>}
+    {items.map((it) => <Row key={it.label} it={it} big role="menuitem" current={here === it.to && it.label !== "Mutual Fund Score"} count={counts[it.to]} onPick={onPick} pin={it.label !== "Mutual Fund Score"} />)}
   </div>;
 }
 
-/** The Plans menu's rows: a 10 px dot in the plan's colour, the member's own plan highlighted with YOUR PLAN, the price at the right with prices on. */
-function PlanRowLink({ r, info, mine, onFoot, onPick }: { r: PlanRow; info: PlansInfo; mine: boolean; onFoot: (f: Foot) => void; onPick: () => void }) {
-  const sub = planLine(r, info), meta = planMeta(r);
-  const foot = () => onFoot({ label: r.name, sub });
-  return <Link to="/plans" role="menuitem" className={"flh-i" + (mine ? " is-mine" : "")} onMouseEnter={foot} onFocus={foot} onClick={onPick} data-plan={r.key}>
-    <span className="flh-it" aria-hidden="true"><span className="flh-dot" data-plan={r.key} /></span>
-    <span className="flh-il">{r.name}{mine && <span className="flh-pill flh-pill-new">YOUR PLAN</span>}</span>
-    {meta && <span className="flh-meta">{meta}</span>}
-    <span className="flh-sr">{sub}</span>
-  </Link>;
-}
+/** A plan's row: its icon, its name, the reader's own plan named, the price at the right once prices are on; what it opens is behind the (i). */
+const PlanLine = ({ r, info, mine, onPick }: { r: PlanRow; info: PlansInfo; mine: boolean; onPick: () => void }) => {
+  const meta = planMeta(r);
+  return <Row it={{ to: "/plans", label: r.name, sub: planLine(r, info), icon: "crown" }} big role="menuitem" pin={false} current={mine} onPick={onPick} icon={<PlanIcon plan={r.key} />}
+    tail={<>{mine && <em className="nv-t is-new">Your plan</em>}{meta && <em className="nv-t">{meta}</em>}</>} />;
+};
 
 export const CHOOSE: NavItem[] = [
   // task #553: the tool total is the plan data's (PLANS.n), never a typed number; until the data is in, the line names no number
@@ -93,54 +70,59 @@ export function usePlans(on: boolean): PlansInfo | null {
   return info;
 }
 
-function PlansCols({ here, myPlan, onFoot, onPick }: { here: string | null; myPlan: PlanKey | null; onFoot: (f: Foot) => void; onPick: () => void }) {
+function PlansCols({ here, myPlan, onPick }: { here: string | null; myPlan: PlanKey | null; onPick: () => void }) {
   const info = usePlans(true);
   const col = (title: string, id: string, rows: PlanRow[]) => <div className="flh-col"><div className="flh-grp" role="group" aria-labelledby={id}>
     <span role="none" id={id} className="flh-gt">{title}</span>
-    {info ? rows.map((r) => <PlanRowLink key={r.key} r={r} info={info} mine={myPlan === r.key} onFoot={onFoot} onPick={onPick} />) : <span className="flh-wait" role="none">Loading the plans…</span>}
+    {info ? rows.map((r) => <PlanLine key={r.key} r={r} info={info} mine={myPlan === r.key} onPick={onPick} />) : <span className="flh-wait" role="none">Loading the plans…</span>}
   </div></div>;
   return <>
-    {col("Standard plans", "flh-g-std", info?.standard ?? [])}
+    {col("Full plans", "flh-g-std", info?.standard ?? [])}
     {col("Plans for one need", "flh-g-one", info?.oneNeed ?? [])}
     <div className="flh-col"><div className="flh-grp" role="group" aria-labelledby="flh-g-choose"><span role="none" id="flh-g-choose" className="flh-gt">Choose a plan</span>
-      {chooseRows(info).map((c) => <MenuRow key={c.label} it={c} current={(c.label === "Compare all plans" && here === "/plans") || (c.label === "FAQs" && here === "/faq")} onFoot={onFoot} onPick={onPick} />)}
+      {chooseRows(info).map((c) => <Row key={c.label} it={c} big role="menuitem" pin={false} current={(c.label === "Compare all plans" && here === "/plans") || (c.label === "FAQs" && here === "/faq")} onPick={onPick} />)}
     </div></div>
   </>;
 }
 
-/** The panel: kept inside the window (12 px from each edge) when its json placement would cross it. */
-export function MenuPanel({ m, btn, here, counts, onPick, onKeys, myPlan }: { m: Menu; btn: HTMLElement | null; here: string | null; counts: Record<string, number>; onPick: () => void;
-  onKeys: (e: React.KeyboardEvent<HTMLDivElement>) => void; myPlan: PlanKey | null }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [place, setPlace] = useState<{ left: number; width: number } | null>(null);
-  const [foot, setFoot] = useState<Foot>(null);
-  useLayoutEffect(() => {
-    const wrap = btn?.parentElement;
-    if (!wrap) return;
-    const r = wrap.getBoundingClientRect(), vw = document.documentElement.clientWidth || innerWidth;
-    const width = Math.min(m.width, vw - 24);
-    const left = Math.max(12, Math.min(r.left + m.left, vw - 12 - width));
-    setPlace({ left: left - r.left, width });
-  }, [btn, m]);
-  const own = m.cols.flat().some((g) => g.items.some((it) => it.model));
-  const line = m.plans ? plansLine() : m.line;
-  const shownFoot = foot ?? { label: m.label, sub: line };
-  return <div ref={box} className="flh-pnl" data-menu={m.id} style={place ? { left: place.left, width: place.width } : { visibility: "hidden", width: m.width }} onKeyDown={onKeys}
-    onMouseLeave={() => setFoot(null)}>
-    <div className="flh-cols" role="menu" aria-label={m.label} style={{ gridTemplateColumns: `repeat(${m.plans ? 3 : m.cols.length}, minmax(0, 1fr))` }}>
-      {m.plans ? <PlansCols here={here} myPlan={myPlan} onFoot={setFoot} onPick={onPick} />
-        : m.cols.map((gs, ci) => <div className="flh-col" key={ci}>{gs.map((g, gi) => <Group key={gi} g={g} id={`flh-g-${m.id}-${ci}-${gi}`} here={here} counts={counts} onFoot={setFoot} onPick={onPick} />)}</div>)}
-    </div>
-    <div className="flh-foot">
-      <p aria-live="off"><strong>{shownFoot.label}:</strong> {shownFoot.sub}</p>
-      {own && <span className="flh-own-key"><ModelMark label={false} />{OWN_MODEL_LABEL}</span>}
-      {m.movedOut && <MovedOut />}
-    </div>
+/** Research: open a company without leaving the menu: the search, then the companies opened last on this device (not the one on screen). */
+function OpenCompany({ onPick }: { onPick: () => void }) {
+  const { pathname } = useLocation();
+  const [list] = useState(() => visits.get().filter((v) => v.k === "stock" && v.name));
+  return <div className="flh-recent" role="group" aria-labelledby="flh-g-recent">
+    <span role="none" id="flh-g-recent" className="flh-gt">Open a company</span>
+    <div className="flh-rl"><button type="button" className="flh-b" role="menuitem" onClick={() => { onPick(); openSearch("all"); }}><PageIcon to="#search" />Search by name</button>
+      {list.filter((v) => pathname !== "/stocks/" + v.id).slice(0, 3).map((v) => <Link key={v.id} to={"/stocks/" + encodeURIComponent(v.id)} role="menuitem" onClick={onPick}>{v.name}</Link>)}</div>
   </div>;
 }
 
-/** Markets' footer button (screenshot 08): opens Research, where the two sector pages now sit. */
-export const OPEN_RESEARCH = "finlit:hdr-open-research";
-function MovedOut() {
-  return <button type="button" className="flh-b flh-moved" onClick={() => dispatchEvent(new Event(OPEN_RESEARCH))}>Sector Pulse and Sector Rotation are now in Research →</button>;
+/** The room each menu's panel takes: its width, kept 12 px inside the window, and its left edge from its button. */
+export function panelPlace(m: Pick<Menu, "width" | "left">, btn: HTMLElement, home: HTMLElement) {
+  const r = btn.getBoundingClientRect(), h = home.getBoundingClientRect(), vw = document.documentElement.clientWidth || innerWidth, width = Math.min(m.width, vw - 24);
+  return { left: Math.round(Math.max(12, Math.min(r.left + m.left, vw - 12 - width))) - h.left, width };   // on a whole pixel, so the icons stay sharp
+}
+
+/** What a menu holds: its columns, its pins or its way to a company, and one short line of marks where the reader needs them. */
+export function MenuBody({ m, here, counts, onPick, onKeys, myPlan }: { m: Menu; here: string | null; counts: Record<string, number>; onPick: () => void;
+  onKeys: (e: React.KeyboardEvent<HTMLDivElement>) => void; myPlan: PlanKey | null }) {
+  const { member, lockPill } = useMenuReader();
+  const { pins } = usePins();
+  const pinned = m.id === "mine" ? pins.map((to) => (to === DASHBOARD.to ? DASHBOARD : PAGES.find((p) => p.to === to))).filter((x): x is NavItem => !!x) : [];
+  const items = m.cols.flat().flatMap((g) => g.items), own = items.some((it) => it.model), gold = lockPill && items.some((it) => it.gold);
+  return <div className="flh-pnl" data-menu={m.id} onKeyDown={onKeys}>
+    <div className="flh-cols" role="menu" aria-label={m.label} data-cols={m.plans ? 3 : m.cols.length + (pinned.length ? 1 : 0)}>
+      {m.plans ? <PlansCols here={here} myPlan={myPlan} onPick={onPick} />
+        : m.cols.map((gs, ci) => <div className="flh-col" key={ci}>{gs.map((g, gi) => <Group key={gi} g={g} title={pinned.length ? g.title ?? "Your pages" : g.title} id={`flh-g-${m.id}-${ci}-${gi}`} here={here} counts={counts} onPick={onPick} />)}</div>)}
+      {m.id === "research" && <OpenCompany onPick={onPick} />}
+      {pinned.length > 0 && <div className="flh-col is-pins"><div className="flh-grp" role="group" aria-labelledby="flh-g-pins"><span role="none" id="flh-g-pins" className="flh-gt">Pinned</span>
+        {pinned.map((it) => <Row key={"pin:" + it.to} it={it} big role="menuitem" current={false} onPick={onPick} />)}</div></div>}
+    </div>
+    {m.id === "mine" && !member ? <div className="flh-foot is-in"><Link to="/login?mode=signup" className="flh-btn flh-free" onClick={onPick}>Start free</Link><Link to="/login" className="flh-fl" onClick={onPick}>Sign in</Link></div>
+      : (gold || m.movedOut) && <div className="flh-foot">
+        {own && gold && <span className="flh-own-key"><ModelMark label={false} />{OWN_MODEL_LABEL}</span>}
+        {gold && <span className="flh-own-key"><Crown />Gold plan</span>}
+        {gold && <Link to="/plans" className="flh-fl" onClick={onPick}>See the plans</Link>}
+        {m.movedOut && <span className="flh-also">Also see <Link to="/sectors" className="flh-fl" onClick={onPick}>Sector Pulse</Link><Link to="/sectors/rotation" className="flh-fl" onClick={onPick}>Sector Rotation</Link></span>}
+      </div>}
+  </div>;
 }

@@ -141,6 +141,8 @@ const EXEMPT: Record<string, string> = {
 delete EXEMPT["pages/Fundamentals.tsx.exempt"];
 // task #727: News & filings is the team's pack (newsFilings/): its drawings are icons and small bars with their figures written beside them
 // task #752: the News & filings page of the new pack: its drawings are small marks with their figures beside them, each tick and square a button
+EXEMPT["components/nav/Row.tsx"] = "icons only: the small gold crown beside a page the Gold plan opens, in every menu (26 Dec 2026); no chart";
+EXEMPT["components/nav/pageIcons.tsx"] = "icons only: the menus' icon family, one drawing per page, section and plan (26 Dec 2026); no chart";
 EXEMPT["newsFilings/NewsFilingsPage.tsx"] = "the tone tape (one 2 px tick per filing, each a button that opens it, its counts in the chips above), the Filing pulse (a grid of buttons, each square's count in its label and tooltip) and the reader's three-step tone gauge (task #752); no chart to enlarge";
 EXEMPT["components/CompareBar.tsx"] = "only the cross icon of the button that takes a company out of the comparison (task #660, P4), no chart";
 EXEMPT["newsFilings/DealsDesk.tsx"] = "the search magnifier (task #727); the bought / sold bars and the value bars sit beside their written figures in the pack's cards and table";

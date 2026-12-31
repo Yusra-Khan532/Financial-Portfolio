@@ -12,6 +12,7 @@ import { AppShell } from "./AppShell";
 import { MENU, isHere } from "../lib/nav";
 import { ALL_PAGES_KEY, sectionOf } from "../lib/navMenu";
 
+vi.mock("../lib/auth", () => { const auth = () => ({ user: null, isAdmin: false, plan: "basic", planKey: "free" }); return { useAuth: auth, useAuthMaybe: auth }; });   // 26 Dec 2026: a row's crown and pin follow the reader's plan
 vi.mock("../lib/alerts", () => ({ useAlerts: () => ({ alerts: [] }), useNotices: () => ({ unread: 0 }) }));
 
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); });
@@ -44,7 +45,7 @@ describe("task #411 bug 2: one current page in the menu on the sector pages", ()
     localStorage.setItem(ALL_PAGES_KEY, "closed");
     render(<MemoryRouter initialEntries={["/sectors/rotation"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
     fireEvent.click(screen.getByRole("button", { name: "Sectors" }));   // task #553: the sector pages have their own group
-    expect([...document.querySelectorAll('.nv-fly a[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Sector Rotation"]);
+    expect([...document.querySelectorAll('.nv-fly a[aria-current="page"]')].map((a) => a.querySelector(".nv-row-t")!.textContent)).toEqual(["Sector Rotation"]);
   });
   it("the header's menus (lib/nav isHere) agree", () => {
     const items = MENU.flatMap((g) => g.items);

@@ -5,6 +5,7 @@ import { useAuth } from "../lib/auth";
 import { noticeLabels, timeAgo, useAlerts, useBrowserNotify, useNotices, type Notice } from "../lib/alerts";
 import { useUniverse } from "../lib/screener";
 import { DEMO } from "../lib/demo";
+import { PageIcon } from "./nav/pageIcons";
 import "../styles/toast660.css";   // task #660 (37-1): on a phone the new-notice card sits under the header, not mid-page
 
 /** Demo only: puts a few sample alerts and a notification in place so the bell and the alerts page have something to show. */
@@ -31,7 +32,7 @@ export function NotificationBell() {
     <div className="nt" ref={box}>
       {/* task #553 (HEADER-SPEC "Notifications"): the header's 40 x 40 bordered tile; the red count badge reads "9+" above 9; the label names the count */}
       <button type="button" className="flh-b flh-tile nt-btn" onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open} aria-label={bellLabel(unread)}>
-        <Icon name="bell" size={20} />
+        <PageIcon to="/alerts" />
         {unread > 0 && <span className="flh-badge" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
       </button>
       {open && (
