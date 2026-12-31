@@ -442,12 +442,13 @@ async def test_the_public_route_behind_the_desk_switch(app, anon):  # noqa: F811
         rid = await conn.fetchval("SELECT id FROM news_items WHERE source_id = 'rbi-press' ORDER BY published_at DESC LIMIT 1")
         await conn.execute("UPDATE news_items SET summary = 'The Reserve Bank of India asked for comments on a draft framework for bank bonds.', "
                            "summary_label = 'AI-assisted · Not reviewed' WHERE id = $1", rid)
-        # the route shows the last 30 days by the real clock, so the recorded days move with it (from 31 Dec 2026 the 7 Dec recordings aged out of the list)
-        real = datetime.now(timezone.utc)
-        await conn.execute("UPDATE news_items SET published_at = greatest(published_at + $1::interval, $2)", real - NOW, real - timedelta(days=20))
+        # The route lists the last 30 days by the real clock: the recorded items are moved by whole days to end today, so the test does not go red once
+        # the fixtures of 7 Dec 2026 are 30 days old (it did on 31 Dec 2026, on every branch). The hours of a day stay as recorded.
+        moved = timedelta(days=(datetime.now(timezone.utc) - NOW).days)
+        await conn.execute("UPDATE news_items SET published_at = GREATEST(published_at, $1) + $2", NOW - timedelta(days=20), moved)
         await conn.execute("INSERT INTO news_items (source_id, dedup_hash, dedup_key, url, title, title_simhash, published_at, kind, tip_flag, tip_reason) "
                            "VALUES ('prnewswire', $1, 'tip', 'https://www.prnewswire.com/t', 'Buy XYZ; target of Rs 2100', 0, $2, 'press-release', true, 'buy')",
-                           wire.digest("tip"), real)
+                           wire.digest("tip"), NOW + moved)
     await wire.new_generation(store)
     closed = await anon.get("/api/world/wire")                               # the desk is closed to visitors (Part 6: 403 desk_closed, like Part 9)
     assert closed.status_code == 403 and closed.json()["detail"]["status"] == "desk_closed"
