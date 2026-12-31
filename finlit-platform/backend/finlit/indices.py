@@ -272,14 +272,22 @@ def dhan_window(now: Optional[datetime] = None) -> bool:
     return t.weekday() < 5 and SESSION[0] <= t.time() <= (dtime(15, 40))
 
 
-CLOSING_UNTIL = dtime(23, 0)     # a closing reading that failed at 15:30-15:40 is tried again until then
+# Since 7 Dec 2026 the official close of the F&O shares comes from a closing auction (15:30 to 15:40, matched by 15:45; task #960): a level read before 15:50
+# can be from before its result, so it is never kept as the day's closing level
+FINAL_FROM = dtime(15, 50)
+CLOSING_UNTIL = dtime(23, 0)     # a closing reading that is still missing is tried again until then
+
+
+def is_close_reading(q: Dict[str, dict], now: datetime) -> bool:
+    """Are these levels, read now, the day's closing ones? Only once the closing auction is over. Pure."""
+    return bool(q) and now.astimezone(IST).time() >= FINAL_FROM
 
 
 def closing_due(dh: Optional[Dict[str, Any]], now: datetime) -> bool:
     """Task #660 (O1): the day's closing levels are still to be read: it is a weekday evening and the saved copy holds no closing reading of today
-    (Dhan did not answer, or nobody opened the site, between 15:30 and 15:40). A day the exchange is shut asks nothing."""
+    (read from FINAL_FROM on, once the closing auction is over). A day the exchange is shut asks nothing."""
     t, day = now.astimezone(IST), now.astimezone(IST).date().isoformat()
-    return (t.weekday() < 5 and dtime(15, 40) < t.time() <= CLOSING_UNTIL and (dh or {}).get("closed") != day
+    return (t.weekday() < 5 and FINAL_FROM <= t.time() <= CLOSING_UNTIL and (dh or {}).get("closed") != day
             and ((dh or {}).get("final") or {}).get("d") != day)
 
 
@@ -692,7 +700,7 @@ async def _fetch_dhan(app) -> Dict[str, Any]:
         return {**out, "error": type(e).__name__}
     out["q"] = readings(got, m["ids"], m["probe"], feed, prev, now)
     p = to_quote(got.get(("NSE_EQ", str(m["probe"]))) or {}) if m["probe"] else {}
-    if out["q"] and now.time() >= SESSION[1]:
+    if is_close_reading(out["q"], now):
         out["final"] = {"d": out["t"][:10], "q": out["q"]}
     if not out["q"] and p.get("asOf") and p["asOf"][:10] < out["t"][:10] and now.time() >= dtime(9, 30):
         out["closed"] = out["t"][:10]                                 # nothing traded by 09:30: a weekday holiday
@@ -771,7 +779,7 @@ async def indices(request: Request) -> Response:
                 dh = read_saved(raw)["v"] if raw else None
             except Exception:
                 dh = None
-            if closing_due(dh, datetime.now(IST)):                    # O1: the closing levels were not read in the ten minutes after the bell
+            if closing_due(dh, datetime.now(IST)):                    # O1: the closing levels are not read yet
                 dh = await _cached(app, DHAN_KEY, DHAN_FRESH, lambda: _fetch_dhan(app), wait=False)
     return Response(json.dumps({**overlay(data, dh, datetime.now(IST)), "marketOpen": session_open()}), media_type="application/json",
                     headers={"Cache-Control": "public, max-age=30"})

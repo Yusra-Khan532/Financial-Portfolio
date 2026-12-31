@@ -27,12 +27,21 @@ def switch(monkeypatch):
 
 @pytest.mark.parametrize("q,p", [
     ("How is the People's Bank of China easing policy, and what tools does it use?", SFB),
-    ("How do Chinese steel exports affect Indian steel prices and companies?", STEEL),
 ])
 async def test_a_lead_that_does_not_name_the_subject_asked_about_gives_the_honest_reply(switch, q, p):
     got = await ladder.no_model(GW([p]), q, intro=ladder.DATA_INTRO_NO_MODEL)
     assert p["text"] not in got["text"], got["text"]
     assert got["rung"] == "have" and pages_on_subject(got, q)                # the honest reply, its pages on the subject only
+
+
+async def test_the_pack_s_own_faq_answers_where_the_search_line_is_off_the_subject(switch):
+    # #2900 (the coordinator's H1 rule): the Learn pack holds an FAQ written for this very question, so it answers in place of the
+    # off-subject search line; the invented line is never shown
+    q = "How do Chinese steel exports affect Indian steel prices and companies?"
+    got = await ladder.no_model(GW([STEEL]), q, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert STEEL["text"] not in got["text"], got["text"]
+    assert got["rung"] == "data" and got["text"].startswith("Cheap Chinese steel exports pull down world steel prices")
+    assert "› Questions people ask › How do Chinese steel exports affect Indian steel prices and companies?" in got["text"]
 
 
 async def test_a_line_naming_the_subject_leads_and_the_one_that_does_not_goes(switch):
@@ -85,14 +94,27 @@ TAXED = piece("Fund taxation", "How funds are taxed", "Debt fund gains are taxed
               "finlitventures.com/learn/economy/fund-tax#tax")
 
 
-async def test_an_asked_tax_that_no_line_speaks_of_gives_the_honest_reply(switch):
+@pytest.fixture
+def no_tax_row(monkeypatch):
+    """The Learn pack as it was before AI-CONTENT's batch 17 (#2912) added "How are mutual funds taxed?": these two tests read the lines
+    given, with no row of the pack on the asked tax."""
+    held = ladder._pack_faqs()
+    monkeypatch.setattr(ladder, "_pack_faqs", lambda: tuple(f for f in held if f[3] != "How are mutual funds taxed?"))
+
+
+async def test_an_asked_tax_that_no_line_speaks_of_gives_the_honest_reply(switch, no_tax_row):
     got = await ladder.no_model(GW([FLOWS]), TAXQ, intro=ladder.DATA_INTRO_NO_MODEL)
     assert FLOWS["text"] not in got["text"] and got["rung"] == "have" and pages_on_subject(got, TAXQ)
 
 
-async def test_a_line_on_the_asked_tax_is_answered_as_before(switch):
+async def test_a_line_on_the_asked_tax_is_answered_as_before(switch, no_tax_row):
     got = await ladder.no_model(GW([TAXED]), TAXQ, intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data" and "taxed at 12.5%" in got["text"]
+
+
+async def test_with_the_pack_s_own_row_on_the_tax_that_row_answers(switch):
+    got = await ladder.no_model(GW([FLOWS]), TAXQ, intro=ladder.DATA_INTRO_NO_MODEL)    # batch 17's "How are mutual funds taxed?" (#2912)
+    assert FLOWS["text"] not in got["text"] and got["rung"] == "data" and "Mutual fund gains are taxed when units are redeemed" in got["text"]
 
 
 @pytest.mark.parametrize("q, key", [

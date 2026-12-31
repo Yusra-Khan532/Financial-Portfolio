@@ -1,0 +1,111 @@
+# Gap list for AI-CONTENT (29 Dec 2026): of the 405 spent questions, the 174 that no held row answers, less 8 a data card answers; this file holds the 105 on investing, money and the economy.
+# Source: docs/finlit-ai/measured/spent-405-labelled-29dec.txt. Labelled by reading; split by topic by keyword, so a few may belong to the other list.
+
+## Rows wanted (60)
+What is the current account deficit and why does it matter for the rupee?
+what if i lose my demat account password
+Can the bank seize my house if I default on the loan?
+What is the scheme information document?
+How does the fund manager decide what to buy?
+What is the expense ratio cap set by SEBI?
+What is the difference between CRR and SLR?
+Why did gold prices rise in 2026?
+Is it better to prepay a home loan or invest?
+What is the outlook for Indian IT services?
+How does UPI make money?
+What is the maximum expense ratio a mutual fund can charge?
+When does the stock market close on Muhurat day?
+What is the 52-week high of the stock?
+Why is gold rising?
+What did the RBI say about growth?
+How is a debenture different from a bond?
+Why does the rupee fall?
+Why did crude oil fall?
+What is GST on gold?
+How do interest rates affect bank shares?
+Is this fund good?
+What is an ETF and how is it different from an index fund?
+What is a multibagger?
+What happens at a stock exchange when trading is halted?
+What is a debenture and how is it different from a bond?
+Why did the rupee fall?
+How are silver prices doing?
+Should I sell my shares before the Budget?
+What is a small-cap fund?
+Is a low P/B ratio good?
+What is India's trade deficit?
+What is an NFO?
+What are the risks of investing in bonds?
+How long does it take to settle a share trade?
+How is copper doing?
+Why is the market falling?
+What is the SEBI limit on intraday leverage?
+How long should I hold a mutual fund?
+What is India's fiscal deficit?
+What is the CRR and why does the RBI use it?
+What is the difference between a stock and a bond?
+Is the Nifty overvalued?
+What did the RBI decide in its last meeting?
+Is it a bad time for IT stocks?
+Why is the rupee falling?
+Which countries does India import oil from?
+What is the difference between CAGR and absolute return?
+What is a circuit filter and who sets it?
+which state has the biggest economy in india
+is it a good time to buy gold
+how do i know my broker is genuine
+what makes the rupee weak
+can foreigners buy indian shares
+what happens to my fund when interest rates go up
+can i sell my shares on a holiday
+why is the nifty falling
+what is the fiscal deficit and should i worry about it
+how are etfs different from mutual funds
+what is a multicap fund
+
+## Figures: a data card or page may answer these; check before writing a row (45)
+How big is India's current account deficit?
+What is the repo rate now and when is the next RBI meeting?
+How much tax do I pay on gold ETFs?
+What is India VIX now?
+How has the Nifty done over the last 5 years?
+What is India's fiscal deficit target for this year?
+How many UPI payments happen every month?
+What is the life insurance premium collected in India this year?
+How expensive is Nifty IT right now?
+What is the India VIX today?
+What growth does the RBI expect this year?
+How is the primary market doing this year?
+What is the 10-year government bond yield in India?
+What is the rupee at against the dollar?
+What is the total AUM of Indian mutual funds?
+How much gold does India import?
+How has gold done over the last year?
+What is rural inflation right now?
+How big is India's economy?
+How much have foreign investors sold this month?
+What is the fiscal deficit target this year?
+What is India's forex reserve?
+What is the savings rate in India?
+What is the PMI now?
+What is the inflation rate in India at present?
+What is the services PMI?
+How much did FIIs buy last month?
+What is GDP per capita of India?
+What is the inflation in Tamil Nadu?
+How many mutual fund houses are there in India?
+What are oil prices now?
+How many people invest in shares in India?
+What is the price of gold per gram?
+How much did gold rise this year?
+What are FII flows this month?
+What is the 10-year bond yield now?
+What is Tamil Nadu's GDP growth?
+What is India's unemployment rate?
+What did inflation do last month?
+How big is India's pharma export business?
+What is India's GDP per person?
+are foreign investors buying or selling indian shares these days
+what is oil price today and why does it matter to india
+what is inflation right now
+how much gold does the rbi have

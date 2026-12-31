@@ -40,7 +40,7 @@ ROWS = [
     ("CMD-15", "B85", "What is the outlook for lithium and other battery metals?", "Battery-metal prices turn on how fast electric-car and grid-storage demand grows"),
     ("CTY-EM-04", "B58", "How do Gulf economies' sovereign wealth funds invest in India and abroad?", "Gulf sovereign wealth funds invest in India as direct investors"),
     ("TRD-22", "B93", "What is the short-selling and pledge-margin framework in India?", "SEBI permits short selling by all classes of investor"),
-    ("TRD-23", "B94", "How do US options and futures trading hours and settlement differ from India's?", "9:15 to 15:30 IST"),
+    ("TRD-23", "B94", "How do US options and futures trading hours and settlement differ from India's?", "9:15 am to 3:45 pm IST"),   # the rule changed: SEBI circular of 15 Oct 2026, from 7 Dec 2026
     ("CMD-20", "B85", "Why did India restrict sugar and rice exports?", "Sugar exports have been prohibited since 13 May 2026"),
 ]
 FACTS = {

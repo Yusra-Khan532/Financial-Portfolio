@@ -299,6 +299,13 @@ describe("#926: movement", () => {
     expect(css).toContain('[data-rg~="g37"][data-rg]');
     expect(read("src/landing/golive.js")).toContain("b.setAttribute('data-rg','g37')");
   });
+  it("those two buttons look like the site's outlined ones on either card, not the browser's grey the pack had recorded (the founder, 26 Dec 2026)", () => {
+    const views = read("src/landing/r926/views.css");
+    expect(views).toMatch(/html\.lp926\[data-theme\] body main \.hpz \.nx-more \{ color: var\(--l926-more\) !important; background: transparent !important; border-color: var\(--l926-more-line\) !important; \}/);
+    // the card wears the other theme's look: dark words on the dark page's light card, light words on the light page's dark card
+    expect(views).toMatch(/\[data-theme="dark"\] \.nx-more \{\s*--l926-more: #1C1A15;/);
+    expect(views).toMatch(/\[data-theme="light"\] \.nx-more \{\s*--l926-more: #F8F7F3;/);
+  });
   it("no mask fades the edges of the problem graphic", () => {
     const masks: string[] = [];
     for (const f of ["src/landing/r926/landing.css", "src/landing/r926/views.css"]) for (const r of rulesOf(f)) if (/#problem|\.l9-(vh|rr|wall)|\.rr-mv|\.rc-mv/.test(r.selector)) r.walkDecls(/^(-webkit-)?mask(-image)?$/, (d) => { if (d.value !== "none") masks.push(`${r.selector} { ${d.value} }`); });
