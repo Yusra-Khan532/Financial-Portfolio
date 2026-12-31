@@ -110,6 +110,26 @@ def _fell(one: Any, line: str) -> bool:
     return len(v) == 2 and v[0] < v[1]
 
 
+_ONE_OF = re.compile(r"\b(?:such as|including|like|among them|for example|most exposed\b.*:)\s[^;:.]*$", re.I)
+
+
+def _acts(s: Dict[str, Any], names: Sequence[str], key: str) -> bool:
+    """Whether a report's sentence tells of the asked measure at one of these companies: the company opens it, or stands in the very clause that
+    speaks of the measure as more than one of a list ("heavy borrowers such as X are exposed to the cost of debt" says nothing of X's borrowings)."""
+    t = s["text"]
+    if _REASON.match(t) or s["section"] == "cos":          # the company's own part of the report
+        return True
+    firsts = [re.escape(n.split()[0]) for n in names]
+    if any(re.match(rf"{n}\b", t) for n in firsts):
+        return True
+    if any(re.search(rf"\b{n}\b.*\b(?:their|whose|its)\b[^;:.]{{0,30}}?{_KEY[key].pattern}", t, re.I) for n in firsts):          # "makers such as X ...; their margins are thin"
+        return True
+    for clause in re.split(r"[;:]\s|, (?=and |but |while |which )", t):
+        if _KEY[key].search(clause) and any(not _ONE_OF.search(clause[:m.start()]) for n in firsts for m in re.finditer(rf"\b{n}\b", clause)):
+            return True
+    return False
+
+
 def _behind(who: Sequence[Dict[str, Any]], key: str, ends: Sequence[str], why: bool) -> List[Dict[str, Any]]:
     """What the industry reports say of this measure at these companies: sentences that go beyond the figure itself, none of an older quarter."""
     now = {W.quarter_name(e) for e in ends}
@@ -120,6 +140,7 @@ def _behind(who: Sequence[Dict[str, Any]], key: str, ends: Sequence[str], why: b
             if _KEY[key].search(s["text"]) and _LOWHIGH.search(s["text"]) and not _NOT.search(s["text"]) and not (key == "margin" and len(re.findall(r"\d%", s["text"])) > 1 and any(t in s["text"] for t in taxed)) and len(re.findall(r"\bFY\d\d\b", s["text"])) < 3 and (not s["quarters"] or s["quarters"][-1] in now) and s["text"] not in {h["text"] for h in held}:
                 held.append(s)
     names = [w.get("short") or w["name"] for w in who]
+    held = [s for s in held if _acts(s, names, key)]
 
     def rank(s: Dict[str, Any]) -> Tuple[Any, ...]:
         t = s["text"]
@@ -177,6 +198,30 @@ def _picture(ones: Sequence[_One], line: str, doc: F._Doc) -> Optional[Dict[str,
         title, note = f"{what} each quarter, {x_[0]} to {x_[-1]}", f"{note} {C._on_paper(paper)}"
     return {"kind": "chart", "form": "line", "unit": "pct", "title": title, "x": x_,
             "series": [{"name": o.short, "values": v} for o, v in zip(ones, lines)], "source": src, "note": note}
+
+
+def _once(ones: Sequence[_One], shared: Sequence[str]) -> str:
+    """"FY25's net profit held Rs 15,016 crore from a business sold or separated; without it, the net profit margin was 24.2%": said under a table
+    that shows a net margin, for each year a large one-off bent; '' when none did."""
+    out = []
+    for o in ones:
+        x = o.years
+        for e in shared if x is not None else ():
+            i, tag = o.ends.index(e), e[:4]
+            for key, v in F.large(x.q["rows"], i):                                                                # type: ignore[union-attr]
+                if (x.v("np", tag) or 0) <= 0 or (x.v("rev", tag) or 0) <= 0:                                    # type: ignore[union-attr]
+                    continue
+                size = x.size("disc" if key == "discontinued_profit" else "exc", tag)[1:-1]                       # type: ignore[union-attr]
+                whose = f"{F.whose(o.short)} {o.periods[i]}" if len(ones) > 1 else F.whose(o.periods[i])
+                said = f"{whose} net profit held {'a one-off gain of ' if v > 0 else 'a one-off loss of '}{{{o.letter}y.{size}}} from a business sold or separated" if key == "discontinued_profit" else \
+                    f"{whose} result held a one-off {'gain' if v > 0 else 'charge'} of {{{o.letter}y.{size}}} before tax"
+                own = x.v("npc", tag)                                                                             # type: ignore[union-attr]
+                if key == "discontinued_profit" and own is not None and own > 0:
+                    x.c("npc", tag), x.c("rev", tag)                                                              # type: ignore[union-attr]
+                    o.own.put(f"npmc.{tag}", D.derive("share", "net profit without discontinued operations as a share of revenue", [f"npc.{tag}", f"rev.{tag}"], o.own.cells, "pct", o.periods[i]))
+                    said += f"; without it, the net profit margin was {{{o.letter}y.npmc.{tag}}}"
+                out.append(said + ".")
+    return " ".join(out)
 
 
 def _said(o: _One, line: str) -> str:
@@ -259,6 +304,9 @@ def measure(who: Sequence[Dict[str, Any]], question: str) -> Optional[Dict[str, 
     what = {"opm": "Operating margin", "npm": "Net profit margin", "debt": "Borrowings"}[line]
     table = {"kind": "table", "title": f"{what}: " + (" and ".join(o.short for o in ones) if len(ones) < 3 else "the three") + (", by year and in the newest quarter" if key == "margin" else ", by year"),
              "columns": [{"key": "when", "label": "Period", "type": "text", "priority": 1}, *cols], "rows": rows}
+    bent = _once(ones, shared) if key == "margin" and (not two or line == "npm") else ""
+    if bent:                                               # a year with a large one-off in it is marked, as a quarter is
+        table["note"] = bent
     # line one
     behind = _behind(who, key, ends_q, bool(_WHY.search(question)))
     points: List[Dict[str, Any]] = []

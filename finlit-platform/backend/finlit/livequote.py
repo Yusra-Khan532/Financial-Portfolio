@@ -27,6 +27,14 @@ log = logging.getLogger(__name__)
 KEY = "live:quote"
 KEEP_S = 36 * 3600            # a day and a half: past a weekend's first morning the next run has written again
 FIELDS = ("price", "change", "changePct", "previousClose", "open", "high", "low", "volume", "upperCircuit", "lowerCircuit", "asOf")
+NEWEST_KEY = "live:quote:newest"   # 28 Dec 2026: the newest trade time any shared quote holds (freshness judges the live price by it in market hours)
+AHEAD_S = 60                  # a trade time more than this ahead of now is a bad stamp: never noted, and a held one reads as none (the coordinator)
+
+
+def _ahead(t: datetime, now: Optional[datetime] = None) -> bool:
+    """True for a time more than AHEAD_S after now (a time with no zone is read as UTC, as freshness.judge_quotes does)."""
+    t = t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    return (t - (now or datetime.now(timezone.utc))).total_seconds() > AHEAD_S
 
 
 def _when(q: Optional[dict]) -> Optional[datetime]:
@@ -68,7 +76,37 @@ async def save(redis: Any, quotes: Dict[str, dict]) -> int:
     if out:
         await redis.hset(KEY, mapping=out)
         await redis.expire(KEY, KEEP_S)
+        await _note_newest(redis, [quotes[s] for s in out])
     return len(out)
+
+
+async def _note_newest(redis: Any, written: Iterable[dict], now: Optional[datetime] = None) -> None:
+    """Keep NEWEST_KEY at the newest trade time written (never moved back). A time more than AHEAD_S ahead of now is never noted, and a held one is
+    replaced by the next good time: one bad stamp from the provider would otherwise make frozen prices read fresh for up to KEEP_S. Never raises:
+    freshness then reads the older figure, as before."""
+    try:
+        times = [t for t in (_when(q) for q in written) if t is not None and not _ahead(t, now)]
+        if not times:
+            return
+        new = max(times)
+        raw = await redis.get(NEWEST_KEY)
+        held = _when({"asOf": raw.decode() if isinstance(raw, bytes) else raw}) if raw else None
+        if held is not None and _ahead(held, now):
+            held = None
+        if held is None or (new.tzinfo is not None) == (held.tzinfo is not None) and new > held:
+            await redis.set(NEWEST_KEY, new.isoformat(), ex=KEEP_S)
+    except Exception:   # nosec B110 - a status figure only
+        log.warning("the newest shared quote time was not noted", exc_info=True)
+
+
+async def newest(redis: Any, now: Optional[datetime] = None) -> Optional[datetime]:
+    """The newest trade time a shared quote holds, or None (also for a held time more than AHEAD_S ahead of now: a bad stamp is never "fresh")."""
+    try:
+        raw = await redis.get(NEWEST_KEY)
+    except Exception:
+        return None
+    t = _when({"asOf": raw.decode() if isinstance(raw, bytes) else raw}) if raw else None
+    return None if t is None or _ahead(t, now) else t
 
 
 async def read(redis: Any, symbols: Optional[Iterable[str]] = None) -> Dict[str, dict]:
@@ -92,7 +130,25 @@ async def read(redis: Any, symbols: Optional[Iterable[str]] = None) -> Dict[str,
                 out[sym] = jsonx.loads(raw)
             except jsonx.JSONDecodeError:
                 continue
+    if out:       # task #935: over a bonus or split the change is left out here, once for every page that reads the latest prices
+        from .capmove import day_change
+        days = await action_days(redis)
+        for sym, q in out.items():
+            prev = q.get("previousClose")
+            if day_change(q, days.get(sym) or []).get("changeNote") and prev:
+                q["previousClose"] = prev      # kept here: it is how a reader knows that a price at a third of the old one is the same company (dhan.plausible)
     return out
+
+
+ACTIONS_KEY = "live:actions"       # {symbol: [record dates]} of the bonuses and splits announced (screener/listing.py writes it at each run)
+
+
+async def action_days(redis: Any) -> Dict[str, list]:
+    try:
+        return jsonx.loads(await redis.get(ACTIONS_KEY) or b"{}")
+    except Exception:
+        log.warning("the record dates of bonuses and splits could not be read", exc_info=True)
+        return {}
 
 
 def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
@@ -115,6 +171,10 @@ def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
     for k in ("upperCircuit", "lowerCircuit"):
         if live.get(k) is None:
             q.pop(k, None)
+    q.pop("changeNote", None)
+    capmove.day_change(q)
+    if live.get("changeNote") and (q.get("capHold") or {}).get("notice") is not False:       # left out by `read`, which knows record dates this report may not
+        q.update(change=None, changePct=None, previousClose=None, changeNote=q.get("changeNote") or live["changeNote"])
     return q
 
 

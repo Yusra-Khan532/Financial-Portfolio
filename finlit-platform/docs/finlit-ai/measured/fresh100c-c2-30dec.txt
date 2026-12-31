@@ -1,0 +1,104 @@
+# A third fresh 100 in C2's field (companies, accounts, sectors, derivatives), written 30 Dec 2026 before batch 27 was measured, then scored with
+# finlit/ask/meaning.py on an index rebuilt with batch 27 and AI-CONTENT's batch 24 (not batch 26), and read by hand.
+# Columns: n | question | best score | best row or Glossary term | reading. Right at 0.86 or more: 73 (5 borderline, named); wrong at 0.86 or more: 5; under 0.86: 23.
+
+1 | what does a company's balance sheet tell me | 0.991 | a:B100:How do I read a balance sheet? (0.991) | right
+2 | how do i know if a company can pay back its loans | 0.953 | a:B100:How do I check if a company is in debt trouble? (0.953) | right
+3 | why do companies borrow money | 0.887 | a:B78:Is a company with no debt always better? (0.887) | wrong: no-debt row, not why companies borrow
+4 | what is the difference between assets and liabilities | 0.929 | g:debt-to-assets-and-liabilities-to-assets:What is Debt to assets and liabilities to assets? (0.929) | right (borderline: debt to assets and liabilities to assets, near assets against liabilities)
+5 | what does it mean if a company has no debt | 0.867 | a:B78:Is a company with no debt always better? (0.867) | right
+6 | how do i see if profits are growing every year | 0.842 | a:B100:How do I check if a company is growing? (0.842) | under_0.86
+7 | what is a good roe for a share | 0.865 | a:B100:What is a good ROE? (0.865) | right
+8 | why do some companies have high margins | 0.834 | a:B100:Why do raw material prices change a company's margins? (0.834) | under_0.86
+9 | what does it mean when margins shrink | 0.812 | a:B100:Why do raw material prices change a company's margins? (0.812) | under_0.86
+10 | what is operating cash flow in simple words | 0.933 | g:operating-cash-flow-cfo:What is Operating cash flow (CFO)? (0.933) | right
+11 | why is cash flow different from profit | 0.942 | a:B100:What is the difference between profit and cash flow? (0.942) | right
+12 | what is capex and why does it matter | 0.904 | g:capital-expenditure-capex:What is Capital expenditure (capex)? (0.904) | right
+13 | how do i know if a company is spending too much | 0.894 | a:B100:How do I check if a company is in debt trouble? (0.894) | wrong: debt-trouble row, not spending too much
+14 | what is depreciation and why is it deducted | 0.917 | g:depreciation:What is Depreciation? (0.917) | right
+15 | what are other incomes in a company's results | 0.842 | g:other-income:What is Other income? (0.842) | under_0.86
+16 | why did a company's profit jump in one quarter | 0.887 | a:B100:Why do one-time gains matter when reading results? (0.887) | right (borderline: one-time gains, one cause of a profit jump)
+17 | what is an exceptional loss | 0.778 | g:profit-and-loss-statement-p-l:What is Profit and loss statement (P&L)? (0.778) | under_0.86
+18 | how do i read a profit and loss statement | 0.957 | a:B100:How do I read a profit and loss account? (0.957) | right
+19 | what does consolidated profit mean | 0.851 | g:consolidated-financial-statements:What is Consolidated financial statements? (0.851) | under_0.86
+20 | what is a subsidiary's profit share | 0.816 | g:dividend-payout-ratio:What is Dividend payout ratio? (0.816) | under_0.86
+21 | how do i know if a share is expensive | 0.956 | a:B77:How do I tell if a share is costly or cheap? (0.956) | right
+22 | what does a low pe mean | 0.854 | a:B100:What is a value trap? (0.854) | under_0.86
+23 | is a high pe always bad | 0.960 | a:B100:Is a high P/E bad? (0.960) | right
+24 | what is price to book ratio in simple words | 0.934 | a:B100:What is book value, and what is price-to-book? (0.934) | right
+25 | what is ev to ebitda used for | 0.950 | g:ev-ebitda:What is EV/EBITDA? (0.950) | right
+26 | what is dividend yield and how is it worked out | 0.926 | g:dividend-yield:What is Dividend yield? (0.926) | right
+27 | how much dividend does a company pay | 0.923 | a:B100:How often do Indian companies pay dividends? (0.923) | right (borderline: how often dividends come, near how much)
+28 | what is a dividend payout ratio | 0.998 | g:dividend-payout-ratio:What is Dividend payout ratio? (0.998) | right
+29 | why do share prices fall on the ex dividend date | 0.950 | a:B93:Why does a share price fall after a dividend? (0.950) | right
+30 | what is a bonus issue in simple words | 0.891 | g:bonus-issue:What is Bonus issue? (0.891) | right
+31 | what is a rights issue | 0.983 | g:rights-issue:What is Rights issue? (0.983) | right
+32 | why do companies split their shares | 0.986 | a:B93:Why does a company split its shares? (0.986) | right
+33 | what happens to my shares in a buyback | 0.903 | a:B93:What is a stock buyback, and why do companies do it? (0.903) | right
+34 | what is a promoter group | 0.880 | g:promoter:What is Promoter? (0.880) | right
+35 | why does promoter holding matter | 0.908 | g:promoter-holding-and-promoter-pledge:What is Promoter holding and promoter pledge? (0.908) | right
+36 | what does it mean if fiis are selling a share | 0.809 | g:fii-and-dii-flows:What is FII and DII flows? (0.809) | under_0.86
+37 | what is free float in a company | 0.907 | g:free-float:What is Free float? (0.907) | right
+38 | what is a block deal in shares | 0.898 | g:block-deal:What is Block deal? (0.898) | right
+39 | what is a related party deal | 0.891 | g:related-party-disclosure:What is Related-party disclosure? (0.891) | right
+40 | what are the signs of bad corporate governance | 0.925 | a:B46:What governance red flags matter most for Indian companies? (0.925) | right
+41 | why do independent directors resign | 0.792 | a:B46:How many independent directors must a listed company have? (0.792) | under_0.86
+42 | what does an auditor do for a company | 0.975 | a:B46:What does a company's auditor check, and can it catch fraud? (0.975) | right
+43 | what is a qualified audit report | 0.863 | g:qualified-opinion:What is Qualified opinion? (0.863) | right
+44 | what is a forensic audit of a company | 0.808 | a:B46:What does a company's auditor check, and can it catch fraud? (0.808) | under_0.86
+45 | what is insider trading | 0.910 | a:B44:What is a trading plan under the insider trading rules? (0.910) | right (borderline: the insider trading plan row, near what insider trading is)
+46 | what must a company tell the stock exchange | 0.927 | a:B44:What must a listed company disclose to the exchange, and how fast (LODR)? (0.927) | right
+47 | what is the trading window for insiders | 0.944 | a:B44:What are the insider trading rules, including the trading window? (0.944) | right
+48 | when do companies announce quarterly results | 0.945 | a:B100:How often do listed companies publish their results? (0.945) | right
+49 | what is the annual general meeting | 0.983 | a:B46:What is a company's annual general meeting for? (0.983) | right
+50 | what is a company's annual report | 0.918 | g:annual-report:What is Annual report? (0.918) | right
+51 | what drives bank profits | 0.867 | a:B78:How does a bank make money? (0.867) | right
+52 | what is npa in a bank | 0.954 | a:B49:What is an NPA? (0.954) | right
+53 | what affects it company profits | 0.883 | a:B64:What drives telecom companies' business? (0.883) | wrong: telecom row, not IT company profits
+54 | why do pharma shares rise | 0.803 | a:B65:How do pharma companies earn from US generics? (0.803) | under_0.86
+55 | what drives fmcg demand in villages | 0.919 | a:B64:What affects FMCG companies' sales? (0.919) | right
+56 | how do steel prices affect steel companies | 0.851 | a:B85:How do Chinese steel exports affect Indian steel prices and companies? (0.851) | under_0.86
+57 | what affects cement prices | 0.879 | a:B64:What drives the cement sector? (0.879) | right
+58 | why do real estate shares rise when rates fall | 0.886 | a:B42:What does a rate rise do to share prices? (0.886) | right (borderline: what a rate rise does to share prices, the other side of rates falling)
+59 | what affects power company profits | 0.890 | a:B64:What drives electricity companies' business? (0.890) | right
+60 | what does a telecom company earn from | 0.880 | a:B64:What drives telecom companies' business? (0.880) | right
+61 | what is a defensive sector | 0.992 | g:defensive-and-cyclical-sectors:What is Defensive and cyclical sectors? (0.992) | right
+62 | what is a cyclical share | 0.890 | g:defensive-and-cyclical-sectors:What is Defensive and cyclical sectors? (0.890) | right
+63 | how do i see which sector is doing well | 0.960 | a:B64:How do I see how a sector is doing? (0.960) | right
+64 | what is a sector index | 0.985 | g:sectoral-index-nifty-bank-nifty-it-and-others:What is Sectoral index (Nifty Bank, Nifty IT and others)? (0.985) | right
+65 | how do interest rates affect companies | 0.859 | a:B42:What does a rate rise do to share prices? (0.859) | under_0.86
+66 | how does inflation affect company profits | 0.814 | a:B90:What is inflation, and why does it eat into savings? (0.814) | under_0.86
+67 | how does a weak rupee affect importers | 0.945 | a:B87:What does a falling rupee mean for exporters and importers? (0.945) | right
+68 | what does crude oil do to airline shares | 0.897 | a:B80:Why do crude oil prices matter for Indian companies? (0.897) | right
+69 | what is market share of a company | 0.941 | a:B89:What is market share, and why does it matter? (0.941) | right
+70 | what is an asset light business | 0.981 | a:B78:What is an asset-light business? (0.981) | right
+71 | what is a moat in business | 0.870 | g:economic-moat:What is Economic moat? (0.870) | right
+72 | what is economies of scale | 0.763 | g:scale-up:What is Scale-up? (0.763) | under_0.86
+73 | what is a futures contract and how does it work | 0.928 | g:futures-contract:What is Futures contract? (0.928) | right
+74 | how much money do i need to trade futures | 0.847 | a:B94:Can losses on a futures trade exceed the margin paid? (0.847) | under_0.86
+75 | what is the margin for nifty futures | 0.877 | a:B94:What is the futures premium (basis) on the Nifty, and what does it signal? (0.877) | wrong: Nifty futures basis row, not the margin for Nifty futures
+76 | what is rollover in futures | 0.881 | g:refinancing-risk:What is Refinancing risk? (0.881) | wrong: refinancing risk, not futures rollover
+77 | what is the basis in futures | 0.975 | a:B94:What is the futures premium (basis) on the Nifty, and what does it signal? (0.975) | right
+78 | what is a call option in simple words | 0.903 | g:option-call-and-put:What is Option (call and put)? (0.903) | right
+79 | what is a put option in simple words | 0.895 | a:B94:What are call and put options, explained simply? (0.895) | right
+80 | how does an option buyer make money | 0.846 | a:B94:What are call and put options, explained simply? (0.846) | under_0.86
+81 | how does an option seller make money | 0.842 | a:B61:What is the risk for an option seller? (0.842) | under_0.86
+82 | what is option premium made of | 0.992 | a:B94:What is an option's premium made of? (0.992) | right
+83 | what is time value of an option | 0.986 | a:B94:Why does an option lose value every day? (0.986) | right
+84 | what is intrinsic value of an option | 1.001 | a:B94:What is an option's premium made of? (1.001) | right
+85 | what does delta mean in options | 0.964 | a:B94:What do delta, gamma, theta and vega tell me about an option? (0.964) | right
+86 | what is gamma in options | 0.930 | a:B94:What do delta, gamma, theta and vega tell me about an option? (0.930) | right
+87 | what is vega in options | 0.999 | a:B94:What do delta, gamma, theta and vega tell me about an option? (0.999) | right
+88 | what is a straddle | 0.996 | a:B61:What is a straddle in options? (0.996) | right
+89 | what is a strangle in options | 0.815 | a:B61:What is a straddle in options? (0.815) | under_0.86
+90 | what is a protective put | 0.992 | a:B94:How can a put option or futures protect shares I own? (0.992) | right
+91 | what is an option chain and how do i read it | 0.912 | g:option-chain:What is Option chain? (0.912) | right
+92 | what is max pain in options | 0.997 | a:B94:What is the max-pain level for this expiry, and does it matter? (0.997) | right
+93 | what is pcr in options | 0.856 | g:put-call-ratio-pcr:What is Put-call ratio (PCR)? (0.856) | under_0.86
+94 | what happens at expiry to my options | 0.957 | a:B94:What happens at F&O expiry? (0.957) | right
+95 | what is the lot size of nifty | 0.928 | a:B94:What is a lot size in futures and options? (0.928) | right
+96 | what are the costs of f&o trading | 0.822 | a:B61:Why do most individual traders lose money in F&O? (0.822) | under_0.86
+97 | how is f&o profit taxed | 0.983 | a:B82:How are dividends, interest and F&O profits taxed? (0.983) | right
+98 | why do most option buyers lose money | 0.925 | a:B61:Why do most individual traders lose money in F&O? (0.925) | right
+99 | what is the risk in selling options | 0.991 | a:B61:What is the risk for an option seller? (0.991) | right
+100 | what is the difference between standalone and consolidated results | 0.964 | g:consolidated-and-standalone-results:What is Consolidated and standalone results? (0.964) | right

@@ -1,0 +1,157 @@
+{
+ "rows": [
+  {
+   "id": "BHC-001",
+   "home": "B91",
+   "q": "How is PPF different from a tax-saving mutual fund?",
+   "alt": [
+    "What is the difference between PPF and ELSS?",
+    "PPF or ELSS: how do they differ?",
+    "Is PPF the same as ELSS?"
+   ],
+   "facts": [
+    "Public Provident Fund",
+    "redeemed for three years"
+   ],
+   "first": "PPF, the Public Provident Fund, is a government savings scheme that pays interest at a rate the government sets, while ELSS is an equity mutual fund whose value moves with share prices and whose units can't be redeemed for three years."
+  },
+  {
+   "id": "BHC-002",
+   "home": "B81",
+   "q": "How do share prices react to the Union Budget?",
+   "alt": [
+    "How do shares react to the Budget?",
+    "How do share prices react to the Budget?",
+    "Why do shares react to the Budget?"
+   ],
+   "facts": [
+    "bond yields",
+    "the whole market"
+   ],
+   "first": "The Union Budget moves share prices through what it changes: taxes on gains and on company profits, government spending on sectors, and how much the government plans to borrow, which moves bond yields."
+  },
+  {
+   "id": "BHC-003",
+   "home": "B91",
+   "q": "How is a mutual fund different from an FD?",
+   "alt": [
+    "What is the difference between a mutual fund and an FD?",
+    "Mutual fund vs FD: how do they differ?",
+    "How is an FD different from a mutual fund?"
+   ],
+   "facts": [
+    "deposit insurance",
+    "every day"
+   ],
+   "first": "An FD (fixed deposit) earns an interest rate fixed on the day it is opened, for a set period, while a mutual fund pools money into shares or other holdings, and its value moves every day with their prices, so it can rise or fall."
+  },
+  {
+   "id": "BHC-004",
+   "home": "B91",
+   "q": "Can an NRI invest in Indian mutual funds?",
+   "alt": [
+    "Can NRIs invest in mutual funds in India?",
+    "Can a non-resident Indian put money in Indian mutual funds?",
+    "How does an NRI invest in mutual funds?"
+   ],
+   "facts": [
+    "held nowhere on FinLit",
+    "NRE account"
+   ],
+   "first": "Whether a non-resident Indian (NRI) can invest in Indian mutual funds, and the rules that apply, are held nowhere on FinLit."
+  }
+ ],
+ "gaps": [
+  {
+   "row": "BHC-003",
+   "qs": [
+    "is mutual fund better than fd"
+   ],
+   "why": "the nearest row compares a fixed deposit with a debt fund only; a wording of it failed the check by 0.14"
+  },
+  {
+   "row": "BHC-004",
+   "qs": [
+    "can nri invest in mutual funds"
+   ],
+   "why": "no row; FinLit holds the NRE and NRO accounts but nothing on NRIs and mutual funds, so the row says so"
+  },
+  {
+   "row": "BHC-002",
+   "qs": [
+    "how does the budget affect the stock market"
+   ],
+   "why": "no row; the mechanism is described, and no record of past Budget days is held"
+  },
+  {
+   "row": "BHC-001",
+   "qs": [
+    "what is the difference between ppf and elss"
+   ],
+   "why": "no row; both are in the Glossary, apart"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how do i start investing with 5000 rupees",
+    "what is a bonus share",
+    "why does rbi change interest rates",
+    "is gold a good investment"
+   ],
+   "why": "held but not reached; a wording each was added to the row that answers (B99, B93, B42, B58)"
+  },
+  {
+   "row": null,
+   "qs": [
+    "how much fd is insured",
+    "is fd safe",
+    "what happens if my bank fails"
+   ],
+   "why": "held on B49 but not reached; one wording (\"Is my FD covered by deposit insurance?\") passed the check, while every FD-safety and bank-fails wording fell nearer the corporate FD or past-bank-failure rows, by 0.04 to 0.17; the rows' own headings need rewording, which touches tests across seven files and is left for its own change"
+  },
+  {
+   "row": null,
+   "qs": [
+    "are index funds good for beginners"
+   ],
+   "why": "held on B91's index fund row but not reached; four wordings failed the check by 0.00 to 0.04"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why does the share market go up and down"
+   ],
+   "why": "held on B98's stock market row; four wordings failed the check by 0.00 to 0.07, nearer \"Why do share prices rise in the long run?\""
+  },
+  {
+   "row": null,
+   "qs": [
+    "what is intraday trading",
+    "what is pe ratio",
+    "what is a current account deficit"
+   ],
+   "why": "Glossary terms (Intraday and delivery trades; Price-to-earnings ratio (P/E); Current account); wordings go under asked_as.json's \"glossary\" key once WRITER's change that reads it is in"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why did my mutual fund nav fall today"
+   ],
+   "why": "a question about today's move: FinLit holds no live day figures"
+  },
+  {
+   "row": null,
+   "qs": [
+    "should i sell when the market falls"
+   ],
+   "why": "asks for advice; B59's row on moving to cash before a correction describes what happened, and FinLit does not advise"
+  },
+  {
+   "row": null,
+   "qs": [
+    "why do foreign investors sell indian stocks"
+   ],
+   "why": "no row; FinLit holds the FPI limits on B58 but no official text on why foreign investors make sales, so no row is written"
+  }
+ ]
+}

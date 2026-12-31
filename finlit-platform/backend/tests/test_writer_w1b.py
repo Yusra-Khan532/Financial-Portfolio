@@ -139,15 +139,16 @@ class Wire:
 
 async def holder(app, email: str):
     """A Gold member with every kind of account data, each value one that appears nowhere else: their name, phone, holdings (47 RELIANCE at
-    ₹2,417), a watchlist named "Quillfeather Picks", a price alert at ₹3,123 and a saved fact."""
+    ₹24,17,963), a watchlist named "Quillfeather Picks", a price alert at ₹31,23,759 and a saved fact. Seven digits each, so a time's six digits
+    of microseconds can never hold one by chance."""
     m = await signed_in(app, email, plan="gold")
     uid = await uid_of(m)
     async with app.state.store.pool.acquire() as c:
         await c.execute("UPDATE users SET name = 'Zorawar Quillfeather' WHERE id::text = $1", uid)
     await closes(app, {"RELIANCE": 2950, "TCS": 3500})
-    await put_state(app, uid, [h("RELIANCE", 47, 2417, owned=True), h("TCS", 13, 3111, owned=True)],
+    await put_state(app, uid, [h("RELIANCE", 47, 2417963, owned=True), h("TCS", 13, 3111847, owned=True)],
                     lists=[{"id": "q1", "name": "Quillfeather Picks", "symbols": ["RELIANCE", "INFY"]}])
-    await alert(app, uid, value=3123)
+    await alert(app, uid, value=3123759)
     r = await m.post("/api/ask/facts", json={"text": "I am a retired schoolteacher saving for my granddaughter Ishvari"})
     assert r.status_code == 201, r.text
     await clear_cache(app)
@@ -159,7 +160,7 @@ async def holder(app, email: str):
 def private_values(uid: str, row: Dict[str, Any]) -> List[str]:
     """Every value of the member's own that must never leave: their id, every text field of their account row of 5 characters or more (email, name,
     phone ...), and the values of their lists, alert and saved fact."""
-    out = [uid, "Zorawar", "Quillfeather", "Ishvari", "schoolteacher", "2417", "2,417", "3123", "3,123", "1,38,650", "138650", "3111", "3,111",
+    out = [uid, "Zorawar", "Quillfeather", "Ishvari", "schoolteacher", "2417963", "24,17,963", "2,417,963", "3123759", "31,23,759", "3,123,759", "1,38,650", "138650", "3111847", "31,11,847", "3,111,847",
            "47 shares", "13 shares", "member_relation", "get_my_", "use_my_portfolio"]
     out += [str(v) for k, v in row.items() if isinstance(v, str) and len(v) >= 5 and k not in ("plan", "status", "role", "tier", "plan_legacy")
             and not v.startswith("$")]                                                                # the password hash is never read; skipped

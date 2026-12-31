@@ -40,12 +40,12 @@ ROWS = [
     ("CMD-15", "B85", "What is the outlook for lithium and other battery metals?", "Battery-metal prices turn on how fast electric-car and grid-storage demand grows"),
     ("CTY-EM-04", "B58", "How do Gulf economies' sovereign wealth funds invest in India and abroad?", "Gulf sovereign wealth funds invest in India as direct investors"),
     ("TRD-22", "B93", "What is the short-selling and pledge-margin framework in India?", "SEBI permits short selling by all classes of investor"),
-    ("TRD-23", "B94", "How do US options and futures trading hours and settlement differ from India's?", "9:15 to 15:30 IST"),
+    ("TRD-23", "B94", "How do US options and futures trading hours and settlement differ from India's?", "9:15 am to 3:45 pm IST"),   # the rule changed: SEBI circular of 15 Oct 2026, from 7 Dec 2026
     ("CMD-20", "B85", "Why did India restrict sugar and rice exports?", "Sugar exports have been prohibited since 13 May 2026"),
 ]
 FACTS = {
     # one home per question (the coordinator, 28 Dec 2026): XIM-07 is B104's own question; B66's row came out, B104's row opens the same way
-    "XIM-07": ["US$55.87 bn", "US$53.98 bn", "US$87.31 bn", "63.2% of exports", "together 51.5%", "US$441.45 bn, 0.9% more than a year earlier"],
+    "XIM-07": ["US$55.87 billion", "US$53.98 billion", "US$87.31 billion", "63.2% of exports", "together 51.5%", "US$441.45 billion, 0.9% more than a year earlier"],
     "XIM-11": ["$37.36 billion", "FinLit holds no UAE import figures"],
     "EDU-25": ["not taken from the CFA Institute or any exam", "about ₹95.03", "about 8.42%", "about ₹71.30", "about 1.91 years",
                "about 1.74", "about 2.25%"],
@@ -196,7 +196,7 @@ def test_xim07_opens_on_products_and_destinations_and_gives_the_total_after():
     row = _faq_rows(_doc("B104"))[ROWS[0][2]]
     first = row.split(". ")[0]
     assert "mineral fuels" in first and "the United States" in first and "$441.45" not in first
-    assert row.index("US$441.45 bn") > row.index("Hong Kong")
+    assert row.index("US$441.45 billion") > row.index("Hong Kong") and " bn" not in row   # batch 13: "billion"
     assert ROWS[0][2] not in _faq_rows(_doc("B66"))
 
 

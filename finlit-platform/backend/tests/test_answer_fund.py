@@ -253,13 +253,14 @@ def test_who_holds_a_stock():
     doc = D.with_sources(F.holders_from("HDFCBANK", "HDFC Bank", rows, 4, missing))
     assert D.validate(doc) == []
     text = D.to_text(doc)
-    assert text.startswith("Among the funds whose portfolios FinLit holds, 4 funds hold HDFC Bank in their latest portfolios. "
+    # the coordinator, 28 Dec 2026, point 22: the company comes first, so no answer starts with a digit; the count stays
+    assert text.startswith("Among the funds whose portfolios FinLit holds, HDFC Bank is held by 4 funds in their latest portfolios. "
                            "UTI Nifty 50 Index Fund holds the most as a share of the fund's own money, 11.09%; FinLit doesn't hold the rupee amount each fund holds.")
     assert "| UTI Large Cap Fund | 9.72% |" in text and "HDFCBANK" not in text and "famil" not in text
     assert "doesn't hold for November or October 2026 are not counted, largest first: HDFC and Kotak Mahindra." in text
     assert "arbitrage fund buys a stock and sells its future" in text
     alone = F.holders_from("HDFCBANK", "HDFC Bank", rows, 4, ([], False, ""))
-    assert D.to_text(alone).startswith("4 funds hold HDFC Bank")                          # no large house missing: no "Among ..."
+    assert D.to_text(alone).startswith("HDFC Bank is held by 4 funds")                          # no large house missing: no "Among ..."
     assert F.holders_from("HDFCBANK", "HDFC Bank", rows[:1], 1, missing) is None
     many = F.houses_missing([{"amc": f"House {i} Mutual Fund", "aum": 100 - i, "asof": None if i else "2026-11-30"} for i in range(10)])
     assert F.named_list([h for h, _ in many[0]]) == "House 1, House 2, House 3, House 4, House 5, House 6 and 3 more"

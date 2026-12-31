@@ -156,7 +156,7 @@ def test_a_stored_report_follows_the_row_the_moment_it_is_read(rows, reliance_bu
 
 def test_no_other_company_or_section_is_read_or_changed(rows):
     assert SS.guard_body("summary", b"not json", "e", "RELIANCE") == (b"not json", "e")
-    assert SS.guard_body("financials", b"not json", "e", "ZZSET") == (b"not json", "e")
+    assert SS.guard_body("ownership", b"not json", "e", "ZZSET") == (b"not json", "e")
 
 
 @pytest.mark.asyncio

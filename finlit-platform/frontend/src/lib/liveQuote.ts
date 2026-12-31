@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet, type Quote, type Summary } from "./api";
 import { fmtDateTime, fmtTime } from "./format";
 
-export type LiveQuote = Partial<Pick<Quote, "price" | "change" | "changePct" | "previousClose" | "open" | "high" | "low" | "volume" | "upperCircuit" | "lowerCircuit" | "asOf">>;
+export type LiveQuote = Partial<Pick<Quote, "price" | "change" | "changePct" | "previousClose" | "open" | "high" | "low" | "volume" | "upperCircuit" | "lowerCircuit" | "asOf" | "changeNote">>;
 
 const IST_MIN = 330;
 /** True on a weekday between 09:00 (pre-open) and 15:45 IST, when prices move (exchange holidays are not known here: a holiday only asks more often). */
@@ -26,7 +26,8 @@ export function isNewer(live: LiveQuote | null | undefined, base: Partial<Quote>
   const a = time(live.asOf), b = time(base.asOf);
   if (b != null && (a == null || a < b)) return false;
   const cur = live.previousClose || live.price;   // against the held previous close or the held price (task #935: the day after a bonus)
-  return !cur || [base.previousClose, base.price].some((ref) => !!ref && Math.abs(cur / ref - 1) <= 0.25);
+  const now = live.previousClose && capJump(live.price / live.previousClose) ? [cur, live.price] : [cur];   // on the day of the bonus itself, price against price
+  return !cur || [base.previousClose, base.price].some((ref) => !!ref && now.some((n) => Math.abs(n / ref - 1) <= 0.25));
 }
 
 /** A price this far from the one before it is a bonus, a split or a consolidation: 30% down, or 43% up. */
@@ -43,6 +44,11 @@ export function withLatest(base: Quote, live: LiveQuote | null | undefined): Quo
   else if (base.marketCapCr && base.price && live.price) q.marketCapCr = Math.round((base.marketCapCr * live.price / base.price) * 100) / 100;
   if (base.high52 && live.high && live.high > base.high52) q.high52 = live.high;
   if (base.low52 && live.low && live.low < base.low52) q.low52 = live.low;
+  // and the day's change over such a day is left out: the exchanges give the previous close unadjusted, so a 2:1 bonus would read as a fall of 67%
+  const day = live.asOf && time(live.asOf) != null ? new Date(live.asOf).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) : null;
+  const why = live.changeNote ?? (day && base.actionDays?.includes(day) ? "Day change not shown: a bonus, split or consolidation of shares took effect on this day." : null);
+  if (why) Object.assign(q, { change: null, changePct: null, previousClose: null, changeNote: why });
+  else if (live.changePct != null) delete q.changeNote;
   if (live.upperCircuit == null) delete q.upperCircuit;
   if (live.lowerCircuit == null) delete q.lowerCircuit;
   return q;

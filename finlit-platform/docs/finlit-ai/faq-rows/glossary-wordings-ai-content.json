@@ -1,0 +1,724 @@
+{
+ "glossary": {
+  "Mutual fund": [
+   "mutual fund meaning",
+   "how does a mutual fund work",
+   "explain mutual funds simply",
+   "mutual fund kya hai",
+   "who manages a mutual fund",
+   "what does a mutual fund invest in",
+   "mutual funds for beginners in india"
+  ],
+  "Net asset value (NAV)": [
+   "nav meaning in mutual fund",
+   "is nav important",
+   "how is nav calculated",
+   "what does nav tell me",
+   "nav of a fund explained",
+   "when is nav updated",
+   "full form of nav"
+  ],
+  "SIP (systematic investment plan)": [
+   "how does sip work",
+   "sip meaning",
+   "sip full form",
+   "explain sip in mutual funds",
+   "sip kya hota hai",
+   "what is a monthly sip",
+   "systematic investment plan meaning"
+  ],
+  "Expense ratio": [
+   "expense ratio meaning in mutual fund",
+   "how does expense ratio affect returns",
+   "explain expense ratio",
+   "why does expense ratio matter",
+   "mutual fund annual fee meaning",
+   "what does a fund charge every year",
+   "is expense ratio deducted from nav"
+  ],
+  "Exit load": [
+   "what does exit load mean for me",
+   "exit load meaning",
+   "exit load in mutual fund explained",
+   "when is exit load charged",
+   "fee for redeeming mutual fund early",
+   "exit load period meaning",
+   "why do funds charge exit load"
+  ],
+  "Direct plan": [
+   "direct plan meaning",
+   "direct plan in mutual fund explained",
+   "why is direct plan cheaper",
+   "direct vs regular mutual fund",
+   "does direct plan have commission",
+   "how does a direct plan work",
+   "direct plan mutual fund kya hai"
+  ],
+  "Regular plan": [
+   "regular plan meaning",
+   "regular plan in mutual fund explained",
+   "why is regular plan costlier",
+   "distributor commission in mutual fund",
+   "regular plan expense ratio higher why",
+   "how does a regular plan work",
+   "regular vs direct plan difference"
+  ],
+  "ETF (exchange-traded fund)": [
+   "etf meaning",
+   "how does an etf work",
+   "etf full form",
+   "exchange traded fund explained",
+   "etf vs mutual fund",
+   "how are etfs traded on stock exchange",
+   "etf kya hai"
+  ],
+  "Index fund": [
+   "index fund meaning",
+   "how does an index fund work",
+   "explain index funds",
+   "why are index funds low cost",
+   "index fund that copies nifty",
+   "index fund vs active fund",
+   "index fund kya hai"
+  ],
+  "ELSS (equity-linked savings scheme)": [
+   "elss meaning",
+   "elss full form",
+   "tax saving mutual fund explained",
+   "elss lock in period",
+   "how does elss save tax",
+   "elss tax deduction explained",
+   "elss kya hai"
+  ],
+  "Debt fund": [
+   "debt fund meaning",
+   "how do debt funds work",
+   "explain debt mutual funds",
+   "what does a debt fund invest in",
+   "debt fund categories explained",
+   "debt fund vs equity fund",
+   "debt fund kya hai"
+  ],
+  "Equity fund": [
+   "equity fund meaning",
+   "how does an equity fund work",
+   "explain equity mutual funds",
+   "what does an equity fund invest in",
+   "why does equity fund value go up and down",
+   "equity mutual fund kya hai",
+   "equity fund for beginners"
+  ],
+  "Hybrid fund": [
+   "hybrid fund meaning",
+   "how does a hybrid fund work",
+   "explain hybrid mutual funds",
+   "balanced advantage fund meaning",
+   "hybrid fund types explained",
+   "what does a hybrid fund invest in",
+   "hybrid fund kya hai"
+  ],
+  "Liquid fund and money market fund": [
+   "liquid fund meaning",
+   "money market fund meaning",
+   "how does a liquid fund work",
+   "liquid fund vs savings account",
+   "what does a liquid fund invest in",
+   "liquid fund vs money market fund difference",
+   "liquid fund kya hai"
+  ],
+  "Growth option": [
+   "growth option meaning in mutual fund",
+   "growth vs idcw",
+   "how does growth option work",
+   "does growth option pay dividend",
+   "growth plan of mutual fund explained",
+   "which nav rises in growth option",
+   "growth option kya hai"
+  ],
+  "IDCW (income distribution cum capital withdrawal)": [
+   "idcw meaning",
+   "idcw full form",
+   "idcw payout vs reinvestment",
+   "how does idcw option work",
+   "is idcw same as dividend option",
+   "idcw in mutual fund explained",
+   "idcw kya hai"
+  ],
+  "Fund house (AMC)": [
+   "amc meaning in mutual fund",
+   "amc full form",
+   "fund house meaning",
+   "asset management company explained",
+   "what does an amc do",
+   "who runs a mutual fund scheme",
+   "fund house kya hai"
+  ],
+  "Assets under management (AUM)": [
+   "aum meaning",
+   "aum full form",
+   "aum of a mutual fund explained",
+   "how is aum calculated",
+   "does fund size matter",
+   "what does aum tell me",
+   "aum kya hai"
+  ],
+  "Folio": [
+   "folio number meaning",
+   "folio in mutual fund explained",
+   "folio meaning",
+   "can i have many folios",
+   "folio count explained",
+   "one investor many folios meaning",
+   "mutual fund account number meaning"
+  ],
+  "Risk-o-meter": [
+   "riskometer meaning",
+   "risk o meter in mutual fund explained",
+   "how to read riskometer",
+   "what does very high risk mean on a fund",
+   "sebi riskometer levels",
+   "riskometer kya hai",
+   "how risky is a fund label"
+  ],
+  "Tracking error": [
+   "tracking error meaning",
+   "tracking error in index fund explained",
+   "why does tracking error matter",
+   "how is tracking error measured",
+   "index fund return different from index why",
+   "tracking error in etf",
+   "tracking error kya hai"
+  ],
+  "Gold ETF and silver ETF": [
+   "gold etf meaning",
+   "how does a gold etf work",
+   "silver etf meaning",
+   "gold etf vs physical gold",
+   "does gold etf have real gold",
+   "gold etf explained for beginners",
+   "gold etf kya hai"
+  ],
+  "Step-up SIP": [
+   "step up sip meaning",
+   "how does step up sip work",
+   "top up sip explained",
+   "increase sip every year",
+   "step up sip kya hai",
+   "sip that rises with salary",
+   "step up sip vs normal sip"
+  ],
+  "Systematic withdrawal plan (SWP)": [
+   "swp meaning",
+   "swp full form",
+   "how does swp work",
+   "systematic withdrawal plan explained",
+   "regular income from mutual fund",
+   "swp vs sip",
+   "swp kya hai"
+  ],
+  "Lump sum investment": [
+   "lump sum meaning",
+   "lump sum investment explained",
+   "lump sum vs sip",
+   "one time investment in mutual fund",
+   "how does lump sum investing work",
+   "lumpsum kya hai",
+   "investing all at once meaning"
+  ],
+  "Fixed deposit": [
+   "fixed deposit meaning",
+   "how does an fd work",
+   "fd full form",
+   "fd kya hai",
+   "premature withdrawal of fd penalty",
+   "explain fixed deposit",
+   "fd interest rate fixed or not"
+  ],
+  "Recurring deposit": [
+   "recurring deposit meaning",
+   "how does rd work",
+   "rd full form",
+   "rd kya hai",
+   "rd vs fd",
+   "monthly deposit scheme in bank",
+   "explain recurring deposit"
+  ],
+  "PPF": [
+   "ppf meaning",
+   "ppf full form",
+   "how does ppf work",
+   "public provident fund explained",
+   "who sets ppf interest rate",
+   "ppf kya hai",
+   "where to open ppf account"
+  ],
+  "NPS": [
+   "nps meaning",
+   "nps full form",
+   "how does nps work",
+   "national pension system explained",
+   "is nps return fixed",
+   "who regulates nps",
+   "nps kya hai"
+  ],
+  "Bond": [
+   "bond meaning",
+   "how do bonds work",
+   "explain bonds simply",
+   "bond kya hai",
+   "how do bonds pay interest",
+   "bond vs fixed deposit",
+   "who issues bonds"
+  ],
+  "Bond yield": [
+   "bond yield meaning",
+   "how is bond yield calculated",
+   "explain bond yield",
+   "why does bond yield matter",
+   "bond yield vs coupon",
+   "bond yield kya hai",
+   "what does rising bond yield mean"
+  ],
+  "Coupon rate": [
+   "coupon rate meaning",
+   "coupon rate of bond explained",
+   "coupon vs yield difference",
+   "how does coupon rate work",
+   "is coupon rate fixed",
+   "coupon rate kya hai",
+   "bond interest rate on face value"
+  ],
+  "Government security (G-Sec)": [
+   "g sec meaning",
+   "gsec full form",
+   "government securities explained",
+   "how do government bonds work",
+   "g sec kya hai",
+   "who issues g secs",
+   "dated government bond meaning"
+  ],
+  "Treasury bill (T-bill)": [
+   "t bill meaning",
+   "treasury bill explained",
+   "how do t bills work",
+   "t bill issued at discount meaning",
+   "t bill kya hai",
+   "short term government security meaning",
+   "treasury bill vs g sec"
+  ],
+  "Credit rating": [
+   "credit rating meaning",
+   "aaa rating meaning",
+   "how do credit ratings work",
+   "credit rating of bond explained",
+   "crisil rating meaning",
+   "credit rating kya hai",
+   "what does a low credit rating mean"
+  ],
+  "Yield to maturity (YTM)": [
+   "ytm meaning",
+   "ytm full form",
+   "yield to maturity explained",
+   "how is ytm calculated",
+   "ytm of debt fund meaning",
+   "ytm vs coupon rate",
+   "ytm kya hai"
+  ],
+  "Repo rate": [
+   "repo rate meaning",
+   "why does repo rate matter",
+   "how does repo rate affect loans",
+   "rbi repo rate explained",
+   "repo rate kya hai",
+   "who decides repo rate",
+   "repo rate effect on fd rates"
+  ],
+  "Reverse repo rate": [
+   "reverse repo rate meaning",
+   "reverse repo explained",
+   "repo vs reverse repo",
+   "how does reverse repo work",
+   "reverse repo rate kya hai",
+   "why rbi uses reverse repo",
+   "reverse repo and liquidity"
+  ],
+  "Monetary Policy Committee (MPC)": [
+   "mpc meaning",
+   "mpc full form",
+   "rbi monetary policy committee explained",
+   "how often does mpc meet",
+   "who sets the repo rate",
+   "mpc kya hai",
+   "rbi policy meeting meaning"
+  ],
+  "Inflation": [
+   "inflation meaning",
+   "how does inflation affect my savings",
+   "explain inflation simply",
+   "inflation kya hai",
+   "how is inflation measured in india",
+   "why do prices rise",
+   "inflation and purchasing power"
+  ],
+  "CPI and WPI (consumer and wholesale price indices)": [
+   "cpi meaning",
+   "wpi meaning",
+   "cpi vs wpi",
+   "consumer price index explained",
+   "cpi inflation india explained",
+   "cpi full form",
+   "wholesale price index kya hai"
+  ],
+  "Cash reserve ratio (CRR)": [
+   "crr meaning",
+   "crr full form",
+   "cash reserve ratio explained",
+   "how does crr work",
+   "crr vs slr",
+   "crr kya hai",
+   "why rbi changes crr"
+  ],
+  "Exchange rate (rupee per US dollar)": [
+   "exchange rate meaning",
+   "rupee dollar rate explained",
+   "why does rupee fall against dollar",
+   "how is exchange rate decided",
+   "rupee depreciation meaning",
+   "exchange rate kya hai",
+   "weak rupee meaning"
+  ],
+  "Capital gains tax (STCG and LTCG)": [
+   "ltcg meaning",
+   "stcg meaning",
+   "capital gains tax on mutual funds",
+   "ltcg vs stcg",
+   "tax on share profit india",
+   "capital gains tax explained",
+   "short term vs long term capital gain"
+  ],
+  "TDS (tax deducted at source)": [
+   "tds meaning",
+   "tds full form",
+   "tds on fd interest",
+   "tds on dividend",
+   "how does tds work",
+   "tds kya hai",
+   "who deducts tds"
+  ],
+  "Tax deduction": [
+   "tax deduction meaning",
+   "section eighty c deduction explained",
+   "how does tax deduction work",
+   "tax saving deductions old regime",
+   "deduction vs exemption",
+   "tax deduction kya hai",
+   "which investments reduce taxable income"
+  ],
+  "Demat account": [
+   "demat account meaning",
+   "how does a demat account work",
+   "demat full form",
+   "demat account kya hai",
+   "why do i need a demat account",
+   "nsdl and cdsl meaning",
+   "demat vs trading account"
+  ],
+  "Broker and trading account": [
+   "trading account meaning",
+   "stock broker meaning",
+   "how does a broker work",
+   "trading account vs demat account",
+   "trading account kya hai",
+   "what does a stock broker do",
+   "how to open a trading account"
+  ],
+  "Market order and limit order": [
+   "market order meaning",
+   "limit order meaning",
+   "market order vs limit order",
+   "how does a limit order work",
+   "when does a limit order execute",
+   "limit order kya hai",
+   "types of orders in share market"
+  ],
+  "Stop-loss order": [
+   "stop loss meaning",
+   "how does stop loss work",
+   "stop loss order explained",
+   "stop loss kya hai",
+   "how to set a stop loss",
+   "stop loss in share market",
+   "why use a stop loss"
+  ],
+  "Settlement (T+1)": [
+   "settlement meaning in share market",
+   "when do shares come to demat",
+   "trade settlement explained",
+   "settlement cycle india",
+   "when does money come after a trade",
+   "settlement kya hai",
+   "next day settlement meaning"
+  ],
+  "Index": [
+   "stock market index meaning",
+   "how does an index work",
+   "index kya hai",
+   "explain market index",
+   "why do indices matter",
+   "how is an index calculated",
+   "index in share market"
+  ],
+  "Nifty 50 and Sensex": [
+   "nifty meaning",
+   "sensex meaning",
+   "nifty vs sensex",
+   "how is sensex calculated",
+   "sensex kya hai",
+   "nifty kya hai",
+   "what does sensex up mean"
+  ],
+  "IPO (initial public offering)": [
+   "ipo meaning",
+   "ipo full form",
+   "how does an ipo work",
+   "ipo kya hai",
+   "how to apply for ipo",
+   "why do companies launch ipo",
+   "explain ipo simply"
+  ],
+  "IPO allotment": [
+   "ipo allotment meaning",
+   "how is ipo allotment done",
+   "ipo allotment status",
+   "who decides ipo share allotment",
+   "ipo allotment kya hai",
+   "basis of allotment ipo",
+   "who does ipo allotment"
+  ],
+  "Price band (floor price and cap price)": [
+   "price band meaning in ipo",
+   "floor price and cap price",
+   "ipo price band explained",
+   "how is ipo price band decided",
+   "cut off price vs price band",
+   "price band kya hai",
+   "upper end of ipo price band"
+  ],
+  "Lot size (market lot)": [
+   "lot size meaning in ipo",
+   "market lot meaning",
+   "minimum lot in ipo",
+   "how many shares in one ipo lot",
+   "ipo lot size explained",
+   "lot size kya hai",
+   "minimum bid in ipo lot"
+  ],
+  "Listing date and listing gain": [
+   "listing gain meaning",
+   "listing date meaning",
+   "how is listing gain calculated",
+   "ipo listing day explained",
+   "listing gain kya hai",
+   "when do ipo shares start trading",
+   "listing loss meaning"
+  ],
+  "Grey market premium (GMP)": [
+   "gmp meaning",
+   "gmp full form",
+   "ipo gmp explained",
+   "grey market premium kya hai",
+   "unofficial ipo premium meaning",
+   "how does grey market work",
+   "gmp in ipo meaning"
+  ],
+  "Dividend": [
+   "dividend meaning",
+   "how do dividends work",
+   "dividend kya hai",
+   "interim vs final dividend",
+   "how are dividends paid",
+   "explain dividend simply",
+   "why do companies pay dividends"
+  ],
+  "Record date": [
+   "record date meaning",
+   "record date vs ex date",
+   "record date for dividend",
+   "record date explained",
+   "record date kya hai",
+   "record date for bonus shares",
+   "why does record date matter"
+  ],
+  "Ex-dividend date": [
+   "ex dividend date meaning",
+   "ex date meaning",
+   "why share price falls on ex date",
+   "ex dividend explained",
+   "ex date kya hai",
+   "ex dividend vs record date",
+   "who gets dividend ex date"
+  ],
+  "Bonus issue": [
+   "bonus shares meaning",
+   "bonus issue explained",
+   "bonus issue kya hai",
+   "how do bonus shares work",
+   "bonus ratio meaning",
+   "do bonus shares cost money",
+   "bonus issue vs stock split"
+  ],
+  "Stock split": [
+   "stock split meaning",
+   "how does stock split work",
+   "stock split explained",
+   "stock split kya hai",
+   "why do companies split shares",
+   "does stock split change value",
+   "share price after split"
+  ],
+  "Bull market and bear market": [
+   "bull market meaning",
+   "bear market meaning",
+   "bull vs bear market",
+   "bull and bear kya hai",
+   "what is a bearish market",
+   "what does bullish mean",
+   "explain bull and bear markets"
+  ],
+  "Stock (share)": [
+   "share meaning",
+   "stock meaning",
+   "how do shares work",
+   "share kya hai",
+   "stock vs share difference",
+   "what does owning a share mean",
+   "explain shares simply"
+  ],
+  "Large cap, mid cap, small cap and micro cap": [
+   "large cap meaning",
+   "mid cap meaning",
+   "small cap meaning",
+   "large cap vs mid cap vs small cap",
+   "micro cap meaning",
+   "how are companies classified by size",
+   "market cap categories explained"
+  ],
+  "Intraday and delivery trades": [
+   "intraday trading meaning",
+   "delivery trade meaning",
+   "intraday vs delivery",
+   "intraday kya hai",
+   "how does intraday trading work",
+   "delivery trading explained",
+   "same day trade meaning"
+  ],
+  "SEBI": [
+   "sebi meaning",
+   "sebi full form",
+   "what does sebi do",
+   "sebi kya hai",
+   "role of sebi in share market",
+   "who regulates mutual funds in india",
+   "sebi explained"
+  ],
+  "KYC (know your customer)": [
+   "kyc meaning",
+   "kyc full form",
+   "kyc for mutual fund",
+   "why is kyc needed",
+   "kyc for demat account",
+   "kyc kya hai",
+   "identity and address check kyc"
+  ],
+  "Compound interest": [
+   "compound interest meaning",
+   "how does compounding work",
+   "power of compounding",
+   "compound vs simple interest",
+   "compound interest kya hai",
+   "interest on interest meaning",
+   "explain compounding simply"
+  ],
+  "CAGR (compound annual growth rate)": [
+   "cagr meaning",
+   "cagr full form",
+   "how is cagr calculated",
+   "cagr explained",
+   "cagr kya hai",
+   "cagr vs absolute return",
+   "cagr in mutual fund returns"
+  ],
+  "XIRR": [
+   "xirr meaning",
+   "xirr in mutual fund",
+   "how is xirr calculated",
+   "xirr vs cagr",
+   "xirr for sip returns",
+   "xirr kya hai",
+   "xirr explained"
+  ],
+  "Diversification": [
+   "diversification meaning",
+   "why diversify investments",
+   "how does diversification reduce risk",
+   "diversification kya hai",
+   "explain diversification",
+   "diversification in portfolio",
+   "dont put all eggs in one basket meaning"
+  ],
+  "Asset allocation": [
+   "asset allocation meaning",
+   "how does asset allocation work",
+   "asset allocation explained",
+   "asset allocation kya hai",
+   "why asset allocation matters",
+   "mix of equity debt and gold",
+   "asset allocation for beginners"
+  ],
+  "Volatility": [
+   "volatility meaning",
+   "what does volatile stock mean",
+   "how is volatility measured",
+   "volatility kya hai",
+   "explain market volatility",
+   "high volatility meaning",
+   "why do prices swing up and down"
+  ],
+  "Real return": [
+   "real return meaning",
+   "return after inflation",
+   "real vs nominal return",
+   "how to calculate real return",
+   "real return kya hai",
+   "inflation adjusted return explained",
+   "how inflation reduces fd returns"
+  ],
+  "Trading charges (brokerage, STT, stamp duty and others)": [
+   "brokerage charges meaning",
+   "stt meaning",
+   "stt full form",
+   "stamp duty on shares",
+   "dp charges meaning",
+   "trading charges explained",
+   "hidden charges in share trading"
+  ],
+  "Deposit insurance": [
+   "deposit insurance meaning",
+   "dicgc meaning",
+   "are bank deposits insured in india",
+   "what happens to fd if bank fails",
+   "deposit insurance kya hai",
+   "dicgc full form",
+   "bank deposit insurance explained"
+  ],
+  "Market correction": [
+   "market correction meaning",
+   "stock market correction explained",
+   "correction vs crash",
+   "why do markets correct",
+   "market correction kya hai",
+   "how big is a market correction",
+   "correction in share market explained"
+  ]
+ }
+}

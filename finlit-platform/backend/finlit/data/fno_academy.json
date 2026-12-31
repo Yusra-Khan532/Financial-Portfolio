@@ -163,7 +163,7 @@
        "p": "Expiry days: SEBI's circular of 26 May 2025 (SEBI/HO/MRD/MRD-TPD-1/P/CIR/2025/76) asked each exchange to set its equity derivatives expiry on either a Tuesday or a Thursday. NSE chose Tuesday for contracts expiring from 1 September 2025: monthly contracts expire on the last Tuesday of the month. After SEBI's measures of 1 October 2024, each exchange offers weekly expiries on one benchmark index only; on NSE that is the Nifty 50. When an expiry day is a holiday, the contract expires on the trading day before it."
       },
       {
-       "p": "Trading runs from 9:15 to 15:30 IST on trading days. Index futures and options are settled in cash. Stock futures and options are settled by delivery of the shares (physical settlement)."
+       "p": "Trading runs from 9:15 am to 3:45 pm IST on trading days, except that expiring index contracts close at 3:30 pm on their expiry day (SEBI circular of 15 October 2026, in force from 7 December 2026; until then trading closed at 3:30 pm). Index futures and options are settled in cash. Stock futures and options are settled by delivery of the shares (physical settlement)."
       },
       {
        "note": "Rules change: check the exchange's current circular."
@@ -187,6 +187,10 @@
       {
        "label": "SEBI circular SEBI/HO/MRD/MRD-TPD-1/P/CIR/2025/76, 26 May 2025: expiry days (in SEBI's circulars list)",
        "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=7&smid=0"
+      },
+      {
+       "label": "SEBI circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, 15 October 2026: closing auction session, market timings and settlement prices of derivatives (in force from 7 December 2026; read 29 Dec 2026)",
+       "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf"
       }
      ]
     }
@@ -330,10 +334,10 @@
      "summary": "Index futures end in cash at the final settlement price; stock futures end in delivery of the shares.",
      "body": [
       {
-       "p": "A futures position still open at the close of expiry day is settled. Index futures are settled in cash at the final settlement price, which is the closing value of the index on expiry day."
+       "p": "A futures position still open at the close of expiry day is settled. Index futures are settled in cash at the final settlement price. Since 7 December 2026 that is the index value worked out from its shares' volume-weighted average prices over the last 30 minutes of continuous trading in the cash market (3:00 pm to 3:30 pm) on expiry day (SEBI circular of 15 October 2026)."
       },
       {
-       "p": "Stock futures are settled by delivery. The long side pays the final settlement price for the shares and receives them; the short side delivers the shares and receives the money. Because delivery needs the full value, exchanges collect extra delivery margins on such positions in the days before expiry."
+       "p": "Stock futures are settled by delivery. The long side pays the final settlement price for the shares and receives them; the short side delivers the shares and receives the money. Since 7 December 2026 the final settlement price of an expiring stock contract is the share's volume-weighted average price over the last 30 minutes of continuous trading in the cash market, across the exchanges (same circular). Because delivery needs the full value, exchanges collect extra delivery margins on such positions in the days before expiry."
       },
       {
        "note": "Rules change: check the exchange's current circular."
@@ -347,7 +351,13 @@
        "Physical settlement: the long side pays 1,250 × 500 = ₹6,25,000 and receives 500 shares."
       ],
       "result": "A position kept open into expiry turns into a share delivery worth the full contract value, not only the margin."
-     }
+     },
+     "sources": [
+      {
+       "label": "SEBI circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, 15 October 2026: closing auction session, market timings and settlement prices of derivatives (in force from 7 December 2026; read 29 Dec 2026)",
+       "url": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf"
+      }
+     ]
     },
     {
      "id": "basis-and-rollover",

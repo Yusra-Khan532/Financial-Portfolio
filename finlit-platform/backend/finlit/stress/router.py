@@ -236,7 +236,13 @@ async def _note_failure(app, sym: str, kind: str, reason: str) -> None:
 
 
 async def _page(request: Request, sym: str) -> dict:
-    return (await _stored_or_live(request, sym))["payload"]
+    payload = (await _stored_or_live(request, sym))["payload"]
+    try:
+        cap, day = await service.current_cap(request.app.state.store, sym)
+    except Exception as exc:     # the stored page's own value stays, with nothing said about today's
+        log.warning("stress %s: the report's market value could not be read: %s", sym, exc)
+        return payload
+    return {**payload, "company": {**(payload.get("company") or {}), "market_cap_cr": cap, "market_cap_as_of": day}}
 
 
 @router.get("/covered")

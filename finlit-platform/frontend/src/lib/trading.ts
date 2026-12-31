@@ -9,6 +9,8 @@ export type Trading = {
   fno?: { lotSize: number | null } | null;
   mtf?: { leverage: number } | null;               // already rounded down to one decimal by the server, and always above 1
   // task #789: the listing no longer trades (missing from the exchanges' whole-market list for weeks): since its last close, and why
+  // task #946: a company listed only on BSE: up to which day FinLit holds its BSE filings, in words made by the server (absent for one on NSE)
+  bseFilings?: { heldUntil: string | null; missing: boolean; text: string } | null;
   notTrading?: { since: string | null; missingSince: string; source: string } | null;
 };
 

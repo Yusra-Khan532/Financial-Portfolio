@@ -1,4 +1,13 @@
+import re
+from pathlib import Path
+
+import pytest
+
 from backend.tests.conftest import asgi_request
+
+# what the Services page offers, read from the page's own file
+SITE = (Path(__file__).resolve().parents[3] / "frontend" / "src" / "content" / "site.ts").read_text(encoding="utf-8")
+OFFERED = re.findall(r'name: "([^"]+)"', SITE[SITE.index("export const SERVICES"):SITE.index("export type ServiceName")])
 
 
 VALID = {
@@ -65,3 +74,23 @@ def test_enquiries_are_listed_for_the_administrator_only(isolated_app):
     assert status == 401  # the route exists and refuses callers without an administrator token
     status, _body = asgi_request(app, "GET", "/api/service-enquiry", headers={"Authorization": "Bearer not-a-real-token"})
     assert status == 401
+
+
+def test_the_page_offers_five_services():
+    assert len(OFFERED) == 5
+
+
+@pytest.mark.parametrize("name", OFFERED)
+def test_every_service_the_page_offers_is_accepted_and_saved(isolated_app, name):
+    app, database = isolated_app
+    status, body = asgi_request(app, "POST", "/api/service-enquiry", {**VALID, "services": [name]})
+    assert status == 200, body
+    assert body["services"] == [name]
+    assert database.service_enquiries.insert_calls == 1
+
+
+def test_a_page_opened_before_the_rename_can_still_send(isolated_app):
+    app, database = isolated_app
+    status, _body = asgi_request(app, "POST", "/api/service-enquiry", {**VALID, "services": ["Portfolio review & stock selection"]})
+    assert status == 200
+    assert database.service_enquiries.insert_calls == 1

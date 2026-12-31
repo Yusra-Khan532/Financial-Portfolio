@@ -290,12 +290,28 @@ def dividends_lines(ratios: Dict[str, Any], events: Dict[str, Any]) -> List[str]
     return lines
 
 
+def range_of(stock: Any) -> Tuple[Optional[float], Optional[float], bool]:
+    """(52-week high, low, whether they come from the share's own daily closes). The quote's own two stay first. A share the provider calls by
+    another share's code (GATECH, GATECHDVR, JISLDVREQS) has none in its quote on purpose (task #936): then the report's range52, the year of its
+    own closes. A quote with only one of the two stays as it is: a high from trades is not set beside a low from closes. Pure: tested."""
+    def num(v: Any) -> Optional[float]:
+        return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    s = stock if isinstance(stock, dict) else {}
+    q, r = s.get("quote") or {}, s.get("range52") or {}
+    hi, lo = num(q.get("high52")), num(q.get("low52"))
+    if hi is not None or lo is not None:
+        return hi, lo, False
+    hi, lo = num(r.get("high")), num(r.get("low"))
+    return hi, lo, hi is not None or lo is not None
+
+
 def range52_lines(stock: Dict[str, Any], question: str) -> List[str]:
     """The 52-week range and the price from the quote; beta and the moves against the market said plainly not held. Pure: tested."""
     from datetime import datetime
     q = (stock or {}).get("quote") or {}
-    hi, lo, px = q.get("high52"), q.get("low52"), q.get("price")
-    if not isinstance(hi, (int, float)) or not isinstance(lo, (int, float)):
+    hi, lo, closes = range_of(stock)
+    px = q.get("price")
+    if hi is None or lo is None:
         return []
     when = q.get("asOf")
     try:
@@ -303,7 +319,7 @@ def range52_lines(stock: Dict[str, Any], question: str) -> List[str]:
     except ValueError:
         t = None
     stamp = f"{day_text(t.date())}, {time_ist(t)}" if t and t.tzinfo else _day(when)
-    lines = [f"- 52-week range: {_rs(lo)} to {_rs(hi)}" + (f"; price {_rs(px)}" if isinstance(px, (int, float)) else "") + " [FinLit quote"
+    lines = [f"- 52-week range{' (daily closing prices)' if closes else ''}: {_rs(lo)} to {_rs(hi)}" + (f"; price {_rs(px)}" if isinstance(px, (int, float)) else "") + (" [FinLit company report, price history; FinLit quote" if closes else " [FinLit quote")
              + (f" · {stamp}" if stamp else "") + "]"]
     n = norm(question)
     if re.search(r"\bbeta\b|\bvolatil\w*\b|\bmarket\b", n):
@@ -491,6 +507,13 @@ def record_lines(rows: Sequence[Dict[str, Any]], today: Any, question: str) -> L
     return [none + " [Exchange filings]"]
 
 
+async def bse_line(store: Any, sym: str) -> List[str]:
+    """Task #946: on a company listed only on BSE, up to which day its filings are held, so "none" is never read as "nothing filed"."""
+    from ..bsefilings import for_symbols
+    b = (await for_symbols(store.pool, [sym])).get(sym)
+    return [f"- {b['text']} [Exchange filings]"] if b else []
+
+
 async def dates_lines(store: Any, sym: str, question: str, today: Any = None) -> List[str]:
     """The next results date and, when asked, the record date, read from feed_items (public: the results calendar and exchange filings)."""
     from datetime import timedelta
@@ -512,6 +535,7 @@ async def dates_lines(store: Any, sym: str, question: str, today: Any = None) ->
                                     "AND (category = ANY($5::text[]) OR title ILIKE '%record date%') ORDER BY item_date DESC, id DESC LIMIT 60",
                                     sym, FILING_SOURCE, today - timedelta(days=RECORD_BACK), today, list(RECORD_CATEGORIES))
             lines += record_lines([dict(r) for r in rows], today, question)
+            lines += await bse_line(store, sym)
     return lines
 
 
@@ -693,6 +717,7 @@ async def doc_lines(store: Any, sym: str, section: str, kinds: Sequence[str], wo
                                     sym, FILING_SOURCE, today - timedelta(days=365 * years), today, list(DOC_LINES[section]),
                                     "%auditor%" if section == "auditor" else "%related party%")
             out += filing_lines_of([dict(x) for x in rows], section, years)
+            out += await bse_line(store, sym)
     return out
 
 
