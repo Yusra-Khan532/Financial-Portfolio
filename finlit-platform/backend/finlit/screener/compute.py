@@ -16,7 +16,7 @@ from ..advanced.derive import latest as ax_latest
 from ..normalize.common import consecutive_quarters, months_apart
 from ..normalize.duplicates import guard_financials
 from .price_fields import price_fields
-from ..normalize.sanity import negative, no_ratio, no_sales_multiple, no_sales_of, no_sales_section, ratio_revenue, total_only_of, unsold_of   # task #789
+from ..normalize.sanity import negative, no_ratio, no_sales_multiple, no_sales_of, no_sales_section, on_ratios, ratio_revenue, total_only_of, unsold_of   # task #789
 
 Num = Optional[float]
 METRICS_VERSION = 3.0   # (the setup-scan price fields, screener/price_fields.py, did NOT bump this: the nightly rebuild adds them, and a bump would put every company's advanced charts into "being prepared"); 3: advanced-chart figures (ax_*); 2: annual operating profit metrics
@@ -169,6 +169,8 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     if fin:   # task #940: other income is no revenue, here and in the readers of the same sections below (advanced, checks, compare)
         fin = no_sales_section(fin)
         sections = {**sections, "financials": no_sales_section(sections["financials"])}
+        if sections.get("ratios"):
+            sections = {**sections, "ratios": on_ratios(sections["ratios"], fin)}      # 29 Dec 2026: and no margin, days or growth on it
     ratios = sections.get("ratios") or {}
     own = sections.get("ownership") or {}
     events = sections.get("events") or {}
