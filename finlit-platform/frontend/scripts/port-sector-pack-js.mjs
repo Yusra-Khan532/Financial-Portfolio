@@ -85,6 +85,9 @@ const EDITS = [
   ["app4", "if(t&&!S.all)p.set('tab',t);try{history.replaceState(null,'','#'+p.toString());}catch(e){}}", "if(t&&!S.all)p.set('tab',t);return p.toString();}\nfunction writeHash(){if(S.page!==H.page)return;const q=query();if(location.search.slice(1)!==q)try{history.replaceState(history.state,'',location.pathname+'?'+q+location.hash);}catch(e){}}"],
   ["app4", "function readHash(){try{const p=new URLSearchParams(location.hash.slice(1));if(p.get('page')==='rot')S.page='rot';", "function readHash(){try{const p=new URLSearchParams(location.search);S.page=H.page;"],
   // ---------- actions ----------
+  // task #660 (G4): Sector Pulse's main figures on the right of its title card, on a wide screen (sector-pages-site.css)
+  ["app4", "function pageHead(){", "/* task #660 (G4): on a computer of 1280 px or wider, how many of the shown sectors (or industries) are in each of the three states the page is about */\nfunction headFigs(isI){const rows=isI?IND:SEC,n=(...k)=>rows.filter(o=>k.includes(o.st)).length;\n return`<div class=\"sp-hf660\"><dl aria-label=\"Main figures\">${[['Rising together',n('R')],['Bouncing back',n('U','D')],['Below trend',n('B')]].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]} of ${rows.length}</dd></div>`).join('')}</dl></div>`}\nfunction pageHead(){"],
+  ["app4", "<div class=\"meta\"><span>${isP?", "${isP?headFigs(isI):''}<div class=\"meta\"><span>${isP?"],
   // task #660 (X8): a company name carries its sector too, so it is read before the sector (the tap used to open nothing)
   ["app4", "\n if(d.co){toast(`Opens the company report for <b>${esc(d.co)}</b> in a new tab.`);return;}", ""],
   ["app4", " if(d.sec){goSec(+d.sec);return;}", " // task #660 (X8): a company name carries its sector too, so it is read before the sector (the tap used to open nothing)\n if(d.co){const sym=D7[d.co];if(sym)H.openCompany(sym);else toast(`<b>${esc(d.co)}</b> has no company report yet.`);return;}\n if(d.sec){goSec(+d.sec);return;}"],

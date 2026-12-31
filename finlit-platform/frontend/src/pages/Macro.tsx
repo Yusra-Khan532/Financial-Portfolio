@@ -1,6 +1,7 @@
 // India macro insights (free): the official numbers that move Indian markets (inflation, growth, jobs, interest rates, reserves, the rupee, credit)
 // from MoSPI and the RBI, with the history behind each, a read of where inflation stands against the RBI's mandate, a heat-map of what is getting
 // dearer, and a chart you build yourself. Everything is reproduced or derived as the notes on the page say; nothing is estimated or forecast.
+import { macroFigures } from "../lib/headFigures";
 import { MacroSectorImpact } from "../components/MacroSectorImpact";
 import "../styles/headerscore.css";
 import { PageHeader } from "../components/PageHeader";
@@ -317,7 +318,7 @@ export function MacroPage() {
     <div className="mc-page">
       <PageHeader wrap plan="free" title="India macro insights" art="macro" links={["/fii-dii", "/ipo"]}
         description="Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."
-        stats={[{ icon: "activity", value: m ? m.cards.length : null, label: "Indicators" }]}
+        figures={macroFigures(q)}
         meta={m ? <span className="mc-asof">Latest CPI: {m.cards.find((c) => c.key === "cpi")?.period} · Reserves: week ended {m.reserves ? dateIN(m.reserves.reservesAsOf) : "n/a"} · Repo rate as on {m.rates ? dateIN(m.rates.seenOn) : "n/a"}</span> : undefined} />
       <div className="wrap mc-wrap">
         {q.isLoading && <div className="mc-skel" aria-busy="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>}

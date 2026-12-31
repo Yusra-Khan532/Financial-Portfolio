@@ -11,6 +11,8 @@ import { useDocTitle } from "../lib/title";
 import "../styles/glossary.css";
 import "../styles/companies.css";
 import { capFirst } from "../lib/dots";
+import { useHeadWide } from "../components/HeadFigures";
+import { companiesFigures, useHeadline } from "../lib/headFigures";
 
 const REPEAT = { retry: quickRetry(3), retryDelay: quickDelay };
 const KEYS = [..."abcdefghijklmnopqrstuvwxyz", "0-9"];
@@ -30,6 +32,7 @@ export function CompaniesPage() {
     KEYS.forEach((k) => g[k].sort((a, b) => a.name.localeCompare(b.name)));
     return g;
   }, [idx.data]);
+  const headline = useHeadline(useHeadWide());
   const total = KEYS.reduce((n, k) => n + groups[k].length, 0);
   const one = letter?.toLowerCase();
   const rows = one ? groups[one] ?? [] : [];
@@ -46,7 +49,7 @@ export function CompaniesPage() {
   return (
     <>
       <PageHeader wrap title={one ? `Companies starting with ${one.toUpperCase()}` : "Listed companies, A to Z"} art="report" links={["/research", "/screener", "/glossary"]}
-        stats={total ? [{ icon: "table", value: total, label: "Companies" }] : []}
+        figures={companiesFigures(total || (idx.isError ? null : undefined), headline)}
         description="Every listed Indian company, A to Z: pick a letter, then open a company's report."
         meta="Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice." />
       <div className="wrap gx">

@@ -3,6 +3,7 @@
 // all-asset flows, a searchable day-by-day table with a CSV of the whole history, and an honest account of sources. Everything is computed in the
 // browser from the /api/flows payload (lib/flowsMath.ts, tested). Where a figure is not published it shows a dash and says why; nothing is
 // estimated. Information only, not investment advice.
+import { flowFigures } from "../lib/headFigures";
 import { PageHeader } from "../components/PageHeader";
 import { useMemo, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
@@ -489,7 +490,7 @@ export function FiiDiiPage() {
   return (
     <div className="fl-page">
       <PageHeader wrap plan="free" title="FII & DII flows today" art="chart" links={["/macro", "/premium/markets"]}
-        description="Net buying (bought minus sold) by FIIs and DIIs on the latest day, with streaks and history.">
+        description="Net buying (bought minus sold) by FIIs and DIIs on the latest day, with streaks and history." figures={flowFigures(q)}>
         <div className="fl-chips">
           {mood && <span className={"fl-chip " + (out ? "out" : inn ? "in" : "")}>{out ? "▼" : inn ? "▲" : "●"} {mood}</span>}
           {f?.latest && <span className="fl-chip">Last updated {ageLabel(f.latest.d, f.today)} · {capFirst(dateIN(f.latest.d))}</span>}

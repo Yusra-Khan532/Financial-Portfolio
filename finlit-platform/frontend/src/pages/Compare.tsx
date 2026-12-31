@@ -1,3 +1,4 @@
+import { buttonClass } from "../components/ui";
 import { PageHeader } from "../components/PageHeader";
 import { titleOf, subOf, codeNote, isBseCode } from "../lib/companyLabel";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -142,7 +143,8 @@ export function Compare() {
     <>
       <PageHeader wrap plan="free" title="Compare companies" art="compare" links={["/research", "/prism", "/screener"]}
         description={<>Compare <b>size, valuation, quality, growth</b> and price behaviour across listed companies.</>}
-        stats={[{ icon: "compare", value: max > 0 ? max : null, label: "Companies at once" }]} />
+        figures={[{ label: "Companies picked", value: isLoading ? undefined : `${picked.length} of ${max}` }]}
+        figuresAction={!isLoading && picked.length < max ? <button type="button" className={buttonClass("secondary", "sm")} onClick={() => wrapRef.current?.querySelector<HTMLInputElement>('.cmp-setup input[role="combobox"]')?.focus()}>Add a company</button> : undefined} />
       <div className="wrap cmpw" ref={wrapRef}>
         {data?.sample && <div className="sample-note" role="note"><Icon name="info" /><span><b>Sample data.</b> Reliance is a real report; the other companies in this demo are fictional (symbols start with SMP-). The live site compares any listed companies.</span></div>}
         <div className="card cmp-setup">

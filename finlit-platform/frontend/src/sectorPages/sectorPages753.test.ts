@@ -180,3 +180,14 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %
     expect(sec.textContent).not.toContain("Show all 7");
   });
 });
+
+describe("task #660 (G4): Sector Pulse's title card", () => {
+  it("counts the sectors in each of the three states, and Sector Rotation has no such figures", () => {
+    const { model } = liveLikeModel() as { model: SectorPagesData }, st = (model.D1.sectors.rows as unknown[][]).map((r) => r[3] as string);
+    const n = (...k: string[]) => `${st.filter((x) => k.includes(x)).length} of ${st.length}`;
+    const { root } = draw("pulse", "", { live: true });
+    expect([...root.querySelectorAll(".sp-hf660 dt")].map((e) => e.textContent)).toEqual(["Rising together", "Bouncing back", "Below trend"]);
+    expect([...root.querySelectorAll(".sp-hf660 dd")].map((e) => e.textContent)).toEqual([n("R"), n("U", "D"), n("B")]);
+    expect(draw("rot", "", { live: true }).root.querySelector(".sp-hf660")).toBeNull();
+  });
+});

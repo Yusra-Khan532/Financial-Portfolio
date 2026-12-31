@@ -508,3 +508,11 @@
 .ipd .ipd-main--rows .ipd-lbars { gap: 1px; padding-right: 26px; }
 .ipd .ipd-main--rows .ipd-lb { min-width: 0; }
 .ipd .ipd-main--rows .ipd-lb .ipd-lb__tb { display: none; }
+/* Task #660 (G4): the main figures on the right of the title card, at 1280 px and wider only (components/HeadFigures.tsx draws nothing below that) */
+.ipd .ipd-figs:empty { display: none; }
+@media (min-width: 1280px) {
+  .ipd .ipd-head--figs { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; justify-items: start; }
+  .ipd .ipd-head--figs > .ipd-figs { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .ipd .ipd-head--figs > :is(.ipd-crumbs, .ipd-h1) { grid-column: 1; }
+  .ipd .ipd-head--figs > :is(.ipd-flt, .ipd-meta) { grid-column: 1 / -1; justify-self: stretch; }
+}

@@ -1,5 +1,6 @@
 // /etfs: every ETF listed on the NSE. Search that forgives spaces and typos, filters, sortable columns you can choose, and a compare tray.
 // Task #656: the filters (the left panel of task #351, and the search) moved to the shared filter bar above the table (EtfBar).
+import { etfFigures } from "../lib/headFigures";
 import { PageHeader } from "../components/PageHeader";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
@@ -112,7 +113,7 @@ export function EtfListPage() {
     <>
       {!phone && <PageHeader wrap plan="free" title="ETFs" art="funds" links={["/etfs/compare", { to: "/etfs/compare-index-funds", gold: true }, "/funds"]}
         description="Price and 1-day, 1-year and 5-year returns of every NSE ETF; search, filter, compare up to four."
-        stats={[{ icon: "layers", value: data ? data.universe : null, label: "ETFs listed" }]} />}
+        figures={etfFigures({ data, isError })} />}
 
       <div className="wrap etf-page etf-list">
         {/* task #660 (F1): on a phone the title and the count, one bar that stays, and the list; the sort and the columns are in the filters' sheet */}

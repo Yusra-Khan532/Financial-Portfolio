@@ -7,6 +7,8 @@
 // lib/summaryPdf), mapped to the pack's DATA-CONTRACT in calls.ts. No sample data. Everything the page had before stays: AI summaries and their plan
 // limits, the PDF download, upcoming result meets, the server-side filters over every call (type, deck, AI summary, quarter, your portfolio or
 // watchlist) with their counts, search, three sorts, Show more by 30, the presentation shown in place.
+import { HeadFigures } from "../components/HeadFigures";
+import { count } from "../lib/headFigures";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useAuth } from "../lib/auth";
@@ -192,6 +194,7 @@ export function ConcallMonitorPage() {
           </Tip>
           <h1 className="ui-title cdw-h1">Concall monitor</h1>
           <p className="cdw-lead">{LEAD}</p>
+          <HeadFigures items={[{ label: "Calls read", value: count(ready, (x) => x.pages[0]?.counts?.latest) }, { label: "Upcoming", value: count(ready, (x) => x.pages[0]?.counts?.upcoming) }]} />{/* task #660 (G4): every call, whatever the search under it says */}
         </section>
 
         <ReadyToRead calls={readyCalls} onOpen={openCall} />

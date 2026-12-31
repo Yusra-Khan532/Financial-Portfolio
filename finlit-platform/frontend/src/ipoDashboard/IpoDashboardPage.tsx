@@ -130,6 +130,9 @@ export function IpoDashboardPage() {
     open: issues.filter((i) => i.status === "open" && matchesIssue(i, f)).length, upcoming: issues.filter((i) => i.status === "upcoming" && matchesIssue(i, f)).length,
     closed: issues.filter((i) => i.status === "closed" && matchesIssue(i, f)).length, listed: listed.filter((l) => matchesListed(l, f)).length,
   };
+  // task #660 (G4): the title card's figures count every IPO, whatever the filters under it say
+  const nOf = (s: TabKey) => (s === "listed" ? listed.length : issues.filter((i) => i.status === s).length);
+  const headFigures = (["open", "upcoming", "closed", "listed"] as TabKey[]).map((s) => ({ label: TABS.find((t) => t.key === s)!.label, value: isLoading ? undefined : isError ? null : nf(nOf(s)) }));
   const quickCounts = Object.fromEntries(QUICK_KEYS.map((k) => [k, inTab.filter((i) => QUICK[k].test(i, ctx)).length])) as Record<QuickKey, number>;
   const both = [...issues, ...listed];
   const typeCounts = { all: both.length, mainboard: both.filter((x) => x.board === "mainboard").length, sme: both.filter((x) => x.board === "sme").length };
@@ -274,7 +277,7 @@ export function IpoDashboardPage() {
               <FbSeg label="Exchange" value={f.exchange} onChange={(x) => set({ exchange: x as Filters["exchange"] })} options={[["all", "All"], ["NSE", `NSE (${exchCounts.NSE})`], ["BSE", `BSE (${exchCounts.BSE})`]]} />
               {tab !== "listed" && <div className="ipd lp660-in">{quickBar}</div>}</>}
             list={{ show: `Show ${ids.length} ${ids.length === 1 ? "IPO" : "IPOs"}`, sort: <SortList plain value={f.sort} dir="desc" onPick={(sort) => set({ sort, dir: 1 })} items={SORTS[tab].map(([v, label]) => ({ v, label }))} /> }} />
-        </> : <PageHead filters={f} set={set} tab={tab} typeCounts={typeCounts} exchCounts={exchCounts} updatedLabel={updatedLabel} showFilters={view === "now"}
+        </> : <PageHead filters={f} set={set} tab={tab} typeCounts={typeCounts} exchCounts={exchCounts} updatedLabel={updatedLabel} showFilters={view === "now"} figures={headFigures}
           crumb={view === "all" ? <><Link className="ipd-lnk" to="/ipo">IPO</Link><span aria-hidden="true">›</span><span>Every IPO since 2020</span></> : undefined} />}
         <StatusTabs tab={tab} counts={counts} onTab={onTab} loading={isLoading} />
 

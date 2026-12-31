@@ -24,13 +24,20 @@ import example from "../lib/__fixtures__/prismReport.json";
 // Named, so the bundle carries only this one sample: the fictional example's technical view (task #750, W-03)
 import { stage3_cap_binds as exampleTechnical } from "../lib/__fixtures__/prismTechnicalBuilt.json";
 import type { PhLink } from "../lib/pageHeader";
+import { HeadFigures, useHeadWide } from "../components/HeadFigures";
+import { prismFigures, useHeadline } from "../lib/headFigures";
+
+/** Task #660 (G4): how many companies are scored, on the first page (a company's report keeps its search there). */
+function Scored() { return <HeadFigures items={prismFigures(useHeadline(true))} />; }
 
 /** `symbol` (task #726, change 6): on a company's report the "Company report" button opens that company's own report (it went to the general
  *  Research page). `pick` (change 19): the company search sits in the empty right side of the header box; the report page's header also wraps its
  *  buttons onto a second line on a phone (change 7) and draws without the opening animation's leftover layer (change 17): class ph-prism. */
 function Head({ children, symbol, pick }: { children?: React.ReactNode; symbol?: string; pick?: React.ReactNode }) {
   const report: PhLink = symbol ? { to: `/stocks/${encodeURIComponent(symbol)}`, label: "Company report" } : "/research";
+  const wide = useHeadWide();
   return <PremiumHead title={PRISM_NAME} art="rating" links={["/advanced-score-screener", report, "/compare"]} meta={children ? undefined : PRISM_NOTE}
+    figures={wide && !symbol ? <Scored /> : undefined}
     aside={pick} className={symbol ? "ph-prism" + (pick ? " ph-haspick" : "") : undefined}>{children ?? "A company's financial health in four parts, the way a prism splits light."}</PremiumHead>;
 }
 

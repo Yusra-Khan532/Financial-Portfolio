@@ -11,6 +11,8 @@ import { useDocTitle } from "../lib/title";
 import { LIST_PHONE } from "../components/listpage/ListPage";
 import { useMedia } from "../components/header/shared";
 import { DealsDesk } from "../newsFilings/DealsDesk";
+import { HeadFigures } from "../components/HeadFigures";
+import { dealFigures } from "../lib/headFigures";
 import { DealsSnap } from "../newsFilings/DealsSnap";
 import "../newsFilings/news-filings.css";
 import "../styles/news660ab.css";   // task #752: the deals pack's action-green buttons (task #660 AB), loaded before by the old News & filings page
@@ -37,6 +39,7 @@ export function BlockBulkDealsPage() {
             <h1 className="ui-title fn-h1">Block and Bulk Deals</h1>
             <p className="fn-lead">NSE's bulk, block and short-selling deals, each trade counted once: who bought and sold, how much, and how the share has moved since.</p>
           </div>
+          <HeadFigures items={dealFigures(sum)} />
         </section>}
         {!phone && <DealsSnap q={sum} onAll={toList} onDeal={onDeal} />}
         <DealsDesk />

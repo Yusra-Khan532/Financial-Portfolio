@@ -2,6 +2,8 @@
 // screens, then "Your rules" (funnel, size, the one Sector filter, index, FinLit rating, rule cards, + Add a rule, Type rules) beside the results (count,
 // Save screen, Download, the active rules, search, the standard columns (the company and its market cap; Gold also the two technical views, tasks #145 and #141) plus a "Your rules" band, the pager). A click on a row opens the chart panel
 // with the company's figures, your rules first.
+import { useHeadWide } from "../components/HeadFigures";
+import { screenerFigures, useHeadline } from "../lib/headFigures";
 import { HScroll } from "../components/HScroll";
 import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -423,6 +425,7 @@ export function ScreenerPro() {
   const inTopics = new Set(numGroups.flatMap((g) => g.metrics.filter((m) => !m.hidden && !m.locked).map((m) => m.key)));
   const asOfLine = useScreenerDateLine();   // task #542 (item 18): the screener family's one date line
   const datesLoading = useScreenerDates().isLoading;
+  const headline = useHeadline(useHeadWide());   // task #660 (G4): the title card's figures, at 1280 px and wider
   // task #542 (M9b): while the list loads the heading and lines say so in words, never "…" in place of a count
   const nRun = nActive + accOn.length;   // Phase 2 pack 05: an accounting-check chip that is on is a rule too
   const sub = !data ? "Loading every listed company and its figures…" : nRun === 0 ? `every listed company, ${sort.key === "market_cap" && sort.dir === "desc" ? "biggest first" : "sorted by " + (SHORT[sort.key] ?? byKey.get(sort.key)?.label ?? "name")} · Of ${listed} listed`
@@ -462,7 +465,7 @@ export function ScreenerPro() {
         {phone ? <>
           <ListHead title="Stock screener" about={STOCK_DESC} line={<span aria-live="polite">{res.data ? `${nf(total, 0)} ${total === 1 ? "company" : "companies"}${nRun ? ` of ${listed}` : ""}` : "Loading the companies"}{pricesDay ? ` · ${pricesDay}` : ""}</span>} />
           <ListBar on={nFiltersOn + (q.trim() ? 1 : 0)} open={rulesOpen ? tab : null} controls="ssw-rules" onOpen={(t) => { setTab(t); setRulesOpen(true); }} />
-        </> : <ScreenerHead title="Stock screener" desc={STOCK_DESC} date={asOfLine} dateLoading={datesLoading} />}
+        </> : <ScreenerHead title="Stock screener" desc={STOCK_DESC} date={asOfLine} dateLoading={datesLoading} figures={screenerFigures(headline)} />}
 
 
         {!phone && <button type="button" className={"btn ssw-rtoggle" + (rulesOpen ? "" : " min")} aria-expanded={rulesOpen} aria-controls="ssw-rules" onClick={() => setRulesOpen(!rulesOpen)}>
