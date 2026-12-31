@@ -66,3 +66,34 @@
 .wrap.ssw.lp660-page .ssw-actv > * { flex: none; }
 .lp660-which { padding: 14px; display: grid; gap: 10px; }
 .lp660-which h2 { margin: 0; font-size: var(--fs-16); }
+
+/* a list whose rows carry a tick box to compare */
+.lp660-ticked { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+.lp660-ticked > .pl660-row { padding-left: 0; }
+.lp660-cb { display: grid; place-items: center; min-height: 44px; }
+.fb-sheet .lp660-tabs { padding: 8px 16px; border-bottom: 1px solid var(--border); }
+.lp660-tabs button { padding: 0 4px; }
+.etf-list > .lp660-head, .scr-wrap > .lp660-head { padding-top: 10px; }
+.etf-list .etf-body656 { margin-top: 0; }
+.fb-sheet:has(.lp660-tabs) .fb-done { flex: 1; justify-content: center; }
+.fbar.fb-only { margin: 0 0 8px; }
+
+/* the page's own controls inside the sheet: they wrap there */
+.lp660-in { padding: 0; margin: 0; min-height: 0; background: none; display: grid; gap: 12px; }
+.cdw.lp660-in .cdw-filters { margin: 0; flex-wrap: wrap; overflow: visible; padding: 0; border: 0; background: none; box-shadow: none; }
+.cdw.lp660-in .cdw-search { max-width: none; order: 0; }
+.cdw.lp660-in .cdw-sechead { margin: 0; }
+.lp660-in .fn-seg { flex-wrap: wrap; }
+.lp660-in :is(.fn-seg button, .cdw-pill){ min-height: 40px; }
+.lp660-find { width: 100%; min-height: 44px; }
+.cdw .cdw-main.lp660-calls { padding-top: 12px; gap: 8px; }
+.cdw .lp660-calls > section { margin-top: 16px; }
+.lp660-sech h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lp660-in .cdw-sechead { display: grid; min-width: 0; }
+.lp660-in .cdw-h2, .cdw.lp660-in .cdw-sechead > .cdw-seg, .lp660-in .cdw-divider { display: none; }   /* the page's title is above, and Sort has its own tab */
+.lp660-in > * { min-width: 0; }
+/* Fund Score screener: the funds first, the download and compare buttons under them (a flex order, so nothing is drawn twice) */
+@media (max-width: 720px) {
+  .scr-wrap .mfu-main.scr-main:has(> .lp660-list) { display: flex; flex-direction: column; padding: 0; background: none; border: 0; box-shadow: none; }
+  .scr-main > .lp660-list { order: -1; margin-bottom: 12px; }
+}

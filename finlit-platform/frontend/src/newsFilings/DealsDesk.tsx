@@ -21,6 +21,8 @@ import { DealFollow } from "../components/DealFollow";
 import { DEAL_EXPLAIN, DEAL_TIPS } from "./content";
 import { cr0, cr2 } from "./model";
 import { PhoneDeals } from "./PhoneDeals";
+import { FilterBar as PhoneBar, type FbPill } from "../components/filterbar/FilterBar";
+import { LIST_PHONE, ListHead, SortList } from "../components/listpage/ListPage";
 import { useMedia } from "../components/header/shared";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
@@ -40,7 +42,7 @@ export function DealsDesk() {
     const t = window.setTimeout(() => set({ q }), 300);
     return () => window.clearTimeout(t);
   }, [q]);  // eslint-disable-line react-hooks/exhaustive-deps
-  const phone = useMedia("(max-width: 720px)");   // task #660 (X4): a list of deals on a phone, the table from there up
+  const phone = useMedia(LIST_PHONE);   // task #660 (X4): a list of deals on a phone, the table from there up
   const list = useDealList(f);
   const sumQ = useDealSummary(f, !f.client);
   const sum = { data: f.client ? undefined : sumQ.data, isLoading: !f.client && sumQ.isLoading };   // one client picked: its own card lists its shares
@@ -56,17 +58,18 @@ export function DealsDesk() {
   const label = periodLabel(f, data?.period).toLowerCase();
   const filtered = !!(f.q || f.client || f.min || f.side !== "all" || f.kind !== "all");
 
-  return (
-    <section aria-labelledby="fn-dl-h" className="fn-col" style={{ gap: 16 }}>
-      <div className="fn-dhead">
-        <div>
-          <h2 id="fn-dl-h" className="fn-h2">Bulk &amp; block deals</h2>
-          <p className="fn-sub">{exch}’s bulk and block deals, each trade counted once · {label} · updated {stampIn(cov?.lastUpdated)}</p>
-        </div>
-        <a className="fn-btn fn-sm" href={apiUrl(csvPath(f))} download rel="nofollow" aria-disabled={!data?.total || undefined} onClick={(e) => { if (!data?.total) e.preventDefault(); }}>Download CSV</a>
-      </div>
-
-      {t && <div className="fn-dsum">
+  // task #660 (F1): on a phone the filters are in the sheet of the one bar, and the totals come under the list
+  const csv = <a className="fn-btn fn-sm" href={apiUrl(csvPath(f))} download rel="nofollow" aria-disabled={!data?.total || undefined} onClick={(e) => { if (!data?.total) e.preventDefault(); }}>Download CSV</a>;
+  const word = (n: number) => (short ? (n === 1 ? "report" : "reports") : n === 1 ? "deal" : "deals");
+  const pills: FbPill[] = [];
+  if (f.q) pills.push({ key: "q", label: `Search: ${f.q}`, onRemove: () => { setQ(""); set({ q: "" }); } });
+  if (f.client) pills.push({ key: "client", label: "One client", onRemove: () => set({ client: "" }) });
+  if (f.side !== "all") pills.push({ key: "side", label: f.side === "buy" ? "Bought" : "Sold", onRemove: () => set({ side: "all" }) });
+  if (f.kind !== "all") pills.push({ key: "kind", label: f.kind === "bulk" ? "Bulk" : f.kind === "block" ? "Block" : "Short selling", onRemove: () => set({ kind: "all" }) });
+  if (f.min) pills.push({ key: "min", label: MINS.find(([k]) => k === f.min)![1], onRemove: () => set({ min: "" }) });
+  if (f.period !== NO_FILTERS.period) pills.push({ key: "period", label: periodLabel(f, data?.period), onRemove: () => set({ period: NO_FILTERS.period, from: "", to: "" }) });
+  const sorts: [SortKey, string][] = short ? [["day", "Date"], ["qty", "Quantity"], ["pct", "Share of the company"]] : [["value", "Value"], ["day", "Date"], ["qty", "Quantity"], ["pct", "Share of the company"], ["since", "Change since the deal"]];
+  const totals = t && <div className="fn-dsum">
         {([["Bulk deals", t.byKind.bulk, DEAL_TIPS.bulk], ["Block deals", t.byKind.block, DEAL_TIPS.block]] as const).map(([l, k, tip]) => {
           const tot = k.buyCr + k.sellCr;
           return (
@@ -84,9 +87,8 @@ export function DealsDesk() {
           <b className="fn-num fn-dsv">{nf(t.byKind.short.qty)} shares</b>
           <span className="fn-num fn-f11 fn-t3">{nf(t.byKind.short.deals)} reports</span>
         </div>
-      </div>}
-
-      <div className="fn-card fn-dfil" role="search" aria-label="Filter the deals">
+      </div>;
+  const fields = <>
         <label className="fn-q">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
           <span className="fn-sr">Search a stock or client</span>
@@ -102,9 +104,31 @@ export function DealsDesk() {
           <label>To <input type="date" value={f.to} min={f.from || undefined} onChange={(e) => set({ to: e.target.value })} /></label></span>}
         <label className="fn-row fn-f12 fn-t2" style={{ gap: 6 }}>Value
           <select className="fn-inp" value={f.min} onChange={(e) => set({ min: e.target.value })}>{MINS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+  </>;
+
+  return (
+    <section aria-labelledby="fn-dl-h" className="fn-col" style={{ gap: phone ? 8 : 16 }}>
+      {phone ? <>
+        <ListHead id="fn-dl-h" title="Block and Bulk Deals" about="NSE's bulk, block and short-selling deals, each trade counted once: who bought and sold, how much, and how the share has moved since."
+          line={<span aria-live="polite">{data ? `${nf(data.total)} ${word(data.total)}` : "Counting the deals"} · {label}, {f.sort === "value" && f.dir === "desc" ? "largest first" : `by ${(sorts.find(([k]) => k === f.sort)?.[1] ?? "value").toLowerCase()}`}</span>} />
+        <PhoneBar id="deals" pills={pills} canReset={pills.length > 0} onReset={() => { setQ(""); set({ ...NO_FILTERS }); }} row={<div className="fn-root lp660-in">{fields}</div>}
+          list={{ show: data ? `Show ${nf(data.total)} ${word(data.total)}` : "Show the deals", sort: <SortList value={f.sort} dir={f.dir} onPick={(k) => onSort(k as SortKey)} items={sorts.map(([v, l]) => ({ v, label: l }))} /> }} />
+      </> : <>
+      <div className="fn-dhead">
+        <div>
+          <h2 id="fn-dl-h" className="fn-h2">Bulk &amp; block deals</h2>
+          <p className="fn-sub">{exch}’s bulk and block deals, each trade counted once · {label} · updated {stampIn(cov?.lastUpdated)}</p>
+        </div>
+        {csv}
+      </div>
+
+      {totals}
+
+      <div className="fn-card fn-dfil" role="search" aria-label="Filter the deals">
+        {fields}
         {(f.q || f.client) && <button type="button" className="fn-lnk" onClick={() => { setQ(""); set({ q: "", client: "" }); }}>Clear search</button>}
         <span className="fn-num fn-ml fn-f11 fn-t3" aria-live="polite">{data ? `${nf(data.rows.length)} of ${nf(data.total)} ${short ? (data.total === 1 ? "report" : "reports") : data.total === 1 ? "deal" : "deals"} shown` : "Counting the deals…"}</span>
-      </div>
+      </div></>}
 
       {cov && !cov.first_day && <p className="fn-note" role="status">No deals are held yet: the first run of the deals job reads NSE’s files after today’s close (from 16:00 IST on trading days).</p>}
       {cov?.shorterThanPeriod && <p className="fn-note" role="status">History from {dayIn(cov.first_day)}: this period starts before the first day held, so it covers only the days from then.{!cov.historyDone ? " Older days are being added a month at a time." : ""}</p>}
@@ -165,6 +189,7 @@ export function DealsDesk() {
           </nav>}
         </div>
         <div className="fn-col" style={{ gap: 16 }}>
+          {phone && <>{csv}{totals}</>}
           <div className="fn-card fn-rc fn-rc--8" style={{ color: "var(--fn-tx)" }}>
             <h3 className="fn-h3">Most active shares</h3>
             <span className="fn-f11 fn-t3">Value traded in these deals</span>

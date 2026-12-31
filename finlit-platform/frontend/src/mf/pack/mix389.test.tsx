@@ -51,7 +51,7 @@ describe("Company names (Mix 2 and 9, W22, W23; fault 10 on the page side): one 
     expect(["ITC LTD", "Itc Limited", "ITC Ltd"].map((n) => holdingShort(n))).toEqual(["ITC", "ITC", "ITC"]);
     expect(["Ntpc Limited", "NHPC LTD", "SRF LTD", "Nhpc Limited", "Srf Limited"].map((n) => holdingShort(n))).toEqual(["NTPC", "NHPC", "SRF", "NHPC", "SRF"]);
     expect(holdingShort("EQ - BHARTI AIRTEL LTD.")).toBe("Bharti Airtel");
-    expect(holdingName("EQ - BHARTI AIRTEL LTD.")).toBe("Bharti Airtel Ltd");
+    expect(holdingName("EQ - BHARTI AIRTEL LTD.")).toBe("Bharti Airtel");
     expect(holdingShort("HDFC Bank Limited")).toBe("HDFC Bank");
     expect(holdingShort("OIL AND NATURAL GAS CORPORATION LTD")).toBe("ONGC");
     expect(holdingShort("Oil & Natural Gas Corporation Ltd")).toBe("ONGC");
@@ -65,7 +65,7 @@ describe("Company names (Mix 2 and 9, W22, W23; fault 10 on the page side): one 
     expect(holdingName("Bank Of Baroda")).toBe("Bank of Baroda");
     expect(holdingShort("DR. REDDY'S LABORATORIES LTD")).toBe("Dr. Reddy's");
     expect(holdingShort("Alphabet Inc A")).toBe("Alphabet");
-    expect(holdingName("LARSEN & TOUBRO LTD")).toBe("Larsen & Toubro Ltd");
+    expect(holdingName("LARSEN & TOUBRO LTD")).toBe("Larsen & Toubro");
     expect(holdingShort("", "HDFCBANK")).toBe("HDFCBANK");
   });
 });
@@ -74,8 +74,8 @@ describe("What they own: the sector and size grid (Mix 2, 3, 4; fault 7; Phone; 
   it("each chip shows the short name with the full name as its title; long names end in … in CSS", () => {
     wrap(<MixTab sp={SP} readingOf={() => null} gold big={[]} />);
     const chip = screen.getByText("HDFC Bank").closest(".mfm-chip")!;
-    expect(chip.getAttribute("title")).toMatch(/^HDFC Bank Ltd: 4\.3% of your list/);
-    expect(screen.getByText("Kotak Mahindra Bank").closest(".mfm-chip")!.getAttribute("title")).toMatch(/^Kotak Mahindra Bank Ltd:/);
+    expect(chip.getAttribute("title")).toMatch(/^HDFC Bank: 4\.3% of your list/);
+    expect(screen.getByText("Kotak Mahindra Bank").closest(".mfm-chip")!.getAttribute("title")).toMatch(/^Kotak Mahindra Bank:/);
     for (const n of ["ITC", "ONGC", "NTPC", "Adani Ports"]) expect(screen.getByText(n, { selector: ".mfm-cn" })).toBeTruthy();
     expect(document.querySelectorAll(".mfm-g .mfm-chip .mfm-cn").length).toBeGreaterThan(5);
     expect([...document.querySelectorAll(".mfm-g .mfm-cn")].map((x) => x.textContent)).not.toContain("HDFCBANK");
@@ -226,7 +226,7 @@ describe("Biggest stocks underneath (Mix 9, W22)", () => {
     const ths = [...document.querySelectorAll(".mfm-big tbody th")];
     expect(ths.map((t) => [t.firstChild!.textContent, t.querySelector("small")!.textContent])).toEqual([["HDFC Bank", "HDFCBANK"], ["ITC", "ITC"], ["Alphabet", "Not matched to a listed company"]]);
     expect(ths[0].querySelector("a")!.getAttribute("href")).toBe("/stocks/HDFCBANK");
-    expect(ths[0].querySelector("a")!.getAttribute("title")).toBe("HDFC Bank Ltd. Open the company report");
+    expect(ths[0].querySelector("a")!.getAttribute("title")).toBe("HDFC Bank. Open the company report");
   });
 });
 

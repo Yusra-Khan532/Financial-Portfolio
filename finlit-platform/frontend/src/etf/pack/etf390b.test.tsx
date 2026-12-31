@@ -55,7 +55,7 @@ describe("What's inside (file 34, I1 to I8, Update row 6, fault 9 on the page)",
     expect(names).toContain("HDFC Bank"); expect(names).toContain("Infosys"); expect(names).toContain("TCS");
     expect(names.some((n) => /^[A-Z0-9&]{6,}$/.test(n!) && n !== "HDFC Bank")).toBe(false);               // no share code as a chip's text
     const hdfc = screen.getByText("HDFC Bank", { selector: ".mfm-cn" }).closest(".mfm-chip")!;
-    expect(hdfc.getAttribute("title")).toMatch(/^HDFC Bank Ltd: [\d.]+% of your list/);
+    expect(hdfc.getAttribute("title")).toMatch(/^HDFC Bank: [\d.]+% of your list/);
     const counts = [...document.querySelectorAll(".mfm-g .mfm-cw")].map((c) => c.textContent!);
     expect(counts.every((c) => /· [\d,]+ compan(y|ies)$/.test(c))).toBe(true);
     expect(counts.some((c) => /· 1 company$/.test(c))).toBe(true);
@@ -134,7 +134,7 @@ describe("What's inside (file 34, I1 to I8, Update row 6, fault 9 on the page)",
     wrap(<InsideTab d={d} ins={ins} rk={rk} />);
     const first = document.querySelector(".mfm-big tbody th")!;
     expect(first.querySelector("a")!.textContent).toBe("Infosys");
-    expect(first.querySelector("a")!.getAttribute("title")).toBe("Infosys Ltd. Open the company report");
+    expect(first.querySelector("a")!.getAttribute("title")).toBe("Infosys. Open the company report");
     expect(first.querySelector("small")!.textContent).toBe("INFY");
   });
   it("F4: no list in the ETF view files is joined as \"A and B and C\"", () => {

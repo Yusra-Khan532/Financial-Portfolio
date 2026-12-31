@@ -8,6 +8,8 @@ import { useEffect } from "react";
 import { Link, useSearchParams } from "react-router";
 import { filtersFromParams, NO_FILTERS, paramsFromFilters, useDealSummary } from "../lib/deals";
 import { useDocTitle } from "../lib/title";
+import { LIST_PHONE } from "../components/listpage/ListPage";
+import { useMedia } from "../components/header/shared";
 import { DealsDesk } from "../newsFilings/DealsDesk";
 import { DealsSnap } from "../newsFilings/DealsSnap";
 import "../newsFilings/news-filings.css";
@@ -25,18 +27,20 @@ export function BlockBulkDealsPage() {
   // the page opens at its top; a shared link with filters opens at the list it filters
   useEffect(() => { if ([...sp.keys()].length) window.setTimeout(toList, 0); }, []);  // eslint-disable-line react-hooks/exhaustive-deps
   const onDeal = (symbol: string) => { setSp(paramsFromFilters({ ...filtersFromParams(sp), q: symbol, client: "", page: 1 }), { replace: false }); window.setTimeout(toList, 0); };
+  const phone = useMedia(LIST_PHONE);   // task #660 (F1): on a phone the list comes first, under its own title; the snapshot follows it
   return (
     <div className="wrap fn-root fn-page bbd751">
       <main className="fn-main" id="fn-main">
-        <section className="fn-intro">
+        {!phone && <section className="fn-intro">
           <div className="fn-intro__l">
             <nav aria-label="Breadcrumb" className="fn-crumbs"><Link to="/">Home</Link><span aria-hidden="true">›</span><Link to="/markets">Markets</Link><span aria-hidden="true">›</span><span className="fn-here">Block and Bulk Deals</span></nav>
             <h1 className="ui-title fn-h1">Block and Bulk Deals</h1>
             <p className="fn-lead">NSE's bulk, block and short-selling deals, each trade counted once: who bought and sold, how much, and how the share has moved since.</p>
           </div>
-        </section>
-        <DealsSnap q={sum} onAll={toList} onDeal={onDeal} />
+        </section>}
+        {!phone && <DealsSnap q={sum} onAll={toList} onDeal={onDeal} />}
         <DealsDesk />
+        {phone && <DealsSnap q={sum} onAll={toList} onDeal={onDeal} />}
         <p className="fn-card fn-disc">{DEALS_DISCLAIMER}</p>
       </main>
     </div>

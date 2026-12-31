@@ -111,16 +111,31 @@ describe("task #351, then task #656: on a phone the filters are a bottom sheet",
       open();
       expect(screen.queryByRole("dialog")).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
-      const d = screen.getByRole("dialog", { name: "Filters" });
+      const d = screen.getByRole("dialog", { name: "Filters, sort and columns" });
       expect(within(d).getByRole("checkbox", { name: /Equity/ })).toBeTruthy();
       expect(within(d).getByRole("button", { name: "Reset" })).toBeTruthy();
       fireEvent.click(within(d).getByRole("checkbox", { name: /Equity/ }));
       expect(screen.getByTestId("where").textContent).toContain("asset=equity");
-      fireEvent.click(within(screen.getByRole("dialog", { name: "Filters" })).getByRole("button", { name: "Done" }));
+      fireEvent.click(within(screen.getByRole("dialog", { name: "Filters, sort and columns" })).getByRole("button", { name: /^Show \d+ ETFs$/ }));
       expect(screen.queryByRole("dialog")).toBeNull();
       fireEvent.click(screen.getByRole("button", { name: /^Filters/ }));
       fireEvent.keyDown(document, { key: "Escape" });
       expect(screen.queryByRole("dialog")).toBeNull();
+    } finally { window.matchMedia = mm; }
+  });
+  it("task #660 (F1): each ETF is a row with its price and the day's change; Compare keeps its tick box; Columns changes the small line", () => {
+    const mm = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: true, media: q, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia;
+    try {
+      open();
+      const list = screen.getByRole("list", { name: "ETFs" }), row = within(list).getByRole("link", { name: /^Nippon India Silver ETF/ });
+      expect(row.getAttribute("href")).toBe("/etfs/SILVERBEES"); expect(row.textContent).toMatch(/₹[\d,.]+/);
+      expect(document.querySelector(".etf-table")).toBeNull();
+      expect(within(list).getByRole("checkbox", { name: "Compare Nippon India Silver ETF" })).toBeTruthy();
+      expect(row.textContent).not.toContain("Expense ratio");
+      fireEvent.click(screen.getByRole("button", { name: "Columns" }));
+      fireEvent.click(within(screen.getByRole("dialog")).getByRole("checkbox", { name: /Expense ratio/ }));
+      expect(within(list).getByRole("link", { name: /^Nippon India Silver ETF/ }).textContent).toContain("Expense ratio");
     } finally { window.matchMedia = mm; }
   });
 });

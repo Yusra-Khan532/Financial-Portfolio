@@ -514,3 +514,9 @@ a.r7-nm:hover { color: var(--r7-link); text-decoration: underline; }
 @media (max-width: 860px) {
   html:has(.r7-page) .ma-fab, html:has(.r7-page) .ma-fabp { display: none !important; }
 }
+
+/* Task #660 (F1): a 320 px phone */
+@media (max-width: 360px) {
+  .r7-page .r7-hd-t .ui-title.r7-h1 { font-size: var(--fs-20); }
+  .r7-page .r7-tb .n { display: none; }   /* three names just fit; the counts are inside each view */
+}

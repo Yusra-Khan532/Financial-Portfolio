@@ -23,12 +23,16 @@ import { asOf } from "../pages/IpoDrawer";
 import { IpoAllView } from "../pages/IpoHistory";
 import { GmpRecord, GSTATE0, type GState } from "../components/ipo/GmpRecord";
 import { dealsRedirectTo } from "../lib/deals";
-import { EMPTY, TABS } from "./content";
+import { GMP_NOTE, EMPTY, TABS } from "./content";
 import {
   matchesIssue, matchesListed, QUICK, QUICK_KEYS, sortIssues, sortListed, sortOk, SORTS, todayIST, toDetail, toIssue, toListed,
   type Detail, type Filters, type Issue, type Listed, type QuickKey, type TabKey,
 } from "./model";
-import { PageHead, QuickFilters, StatusTabs } from "./Toolbar";
+import { CalendarLink, PageHead, QuickFilters, StatusTabs } from "./Toolbar";
+import { IpoRows, ListedRows } from "./PhoneIpos";
+import { FbSeg, FilterBar, type FbPill } from "../components/filterbar/FilterBar";
+import { LIST_PHONE, ListHead, SortList } from "../components/listpage/ListPage";
+import { useMedia } from "../components/header/shared";
 import { IpoCard } from "./IpoCard";
 import { ListedTable, ListingChart } from "./Listed";
 import { CompareModal, CompareTray, Layer } from "./Compare";
@@ -69,6 +73,7 @@ export function IpoDashboardPage() {
   const from = useMemo(() => ({ from: loc.pathname + loc.search }), [loc.pathname, loc.search]);
   const today = useMemo(() => todayIST(), []);
   const [toast, say] = useToast();
+  const phone = useMedia(LIST_PHONE) && view === "now";
 
   // ------------------------------------------------------------------ data, mapped to the pack's contract
   const rows = useMemo(() => data ?? [], [data]);
@@ -139,11 +144,17 @@ export function IpoDashboardPage() {
   const sel: Detail | null = selRow ? toDetail(selRow) : null;
   const compareItems = compare.map((id) => issues.find((i) => i.id === id)).filter((i): i is Issue => !!i);
 
+  const phonePills: FbPill[] = [];
+  if (f.q.trim()) phonePills.push({ key: "q", label: `Search: ${f.q.trim()}`, onRemove: () => set({ q: "" }) });
+  if (f.board !== "all") phonePills.push({ key: "board", label: f.board === "sme" ? "SME" : "Mainboard", onRemove: () => set({ board: "all" }) });
+  if (f.exchange !== "all") phonePills.push({ key: "ex", label: f.exchange, onRemove: () => set({ exchange: "all" }) });
+  for (const k of quick) phonePills.push({ key: k, label: QUICK[k].label, onRemove: () => setQuick((q) => q.filter((x) => x !== k)) });
+
   const openSel = (id: string, el?: HTMLElement | null) => { opener.current = el ?? (document.activeElement as HTMLElement | null); setSelId(id); };
   const closeSel = useCallback(() => {
     const id = selId; setSelId(null);
     const el = opener.current;
-    setTimeout(() => { (el && el.isConnected ? el : document.querySelector<HTMLElement>(`[data-ipo="${id}"] .ipd-hit`))?.focus?.(); }, 0);
+    setTimeout(() => { (el && el.isConnected ? el : document.querySelector<HTMLElement>(`[data-ipo="${id}"] :is(.ipd-hit, .ipd-hit660)`))?.focus?.(); }, 0);
   }, [selId]);
   const toggleWatch = (i: { key: string; name: string }) => {
     const on = watch.includes(i.key);
@@ -203,6 +214,10 @@ export function IpoDashboardPage() {
   // ------------------------------------------------------------------ ?view=deals: the bulk & block deals moved to News & filings (task #727)
   if (view === "deals") return <Navigate to={dealsRedirectTo(loc.search)} replace />;
 
+  // task #660 (F1): on a phone the title and the date, one bar that stays, the four tabs and the IPOs as rows; the chart, the calendar and the rest follow
+  const quickBar = <QuickFilters active={quick} counts={quickCounts} onToggle={(k) => setQuick((q) => (q.includes(k) ? q.filter((x) => x !== k) : [...q, k]))} onClear={() => setQuick([])} />;
+  const listedChart = listed.length > 0 && <ListingChart listed={listed} avgPct={avg} hover={hover} onHover={setHover} onOpen={(l) => openListed(l)} />;
+
   // ------------------------------------------------------------------ the tab's body
   let body;
   if (isLoading) body = <div className="ipd-card ipd-empty ipd-wait" role="status">Loading the IPO calendar…</div>;
@@ -212,8 +227,9 @@ export function IpoDashboardPage() {
     const none = inTab.length === 0;
     body = (
       <>
-        <QuickFilters active={quick} counts={quickCounts} onToggle={(k) => setQuick((q) => (q.includes(k) ? q.filter((x) => x !== k) : [...q, k]))} onClear={() => setQuick([])} />
-        {cards.length > 0 && <div className="ipd-g3">
+        {!phone && quickBar}
+        {cards.length > 0 && phone && <IpoRows items={cards} today={today} compare={compare} onCompare={toggleCompare} onOpen={openSel} />}
+        {cards.length > 0 && !phone && <div className="ipd-g3">
           {cards.map((i, n) => (
             <IpoCard key={i.id} ipo={i} today={today} index={n} watched={watch.includes(i.key)} inCompare={compare.includes(i.id)} compareFull={compare.length >= 3}
               onOpen={(el) => openSel(i.id, el)} onWatch={() => toggleWatch(i)} onCompare={() => toggleCompare(i.id)} />
@@ -228,8 +244,10 @@ export function IpoDashboardPage() {
   } else {
     body = (
       <>
-        {listed.length > 0 && <ListingChart listed={listed} avgPct={avg} hover={hover} onHover={setHover} onOpen={(l) => openListed(l)} />}
-        {listedRows.length > 0 && <ListedTable rows={listedRows} sortKey={f.sort} dir={f.dir} onSort={onSortCol} hover={hover} onHover={setHover} onOpen={(l) => openListed(l)} />}
+        {!phone && listedChart}
+        {listedRows.length > 0 && phone && <ListedRows rows={listedRows} onOpen={openListed} />}
+        {phone && listedChart}
+        {listedRows.length > 0 && !phone && <ListedTable rows={listedRows} sortKey={f.sort} dir={f.dir} onSort={onSortCol} hover={hover} onHover={setHover} onOpen={(l) => openListed(l)} />}
         {listedRows.length === 0 && (listed.length === 0 ? <div className="ipd-card ipd-empty">{EMPTY.listed} <button type="button" className="ipd-lnk ipd-lnk--body" onClick={allListed}>See every IPO since 2020</button></div>
           : <div className="ipd-card ipd-empty">No listing in the last 30 days matches these filters. <button type="button" className="ipd-lnk ipd-lnk--body" onClick={reset}>Clear filters</button></div>)}
         <div className="ipd-foot-note">Listings in the last 30 days. GMP said = the last unofficial grey-market premium before listing (InvestorGain). A company with a FinLit IPO report opens it; the others open their details.</div>
@@ -247,13 +265,21 @@ export function IpoDashboardPage() {
 
   return (
     <div className="wrap ipd">
-      <div className="ipd-main">
-        <PageHead filters={f} set={set} tab={tab} typeCounts={typeCounts} exchCounts={exchCounts} updatedLabel={updatedLabel} showFilters={view === "now"}
-          crumb={view === "all" ? <><Link className="ipd-lnk" to="/ipo">IPO</Link><span aria-hidden="true">›</span><span>Every IPO since 2020</span></> : undefined} />
+      <div className={"ipd-main" + (phone ? " ipd-main--rows" : "")}>
+        {phone ? <>
+          <ListHead title="IPO dashboard" about={`Open, upcoming, closed and recently listed IPOs, and every IPO since 2020. ${GMP_NOTE}`} line={<span role="status">{isLoading ? "Loading the IPOs" : `${counts[tab]} ${T.label.toLowerCase()}`} · updated {updatedLabel ?? "at a time the source did not record"}</span>} />
+          <FilterBar id="ipo" pills={phonePills} canReset={phonePills.length > 0} onReset={reset} noun="filters"
+            search={<input type="search" className="lp660-find" aria-label="Search for any IPO" placeholder="Search an IPO" value={f.q} autoComplete="off" onChange={(e) => set({ q: e.target.value })} />}
+            row={<><FbSeg label="Type" value={f.board} onChange={(b) => set({ board: b as Filters["board"] })} options={[["all", `All (${typeCounts.all})`], ["mainboard", `Mainboard (${typeCounts.mainboard})`], ["sme", `SME (${typeCounts.sme})`]]} />
+              <FbSeg label="Exchange" value={f.exchange} onChange={(x) => set({ exchange: x as Filters["exchange"] })} options={[["all", "All"], ["NSE", `NSE (${exchCounts.NSE})`], ["BSE", `BSE (${exchCounts.BSE})`]]} />
+              {tab !== "listed" && <div className="ipd lp660-in">{quickBar}</div>}</>}
+            list={{ show: `Show ${ids.length} ${ids.length === 1 ? "IPO" : "IPOs"}`, sort: <SortList plain value={f.sort} dir="desc" onPick={(sort) => set({ sort, dir: 1 })} items={SORTS[tab].map(([v, label]) => ({ v, label }))} /> }} />
+        </> : <PageHead filters={f} set={set} tab={tab} typeCounts={typeCounts} exchCounts={exchCounts} updatedLabel={updatedLabel} showFilters={view === "now"}
+          crumb={view === "all" ? <><Link className="ipd-lnk" to="/ipo">IPO</Link><span aria-hidden="true">›</span><span>Every IPO since 2020</span></> : undefined} />}
         <StatusTabs tab={tab} counts={counts} onTab={onTab} loading={isLoading} />
 
         <section id="ipd-panel" role="tabpanel" aria-labelledby={`ipd-tab-${tab}`}>
-          <div className="ipd-sec-h">
+          <div className={"ipd-sec-h" + (phone ? " lp660-sech" : "")}>
             <h2 className="ipd-h2">{view === "all" ? "Every IPO since 2020" : T.title}</h2>
             <span className="ipd-num ipd-cnt">({view === "all" ? (totalAll != null ? nf(totalAll) : "…") : isLoading ? "…" : counts[tab]})</span>
             {scopeSeg}
@@ -262,6 +288,7 @@ export function IpoDashboardPage() {
           {body}
         </section>
 
+        {phone && <div className="card lp660-which"><h2>IPO dates in your calendar</h2><CalendarLink /></div>}
         <HelpSection updatedLabel={updatedLabel} fromProvider={fromProvider} />
         <IpoYears rows={hist.data?.items} />
       </div>

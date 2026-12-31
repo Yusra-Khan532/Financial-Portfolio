@@ -20,7 +20,7 @@ const Select = ({ label, value, onChange, options, id }: { label: string; value:
 );
 
 /** "Add IPO dates to Google Calendar": sign in first as a visitor; a member gets the calendar panel. */
-function CalendarLink() {
+export function CalendarLink() {
   const auth = useAuthMaybe();
   const loc = useLocation();
   const [open, setOpen] = useState(false);

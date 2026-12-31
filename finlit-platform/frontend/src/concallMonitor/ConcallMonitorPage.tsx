@@ -20,6 +20,8 @@ import { Tip, useNarrow } from "./parts";
 import { ReadyToRead } from "./ReadyToRead";
 import { CallsHeader, FilterBar } from "./FilterBar";
 import { DeckWall } from "./DeckWall";
+import { FilterBar as PhoneBar } from "../components/filterbar/FilterBar";
+import { ListHead, SortList } from "../components/listpage/ListPage";
 import { CallWindow } from "./CallWindow";
 import { HelpSection } from "./HelpSection";
 import "./deckwall.css";
@@ -141,6 +143,36 @@ export function ConcallMonitorPage() {
       {r.isFetchNextPageError && <p className="cdw-why" role="alert">The next calls could not be loaded just now. The ones above stay; press Show more again.</p>}
     </>);
 
+  // task #660 (F1): on a phone the first call comes on the first screen: title and count, one bar that stays, the calls; Ready to read follows them
+  const list = useNarrow(720);
+  const search = <div className="cdw-search" role="search" aria-label="Search calls">
+          <Icon name="search" size={16} />
+          <input id="cdw-q" className="cdw-input" type="search" aria-label="Search calls by company" placeholder={phone ? SEARCH_PLACEHOLDER_PHONE : SEARCH_PLACEHOLDER} value={typed} autoComplete="off"
+            onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setTyped(""); }} />
+        </div>;
+  const header = <CallsHeader tab={tab} onTab={(k) => setParams({ tab: k === "latest" ? null : k })} counts={counts} sort={sort} onSort={(s) => setParams({ sort: s === "new" ? null : s })}
+            shown={items.length} total={d && !d.signIn ? total : 0} filtered={!!(q.trim() || kind || has.length || quarter || scope !== "all")}
+            note={!d || d.signIn || !items.length ? null : day ? `Showing ${missing > 0 ? "" : "all "}${nf(visible.length)} ${visible.length === 1 ? "call" : "calls"} of ${dayLabel(day)}`
+              : time ? `Showing the ${nf(visible.length)} of the ${nf(items.length)} loaded calls whose filing states a time` : null} />;
+  const filters = <FilterBar f={f} facets={d?.facets} timeCount={timeCount} set={set} reset={reset} signedIn={!!user} />;
+  const nOn = (q.trim() ? 1 : 0) + (kind ? 1 : 0) + has.length + (quarter ? 1 : 0) + (scope !== "all" ? 1 : 0) + (time ? 1 : 0) + (day ? 1 : 0);
+  const callWindow = sel && (
+        <CallWindow call={sel} position={idx >= 0 ? idx + 1 : 1} total={idx >= 0 ? ids.length : 1} onPrev={() => go(-1)} onNext={() => go(1)} onClose={close}
+          onOpenOther={(o) => { setExtra((x) => ({ ...x, [o.id]: o })); setSelId(o.id); }} />
+      );
+  if (list) return (
+    <div className="page ccm ui-page cdw">
+      <div className="cdw-main lp660-calls">
+        <ListHead title="Concall monitor" about={`${LEAD} ${FRESH_TIP}`} line={<span role="status">{d && !d.signIn ? `${nf(day || time ? visible.length : total)} ${tab === "upcoming" ? "upcoming " : ""}calls` : "The calls"} · {SORTS.find(([k]) => k === sort)![1].toLowerCase()}{readAt ? ` · read ${readAt}` : ""}</span>} />
+        <PhoneBar id="calls" nOn={nOn} pills={[]} canReset={nOn > 0} onReset={reset} row={<div className="cdw lp660-in">{search}{header}{filters}</div>}
+          list={{ show: d && !d.signIn ? `Show ${nf(total)} calls` : "Show the calls", sort: <SortList plain value={sort} dir="desc" onPick={(v) => setParams({ sort: v === "new" ? null : v })} items={SORTS.map(([v, label]) => ({ v, label }))} /> }} />
+        {body}
+        <ReadyToRead calls={readyCalls} onOpen={openCall} />
+        <HelpSection readAt={readAt} source={d?.source ?? null} disclaimer={d?.disclaimer ?? null} />
+      </div>
+      {callWindow}
+    </div>);
+
   return (
     <div className="page ccm ui-page cdw">
       <div className="cdw-island">
@@ -150,11 +182,7 @@ export function ConcallMonitorPage() {
             return on ? <span key={to} className="cdw-nav__link is-on" aria-current="page">{l}</span> : <Link key={to} className="cdw-nav__link" to={to}>{l}</Link>;
           })}
         </nav>
-        <div className="cdw-search" role="search" aria-label="Search calls">
-          <Icon name="search" size={16} />
-          <input id="cdw-q" className="cdw-input" type="search" aria-label="Search calls by company" placeholder={phone ? SEARCH_PLACEHOLDER_PHONE : SEARCH_PLACEHOLDER} value={typed} autoComplete="off"
-            onChange={(e) => setTyped(e.target.value)} onKeyDown={(e) => { if (e.key === "Escape") setTyped(""); }} />
-        </div>
+        {search}
       </div>
 
       <div className="cdw-main">
@@ -169,21 +197,15 @@ export function ConcallMonitorPage() {
         <ReadyToRead calls={readyCalls} onOpen={openCall} />
 
         <section aria-labelledby="cdw-wall-h">
-          <CallsHeader tab={tab} onTab={(k) => setParams({ tab: k === "latest" ? null : k })} counts={counts} sort={sort} onSort={(s) => setParams({ sort: s === "new" ? null : s })}
-            shown={items.length} total={d && !d.signIn ? total : 0} filtered={!!(q.trim() || kind || has.length || quarter || scope !== "all")}
-            note={!d || d.signIn || !items.length ? null : day ? `Showing ${missing > 0 ? "" : "all "}${nf(visible.length)} ${visible.length === 1 ? "call" : "calls"} of ${dayLabel(day)}`
-              : time ? `Showing the ${nf(visible.length)} of the ${nf(items.length)} loaded calls whose filing states a time` : null} />
-          <FilterBar f={f} facets={d?.facets} timeCount={timeCount} set={set} reset={reset} signedIn={!!user} />
+          {header}
+          {filters}
           {body}
         </section>
 
         <HelpSection readAt={readAt} source={d?.source ?? null} disclaimer={d?.disclaimer ?? null} />
       </div>
 
-      {sel && (
-        <CallWindow call={sel} position={idx >= 0 ? idx + 1 : 1} total={idx >= 0 ? ids.length : 1} onPrev={() => go(-1)} onNext={() => go(1)} onClose={close}
-          onOpenOther={(o) => { setExtra((x) => ({ ...x, [o.id]: o })); setSelId(o.id); }} />
-      )}
+      {callWindow}
     </div>
   );
 }

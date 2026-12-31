@@ -498,3 +498,13 @@
 .ipd .ipd-yearbox { margin-top: 20px; }
 .ipd .ipd-years { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .ipd .ipd-years > li { padding: 6px 0; font-size: var(--fs-14); color: var(--ipd-tx2); }
+
+/* Task #660 (F1): the page as a list on a phone. One row of four tabs with the count under each name; the chart fits all its bars. */
+.ipd .ipd-main--rows { padding-top: 12px; gap: 8px; }
+.ipd .ipd-main--rows .ipd-cnt, .ipd .ipd-main--rows .ipd-blurb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ipd .ipd-main--rows .ipd-qc { min-height: 40px; }
+.ipd .ipd-main--rows .ipd-stabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ipd .ipd-main--rows .ipd-stab { height: 48px; padding: 0 2px; flex-direction: column; justify-content: center; gap: 1px; border-top: 0; }
+.ipd .ipd-main--rows .ipd-lbars { gap: 1px; padding-right: 26px; }
+.ipd .ipd-main--rows .ipd-lb { min-width: 0; }
+.ipd .ipd-main--rows .ipd-lb .ipd-lb__tb { display: none; }

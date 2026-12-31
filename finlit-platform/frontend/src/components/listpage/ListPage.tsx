@@ -25,6 +25,11 @@ export function ListHead({ title, line, about, id }: { title: string; line: Reac
     </header>);
 }
 
+/** What a page puts under its list on a phone: its links to the pages beside it. */
+export function ListLinks({ title, links }: { title: string; links: [to: string, label: string][] }) {
+  return <nav className="card lp660-which" aria-label={title}><h2>{title}</h2><div className="pl660-bt">{links.map(([to, l]) => <Link key={to} className="pl660-b" to={to}>{l}</Link>)}</div></nav>;
+}
+
 export type SheetTab = "filters" | "sort" | "columns";
 const NAMES: Record<SheetTab, string> = { filters: "Filters", sort: "Sort", columns: "Columns" };
 
@@ -44,10 +49,10 @@ export function SheetTabs({ tabs = ["filters", "sort", "columns"], tab, onTab, o
 }
 
 /** The choices of the Sort tab: one tap sorts, a second tap on the same one turns the order round. */
-export function SortList({ items, value, dir, onPick }: { items: { v: string; label: string }[]; value: string; dir: "asc" | "desc"; onPick: (v: string) => void }) {
+export function SortList({ items, value, dir, onPick, plain }: { /** the labels already say the order */ plain?: boolean; items: { v: string; label: string }[]; value: string; dir: "asc" | "desc"; onPick: (v: string) => void }) {
   return (
     <ul className="lp660-opts" aria-label="Sort by">
-      {items.map((o) => { const on = o.v === value; return <li key={o.v}><button type="button" aria-pressed={on} onClick={() => onPick(o.v)}><span>{o.label}</span>{on && <small>{o.v === "name" ? (dir === "asc" ? "A to Z" : "Z to A") : dir === "desc" ? "highest first" : "lowest first"}</small>}</button></li>; })}
+      {items.map((o) => { const on = o.v === value; return <li key={o.v}><button type="button" aria-pressed={on} onClick={() => onPick(o.v)}><span>{o.label}</span>{on && !plain && <small>{o.v === "name" ? (dir === "asc" ? "A to Z" : "Z to A") : dir === "desc" ? "highest first" : "lowest first"}</small>}</button></li>; })}
     </ul>);
 }
 
@@ -57,9 +62,9 @@ export function DayMove({ v, none = "No change figure yet" }: { v: number | null
   return <span className={v > 0 ? "pl660-buy" : v < 0 ? "pl660-sell" : undefined}>{v > 0 ? "▲ +" : v < 0 ? "▼ −" : ""}{nf(Math.abs(v), 2)}%</span>;
 }
 
-export function ListRow({ to, name, value, small, right }: { to: string; name: string; value: ReactNode; small: ReactNode; right?: ReactNode }) {
+export function ListRow({ to, name, value, small, right, lead }: { to: string; name: string; value: ReactNode; small: ReactNode; right?: ReactNode; /** a tick box before the row (Compare) */ lead?: ReactNode }) {
   return (
-    <li className="pl660-it">
+    <li className={"pl660-it" + (lead ? " lp660-ticked" : "")}>{lead}
       <Link className="pl660-row lp660-row" to={to}>
         <span className="pl660-l"><b>{name}</b><b className="pl660-n">{value}</b></span>
         <span className="pl660-l pl660-s"><span>{small}</span>{right != null && <span className="pl660-n">{right}</span>}</span>
