@@ -11,6 +11,7 @@ import { apiGet, type ApiError } from "../lib/api";
 import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
 import { mountSipPulse, type SipPulseData } from "./engine.js";
+import "../styles/fold660.css";
 import "./sippulse.css";
 import "../styles/mfaudit624b.css";   // task #624 (MF-35): the loading box
 

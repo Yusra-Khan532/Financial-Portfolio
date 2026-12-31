@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { FoldList } from "../components/listpage/Fold";
 import { RetryButton } from "../components/LoadState";
 import { Input, RowSkeleton } from "../components/ui";
 import { dateFormat } from "../lib/format";
@@ -55,7 +56,7 @@ export function IpoYearPage() {
           {months.map(([m, v]) => (
             <section key={m} aria-label={monthName(m)}>
               <h2>{monthName(m)} <span className="faint">({v.length})</span></h2>
-              <ul className="fh-funds">{v.map((r) => <li key={r.id}><Link to={`/ipo/${r.id}`} state={{ from: loc.pathname }}>{r.name}</Link> <span className="faint">{board(r)}, {when(r)}</span></li>)}</ul>
+              <FoldList key={words ? "find" : "all"} total={v.length} className="fh-funds">{v.map((r) => <li key={r.id}><Link to={`/ipo/${r.id}`} state={{ from: loc.pathname }}>{r.name}</Link> <span className="faint">{board(r)}, {when(r)}</span></li>)}</FoldList>
             </section>))}
           {words && !shown && <p className="faint">No IPO of {year} matches “{find.trim()}”.</p>}
           <p className="faint">By the day bidding opened, newest first, not a ranking.{first ? ` The record begins in ${monthName(monthOf(all[all.length - 1]))}, so earlier issues are not in it.` : ""} <Link to={`/ipo?view=all&year=${year}`}>See {year} as a table with prices and subscription</Link></p>

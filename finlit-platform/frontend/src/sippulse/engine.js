@@ -137,6 +137,9 @@ export function mountSipPulse(host, data, opts = {}) {
   const best = SX ? SECT.find((s) => s.s === SX.totals.best) : null, worst = SX ? SECT.find((s) => s.s === SX.totals.worst) : null;
 
   // ------------------------------------------------------------------------------------------ state
+  // task #660 (F3): on a phone sections 2 to 5 are one line each with their main figure; the ones opened stay open. A link to a section opens it.
+  const isPhone = () => !!win.matchMedia && win.matchMedia("(max-width: 720px)").matches;
+  const opened = new Set(win.location && win.location.hash ? [win.location.hash.slice(1)] : []);
   const S = { tm: "r1", pick: best ? best.s : SECT[0] ? SECT[0].s : "", sort: "aum", dir: -1 };
   let popPinned = null, tourOn = false, tourI = 0, tourSteps = [], io = null, lastW = 0, tourMoving = false, tourEl = null, tourRaf = 0, stopWait = null;
 
@@ -677,11 +680,27 @@ export function mountSipPulse(host, data, opts = {}) {
     if (st.length) dumbbell($("#spl-ch-st"), st, { rowH: 105 }); else $("#spl-ch-st").innerHTML = `<p class="spl-tiny">${esc(F.combinedWhy)}</p>`;
   }
   function drawSectors() { if (!SX) return; treemap($("#spl-ch-tm")); $("#spl-sside").innerHTML = sside(); $("#spl-sboard").innerHTML = sboard(); sectorCharts(); }
+  function foldParts() {
+    if (!isPhone()) return;
+    const T = SX && SX.totals;
+    const LINES = { "spl-health": F ? `${F.sip.measures.length} figures left blank, and why` : "Not loaded yet", "spl-moved": F && M.breadth != null ? `${M.breadth} of ${M.breadthOf} equity categories took in more than in ${pmoFull}` : "Category by category",
+      "spl-sectors": T && T.aum != null ? `${lcr(T.aum / 1e5)} in ${T.n} funds, ${T.groups} groups` : "Not loaded yet", "spl-means": "In plain words" };
+    NAV.slice(1).forEach(([id, label]) => {
+      const el = doc.getElementById(id), head = el && (el.classList.contains("spl-shd") ? el : el.querySelector(".spl-shd")); if (!head) return;
+      const body = doc.createElement("div"); body.className = "spl-fb"; body.id = id + "-body";
+      while (head.nextSibling && !(head.nextSibling.nodeType === 1 && head.nextSibling.matches(".spl-shd, #spl-means, #spl-disc"))) body.appendChild(head.nextSibling);
+      const open = opened.has(id), lead = head.querySelector("p"); if (lead) body.prepend(lead);
+      head.insertAdjacentHTML("beforeend", `<button type="button" class="spl-fo" data-act="fold" data-v="${id}" aria-expanded="${open}" aria-controls="${body.id}" aria-label="${esc(label)}: ${esc(LINES[id])}"><small>${esc(LINES[id])}</small></button>`);
+      head.classList.add("spl-foh"); body.hidden = !open; head.after(body);
+    });
+  }
+  const openPart = (id) => { if (isPhone() && !opened.has(id)) { opened.add(id); render(false); } };
   function render(anim = true) {
     readColours();
     const sy = win.scrollY;
     root.classList.toggle("spl-noanim", !anim || RM);
     root.innerHTML = view();
+    foldParts();
     drawFlows(); drawSectors();
     if (anim) countUp(); else if (win.scrollY !== sy) win.scrollTo(0, sy);
     spy();
@@ -704,11 +723,12 @@ export function mountSipPulse(host, data, opts = {}) {
   const topGap = () => { const bar = $("#spl-bar0"); const t = parseFloat(win.getComputedStyle(host).getPropertyValue("--spl-top")) || 64; return t + (bar ? bar.offsetHeight : 52) + 12; };
   on(root, "click", (e) => {
     const a = e.target.closest(".spl-snav a");
-    if (a) { e.preventDefault(); const el = doc.getElementById(a.dataset.nav); if (el) win.scrollTo({ top: el.getBoundingClientRect().top + win.scrollY - topGap(), behavior: RM ? "auto" : "smooth" }); return; }
+    if (a) { e.preventDefault(); openPart(a.dataset.nav); const el = doc.getElementById(a.dataset.nav); if (el) win.scrollTo({ top: el.getBoundingClientRect().top + win.scrollY - topGap(), behavior: RM ? "auto" : "smooth" }); return; }
     const sp = e.target.closest("a[data-spa]");
     if (sp && opts.navigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); opts.navigate(sp.getAttribute("href")); return; }
     const t = e.target.closest("[data-act]"); if (!t) return; const act = t.dataset.act, v = t.dataset.v;
-    if (act === "tour") startTour();
+    if (act === "fold") { if (opened.has(v)) opened.delete(v); else opened.add(v); render(false); const b = $(`.spl-fo[data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); }
+    else if (act === "tour") startTour();
     else if (act === "tm") { S.tm = v; redrawSectors(); }
     else if (act === "spick" && t.classList.contains("spl-tm")) showSector(v);
     else if (act === "spick") { S.pick = v; redrawSectors(); const sd = $("#spl-sside"); const r = sd.getBoundingClientRect(); if (r.top < 0 || r.top > win.innerHeight - 120) { const c = $("#spl-tmcard"); win.scrollTo({ top: c.getBoundingClientRect().top + win.scrollY - topGap(), behavior: RM ? "auto" : "smooth" }); } }
@@ -750,7 +770,7 @@ export function mountSipPulse(host, data, opts = {}) {
     if (!win.requestAnimationFrame) { tourCheck(); return; }
     tourRaf = win.requestAnimationFrame(() => { tourRaf = 0; tourCheck(); });
   }
-  function startTour() { tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
+  function startTour() { if (isPhone() && NAV.some(([k]) => k !== "spl-ov" && !opened.has(k))) { NAV.forEach(([k]) => opened.add(k)); render(false); } tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
   function tourStep() {
     $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); const st = tourSteps[tourI]; const el = $(st.sel); el.classList.add("spl-tour-hl"); tourEl = el;
     if (stopWait) stopWait();

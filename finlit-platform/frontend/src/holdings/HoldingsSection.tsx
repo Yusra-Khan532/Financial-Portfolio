@@ -1,5 +1,6 @@
 // "What it invests in": donut of the major holdings, concentration, industry (NSE's, task #192) and asset split, month-on-month change, and every small holding in a table.
 // Shared by mutual funds and ETFs. Takes the portfolio JSON of finlit.disclosure.get_portfolio (or its { unavailable } reason). Numbers are shown exactly as published.
+import { useFold } from "../components/listpage/Fold";
 import { CoLogo } from "../components/CoLogo";
 import { useId, useMemo, useState } from "react";
 import { Link } from "react-router";
@@ -129,6 +130,7 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
   const COUNT_KINDS = ["new", "exited", "increased", "decreased"] as const;
   const countOf = (k: ChangeKind) => moved.filter((c) => c.kind === k).length;
   const listed = fundPage ? (kind ? moved.filter((c) => c.kind === kind) : moved) : showAll ? changes || [] : moved;
+  const indFold = useFold(industries.length, "industries", fundPage);   // task #660 (F3): the ETF page shows 8 on a phone
   const INDUSTRIES_FIRST = 10, industryList = fundPage && !allIndustries ? industries.slice(0, INDUSTRIES_FIRST) : industries;
   const byMove = firstChanges ? [...listed].sort((a, b) => Math.abs(b.change ?? 0) - Math.abs(a.change ?? 0)) : listed;   // the biggest moves first when the list is cut
   const shownChanges = firstChanges && !allChanges ? byMove.slice(0, firstChanges) : byMove;
@@ -197,8 +199,8 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
         <div>
           <h4 className="hd-h4">By industry</h4>
           {industries.length ? (
-            <ul className="hd-bars">{industries.map((s) => (
-              <li key={s.industry}><span className="hd-bl">{s.industry}</span><span className="hd-bt" aria-hidden="true"><i style={{ width: `${(s.pct / maxIndustry) * 100}%` }} /></span><b>{pct(s.pct)}</b></li>))}</ul>
+            <><ul className={"hd-bars" + (indFold.cls ? " " + indFold.cls : "")}>{industries.map((s) => (
+              <li key={s.industry}><span className="hd-bl">{s.industry}</span><span className="hd-bt" aria-hidden="true"><i style={{ width: `${(s.pct / maxIndustry) * 100}%` }} /></span><b>{pct(s.pct)}</b></li>))}</ul>{indFold.more}</>
           ) : <p className="hd-none">— No industry split is published for this {unit}.</p>}
         </div>
         <div>

@@ -3,6 +3,7 @@
 // ranges (GET /api/forecast/{symbol}, which also gives EPS and each method's own estimate) and the FinLit growth model (POST /api/outlook/{symbol});
 // the pack's own demo model and sample company are not used. The site's header, menu, plan gate, company picker (now the pack's switcher), URL
 // parameters (?model=stat), scenario planner and questions stay. Information only, not investment advice.
+import { FoldSection } from "../components/listpage/Fold";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useParams, useSearchParams } from "react-router";
 import { Gate } from "../components/Gate";
@@ -254,6 +255,7 @@ export function OutlookPage() {
         {mode !== "own" && g && g.clipped.length > 0 && <div className="fcs-hint fcs-mt4">The range for {g.clipped.join(", ")} goes beyond the chart; see the table.</div>}
         {mode !== "own" && noRange.length > 0 && <div className="fcs-hint fcs-mt4">No range for {noRange.map((r) => r.y).join(", ")}: {noRange[0][`${metric}Why` as const]}</div>}
       </div>
+      <FoldSection title="How it is built, and your assumptions" line={mode === "own" ? "Your own growth, margin and shares" : `${methods.length} methods, and your own numbers`}>
       <div className="fcs-side-col">
         {mode !== "own" && <MethodsPanel methods={methods} H={H} row={base[H - 1]} metric={metric} M={M} hoverMethod={hoverMethod} onHoverMethod={setHoverMethod} note={noteFor}
           flatWhy={metric === "rev" ? null : studio.profit?.heldFlat ?? (studio.profit?.model === "naive" ? "" : null)} />}
@@ -261,28 +263,39 @@ export function OutlookPage() {
           onScenario={(k) => { setScenario(k); setOwn(null); toMode("own", SWITCHED_OWN); }}
           onChange={(k, v) => { if (ownValues) { setOwn({ ...ownValues, [k]: v }); toMode("own", SWITCHED_OWN); } }} />
       </div>
+      </FoldSection>
     </section>
 
+    <FoldSection title="Year to year, guess the EPS and how it is worked out" line={rows[0]?.eps != null ? `EPS ${metrics.eps.fmt(rows[0].eps)} estimated in ${rows[0].y}` : "Compare two years; try your own guess"}>
     <section className="fcs-l3">
       <YearToYear years={all5} from={from ?? studio.latestFY ?? ""} to={to ?? lastH?.y ?? studio.latestFY ?? ""} onFrom={setFrom} onTo={setTo} metrics={metrics} fyEnd={studio.fyEnd} />
       <GuessEps base={latest?.eps ?? null} baseYear={latest?.y ?? null} target={lastH} guess={guess} onGuess={(v) => { setGuess(v); setRevealed(false); }} revealed={revealed}
         onReveal={(r) => { setRevealed(true); setLog((l) => [...l, r]); }} onAgain={() => { setRevealed(false); setGuess(null); }} log={log} />
       <EpsFormula row={rows[0]} latest={studio.eps?.latest ?? null} mine={mode === "own"} />
     </section>
+    </FoldSection>
 
+    <FoldSection title="Year by year" line={`${rows.length} estimated ${rows.length === 1 ? "year" : "years"} beside the reported ones`}>
     <YearTable s={studio} d={fc.data!} rows={rows} hoverYear={hoverYear} onHoverYear={setHoverYear} mine={mode === "own"} onCsv={download} />
+    </FoldSection>
 
+    <FoldSection title="Growth model" line="How revenue and profit growth fade over the years">
     <GrowthModel horizon={horizon} model={{ revenue: modelOf.revenue.data, profit: modelOf.profit.data }} mine={{ revenue: ownOf("revenue") ? mineOf.revenue.data : undefined, profit: ownOf("profit") ? mineOf.profit.data : undefined }}
       own={rates} loading={modelOf.revenue.isLoading || modelOf.profit.isLoading} note={mode === "all" && switched === SWITCHED_ALL ? SWITCHED_ALL_HERE : null}
       onRate={(k, key, v) => { if ((rates[k][key] ?? null) !== v) toMode("all", SWITCHED_ALL); setRates((r) => { const n = { ...r[k] }; if (v == null) delete n[key]; else n[key] = v; return { ...r, [k]: n }; }); }}
       onReset={(k) => setRates((r) => ({ ...r, [k]: {} }))} />
+    </FoldSection>
 
+    <FoldSection title="Scenario planner" line="Work out your own case, line by line">
     <div className="olv fcs-sp"><ScenarioPlanner sym={sym} isLender={studio.isLender} name={studio.name} statement={studio.statement} /></div>
+    </FoldSection>
 
+    <FoldSection title="About the model, and questions" line="The method, its limits and its record">
     <section className="fcs-lf">
       <ModelNote s={studio} d={fc.data!} metric={metric} H={H} />
       <Questions />
     </section>
+    </FoldSection>
     <Disclaimer text={`Built from the company’s reported annual results (${studio.statement}). ${studio.disclaimer} Information only, not investment advice.`} />
   </>);
 }

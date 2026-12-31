@@ -6,10 +6,16 @@ import type { Agree, Move, Size, TrackedCard, TrackedMove, TrackedTab as Tab } f
 import { FollowButton, type useFollows } from "./Follow";
 import { Co, MoveTag, PeersTag, PrismTag, Ret, StakeThenNow, TechCell, Who, crore, pct, signed } from "./parts";
 import { coTitle, shortLabel } from "../lib/companyLabel";
+import { FOLD_ROWS, useFold } from "../components/listpage/Fold";
 import { PhoneCard, PhoneSort, SI_TIPS, SortTh, TipTh, useSiPhone, useSiSort } from "./heads";   // task #660: sortable headings, i's and phone cards   // task #246: a chip shows a BSE-only company by its short name, the code in the tooltip
 import { TraitsLink, openStyle, panelAfter, useTraitsGrid, type TraitsGrid } from "../p2/traits/TraitsPanel";   // Phase 2 pack 03 (flag p2_traits): an option
 
 const STEP = 15;
+/** Task #660 (F3): a phone starts with 8 rows, then the usual 15 more at a time. */
+function useRows(phone: boolean): [n: number, more: () => void, reset: () => void] {
+  const [extra, setExtra] = useState(0);
+  return [(phone ? FOLD_ROWS : STEP) + extra, () => setExtra((x) => x + STEP), () => setExtra(0)];
+}
 const KINDS: [Move | "all", string][] = [["all", "All"], ["new", "New stakes"], ["added", "Stake up"], ["reduced", "Stake cut"], ["exited", "No longer named"]];
 const SIZES: Size[] = ["Large", "Mid", "Small", "Micro"];
 // task #660 (12-d3): the columns that sort; the moves load largest value first, as before
@@ -33,11 +39,10 @@ export function LatestMoves({ d, names, onSince }: { d: Tab; names: Record<strin
   const [kind, setKind] = useState<Move | "all">("all");
   const [size, setSize] = useState<Size | "all">("all");
   const [inv, setInv] = useState("all");
-  const [n, setN] = useState(STEP);
+  const phone = useSiPhone(), [n, moreRows, reset] = useRows(phone);
   const rows = useMemo(() => d.moves.filter((m) => (kind === "all" || m.move === kind) && (size === "all" || m.size === size) && (inv === "all" || m.investor === inv)), [d.moves, kind, size, inv]);
   const count = (k: Move | "all") => d.moves.filter((m) => (k === "all" || m.move === k) && (size === "all" || m.size === size) && (inv === "all" || m.investor === inv)).length;
-  const reset = () => setN(STEP);
-  const sort = useSiSort(rows, MOVE_SORT, { id: "value", dir: -1 }), phone = useSiPhone();
+  const sort = useSiSort(rows, MOVE_SORT, { id: "value", dir: -1 });
   const inv1 = (m: TrackedMove) => <Link to={`/superinvestors/${m.investor}`}>{names[m.investor] ?? m.investorName}</Link>;
   const value = (m: TrackedMove) => <>{m.changeAbout && m.changeValueCr != null ? "about " : ""}{crore(m.changeValueCr == null ? null : Math.abs(m.changeValueCr))}</>;
   return (
@@ -78,7 +83,7 @@ export function LatestMoves({ d, names, onSince }: { d: Tab; names: Record<strin
         </table>
       </div>}
       {rows.length === 0 && <p className="si-empty">No move of this kind.</p>}
-      <p className="sx-note">Showing {Math.min(n, rows.length)} of {rows.length}.{n < rows.length && <> <button type="button" className="sx-link" onClick={() => setN(n + STEP)}>Show {Math.min(STEP, rows.length - n)} more</button></>} “No longer named” means the stake is now under 1% or gone; the filing does not say which.</p>
+      <p className="sx-note">Showing {Math.min(n, rows.length)} of {rows.length}.{n < rows.length && <> <button type="button" className="sx-link" onClick={() => moreRows()}>Show {Math.min(STEP, rows.length - n)} more</button></>} “No longer named” means the stake is now under 1% or gone; the filing does not say which.</p>
     </section>
   );
 }
@@ -87,10 +92,10 @@ const VIEWS = [["held", "Held by most"], ["added", "Added by most this year"], [
 
 export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> }) {
   const [view, setView] = useState<"held" | "added" | "cut">("held");
-  const [n, setN] = useState(STEP);
+  const phone = useSiPhone(), [n, moreRows, reset] = useRows(phone);
   const rows: Agree[] = d.agree[view] ?? [];
   const head = view === "held" ? "Held by" : view === "added" ? "New or up for" : "Cut or out for";
-  const sort = useSiSort(rows, AGREE_SORT), phone = useSiPhone();
+  const sort = useSiSort(rows, AGREE_SORT);
   const who = (a: Agree) => <Who keys={view === "held" ? a.heldBy : view === "added" ? a.addedBy : a.cutBy} names={names} />;
   const year = (a: Agree) => (a.addedBy.length || a.cutBy.length ? <>{a.addedBy.length > 0 && <span className="sx-tu">{a.addedBy.length} new or up</span>}{a.addedBy.length > 0 && a.cutBy.length > 0 && " · "}{a.cutBy.length > 0 && <span className="sx-td">{a.cutBy.length} cut or out</span>}</> : <span className="sx-ts">no change</span>);
   return (
@@ -98,7 +103,7 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
       <h2 id="sx-h-agree">Stocks they agree on</h2>
       <p className="si-lead">Companies where more than one tracked investor is named, with FinLit's own view of each beside it.</p>
       <div className="sx-bar"><span className="sx-chips" role="group" aria-label="Which view">
-        {VIEWS.map(([k, w]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => { setView(k); setN(STEP); }}>{w}</button>)}</span></div>
+        {VIEWS.map(([k, w]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => { setView(k); reset(); }}>{w}</button>)}</span></div>
       {rows.length === 0 ? <p className="si-empty">No company has two or more tracked investors in this view.</p> : <>
         {phone ? <><PhoneSort label="Sort the companies" ids={[["stake", "Combined stake"], ["ret", "1-year move"]]} sort={sort} tips={[SI_TIPS.combined, SI_TIPS.prism, SI_TIPS.technical, SI_TIPS.peers, SI_TIPS.ret]} />
           <ul className="sx-pl sx-pl3" aria-label="Stocks they agree on">{sort.sorted.slice(0, n).map((a) => <PhoneCard key={a.symbol} title={<Co symbol={a.symbol} name={a.name} size={a.size} />} sub={<span className="sx-pc-p"><span className="sr-only">FinLit Prism: </span><PrismTag p={a.prism} /></span>}
@@ -120,7 +125,7 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
               </tr>))}</tbody>
           </table>
         </div>}
-        <p className="sx-note">{rows.length} {rows.length === 1 ? "company" : "companies"}.{n < rows.length && <> <button type="button" className="sx-link" onClick={() => setN(n + STEP)}>Show {Math.min(STEP, rows.length - n)} more</button></>} Combined stake adds up the tracked investors' named stakes in the company.</p>
+        <p className="sx-note">{rows.length} {rows.length === 1 ? "company" : "companies"}.{n < rows.length && <> <button type="button" className="sx-link" onClick={() => moreRows()}>Show {Math.min(STEP, rows.length - n)} more</button></>} Combined stake adds up the tracked investors' named stakes in the company.</p>
       </>}
     </section>
   );
@@ -132,7 +137,7 @@ const SORTS = [["value", "Value today"], ["moves", "Most moves this year"], ["na
  *  the cards are exactly as before. */
 export function Cards({ d, f, traits = false }: { d: Tab; f?: ReturnType<typeof useFollows>; traits?: boolean }) {
   const [sort, setSort] = useState<(typeof SORTS)[number][0]>("value");
-  const grid = useTraitsGrid(traits);
+  const grid = useTraitsGrid(traits), fold = useFold(d.investors.length, "investors");
   const cards = useMemo(() => [...d.investors].sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "moves" ? b.movesTotal - a.movesTotal
     : sort === "named" ? (b.namedStakes1y.pct ?? -1e9) - (a.namedStakes1y.pct ?? -1e9) : (b.valueCr ?? 0) - (a.valueCr ?? 0)), [d.investors, sort]);
   return (
@@ -141,9 +146,9 @@ export function Cards({ d, f, traits = false }: { d: Tab; f?: ReturnType<typeof 
       <p className="si-lead">Each investor with every name they file under: their own, family members' and their investment companies'. Follow one to get an alert when a new filing shows a change.</p>
       <div className="sx-bar"><label className="sx-lab">Sort by <select className="sx-sel" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
         {SORTS.map(([k, w]) => <option key={k} value={k}>{w}</option>)}</select></label><span className="sx-sp" />{f?.state && <span className="sx-lab">Following {f.state.follows.length}</span>}</div>
-      <ul className="sx-grid" ref={traits ? grid.ref : undefined}>{cards.map((c, i) => traits
+      <ul className={"sx-grid" + (fold.cls ? " " + fold.cls : "")} ref={traits ? grid.ref : undefined}>{cards.map((c, i) => traits
         ? <Fragment key={c.key}><Card c={c} f={f} traits={grid} />{panelAfter(cards, i, grid)}</Fragment>
-        : <Card key={c.key} c={c} f={f} />)}</ul>
+        : <Card key={c.key} c={c} f={f} />)}</ul>{fold.more}
       <p className="sx-note">“Named stakes, 1 year” is how the stocks named today moved in price over 12 months, against companies of the same size. It is not the investor's own return.</p>
     </section>
   );

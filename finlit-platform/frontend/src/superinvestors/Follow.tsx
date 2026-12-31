@@ -1,5 +1,6 @@
 // Task #289: following tracked investors, alert choices, the latest alerts, and "Your stocks they hold" (the developer file's screenshots 04 to 06).
 // Data: /api/me/superinvestors/* (Gold, signed in). Styles: styles/superinvestors.css (sx-). Describes, never advises.
+import { FOLD_ROWS } from "../components/listpage/Fold";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -44,8 +45,8 @@ export function FollowButton({ k, name, f }: { k: string; name: string; f: Retur
 export function YourStocks() {
   const { user } = useAuth();
   const q = useQuery<Overlap, ApiError>({ queryKey: ["si-overlap"], queryFn: () => apiGet("/api/me/superinvestors/overlap"), enabled: !!user, staleTime: 120_000, retry: false });
-  const [n, setN] = useState(YOURS_STEP), all = q.data?.rows ?? [];
-  const sort = useSiSort(all, YOURS_SORT), phone = useSiPhone(), shown = sort.sorted.slice(0, n);
+  const phone = useSiPhone(), [extra, setExtra] = useState(0), n = (phone ? FOLD_ROWS : YOURS_STEP) + extra, all = q.data?.rows ?? [];
+  const sort = useSiSort(all, YOURS_SORT), shown = sort.sorted.slice(0, n);
   const co = (r: OverlapRow) => <><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></>;
   const who = (r: OverlapRow) => (r.investors.length ? r.investors.map((i) => <span key={i.key} className="sx-ov"><Link to={`/superinvestors/${i.key}`}>{i.name}</Link> <span className={"sx-mv " + (i.sourceError ? "unchanged" : i.move)}>{i.sourceError ? "No change" : i.moveText}</span></span>)
     : <span className="sx-ts">No tracked investor named</span>);
@@ -72,7 +73,7 @@ export function YourStocks() {
               </tr>))}</tbody>
           </table>
         </div>}
-        <p className="sx-note">Showing {shown.length} of {all.length}.{n < all.length && <> <button type="button" className="sx-link" aria-controls="sx-yours" onClick={() => setN(n + YOURS_STEP)}>Show {Math.min(YOURS_STEP, all.length - n)} more</button></>}</p></>}
+        <p className="sx-note">Showing {shown.length} of {all.length}.{n < all.length && <> <button type="button" className="sx-link" aria-controls="sx-yours" onClick={() => setExtra(extra + YOURS_STEP)}>Show {Math.min(YOURS_STEP, all.length - n)} more</button></>}</p></>}
     </section>
   );
 }
