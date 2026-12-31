@@ -1,8 +1,8 @@
-# Search queue: everything left, and who does it (updated 28 Dec 2026)
+# Search queue: everything left, and who does it (updated 29 Dec 2026)
 
 *Asked for on 18 Dec 2026: check the workspace and the repo, see whether all of the SEO, AEO, GEO, AIO, AXO and related work is done, and queue whatever is not so that nothing is left or forgotten. Workspace task #783. This file is the one list. It is kept up to date as items close; each item names its workspace task, pull request or browser prompt.*
 
-The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026). The plan is `PLAN.md`, the stage checklist is `PROGRESS.md`, and the browser prompts and their reports are `BROWSER-PROMPTS-2026-12.md`. This file says, for each item, where it stands on 28 Dec 2026, 05:05 IST, and what happens next. The website runs version e321d2f, live since 04:36 IST that day.
+The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026). The plan is `PLAN.md`, the stage checklist is `PROGRESS.md`, and the browser prompts and their reports are `BROWSER-PROMPTS-2026-12.md`. This file says, for each item, where it stands on 29 Dec 2026, 17:00 IST, and what happens next. The website runs version 4a0b46d, live since 16:43 IST that day.
 
 **The words, in one line each:**
 - **SEO:** found and ranked in search results.
@@ -41,7 +41,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Sitemap, submitted to Google and Bing | Done 23 Dec: Success in Google, 11,426 pages; Bing last read it on 20 Dec, before the split, 11.4K pages, 0 errors | |
 | IndexNow (#664; PR #1619, #2228) | Done 23 Dec: the backlog of about 11,400 addresses accepted 22 Dec, the first run on the new sitemap sent 9 | Runs by itself, every three hours |
 | Real `lastmod` dates (#664; PR #2116, #2303) | Done 23 Dec: 11,128 of 11,422 addresses dated, at most 9.7% on one day (82% before) | |
-| A day for the 19 new or changed glossary pages without one (#664) | In PR #2883 | Merges after the owner's word |
+| A day for the 19 new or changed glossary pages without one (#664, PR #2883) | Done 29 Dec: 1,287 glossary pages in the sitemap, none without a day | |
 | Sitemap index by page type (#664; PR #2117) | Done 23 Dec: Google read all four parts, Success, no errors | Bing shows the parts after its next read |
 | Company pages not kept ready: 86 soft 404s (#758; PR #1735, #2123) | Done 22 Dec; "Validate fix" started that day | 3 Jan: Google's count |
 | IPO pages 18 to 35 s for crawlers (#757; PR #1713) | Done 22 Dec: about half a second; "Validate fix" started for the 5 server errors left | 3 Jan: Google's count |
@@ -56,15 +56,16 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Whole fund and glossary names in search titles (#915, PR #2662) | Done 26 Dec, eight pages | |
 | A changed symbol leads to the company's one page (#932, PR #2667) | Done 28 Dec: all 17 old addresses answer one 301 | In a few weeks: have they left the index? |
 | Screener counts a company with a changed symbol once (#933, PR #2670) | Done 28 Dec: 5,628 companies | |
-| The same rule on every list: a page counts as ready only with a stored report (#949) | Building: tested on 27 Dec, not pushed. It was held until #2747 was live, which it is now | Its pull request |
+| The same rule on every list: a page counts as ready only with a stored report (#949) | Building: tested on 27 Dec, not pushed | After PR #2835 |
 | Members' saved old symbols moved to the current one (#934, draft PR #2671) | Founder: said yes on 27 Dec, and to tell members afterwards. That day's count on the server found no saved old symbol | Count once more now that #932 is live. If it is still 0, close the task |
-| A company that no longer trades is not called "a listed Indian company" (#939) | Building: a tested change is kept on the task, not pushed | Its pull request |
-| A BSE code opens the company's page, one 301 (#943) | Building: a tested change is kept on the task, not pushed | Its pull request, after #939 |
+| A company that no longer trades is not called "a listed Indian company" (#939) | In PR #2924 | Founder: before and after pictures are with the owner, the yes is open |
+| A BSE code opens the company's page, one 301 (#943) | Building: a tested change is kept on the task, not pushed | After #939, together with the accessibility faults (section F) |
 | Rights entitlements without a market value, `/pricing` to `/plans`, IPOs of one name told apart (#948) | In PR #2844, draft | After #2815 |
 | Companies without a report say what FinLit does hold (#948) | In PR #2845, draft | After #2815 |
 | Search Console's HTTPS note and sitemap error (P1-C) | Done 18 Dec (P1-E: not reproduced) | |
 | Old build files 404 after a deploy (#682, PR #1525) | Done 13 Dec | |
-| Weekly live audit (`seo-audit.yml`, #915; PR #2357) | Done 23 Dec: 0 errors, 0 warnings, 94 pages, 1,458 addresses all 200; asks one page at a time since 26 Dec | The run of Monday 28 Dec is read when it is finished |
+| Weekly live audit (`seo-audit.yml`, #915; PR #2357) | Done 28 Dec: 0 errors, 1 warning, 1,732 addresses, none reported broken; facts block on 39 of 40 company pages (38 needed) | The one warning is #953, the next line |
+| A company page with an empty stored report says why it has no figures (#953) | In PR #2898 | Next group, after the owner's yes |
 
 ## B. What each page says (on-page SEO and AEO)
 
@@ -78,7 +79,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Title and description stay as the server sent them (PR #2647, #2648) | Done 26 Dec, again 28 Dec on six pages | |
 | Discover's themes, sectors, industries, list views, filing groups and call topics have their own words (#913; PR #2310, #2659, #2747) | Done 26, 27 and 28 Dec | |
 | Home description and footer snippet (#755, PR #1708) | Done 22 Dec | Read Google's snippet in P12 |
-| Home's server text says first what FinLit Ventures is (#666) | In PR #2802, checks green | Merges after the owner's word, then one look at the live text |
+| Home's server text says first what FinLit Ventures is (#666) | In PR #2802, read; today's main brought in, checks running | Next group, after the owner's yes; then one look at the live text |
 | Fund count 8,300+ fund plans (#756, PR #1709) | Done 22 Dec | Read again before each launch post |
 | Glossary live examples, learning paths (#786; PR #1762, #1771) | Done 27 Dec | End of January: Bing citations against the 110 of December |
 | Data story 1 (Phase 6, #787; PR #1767, #2115) | Done 22 Dec | |
@@ -122,9 +123,8 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Wikidata | Later | Only after independent press coverage |
 | Browser extension 1.6.0 on the new logo in the Chrome Web Store (S9, #677; PR #1763, #2383) | Done 27 Dec | |
 | Old versions of the extension are told about the update (#950, PR #2872) | Done 27 Dec, with a simulated older version | |
-| Website pictures and videos on the current logo (#849; PR #2125, #2286, #2316) | Done 27 Dec, all but one clip | |
-| The last clip, Market events & index (#849) | In PR #2881 | Merges after the owner's word |
-| 119 old picture files no page shows, still on the 28 Nov logo (#849) | Founder | Remove them or keep them; nothing is deleted without a yes |
+| Website pictures and videos on the current logo (#849; PR #2125, #2286, #2316, #2881) | Done 29 Dec, the last clip too | |
+| Old brand files and pictures with the old logo that no page shows (#849: 8 and 117) | Founder | Remove them or keep them; nothing is deleted without a yes |
 
 ## E. Named and cited by AI (GEO, AIO)
 
@@ -154,7 +154,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Every page type read as an AI crawler, scored, and the gaps closed (#913; PR #2124, #2137) | Done 22 Dec (`AI-ANSWERS-2026-12-22.md`) | |
 | Pages work without JavaScript (S5, S3; PR #2658) | Done 26 Dec: the logo no longer covers the text when scripts are off | |
 | Labelled buttons and fields (L5, #671; PR #1795, #2126, #2226) | Done 22 Dec: 0 faults on the pages looked at | A person with a screen reader tries sign-in, the screener and FinLit AI once |
-| Seven accessibility faults on the company page (#913) | Building: a tested change is kept on the task, not pushed | Its pull request |
+| Seven accessibility faults on the company page (#913) | Building: a tested change is kept on the task, not pushed | Together with #943 |
 | No bot challenge on public pages (P3) | Done 13 Dec | |
 
 ## G. Speed and the visit (SXO)
@@ -165,9 +165,9 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Home: links open inside the site from the first moment (#666, PR #2329) | Done 26 Dec | |
 | Home no longer flashes up before the logo (#666, PR #2345) | Done 23 Dec | |
 | Fund page: nothing moves when late parts arrive (#666, PR #2674) | Done 27 Dec: layout shift 0 to 0.017 | |
-| Home's main picture under 2.5 s on a slow phone (#666; PR #1773, #2304, #2656) | Open: 3.45 s on 26 Dec, median of three live loads on the new home page | Unlikely while the logo opens the page, which is the owner's choice; real visitors' figures in P12 |
-| The opening logo on screen sooner (#666) | In PR #2799, draft, approved: 0.4 s instead of 1.8 s in the lab, slow phone | Merges on an evening of its own, then a few live loads |
-| The page sooner behind the logo (#666) | In PR #2855, draft, approved in substance: 0.13 to 0.39 s in the lab, slow phone | After #2799: main brought in, measured again |
+| Home's main picture under 2.5 s on a slow phone (#666; PR #1773, #2304, #2656) | Open: 3.40 s on 29 Dec, median of three live loads (3.45 s on 26 Dec) | Unlikely while the logo opens the page, which is the owner's choice; real visitors' figures in P12 |
+| The opening logo on screen sooner (#666) | In PR #2799, draft, approved: 0.4 s instead of 1.8 to 2.4 s in the lab, slow phone; tried on the main of 29 Dec | An evening of its own, then a few live loads against 2.35 s for home (29 Dec) |
+| The page sooner behind the logo (#666) | In PR #2855, draft, approved in substance: 0.12 to 0.39 s in the lab, slow phone; tried on the main of 29 Dec | After #2799: main brought in, measured again |
 | Text in place of the second, loading logo (#666) | Founder: a visible change, measured with pictures | Yes or no |
 | Company, fund, IPO, Glossary, Learn and home pages opening with their text instead of the logo (#666; PR #2751, #2757, #2766, #2783) | Not wanted by the owner, 27 Dec; the four drafts are not merged | |
 | Real-visitor Core Web Vitals and error counts (L6, #672; PR #1786, #1801, #2284) | Done 23 Dec: the first mail was received | |
@@ -175,11 +175,11 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Edge caching of public HTML (L7, #673; PR #2128, #2340) | Done 24 Dec: first byte about 0.13 s (0.35 s before); a kept page stays up while the server gives no answer | |
 | Public figures kept for a minute at Cloudflare, link tags dropped (#720, PR #2366) | Done 27 Dec, both rules | |
 | Room for visitors who share one address, a count of refusals (#720, PR #2373) | Done 24 Dec; the switch is off | |
-| The website's gaps while a version is switched in (#720; PR #2476) | In PR #2594: #2476 is live since 24 Dec and helped, but gaps of one to two minutes came again that day | Quiet window, after #2598 is live and checked |
+| The website's gaps while a version is switched in (#720; PR #2476) | In PR #2594: #2476 is live since 24 Dec and helped, but gaps of one to two minutes came again that day | Quiet window. #2598, which it waited for, is live since 28 Dec |
 | Memory on the 2 GB server (#912) | Building, by its own chat: the next trial is planned for 29 Dec, 21:30 to 23:00 IST | |
 | Page memory and the ETF list on the server (#920, PR #2146) | Done 27 Dec | |
 | The first screen of 12 entry pages, signed out (#918; PR #2143, #2308, #2328, #2379) | Done 24 Dec (`SXO-VISIT-2026-12-22.md`) | January: six small points in the task's last note |
-| Table headings stand over their columns while scrolling (#947) | Building: fixed and tested on 27 Dec, the change is kept on the task, not pushed | Its pull request |
+| Table headings stand over their columns while scrolling (#947) | In PR #2917 | Next group, after the owner's yes |
 | Search shows the same Prism score as the company page (#879, PR #2337) | Done 27 Dec, signed in and out | |
 | Dashboard tiles say when results or prices could not be loaded (PR #2334) | Merged 23 Dec, live; tests only, as it needs a signed-in member | |
 
@@ -225,28 +225,33 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | Incident plan (L4, #670; PR #1812) | Done 27 Dec, on main | Founder: the names in it, and the 180 days of logs |
 | Server in Mumbai (L4, #670; PR #2278) | Founder: the decision page is on main | Decide on the move and on the hosting account's paid plan by the end of February 2027 |
 | Server alerts that reach a person (L8, #674; PR #2277) | Done 23 Dec | |
-| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675; PR #1780, #2750, #2770) | Merged: live on the website 28 Dec, the nightly job uses them after the jobs container has moved | Tonight's run is read in Console > Data health and any wrong figure followed up |
+| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675; PR #1780, #2750, #2770) | Merged: live on the website 28 Dec; no result of the nightly run with them is recorded on the task yet | Read the result in Console > Data health and follow up any wrong figure |
 | A 1:1 bonus read as factor 1 (#836, PR #1843) | Merged, live since 22 Dec | Run the read-only `scripts/bonus_factor_836.py` on the server |
 | The canary compares with the exchange's own close (#837, PR #1847) | Done 22 Dec | |
 | News & filings with News sentiments merged in (#752, PR #1761) | Merged 18 Dec; the task is still open on the workspace | Founder: does News sentiments stay its own tool on the home page? |
-| IPO pages filled again (#931; PR #2663, #2744) | Merged: live; the missing pages and the times subscribed are right (27 and 28 Dec) | Two issues are looked at again after the jobs container has moved |
-| A second share keeps its own NSE and BSE code (#936; PR #2672, #2746) | Merged: live 28 Dec; the first part was right on 27 Dec | After the jobs container has moved: three shares against NSE's close, and six charts |
-| Market value after a bonus or split (#935; PR #2737, #2738, #2782, #2820) | Merged: live 28 Dec, two companies right | Six reports are rebuilt after the jobs container has moved; every settled share count is read again by 20 March 2027 |
-| Figures per old share after a bonus or split (#935) | In PR #2793 | Merges after the owner's word |
-| The settled share count in the Prism report (#935) | In PR #2842, draft | |
-| Revenue is never a company's other income (#940) | In PR #2767 | Together with #944, one directly after the other; corrected reports rebuilt by 10 January |
-| The second source's total income is never shown as Revenue (#944) | In PR #2817 | Directly after #2767 |
-| Banks' exceptional items (#941) | In PR #2796, approved | After #944; the banks are rebuilt only with the owner's yes |
-| The official closing price after the close (#942) | Queued: a plan is on the task, not built | After #2598 |
-| Prism's quarters from the second source (#945) | Queued: measured from outside on 27 Dec | A look-only count on the server decides |
-| Filings of companies listed only on BSE are missing for October, November and after 10 December (#946) | In PR #2882: says up to which day they are held, and alarms when they stop | Founder, before 22 January 2027: where these filings come from in future |
+| IPO pages filled again (#931; PR #2663, #2744) | Done 28 Dec: no issue stays closed after its listing day, 0 of 195 with a wrong times-subscribed figure | |
+| A holiday's price file no longer counts as that day: IPOs with a wrong day of their last close (#952) | In PR #2918 | Next group, after the owner's yes |
+| A second share keeps its own NSE and BSE code (#936; PR #2672, #2746) | Merged: prices, codes, charts and ISINs of all three shares are right (28 and 29 Dec) | Closes with #956, the next line |
+| Companies with two share classes are judged on all their shares (#956) | In PR #2919 | Next group, after the owner's yes |
+| Ordinary shares missing from the company list, and new companies after 22 January (#955) | In PR #2920 | Next group, after #2919 |
+| Old prices of GATECH that are GATECHDVR's (#954) | In PR #2902, draft: prepared, not run | Founder: a yes of its own, as it writes stored prices |
+| Market value after a bonus or split (#935; PR #2737, #2738, #2782, #2820) | Done 28 Dec: all six reports rebuilt on the settled share count | Every settled share count is read again by 20 March 2027 |
+| Figures per old share after a bonus or split, and no day change over it (#935; PR #2793, #2808) | Merged: live 29 Dec, no live check recorded yet | |
+| Value per share and the nightly checks on the settled share count (#935) | In PR #2835 | |
+| The settled share count in the Prism report (#935) | In PR #2842 | |
+| Revenue is never a company's other income (#940, PR #2767) | Merged: live 29 Dec, no live check recorded yet. Some companies show a dash until their next rebuild | Corrected reports rebuilt by 10 January |
+| The second source's total income is never shown as Revenue (#944, PR #2817) | Merged: live 29 Dec, no live check recorded yet | The same rebuild |
+| Banks' exceptional items (#941) | In PR #2796, approved | Its place: after #944, which is live now; the banks are rebuilt only with the owner's yes |
+| The official closing price after the close (#942) | Building: a false fall in the charts of two companies is corrected in PR #2891, live 29 Dec, no live check recorded yet. The closing price itself is planned, not built | #2598, which it waited for, is live since 28 Dec |
+| Prism's quarters from the second source (#945, PR #2780) | Merged: the look-only count is on main, 29 Dec | Run it on the server; its result decides |
+| Filings of companies listed only on BSE are missing for October, November and after 10 December (#946, PR #2882) | Merged: live 29 Dec; it says up to which day they are held and alarms when they stop, no live check recorded yet | One look on the server. Founder, before 22 January 2027: where these filings come from in future |
 
 ## Dated steps
 
 | When | What |
 |---|---|
-| 28 Dec | The weekly audit; the checks after the jobs container has moved (planned about 08:23 IST: #931, #935, #936); tonight's data checks (#675); #2598 from 21:30 IST |
-| 29 Dec at the earliest | #2594, quiet window (#720) |
+| 30 Dec, after 15:30 IST at the earliest | The next group, with the owner's yes: #2917, #2918, #2802, #2919, #2920, #2898 |
+| Still without a date | #2799 on an evening of its own, then #2855; #2594 in the quiet window |
 | 3 Jan 2027 | Search Console: other address chosen by Google, soft 404s, server errors, discovered but not indexed |
 | 4 Jan 2027 | P12 monthly check (Search Console, Bing, AI panel short run, profiles, structured data), with the follow-up that was due on 25 Dec |
 | 10 Jan 2027 | The rebuild for #940 and #944 finished |
@@ -257,7 +262,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 
 ## Waiting for the founder (in one place; the item itself stands in its section)
 1. **#666:** text in place of the second logo (G).
-2. **Today's merges:** a word for the pull requests named "after the owner's word".
+2. **The next group:** a yes for the pull requests named "after the owner's yes"; pictures of #939; a yes of its own for #954.
 3. **#784:** who writes and who reviews the articles (C).
 4. **Company identity:** legal name, CIN and address (C).
 5. **The lawyer's read:** privacy notice and terms (C), comparison pages (#785, E) and the per-company DCF link (`PROGRESS.md`).
@@ -268,7 +273,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 10. **#941:** the yes for rebuilding the banks, once it is live (L).
 11. **ValuePickr:** sign in for P10-E part C (E). **DNSSEC:** P4 part C, quiet window (K).
 12. **Who posts and pitches:** Reddit, YouTube and press (E, H); the January data story (B).
-13. **#849:** the 119 old picture files (D). **#752:** News sentiments on the home page (L).
+13. **#849:** the old picture files (D). **#752:** News sentiments on the home page (L).
 
 ## Closed without merging, and on hold
 - **PR #2274,** a style sheet of its own for home: measured twice, no gain a visitor would see.

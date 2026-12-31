@@ -115,7 +115,7 @@ Its [FAQ](https://alternativeto.net/faq/) says it does not accept apps "only ava
 
 ### Already there
 
-Crunchbase, Wellfound, LinkedIn, Instagram, X and YouTube. Wellfound's page shows the full About text without signing in (read 25 Dec 2026), which `QUEUE.md` still lists as open.
+Crunchbase, Wellfound, LinkedIn, Instagram, X and YouTube. Wellfound's page shows the full About text without signing in (read 25 Dec 2026).
 
 ## 4. The Product Hunt pack
 
