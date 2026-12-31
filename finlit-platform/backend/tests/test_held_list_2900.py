@@ -1,5 +1,9 @@
 """The coordinator's #2900 list (28 Dec 2026, the second #2873 review), each point against the real Learn pack and Glossary, with the
 coordinator's wording and wordings of our own."""
+import datetime as real_dt
+from datetime import date
+from types import SimpleNamespace
+
 import pytest
 
 from finlit.ask import answerdoc as D
@@ -11,6 +15,15 @@ from finlit.ask.asksubject import head_noun
 @pytest.fixture(autouse=True)
 def _explained(monkeypatch):
     monkeypatch.setenv("ASK_EXPLAIN", "on")         # #2900's rules run with the explained answers on only (the coordinator's ruling, 28 Dec 2026)
+
+
+def _on(monkeypatch, day: date) -> None:
+    """ladder's own "today" is `day`: a wording such as "last month" is read by the date, the held rows are about fixed months."""
+    class Day(date):
+        @classmethod
+        def today(cls):
+            return cls(day.year, day.month, day.day)
+    monkeypatch.setattr(ladder, "_dt", SimpleNamespace(**{**vars(real_dt), "date": Day}))
 
 
 # 1. "What is a good debt to equity ratio?" missed its own row (B78: "What should a company's debt-to-equity be, and how do CFOs decide?")
@@ -517,11 +530,19 @@ def test_a_difference_never_takes_a_row_on_another_thing(monkeypatch):
 ])
 def test_said_not_held_though_held_reaches_its_row(monkeypatch, q, row):
     monkeypatch.setenv("ASK_EXPLAIN", "on")
+    _on(monkeypatch, date(2026, 12, 30))                            # "last month" is November 2026, the month the held row is about
     got = ladder.pack_answer(q) if "overvalued" not in q else [ladder.page_lead_line(q) or ""]
     if "overvalued" in q:
         assert ladder.listed_equal(q, row)
     else:
         assert (ladder.faq_question_of(got[1]) or "").startswith(row)
+
+
+def test_last_month_with_no_row_of_that_month_is_never_another_months(monkeypatch):
+    """1 Jan 2027: last month is December and the row held is November's. No row is given; the data tools answer."""
+    monkeypatch.setenv("ASK_EXPLAIN", "on")
+    _on(monkeypatch, date(2027, 1, 1))
+    assert ladder.faq_question_of((ladder.pack_answer("How much did FIIs buy last month?") + ["", ""])[1]) in (None, "")
 
 
 def test_a_row_answer_without_its_subject_is_given_it():

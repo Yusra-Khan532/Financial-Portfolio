@@ -47,10 +47,13 @@ def test_each_empty_store_is_said_by_name_and_an_unread_one_as_not_read_right_no
 
 
 async def test_with_no_model_dea_17_is_answered_from_the_deals_and_the_filings_first():
-    gw = Gw({"/api/deals": {"rows": [DEAL], "coverage": {"first_day": "2024-01-01", "last_day": "2026-12-22"}}, "/api/feed": {"items": [QIP]},
+    today = date.today()                                       # the deal and the filing are of this quarter, whichever day the test runs
+    since = date(today.year, 3 * ((today.month - 1) // 3) + 1, 1)
+    deal, qip = dict(DEAL, day=since.isoformat()), dict(QIP, date=f"{since.isoformat()}T18:20:00+05:30")
+    gw = Gw({"/api/deals": {"rows": [deal], "coverage": {"first_day": "2024-01-01", "last_day": today.isoformat()}}, "/api/feed": {"items": [qip]},
              "/api/learn/pieces": {"pieces": []}})
     got = await ladder.no_model(gw, DEA_17, intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data", got["text"]
     assert "ABC Ltd (ABCL), XYZ Fund buy 2,500,000 shares" in got["text"] and "DEF Ltd closes QIP issue" in got["text"]
-    assert ("/api/deals", {"days": (date.today() - date(date.today().year, 3 * ((date.today().month - 1) // 3) + 1, 1)).days + 1, "kind": "block",
+    assert ("/api/deals", {"days": (today - since).days + 1, "kind": "block",
             "sort": "value", "size": 8}) in gw.calls
