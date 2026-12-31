@@ -50,6 +50,20 @@ def test_lenskart_keeps_its_known_year_and_loses_only_what_rests_on_the_unknown_
     assert new["history"] == LENS["ratios"]["history"]
 
 
+def test_a_yearly_growth_under_the_quarters_label_goes_and_a_quarters_own_stays():
+    """IBULLSLTD: only FY25 has no sales. 163,307.84% is FY26 on FY25's other income, though labelled "Latest quarter vs year ago"."""
+    fin, old = LIVE["IBULLSLTD"]["financials"], LIVE["IBULLSLTD"]["ratios"]
+    assert old["latest"]["sales_growth_latest"]["value"] == 163307.84 and old["latest"]["sales_growth_latest"]["period"].startswith("Latest quarter")
+    new = sanity.on_ratios(old, fin)
+    assert set(old["latest"]) - set(new["latest"]) == {"sales_growth_latest"} and new["blanks"]["sales_growth_latest"] == sanity.NO_SALES_RATIOS
+    margins = dict(zip(new["history"]["periods"], new["history"]["rows"]["net_margin"]))
+    assert margins["FY25"] is None and margins["FY24"] == -686.03 and margins["FY26"] == 31.09, "FY24 had a revenue, if a tiny one"
+    q = fin["quarterly"]["pl"]["rows"]["revenue"]
+    own = copy.deepcopy(old)
+    own["latest"]["sales_growth_latest"]["value"] = round((q[-1] / q[-5] - 1) * 100, 2)
+    assert "sales_growth_latest" in sanity.on_ratios(own, fin)["latest"]
+
+
 def test_every_other_company_keeps_the_very_same_object():
     s = sections()
     s["ratios"] = {"latest": {"npm": {"value": 9.0, "period": "FY26"}}, "history": {"periods": [], "rows": {}}}
@@ -108,27 +122,29 @@ class Redis:
 
 class Reports:
     """A store double: the stored sections, and how often the financials were read."""
-    def __init__(self, sections, etag=b'"f1"'):
-        self.sections, self.redis, self.reads = {k: json.dumps(v).encode() for k, v in sections.items()}, Redis(etag), 0
+    def __init__(self, sections, name, cached=True):
+        self.sections, self.reads = {k: json.dumps(v).encode() for k, v in sections.items()}, 0
+        self.fin_tag = f'"no-sales-940-{name}"'          # its own: what a version holds is remembered by its etag across the whole test run
+        self.redis = Redis(self.fin_tag.encode() if cached else None)
 
     async def _section_stored(self, _symbol, _statement, section):
         self.reads += section == "financials"
-        return (self.sections[section], '"f1"' if section == "financials" else '"r1"') if section in self.sections else None
+        return (self.sections[section], self.fin_tag if section == "financials" else '"r1"') if section in self.sections else None
 
 
 async def test_the_store_serves_it_with_its_own_etag_and_reads_another_company_s_financials_once():
     Store._UNSOLD_SEEN.clear()
-    s = Reports(STC)
+    s = Reports(STC, "stc")
     raw = await s._section_stored("X", "standalone", "ratios")
     body, etag = await Store._unsold_restated(s, "STC", "standalone", "ratios", raw)
     assert "npm" not in json.loads(body)["latest"] and etag.startswith('"r1-u') and etag.endswith('"')
     assert (await Store._unsold_restated(s, "STC", "standalone", "ratios", raw)) == (body, etag)
-    plain = Reports({"financials": sections()["financials"], "ratios": STC["ratios"]})
+    plain = Reports({"financials": sections()["financials"], "ratios": STC["ratios"]}, "plain")
     raw = await plain._section_stored("X", "consolidated", "ratios")
     for _ in range(3):
         assert (await Store._unsold_restated(plain, "OTHER", "consolidated", "ratios", raw)) is raw, "the very same bytes and etag"
     assert plain.reads == 1
-    none = Reports({"ratios": STC["ratios"]}, None)
+    none = Reports({"ratios": STC["ratios"]}, "none", cached=False)
     assert (await Store._unsold_restated(none, "NOFIN", "standalone", "ratios", raw)) is raw
-    broken = Reports({"ratios": 1, "financials": 1}, None)
+    broken = Reports({"ratios": 1, "financials": 1}, "broken", cached=False)
     assert (await Store._unsold_restated(broken, "BAD", "standalone", "ratios", raw)) is raw, "a read never fails over this"

@@ -829,6 +829,17 @@ def _quarters_unsold(pl_q: Any) -> Optional[bool]:
     return sum(q) <= 0 and bool(no_sales_of(pl_q)) if len(q) == 4 and None not in q else None
 
 
+def _of_quarters(value: Any, pl_q: Any) -> bool:
+    """Is a sales growth labelled "Latest quarter vs year ago" really that of the quarters? The build gives both growth rates this label when either
+    is from the quarters, so a yearly one can carry it (IBULLSLTD: 163,307.84%, FY26 on the 0.51 crore of other income of FY25). True when the
+    quarters cannot tell."""
+    q = list(((pl_q or {}).get("rows") or {}).get("revenue") or [])
+    v = _num(value)
+    if v is None or len(q) < 5 or _num(q[-1]) is None or not _num(q[-5]):
+        return True
+    return abs((q[-1] / q[-5] - 1) * 100 - v) <= max(1.0, abs(v) * 0.01)
+
+
 def no_sales_multiple(pl: Any, pl_q: Any) -> bool:
     """Rule 2b: is there no price to sales? True when the four quarters it is measured on (without four quarters: the latest year) hold no
     revenue from operations."""
@@ -903,7 +914,7 @@ def blank_ratio_view(ratio_view: Dict[str, Any], pl: Dict[str, Any], pl_q: Optio
         span = back
         if isinstance(e, dict) and key == "sales_cagr" and isinstance(e.get("period"), str) and e["period"].endswith("Y") and e["period"][:-1].isdigit():
             span = int(e["period"][:-1])
-        if n <= span or (isinstance(e, dict) and str(e.get("period") or "").startswith("Latest quarter")):
+        if n <= span or (isinstance(e, dict) and str(e.get("period") or "").startswith("Latest quarter") and _of_quarters(e.get("value"), pl_q)):
             continue     # too short a history, or a growth measured on quarters (derived.py's fallback), which this year's revenue is not part of
         if off and (off[-1] or off[-1 - span]):   # the current value or the base of this growth rate is a negative revenue, or none at all
             latest.pop(key, None)
