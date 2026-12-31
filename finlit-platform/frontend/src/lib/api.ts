@@ -19,6 +19,8 @@ export type Profile = {
   employees: number | null; marketCapCr: number | null; hasConsolidated: boolean;
   /** task #935: the words beside a market value whose share count was settled from the company's filing, or why there is none */
   marketCapNote?: string;
+  /** "filing": that settled count; "checking": none could be settled, so nothing is worked out on a share count */
+  marketCapSource?: string | null;
   /** task #935: why there is no 52-week high: the accounts and prices held are from before a bonus or split */
   perShareNote?: string;
 };

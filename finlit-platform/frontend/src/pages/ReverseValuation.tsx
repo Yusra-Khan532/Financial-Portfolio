@@ -28,7 +28,7 @@ import { AssumePanel } from "../p1/assume/AssumePanel";
 import { reverseRows } from "../p1/assume/rows";
 import { CalcTour, TOURS } from "../components/CalcTour";
 
-type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null }; netDebt: { value: number | null; period: string | null } };
+type Company = { symbol: string; name: string | null; sector: string | null; price: number | null; priceAsOf: string | null; marketCap: number | null; shares: { diluted: number | null; implied: number | null; /** task #935: a count settled from a filing, or why there is none */ note?: string }; netDebt: { value: number | null; period: string | null } };
 const MODES: { id: SolveMode; label: string; field: keyof RvInputs }[] = [
   { id: "growth", label: "Revenue growth", field: "g" }, { id: "margin", label: "Margin", field: "marginN" }, { id: "multiple", label: "Exit multiple", field: "exitMultiple" }, { id: "return", label: "Implied return", field: "r" },
 ];
@@ -361,6 +361,7 @@ export function ReverseValuationPage() {
             </div>}
             {!sym && <p className="muted rv-empty">Choose a listed company to start. Its price, market value, net debt, shares and the last years of revenue and operating profit are loaded for you; every field stays editable.</p>}
             {co.isError && <p className="formerr" role="alert">{(co.error?.body?.detail as string) || "Could not load this company's figures."}</p>}
+            {c?.shares.note && c.shares.implied == null && <p className="formerr" role="alert">No value per share can be worked out for this company. {c.shares.note}</p>}
             {c && !fin.isFetching && !hist && <p className="formerr" role="alert">This company has no yearly revenue and operating profit in our data, so a reverse valuation cannot be built. Banks, insurers and companies without a profit history need other models.</p>}
             </div>
             {/* task #398 rework: the company card beside the search, as in the brief's page (name, sector, the share price large with its date, market value
@@ -516,7 +517,7 @@ export function ReverseValuationPage() {
                     <tr><th scope="row">Price</th><td className="r">{rs(price, 2)}</td><td>Latest price{c?.priceAsOf ? `, ${fmtDate(c.priceAsOf.slice(0, 10))}` : ""}</td></tr>
                     <tr><th scope="row">Market value</th><td className="r">{rs(c?.marketCap ?? null)} Cr</td><td>Price times shares</td></tr>
                     <tr><th scope="row">Net debt</th><td className="r">{rs(inputs.netDebt)} Cr</td><td>Borrowings less cash{c?.netDebt.period ? `, ${c.netDebt.period}` : ""}; leases are not added</td></tr>
-                    <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} crore</td><td>Diluted where reported</td></tr>
+                    <tr><th scope="row">Shares</th><td className="r">{f1(inputs.shares, 2)} crore</td><td>{c?.shares.note ?? "Diluted where reported"}</td></tr>
                     <tr><th scope="row">Revenue today</th><td className="r">{rs(inputs.rev0)} Cr</td><td>Reported, {hist.period}</td></tr>
                     <tr><th scope="row">EBITDA margin today</th><td className="r">{f1(inputs.margin0)}%</td><td>Operating profit over revenue, {hist.period}; before stock-based pay</td></tr>
                     <tr><th scope="row">Tax, depreciation, capex, working capital</th><td className="r">{f1(inputs.taxPct, 0)}% · {capFirst(f1(inputs.depPct, 0))}% · {capFirst(f1(inputs.capexPct, 0))}% · {capFirst(f1(inputs.nwcPct, 0))}%</td><td>Defaults, editable above</td></tr>
