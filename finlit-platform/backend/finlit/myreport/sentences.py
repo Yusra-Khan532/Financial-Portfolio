@@ -261,15 +261,16 @@ def did_line(f: Dict[str, Any]) -> Optional[Dict[str, str]]:
     return text(f"{who} {up_down(own)} {pct(own)}. The same money in the Nifty 500 would be {up_down(ix)} {pct(ix)}.")
 
 
-def tax_line(n_sales: int, total: float, dividends: float, companies: int, known: bool = True) -> Dict[str, str]:
+def tax_line(n_sales: int, total: float, dividends: float, companies: int, known: bool = True, lost: bool = True) -> Dict[str, str]:
     div = f"dividends brought {rs(dividends)}" if dividends else "no dividend came in"
     if not n_sales:
         return text(f"You sold nothing since 1 April, and {div}.", "You sold nothing since 1 April." + (f" Dividends came from {count(companies, 'company', 'companies')}." if companies else ""))
     if not known:
         return text(f"A sale since 1 April has no price, so its profit is not known. {div[:1].upper() + div[1:]}.")
     verb = "made" if total >= 0 else "lost"
-    return text(f"Sales since 1 April {verb} {rs(abs(total))} after losses, and {div}." if total >= 0 else f"Sales since 1 April lost {rs(abs(total))}, and {div}.",
-                f"Your sales since 1 April made a {'profit, after losses' if total >= 0 else 'loss'}." + (f" Dividends came from {count(companies, 'company', 'companies')}." if companies else ""))
+    after = " after losses" if lost else ""
+    return text(f"Sales since 1 April {verb} {rs(abs(total))}{after}, and {div}." if total >= 0 else f"Sales since 1 April lost {rs(abs(total))}, and {div}.",
+                f"Your sales since 1 April made a {('profit, after losses' if lost else 'profit') if total >= 0 else 'loss'}." + (f" Dividends came from {count(companies, 'company', 'companies')}." if companies else ""))
 
 
 def strong_line(f: Dict[str, Any]) -> Optional[Dict[str, str]]:

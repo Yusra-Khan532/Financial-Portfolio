@@ -693,7 +693,8 @@ class Report:
             out.append({"key": "spread", "v": sc["spread"]["score"], "word": sc["spread"]["band"]})
         beta = self.inv["risk"].get("beta")
         if beta is not None:
-            out.append({"key": "beta", "v": beta, "word": self.inv["risk"].get("bandSays") or self.inv["risk"].get("band"), "band": self.inv["risk"].get("bandKey")})
+            out.append({"key": "beta", "v": beta, "word": (self.inv["risk"].get("bandSays") or self.inv["risk"].get("band") or "").split(":")[0], "says": self.inv["risk"].get("bandSays"),
+                        "band": self.inv["risk"].get("bandKey")})
         if self.fd and self.gold:
             rated = [h for h in self.funds if h["sc"] is not None and h["v"]]
             if rated:
@@ -840,7 +841,7 @@ class Report:
         left = sorted(s for s, t in self.terms.items() if t["left"])
         dv = sorted(({"s": h["s"], "n": h["n"], "v": r(self._year_div(h["s"]) * h["q"])} for h in self.shares if h["q"] and self._year_div(h["s"])), key=lambda x: -x["v"])
         ix = (self.d["values"].get("n50") or {}).get("dy")
-        return {"line": say.tax_line(b["n"], b["total"], d["total"], d["companies"], b["n"] == 0 or any(x["g"] is not None for x in b["rows"])),
+        return {"line": say.tax_line(b["n"], b["total"], d["total"], d["companies"], b["n"] == 0 or any(x["g"] is not None for x in b["rows"]), any((x["g"] or 0) < 0 for x in b["rows"])),
                 "sold": {"short": r(b["short"]), "long": r(b["long"]), "n": b["n"], "won": b["won"], "noTerm": b["noTerm"]},
                 "held": {"short": r(total(ts)), "long": r(total([t["long"] for t in self.terms.values()])), "left": [self.names.get(s, s) for s in left]},
                 "sales": [{k: (r(v) if isinstance(v, float) else v) for k, v in x.items()} for x in b["rows"]], "paid": [{**x, "v": r(x["v"])} for x in d["rows"]], "paidTotal": r(d["total"]), "companies": d["companies"],
