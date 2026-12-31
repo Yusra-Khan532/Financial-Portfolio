@@ -1,0 +1,716 @@
+[
+ {
+  "term": "Alert",
+  "field": "how",
+  "old": "Set alerts for the few events that would change your mind about a holding.",
+  "new": "Alerts are often set for the few events that would change an investor's view of a stock.",
+  "kind": "advice"
+ },
+ {
+  "term": "Asset allocation",
+  "field": "how",
+  "old": "Decide your mix from your goals and time horizon, then rebalance once a year.",
+  "new": "The mix is usually based on goals and time horizon, and many investors rebalance once a year.",
+  "kind": "advice"
+ },
+ {
+  "term": "Bull market and bear market",
+  "field": "how",
+  "old": "Money you will need soon is usually kept out of shares, so you are never forced to sell in a bear market.",
+  "new": "Money needed soon is usually kept out of shares, so a bear market never forces a sale of it.",
+  "kind": "advice"
+ },
+ {
+  "term": "Capital gain",
+  "field": "how",
+  "old": "Keep purchase records; you need them to work out tax.",
+  "new": "Purchase records are needed to work out the tax.",
+  "kind": "advice"
+ },
+ {
+  "term": "Circuit limit",
+  "field": "how",
+  "old": "Repeated circuits in a small company often signal speculation; be careful.",
+  "new": "Repeated circuits in a small company often signal speculation.",
+  "kind": "advice"
+ },
+ {
+  "term": "Compound interest",
+  "field": "how",
+  "old": "Start early and avoid interrupting compounding by withdrawing returns.",
+  "new": "Compounding has longest to work when started early, and withdrawing returns interrupts it.",
+  "kind": "advice"
+ },
+ {
+  "term": "Concentration",
+  "field": "how",
+  "old": "If one sector is more than a third of your portfolio, make sure that is a deliberate choice.",
+  "new": "When one sector is more than a third of a portfolio, the concentration is large, whether or not it was deliberate.",
+  "kind": "advice"
+ },
+ {
+  "term": "Debt fund",
+  "field": "how",
+  "old": "Match the fund's duration to how long you will stay invested, and check the credit quality of what it holds.",
+  "new": "A debt fund's risk depends on how its duration compares with the investor's time horizon and on the credit quality of what it invests in.",
+  "kind": "advice"
+ },
+ {
+  "term": "Derivatives (futures and options, F&O)",
+  "field": "how",
+  "old": "SEBI studies show most individual F&O traders lose money; learn the risks first.",
+  "new": "SEBI studies show most individual F&O traders lose money.",
+  "kind": "advice"
+ },
+ {
+  "term": "Diversification",
+  "field": "how",
+  "old": "Fifteen to thirty stocks across several sectors, or a few mutual funds, diversify most single-company risk.",
+  "new": "A common rule of thumb is that fifteen to thirty stocks across several sectors, or a few mutual funds, diversify most single-company risk.",
+  "kind": "advice"
+ },
+ {
+  "term": "Diversification",
+  "field": "why",
+  "old": "It is the only 'free lunch' in investing: lower risk without giving up much return.",
+  "new": "It is often called the only 'free lunch' in investing: lower risk without giving up much return.",
+  "kind": "advice"
+ },
+ {
+  "term": "Drawdown",
+  "field": "how",
+  "old": "Ask yourself whether you could hold through the stock's worst past drawdown.",
+  "new": "A stock's worst past drawdown shows how deep a fall its shareholders have had to sit through.",
+  "kind": "advice"
+ },
+ {
+  "term": "Ex-dividend date",
+  "field": "how",
+  "old": "Note ex-dates for stocks you plan to buy or sell.",
+  "new": "Ex-dates matter for anyone trading a stock around a dividend.",
+  "kind": "advice"
+ },
+ {
+  "term": "Grey market premium (GMP)",
+  "field": "how",
+  "old": "Do not base decisions on GMP.",
+  "new": "A GMP figure has no official standing in an IPO's allotment or its listing price.",
+  "kind": "advice"
+ },
+ {
+  "term": "Hurdle rate",
+  "field": "how",
+  "old": "Set your own hurdle rate for stocks, for example the index return plus a few percent.",
+  "new": "Some investors set their own hurdle rate for stocks, for example the index return plus a few percent.",
+  "kind": "advice"
+ },
+ {
+  "term": "Index fund",
+  "field": "how",
+  "old": "A low-cost index fund is a sensible core holding for many investors.",
+  "new": "Some investors use a low-cost index fund as the core of a portfolio.",
+  "kind": "advice"
+ },
+ {
+  "term": "Inflation",
+  "field": "how",
+  "old": "Aim for long-run returns comfortably above inflation.",
+  "new": "Returns add to real wealth only when they stay above inflation over the long run.",
+  "kind": "advice"
+ },
+ {
+  "term": "Investment horizon",
+  "field": "how",
+  "old": "Match the horizon to the goal's date.",
+  "new": "The horizon is usually matched to the goal's date.",
+  "kind": "advice"
+ },
+ {
+  "term": "IPO (initial public offering)",
+  "field": "how",
+  "old": "Read why the company is raising money and who is selling before applying; listing-day excitement is not a reason.",
+  "new": "The offer document says why the company is raising money and who is offering shares; listing-day excitement says nothing about either.",
+  "kind": "advice"
+ },
+ {
+  "term": "Junk bond (high-yield bond)",
+  "field": "how",
+  "old": "Keep only a small share of savings in low-rated debt, if any.",
+  "new": "Investors who use low-rated debt usually keep it to a small share of their savings, and many use none.",
+  "kind": "advice"
+ },
+ {
+  "term": "Lead manager (book-running lead manager)",
+  "field": "why",
+  "old": "Their track record with each past IPO is worth a look.",
+  "new": "Investors often look at their track record with each past IPO.",
+  "kind": "advice"
+ },
+ {
+  "term": "Listing date and listing gain",
+  "field": "how",
+  "old": "Decide beforehand whether you are investing for the long term or the listing day.",
+  "new": "Some applicants aim for the listing day and others invest for the long term, a choice usually made before applying.",
+  "kind": "advice"
+ },
+ {
+  "term": "Lock-in period",
+  "field": "how",
+  "old": "Note lock-in expiry dates in the prospectus for stocks you hold.",
+  "new": "The prospectus lists lock-in expiry dates, which matter to existing shareholders of the stock.",
+  "kind": "advice"
+ },
+ {
+  "term": "Market order and limit order",
+  "field": "how",
+  "old": "Use limit orders for small companies and in the first minutes of trading.",
+  "new": "Limit orders are often used for small companies and in the first minutes of trading.",
+  "kind": "advice"
+ },
+ {
+  "term": "Maturity date",
+  "field": "how",
+  "old": "Match maturities to when you will need the money.",
+  "new": "Maturities are often matched to when the money will be needed.",
+  "kind": "advice"
+ },
+ {
+  "term": "Minimum investment",
+  "field": "how",
+  "old": "Applying for one lot usually gives retail investors the best chance in an oversubscribed IPO, since allotment is by lottery.",
+  "new": "In an oversubscribed IPO, retail allotment is by lottery, so applying for more than one lot usually does not raise the chance of allotment.",
+  "kind": "advice"
+ },
+ {
+  "term": "Momentum",
+  "field": "how",
+  "old": "Momentum fades eventually; combine it with fundamentals.",
+  "new": "Momentum fades eventually, so many investors combine it with fundamentals.",
+  "kind": "advice"
+ },
+ {
+  "term": "Net worth",
+  "field": "how",
+  "old": "Track your own net worth once a year: it is a better progress measure than any single investment.",
+  "new": "Net worth, tracked once a year, measures overall progress better than any single investment.",
+  "kind": "advice"
+ },
+ {
+  "term": "Overdraft",
+  "field": "how",
+  "old": "Use it for brief gaps, not as long-term borrowing.",
+  "new": "It is designed for brief gaps, not long-term borrowing.",
+  "kind": "advice"
+ },
+ {
+  "term": "Oversubscription and undersubscription",
+  "field": "how",
+  "old": "Weak demand from institutions is a warning sign worth noticing.",
+  "new": "Weak demand from institutions is often read as a warning sign.",
+  "kind": "advice"
+ },
+ {
+  "term": "Portfolio",
+  "field": "why",
+  "old": "Judging the whole portfolio matters more than any single holding.",
+  "new": "The result of the whole portfolio, not of any one investment in it, decides the overall return.",
+  "kind": "advice"
+ },
+ {
+  "term": "Price band (floor price and cap price)",
+  "field": "how",
+  "old": "An IPO usually ends up priced at the cap; plan your application at the upper end.",
+  "new": "An IPO usually ends up priced at the cap, so many applicants bid at the upper end.",
+  "kind": "advice"
+ },
+ {
+  "term": "Prospectus (offer document)",
+  "field": "how",
+  "old": "Keep it for reference after listing; it lists lock-ins and promised uses of money.",
+  "new": "It stays useful after listing, since it lists lock-ins and promised uses of money.",
+  "kind": "advice"
+ },
+ {
+  "term": "Rebalancing",
+  "field": "how",
+  "old": "Rebalance on a schedule (yearly) or when a weight drifts by more than about 5 percentage points.",
+  "new": "Rebalancing is commonly done on a schedule (yearly) or when a weight drifts by more than about 5 percentage points.",
+  "kind": "advice"
+ },
+ {
+  "term": "Red flags",
+  "field": "why",
+  "old": "Avoiding obvious problems prevents many investing mistakes.",
+  "new": "Many investing mistakes come from obvious problems that were missed.",
+  "kind": "advice"
+ },
+ {
+  "term": "Risk profile",
+  "field": "how",
+  "old": "Revisit it when your life changes: marriage, children, a new job, nearing retirement.",
+  "new": "It changes with life events: marriage, children, a new job, nearing retirement.",
+  "kind": "advice"
+ },
+ {
+  "term": "Risk profile",
+  "field": "why",
+  "old": "It decides a sensible asset allocation for you.",
+  "new": "Advisers use it to set an investor's asset allocation.",
+  "kind": "advice"
+ },
+ {
+  "term": "Risk-free rate",
+  "field": "why",
+  "old": "It is the minimum any risky investment should beat.",
+  "new": "It is the return that any risky investment is measured against.",
+  "kind": "advice"
+ },
+ {
+  "term": "SEBI",
+  "field": "how",
+  "old": "Before paying anyone for stock tips or advice, check whether they are SEBI-registered.",
+  "new": "SEBI's records show whether a person charging for stock tips or advice is SEBI-registered.",
+  "kind": "advice"
+ },
+ {
+  "term": "Stock (share)",
+  "field": "how",
+  "old": "Think of a share as a slice of a business, not a lottery ticket: its long-run value follows the company's profits.",
+  "new": "A share is a slice of a business, not a lottery ticket: its long-run value follows the company's profits.",
+  "kind": "advice"
+ },
+ {
+  "term": "T+3 listing timeline",
+  "field": "how",
+  "old": "Mark T+3 in your calendar as the listing day.",
+  "new": "The listing day falls on T+3.",
+  "kind": "advice"
+ },
+ {
+  "term": "Tax deduction",
+  "field": "how",
+  "old": "Compare the old and new tax regimes each year; the new one offers fewer deductions but lower rates.",
+  "new": "Many taxpayers compare the old and new tax regimes each year; the new one offers fewer deductions but lower rates.",
+  "kind": "advice"
+ },
+ {
+  "term": "Traded value (turnover)",
+  "field": "how",
+  "old": "For small investors, a few crore rupees of daily traded value is usually enough; tiny traded values make exits hard.",
+  "new": "For small investors, a few crore rupees of daily traded value usually allows easy exits, while tiny traded values make exits hard.",
+  "kind": "advice"
+ },
+ {
+  "term": "Treasury bill (T-bill)",
+  "field": "why",
+  "old": "It is among the safest places for short-term money.",
+  "new": "It is among the lowest-risk places for short-term money.",
+  "kind": "advice"
+ },
+ {
+  "term": "Unrealised gain or loss",
+  "field": "how",
+  "old": "Do not let a paper gain or loss alone decide whether to sell; judge the investment as it is today.",
+  "new": "A paper gain or loss reflects the purchase price, while the investment's prospects depend on how it stands today.",
+  "kind": "advice"
+ },
+ {
+  "term": "Unsecured loan",
+  "field": "how",
+  "old": "Repay unsecured debt before investing in shares; its interest usually exceeds expected returns.",
+  "new": "The interest on unsecured debt usually exceeds expected returns from shares, so many people repay it before investing in shares.",
+  "kind": "advice"
+ },
+ {
+  "term": "Valuation",
+  "field": "why",
+  "old": "Even a great business can be a poor investment if you pay too much for it.",
+  "new": "Even a great business can deliver weak returns if the price paid for it is too high.",
+  "kind": "advice"
+ },
+ {
+  "term": "Zero-coupon bond",
+  "field": "how",
+  "old": "Useful for a known future expense if held to maturity.",
+  "new": "It pays a known amount at maturity, so it is used for a known future expense when kept to maturity.",
+  "kind": "advice"
+ },
+ {
+  "term": "52-week high and low",
+  "field": "how",
+  "old": "Near the 52-week low is not automatically cheap; check whether the business has weakened.",
+  "new": "A price near the 52-week low is not automatically cheap; the business itself may have weakened.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Arbitrage fund",
+  "field": "how",
+  "old": "Check the exit load before using it for short periods.",
+  "new": "The exit load matters when the fund is used for short periods.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Basket",
+  "field": "how",
+  "old": "Name each basket after the idea behind it, so you remember why you built it.",
+  "new": "Naming each basket after the idea behind it records why it was built.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Benchmark",
+  "field": "how",
+  "old": "Pick a benchmark that matches what you own: a small-company fund should be compared with a smallcap index.",
+  "new": "A benchmark is chosen to match what a portfolio owns: a small-company fund is compared with a smallcap index.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Book building",
+  "field": "how",
+  "old": "Retail investors can simply bid at the cut-off price (see Cut-off price).",
+  "new": "Retail investors are allowed to bid at the cut-off price (see Cut-off price).",
+  "kind": "borderline"
+ },
+ {
+  "term": "Broker and trading account",
+  "field": "how",
+  "old": "Check the broker's registration on SEBI's site and its charges per order before opening an account.",
+  "new": "Investors often check a broker's registration on SEBI's site and its charges per order before opening an account.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Capital gains tax (STCG and LTCG)",
+  "field": "how",
+  "old": "Check current rules before acting.",
+  "new": "These rules can change, so the version in force at the time of a sale is the one that applies.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Capital preservation",
+  "field": "why",
+  "old": "It matters for money needed soon or for emergency funds, where a loss would do more harm than a missed gain.",
+  "new": "It is commonly applied to money needed soon or to emergency funds, where a loss would do more harm than a missed gain.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Circuit breaker",
+  "field": "how",
+  "old": "Check a stock's price band before trading.",
+  "new": "Each stock has its own price band, which traders often check before placing an order.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Credit rating",
+  "field": "how",
+  "old": "A downgrade filing is worth reading; an upgrade usually means lower interest costs ahead.",
+  "new": "A downgrade filing draws close attention from investors; an upgrade usually means lower interest costs ahead.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Cut-off price",
+  "field": "why",
+  "old": "Bidding at cut-off avoids missing allotment because your bid was too low.",
+  "new": "A bid at cut-off cannot miss allotment for being priced too low.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Defensive and cyclical sectors",
+  "field": "how",
+  "old": "Check how much of a portfolio sits in cyclical sectors before a downturn tests it.",
+  "new": "The share of a portfolio in cyclical sectors shows how hard a downturn could test it.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Duration (interest-rate sensitivity)",
+  "field": "how",
+  "old": "A duration longer than the time you plan to stay invested leaves you exposed to rate moves.",
+  "new": "When duration is longer than the period an investor plans to remain invested, rate moves can change the value at exit.",
+  "kind": "borderline"
+ },
+ {
+  "term": "EMI (equated monthly instalment)",
+  "field": "how",
+  "old": "Compare loans on total interest paid, not only on the EMI.",
+  "new": "Loans are often compared on total interest paid, not only on the EMI.",
+  "kind": "borderline"
+ },
+ {
+  "term": "ETF (exchange-traded fund)",
+  "field": "how",
+  "old": "Check the ETF's traded value; thinly traded ETFs can trade away from their NAV.",
+  "new": "Thinly traded ETFs can trade away from their NAV, so an ETF's traded value matters.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Ex-dividend date",
+  "field": "why",
+  "old": "Buying just before the ex-date to 'collect' a dividend rarely works because the price adjusts.",
+  "new": "Purchasing just before the ex-date to 'collect' a dividend rarely gains anything, because the price adjusts.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Exit load",
+  "field": "how",
+  "old": "Read the fund's offer document for its exit load and period before you invest.",
+  "new": "The fund's offer document states its exit load and the period it applies for.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Fixed deposit",
+  "field": "how",
+  "old": "Compare the rate after tax and inflation with other options.",
+  "new": "An FD's rate is often compared with other options after tax and inflation.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Fixed rate loan",
+  "field": "how",
+  "old": "Compare it with floating rates on offer.",
+  "new": "Borrowers often compare it with floating rates on offer.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Floating rate loan",
+  "field": "how",
+  "old": "Check the benchmark and reset frequency.",
+  "new": "Its cost depends on the benchmark and how often the rate resets.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Growth stock",
+  "field": "how",
+  "old": "Ask what growth today's price assumes, and whether the company has delivered such growth before.",
+  "new": "Analysts compare the growth today's price assumes with the growth the company has delivered before.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Index",
+  "field": "how",
+  "old": "Compare your portfolio's return with a suitable index to see if your choices beat simply owning the market.",
+  "new": "A portfolio's return is often compared with a suitable index to see whether its choices beat simply owning the market.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Liquid fund and money market fund",
+  "field": "how",
+  "old": "They are low-risk, not risk-free: check the credit quality of what they hold.",
+  "new": "They are low-risk, not risk-free: their risk depends on the credit quality of what they invest in.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Market risk",
+  "field": "why",
+  "old": "Every equity investor bears it, so asset allocation rather than stock choice is the main way to manage it.",
+  "new": "Every equity investor bears it, so it is usually managed through asset allocation rather than stock choice.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Mutual fund",
+  "field": "how",
+  "old": "Compare funds on long-run returns against their benchmark, costs (expense ratio) and consistency.",
+  "new": "Funds are commonly compared on long-run returns against their benchmark, costs (expense ratio) and consistency.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Nifty 50 and Sensex",
+  "field": "how",
+  "old": "Use them as the benchmark for a portfolio of large companies; use midcap or smallcap indices for smaller ones.",
+  "new": "They serve as the benchmark for portfolios of large companies, while midcap and smallcap indices serve for smaller ones.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Non-convertible debenture (NCD)",
+  "field": "how",
+  "old": "Higher interest usually means higher risk; read the credit rating.",
+  "new": "Higher interest usually means higher risk, which the credit rating helps to show.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Open-ended and closed-ended funds",
+  "field": "how",
+  "old": "Check the scheme type before assuming you can sell at the NAV on any day.",
+  "new": "Whether units can be redeemed at the NAV on any day depends on the scheme type.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Opportunity cost",
+  "field": "how",
+  "old": "Compare every investment with a simple alternative, such as an index fund.",
+  "new": "Each investment can be measured against a simple alternative, such as an index fund.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Overbought and oversold",
+  "field": "how",
+  "old": "Oversold alone is not a reason to expect a rebound; ask why the stock fell.",
+  "new": "Oversold alone does not mean a rebound will follow; the reason the stock fell still matters.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Overseas (international) ETF",
+  "field": "how",
+  "old": "Limits on how much money Indian funds may send abroad can make the exchange price differ widely from the NAV; check the premium or discount.",
+  "new": "Limits on how much money Indian funds may send abroad can make the exchange price differ widely from the NAV, leaving the ETF at a premium or discount.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Passive investing",
+  "field": "how",
+  "old": "Judge a passive fund by its expense ratio and tracking error.",
+  "new": "Passive funds are usually compared by expense ratio and tracking error.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Portfolio",
+  "field": "how",
+  "old": "Track portfolio-level return, sector mix and score, as FinLit's portfolio page does.",
+  "new": "FinLit's portfolio page tracks portfolio-level return, sector mix and score.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Promoter",
+  "field": "how",
+  "old": "High, stable promoter holding generally means the owners stay committed; steady selling deserves questions.",
+  "new": "A high, stable promoter stake generally means the owners stay committed; steady sales by promoters often draw questions.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Recurring deposit",
+  "field": "why",
+  "old": "It builds disciplined savings with predictable returns.",
+  "new": "It sets aside a fixed sum each month and pays a predictable return.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Red flags",
+  "field": "how",
+  "old": "Use the red-flag filters as a first check on any stock you are researching.",
+  "new": "The red-flag filters act as a first check on any stock being researched.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Regular plan",
+  "field": "how",
+  "old": "Compare Regular with Regular, and keep in mind what the extra cost pays for (advice or service).",
+  "new": "Regular plans are compared with other Regular plans, and the extra cost pays for advice or service.",
+  "kind": "borderline"
+ },
+ {
+  "term": "RHP (red herring prospectus)",
+  "field": "why",
+  "old": "It is the document you are expected to read before applying.",
+  "new": "It is the document investors are expected to read before applying.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Risk-o-meter",
+  "field": "how",
+  "old": "Compare it with your own risk profile and with the benchmark's level.",
+  "new": "It is often compared with an investor's own risk profile and with the benchmark's level.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Savings account",
+  "field": "how",
+  "old": "Compare the interest paid with fixed deposit rates.",
+  "new": "Its interest is often compared with fixed deposit rates.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Screener and filters",
+  "field": "how",
+  "old": "Start with a few rules about quality, then add valuation; too many rules leave nothing.",
+  "new": "A common approach starts with a few rules about quality, then adds valuation; too many rules leave nothing.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Sectoral and thematic funds",
+  "field": "how",
+  "old": "Count them as a concentrated position when you look at your overall mix.",
+  "new": "They count as a concentrated position within an overall mix.",
+  "kind": "borderline"
+ },
+ {
+  "term": "SIP (systematic investment plan)",
+  "field": "why",
+  "old": "It builds discipline and averages your buying price over time.",
+  "new": "It sets a regular investing habit and averages the purchase price over time.",
+  "kind": "borderline"
+ },
+ {
+  "term": "SME IPO",
+  "field": "how",
+  "old": "Minimum application amounts are much larger than on the mainboard; read the offer document carefully.",
+  "new": "Minimum application amounts are much larger than on the mainboard, as the offer document sets out.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Solution-oriented fund",
+  "field": "how",
+  "old": "Judge it on what it actually holds, which can range from mostly equity to mostly debt, and on its costs.",
+  "new": "Its risk depends on what it actually invests in, which can range from mostly equity to mostly debt, and on its costs.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Systematic withdrawal plan (SWP)",
+  "field": "how",
+  "old": "Compare the withdrawal rate with expected fund returns to see how long the corpus lasts.",
+  "new": "How long the corpus lasts depends on the withdrawal rate compared with expected fund returns.",
+  "kind": "borderline"
+ },
+ {
+  "term": "TDS (tax deducted at source)",
+  "field": "how",
+  "old": "Claim TDS as already paid when you file your return.",
+  "new": "TDS counts as tax already paid when the return is filed.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Trading charges (brokerage, STT, stamp duty and others)",
+  "field": "how",
+  "old": "The contract note for each trade lists every charge; add them up over a year.",
+  "new": "The contract note for each trade lists every charge; added up over a year, they give the total cost of trading.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Watchlist",
+  "field": "how",
+  "old": "Add a one-line reason for each stock so you remember why you are watching it.",
+  "new": "A one-line reason can be added to each stock as a reminder of why it is being watched.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Wilful defaulter",
+  "field": "how",
+  "old": "Treat a wilful defaulter tag on a promoter group as a major governance red flag.",
+  "new": "A wilful defaulter tag on a promoter group is widely read as a major governance red flag.",
+  "kind": "borderline"
+ },
+ {
+  "term": "XIRR",
+  "field": "how",
+  "old": "Use XIRR to judge your SIP or portfolio returns.",
+  "new": "XIRR is used to measure returns on a SIP or portfolio.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Yield",
+  "field": "how",
+  "old": "A yield that looks too good to be true usually reflects high risk.",
+  "new": "An unusually high yield usually reflects high risk.",
+  "kind": "borderline"
+ },
+ {
+  "term": "Last traded price (LTP) and closing price",
+  "field": "meaning",
+  "old": "The closing price is the official price at the end of the trading day, calculated by the exchange from the last half hour of trades.",
+  "new": "The closing price is the official price at the end of the trading day, set by the exchange: for shares with futures and options by a closing auction from 3:30 pm to 3:40 pm, and for others as the volume-weighted average price of the last 30 minutes of trading.",
+  "kind": "fact"
+ },
+ {
+  "term": "Trading session",
+  "field": "meaning",
+  "old": "NSE and BSE equity trading runs from 9:15 am to 3:30 pm IST on weekdays, after a pre-open session from 9:00 am.",
+  "new": "NSE and BSE equity trading runs from 9:15 am to 3:30 pm IST on weekdays, after a pre-open session from 9:00 am; equity futures and options trade until 3:45 pm, except expiring index contracts, which stop at 3:30 pm on their expiry day (SEBI circular of 15 October 2026, in force from 7 December 2026).",
+  "kind": "fact"
+ }
+]

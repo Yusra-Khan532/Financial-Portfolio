@@ -139,8 +139,12 @@ async def test_the_repo_rate_gives_the_day_and_the_size_of_the_last_change():
 
 async def test_growth_says_what_is_not_held_about_its_cause():
     doc = await made("ECO-01")
-    assert lead(doc) == "India's economy grew 7.1% in Q2 FY27 against the same quarter a year earlier. That growth is down from 7.8% in Q1 FY27 and 8.2% a year earlier. FinLit doesn't hold what drove it."
-    assert "can't say what drove it" in D.to_text(doc)
+    # the coordinator (28 Dec 2026, approved): the old sentences were false; FinLit Learn's "GDP and GVA" holds growth by sector for the same
+    # quarter, so line one gives its figures (never "driven by") and a "Growth by sector" block shows the rows
+    assert lead(doc) == ("India's economy grew 7.1% in Q2 FY27 against the same quarter a year earlier. That growth is down from 7.8% in Q1 FY27 and "
+                         "8.2% a year earlier. By sector, manufacturing grew 9.3% and construction 9.8%.")
+    said = D.to_text(doc)
+    assert "Growth by sector, Q2 FY27" in said and "drove" not in said and "driven" not in said
 
 
 async def test_a_quarter_in_which_the_economy_shrank_is_not_said_to_have_grown():

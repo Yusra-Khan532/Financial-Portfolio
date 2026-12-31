@@ -164,10 +164,16 @@ LOAD_SECONDS = 2.0
 async def carry_in(gw: Any, question: str, history: Sequence[Any]) -> Tuple[str, Optional[str]]:
     """carry() for the ask routes' two no-model calls (the engine-failure fallback and the no-key answer), behind ASK_EXPLAIN: switch off, or
     no history, or FinLit's company list not read within LOAD_SECONDS, the question as it is (nothing borrowed, never an error)."""
-    import asyncio
-    from . import companies, explain
+    from . import explain
     if not explain.on() or not history:
         return question, None
+    return await resolve(gw, question, history)
+
+
+async def resolve(gw: Any, question: str, history: Sequence[Any]) -> Tuple[str, Optional[str]]:
+    """carry_in whatever the switch says: ask/explainswitch.py reads it to learn which company a follow-up is about."""
+    import asyncio
+    from . import companies
     turns = user_turns(history)
     if not turns:
         return question, None

@@ -96,9 +96,10 @@ function Extra({ d }: { d: B }) {
   </>;
 }
 
-function ForYou({ d, onMoney }: { d: B; onMoney: () => void }) {
+export function ForYou({ d, onMoney }: { d: B; onMoney: () => void }) {
   const t = d.money.classes.total, mine = t.todayPct, nif = d.nif?.changePct ?? null;
-  const { drag, lift } = contribs([...d.money.eq.map((r) => ({ sym: r.sym, rs: r.todayRs })), ...d.money.etfRows.filter((e) => e.held).map((e) => ({ sym: e.sym, rs: e.rs }))]);
+  const adding = !!d.money.adding;   // task #660 (W1): no figure of the day before shares, funds and ETFs are all in
+  const { drag, lift } = adding ? { drag: [], lift: [] } : contribs([...d.money.eq.map((r) => ({ sym: r.sym, rs: r.todayRs })), ...d.money.etfRows.filter((e) => e.held).map((e) => ({ sym: e.sym, rs: e.rs }))]);
   const names = new Map([...d.money.eq.map((r) => [r.sym, r.name] as const), ...d.money.etfRows.map((e) => [e.sym, e.name] as const)]);
   const watch = [...d.money.eq].filter((r) => r.today != null).sort((a, b) => Math.abs(b.today as number) - Math.abs(a.today as number))[0];
   const ipo = ipoLists(d.ipos ?? [], d.today).open.filter((i) => i.closeDate === d.today);
@@ -112,11 +113,11 @@ function ForYou({ d, onMoney }: { d: B; onMoney: () => void }) {
           <span className="k">Your money today</span>
           {hasMoney ? <><b className={"v " + (cls(mine) ?? "")}>{pct(mine)}</b><span className={"a " + (cls(t.today) ?? "")}>{t.today == null ? "–" : signRs(t.today)}</span>
             <small className="c">Nifty 50 {pct(nif)}{vsNifty(mine, nif) ? ` · ${vsNifty(mine, nif)}` : ""}</small></>
-            : <small className="c">{d.money.loading ? "Loading your holdings…" : "Add a portfolio to see your day here."}</small>}
+            : <small className="c">{adding ? "Adding up…" : "Add a portfolio to see your day here."}</small>}
         </button>
         <div className="fd-fy-rows">
-          <div className="fd-fy-r"><span className="fd-fy-k fd-dn">▼ Dragging</span><div className="fd-fy-v">{drag.length ? drag.map((x) => <Chip key={x.sym} sym={x.sym} name={names.get(x.sym)} v={<span className="fd-dn">{signRs(x.rs)}</span>} />) : <span className="fd-fy-n">Nothing you hold is down today</span>}</div></div>
-          <div className="fd-fy-r"><span className="fd-fy-k fd-up">▲ Lifting</span><div className="fd-fy-v">{lift.length ? lift.map((x) => <Chip key={x.sym} sym={x.sym} name={names.get(x.sym)} v={<span className="fd-up">{signRs(x.rs)}</span>} />) : <span className="fd-fy-n">Nothing you hold is up today</span>}</div></div>
+          <div className="fd-fy-r"><span className="fd-fy-k fd-dn">▼ Dragging</span><div className="fd-fy-v">{drag.length ? drag.map((x) => <Chip key={x.sym} sym={x.sym} name={names.get(x.sym)} v={<span className="fd-dn">{signRs(x.rs)}</span>} />) : <span className="fd-fy-n">{adding ? "Adding up…" : "Nothing you hold is down today"}</span>}</div></div>
+          <div className="fd-fy-r"><span className="fd-fy-k fd-up">▲ Lifting</span><div className="fd-fy-v">{lift.length ? lift.map((x) => <Chip key={x.sym} sym={x.sym} name={names.get(x.sym)} v={<span className="fd-up">{signRs(x.rs)}</span>} />) : <span className="fd-fy-n">{adding ? "Adding up…" : "Nothing you hold is up today"}</span>}</div></div>
           {watch && <div className="fd-fy-r"><span className="fd-fy-k">Watch</span><div className="fd-fy-v"><Chip sym={watch.sym} name={watch.name} v={<span className={cls(watch.today)}>{pct(watch.today)}</span>} /><span className="fd-fy-n">The biggest move among your shares today</span></div></div>}
           <div className="fd-fy-r"><span className="fd-fy-k">Today</span><div className="fd-fy-v">
             <span className="fd-fy-t">{ipo.length ? <><b>{ipo.length === 1 ? "1 IPO closes" : `IPO closing today: ${ipo.length}`}</b>{top?.details?.subscription?.overall != null ? ` · ${shortName(top.name)} ${top.details.subscription.overall.toFixed(2)}× subscribed` : ""}</> : "No IPO closes today"}</span>

@@ -346,14 +346,37 @@ def _position() -> Sum:
                [("The share of capital is a choice, not a rule.", "FinLit doesn't give a figure for you: it depends on what you could bear to lose."), ("A stop isn't a promise.", "A price can open below it, and the loss is then larger than planned."), ("Costs come on top.", "Brokerage and taxes are paid whether the trade wins or loses.")], ("What is a stop-loss?", "What is maximum drawdown?"))
 
 
-def _spread() -> Sum:
-    k1, k2, p1, p2 = 24000.0, 24500.0, 300.0, 120.0
+def _spread(k1: float = 24000.0, p1: float = 300.0, k2: float = 24500.0, p2: float = 120.0, given: bool = False) -> Sum:
+    """The bull call spread's sum: on made-up strikes and premiums, or on the asker's own (`given`: the coordinator, 30 Dec 2026, from C2)."""
     pay = lambda x: max(x - k1, 0) - max(x - k2, 0) - (p1 - p2)          # noqa: E731
-    return Sum("In a bull call spread the most you can lose and the most you can gain are both fixed at the start. In a made-up example they are {lose} and {gain} for each unit.", [("k1", "Call bought at a strike of", k1, "inr0"), ("p1", "Premium paid for it", p1, "inr0"), ("k2", "Call sold at a strike of", k2, "inr0"), ("p2", "Premium received for it", p2, "inr0")],
+    step = max(1.0, float(round((k2 - k1) / 5)))
+    xs = [k1 - 4 * step + i * step for i in range(14)]
+    said = "With the strikes and premiums in your question" if given else "In a made-up example"
+    return Sum(f"In a bull call spread the most you can lose and the most you can gain are both fixed at the start. {said} they are {{lose}} and {{gain}} for each unit.", [("k1", "Call bought at a strike of", k1, "inr0"), ("p1", "Premium paid for it", p1, "inr0"), ("k2", "Call sold at a strike of", k2, "inr0"), ("p2", "Premium received for it", p2, "inr0")],
                [("lose", "Most to lose: premium paid less premium received", p1 - p2, "inr0"), ("gain", "Most to gain: gap between the strikes less that", k2 - k1 - (p1 - p2), "inr0"), ("be", "Breaks even at: lower strike plus the cost", k1 + p1 - p2, "inr0")], "What the bought call pays, less what the sold call costs, less the net premium.",
                [(f"The index ends at {w}", pay(x)) for w, x in (("the lower strike or below", k1), ("the middle of the two strikes", (k1 + k2) / 2), ("the higher strike or above", k2))], ("Profit for each unit", "inr0"),
                [("Selling the higher call pays part of the cost.", "In return, any rise above that strike brings nothing more."), ("An order is for a whole lot.", "Multiply by the lot size to get the rupees on one trade."), ("Costs are left out.", "Brokerage, taxes and exchange charges lower every figure here.")], ("What is a call option?", "What is implied volatility?"), note="Both calls have the same expiry, and this is the position on that day.", result_id="gain", listed="What it pays on the last day",
-               drawn=_chart("Below the lower strike the loss stops growing, and above the higher one the gain does", [D.show(x, "count") for x in range(23600, 25000, 100)], [("Profit or loss", [pay(x) for x in range(23600, 25000, 100)])], "inr0"))
+               drawn=_chart("Below the lower strike the loss stops growing, and above the higher one the gain does", [D.show(x, "count") for x in xs], [("Profit or loss", [pay(x) for x in xs])], "inr0"))
+
+
+_NUM = r"(\d{1,3}(?:,\d{2,3}){1,3}|\d{2,6})(?:\.\d{1,2})?"
+_BOUGHT = re.compile(r"\b" + _NUM + r" (?:strike )?call (?:option )?(?:is |was )?(?:bought|purchased|long)(?: at| for| @)?(?: a premium of| premium)?(?: rs\.?| \u20b9| inr)? ?" + _NUM
+                     + r"|\b(?:buy|bought|buying|long)(?: a| one| the)? " + _NUM + r" (?:strike )?call(?: option)?(?: at| for| @)(?: a premium of)?(?: rs\.?| \u20b9| inr)? ?" + _NUM, re.I)
+_SOLD = re.compile(r"\b" + _NUM + r" (?:strike )?call (?:option )?(?:is |was )?(?:sold|written|short)(?: at| for| @)?(?: a premium of| premium)?(?: rs\.?| \u20b9| inr)? ?" + _NUM
+                   + r"|\b(?:sell|sold|selling|write|short)(?: a| one| the)? " + _NUM + r" (?:strike )?call(?: option)?(?: at| for| @)(?: a premium of)?(?: rs\.?| \u20b9| inr)? ?" + _NUM, re.I)
+
+
+def spread_given(question: str) -> Optional[Tuple[float, float, float, float]]:
+    """(lower strike, its premium, higher strike, its premium) the question gives for a bull call spread ("a 24000 call bought at 300 and a
+    24500 call sold at 100"), or None when it does not give all four or they are no bull call spread (the higher strike sold, its premium the
+    smaller). Each pattern is bounded."""
+    q = " ".join(str(question or "").split())[:400]
+    b, s = _BOUGHT.search(q), _SOLD.search(q)
+    if not b or not s:
+        return None
+    num = lambda m: [float(x.replace(",", "")) for x in m.groups() if x is not None]          # noqa: E731
+    (k1, p1), (k2, p2) = num(b)[:2], num(s)[:2]
+    return (k1, p1, k2, p2) if k2 > k1 and p1 > p2 >= 0 else None
 
 
 def _rupee() -> Sum:
@@ -542,6 +565,12 @@ def worked(question: str) -> Optional[Tuple[str, Sum, bool]]:
     goal = _goal(q)
     if goal:
         return "goal", goal, False
+    if dict((k, rx) for k, rx, _ in EXAMPLES)["spread"].search(q):
+        given = spread_given(q)
+        if given:
+            return "spread", _spread(*given, given=True), False          # the asker's strikes and premiums, worked
+        if re.search(r"\d{2,}", q):
+            return None                              # figures given that the sum cannot read: never another example as if it were theirs
     if re.search(r"\d\s*(?:%|lakh|crore)|\u20b9\s?\d", q):          # figures of the member's own in a sum FinLit does not work from them: an example would pass them over
         return None
     return next(((k, make(), True) for k, rx, make in EXAMPLES if rx.search(q)), None)

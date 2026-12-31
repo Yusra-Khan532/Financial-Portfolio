@@ -20,7 +20,7 @@ export function CookieBanner() {
           is sent to Google unless you choose Accept. You can change your choice at any time under Cookie settings at the foot of every page.
           {choice && <span className="ck-now"> Your choice now: {choice === "accepted" ? "Accepted" : "Declined"}.</span>}
           </p>{" "}
-          <Link to="/legal/privacy#google-analytics">Privacy notice</Link>
+          <Link to="/legal/privacy#google-analytics">Privacy policy</Link>
         </div>
         <div className="ck-btns">
           <button ref={first} type="button" className="btn ck-btn" onClick={() => choose("accepted")}>Accept</button>
