@@ -515,6 +515,16 @@ def judge_fund_houses(houses: List[Dict[str, Any]], today: date) -> Dataset:
     return ds
 
 
+def judge_report_copies(newest: Any, today: date) -> Dataset:
+    """My investments report's month-end copies (task #957): made on the morning of the 1st, late on the 2nd, stale from the 4th."""
+    d = _d(newest)
+    want = (today.replace(day=1) - timedelta(days=1)).replace(day=1)
+    behind = d is not None and d < want
+    status = "fresh" if not behind or today.day < 2 else "late" if today.day < 4 else "stale"
+    return Dataset("report_copies", "My investments report: month-end copies", ["report-copies"], status, expected=want.isoformat()[:7], actual=d.isoformat()[:7] if d else None,
+                   detail="the newest month with a copy (report_copies)")
+
+
 def judge_index(newest_t: Optional[float], now: datetime, visitors: bool) -> Dataset:
     ds = Dataset("index_levels", "Index levels", [], expected="fetched on demand while a visitor is looking")
     if newest_t is None:
@@ -607,6 +617,7 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         f["macro_outlook_run"] = await _one(conn, "SELECT max(finished_at) FROM macro_run_log WHERE status IN ('ok', 'partial')")
         f["flows_newest"] = await _one(conn, "SELECT max(d) FROM flows_daily")
         f["mf_nav"] = await _one(conn, "SELECT max(nav_date) FROM mf_schemes WHERE active")
+        f["report_copy_month"] = await _one(conn, "SELECT max(month) FROM report_copies")
         f["mf_score_run"] = await _one(conn, "SELECT max(run_date) FROM mf_scores")
         f["etf_price"] = await _one(conn, "SELECT max(price_date) FROM etf_funds WHERE active")
         # 26 Nov 2026: the close the ready-made screens are built on (they read "Updated after the 23 Nov close" on 26 Nov and nothing said so)
@@ -753,6 +764,8 @@ def evaluate_facts(f: Dict[str, Any], now: datetime, credentials: Optional[List[
     ds.append(judge_age("world_brief", "Global Desk: India pre-open brief and evening wrap", ["world-brief"], f.get("world_brief_built"), now, 14.0, 30.0,
                         "the newest edition built (world_briefs)"))
     ds.append(judge_nav(f.get("mf_nav"), now))
+    if f.get("report_copy_month"):           # task #957: watched from the first copy on
+        ds.append(judge_report_copies(f["report_copy_month"], today))
     ds.append(judge_age("fund_scores", "Fund scores", ["score-mf"], datetime.combine(_d(f["mf_score_run"]), time(12, 0), IST) if f.get("mf_score_run") else None, now, 40.0, 80.0))
     ds.append(judge_session("etf_prices", "ETF prices", ["etf"], f.get("etf_price"), exp, now, 3.0, 16.0))
     if f.get("fund_houses") is not None:

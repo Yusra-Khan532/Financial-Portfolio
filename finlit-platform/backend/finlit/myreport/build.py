@@ -17,6 +17,7 @@ import asyncio
 import logging
 import math
 import statistics
+import weakref
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -71,13 +72,14 @@ def trend(v: float) -> str:
 
 # ------------------------------------------------------------------------------------------------ what is read
 
-async def price_day(store) -> Tuple[Optional[date], Optional[date]]:
-    """(the newest day whose official closes are complete, the session before it). Complete: eod-candles has loaded both exchanges' files for it
+async def price_day(store, upto: Optional[date] = None) -> Tuple[Optional[date], Optional[date]]:
+    """(the newest day whose official closes are complete, the session before it), on or before `upto` when given (the month-end copy). Complete: eod-candles has loaded both exchanges' files for it
     (eod_bhav.DONE_KEY). The newest day without that mark is taken only once a later day began, so a half-loaded evening is never read."""
     from ..eod_bhav import DONE_KEY
-    async with store.pool.acquire() as conn:
-        days = [x["day"] for x in await conn.fetch("SELECT day FROM daily_candles WHERE day >= current_date - 20 GROUP BY day HAVING count(*) >= $1 ORDER BY day DESC LIMIT 4", MIN_COMPANIES)]
     today = datetime.now(IST).date()
+    async with store.pool.acquire() as conn:
+        days = [x["day"] for x in await conn.fetch("SELECT day FROM daily_candles WHERE day BETWEEN $2 AND $3 GROUP BY day HAVING count(*) >= $1 ORDER BY day DESC LIMIT 4", MIN_COMPANIES,
+                                                    (upto or today) - timedelta(days=20), upto or today)]
     for i, d in enumerate(days):
         try:
             done = all([await store.redis.get(DONE_KEY.format(day=d.isoformat(), exch=x)) for x in ("NSE", "BSE")])
@@ -194,8 +196,9 @@ async def _safe(name: str, coro, default: Any) -> Any:
         return default
 
 
-async def load(app, user_id: str, view: str, gold: bool) -> Dict[str, Any]:
-    """Everything the report reads for one member and one view."""
+async def load(app, user_id: str, view: str, gold: bool, upto: Optional[date] = None) -> Dict[str, Any]:
+    """Everything the report reads for one member and one view. `upto`: the report as of that day (the month-end copy): the closes, the member's buys and
+    sales and the tax year up to it."""
     import json
     from .. import prism_screen
     from ..diversification import api as div
@@ -205,10 +208,13 @@ async def load(app, user_id: str, view: str, gold: bool) -> Dict[str, Any]:
     from ..swot.data import index_series
     store = app.state.store
     eq, fd = view != "fd", view != "eq"
-    today = datetime.now(IST).date()
-    day, before = await price_day(store)
+    today = min(upto or date.max, datetime.now(IST).date())
+    upto = today if upto else None
+    day, before = await price_day(store, upto)
     async with store.pool.acquire() as conn:
         rows = await holdings_rows(conn, user_id) if eq else []
+        if upto:
+            rows = [x for x in rows if (ag.day_of(x.get("date")) or upto) <= upto]
         lots, sales = ag.walk(rows)
         # a share on the list with no quantity is counted, not valued
         named = {str(x.get("symbol") or "").upper() for x in rows if x.get("symbol")}
@@ -225,7 +231,7 @@ async def load(app, user_id: str, view: str, gold: bool) -> Dict[str, Any]:
     n500, n50 = await asyncio.gather(_safe("Nifty 500", index_series(app, "NIF500"), None), _safe("Nifty 50", index_series(app, "NIF50"), None))
     out: Dict[str, Any] = {
         "view": view, "gold": gold, "today": today, "day": day, "before": before, "rows": rows, "lots": lots, "sales": sales, "noQty": no_qty, "px": px, "inv": inv, "raw": raw,
-        "fy": fy, "n500": (n500["d"], n500["c"]) if n500 else None, "n50": (n50["d"], n50["c"]) if n50 else None,
+        "fy": fy, "n500": upto_day(n500, day), "n50": upto_day(n50, day),
         "metrics": {}, "cards": {}, "actions": {}, "names": {}, "score": None, "signals": [], "results": {}, "sectors": [], "values": {}, "growth": {}, "etf": {}, "mf": {}}
     async with store.pool.acquire() as conn:
         if income:
@@ -271,6 +277,14 @@ async def load(app, user_id: str, view: str, gold: bool) -> Dict[str, Any]:
         out["score"] = await _safe("portfolio score", _portfolio_score(pp, app, lots, week, gold), None)
         out["sectors"] = await _safe("Sector Pulse", asyncio.to_thread(sector_changes, syms), []) if gold else []
     return out
+
+
+def upto_day(index: Optional[Dict[str, List[Any]]], day: Optional[date]) -> Optional[ag.Series]:
+    """The index's closes up to the report's day, so a day the shares do not have yet is never on one side only."""
+    if not index or not index["d"]:
+        return None
+    n = ag.bisect.bisect_right(index["d"], day.toordinal()) if day else len(index["d"])
+    return (index["d"][:n], index["c"][:n]) if n else None
 
 
 def SIGNAL_KINDS() -> Tuple[str, ...]:
@@ -838,6 +852,7 @@ class Report:
         out: Dict[str, Any] = {"line": say.strong_line(self.facts), "n": len(self.shares), "peers": {k: s.get(k) for k in ("ahead", "line", "behind", "compared")},
                                "growth": r(s.get("growth")), "ixGrowth": self.d["growth"].get("n50"), "rose": sum(1 for h in rows if h["gr"] > 0), "doubled": sum(1 for h in rows if h["gr"] >= 100), "withProfit": len(rows)}
         if self.gold:
+            out["linePlain"] = say.strong_line({"strength": {**s, "prism": False}})             # the line of a plan without Prism (cut)
             st = self._strength()
             tr = [h for h in self.shares if h["lt"] is not None and h["st"] is not None]
             grid: Dict[str, int] = {}
@@ -1076,6 +1091,70 @@ def assemble(d: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-async def report(app, user_id: str, view: str, gold: bool) -> Dict[str, Any]:
-    d = await load(app, user_id, view, gold)
-    return await asyncio.to_thread(assemble, d)
+PRISM_SCORES = ("portfolio", "strength", "funds")        # scores the portfolio pages give only with Prism
+PRISM_ROW = ("pr", "pil", "st", "lt", "sc")
+
+
+def cut(a: Dict[str, Any], gold: bool) -> Dict[str, Any]:
+    """An answer made with every right, cut to a plan: without Prism, its trends, the Mutual Fund Score and Sector Pulse unless the plan has them. (Which
+    view a plan opens is `view_of`.) Changes `a` itself."""
+    if gold or not a.get("prism"):
+        if isinstance(a.get("strong"), dict):
+            a["strong"].pop("linePlain", None)
+        return a
+    a["prism"] = False
+
+    def ok(name: str) -> bool:
+        return isinstance(a.get(name), dict) and "error" not in a[name]
+    if ok("full"):
+        a["full"]["scores"] = [x for x in a["full"]["scores"] if x["key"] not in PRISM_SCORES]
+    if ok("own"):
+        for c in a["own"]["companies"]:
+            c["pr"] = None
+    if ok("strong"):
+        a["strong"].pop("prism", None)
+        a["strong"]["line"] = a["strong"].pop("linePlain", None)
+    if ok("funds"):
+        for f in a["funds"]["funds"]:
+            f["sc"] = f["pt"] = None
+    if ok("month"):
+        a["month"]["industries"] = []
+    if ok("all"):
+        for x in a["all"]["rows"]:
+            for k in PRISM_ROW:
+                x.pop(k, None)
+    return a
+
+
+def view_of(eq: bool, mf: bool, shares: bool, funds: bool) -> Optional[str]:
+    """The view a member gets: by the plan's areas and by what is on the lists. None: the plan opens no part."""
+    if not eq and not mf:
+        return None
+    if eq and mf:
+        return "all" if shares and funds else "fd" if funds else "eq"
+    return "eq" if eq else "fd"
+
+
+async def has_kinds(conn, user_id: str) -> Tuple[bool, bool]:
+    """(any share on the list, any fund or ETF on the list)."""
+    r = await conn.fetchrow(
+        """SELECT COALESCE((SELECT jsonb_typeof(portfolio->'holdings') = 'array' AND jsonb_array_length(portfolio->'holdings') > 0 FROM user_state WHERE user_id = $1), false) AS sh,
+                  EXISTS (SELECT 1 FROM mf_holdings WHERE user_id = $1) OR EXISTS (SELECT 1 FROM etf_holdings WHERE user_id = $1) AS fd""", user_id)
+    return bool(r["sh"]), bool(r["fd"])
+
+
+_heavy: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]" = weakref.WeakKeyDictionary()
+
+
+def _two() -> asyncio.Semaphore:
+    """Two reports are worked out at a time (the site runs one web process); a third waits."""
+    loop = asyncio.get_running_loop()
+    if loop not in _heavy:
+        _heavy[loop] = asyncio.Semaphore(2)
+    return _heavy[loop]
+
+
+async def report(app, user_id: str, view: str, gold: bool, upto: Optional[date] = None) -> Dict[str, Any]:
+    async with _two():
+        d = await load(app, user_id, view, gold, upto)
+        return await asyncio.to_thread(assemble, d)
