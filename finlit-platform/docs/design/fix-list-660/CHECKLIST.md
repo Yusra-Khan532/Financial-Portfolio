@@ -106,4 +106,12 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 | M16 | Opening one question closed another, which moved the page | Each opens on its own | Browser |
 | M18 | Not seen again: no card passes its panel at 390, 1100 or 1440 px | None | Browser, sample member |
 
-Still open: F5, M9, M14, S2, S3 (next group); X4, F1, F2, F3, P11, P16, G4 (preview first).
+## Group 6: notes, the dashboard's jump and the slow block
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| F5 | A title="..." note shows only under a resting mouse | On a touch screen a tap opens it; the next tap, a scroll or Esc closes it. A link or a button keeps its own tap, so a note on one stays for the mouse | tapTitle.test; browser: Results, ETFs, company report |
+| M9 | On a phone each section grew as it loaded (Market today 619 to 1,228 px) | Each starts with its last height, or a measured one on the first visit | heldHeight.test; browser as a Gold member: 4 px at most |
+| S2 | The first request of the day worked out the whole answer (BANKBEES 5.7 s) | The last answer is served at once and refreshed behind it. The Global Desk's two are closed to members, so they stay for its own task | test_last_answer_660 |
+
+Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (needs the server's log; the check itself answers in 0.4 to 0.6 s); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).

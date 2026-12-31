@@ -240,7 +240,7 @@ async def _page(request: Request, sym: str) -> dict:
     try:
         cap, day = await service.current_cap(request.app.state.store, sym)
     except Exception as exc:     # the stored page's own value stays, with nothing said about today's
-        log.warning("stress %s: the report's market value could not be read: %s", sym, exc)
+        log.warning("stress %s: the report's market value could not be read: %s", sym.replace("\r", " ").replace("\n", " "), str(exc)[:200].replace("\r", " ").replace("\n", " "))
         return payload
     return {**payload, "company": {**(payload.get("company") or {}), "market_cap_cr": cap, "market_cap_as_of": day}}
 
