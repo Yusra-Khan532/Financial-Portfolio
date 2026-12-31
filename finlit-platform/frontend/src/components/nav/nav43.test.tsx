@@ -118,7 +118,7 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     }
     // Plans & help: what the top menu keeps under Plans and More; Raise a Query opens its form, every other row is a page
     expect(HELP.pages.map((p) => [p.label, p.action ?? p.to])).toEqual([["Plans", "/plans"], ["FAQs", "/faq"], ["Browser extension", "/browser-extension"], ["Raise a Query", "query"], ["Share feedback", "/feedback"],
-      ["About FinLit", "/about"], ["Why we exist", "/why-we-exist"], ["Contact", "/contact"]]);
+      ["About FinLit", "/about"], ["Why we exist", "/why-we-exist"], ["Services", "/services"], ["Contact", "/contact"]]);
     // task #553: the pack's two sector pages, in the pack's order, with their Gold marks, now in Sectors; Markets today first in Markets & economy
     const packSectors = GROUPS.find((g) => g.id === "markets")!.pages.filter((p) => SECTORS_553.has(p.link ?? ""));
     expect(sectionById("sectors")!.pages.filter((p) => !ADDED.has(p.to)).map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
@@ -129,8 +129,7 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
     // 26 Dec 2026: seven pages of the top menu's Plans and More are in the side menu's Plans & help too, so Find a page and search know them
-    const PLANS_HELP = ["/plans", "/faq", "/feedback", "/about", "/why-we-exist", "/contact"];
-    expect(PAGES.some((p) => p.to === "/services")).toBe(false);   // the owner, 27 Dec 2026 (task #660 H): off every menu until the legal adviser has read it
+    const PLANS_HELP = ["/plans", "/faq", "/feedback", "/about", "/why-we-exist", "/services", "/contact"];   // task #660 (O7): Services stays in the menus until the owner has decided
     for (const to of PLANS_HELP) expect(PAGES.some((p) => p.to === to), to).toBe(true);
     expect(PAGES).toHaveLength(53 + PLANS_HELP.length);   // 21 Dec 2026: Connect AI assistants (/mcp) off the menus, administrators only   // task #752: News sentiments merged into News & filings; task #640: the three Learn docs rows; task #751: D1 F&O Academy off the menus, B1 Compare funds and E1 Block and Bulk Deals on
     expect(PAGES.some((p) => p.to === "/learn/fno-academy")).toBe(false);
