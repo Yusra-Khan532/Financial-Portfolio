@@ -1087,6 +1087,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             bse = (await bsefilings.for_symbols(app.state.store.pool, [symbol])).get(symbol)
             if bse:     # task #946: a company listed only on BSE: up to which day its BSE filings are held (absent for one on NSE)
                 facts["bseFilings"] = bse
+            from . import seofacts
+            try:        # task #939: the last trade in FinLit's price records, when the company has long not traded (the crawler page's own fact)
+                page = await seofacts.page(app, symbol)
+                if page and (page[2] or {}).get("lastTrade"):
+                    facts["lastTrade"] = page[2]["lastTrade"]
+            except Exception:
+                log.warning("last trade not added to the trading facts", exc_info=True)
             body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)

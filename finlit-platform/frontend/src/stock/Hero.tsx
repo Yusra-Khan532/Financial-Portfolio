@@ -73,9 +73,15 @@ export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onP
   );
 }
 
+/** The label over the company's codes: a company that has long not traded is not said to be listed (task #939). */
+function CodesLabel({ symbol }: { symbol: string }) {
+  return <span className="hx-k">{useTrading(symbol).data?.lastTrade ? "Codes" : "Listed as"}</span>;
+}
+
 /** The price, its change and the last trade time (or why no price is shown). */
 function PriceBlock({ s }: { s: Summary }) {
   const q = s.quote, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
+  const last = useTrading(s.profile.symbol).data?.lastTrade;    // task #939: said once; the not-trading line below names the day already
   const gone = useTrading(s.profile.symbol).data?.notTrading;   // task #789: a listing that no longer trades says so, with since when and why
   return (
     <div className="hxd-px">
@@ -84,6 +90,7 @@ function PriceBlock({ s }: { s: Summary }) {
       {q.change == null && q.changeNote && <span className="cov-note" role="note">{q.changeNote}</span>}
       {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
+      {last && !gone && <span className="cov-note" role="note">The last trade in FinLit&apos;s price records is of {fmtDate(last)}.</span>}
       {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
         market value are left out of FinLit's counts, sums and screens.</span>}
     </div>
@@ -168,7 +175,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
             <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
             <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><CapValue p={p} /></div>
-            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}{!!s.meta.formerly?.length && <span className="tag">Formerly {s.meta.formerly.join(", ")}</span>}</div></div>
+            <div className="hx-list"><CodesLabel symbol={p.symbol} /><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}{!!s.meta.formerly?.length && <span className="tag">Formerly {s.meta.formerly.join(", ")}</span>}</div></div>
           </div>
           <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
           <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}

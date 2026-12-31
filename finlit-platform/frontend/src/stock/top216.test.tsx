@@ -23,7 +23,8 @@ describe("2.1 header option D", () => {
     const order = ['className="hxd-top"', 'className="hxd-strip"', "<ClassPath", '<details className="hxd-more xdd">'].map((x) => h.indexOf(x));
     expect(order.every((x, i) => x > 0 && (i === 0 || x > order[i - 1]))).toBe(true);
     const strip = h.slice(h.indexOf('className="hxd-strip"'), h.indexOf("<ClassPath"));
-    expect([...strip.matchAll(/<span className="hx-k">([^<]+)(?:<OwnModelMark \/>|<Info g=\{TIP_CAP\} \/>)?<\/span>/g)].map((m) => m[1])).toEqual(["FinLit Prism", "Against peers", "Market cap", "Listed as"])   // task #542 item 55 (was task #280's "Fundamental rating"); the own-model mark follows the name (item 56)
+    expect([...strip.matchAll(/<span className="hx-k">([^<]+)(?:<OwnModelMark \/>|<Info g=\{TIP_CAP\} \/>)?<\/span>/g)].map((m) => m[1])).toEqual(["FinLit Prism", "Against peers", "Market cap"])   // task #542 item 55 (was task #280's "Fundamental rating"); the own-model mark follows the name (item 56)
+    expect(strip.indexOf('<CodesLabel symbol={p.symbol} />')).toBeGreaterThan(strip.indexOf("Market cap"));   // "Listed as", or "Codes" for a company that has long not traded (task #939)
     expect(code("Hero.tsx")).not.toMatch(/Download/);
     expect(h).toMatch(/\{tradingLabel\(asOf\)\}/);   // task #542: the trading-details line reads "Trading details · NSE · 4 Dec, 3:59 pm IST" (tradingLabel)
     expect(h).toMatch(/const tradingLabel = [^\n]*Trading details · /);

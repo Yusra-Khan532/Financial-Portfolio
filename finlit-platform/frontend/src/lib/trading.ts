@@ -12,6 +12,8 @@ export type Trading = {
   // task #946: a company listed only on BSE: up to which day FinLit holds its BSE filings, in words made by the server (absent for one on NSE)
   bseFilings?: { heldUntil: string | null; missing: boolean; text: string } | null;
   notTrading?: { since: string | null; missingSince: string; source: string } | null;
+  /** task #939: the day of the last trade in FinLit's price records, when the company has long not traded and is in neither exchange's list */
+  lastTrade?: string | null;
 };
 
 export const useTrading = (symbol: string, enabled = true) => useQuery<Trading, ApiError>({
