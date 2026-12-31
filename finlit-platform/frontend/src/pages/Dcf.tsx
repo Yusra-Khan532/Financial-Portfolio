@@ -111,7 +111,7 @@ const HELP: Record<string, Glossary> = {
 // ------------------------------------------------------------------------------------------------------------- company data (Gold)
 type Company = {
   symbol: string; name: string | null; sector: string | null; statement: string; isBank: boolean; price: number | null; priceAsOf: string | null; marketCap: number | null;
-  shares: { diluted: number | null; period: string | null; implied: number | null };
+  shares: { diluted: number | null; period: string | null; implied: number | null; /** task #935: a count settled from a filing, or why there is none */ note?: string };
   fcf: { history: { period: string; fcf: number; operating: number | null; capex: number | null }[]; latest: { period: string; fcf: number } | null; avg3: number | null; avg5: number | null; cagr3: number | null; cagr5: number | null };
   netDebt: { value: number | null; borrowings: number | null; cash: number | null; investments: number | null; period: string | null }; notes: string[];
 };
@@ -202,6 +202,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
                 </div>
                 <span className={"dcx-got" + (n < 5 ? " part" : "")} title="Free cash flow, net debt, price, market cap and shares">{n === 5 ? <Icon name="check" /> : null}{n} of 5 figures loaded</span>
               </div>
+              {c.shares.note && c.shares.implied == null && <p className="formerr" role="alert">No value per share can be worked out for this company. {c.shares.note}</p>}
               <button type="button" className="dcx-more" aria-expanded={more} aria-controls="dcx-codet" onClick={() => setMore(!more)}>
                 {more ? "Hide company financial details" : "View company financial details"}<span className={"dcx-chev" + (more ? " up" : "")} aria-hidden="true" /></button>
               {more && (
@@ -209,7 +210,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
                   <ul>
                     <li>Free cash flow ({c.fcf.latest?.period ?? "—"}): {crs(c.fcf.latest?.fcf)}; 3-year average {crs(c.fcf.avg3)}; 5-year average {crs(c.fcf.avg5)}{c.fcf.cagr5 != null ? `; 5-year growth ${pc(c.fcf.cagr5)} a year` : c.fcf.cagr3 != null ? `; 3-year growth ${pc(c.fcf.cagr3)} a year` : ""}.</li>
                     <li>Net debt ({c.netDebt.period ?? "—"}): borrowings {crs(c.netDebt.borrowings)} − cash {crs(c.netDebt.cash)} = {crs(c.netDebt.value)}. Investments of {crs(c.netDebt.investments)} are not counted as cash; add the liquid part if you judge it surplus.</li>
-                    <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} crore diluted (${c.shares.period})` : `${nf(c.shares.implied ?? NaN, 2)} crore (market cap ÷ price)`}.</li>
+                    <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} crore diluted (${c.shares.period})` : c.shares.implied == null && c.shares.note ? "not available" : `${nf(c.shares.implied ?? NaN, 2)} crore (${c.shares.note ? "from the company's filing" : "market cap ÷ price"})`}.</li>
                   </ul>
                   {c.fcf.history.length > 0 && <p className="faint dcf-hist">FCF history: {c.fcf.history.map((h) => `${h.period} ${crs(h.fcf, 0)}`).map(afterDot).join(" · ")}</p>}
                   <p className="faint dcf-hist">Source: the company's {c.statement} statements as filed with the exchanges; price from the latest close.</p>

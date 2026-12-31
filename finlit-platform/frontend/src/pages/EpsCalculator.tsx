@@ -109,9 +109,14 @@ function CompanyLoader({ initial, loaded, onLoad, onClear }: { initial: string |
     let reported: number | null = null;
     if (k >= 0) {
       patch.np = round6(pl.rows.net_profit[k] as number);
-      const sh = pl.rows.diluted_shares_cr?.[k];
-      if (sh != null && sh > 0) patch.ds = round6(sh); else { patch.ds = ""; notes.push("The diluted weighted average share count is not available for this period; enter it from the annual report."); }
-      reported = pl.rows.eps?.[k] ?? null;
+      // task #935: a share count settled from the company's filing; after a bonus or split the accounts' count and EPS are the ones from before it, and
+      // today's price over that EPS would show a P/E many times too low
+      const src = s.profile.marketCapSource, own = src === "filing" || src === "checking";
+      const settled = src === "filing" && s.profile.marketCapCr && s.quote.price ? s.profile.marketCapCr / s.quote.price : null;
+      const sh = own ? settled : pl.rows.diluted_shares_cr?.[k];
+      if (own) { patch.ds = settled ? round6(settled) : ""; notes.push(settled ? `Shares: ${s.profile.marketCapNote} This count is used in place of the annual accounts' own.` : s.profile.marketCapNote ?? "The share count is being checked."); }
+      else if (sh != null && sh > 0) patch.ds = round6(sh); else { patch.ds = ""; notes.push("The diluted weighted average share count is not available for this period; enter it from the annual report."); }
+      reported = own ? null : pl.rows.eps?.[k] ?? null;
     } else { patch.np = ""; patch.ds = ""; notes.push("No annual net profit is stored for this company yet; enter the figures by hand."); }
     notes.push("Basic weighted average shares and preference dividends are not stored; preference dividends are treated as 0 until you enter them. Take the basic share count from the annual report to use the basic measure.");
     if (s.quote.price != null && s.quote.price > 0) patch.px = String(s.quote.price); else { patch.px = ""; notes.push("No current share price is available; enter one."); }

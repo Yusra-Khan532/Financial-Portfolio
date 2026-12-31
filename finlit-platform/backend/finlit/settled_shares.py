@@ -82,6 +82,10 @@ ROWS: Dict[str, Settled] = {
     # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
     "512014": Settled(top=226.35, full=114389000, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
                       link="https://www.jmfinancialservices.in/market-news-and-insights/1755135"),
+    # Mitsu Chem Plast (moved to NSE on 25 Nov 2026): NumberOfFullyPaidUpEquityShares 13577956 in its shareholding pattern of 24 Nov, filed 1 Dec; no bonus or
+    # split. The provider's market value for the new symbol is an earlier day's (this count x 201.88, the price of early December). Shown: 274 Cr at 169.99
+    "MITSU": Settled(full=13577956, day=date(2026, 11, 24), until=date(2027, 3, 31), price=169.99,
+                     link="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1762520_01122026120322_WEB.xml"),
     # Not settled, so nothing is shown. Mittal Life Style: 10 shares of Re 1 into 1 of Rs 10, record date 15 Dec, not traded since the 14th; its filing gives
     # the count after it once as 4,40,00,000 and, by the capital in the same line, as 4,44,00,000. Shown: 395 Cr, about ten times too much
     "MITTAL": Settled(full=None, day=date(2026, 7, 28), until=date(2027, 3, 31), link="https://nsearchives.nseindia.com/corporate/MITTAL_28072026170444_R_30_Outcome_Consolidation_signed.pdf"),
@@ -113,6 +117,16 @@ def value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tup
         return None, "checking", CHECKING
     words = f"{_lakh(r.full)} fully paid shares x the price (filing of {r.day.day} {r.day.strftime('%b %Y')})"
     return round(p * r.full / 1e7, 2), "filing", words + (f"; without {_lakh(r.partly)} partly paid rights shares." if r.partly else ".")
+
+
+def count(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tuple[Optional[float], str]]:
+    """(crore shares, the words beside them) for a company with a row, (None, why) while it is being checked, None for every other company. The ONE
+    count to use beside the settled market value: the accounts' own (diluted) count is the one before the bonus or split. Pure."""
+    got = value(symbol, price, today)
+    if got is None:
+        return None
+    r = ROWS.get(str(symbol).upper())      # value() may answer for a listing without a row: no count then, only its words
+    return (r.full / 1e7 if r and r.full and got[1] == "filing" else None), got[2]
 
 
 NEW_COUNT = 0.03         # the accounts' count within 3% of the row's: they are on the new shares
