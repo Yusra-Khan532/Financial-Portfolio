@@ -80,7 +80,7 @@ describe("filings", () => {
     expect(dedupeFilings([a, { ...a, title: "Resignation of independent director" }, { ...a, date: "2026-11-04" }, { ...a, category: "Updates" }])).toHaveLength(3);
   });
   it("short day labels", () => { expect([shortDay("2026-11-04", "2026-11-04"), shortDay("2026-11-03", "2026-11-04"), shortDay("2026-11-05", "2026-11-04"), shortDay("2026-10-20", "2026-11-04")]).toEqual(["Today", "Yesterday", "Tomorrow", "20 Oct"]); });
-  it("title-cases IPO names in capitals only", () => { expect(titleCase("ANTALA INDUSTRIES LTD")).toBe("Antala Industries Ltd"); expect(titleCase("Vedant Poly Fabs")).toBe("Vedant Poly Fabs"); });
+  it("title-cases IPO names in capitals only", () => { expect(titleCase("ANTALA INDUSTRIES LTD")).toBe("Antala Industries"); expect(titleCase("Vedant Poly Fabs")).toBe("Vedant Poly Fabs"); });
 });
 
 describe("customise layout (task #195: five numbered steps)", () => {

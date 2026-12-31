@@ -14,6 +14,7 @@
 //  · groups in the All tab follow their best score (the asked-for kind + 5000, news − 50); the first group shows 6 companies (4 of anything else),
 //    then companies 5, indices 3, funds 3, ETFs 3, pages and guides 3, news 2.
 // Information only: no word here advises.
+import { withoutLtd } from "./companyNames";
 import { trendAlignment, type TrendAlignment } from "./prismTechnical";
 
 export type Kind = "stock" | "fund" | "etf" | "index" | "news" | "page" | "doc";
@@ -38,7 +39,7 @@ export function wordsMatch(toks: readonly string[], text: string): boolean {
 
 export type Query = { raw: string; q: string; toks: string[]; core: string[]; intent: { etf: boolean; fund: boolean }; fundWord: string | null };
 export function parseQuery(raw: string): Query {
-  const q = norm(raw);
+  const q = norm(withoutLtd(raw));   // task #660 (M14): the names have no Ltd, so one typed is left out ("reliance industries ltd")
   const toks = q.split(" ").filter(Boolean);
   const core = toks.filter((t) => !ETF_WORDS.has(t) && !FUND_WORDS.has(t) && !STOP.has(t));
   return { raw, q, toks, core, intent: { etf: toks.some((t) => ETF_WORDS.has(t)), fund: toks.some((t) => FUND_WORDS.has(t)) }, fundWord: toks.find((t) => FUND_WORDS.has(t)) ?? null };

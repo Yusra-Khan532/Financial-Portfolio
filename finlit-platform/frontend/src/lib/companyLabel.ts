@@ -1,5 +1,6 @@
 // A company listed only on the BSE has its 6-digit BSE code as its symbol (for example 526775). Lists show such a company by its NAME, never by the bare number;
 // the code stays in the address (/stocks/526775) and on the company's own page. One rule for every list, so a new list cannot forget it.
+import { withoutLtd } from "./companyNames";
 import { displayName } from "./displayName";
 import { afterDot } from "./dots";
 type Co = { symbol: string; name?: string | null; exchange?: string | null };
@@ -21,12 +22,13 @@ export const exchangeTag = (r: Co): string | null => (isBseOnly(r) ? (isBseCode(
 // Task #246 (name first, 19 Nov 2026): the one way every list, table, chip and card labels a company. For a BSE-only company (its symbol is a BSE code) the NAME
 // leads and the code moves to the small line as "BSE 526433"; an NSE symbol is unchanged. Links stay /stocks/<symbol>.
 /** The company name without a trailing "Limited" / "Ltd" / "Ltd.": for chips and tight single-line labels. */
-export const shortName = (name: string | null | undefined): string => String(name ?? "").replace(/\s+(Limited|Ltd\.?)$/i, "").trim();
+export const shortName = (name: string | null | undefined): string => withoutLtd(String(name ?? "")).trim();
 /** Cut to `max` characters with "…" at the end (the cut never ends on a space). */
 export const clip = (s: string, max: number): string => (s.length > max ? s.slice(0, max - 1).trimEnd() + "…" : s);
 export type CoLabel = { main: string; code: string | null; title: string };
 /** The parts of a company label: `main` (what the bold label shows), `code` ("BSE 526433" for a BSE-only company with a name, else null) and `title` (the hover text). */
 export function coLabel(r: Co): CoLabel {
+  if (r.name) r = { ...r, name: withoutLtd(r.name) };   // task #660 (M14): a name kept in the browser (a portfolio, a recent page) may still have its Ltd
   if (isBseCode(r.symbol) && r.name) return { main: r.name, code: `BSE ${r.symbol}`, title: `${r.name} · BSE ${r.symbol}` };
   if (isBseCode(r.symbol)) return { main: r.symbol, code: null, title: codeNote(r)! };
   return { main: r.symbol, code: null, title: r.name || r.symbol };
@@ -38,7 +40,7 @@ export function subLine(r: Co, sub?: string | null): string | null {
   const l = coLabel(r), parts: string[] = [];
   if (l.code) parts.push(l.code);
   const s = (sub ?? "").trim();
-  if (s && !(l.code && r.name && s === r.name.trim())) parts.push(s);
+  if (s && !(l.code && r.name && withoutLtd(s) === withoutLtd(r.name.trim()))) parts.push(s);
   return parts.length ? parts.map(afterDot).join(" · ") : null;
 }
 /** The hover text for a label: the full name and code (or why the name is missing) for a BSE code; undefined for an NSE symbol, so its markup is unchanged. */

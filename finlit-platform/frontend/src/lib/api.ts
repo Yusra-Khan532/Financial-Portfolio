@@ -2,6 +2,7 @@
 // served with an ETag; React Query caches them per stock and section.
 import { politeDelay } from "./retryRules";
 import type { ProviderMark } from "./providerMark";   // task #923
+import { plainNames } from "./companyNames";
 import { takeEarly } from "./earlyStore";
 import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
@@ -211,7 +212,7 @@ export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | 
     b.retryAfter = Number(res.headers.get("Retry-After") || 0) || b.retryAfter;
     throw new ApiError(res.status, b);
   }
-  return data as T;
+  return plainNames(data as T);
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
@@ -225,7 +226,7 @@ export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
     body.retryAfter = Number(res.headers.get("Retry-After") || 0) || undefined;
     throw new ApiError(res.status, body);
   }
-  return res.json() as Promise<T>;
+  return plainNames(await res.json() as T);   // task #660 (M14): company names without Ltd or Limited, for every page
 }
 
 import { useBasis, withBasis, type Basis } from "./basis";
