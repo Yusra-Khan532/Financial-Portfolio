@@ -228,6 +228,12 @@ async def test_the_page_fills_the_marks_from_the_nights_figures(app):  # noqa: F
 
 
 # ---------------------------------------------------------------------------------------------------- 3. the versions
+def _one_quarter(*days_ago: int) -> bool:
+    """Are these days before now all in one calendar quarter (in the database's UTC)?"""
+    days = [datetime.now(timezone.utc) - timedelta(days=d) for d in days_ago]
+    return len({(d.year, (d.month - 1) // 3) for d in days}) == 1
+
+
 async def _versions(conn, key, n, days_old):
     """n old versions of one test section, version 1 oldest; returns the current one's version."""
     await conn.execute("DELETE FROM doc_section WHERE doc_id = $1 AND view = 'full' AND section_key = $2", BANKS, key)
@@ -247,7 +253,8 @@ async def test_the_versions_are_measured_copied_checked_removed_and_restored(sto
         await conn.execute("DELETE FROM doc_section_archive")
         await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = 'learn_version_trim'")
         # ten versions: 1 to 6 in one quarter over a year ago, 7 to 10 in the last days (10 is current)
-        await _versions(conn, "zz764", 10, [400, 399, 398, 397, 396, 395, 3, 2, 1, 0])
+        old = next(d for d in range(395, 402) if _one_quarter(d + 5, d))       # six days in a row never cross two quarters' ends
+        await _versions(conn, "zz764", 10, [old + 5, old + 4, old + 3, old + 2, old + 1, old, 3, 2, 1, 0])
         keys = {r["version"] for r in await conn.fetch(versions.OLD_SQL, versions.KEEP_LAST, versions.KEEP_DAYS)
                 if r["section_key"] == "zz764"}
         assert keys == {1, 2, 3, 4, 5}                  # 6..10 are the newest five; 6 is also the newest of its quarter

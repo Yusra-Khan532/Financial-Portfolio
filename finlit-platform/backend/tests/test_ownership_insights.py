@@ -1,6 +1,7 @@
 """Ownership insights (docs/OWNERSHIP.md): the pack built from what the site stores, the stored row, the API route, and the nightly job with a fake premium endpoint."""
 import json
 from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -132,6 +133,12 @@ async def test_a_newer_stored_filing_than_the_row_is_built_again_with_the_kept_p
 
 
 # ------------------------------------------------------------------------------------------------ the job
+@pytest.fixture
+def feed_runs(monkeypatch):
+    """The provider's feed still runs (it ends on 22 Jan 2027): the premium part is asked for."""
+    monkeypatch.setattr(oi.provider_end, "today_ist", lambda: date(2026, 12, 31))
+
+
 def fake_site(calls, slow=False, status=200):
     def handler(request: httpx.Request) -> httpx.Response:
         calls.append(dict(request.url.params))
@@ -141,7 +148,7 @@ def fake_site(calls, slow=False, status=200):
 
 
 @pytest.mark.integration
-async def test_the_job_builds_every_row_then_fetches_the_premium_part_once(ingested):  # noqa: F811
+async def test_the_job_builds_every_row_then_fetches_the_premium_part_once(ingested, feed_runs):  # noqa: F811
     st = ingested
     settings = replace(make_settings(), site_api_url="http://site", cms_jwt_secret="s" * 40)
     async with st.pool.acquire() as conn:
@@ -157,7 +164,7 @@ async def test_the_job_builds_every_row_then_fetches_the_premium_part_once(inges
 
 
 @pytest.mark.integration
-async def test_a_provider_failure_keeps_the_row_and_the_reason_and_waits_six_hours(ingested):  # noqa: F811
+async def test_a_provider_failure_keeps_the_row_and_the_reason_and_waits_six_hours(ingested, feed_runs):  # noqa: F811
     st = ingested
     settings = replace(make_settings(), site_api_url="http://site", cms_jwt_secret="s" * 40)
     async with st.pool.acquire() as conn:
@@ -173,7 +180,7 @@ async def test_a_provider_failure_keeps_the_row_and_the_reason_and_waits_six_hou
 
 
 @pytest.mark.integration
-async def test_not_connected_still_builds_rows_and_says_so(ingested):  # noqa: F811
+async def test_not_connected_still_builds_rows_and_says_so(ingested, feed_runs):  # noqa: F811
     st = ingested
     async with st.pool.acquire() as conn:
         await conn.execute("TRUNCATE ownership_insights")

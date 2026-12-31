@@ -1433,6 +1433,7 @@ async def test_the_final_refresh_of_the_prices_goes_first_after_the_last_close(s
 @pytest.mark.integration
 async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching_counts(store, tmp_path, monkeypatch):  # noqa: F811
     await _reset(store)
+    monkeypatch.setattr(fc, "PARTIAL_FROM", max(fc.PARTIAL_FROM, datetime.now(fc.IST) + timedelta(days=1)))     # still ahead, also after 20 Jan 2027
     roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
     rows = [fc._row(5, i, "daily-quotes", f"/daily-quotes/S{i}", {"from": "2018", "to": "2026"}, f"S{i}", volatile=True,
                     meta={"fmt": "year", "from_key": "from", "to_key": "to"}) for i in range(3)]
