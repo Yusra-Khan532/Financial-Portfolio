@@ -149,7 +149,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     dividend_yield = returns.dividend_yield_ttm(actions, price, as_of)
     accounts_count = settled_shares.accounts_count({"quarterly": {"pl": pl_q}, "yearly": {"pl": pl}}) if settled else None
     old_share = settled_shares.per_share_old(symbol, accounts_count)      # task #935: the accounts are still per share of before a bonus or split
-    if old_share:
+    if old_share and dividend_yield:
         dividend_yield = None
     trailing = returns.trailing_returns(history, actions)
     holding = ownership.shareholding(bundle.get("shareholding"))

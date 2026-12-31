@@ -18,14 +18,16 @@ SEVEN = {"BOSCHLTD": (2.95, "split and bonus of 23 Dec 2026"), "CHOICEIN": (22.2
          "VGL": (5.15, "split of 27 Nov 2026"), "CKKRETAIL": (1.94, "bonus of 8 Dec 2026"), "512014": (1.04, "bonus of 18 Dec 2026")}
 
 
-# the highs FinLit's pages showed on 28 Dec 2026: only Bosch's was on the old shares; nobody has read C K K Retail's year yet
-HIGHS = {"BOSCHLTD": 8998.47, "CHOICEIN": 430.0, "SBCL": 429.33, "KAPSTON": 159.75, "VGL": 32.24, "CKKRETAIL": 60.0, "512014": 226.35}
-FITS = {"CHOICEIN", "SBCL", "KAPSTON", "VGL", "512014"}
+# the highs FinLit's pages showed on 28 Dec 2026: only Bosch's was on the old shares
+HIGHS = {"BOSCHLTD": 8998.47, "CHOICEIN": 430.0, "SBCL": 429.33, "KAPSTON": 159.75, "VGL": 32.24, "CKKRETAIL": 54.88, "512014": 226.35}
+FITS = {"CHOICEIN", "SBCL", "KAPSTON", "VGL", "CKKRETAIL", "512014"}
 
 
-def report(base, sym, count=None, high=None):
+def report(base, sym, count=None, high=None, dividends=True):
     """The recorded report under another symbol, its accounts stating `count` crore shares, with a dividend paid and a high from the provider."""
     b = copy.deepcopy(base)
+    if not dividends:
+        b["dividends"], b["corporate_actions"] = {}, {}
     r = SS.ROWS.get(sym)
     b["symbol"], b["symbol_row"] = sym, {**(b.get("symbol_row") or {}), "symbol": sym}
     b["quote"] = {sym: {**b["quote"]["RELIANCE"], "current_price": (r.price if r else None) or b["quote"]["RELIANCE"]["current_price"], **({} if high is None else {"high52": high})}}
@@ -60,7 +62,7 @@ def test_each_settled_company(reliance_bundle, sym):
         assert summ["range52"]["high"] == summ["quote"]["high52"] == HIGHS[sym] and "perShareNote" not in summ["profile"]
     else:
         assert summ["range52"]["high"] is summ["quote"]["high52"] is None
-        assert summ["profile"]["perShareNote"] == f"The 52-week high is not shown: it {'is' if sym == 'BOSCHLTD' else 'may be'} from before the {said}."
+        assert summ["profile"]["perShareNote"] == f"The 52-week high is not shown: it is from before the {said}."
     assert summ["range52"]["low"] is not None
     assert "dividend_yield" not in view["latest"] and view["blanks"]["dividend_yield"] == f"The dividend yield is not shown: the dividends were paid on the shares before the {said}." and "pe" in view["latest"]
     assert not any(m["key"] == "dividend_yield" and m["value"] is not None for m in summ["keyMetrics"])
@@ -76,6 +78,28 @@ def test_it_ends_by_itself_with_the_new_count(reliance_bundle, sym, monkeypatch)
     m = SC.compute(s)
     assert "perShareNote" not in s["financials"] and "perShareNote" not in s["summary"]["profile"]
     assert "dividend_yield" in s["ratios"]["latest"] and s["summary"]["range52"]["high"] and m["eps"] and m["high_52w"] and m["graham_value"]
+
+
+@pytest.mark.parametrize("sym", ["CHOICEIN", "KAPSTON", "VGL", "CKKRETAIL"])
+def test_a_company_that_paid_no_dividend_keeps_its_zero(reliance_bundle, sym):
+    """28 Dec 2026, live: these four paid none in 12 months, and the page said their dividends were paid on the shares before the bonus."""
+    s = report(reliance_bundle, sym, SEVEN[sym][0], HIGHS[sym], dividends=False)
+    s = json.loads(json.dumps(s, default=str))
+    summ = json.dumps(s["summary"]).encode()
+    served = {k: json.loads(SS.guard_body(k, json.dumps(s[k]).encode(), "e", sym, summ, date(2026, 12, 28))[0]) for k in ("summary", "ratios")}
+    for view in (s["ratios"], served["ratios"]):
+        assert view["latest"]["dividend_yield"]["value"] == 0 and "dividend_yield" not in view["blanks"]
+    assert [m["value"] for m in served["summary"]["keyMetrics"] if m["key"] == "dividend_yield"] == [0]
+    assert SC.compute(s)["dividend_yield"] == 0
+    ratios = {"latest": {"dividend_yield": 0.0}, "blanks": {}}
+    SS.on_parts(dict(s["summary"]["profile"]), dict(s["summary"]["quote"]), ratios, sym, date(2026, 12, 28))
+    assert ratios["latest"]["dividend_yield"] == 0 and "dividend_yield" not in ratios["blanks"]
+
+
+def test_a_row_nobody_has_read_the_year_for_says_may_be(reliance_bundle, monkeypatch):
+    monkeypatch.setitem(SS.ROWS, "CKKRETAIL", replace(SS.ROWS["CKKRETAIL"], top=None))
+    s = report(reliance_bundle, "CKKRETAIL", 1.94, 54.88)["summary"]
+    assert s["range52"]["high"] is None and s["profile"]["perShareNote"] == "The 52-week high is not shown: it may be from before the bonus of 8 Dec 2026."
 
 
 def test_which_high_fits():

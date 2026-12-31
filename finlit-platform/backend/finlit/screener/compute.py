@@ -455,7 +455,7 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     except Exception:   # one odd series must never stop the screener build
         logging.getLogger("finlit.screener").exception("setup price fields not computed")
     if settled_shares.per_share_old(profile.get("symbol"), _n(profile.get("accountsShares"))):       # task #935: figures per old share beside a new price, and no room here to say so
-        out.update({k: None for k in OLD_PER_SHARE})
+        out.update({k: None for k in OLD_PER_SHARE if not (k == "dividend_yield" and settled_shares.no_dividend(out.get(k)))})
     if not settled_shares.high_fits(profile.get("symbol"), out.get("high_52w"), price):
         out.update({k: None for k in AGAINST_HIGH})
     out["volatility"] = _n((stats.get("volatility") or {}).get("current"))
