@@ -6,7 +6,9 @@ import { readFileSync } from "node:fs";
 import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
-import { landingFiles, type BuiltFile } from "./src/landing/r926/files";
+import { landingFiles, pageFiles, type BuiltFile } from "./src/landing/r926/files";
+import { PAGE_KINDS } from "./src/lib/pageKinds";
+import { logoBackground, logoFirst } from "./src/lib/logoFirst";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
 // It is compiled into the bundle (__APP_VERSION__) and written to dist/version.json, which the server sends with no-cache.
@@ -32,7 +34,8 @@ const themeInit = (): Plugin => {
   const write = (bundle: Out) => {
     if (fileName) return;
     if (!plain.includes(MARK)) throw new Error("public/theme-init.js lost its landing-files mark");
-    source = plain.replace(MARK, landingFiles(bundle).map((f) => JSON.stringify(base + f)).join(", "));
+    source = plain.replace(MARK, landingFiles(bundle).map((f) => JSON.stringify(base + f)).join(", "))
+      .replace(/^[ \t]*\/\/.*\n/gm, "").replace(/^[ \t]+/gm, "");   // the logo waits for this file: its comments and margins stay at home
     fileName = `assets/theme-init-${createHash("sha256").update(source).digest("hex").slice(0, 10)}.js`;
   };
   return {
@@ -43,7 +46,12 @@ const themeInit = (): Plugin => {
       handler(html, ctx) {
         if (!building) return html;
         write(ctx.bundle as unknown as Out);
-        return html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+        // each kind of page's own files, for theme-init.js to ask for (src/lib/pageKinds.ts): in the page, as a longer theme-init.js made the logo wait
+        const kinds = PAGE_KINDS.map(([address, file, when]) => [address, pageFiles(ctx.bundle as unknown as Out, file).map((f) => base + f), ...(when ? [1] : [])]);
+        const list = `<meta name="page-files" content="${JSON.stringify(kinds).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">\n`;
+        const page = html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${list}${a}${at}${fileName}${b}`);
+        const sheet = (name: string) => readFileSync(new URL(`./src/styles/${name}.css`, import.meta.url), "utf8");
+        return logoFirst(page, sheet("logo-loader"), logoBackground(sheet("luxe"), sheet("site-green")));   // task #666: the logo does not wait for the style sheet
       },
     },
     generateBundle: {

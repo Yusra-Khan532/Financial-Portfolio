@@ -84,8 +84,14 @@ describe("MF-33: a slow ETF request stops after 10 seconds", () => {
 });
 
 describe("MF-04: a page still loading waits inside the header and menus", () => {
-  it.each(["components/Layout.tsx", "components/AppShell.tsx"])("%s wraps its page in Suspense with the page loader", (f) => {
-    expect(src(f)).toMatch(/<Suspense fallback=\{<PageLoading[^>]*\/>\}><Outlet \/><\/Suspense>/);
+  it("the header's page area wraps its page in Suspense with the page loader", () => {
+    expect(src("components/Layout.tsx")).toMatch(/<Suspense fallback=\{<PageLoading[^>]*\/>\}><Outlet \/><\/Suspense>/);
+  });
+  it("and so does the menus' (components/PageSlot.tsx since task #666)", () => {
+    expect(src("components/AppShell.tsx")).toMatch(/<div className=\{"shell-main"[^\n]*<PageSlot \/><\/div>/);
+    const slot = src("components/PageSlot.tsx");
+    expect(slot).toMatch(/<Suspense fallback=\{<Waiting [^>]*\/>\}><Outlet \/><\/Suspense>/);
+    expect(slot).toMatch(/function Waiting[\s\S]*?return <PageLoading [^>]*route \/>;/);
   });
 });
 

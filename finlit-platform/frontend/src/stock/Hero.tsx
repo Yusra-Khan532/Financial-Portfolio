@@ -27,7 +27,7 @@ import { useReportHeader } from "./useReportHeader";
 import { useClassification } from "../lib/taxonomy";
 import { fmtScore, ratingWord } from "../lib/prismTechnical";
 import { CoLogo } from "../components/CoLogo";
-import { Fragment, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useReportLayout, type ReportLayout } from "../lib/reportLayout";
 import { PrismBox } from "./PrismBox";
 import { afterDot, capFirst } from "../lib/dots";
@@ -130,6 +130,18 @@ function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => vo
   );
 }
 
+/** How long the breadcrumb's code waits, unseen, for the sector before it. */
+export const CRUMB_WAIT_MS = 2000;
+/** The breadcrumb's last two parts: NSE's macro sector (task #192), not the provider's mixed field, and the company's code. Task #666: the code shows once its
+ *  place is known, instead of jumping right when the sector comes. It never waits for a request that failed or is paused (no connection), nor past CRUMB_WAIT_MS. */
+export function CrumbEnd({ symbol, code }: { symbol: string; code: string }) {
+  const level = useClassification(symbol), macro = level.data?.macro_sector ?? null;
+  const [late, setLate] = useState(false);
+  useEffect(() => { setLate(false); const t = setTimeout(() => setLate(true), CRUMB_WAIT_MS); return () => clearTimeout(t); }, [symbol]);
+  const coming = level.isLoading && level.failureCount === 0 && !late;
+  return <>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)", visibility: coming ? "hidden" : undefined }}>{code}</span></>;
+}
+
 export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (id: string) => void }) {
   const { toast } = useUI();
   const { seesAll, effPlan, prismIn, watch, toggleWatch, canAdd, addTo, has } = useReportHeader(s);
@@ -144,7 +156,6 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
     </div></span>
   );
   const asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
-  const macro = useClassification(p.symbol).data?.macro_sector ?? null;   // NSE's macro sector (task #192), not the provider's mixed field
   const top = useRef<HTMLElement>(null);
   const lay = useReportLayout(top);   // task #532 L1, L2: Full view (default) or Side by side, written on .co-report
   const side = lay.shown === "side";
@@ -152,7 +163,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
   return (
     <section className="band hero" id="hero" aria-label={`${p.name} research report`} ref={top}>
       <div className="wrap">
-        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)" }}>{p.nse || p.symbol}</span>
+        <div className="crumbs"><Link to="/research">Research</Link><span>›</span><CrumbEnd symbol={p.symbol} code={p.nse || p.symbol} />
           <LayoutPick value={lay.layout} onPick={lay.setLayout} hidden={!lay.wide} /></div>
         {/* Task #216 (README 2.1, header option D): four rows. 1: logo, name, the dots, price with the day's change, four buttons with a label under each
             icon (no Download). 2: Rating · Against peers · Market cap · Listed as. 3: NSE's four levels, Macro sector › Sector › Industry › Basic industry.

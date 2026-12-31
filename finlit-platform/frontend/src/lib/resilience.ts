@@ -3,6 +3,7 @@
 // opened; the server (rightly) says "not found", and the page used to stop with "Something went wrong". Now a failed page-file load is retried,
 // and if it is still missing the tab reloads once to pick up the new release. Real errors are sent to the server log so they can be fixed.
 import { lazy, type ComponentType } from "react";
+import { pageArrived } from "./firstPage";
 import { freshReload } from "./freshReload";
 
 const RELOAD_KEY = "finlit-reload-at";
@@ -40,8 +41,8 @@ export function withRetry<T>(factory: () => Promise<T>, waits: number[] = []): (
   };
 }
 
-/** React.lazy with the retry above. */
-export const lazyPage = <T extends ComponentType<any>>(factory: () => Promise<{ default: T }>) => lazy(withRetry(factory));   // eslint-disable-line @typescript-eslint/no-explicit-any
+/** React.lazy with the retry above; the first page opened is drawn as soon as its file is here (lib/firstPage.ts, task #666). */
+export const lazyPage = <T extends ComponentType<any>>(factory: () => Promise<{ default: T }>) => lazy(() => withRetry(factory)().then((m) => pageArrived().then(() => m)));   // eslint-disable-line @typescript-eslint/no-explicit-any
 
 // ---------------------------------------------------------------------------------------------------------------- reporting
 let sent = 0;
