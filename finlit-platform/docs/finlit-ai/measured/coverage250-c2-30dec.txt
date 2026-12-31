@@ -1,0 +1,255 @@
+# Coverage push (the coordinator, 30 Dec 2026): 250 questions a beginner types about companies, accounts, results, each sector, F&O and corporate
+# actions, written before looking at any row; scored with finlit/ask/meaning.py on an index with batch 29 and read by hand.
+# Columns: n | reading (row: a held row or Glossary term answers it; none: no answer held; none_nosource: no answer and no official text held) | question.
+# With a row 211; none 39 (34 writable from a held source or arithmetic, 5 without official text). Batches 30 and 32 write the 34.
+
+1 | none | how does a company make profit
+2 | row | what is the difference between sales and profit
+3 | none | why does a company need cash
+4 | row | what happens when a company runs out of cash
+5 | row | how do i know if a company is in trouble
+6 | row | how do i read a company's results
+7 | row | what is revenue growth
+8 | row | what does net profit margin tell me
+9 | row | what is the difference between gross profit and net profit
+10 | row | what are fixed costs and variable costs
+11 | none | why do companies cut costs
+12 | row | what is a write off in accounts
+13 | none | what does it mean when a company restates its accounts
+14 | row | what is goodwill and why is it written down
+15 | row | what is a contingent liability in simple words
+16 | row | what are trade receivables and why do they matter
+17 | row | what are payables in a balance sheet
+18 | row | what is inventory turnover
+19 | row | what is working capital cycle
+20 | row | why do companies hold cash instead of paying dividends
+21 | row | what is free cash flow yield
+22 | row | what is the cash flow from investing
+23 | row | what is cash flow from financing
+24 | none | why is depreciation added back in cash flow
+25 | row | what does it mean if operating cash flow is negative
+26 | row | what is a capital intensive business
+27 | row | what is asset turnover
+28 | row | what is return on assets
+29 | row | what is the difference between roe and roce
+30 | row | what is a high debt to equity ratio
+31 | row | what is interest coverage in simple words
+32 | row | what happens if a company cannot pay its loans
+33 | row | what is a default by a company
+34 | row | what is a credit rating for a company
+35 | none | what does a rating upgrade mean
+36 | none | why do companies refinance their loans
+37 | row | what is net debt in simple words
+38 | row | what is a debt free company
+39 | row | what are quarterly results in india
+40 | row | when do companies announce annual results
+41 | row | what is a results surprise
+42 | row | why do shares jump after results
+43 | row | what is guidance from management
+44 | row | what is an earnings call
+45 | row | how do i read a concall
+46 | row | what are segment results
+47 | row | what is consolidated revenue
+48 | row | what is other income in results
+49 | row | what is an exceptional item in results
+50 | row | what is tax rate of a company
+51 | none | why did a company's tax go up
+52 | row | what is eps growth
+53 | row | what is diluted eps
+54 | row | what is book value per share
+55 | row | what is price to sales ratio
+56 | row | what is ev to sales
+57 | row | what is peg ratio in simple words
+58 | row | what is earnings yield
+59 | row | how is a share valued
+60 | row | what is dcf in simple words
+61 | row | what is intrinsic value
+62 | row | what is a fair price for a share
+63 | row | why are some shares always expensive
+64 | row | why do growth companies have high pe
+65 | row | what is a value stock
+66 | row | what is a growth stock
+67 | row | what is a dividend in simple words
+68 | row | how are dividends paid in india
+69 | row | what is interim dividend
+70 | row | what is final dividend
+71 | row | what is dividend payout
+72 | row | what is a dividend policy
+73 | row | what is a bonus issue and does it add value
+74 | row | what is a stock split and why do it
+75 | row | what is a reverse split
+76 | row | what is a buyback of shares
+77 | row | what is a tender offer buyback
+78 | row | what is a rights issue in simple words
+79 | row | what is a qip
+80 | row | what is a preferential issue
+81 | row | what is an ipo
+82 | row | what is an ofs offer for sale
+83 | row | what is a demerger and what happens to my shares
+84 | row | what is a merger ratio
+85 | row | what is an open offer
+86 | row | what is delisting
+87 | row | what is a promoter
+88 | row | what is promoter pledge
+89 | row | what does it mean if promoters buy shares
+90 | row | what is fii and dii
+91 | row | what is free float
+92 | row | what is a bulk deal
+93 | row | what is a block deal
+94 | row | what is shareholding pattern
+95 | row | what is an esop
+96 | row | what is insider trading in india
+97 | row | what is a sebi order
+98 | row | what is corporate governance
+99 | row | what are related party transactions
+100 | row | what is an independent director
+101 | none | what does the audit committee do
+102 | row | what is an auditor's report
+103 | row | what is a qualified opinion by auditor
+104 | row | why do auditors resign
+105 | row | what is a forensic audit
+106 | row | what is a material event disclosure
+107 | row | what must listed companies disclose
+108 | row | how do banks make money
+109 | row | what drives bank profits
+110 | row | what is net interest margin
+111 | row | what is npa
+112 | row | what is casa ratio
+113 | row | how do nbfcs make money
+114 | row | what hurts nbfc profits
+115 | none | how do insurance companies make money
+116 | row | how do it companies make money
+117 | row | what hurts it company profits
+118 | row | how do pharma companies make money
+119 | row | what hurts pharma companies
+120 | row | how do fmcg companies make money
+121 | row | what hurts fmcg companies
+122 | row | how do auto companies make money
+123 | row | what hurts auto companies
+124 | row | how do cement companies make money
+125 | row | what hurts cement companies
+126 | row | how do steel companies make money
+127 | row | what hurts steel companies
+128 | row | how do power companies make money
+129 | row | what hurts power companies
+130 | row | how do telecom companies make money
+131 | row | what hurts telecom companies
+132 | row | how do real estate companies make money
+133 | row | what hurts real estate companies
+134 | row | how do paint companies make money
+135 | row | what hurts paint companies
+136 | none | how do chemical companies make money
+137 | none | what hurts chemical companies
+138 | none | how do airlines make money
+139 | none | what hurts airline companies
+140 | row | how do hotels make money
+141 | row | what hurts hotel companies
+142 | row | how do hospitals make money
+143 | row | what hurts hospital companies
+144 | none | how do oil and gas companies make money
+145 | none | what hurts oil marketing companies
+146 | none | how do capital goods companies make money
+147 | none | what hurts capital goods companies
+148 | row | how do defence companies make money
+149 | none | how do infrastructure companies make money
+150 | none | how do retail companies make money
+151 | none | what hurts retail companies
+152 | none | how do textile companies make money
+153 | none | how do sugar companies make money
+154 | none | how do fertiliser companies make money
+155 | row | how do metal companies make money
+156 | none | how do logistics companies make money
+157 | none | how do media companies make money
+158 | none | how do consumer durable companies make money
+159 | none | how do jewellery companies make money
+160 | none | how do asset management companies make money
+161 | none | how do stock exchanges make money
+162 | none | how do brokers make money
+163 | row | what is a cyclical sector
+164 | row | what is a defensive sector
+165 | row | how do i know which sector is doing well
+166 | none | how does inflation affect companies
+167 | row | how do interest rates affect companies
+168 | row | how does the rupee affect companies
+169 | row | how does crude oil affect companies
+170 | row | how does monsoon affect companies
+171 | row | how does the budget affect companies
+172 | row | how does gst affect companies
+173 | row | what is a futures contract
+174 | row | how do futures work in india
+175 | row | what is margin in futures
+176 | row | what is mark to market
+177 | row | what is the lot size in f&o
+178 | row | what is expiry in f&o
+179 | row | what is weekly expiry
+180 | row | what is rollover
+181 | row | what is open interest
+182 | row | what is a call option
+183 | row | what is a put option
+184 | row | what is option premium
+185 | row | what is strike price
+186 | row | what is in the money
+187 | row | what is out of the money
+188 | row | what is time decay
+189 | row | what is implied volatility
+190 | row | what is india vix
+191 | row | what are option greeks
+192 | row | what is delta
+193 | row | what is theta
+194 | row | what is gamma
+195 | row | what is vega
+196 | row | what is a covered call
+197 | row | what is a protective put
+198 | row | what is a straddle
+199 | row | what is a strangle
+200 | row | what is a bull call spread
+201 | none | what is a bear put spread
+202 | row | what is an iron condor
+203 | row | what is an option chain
+204 | row | what is max pain
+205 | row | what is pcr
+206 | row | what is option writing
+207 | row | what are the risks of option selling
+208 | row | can i lose more than my money in futures
+209 | row | why do most f&o traders lose money
+210 | row | how is f&o income taxed
+211 | row | what is stt on options
+212 | row | what are f&o charges
+213 | row | what is physical settlement
+214 | row | what happens if i hold options till expiry
+215 | row | what is a hedge
+216 | row | how do i hedge my portfolio
+217 | none | what is arbitrage in f&o
+218 | row | what is a basis in futures
+219 | row | what is contango and backwardation
+220 | none_nosource | what is the f&o ban period
+221 | none_nosource | what is span margin
+222 | none_nosource | what is exposure margin
+223 | none_nosource | what is peak margin
+224 | row | what is a margin call
+225 | row | what is short selling
+226 | row | how do index futures work
+227 | row | what are stock futures
+228 | row | what is nifty option
+229 | row | what is bank nifty option
+230 | none_nosource | what is a market wide position limit
+231 | row | who can trade f&o in india
+232 | row | how do i start f&o trading
+233 | row | what is a trading account and demat account
+234 | row | what is t plus one settlement
+235 | row | what is circuit limit
+236 | row | what is a stop loss
+237 | row | what is intraday trading
+238 | row | what is delivery trading
+239 | row | what is the difference between investing and trading
+240 | row | what is market cap and large cap
+241 | row | what is small cap and mid cap
+242 | row | what is an index
+243 | row | what is nifty 50
+244 | row | what is sensex
+245 | row | what is a stock exchange
+246 | row | what is sebi
+247 | row | what is a broker
+248 | row | what are brokerage charges
+249 | row | what is stamp duty on shares
+250 | row | what is capital gains tax on shares

@@ -494,11 +494,15 @@ def test_with_the_desk_open_the_calendar_still_links(monkeypatch):
 
 
 
-def test_the_fastest_growing_economy_stays_honest_and_names_indias_growth_page():
-    # CTY-IN-01 (the coordinator, 27 Dec 2026, 20:17): no comparison is held; what FinLit holds on India's growth is named
+def test_the_fastest_growing_economy_and_the_gst_council_name_their_learn_pages():
+    # the sweep (the coordinator, 28 Dec 2026, point 2): CTY-IN-01's comparison and FIS-14's last GST Council meeting are held on Learn pages,
+    # so line one names the page, never "not held", and never says a dated Learn page is "kept up to date"
     line = D.to_text(G.honest("Is India the fastest-growing large economy this year, and on whose numbers?", [])).split("\n")[0]
-    assert line.startswith("FinLit doesn't hold a comparison of the large economies' growth; India's GDP growth each quarter")
-    assert "finlitventures.com/macro" in line
+    assert line == ("Where India stands among the fastest-growing large economies this year, on the IMF's numbers (its growth forecasts for the world, "
+                    "China and India), is on FinLit Learn's page \"Global growth and China\": finlitventures.com/learn/economy/global-growth-and-china.")
+    line = D.to_text(G.honest("How does the GST council change rates, and what changed at the last meeting?", [])).split("\n")[0]
+    assert line.startswith("How the GST Council changes rates, and the changes from the latest meeting FinLit records, are on FinLit Learn's page")
+    assert "doesn't hold" not in line and "kept up to date" not in line and line.endswith("finlitventures.com/learn/economy/gst-rates-and-council.")
 
 
 @pytest.mark.parametrize("a,b,same", [
@@ -934,7 +938,14 @@ def test_a_line_one_with_no_figure_takes_the_figures_that_follow():
     nxt = ("Real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially "
            "unchanged in November 2026 (−6,000) after September and October were revised down by 78,000 together.")
     line, rest = _figures_in_line_one("The US figures point in different directions.", [nxt, "More."])
-    assert line == nxt and rest == ["The US figures point in different directions.", "More."]          # too long joined: the figures lead
+    # the coordinator (28 Dec 2026, point 5): the verdict stays in line one with its figures, within 45 words; "after X were revised" follows
+    assert line == ("The US figures point in different directions: real GDP grew at an annual rate of 4.3% in Jul–Sep 2026, up from 2.2% in "
+                    "Apr–Jun (BEA, 23 Dec 2026), but payrolls were essentially unchanged in November 2026 (−6,000).")
+    assert rest == ["September and October were revised down by 78,000 together.", "More."]
+    longer = nxt[:-1] + ", while unemployment was 4.0% against 4.5% a year earlier (BLS, 4 Dec 2026)."
+    line, rest = _figures_in_line_one("The US figures point in different directions.", [longer])
+    assert line.endswith("(−6,000).") and rest == ["September and October were revised down by 78,000 together, while unemployment was 4.0% "
+                                                   "against 4.5% a year earlier (BLS, 4 Dec 2026)."]
     line, rest = _figures_in_line_one("Both moved.", ["Real GDP grew 4.3% in Jul–Sep 2026.", "More."])
     assert line == "Both moved: real GDP grew 4.3% in Jul–Sep 2026." and rest == ["More."]
     # near misses: a line one with a figure, or one followed by no figure, stays
@@ -963,3 +974,328 @@ def test_a_share_from_and_a_why_lagging_name_their_head():
     # near misses: another verb than "comes from", a why with no "-ing" verb: no head read
     assert head_noun("What share of exports goes to the US?") == ""
     assert head_noun("Why did the Nifty fall today?") == ""
+
+
+def test_the_market_after_the_last_rbi_cuts_is_read_from_decisions_and_closes():
+    # the coordinator's point 3, ruling 2 (MKT-06): each cut's date and the Nifty 50's move over a fixed, named window; every row; no average
+    import datetime as _dt
+    from finlit.ask.ladder import cuts_ask, cuts_lines
+    assert cuts_ask("How did the market react the last five times the RBI cut rates?") == {"n": 5}
+    assert cuts_ask("What happened to the Nifty after the last 3 RBI rate cuts?") == {"n": 3}
+    for q in ("Will the RBI cut rates next?", "How do RBI rate cuts affect home loans?", "How did bonds react to repo cuts?"):
+        assert cuts_ask(q) is None, q
+    decisions = {"decisions": [{"date": "2025-12-05", "rate": 5.25, "bp": -25}, {"date": "2025-10-01", "rate": 5.5, "bp": 0},
+                               {"date": "2025-06-06", "rate": 5.5, "bp": -50}, {"date": "2018-06-06", "rate": 6.25, "bp": 25}]}
+    rows, d = [], _dt.date(2025, 5, 1)
+    while d < _dt.date(2026, 2, 1):
+        if d.weekday() < 5:
+            rows.append({"d": d.isoformat(), "c": 100.0 + len(rows)})
+        d += _dt.timedelta(days=1)
+    out = cuts_lines({"n": 5}, decisions, {"rows": rows})
+    assert out[0].endswith("FinLit's RBI decisions hold 2, not 5:") and "1 trading day and 1 month later" in out[0]
+    # the coordinator (28 Dec 2026, point 6): the finding leads, counts only, no average
+    assert out[1] == "- After the RBI's last 2 repo-rate cuts, the Nifty 50 was higher a day later after 2 of 2, and higher a month later after 2 (finlitventures.com/macro)."
+    assert "cuts (6 Jun 2025 to 5 Dec 2025), from" in out[0]
+    assert out[2].startswith("- 5 Dec 2025: repo rate cut 25 basis points to 5.25%; Nifty 50 1 day +") and "1 month +" in out[2]
+    assert out[3].startswith("- 6 Jun 2025: repo rate cut 50 basis points") and len(out) == 5 and "average" not in " ".join(out[:4])
+    # a cut older than the closes held: said, never guessed
+    assert "do not reach that date" in cuts_lines({"n": 1}, decisions, {"rows": rows[-20:]})[1]
+
+
+def test_brent_comes_from_the_macro_page_when_the_world_screen_holds_none():
+    # the coordinator's point 3, ruling 6 (CMD-01): the Brent price with its date from /api/macro; the "why" only from a held text
+    from finlit.ask.ladder import brent_tile, market_ask, market_lines
+    ask = market_ask("What is the Brent crude price today, and why did it move?")
+    macro_data = {"brent": {"status": "ok", "value": 92.14, "date": "2026-11-11"}}
+    out = market_lines(ask, brent_tile({"tiles": []}, macro_data))
+    assert out[1] == "- Brent crude: US$92.14 a barrel (EIA daily spot price, from FinLit's macro page (finlitventures.com/macro), as of 11 Nov 2026)."
+    assert out[-1].startswith("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes")
+    # near misses: the screen's own Brent figure stands; a macro page with no dated price changes nothing
+    own = {"tiles": [{"key": "brent", "label": "Brent", "value": 80.0}]}
+    assert brent_tile(own, macro_data) is own and brent_tile(own, {"brent": {"value": 92.14}}) is own
+
+
+def test_new_age_tech_ipos_get_the_years_listings_as_a_whole_and_say_they_are_not_sorted_by_it(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
+    # the coordinator's point 3, ruling 3, condition 2 (VCS-16): the IPO record carries the source's own sector, no "new-age tech" tag,
+    # so the year's listings as a whole, with "FinLit doesn't sort IPOs by new-age tech" in line one; ipo_ask still reads no kind
+    import datetime as _dt
+    from finlit.ask.ladder import ipo_ask, ipo_kind_ask, ipo_lines
+    q = "How have Indian new-age tech IPOs performed after listing?"
+    assert ipo_ask(q) is None and ipo_kind_ask(q) == {"kind": "after", "sme": False, "unsorted": "new-age tech"}
+    items = [{"name": "A", "status": "listed", "board": "mainboard", "listingDate": "2026-03-02", "listingPct": 12.5, "issueSizeCr": 900},
+             {"name": "B", "status": "listed", "board": "mainboard", "listingDate": "2026-05-02", "listingPct": -3.0, "issueSizeCr": 400}]
+    out = ipo_lines(ipo_kind_ask(q), {"items": items}, _dt.date(2026, 12, 28))
+    assert out[0].startswith("- FinLit doesn't sort IPOs by new-age tech; across all 2 mainboard IPOs listed in 2026")
+    # near misses: a kind it has no word for, advice, and a period-only question (ipo_ask's own)
+    assert ipo_kind_ask("How have family-owned companies' IPOs performed after listing?") is None
+    assert ipo_kind_ask("Should I apply for new-age tech IPOs?") is None and ipo_kind_ask("How have this year's IPOs done after listing?") is None
+
+def test_foreign_selling_by_sector_is_read_and_the_domestic_side_said_not_held():
+    # the coordinator's point 3, ruling 3 (M6-20): FPI flows by sector only; domestic institutions not published by sector
+    import datetime as _dt
+    from finlit.ask.ladder import sector_flow_ask, sector_flow_lines
+    ask = sector_flow_ask("Which industries had the largest foreign institutional selling and domestic institutional buying in the last quarter?")
+    assert ask == {"span": "quarter", "dii": True}
+    for q in ("Why are FIIs selling banks?", "Which sectors turned from weak to broad-based strength in November, and was it FII- or DII-led?",
+              "Who is buying when FIIs sell: domestic funds or retail?"):
+        assert sector_flow_ask(q) is None, q
+    data = {"fortnights": [
+        {"start": "2026-09-16", "end": "2026-09-30", "status": "ok", "sectors": [{"sector": "Financial Services", "equityNetCr": -5200},
+                                                                                {"sector": "Healthcare", "equityNetCr": 1500}]},
+        {"start": "2026-09-01", "end": "2026-09-15", "status": "missing"},
+        {"start": "2026-07-01", "end": "2026-07-15", "status": "ok", "sectors": [{"sector": "Financial Services", "equityNetCr": -1000}]},
+        {"start": "2026-10-01", "end": "2026-10-15", "status": "ok", "sectors": [{"sector": "IT", "equityNetCr": -99999}]}]}
+    out = sector_flow_lines(ask, data, _dt.date(2026, 12, 28))
+    assert out[0].startswith("- Foreign portfolio investors' net equity investment by sector, Jul–Sep 2026 (2 of its 6 fortnights held)")
+    assert "net selling was in Financial Services (₹6,200 Cr)" in out[0] and "net buying in Healthcare (₹1,500 Cr)" in out[0] and "IT" not in out[0]
+    assert out[1].startswith("- Domestic institutions' buying and selling is not published by sector")
+    # the coordinator (28 Dec 2026, point 3): an empty feed is never "none held" for good, a failed read never "not held"
+    empty = sector_flow_lines(ask, {"fortnights": []}, _dt.date(2026, 12, 28))
+    assert empty[0].startswith("- FinLit holds no FPI figures by sector for Jul–Sep 2026") and len(empty) == 2
+    failed = sector_flow_lines(ask, None, _dt.date(2026, 12, 28))
+    assert failed[0].startswith("- FinLit couldn't read NSDL's FPI flows by sector just now") and "doesn't hold" not in failed[0]
+
+
+def test_an_off_pair_whose_answer_holds_the_asked_subject_with_a_figure_leads_by_that_sentence(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
+    # the coordinator's point 3 (XIM-02): an IT-exports FAQ, read as off the subject, holds the services-exports figure asked
+    from finlit.ask.asksubject import head_noun
+    from finlit.ask.ladder import faq_lead_lines, held_sentence
+    assert head_noun("How did India's services exports grow this year?") == "services exports"
+    # a list of subjects has no one head (M6-16: "passenger vehicle, two-wheeler and tractor volumes")
+    assert head_noun("How did passenger vehicle, two-wheeler and tractor volumes grow in the latest quarter, and who gained market share?") != "tractor volumes"
+    line = ("- **Are India's IT exports still growing?** Yes, by the RBI's figures. Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%, and "
+            "software services exports were $221.4 bn in FY26. The listed firms' own real growth was slower. (FinLit Learn: Information Technology › "
+            "Questions people ask › Are India's IT exports still growing? · 2026-12-20, finlitventures.com/learn/sectors/information-technology#faq)")
+    out, gone = faq_lead_lines(["From FinLit Learn:", line], "How did India's services exports grow this year?")
+    assert out[1].startswith("- Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%") and not gone
+    assert 'FinLit answers this as: "Are India\'s IT exports still growing?"' in out[1]
+    # near misses: a subject the answer never names with a figure; a sentence that is a question
+    assert held_sentence("What is the Nifty's P/E?", line[2:]) == ""
+    assert held_sentence("How did services exports grow?", "**Q?** Did services exports grow in 2026? Yes.") == ""
+
+
+def test_a_year_alone_is_no_held_figure_and_a_long_sentence_is_read_by_its_clauses():
+    from finlit.ask.ladder import held_sentence
+    imf = ("**Is global government debt becoming a problem?** The IMF and the ECB both said in late 2026 that high and rising government debt is "
+           "pushing up long-term bond yields; FinLit makes no judgement of its own.")
+    assert held_sentence("What is India's general government debt to GDP?", imf) == ""
+    long = ("Pressures: inflation rose from 6.09% in October, with the CPI's food and beverages group at 8.64% in November (MoSPI); the current "
+            "account deficit was 2.0% of GDP in Jul–Sep; general government debt was 84.3% of GDP in 2025 (IMF); and India imports most of the crude "
+            "it uses, so oil prices weigh on the import bill.")
+    assert held_sentence("What was India's current account deficit as a share of GDP?", long) == "The current account deficit was 2.0% of GDP in Jul–Sep."
+
+
+def test_the_held_sentence_needs_the_head_as_one_phrase_and_never_carries_the_guards_frame(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
+    # run D: ECO-07 ("CPI inflation") took a Core PCE FAQ ("... PCE inflation, not CPI"); COM-07 led with the guard's own frame
+    from finlit.ask.ladder import held_sentence
+    pce = ("**What is core PCE inflation?** Core PCE inflation is the yearly rise in the price index for personal consumption expenditures; the "
+           "Fed's 2% inflation goal is set in terms of PCE inflation, not CPI.")
+    assert held_sentence("What was India's CPI inflation last month, and what drove food inflation?", pce) == ""
+    framed = ('The closest question FinLit answers is: "What were the services exports of India?" Services exports were $256.8 bn in Apr–Oct '
+              '2026, up 9.7%.')
+    assert held_sentence("How did India's services exports grow this year?", framed) == "Services exports were $256.8 bn in Apr–Oct 2026, up 9.7%."
+
+
+_ECO_HEAD = "From FinLit's India economy page:"
+_ECO = {
+    "usdinr": "- Rupee per US dollar: ₹93.57 (FBIL reference rate, 17 Nov 2026); ₹94.12 monthly average in Nov 2026 [RBI / FBIL, via FinLit's India "
+              "economy page · updated 17 Nov 2026]",
+    "iip": "- Industrial production: 6.70% (Sep 2026); 7.80% in Aug 2026; 6.10% a year earlier [MoSPI, via FinLit's India economy page · updated "
+           "17 Nov 2026]",
+    "unemp": "- Unemployment rate: 4.90% (Oct 2026); 5.00% in Sep 2026; 5.20% a year earlier [PLFS / MoSPI, via FinLit's India economy page · "
+             "updated 17 Nov 2026]",
+    "gdp": "- GDP growth: 7.82%, Q1 FY27 (Apr-Jun 2026); 8.56% in Q4 FY26 (Jan-Mar 2026); 6.86% a year earlier [NSO / MoSPI, via FinLit's India "
+           "economy page · updated 17 Nov 2026]",
+    "cpi": "- CPI inflation: 6.09% (Oct 2026); 5.54% in Sep 2026; 0.04% a year earlier [MoSPI, via FinLit's India economy page · updated 17 Nov 2026]",
+}
+
+
+def _eco(*keys, what=""):
+    return {"kind": "economy", "text": "\n".join([_ECO_HEAD] + [_ECO[k] for k in keys] + ([f"- What it measures: {what} [FinLit's India economy "
+                                                                                           "page]"] if what else []))}
+
+
+@pytest.mark.parametrize("q, keys, first", [
+    ("What is the dollar-rupee rate today?", ("usdinr",), "The rupee per US dollar was ₹93.57 (FBIL reference rate, 17 Nov 2026)"),          # CUR-01
+    ("What was India's industrial production (IIP) growth last month?", ("iip",), "India's industrial production was 6.7% in Sep 2026; 7.8% in Aug "
+                                                                                  "2026; 6.1% a year earlier"),                         # ECO-05
+    ("What is India's unemployment rate in the latest labour force survey?", ("unemp",), "India's unemployment rate was 4.9% in Oct 2026; 5.0% in "
+                                                                                         "Sep 2026; 5.2% a year earlier"),               # ECO-13
+    ("What is India's GDP growth rate?", ("gdp",), "India's GDP growth was 7.8% in Q1 FY27 (Apr-Jun 2026); 8.6% in Q4 FY26"),   # one decimal
+    ("What is India's CPI inflation?", ("cpi",), "India's CPI inflation was 6.09% in Oct 2026"),            # CPI: two decimals, as published
+    ("What is the dollar-rupee rate today?", ("gdp", "usdinr"), "The rupee per US dollar was ₹93.57"),     # near miss: the asked part leads
+])
+def test_a_card_header_never_stands_in_line_one(q, keys, first):
+    # the coordinator's point 2 (28 Dec 2026): the point that answers leads as a sentence; the header follows as the scope line
+    from finlit.ask.answergeneral import card_line_one
+    out = card_line_one(_eco(*keys, what="Reference rate."), q)["text"].split("\n")
+    assert out[0].startswith(first) and out[0].endswith("updated 17 Nov 2026].") and out[1] == "" and out[2] == "From FinLit's India economy page."
+    assert out[3:] and all(x.startswith("- ") for x in out[3:]) and not any(x.startswith("- " + first.split(" was ")[0][-12:]) for x in out[3:])
+    assert not any(re.search(r"(?:GDP growth|Industrial production|Unemployment rate): \d+\.\d\d%", x) for x in out)   # as published, everywhere
+
+
+def test_a_versus_card_leads_with_the_comparison_and_a_card_with_no_answering_point_stays():
+    from finlit.ask.answergeneral import card_line_one
+    vs = ("Gold against the Nifty 50, from FinLit's stored daily prices:\n"
+          "- 20 years is more than FinLit holds: gold's daily prices go back to 25 Dec 2023 and the Nifty 50's daily levels to 27 Dec 2021, so the "
+          "comparison covers 25 Dec 2023 to 25 Dec 2026, the span FinLit holds both. [FinLit price history]\n"
+          "- Gold: ₹5,837.12 to ₹9,557.59 per gram, +63.7% (+17.9% a year compounded) [MCX futures price (via Dhan); FinLit commodity history]\n"
+          "- Nifty 50: 17,178.17 to 22,680.23 points, +32.0% (+9.7% a year compounded) [FinLit index history]\n"
+          "- Over the same 3.0 years, gold moved +63.7% and the Nifty 50 +32.0%. [FinLit price history]")                                    # CMD-10
+    out = card_line_one({"kind": "versus", "text": vs}, "How has gold performed against the Nifty over 20 years?")["text"].split("\n")
+    assert out[0] == "Over the same 3.0 years, gold moved +63.7% and the Nifty 50 +32.0%. [FinLit price history]"
+    assert out[2] == "Gold against the Nifty 50, from FinLit's stored daily prices." and out[3].startswith("- 20 years is more than FinLit holds")
+    # near misses: a versus card with no point comparing both sides, and a card no point of which answers, keep today's order
+    one_side = {"kind": "versus", "text": "\n".join(vs.split("\n")[:4])}
+    assert card_line_one(one_side, "How has gold performed against the Nifty over 20 years?") == one_side
+    card = _eco("gdp")
+    assert card_line_one(card, "What is the repo rate?") == card
+    plain = {"kind": "figures", "text": "TCS's revenue rose 8%.\n- Revenue: ₹65,000 Cr"}
+    assert card_line_one(plain, "What was TCS's revenue?") == plain
+
+
+def test_pft17_a_learn_page_asking_the_question_beats_the_card_and_an_impersonal_it_needs_no_subject():
+    # the coordinator (28 Dec 2026, PFT-17): with the explained answers on, B82's FAQ (asked word for word) leads and the tax card never beats it
+    from finlit.ask import answergeneral as G, taxcards as T
+    from finlit.ask.faqlead import answer_line
+    q = "Old or new tax regime: which is better for my salary and deductions?"
+    assert G.card_gives_way(T.regime_card(q), q)
+    other = "New vs old tax regime, which one should I choose?"
+    assert not G.card_gives_way(T.regime_card(other), other)              # no page asks this one word for word: the card stays
+    said = "It depends on your deductions: at ₹15 lakh the regimes give the same tax with about ₹5.44 lakh of old-regime deductions."
+    assert answer_line(said, q, q) == said                                  # "It depends": no subject stands for that "It"
+    assert answer_line("It rose 8% in Q2.", "Old or new tax regime: which is better?", q) == ""     # a real "It" with no subject: no line
+
+
+def test_m6_13_a_share_asked_and_not_held_is_said_first_and_a_rule_line_never_leads():
+    # the coordinator (28 Dec 2026, point 3): the US generics share of pharma revenue is not held; a tariff rule never leads in its place
+    from finlit.ask import ladder
+    from finlit.ask.answergeneral import _cut
+    q = "What share of Indian pharma companies' revenue comes from US generics, and how has it changed?"
+    assert ladder.share_asked(q) == "the share of Indian pharma companies' revenue that comes from US generics"
+    assert ladder.share_asked("What share of capacity do the top five companies hold?") == ""
+    cite = " (FinLit Learn: Pharmaceuticals & Biotechnology › Key highlights · 28 Dec 2026, finlitventures.com/learn/sectors/healthcare/x#key)"
+    rule = ("- Pharmaceuticals & Biotechnology, Risks and who is most exposed: US tariff rules. The Section 232 tariff of 100% covers specified "
+            "patented drugs and leaves generics out." + cite)
+    held = "- Revenue of the 25 largest drugmakers rose 12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%." + cite
+    out = ladder.share_lead(["From FinLit Learn:", rule, held], q)
+    # the coordinator (28 Dec 2026): revenue growth is not about the US, so it is never "what it holds"; nothing about the US held: the first
+    # half and the page
+    assert out[1] == ("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; FinLit Learn's page on "
+                      "Pharmaceuticals & Biotechnology covers the sector" + cite) and out[2:] == [rule, held]     # the name is the link: the cite
+    us = "- US sales at the four large makers that report them ranged from −23% (Dr Reddy's) to +25% (Aurobindo) in Jul–Sep 2026." + cite
+    out = ladder.share_lead(["From FinLit Learn:", rule, held, us], q)
+    assert out[1] == ("- FinLit doesn't hold the share of Indian pharma companies' revenue that comes from US generics; what it holds: US sales at "
+                      "the four large makers that report them ranged from −23% (Dr Reddy's) to +25% (Aurobindo) in Jul–Sep 2026." + cite)
+    lower = ladder.share_lead(["From FinLit Learn:", rule, "- Sales in the US fell 8% at Sun Pharma." + cite], q)[1]
+    assert "what it holds: sales in the US fell 8%" in lower                              # no capital after "what it holds:"
+    lines, _ = ladder.head_lead(["From FinLit Learn:", held, rule], q)
+    assert lines[1] == held                                                 # "generics" in a rule line is no reason to lead
+    shared = "- Exports made up 41% of revenue in FY26." + cite
+    assert ladder.share_lead(["From FinLit Learn:", shared], "What share of Biocon's revenue comes from exports?")[1] == shared   # held: kept
+    head, tail = _cut("FinLit doesn't hold the share of X that comes from US generics; what it holds: Revenue of the 25 largest drugmakers rose "
+                      "12.7% in Jul–Sep 2026 to ₹1,04,943 Cr while their net profit fell 8.6%, as one-time items and lower US lenalidomide sales "
+                      "offset growth in India and contract work.", q)
+    assert head.endswith("to ₹1,04,943 Cr.") and tail.startswith("Their net profit fell 8.6%, as one-time items")   # never "As one-time ..." alone
+
+
+def test_m6_1_very_reads_very_concentrated_and_a_learn_piece_is_cut_at_a_whole_sentence():
+    # the coordinator (28 Dec 2026, point 4): "Very." never stands alone, and a piece never ends "largest…."
+    from finlit.ask import ladder
+    cite = " (FinLit Learn: Cement & Cement Products › Questions people ask › How concentrated is the cement industry? · 28 Dec 2026, x#faq)"
+    line = ("- Very. Leaving out Grasim, The India Cements and ACC so that nothing is counted twice, the 46 listed companies in FinLit's data of "
+            "17 Dec 2026 are worth ₹ 6,80,330 Cr together; the largest five make up 86.6% of that and UltraTech alone 52.2%. The Aditya Birla "
+            "group (UltraTech) and the Adani group (Ambuja and ACC) are the two largest groups." + cite)
+    q = "How concentrated is India's cement industry? What share of capacity do the top five companies hold?"
+    out = ladder.degree_lead(["From FinLit Learn:", line], q)[1]
+    assert out.startswith("- Very concentrated: the 46 listed companies in FinLit's data of 17 Dec 2026 are worth ₹ 6,80,330 Cr together; the "
+                          "largest five make up 86.6% of that and UltraTech alone 52.2%. It leaves out Grasim, The India Cements and ACC so that "
+                          "nothing is counted twice. The Aditya Birla group")
+    plain = line.replace(" › Questions people ask › How concentrated is the cement industry?", " › At a glance")
+    assert ladder.degree_lead(["From FinLit Learn:", plain], "Which cement company is largest?")[1] == plain   # no "How X is" asked: kept
+    cut = line.replace("the two largest groups.", "the two largest…")
+    assert ladder.degree_lead(["From FinLit Learn:", cut], q)[1].endswith("counted twice." + cite)   # never "largest…." mid-sentence
+
+
+def test_point_6_and_7_the_finding_or_what_is_not_held_leads(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
+    # the coordinator (28 Dec 2026, points 6 and 7): DEA-17 says QIPs aren't held, then the block deals; M5-T4 drops "Conditions: none" and
+    # leads with the finding; CMD-01 says the cause isn't held in line one and names no Global Desk page while the desk is closed
+    import datetime as _d
+    from finlit.ask import explain, ladder
+    ask = ladder.deals_ask("Which companies raised money through QIPs and block deals this quarter?", _d.date(2026, 12, 22))
+    deal = {"day": "20 Dec 2026", "name": "ABC Ltd", "symbol": "ABCL", "client": "XYZ Fund", "side": "SELL", "qty": 1200000, "price": 845.5,
+            "valueCr": 101.4}
+    got = ladder.deals_lines(ask, {"deals": [deal]}, {"items": []})
+    assert got[1] == ("- FinLit's News & filings holds no exchange filing about a QIP this quarter (since 1 Oct 2026) (finlitventures.com/news); the "
+                      "largest block deal this quarter was on 20 Dec 2026: ABC Ltd (ABCL), XYZ Fund sell 1,200,000 shares at ₹845.5, ₹101 Cr.")
+    assert len(got) == 2
+    screen = {"index": {"name": "NIFTY IT", "members": 3}, "quarters": {"compared": "Jun 2026 to Sep 2026"}, "columns": {"fii": "Foreign institutions"},
+              "conditions": ["none: every company with figures is listed, the largest move first"],
+              "matches": [{"name": "A Ltd", "symbol": "AL", "fii": [12.5, 11.0, -1.5]}, {"name": "B Ltd", "symbol": "BL", "fii": [18.0, 19.4, 1.4]}],
+              "matched": 2, "acrossTheIndex": {"fii": {"companies": 2, "rose": 1, "fell": 1, "unchanged": 0, "medianChangePts": -0.05}},
+              "source": "filings", "asOf": "28 Dec 2026"}
+    lines = ladder.ownership_lines(screen)
+    assert not any("Conditions" in x or "Across the" in x for x in lines)
+    assert lines[1] == ("- Foreign investors' holding rose at 1, fell at 1 and didn't change at 0 of the 2 Nifty IT companies FinLit has figures for (the "
+                        "index has 3); the median change was −0.05 pts; the largest move was A Ltd's, 12.50% → 11.00% (−1.50 pts).")
+    tile = {"key": "brent", "label": "Brent crude", "value": 92.14, "unit": "US$/bbl", "source": "EIA daily spot price", "asOf": "2026-11-11"}
+    mask = {"keys": ["brent"], "kind": "level", "why": True}
+    monkeypatch.setenv(explain.ENV, "on")
+    out = ladder.market_lines(mask, {"tiles": [tile]})
+    assert out[1].endswith("; FinLit doesn't hold why it moved.") and not any("Global Desk" in x or "/world." in x for x in out)
+    monkeypatch.delenv(explain.ENV, raising=False)
+    assert ladder.market_lines(mask, {"tiles": [tile]})[-1].startswith("- What drives or moved it")        # switch off: as today
+
+
+def test_eco_01_growth_by_sector_is_said_from_learn_for_its_own_quarter_and_only_pointed_to_for_another(monkeypatch):
+    # the coordinator (28 Dec 2026): the same quarter gives the finding; another quarter only names the page and says which quarter it is;
+    # never "driven by"; the page's own table reads as held
+    import datetime as _d
+    from finlit.ask import answerseries as S
+    qd, rows, said = S.learn_sectors()
+    assert ("Manufacturing", 9.3) in rows and ("Construction", 9.8) in rows and not any("GDP" in r[0] or "GFCF" in r[0] for r in rows)
+    sq = S._Series({"key": "gdp"}, _d.date(2026, 12, 28))
+    line, nothold = S._sectors(sq, _d.date(2026, 9, 30), "pct")
+    assert line == " By sector, manufacturing grew {sec0} and construction {sec1}."
+    assert nothold is None and sq.later[0] == "Growth by sector, Q2 FY27"
+    monkeypatch.setattr(S, "learn_sectors", lambda: (qd, [("Agriculture", 3.1), ("Manufacturing", 9.3), ("Mining", -0.4)], said))
+    line, _ = S._sectors(S._Series({"key": "gdp"}, _d.date(2026, 12, 28)), _d.date(2026, 9, 30), "pct")
+    assert line == " By sector, manufacturing grew {sec1}, the fastest; mining shrank {sec2}, the slowest."
+    other = S._Series({"key": "gdp"}, _d.date(2027, 3, 1))
+    line, _ = S._sectors(other, _d.date(2026, 12, 31), "pct")
+    assert line == ' Growth by sector, for Q2 FY27, is on FinLit Learn\'s page "GDP and GVA" (finlitventures.com/learn/economy/gdp-and-gva).'
+    assert "not the latest reading's" in other.later[0] and "driv" not in line
+    monkeypatch.setattr(S, "learn_sectors", lambda: None)
+    assert S._sectors(S._Series({"key": "gdp"}, _d.date(2026, 12, 28)), _d.date(2026, 9, 30), "pct")[1].startswith("FinLit holds growth for")
+
+
+def test_fo_expiries_name_the_learn_page_with_its_rule_never_a_date(monkeypatch):
+    monkeypatch.setenv("ASK_EXPLAIN", "on")             # #2900's rule: with the explained answers on only
+    # the coordinator (28 Dec 2026): the dates stay not held; the options page and SEBI's rule are named
+    from finlit.ask import ladder
+    ask = {"from": "2026-12-28", "to": "2027-01-03", "when": "this week", "results": False, "expiry": True, "expected": False}
+    import asyncio
+
+    class _Gw:
+        async def json(self, *a, **k):
+            return {"events": []}
+    line = next(x for x in asyncio.run(ladder.events_read(_Gw(), ask)) if x.startswith("- F&O expiries"))
+    assert line.startswith("- F&O expiries: FinLit's calendars do not hold the exchanges' expiry dates; nothing is guessed.")
+    assert "finlitventures.com/learn/economy/options-payoffs-greeks-and-sebi-fo-rules" in line and "26 May 2025" in line
+    assert not any(d in line for d in ("30 Dec", "1 Jan", "2027-01"))
+
+
+def test_cmd_01_brent_takes_the_daily_series_newest_point_never_an_older_figure():
+    # the coordinator (28 Dec 2026): brent_d's newest day (22 Dec 2026, US$93.05 live) leads; an older "brent" block never stands in its place
+    from finlit.ask import ladder
+    macro = {"brent": {"value": 92.14, "date": "2026-11-11"},
+             "series": {"brent_d": {"points": [["2026-11-11", 92.14], ["2026-12-21", 92.01], ["2026-12-22", 93.05]]}}}
+    tile = next(t for t in ladder.brent_tile(None, macro)["tiles"] if t["key"] == "brent")
+    assert (tile["asOf"], tile["value"]) == ("2026-12-22", 93.05)
+    newer = {"brent": {"value": 93.4, "date": "2026-12-23"}, "series": {"brent_d": {"points": [["2026-12-22", 93.05]]}}}
+    assert next(t for t in ladder.brent_tile(None, newer)["tiles"] if t["key"] == "brent")["asOf"] == "2026-12-23"
+    assert ladder.brent_tile(None, {"series": {"brent_d": {"points": []}}}) is None

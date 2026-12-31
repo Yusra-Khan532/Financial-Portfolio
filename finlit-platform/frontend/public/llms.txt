@@ -20,6 +20,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 - [Learning paths](https://finlitventures.com/learn/paths): five ordered reading lists through the glossary (investing basics, reading financial statements, financial ratios, valuation basics, mutual funds basics), each step a term or page in plain English
 - [Plans](https://finlitventures.com/plans): what is free, and what the Mutual Fund + ETF, Equity Portfolio, Gold and Platinum plans add
 - [About](https://finlitventures.com/about) and [Research disclosures](https://finlitventures.com/legal/disclosures): who we are and how the scores are made
+- [Terms of use](https://finlitventures.com/legal/terms), [Privacy policy](https://finlitventures.com/legal/privacy), [Cookie policy](https://finlitventures.com/legal/cookies), [Refund and cancellation policy](https://finlitventures.com/legal/refunds) and [Disclaimer](https://finlitventures.com/legal/disclaimer): the conditions for using the site
 - [Editorial policy](https://finlitventures.com/editorial-policy), [Corrections](https://finlitventures.com/corrections) and [Data sources](https://finlitventures.com/data-sources): how figures are made and checked, how to report an error, and where every figure comes from
 
 ## Company pages

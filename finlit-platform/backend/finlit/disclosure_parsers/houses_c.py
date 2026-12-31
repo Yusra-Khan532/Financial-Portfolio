@@ -264,9 +264,10 @@ async def list_jm(client: httpx.AsyncClient, months: List[date]) -> List[FileRef
 
 # -------------------------------------------------------------------------------------------------------------- 360 ONE
 # The downloads page embeds its document groups as JSON ('Monthly Portfolio 2026' -> fileName 'September', fileUrl on the house's S3 bucket);
-# one workbook per month for every scheme, named IN_MF_MONTHLY_PORTFOLIO_<Mon><yyyy>_....
+# one workbook per month for every scheme, named IN_MF_MONTHLY_PORTFOLIO_<Mon><yyyy>_.... 27 Dec 2026: the files moved from the S3 bucket to
+# x-docket.360.one with the same names, so the lister found none and October and November were missing; both hosts are read.
 list_oneamc = page_lister("oneamc", "https://www.360.one/asset/mutual-funds/downloads/",
-                          r'(https://s3\.ap-south-1\.amazonaws\.com/x-web-s3\.360\.one/IN_MF_MONTHLY_PORTFOLIO_[A-Za-z0-9_]+\.xlsx?)')
+                          r'(https://(?:s3\.ap-south-1\.amazonaws\.com/x-web-s3|x-docket)\.360\.one/IN_MF_MONTHLY_PORTFOLIO_[A-Za-z0-9_]+\.xlsx?)')
 
 
 # -------------------------------------------------------------------------------------------------------------- Quantum
@@ -284,7 +285,8 @@ list_shriram = page_lister("shriram", "https://www.shriramamc.in/investor-statut
 
 # -------------------------------------------------------------------------------------------------------------- Jio BlackRock
 # Next.js page; its year/month filter calls the page's own server action getDisclosureL3Data(l2Id, {year: 'FI2026-2027', month: 'September'}, 'MF')
-# (a POST to the page with a Next-Action header). The action id changes with each deploy, so it is read from the page's JS chunk every run.
+# (a POST to the page with a Next-Action header). The action id changes with each deploy, so it is read from the page's JS chunk every run. 27 Dec 2026:
+# the site's new build names its chunks by hash alone (no /app/.../page-*.js), so every script the page loads is looked at, the page's own first.
 # One xlsx per scheme on the house's Azure CDN, plus one 'JioBlackRock Mutual Fund' file that repeats them (skipped).
 JIO_PAGE = "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure"
 JIO_SITE = "https://www.jioblackrockamc.com/"
@@ -292,7 +294,8 @@ JIO_SITE = "https://www.jioblackrockamc.com/"
 
 async def _jio_action_id(client: httpx.AsyncClient) -> str:
     html = await get_text(client, JIO_PAGE, headers=BROWSER)
-    for src in sorted(set(re.findall(r'(/_next/static/chunks/app/[^"]*?/page-[0-9a-f]+\.js)', html)), key=lambda x: "l2Id" not in x):
+    scripts = dict.fromkeys(re.findall(r'/_next/static/[^"\\\s<>]+?\.js', html))
+    for src in sorted(scripts, key=lambda x: ("l2Id" not in x, "/page-" not in x)):
         js = await get_text(client, urljoin(JIO_SITE, src), headers=BROWSER)
         m = re.search(r'createServerReference\)\("([0-9a-f]{20,})",[^)]*?"getDisclosureL3Data"\)', js)
         if m:
@@ -331,9 +334,10 @@ async def list_jio(client: httpx.AsyncClient, months: List[date]) -> List[FileRe
 
 # -------------------------------------------------------------------------------------------------------------- The Wealth Company
 # Next.js page 'Portfolio documents > Monthly' carries its download list (25 a page, newest first, ?page=N) in the page's own data: one xlsx per scheme,
-# named 'Monthly - The Wealth Company Arbitrage Fund - Sep 30, 2026', with uploadDate the month-end.
+# named 'Monthly - The Wealth Company Arbitrage Fund - Sep 30, 2026'. The month is the one in the name: uploadDate was the month-end until September
+# 2026 and is the day of the upload since (9 Nov for October's files, 8 Dec for November's), which filed each month under the next one (27 Dec 2026).
 WEALTHCO_PAGE = "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/"
-_WEALTHCO_ROW = re.compile(r'"uploadDate":"(\d{4})-(\d{2})-\d{2}"[^{}]*?"name":"Monthly\s*-\s*(.+?)\s*-\s*[A-Za-z]{3,9}\.?\s*\d{1,2},?\s*\d{4}[^"]*"'
+_WEALTHCO_ROW = re.compile(r'"name":"Monthly\s*-\s*([^"]+?)\s*-\s*([A-Za-z]{3,9})\.?\s*\d{1,2},?\s*(\d{4})[^"]*"'
                            r'[^{}]*?"attachment":\{[^{}]*?"url":"([^"]+)"')
 
 
@@ -343,12 +347,14 @@ async def list_wealthco(client: httpx.AsyncClient, months: List[date]) -> List[F
     out: Dict[str, FileRef] = {}
     for page in range(1, 6):
         html = await get_text(client, WEALTHCO_PAGE + (f"?page={page}" if page > 1 else ""), headers=BROWSER)
-        rows = _WEALTHCO_ROW.findall(html.replace('\\"', '"'))
+        rows = _WEALTHCO_ROW.findall(html.replace('\\"', '"').replace("\\\\u0026", "&").replace("\\u0026", "&"))
         if not rows:
             break
         older = False
-        for y, mo, name, path in rows:
-            d = _eom(date(int(y), int(mo), 1))
+        for name, mon, y, path in rows:
+            d = text_month(f"{mon} {y}")
+            if d is None:
+                continue
             if d < oldest:
                 older = True
             url = urljoin(WEALTHCO_PAGE, path)

@@ -44,6 +44,7 @@ import asyncpg
 
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
+from .pagecards import range_of
 from .qbank import _LIVE, _STOP as QSTOP, _norm as qnorm, _stem
 from .calc import calc_card as _calc_plain
 
@@ -210,8 +211,45 @@ def term_of(text: str) -> Optional[Dict[str, Any]]:
     for cand in (t, re.sub(r"\s+ratio$", "", t), t + " ratio", re.sub(r"s$", "", t)):
         hit = idx.get(_gkey(cand))
         if hit:
-            return hit
+            return None if qualified_bare(cand, hit) or listed_inside(cand, hit) else hit
     return None
+
+
+def listed_inside(asked: str, entry: Dict[str, Any]) -> bool:
+    """The coordinator (30 Dec 2026, point C): a word listed inside a bigger entry's brackets ("STT" in "Trading charges (brokerage, STT,
+    stamp duty and others)") is not that entry's meaning when a Learn row asks of the word itself ("What is STT, and how much is it ...?"):
+    the row leads. With the explained answers on only. Pure over the data files: tested."""
+    from .ladder import branch_rules
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", str(entry.get("term") or ""))
+    if not m or not branch_rules() or "," not in m.group(2) or _gkey(asked) == _gkey(m.group(1)):
+        return False
+    inside = {_gkey(x.strip()) for x in re.split(r",|\band\b", m.group(2)) if x.strip()}
+    if _gkey(asked) not in inside:
+        return False
+    return bool(_row_asking(asked))
+
+
+def _row_asking(word: str) -> Optional[str]:
+    """A Learn row whose own question asks what the word is ("What is STT, and ...?"), or None."""
+    from .ladder import _pack_faqs
+    w = re.escape(" ".join(str(word or "").split()))
+    rx = re.compile(r"^what (?:is|are) (?:an? |the )?" + w + r"\b", re.I)          # the word from the Glossary's own names, never member text
+    return next((f[3] for f in _pack_faqs() if rx.match(f[3])), None)
+
+
+def qualified_bare(asked: str, entry: Dict[str, Any]) -> bool:
+    """The coordinator (29 Dec 2026, 16:27 IST): an entry whose name carries a qualifier in brackets ("Short selling (reported)", "Leverage
+    ratio (banking)") is not the plain meaning of the bare term, unless the bare term is one of its aliases. With the explained answers on
+    only. Pure over the data file: tested."""
+    from .ladder import branch_rules
+    m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", str(entry.get("term") or ""))
+    if not m or not branch_rules():
+        return False
+    bare, qual = m.group(1), m.group(2)
+    aliases = {_gkey(a) for a in entry.get("aliases") or []}
+    if _gkey(qual) in aliases or len(qual.split()) > 2 or any(c.isupper() for c in qual) or _gkey(bare) in aliases:
+        return False                                  # a short form, an expansion or a synonym in the brackets: the plain meaning
+    return _gkey(asked) == _gkey(bare)
 
 
 _DEFINE = [re.compile(p, re.I) for p in (
@@ -285,7 +323,21 @@ def define_term(question: str) -> Optional[Dict[str, Any]]:
         t = define_term(plain)                       # a place or a time asks the level ("the repo rate in India"), never the meaning
         if t and _context_is_its_own(_IN_CONTEXT.match(q).group(2), t):
             return t                                 # "in an IPO": GMP's own meaning names IPOs; never "the lock-in period for ELSS funds"
+    owned = _OWNED.match(q)
+    if owned:                                        # "What is a company's order book?" asks the meaning of Order book, whose meaning names
+        from .ladder import branch_rules             # companies (the coordinator, 30 Dec 2026, point 7); never "a bank's NPA ratio now"
+        t = define_term(f"{owned.group(1)} {owned.group(3)}{owned.group(4) or ''}?") if branch_rules() else None
+        if t and owned.group(2).lower() in _OWNERS and _context_is_its_own(owned.group(2), t):
+            return t                                 # a generic owner only: "India's unemployment rate" asks India's level
     return None
+
+
+_OWNERS = frozenset({"company", "companies", "fund", "funds", "bank", "banks", "firm", "firms", "business", "businesses", "stock", "stocks",
+                     "share", "shares", "scheme", "schemes", "bond", "bonds", "investor", "investors", "portfolio", "etf", "insurer", "nbfc"})
+
+
+_OWNED = re.compile(r"^((?:what|wat)(?:'s|\s(?:is|are|does))\s)(?:an?\s|the\s)?([a-z]{2,20})(?:'s|s')\s([a-z][a-z-]{1,30}(?:\s[a-z][a-z-]{1,30}){0,2})"
+                    r"(\smean)?\s?\??$", re.I)
 
 
 def _context_is_its_own(context: str, t: Dict[str, Any]) -> bool:
@@ -301,12 +353,33 @@ _IN_CONTEXT = re.compile(r"^((?:what|wat)(?:'s|\s(?:is|are))\s(?:an?\s|the\s)?[^
                          r"\s?\?$", re.I)
 
 
+def inside_term(text: str) -> Optional[Dict[str, Any]]:
+    """For a word not held as a term ("futures"): the held entry whose name is that word and one more ("Futures contract"); of several
+    ("Futures contract", "Futures price"), the one whose meaning names none of the others (a futures price is defined through the contract).
+    With the explained answers on (the coordinator, 30 Dec 2026, point 8). Pure over the data file: tested."""
+    from .ladder import branch_rules
+    t = re.sub(r"^(?:an?|the) ", "", " ".join((text or "").split()).strip("?.!\"' ").lower())   # words joined by one space: linear
+    if not branch_rules() or not re.fullmatch(r"[a-z][a-z-]{2,30}", t):
+        return None
+    heads = {t, t[:-1] if t.endswith("s") else t + "s"}
+    found: Dict[str, Dict[str, Any]] = {}
+    for e in glossary_index().values():
+        bare = re.sub(r" ?\([^()]{0,120}\)$", "", " ".join(str(e.get("term") or "").split())).lower()
+        words = bare.split()
+        if len(words) == 2 and words[0] in heads:
+            found[bare] = e
+    plain = [e for name, e in found.items() if not any(other in str(e.get("meaning") or "").lower() for other in found if other != name)]
+    return plain[0] if len(plain) == 1 else None
+
+
 def two_terms(question: str) -> Optional[Tuple[Dict[str, Any], Dict[str, Any]]]:
     q = " ".join((question or "").split())
     for rx in _TERMS:
         m = rx.match(q)
         if m:
             a, b = term_of(m.group("a")), term_of(m.group("b"))
+            if bool(a) != bool(b):                      # one side held only inside a held entry's name ("futures": Futures contract)
+                a, b = a or inside_term(m.group("a")), b or inside_term(m.group("b"))
             if not a and " " in m.group("b").strip():   # a shared last word: "growth and IDCW options" = growth option, IDCW option
                 words = m.group("b").strip().split()
                 tail = words[-1]
@@ -514,9 +587,13 @@ def faq_match(question: str, lib: Library, levels: Sequence[str]) -> Optional[Pa
     q = {w for w in content(question) if w not in SOFT}
     if len(q) < 2:
         return None
-    best: List[Tuple[int, int, Pair]] = []
+    from .ladder import _WHICH_ASKED, _WHICH_ROW, branch_rules
+    which = bool(branch_rules() and _WHICH_ASKED.match(" ".join((question or "").split())))   # #2900 B3, switch on only: "Which countries
+    best: List[Tuple[int, int, Pair]] = []                                                  # ...?" is never a "How much ...?" pair
     for p in lib.pairs:
         if p.access not in levels:
+            continue
+        if which and not _WHICH_ROW.match(p.question.strip()):
             continue
         d = lib.docs.get(p.doc_id)
         if d is None:
@@ -873,8 +950,8 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
             t = None
         stamp = (f"{day_text(t.date())}, {time_ist(t)}" if t and t.tzinfo else _day_of(when)) if when else ""
         src = f"FinLit quote · {stamp}" if stamp else "FinLit quote"
-        vals = {"price": (quote.get("price"), "₹"), "market_cap": (quote.get("marketCapCr"), "Cr"), "high52": (quote.get("high52"), "₹"),
-                "low52": (quote.get("low52"), "₹")}
+        high, low, closes = range_of(qd)
+        vals = {"price": (quote.get("price"), "₹"), "market_cap": (quote.get("marketCapCr"), "Cr"), "high52": (high, "₹"), "low52": (low, "₹")}
         for k in wanted:
             if WHERE[k] != "quote":
                 continue
@@ -883,6 +960,9 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                 missing.append(k)
                 continue
             shown = fmt_unit(float(v), "Cr") if unit == "Cr" else "₹" + fmt_unit(float(v))
+            if closes and k in ("high52", "low52"):        # no range in the quote: the year of the share's own closes, said to be that
+                out[k] = (f"{LABELS[k]} (daily closing prices)", shown, _day_of(when), "FinLit company report, price history")
+                continue
             out[k] = (LABELS[k], shown, stamp, src)
     if renv:
         latest = (renv.get("data") or {}).get("latest") or {}

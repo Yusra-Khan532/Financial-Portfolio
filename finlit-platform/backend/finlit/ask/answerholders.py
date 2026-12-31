@@ -113,6 +113,17 @@ def _about(part: float) -> str:
     return min(names, key=lambda n: abs(n[0] - part))[1]
 
 
+def _blank(who: Mapping[str, Any], year: str, newest: str) -> str:
+    """What stands for a year's part of the profit that isn't here: another plan's only where the stored report has that year (who["paid_years"],
+    answersend._kept); "not shown" where that could not be found out."""
+    if not who.get("shut") or year == newest:
+        return "not held"
+    if "paid_years" not in who:
+        return "Gold plan"
+    years = who["paid_years"]
+    return "not shown" if years is None else "Gold plan" if year in years else "not held"
+
+
 def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, Any]]:
     """The dividend a share of each financial year, its change and the part of the profit it came to. None without two finished years."""
     sym, name, short = who["symbol"], who["name"], who.get("short") or who["name"]
@@ -153,7 +164,7 @@ def dividends(who: Mapping[str, Any], question: str = "") -> Optional[Dict[str, 
                 e = f"e.{p.lower()}"
                 doc.put(e, D.cell(worked[p], "inr", p, doc.source(f"FinLit company report, yearly results, {name}", link=f"/stocks/{sym}#financials"), basis))
                 doc.put(f"p.{p.lower()}", D.derive("share", "the year's dividend divided by its profit a share", [f"d.{p.lower()}", e], doc.cells, "pct", p))
-            row["payout"] = {"cell": f"p.{p.lower()}"} if p in worked else {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": "Gold plan" if who.get("shut") and p != newest_ else "not held"}
+            row["payout"] = {"cell": f"p.{p.lower()}"} if p in worked else {"cell": doc.put(f"p.{p.lower()}", D.cell(round(part, 1), "pct", p, rat(), basis))} if part is not None and part > 0 else {"blank": _blank(who, p, newest_)}
         rows.append({"good": "none", "cells": row})
     newest = years[-1][0]
     if not any_paid and (paid.get(newest) or 0) > 0:

@@ -116,3 +116,14 @@ html.lp926 {
 html.lp926[data-theme="light"] body main .rd-dsc:not(.rd-bar, .rd-in) { opacity: 1; }
 html.lp926[data-theme="dark"] body main b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
 html.lp926[data-theme="dark"] body #cmphub#cmphub :is(.ch-th .ch-fl, .ch-vs b) { background: var(--l926-chip); }
+/* The two "show more" buttons of the score cards on phones (the founder, 26 Dec 2026): the pack had recorded the browser's own grey button for them. They
+   look like the site's outlined buttons now, in the colours of the card, which always wears the other theme's look. */
+html.lp926[data-theme="dark"] .nx-more {
+  --l926-more: #1C1A15;
+  --l926-more-line: #BCB093;
+}
+html.lp926[data-theme="light"] .nx-more {
+  --l926-more: #F8F7F3;
+  --l926-more-line: #39604F;
+}
+html.lp926[data-theme] body main .hpz .nx-more { color: var(--l926-more) !important; background: transparent !important; border-color: var(--l926-more-line) !important; }

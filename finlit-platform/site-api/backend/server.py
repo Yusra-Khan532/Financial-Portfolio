@@ -6,8 +6,8 @@ from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict, EmailStr, field_validator
-from typing import Any, Dict, List, Optional
+from pydantic import AfterValidator, BaseModel, Field, ConfigDict, EmailStr, field_validator
+from typing import Annotated, Any, Dict, List, Optional
 from typing import Literal
 import uuid
 from datetime import date, datetime, timezone, timedelta
@@ -224,13 +224,27 @@ class ContactCreate(BaseModel):
         return value
 
 
-ServiceName = Literal[
-    "0 → 1 Investing",
-    "Wealth Planning",
-    "Family Financial Planning",
-    "Global Investing",
-    "Portfolio Review & Stock Selection",
-]
+# The names the Services page offers (frontend/src/content/site.ts SERVICES; tests/test_service_enquiry.py reads them there), then an earlier name that
+# a page opened before the change can still send. Capitals do not matter: the page went to sentence case in Dec 2026 (task #542), this list did not,
+# and every enquiry from the page was refused.
+SERVICE_NAMES = (
+    "0 → 1 investing",
+    "Wealth planning",
+    "Family financial planning",
+    "Global investing",
+    "Portfolio review & stock research",
+    "Portfolio review & stock selection",
+)
+_SERVICE_KEYS = frozenset(name.casefold() for name in SERVICE_NAMES)
+
+
+def _known_service(value: str) -> str:
+    if value.casefold() not in _SERVICE_KEYS:
+        raise ValueError("Choose a service from the list.")
+    return value
+
+
+ServiceName = Annotated[str, AfterValidator(_known_service)]
 
 
 class ServiceEnquiry(BaseModel):

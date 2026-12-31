@@ -10,5 +10,6 @@ export const SRC = {
   study2025: { label: "SEBI, July 2025: Comparative study of growth in Equity Derivatives Segment vis-à-vis Cash Market after recent measures (FY25 profits and losses)", url: "https://www.sebi.gov.in/sebi_data/attachdocs/jul-2025/1751900271726.pdf" },
   study2026: { label: "SEBI, August 2026: Profitability of Individual Traders in the Equity Derivatives Segment (FY25–FY26)", url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf" },
   behaviour2026: { label: "SEBI, August 2026: Trading Behaviour of Individual Traders in the Equity Derivatives Segment (FY25–FY26)", url: "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233601328.pdf" },
+  cas2026oct: { label: "SEBI circular HO/47/11/11(3)2025-MRD-POD2/I/23843/2026, 15 October 2026: closing auction session, market timings and settlement prices of derivatives (in force from 7 December 2026; read 29 Dec 2026)", url: "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792079571420.pdf" },
   nseCharges: { label: "NSE circular NSE/FA/73061, 27 February 2026: revision in transaction charges (from 1 March 2026)", url: "https://nsearchives.nseindia.com/content/circulars/FA73061.pdf" },
 } satisfies Record<string, Source>;

@@ -1,0 +1,67 @@
+# Gap list for C2 (29 Dec 2026): of the 405 spent questions, the 174 that no held row answers, less 8 a data card answers; this file holds the 61 on companies, accounts, sectors and derivatives.
+# Source: docs/finlit-ai/measured/spent-405-labelled-29dec.txt. Labelled by reading; split by topic by keyword, so a few may belong to the other list.
+
+## Rows wanted (46)
+What does the company secretary do?
+Is the IPO market slowing?
+What is the auditor's role in fraud detection?
+What is the STT on futures and options?
+How do pharma companies earn from US generics?
+What is the STT on option selling?
+What is the market cap of all listed companies?
+What is the ROE of the company?
+Who is the CEO of the bank?
+How is the auto sector doing?
+What is margin funding?
+Which are the biggest IT companies in India?
+What is the STT on options?
+Is the pharma sector growing?
+What does the auditor say?
+How is EBITDA different from net profit?
+How long does an IPO refund take?
+Who owns the largest cement companies?
+How is the steel industry doing?
+Which bank has the lowest NPA?
+What is the margin on futures?
+What sales did the auto industry report in November?
+Why do IT companies depend on the dollar?
+What are the largest pharma companies in India?
+What is book value and why does it matter for banks?
+Which sector has the highest margins?
+how is the pharma sector doing
+what does the auto sector depend on
+can a company refuse to pay a dividend
+how is the banking sector doing
+what is the cement industry growth depending on
+what is the risk in futures trading
+why do some companies never pay dividends
+why do ipo shares jump on the first day
+Which sectors do foreign investors own the most?
+What is a rights issue and how does it differ from an FPO?
+What drives cement prices?
+What is Nifty Bank's P/B ratio?
+How do banks make money?
+What does the management say about margins?
+How profitable are Indian banks?
+Who are the promoters?
+Which sectors are growing fastest?
+Which are the biggest private banks in India?
+how do banks make money
+which sectors do well when the economy is slow
+
+## Figures: a data card or page may answer these; check before writing a row (15)
+How big is India's insurance industry?
+What is the Nifty's P/E now?
+How many companies are listed on NSE?
+Which sector did mutual funds buy last month?
+Tell me about the IPO market this year
+How many companies are listed on the NSE?
+Which sector grew the fastest last quarter?
+How is the banking sector doing this year?
+What does a negative cash flow mean?
+What is the P/E of the Nifty now?
+How big is India's mutual fund industry?
+How many companies are listed in India?
+How has the cement sector performed lately?
+What is the price of a cement bag in India?
+What are bad loans in Indian banks right now?

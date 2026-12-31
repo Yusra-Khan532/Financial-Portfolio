@@ -32,7 +32,8 @@
  "questions": [
   "How much do I need to retire at 50, given my expenses and inflation?",
   "How does inflation change the amount needed for retirement?",
-  "How much of my money should be in equity at age 30, 45 and 60?"
+  "How much of my money should be in equity at age 30, 45 and 60?",
+  "What is a safe withdrawal rate?"
  ],
  "ai_answers": [
   {
@@ -48,6 +49,11 @@
   {
    "q": "How much of my money should be in equity at age 30, 45 and 60?",
    "a": "No rule sets how much of anyone's money should be in shares at 30, 45 or 60; it is usually worked out from when the money will be needed and how large a fall could be lived through without having to cash out.",
+   "src": "From Retiring early › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is a safe withdrawal rate?",
+   "a": "A safe withdrawal rate is the share of a retirement corpus that can be taken out in the first year, then raised each year with inflation, without the money running out over the years it must last.",
    "src": "From Retiring early › Questions people ask · FinLit"
   }
  ],
@@ -116,11 +122,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what people ask about the money needed to retire early.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How much do I need to retire at 50, given my expenses and inflation?</summary><div><p>Spending at 50 = today's yearly spending × (1 + inflation)^(years until 50); the amount needed at 50 is that spending, rising with inflation each year until the money must last, valued at the return it earns meanwhile. As an illustration only, on assumed rates: ₹6 lakh a year today becomes ₹14.4 lakh a year at 50 at an assumed 6% inflation for 15 years, and paying that, rising 6% a year, until 85 comes to about ₹3.73 crore at 50 at an assumed 8% return. At an assumed 4% inflation and 8% return it is ₹2.14 crore. FinLit shows the method; the inputs are each person's own.</p></div></details><details class=\"kd-dd\"><summary>How does inflation change the amount needed for retirement?</summary><div><p>Inflation raises both the spending you start retirement with and every year's spending after it. In the same illustration, on assumed rates, ₹6 lakh of yearly spending today is ₹10.8 lakh at 50 with 4% inflation and ₹14.4 lakh with 6%, and the money needed at 50 rises from ₹2.14 crore to ₹3.73 crore at an 8% return.</p></div></details><details class=\"kd-dd\"><summary>How much of my money should be in equity at age 30, 45 and 60?</summary><div><p>No rule sets how much of anyone's money should be in shares at 30, 45 or 60; it is usually worked out from when the money will be needed and how large a fall could be lived through without having to cash out. Money needed within a few years is usually kept out of shares, because the market can fall 10% or more in a year, as FinLit's page on such falls shows; money not needed for decades has time to wait out falls. Rules of thumb such as \"100 minus age\" give 70% at 30, 55% at 45 and 40% at 60, but leave out income, other savings and what the money is for. As a worked example on assumed figures, a 45-year-old with ₹20 lakh who needs ₹5 lakh in two years would first set that ₹5 lakh apart, since it cannot wait out a fall, and then weigh the rest against the years until it is needed. FinLit doesn't say what share anyone should have in equity. What to watch: when each part of the money is needed.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much do I need to retire at 50, given my expenses and inflation?</summary><div><p>Spending at 50 = today's yearly spending × (1 + inflation)^(years until 50); the amount needed at 50 is that spending, rising with inflation each year until the money must last, valued at the return it earns meanwhile. As an illustration only, on assumed rates: ₹6 lakh a year today becomes ₹14.4 lakh a year at 50 at an assumed 6% inflation for 15 years, and paying that, rising 6% a year, until 85 comes to about ₹3.73 crore at 50 at an assumed 8% return. At an assumed 4% inflation and 8% return it is ₹2.14 crore. FinLit shows the method; the inputs are each person's own.</p></div></details><details class=\"kd-dd\"><summary>How does inflation change the amount needed for retirement?</summary><div><p>Inflation raises both the spending you start retirement with and every year's spending after it. In the same illustration, on assumed rates, ₹6 lakh of yearly spending today is ₹10.8 lakh at 50 with 4% inflation and ₹14.4 lakh with 6%, and the money needed at 50 rises from ₹2.14 crore to ₹3.73 crore at an 8% return.</p></div></details><details class=\"kd-dd\"><summary>How much of my money should be in equity at age 30, 45 and 60?</summary><div><p>No rule sets how much of anyone's money should be in shares at 30, 45 or 60; it is usually worked out from when the money will be needed and how large a fall could be lived through without having to cash out. Money needed within a few years is usually kept out of shares, because the market can fall 10% or more in a year, as FinLit's page on such falls shows; money not needed for decades has time to wait out falls. Rules of thumb such as \"100 minus age\" give 70% at 30, 55% at 45 and 40% at 60, but leave out income, other savings and what the money is for. As a worked example on assumed figures, a 45-year-old with ₹20 lakh who needs ₹5 lakh in two years would first set that ₹5 lakh apart, since it cannot wait out a fall, and then weigh the rest against the years until it is needed. FinLit doesn't say what share anyone should have in equity. What to watch: when each part of the money is needed.</p></div></details><details class=\"kd-dd\"><summary>What is a safe withdrawal rate?</summary><div><p>A safe withdrawal rate is the share of a retirement corpus that can be taken out in the first year, then raised each year with inflation, without the money running out over the years it must last. It depends on the return the money earns, on inflation and on the number of years; a lower rate lasts longer. As a worked example on assumed figures, a corpus of ₹1 crore at a 4% rate gives ₹4 lakh in the first year. A safe rate worked out for Indian markets is held nowhere on FinLit. Money from a sale of shares reaches the bank after T+1 settlement, as the answer on T+1 settlement on FinLit's Shareholder events page explains.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 385
+   "words": 509
   },
   {
    "no": 6,

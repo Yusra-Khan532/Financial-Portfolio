@@ -1,0 +1,766 @@
+{
+ "rows": [
+  {
+   "id": "BCT-003",
+   "home": "B78",
+   "q": "Why do companies take on debt?",
+   "alt": [
+    "Why do businesses take on debt?",
+    "Why would a company take on debt?",
+    "What do companies take on debt for?"
+   ],
+   "facts": [
+    "₹30 crore",
+    "deducted before tax",
+    "without issuing new shares"
+   ],
+   "first": "Companies take on debt to pay for things they cannot fund from the cash they earn, such as new plants, larger stocks of goods, buying another business or getting through a slow season, because a loan funds growth without issuing new shares."
+  },
+  {
+   "id": "BCT-053",
+   "home": "B64",
+   "q": "What drives IT companies' profits?",
+   "alt": [
+    "What drives IT services companies' profits?",
+    "What drives the profits of Indian IT companies?",
+    "What drives the profits of IT services companies?"
+   ],
+   "facts": [
+    "largest cost",
+    "kept on paid work",
+    "bill in dollars"
+   ],
+   "first": "IT services companies' profits are driven mainly by how much their clients spend on technology projects, the salaries of their engineers, which are their largest cost, how fully those engineers are kept on paid work, and the rupee against the dollar."
+  },
+  {
+   "id": "BCT-076",
+   "home": "B94",
+   "q": "What is rollover in futures?",
+   "alt": [
+    "What is futures rollover?",
+    "How does rollover work in futures?",
+    "What does rolling over a futures position mean?"
+   ],
+   "facts": [
+    "cost of carry",
+    "a later expiry",
+    "120 points higher"
+   ],
+   "first": "Rollover in futures is closing a position in the contract that is about to expire and opening the same position in a contract with a later expiry, so the trader keeps the exposure past expiry."
+  },
+  {
+   "id": "BCT-072",
+   "home": "B89",
+   "q": "What are economies of scale?",
+   "alt": [
+    "What is economies of scale?",
+    "How do economies of scale work?",
+    "What does scale mean for a company's costs?"
+   ],
+   "facts": [
+    "₹5 at 20 crore units",
+    "spread over more units",
+    "harder to run"
+   ],
+   "first": "Economies of scale are the cost savings a company gets as it grows, because fixed costs such as plants, research, brands and head offices are spread over more units, and a bigger buyer gets better prices from its suppliers."
+  },
+  {
+   "id": "BCT-089",
+   "home": "B61",
+   "q": "What is a strangle in options?",
+   "alt": [
+    "What is a strangle?",
+    "How does a strangle work?",
+    "What is a long strangle?"
+   ],
+   "facts": [
+    "different strike prices",
+    "₹150 per unit",
+    "23,850"
+   ],
+   "first": "A strangle in options is holding a call and a put on the same underlying and expiry but at different strike prices, the call above and the put below the current price, so it gains from a large move either way."
+  },
+  {
+   "id": "BCT-901",
+   "home": "B100",
+   "q": "What does rising debt with flat profit mean?",
+   "alt": [
+    "What does it mean when a company's debt rises but its profit does not?",
+    "What does it mean when debt rises but profit does not?",
+    "Why would a company's debt rise when its profit does not?"
+   ],
+   "facts": [
+    "₹30 crore of interest",
+    "borrowing faster than its business is earning",
+    "interest coverage"
+   ],
+   "first": "When a company's debt rises but its profit does not, it is borrowing faster than its business is earning: the loans may be paying for plants or acquisitions that have not started earning yet, or covering losses and cash shortfalls."
+  },
+  {
+   "id": "BCT-902",
+   "home": "B100",
+   "q": "How do I compare two companies of different sizes?",
+   "alt": [
+    "How do I compare a big company with a small one?",
+    "How can I compare companies of different sizes?",
+    "How do I compare a large company and a small company?"
+   ],
+   "facts": [
+    "an 8% margin",
+    "at 12%",
+    "not on absolute figures"
+   ],
+   "first": "Two companies of different sizes are compared on ratios and growth rates, not on absolute figures: margins, sales and profit growth, return on capital employed and debt to equity put a large and a small company on the same scale."
+  },
+  {
+   "id": "BCT-903",
+   "home": "B64",
+   "q": "How do hospitals make money?",
+   "alt": [
+    "How do hospital companies make money?",
+    "How do hospitals make their money?",
+    "How do private hospitals make money?"
+   ],
+   "facts": [
+    "beds are filled",
+    "largely fixed",
+    "revenue per occupied bed"
+   ],
+   "first": "Hospitals make money from patients' bills for treatment, surgery, rooms, medicines and tests, paid by patients themselves, by health insurers or by government schemes, so their revenue depends on how many beds are filled and how much each patient pays."
+  },
+  {
+   "id": "BCT-904",
+   "home": "B64",
+   "q": "How do hotels make money?",
+   "alt": [
+    "How do hotel companies make money?",
+    "How do hotels make their money?",
+    "How do hotel chains make money?"
+   ],
+   "facts": [
+    "average rate charged",
+    "busy seasons",
+    "occupancy"
+   ],
+   "first": "Hotels make money mainly from renting rooms, and also from food, drinks, weddings and conferences, so their revenue depends on how many rooms are filled and the average rate charged for each."
+  },
+  {
+   "id": "BCT-907",
+   "home": "B100",
+   "q": "What does a company's order book show?",
+   "alt": [
+    "What is a company's order book?",
+    "Why does a company's order book matter?",
+    "What is order book to sales?"
+   ],
+   "facts": [
+    "not yet delivered or billed",
+    "about three years",
+    "book-to-bill ratio"
+   ],
+   "first": "A company's order book is the total value of contracts it has won but not yet delivered or billed, so it shows how much future revenue is already in hand."
+  }
+ ],
+ "groups": [
+  [
+   1,
+   "what does a company's balance sheet tell me",
+   "held_reached",
+   "B100 \"How do I read a balance sheet?\""
+  ],
+  [
+   2,
+   "how do i know if a company can pay back its loans",
+   "held_reached",
+   "B100 \"How do I check if a company is in debt trouble?\""
+  ],
+  [
+   3,
+   "why do companies borrow money",
+   "not_held_written",
+   "BCT-003"
+  ],
+  [
+   4,
+   "what is the difference between assets and liabilities",
+   "held_reached",
+   "Glossary \"Debt to assets and liabilities to assets\""
+  ],
+  [
+   5,
+   "what does it mean if a company has no debt",
+   "held_reached",
+   "B78 \"Is a company with no debt always better?\""
+  ],
+  [
+   6,
+   "how do i see if profits are growing every year",
+   "held_not_reached",
+   "B100 \"How do I check if a company is growing?\""
+  ],
+  [
+   7,
+   "what is a good roe for a share",
+   "held_reached",
+   "B100 \"What is a good ROE?\""
+  ],
+  [
+   8,
+   "why do some companies have high margins",
+   "held_not_reached",
+   "B100 \"What is a good profit margin?\""
+  ],
+  [
+   9,
+   "what does it mean when margins shrink",
+   "held_not_reached",
+   "B100 \"Why do raw material prices change a company's margins?\""
+  ],
+  [
+   10,
+   "what is operating cash flow in simple words",
+   "held_reached",
+   "Glossary \"Operating cash flow (CFO)\""
+  ],
+  [
+   11,
+   "why is cash flow different from profit",
+   "held_reached",
+   "B100 \"What is the difference between profit and cash flow?\""
+  ],
+  [
+   12,
+   "what is capex and why does it matter",
+   "held_reached",
+   "Glossary \"Capital expenditure (capex)\""
+  ],
+  [
+   13,
+   "how do i know if a company is spending too much",
+   "not_held_left_out",
+   "how much spending is too much depends on the company and what it spends on; no held row answers it as asked, and a row would only restate the capex and debt rows"
+  ],
+  [
+   14,
+   "what is depreciation and why is it deducted",
+   "held_reached",
+   "Glossary \"Depreciation\""
+  ],
+  [
+   15,
+   "what are other incomes in a company's results",
+   "held_not_reached",
+   "Glossary \"Other income\""
+  ],
+  [
+   16,
+   "why did a company's profit jump in one quarter",
+   "held_reached",
+   "B100 \"Why do one-time gains matter when reading results?\""
+  ],
+  [
+   17,
+   "what is an exceptional loss",
+   "held_not_reached",
+   "Glossary \"Exceptional items\""
+  ],
+  [
+   18,
+   "how do i read a profit and loss statement",
+   "held_reached",
+   "B100 \"How do I read a profit and loss account?\""
+  ],
+  [
+   19,
+   "what does consolidated profit mean",
+   "held_not_reached",
+   "Glossary \"Consolidated and standalone results\""
+  ],
+  [
+   20,
+   "what is a subsidiary's profit share",
+   "held_not_reached",
+   "Glossary \"Non-controlling interest\""
+  ],
+  [
+   21,
+   "how do i know if a share is expensive",
+   "held_reached",
+   "B77 \"How do I tell if a share is costly or cheap?\""
+  ],
+  [
+   22,
+   "what does a low pe mean",
+   "held_not_reached",
+   "B100 \"What is a value trap?\""
+  ],
+  [
+   23,
+   "is a high pe always bad",
+   "held_reached",
+   "B100 \"Is a high P/E bad?\""
+  ],
+  [
+   24,
+   "what is price to book ratio in simple words",
+   "held_reached",
+   "B100 \"What is book value, and what is price-to-book?\""
+  ],
+  [
+   25,
+   "what is ev to ebitda used for",
+   "held_reached",
+   "Glossary \"EV/EBITDA\""
+  ],
+  [
+   26,
+   "what is dividend yield and how is it worked out",
+   "held_reached",
+   "Glossary \"Dividend yield\""
+  ],
+  [
+   27,
+   "how much dividend does a company pay",
+   "held_reached",
+   "B100 \"How often do Indian companies pay dividends?\""
+  ],
+  [
+   28,
+   "what is a dividend payout ratio",
+   "held_reached",
+   "Glossary \"Dividend payout ratio\""
+  ],
+  [
+   29,
+   "why do share prices fall on the ex dividend date",
+   "held_reached",
+   "B93 \"Why does a share price fall after a dividend?\""
+  ],
+  [
+   30,
+   "what is a bonus issue in simple words",
+   "held_reached",
+   "Glossary \"Bonus issue\""
+  ],
+  [
+   31,
+   "what is a rights issue",
+   "held_reached",
+   "Glossary \"Rights issue\""
+  ],
+  [
+   32,
+   "why do companies split their shares",
+   "held_reached",
+   "B93 \"Why does a company split its shares?\""
+  ],
+  [
+   33,
+   "what happens to my shares in a buyback",
+   "held_reached",
+   "B93 \"What is a stock buyback, and why do companies do it?\""
+  ],
+  [
+   34,
+   "what is a promoter group",
+   "held_reached",
+   "Glossary \"Promoter\""
+  ],
+  [
+   35,
+   "why does promoter holding matter",
+   "held_reached",
+   "Glossary \"Promoter holding and promoter pledge\""
+  ],
+  [
+   36,
+   "what does it mean if fiis are selling a share",
+   "held_not_reached",
+   "Glossary \"FII and DII flows\""
+  ],
+  [
+   37,
+   "what is free float in a company",
+   "held_reached",
+   "Glossary \"Free float\""
+  ],
+  [
+   38,
+   "what is a block deal in shares",
+   "held_reached",
+   "Glossary \"Block deal\""
+  ],
+  [
+   39,
+   "what is a related party deal",
+   "held_reached",
+   "Glossary \"Related-party disclosure\""
+  ],
+  [
+   40,
+   "what are the signs of bad corporate governance",
+   "held_reached",
+   "B46 \"What governance red flags matter most for Indian companies?\""
+  ],
+  [
+   41,
+   "why do independent directors resign",
+   "not_held_left_out",
+   "a row on why independent directors resign (from the listing rules' disclosure, Schedule III Part A 7B) drew the independent-director rows' wordings nearer than their own, so it was left for a later batch"
+  ],
+  [
+   42,
+   "what does an auditor do for a company",
+   "held_reached",
+   "B46 \"What does a company's auditor check, and can it catch fraud?\""
+  ],
+  [
+   43,
+   "what is a qualified audit report",
+   "held_reached",
+   "Glossary \"Qualified opinion\""
+  ],
+  [
+   44,
+   "what is a forensic audit of a company",
+   "held_not_reached",
+   "B44 \"What does it mean if a company is under investigation?\""
+  ],
+  [
+   45,
+   "what is insider trading",
+   "held_reached",
+   "B44 \"What is a trading plan under the insider trading rules?\""
+  ],
+  [
+   46,
+   "what must a company tell the stock exchange",
+   "held_reached",
+   "B44 \"What must a listed company disclose to the exchange, and how fast (LODR)?\""
+  ],
+  [
+   47,
+   "what is the trading window for insiders",
+   "held_reached",
+   "B44 \"What are the insider trading rules, including the trading window?\""
+  ],
+  [
+   48,
+   "when do companies announce quarterly results",
+   "held_reached",
+   "B100 \"How often do listed companies publish their results?\""
+  ],
+  [
+   49,
+   "what is the annual general meeting",
+   "held_reached",
+   "B46 \"What is a company's annual general meeting for?\""
+  ],
+  [
+   50,
+   "what is a company's annual report",
+   "held_reached",
+   "Glossary \"Annual report\""
+  ],
+  [
+   51,
+   "what drives bank profits",
+   "held_reached",
+   "B78 \"How does a bank make money?\""
+  ],
+  [
+   52,
+   "what is npa in a bank",
+   "held_reached",
+   "B49 \"What is an NPA?\""
+  ],
+  [
+   53,
+   "what affects it company profits",
+   "not_held_written",
+   "BCT-053"
+  ],
+  [
+   54,
+   "why do pharma shares rise",
+   "held_not_reached",
+   "B65 \"How do pharma companies earn from US generics?\""
+  ],
+  [
+   55,
+   "what drives fmcg demand in villages",
+   "held_reached",
+   "B64 \"What affects FMCG companies' sales?\""
+  ],
+  [
+   56,
+   "how do steel prices affect steel companies",
+   "held_not_reached",
+   "B64 \"What drives metal companies' profits?\""
+  ],
+  [
+   57,
+   "what affects cement prices",
+   "held_reached",
+   "B64 \"What drives the cement sector?\""
+  ],
+  [
+   58,
+   "why do real estate shares rise when rates fall",
+   "held_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   59,
+   "what affects power company profits",
+   "held_reached",
+   "B64 \"What drives electricity companies' business?\""
+  ],
+  [
+   60,
+   "what does a telecom company earn from",
+   "held_reached",
+   "B64 \"What drives telecom companies' business?\""
+  ],
+  [
+   61,
+   "what is a defensive sector",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   62,
+   "what is a cyclical share",
+   "held_reached",
+   "Glossary \"Defensive and cyclical sectors\""
+  ],
+  [
+   63,
+   "how do i see which sector is doing well",
+   "held_reached",
+   "B64 \"How do I see how a sector is doing?\""
+  ],
+  [
+   64,
+   "what is a sector index",
+   "held_reached",
+   "Glossary \"Sectoral index (Nifty Bank, Nifty IT and others)\""
+  ],
+  [
+   65,
+   "how do interest rates affect companies",
+   "held_not_reached",
+   "B42 \"What does a rate rise do to share prices?\""
+  ],
+  [
+   66,
+   "how does inflation affect company profits",
+   "held_not_reached",
+   "B100 \"Why do raw material prices change a company's margins?\""
+  ],
+  [
+   67,
+   "how does a weak rupee affect importers",
+   "held_reached",
+   "B87 \"What does a falling rupee mean for exporters and importers?\""
+  ],
+  [
+   68,
+   "what does crude oil do to airline shares",
+   "held_reached",
+   "B80 \"Why do crude oil prices matter for Indian companies?\""
+  ],
+  [
+   69,
+   "what is market share of a company",
+   "held_reached",
+   "B89 \"What is market share, and why does it matter?\""
+  ],
+  [
+   70,
+   "what is an asset light business",
+   "held_reached",
+   "B78 \"What is an asset-light business?\""
+  ],
+  [
+   71,
+   "what is a moat in business",
+   "held_reached",
+   "Glossary \"Economic moat\""
+  ],
+  [
+   72,
+   "what is economies of scale",
+   "not_held_written",
+   "BCT-072"
+  ],
+  [
+   73,
+   "what is a futures contract and how does it work",
+   "held_reached",
+   "Glossary \"Futures contract\""
+  ],
+  [
+   74,
+   "how much money do i need to trade futures",
+   "held_not_reached",
+   "B94 \"What are the current F&O lot sizes and margin requirements?\""
+  ],
+  [
+   75,
+   "what is the margin for nifty futures",
+   "held_not_reached",
+   "B94 \"What are the current F&O lot sizes and margin requirements?\""
+  ],
+  [
+   76,
+   "what is rollover in futures",
+   "not_held_written",
+   "BCT-076"
+  ],
+  [
+   77,
+   "what is the basis in futures",
+   "held_reached",
+   "B94 \"What is the futures premium (basis) on the Nifty, and what does it signal?\""
+  ],
+  [
+   78,
+   "what is a call option in simple words",
+   "held_reached",
+   "Glossary \"Option (call and put)\""
+  ],
+  [
+   79,
+   "what is a put option in simple words",
+   "held_reached",
+   "B94 \"What are call and put options, explained simply?\""
+  ],
+  [
+   80,
+   "how does an option buyer make money",
+   "held_not_reached",
+   "B94 \"What are call and put options, explained simply?\""
+  ],
+  [
+   81,
+   "how does an option seller make money",
+   "held_not_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   82,
+   "what is option premium made of",
+   "held_reached",
+   "B94 \"What is an option's premium made of?\""
+  ],
+  [
+   83,
+   "what is time value of an option",
+   "held_reached",
+   "B94 \"Why does an option lose value every day?\""
+  ],
+  [
+   84,
+   "what is intrinsic value of an option",
+   "held_reached",
+   "B94 \"What is an option's premium made of?\""
+  ],
+  [
+   85,
+   "what does delta mean in options",
+   "held_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   86,
+   "what is gamma in options",
+   "held_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   87,
+   "what is vega in options",
+   "held_reached",
+   "B94 \"What do delta, gamma, theta and vega tell me about an option?\""
+  ],
+  [
+   88,
+   "what is a straddle",
+   "held_reached",
+   "B61 \"What is a straddle in options?\""
+  ],
+  [
+   89,
+   "what is a strangle in options",
+   "not_held_written",
+   "BCT-089"
+  ],
+  [
+   90,
+   "what is a protective put",
+   "held_reached",
+   "B94 \"How can a put option or futures protect shares I own?\""
+  ],
+  [
+   91,
+   "what is an option chain and how do i read it",
+   "held_reached",
+   "Glossary \"Option chain\""
+  ],
+  [
+   92,
+   "what is max pain in options",
+   "held_reached",
+   "B94 \"What is the max-pain level for this expiry, and does it matter?\""
+  ],
+  [
+   93,
+   "what is pcr in options",
+   "held_not_reached",
+   "Glossary \"Put-call ratio (PCR)\""
+  ],
+  [
+   94,
+   "what happens at expiry to my options",
+   "held_reached",
+   "B94 \"What happens at F&O expiry?\""
+  ],
+  [
+   95,
+   "what is the lot size of nifty",
+   "held_reached",
+   "B94 \"What is a lot size in futures and options?\""
+  ],
+  [
+   96,
+   "what are the costs of f&o trading",
+   "held_not_reached",
+   "Glossary \"Trading charges (brokerage, STT, stamp duty and others)\""
+  ],
+  [
+   97,
+   "how is f&o profit taxed",
+   "held_reached",
+   "B82 \"How are dividends, interest and F&O profits taxed?\""
+  ],
+  [
+   98,
+   "why do most option buyers lose money",
+   "held_reached",
+   "B61 \"Why do most individual traders lose money in F&O?\""
+  ],
+  [
+   99,
+   "what is the risk in selling options",
+   "held_reached",
+   "B61 \"What is the risk for an option seller?\""
+  ],
+  [
+   100,
+   "what is the difference between standalone and consolidated results",
+   "held_reached",
+   "Glossary \"Consolidated and standalone results\""
+  ]
+ ]
+}

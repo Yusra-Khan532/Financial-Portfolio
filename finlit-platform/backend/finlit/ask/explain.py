@@ -75,9 +75,13 @@ def answer_line(lines: Sequence[str]) -> Optional[str]:
         body = line[2:].strip()
         if body.rstrip().endswith(":") or (_NOT_HELD.search(body) and not _faq_holds(body)) or _SOURCES_CITE.search(body):
             continue                            # EDU-26: a doc's list of sources and dates answers nothing (the coordinator, 17:48)
-        if figures_in(body) or _WRITTEN_FAQ.match(body) or _FAQ_CITE.search(body):
+        if figures_in(body) or _WRITTEN_FAQ.match(body) or _FAQ_CITE.search(body) or _SHARE_UNHELD.match(body):
             return line                         # a Learn FAQ's answer, read off its cite ("› Questions people ask ›"), with or without its question
     return None
+
+
+# M6-13 (the coordinator, 28 Dec 2026): a share asked that nothing held is about (ladder.share_lead) is answered by saying so, with the page
+_SHARE_UNHELD = re.compile(r"FinLit doesn't hold the share of [^;]{3,200}; FinLit Learn's page on [^;()]{3,120} covers the sector \(FinLit Learn: ")
 
 
 _SOURCES_CITE = re.compile(r"\(FinLit Learn: [^()]{0,300}? › Sources(?: and dates)?(?: ·| ›|\))")
@@ -418,6 +422,11 @@ def glossary_meaning(question: str, answer: str) -> Optional[str]:
     t = find(question)               # the question's own measure only: one the answer merely mentions read off-point on the bank
     if not t or str(t.get("term") or "").lower() in DEFINE_ONLY:
         return None
+    from .answergeneral import _ASKED_WORD
+    from .cards import listed_inside
+    asked = _ASKED_WORD.match(question or "")
+    if asked and listed_inside(asked.group(1), t):
+        return None                  # "STT" listed inside Trading charges: not STT's meaning; the Learn row on STT leads (30 Dec 2026, point C)
     text = " ".join(f"{t.get('meaning') or ''} {t.get('why') or ''}".split())
     if not text or figures_in(text) or CAUSE.search(text) or reads_like_advice(text):
         return None
@@ -787,13 +796,38 @@ def section_table(link: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+_WHEN_ASKED = re.compile(r"^\s{0,3}when (?:is|are|will|does|do)\b", re.I)
+_A_DATE = re.compile(r"\b\d{1,2}(?:[–-]\d{1,2})? (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]{0,6} 20\d\d\b")
+
+
+_READ_ASKED = re.compile(r"^\s{0,3}how (?:do|can|should) (?:i|you|one|we) (?:read|understand) (?:a |an |the )?([a-z][a-z' -]{2,40}?)\s{0,2}\?$", re.I)
+
+
+def _read_answer(question: str, facts: Sequence[str]) -> Optional[str]:
+    """#2900 q: "How do I read a balance sheet?" is answered by the line whose first words are about the balance sheet, figure or not; never a
+    line on another statement that holds a figure. None for any other question, or when no line starts on the thing asked."""
+    m = _READ_ASKED.match(question or "")
+    if not m:
+        return None
+    thing = re.compile(r"^(?:the |a |an )?" + re.escape(m.group(1).strip().lower()) + r"s?\b", re.I)
+    return next((x for x in facts if thing.match(x[2:].lstrip("* "))), None)
+
+
+def _dated_answer(question: str, facts: Sequence[str]) -> Optional[str]:
+    """#2900 o: "When is the next RBI policy?" is answered by a date: the first line, when it gives one, answers, though a date is no figure."""
+    if not _WHEN_ASKED.match(question or "") or not facts:
+        return None
+    first = facts[0]
+    return first if _A_DATE.search(first[2:first.find(" (FinLit ") if " (FinLit " in first else len(first)]) else None
+
+
 def compose(question: str, lines: Sequence[str]) -> Optional[Dict[str, Any]]:
     """The lines in the explained shape: {"lines", "parts", "followups"}; None when off, when no line answers, or when a sentence the
     composer wrote fails the figure or cause check (the caller then keeps its lines as they are). Pure apart from the switch: tested."""
     if not on():
         return None
     facts = _facts(lines)
-    answer = answer_line(lines)
+    answer = _dated_answer(question, facts) or _read_answer(question, facts) or answer_line(lines)
     if answer is None or all(_NOT_HELD.search(x) and not _faq_holds(x[2:].strip()) for x in facts):
         return None
     # the lines come in blocks (a header, then its points; a blank line between): the block holding the answer stays whole and in order, as
