@@ -20,6 +20,8 @@ import { Info } from "../components/Info";
 import { DealFollow } from "../components/DealFollow";
 import { DEAL_EXPLAIN, DEAL_TIPS } from "./content";
 import { cr0, cr2 } from "./model";
+import { PhoneDeals } from "./PhoneDeals";
+import { useMedia } from "../components/header/shared";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 /** "11 Dec 2026, 6:50 pm IST"; a dash with no time. */
@@ -38,6 +40,7 @@ export function DealsDesk() {
     const t = window.setTimeout(() => set({ q }), 300);
     return () => window.clearTimeout(t);
   }, [q]);  // eslint-disable-line react-hooks/exhaustive-deps
+  const phone = useMedia("(max-width: 720px)");   // task #660 (X4): a list of deals on a phone, the table from there up
   const list = useDealList(f);
   const sumQ = useDealSummary(f, !f.client);
   const sum = { data: f.client ? undefined : sumQ.data, isLoading: !f.client && sumQ.isLoading };   // one client picked: its own card lists its shares
@@ -119,7 +122,8 @@ export function DealsDesk() {
                 <tbody>{data.rows.map((d) => (
                   <tr key={d.id}><td className="fn-stick"><Stock d={d} onPick={(s) => { setQ(s); set({ q: s }); }} /></td><td className="fn-num">{dayIn(d.day)}<span className="fn-sub2">Short selling · {d.exchange}</span></td>
                     <td className="fn-r fn-num">{nf(d.qty)}</td><td className="fn-r fn-num">{d.pctEquity != null ? d.pctEquity.toFixed(3) + "%" : <span title="The company's share count is not held">—</span>}</td></tr>))}</tbody>
-              </table>) : (
+              </table>) : phone ? (
+              <PhoneDeals rows={data.rows} onSymbol={(s) => { setQ(s); set({ q: s }); }} onClient={(k) => { setQ(""); set({ client: k, q: "" }); }} />) : (
               <table className="fn-dt2">
                 <caption className="fn-sr">Deals matching the filters</caption>
                 <thead><tr>

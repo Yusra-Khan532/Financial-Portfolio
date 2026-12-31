@@ -1,0 +1,30 @@
+/* Task #660 (X4 deals, P11 concalls, F1; approved on 29 Dec 2026): the lists of a phone. One line of name and figure, small lines under it, 44 px to tap.
+   Only shown at the phone's width; the tables of a computer are not touched. Colours are the site's own tokens. */
+.pl660 { list-style: none; margin: 0; padding: 0; color: var(--text); }
+.pl660-it + .pl660-it { border-top: 1px solid var(--border); }
+.pl660-row { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 10px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pl660-row:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.pl660-l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--fs-16); line-height: 1.4; }
+.pl660-l > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.pl660-n { flex: none; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.pl660-s { font-size: var(--fs-14); color: var(--muted); margin-top: 2px; }
+.pl660-buy { color: var(--gain); }
+.pl660-sell { color: var(--loss); }
+.pl660-tag { display: inline-block; font-size: var(--fs-13); font-weight: 600; line-height: 1.5; padding: 0 6px; margin-right: 2px; color: var(--text); background: var(--s2); border: 1px solid var(--border); border-radius: var(--r-ctl); }
+.pl660-det { padding: 0 14px 12px; font-size: var(--fs-14); }
+.pl660-det dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 0; padding-top: 8px; border-top: 1px dashed var(--border); }
+.pl660-det dt { color: var(--muted); }
+.pl660-det dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pl660-bt { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.pl660-b { box-sizing: border-box; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; font: 600 var(--fs-14)/1.2 var(--sans); color: var(--text); background: transparent; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); text-decoration: none; cursor: pointer; }
+.pl660-call { padding: 10px 14px; }
+.pl660-call .pl660-name { all: unset; box-sizing: border-box; display: block; width: 100%; min-height: 40px; cursor: pointer; }
+.pl660-call .pl660-name:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.pl660-call .pl660-name b { display: block; font-size: var(--fs-16); line-height: 1.35; overflow-wrap: anywhere; }
+.pl660-call .pl660-name small { display: block; font-size: var(--fs-14); color: var(--muted); }
+.pl660-call .pl660-bt { margin-top: 6px; }
+.pl660-none { font-size: var(--fs-13); color: var(--faint); }
+/* the calls' list has no card around it: it gets the page's */
+.cdw .pl660 { background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); }
+/* the deals' list stands in the table's own scroll box, which is as tall as a table there */
+.fn-root .fn-tw:has(> .pl660) { max-height: none; overflow: visible; }
