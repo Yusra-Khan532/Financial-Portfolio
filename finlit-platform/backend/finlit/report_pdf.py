@@ -30,6 +30,7 @@ from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Frame, NextPageT
 from . import compare_classify as cc
 from .dataplatform import redact_secrets
 from .normalize import sanity
+from .normalize.common import quarter_back
 from .report_format import BLANK, MINUS, cr, date_in, date_long, fmt_unit, nf, num, pct, signed, time_ist
 
 FONT_DIR = os.path.join(os.path.dirname(__file__), "assets", "fonts")
@@ -433,7 +434,8 @@ class _Report:
         if len(per) < 2:
             return
         n, last = len(per), len(per) - 1
-        yo = n - 5 if n >= 5 else -1
+        back = lambda months: (lambda j: -1 if j is None else j)(quarter_back(q.get("periodEnds"), per, last, months))  # noqa: E731
+        yo, qo = back(12), back(3)          # by the quarters' ends; -1: that quarter is not in the table
         rows_ = q.get("rows") or {}
         row = lambda k: list(rows_.get(k) or [None] * n)  # noqa: E731
         chg = lambda a, b: None if a is None or b is None or not b else (a - b) / abs(b) * 100  # noqa: E731
@@ -460,10 +462,10 @@ class _Report:
                  ("Net profit", money(npf[last]), f"{nf(npm[last], 1)}% margin" if npm[last] is not None else "", npf),
                  ("Earnings per share", BLANK if ep[last] is None else (MINUS if ep[last] < 0 else "") + "₹" + nf(ep[last], 2), "", ep)]
         self.kv([(k, f"{v}{('  · ' + sub) if sub else ''}\n{delta(chg(g(s)[last], g(s)[yo] if yo >= 0 else None), 'vs year ago')}\n"
-                     f"{delta(chg(g(s)[last], g(s)[last - 1]), 'vs last quarter')}") for k, v, sub, s in tiles], 4)
+                     f"{delta(chg(g(s)[last], g(s)[qo] if qo >= 0 else None), 'vs last quarter')}") for k, v, sub, s in tiles], 4)
         self.notes_pl(q)
-        cols = [i for i in (last, last - 1, yo) if i >= 0]
-        hdr = ["Line"] + [per[i] + (" (latest)" if j == 0 else " (last quarter)" if j == 1 else " (year ago)") for j, i in enumerate(cols)] + [
+        cols = [i for i in (last, qo, yo) if i >= 0]
+        hdr = ["Line"] + [per[i] + (" (latest)" if i == last else " (last quarter)" if i == qo else " (year ago)") for i in cols] + [
             "vs last quarter", "vs year ago"]
         rows, bold, tones = [hdr], [], {}
         total = (("Total income", "total_income", False),) if sanity.total_only_of(q) else ()
@@ -472,7 +474,7 @@ class _Report:
             if not any(x is not None for x in v):
                 continue
             w = rev_r if key == "revenue" else v
-            qoq, yoy = chg(w[last], w[last - 1]), chg(w[last], w[yo]) if yo >= 0 else None
+            qoq, yoy = chg(w[last], w[qo]) if qo >= 0 else None, chg(w[last], w[yo]) if yo >= 0 else None
             tag = lambda c: BLANK if c is None else ("+" if c >= 0 else MINUS) + nf(abs(c), 1) + "%"  # noqa: E731
             rows.append([label] + [BLANK if v[i] is None else num(v[i], 2 if label.startswith("EPS") else 0) for i in cols] + [tag(qoq), tag(yoy)])
             r = len(rows) - 1

@@ -18,7 +18,8 @@ import { barSpan, changePct, istDay, status as intradayStatus } from "../lib/int
 import { hasOhlc } from "../lib/candles";
 import { CANDLE } from "../charts/candleColours";
 import { useAuth } from "../lib/auth";
-import { finTiles, yoy } from "./derive";
+import { quarterBack } from "../lib/quarterBack";
+import { finTiles, growthOn, yoy } from "./derive";
 import { PL_INFO, PL_LABEL, plCell } from "./plDefinitions";
 import { useUI, type Plan } from "../lib/ui";
 import { NoteDot, SimpleDot } from "../components/DotNote";
@@ -336,7 +337,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
         <div className="fin-tbl" style={{ marginTop: 24 }}><PeriodCut periods={tbl.periods.length} tail={kind === "q" ? 3 : kind === "cf" ? 1 : 2}><HScroll className="" label="table"><table>
           <thead><tr><th className="fp-l">₹ Cr</th>{tbl.periods.map((p, i) => <th key={p} className={i === last ? "latest" : ""}>{p}</th>)}{kind === "q" ? <><th>vs last qtr</th><th>vs year ago</th></> : kind !== "cf" && <th>vs last year</th>}<th>Trend</th></tr>
             {kind !== "q" && yearEnds(tbl.periodEnds) && <tr className="ye-row"><td className="fp-l faint">Year ends</td>{(yearEnds(tbl.periodEnds) || []).map((t, i) => <td key={i} className={"faint" + (i === last ? " latest" : "")} style={{ fontSize: "var(--fs-12)" }}>{t}</td>)}{kind !== "cf" && <td />}<td /></tr>}</thead>
-          <tbody>{rows.map(([k, label, tot]) => { const v = tbl.rows[k], g = k === "revenue" ? revenueForRatios(v) : v, y = yoy(g), y4 = kind === "q" ? yoy(g, 4) : null; const cell = (g: number | null) => <td className={g == null ? "" : g >= 0 ? "pos" : "neg"}>{g == null ? "—" : signed(g, 1)}</td>; return (
+          <tbody>{rows.map(([k, label, tot]) => { const v = tbl.rows[k], g = k === "revenue" ? revenueForRatios(v) : v, y = kind === "q" ? growthOn(g, quarterBack(tbl.periods, tbl.periodEnds, last, 3)) : yoy(g), y4 = kind === "q" ? growthOn(g, quarterBack(tbl.periods, tbl.periodEnds, last)) : null; const cell = (g: number | null) => <td className={g == null ? "" : g >= 0 ? "pos" : "neg"}>{g == null ? "—" : signed(g, 1)}</td>; return (
             <tr key={k} className={tot ? "tot" : ""} data-row-key={k}><td className="fp-l">{kind === "bs" || kind === "cf" ? label : <InfoTerm g={PL_INFO[k]}>{PL_LABEL[k] ?? label}</InfoTerm>}</td>{v.map((x, i) => <td key={i} className={i === last ? "latest" : ""}>{plCell(k, x)}</td>)}{kind === "q" ? <>{cell(y)}{cell(y4)}</> : kind !== "cf" && cell(y)}<td><Spark values={v} color="var(--muted)" w={76} h={24} /></td></tr>); })}</tbody>
         </table></HScroll></PeriodCut></div>
       </div>

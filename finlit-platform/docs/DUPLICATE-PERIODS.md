@@ -99,6 +99,11 @@ Nearby fault fixed with it (the same wrong growth): "a year ago" was counted as 
 across the gap (TIMKEN: Sep 2026 against Mar 2025). The screener's `quarter_block`, the build's quarterly growth fallback (`analytics/derived`)
 and the company page's latest-quarter card now find the year-ago and previous quarter by date (`normalize/common.months_apart`), as the fact
 builder already did (#810); without dates (older stored tables) nothing changes.
+29 Dec 2026 (#940, live check): the same count was still made in the page text for search engines, the PDF, the members' alert on revenue against
+profit, the stress page's quarter check, FinLit AI's question set, the learn pages' group figures, and on the website in the quarterly table, the
+trend cards, the dashboard's results table and the written answers. State Trading's quarters skip Sep 2025, so Sep 2026 was set against Jun 2025
+as "a year earlier". One rule for all now: `normalize/common.quarter_back` and its twin `frontend/src/lib/quarterBack.ts` find the quarter by when
+it ended; without it no comparison is said.
 
 ## The ingest check
 

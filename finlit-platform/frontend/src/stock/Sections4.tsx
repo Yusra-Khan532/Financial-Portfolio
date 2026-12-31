@@ -13,6 +13,7 @@ import { yearEndNote } from "../lib/yearEnd";   // #899: how a non-March company
 import { PlfSlot } from "./PlFlagsLayer";
 import { flaggedNotes, ratiosWhy, revenueForRatios, staleNote, totalOnly, withheldNotes } from "./sanityNotes789";
 import { TabGroup } from "../components/TabGroup";
+import { quarterBack } from "../lib/quarterBack";
 import { badgeOf, insightLine, lastIndex, shortPeriod, yoyChange, type Tone } from "../lib/trendInsight";
 import { IndustryCard, industryKeyLine, useIndustryRead } from "./IndustryCard";
 
@@ -37,15 +38,12 @@ function Delta({ v, label }: { v: number | null; label: string }) {
   return <span className={"qd " + (v >= 0 ? "up" : "down")}>{v >= 0 ? "▲ +" : "▼ −"}{nf(Math.abs(v), 1)}% <small>{label}</small></span>;
 }
 
-/** Task #907 (#810's rule): the latest column, the quarter just before it and the same quarter a year earlier, found by their dates: Timken's stored
- *  quarters run Mar 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026, so "four columns back" from Sep 2026 is Mar 2025, not a year ago. Without the dates
- *  (an older stored table) the columns are counted as before. -1 when that quarter is not in the table. */
+/** Task #907 (#810's rule): the latest column, the quarter just before it and the same quarter a year earlier, found by their dates (lib/quarterBack.ts):
+ *  Timken's stored quarters run Mar 2025, Dec 2025, Mar 2026, Jun 2026, Sep 2026, so "four columns back" from Sep 2026 is Mar 2025, not a year ago.
+ *  -1 when that quarter is not in the table. */
 export function quarterIdx(q: Pick<Table, "periods" | "periodEnds">): { last: number; prev: number; yoy: number } {
-  const n = q.periods.length, last = n - 1;
-  const mon = (e?: string | null) => { const m = e ? /^(\d{4})-(\d{2})/.exec(e) : null; return m ? Number(m[1]) * 12 + Number(m[2]) : NaN; };
-  const ends = q.periodEnds || [], at = mon(ends[last]);
-  if (!Number.isFinite(at)) return { last, prev: last - 1, yoy: n >= 5 ? n - 5 : -1 };
-  return { last, prev: ends.findIndex((e) => mon(e) === at - 3), yoy: ends.findIndex((e) => mon(e) === at - 12) };
+  const last = q.periods.length - 1;
+  return { last, prev: quarterBack(q.periods, q.periodEnds, last, 3), yoy: quarterBack(q.periods, q.periodEnds, last) };
 }
 
 /** Plain-words reading of the latest quarter, worked out from the reported numbers only (no estimates). */
@@ -290,7 +288,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
         // task #312 (developer file 20, change 4): an annual-only card's series is yearly whatever the switch says, so its YoY is one step back (FY26
         // against FY25). It was given the page's Quarterly mode and stepped back four years (FY26 against FY22: free cash flow "+558.5% YoY").
         const cm: "q" | "a" = c.annualOnly ? "a" : mode;
-        const ch = single ? yoyChange(v0, cm, kind === "ratio") : null, bd = ch ? badgeOf(ch) : null;
+        const ch = single ? yoyChange(v0, cm, kind === "ratio", d.labels) : null, bd = ch ? badgeOf(ch) : null;
         const line = insightLine({ kind, name: c.iname ?? c.title, labels: d.labels, mode: cm, series: d.series.map((x) => ({ label: x.label, values: x.values })), money, since: c.since });
         const latest = (x: BarSeries) => { const i = lastIndex(x.values); return i < 0 ? null : money(x.values[i] as number); };
         const summary = `${c.title} by period. ` + (single && li >= 0 ? `Latest, ${shortPeriod(d.labels[li])}: ${money(v0[li] as number)}. ` : "") + line.text;

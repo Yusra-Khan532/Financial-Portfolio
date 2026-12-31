@@ -17,6 +17,7 @@ import json
 import logging
 import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
+from ..normalize.common import quarter_back
 from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.factcheck")
@@ -96,10 +97,11 @@ def gold_rows(sym: str, fin: Dict[str, Any], ratios: Dict[str, Any], own: Dict[s
     q = ((fin.get("quarterly") or {}).get("pl") or {})
     qp, qr = q.get("periods") or [], (q.get("rows") or {}).get("revenue") or []
     i, v = _last(qr)
-    if v is not None and i >= 4 and isinstance(qr[i - 4], (int, float)) and qr[i - 4] > 0 and v > 0:   # tasks #789, #940: no growth on a revenue of zero or below
-        g = (v / float(qr[i - 4]) - 1) * 100
+    j = quarter_back(q.get("periodEnds"), qp, i) if v is not None else None      # the quarter a year earlier, by its end
+    if v is not None and j is not None and j < len(qr) and isinstance(qr[j], (int, float)) and qr[j] > 0 and v > 0:   # tasks #789, #940: no growth on a revenue of zero or below
+        g = (v / float(qr[j]) - 1) * 100
         out.append({"id": f"{sym}-revenue-yoy", "question": f"By how much did {sym}'s revenue grow year on year in {qp[i]}?", "kind": "percent",
-                    "gold": round(g, 1), "goldText": f"{g:.1f}% year on year ({qp[i]} against {qp[i - 4]})"})
+                    "gold": round(g, 1), "goldText": f"{g:.1f}% year on year ({qp[i]} against {qp[j]})"})
     latest = ratios.get("latest") or {}
     for key, name, kind in (("roe", "return on equity (ROE)", "percent"), ("pe", "P/E ratio", "multiple")):
         v = (latest.get(key) or {}).get("value")

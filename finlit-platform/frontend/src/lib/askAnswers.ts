@@ -6,6 +6,7 @@
 // Nothing here advises: figures are described, never judged as a reason to buy or sell.
 import { apiGet } from "./api";
 import { capSize, cr, dateIN, MINUS, nf, dateFormat } from "./format";
+import { quarterBack } from "./quarterBack";
 import suggestions from "../content/questionSuggestions.json";
 import { STARTERS, SECOND } from "./questionBank";
 import { RETIRED_SCORE_ANSWER, asksRetiredScore } from "./retiredScore";
@@ -115,7 +116,7 @@ function quarterLine(sym: string, d: D, want?: number, fy?: string): string[] {
     if (i < 0) return [`FinLit has no results for Q${want}${fy ? " " + fy : ""} of ${sym}; its latest quarter is ${ps[ps.length - 1]}.`];
   }
   const v = (row: string, k: number) => (k >= 0 ? (q.rows?.[row]?.[k] as number | null) : null);
-  const yo = i - 4, qo = i - 1;
+  const yo = quarterBack(ps, q.periodEnds, i), qo = quarterBack(ps, q.periodEnds, i, 3);
   const ch = (a: number | null, b: number | null) => (isNum(a) && isNum(b) && b !== 0 ? sgn(((a - b) / Math.abs(b)) * 100) + "%" : "n/a");
   const sold = (k: number) => { const x = v("revenue", k); return isNum(x) && x > 0 ? x : null; };   // task #940: no growth to or from a zero or negative revenue
   return [`${sym}, quarter ending ${ps[i]}: revenue ${rs(v("revenue", i))} (${ch(sold(i), sold(yo))} on the year-ago quarter${yo >= 0 ? " " + ps[yo] : ""}, ${ch(sold(i), sold(qo))} on the previous quarter); `
