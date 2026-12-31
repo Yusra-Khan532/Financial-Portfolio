@@ -13,7 +13,7 @@ from . import answerfill as F
 from .answerholders import _finish
 
 # the old texts this replaces: they quote the question's words back, or show figures nobody asked for
-_OLD = re.compile(r"didn't find a figure that answers|does not hold a figure that answers this directly|nothing is guessed|hasn't checked that claim: this answer can't check", re.I)
+_OLD = re.compile(r"didn't find a figure that answers|does not hold a figure that answers this directly|nothing is guessed|\A(?:Written answers from FinLit AI [^\n]*\n+)?FinLit doesn't hold an answer to this question\.|hasn't checked that claim: this answer can't check", re.I)
 
 
 class Subject(NamedTuple):
@@ -31,7 +31,7 @@ def _s(asks: str, what: str, then: str = "", where: str = "", term: str = "", re
     return Subject(re.compile(asks, re.I), what, then, where, term, reads, page, shown)
 
 
-# `reads` of a name no answer reads yet (options, emissions, share): FinLit holds the thing for some companies (the option chain of the F&O stocks;
+# `reads` of a name an answer may not read (options, which no answer shows; emissions; share): FinLit holds the thing for some companies (the option chain of the F&O stocks;
 # kpireg/esg.py's Scope 1 and 2; a share its Learn reports or a call state), so "doesn't hold" is never said of it before it is looked for
 # the more exact first: "implied volatility of options" before volatility, a fund's holding before the owners
 SUBJECTS: Tuple[Subject, ...] = (
@@ -63,8 +63,21 @@ SUBJECTS: Tuple[Subject, ...] = (
 
 
 def said_so(text: str) -> bool:
-    """Whether a FinLit-data reply is one of the old texts that name no subject and may show figures nobody asked for."""
-    return bool(_OLD.search(text or ""))
+    """Whether a FinLit-data reply is one of the old texts that name no subject and may show figures nobody asked for, or says only that one thing is
+    not held (what the word means and FinLit's pages may follow): the document then says it, with where it is published. A reply with any figure or
+    line of its own is never replaced."""
+    return bool(_OLD.search(text or "")) or _only_not_held(text or "")
+
+
+_LACKS = re.compile(r"FinLit doesn't hold [^.\n]{3,120}\.(?: The nearest figures FinLit has are on these pages\.)?")
+_AROUND = re.compile(r"Written answers from FinLit AI |\d\. What it means$|- [^\n]*\(FinLit Glossary: [^\n]*\)$|The nearest figures FinLit has are on these pages[:.]$|- [^\n:]{1,80}: finlitventures\.com/\S+$|"
+                     r"Ask about one company, one figure or one period, and FinLit answers from the figures it holds\.$")
+
+
+def _only_not_held(text: str) -> bool:
+    lines = [x.strip() for x in text.split("\n") if x.strip()]
+    rest = [x for x in lines if not _AROUND.match(x)]
+    return len(rest) == 1 and bool(_LACKS.fullmatch(rest[0]))
 
 
 def subject(question: str) -> Optional[Subject]:

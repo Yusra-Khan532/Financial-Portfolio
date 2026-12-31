@@ -33,7 +33,12 @@
  },
  "questions": [
   "Why do option sellers lose money in a sudden spike in volatility?",
-  "How often does India VIX spike?"
+  "How often does India VIX spike?",
+  "What is the risk for an option seller?",
+  "Why do most individual traders lose money in F&O?",
+  "Why do options get more expensive when the market is scared?",
+  "What is a straddle in options?",
+  "What is a strangle in options?"
  ],
  "ai_answers": [
   {
@@ -45,6 +50,31 @@
    "q": "How often does India VIX spike?",
    "a": "Median close 14.06 over five years; highest 31.98 on 24 Feb 2022; largest one-day rise +65.6% on 7 Apr 2025.",
    "src": "From Volatility spikes and option sellers › India VIX spikes · FinLit"
+  },
+  {
+   "q": "What is the risk for an option seller?",
+   "a": "Selling an option can lose far more than the premium received: a sold call has no cap on its loss as the market rises, and a sold put loses heavily in a crash.",
+   "src": "From Volatility spikes and option sellers › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why do most individual traders lose money in F&O?",
+   "a": "Most individual traders lose money in F&O because leverage turns small price moves into large losses, and bought options lose value unless the market moves far and fast enough.",
+   "src": "From Volatility spikes and option sellers › Questions people ask · FinLit"
+  },
+  {
+   "q": "Why do options get more expensive when the market is scared?",
+   "a": "Options get more expensive when the market is scared because an option's price depends on how far the market is expected to move, and fear raises that expected move, measured by implied volatility; India VIX measures it for the Nifty 50.",
+   "src": "From Volatility spikes and option sellers › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is a straddle in options?",
+   "a": "A straddle is buying, or writing, a call and a put with the same strike and expiry at once: the buyer of a straddle gains if the market moves far in either direction, and the writer gains if it stays close to the strike.",
+   "src": "From Volatility spikes and option sellers › Questions people ask · FinLit"
+  },
+  {
+   "q": "What is a strangle in options?",
+   "a": "A strangle in options is holding a call and a put on the same underlying and expiry but at different strike prices, the call above and the put below the current price, so it gains from a large move either way.",
+   "src": "From Volatility spikes and option sellers › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -126,11 +156,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what traders ask about volatility spikes and selling options.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Why do option sellers lose money in a sudden spike in volatility?</summary><div><p>An option seller collects a premium and owes the option's payoff, so the seller loses when the option's price rises. A spike hits both things that raise it: the market moves sharply toward or past the strike, and the volatility priced into options jumps. On 7 Apr 2025 India VIX rose 65.6%, from 13.76 to 22.79, as the Nifty 50 fell 3.24%. In FinLit's illustration a one-month at-the-money Nifty put sold for 358 points at the close of 4 Apr was worth 1,002 at the next close, 2.8 times the premium; with no change in volatility it would have been 827.</p></div></details><details class=\"kd-dd\"><summary>How often does India VIX spike?</summary><div><p>Over the five years from 22 Dec 2021 to 22 Dec 2026, India VIX closed at a median of 14.06, and it rose 20% or more in a day on 11 days. Its highest close was 31.98 on 24 Feb 2022; its largest one-day rise was +65.6% on 7 Apr 2025 (FinLit, from India VIX's daily closes).</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why do option sellers lose money in a sudden spike in volatility?</summary><div><p>An option seller collects a premium and owes the option's payoff, so the seller loses when the option's price rises. A spike hits both things that raise it: the market moves sharply toward or past the strike, and the volatility priced into options jumps. On 7 Apr 2025 India VIX rose 65.6%, from 13.76 to 22.79, as the Nifty 50 fell 3.24%. In FinLit's illustration a one-month at-the-money Nifty put sold for 358 points at the close of 4 Apr was worth 1,002 at the next close, 2.8 times the premium; with no change in volatility it would have been 827.</p></div></details><details class=\"kd-dd\"><summary>How often does India VIX spike?</summary><div><p>Over the five years from 22 Dec 2021 to 22 Dec 2026, India VIX closed at a median of 14.06, and it rose 20% or more in a day on 11 days. Its highest close was 31.98 on 24 Feb 2022; its largest one-day rise was +65.6% on 7 Apr 2025 (FinLit, from India VIX's daily closes).</p></div></details><details class=\"kd-dd\"><summary>What is the risk for an option seller?</summary><div><p>Selling an option can lose far more than the premium received: a sold call has no cap on its loss as the market rises, and a sold put loses heavily in a crash. The seller has to keep margin with the broker, and a sharp move raises the margin asked for, so a seller can be forced to add money or close the position at a loss. As a worked example on assumed figures, a put with a strike of 24,000 sold for 100 points loses 900 points if the index falls to 23,000 at expiry: nine times the premium. A sudden jump in volatility raises option prices even before the market moves far, as the answer on why option sellers lose money in a sudden spike in volatility shows with India VIX on 7 Apr 2025. SEBI found that traders who mainly sold options were the only group with a positive median return on capital in FY26, though a seller's single bad move can take away many months of premiums.</p></div></details><details class=\"kd-dd\"><summary>Why do most individual traders lose money in F&amp;O?</summary><div><p>Most individual traders lose money in F&amp;O because leverage turns small price moves into large losses, and bought options lose value unless the market moves far and fast enough. SEBI's study of 20 Aug 2026 found 87.7% of individual traders in equity derivatives made a loss in FY26, with net losses of about ₹91,685 crore, and about 92% of the losses came from options; costs take a share of every trade. Nearly 97% of the traders mainly bought options, which lose value each day the market does not move, as the answer on why an option loses value every day explains. Trading on the day a contract expires, when prices swing most, is common: about 59% of index options turnover was in contracts expiring that day. Whether futures and options are like gambling is a matter of view; the figures show how the results have been spread.</p></div></details><details class=\"kd-dd\"><summary>Why do options get more expensive when the market is scared?</summary><div><p>Options get more expensive when the market is scared because an option's price depends on how far the market is expected to move, and fear raises that expected move, measured by implied volatility; India VIX measures it for the Nifty 50. Sellers ask for a larger premium when large moves look more likely, and buyers pay more for protection, mainly puts, so put prices rise most in a fall. The premium is the price of an option, paid by the buyer to the seller. On 7 Apr 2025 India VIX rose 65.6%, from 13.76 to 22.79, as the Nifty 50 fell, and in FinLit's illustration a one-month put rose to 2.8 times its price, as the answer on why option sellers lose money in a sudden spike in volatility shows. Once the fear passes, implied volatility usually falls back and option prices with it, even if the market does not recover.</p></div></details><details class=\"kd-dd\"><summary>What is a straddle in options?</summary><div><p>A straddle is buying, or writing, a call and a put with the same strike and expiry at once: the buyer of a straddle gains if the market moves far in either direction, and the writer gains if it stays close to the strike. The buyer pays both premiums, so the market must move by more than their total to make money; the writer receives both, and loses heavily on a large move. In FinLit's illustration of 7 Apr 2025, a short straddle on the Nifty, a put and a call sold together for 721 points, cost 1,266 points to close out at the next close, after India VIX jumped. As a worked example on assumed figures, a 24,000 call and put bought for 200 and 180 points gain only if the index ends above 24,380 or below 23,620. Why writers lose in a volatility spike is in the answer on the sudden spikes in volatility that hurt option writers.</p></div></details><details class=\"kd-dd\"><summary>What is a strangle in options?</summary><div><p>A strangle in options is holding a call and a put on the same underlying and expiry but at different strike prices, the call above and the put below the current price, so it gains from a large move either way. Buying a strangle costs less than a straddle because both options are out of the money, but the price must move further before it pays. Writing one earns the two premiums but can lose far more if the price moves sharply. As a worked example on assumed prices, buying a 25,000 call for ₹80 and a 24,000 put for ₹70 costs ₹150 per unit, so the index must end above 25,150 or below 23,850 at expiry to show a gain. What to watch: implied volatility, which sets what the two options cost.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 176
+   "words": 978
   },
   {
    "no": 7,

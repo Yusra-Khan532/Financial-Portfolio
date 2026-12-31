@@ -33,7 +33,8 @@
  },
  "questions": [
   "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?",
-  "What is the difference between a USFDA warning letter and an import alert?"
+  "What is the difference between a USFDA warning letter and an import alert?",
+  "How do pharma companies earn from US generics?"
  ],
  "ai_answers": [
   {
@@ -45,6 +46,11 @@
    "q": "What is the difference between a USFDA warning letter and an import alert?",
    "a": "A warning letter asks a firm to answer and correct; an import alert lets the FDA detain its products at the border.",
    "src": "From USFDA warning letters and import alerts › Letter or alert · US FDA"
+  },
+  {
+   "q": "How do pharma companies earn from US generics?",
+   "a": "Generic drug makers earn in the US by selling copies of medicines whose patents have ended at far lower prices than the original; each copy needs the US FDA's approval for the medicine and for the plant that makes it.",
+   "src": "From USFDA warning letters and import alerts › Questions people ask · FinLit"
   }
  ],
  "sections": [
@@ -126,11 +132,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers on USFDA warning letters and import alerts.",
-   "body_html": "<details class=\"kd-dd\" open><summary>Which Indian pharma companies received USFDA warning letters or import alerts in 2026?</summary><div><p>USFDA drug-manufacturing warning letters to Indian sites in 2026 (read 23 Dec 2026): Tentamus India 3 Mar, Flowchem Pharma 11 Mar, Patcos Cosmetics 12 Mar, Alchymars ICM SM 21 May, Gopaldas Visram, Umendra Life Sciences and Zydus Lifesciences 2 Jun, Wizcure Pharmaa 24 Jun, BioMylz and Shimoga Chemicals 13 Jul, Dabur India 24 Jul, Auriga Research 12 Aug, Eugia Pharma Specialities 13 Aug, Reliance Life Sciences and Shoolin Pharma Chem 18 Aug, Pritam International 27 Oct, USV 2 Nov, Alkem Laboratories 18 Nov, Cohesion Biotec 23 Nov. Added to Import Alert 66-40, the FDA's drug GMP alert, in 2026: Flowchem Pharma 22 Jan, Alchymars ICM SM 19 May, Shimoga Chemicals 2 Jun, Dabur India 5 Jun, Almon Healthcare 9 Jun, Reliance Life Sciences 9 Jul, Shoolin Pharma Chem 11 Aug, Aurolab Trust 28 Aug, Pritam International 3 Sep, Cohesion Biotec 27 Oct, Medilane Healthcare 12 Nov. The listed companies among them are Zydus Lifesciences, Dabur India (both a letter and the alert) and Alkem Laboratories.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a USFDA warning letter and an import alert?</summary><div><p>A warning letter tells a company that the FDA believes it found significant violations, such as poor manufacturing practices, and asks for a response within a set time (FDA, About Warning and Close-Out Letters). An import alert lets FDA staff detain a firm's products at the US border without examining them; Import Alert 66-40 covers drugs from firms that have not met drug GMPs (FDA, Import Alert 66-40). A warning letter does not by itself stop shipments; a firm on the alert's red list has its listed products detained.</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which Indian pharma companies received USFDA warning letters or import alerts in 2026?</summary><div><p>USFDA drug-manufacturing warning letters to Indian sites in 2026 (read 23 Dec 2026): Tentamus India 3 Mar, Flowchem Pharma 11 Mar, Patcos Cosmetics 12 Mar, Alchymars ICM SM 21 May, Gopaldas Visram, Umendra Life Sciences and Zydus Lifesciences 2 Jun, Wizcure Pharmaa 24 Jun, BioMylz and Shimoga Chemicals 13 Jul, Dabur India 24 Jul, Auriga Research 12 Aug, Eugia Pharma Specialities 13 Aug, Reliance Life Sciences and Shoolin Pharma Chem 18 Aug, Pritam International 27 Oct, USV 2 Nov, Alkem Laboratories 18 Nov, Cohesion Biotec 23 Nov. Added to Import Alert 66-40, the FDA's drug GMP alert, in 2026: Flowchem Pharma 22 Jan, Alchymars ICM SM 19 May, Shimoga Chemicals 2 Jun, Dabur India 5 Jun, Almon Healthcare 9 Jun, Reliance Life Sciences 9 Jul, Shoolin Pharma Chem 11 Aug, Aurolab Trust 28 Aug, Pritam International 3 Sep, Cohesion Biotec 27 Oct, Medilane Healthcare 12 Nov. The listed companies among them are Zydus Lifesciences, Dabur India (both a letter and the alert) and Alkem Laboratories.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between a USFDA warning letter and an import alert?</summary><div><p>A warning letter tells a company that the FDA believes it found significant violations, such as poor manufacturing practices, and asks for a response within a set time (FDA, About Warning and Close-Out Letters). An import alert lets FDA staff detain a firm's products at the US border without examining them; Import Alert 66-40 covers drugs from firms that have not met drug GMPs (FDA, Import Alert 66-40). A warning letter does not by itself stop shipments; a firm on the alert's red list has its listed products detained.</p></div></details><details class=\"kd-dd\"><summary>How do pharma companies earn from US generics?</summary><div><p>Generic drug makers earn in the US by selling copies of medicines whose patents have ended at far lower prices than the original; each copy needs the US FDA's approval for the medicine and for the plant that makes it. The first makers to launch a generic usually earn the most, because prices fall as more makers launch the same medicine, so new launches keep the revenue going. As a worked example on assumed figures, a generic selling for $100 a pack with two makers may fall to $20 once ten makers offer it, so a company's revenue from it can drop 80% with no fall in packs sold. A plant that fails an FDA inspection can get a warning letter, and one on the FDA's import alert can have its shipments held at the border, as the answer on the difference between a warning letter and an import alert explains. The rupee matters too: earning in dollars, the companies gain when it falls, as the answer on what a falling rupee means for exporters explains.</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 280
+   "words": 464
   },
   {
    "no": 7,

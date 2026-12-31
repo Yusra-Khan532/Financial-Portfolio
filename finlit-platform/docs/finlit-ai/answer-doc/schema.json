@@ -788,7 +788,7 @@
        "items": {
         "type": "array",
         "minItems": 2,
-        "maxItems": 5,
+        "maxItems": 8,
         "items": {
          "type": "object",
          "additionalProperties": false,
@@ -817,6 +817,9 @@
            "minLength": 1
           },
           "detail": {
+           "type": "boolean"
+          },
+          "plain": {
            "type": "boolean"
           }
          }

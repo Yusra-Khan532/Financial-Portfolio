@@ -16,6 +16,17 @@ describe("JobsBanner", () => {
     show(healthy);
     expect((await screen.findByTestId("jobs-banner")).textContent).toContain("Background jobs and data are healthy");
   });
+  it("stays green when the only line is a job that stopped itself by design, and turns to notes for any other long run", async () => {
+    const quotes = { name: "quotes", usePct: 78, limitMin: 10, timedOut: false, ownDeadlineMin: 7, byDesign: true, longestMin: 7.8, leftMin: 2.2 };
+    show({ ...healthy, nearLimit: [quotes] });
+    const b = await screen.findByTestId("jobs-banner");
+    expect(b.className).toContain("ok");
+    expect(b.textContent).toContain("Background jobs and data are healthy");
+    expect(b.textContent).toContain("quotes stops itself at 7 of its 10 minutes by design");
+    cleanup();
+    show({ ...healthy, nearLimit: [{ ...quotes, byDesign: false }] });
+    expect((await screen.findByTestId("jobs-banner")).textContent).toContain("Background jobs: notes");
+  });
   it("raises an alert listing the overdue job", async () => {
     show({ ...healthy, healthy: false, jobs: [{ name: "results", overdue: true, ageHours: 5, slaHours: 1.5, reason: "waiting for memory" }] });
     const b = await screen.findByRole("alert");

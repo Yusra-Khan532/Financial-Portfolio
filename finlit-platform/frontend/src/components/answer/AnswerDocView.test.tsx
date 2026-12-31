@@ -531,3 +531,19 @@ describe("in the panel", () => {
     expect(screen.getByRole("button", { name: /An old follow-up\?/ })).toBeTruthy();
   });
 });
+
+describe("a plain point (the whole held answer, 30 Dec 2026)", () => {
+  it("draws nothing bold; a point with a claim keeps its bold claim", () => {
+    const d = { v: 1, type: "concept", subject: { kind: "concept" }, private: false, cells: {}, blocks: [
+      { kind: "verdict", text: "A line one that says what the thing is, in plain words.", sources: ["s1"] },
+      { kind: "points", title: "What it means", sources: ["s1"], items: [
+        { claim: "A point with no short clause of its own stands as one plain sentence for the reader.", plain: true },
+        { claim: "A short claim,", meaning: "and the rest of its sentence." }] },
+      { kind: "sources", items: [{ id: "s1", name: "FinLit Learn: A page › Questions people ask › What?", link: "/learn/a#faq" }] }] };
+    const { container } = draw(d);
+    const lis = container.querySelectorAll(".ans-points li");
+    expect(lis.length).toBe(2);
+    expect(lis[0].querySelector("b")).toBeNull();
+    expect(lis[1].querySelector("b")?.textContent).toBe("A short claim,");
+  });
+});
