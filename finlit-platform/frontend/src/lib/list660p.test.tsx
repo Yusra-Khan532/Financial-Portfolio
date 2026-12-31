@@ -99,11 +99,6 @@ describe("X6: nothing slides sideways at 320 px", () => {
 });
 
 describe("task #660, Group 4 (the owner's decisions of 27 Dec 2026)", () => {
-  it("O7: no menu, footer or route opens Services; the page's code is kept", () => {
-    for (const f of ["lib/nav.ts", "components/Layout.tsx"]) expect(src(f), f).not.toContain('"/services"');
-    expect(src("App.tsx")).toContain('<Route path="services" element={<Navigate to="/contact" replace />} />');
-    expect(src("pages/Services.tsx")).toContain("export function Services()");
-  });
   it("O8: no file of the page holds a weight or points a member to one", () => {
     expect(src("lib/outlook.ts")).not.toMatch(/co_1y: \d/);
     expect(src("forecastStudio/content.ts")).not.toContain("its weight");

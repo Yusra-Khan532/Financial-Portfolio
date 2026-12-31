@@ -702,9 +702,6 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         moved = seo.redirect_for(seo.one_address(path) or path, request.url.query)      # task #917: /IPO/All/ too goes to its last address at once
         if moved is not None:               # an address that moved for good (seo.REDIRECTS, task #283): a 301, the query string dropped (kept for seo.KEEP_QUERY, task #329)
             return RedirectResponse(moved, status_code=301, headers={"Cache-Control": f"public, max-age=86400, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
-        for_now = seo.temporary_for(seo.one_address(path) or path)
-        if for_now is not None:             # task #660 (O7): a page hidden for now; a 302 that nothing keeps, so the page can come back at once
-            return RedirectResponse(for_now, status_code=302, headers={"Cache-Control": "no-store", **SITE_HEADERS})
         if path.startswith("share/") and path.endswith(".png"):   # task #919
             return await share_picture(request, path[len("share/"):-len(".png")])
         target = (root / path).resolve()

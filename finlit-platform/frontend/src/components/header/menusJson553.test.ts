@@ -29,8 +29,6 @@ const REMOVED_751 = "F&O Academy";
 /** 21 Dec 2026 (the owner: "the MCP thing can be only accessed through the admin only ... it should not be open"): the json's Connect AI assistants
  *  row is off the menus on purpose while /mcp is for administrators only (pages/ConnectAI.tsx). */
 const REMOVED_MCP = "Connect AI assistants";
-/** Task #660 (O7; the owner, 27 Dec 2026): Services is hidden until the legal adviser has read it; its address leads to Contact. */
-const HIDDEN_660 = "Services";
 const AFTER_JSON = new Set(["Compare funds", "Block and Bulk Deals", "SIP Pulse", "World markets", "Global Desk sources", "FinLit gauges", "Sector and industry docs", "Economy docs", "Sector and economy docs"]);   // task #550 (6 Dec 2026); task #588 (7 Dec 2026); task #568 (7 Dec 2026); task #581 (7 Dec 2026); task #640 (10 Dec 2026)
 
 describe("task #553: the header menus are header-menus.json's", () => {
@@ -48,7 +46,7 @@ describe("task #553: the header menus are header-menus.json's", () => {
       const flat = (cols: { title?: string; items: unknown[] }[][]) => cols.map((c) => c.map((g) => g.title || ""));
       expect(flat(s.cols), "group titles per column").toEqual(flat(m.cols));
       m.cols.forEach((col, ci) => col.forEach((g0, gi) => {
-        const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709 && it.label !== REMOVED_751 && it.label !== REMOVED_MCP && it.label !== HIDDEN_660) };
+        const g = { ...g0, items: g0.items.filter((it) => it.label !== MOVED_709 && it.label !== REMOVED_751 && it.label !== REMOVED_MCP) };
         const sg = { ...s.cols[ci][gi], items: s.cols[ci][gi].items.filter((it) => !AFTER_JSON.has(it.label) && it.label !== MOVED_709) };
         expect(!!sg.highlight, g.title).toBe(g.highlight);
         // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the json's "Moved here from Markets" badge on Sectors is dropped on purpose

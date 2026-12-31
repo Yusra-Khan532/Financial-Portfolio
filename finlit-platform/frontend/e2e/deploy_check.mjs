@@ -25,7 +25,7 @@ check("home page loads", (await p.locator("h1").count()) >= 1 && (await text()).
 // in-app navigation (clicking links, no reload) must show the new page, not keep the old one (compared by page heading)
 const h1 = async () => (await p.locator("h1").first().innerText().catch(() => "")).trim();
 await go("/");
-for (const [name, path] of [["Pricing", "/plans"], ["Contact", "/contact"]]) {
+for (const [name, path] of [["Pricing", "/plans"], ["Services", "/services"]]) {
   const before = await h1();
   await p.getByRole("link", { name, exact: true }).first().click(); await p.waitForTimeout(900);
   const after = await h1();

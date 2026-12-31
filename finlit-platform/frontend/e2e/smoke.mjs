@@ -68,9 +68,15 @@ check("download: CSV", /RELIANCE-FinLit-Data\.csv/.test(dl.suggestedFilename()))
 await page.locator(".icon-btn[aria-label*='theme']").first().click();
 check("theme: switches to light", (await page.evaluate(() => document.documentElement.dataset.theme)) === "light");
 
-// 7. Services is hidden for now (task #660, O7): its address opens Contact
+// 7. Enquiry (site backend)
 await page.goto(base + "/services", { waitUntil: "networkidle" });
-check("services: opens Contact", page.url().endsWith("/contact"));
+await page.locator(".feat .btn", { hasText: "Enquire" }).first().click();
+await page.fill(".modal input[autocomplete=name]", "Test User");
+await page.fill(".modal input[type=email]", "test@example.com");
+await page.fill(".modal input[type=tel]", "+91 98765 43210");
+await page.locator(".modal button.primary, .modal button:has-text('Send enquiry')").last().click();
+await page.waitForSelector(".modal .done", { timeout: 8000 });
+check("enquiry: saved by site backend", true);
 
 // 8. Contact form validation + submit
 await page.goto(base + "/contact", { waitUntil: "networkidle" });

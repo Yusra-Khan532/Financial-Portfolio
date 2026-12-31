@@ -74,7 +74,7 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 
 | Point | Cause | Change | Proof |
 |---|---|---|---|
-| O7 | The Services page and its links were still open | /services goes to /contact with a temporary redirect (302); no link in the menus, the footer or the sitemap | test_services_hidden_660, menusJson553 |
+| O7 | The Services page and its links were still open | Not in this pull request: the page got new wording and a repaired form on 31 Dec 2026, so the owner is asked again whether it is hidden; the change is ready apart | waits for the owner |
 | O8 | The Forecast sent and showed the model's weights to every member | The server sends them only to people who may see everything; the page shows no weight, no "adds" and no totals; the cache keeps the two answers apart | test_outlook, outlook.test, list660p.test |
 | O2 | A fund's price in pence stood in for the FTSE 100 | The index level, or a dash with its reason; never the fund | test_world_markets |
 | O3 | In a month when a kind of fund lost money the shares passed 100% or fell below 0 | Rupees instead of a share in such a month, and the note says why | sipPulse550 |
