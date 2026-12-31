@@ -605,7 +605,7 @@ export function ListCards({ rows, first, listDay }: { rows: PresetRow[]; first: 
             <span className="fl-arc-k"><span><small>Close</small>{typeof r.price === "number" ? `₹${nf(r.price, 2)}` : MINUS}</span><span><small>Day</small>{pct(r.ret_1d)}</span>
               <span><small>Since added</small>{today ? "Added today" : pct(since)}{left && <small className="fl-lefton">{left}</small>}</span>
               {/* #660 P6: a list in the order of its Rank score shows that score on every card, or it looks unsorted beside the Prism scores */}
-              {typeof r.rank_score === "number" && <span><small>Rank score</small>{p1(r.rank_score)}</span>}</span>
+              {typeof r.rank_score === "number" && <span className="fl-rk"><small>Rank score</small>{p1(r.rank_score)}</span>}</span>
             {(st || lt) && <small className="fl-arc-l">Short term: {st ?? MINUS} · Long term: {lt ?? MINUS}</small>}
           </li>);
       })}</ol>

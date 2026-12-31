@@ -181,3 +181,6 @@ body:has(.sx-root) :is(.sp-eyebrow,.mfs-disc-k,.pfq-k){text-transform:none!impor
 .p1-root .p1-jl ul{padding-left:0;list-style:none;gap:8px}
 .p1-root .p1-jl li small{color:var(--muted);font-size:var(--fs-12)}
 .p1-root .p1-jl .p1-jlw{display:block;color:var(--muted);font-size:var(--fs-13);line-height:1.4}
+/* a full name in the "In and out most often" chip wraps on a phone; the card's Rank score stays on one line */
+.p1-root .p1ch-io .p1-chip{max-width:100%;height:auto;white-space:normal;text-align:left}
+.sx-root .fl-arc-k .fl-rk{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}
