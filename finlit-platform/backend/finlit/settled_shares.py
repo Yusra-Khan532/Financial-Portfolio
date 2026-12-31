@@ -76,18 +76,26 @@ ROWS: Dict[str, Settled] = {
                    link="https://nsearchives.nseindia.com/corporate/AARVEEDEN_02122026160830_Letter_of_Confirmation_signed.pdf"),
     # "the allotment of 96840000 Equity Shares ... 5 new for every 1 existing": 1,93,68,000 before, 11,62,08,000 after; bonus, record date 8 Dec. The filing
     # names the new shares only, the total is theirs and the ones they were given on. Shown in the lists: 408 Cr at 45.15
-    "CKKRETAIL": Settled(full=116208000, ex=date(2026, 12, 8), what="bonus", day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
+    "CKKRETAIL": Settled(top=52.27, full=116208000, ex=date(2026, 12, 8), what="bonus", day=date(2026, 12, 9), until=date(2027, 3, 31), price=45.15,
                          link="https://nsearchives.nseindia.com/corporate/CKKRETAIL_09122026125048_Outcome.pdf"),
     # Sobhagya Mercantile (BSE only): "has approved the allotment of 10,39,90,000 Equity Shares ... 10 for every 1 existing", record date 18 Dec: 1,03,99,000
     # before, 11,43,89,000 after. Read in a broker's copy of the filing of 21 Dec, not in the filing itself: BSE does not answer from here. Shown: 235 Cr
     "512014": Settled(top=226.35, full=114389000, ex=date(2026, 12, 18), what="bonus", day=date(2026, 12, 21), until=date(2027, 3, 31), price=226.35,
                       link="https://www.jmfinancialservices.in/market-news-and-insights/1755135"),
+    # Mitsu Chem Plast (moved to NSE on 25 Nov 2026): NumberOfFullyPaidUpEquityShares 13577956 in its shareholding pattern of 24 Nov, filed 1 Dec; no bonus or
+    # split. The provider's market value for the new symbol is an earlier day's (this count x 201.88, the price of early December). Shown: 274 Cr at 169.99
+    "MITSU": Settled(full=13577956, day=date(2026, 11, 24), until=date(2027, 3, 31), price=169.99,
+                     link="https://nsearchives.nseindia.com/corporate/xbrl/SHP_1762520_01122026120322_WEB.xml"),
     # Not settled, so nothing is shown. Mittal Life Style: 10 shares of Re 1 into 1 of Rs 10, record date 15 Dec, not traded since the 14th; its filing gives
     # the count after it once as 4,40,00,000 and, by the capital in the same line, as 4,44,00,000. Shown: 395 Cr, about ten times too much
     "MITTAL": Settled(full=None, day=date(2026, 7, 28), until=date(2027, 3, 31), link="https://nsearchives.nseindia.com/corporate/MITTAL_28072026170444_R_30_Outcome_Consolidation_signed.pdf"),
     # JOJO (BSE only): split Rs 5 to Re 1, record date 11 Dec, after a 1:1 bonus in October; no notice with the count after both found. Shown in the lists: 716 Cr
     "JOJO": Settled(full=None, day=date(2026, 11, 30), until=date(2027, 3, 31), link="https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=42f4409b-2024-4837-814f-887abb8e3ef8.pdf"),
 }
+
+
+# new shares for each old one, of a company whose accounts are still per share of before its bonus or split (the filings above); every other row: 1
+NEW_PER_OLD: Dict[str, float] = {"BOSCHLTD": 20, "CHOICEIN": 2, "SBCL": 3, "KAPSTON": 5, "VGL": 2.5, "CKKRETAIL": 6, "512014": 11}
 
 
 def _lakh(n: int) -> str:
@@ -113,6 +121,35 @@ def value(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tup
         return None, "checking", CHECKING
     words = f"{_lakh(r.full)} fully paid shares x the price (filing of {r.day.day} {r.day.strftime('%b %Y')})"
     return round(p * r.full / 1e7, 2), "filing", words + (f"; without {_lakh(r.partly)} partly paid rights shares." if r.partly else ".")
+
+
+def count(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Tuple[Optional[float], str]]:
+    """(crore shares, the words beside them) for a company with a row, (None, why) while it is being checked, None for every other company. The ONE
+    count to use beside the settled market value: the accounts' own (diluted) count is the one before the bonus or split. Pure."""
+    got = value(symbol, price, today)
+    if got is None:
+        return None
+    r = ROWS.get(str(symbol).upper())      # value() may answer for a listing without a row: no count then, only its words
+    return (r.full / 1e7 if r and r.full and got[1] == "filing" else None), got[2]
+
+
+def share_basis(symbol: Any, price: Any, today: Optional[date] = None) -> Optional[Dict[str, Any]]:
+    """What the Prism calculation is told (prism._report_body): the settled count in crore and the new shares per old one, or why there is none; None for
+    every other company. `mark` is kept in the report, so a stored one made on another count is found (prism._pending). `price` None: not known now, the
+    row's own price stands in, so a missing list price never turns a settled count into "checking". Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    if r is None:
+        return None
+    got = count(symbol, r.price if price is None else price, today)
+    if got is None or got[0] is None:
+        return {"checking": CHECKING, "mark": "checking"}
+    return {"sharesCr": got[0], "newPerOld": float(NEW_PER_OLD.get(str(symbol).upper(), 1)), "mark": str(r.full)}
+
+
+def marks(symbol: Any) -> Tuple[str, ...]:
+    """The marks a stored Prism report of this company may carry (share_basis): "" for a company without a row. Pure."""
+    r = ROWS.get(str(symbol or "").upper())
+    return ("",) if r is None else (("checking",) if r.full is None else (str(r.full), "checking"))
 
 
 NEW_COUNT = 0.03         # the accounts' count within 3% of the row's: they are on the new shares
@@ -158,6 +195,13 @@ def high_words(symbol: Any, act: str) -> str:
 YIELD_OUT = "The dividend yield is not shown: the dividends were paid on the shares before the {}."
 
 
+def no_dividend(entry: Any) -> bool:
+    """A yield of exactly 0: no dividend in the last 12 months, true on any share count, so it stays (28 Dec 2026: four companies that paid none said
+    their dividends "were paid on the shares before" the bonus). `entry`: the figure, or a ratio view's {"value": ...}. Pure."""
+    v = entry.get("value") if isinstance(entry, dict) else entry
+    return v is not None and v == 0
+
+
 def on_financials(fin: Dict[str, Any], symbol: Any) -> None:
     """The words beside earnings per share, on the accounts of a company they concern, and `perShareOld`, which is what a reader asks (never the words)."""
     act = per_share_old(symbol, accounts_count(fin))
@@ -200,17 +244,17 @@ def on_summary(summary: Dict[str, Any], symbol: Any, today: Optional[date] = Non
             m["value"] = cap
     prof = summary.get("profile") if isinstance(summary.get("profile"), dict) else {}
     words = per_share_old(symbol, prof.get("accountsShares"))
-    prof.pop("perShareNote", None)
+    taken = bool(prof.pop("perShareNote", None))        # the build took a high off (snapshot.build), or it happens here; never said when there was none
     if not high_fits(symbol, q.get("high52"), q.get("price")):
-        q["high52"] = None
+        q["high52"], taken = None, True
     year = summary.get("range52") if isinstance(summary.get("range52"), dict) else None
-    if year and (not high_fits(symbol, year.get("high"), q.get("price")) or (words and not q.get("high52"))):
-        year["high"] = None
+    if year and not high_fits(symbol, year.get("high"), q.get("price")):
+        year["high"], taken = None, True
     if words:
-        if not (year or q).get("high" if year else "high52"):
+        if taken and not (year or q).get("high" if year else "high52"):
             prof["perShareNote"] = high_words(symbol, words)
         for m in summary.get("keyMetrics") or []:
-            if isinstance(m, dict) and m.get("key") == "dividend_yield":
+            if isinstance(m, dict) and m.get("key") == "dividend_yield" and not no_dividend(m):
                 m["value"] = None
     return True
 
@@ -222,7 +266,7 @@ def on_ratios(view: Dict[str, Any], symbol: Any, price: Any, today: Optional[dat
     if got is None:
         return
     words_ = per_share_old(symbol, count)
-    if words_:
+    if words_ and not no_dividend((view.get("latest") or {}).get("dividend_yield")):
         view.setdefault("latest", {}).pop("dividend_yield", None)
         view.setdefault("blanks", {})["dividend_yield"] = YIELD_OUT.format(words_)
     cap, _, words = got
@@ -256,7 +300,7 @@ def on_parts(profile: Dict[str, Any], quote: Dict[str, Any], ratios: Dict[str, A
             if latest.get(k) is not None:
                 latest[k], blanks[k] = None, REWORK
     act = per_share_old(symbol, profile.get("accountsShares"))
-    if act:
+    if act and not no_dividend(latest.get("dividend_yield")):
         latest["dividend_yield"], blanks["dividend_yield"] = None, YIELD_OUT.format(act)
     ratios.update(latest=latest, blanks=blanks)
     return act
@@ -304,7 +348,7 @@ def guard_body(section: str, body: bytes, etag: str, symbol: Any, summary: Optio
         elif source == "checking":
             on_ratios(new, symbol, price, today)
         words_ = per_share_old(symbol, (summ.get("profile") or {}).get("accountsShares"))
-        if words_:
+        if words_ and not no_dividend(latest.get("dividend_yield")):
             latest.pop("dividend_yield", None)
             new.setdefault("blanks", {})["dividend_yield"] = YIELD_OUT.format(words_)
     if new == old:

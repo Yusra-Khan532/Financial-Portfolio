@@ -31,7 +31,7 @@ def company_multiples(inputs):
     return {"pe": pe, "pb": pb}
 
 
-def generate_report(get, symbol, name, statement_type, report_id, created_at, dashboard_load=None, observations=None, fallback_benchmarks=None):
+def generate_report(get, symbol, name, statement_type, report_id, created_at, dashboard_load=None, observations=None, fallback_benchmarks=None, share_basis=None):
     now = datetime.now(timezone.utc)
     sourcing = {}
     requested_basis = statement_type
@@ -39,7 +39,7 @@ def generate_report(get, symbol, name, statement_type, report_id, created_at, da
         raw, sources, statement_type, sourcing = dashboard_load(symbol, statement_type, now)
     else:
         raw, sources = fetch_inputs(get, symbol, statement_type, now)
-    inputs, group, profile, meta, warnings, trends = adapt_inputs(raw, symbol, now.date(), statement_type)
+    inputs, group, profile, meta, warnings, trends = adapt_inputs(raw, symbol, now.date(), statement_type, share_basis)
     meta['dashboardSources'] = sourcing
     meta['requestedStatementType'] = requested_basis
     meta['dataRecovery'] = sourcing.get('notes', [])

@@ -114,12 +114,12 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     if mixed:
         given, held = market.own_share_quote(held, history)
     held = capmove.with_notice(held, notices)       # task #935: how long a market value stays held back depends on the company's notices
-    live, quote_from = market.newest_quote(given, held, history)
-    if mixed and quote_from == "candle":
+    live, quote_from = market.newest_quote(given, held, history, bundle.get("officialClose"))
+    if mixed and quote_from in ("candle", "close"):
         live = {**live, "ownShare": True}
     live = capmove.with_notice(live, notices)
     if quote_from:
-        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
+        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, {"held": "stored report's", "close": "exchange's official close"}.get(quote_from, "last candle's"))
     # task #935: a share count settled from the company's filing replaces the provider's, in the held quote too; the profile's figure rests on the same count
     settled = settled_shares.covers(symbol)
     if settled:
@@ -149,7 +149,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     dividend_yield = returns.dividend_yield_ttm(actions, price, as_of)
     accounts_count = settled_shares.accounts_count({"quarterly": {"pl": pl_q}, "yearly": {"pl": pl}}) if settled else None
     old_share = settled_shares.per_share_old(symbol, accounts_count)      # task #935: the accounts are still per share of before a bonus or split
-    if old_share:
+    if old_share and dividend_yield:
         dividend_yield = None
     trailing = returns.trailing_returns(history, actions)
     holding = ownership.shareholding(bundle.get("shareholding"))
@@ -309,7 +309,10 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "low": live.get("low52") or (min(one_year["c"]) if one_year["c"] and not year_cut else None),
     }
 
-    if old_share and not live.get("high52"):        # the provider's high does not fit today's shares (settled_shares.high_fits took it off)
+    # task #942: the provider sent a high (or the stored quote had one) and settled_shares.high_fits took it off, or the closes' own does not fit. A provider
+    # that sends none at all leaves the year's high of the stored closes, with no words
+    sent = market.to_number(((bundle.get("quote") or {}).get(symbol) or {}).get("high52")) if isinstance(bundle.get("quote"), dict) else None
+    if old_share and not live.get("high52") and (sent or not settled_shares.high_fits(symbol, range52["high"], live.get("price"))):
         range52["high"] = None
         prof["perShareNote"] = settled_shares.high_words(symbol, old_share)
 

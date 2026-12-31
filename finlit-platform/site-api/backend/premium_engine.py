@@ -606,6 +606,11 @@ def score_company(d, group):
                 for metric, weight in effective_weights["valuation"].items()
             }
             fallbacks["ROE"] = "PB_VS_INDUSTRY"
+    unsettled = d.get("share_count_unsettled")
+    if unsettled:      # task #935: no share count to set today's price against. The part is left out as not supplied, by the rule every such input follows
+        for metric in effective_weights["valuation"]:
+            statuses[metric], values[metric], details[metric] = "L", None, {"note": unsettled}
+        fallbacks = {metric: slot for metric, slot in fallbacks.items() if metric not in effective_weights["valuation"]}
     parts, coverage, rows = {}, {}, []
     for part, weights in effective_weights.items():
         base = sum(w for metric, w in weights.items() if statuses.get(metric) != "N")
@@ -671,6 +676,7 @@ def score_company(d, group):
     if filled: alerts.append("Filled using the supplied group snapshot: " + ", ".join(filled) + ".")
     if statuses.get("PLEDGE") == "L": alerts.append("Promoter pledge is unknown; excluded from the Risk score and counted as missing in confidence.")
     if values.get("PLEDGE") is not None and values["PLEDGE"] >= PLEDGE_ALERT: alerts.append(f"Promoter pledged shares are at least {PLEDGE_ALERT:g}%.")
+    if unsettled: alerts.append("Valuation is not scored. " + unsettled)
     if loss: alerts.append("Trailing EPS is zero or negative.")
     if negative_nw: alerts.append("Net worth is zero or negative.")
     if details.get("FINANCIAL_LEVERAGE",{}).get("invalid"):
@@ -684,7 +690,7 @@ def score_company(d, group):
         if len(series) >= 6 and all(num(series[i]) is not None for i in (-1, -2, -5, -6)) and series[-1] <= series[-5] and series[-2] <= series[-6]:
             alerts.append(f"{metric} did not beat last year in either of the latest two quarters; the growth run is broken.")
     best_part = max(parts, key=lambda p: PART_WEIGHTS[p] * (parts[p] or 0))
-    worst_part = max(parts, key=lambda p: PART_WEIGHTS[p] * (100 - (parts[p] or 0)))
+    worst_part = max([p for p in parts if parts[p] is not None] if unsettled else parts, key=lambda p: PART_WEIGHTS[p] * (100 - (parts[p] or 0)))
     reasons = not_rated_reasons(d, confidence, enough, sales_q) if status == "NOT RATED" else []
     headline = ("Not rated: " + reasons[0]["text"] if reasons else "Not rated: insufficient verified inputs or unresolved data integrity issues.") if status == "NOT RATED" else f"{rating.title()} assessment: {best_part.title()} contributes most to the score; {worst_part.title()} accounts for the largest shortfall."
     return {"modelVersion": MODEL_VERSION, "baselineVersion": BASELINE_VERSION, "fillVersion": FILL_VERSION,

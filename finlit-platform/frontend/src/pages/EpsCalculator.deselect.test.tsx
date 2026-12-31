@@ -11,7 +11,7 @@ vi.mock("../components/SearchFilters", () => ({
   SearchFilters: () => null, FilterNote: () => null,
   useIndexFilter: () => ({ idx: { data: {} }, search: (q: string) => (q ? [["RELIANCE", "Reliance Industries Ltd"]] : []), facets: [], filter: {}, setFilter: () => {}, count: 0, on: false, hidden: () => 0 }),
 }));
-const SUMMARY = { meta: { symbol: "RELIANCE", statement: "consolidated" }, profile: { name: "Reliance Industries Ltd" }, quote: { price: 1339.6, asOf: "2026-11-13" } };
+const SUMMARY: { meta: object; profile: Record<string, unknown>; quote: { price: number; asOf: string } } = { meta: { symbol: "RELIANCE", statement: "consolidated" }, profile: { name: "Reliance Industries Ltd" }, quote: { price: 1339.6, asOf: "2026-11-13" } };
 const FIN = { meta: { symbol: "RELIANCE" }, yearly: { pl: { periods: ["FY26"], periodEnds: ["2026-03-31"], rows: { net_profit: [80775], diluted_shares_cr: [1353.2], eps: [59.69] } } } };
 vi.mock("../lib/api", async (orig) => ({
   ...(await orig<typeof import("../lib/api")>()),
@@ -52,5 +52,23 @@ describe("P/E, EPS & PEG calculator (#156)", () => {
     expect([val("np"), val("px")]).toEqual(["100", "300"]);                                     // back to the starting example
     expect(val("g")).toBe("15");                                                                // the scenario stays
     expect(document.activeElement).toBe(search);                                                // ready for the next company
+  });
+  const choose = async () => {
+    open();
+    fireEvent.change(screen.getByPlaceholderText("Company name or NSE symbol"), { target: { value: "Reliance" } });
+    fireEvent.click(screen.getByRole("button", { name: /Reliance Industries Ltd/ }));
+    await waitFor(() => expect(val("np")).toBe("80775"));
+  };
+  it("#935: a share count settled from a filing is used in place of the accounts' count from before the bonus", async () => {
+    SUMMARY.profile = { ...SUMMARY.profile, marketCapSource: "filing", marketCapCr: 13396000 / 1000, marketCapNote: "10,00,00,000 fully paid shares x the price." };
+    await choose();
+    expect(document.querySelector<HTMLInputElement>("#eps-sh, #eps-ds")!.value).toBe("10");       // 13,396 / 1,339.6, not 1353.2
+    expect(document.body.textContent).toContain("10,00,00,000 fully paid shares x the price.");
+  });
+  it("#935: while the count is being checked no share count is filled in, and the reason is shown", async () => {
+    SUMMARY.profile = { ...SUMMARY.profile, marketCapSource: "checking", marketCapCr: null, marketCapNote: "Not available, being checked." };
+    await choose();
+    expect(document.querySelector<HTMLInputElement>("#eps-sh, #eps-ds")!.value).toBe("");
+    expect(document.body.textContent).toContain("Not available, being checked.");
   });
 });

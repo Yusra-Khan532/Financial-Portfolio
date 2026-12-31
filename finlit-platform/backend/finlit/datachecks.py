@@ -55,6 +55,8 @@ from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from . import settled_shares
+
 log = logging.getLogger("finlit.datachecks")
 
 META_LAST = "datachecks:last"
@@ -70,7 +72,8 @@ LASTMOD_STALE_DAYS = 7
 NAV_GAP_DAYS = 4         # the page's NAV date may lead the stored history by a weekend and a holiday, no more
 LEVELS = ("green", "amber", "red")
 SHARE_BUDGET_S = 180.0    # check 4 starts no new batch of companies after this long, nor after the run's own limit
-LABELS = {"sources": "Twenty companies against a second source", "actions": "Splits and bonuses end to end", "dates": "Last-updated dates agree"}
+LABELS = {"sources": "Twenty companies against a second source", "actions": "Splits and bonuses end to end", "dates": "Last-updated dates agree",
+          "closes": "Official closes, NSE against BSE"}
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
@@ -135,6 +138,15 @@ def latest_shares_cr(financials: Dict[str, Any]) -> Optional[float]:
     return None
 
 
+def shares_of(sym: str, close: Optional[float], financials: Dict[str, Any]) -> Dict[str, Any]:
+    """The count check 1 multiplies the exchange close by, and where it is from. Task #935: a count settled from the company's filing (none while it is
+    being checked) goes before the annual accounts, which keep the count from before the bonus or split. Pure."""
+    settled = settled_shares.count(sym, close)
+    if settled:
+        return {"shares_cr": settled[0], "shares_from": "the company's filing"}
+    return {"shares_cr": latest_shares_cr(financials), "shares_from": "the annual accounts"}
+
+
 # ---------------------------------------------------------------- check 1: second source
 
 def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[str]]:
@@ -159,8 +171,8 @@ def check_sources(sym: str, v: Dict[str, Any], upstox: Optional[Dict[str, Any]])
         implied = ex["close"] * shares
         d = diff(mcap, implied)
         if d is not None and d > MCAP_TOL:
-            out.append(finding("sources", sym, "marketCap", "amber", f"{sym} market cap: FinLit ₹{mcap:,.0f} Cr, the exchange close times the annual accounts' "
-                               f"{shares:,.2f} crore shares ₹{implied:,.0f} Cr, {d * 100:.1f}% apart (tolerance {MCAP_TOL * 100:.0f}%)", mcap, round(implied, 2), d))
+            out.append(finding("sources", sym, "marketCap", "amber", f"{sym} market cap: FinLit ₹{mcap:,.0f} Cr, the exchange close times the {shares:,.2f} crore shares of "
+                               f"{v.get('shares_from') or 'the annual accounts'} ₹{implied:,.0f} Cr, {d * 100:.1f}% apart (tolerance {MCAP_TOL * 100:.0f}%)", mcap, round(implied, 2), d))
     elif ex:
         skipped.append(f"{sym} market cap: " + ("FinLit shows no market cap" if not mcap else "no share count in the annual accounts"))
     q = v.get("quarter")
@@ -386,7 +398,7 @@ async def company_view(conn, sym: str) -> Dict[str, Any]:
     fy = (((fin or {}).get("yearly") or {}).get("pl") or {}).get("periods") or []
     return {"summary": summ or {}, "summary_at": summ_at, "exchange": {"day": ex["day"], "close": float(ex["close"]), "exch": ex["exch"]} if ex else None,
             "stored_close_on": _f(stored_on), "newest_close_day": newest, "close_day_at_build": at_build,
-            "market_cap": _f(lq["market_cap"]) if lq else None, "shares_cr": latest_shares_cr(fin or {}), "quarter": latest_quarter(fin or {}),
+            "market_cap": _f(lq["market_cap"]) if lq else None, **shares_of(sym, float(ex["close"]) if ex else None, fin or {}), "quarter": latest_quarter(fin or {}),
             "financials_fy": fy[-1] if fy else None, "lastmod": lastmod}
 
 
@@ -560,6 +572,7 @@ async def run(store: Any, upstox: Any = None, day: Optional[date] = None, budget
         kinds = Counter(x.rsplit("x from ", 1)[1] for x in act_how)
         checks[1]["message"] += "; sizes known from " + ", ".join(f"{k} ({n})" for k, n in kinds.most_common())
     checks.append(await _share_counts(store, today, min(SHARE_BUDGET_S, max(0.0, budget_s - (time.monotonic() - t0)))))
+    checks.append(await _closes_apart(store))
     result = {"at": now.isoformat(), "date": seed, "level": overall(checks), "checks": checks, "stoppedAtLimit": stopped,
               "secondSource": "Upstox quarterly results" if upstox is not None and getattr(upstox, "enabled", False) else None,
               "seconds": round(time.monotonic() - t0, 1), "readOnly": True}
@@ -583,6 +596,31 @@ async def _name_last_trades(store: Any, findings: List[Dict[str, Any]]) -> None:
             explain_closes([f for f in closes if f["day"] == d], await asyncio.wait_for(eod_bhav.last_trades(date.fromisoformat(d)), 60), codes)
     except Exception:   # noqa: BLE001
         log.exception("the closes that differ were not explained")
+
+
+def closes_apart(note: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Check 5 (task #942), from what the end-of-day files said (eod_bhav.APART_KEY): the companies whose official closes at NSE and BSE differ by over 5%.
+    Over 25% a person looks: a wrong code would show another company's price, and the page keeps the price it held. Pure."""
+    rows = (note or {}).get("rows") or []
+    found = []
+    for sym, nse, bse, nv, bv in rows:
+        d = bse / nse - 1
+        found.append(finding("closes", sym, "close", "amber" if abs(d) > 0.25 else "green", f"{sym} close on {note['day']}: NSE ₹{nse:,.2f} ({nv or 0:,} shares traded), "       # type: ignore[index]
+                             f"BSE ₹{bse:,.2f} ({bv or 0:,}), {d * 100:+.1f}%. FinLit shows NSE's.", nse, bse, d))
+    wide = sum(f["level"] == "amber" for f in found)
+    msg = "no end-of-day file of both exchanges in the last days" if note is None else f"{len(rows)} companies' closes differ by over 5% between NSE and BSE on {note['day']}, {wide} by over 25%"
+    return {"key": "closes", "label": LABELS["closes"], "level": "amber" if wide or note is None else "green", "checked": len(rows), "bad": wide, "message": msg,
+            "findings": found[:40], "notChecked": [], "examples": [f["message"] for f in found[:3]]}
+
+
+async def _closes_apart(store: Any) -> Dict[str, Any]:
+    from .eod_bhav import APART_KEY
+    try:
+        raw = await store.redis.get(APART_KEY)
+        return closes_apart(json.loads(raw) if raw else None)
+    except Exception:
+        log.exception("the closes of the two exchanges could not be compared")
+        return closes_apart(None)
 
 
 async def _share_counts(store: Any, today: date, budget_s: float) -> Dict[str, Any]:

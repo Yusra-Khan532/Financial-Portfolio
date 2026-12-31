@@ -261,6 +261,10 @@ async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
         await candles.apply(store, bundle, symbol)
     except Exception:
         log.exception("exchange candles skipped for %s", symbol)
+    from . import officialclose
+    close = (await officialclose.load_safe(store, [symbol.upper()])).get(symbol.upper())      # task #942: the close of the day the quote is of
+    if close:
+        bundle["officialClose"] = close
 
 
 # 26 Dec 2026 (task #938): where one company's build spends its time, kept in its ingest_runs row (errors.timing): fetchMs (the provider parts),
@@ -697,8 +701,11 @@ def prune_keep(env) -> int:
 
 
 async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[List[Tuple[str, str]]] = None, dhan_client=None,
-                         budget_s: Optional[float] = None) -> int:
+                         budget_s: Optional[float] = None, closes_only: bool = False) -> int:
     """Patch the live quote into each summary without re-fetching fundamentals.
+
+    Task #942: once the exchange has published the day's official closes (officialclose.py), a company's close takes the place of its last trade or
+    midday price. `closes_only`: only that, for the run after the files are stored: no Dhan and no provider call.
 
     With Dhan set up, every matched company's quote comes from a few batch calls (1,000 companies each); a company Dhan does not match,
     does not answer for, or answers implausibly for (previous close more than 25% from the price held) is asked of FinEdge as before.
@@ -730,9 +737,11 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
 
     from .store import mixed_shares
     mixed = await mixed_shares(store)      # task #936: shares the provider's quote can mistake for the company's other share
+    from . import officialclose
+    closes = await officialclose.load_safe(store, [s.upper() for s, _ in items] if closes_only else None)
     t0 = time.monotonic()
     shared = False               # 29 Dec 2026: this run's prices came from the API's live price round (livequote), not from its own Dhan calls
-    if dhan_client is not None and dhan_client.configured and items:
+    if dhan_client is not None and dhan_client.configured and items and not closes_only:
         from . import dhan, livequote, quotes_live
         syms = sorted({s for s, _ in items})
         # 29 Dec 2026 (for #899): in market hours the API's live price round (quotes_live) shares every company's price each minute. A round shared within
@@ -792,37 +801,50 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
                     live["high52"] = live["high"]
                 if old.get("low52") and live.get("low") and live["low"] < old["low52"]:
                     live["low52"] = live["low"]
-        if live is None:
-            if symbol in mixed:             # the price held stays, with its own time
-                return
+        if live is None and symbol not in mixed and not closes_only:      # a mixed share: the price held stays, with its own time
             try:
                 live = market.quote(await client.get("/quote", {"symbol": symbol}, timeout=5), symbol)
             except FinEdgeError:
-                return
-            if old.get("price") and not fallback_not_older(live.get("asOf"), old.get("asOf")):
+                live = None
+            if live is not None and old.get("price") and not fallback_not_older(live.get("asOf"), old.get("asOf")):
                 # for #899 (21 Dec 2026): after FinEdge ends the fallback may be FinLit's frozen copy or an old platform snapshot, a real-looking
                 # but older price; it is never written over the price held (stale with its own time is right, an older price is wrong)
                 log.warning("quote fallback for %s is not newer than the price held (%s vs %s); kept", symbol, live.get("asOf"), old.get("asOf"))
-                return
-            live = market.newest_count(live, live, old)
-            caps = {k: live[k] for k in capmove.CAP_KEYS if live.get(k) is not None}
-            if old.get("actionDays"):
-                caps.setdefault("actionDays", old["actionDays"])
+                live = None
+            if live is not None:
+                live = market.newest_count(live, live, old)
+                caps = {k: live[k] for k in capmove.CAP_KEYS if live.get(k) is not None}
+                if old.get("actionDays"):
+                    caps.setdefault("actionDays", old["actionDays"])
             # task #935: a fallback without a market value moves the held one, never leaves it beside a new price
-        if not live.get("price"):
+        close = closes.get(symbol)
+        if officialclose.takes(close, old) and (not (live or {}).get("price") or officialclose.takes(close, live)):      # task #942
+            if (live or {}).get("price"):         # the count that came with the last trade stays: the value moves on from there
+                caps = capmove.moved({**(live or {}), **caps}, close["price"], close["asOf"])       # type: ignore[index]
+                live = dict(close)       # type: ignore[arg-type]
+            else:
+                was = market.first_own(old) if symbol in mixed and not old.get("ownShare") else old
+                caps, live = capmove.moved(was, close["price"], close["asOf"]), dict(close)       # type: ignore[index,arg-type]
+            if symbol in mixed:
+                live["ownShare"] = True
+        if live is None or not live.get("price"):
             return
+        if live.get("official") is None and old.get("official") and officialclose.day_of(live.get("asOf")) == officialclose.day_of(old.get("asOf")):
+            return                                # a last trade of the day whose official close is held: the close stays
         nonlocal priced_n
         priced_n += 1
         d = _trade_day(live.get("asOf"))
         if d:
             trade_days[d] = trade_days.get(d, 0) + 1
-        if old.get("price") == live["price"]:   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
+        if old.get("price") == live["price"] and old.get("official") == live.get("official"):   # unchanged price: nothing to rewrite (the trade time alone is not worth a write)
             return
         summary["quote"] = capmove.lay({**old, **{k: v for k, v in live.items() if v is not None}}, caps)
         if live.get("changePct") is None:   # a closing price comes without a day's change: never the change of an earlier price beside it
             from .livequote import keep_change
             keep_change(summary["quote"], old, live)
         summary["quote"].pop("changeNote", None)
+        if not live.get("official"):
+            summary["quote"].pop("official", None)
         capmove.day_change(summary["quote"])       # task #935: no change over a bonus or split
         one_market_cap(summary)   # one market cap on the page: the profile card and the "Today" key metric follow the quote
         for k in ("upperCircuit", "lowerCircuit"):   # a price band belongs to the quote it came with: never an older day's band beside a newer price
@@ -3829,11 +3851,20 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 else:      # 27 Nov 2026: the previous weekday too, when its files are missing (an evening the job missed), then today's in its hours
                     runs = await eod_bhav.catch_up(store)
                 res = {"days": runs, "written": sum(r.get("written", 0) for r in runs)}
+                from . import officialclose
+                if res["written"]:      # task #942: the pages show the close as soon as it is stored; a failure here leaves the closes stored and the prices as they were
+                    try:
+                        res["shared"] = await officialclose.share(store)
+                    except Exception as exc:
+                        log.exception("the official closes were stored but not shared with the pages")
+                        res.setdefault("shared", {})["error"] = type(exc).__name__
                 print(res)
                 failed = [f"{r['day']} {x}" for r in runs for x in ("NSE", "BSE") if (r.get(x) or {}).get("status") == "failed"]
                 # a file not published yet is the normal evening wait (the job asks again in 10 minutes; the "Closing prices" freshness line says when it is
                 # late); a refusal or a broken file is a fault: recorded partial, so the supervisor shows it degraded and the admins are told
                 await record_run(store, args.cmd, {"status": "partial" if failed else "ok", **({"why": f"{', '.join(failed)} file failed"} if failed else {}), **res})
+                if res["written"] or await officialclose.unfinished(store):      # task #942, after the files are loaded and the run is recorded: nothing here can fail the job
+                    print({"reports": await officialclose.lay_on_reports(store)})
                 if failed:
                     log.warning("refresh-eod: %s", res)
                     return PARTIAL_EXIT

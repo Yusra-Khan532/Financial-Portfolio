@@ -25,8 +25,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 log = logging.getLogger(__name__)
 
 KEY = "live:quote"
-KEEP_S = 36 * 3600            # a day and a half: past a weekend's first morning the next run has written again
-FIELDS = ("price", "change", "changePct", "previousClose", "open", "high", "low", "volume", "upperCircuit", "lowerCircuit", "asOf")
+KEEP_S = 5 * 86400            # task #942: the official closes stay over a weekend with a holiday; an older price never replaces a newer one, so nothing old comes back
+FIELDS = ("price", "change", "changePct", "previousClose", "open", "high", "low", "volume", "upperCircuit", "lowerCircuit", "asOf", "official")
 NEWEST_KEY = "live:quote:newest"   # 28 Dec 2026: the newest trade time any shared quote holds (freshness judges the live price by it in market hours)
 AHEAD_S = 60                  # a trade time more than this ahead of now is a bad stamp: never noted, and a held one reads as none (the coordinator)
 
@@ -50,6 +50,12 @@ def newer(new: Optional[dict], old: Optional[dict]) -> bool:
         return False
     if not old or not old.get("price"):
         return True
+    from . import officialclose
+    if new.get("official"):                 # task #942: the exchange's close of a day takes the place of any price of that day, whatever its clock time ...
+        return officialclose.takes(new, old)
+    if old.get("official"):                 # ... and gives way to a later day's price only
+        a_, b_ = officialclose.day_of(new.get("asOf")), officialclose.day_of(old.get("asOf"))
+        return bool(a_ and b_ and a_ > b_)
     a, b = _when(new), _when(old)
     if b is None:
         return True
@@ -160,6 +166,8 @@ def overlay(base: Optional[dict], live: Optional[dict]) -> Optional[dict]:
     if not live or not newer(live, base) or not plausible(live, base):
         return None
     q = {**base, **{k: v for k, v in live.items() if v is not None}}
+    if not live.get("official"):
+        q.pop("official", None)
     if live.get("changePct") is None:   # task #616 rework: a latest price with no day's change (Dhan after the close) keeps a consistent change
         keep_change(q, base, live)
     from . import capmove
@@ -189,7 +197,7 @@ def keep_change(q: dict, base: dict, live: dict) -> None:
     """The latest quote came without a day's change (Dhan after the close sends the day's close as its previous close). With the held quote from the
     same trading day, its previous close still holds, so the change is worked out from it against the latest price. Otherwise the held change
     belongs to another day, so no change, previous close or change in rupees is shown beside the newer price: a dash, never another day's move."""
-    prev = base.get("previousClose")
+    prev = None if live.get("official") else base.get("previousClose")       # task #942: the held one may be the other exchange's
     if prev and float(prev) > 0 and base.get("asOf") and _ist_day(base.get("asOf")) == _ist_day(live.get("asOf")):
         q["previousClose"] = prev
         q["change"] = round(float(live["price"]) - float(prev), 2)

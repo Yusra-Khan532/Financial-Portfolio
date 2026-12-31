@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import logging
 import zipfile
 from datetime import date, datetime, timedelta, timezone
@@ -158,6 +159,7 @@ async def load(store, day: date, get: Optional[Getter] = None, only: Optional[Li
     if get is None:
         get, closer = make_getter()
     out: Dict[str, Any] = {"day": day.isoformat(), "written": 0}
+    files: Dict[str, Dict[str, dict]] = {}
     try:
         async with store.pool.acquire() as conn:
             comps = [dict(r) for r in await conn.fetch("SELECT symbol, nse_code, bse_code FROM companies WHERE nse_code <> '' OR bse_code <> ''")]
@@ -180,6 +182,7 @@ async def load(store, day: date, get: Optional[Getter] = None, only: Optional[Li
             except Exception as exc:      # noqa: BLE001
                 out[exch] = {"status": "not out yet" if isinstance(exc, ValueError) else "failed", "why": str(exc)[:200]}
                 continue
+            files[exch] = rows
             if exch == "NSE":
                 pick = [(c["symbol"], rows[c["nse_code"].upper()]) for c in comps if c["nse_code"] and c["nse_code"].upper() in rows]
             else:   # BSE only for a company with no NSE code (the candles job's rule: NSE first, BSE only where there is no NSE row)
@@ -203,10 +206,32 @@ async def load(store, day: date, get: Optional[Getter] = None, only: Optional[Li
                 await store.redis.set(DONE_KEY.format(day=day.isoformat(), exch=exch), len(pick), ex=DONE_TTL)
             except Exception:             # noqa: BLE001 - the probe then asks once more; the closes are stored all the same
                 log.warning("end-of-day %s %s loaded but not marked done", exch, day)
+        if len(files) == 2:
+            out["apart"] = await _note_apart(store, day, comps, files)
     finally:
         if closer is not None:
             await closer()
     return out
+
+
+APART = 0.05                # the two exchanges' closes of one share this far apart are worth a look
+APART_KEY = "eod:apart"      # {"day", "rows": [[symbol, NSE close, BSE close, NSE shares traded, BSE shares traded]]}, the widest first (datachecks reads it)
+
+
+async def _note_apart(store, day: date, comps: List[dict], files: Dict[str, Dict[str, dict]]) -> int:
+    """Task #942: the companies whose two official closes differ by more than APART, for the nightly data checks: a wrong code, or a share that hardly trades
+    on one exchange. Returns how many."""
+    rows = []
+    for c in comps:
+        n, b = files["NSE"].get((c["nse_code"] or "").upper()), files["BSE"].get(c["bse_code"] or "")
+        if n and b and abs(b["close"] / n["close"] - 1) > APART:
+            rows.append([c["symbol"], n["close"], b["close"], n["volume"], b["volume"]])
+    rows.sort(key=lambda r: -abs(r[2] / r[1] - 1))
+    try:
+        await store.redis.set(APART_KEY, json.dumps({"day": day.isoformat(), "rows": rows[:100]}), ex=DONE_TTL)
+    except Exception:             # noqa: BLE001 - a note for a person, never the closes themselves
+        log.warning("the closes that differ between the exchanges were not noted")
+    return len(rows)
 
 
 def _closed(d: date) -> bool:

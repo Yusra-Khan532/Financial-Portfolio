@@ -27,6 +27,7 @@ import logging
 from datetime import date, datetime, time as dtime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from .. import settled_shares
 from .schedule import IST, expected_session, fmt_ist, ist, market_open
 
 log = logging.getLogger("finlit.jobs.canary")
@@ -224,8 +225,9 @@ async def reference_view(conn: Any, symbol: str) -> Optional[Dict[str, Any]]:
     if c is None or c["close"] is None:
         return None
     fin = await conn.fetchval("SELECT body FROM snapshots WHERE symbol = $1 AND section = 'financials' ORDER BY (statement = 'consolidated') DESC LIMIT 1", symbol)
-    sh = shares_cr(fin)
     close = float(c["close"])
+    settled = settled_shares.count(symbol, close)      # task #935: a count settled from a filing; the accounts keep the one before the bonus or split
+    sh = settled[0] if settled else shares_cr(fin)
     return {"price": close, "marketCapCr": round(close * sh, 2) if sh else None, "asOf": datetime.combine(c["day"], SESSION_END, IST).isoformat(),
             "exch": c["exch"]}
 
