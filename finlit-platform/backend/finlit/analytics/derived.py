@@ -56,7 +56,7 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
         "liabilities_to_assets": None if lender else _latest_ratio(bs, "total_liabilities", "total_assets"),
         "sales_growth_latest": _growth(ratio_revenue(revenue)),   # task #789: none when this year's revenue is negative (the base already needed > 0)
         "profit_growth_latest": _growth(profit),
-        "growth_basis": None,
+        "growth_from_quarters": [],
         "market_cap": market_cap_cr,
         "dividend_yield": dividend_yield,
     }
@@ -72,13 +72,13 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
         qrev, qprofit = [], []
     if out["sales_growth_latest"] is None and len(qrev) >= 5 and qrev[-1] is not None and qrev[-5] is not None and qrev[-5] > 0:
         out["sales_growth_latest"] = round((qrev[-1] / qrev[-5] - 1) * 100, 2)
-        out["growth_basis"] = "quarter"
+        out["growth_from_quarters"].append("sales_growth_latest")
     if out["profit_growth_latest"] is None and len(qprofit) >= 5 and qprofit[-1] is not None and qprofit[-5] is not None and qprofit[-5] > 0:
         out["profit_growth_latest"] = round((qprofit[-1] / qprofit[-5] - 1) * 100, 2)
-        out["growth_basis"] = "quarter"
+        out["growth_from_quarters"].append("profit_growth_latest")
     if _growth(ratio_revenue(revenue)) is None and out["sales_growth_latest"] is not None and qrev and no_ratio(qrev[-1]):   # from the quarters
         out["sales_growth_latest"] = None   # task #789, #940: the latest quarter's revenue is negative or zero: no growth from it (its base already had to be > 0)
-    out = {k: v for k, v in out.items() if k != "growth_basis" or v}
+    out = {k: v for k, v in out.items() if k != "growth_from_quarters" or v}
 
     # Cash conversion: align the latest year that has both CFO and PAT.
     cfo = dict(zip((cf or {}).get("periods", []), (cf or {}).get("rows", {}).get("operating") or []))

@@ -181,7 +181,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         prof["marketCapNote"] = capmove.count_note(live)
     lender = statements.is_bank(pl_rows)
     computed = derived.compute(statements.calc_view(pl), bs, cf, first_pass["latest"], bundle.get("basic"), market_cap, dividend_yield, lender, statements.calc_view(pl_q))
-    growth_from_quarter = computed.pop("growth_basis", None) == "quarter"
+    from_quarters = computed.pop("growth_from_quarters", None) or []
     # FinEdge's own P/E, P/B, P/S and P/FCF (its daily price-ratio file, as sent) win; ours are only a labelled fallback for a ratio it sent none for.
     provider_val = ratios.price_ratio_latest(bundle.get("daily_price_ratios"))
     provider_asof = parse_date(provider_val.pop("asOf", None))
@@ -204,8 +204,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         "revenue_cagr_3y": "3Y", "revenue_cagr_5y": "5Y",
         "sales_cagr": f"{years}Y" if years else None, "profit_cagr": f"{computed.get('profit_cagr_years')}Y" if computed.get("profit_cagr_years") else None,
     }
-    if growth_from_quarter:   # growth measured over one quarter says so, instead of passing for a full-year figure
-        derived_periods.update({"sales_growth_latest": "Latest quarter vs year ago", "profit_growth_latest": "Latest quarter vs year ago"})
+    # growth measured over one quarter says so, instead of passing for a full-year figure; each of the two for itself: after a loss year only the
+    # profit's comes from the quarters, and the year's sales growth was labelled as a quarter's too (IBULLSLTD, 29 Dec 2026)
+    derived_periods.update({k: "Latest quarter vs year ago" for k in from_quarters})
     as_of_text = f"As of {day_text(provider_asof)}" if provider_asof else "Latest"   # task #542: "As of 4 Dec 2026", not "As of 04 Dec 2026"
     provider_periods = {k: as_of_text for k in provider_val} | {"market_cap": "Today" if cap_source == "quote" else "Company profile"}
     notes_for = dict(fallback_notes)

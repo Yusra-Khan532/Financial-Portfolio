@@ -1,7 +1,11 @@
 """The numbers the product stands on. Each case is a real defect an independent audit found (RELIANCE, HDFCBANK, BAJFINANCE, IDEA, PAYTM, TCS)
 and the value the correct calculation gives. Provider rows are in rupees; the tables are in crore."""
+import copy
 from datetime import date
 
+import pytest
+
+from finlit import snapshot
 from finlit.analytics import derived, returns, scoring
 from finlit.normalize import statements as st
 
@@ -88,7 +92,7 @@ def test_empty_scores_say_why_and_short_annual_history_falls_back_to_quarters():
     pl = {"periods": ["FY26"], "rows": {"revenue": [6512.46], "net_profit": [900.0]}}
     q = {"rows": {"revenue": [1559.82, 1436.43, 1621.22, 1894.99, 1896.41], "net_profit": [100.0, 90.0, 110.0, 120.0, 130.0]}}
     d = derived.compute(pl, {"rows": {}}, {"periods": [], "rows": {}}, {}, None, None, None, False, q)
-    assert d["sales_growth_latest"] == 21.58 and d["profit_growth_latest"] == 30.0 and d["growth_basis"] == "quarter"
+    assert d["sales_growth_latest"] == 21.58 and d["profit_growth_latest"] == 30.0 and d["growth_from_quarters"] == ["sales_growth_latest", "profit_growth_latest"]
 
 
 def test_equity_survives_provider_zero_for_owners_equity():
@@ -153,3 +157,25 @@ def test_discontinued_operations_profit_is_kept_out_of_pe_roe_and_margin():
     assert view["history"]["rows"]["roe"][1] == round(-1632 / 110000 * 100, 2)
     assert "pe" not in view["latest"]                                        # continuing profit is a loss: no P/E at all
     assert view["latest"]["roe"]["value"] == round(-1632 / 110000 * 100, 2) and any("discontinued" in n for n in view["notes"])
+
+
+@pytest.mark.parametrize("profit,sales_from,profit_from", [([-50.0, 40.0], False, True), ([30.0, 40.0], False, False)])
+def test_each_growth_rate_says_for_itself_that_it_is_of_the_quarters(profit, sales_from, profit_from):
+    """After a loss year only the profit's growth comes from the quarters; the year's sales growth was labelled "Latest quarter vs year ago" too."""
+    pl = {"periods": ["FY25", "FY26"], "rows": {"revenue": [100.0, 120.0], "net_profit": profit}}
+    q = {"rows": {"revenue": [30.0, 30.0, 30.0, 30.0, 45.0], "net_profit": [10.0, 9.0, 11.0, 12.0, 13.0]}}
+    d = derived.compute(pl, {"rows": {}}, {"periods": [], "rows": {}}, {}, None, None, None, False, q)
+    got = d.get("growth_from_quarters") or []
+    assert d["sales_growth_latest"] == 20.0 and ("sales_growth_latest" in got) is sales_from and ("profit_growth_latest" in got) is profit_from
+
+
+def test_the_report_labels_the_year_s_sales_growth_by_its_year(reliance_bundle):
+    """The same through snapshot.build: the year before was a loss, so only the profit's growth is the quarter's."""
+    b = copy.deepcopy(reliance_bundle)
+    rows = b["pl_annual"]["financials"] if isinstance(b["pl_annual"], dict) else b["pl_annual"]
+    before = sorted(rows, key=lambda r: str(r.get("period_end") or r.get("year")))[-2]
+    for k in [k for k in before if k.startswith("profitLoss") and isinstance(before[k], (int, float))]:
+        before[k] = -abs(before[k])
+    latest = snapshot.build(b)["ratios"]["latest"]
+    assert latest["profit_growth_latest"]["period"] == "Latest quarter vs year ago"
+    assert latest["sales_growth_latest"]["period"] == "FY26"
