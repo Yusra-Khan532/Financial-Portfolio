@@ -329,11 +329,11 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Which estimation models can I choose?",
-    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model with its weights. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case. Typing one of these numbers, or picking a case, switches the page to Your assumptions."
+    "a": "Our statistical model: the tested estimate, from standard time-series methods tested on the past results of listed companies, each estimate with a range where one was useful. All five methods, side by side: each method's own line, including the FinLit growth model. Your assumptions: type revenue growth, the net profit margin and the change in the share count yourself, or start from the Lower, Middle or Higher case. Typing one of these numbers, or picking a case, switches the page to Your assumptions."
    },
    {
     "q": "How is the FinLit growth model built?",
-    "a": "It is one of the five methods. Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin, each counted by a weight set for the years ahead. Every input shows its weight and what it adds, and you can type your own growth rate for any input."
+    "a": "It is one of the five methods. Each year's figure is the year before grown by one yearly rate. The rate adds up the company's growth over the last year and compounded over 3 and 5 years, its sector's median growth and, for profit, the change in its net profit margin; FinLit's own model combines them for the years ahead. Every input shows its figure, and you can type your own growth rate for any input."
    },
    {
     "q": "What does “tested” mean?",

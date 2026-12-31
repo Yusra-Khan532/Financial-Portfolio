@@ -20,6 +20,10 @@ from .sector import peer_values
 router = APIRouter(prefix="/api/outlook")
 CACHE_SECONDS = 600
 DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated."
+# Task #660 (O8; the owner, 27 Dec 2026): members do not see how FinLit's model weighs its inputs. Everyone but an administrator gets the answer without
+# these fields (what an input adds goes too: the weight can be worked out from it). The rate, the forecast and every input's figure are the same for all.
+MEMBER_DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice. FinLit's own model combines them; its settings are starting values and have not yet been validated."
+HIDDEN_TOP, HIDDEN_RATE, HIDDEN_ROW = ("weights", "defaultWeights"), ("weightLeftPct",), ("weightPct", "effectiveWeightPct", "contributionPts")
 SECTIONS = ("summary", "financials", "ratios", "segments")
 
 
@@ -61,6 +65,14 @@ def build_response(kind: str, horizon: str, weights: Dict[str, float], custom: b
     }
 
 
+def member_view(full: dict) -> dict:
+    """The answer for everyone but administrators: `full` without the model's weights or anything they can be worked out from."""
+    rate = full["rate"]
+    rows = [{k: v for k, v in r.items() if k not in HIDDEN_ROW} for r in rate["rows"]]
+    return {**{k: v for k, v in full.items() if k not in HIDDEN_TOP}, "rate": {**{k: v for k, v in rate.items() if k not in HIDDEN_RATE}, "rows": rows},
+            "disclaimer": MEMBER_DISCLAIMER}
+
+
 @router.post("/{symbol}")
 async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Depends(gold_ctx)):
     sym = symbol.strip().upper()
@@ -81,7 +93,8 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
     version = hashlib.sha1("|".join(f"{n}:{hits[n][1] if hits[n] else '-'}" for n in SECTIONS).encode()).hexdigest()[:16]  # nosec B324 - cache key
     whash = hashlib.sha1(json.dumps(sorted(weights.items())).encode()).hexdigest()[:12]  # nosec B324 - cache key
     vhash = hashlib.sha1(json.dumps(sorted((values or {}).items())).encode()).hexdigest()[:12] if values else "-"  # nosec B324 - cache key
-    key = f"outlook3:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
+    full = sees_all(ctx)                # an administrator, not one previewing a plan; the two answers are kept apart in the cache
+    key = f"outlook4:{'admin' if full else 'member'}:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
     redis = store.redis
     payload = None
     try:
@@ -95,7 +108,8 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
             table = await get_table(store)
         except Exception:   # the sector table is optional: the sector inputs then say why they are blank
             table = None
-        payload = jsonx.dumps(build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values))
+        built = build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values)
+        payload = jsonx.dumps(built if full else member_view(built))
         try:
             await redis.set(key, payload, ex=CACHE_SECONDS)
         except Exception:

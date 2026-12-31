@@ -560,7 +560,7 @@ function Cases({ i, text, setText }: { i: DcfInputs; text: CaseText; setText: (t
     </table></ScrollCue>
     {badW.length > 0 && <p className="dcx-h dcx-bad" role="alert">{badW.join(" and ")} weight{badW.length > 1 ? "s are" : " is"} below 0%. A weight is a chance from 0% up; the weighted value waits for {badW.length > 1 ? "them" : "it"}.</p>}
     {out.weighted == null && !badW.length && out.rows.some((r) => r.iv == null) && <p className="dcx-h">The weighted value needs a value for every case; the row above says what is missing.</p>}
-    <p className="dcx-h">The base case follows your assumptions on the left; edit the bear and bull cases here. Weights that do not add to 100% are scaled to 100%, the same rule as the reverse valuation's weighted outcome.</p>
+    <p className="dcx-h">The base case follows the assumptions you entered; edit the bear and bull cases here. Weights that do not add to 100% are scaled to 100%, the same rule as the reverse valuation's weighted outcome.</p>
   </>);
 }
 

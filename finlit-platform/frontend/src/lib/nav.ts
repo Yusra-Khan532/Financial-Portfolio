@@ -169,7 +169,6 @@ export const MF_SCORE: NavItem = i("/funds", "Mutual Fund Score", "One score for
 const ABOUT: NavGroup = { title: "About FinLit", items: [
   i("/about", "About FinLit", "Who we are and how we work", "users"),
   i("/why-we-exist", "Why we exist", "The problem we set out to fix", "quality"),
-  i("/services", "Services", "Portfolio reviews and financial planning", "wallet"),
   i("/contact", "Contact", "Talk to the team", "notes"),
   i("/feedback", "Share feedback", "Help us build a smarter FinLit", "spark"),
 ] };

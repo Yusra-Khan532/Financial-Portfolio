@@ -170,7 +170,6 @@ PUBLIC: Dict[str, Page] = {
     "faq": Page("FinLit FAQs: Scores, Data, Plans and Privacy | FinLit", "Answers to common questions about how FinLit scores companies, where the data comes from, plans and how your data is handled.", "Frequently asked questions", "Answers about scores, data, plans and privacy.", "FAQ"),
     "plans": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
     "pricing": Page("FinLit Plans and Pricing: Free to Platinum | FinLit", "Compare FinLit plans: what is free and what Mutual Fund + ETF, Equity Portfolio, Gold and Platinum add, with every feature listed.", "Plans and pricing", "What each FinLit plan includes.", "Plans"),
-    "services": Page("Portfolio Review and Financial Planning Services | FinLit", "Portfolio reviews and financial planning conversations with the FinLit team. Information and education, not investment advice.", "Services", "Portfolio reviews and planning conversations.", "Services"),
     "about": Page("About FinLit Ventures: Who We Are and Why | FinLit", "FinLit Ventures builds free, plain-English financial research for Indian investors. Who we are, what we publish and how we work.", "About FinLit Ventures", ABOUT_FIRST, "About"),
     "why-we-exist": Page("Why FinLit Exists: Financial Research in Plain English", "Why FinLit Ventures was started: to make company filings and prices readable for everyone, with the working shown.", "Why we exist", "Why FinLit was started.", "Why we exist"),
     "contact": Page("Contact FinLit Ventures: Questions and Support", "Contact the FinLit Ventures team with questions about the site, the data, your account or the portfolio review and planning services.", "Contact us", "Reach the FinLit team.", "Contact"),
@@ -311,6 +310,20 @@ KEEP_QUERY: Dict[str, str] = {
 }
 
 
+# Addresses that lead elsewhere for now and may have their own page again: a 302, never kept by a browser for good (web.py), and in no list or sitemap.
+# Task #660 (O7; the owner, 27 Dec 2026): Services is hidden until the legal adviser has read it. To bring it back: take it out of TEMPORARY, move its Page
+# from HIDDEN_PAGES to PUBLIC, and give it its route (App.tsx), menu row (lib/nav.ts) and footer link (Layout.tsx) again.
+TEMPORARY: Dict[str, str] = {"services": "/contact"}
+HIDDEN_PAGES: Dict[str, Page] = {
+    "services": Page("Portfolio Review and Financial Planning Services | FinLit", "Portfolio reviews and financial planning conversations with the FinLit team. Information and education, not investment advice.", "Services", "Portfolio reviews and planning conversations.", "Services"),
+}
+
+
+def temporary_for(path: str) -> Optional[str]:
+    """Where an address leads for now (TEMPORARY), or None."""
+    return TEMPORARY.get(clean(path))
+
+
 def redirect_for(path: str, query: str = "") -> Optional[str]:
     """The new address of a path that moved for good (REDIRECTS, the query string dropped; KEEP_QUERY, the query string kept), or None."""
     p = clean(path)
@@ -338,7 +351,7 @@ def one_address(path: str) -> Optional[str]:
     parts, low = p.split("/"), p.lower()
     if parts[0].lower() in NEVER_MOVED or "." in parts[-1]:
         return None
-    if low in PUBLIC or low in REDIRECTS or low in KEEP_QUERY or low in PRIVATE or low in PRIVATE_EXACT:
+    if low in PUBLIC or low in REDIRECTS or low in KEEP_QUERY or low in TEMPORARY or low in PRIVATE or low in PRIVATE_EXACT:
         one = low
     elif len(parts) == 2 and parts[0].lower() in SYMBOL_HEADS:
         one = f"{parts[0].lower()}/{parts[1].upper()}"
@@ -364,7 +377,7 @@ def is_private(path: str) -> bool:
 def is_known(path: str) -> Optional[bool]:
     """True: a real address; False: not one; None: depends on a database lookup (a company or a glossary term)."""
     p = clean(path)
-    if p in PUBLIC or is_private(p) or p in REDIRECTS or p in KEEP_QUERY:
+    if p in PUBLIC or is_private(p) or p in REDIRECTS or p in KEEP_QUERY or p in TEMPORARY:
         return True
     if p.startswith("stocks/") and p.count("/") == 1 or p.startswith("glossary/") and p.count("/") == 1:
         return None

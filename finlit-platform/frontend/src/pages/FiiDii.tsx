@@ -22,6 +22,7 @@ import { ExtMark } from "../lib/icons";
 import { capFirst } from "../lib/dots";
 import { Info } from "../components/Info";
 import type { Glossary } from "../lib/api";
+import { touchWords } from "../lib/touchWords";
 
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -412,7 +413,7 @@ function DayTable({ f, st }: Ctx) {
               <td className={tone(d.dii?.net)}>{d.dii?.net == null ? "—" : <>{arrow(d.dii.net)}{neg(d.dii.net)}{grp(d.dii.net)}</>}</td><td className={tone(c)}>{c == null ? "—" : <>{arrow(c)}{neg(c)}{grp(c)}</>}</td></>}</tr>); })}</tbody></table></div>
       {rows.length === 0 && <p className="fl-empty">No session matches "{q}".</p>}
       {rows.length > n && <div className="fl-more"><button type="button" className="btn" onClick={() => setN(n + 40)}>Show 40 more</button><button type="button" className="btn" onClick={() => setN(rows.length)}>Show all {rows.length.toLocaleString("en-IN")}</button></div>}
-      <p className="fl-foot">Dates are trade days. Under each date: where its figures come from (NSE's provisional report, or NSDL's figure for the same trades, reported the next working day). Click a column heading to sort. The CSV holds the whole history with each figure's source, not just the rows matching your search; a blank means the figure was not published.</p>
+      <p className="fl-foot">Dates are trade days. Under each date: where its figures come from (NSE's provisional report, or NSDL's figure for the same trades, reported the next working day). {touchWords("Click a column heading to sort.")} The CSV holds the whole history with each figure's source, not just the rows matching your search; a blank means the figure was not published.</p>
     </section>
   );
 }

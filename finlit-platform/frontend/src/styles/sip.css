@@ -267,3 +267,7 @@
 /* task #660 T (19-3): one button standard on the calculators: "More options" was a 40 px pill, the actions 40 px; now the control corner and 44 px */
 .sip-wrap .sip-more { border-radius: var(--r-ctl); min-height: var(--ui-ctl-h); }
 .sip-wrap .sip-acts .btn { min-height: var(--ui-ctl-h); }
+
+/* task #660 (X6): at 320 px the longest row made the form wider than its card */
+.sip-in, .sip-f { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 345px) { .sip-page .sip-f-h .sip-box { width: 100%; min-width: 0; } }

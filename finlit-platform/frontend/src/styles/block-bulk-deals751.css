@@ -7,3 +7,6 @@
   .fn-root.bbd751 .bbd751-snap > .bbd751-kind { grid-column: 1; }
   .fn-root.bbd751 .bbd751-snap > .bbd751-largest { grid-column: 2; grid-row: 2 / span 2; margin-top: 0; padding-top: 0; border-top: 0; }
 }
+
+/* Task #660 (F6): no text under 12 px on this page (a third of it stood at 10 to 11.5 px). The same classes on News and filings are task #752's. */
+.fn-root.bbd751 { --ui-fs-10: 12px; --ui-fs-10-5: 12px; --ui-fs-11: 12px; --ui-fs-11-5: 12px; }

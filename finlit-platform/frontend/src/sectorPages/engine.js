@@ -2,6 +2,7 @@
 // change the script's edit list and run it again. Sector Pulse and Sector Rotation as the approved preview of 17 Dec 2026 draws them.
 /* eslint-disable */
 // @ts-nocheck
+import { touchWords } from "../lib/touchWords";
 export function createSectorPages(H){
 const {D1,D2,D3,D4,D5,D6,D7,META}=H.data;
 const OFF=[],TIMERS=new Set();
@@ -349,7 +350,7 @@ function p3time(rows){
  return`<p class="lead">${last.up===0?`<b>No ${unit()[0]} is turning up</b> at this week's close`:`<b>${last.up} turning up</b> at this week's close`}; ${last.dn} not rising. Four weeks ago it was ${ago.up} and ${ago.dn}.</p>
  <div class="legend">${['D','U','R'].map(k=>`<span class="lg">${stDot(k)}${STATES[k].w}</span>`).join('')}<span class="lsep">above the line</span>${['L','B'].map(k=>`<span class="lg">${stDot(k)}${STATES[k].w}</span>`).join('')}<span class="lsep">below</span><span class="lg zero"><i class="dot d-N"></i>No clear signal: not drawn</span></div>
  <div class="moodw"><div class="mood-ax" aria-hidden="true"><span style="height:${uH}px">${mu}<em>up</em></span><span style="height:${dH}px">${md}<em>not rising</em></span></div><div class="mood" role="list" aria-label="Weekly count of ${unit()[1]} by state for 6 months">${cols.map((c,k)=>{RT['mood-'+k]=weekTip(c.d,c.m);return`<div class="mc${k===n-1?' now':''}" role="listitem" tabindex="0" data-rt="mood-${k}" aria-label="Week to ${dmy(c.d)}: ${c.up} turning up, ${c.dn} not rising"><div class="mu" style="height:${uH}px">${['R','U','D'].map(s=>c.m[s]?`<i class="seg-${s}" style="height:${px(c.m[s])}"></i>`:'').join('')}</div><div class="md" style="height:${dH}px">${['L','B'].map(s=>c.m[s]?`<i class="seg-${s}" style="height:${px(c.m[s])}"></i>`:'').join('')}</div><em>${months[k]}</em></div>`}).join('')}</div></div>
- <p class="note">Point at a week for its counts. The state changes more slowly than the count of rising stocks, so ${aU()} can have many stocks rising and still read Below trend.</p>`;
+ <p class="note">${touchWords('Point at a week for its counts.')} The state changes more slowly than the count of rising stocks, so ${aU()} can have many stocks rising and still read Below trend.</p>`;
 }
 
 /* ---------- 4 Price checks ---------- */
