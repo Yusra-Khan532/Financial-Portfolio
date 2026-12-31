@@ -61,7 +61,7 @@ describe("the full legal documents", () => {
     const box = open("/legal/terms#s14");
     await loaded();
     const parts = () => [...box.querySelectorAll<HTMLDetailsElement>("details.lgl-part")];
-    expect(parts().filter((p) => p.open).map((p) => p.id)).toEqual(["s14"]);
+    await waitFor(() => expect(parts().filter((p) => p.open).map((p) => p.id)).toEqual(["s14"]));      // the page opens it just after the text is there
     fireEvent.click(screen.getByRole("button", { name: "Open all" }));
     expect(parts().every((p) => p.open)).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Close all" }));
