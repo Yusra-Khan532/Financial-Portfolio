@@ -9,8 +9,8 @@ import { ApiError } from "../../lib/api";
 import { Icon } from "../../lib/icons";
 import { MINUS, nf } from "../../lib/format";
 import { trendWord } from "../../lib/scoreScreen";
-import { codeText, shortLabel } from "../../lib/companyLabel";
-import { p1 as score1, prismWord1 } from "../../lib/screener659p7";
+import { codeText } from "../../lib/companyLabel";
+import { cname, p1 as score1, prismWord1 } from "../../lib/screener659p7";
 import { RecordChart } from "./RecordChart";
 import {
   FAIR, NO_REASON, capFirst, cleanQuery, dd, ddn, movesOf, sameReason, shownGap, pct, pts, reasonsOf, tone, useListAlert, usePrevVisit, useRecord, useSignedIn, visitPage, weekOf,
@@ -118,7 +118,7 @@ function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; 
     .sort((a, b) => (b.since_added_pct as number) - (a.since_added_pct as number));
   const best = movers.slice(0, 3), worst = movers.length > 3 ? movers.slice(-3).reverse() : [];
   const segs = rec.segments, maxGap = Math.max(2, ...segs.map((g) => (g.list_pct != null && g.bench_pct != null ? Math.abs(g.list_pct - g.bench_pct) : 0)));
-  const mover = (m: RecMember) => <li key={m.symbol}><span><b>{shortLabel(m)}</b><small>since {dd(m.added_on)}</small></span><b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b></li>;
+  const mover = (m: RecMember) => <li key={m.symbol}><span><b>{cname(m.name ?? rec.names[m.symbol]) || codeText(m.symbol)}</b><small>since {dd(m.added_on)}</small></span><b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b></li>;
   return (
     <>
       <div className="p1tr-verdict">
@@ -191,7 +191,7 @@ const FUND_SHORT: [keyof RecMember, string][] = [["prism_fundamental", "Growth"]
 
 function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
   const mv = movesOf(rec.changes).get(m.symbol);
-  const nm = m.name ?? rec.names[m.symbol] ?? null;
+  const nm = cname(m.name ?? rec.names[m.symbol]) || null;
   const gap = shownGap(m.since_added_pct, m.bench_since_added_pct);
   const stayed = m.first && !mv;
   const st = typeof m.prism_st_score === "number" ? trendWord(m.prism_st_score) : null, lt = typeof m.prism_lt_score === "number" ? trendWord(m.prism_lt_score) : null;
@@ -200,7 +200,7 @@ function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
     <div className="p1tr-stock p1-onec">
       <div className="p1-card">
         <span className="p1-cap">{m.symbol} on this list</span>
-        <p className="p1tr-say"><b>{codeText(m.symbol)}</b>{nm ? ` (${nm})` : ""} {stayed ? <>has been on the list since the first saved list, {dd(rec.first)},</> : <>last joined on {dd(m.added_on)},</>} and has moved <b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b> since
+        <p className="p1tr-say"><b>{nm ?? codeText(m.symbol)}</b>{nm ? ` (${codeText(m.symbol)})` : ""} {stayed ? <>has been on the list since the first saved list, {dd(rec.first)},</> : <>last joined on {dd(m.added_on)},</>} and has moved <b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b> since
           {m.bench_since_added_pct != null ? <>, against <b className={tone(m.bench_since_added_pct)}>{pct(m.bench_since_added_pct)}</b> for the NIFTY 500{m.bench_to && m.bench_to !== rec.latest ? ` (to ${dd(m.bench_to)})` : ""}: <b className={tone(gap)}>{pts(gap)}</b>.</> : <>. The NIFTY 500 for those days is not in yet.</>}</p>
       </div>
       <div className="p1-kpis">
@@ -235,7 +235,7 @@ function Changes({ id, chips }: Props) {
   const prev = usePrevVisit(visitPage(id, chips), signedIn);
   const [f, setF] = useState<"all" | "in" | "out">("all");
   const [text, setText] = useState("");
-  const [allW, setAllW] = useState(false), [allIO, setAllIO] = useState(false);
+  const [allNow, setAllNow] = useState(false), [allW, setAllW] = useState(false), [allIO, setAllIO] = useState(false);
   const [open, setOpen] = useState<Set<string>>(new Set());
   const alert = useListAlert(id, chips, signedIn);
   const rec = q.data;
@@ -243,7 +243,7 @@ function Changes({ id, chips }: Props) {
   if (q.isError && !rec) return <Trouble err={q.error} />;
   if (!rec) return <Loading what="the changes" />;
   if (!rec.points.length || !rec.summary) return <NoLists />;
-  const s = rec.summary, days = rec.changes, nameOf = (x: string) => rec.names[x] ?? "";
+  const s = rec.summary, days = rec.changes, nameOf = (x: string) => cname(rec.names[x]);
   const saved = days.filter((d) => d.saved);
   // since you last looked: the saved closes on or after the day of the member's previous visit (the latest close on a first visit)
   const seenDay = prev ? istDay(prev) : null;
@@ -258,8 +258,11 @@ function Changes({ id, chips }: Props) {
     const hits = [...new Set([...moves.keys(), ...rec.members.map((m) => m.symbol)])].filter((x) => x.includes(query) || nameOf(x).toUpperCase().includes(query));
     return hits.length === 1 ? hits[0] : null;
   })()) : null;
-  const say = (x: string) => { const nm = nameOf(x); return nm ? <><b>{x}</b> ({nm})</> : <b>{x}</b>; };
-  const leftWords = (l: RecDay["left"][number]) => <>{say(l.symbol)}, because {sameReason(l.reason || NO_REASON)}. It was on the list from {ddn(l.added_on)}{l.change_pct != null ? <> and moved <span className={tone(l.change_pct)}>{pct(l.change_pct)}</span> while on it</> : ""}.</>;
+  // task #659 (faults 17, 48): the name first, without Ltd; the code small after it; one short line for why it left. The first six, the rest on a press
+  const who = (x: string) => { const nm = nameOf(x); return nm ? <><b>{nm}</b> <small>{x}</small></> : <b>{x}</b>; };
+  const some = <T,>(xs: T[]): T[] => (allNow ? xs : xs.slice(0, SHOWN_LINES)), more = Math.max(fj.length, fl.length) > SHOWN_LINES;
+  const leftWords = (l: RecDay["left"][number]) => <>{who(l.symbol)}<span className="p1-jlw">{capFirst(sameReason(l.reason || NO_REASON))}{l.change_pct != null && <> · <span className={tone(l.change_pct)} title={`While on the list, from ${ddn(l.added_on)}`}>{pct(l.change_pct)}</span></>}</span></>;
+  const sym = (x: string) => { const nm = nameOf(x); return nm ? <><span className="p1m-sym">{nm}</span><span className="p1m-nm">{x}</span></> : <span className="p1m-sym">{x}</span>; };
   const st = alert.q.data, busy = alert.m.isPending, alertErr = alert.m.error;
   const head = (
     <div className="p1ch-top">
@@ -268,9 +271,10 @@ function Changes({ id, chips }: Props) {
         {fresh.length === 0 ? <p>No company joined or left after {seenDay ? "that day" : "the latest close"}.</p>
           : <><p><b>{fj.length} joined, {fl.length} left</b>{both.size > 0 ? ` · ${both.size} joined and left again, not listed` : ""}</p>
             <div className="p1-jl">
-              {fj.length > 0 && <section aria-label="Joined"><h4>Joined</h4><ul>{fj.map((x) => <li key={x}>{say(x)}</li>)}</ul></section>}
-              {fl.length > 0 && <section aria-label="Left"><h4>Left</h4><ul>{fl.map((l) => <li key={l.symbol + l.added_on}>{leftWords(l)}</li>)}</ul></section>}
-            </div></>}
+              {fj.length > 0 && <section aria-label="Joined"><h4>Joined</h4><ul>{some(fj).map((x) => <li key={x}>{who(x)}</li>)}</ul></section>}
+              {fl.length > 0 && <section aria-label="Left"><h4>Left</h4><ul>{some(fl).map((l) => <li key={l.symbol + l.added_on}>{leftWords(l)}</li>)}</ul></section>}
+            </div>
+            {more && <button type="button" className="p1-lk" aria-expanded={allNow} onClick={() => setAllNow((v) => !v)}>{allNow ? "Show fewer ▴" : `Show all ${fj.length + fl.length} ▾`}</button>}</>}
       </div>
       <div className="p1ch-stats">
         <div><b>{nf(s.joins, 0)}</b><span>joins since {dd(rec.first)}</span></div><div><b>{nf(s.leaves, 0)}</b><span>leaves</span></div>
@@ -289,7 +293,7 @@ function Changes({ id, chips }: Props) {
       <span className="p1-cap">In and out most often</span>
       {io.length === 0 ? <p className="p1-sm p1-mut">No company has joined and left three times or more since {dd(rec.first)}.</p> : <>
         <p className="p1-sm p1-mut">Companies close to the list's rules come and go. Select one to see its history on the list.</p>
-        <div className="p1-chips">{(allIO ? io : io.slice(0, SHOWN_CHIPS)).map(([x, m]) => <button key={x} type="button" className="p1-chip" aria-pressed={symHit === x} onClick={() => setText(x)}><b>{x}</b> <span>in {m.in} · out {m.out}</span></button>)}</div>
+        <div className="p1-chips">{(allIO ? io : io.slice(0, SHOWN_CHIPS)).map(([x, m]) => <button key={x} type="button" className="p1-chip" aria-pressed={symHit === x} onClick={() => setText(x)} title={x}><b>{nameOf(x) || x}</b> <span>in {m.in} · out {m.out}</span></button>)}</div>
         {io.length > SHOWN_CHIPS && <button type="button" className="p1-lk" onClick={() => setAllIO((v) => !v)}>{allIO ? "Show fewer ▴" : "Show all ▾"}</button>}</>}
     </div>);
   const tools = (
@@ -309,7 +313,7 @@ function Changes({ id, chips }: Props) {
     const mv = moves.get(symHit), onToday = rec.members.some((m) => m.symbol === symHit);
     tl = (
       <div className="p1-card p1ch-co">
-        <div className="p1-row"><b className="p1ch-cs">{symHit}</b><span className="p1-mut">{nameOf(symHit)}</span><span className="p1-sp" /><button type="button" className="p1-lk" onClick={() => setText("")}>All changes ←</button></div>
+        <div className="p1-row"><b className="p1ch-cs">{nameOf(symHit) || symHit}</b>{nameOf(symHit) && <span className="p1-mut">{symHit}</span>}<span className="p1-sp" /><button type="button" className="p1-lk" onClick={() => setText("")}>All changes ←</button></div>
         <p className="p1-sm p1-mut">{mv ? `Joined ${mv.in} ${mv.in === 1 ? "time" : "times"}, left ${mv.out} ${mv.out === 1 ? "time" : "times"} since ${dd(rec.first)}. ` : `On every saved list since ${dd(rec.first)}: no joins or leaves. `}{onToday ? "On the list today." : "Not on the list today."}</p>
         <Path mv={mv} first={rec.first} />
       </div>);
@@ -324,8 +328,8 @@ function Changes({ id, chips }: Props) {
       if (d.first) { if (f === "all") add(d.date, <div key={d.date} className="p1ch-day p1m-quiet"><div className="p1ch-d"><b>{dd(d.date)}</b><small>{nf(d.count ?? 0, 0)} companies</small><span className="p1-tag">First saved list</span></div><p className="p1-sm p1-mut">Recording starts here.</p></div>); continue; }
       const J = f === "out" ? [] : d.joined, L = f === "in" ? [] : d.left;
       if (!J.length && !L.length) { if (f === "all") quiet.push(dd(d.date)); continue; }
-      const lines = [...J.map((x) => <li key={"+" + x} className="p1m-in"><span className="p1m-sg" aria-label="joined">+</span><span className="p1m-sym">{x}</span><span className="p1m-nm">{nameOf(x)}</span></li>),
-        ...L.map((l) => <li key={"-" + l.symbol} className="p1m-out"><span className="p1m-sg" aria-label="left">{MINUS}</span><span className="p1m-sym">{l.symbol}</span><span className="p1m-nm">{nameOf(l.symbol)}</span>
+      const lines = [...J.map((x) => <li key={"+" + x} className="p1m-in"><span className="p1m-sg" aria-label="joined">+</span>{sym(x)}</li>),
+        ...L.map((l) => <li key={"-" + l.symbol} className="p1m-out"><span className="p1m-sg" aria-label="left">{MINUS}</span>{sym(l.symbol)}
           <span className="p1m-ex">{sameReason(l.reason || NO_REASON)} · on since {ddn(l.added_on)}{l.change_pct != null ? <> · <b className={tone(l.change_pct)}>{pct(l.change_pct)}</b> while on it</> : ""}</span></li>)];
       const folds = lines.length > FOLD_OVER, opened = open.has(d.date);
       add(d.date, <div key={d.date} className="p1ch-day"><div className="p1ch-d"><b>{dd(d.date)}</b><small>{nf(d.count ?? 0, 0)} companies</small>{d.rulesUpdated && <span className="p1-tag">Rules updated</span>}</div>

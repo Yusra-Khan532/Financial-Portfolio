@@ -356,11 +356,11 @@ describe("faults 23, 26, 35, 36, 63, 66, 67, 09-4: the screener's CSS", () => {
     const c = css("screener659p7.css");
     expect(c).toMatch(/text-transform:none!important;letter-spacing:0!important/);
     expect(c).toMatch(/th \.psx3-ar\{opacity:1!important;color:var\(--muted\)!important\}/);
-    expect(c).toMatch(/td\.fl-trc > \*\{min-width:118px/);
+    expect(c).toMatch(/td\.fl-trc > \*\{min-width:138px/);
     expect(c).toMatch(/width:40px;height:40px/);
     expect(c).toMatch(/\.fl-perrow\{display:none!important\}/);
     expect(c).toMatch(/\.psx3-seg2\{flex:1 1 auto!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto/);
-    expect(c).toMatch(/\.sx-root \.psx-themes\{display:flex!important;flex-wrap:wrap/);
+    expect(c).toMatch(/\.sx-root \.psx-themes\{display:grid!important;grid-template-columns:repeat\(var\(--fl-cols,3\)/);
   });
 });
 

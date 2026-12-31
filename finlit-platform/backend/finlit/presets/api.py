@@ -54,7 +54,7 @@ def _chips(p: Preset) -> List[dict]:
     return [{"id": c.id, "label": c.label, "default": c.default, "description": c.description, **({"sub": True} if (c.effect or {}).get("sub") else {})} for c in p.chips]
 
 
-def _list_text(p: Preset, cached: dict | None) -> str | None:
+def _list_text(p: Preset, cached: dict | None, today: Optional[_date] = None) -> str | None:
     """What the card says about its list: "40 pass · the top 10 first" (the Top 10 screens: the ten strongest first, then every other company that passes, as
     the list shows them and as the screen's own list text says; QA 23 Nov: "Top 10 of 33 that pass" read as if only ten were listed), nothing for the others."""
     if not cached:
@@ -63,7 +63,8 @@ def _list_text(p: Preset, cached: dict | None) -> str | None:
         return cached.get("listText")
     n = cached["count"]
     if getattr(p, "group", None) == AR_GROUP:
-        return WORDS["listText"].replace("{count}", str(n))       # task #659: "NN pass · new list" (its record starts on launch day)
+        # task #659: "NN pass · new list" while it is new; 29 Dec 2026 (fault 50): after that the count alone, and the page adds since when it is saved
+        return WORDS["listText"].replace("{count}", str(n)) if _is_new(p, today) else f"{n} pass"
     return f"{n} pass · The top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
 
 
