@@ -13,13 +13,13 @@ import asyncio
 import logging
 import signal as sigmod
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
 from .due import (HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, close_owed_since, continues_after_hours, degraded_retry_min, effective_retry_at, evaluate,
-                  retry_delay_min, sla_status, RETRY_STEPS_MIN)
+                  retry_delay_min, sla_status, RETRY_STEPS_MIN, night_owed_since, NIGHT_OWED_TEXT)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
 from .registry import Job, JobsConfig, disabled_reason
@@ -242,6 +242,8 @@ class Plan:
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
     live: List[str] = field(default_factory=list)       # due live-price jobs whose prices are behind now: looked at first, may take the run-alone turn
     close_owed: List[str] = field(default_factory=list)  # due live-price jobs that owe the day's closing prices (due.close_owed_since: listing)
+    price_due: List[str] = field(default_factory=list)   # live-price jobs due and not running, in market hours only (quotes, listing; #881)
+    owed_night: List[str] = field(default_factory=list)  # due first_in_shift jobs without a success in the latest night shift (mf, #881)
     first_before: List[str] = field(default_factory=list)  # due light jobs that start before a job that steps aside for them (R1, #899)
     weekly: List[str] = field(default_factory=list)       # due jobs inside the only start window of their week (TimeRule.weekly_chance: deep-auto)
     weekly_ahead: List[str] = field(default_factory=list)  # late or deadline-hours jobs that could start now: they keep the turn ahead of `weekly`
@@ -306,6 +308,7 @@ class Supervisor:
         self._alone_info: Optional[Dict[str, Any]] = None   # the last decision's run-alone turn (Plan.alone_info), published in the heartbeat
         self._last_busy: float = clock.now().timestamp()   # task #881: a start counts as busy, so the steady wait begins after it
         self._due_by_passed: Dict[str, float] = {}  # due_by job -> since when it has been passed over for a market-facing late job, unbroken
+        self._late_claim: Optional[str] = None      # the claim of a job past its promise, kept until it has started (#881, 29 Dec 2026)
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
         self._short_done: set = set()               # light jobs started since the last long job started or ended: each gets one run a round (_short_first)
         self._short_since: Optional[float] = None   # since when the present round has held a long job back (SHORT_ROUND_MAX_S)
@@ -403,7 +406,17 @@ class Supervisor:
         return Ctx(now=now, pause=pause, visitor_active=await self.signals.visitor_active(), alerts_active=await self.signals.alerts_active(),
                    probes=probes, env=self.env, config=self.cfg)
 
+    def _could_start(self, job: Job, plan: Plan, free_mb: float, load: float, reserved: Dict[str, float], now: datetime) -> bool:
+        """Would `job` start at this moment, were it looked at first? Asked only: nothing the look writes down (the turn, its wait, the round) is kept."""
+        kept = (dict(self._alone_since), self._short_since, self._short_owed)
+        try:
+            return not self.running.get(job.name) and self._blocker(job, replace(plan, start=[], between=[], blocked={}), free_mb, load, reserved, now) is None
+        finally:
+            self._alone_since, self._short_since, self._short_owed = kept
+
     def _blocker(self, job: Job, plan: Plan, free_mb: float, load: float, reserved: Dict[str, float], now: datetime) -> Optional[str]:
+        if plan.price_due and plan.verdicts[job.name].reason.startswith(NIGHT_OWED_TEXT):
+            return f"waiting: the live prices go first in market hours ({', '.join(plan.price_due)}); this job makes up for a missed night right after"
         for p in job.prerequisites:
             pj = self.jobs.get(p)
             if not pj:
@@ -507,6 +520,8 @@ class Supervisor:
             raised = raised or job.name in plan.deadline
             # 24 Dec 2026: the day's closing prices are owed (MARKET_LIVE_OWNS): one short run takes the turn itself, the same way
             raised = raised or job.name in plan.close_owed
+            # 29 Dec 2026 (#881): the night's NAVs are owed (Job.first_in_shift): one run of about a minute takes the turn itself
+            raised = raised or job.name in plan.owed_night
             # R1 (#899): a due light job that would cut a stepping-aside job's run short takes the turn itself, so it goes first
             raised = raised or job.name in plan.first_before
             # 27 Dec 2026 (#899): its one weekly chance (TimeRule.weekly_chance), never ahead of a late job or one in its deadline hours
@@ -951,6 +966,10 @@ class Supervisor:
         # better priority, so the night of 12 Nov 2026 it took every slot and presets (the screen lists and their history) never ran (task #64, D-1).
         yields = {p for n, j in self.jobs.items() if verdicts[n].due for p in j.prerequisites
                   if p in self.jobs and verdicts[p].due and not self._waits_for_due(j, p, plan, now)}
+        # 29 Dec 2026 (#881): in market hours the live prices go before a night made up by day, always (the coordinator's condition): while quotes or
+        # listing is due and not running, mf neither starts nor claims the turn (_blocker). No late claim is kept in market hours (below).
+        plan.price_due = [n for n, j in self.jobs.items() if market_open(now) and verdicts[n].due and n not in self.running
+                          and (market_live(j) or bool(j.interval_market and j.interval_idle_min))]
         claim = self._alone_claim if (self._alone_claim in verdicts and verdicts[self._alone_claim].due and self._alone_claim not in self.running) else None
         # 20 Dec 2026: a fair turn. A starved job (see STARVE_GRACE_H) goes before the late jobs, the longest wait first; the job already counting down
         # to run alone (claim) keeps its turn, so the turn never flips back and forth. Only the order changes: nothing is skipped, weakened or re-weighted.
@@ -1063,9 +1082,32 @@ class Supervisor:
         if self._short_owed is not None and not (self._short_owed in verdicts and verdicts[self._short_owed].due):
             self._short_since, self._short_owed = None, None        # it is not due any more: nothing is held back, the next long job counts afresh
         owed = self._short_owed if not plan.short_first else None
+        # 29 Dec 2026 (#881): facts, past its promise, held the run-alone claim at 07:37 IST. The short round is sorted ahead of the claim, one of its
+        # jobs then took the turn itself, the claim was gone, and ingest-day (no promise, the longest wait) got the next turn for 43 minutes.
+        # A claim whose job is past its promise now stays (_late_claim) until that job has started, and goes before a job WITHOUT a promise that
+        # took the claim, starves or was held back by the round; the round itself and every job with a promise keep their places
+        # In market hours no claim is kept at all, so the live prices meet the order they had
+        if market_open(now):
+            self._late_claim = None
+        late_claim = self._late_claim if self._late_claim in plan.late_due else None
+        no_promise = lambda n: n in self.jobs and self.jobs[n].sla.kind == "none"
+        if late_claim and claim != late_claim and no_promise(claim):
+            claim = None
+        before_owed = late_claim if late_claim and no_promise(owed) else None
+        fair = lambda n: (0 if n in starved and not (late_claim and no_promise(n)) else 1 if n == late_claim else 2 if n in starved else 3)
+        # 29 Dec 2026 (#881): mf stepped back for facts (it reads mf and already had newer NAVs), while facts, inside its promise, had no right to the
+        # run-alone turn it needs: each could hold the other. The night's first run of mf (first_in_shift) goes first, then facts; it steps back
+        # only for another job that reads it and can start at this moment.
+        plan.owed_night = sorted((n for n, j in self.jobs.items() if j.first_in_shift and verdicts[n].due and n not in self.running
+                                  and (shift_start(now) is not None or (j.makes_up_by_day and not plan.price_due))
+                                  and night_owed_since(j, states.get(n) or JobState(job=n), now) is not None
+                                  and not any(verdicts[d].due and n in r.prerequisites and not r.first_in_shift
+                                              and self._could_start(r, plan, snap.free_mb, snap.load_per_cpu, reserved, now) for d, r in self.jobs.items())),
+                                 key=lambda n: self.jobs[n].priority)
+        owed_night = {n: i for i, n in enumerate(plan.owed_night)}
         turn = {n: i for i, n in enumerate(plan.short_first)}       # inside a round: the longest since its last run first, after members' late work
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
-                                                     j.name not in night, j.name not in market_late_long, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != owed, turn.get(j.name, len(turn)), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, owed_night.get(j.name, len(owed_night)), j.name not in first,
+                                                     j.name not in night, j.name not in market_late_long, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != before_owed, j.name != owed, turn.get(j.name, len(turn)), j.name != claim, fair(j.name), -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
@@ -1078,6 +1120,10 @@ class Supervisor:
                 reserved["mb"] += self.weight_mb(job)
         await self._save_round()
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
+        started = {j.name for j in plan.start}
+        if not market_open(now) and (late_claim is None or late_claim in started):         # it only orders the queue: while its job waits for anything else, nobody waits for it
+            c = self._alone_claim
+            self._late_claim = c if c in plan.late_due and not yields_to_move(self.jobs[c]) else None      # type: ignore[index]
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
         prev = self._alone_info
         self._alone_info = plan.alone_info

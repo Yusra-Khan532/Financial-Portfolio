@@ -360,6 +360,14 @@ class Job:
     # late or near its promise (dochistory.waiting_for_me). Before it starts, every due light job that would be that urgent within its run
     # (max_runtime_min) starts first and may take the run-alone turn itself (Supervisor: plan.first_before); then the run has its time.
     steps_aside_for_urgent: bool = False
+    # 29 Dec 2026 (for #881, the coordinator: the funds' NAVs of 28 Dec were missing the next morning): a short job whose result members see each
+    # morning, or that the night's fund jobs read (mf, then facts). Until it has succeeded once in a night shift (from 23:00 IST) it goes first after
+    # the live prices and the deadline jobs and takes the run-alone turn itself; it still steps back for a job that reads it when that one can
+    # start at once. After that one success its windows hold as before.
+    first_in_shift: bool = False
+    # ... and a night without it is made up by day, with visitors on the site or not (due.night_owed_since); in market hours only while no
+    # live-price job is due (quotes, listing). mf only: about a minute.
+    makes_up_by_day: bool = False
     # 22 Dec 2026 (for #899, the coordinator: price-sections 64.7 hours late, waiting to run alone while finedge-capture held the memory and sent
     # no request): a Redis key the job sets to the time of its latest provider request (epoch seconds). A due_by job's overdue standing (it is not
     # stopped for a run-alone job at night) holds only while it works: once it has run IDLE_YIELD_S and sent nothing for IDLE_YIELD_S, it steps
@@ -1464,13 +1472,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # publishes, the night runs every 1.5 h, and a morning retry follows every night run, for the fund houses that publish late.
         Job("mf", ("refresh-mf",), priority=23, max_runtime_min=20, weight_mb=230, group="funds",
             windows=(W("AFTER_CLOSE", 3, (21, 10)), W("NIGHT", 1.5), W("MORNING", 2.5)), sla=Sla("hours", 26),
-            gate=FUNDS_GATE, owns=("mf_nav",),
+            gate=FUNDS_GATE, owns=("mf_nav",), first_in_shift=True, makes_up_by_day=True,
             what="mutual fund NAVs (AMFI publishes by 11 pm)"),
         # task #281: a NIGHT window too, so the facts (plan and option from AMFI's scheme master, AUM, TER) are in before the night's score run;
         # it ran only at 05:00 IST, an hour after score-mf, so a fixed fund (HSBC Small Cap, 20 Nov) waited a whole day for its score
         Job("facts", ("refresh-facts",), priority=24, max_runtime_min=20, weight_mb=200, group="funds",
             windows=(W("AFTER_CLOSE", 20, (21, 10)), W("NIGHT", 14), W("MORNING", 14)),
-            sla=Sla("hours", 30), prerequisites=("mf",), gate=FUNDS_GATE, what="fund size, expense ratios, launch dates (AMFI)"),
+            sla=Sla("hours", 30), prerequisites=("mf",), gate=FUNDS_GATE, first_in_shift=True, what="fund size, expense ratios, launch dates (AMFI)"),
         Job("industry", ("refresh-industry",), priority=25, max_runtime_min=20, weight_mb=180, group="funds", windows=(W("AFTER_CLOSE", 20, (19, 10)), W("MORNING", 14)),
             sla=Sla("hours", 30), gate=FUNDS_GATE, what="AMFI monthly category report"),
         Job("etf", ("refresh-etf", "--resume"), priority=26, max_runtime_min=30, weight_mb=180, group="funds", day_rule=_weekdays,

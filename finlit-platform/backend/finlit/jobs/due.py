@@ -251,6 +251,28 @@ def _window_hit(job: Job, st: JobState, ctx: Ctx) -> Optional[str]:
     return None
 
 
+NIGHT_OWED_TEXT = "the night shift from"      # the reason of a makes_up_by_day job that is due only because its night was missed (the supervisor reads it)
+
+
+def night_owed_since(job: Job, st: JobState, now: datetime) -> Optional[datetime]:
+    """Since when a first_in_shift job (mf) owes the run of the latest night shift: 23:00 IST of that shift, until a run that ended after it
+    succeeds; None for every other job. It holds through the day after a missed night (29 Dec 2026, #881: neither window nor promise brought mf
+    back before 11:21 IST, while every fund page lacked the day's NAV). Pure: tested."""
+    if not job.first_in_shift:
+        return None
+    t = ist(now)
+    start = t.replace(hour=23, minute=0, second=0, microsecond=0)
+    if start > t:
+        start -= timedelta(days=1)
+    if not _day_ok(job, start) or (st.last_success_at is not None and st.last_success_at >= start):
+        return None
+    # an evening run young enough for the night window is the night's run too (facts, 14 hours): nothing is owed
+    age = min((wr.min_age_h for wr in job.windows if wr.window == "NIGHT"), default=0.0)
+    if st.last_success_at is not None and st.last_success_at + timedelta(hours=age) > start:
+        return None
+    return start
+
+
 def _night_carry(job: Job, st: JobState, ctx: Ctx) -> Optional[str]:
     """23 Dec 2026 (for #899, the coordinator: learning-loop was due all through its NIGHT window behind run-alone turns, then read "up to date" at 05:00
     IST with its last success 27 hours old): NIGHT and MORNING are one night shift (NIGHT_SHIFT). A job with a NIGHT window (and no MORNING window of its
@@ -310,6 +332,9 @@ def need(job: Job, st: JobState, ctx: Ctx) -> Tuple[bool, str, bool]:
         if now >= t and (st.last_success_at is None or st.last_success_at < t):
             return True, f"daily run from {job.daily_at[0]:02d}:{job.daily_at[1]:02d} IST has not succeeded yet", False
     sla = sla_status(job, st, now)
+    owed = night_owed_since(job, st, now)
+    if job.makes_up_by_day and owed is not None and not (sla.breached and sla.lateness_hours > min(job.sla.hours, SOFT_WAIT_MAX_H)):
+        return True, f"{NIGHT_OWED_TEXT} {fmt_ist(owed)} has not brought it yet, so it runs by day, whoever is on the site", False
     if sla.breached:
         if open_windows(now) or not ctx.visitor_active or sla.lateness_hours > min(job.sla.hours, SOFT_WAIT_MAX_H):
             return True, f"SLA breached by {sla.lateness_hours:.1f} h", False
