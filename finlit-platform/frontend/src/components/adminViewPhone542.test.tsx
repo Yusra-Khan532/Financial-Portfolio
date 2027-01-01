@@ -31,7 +31,7 @@ describe("task #542 item 41 / task #553: the admin's view switch on a phone", ()
     expect(b.textContent).toBe("View the site as… Everything");
     fireEvent.click(b);
     expect([...within(d).getByRole("group", { name: "View the site as" }).querySelectorAll("button")].map((x) => [x.textContent, x.getAttribute("aria-pressed")]))
-      .toEqual([["Everything", "true"], ["Free", "false"], ["Mutual Fund + ETF", "false"], ["Equity Portfolio", "false"], ["Combined", "false"], ["Gold", "false"], ["Platinum", "false"]]);
+      .toEqual([["Everything", "true"], ["Free", "false"], ["Mutual Fund + ETF", "false"], ["Gold", "false"], ["Platinum", "false"]]);
   });
   it("a member who is not an admin sees no such row", () => {
     who.admin = false;

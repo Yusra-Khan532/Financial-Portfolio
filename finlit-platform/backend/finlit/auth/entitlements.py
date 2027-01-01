@@ -19,6 +19,9 @@ PLANS = tuple(RANK)
 # one-area plan opens (in_area: "mf" funds and ETFs, "eq" the shares you own).
 PLAN_KEYS = ("free", "mfetf", "equity", "combined", "gold", "platinum")
 PAID_KEYS = PLAN_KEYS[1:]
+# Task #959 (1 Jan 2027, "remove these plans from everywhere"): Equity Portfolio and Combined are no longer offered: no sentence, page or plan request
+# names them. They stay in every table below, so a member who already has one keeps all it opens; no account is changed.
+OFF_SALE = frozenset({"equity", "combined"})
 TIER_OF = {"free": "basic", "mfetf": "silver", "equity": "silver", "combined": "silver", "gold": "gold", "platinum": "gold",
            "basic": "basic", "silver": "silver"}            # the last two: names stored before migration 146, read the same way if one is ever seen
 KEY_RANK = {"free": 0, "basic": 0, "mfetf": 1, "equity": 1, "combined": 1, "silver": 1, "gold": 2, "platinum": 3}
@@ -42,8 +45,8 @@ def tier_of(key: Optional[str]) -> str:
 
 
 _PART_OF = {"basic": "the Free plan", "free": "the Free plan", "silver": "every paid plan", "gold": "the Gold and Platinum plans",
-            "platinum": "the Platinum plan", "equity": "the Equity Portfolio, Combined, Gold and Platinum plans",
-            "mfetf": "the Mutual Fund + ETF, Combined, Gold and Platinum plans", "combined": "the Combined, Gold and Platinum plans"}
+            "platinum": "the Platinum plan", "equity": "the Gold and Platinum plans",
+            "mfetf": "the Mutual Fund + ETF, Gold and Platinum plans", "combined": "the Gold and Platinum plans"}
 
 
 def part_of(tier: str) -> str:

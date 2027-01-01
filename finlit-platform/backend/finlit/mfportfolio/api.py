@@ -56,7 +56,7 @@ def reply(body: Dict[str, Any], status: int = 200) -> JSONResponse:
 
 async def member_ctx(request: Request, ctx: Ctx = Depends(secure_ctx)) -> Ctx:
     if not in_area(ctx, "mf"):          # task #410: Mutual Fund + ETF, the combined plan, Gold and Platinum
-        raise fail(403, "plan_required", "My mutual funds is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", plan="mfetf")
+        raise fail(403, "plan_required", "My mutual funds is part of the Mutual Fund + ETF, Gold and Platinum plans.", plan="mfetf")
     return ctx
 
 

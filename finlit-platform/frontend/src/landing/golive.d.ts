@@ -7,9 +7,8 @@ export type GoLiveOptions = {
   searchIndex: () => Promise<{ rows: (string | number | null)[][]; sectors?: string[]; sec?: number[]; mc?: number[] }>;
   /** the latest close of one company */
   quote: (symbol: string) => Promise<GoLiveQuote | null>;
-  /** task #411: true keeps the plan table at five columns with the combined plan as a separate card under it (/plans); the landing page shows the
-   *  combined plan as the table's sixth column */
-  combinedCard?: boolean;
+  /** task #411: true keeps the plan table without the band and the gap before the plan for one need (/plans) */
+  plainTable?: boolean;
   /** task #926: the redesigned landing page and plans view (landing/r926); /plans leaves it out and stays as it was */
   redesign?: boolean;
   /** task #542 (item 15): a signed-in member's start buttons read "Go to dashboard" and go there instead of to sign-up */

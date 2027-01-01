@@ -23,7 +23,7 @@ export const LAUNCH_OUT_MS = 460;
 export const LAUNCH_SCROLL_PX = 60;
 /** Phones: the pop-up sits above the bottom bar (launch-soon.css: bottom 84px at 760 px and below). */
 export const PHONE_QUERY = "(max-width: 760px)";
-export const LAUNCH_BODY = "Free works today. Gold, Platinum and the one-need plans open soon, and we will let you know the day they do.";
+export const LAUNCH_BODY = "Free works today. Gold, Platinum and Mutual Fund + ETF open soon, and we will let you know the day they do.";
 
 function launchSeen(): boolean {
   try { return sessionStorage.getItem(LAUNCH_KEY) === "1"; } catch { return false; }

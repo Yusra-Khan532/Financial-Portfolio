@@ -18,7 +18,7 @@ import { PageIcon, PlanIcon } from "./pageIcons";
 export const avatarLabel = (plan: PlanKey) => `Your account: ${planName(plan)} plan`;
 export const initialOf = (name: string | null | undefined, email: string) => ((name || "").trim() || email || "?")[0].toUpperCase();
 
-const VIEW_KEYS: AdminView[] = ["all", "free", "mfetf", "equity", "combined", "gold", "platinum"];
+const VIEW_KEYS: AdminView[] = ["all", "free", "mfetf", "gold", "platinum"];
 const viewLabel = (k: AdminView) => (k === "all" ? "Everything" : planName(k));
 
 /** The 30 px avatar: the member's initial in a gold ring. */

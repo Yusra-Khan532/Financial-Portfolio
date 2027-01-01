@@ -8,7 +8,7 @@
 //   - every listener, observer and element added outside the page is removed when the page unmounts (the returned function).
 // Every value written into the page goes through esc() first.
 import { MEDIA_V } from "./mediaVersion";
-import { AREAS, PLANS, CLIPS, COMBINED } from "./goliveData.js";
+import { AREAS, PLANS, CLIPS } from "./goliveData.js";
 // task #542 (line 32): a tool's or a plan row's New tag follows the site's one rule, 14 days from the day it was added (lib/nav newSince)
 import { newSince } from "../lib/nav";
 // Task #553: the one switch for every paid price on the site (lib/config). It replaces task #436's FL_PRICES_LIVE and the pricesLive option that the
@@ -53,7 +53,7 @@ function vBtn(n){return '<button type="button" class="lp-vk" data-rec="'+esc(n)+
 function vKey(i){return i.classList.contains('lp-vb')?i.closest('button').nextElementSibling:i}
 function vBadge(i){return i.classList.contains('lp-vk')?i.previousElementSibling.querySelector('.lp-vb'):i}
 function cqRow(n){for(var i=0;i<CQ.G.length;i++)for(var k=0;k<CQ.G[i].rows.length;k++)if(CQ.G[i].rows[k].n===n)return CQ.G[i].rows[k];return null}
-function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if(r){if(r.v[1]&&r.v[1]!=='N'&&t[2]!=='MF + ETF')one.push('MF + ETF');if(r.v[2]&&r.v[2]!=='N')one.push('Equity Portfolio')}return tag(t[2])+(one.length?'<small class="lp-also">or '+one.join(' or ')+'</small>':'')}
+function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if(r){if(r.v[1]&&r.v[1]!=='N'&&t[2]!=='MF + ETF')one.push('MF + ETF');}return tag(t[2])+(one.length?'<small class="lp-also">or '+one.join(' or ')+'</small>':'')}
 var CROWN=namedIcon('crown','lp-crown flic-inline',16,'FinLit\u2019s own model');
 var EX={a:1,t:0,open:R926};   /* task #926: on phones the approved page starts with the area's first tool open */
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
@@ -78,9 +78,6 @@ function ex(){var h=document.getElementById('lp-ex');if(!h)return;var sm=exSmall
  h.querySelector('.lp-ex-d').innerHTML=sm?'':exDetail(t);if(window.recWarmOK)recWarm(b.tools.map(function(x){return x[1]}))}
 ex();
 /* plans: areas down the side, plans across the top; an area opens into its tools, a tool into its parts; add-ons are the last group */
-/* task #411 (pack of 27 Nov 2026): the combined plan is the table's sixth column (plan 5), not a separate card. Its name, colour and price are
-   COMBINED's and its value in each row is the row's sixth value, both in ./goliveData.js; the shared PLANS object is never changed. /plans keeps the
-   separate card (opts.combinedCard), so it shows the five-column table as before. */
 /* task #553 (pack of 6 Dec 2026, LANDING-SPEC 6): every paid price follows one switch, SHOW_PRICES in lib/config, on the landing page and on /plans
    alike (task #436's switch covered the landing page only, and both pages overrode it). While it is false each paid plan reads "Launching soon", the
    add-ons show no yearly price, the persona cards no price and the notes name no figure; Free keeps ₹0. True brings today's prices and notes back. */
@@ -92,21 +89,22 @@ var START=opts.signedIn?{to:'/dashboard',label:'Go to dashboard'}:{to:'/login?mo
    where it is (opts.notify, the account's plan request: the FinLit team emails when the plan opens for them) and then reads "We'll email you when Gold
    opens"; a plan the member already has reads "Already in your plan". Without the page's script, or if the request fails, the link opens the account's
    Plan tab with that plan picked (/account/plan?want=…). A visitor still creates a free account first. k is the plan's place in CQ.P: Free, Mutual
-   Fund + ETF, Equity Portfolio, Gold, Platinum, then the combined plan. SENT keeps each plan's answer, so redrawing the table keeps it. */
-var PLAN_KEYS=['free','mfetf','equity','gold','platinum','combined'],SENT={};
+   Fund + ETF, Equity Portfolio, Gold, Platinum. SENT keeps each plan's answer, so redrawing the table keeps it. */
+var PLAN_KEYS=['free','mfetf','equity','gold','platinum'],SENT={};
 function notifyTo(k){return opts.signedIn&&PLAN_KEYS[k]?'/account/plan?want='+PLAN_KEYS[k]:'/login?mode=signup'}
 function notifyA(k,cls,label){var mine=opts.signedIn&&PLAN_KEYS[k]&&opts.notify,st=SENT[k];
  var t=st==='busy'?'Sending…':st==='ok'?'We’ll email you when '+esc(CQ.P[k][0])+' opens':st==='have'?'Already in your plan':label;
  return '<a class="'+cls+(st&&st!=='busy'?' lq-sent':'')+'" href="'+notifyTo(k)+'"'+(mine?' data-notify="'+k+'"':'')+(st?' aria-disabled="true"':'')+'>'+t+'</a>'}
-var CMB=!opts.combinedCard,CQ={P:PLANS.P.concat([[COMBINED.head[0],'',COMBINED.head[1],'',{y:COMBINED.y}]]),G:PLANS.G,n:PLANS.n,AP:LIVE?PLANS.AP:{},cnt:PLANS.cnt.slice()};
-CQ.cnt[5]=0;CQ.G.forEach(function(g){g.rows.forEach(function(r){if(r.v[5]!=='N'&&r.v[5]!=='A')CQ.cnt[5]++})});
-var CS={open:{},det:{},plan:null,hl:null},COLS=CMB?[0,3,4,1,2,5]:[0,3,4,1,2];
+/* task #959 (1 Jan 2027, "remove these plans from everywhere"): Equity Portfolio (plan 2) and Combined (each row's sixth value) are no longer offered, so
+   no column, tab, card or line here draws them; their values stay in the data for members who already have one (lib/askPlan). */
+var CMB=!opts.plainTable,CQ={P:PLANS.P,G:PLANS.G,n:PLANS.n,AP:LIVE?PLANS.AP:{},cnt:PLANS.cnt.slice()};
+var CS={open:{},det:{},plan:null,hl:null},COLS=[0,3,4,1];
 var TICK='<svg class="lq-y" viewBox="0 0 20 20" width="18" height="18" role="img" aria-label="In the plan"><path d="M4.5 10.6l3.6 3.6 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',NO='<i class="lq-no" role="img" aria-label="Not in the plan"></i>';
 var CHEV='<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>';
 var CROWN=namedIcon('crown','lp-crown flic-inline',16,'FinLit’s own model');
-var SHORT={1:'MF + ETF',2:'Equity',5:'Combined'};
-var CQ_WHO={0:'Look up any listed company',3:'Every company, scored by FinLit Prism',4:'Gold, plus sectors and the deeper tools',1:'For people who invest through funds',2:'For checking the shares you own',5:'Equity portfolio + mutual funds + ETFs, plus five tools from Gold'};
-var CQ_SAY={0:'Free to start. No card needed.',3:'Everything in Free, plus {d} more tools.',4:'Everything in Gold, plus {d} more tools and higher limits.',1:'Everything in Free, plus {d} more tools for funds and ETFs.',2:'Everything in Free, plus {d} more tools for the shares you own.',5:'Both one-area plans in one, plus five tools from Gold: {d} more tools than Free.'};
+var SHORT={1:'MF + ETF'};
+var CQ_WHO={0:'Look up any listed company',3:'Every company, scored by FinLit Prism',4:'Gold, plus sectors and the deeper tools',1:'For people who invest through funds'};
+var CQ_SAY={0:'Free to start. No card needed.',3:'Everything in Free, plus {d} more tools.',4:'Everything in Gold, plus {d} more tools and higher limits.',1:'Everything in Free, plus {d} more tools for funds and ETFs.'};
 function cqVal(v,ao){var ap=ao&&CQ.AP&&CQ.AP[ao];return v==='Y'?TICK:v==='N'?(ao?'<span class="lq-ao2" title="Not in this plan. Buy it on its own as the '+esc(ao)+' add-on'+(ap?', '+esc(ap)+' a year':'')+'."><em class="lq-add">Add-on</em><small>'+(ap?esc(ap)+' a year':'buy on its own')+'</small></span>':NO):'<b class="lq-v">'+esc(v)+'</b>'}
 function cqHas(v){return v!=='N'&&v!=='A'}
 function cqN(g,k){var n=0;g.rows.forEach(function(r){if(cqHas(r.v[k]))n++});return n}
@@ -120,18 +118,17 @@ function cqPrice(k,cls){var p=CQ.P[k],q=p[4];
  if(!LIVE)return '<div class="lq-pr lq-pr-soon'+(cls||'')+'"><em>Launching soon</em></div>';   /* task #553: the pack's pill, in the table and the phone card */
  return '<div class="lq-pr'+(cls||'')+'"><span class="lq-pm"><strong>'+inr(q.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(q.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>'}
 /* cols: plan indexes, with 'gap' between the main plans and the one-area plans */
-/* task #553 (LANDING-SPEC 7): on the landing page a 16px column splits Standard plans (Free, Gold, Platinum) from Plans for one need. Every row's first
+/* task #553 (LANDING-SPEC 7): on the landing page a 16px column splits Standard plans (Free, Gold, Platinum) from the plan for one need. Every row's first
    one-need cell (.k1) starts after it (landing-overrides.css) and the .lq-gut element draws it down the whole table in the page background.
    From 761 to 1099px its columns may narrow to 220px and 78px (were 240 and 90): with the gap the old minimums were wider than the table below
    about 830px, and the table ran past its own edge (measured 38px at 800px). */
 function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=(wd?'minmax(360px,3fr) ':gut?'minmax(220px,2.2fr) ':'minmax(240px,2.2fr) ')+cols.map(function(k,i){return (gut&&i===3?'16px ':'')+(k==='gap'?'16px':(wd?'minmax(0,1fr)':gut?'minmax(78px,1fr)':'minmax(90px,1fr)'))}).join(' '),st=' style="grid-template-columns:'+tpl+'"';
  function cc(k,i){return ' k'+k+(i===0?' cs':'')+(i===cols.length-1?' ce':'')}
  function each(fn){return cols.map(function(k,i){return k==='gap'?'<span class="lq-gap" aria-hidden="true"></span>':fn(k,cc(k,i))}).join('')}
- var gi=cols.indexOf('gap'),nMain=cols.filter(function(k){return k===0||k>2}).length,nOne=cols.filter(function(k){return k===1||k===2}).length;
- var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="region" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
- var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
+  var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="region" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
+ var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plan for one need<small>For funds and ETFs</small></span></div>'}
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
- h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p>'+(R926?'':'<p class="lq-key lq-key-in">'+KEY+'</p>')+'<span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
+ h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p>'+(R926?'':'<p class="lq-key lq-key-in">'+KEY+'</p>')+'<span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
  // task #660 (37-i): a tool's row says what it does (its `line`); the parts line (`k`) is the small text's title on a wide screen and the detail a phone row opens
  CQ.G.forEach(function(g){var open=!!CS.open[g.id];
   h+='<div class="lq-g'+(open?' on':'')+(g.addon?' lq-ao':'')+'"><button type="button" class="lq-r lq-gh"'+st+' data-cqg="'+g.id+'" aria-expanded="'+open+'"><span class="lq-gl"><span class="lq-ch">'+CHEV+'</span><span><b>'+esc(g.name)+'</b><small>'+(g.addon?g.rows.length+' add-ons · A yearly price each':g.rows.length+' tools · '+esc(g.line))+'</small></span></span>'+each(function(k,c){return '<span class="lq-s'+c+'">'+cqSum(g,k)+'</span>'})+'</button>';
@@ -160,24 +157,8 @@ var BIZ='<section class="fx-biz" id="business" aria-labelledby="fx-biz-t"><div c
 function cqKey(m){var k=document.querySelector('.lq-bar .lq-key');if(!k)return;if(!k.firstChild)k.innerHTML=KEY926;
  k.className='lq-key kx4'+(m==='small'?'':' lq-key-in rd-keybar');k.style.visibility=m!=='small'||CQ.G.some(function(g){return CS.open[g.id]})?'':'hidden'}
 function cqMode(){return innerWidth>=1100?'wide':innerWidth>=760?'mid':'small'}
-/* 26 Nov: the combined plan (Equity Portfolio + Mutual Fund + ETF), shown under the plans table (since task #411 on /plans only: opts.combinedCard).
-   Its price and the five extras it adds from Gold are set here; the tool count (Free, both plans and the extras) is worked out from the plan data. */
-var CQ_BUN=COMBINED;   /* task #410: the combined plan's price and extras live in ./goliveData.js, read by /plans too */
-function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(function(x){return x[0]}),has=function(v){return v&&v!=='N'},n=0;
- CQ.G.forEach(function(gr){gr.rows.forEach(function(r){if(has(r.v[0])||has(r.v[1])||has(r.v[2])||names.indexOf(r.n)>=0)n++})});
- var save=a[4].y+b[4].y-CQ_BUN.y,ok='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
- return '<section class="lq-bun" aria-label="Combined plan">'
-  +'<div class="lq-bun-a"><p class="lq-bun-k"><span class="lq-bun-tag">Combined plan</span><span class="lq-bun-save">'+(LIVE?inr(save)+' less than buying both':'Both plans in one')+'</span></p>'
-  +'<h3 aria-level="2">Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
-  +'<div class="lq-bun-in"><p class="lq-bun-l">Everything in both plans</p><p class="lq-bun-pl"><span style="--pc:'+a[2]+'"><i></i>'+esc(a[0])+'</span><span style="--pc:'+b[2]+'"><i></i>'+esc(b[0])+'</span></p>'
-  +'<p class="lq-bun-l">Plus, from Gold</p><ul>'+CQ_BUN.extras.map(function(x){return '<li>'+ok+'<span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>'}).join('')+'</ul></div>'
-  +'<div class="lq-bun-p">'+(LIVE?'<div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>':'<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>')
-  +'<span class="lq-bun-m" role="img" aria-label="'+n+' of '+CQ.n+' tools"><i style="width:'+Math.round(n/CQ.n*100)+'%"></i></span><small class="lq-bun-n">'+n+' of '+CQ.n+' tools</small>'
-  +notifyA(5,'btn lg hh-ghost','Notify me')+'</div>'
-  +'<p class="lq-bun-up">Need Discover, the chart builder, DCF or Results? '+esc(g[0])+' has '+CQ.cnt[3]+' of '+CQ.n+' tools'+(LIVE?' for '+inr(g[4].y)+' a year':'')+'.</p>'
-  +'</section>'}
 function cq(){var el=document.getElementById('lp-cq');if(!el)return;var m=cqMode(),allG=CQ.G.every(function(g){return CS.open[g.id]});
- el.className='lp-cq-'+m;el.innerHTML=(m==='small'?cqPhone():cqTable(COLS))+(CMB?'':cqBundle())+(R926?BIZ:'')+'<details class="lq-notes"'+(CS.notes?' open':'')+'><summary><span class="lq-ch">'+CHEV+'</span><b>About these plans</b><small>'+(LIVE?'One-area plans, do-it-yourself add-ons, prices and GST':'One-area plans, do-it-yourself add-ons and when plans open')+'</small></summary><div class="lq-notes-b"><p class="lq-foot">A one-area plan is added to your Free account, so its column shows everything you get, Free included. '+(LIVE?'Both one-area plans bought separately are '+inr(CQ.P[1][4].y+CQ.P[2][4].y)+' a year. The combined plan'+(CMB?'':' above')+' has both for '+inr(COMBINED.y)+', plus':'The combined plan has both one-area plans for less than the two bought apart, plus')+' All my investments, the full dashboard, watchlists, the forum and FinLit AI. Gold includes everything in it, and more.</p><p class="lq-room"><b>Do-it-yourself add-ons.</b> A tool marked <em class="lq-add">Add-on</em> is not in that plan, but you can buy just that tool and add it to your plan'+(LIVE?' for the yearly price shown under it. Any plan can also add more room for ₹199 a year each:':'. Any plan can also add more room:')+' 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.</p><p class="lq-n2">'+(LIVE?'Expected prices, before GST. Plans are yearly: the monthly figure is the yearly price spread over 12 months, and you pay for the year at once. Payments are not live yet: start on Free and ask for a plan from your account; the team switches it on and confirms by email.':'Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly. Until then, start on Free; the team confirms by email when a plan opens.')+' Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></div></details>';
+ el.className='lp-cq-'+m;el.innerHTML=(m==='small'?cqPhone():cqTable(COLS))+(R926?BIZ:'')+'<details class="lq-notes"'+(CS.notes?' open':'')+'><summary><span class="lq-ch">'+CHEV+'</span><b>About these plans</b><small>'+(LIVE?'Do-it-yourself add-ons, prices and GST':'Do-it-yourself add-ons and when plans open')+'</small></summary><div class="lq-notes-b"><p class="lq-foot">The Mutual Fund + ETF plan is added to your Free account, so its column shows everything you get, Free included. Gold includes everything in it, and more.</p><p class="lq-room"><b>Do-it-yourself add-ons.</b> A tool marked <em class="lq-add">Add-on</em> is not in that plan, but you can buy just that tool and add it to your plan'+(LIVE?' for the yearly price shown under it. Any plan can also add more room for ₹199 a year each:':'. Any plan can also add more room:')+' 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.</p><p class="lq-n2">'+(LIVE?'Expected prices, before GST. Plans are yearly: the monthly figure is the yearly price spread over 12 months, and you pay for the year at once. Payments are not live yet: start on Free and ask for a plan from your account; the team switches it on and confirms by email.':'Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly. Until then, start on Free; the team confirms by email when a plan opens.')+' Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.</p></div></details>';
  var ld=document.querySelector('.lp-cq-lede');if(ld)ld.textContent=m==='small'?'Tap a plan to see what it gives you. Open an area to see every tool in it.':'Open an area to see its tools. Open a tool to see its parts and limits.';
  if(R926)cqKey(m);var kb=R926?null:document.querySelector('.lq-bar');if(kb){kb.hidden=false;var kk=kb.querySelector('.lq-key');if(kk)kk.style.visibility=!CMB||m==='small'?'':'hidden'}
  document.querySelector('[data-cq=groups]').textContent=allG?'Close all areas':'Open all areas';
@@ -186,12 +167,12 @@ function cq(){var el=document.getElementById('lp-cq');if(!el)return;var m=cqMode
 cq();var cqM=cqMode();
 /* 26 Nov: Where to begin. Each box names the plan that fits when pointed at (phones show it straight away),
    and that plan lights up in the table below; a click still goes to it.
-   Task #553 (LANDING-SPEC 5): the boxes run Gold, Platinum, Mutual Fund + ETF (r926/page.html; Equity Portfolio had one until task #926), each in its plan's colour. Only a
+   Task #553 (LANDING-SPEC 5): the boxes run Gold, Platinum, Mutual Fund + ETF (r926/page.html), each in its plan's colour. Only a
    mouse lights the plan's column (data-hl on the table's .lq-t; touch and pen ignore hover), and leaving clears it 90 ms later, so moving from box to
    box does not flicker. Each box's hover label names its plan ("See the Gold plan"); it shows a price only while SHOW_PRICES is on, and no empty
    element while it is off. */
 (function(){var gos=document.querySelectorAll('[data-goplan]');if(!gos.length)return;
- var keep=null,saved=false,tm=null,QS={3:'See the Gold plan',4:'See the Platinum plan',1:'See the MF + ETF plan',2:'See the Equity Portfolio plan'};
+ var keep=null,saved=false,tm=null,QS={3:'See the Gold plan',4:'See the Platinum plan',1:'See the MF + ETF plan'};
  gos.forEach(function(b){var k=+b.dataset.goplan,p=CQ.P[k],q=p&&p[4],lb=b.querySelector('b');if(!lb||!p)return;
   b.style.setProperty('--pc',p[2]);if(QS[k])b.title=QS[k];
   /* task #631 H1 (UI/UX audit, 9 Dec 2026: "the cards print the plan name twice (Gold / Gold, Platinum / Platinum …)"): this runs again when the page
@@ -291,7 +272,7 @@ function pick(r){var my=++seq;card.hidden=false;if(vid){vid.hidden=true;var vv=v
  else{card.setAttribute('aria-label',short(r.n)+' on FinLit');
   card.innerHTML='<header><span class="lp-co-av" aria-hidden="true">'+esc(short(r.n).charAt(0))+'</span><span class="lp-co-t"><b>'+esc(short(r.n))+'</b><small>'+(/^\d+$/.test(r.s)?'BSE: ':'NSE: ')+esc(r.s)+(D&&D.S[r.sec]?' · '+esc(D.S[r.sec]):'')+'</small></span><span class="lp-tag">'+esc(size(r.mc))+'</span></header><div class="lp-co-pxw" aria-live="polite"><p class="lp-co-px"><small>Loading the latest close…</small></p></div>'+(r.mc?'<p class="lp-co-mc">Market value ₹'+inr(r.mc,0)+' Cr</p>':'')+
   '<div class="lp-co-free"><h4>Free for this company, no card needed</h4><ul><li>'+CHK+'Company report: overview, financial statements, key ratios</li><li>'+CHK+'Latest quarter, shareholding and peers</li><li>'+CHK+'Annual reports and investor presentations</li></ul></div>'+
-  '<div class="lp-co-lock"><span class="lp-co-ring" aria-hidden="true">'+iconHtml('lock','',20)+'</span><span><b>FinLit Prism</b><small>Four parts and two technical views, rated after the last close. Opens with Gold or Equity Portfolio.</small></span></div>'+acts(r)+
+  '<div class="lp-co-lock"><span class="lp-co-ring" aria-hidden="true">'+iconHtml('lock','',20)+'</span><span><b>FinLit Prism</b><small>Four parts and two technical views, rated after the last close. Opens with Gold.</small></span></div>'+acts(r)+
   '<figcaption>What opens for '+esc(short(r.n))+' on FinLit. Shown as an example, not a recommendation. <button type="button" class="lp-co-back" data-coback="1">Back to the product tour</button></figcaption>';
   opts.quote(r.s).then(function(q){if(my!==seq)return;var w=card.querySelector('.lp-co-pxw');if(w)w.innerHTML=pxHtml(q)},function(){if(my!==seq)return;var w=card.querySelector('.lp-co-pxw');if(w)w.innerHTML='<p class="lp-co-px"><small>The latest close could not load</small></p>'})}
  if(innerWidth<980){var y=card.getBoundingClientRect().top+scrollY-76;scrollTo({top:y,behavior:'smooth'})}}

@@ -2,8 +2,8 @@
 // AREAS: the six areas and their tools ("Six areas. 44 tools.", counted from these lists: AREA_COUNT, TOOL_COUNT; task #527 added the Sharpe and Sortino ratio calculators to Quant Lab, task #528 News sentiments to Company 360, task #550 SIP Pulse to Discover, task #553 News Journal to Follow the market); each tool is [icon, name, plan, line, parts, note, path, added, ownModel, tiles] (added: the day it was added, for its 14-day New tag, task #542).
 // PLANS: the plan comparison (plans P = [name, price text, colour, -, {y: yearly price}], groups G with rows and parts, tool counts cnt and total n (worked out from the rows since task #550),
 // add-on prices AP). CLIPS: the short recording of each tool. Change prices and plan contents here only; the page reads them from this file.
-// Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan
-// (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
+// Task #411 (pack of 27 Nov 2026): every row's and part's v holds one value per plan in P's order, then a sixth value for the combined plan (task #959: no longer offered, like Equity Portfolio; kept for its members)
+// The pack's rule for it: the better of the two one-area plans, plus five tools
 // from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row, 31 of 44 since task #550 added the free SIP Pulse row, 32 of 45 since task #553 added the free News Journal row). The founder is
 // to confirm these values before go-live.
 import { COMPANIES_TEXT } from "../lib/companyCount.js";
@@ -23,7 +23,7 @@ export const AREAS = [
      "Ready-made screens to start from",
      "Pick your columns, sort and save the screen"
     ],
-    "In Equity Portfolio · Gold · Platinum · Custom ratios from Gold",
+    "In Gold · Platinum, with custom ratios",
     "/screener",
     null,
     false,
@@ -97,7 +97,7 @@ export const AREAS = [
      "Start from examples: quality compounders, value, high dividend",
      "*Save it as a basket: run the same query again any day for fresh matches"
     ],
-    "200+ Ratios free · Baskets from Equity Portfolio · Custom ratios from Gold",
+    "200+ Ratios free · Baskets and custom ratios from Gold",
     "/query-builder",
     null,
     false,
@@ -326,7 +326,7 @@ export const AREAS = [
      "The latest quarter, its financials and ratios, and whether the profit turns into cash",
      "Who owns it, how it stands against its peers, its segments, dividends and every filing: 17+ sections"
     ],
-    "Core sections free · Full report from Equity Portfolio · Sector sections on Gold and Platinum",
+    "Core sections free · Full report and sector sections on Gold and Platinum",
     "/research",
     null,
     false,
@@ -933,7 +933,7 @@ export const AREAS = [
      "Diversification across sectors, share by share",
      "Risk exposure and concentration"
     ],
-    "50 stocks on Gold and Equity Portfolio · 150 on Platinum",
+    "50 stocks on Gold · 150 on Platinum",
     "/holdings",
     null,
     false,
@@ -1044,7 +1044,7 @@ export const AREAS = [
      "See where your list is concentrated by industry",
      "Group and sort by industry, size or score"
     ],
-    "3 lists and 30 stocks on Equity Portfolio and Combined · 50 lists and 1,000 stocks on Gold and Platinum",
+    "50 lists and 1,000 stocks on Gold and Platinum",
     "/watchlist",
     null,
     false,
@@ -1122,7 +1122,7 @@ export const AREAS = [
     "Open FinLit to your whole day: every portfolio, the live market, your alerts and scores on one screen.",
     [
      "Indices, your alerts and the scores of what you follow on one screen",
-     "Your funds on Mutual Fund + ETF, your shares on Equity Portfolio",
+     "Your funds on Mutual Fund + ETF, your shares on Gold",
      "Everything together on Gold"
     ],
     "Full dashboard on Gold",
@@ -2922,14 +2922,6 @@ const WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "E
 export const countWord = (n) => WORDS[n] || String(n);
 /* task #596 (Chinmay, 7 Dec 2026: "make this 40+ tools"): the platform heading shows the tool count rounded down to the ten, with a plus (45 -> "40+"), so it stays true as tools are added; the plans table keeps the exact counts */
 export const roundedCount = (n) => (n >= 10 ? Math.floor(n / 10) * 10 + "+" : String(n));
-
-/* Task #410: the combined plan (Equity Portfolio + Mutual Fund + ETF), shown under the plans table on the landing page and on /plans: its yearly
-   price and the five extras it adds from Gold (moved here from golive.js, so both pages read one source). */
-// Task #411: `head` is the name and colour of its column in the landing page's table, written like PLANS.P's names and colours.
-export const COMBINED = {head:[
- 'Combined',
- '#8a5a1c'
-],y:4499,extras:[['All my investments','Shares, funds and ETFs in one view'],['Full dashboard','Shares, funds and alerts on one screen'],['Watchlists','3 lists, 30 stocks in all'],['Discussion forums','Moderated threads by company'],['FinLit AI','60 questions a month']]};
 
 // Task #553 (pack of 6 Dec 2026, 06-tool-videos): the four clips that were missing (News sentiments, the Sharpe and Sortino ratio calculators and
 // News Journal) are added, so every one of the 44 tools has a video: a clip here, or a part of the product tour (golive.js REC).

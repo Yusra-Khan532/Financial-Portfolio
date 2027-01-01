@@ -85,7 +85,7 @@ async def test_a_question_without_a_card_is_not_counted_and_points_somewhere(app
     r = await anon.post("/api/ask/card", json={"question": "Why did TCS fall today?"}, headers=ORIGIN)
     b = r.json()
     assert r.status_code == 200 and b["card"] is None and b["code"] == "no_card" and b["used"] == 0
-    assert "Written answers to your own questions are part of the combined plan, Gold and Platinum" in b["note"] and isinstance(b["pages"], list)
+    assert "Written answers to your own questions are part of Gold and Platinum" in b["note"] and isinstance(b["pages"], list)
 
 
 @pg
@@ -124,7 +124,7 @@ async def test_a_card_miss_never_tells_a_member_with_written_answers_they_are_a_
         m = await signed_in(app, f"miss875-{plan}@example.com", plan=plan)
         b = (await m.post("/api/ask/card", json={"question": "Why did TCS fall today?"})).json()
         assert b["card"] is None and b["code"] == "no_card" and b["note"] == O.IN_PLAN, plan
-        assert "part of the combined plan" not in b["note"] and "paid" not in b["note"].lower() and isinstance(b["pages"], list), plan
+        assert "are part of Gold and Platinum" not in b["note"] and "paid" not in b["note"].lower() and isinstance(b["pages"], list), plan
         await m.aclose()
     f = await signed_in(app, "miss875-free@example.com", plan="free")
     b = (await f.post("/api/ask/card", json={"question": "Why did TCS fall today?"})).json()

@@ -20,6 +20,3 @@ export const TOOL_COUNT: number;
 export function countWord(n: number): string;
 export function roundedCount(n: number): string;
 export const CLIPS: Record<string, string>;
-/** Task #410: the combined plan (Equity Portfolio + Mutual Fund + ETF): its yearly price and the extras it adds from Gold ([name, line]). */
-/** Task #411: `head`: the name and colour of its column in the landing page's table. */
-export const COMBINED: { head: [string, string]; y: number; extras: [string, string][] };
