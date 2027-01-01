@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { STATUS } from "./content";
 import { crore, fmtDate, gmpText, inr, lots, nextEvent, price, type Issue } from "./model";
 import { I, Icon } from "./parts";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 
 export const Layer = ({ children }: { children: ReactNode }) => (typeof document === "undefined" ? null : createPortal(<div className="ipd ipd-layer">{children}</div>, document.body));
 
@@ -63,6 +64,7 @@ export function CompareModal({ items, today, onClose }: { items: Issue[]; today:
               {rows.map(([k, f, best]) => (
                 <tr key={k}><th scope="row">{k}</th>{cols.map((c) => <td key={c} className={`ipd-num ${items[c] && best && best(items[c]) ? "is-best" : ""}`}>{items[c] ? f(items[c]) : "—"}</td>)}</tr>
               ))}
+              <tr><th scope="row">Offer document</th>{cols.map((c) => <td key={c}>{items[c] ? <ReadDrhp id={items[c].recordId} name={items[c].name} className="ipd-btn ipd-btn--sm" /> : "—"}</td>)}</tr>
             </tbody>
           </table>
           <div className="ipd-cmodal__note">GMP is unofficial. Information only, not investment advice.</div>

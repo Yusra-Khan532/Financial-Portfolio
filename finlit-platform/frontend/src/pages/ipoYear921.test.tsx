@@ -13,7 +13,7 @@ const row = (id: number, name: string, openDate: string | null, listingDate: str
   ({ id, name, symbol: null, board: "sme", status: listingDate ? "listed" : "open", openDate, closeDate: openDate, listingDate, listingPct: 25, gmpPct: 10, ...more }) as IpoRow;
 const ROWS = [row(1, "Alpha Tools", "2025-12-30", "2026-01-05"), row(2, "Beta Foods", "2025-03-03", "2025-03-10", { board: "mainboard" }), row(3, "Gamma Steel", "2026-12-17", null, { closeDate: "2026-12-21" }),
   row(4, "Delta Labs", null, "2024-10-14"), row(5, "Epsilon Yarns", null, null, { status: "upcoming" }), ...Array.from({ length: 12 }, (_, i) => row(20 + i, `Zeta ${i}`, "2025-06-02", "2025-06-09"))];
-const get = vi.fn(async (_: string): Promise<unknown> => ({ items: ROWS }));
+const get = vi.fn(async (p: string): Promise<unknown> => (p === "/api/ipo-docs" ? { docs: {}, notPublic: [] } : { items: ROWS }));
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), apiGet: (p: string) => get(p) }));
 import { IpoYearPage } from "./IpoYear";
 import { IpoYears } from "../ipoDashboard/IpoYears";
@@ -37,6 +37,13 @@ describe("a year of IPOs", () => {
     expect(document.body.textContent).toMatch(/not a recommendation to apply/);
     expect(document.body.textContent).not.toMatch(/%|GMP|₹|record begins/);
     expect(within(screen.getByRole("region", { name: "Other years" })).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/ipo/year/2026", "/ipo/year/2024"]);
+  });
+  it("a long month is folded for a phone with its offer document buttons in place, and stays open for a reader who comes back (#660 with #927)", async () => {
+    open("/ipo/year/2025");
+    const june = await screen.findByRole("region", { name: "June 2025" });
+    const list = () => june.querySelector("ul.fh-funds--doc")!;
+    expect(list().classList.contains("fold660")).toBe(true); expect(list().querySelectorAll("li > .rdoc")).toHaveLength(12);
+    fireEvent.click(within(june).getByRole("button", { name: "Show 4 more" })); expect(list().classList.contains("fold660")).toBe(false);
   });
   it("has its whole header while the list loads, so the page does not jump", async () => {
     open("/ipo/year/2025");

@@ -34,6 +34,8 @@ const rec: IpoRecord = {
 };
 const st = { rec: rec as IpoRecord | undefined };
 const dl: { rows: import("../lib/deals").Deal[] } = { rows: [] };
+// task #927: no offer document is held in these tests (the button has its own: components/ipo/ReadDrhp.test.tsx)
+vi.mock("../lib/ipoDocs", async (orig) => ({ ...(await orig<typeof import("../lib/ipoDocs")>()), useIpoDocIndex: () => ({ data: { docs: {}, notPublic: [] }, isError: false }) }));
 vi.mock("../lib/deals", async (orig) => ({ ...(await orig<typeof import("../lib/deals")>()),
   useIpoDeals: () => ({ data: undefined, isLoading: true, isError: false }),
   useStockDeals: (symbol: string, since: string) => ({ isLoading: false, isError: false, data: { symbol, since, rows: dl.rows, trades: dl.rows.length, latestClose: null, latestCloseAt: null, note: "",

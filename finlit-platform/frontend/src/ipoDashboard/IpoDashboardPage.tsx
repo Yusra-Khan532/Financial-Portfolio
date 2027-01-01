@@ -49,6 +49,7 @@ import "../styles/ipo-calendar.css";
 import "../styles/ipo-views.css";
 import "./ipo-dashboard.css";
 import "./ipo660ab.css";
+import { useBackState } from "../lib/backState";   // task #927: Back from an offer document brings these choices back
 
 export type View = "now" | "all" | "deals";
 /** The view the address asks for; otherwise the dashboard. */
@@ -100,7 +101,7 @@ export function IpoDashboardPage() {
     for (const [k, v] of Object.entries(p)) { if (v) n.set(k, v); else n.delete(k); }
     return n;
   }, { replace: true }), [setSp]);
-  const [gm, setGm] = useState<GState>({ ...GSTATE0, board: f.board });
+  const [gm, setGm] = useBackState<GState>("ipo-gmp", { ...GSTATE0, board: f.board });
   const setGmP = useCallback((p: Partial<GState>) => setGm((s) => ({ ...s, ...p })), []);
   const set = (p: Partial<Filters>) => {
     const out: Record<string, string | null> = {};
@@ -113,12 +114,12 @@ export function IpoDashboardPage() {
   };
 
   // ------------------------------------------------------------------ quick filters, watchlist, compare, selection
-  const [quick, setQuick] = useState<QuickKey[]>([]);
+  const [quick, setQuick] = useBackState<QuickKey[]>("ipo-quick", []);
   const [watch, setWatchRaw] = useState<string[]>(readWatch);
   const setWatch = (w: string[]) => { setWatchRaw(w); try { localStorage.setItem(WATCH_KEY, JSON.stringify(w)); } catch { /* private window: kept for this visit only */ } };
-  const [compare, setCompare] = useState<string[]>([]);
-  const [compareOpen, setCompareOpen] = useState(false);
-  const [selId, setSelId] = useState<string | null>(null);
+  const [compare, setCompare] = useBackState<string[]>("ipo-compare", []);
+  const [compareOpen, setCompareOpen] = useBackState("ipo-compare-open", false);
+  const [selId, setSelId] = useBackState<string | null>("ipo-open", null);
   const [hover, setHover] = useState<string | null>(null);
   const opener = useRef<HTMLElement | null>(null);
   const ctx = { today, watch };
@@ -188,7 +189,7 @@ export function IpoDashboardPage() {
   }, [openParam, data, byId, patch]);
 
   // ------------------------------------------------------------------ the GMP record (under Listed) and the links to and from every IPO since 2020
-  const [gmOpen, setGmOpen] = useState(false);
+  const [gmOpen, setGmOpen] = useBackState("ipo-gmp-open", false);
   const gmpBox = useRef<HTMLDivElement>(null);
   const [goRow, setGoRow] = useState(0);
   useEffect(() => {
