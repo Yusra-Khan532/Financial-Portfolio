@@ -207,6 +207,53 @@ one_missing_year list is a changed year end (March 2023, then December 2024), no
   source gives total income only; revenue from operations is not known". Never "no revenue". No growth between the two kinds.
 - For insurers the two are one line, so their years stay.
 
+### 3l. A bank's exceptional items were blank (task #941, 27 Dec 2026)
+
+- What was wrong: the provider names them `exceptionalItems` on a bank's row; `statements.py` read only `exceptionalItemsBeforeTax`. So the line was
+  blank for every bank, and its other lines did not reach its profit before tax. Read over the 39 banks with a report on the live site on 27 Dec
+  2026: 40 periods (22 years, 18 quarters) of 14 banks do not add up by more than 1 crore (`docs/data-faults/2026-12-27-bank-exceptional.csv`).
+- The sign: banks print the line in two ways. Kotak's results for April to June 2024 print a gain of 3,803.40 crore and "7-8+9" (it is added); State
+  Bank's print the pension cost of 7,100 crore of October to December 2023 as a plain figure too. So `statements.bank_exceptional` takes the size
+  from the provider and the sign from the bank's own lines: the one that makes total income less expenses and provisions reach the profit before tax,
+  to a crore, with or without the share of associates. When neither does, or both do (a very small figure), the line stays blank, the table names
+  the period and the reason (`notFilled`), and the profit check, the one-off table and FinLit AI's answer say it where they said "No exceptional items".
+- Of the 22 years, 19 equal a published exceptional item to the last figure: 16 read in the bank's own report or filing, 2 in the press (Indian Bank FY26, Kotak FY26), 1
+  probable, seen only in a search result (J&K Bank FY22). HDFC Bank's three
+  do not: the gap of FY24 is its minority interest of 1,384.46 crore, which the provider seems to take off the profit before tax. Such a gap stays, and the line
+  stays blank.
+- A company that is no bank is unchanged: the second name is read only on a row in the banks' format, and only when the first name is absent.
+- The readers use the row once each: the profit without one-offs (`outlook/model.adjust_profit`, `lib/dupontDeep.ts`, `lib/profitReality.ts`), the walk
+  from revenue to net profit (`stock/plBridge.ts`, where the gap stood as "Other items"), the one-off flags and FinLit AI's answer on other income. None
+  had worked the figure out for itself, so nothing is taken out twice. Operating profit never held it.
+- A stored report is right once it is built again: `python -m finlit.worker bank-exceptional` names every changed figure first, `--go` queues the banks.
+
+| Year | Gap in profit before tax | Published | Row after (blank before) | Source |
+|---|---|---|---|---|
+| AUBANK FY24 | -76.80 | 76.80 (cost) | -76.80 | annual report 2023-24, pages 131 and 321 |
+| AXISBANK FY23 | -12,489.82 | 12,489.82 (cost) | -12,489.82 | annual report 2022-23, pages 111, 243 and 345 (total exceptional items) |
+| BANKINDIA FY26 | -518.80 | 518.80 (cost) | -518.80 | NSE filing of 29 Jul 2025, consolidated, quarter to Jun 2025: -5,188,000,000 rupees |
+| CANBK FY22 | -1,354.90 | 1,354.90 (cost) | -1,354.90 | BSE filing of May 2022, consolidated, line 9 (7-8-9) |
+| CENTRALBK FY22 | -544.52 | 544.52 (cost) | -544.52 | BSE filing of May 2022, line E: 54,452 lakh |
+| CENTRALBK FY26 | 84.85 | 84.85 (gain) | 84.85 | NSE filing of 30 Apr 2026, consolidated: 8,485 lakh |
+| FINOPB FY26 | -4.39 | 4.39 (cost) | -4.39 | NSE filing of 29 Apr 2026: 439 lakh (7-8-9) |
+| HDFCBANK FY24 | -1,384.46 | none found | blank | not exceptional: 1,384.46 is the year's minority interest (results filed with the SEC, 20 Apr 2024) |
+| HDFCBANK FY25 | -2,647.92 | none found | blank | no published exceptional item found; probably the minority interest as in FY24, not confirmed |
+| HDFCBANK FY26 | -3,193.49 | none found | blank | no published exceptional item found; probably the minority interest as in FY24, not confirmed |
+| IDFCFIRSTB FY19 | -2,599.35 | 2,599.35 (cost) | -2,599.35 | results filing of 10 May 2019, consolidated, page 10: 2,59,934.67 lakh |
+| INDIANB FY26 | -766.59 | 766.59 (cost) | -766.59 | Business Standard, 24 Jul 2025, consolidated |
+| J&KBANK FY22 | -270.00 | 270.00 (cost) | -270.00 | the year's column of the bank's results of Oct 2022, seen in a web search only (probable, not opened) |
+| KOTAKBANK FY25 | 3,803.40 | 3,803.40 (gain) | 3,803.40 | the bank's results table for Jun 2024, consolidated, line 9 (7-8+9) |
+| KOTAKBANK FY26 | 367.79 | 367.79 (gain) | 367.79 | press on the FY26 results (Whalesbook) |
+| SBIN FY19 | 466.48 | 466.48 (gain) | 466.48 | annual report, consolidated accounts 2019-20, previous year |
+| SBIN FY20 | 5,781.56 | 5,781.56 (gain) | 5,781.56 | annual report, consolidated accounts 2019-20 |
+| SBIN FY21 | 1,367.27 | 1,367.27 (gain) | 1,367.27 | annual report, consolidated accounts 2020-21 |
+| SBIN FY22 | -7,418.39 | 7,418.39 (cost) | -7,418.39 | annual report, consolidated accounts 2021-22 |
+| SBIN FY24 | -7,100.00 | 7,100.00 (cost) | -7,100.00 | annual report, consolidated accounts 2023-24 |
+| SBIN FY26 | 3,026.57 | 3,026.57 (gain) | 3,026.57 | NSE filing of 8 May 2026, consolidated: 3,02,657 lakh |
+| UNIONBANK FY20 | -2,509.98 | 2,509.98 (cost) | -2,509.98 | the bank's notes to accounts, Mar 2020 |
+
+The provider's own figures are not in this table: they are on the server only, and the command lists them.
+
 ### 3g. Recorded, not changed here
 
 - NMDC: the provider holds no FY25 row (FY24, then FY26); the stored report was built on 13 Dec 2026, before the unbroken-run rule (#1841), and

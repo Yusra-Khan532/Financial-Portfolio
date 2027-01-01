@@ -328,6 +328,7 @@ READS_STORED_BYTES = {     # file -> how it applies rules 2b and 2c, or why it n
     "learn/nightfacts.py": "guard_quarterly_pl", "learn/figures.py": "guard_quarterly_pl",
     "store.py": "guard_body",                                    # get_section
     "nosales_queue.py": "total_only_columns", "second_income_proof.py": None,   # they look for these very rows
+    "bank_exceptional.py": None,   # a bank's exceptional items only, never its revenue (task #941)
     "integrity.py": None,          # the sums inside one year: a year without expenses is "not checked"
     "sharecheck.py": None, "jobs/canary.py": None, "repeps/service.py": None,     # share counts and EPS only
     "worker.py": None, "ask/kpis.py": None, "ingest_status.py": None, "stored_coverage.py": None}     # which reports are there, not their figures

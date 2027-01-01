@@ -7,7 +7,7 @@ import { TOPICS } from "./askExplorer";
 
 const fx = (n: string) => JSON.parse(readFileSync(new URL(`./__fixtures__/ask/${n}.json`, import.meta.url), "utf8"));
 const calls: string[] = [];
-const missing = new Set<string>();
+const missing = new Set<string>(), open: string[] = [];
 vi.mock("./api", () => ({ apiGet: async (p: string) => {
   calls.push(p);
   if (p.startsWith("/api/taxonomy/company/RELIANCE")) return { symbol: "RELIANCE", isin: "INE002A01018", macro_sector: "Energy", sector: "Oil, Gas & Consumable Fuels",
@@ -15,13 +15,35 @@ vi.mock("./api", () => ({ apiGet: async (p: string) => {
   const m: [RegExp, string][] = [[/TCS\/ratios/, "tcs_ratios"], [/\/financials$/, "fin"], [/\/ratios$/, "ratios"], [/\/ownership$/, "own"], [/\/events$/, "events"], [/\/peers$/, "peers"],
     [/range=1Y/, "price"], [/range=MAX/, "max"], [/\/stats$/, "stats"], [/score-history/, "scores"], [/RELIANCE$/, "summary"]];
   const hit = m.find(([re]) => re.test(p));
+  if (hit?.[1] === "fin" && open.length) {   // task #941: a bank's year whose exceptional items stay blank
+    const f = fx("fin"), pl = f.yearly.pl, last = pl.periods.length - 1;
+    pl.rows.exceptional_items = pl.periods.map((_: string, i: number) => (i === last || open[0] === "all" ? null : 0));
+    pl.notFilled = [{ row: "exceptional_items", period: pl.periods[last], periodEnd: pl.periodEnds[last], reason: "the bank's published lines do not add up in FinLit's data; not filled in" }];
+    return f;
+  }
   if (!hit || [...missing].some((x) => p.includes(x))) throw new Error("404 " + p);
   return fx(hit[1]);
 } }));
 import { answerCompany, clearAnswerCache, COMPANY_DISCLAIMER, COMPANY_QUESTIONS, COMPANY_RULES, generalAnswer, matchQuestion, searchListed } from "./askAnswers";
 
 const ADVICE = /\b(buy|sell|hold|reduce|avoid|accumulate|target|best|multibagger|top pick)\b/i;
-beforeEach(() => { clearAnswerCache(); calls.length = 0; missing.clear(); });
+beforeEach(() => { clearAnswerCache(); calls.length = 0; open.length = 0; missing.clear(); });
+
+describe("exceptional items that stay blank (task #941)", () => {
+  const text = async () => JSON.stringify(await answerCompany("C.2.Q9", "RELIANCE"));
+  it("says why, and never calls them none", async () => {
+    open.push("last");
+    const a = await text();
+    expect(a).toMatch(/No exceptional items in FY\d\d/);
+    expect(a).toMatch(/Exceptional items of Mar 20\d\d: the bank's published lines do not add up in FinLit's data; not filled in\./);
+  });
+  it("leaves the sentence 'no exceptional items' out when no year has a figure", async () => {
+    open.push("all");
+    const a = await text();
+    expect(a).not.toMatch(/No exceptional items/);
+    expect(a).toMatch(/not filled in/);
+  });
+});
 
 describe("every listed question has an answer, with no model", () => {
   it("every company question of the question bank has an answer rule", () => {

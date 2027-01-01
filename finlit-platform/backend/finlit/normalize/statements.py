@@ -9,7 +9,7 @@ Output shape (oldest period first, so charts can draw left to right):
 from __future__ import annotations
 
 import logging
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from . import duplicates
 from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number, year_end_label
@@ -252,6 +252,35 @@ def _bank_expenses(r: Row) -> Optional[float]:
     return crore(sum_present(r.get("expenditureExcludingProvisions"), r.get("provisionsForLoanLoss"))) if r.get("expenditureExcludingProvisions") is not None else None
 
 
+EXCEPTIONAL_OPEN = "the bank's published lines do not add up in FinLit's data; not filled in"
+EXCEPTIONAL_TIE = 1e7      # rupees: a bank states its lines in crore or lakh, so four rounded lines agree within a crore
+
+
+def bank_exceptional(r: Row) -> Tuple[Optional[float], str]:
+    """Task #941: (a bank's exceptional items in rupees, a gain above zero; how they were settled). A bank's row names them `exceptionalItems`, not
+    `exceptionalItemsBeforeTax`. Banks print the line in two ways: Kotak adds it (a gain of 3,803.40 crore, "7-8+9"), others take it away (Axis
+    12,489.82 and State Bank 7,100, both costs, as plain figures), so the sign is never taken from the figure: it is the one with which the bank's own
+    lines make its own profit before tax (total income - expenses and provisions + exceptional items, with or without the share of associates).
+    "none": not a bank's row, or no figure; "zero"; "tied"; "untied": neither sign fits, or both do, or a line is missing, and the row stays blank."""
+    v = to_number(r.get("exceptionalItems"))
+    if v is None or r.get("exceptionalItemsBeforeTax") not in (None, "") or r.get("expenditureExcludingProvisions") in (None, ""):
+        return None, "none"
+    if v == 0:
+        return 0.0, "zero"
+    income, cost = to_number(r.get("income")), sum_present(r.get("expenditureExcludingProvisions"), r.get("provisionsForLoanLoss"))
+    pbt = to_number(_first(r, "profitBeforeTax", "profitLossBeforeTax", "profitOrLossBeforeTax"))
+    if income is None or cost is None or pbt is None:
+        return None, "untied"
+    gap, associates = pbt - (income - cost), to_number(r.get("profitOrLossOfAssociates")) or 0.0
+    fits = [x for x in (v, -v) if any(abs(g - x) <= EXCEPTIONAL_TIE for g in (gap, gap - associates))]
+    return (fits[0], "tied") if len(fits) == 1 else (None, "untied")      # a very small figure can fit with both signs: then neither is proven
+
+
+def _exceptional(r: Row) -> Optional[float]:
+    v = to_number(r.get("exceptionalItemsBeforeTax"))
+    return v if v is not None else bank_exceptional(r)[0]
+
+
 def _net_profit(r: Row) -> Optional[float]:
     """Net profit attributable to the company's shareholders, in rupees (the same basis EPS is quoted on)."""
     for key in ("profitOrLossAttributableToOwners", "profitLossForPeriod", "profitLossForThePeriod", "profitLossAfterTax",
@@ -341,7 +370,7 @@ PL_FIELDS = {
     "operating_profit": _operating_profit,
     "finance_costs": lambda r: crore(_first(r, "financeCosts", "interestExpended")),
     "depreciation": lambda r: crore(r.get("depreciationAndAmortisation")),
-    "exceptional_items": lambda r: crore(r.get("exceptionalItemsBeforeTax")),
+    "exceptional_items": lambda r: crore(_exceptional(r)),
     "discontinued_profit": lambda r: crore(r.get("profitLossFromDiscontinuedOperationsAfterTax")),   # e.g. ITC FY25 (hotels demerger): profit that will not repeat
     "profit_before_tax": lambda r: crore(_first(r, "profitBeforeTax", "profitLossBeforeTax", "profitOrLossBeforeTax")),
     "tax": lambda r: crore(_first(r, "taxExpense", "provisionForTax")),
@@ -358,6 +387,9 @@ def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int
     named = dict(zip(table.get("periodEnds") or [], table.get("periods") or []))
     fixed = [named[str(parse_date(r.get("period_end")))] for r in ordered
              if eps_checked(r)[1] and str(parse_date(r.get("period_end"))) in named]
+    open_ = [end for end in (str(parse_date(r.get("period_end"))) for r in ordered if bank_exceptional(r)[1] == "untied") if end in named]
+    if open_:   # task #941: the page and FinLit AI's answer say why the line is blank
+        table["notFilled"] = [{"row": "exceptional_items", "period": named[e], "periodEnd": e, "reason": EXCEPTIONAL_OPEN} for e in open_]
     if fixed:   # shown nowhere to users; the quality report and the log carry it
         table["epsSignRepaired"] = fixed
         log.warning("EPS sign taken from net profit for %s", ", ".join(fixed))
