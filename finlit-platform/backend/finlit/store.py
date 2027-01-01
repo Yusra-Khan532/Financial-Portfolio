@@ -984,14 +984,15 @@ class Store:
                    LIMIT $2""", days, limit, retry_days)
         return [r["symbol"] for r in rows]
 
-    async def light_rows(self) -> List[dict]:
+    async def light_rows(self, symbols: Optional[List[str]] = None, timeout: Optional[float] = None) -> List[dict]:
         """Every listed company that has no score yet: its name and sector from the symbol list and its price figures from the nightly listing
-        refresh (the same rows the full screener lists), so a screener counts every company we hold, scored or not."""
+        refresh (the same rows the full screener lists), so a screener counts every company we hold, scored or not. `symbols`: only these."""
         keys = [k.strip().split(" AS ")[-1] for k in LIST_COLUMNS.split(",") if k.strip() not in ("statement", "model", "updated_at")] + list(EXTRA_KEYS)
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
                 "SELECT c.symbol, c.name, c.sector, l.price, l.change_pct, NULLIF(l.market_cap, 0) AS market_cap FROM companies c LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
-                "WHERE NOT EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1')")
+                "WHERE ($1::text[] IS NULL OR c.symbol = ANY($1::text[])) AND NOT EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1')",
+                symbols, timeout=timeout)
         return [{**{k: None for k in keys}, **dict(r)} for r in rows]    # every column present (None where unknown), like a scored row
 
     async def score_history(self, symbol: str, statement: str = "consolidated", model: str = "v1", limit: int = 400) -> List[dict]:
@@ -1831,6 +1832,37 @@ class Store:
                 log.exception("cache write-back of %s failed", _loggable(key))
         return _guarded(section, house_dates(body, row["etag"]))
 
+    async def price_sections(self, symbols: List[str], statement: str, section: str) -> Dict[str, bytes]:
+        """One price section ("price-MAX") of many companies, {symbol: body}: one read of the cache and one of the database for those it lacks. Asked one
+        by one (get_section), a list of 102 shares took as many turns at the website's ten connections (task #929). The bytes are get_section's."""
+        syms = list(dict.fromkeys(s.upper() for s in symbols))
+        if not section.startswith("price-"):
+            raise ValueError("price sections only: the others pass get_section's guards")
+        got: Dict[str, bytes] = {}
+        try:
+            async with self.redis.pipeline(transaction=False) as pipe:
+                for s in syms:
+                    pipe.hmget(stock_key(s, statement), [section, f"{section}:etag"])
+                kept = await pipe.execute()
+            got = {s: house_dates(b, e.decode())[0] for s, (b, e) in zip(syms, kept) if b is not None and e is not None}
+        except aioredis.RedisError as exc:   # the cache is busy or down: all of them from the database
+            log.warning("redis read failed (%s): reading %d %s sections from Postgres", type(exc).__name__, len(syms), _loggable(section))
+        need = [s for s in syms if s not in got]
+        if not need:
+            return got
+        async with self.pool.acquire() as conn:
+            rows = await conn.fetch("SELECT symbol, body, etag FROM snapshots WHERE symbol = ANY($1::text[]) AND statement = $2 AND section = $3", need, statement, section)
+        try:
+            async with self.redis.pipeline(transaction=False) as pipe:
+                for r in rows:
+                    key = stock_key(r["symbol"], statement)
+                    pipe.hset(key, mapping={section: r["body"].encode(), f"{section}:etag": r["etag"].encode()})
+                    pipe.expire(key, STOCK_TTL)
+                await pipe.execute()
+        except aioredis.RedisError:
+            pass             # served from Postgres all the same
+        return {**got, **{r["symbol"]: house_dates(r["body"].encode(), r["etag"])[0] for r in rows}}
+
     async def get_etag(self, symbol: str, statement: str, section: str) -> Optional[str]:
         try:
             etag = await self.redis.hget(stock_key(symbol, statement), f"{section}:etag")
@@ -1939,12 +1971,14 @@ class Store:
                 f"SELECT {LIST_COLUMNS} FROM scores WHERE model = $1 ORDER BY overall DESC NULLS LAST LIMIT $2", model, limit)  # nosec B608 - fixed column list
         return [dict(r) for r in rows]
 
-    async def screener_rows(self, model: str = "v1", statement: str = "consolidated", limit: int = 10000) -> List[dict]:
-        """One row per company for the screener and comparison tool (client-side filtering, so no per-click queries)."""
+    async def screener_rows(self, model: str = "v1", statement: str = "consolidated", limit: int = 10000, symbols: Optional[List[str]] = None,
+                            timeout: Optional[float] = None) -> List[dict]:
+        """One row per company for the screener and comparison tool (client-side filtering, so no per-click queries). `symbols`: only these companies.
+        `timeout`: seconds for the long read, where no visitor waits for it (the pool's own limit otherwise)."""
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
-                f"SELECT DISTINCT ON (symbol) {LIST_COLUMNS}, {PRICE_EXTRAS} FROM scores WHERE model = $1 "  # nosec B608 - fixed column lists
-                "ORDER BY symbol, (statement = $2) DESC, updated_at DESC LIMIT $3", model, statement, limit)
+                f"SELECT DISTINCT ON (symbol) {LIST_COLUMNS}, {PRICE_EXTRAS} FROM scores WHERE model = $1 AND ($4::text[] IS NULL OR symbol = ANY($4::text[])) "  # nosec B608 - fixed column lists
+                "ORDER BY symbol, (statement = $2) DESC, updated_at DESC LIMIT $3", model, statement, limit, symbols, timeout=timeout)
             out = [dict(r) for r in rows]
             # Task #542 (M70): a report stored without a market cap (None, or the provider's 0) takes the nightly listing's, as the full screener's
             # table does (screener.data._build); with neither it is None, never 0, which no size class can read (SWARAJ: market_cap 0).
