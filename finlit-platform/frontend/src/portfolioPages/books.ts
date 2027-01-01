@@ -67,6 +67,8 @@ export function bookOf(rows: Holding[], kind: Kind, nameOf: (k: string) => strin
   return out;
 }
 
+/** What the one account everything belongs to is called until the member names it. */
+export const FIRST_ACCOUNT = "My portfolio";
 /** The accounts of a list for the page: its own, or the one unnamed account everything belongs to. */
 export const accountsOf = (pfs: Portfolio[] | undefined, name: string): Account[] => (pfs?.length ? pfs.map((p) => ({ id: p.id, n: p.name })) : [{ id: DEFAULT_PF, n: name }]);
 

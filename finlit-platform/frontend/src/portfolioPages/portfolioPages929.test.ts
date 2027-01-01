@@ -36,6 +36,29 @@ const MEMBERS: [string, Made][] = [
   ["one sector", { n: 6, oneSector: true }], ["little known yet", { n: 5, funds: 3, etfs: 3, thin: true }],
 ];
 
+describe("accounts: rename and remove (kept from the pages before)", () => {
+  type List = { PF: { eq: { s: string; ac: string; q: number | null; buys?: { ac?: string }[] }[]; sx: { k: string; ac: string }[] }; ACC: { id: string; n: string }[] };
+  const q = <T extends Element>(x: string) => document.querySelector<T>(x)!, press = (x: string) => q<HTMLElement>(x).click(), saved = () => last!.calls.filter((c) => c[0] === "save").map((c) => c[1][0] as List);
+  it("one account: it can be renamed, not removed", () => {
+    const d = show("equity", { n: 5 }, "portfolio"); press("[data-a=more]");
+    expect(q("[data-a=acren]").textContent).toBe("Rename this account"); expect(q("[data-a=acrem]")).toBeNull();
+    press("[data-a=acren]"); q<HTMLInputElement>("#acn").value = "  "; press("[data-a=acrenok]");
+    expect(q("#acer").textContent).toBe("Give the account a name."); expect(saved()).toEqual([]);
+    q<HTMLInputElement>("#acn").value = "Long term"; press("[data-a=acrenok]");
+    expect(saved()[0].ACC.map((x) => x.n)).toEqual(["Long term"]); expect(q(".dlg")).toBeNull(); expect(d.errors).toEqual([]);
+  });
+  it("two accounts: no name twice; removing one leaves the other whole, and Undo brings it back", () => {
+    const m = made({ n: 12, accounts: 2 }), data = dataOf("equity", m), [one, two] = data.list.acc, was = structuredClone(data.list) as unknown as List["PF"];
+    last = draw("equity", data, { view: "portfolio" }); last.engine.open("acren", two.id);
+    q<HTMLInputElement>("#acn").value = one.n.toUpperCase(); press("[data-a=acrenok]"); expect(q("#acer").textContent).toMatch(/^You already have an account called/); expect(saved()).toEqual([]);
+    last.engine.open("acrem", two.id); expect(q(".dlg .bd").textContent).toContain("Nothing changes at your broker."); press("[data-a=acremok]");
+    const now = saved()[0], inOne = was.eq.filter((h) => (h.buys?.length ? h.buys.some((b) => (b.ac ?? h.ac) === one.id) : h.ac === one.id)).map((h) => h.s);
+    expect(now.ACC.map((x) => x.id)).toEqual([one.id]); expect(now.PF.eq.map((h) => h.s)).toEqual(inOne); expect(inOne.length).toBeGreaterThan(0); expect(inOne.length).toBeLessThan(12);
+    expect(now.PF.eq.every((h) => h.ac === one.id && (h.buys ?? []).every((b) => (b.ac ?? h.ac) === one.id))).toBe(true); expect(now.PF.sx.some((x) => x.ac === two.id)).toBe(false);
+    press("[data-a=undo]"); expect(saved()[1].ACC.map((x) => x.id)).toEqual([one.id, two.id]); expect(saved()[1].PF.eq).toHaveLength(12); expect(last.errors).toEqual([]);
+  });
+});
+
 describe("every section draws for every kind of member", () => {
   for (const [name, m] of MEMBERS) it(name, () => {
     for (const page of PAGES) for (const view of VIEWS[page]) {
