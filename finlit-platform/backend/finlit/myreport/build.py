@@ -227,6 +227,8 @@ async def load(app, user_id: str, view: str, gold: bool, upto: Optional[date] = 
     raw: Dict[str, Any] = {}
     body = mi.Body(shares=[mi.ShareIn(symbol=s, qty=sum(x["qty"] for x in lots[s])) for s in syms], mfPf=None if fd else "none", etfPf=None if fd else "none")
     inv = await mi.compute(app, user_id, body, gold, closes={s: (x["price"], x["day"].isoformat()) for s, x in px.items()}, keep=False, raw=raw)
+    if fd and not gold and inv["funds"]:
+        await _fund_scores(store, inv["funds"])
     fy = dv.fy_start(today)
     sold = sorted({x["symbol"] for x in sales})
     income = sorted(set(syms) | set(sold))
@@ -276,9 +278,22 @@ async def load(app, user_id: str, view: str, gold: bool, upto: Optional[date] = 
         out["growth"] = dict(zip(("n50", "n500"), await asyncio.gather(_safe("Nifty 50 profits", index_growth(app, "NIFTY50"), None),
                                                                       _safe("Nifty 500 profits", index_growth(app, "NIFTY500"), None))))
         week = div.unfinished_week(div.now_ist())
-        out["score"] = await _safe("portfolio score", _portfolio_score(pp, app, lots, week, gold), None)
-        out["sectors"] = await _safe("Sector Pulse", asyncio.to_thread(sector_changes, syms), []) if gold else []
+        out["score"] = await _safe("portfolio score", _portfolio_score(pp, app, lots, week), None)
+        out["sectors"] = await _safe("Sector Pulse", asyncio.to_thread(sector_changes, syms), []) if syms else []
     return out
+
+
+async def _fund_scores(store, funds: List[Dict[str, Any]]) -> None:
+    """The Mutual Fund Score and its parts belong to every plan with the funds (the MF portfolio page gives them to each); `compute` reads them for Gold only."""
+    from ..mfportfolio.api import scores_for
+
+    async def read() -> Dict[int, Dict[str, Any]]:
+        async with store.pool.acquire() as conn:
+            return await scores_for(conn, [f["code"] for f in funds])
+    got = await _safe("Mutual Fund Scores", read(), {})
+    for f in funds:
+        s = got.get(f["code"]) or {}
+        f.update(score=s.get("final"), label=s.get("label"), parts=s.get("parts"), scoreWhy=None if s.get("final") is not None else s.get("reason"))
 
 
 def upto_day(index: Optional[Dict[str, List[Any]]], day: Optional[date]) -> Optional[ag.Series]:
@@ -294,13 +309,22 @@ def SIGNAL_KINDS() -> Tuple[str, ...]:
     return EVENTS
 
 
-async def _portfolio_score(pp, app, lots: Dict[str, List[Dict[str, Any]]], week: str, gold: bool) -> Optional[Dict[str, Any]]:
-    """The Equity portfolio page's own answer for these holdings: its score (Gold) and its diversification by value."""
+async def _portfolio_score(pp, app, lots: Dict[str, List[Dict[str, Any]]], week: str) -> Optional[Dict[str, Any]]:
+    """The Equity portfolio page's own answer for these holdings: its score and its diversification by value. The total and its word are for every plan with
+    shares (the pack's 01, "Who sees what"); the company scores behind it stay with Prism."""
     from .. import jsonx
     body, _ok = await pp._score_work(app, pp.ScoreIn(items=[{"symbol": s, "qty": sum(x["qty"] for x in ls)} for s, ls in lots.items()]), week)
     a = jsonx.loads(body)
     spread = (a.get("byValue") or {}).get("spread") or None
-    return {"total": a.get("score") if gold else None, "word": a.get("word") if gold else None, "spread": spread, "raw": sorted(a)}
+    return {"total": a.get("score"), "word": a.get("word"), "spread": spread}
+
+
+def _rising_on(page: Any, day: Any) -> Optional[float]:
+    """How many of every 100 of an industry's counted companies were rising on a day (Sector Pulse's own figure, from the industry's page)."""
+    h = (page or {}).get("history") if isinstance(page, dict) else None
+    if not isinstance(h, dict):
+        return None
+    return next((_num(v) for d, v in zip(h.get("dates") or [], h.get("above_20") or []) if str(d) == str(day)), None)
 
 
 def sector_changes(symbols: Sequence[str]) -> List[Dict[str, Any]]:
@@ -316,12 +340,17 @@ def sector_changes(symbols: Sequence[str]) -> List[Dict[str, Any]]:
             who.setdefault(g, []).append(s)
     board = sd.read_json(rel / "sectors" / "_board.json")
     row = {x.get("slug"): x for x in (board or {}).get("rows") or [] if isinstance(x, dict)}
+    half = {x["slug"]: _num(x.get("strength_pts")) for x in (sd.read_json(rel / "rotation" / "_map.json") or {}).get("rows") or [] if isinstance(x, dict) and x.get("slug")}
+    half = {k: v for k, v in half.items() if v is not None}          # Sector Rotation's own six-month strength
+    first = max(half, key=lambda k: half[k]) if half else None
     out = []
     for slug, mine in who.items():
         ev = next((e for e in sa.events(rel, "industries", slug) if e["kind"] == "state"), None)
         if ev:
-            b = row.get(slug) or {}
-            out.append({"slug": slug, "name": sa.name_of(rel, "industries", slug), "from": ev["from"], "to": ev["to"], "week": ev["period"], "who": mine, "stocks": b.get("n") or b.get("count")})
+            n = (row.get(slug) or {}).get("stocks_counted")
+            up = _rising_on(sd.read_json(rel / "sectors" / f"{slug}.json"), ev["period"])
+            out.append({"slug": slug, "name": sa.name_of(rel, "industries", slug), "from": ev["from"], "to": ev["to"], "week": ev["period"], "who": mine, "stocks": n,
+                        "rising": round(up / 100 * n) if n and up is not None else None, "first": len(half) if slug == first else None})
     return out
 
 
@@ -628,9 +657,7 @@ class Report:
             no = [h for h in ks if h["v"] is not None and not h["i"]]
             if no:
                 v = total([h["v"] for h in no])
-                who = f"{'All' if len(no) == len(ks) and len(ks) > 1 else 'Your' if len(no) == len(ks) else ''}"
                 head = f"Your {len(no)} {many} have no buy price" if len(no) == len(ks) and len(no) > 1 else f"{say.count(len(no), one, many)} {'has' if len(no) == 1 else 'have'} no buy price"
-                del who
                 add("price", head, f"{say.rs(v)} is left out of your gain or loss.", "Add buy prices", where, "Left out of your gain or loss.")
         for h in self.holdings:
             if h["b"] and h["p"] and not (1 / WRONG_PRICE < h["b"] / h["p"] < WRONG_PRICE):
@@ -686,7 +713,7 @@ class Report:
     def _scores(self) -> List[Dict[str, Any]]:
         out: List[Dict[str, Any]] = []
         sc = self.d["score"] or {}
-        if self.view == "eq" and self.gold and sc.get("total") is not None:
+        if self.eq and sc.get("total") is not None:            # in the report of everything it takes the place of Strength, for a plan without Prism (`cut`)
             out.append({"key": "portfolio", "v": sc["total"], "word": sc.get("word") or band(sc["total"])})
         st = self._strength() if self.gold and self.eq else None
         if st:
@@ -697,10 +724,11 @@ class Report:
         if beta is not None:
             out.append({"key": "beta", "v": beta, "word": (self.inv["risk"].get("bandSays") or self.inv["risk"].get("band") or "").split(":")[0], "says": self.inv["risk"].get("bandSays"),
                         "band": self.inv["risk"].get("bandKey")})
-        if self.fd and self.gold:
+        if self.fd:
+            from ..mfportfolio.calc import list_score
             rated = [h for h in self.funds if h["sc"] is not None and h["v"]]
-            if rated:
-                v = sum(h["sc"] * h["v"] for h in rated) / total([h["v"] for h in rated])
+            if rated:                                          # the MF portfolio's own function, so the two pages show one figure
+                v = list_score([{"key": h["c"], "value": h["v"], "followed": not h["q"], "score": h["sc"], "parts": h["pt"]} for h in self.funds])["value"]
                 top = max(rated, key=lambda h: h["v"])
                 out.append({"key": "funds", "v": whole(v), "word": band(v), "top": top["n"], "topPct": r(top["v"] / total([h["v"] for h in self.funds]) * 100, 0), "left": [h["n"] for h in self.funds if h["v"] and h["sc"] is None]})
         if self.fd and (self.facts.get("cost") or {}).get("etfPct") is not None:
@@ -907,7 +935,7 @@ class Report:
         worst = abs((inv.get("bench") or {}).get("worstFall") or 0) or None
         falls = sorted({5.0, 10.0, 15.0, 20.0, 30.0} | ({round(worst, 1)} if worst else set()))
         rows = [{"index": f, "worst": worst is not None and f == round(worst, 1), "pct": r(min(f * beta, 100), 1), "v": r(self.value * min(f * beta, 100) / 100) if self.value else None,
-                 "back": r((1 / (1 - f * beta / 100) - 1) * 100, 1) if f * beta < 100 else None, "full": f in (15.0, 20.0)} for f in falls] if beta is not None and beta > 0 else []
+                 "back": r((1 / (1 - f * beta / 100) - 1) * 100, 1) if f * beta < 100 else None, "full": f in (15.0, 20.0) and f != round(worst or 0, 1)} for f in falls] if beta is not None and beta > 0 else []
         figs = (self.look or {}).get("figs") or {}
         ks = {"all": ("sh", "etf", "mf", "all"), "eq": ("sh",), "fd": ("etf", "mf", "all")}[self.view]
         kb = {"sh": "shares", "etf": "etfs", "mf": "funds"}
@@ -962,7 +990,7 @@ class Report:
             return (sum(h["v"] for h in hs) / sum(h["v"] / (1 + h[k] / 100) for h in hs) - 1) * 100
         return {"line": say.funds_line(c.get("rs"), c.get("topPct"), c.get("low")), "cost": {k: r(c.get(k)) for k in ("rs", "etf", "mf", "etfPct", "mfPct", "topPct", "low")} | {"left": c.get("noCost") or [], "top": c.get("top")},
                 "etfs": [{**{k: h[k] for k in ("s", "n", "t", "tr", "file", "on")}, **{k: r(h[k]) for k in ("v", "m1", "y1", "y3", "ter", "pv", "sw", "wf")}, "cost": r(h["v"] * h["ter"] / 100) if h["ter"] is not None else None} for h in sorted(es, key=lambda h: -h["v"])],
-                "together": {k: r(together(k), 1) for k in ("m1", "y1", "y3")}, "funds": [{**{k: h[k] for k in ("c", "n", "h", "file", "on", "why")}, "sc": h["sc"] if self.gold else None, "pt": h["pt"] if self.gold else None,
+                "together": {k: r(together(k), 1) for k in ("m1", "y1", "y3")}, "funds": [{**{k: h[k] for k in ("c", "n", "h", "file", "on", "why")}, "sc": h["sc"], "pt": h["pt"],
                  **{k: r(h[k]) for k in ("v", "y1", "y3", "ter")}, "cost": r(h["v"] * h["ter"] / 100) if h["v"] and h["ter"] is not None else None} for h in sorted(self.funds, key=lambda h: -(h["v"] or 0))],
                 "repeats": self.facts["repeats"], "alike": say.alike_box(sorted(pairs, key=lambda p: -p["corr"])),
                 "like": {"v": v, "n": len(rows)} if (v := self._bets("etf")) else None}
@@ -1011,7 +1039,7 @@ class Report:
 
     def _industries(self) -> List[Dict[str, Any]]:
         of = {h["s"]: (h["v"] or 0) / self.value * 100 if self.value else 0 for h in self.shares}
-        return sorted(({"n": x["name"], "slug": x["slug"], "from": x["from"], "to": x["to"], "week": x["week"], "who": [self.names.get(s, s) for s in x["who"]], "of": r(sum(of.get(s, 0) for s in x["who"]), 1), "stocks": x["stocks"]}
+        return sorted(({"n": x["name"], "slug": x["slug"], "from": x["from"], "to": x["to"], "week": x["week"], "who": [self.names.get(s, s) for s in x["who"]], "of": r(sum(of.get(s, 0) for s in x["who"]), 1), "stocks": x["stocks"], "rising": x.get("rising"), "first": x.get("first")}
                        for x in self.d["sectors"]), key=lambda x: -x["of"])
 
     def _coming(self) -> List[Dict[str, Any]]:
@@ -1046,7 +1074,7 @@ class Report:
                 x.update(ix=r(e["ix"]) if e else None, ixPaid=r(e["paid"]) if e else None, fr=t.get("first"), ts=r(t.get("short")), tl=r(t.get("long")), dv=r(yd * h["q"]) if yd and h["q"] else None, dy=r(yd / h["p"] * 100) if yd and h["p"] else None, also=h["also"])
                 if self.gold:
                     x.update(pr=h["pr"], pil=h["pil"], st=h["st"], lt=h["lt"])
-            elif h["k"] == "Fund" and self.gold:
+            elif h["k"] == "Fund":
                 x["sc"] = h["sc"]
             rows.append({k: v for k, v in x.items() if v is not None})
         rows.sort(key=lambda x: -(x.get("v") or 0))
@@ -1063,6 +1091,8 @@ class Report:
              f"{'ETFs' } at {say.day(d['etfs'])}, funds at {say.day(d['funds'])}") if nav else ""]
         if self.view == "eq":
             return say.text(f"At the close of {say.day(d['shares'])}." if d["shares"] else "No price yet.")
+        if self.view == "fd" and nav and (d["funds"] == d["etfs"] or not d["funds"] or not d["etfs"]):
+            return say.text(f"At the prices of {say.day(nav)}.")
         return say.text(", ".join(x for x in s if x) + ".")
 
     def dates(self) -> Dict[str, Any]:
@@ -1117,21 +1147,22 @@ def assemble(d: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-PRISM_SCORES = ("portfolio", "strength", "funds")        # scores the portfolio pages give only with Prism
-PRISM_ROW = ("pr", "pil", "st", "lt", "sc")
+PRISM_SCORES = ("strength",)                # the Prism Fundamental of the shares; the portfolio score and the Mutual Fund Score come with their own plans (01_spec)
+PRISM_ROW = ("pr", "pil", "st", "lt")
 
 
 def cut(a: Dict[str, Any], gold: bool) -> Dict[str, Any]:
-    """An answer made with every right, cut to a plan: without Prism, its trends, the Mutual Fund Score and Sector Pulse unless the plan has them. (Which
-    view a plan opens is `view_of`.) Changes `a` itself."""
+    """An answer made with every right, cut to a plan: without Prism Fundamental and its trends unless the plan has them. (Which view a plan
+    opens is `view_of`.) The report of everything shows Strength with Prism and the portfolio score without it, never both. Changes `a` itself."""
+    def ok(name: str) -> bool:
+        return isinstance(a.get(name), dict) and "error" not in a[name]
     if gold or not a.get("prism"):
         if isinstance(a.get("strong"), dict):
             a["strong"].pop("linePlain", None)
+        if a.get("prism") and a.get("view") == "all" and ok("full"):
+            a["full"]["scores"] = [x for x in a["full"]["scores"] if x["key"] != "portfolio"]
         return a
     a["prism"] = False
-
-    def ok(name: str) -> bool:
-        return isinstance(a.get(name), dict) and "error" not in a[name]
     if ok("full"):
         a["full"]["scores"] = [x for x in a["full"]["scores"] if x["key"] not in PRISM_SCORES]
     if ok("own"):
@@ -1140,11 +1171,6 @@ def cut(a: Dict[str, Any], gold: bool) -> Dict[str, Any]:
     if ok("strong"):
         a["strong"].pop("prism", None)
         a["strong"]["line"] = a["strong"].pop("linePlain", None)
-    if ok("funds"):
-        for f in a["funds"]["funds"]:
-            f["sc"] = f["pt"] = None
-    if ok("month"):
-        a["month"]["industries"] = []
     if ok("all"):
         for x in a["all"]["rows"]:
             for k in PRISM_ROW:

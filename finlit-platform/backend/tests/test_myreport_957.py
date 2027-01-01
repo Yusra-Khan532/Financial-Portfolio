@@ -191,8 +191,10 @@ def test_every_hidden_text_carries_no_rupee_amount():
     a = [say.tax_line(2, 5000, 800, 3), say.tax_line(0, 0, 0, 0), say.risk_line({"risk": {"beta": 0.9, "value": 10000}}), say.funds_line(120, 0.8, 0.05), say.yearly_box(900, 1.1, 1.2),
          say.month_line({"from": "2026-11-30", "to": "2026-12-31", "change": -400, "pct": -1.2, "ix": 0.5, "mostly": "shares"}),
          say.gap_box({"d": "2026-06-05", "then": 40, "thenPct": 4, "now": 200, "nowPct": 20, "behind": True})]
+    a += [say.tax_line(n, 0, d, 2, known=False) for n in (1, 3) for d in (0, 800)]                  # no profit known, dividends in rupees all the same
     for x in a:
         assert "₹" not in x.get("h", x["t"]), x
+    assert a[-3]["t"] == "The sale since 1 April lacks a buy price or a sale price, so the profit is not known. Dividends brought ₹800."
     assert a[1]["t"] == "You sold nothing since 1 April, and no dividend came in."
 
 
@@ -225,3 +227,33 @@ def test_month_back_and_bands():
 def test_the_parts_of_each_view():
     assert [b for b, _m in build.blocks_for("eq")] == ["top", "fix", "full", "own", "did", "tax", "strong", "price", "risk", "month", "all", "dates"]
     assert [b for b, _m in build.blocks_for("fd")] == ["top", "fix", "full", "own", "did", "risk", "funds", "month", "all", "dates"]
+
+
+def _release(tmp_path, codes, above, strength):
+    """A Sector Pulse release with one invented industry, its daily states and a six-month strength for three industries."""
+    import json
+    days = [(D("2026-12-04") + timedelta(days=i)).isoformat() for i in (0, 3, 4, 5, 6, 7)]
+    (tmp_path / "sectors").mkdir()
+    (tmp_path / "rotation").mkdir()
+    (tmp_path / "sectors" / "_board.json").write_text(json.dumps({"rows": [{"slug": "pumps", "name": "Pumps", "stocks_counted": 40}]}))
+    (tmp_path / "sectors" / "pumps.json").write_text(json.dumps({"history": {"dates": days, "state_code": codes, "above_20": above}}))
+    (tmp_path / "rotation" / "_map.json").write_text(json.dumps({"week_closed": True, "rows": [{"slug": k, "name": k, "strength_pts": v} for k, v in strength.items()]}))
+    return tmp_path
+
+
+@pytest.mark.parametrize("strength,first", [({"pumps": 9.0, "b": 1.0, "c": -4.0}, 3), ({"pumps": 0.5, "b": 1.0, "c": -4.0}, None)])
+def test_an_industry_that_turned_says_how_many_of_its_companies_still_rise(tmp_path, monkeypatch, strength, first):
+    from finlit import sector_alerts, sector_data
+    rel = _release(tmp_path, ["confirmed"] + ["washout"] * 5, [80, 70, 60, 55, 50, 32.5], strength)
+    monkeypatch.setattr(sector_data, "live_release", lambda: rel)
+    monkeypatch.setattr(sector_alerts, "groups_of", lambda r, view, syms: ["pumps"] if syms == ["AAA"] else [])
+    got = build.sector_changes(["AAA", "BBB"])
+    assert len(got) == 1 and (got[0]["from"], got[0]["to"], got[0]["week"]) == ("Rising together", "Below trend", "2026-12-11")
+    assert (got[0]["rising"], got[0]["stocks"], got[0]["first"], got[0]["who"]) == (13, 40, first, ["AAA"])      # 32.5 of every 100 on the day of the close, not today's
+
+
+def test_the_industries_stay_for_every_plan_with_shares():
+    """Sector Pulse's states are open to every plan, and the approved Equity report shows them: only Prism and its trends are cut."""
+    a = {"prism": True, "view": "eq", "month": {"industries": [{"n": "Pumps"}]}, "strong": {"prism": {}, "line": "x", "linePlain": "y"}, "all": {"rows": [{"n": "A", "pr": 70, "st": 1}]}}
+    b = build.cut(a, False)
+    assert b["month"]["industries"] == [{"n": "Pumps"}] and b["strong"] == {"line": "y"} and b["all"]["rows"] == [{"n": "A"}]

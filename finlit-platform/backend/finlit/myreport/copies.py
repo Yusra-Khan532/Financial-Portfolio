@@ -14,7 +14,7 @@ import json
 import logging
 import time
 from datetime import date, datetime, timedelta
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from ..auth.entitlements import AREAS
 from . import build
@@ -79,13 +79,28 @@ def marks(a: Dict[str, Any], before: Optional[Dict[str, Any]]) -> Dict[str, Any]
 
 # ------------------------------------------------------------------------------------------------ the member's own
 
-async def listed(conn, user_id: str) -> List[Dict[str, Any]]:
+def view_in(views: Sequence[str], view: str) -> Optional[str]:
+    """Which of a copy's views a plan opens. A plan with everything opens the only one there is when the lists held one kind that month."""
+    return view if view in views else next(iter(views), None) if view == "all" else None
+
+
+AS_OF = {"all": ("shares", "etfs", "funds"), "eq": ("shares",), "fd": ("etfs", "funds")}
+
+
+async def listed(conn, user_id: str, view: str) -> List[Dict[str, Any]]:
+    """The copies this plan can open, newest first, each with the latest price day of the part it opens."""
     rows = await conn.fetch("SELECT month, as_of, scores FROM report_copies WHERE user_id = $1 ORDER BY month DESC", user_id)
     out = []
     for r in rows:
         d = _obj(r["as_of"])
-        out.append({"month": r["month"].isoformat()[:7], "asOf": max((v for k, v in d.items() if k in ("shares", "etfs", "funds") and v), default=None), "scores": _obj(r["scores"])})
+        v = view_in(d.get("views") or [], view)
+        if v:
+            out.append({"month": r["month"].isoformat()[:7], "asOf": latest(d, v), "scores": _obj(r["scores"])})
     return out
+
+
+def latest(as_of: Dict[str, Any], view: str) -> Optional[str]:
+    return max((as_of[k] for k in AS_OF[view] if as_of.get(k)), default=None)
 
 
 async def read(conn, user_id: str, month: date, view: str, gold: bool) -> Optional[Dict[str, Any]]:
@@ -94,9 +109,8 @@ async def read(conn, user_id: str, month: date, view: str, gold: bool) -> Option
     if r is None:
         return None
     views = json.loads(gzip.decompress(bytes(r["body"])))["views"]
-    if view not in views and view == "all":                       # the lists hold both kinds today; that month they held one
-        view = next(iter(views))
-    return build.cut(views[view], gold) if view in views else None
+    v = view_in(list(views), view)
+    return build.cut(views[v], gold) if v else None
 
 
 async def remove(conn, user_id: str) -> int:
@@ -106,7 +120,8 @@ async def remove(conn, user_id: str) -> int:
 # ------------------------------------------------------------------------------------------------ making them
 
 async def make(app, user_id: str, plan: str, month: date) -> Optional[Dict[str, Any]]:
-    """One member's copy of a month, written once. Made with every right, in each view a plan could open. None: too few holdings with a value."""
+    """One member's copy of a month, written once. Made with every right, in each view a plan could open. None: too few holdings with a value. `asOf` is for
+    the member's own plan: None when it opens no part of this copy (four funds and three shares, read with the shares' plan)."""
     end = month_end(month)
     async with app.state.store.pool.acquire() as conn:
         shares, funds = await build.has_kinds(conn, user_id)
@@ -120,12 +135,14 @@ async def make(app, user_id: str, plan: str, month: date) -> Optional[Dict[str, 
             a = await build.report(app, user_id, v, True, upto=end)
             if a["ready"]:
                 views[v] = a
-    as_of = {k: first["dates"].get(k) for k in ("shares", "etfs", "funds", "files")}
+    as_of = {**{k: first["dates"].get(k) for k in ("shares", "etfs", "funds", "files")}, "views": sorted(views)}
     body = gzip.compress(json.dumps({"views": views}, separators=(",", ":"), ensure_ascii=False, default=float).encode(), 9)
     async with app.state.store.pool.acquire() as conn:
         new = await conn.fetchval("INSERT INTO report_copies (user_id, month, as_of, plan, scores, body, version) VALUES ($1,$2,$3::jsonb,$4,$5::jsonb,$6,$7) "
                                   "ON CONFLICT (user_id, month) DO NOTHING RETURNING 1", user_id, month, json.dumps(as_of), plan, json.dumps(scores_of(views)), body, build.VERSION)
-    return {"asOf": max((v for k, v in as_of.items() if k != "files" and v), default=None), "bytes": len(body), "new": bool(new)}
+    areas = AREAS.get(plan) or {"eq", "mf"}                       # no portfolio plan and still here: an administrator, who sees every part
+    v = view_in(list(views), build.view_of("eq" in areas, "mf" in areas, True, True) or "all")
+    return {"opens": v is not None, "asOf": {k: as_of[k] for k in AS_OF[v] if as_of.get(k)} if v else {}, "bytes": len(body), "new": bool(new)}
 
 
 async def navs_in(conn, end: date) -> bool:
@@ -165,15 +182,16 @@ async def run(app, now: Optional[datetime] = None, max_minutes: float = 15.0, cl
             continue
         out["made"] += 1
         out["bytes"] += c["bytes"]
-        if _obj(m["prefs"]).get("reportNotice") is not False:
+        if c["opens"] and _obj(m["prefs"]).get("reportNotice") is not False:
             await _tell(app, m["id"], month, c["asOf"])
     out["minutes"] = round((clock() - t0) / 60, 2)
     out["status"] = "partial" if out["failed"] else "ok"
     return out
 
 
-async def _tell(app, user_id: Any, month: date, as_of: Optional[str]) -> None:
+async def _tell(app, user_id: Any, month: date, as_of: Dict[str, str]) -> None:
     title = f"Your {say.MONTHS[month.month - 1]} report is ready"
-    body = f"All prices of {say.day(as_of)}. A copy is kept." if as_of else "A copy is kept."
+    days = sorted(set(as_of.values()))
+    body = (f"All prices of {say.day(days[0])}. " if len(days) == 1 else f"Prices of {say.day(days[0])} to {say.day(days[-1])}. " if days else "") + "A copy is kept."
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("INSERT INTO notifications (user_id, kind, title, body, link, push) VALUES ($1, 'report', $2, $3, $4, false)", user_id, title, body, f"/my-investments/report?copy={month.isoformat()[:7]}")

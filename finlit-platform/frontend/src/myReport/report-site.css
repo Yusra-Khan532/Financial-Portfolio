@@ -41,7 +41,7 @@
 /* a reading of two long words keeps to its pill */
 #content.rpt .scs .pill.lng { white-space: normal; text-align: center !important; height: auto; min-height: 22px; line-height: 15px !important; --r-ctl: 11px; border-radius: var(--r-ctl) !important; padding-block: 3px !important; }
 /* a company's name is a link here (the pack's was a button): underlined under the pointer only, as the pack draws it */
-#content.rpt a.cn { color: inherit; text-decoration: none; }
+#content.rpt a.cn { display: inline-block; color: inherit; text-decoration: none; }
 @media (hover: hover) { #content.rpt a.cn:hover { text-decoration: underline; } }
 /* one box where the design has two or three, when the member has figures for one only */
 #content.rpt .trio.one1 { grid-template-columns: minmax(0, 1fr); }

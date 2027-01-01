@@ -85,6 +85,11 @@ async def _limited(request: Request, ctx: Ctx) -> Optional[Response]:
                     headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
 
 
+def _opens(ctx: Ctx) -> str:
+    """The view of a kept copy: by the plan alone. What is on the lists today says nothing about the month of the copy."""
+    return build.view_of(in_area(ctx, "eq"), in_area(ctx, "mf"), True, True) or "eq"
+
+
 def _shown(rows: Any) -> Any:
     return [{"month": r["month"], "asOf": r["asOf"]} for r in rows]
 
@@ -97,13 +102,13 @@ async def report(request: Request, copy: Optional[str] = Query(default=None, max
         return late
     app, uid, gold = request.app, str(ctx.user_id), is_gold(ctx)
     async with app.state.store.pool.acquire() as conn:
-        mine = await copies.listed(conn, uid)
+        mine = await copies.listed(conn, uid, _opens(ctx))
         shares, funds = await build.has_kinds(conn, uid)
         view = build.view_of(in_area(ctx, "eq"), in_area(ctx, "mf"), shares, funds) or "eq"
         if copy is not None:
             if not MONTH.match(copy):
                 raise fail(422, "invalid_month")
-            a = await copies.read(conn, uid, date.fromisoformat(copy + "-01"), view, gold)
+            a = await copies.read(conn, uid, date.fromisoformat(copy + "-01"), _opens(ctx), gold)
             if a is None:
                 raise fail(404, "not_found", "There is no copy of that month.")
             a["copy"], a["copies"] = copy, _shown(mine)
@@ -140,7 +145,7 @@ async def report(request: Request, copy: Optional[str] = Query(default=None, max
 async def reports(request: Request, ctx: Ctx = Depends(user_ctx)) -> Response:
     await _open(request, ctx)
     async with request.app.state.store.pool.acquire() as conn:
-        return Response(jsonx.dumps(_shown(await copies.listed(conn, str(ctx.user_id)))), media_type="application/json", headers=HEADERS)
+        return Response(jsonx.dumps(_shown(await copies.listed(conn, str(ctx.user_id), _opens(ctx)))), media_type="application/json", headers=HEADERS)
 
 
 @router.delete("/me/reports")

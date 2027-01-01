@@ -11,7 +11,7 @@ from finlit.myreport import build, copies
 from test_auth import app, login, new_client, signed_in  # noqa: F401
 from test_etfportfolio_api import etf_data  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
-from test_mfportfolio_api import schemes  # noqa: F401
+from test_mfportfolio_api import BASE, add, schemes  # noqa: F401
 from test_myreport_957_api import DAY, IST, ROWS, TODAY, line, market, member  # noqa: F401
 
 pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("schemes", "etf_data", "market")]
@@ -106,7 +106,7 @@ async def test_a_one_area_plan_sees_its_own_area(app):  # noqa: F811
 async def test_a_copy_never_changes_and_is_cut_to_the_plan_when_read(app):  # noqa: F811
     c, uid = await member(app, "c6@example.com")
     m = await copies.make(app, uid, "gold", MONTH)
-    assert m["new"] is True and m["asOf"] == DAY.isoformat() and m["bytes"] < 60_000
+    assert m["new"] is True and m["opens"] and max(m["asOf"].values()) == DAY.isoformat() and m["bytes"] < 60_000
     assert (await copies.make(app, uid, "gold", MONTH))["new"] is False                              # once
     ym = MONTH.isoformat()[:7]
     a = (await c.get(f"{URL}?copy={ym}")).json()
@@ -121,11 +121,64 @@ async def test_a_copy_never_changes_and_is_cut_to_the_plan_when_read(app):  # no
         silver = await copies.read(conn, uid, MONTH, "eq", False)
         funds = await copies.read(conn, uid, MONTH, "fd", True)
     assert silver["view"] == "eq" and silver["prism"] is False and "prism" not in silver["strong"] and "linePlain" not in silver["strong"]
-    assert not any(k in x for x in silver["all"]["rows"] for k in build.PRISM_ROW) and silver["month"]["industries"] == []
+    assert not any(k in x for x in silver["all"]["rows"] for k in build.PRISM_ROW)
     assert funds is None or funds["view"] == "fd"                                                    # four funds and ETFs: no copy of that view
     assert (await c.get(f"{URL}?copy=2020-01")).status_code == 404 and (await c.get(f"{URL}?copy=2020-13")).status_code == 422
     other = await signed_in(app, "c7@example.com", plan="gold")
     assert (await other.get(f"{URL}?copy={ym}")).status_code == 404 and (await other.get("/api/me/reports")).json() == []
+
+
+async def put_plan(app, uid, plan):  # noqa: F811
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("UPDATE users SET plan = $2 WHERE id = $1::uuid", uid, plan)
+
+
+async def test_an_old_copy_opens_by_the_plan_not_by_todays_lists(app):  # noqa: F811
+    """A member who cleared a list still reads the whole month; and a plan is offered only the copies it can open, each with the date of its own part."""
+    c, uid = await member(app, "c6b@example.com")
+    for k in (2, 3):
+        assert (await add(c, BASE + k, "5", invested="500")).status_code in (200, 201)
+    await copies.make(app, uid, "gold", MONTH)
+    ym = MONTH.isoformat()[:7]
+    was = (await c.get(f"{URL}?copy={ym}")).json()
+    assert was["view"] == "all"
+    await c.put("/api/me/portfolio", json={"holdings": [], "portfolios": [{"id": "main", "name": "Main"}]})
+    now = (await c.get(f"{URL}?copy={ym}")).json()
+    assert now["view"] == "all" and now["all"] == was["all"]                                          # no shares on the list today: still everything of that month
+    await c.put("/api/me/portfolio", json={"holdings": ROWS, "portfolios": [{"id": "main", "name": "Main"}]})
+    for plan, view in (("equity", "eq"), ("mfetf", "fd"), ("combined", "all")):
+        await put_plan(app, uid, plan)
+        m = new_client(app)
+        assert (await login(m, "c6b@example.com")).status_code == 200
+        a = (await m.get(f"{URL}?copy={ym}")).json()
+        assert a["view"] == view and a["prism"] is False and a["copies"] == (await m.get("/api/me/reports")).json()
+        assert a["copies"][0]["asOf"] == max(d for k, d in a["dates"].items() if k in ("shares", "etfs", "funds") and d)
+
+
+async def test_a_copy_the_plan_cannot_open_is_not_offered_and_rings_no_bell(app):  # noqa: F811
+    """Two shares and four funds and ETFs: the copy holds only the report of everything. On the Equity plan no part of it opens."""
+    _c, uid = await member(app, "c6c@example.com", rows=ROWS[:3])
+    await put_plan(app, uid, "equity")
+    first = copies.month_end(MONTH) + timedelta(days=1)
+    out = await copies.run(app, now=datetime(first.year, first.month, first.day, 7, 45, tzinfo=IST))
+    assert out["made"] == 1                                                                          # kept all the same: a larger plan opens it later
+    async with app.state.store.pool.acquire() as conn:
+        assert await conn.fetchval("SELECT count(*) FROM notifications WHERE user_id = $1::uuid AND kind = 'report'", uid) == 0
+    for plan, n in (("equity", 0), ("combined", 1)):
+        await put_plan(app, uid, plan)
+        m = new_client(app)
+        assert (await login(m, "c6c@example.com")).status_code == 200
+        assert len((await m.get("/api/me/reports")).json()) == n
+        assert (await m.get(f"{URL}?copy={MONTH.isoformat()[:7]}")).status_code == (200 if n else 404)
+
+
+async def test_the_notice_names_one_day_only_when_every_price_is_of_it(app):  # noqa: F811
+    _c, uid = await member(app, "c6d@example.com")
+    for as_of in ({"shares": "2026-12-31", "funds": "2026-12-31"}, {"shares": "2026-12-31", "funds": "2026-12-30"}, {}):
+        await copies._tell(app, uid, MONTH, as_of)
+    async with app.state.store.pool.acquire() as conn:
+        got = [r["body"] for r in await conn.fetch("SELECT body FROM notifications WHERE user_id = $1::uuid AND kind = 'report' ORDER BY id", uid)]
+    assert got == ["All prices of 31 December. A copy is kept.", "Prices of 30 December to 31 December. A copy is kept.", "A copy is kept."]
 
 
 async def test_only_the_member_removes_their_copies(app):  # noqa: F811

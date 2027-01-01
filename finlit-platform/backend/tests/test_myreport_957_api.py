@@ -185,8 +185,65 @@ async def test_silver_gets_no_prism_anywhere(app):  # noqa: F811
     _c, uid = await member(app, "r5@example.com", plan="silver")
     a = await build.report(app, uid, "all", False)
     assert whole(a) == [] and a["prism"] is False and "prism" not in a["strong"]
-    assert {s["key"] for s in a["full"]["scores"]} <= {"spread", "beta", "cost"}
-    assert not any(k in r for r in a["all"]["rows"] for k in ("pr", "pil", "st", "lt", "sc")) and all(c["pr"] is None for c in a["own"]["companies"])
+    assert {s["key"] for s in a["full"]["scores"]} <= {"portfolio", "funds", "spread", "beta", "cost"}
+    assert not any(k in r for r in a["all"]["rows"] for k in ("pr", "pil", "st", "lt")) and all(c["pr"] is None for c in a["own"]["companies"])
+
+
+@pytest.fixture
+def rated(monkeypatch):
+    """The Equity portfolio page's own answer gives a score of 71 for any list (its own tests prove how it is made)."""
+    from finlit.portfolio_page import api as pp
+    real = pp._score_work
+
+    async def work(app, body, week):  # noqa: F811
+        raw, ok = await real(app, body, week)
+        return json.dumps({**json.loads(raw), "score": 71, "word": "Healthy"}).encode(), ok
+    monkeypatch.setattr(pp, "_score_work", work)
+
+
+def keys(a):
+    return {s["key"] for s in a["full"]["scores"]}
+
+
+async def test_each_plan_gets_the_scores_the_plan_table_names(app, rated):  # noqa: F811
+    """01_spec, "Who sees what": funds plans the Mutual Fund Score, the Equity plan the portfolio score, Combined both, none of them Prism Fundamental."""
+    from finlit.mfportfolio.api import scores_for
+    from finlit.mfportfolio.calc import list_score
+    c, uid = await member(app, "r5b@example.com")
+    assert (await add(c, BASE + 2, "7", invested="900")).status_code in (200, 201)
+    async with app.state.store.pool.acquire() as conn:
+        page = await scores_for(conn, [BASE + 1, BASE + 2])                         # what the MF portfolio page shows each fund with
+    assert any(x["final"] is not None for x in page.values())
+    for view in ("all", "fd"):
+        a, g = await build.report(app, uid, view, False), await build.report(app, uid, view, True)
+        assert whole(a) == [] and a["ready"] and a["prism"] is False
+        mine = {x["c"]: x for x in a["funds"]["funds"]}
+        assert {k: x["sc"] for k, x in mine.items()} == {k: page[k]["final"] for k in mine} == {x["c"]: x["sc"] for x in g["funds"]["funds"]}
+        assert all(x["sc"] is not None or x["why"] for x in mine.values())          # a blank score says why
+        one = list_score([{"key": k, "value": x["v"], "followed": False, "score": x["sc"], "parts": x["pt"]} for k, x in mine.items()])["value"]
+        assert next(s["v"] for s in a["full"]["scores"] if s["key"] == "funds") == build.whole(one)
+        assert {r["c"]: r.get("sc") for r in a["all"]["rows"] if r["k"] == "Fund"} == {k: x["sc"] for k, x in mine.items()}
+    everything = build.cut(await build.report(app, uid, "all", False), False)
+    shares = build.cut(await build.report(app, uid, "eq", False), False)
+    gold = build.cut(await build.report(app, uid, "all", True), True)
+    assert {"portfolio", "funds"} <= keys(everything) and "strength" not in keys(everything)
+    assert "portfolio" in keys(shares) and not keys(shares) & {"strength", "funds"} and next(s for s in shares["full"]["scores"] if s["key"] == "portfolio")["v"] == 71
+    assert "portfolio" not in keys(gold) and "funds" in keys(gold)                    # the approved picture of everything: Strength stands there instead
+    made = await build.report(app, uid, "all", True)                                  # a kept copy: made with every right, cut when it is read
+    assert keys(build.cut(made, False)) == keys(everything)
+
+
+async def test_the_worst_fall_of_the_index_is_never_hidden(app, monkeypatch):  # noqa: F811
+    real = mi.compute
+
+    async def fifteen(*a, **k):
+        out = await real(*a, **k)
+        out["risk"]["bench"] = {**(out["risk"].get("bench") or {}), "worstFall": -15.0}
+        return out
+    monkeypatch.setattr(mi, "compute", fifteen)
+    _c, uid = await member(app, "r5c@example.com")
+    f = {x["index"]: x for x in (await build.report(app, uid, "eq", True))["risk"]["falls"]}
+    assert f[15.0]["worst"] is True and f[15.0]["full"] is False and f[20.0]["full"] is True
 
 
 async def test_what_would_complete_the_report(app):  # noqa: F811

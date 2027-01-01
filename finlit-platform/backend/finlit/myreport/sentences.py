@@ -266,7 +266,8 @@ def tax_line(n_sales: int, total: float, dividends: float, companies: int, known
     if not n_sales:
         return text(f"You sold nothing since 1 April, and {div}.", "You sold nothing since 1 April." + (f" Dividends came from {count(companies, 'company', 'companies')}." if companies else ""))
     if not known:
-        return text(f"A sale since 1 April has no price, so its profit is not known. {div[:1].upper() + div[1:]}.")
+        head = f"{'The sale' if n_sales == 1 else 'The sales'} since 1 April {'lacks' if n_sales == 1 else 'lack'} a buy price or a sale price, so the profit is not known."
+        return text(f"{head} {div[:1].upper() + div[1:]}.", head + (f" Dividends came from {count(companies, 'company', 'companies')}." if companies else ""))
     verb = "made" if total >= 0 else "lost"
     after = " after losses" if lost else ""
     return text(f"Sales since 1 April {verb} {rs(abs(total))}{after}, and {div}." if total >= 0 else f"Sales since 1 April lost {rs(abs(total))}, and {div}.",
