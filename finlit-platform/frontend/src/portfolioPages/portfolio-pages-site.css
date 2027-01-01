@@ -72,3 +72,7 @@
 #content.pf-pages .tw[data-tw="er"] td .rc.rk1 { white-space: normal; max-width: 100%; }
 /* the Ask box is a link here and a button in the preview: no line under its words */
 :is(#content.pf-pages,#pf-layer) a.aask, :is(#content.pf-pages,#pf-layer) a.aask:hover { text-decoration: none; }
+/* the owner, 1 Jan 2027: a chosen card or tab has a fill, never a coloured line along one edge (the preview draws one on a phone) */
+:is(#content.pf-pages, #pf-layer) .pn .sc.on { box-shadow: none; }
+:is(#content.pf-pages, #pf-layer) .pn.op .ptb[aria-expanded="true"] { background: color-mix(in srgb, var(--c) 16%, var(--s1)); }
+:is(#content.pf-pages, #pf-layer) .ptb[aria-expanded="true"]::after { content: none; }

@@ -99,11 +99,11 @@
 .cbr-checks { margin-top: 4px; font-size: var(--fs-13); line-height: var(--lh-13); color: var(--muted); }
 .cbr-ok { color: var(--gain); font-weight: 700; }
 .cb-badge.cbr-full { border-color: var(--gain); color: var(--gain); background: var(--gain-soft); }
-.cbr-tabs { display: flex; gap: 4px; margin: 4px 0 16px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.cbr-tabs { display: flex; gap: 4px; margin: 4px 0 16px; overflow-x: auto; scrollbar-width: none; }
 .cbr-tabs::-webkit-scrollbar { display: none; }
-.cbr-tabs button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--ui-ctl-h); padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none;
+.cbr-tabs button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--ui-ctl-h); padding: 0 14px; border: 0; border-radius: var(--ui-r-pill); background: none;
   color: var(--muted); font: 600 var(--fs-14) var(--sans); cursor: pointer; white-space: nowrap; }
-.cbr-tabs button.on { color: var(--text); border-bottom-color: var(--gold); }
+.cbr-tabs button.on { background: var(--ui-on-bg); color: var(--ui-on-fg); }
 .cbr-n { min-width: 20px; padding: 0 6px; border-radius: var(--ui-r-pill); background: var(--s2); color: var(--muted); font-size: var(--fs-12); line-height: var(--lh-12); text-align: center; }
 .cbr-about p:first-child { font-size: var(--fs-16); line-height: var(--lh-16); }
 .cbr-about p + p { font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); }

@@ -72,7 +72,7 @@ table[data-fl-col="12"] > tbody > tr > :nth-child(12):not([colspan]) {
 .mi7-fcols.fl-pinhead .fl-pin .fl-sort-ar svg { display: block; width: 9px; height: 12px; }
 .mi7-fcols.fl-pinhead .fl-pin:hover { background: color-mix(in srgb, currentColor 8%, transparent); color: var(--text); }
 .mi7-fcols.fl-pinhead .fl-pin:focus-visible { outline: 2px solid var(--fl-accent); outline-offset: -2px; }
-.mi7-fcols.fl-pinhead .fl-pin.on { color: var(--text); background: color-mix(in srgb, var(--fl-accent) 14%, transparent); box-shadow: inset 0 -2px 0 var(--fl-accent); }
+.mi7-fcols.fl-pinhead .fl-pin.on { color: var(--text); background: color-mix(in srgb, var(--fl-accent) 14%, transparent); }
 .mi7-fcols.fl-pinhead .fl-pin.on .fl-sort-ar { opacity: 1; color: var(--fl-accent-ink); }
 /* "Sorted by … Reset", small, in the stuck row (the line above the table has scrolled away) */
 .fl-pin-chip { display: inline-flex; align-items: center; gap: 6px; flex: none; white-space: nowrap; font: 400 var(--fs-12)/1.3 var(--sans); color: var(--text); border-radius: var(--ui-r-pill);

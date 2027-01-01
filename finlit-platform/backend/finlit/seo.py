@@ -217,6 +217,8 @@ PARAM_PREFIXES = ("learn/fno-academy", "ipo", "funds", "etfs", "prism", "sectors
 # Task #473: a fund's full list of its plans and similar funds (/funds/<code>/similar). A real address, kept out of search results: it is a list made from
 # the fund's own page and the scheme list, not content of its own.
 FUND_SIMILAR = re.compile(r"^funds/[^/]{1,40}/similar$")   # the app checks the code itself, as for /funds/<code>
+# Task #927: the reader of an IPO's offer document (/ipo/<id>/drhp). A real address, never in search results: the document is its source's, not ours.
+IPO_READER = re.compile(r"^ipo/[^/]{1,12}/drhp$")      # the app checks the number itself, as for /ipo/<id>
 # Task #535: a News Journal post (/news/journal/<slug>); a real page only while the post is published.
 JOURNAL_POST = re.compile(r"^news/journal/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #640: a FinLit Learn doc (/learn/sectors/<sector>[/<industry>[/<sub-industry>]], /learn/sectors/map/<macro>, /learn/economy/<slug>; task #723:
@@ -370,7 +372,7 @@ def is_known(path: str) -> Optional[bool]:
         return None
     if p.startswith("funds/") and p.count("/") == 1 and p.split("/")[1].isdigit():
         return None
-    if FUND_SIMILAR.match(p):
+    if FUND_SIMILAR.match(p) or IPO_READER.match(p):
         return True
     if JOURNAL_POST.match(p):           # task #535: one News Journal post; answered only when it is published (web.py looks it up)
         return None
@@ -674,6 +676,9 @@ def render_generic(base: str, path: str) -> Rendered:
     if FUND_SIMILAR.match(p):   # task #473: a real page, never indexed
         title = f"All plans and similar funds | {BRAND}"
         return Rendered(200, _head(base, p, title, "Every plan and option of a mutual fund and comparable funds of other fund houses, with NAVs. Information only.", False, []), "", "noindex", title)
+    if IPO_READER.match(p):     # task #927: the reader of an offer document
+        title = f"IPO offer document | {BRAND}"
+        return Rendered(200, _head(base, p, title, "An IPO's offer document, read from its source. FinLit does not store or edit it. Information only.", False, []), "", "noindex", title)
     if p.startswith("blog/") and blog_article(p.split("/", 1)[1]):
         return render_blog_article(base, blog_article(p.split("/", 1)[1]))  # type: ignore[arg-type]
     if p.startswith("learn/fno-academy/") and fno_item(p.rsplit("/", 1)[1]):

@@ -5,6 +5,8 @@ import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 let state: { isLoading: boolean; isError: boolean; data: unknown[] | undefined } = { isLoading: false, isError: false, data: [] };
+// task #927: no offer document is held in these tests (the button has its own: components/ipo/ReadDrhp.test.tsx)
+vi.mock("../../lib/ipoDocs", async (orig) => ({ ...(await orig<typeof import("../../lib/ipoDocs")>()), useIpoDocIndex: () => ({ data: { docs: {}, notPublic: [] }, isError: false }) }));
 vi.mock("../../lib/ipo", () => ({ useIpos: () => state }));
 const { Ipos } = await import("./NewsBlocks");
 const show = () => render(<MemoryRouter><Ipos /></MemoryRouter>).container;

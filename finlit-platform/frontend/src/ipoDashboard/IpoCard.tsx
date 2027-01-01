@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { crore, daysBetween, fmtDate, fmtDay, gmpText, inr, initials, isUrgent, journey, lots, nextEvent, price, priceLabel, subsWidth, type Issue } from "./model";
 import { I, Icon, Meter, Tile, Tip } from "./parts";
 import { Info } from "../components/Info";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 
 /** Task #660 part R (27-i2): the site's one i beside "Subscribed", with the pack's text. */
 const SUBSCRIBED = { key: "ipo-subscribed", label: "Subscribed (×)", what: "How many times the shares on offer were applied for." };
@@ -75,6 +76,7 @@ export function IpoCard({ ipo: i, today, index, watched, inCompare, compareFull,
         <span className="ipd-foot__end">
           <button type="button" className={`ipd-cmpb ipd-act ${inCompare ? "is-on" : ""}`} aria-pressed={inCompare} aria-label={`${inCompare ? "Comparing" : "Compare"}: ${i.name}`} onClick={onCompare}
             disabled={!inCompare && compareFull} title={!inCompare && compareFull ? "Three are picked: remove one from the tray first" : undefined}>{inCompare ? "✓ Comparing" : "+ Compare"}</button>
+          <span className="ipd-act"><ReadDrhp id={i.recordId} name={i.name} className="ipd-btn ipd-btn--sm" /></span>
           <span className="ipd-go">View details <span aria-hidden="true">→</span></span>
         </span>
       </span>
