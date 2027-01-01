@@ -14,6 +14,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .analytics.indicators import ema, rsi
 from . import corrected_alerts, mailpolicy, member_mail
+from .alerts2.flag import MEMBER_SQL
 from .auth.mailer import Mailer
 from .feed import shown_title
 from .normalize.sanity import total_only_of, with_no_sales
@@ -357,7 +358,8 @@ async def evaluate(pool, mailer: Mailer, site_url: str, kind: str = "all") -> in
     async with pool.acquire() as conn:
         rows = await conn.fetch(
             "SELECT a.*, u.email, u.plan, u.id AS uid, s.prefs, s.watchlist AS s_watchlist, s.portfolio AS s_portfolio, s.invest_list AS s_invest FROM alerts a JOIN users u ON u.id = a.user_id LEFT JOIN user_state s ON s.user_id = u.id "
-            "WHERE a.status = 'active' AND u.status = 'active' AND u.email_verified_at IS NOT NULL")
+            "WHERE a.status = 'active' AND u.status = 'active' AND u.email_verified_at IS NOT NULL "
+            f"AND NOT (EXISTS (SELECT 1 FROM alert_rules r WHERE r.old_id = a.id) AND {MEMBER_SQL})")   # nosec B608 - a constant. task #958: checked by the new Alerts jobs
         todo = []
         for r in rows:
             a = dict(r)

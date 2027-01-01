@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, field_validator
 from . import alertengine as eng
 from . import filingalerts as fa
 from . import wake
+from .alerts2.copyold import forget as alerts2_forget
 from .auth.routes import NO_STORE, SYMBOL, Ctx, fail, limit, secure_ctx
 from .auth.entitlements import part_of
 
@@ -208,6 +209,8 @@ async def create_alert(request: Request, body: AlertIn, ctx: Ctx = Depends(secur
         sector_n += await alert_slots_used(conn, ctx.user_id)
         from .presets.listalerts import count as lists_alerted   # task #621 (pack 01): each ready-made list with "Tell me when this list changes" counts as one alert
         sector_n += await lists_alerted(conn, ctx.user_id)
+        from .alerts2.copyold import added as new_alerts   # task #958: alerts added on the new Alerts page count too (none while it is switched off)
+        sector_n += await new_alerts(conn, ctx.user_id)
         if await conn.fetchval("SELECT count(*) FROM alerts WHERE user_id = $1 AND status <> 'done'", ctx.user_id) + sector_n >= cap:
             raise fail(403, "plan_limit", f"Your plan includes {cap} alerts at a time. Remove one that has finished, or upgrade.", plan="gold" if ctx.plan == "silver" else "silver")
         met, current, seen = None, None, None
@@ -262,14 +265,17 @@ async def patch_alert(request: Request, aid: str, body: AlertPatch, ctx: Ctx = D
             cur = await eng.current_value(conn, row["symbol"], row["metric"])
             met = None if cur is None else (cur >= float(row["value"]) if row["op"] == "above" else cur <= float(row["value"]))
             row = await conn.fetchrow("UPDATE alerts SET met = $2, last_value = $3 WHERE id = $1 RETURNING *", row["id"], bool(met), cur)
+        await alerts2_forget(conn, row["id"])   # task #958: its copy on the new Alerts page is made again from what it says now
     return json_response(alert_json(row))
 
 
 @router.delete("/alerts/{aid}")
 async def delete_alert(request: Request, aid: str, ctx: Ctx = Depends(secure_ctx)):
     async with request.app.state.store.pool.acquire() as conn:
-        n = await conn.fetchval("WITH d AS (DELETE FROM alerts WHERE id::text = $1 AND user_id = $2 RETURNING 1) SELECT count(*) FROM d", aid, ctx.user_id)
-    if not n:
+        gone = await conn.fetchval("DELETE FROM alerts WHERE id::text = $1 AND user_id = $2 RETURNING id", aid, ctx.user_id)
+        if gone:
+            await alerts2_forget(conn, gone)   # task #958: and its copy on the new Alerts page
+    if not gone:
         raise fail(404, "not_found")
     return json_response({"status": "deleted"})
 

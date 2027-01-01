@@ -1668,6 +1668,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_probe.add_argument("symbol", nargs="?", default="RELIANCE")
     p_alerts = sub.add_parser("check-alerts", help="evaluate members' alerts and watchlist targets; notify in the app and by email")
     p_alerts.add_argument("--kind", choices=["live", "daily", "all"], default="all", help="live: price metrics (market hours); daily: the rest (evenings)")
+    p_copy = sub.add_parser("copy-alerts", help="task #958: copy today's alerts to the new Alerts page's table; prints read, copied and skipped with the reasons")
+    p_copy.add_argument("--dry-run", action="store_true", help="count only, change nothing")
     sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
@@ -2310,6 +2312,11 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             else:
                 from .digest import send_digests
                 print(await send_digests(store.pool, mailer, settings.public_site_url), "digests sent")
+            return 0
+        if args.cmd == "copy-alerts":
+            from .alerts2 import copyold
+            async with store.pool.acquire() as conn:
+                print(await copyold.copy(conn, dry=args.dry_run))
             return 0
         if args.cmd == "send-whatsapp":
             from . import whatsapp as wa
