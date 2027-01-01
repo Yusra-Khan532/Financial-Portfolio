@@ -247,3 +247,9 @@ async def test_the_price_day_waits_for_both_exchanges(app):  # noqa: F811
     assert (await build.price_day(st))[0] == DAY
     await st.redis.set(f"eod:done:{TODAY.isoformat()}:BSE", "1")
     assert await build.price_day(st) == (TODAY, DAY)
+
+
+def test_a_percentage_is_rounded_once():
+    for v in (19.348, 19.3462, -7.0492, 0.0449):
+        assert say.pct(build.r(v)) == say.pct(v)          # the figure on the page and the same figure in a sentence
+    assert build.r(1234567.891) == 1234567.89 and build.r(None) is None and build.r(float("nan")) is None

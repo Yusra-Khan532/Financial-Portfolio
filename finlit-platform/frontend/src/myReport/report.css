@@ -157,7 +157,7 @@
   --scrim: #18140c94;
   --glow: radial-gradient(900px 380px at 12% -120px,#c9a24e33,transparent 70%),radial-gradient(800px 360px at 100% -80px,#2c54411a,transparent 70%);
   --foc: #1c1a15;
-  --heat: 46 107 111;
+  --heat: rgb(46 107 111);
   --warm: 184 137 47;
   --ga: #8a5206;
   --gb: #2f5a9e;
@@ -314,7 +314,7 @@
   --scrim: #050c08c7;
   --glow: radial-gradient(110% 120% at 80% 0%,#5d997f4d,#17312500 72%);
   --foc: #f4efe3;
-  --heat: 47 122 130;
+  --heat: rgb(47 122 130);
   --warm: 217 185 108;
   --ga: #e0a63b;
   --gb: #8fb0e6;
@@ -450,7 +450,7 @@
   --scrim: #18140c94;
   --glow: radial-gradient(900px 380px at 12% -120px,#c9a24e33,transparent 70%),radial-gradient(800px 360px at 100% -80px,#2c54411a,transparent 70%);
   --foc: #1c1a15;
-  --heat: 46 107 111;
+  --heat: rgb(46 107 111);
   --warm: 184 137 47;
   --ga: #8a5206;
   --gb: #2f5a9e;

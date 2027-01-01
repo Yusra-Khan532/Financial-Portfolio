@@ -42,8 +42,10 @@ MAIN_KIND = {"order": 0, "mna": 1, "management": 2, "fundraise": 3}
 KIND_WORDS = {"shares": "shares", "funds": "mutual funds", "etfs": "ETFs"}
 
 
-def r(v: Optional[float], d: int = 2) -> Optional[float]:
-    return None if v is None or not math.isfinite(v) else round(float(v), d)
+def r(v: Optional[float], d: Optional[int] = None) -> Optional[float]:
+    """A figure as the answer carries it. Small ones, percentages among them, keep four decimals: the page rounds them once more, and 19.348 cut to 19.35
+    would read 19.4% beside a sentence that says 19.3%."""
+    return None if v is None or not math.isfinite(v) else round(float(v), (2 if abs(v) >= 1000 else 4) if d is None else d)
 
 
 def total(xs: Sequence[Optional[float]]) -> float:

@@ -76,6 +76,7 @@ export function port(css) {
   });
 
   root.walkDecls((d) => {
+    if (d.prop === "--heat") d.value = `rgb(${d.value.trim()})`;   // a whole colour, so report-site.css can mix it with the strength on the cell
     if (d.prop.startsWith("--")) return;
     const v = d.value.trim();
     if (d.prop === "font-size" && !FS_OK.test(v)) d.value = defVar(`--ui-fs-rp-${slug(v)}`, v);

@@ -11,10 +11,10 @@
 }
 
 /* a heat cell gives its strength (--a, 0 to 1) and takes the colour from here */
-:is(#content.rpt,#rpt-layer) [style*="--a:"] { --rp-heat: rgb(var(--heat) / var(--a)); }
+:is(#content.rpt,#rpt-layer) [style*="--a:"] { --rp-heat: color-mix(in srgb, var(--heat) calc(var(--a) * 100%), transparent); }
 /* the two lines inside the ring */
-#content.rpt .dn-n { font: 500 20px var(--serif); fill: var(--ink); }
-#content.rpt .dn-w { font: 400 13px var(--sans); fill: var(--mut); }
+#content.rpt .dn-n { font-family: var(--serif); font-weight: 500; font-size: var(--fs-20); fill: var(--ink); }
+#content.rpt .dn-w { font-family: var(--sans); font-weight: 400; font-size: var(--fs-13); fill: var(--mut); }
 
 /* the frame: the page's edges and width are the pack's own (main in styles.css); the site adds no step above the first card */
 #content.rpt { outline: none; }
@@ -56,7 +56,7 @@
 
 /* paper: the site hides every page on paper (finlit.css, @media print); the report shows its own A4 pages and nothing else */
 @media print {
-  html.rpt-on, html.rpt-on body { background: #fff !important; }
+  html.rpt-on, html.rpt-on body { background: white !important; }
   html.rpt-on body > #root#root { display: block !important; }
   html.rpt-on :is(header, footer, .skip, .tape, .ma-hub, .ma-bar, .ma-fab, .ma-fabp, .pf-tab):not(#content.rpt *) { display: none !important; }
   html.rpt-on :has(#content.rpt) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; max-width: none !important; background: none !important; overflow: visible !important; }
