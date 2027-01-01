@@ -36,10 +36,10 @@ beforeEach(() => { S.features = ["alerts_v2"]; S.user = { id: "1" }; S.calls = [
 afterEach(cleanup);
 
 describe("task #958: the switch", () => {
-  it("off: /alerts is today's page, /alerts/sent leads to it, and the bell is today's panel", async () => {
+  it("off: /alerts is today's page, /alerts/sent is not there, as today, and the bell is today's panel", async () => {
     S.features = [];
     show(<AlertsRoute />); expect(await screen.findByText("today's alerts page")).toBeTruthy(); cleanup();
-    show(<SentAlertsRoute />); expect(screen.queryByText("Sent alerts")).toBeNull(); cleanup();
+    show(<SentAlertsRoute />, "/alerts/sent"); expect(screen.getByText("Page not found")).toBeTruthy(); expect(screen.queryByText("Sent alerts")).toBeNull(); cleanup();
     show(<NotificationBell />); expect((await screen.findByRole("button", { name: "Notifications: 3 new" })).getAttribute("aria-haspopup")).toBe("dialog");
   });
   it("on: the bell opens Sent alerts and names the unread count", async () => {
