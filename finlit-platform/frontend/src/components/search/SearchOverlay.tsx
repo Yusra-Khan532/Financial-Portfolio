@@ -8,6 +8,8 @@ import { useNavigate } from "react-router";
 import { useQueries } from "@tanstack/react-query";
 import { useGold } from "../../lib/premium";
 import { useAuthMaybe } from "../../lib/auth";
+import { useUIMaybe } from "../../lib/ui";
+import { mayWatch, watchOpen } from "../../lib/watchGate";
 import { watch, useWatchlist } from "../../lib/watchlist";
 import { useFundWishlist, useWishRows } from "../../lib/fundWishlist";
 import { visits, type Visit } from "../../lib/recentVisits";
@@ -80,6 +82,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const today = todayIST();
   const gold = useGold();
   const auth = useAuthMaybe();
+  const ui = useUIMaybe();
   const locked: Locked = gold ? null : auth?.user ? "member" : "visitor";
   const free = auth?.showcase, lockOf = (sym: string): Locked => (locked === "member" && free?.includes(sym) ? null : locked);   // task #879: the example company's score is open to every signed-in member
   const D = useGspData(open, q, tab, fundF, etfCat);
@@ -203,6 +206,9 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     const name = nameOf(id);
     if (id.startsWith("s:")) {
       const sym = id.slice(2), on = !!starred(id);
+      // task #702: the plan is asked first, as on the company report. The panel closes when the answer is another page (sign in, the plans)
+      if (ui && !watchOpen(ui)) { onClose(); return; }
+      if (ui && !on && !mayWatch(ui, watch.get(), sym)) { if (!ui.has("gold")) onClose(); return; }
       if (on) watch.remove(sym); else watch.add(sym, undefined, bySym.get(sym)?.price ?? null);
       setToast(on ? `${name} removed from your watchlist` : `${name} added to your watchlist`);
     } else if (id.startsWith("f:")) {

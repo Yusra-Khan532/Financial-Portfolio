@@ -41,10 +41,17 @@ vi.mock("../../lib/premium", () => ({ useGold: () => gold.on }));
 vi.mock("../../lib/mf", async (orig) => ({ ...(await orig<typeof import("../../lib/mf")>()), mfGet: async () => FUNDS }));
 vi.mock("../../lib/etf", async (orig) => ({ ...(await orig<typeof import("../../lib/etf")>()), etfGet: async () => ({ items: [], total: 0, categories: [] }) }));
 
+/** Task #702: the member's plan, when a test needs one (null: a panel drawn without the site's frame, as in the other tests). */
+const site: { ui: { has: (g: Gate) => boolean; upgrade: ReturnType<typeof vi.fn>; toast: ReturnType<typeof vi.fn> } | null } = { ui: null };
+vi.mock("../../lib/ui", async (orig) => ({ ...(await orig<typeof import("../../lib/ui")>()), useUIMaybe: () => site.ui }));
+
 import { SearchOverlay } from "./SearchOverlay";
+import { passes, type Gate } from "../../lib/ui";
+import { tierOf, type PlanKey } from "../../lib/auth";
+import { watch } from "../../lib/watchlist";
 import { Range52 } from "./gspParts";
 
-beforeEach(() => { gold.on = false; localStorage.clear(); });
+beforeEach(() => { gold.on = false; site.ui = null; watch.reset(); localStorage.clear(); });
 afterEach(cleanup);
 Element.prototype.scrollIntoView = function () { /* jsdom has none */ };
 function Where() { return <i data-testid="where">{useLocation().pathname + useLocation().search}</i>; }
@@ -237,5 +244,26 @@ describe("follow-up of task #879: what a screen reader is told of the panel", ()
     await typeQ(c, "zzzq");
     expect(c.querySelector('[role="listbox"]')).toBeNull();
     for (const id of ids(c)) expect(c.querySelector("#" + id)).toBeTruthy();
+  });
+});
+
+describe("the star asks the member's plan first (task #702)", () => {
+  const as = (key: PlanKey) => { site.ui = { has: (g) => passes(g, tierOf(key), key), upgrade: vi.fn(), toast: vi.fn() }; onClose.mockClear(); return site.ui; };
+  const star = async () => { const { container: c } = open(); await typeQ(c, "hdfc"); fireEvent.click(c.querySelector<HTMLButtonElement>(".gsp-row.t-stock .gsp-rstar")!); return c; };
+
+  it("a Mutual Fund + ETF member hears which plans have watchlists: nothing is added, and the panel makes way", async () => {
+    const ui = as("mfetf"), c = await star();
+    expect(ui.upgrade).toHaveBeenCalledWith("equity", "Watchlists are part of the Equity Portfolio, Combined, Gold and Platinum plans.");
+    expect(watch.total()).toBe(0);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(c.querySelector(".gsp-toast")!.textContent).toBe("");
+  });
+
+  it("an Equity Portfolio member adds the company, until the plan's 30 are kept", async () => {
+    let ui = as("equity"); await star();
+    expect(watch.total()).toBe(1); expect(ui.upgrade).not.toHaveBeenCalled(); expect(onClose).not.toHaveBeenCalled();
+    cleanup(); watch.reset(); watch.seed(Array.from({ length: 30 }, (_, i) => `S${i}`));
+    ui = as("equity"); await star();
+    expect(watch.total()).toBe(30); expect(ui.upgrade).toHaveBeenCalledWith("gold", "Your plan keeps up to 30 stocks; Gold and Platinum keep up to 1,000.");
   });
 });

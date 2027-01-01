@@ -31,6 +31,7 @@ import {
   type Ctx, type DayInfo, type DeskData, type F, type Fx, type Range,
 } from "./desk";
 import { origOf, plainOf, symLabel } from "./model";
+import { ToneScale } from "./ToneScale751";
 import "./news-filings-752.css";
 import "./news-filings-752-site.css";
 
@@ -165,6 +166,7 @@ function NewsFilings() {
         <Mast v={v} />
         <div className="pmain" {...sx({ maxWidth: 1440, margin: "0 auto", padding: "24px 16px 16px", display: "flex", flexDirection: "column", gap: 32 })}>
           <Top v={v} />
+          <ToneScale />{/* task #751 E3: the first block under the title, with Hide */}
           <Filters v={v} />
           <section className="ws2">
             <TheFeed v={v} />

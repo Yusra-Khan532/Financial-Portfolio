@@ -12,6 +12,7 @@ import {
 import { coverageFrom } from "../../lib/scorePrism";
 import type { PrismLabel } from "../../lib/scorePrism";
 import { PLAN_FOR_WATCHLIST } from "../../lib/planGates";
+import { mayWatch, watchMany, watchOpen } from "../../lib/watchGate";
 
 export type Mode = "advanced";
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
@@ -102,15 +103,13 @@ export function useScreener(mode: Mode) {
   const toggleAll = () => setPicked((p) => (allOnPage ? p.filter((s) => !pageSyms.includes(s)) : [...new Set([...p, ...pageSyms])]));
 
   const addWatch = (s: string) => {
-    if (!silver) { upgrade(PLAN_FOR_WATCHLIST, "Watchlists come with the Equity Portfolio, combined, Gold and Platinum plans."); return; }
-    if (watch.has(s)) { watch.remove(s); toast(`${s} removed from your watchlist.`); } else { watch.add(s); toast(`${s} added to your watchlist.`); }
+    const ui = { has, upgrade, toast };
+    if (!watchOpen(ui)) return;
+    if (watch.has(s)) { watch.remove(s); toast(`${s} removed from your watchlist.`); return; }
+    if (!mayWatch(ui, watch.get(), s)) return;
+    watch.add(s); toast(`${s} added to your watchlist.`);
   };
-  const addSelected = () => {
-    if (!silver) { upgrade(PLAN_FOR_WATCHLIST, "Watchlists come with the Equity Portfolio, combined, Gold and Platinum plans."); return; }
-    const fresh = sel.filter((s) => !watch.has(s));
-    fresh.forEach((s) => watch.add(s));
-    toast(fresh.length ? `${fresh.length} ${fresh.length === 1 ? "company" : "companies"} added to your watchlist.` : "These companies are already on your watchlist.");
-  };
+  const addSelected = () => { watchMany({ has, upgrade, toast }, watch, sel); };
   const sortBy = (key: SortKey) => go({ sort: nextSort(sort, key), page: 0 });
 
   return {
