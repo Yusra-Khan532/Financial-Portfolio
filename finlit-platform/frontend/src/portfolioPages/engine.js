@@ -456,7 +456,7 @@ function wcBlock(title,tip,sub,kinds,total,rows,scope,ex=''){const ph=PH(),eq=S.
   xt=r=>{const o=r.s&&OWN[r.s];return `<span class="wx">${o&&o.val?pct1(o.val/pgT*100):r.w?r.w.replace(/ of .*/,''):'–'}</span>`+(eq?`<span class="wx">${o&&o.d!=null?`<b class="${ud(o.d)} nw">${tri(o.d)}${pc(Math.abs(o.d),2,0)}</b>`:'–'}</span>${pz(r.s)}`:`<span class="wx">${r.s?'Directly':esc((r.wt||'').replace('Held through ','').replace(/^the (.)/,(_,c)=>c.toUpperCase()))||'–'}</span>`)};
  const hdr=a=>ph?'':`<div class="wr h stky ${a[2]==='In the news'?'nw3':''}${wide?` w9 ${S.page}`:''}">${a.map(x=>`<span${GLO[x]?' class="nw"':''}>${x}${GLO[x]?inf(GLO[x]):''}</span>`).join('')}</div>`;
  const name=r=>r.s||wide?`<span class="wn">${r.s?`<button class="n" data-a="co" data-v="${r.s}"${tipa(r.n)}>${esc(short(r.n))}</button>`:`<b>${esc(r.n)}</b>`}</span>`:`<span tabindex="0"${tipa(r.wt||'')}><b>${esc(r.n)}</b><small class="s2">${r.w}</small></span>`;
- const news=()=>`<div class="tw wrs">${hdr(['Date','Company','In the news',...(wide?['Industry',...xh]:[])])}${N.map(n=>`<div class="wr nw3${wide?` w9 ${S.page}`:''}"><span class="fa nw">${n[0]}</span><button class="n" data-a="co" data-v="${n[1]}">${esc(short(DB[n[1]].n))}</button><span class="wt">${esc(n[2])}</span>${wide?`<span class="mut wi">${esc(DB[n[1]].ind||DB[n[1]].sec)}</span>${xt({s:n[1]})}`:''}</div>`).join('')}</div>`;
+ const news=()=>`<div class="tw wrs">${hdr(['Date','Company','In the news',...(wide?['Industry',...xh]:[])])}${N.map(n=>`<div class="wr nw3${wide?` w9 ${S.page}`:''}"><span class="fa nw">${n.d}</span><button class="n" data-a="co" data-v="${n.s}">${esc(short(DB[n.s].n))}</button><span class="wt">${esc(n.t)}${n.o?` <a class="lk" href="${esc(n.u)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(`${n.o}: ${n.t}`)}">${esc(n.o)}</a>`:''}</span>${wide?`<span class="mut wi">${esc(DB[n.s].ind||DB[n.s].sec)}</span>${xt({s:n.s})}`:''}</div>`).join('')}</div>`;
  const allNew=L.length&&L.every(rowNew);
  /* the eight kinds, always in view with their counts, as on the live page: press one to see only that kind */
  const tiles=total<=6?'':`<div class="kts" role="group" aria-label="Kind of filing">${kinds.map(x=>`<button class="kt" data-a="opt" data-v="wck|${k===x[0]?'all':x[0]}" aria-pressed="${k===x[0]}" style="--kc:${x[2]}"${x[1]?'':' disabled'}><span><i class="dot"></i>${x[0]}</span><b>${x[1]}</b><small>${x[1]===1?'update':'updates'}</small></button>`).join('')}</div>`;
@@ -783,7 +783,7 @@ const andL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-
 const TKC={Industry:'indigo',Companies:'teal',Market:'blue',World:'c3','Your money':'gold','Coming up':'rust'};
 const FREQ=[['c','Only when something changes','An industry, a filing or a trend'],['d','Every evening','After the close, on trading days'],['w','Once a week','Saturday morning, the week in one note'],['n','Never','You look when you like']];
 A.toggle2=k=>{S.open[k]=!S.open[k];render(1)};
-A.wcn=()=>{S.opt.wcv='n';S.opt.wcw='m';A.sec('changed')};
+A.wcn=()=>{S.opt.wcv=wcvOf();S.opt.wcw='m';A.sec('changed')};
 A.goind=()=>{A.page('equity');S.view.equity='p';A.sec('ind')};
 /* ---------- your industries ---------- */
 const INA=`<span class="fa" tabindex="0"${tipa('Sector Pulse has no reading for this industry yet.')}>–</span>`;
@@ -876,7 +876,9 @@ const newsOf=k=>todayItems().find(i=>i.k===k&&!SEEN.s.has(i.id));
 function stepNew(k){if(!D.news)return '';if(k==='ind'){const n=todayItems().filter(i=>i.k==='Industry'&&!SEEN.s.has(i.id)).length;return n?`${n} changed`:''}if(k!=='changed')return '';const x=newsOf('Companies'),n=x&&(x.count||(x.li||[]).length);return n?`${n} new`:''}
 const sinceT=()=>{if(!D.news)return '';const n=stepNew('changed');return n?` ${n} since you last looked.`:' Nothing new since you last looked.'};
 const rowNew=r=>{const x=newsOf('Companies');return !!x&&!!r.iso&&r.iso>=addDays(TDY,-7)};
-const newsRows=()=>[];
+const newsRows=()=>S.page!=='equity'&&S.page!=='all'?[]:(D.press||[]).filter(n=>DB[n.s]&&eqRows().some(r=>r.s===n.s));
+/* the tab that holds what the Companies note listed: a press headline, or a filing */
+const wcvOf=()=>{const x=todayItems().find(i=>i.k==='Companies'),l=x&&x.li&&x.li[0];return l&&newsRows().some(n=>n.s===l[3]&&esc(n.t)===l[2])?'n':'f'};
 const barH=()=>{const b=$('.sbar');return host.top()+(b?b.offsetHeight:0)};
 /* ---------- your industries ---------- */
 function secInd(){const E=eqRows(),T=E.every(r=>r.val!=null)?sum(E,r=>r.val):0,G=D.groups,A0=D.ind.map(i=>{const sh=E.filter(r=>i.sy.includes(r.s)).sort((a,b)=>(b.val||0)-(a.val||0));return {...i,sh,p:ofAll(sh,T,E.length),d:mvOf(sh)}}).filter(i=>i.sh.length).sort((a,b)=>b.p-a.p);if(!A0.length)return need('No industries yet',E.length?'Sector Pulse has no reading for the industries of these shares yet.':'Add a share to see how its industry is doing.');
@@ -1185,7 +1187,7 @@ function after(){hxFit();bigFit();fitTables();drawGrid();stick();fitSteps();cons
 function render(keep){if(dead)return;const y=scrollY,fo=document.activeElement,fa=fo&&fo.dataset&&fo.dataset.a,fv=fo&&fo.dataset&&fo.dataset.v,fi=fo&&fo.closest&&fo.closest('.sbar')?'.sbar ':'';const has=S.page==='all'?aT().n:PF[kindOf()].length;ROOT.innerHTML=(D.note?`<div class="cov w"><p>${esc(D.note)}</p><button class="btn sm" data-a="retry" data-v="all">Try again</button></div>`:'')+top_()+pnl()+sbar()+`<div id="sec">${secHTML()}</div><div id="ex">${has?extras():''}</div>`;scrollTo(0,keep?y:0);after();if(fa&&!fo.isConnected){const n=$$(`${fi}[data-a="${fa}"]`).find(e=>e.dataset.v===fv&&e.offsetParent)||$('.sbar [aria-current]');n&&n.offsetParent&&n.focus({preventScroll:true})}}
 function rsec(q){if(dead)return;const y=scrollY,f=document.activeElement,id=f&&f.id,dv=f&&f.dataset&&f.dataset.v,da=f&&f.dataset&&f.dataset.a;const sl=$$('.tbx').map(t=>t.scrollLeft);$('#sec').innerHTML=secHTML();const x=$('#ex');if(x)x.innerHTML=extras();scrollTo(0,y);after();$$('.tbx').forEach((t,i)=>{if(sl[i])t.scrollLeft=sl[i]});if(!q&&da){const n=$$(`[data-a="${da}"]`).find(e=>e.dataset.v===dv);n&&n.focus({preventScroll:true})}}
 addEventListener('scroll',()=>stick(),{passive:true});
-A.sec=v=>{popHide();tipHide();sawNew(v);S.big=null;if(v==='changed'&&stepNew(v)){S.opt.wcv='n';S.opt.wcw='m'}let w=S.view[S.page];if(!secs().some(s=>s[0]===v)){const e=Object.entries(views()).find(([k,x])=>x[1].some(s=>s[0]===v));if(e)w=e[0]}const same=w===S.view[S.page]&&isAll();S.view[S.page]=w;S.sec[S.page+w]=v;const fk=S.page+w+v,fd=FDD(fk);if(fd)(S.fold=S.fold||{})[fk]=false;S.lock={y:scrollY,s:v};hash();if(same){if(fd)rsec(1);markCur()}else render(1);goSec(isAll())};
+A.sec=v=>{popHide();tipHide();sawNew(v);S.big=null;if(v==='changed'&&stepNew(v)){S.opt.wcv=wcvOf();S.opt.wcw='m'}let w=S.view[S.page];if(!secs().some(s=>s[0]===v)){const e=Object.entries(views()).find(([k,x])=>x[1].some(s=>s[0]===v));if(e)w=e[0]}const same=w===S.view[S.page]&&isAll();S.view[S.page]=w;S.sec[S.page+w]=v;const fk=S.page+w+v,fd=FDD(fk);if(fd)(S.fold=S.fold||{})[fk]=false;S.lock={y:scrollY,s:v};hash();if(same){if(fd)rsec(1);markCur()}else render(1);goSec(isAll())};
 A.view=v=>{popHide();sawNew();S.big=null;S.sof=0;S.view[S.page]=v;if(isAll())S.sec[S.page+v]=secs()[0][0];hash();render(1);goSec()};
 A.mq=v=>{if(v==='soon'&&!S.xc.sh.includes('st'))S.xc.sh.unshift('st');const q=QP.find(x=>x[0]===v);S.qp=v;S.q.sh='';S.filt.sh=JSON.parse(JSON.stringify(q[3]));S.sort.sh={k:q[4][0],d:q[4][1]};goTo('equity|p|shares|o')};
 A.hide=()=>{S.hide=!S.hide;host.hide(S.hide);render(1)};

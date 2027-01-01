@@ -1,6 +1,6 @@
 // Task #929: what the four portfolio pages share when the server's answers are turned into the page's figures (equity.ts, funds.ts, etfs.ts, everything.ts).
 // Pure: no React, no requests. A figure the server did not send stays null, and the page shows "–" or says why; nothing is filled in here.
-import type { NewsItem } from "./types";
+import type { NewsItem, PressRow } from "./types";
 import type { SearchIndex } from "../lib/api";
 import { capBucket } from "../lib/capBuckets";
 import { nseLevels } from "../lib/nseTaxonomy";
@@ -12,6 +12,7 @@ import { KINDS, dayMonth, discoverLink, type Changes } from "../lib/whatChanged"
 /** One answer of GET /api/me/portfolio-pages/{page}. */
 export type Answer<P> = { page: string; part: string; at: string; parts: Partial<P>; failed: Record<string, { status: string; why: string; plan?: string }> };
 /** How one part of a page stands: shown, still coming, not loaded, or kept for a higher plan. */
+export type Press = { open: boolean; days: number; rows: { s: string; d: string; t: string; o: string; u: string }[] };
 export type State = { s: "ok" | "wait" | "fail" | "lock"; why?: string; title?: string };
 
 /** The state of one part. `asked`: the answer that carries it (undefined while it is on its way), `err`: that whole request failed. */
@@ -93,6 +94,9 @@ export const onDay = (iso: string) => { const d = iso.length > 10 ? istDay(iso) 
 /** "Prices: close of 17 Dec 2026" and the like, joined for the header's tip and the foot of the page; a part that is not known is left out. */
 export const asOfLine = (parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(" · ");
 export const byText = (a: string, b: string) => a.localeCompare(b);
+/** In the news: the outlet's own headline is never reworded, so one that names a person is left out, the rule of the filings above. A page that is not https is left out too. */
+export const pressOf = (x: Press | undefined, held: string[]): PressRow[] =>
+  (x?.rows ?? []).filter((r) => held.includes(r.s) && noNames(r.t) === r.t && /^https:\/\//.test(r.u)).map((r) => ({ s: r.s, iso: r.d, d: dayMonth(r.d), t: r.t, o: r.o, u: r.u }));
 /** "New for you" as the server sent it, its filings without people's names. */
 export const newsOf = (x: { items: NewsItem[] } | undefined): { items: NewsItem[] } | null =>
   x ? { items: x.items.map((i) => ({ ...i, h: noNames(i.h), m: noNames(i.m ?? ""), li: i.li?.map((f) => ({ ...f, t: noNames(f.t, MOVE.test(f.t)) })) ?? null })) } : null;

@@ -8,7 +8,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
 import { made, type Made } from "./__fixtures__/made";
 import { addressOf, goalOf, goalWords, movedTo, queryOf } from "./PortfolioPages";
-import { newsOf, noNames } from "./shared";
+import { newsOf, noNames, pressOf } from "./shared";
 import type { PageKey } from "./types";
 
 const HERE = __dirname, FRONTEND = join(HERE, "../.."), PAGES: PageKey[] = ["all", "equity", "mf", "etf"];
@@ -67,6 +67,30 @@ describe("the words follow the figures", () => {
   });
   it("every page carries the one disclaimer and no advice", () => {
     for (const page of PAGES) { const t = show(page, { n: 8, funds: 4, etfs: 4 }, VIEWS[page][0]).text(); expect(t, page).toMatch(/not (investment )?advice|not a recommendation/i); expect(t, page).not.toMatch(/\b(you should|we recommend|buy now|sell now)\b/i); }
+  });
+});
+
+describe("In the news", () => {
+  const tab = (d: Drawn) => [...d.root.querySelectorAll<HTMLButtonElement>("button")].find((b) => /^In the news/.test(b.textContent ?? ""));
+  it("is a second tab of What changed on Equity and on All my investments, with each headline's outlet, date and page", () => {
+    for (const page of ["equity", "all"] as PageKey[]) {
+      const d = show(page, { n: 8, funds: 3, etfs: 3, press: true }), b = tab(d);
+      expect(b?.textContent, page).toMatch(/^In the news (· 2|2 new)$/);      // the third names a person, so it is left out
+      b!.click();
+      const t = d.text(), links = [...d.root.querySelectorAll<HTMLAnchorElement>('a[href^="https://press.example/"]')];
+      expect(t, page).toContain("Opens a plant in Pune"); expect(t, page).toContain('Wins a "green" award & a grant'); expect(t, page).toContain("24 Dec"); expect(t, page).not.toContain("Arun Mehta");
+      expect(links.map((x) => [x.textContent, x.target, x.rel]), page).toEqual([["The Daily Ledger", "_blank", "noopener noreferrer"], ["The Daily Ledger", "_blank", "noopener noreferrer"]]);
+      expect(d.errors, page).toEqual([]);
+    }
+  });
+  it("is not there while no headline names a share, and never on funds or ETFs", () => {
+    expect(tab(show("equity", { n: 8 }))).toBeUndefined();
+    for (const page of ["mf", "etf"] as PageKey[]) expect(tab(show(page, { n: 8, funds: 3, etfs: 3, press: true }, VIEWS[page][1])), page).toBeUndefined();
+  });
+  it("leaves out a page that is not https and a share that is not on the list", () => {
+    const row = { s: "AAA", d: "2026-12-24", t: "Opens a plant", o: "The Daily Ledger", u: "https://press.example/1" };
+    expect(pressOf({ open: true, days: 7, rows: [row, { ...row, u: "javascript:alert(1)" }, { ...row, s: "BBB" }] }, ["AAA"])).toEqual([{ s: "AAA", iso: "2026-12-24", d: "24 Dec", t: "Opens a plant", o: "The Daily Ledger", u: "https://press.example/1" }]);
+    expect(pressOf(undefined, ["AAA"])).toEqual([]);
   });
 });
 
