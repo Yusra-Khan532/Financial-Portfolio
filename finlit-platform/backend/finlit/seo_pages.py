@@ -75,7 +75,7 @@ TEXT: Dict[str, PageText] = {
     "": PageText(
         "The FinLit home page is the front door to the site's research on Indian stocks and mutual funds. A visitor can look up a company they own, watch a short tour of the live site, see example readings from FinLit Prism and Mutual Fund Score, browse the tools area by area and compare the plans.",
         (
-            ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 40 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
+            ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 50 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
             ("Your research lives in ten places. The answer lives in none.", ("Six everyday research problems, such as scattered tools, funds that are hard to compare and filings that get buried, each next to what FinLit gives instead.",)),
             ("Every company and fund, scored and explained.", (
                 "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Safety index), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
