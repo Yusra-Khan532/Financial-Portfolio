@@ -31,7 +31,7 @@
 .co-report .ctabs .ctabs-h > b:not(.ct-title) { display: none; }
 .co-report .ct-list button { border-color: transparent; background: transparent; color: var(--muted); box-shadow: none; }
 .co-report .ct-list button:hover { border-color: transparent; background: var(--s2); color: var(--text); box-shadow: none; transform: none; }
-:root:root .co-report .ct-list button[aria-selected="true"] { border-color: transparent; background: var(--s2); color: var(--text); box-shadow: inset 0 -2px 0 var(--gold); }
+:root:root .co-report .ct-list button[aria-selected="true"] { border-color: transparent; background: var(--s2); color: var(--text); font-weight: 600; box-shadow: none; }
 :root:root .co-report .ctabs [role="tab"][aria-selected="true"] .ct-sc { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
 .co-report .ctabs.nudge .ct-list button.up-next { animation: none; }
 

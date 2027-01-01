@@ -5,10 +5,10 @@
 
 /* ---- header: page tabs, smaller toggles, side padding ---- */
 .sx-new .sp-head.card { padding: 18px 22px 10px; }
-.sx-new .sp-tabs { gap: 4px; padding: 0; border-bottom: 2px solid var(--sp-line); background: none; border-radius: 0; }
-.sx-new .sp-tabs a.ui-tab { margin-bottom: -2px; padding: 10px 14px !important; border: 0 !important; border-bottom: 3px solid transparent !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+.sx-new .sp-tabs { gap: 8px; padding: 0; background: none; border-radius: 0; }
+.sx-new .sp-tabs a.ui-tab { padding: 10px 14px !important; border: 0 !important; border-radius: var(--ui-r-pill) !important; background: none !important; box-shadow: none !important;
   color: var(--sp-mute) !important; font: 600 var(--fs-16)/1 var(--sans) !important; }
-.sx-new .sp-tabs a.ui-tab.active { color: var(--sp-ink) !important; border-bottom-color: var(--sp-ink) !important; }
+.sx-new .sp-tabs a.ui-tab.active { background: var(--ui-on-bg) !important; color: var(--ui-on-fg) !important; }
 .sx-new .sp-view .sp-vbtn { min-height: 32px !important; padding: 0 12px !important; font-size: var(--fs-13) !important; }
 .sx-new .sp-view > span { font-size: var(--fs-14); }
 /* "How to read" is one line */
