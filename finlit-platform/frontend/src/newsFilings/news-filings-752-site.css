@@ -55,3 +55,6 @@
   :is(#content.nf752) .mid .fx.fx > .fc:nth-child(5) { grid-area: sv; }
   :is(#content.nf752) .mid .fx.fx > .fc:nth-child(6) { grid-area: pdf; justify-content: flex-end !important; }
 }
+
+/* The owner, 1 Jan 2027: no coloured line under a title or a chosen name (as #2979 did for menus and tabs). The pack drew a short one under "News & filings". */
+:is(#content.nf752,#nf752-layer) .nftop .h1::after { content: none; }
