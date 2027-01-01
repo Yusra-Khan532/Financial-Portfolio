@@ -173,7 +173,7 @@ body:has(.sx-root) :is(.sp-eyebrow,.mfs-disc-k,.pfq-k){text-transform:none!impor
 .sx-root table.psx3-t th.fl-pf{min-width:124px}
 .sx-root table.psx3-t thead tr.psx3-c th button.psx3-hw.psx3-hw.psx3-hw{min-width:94px;max-width:128px}
 /* #660 G6: the gold rank numbers in dark ink (white on this gold was 3.1 to 1), the same in both themes */
-.sx-root .psx-gold{color:#1A1405}
+.sx-root .psx-gold{color:var(--ui-on-prism)}
 /* #660 M15: the date list scrolls inside */
 .psx3-dl{max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain}
 /* fault 48: Changes: short lines, and the four figures only as tall as they are */
