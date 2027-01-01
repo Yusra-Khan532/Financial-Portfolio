@@ -1,5 +1,6 @@
 // The top of a Prism report: the same two cards the company page shows ("Fundamental analysis" with the four weighted parts, and "Technical analysis"
 // with the short- and long-term views), drawn by the same components (stock/PrismCardView) so the two pages can never drift apart. Above them, the company's name and its status words.
+import { calmCaps } from "../../../lib/changeWords";
 import { Link } from "react-router";
 import { Icon } from "../../../lib/icons";
 import { useAuth } from "../../../lib/auth";
@@ -47,7 +48,7 @@ export function CardTop({ report, actions }: { report: PrismReport; actions: Rep
     <section className="pzr-cardtop" id="prism" aria-label={`${PRISM_NAME} rating of ${report.company.name}`}>
       <header className="pzr-ct-h">
         <div>
-          <h2>{report.company.name}</h2>
+          <h2>{calmCaps(report.company.name)}</h2>
           <p className="pzr-ct-sub"><b>{coLabel(report.company).code ?? report.company.symbol}</b> · {statementWord(report.statementType)} statements · Calculated {istTime(report.completedAt || report.createdAt)}</p>
         </div>
         {/* task #726 (change 20): Rated · Average · Recalculate in one small bar, a line before the button */}

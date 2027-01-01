@@ -131,7 +131,6 @@ describe("labels and values", () => {
     expect(factorValue(find("PROFIT_CAGR"))).toBe("18.19%");
     expect(factorValue(find("MARGIN_CHANGE"))).toBe("−0.52 pts");
     expect(factorValue(find("DEBT_TO_EQUITY"))).toBe("0.45×");
-    expect(factorValue(find("SALES_STREAK"))).toBe("10 of 10 quarters");
     expect(factorDetail(find("SALES_CAGR"), "MFG")).toBe("5-year period: sales from ₹2,400 Cr to ₹4,295 Cr.");
     expect(factorDetail(find("PROFIT_GROWTH"), "MFG")).toContain("Trailing 4 quarters vs previous 4 quarters");
   });
@@ -223,14 +222,9 @@ describe("not-rated reasons", () => {
   });
 });
 
-// Task #220 (Prism report handover, README 4): the feed sends the streak sentence and the income note, never the counts or the group code.
-import { factorDetail as fd220, reportIncomeNote as rin220 } from "./prism";
+// Task #220 (Prism report handover, README 4): the feed sends the income note, never the group code.
+import { reportIncomeNote as rin220 } from "./prism";
 describe("task #220: the page reads the server's finished sentences", () => {
-  it("a streak factor shows the server's sentence; no growth-quarter counts are needed", () => {
-    const row = { part: "fundamental", metric: "SALES_STREAK", label: "Sales streak", value: 10, unit: "quarters", status: "A", statusLabel: "Actual", fallbackFor: null,
-      details: { streakText: "10 growth quarters across 10 of 10 comparable quarters." } } as unknown as Parameters<typeof fd220>[0];
-    expect(fd220(row, "")).toBe("10 growth quarters across 10 of 10 comparable quarters.");
-  });
   it("the income note comes from the report; an older report's group code still gives it", () => {
     expect(rin220({ incomeNote: "For insurers the model's sales line is net premium earned." })).toMatch(/insurers/);
     expect(rin220({ incomeNote: null, group: "BANK" })).toBeNull();

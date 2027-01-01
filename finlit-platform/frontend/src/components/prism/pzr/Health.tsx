@@ -5,7 +5,8 @@ import { dateIN, nf } from "../../../lib/format";
 import { isRated, providerWords, type BenchmarkDetail, type PrismReport } from "../../../lib/prism";
 import { peerRows, type PeerRow } from "../../../lib/prismReport";
 import { ChartTable, ShowTable } from "../PrismCharts";
-import { useAuthMaybe } from "../../../lib/auth";
+import { usePrismPrivate } from "../../../lib/prismPrivate";
+import { useSeesPrivate } from "./NotListed";
 import { NoteDot } from "../../DotNote";
 
 /** A section that opens and closes; its content stays in the page so a printout always includes it. */
@@ -37,6 +38,7 @@ export function benchmarkLine(key: string, b: BenchmarkDetail) {
   const what = `${scope} ${ratio} ${b.method === "reported benchmark" ? "benchmark" : "median"}`;
   const value = b.value == null ? "not available" : `${nf(b.value, 2)}×`;
   const cover = b.positiveCount != null && b.universeCount != null ? ` From ${b.positiveCount} positive multiples; ${b.observedCount ?? "—"} of ${b.universeCount} peer records available${b.partial ? " (partial coverage, not a complete peer-group median)" : ""}.` : "";
+  if (b.value == null && b.method === "set aside") return { what, value, src: `${PROVIDER}'s figure, set aside because it looks out of line.`, more: "" };   // 25 Dec 2026
   const extra = b.scope === "sector" ? " The data source does not state its statement basis, valuation date or aggregation method." : "";
   // task #726 (change 3): the provider is named the way the rest of the report names it, "the data provider"
   return { what, value, src: `${PROVIDER}${b.method ? `, ${b.method}` : ""}${b.asOf ? `, as of ${dateIN(b.asOf)}` : ""}.`, more: cover + extra };
@@ -84,6 +86,9 @@ function PeerBlock({ row, source = true }: { row: PeerRow; source?: boolean }) {
 /** 04's own-history note, behind a grey dot after the title (task #726, change 13). */
 export const OWN_HISTORY_NOTE = "Own-history comparisons use the company's own multiples over up to five years; the comparison behind each valuation factor is listed with the factor.";
 
+/** 25 Dec 2026: the same ratio can carry two figures on the two reports (Reliance P/B 1.47 here, 1.76 there), so the reader is told why, once. */
+export const TWO_FIGURES_NOTE = "Here P/E uses net profit as reported, one-off gains and losses included. P/B counts all of the group's equity, including the part of its subsidiaries that other shareholders own. EV/EBITDA leaves other income out. The company report sets large one-offs aside, uses only the equity that belongs to the company's own shareholders, and counts other income.";
+
 export function Peers({ report }: { report: PrismReport }) {
   const rows = peerRows(report), [table, setTable] = useState(false);
   const extra = Object.entries(report.benchmark?.metrics || {}).filter(([k]) => !rows.some((r) => k === `industry_median_${r.key}`));
@@ -98,6 +103,7 @@ export function Peers({ report }: { report: PrismReport }) {
       {rows.length ? <ul className="pzr-peers">{rows.map((r) => <PeerBlock key={r.key} row={r} source={src.perCard} />)}</ul>
         : <p className="pzr-empty">No verified industry or sector valuation benchmarks were available; the valuation factors that need one use group estimates.</p>}
       {extra.length > 0 && <ul className="pzr-bm">{extra.map(([k, b]) => { const l = benchmarkLine(k, b); return <li key={k}><b>{l.what} {l.value}</b><span className="pzr-small">Source: {l.src}{l.more}</span></li>; })}</ul>}
+      {rows.length > 0 && <p className="pzr-small pzd-two">The company report can show a slightly different P/E, P/B or EV/EBITDA. <NoteDot title="Why two figures" label="Why the two reports can differ"><p>{TWO_FIGURES_NOTE}</p></NoteDot></p>}
       {rows.length > 0 && table && <ChartTable caption="Company multiple, benchmark and own five-year median" head={["Multiple", "Company", "Benchmark", "Own 5-year median"]} rows={rows.map((r) => [r.label, r.company == null ? "—" : `${nf(r.company, 2)}×`, r.benchmark == null ? "—" : `${nf(r.benchmark, 2)}×`, r.own == null ? "—" : `${nf(r.own, 2)}×`])} />}
     </section>
   );
@@ -106,7 +112,7 @@ export function Peers({ report }: { report: PrismReport }) {
 /** How to read the report, in words: what the score, the labels and the readings mean. The method itself stays on the server. */
 export const HOW_TO_READ = [
   "The score runs from 0 to 100. Labels, best to worst: Strong, Healthy, Average, Weak, Poor.",
-  "Each part reads its factors against the company's peer group (the data provider FinEdge's list of similar companies). Higher is better for all four; a high Risk score means lower risk.",
+  "Each part reads its factors against the company's peer group (the data provider FinEdge's list of similar companies). Higher is better for all four; a high Safety index means lower risk.",
   "Each factor's reading runs from Very strong to Very weak.",
   "Not rated: too much of the data is missing, or there is too little income history. Provisional: part of the data is missing, and the label is held back.",
   "A missing input may be estimated from industry figures. Estimates are always marked and never shown as strengths or concerns.",
@@ -116,16 +122,23 @@ export const HOW_TO_READ = [
 /** The notes at the end of the report: what the review recorded, what the loader recorded, and how to read the report. Task #631 P1: the loader's own
  *  record ("Data checks recorded while loading") is an internal diagnostic, so only an admin who sees everything gets it (an admin previewing a plan
  *  sees the report as that plan's members do), as on the status page. */
-export function Notes({ report, notes }: { report: PrismReport; notes: string[] }) {
-  const auth = useAuthMaybe();
-  const checks = auth?.isAdmin === true && auth.seesAll && report.warnings.length > 0;
+type NotesProps = { report: PrismReport; notes: string[] };
+/** 25 Dec 2026: members' answers no longer carry the loader's record; it comes with the administrators' own answer (NotListed.tsx). */
+function AdminNotes(p: NotesProps) {
+  const own = usePrismPrivate(p.report.id).data;
+  return <NotesBody {...p} group={own?.group ?? null} warnings={own?.warnings ?? p.report.warnings} />;
+}
+export function Notes(p: NotesProps) { return useSeesPrivate() ? <AdminNotes {...p} /> : <NotesBody {...p} group={null} warnings={[]} />; }
+
+function NotesBody({ report, notes, group, warnings }: NotesProps & { group: string | null; warnings: string[] }) {
+  const checks = warnings.length > 0;
   return (
     <section className="pzr-sec pzs" id="notes" aria-labelledby="pzr-h-notes">
       <PzHead no="05" id="pzr-h-notes" title="Notes" desc={checks ? "Review notes, data checks and how to read this report." : "Review notes and how to read this report."} />
       {/* task #726 (change 18): the closed boxes side by side in one row (one under the other on a phone); each still opens on its own */}
       <div className="pzr-cols pzr-cols-row" style={{ "--n": (notes.length > 0 ? 1 : 0) + (checks ? 1 : 0) + 1 } as React.CSSProperties}>
         {notes.length > 0 && <Collapse id="pzr-notes" title="Review notes" count={notes.length}><ul className="pzr-notes">{notes.map((n, i) => <li key={i}>{providerWords(n)}</li>)}</ul></Collapse>}
-        {checks && <Collapse id="pzr-warn" title="Data checks recorded while loading (admins only)" count={report.warnings.length}><p className="pzr-small">What the data loader recorded while preparing this calculation, as recorded.</p><ul className="pzr-notes">{report.warnings.map((w, i) => <li key={i}>{w}</li>)}</ul></Collapse>}
+        {checks && <Collapse id="pzr-warn" title="Data checks recorded while loading (admins only)" count={warnings.length}><p className="pzr-small">What the data loader recorded while preparing this calculation, as recorded.</p><ul className="pzr-notes">{group && <li>Industry group used for this company: {group}.</li>}{warnings.map((w, i) => <li key={i}>{w}</li>)}</ul></Collapse>}
         <Collapse id="pzr-how" title="How to read this report"><ul className="pzr-notes">{HOW_TO_READ.map((r) => <li key={r}>{r}</li>)}</ul>
           {!isRated(report.rating) && <p className="pzr-small">This company is not rated, so no part scores are shown.</p>}</Collapse>
       </div>

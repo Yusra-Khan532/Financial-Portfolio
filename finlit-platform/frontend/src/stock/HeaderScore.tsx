@@ -33,12 +33,12 @@ function DotsLegend() {
       <button type="button" className="hs-leg-b" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}><Icon name="info" /><span>What do the dots mean?</span></button>
       <div id={id} className="hs-leg-p" role="group" aria-label="What the dots mean" hidden={!open}>
         <>
-          <p><b>Six dots from FinLit Prism:</b> four financial-health, then (after the gap) two technical.</p>
+          <p><b>Six dots from FinLit Prism:</b> the four pillars of Prism Fundamental, then (after the gap) the two technical scores.</p>
           <ul className="hs-leg-g">{GOLD_DOTS.map((d) => <li key={d.key}><span className="hs-dot band-na" data-wide={d.letter.length > 1 || undefined} aria-hidden="true">{d.letter}</span><span><b>{d.name}</b>{": "}{d.what}</span></li>)}</ul>
           <p><b>Financial-health dots (0 to 100):</b></p>
           <ul className="hs-leg-c">{PRISM_LEGEND.map((l) => <li key={l.band}><span className={"hs-sw band-" + l.band} aria-hidden="true" /><b>{BAND_NAME[l.band][0].toUpperCase() + BAND_NAME[l.band].slice(1)}</b>{": "}{l.rule}</li>)}</ul>
           <p><b>Technical dots (−100 to +100):</b> green is a positive trend, orange neutral, red negative, grey not available. {bandLegend()}</p>
-          <p>Higher is better for all four financial-health dots; a high Risk score means lower risk. The technical dots describe recent price behaviour and are not part of the Prism score.</p>
+          <p>Higher is better for all four pillars; a high Safety index means lower risk. The technical dots describe recent price behaviour and are not part of Prism Fundamental.</p>
           <p className="hs-leg-n">Research summary, not a recommendation.</p>
         </>
       </div>
@@ -51,7 +51,7 @@ export function PrismDots({ prism }: { prism: PrismInput }) {
   const dots = goldDots(prism);
   if (!dots) return null;
   return (
-    <div className="hs-dots hs-gold" role="group" aria-label="FinLit Prism dots: four financial-health and two technical">
+    <div className="hs-dots hs-gold" role="group" aria-label="FinLit Prism dots: the four pillars of Prism Fundamental and the two technical scores">
       <ul>{dots.map((d, i) => <li key={d.key} className={i > 0 && d.group !== dots[i - 1].group ? "hs-gap" : undefined}><span className={"hs-dot band-" + d.band} role="img" data-wide={d.letter.length > 1 || undefined} title={d.label} aria-label={d.label}>{d.letter}</span></li>)}</ul>
       <DotsLegend />
     </div>
@@ -80,7 +80,7 @@ export function PrismLock({ compact = false }: { compact?: boolean }) {
 export function ScoreBadge({ view, symbol, compact = false }: { view: BadgeView; symbol: string; compact?: boolean }) {
   if (view.kind === "none") return null;
   if (view.kind === "locked") return <PrismLock compact={compact} />;
-  if (view.kind === "prism-none") return <div className="hs-badge band-na"><span className="hs-bk">FinLit Prism</span><span className="hs-bw">Prism: not rated yet</span><Link className="hs-bl" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page</Link></div>;
+  if (view.kind === "prism-none") return <div className="hs-badge band-na"><span className="hs-bk">Prism Fundamental</span><span className="hs-bw">Not rated yet</span><Link className="hs-bl" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page</Link></div>;
   return <PrismBadge score={view.score} label={view.word} provisional={view.provisional} of100={!compact} one size={compact ? "md" : "lg"} />;
 }
 
@@ -128,7 +128,7 @@ export function SubLine({ profile, plan, admin, prism }: { profile: Profile; pla
   const cls = useClassification(profile.symbol).data;
   return (
     <>
-      <Row label="FinLit Prism" mark={<OwnModelMark />}><ScoreBadge view={view} symbol={profile.symbol} /></Row>
+      <Row label="Prism Fundamental" mark={<OwnModelMark />}><ScoreBadge view={view} symbol={profile.symbol} /></Row>
       <CompanyFacts p={profile} cls={cls} />
     </>
   );

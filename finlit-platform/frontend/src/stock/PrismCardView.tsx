@@ -130,7 +130,7 @@ export function ScoreScale({ score, band }: { score: number | null; band: ScoreB
 }
 
 /** `row` (task #532 B5, D6): the pillar as one row of the side-by-side Prism box. What it measures is not drawn there, so it goes into its hover note and
- *  its spoken label ("… Measures: Sales and profit growth, steadiness and margins."). `info` (task #660, row 13-i4; the company report only): the shared
+ *  its spoken label ("… Measures: Sales and profit growth, and margins."). `info` (task #660, row 13-i4; the company report only): the shared
  *  i button after the name, opening what the part measures and which way is better (the text its spoken label already carries). */
 export function PartCard({ p, index, hot, onHot, last, example, row = false, info = false }: { p: CardPart; index: number; hot: string | null; onHot: (k: string | null) => void; last: boolean; example: boolean; row?: boolean; info?: boolean }) {
   const band = prismWordBand(p.value), [word, tone] = partWord(p.value), hint = partHint(p.key), line = PART_LINE[p.key] ?? "";
@@ -143,7 +143,7 @@ export function PartCard({ p, index, hot, onHot, last, example, row = false, inf
       <h5>{p.name}{info && line ? <Info g={{ key: "part-" + p.key, label: p.name, what: line + ".", read: hint?.long }} /> : null}</h5>
       {!row && <p className="pcx-d">{line}</p>}
       <span className={"dk-st pcx-chip " + tone} title={`${word}. ${BAND_RULE}`} style={band === "na" ? undefined : ({ "--tc": bandInk(band) } as CSSProperties)}>{word}</span>
-      {hint && <span className="pcx-hint">{p.key === "risk" ? "Higher = lower risk" : hint.short}</span>}
+      {hint && <span className="pcx-hint">{p.key === "risk" ? "Higher is safer" : hint.short}</span>}
       <ScaleBar value={p.value} />
       <span className={"pcx-tip" + (last ? " end" : "")} aria-hidden="true">{tip}</span>
     </div>

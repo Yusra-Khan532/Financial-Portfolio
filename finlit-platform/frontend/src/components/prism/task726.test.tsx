@@ -6,10 +6,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ReactNode } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import rel from "../../lib/__fixtures__/prismReliance.json";
 import built from "../../lib/__fixtures__/prismTechnicalBuilt.json";
 import type { PrismReport } from "../../lib/prism";
+import { publicPrism } from "../../lib/prismPublic";
 
 const state = vi.hoisted(() => ({ user: { id: "u", email: "pj@example.com", name: "PJ", role: "admin" } as Record<string, unknown> | null, admin: true, latest: null as unknown }));
 vi.mock("../../lib/auth", async (orig) => {
@@ -32,20 +35,25 @@ vi.mock("../../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: () =>
 
 import { PrismReportView } from "./ReportView";
 import { PrismPage } from "../../pages/Prism";
-import { signalDetail, SIGNALS_SHOWN } from "./pzr/Technical";
+import { SIGNALS_SHOWN } from "./pzr/Technical";
 import { benchmarkSources, SECTOR_SOURCE_ONCE, HOW_TO_READ } from "./pzr/Health";
 import { FACTORS_NOTE } from "./pzr/Factors";
 import { peerRows } from "../../lib/prismReport";
 import { resolveLink } from "../../lib/pageHeader";
 import { partWhole, providerWords } from "../../lib/prism";
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 const src = (f: string) => readFileSync(join(__dirname, "../..", f), "utf8");
 const css = src("styles/prism726.css");
 const ph = src("styles/page-header.css");   // the ph- classes live in the page-header stylesheet (changes 7, 17 and 19)
-const R = { ...(rel as unknown as PrismReport), technicalAssessment: (built as Record<string, unknown>).largecap_stage4 } as unknown as PrismReport;
-const report = () => render(<MemoryRouter><PrismReportView report={R} actions={{ onRecalculate: () => undefined }} /></MemoryRouter>);
-const page = () => { state.latest = R; return render(<MemoryRouter initialEntries={["/prism/RELIANCE"]}><Routes><Route path="/prism/:symbol" element={<PrismPage />} /></Routes></MemoryRouter>); };
+// 25 Dec 2026: the report as readers get it, cut to the listed measures and signals; what is left out reaches administrators in their own answer
+const WARNINGS = (rel as unknown as PrismReport).warnings;
+const R = { ...publicPrism({ ...(rel as unknown as PrismReport), technicalAssessment: (built as Record<string, unknown>).largecap_stage4 } as unknown as PrismReport), warnings: [] as string[] };
+const PRIVATE = { id: R.id, parts: [], group: null, figures: [], warnings: WARNINGS };
+beforeEach(() => { vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(PRIVATE), { headers: { "Content-Type": "application/json" } }))); });
+const Q = ({ children }: { children: ReactNode }) => <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{children}</QueryClientProvider>;
+const report = () => render(<Q><MemoryRouter><PrismReportView report={R} actions={{ onRecalculate: () => undefined }} /></MemoryRouter></Q>);
+const page = () => { state.latest = R; return render(<Q><MemoryRouter initialEntries={["/prism/RELIANCE"]}><Routes><Route path="/prism/:symbol" element={<PrismPage />} /></Routes></MemoryRouter></Q>); };
 
 describe("task #726: the score card", () => {
   it("1. no lone \"Rated\" label under the parts; the status sits once, in the bar beside the name", () => {
@@ -55,7 +63,7 @@ describe("task #726: the score card", () => {
     expect(card.querySelectorAll(".pz-status")).toHaveLength(0);
     expect(within(card.querySelector(".pzr-ct-chips") as HTMLElement).getByText("Rated")).toBeTruthy();
   });
-  it("2. part scores are whole numbers everywhere; only the Prism score has a decimal", () => {
+  it("2. part scores are whole numbers everywhere; only the Prism Fundamental score has a decimal", () => {
     const { container } = report();
     expect(partWhole(54.70938)).toBe("55"); expect(partWhole(39.39)).toBe("39"); expect(partWhole(null)).toBe("—");
     const tabs = Array.from(container.querySelectorAll("#factors [role=tab] .ct-sc")).map((e) => e.textContent);
@@ -70,7 +78,7 @@ describe("task #726: the score card", () => {
     expect(card.querySelector(".pcx-rc > .pcx-rt > .pzb")).toBeTruthy();
     expect(card.querySelector(".pcx-of")).toBeNull();
     expect(card.querySelector(".pcx-pk")!.textContent).toBe("Made of four pillarseach is one arc of the ring");
-    expect(css).toMatch(/@media \(min-width: 1100px\) \{[^@]*\.pcx-card \{ display: grid; grid-template-columns: 36px minmax\(0, 1fr\); grid-template-areas: "ct h" "d d" "st st" "bar bar";/);
+    expect(css).toMatch(/@media \(min-width: 1000px\) \{[^@]*\.pcx-card \{ display: grid; grid-template-columns: 36px minmax\(0, 1fr\); grid-template-areas: "ct h" "d d" "st st" "bar bar";/);
     // the separate horizon boxes are 02's only now
     expect(src("styles/prism-trend-boxes.css").replace(/\/\*[\s\S]*?\*\//g, "")).not.toMatch(/pzr-cardtop/);
   });
@@ -92,12 +100,12 @@ describe("task #726: page-wide", () => {
     const { container } = report();
     fireEvent.click(screen.getByRole("tab", { name: /Key financial ratios/ }));
     // everything a member reads; the admins' loader record (as recorded) is left out of the check
-    const member = R.warnings.reduce((t, w) => t.replace(w, ""), container.textContent!);
+    const member = WARNINGS.reduce((t, w) => t.replace(w, ""), container.textContent!);
     expect(member.split("FinEdge's list of similar companies").join("")).not.toMatch(/FinEdge|Upstox/);
-    expect(container.textContent).toContain("Company EV/EBITDA: 10.02x. Sector benchmark: 6.57x. Source: the data provider.");
+    expect(container.textContent).toContain("Company EV/EBITDA: 10.02×. Sector benchmark: 6.57×. Source: the data provider.");
     expect(container.textContent).toContain("The data provider's comparisons use its reported sector benchmark.");
     expect(providerWords("Upstox comparisons use its reported sector benchmark.")).toBe("The data provider's comparisons use its reported sector benchmark.");
-    expect(providerWords("Own-history median: 24.95x. Source: FinEdge.")).toBe("Own-history median: 24.95x. Source: the data provider.");
+    expect(providerWords("Own-history median: 24.95x. Source: FinEdge.")).toBe("Own-history median: 24.95×. Source: the data provider.");
     expect(providerWords("FinEdge's list of similar companies; Source: FinEdge.")).toBe("FinEdge's list of similar companies; Source: the data provider.");
     expect(FACTORS_NOTE).toContain("(FinEdge's list of similar companies)");
     expect(HOW_TO_READ.join(" ").split("FinEdge's list of similar companies").join("")).not.toMatch(/FinEdge/);
@@ -110,11 +118,11 @@ describe("task #726: page-wide", () => {
   });
   it("13. the long grey notes are grey dots after the title or the line that introduces them; no boxed notes left", () => {
     const { container } = report();
-    expect(container.querySelectorAll("#factors .pzh-tl .dn-dot.dn-note")).toHaveLength(2);
+    expect(container.querySelectorAll("#factors .pzh-tl .dn-dot.dn-note")).toHaveLength(1);   // 25 Dec 2026: the note about the parameters stands in the open
     expect(container.querySelector("#factors .pzh-t > p")).toBeNull();
     expect(container.querySelectorAll("#valuation .pzh-tl .dn-dot.dn-note")).toHaveLength(2);
-    expect(container.querySelector("#pzr-technical .pzt-sub > .dn-dot.dn-note")).toBeTruthy();
-    expect(container.querySelector(".pz-prop")).toBeNull();
+    // 25 Dec 2026 (founder): the two lines that say more is counted than listed stand in the open, one in 01 and one in 02
+    expect(container.querySelectorAll("#factors > .pz-prop, #pzr-technical .pz-prop")).toHaveLength(2);
     expect(container.textContent).not.toMatch(/Own-history comparisons use/);
     // the dot's name is not part of the section's name
     expect(container.querySelector("#pzr-h-peer")!.textContent).toBe("Valuation against the benchmark");
@@ -124,32 +132,17 @@ describe("task #726: page-wide", () => {
 });
 
 describe("task #726: sections 02 to 05", () => {
-  it("4. prices in the signal notes are in ₹ with Indian grouping; minus signs are true minus signs; other readings stay plain", () => {
-    expect(signalDetail("Close 1284.70; EMA 20 1328.15, flat or falling over three sessions; ADX 28.3.")).toBe("Close ₹1,284.70; EMA 20 ₹1,328.15, flat or falling over three sessions; ADX 28.3.");
-    expect(signalDetail("EMA 9 / 20 / 50: 1321.14 / 1328.15 / 1304.35; ADX 28.3.")).toBe("EMA 9 / 20 / 50: ₹1,321.14 / ₹1,328.15 / ₹1,304.35; ADX 28.3.");
-    expect(signalDetail("EMA 150: 186.27; EMA 200: 186.97.")).toBe("EMA 150: ₹186.27; EMA 200: ₹186.97.");
-    expect(signalDetail("Closing high / low over 52 weeks: 1608.80 / 1114.85.")).toBe("Closing high / low over 52 weeks: ₹1,608.80 / ₹1,114.85.");
-    expect(signalDetail("Price is -2.6% from EMA 200.")).toBe("Price is −2.6% from EMA 200.");
-    expect(signalDetail("Previous-week MACD -3.38; signal -1.47.")).toBe("Previous-week MACD −3.38; signal −1.47.");
-    expect(signalDetail("Daily RSI (14): 39.4; bearish price regime.")).toBe("Daily RSI (14): 39.4; bearish price regime.");
-    expect(signalDetail("Beta-adjusted relative strength percentile: 7.9; benchmark: Nifty 50.")).toBe("Beta-adjusted relative strength percentile: 7.9; benchmark: Nifty 50.");
+  it("4. the signal notes say what they mean in plain words (25 Dec 2026: no settings, no indicator values); minus signs are true minus signs", () => {
     const { container } = report();
     const notes = Array.from(container.querySelectorAll(".pzt-sg-n small")).map((e) => e.textContent).join(" | ");
-    expect(notes).toMatch(/Close ₹179\.10; EMA 20 ₹180\.83/);
+    expect(notes).toMatch(/The price is [\d.]+% (above|below) its long-term average\./);
     expect(notes).not.toMatch(/(^|[\s(:])-\d/);
   });
-  it("16. each signal list shows its first five, then \"Show N more signals\"; it opens and closes", () => {
+  it("16. each signal list shows the eight it lists, with no button (25 Dec 2026)", () => {
     const { container } = report();
     const cols = container.querySelectorAll("#pzr-technical .pzt-col");
-    expect(SIGNALS_SHOWN).toBe(5);
-    const st = cols[0];
-    expect(st.querySelectorAll(".pzt-sgl > li")).toHaveLength(5);
-    const b = within(st as HTMLElement).getByRole("button", { name: "Show 9 more signals" });
-    expect(b.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(b);
-    expect(st.querySelectorAll(".pzt-sgl > li")).toHaveLength(14);
-    expect(b.textContent).toBe("Show fewer");
-    expect(within(cols[1] as HTMLElement).getByRole("button", { name: "Show 8 more signals" })).toBeTruthy();
+    expect(SIGNALS_SHOWN).toBe(8);
+    for (const c of cols) { expect(c.querySelectorAll(".pzt-sgl > li")).toHaveLength(8); expect(c.querySelector(".pzt-more")).toBeNull(); }
   });
   it("9. the trend map box has the light fill of the other boxes", () => {
     expect(src("styles/prism-trend-boxes.css")).toMatch(/\.pzr-rep \.pzt-mapblk \{[^}]*border: 1px solid var\(--border\); background: var\(--s1\);/);
@@ -184,8 +177,9 @@ describe("task #726: sections 02 to 05", () => {
     const mixed = peerRows(R).map((r, i) => (i === 0 && r.detail ? { ...r, detail: { ...r.detail, asOf: "2026-10-01" } } : r));
     expect(benchmarkSources(mixed, R.benchmark?.note).perCard).toBe(true);
   });
-  it("18. 05: the closed boxes side by side in one row (three for an admin), one under the other on a phone", () => {
+  it("18. 05: the closed boxes side by side in one row (three for an admin), one under the other on a phone", async () => {
     const { container } = report();
+    await screen.findByText(/Data checks recorded while loading/);      // the administrators' own answer has come
     const row = container.querySelector("#notes .pzr-cols.pzr-cols-row") as HTMLElement;
     expect(row.children).toHaveLength(3);
     expect(row.style.getPropertyValue("--n")).toBe("3");

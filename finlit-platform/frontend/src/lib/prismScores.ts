@@ -19,7 +19,7 @@ export type PrismScore = {
 export type PrismScoreMap = Record<string, PrismScore | null | "error">;
 
 export const BATCH = 40;
-export const PART_LABEL: Record<PrismPartKey, string> = { fundamental: FUND_PART_NAME, valuation: "Valuation", quality: "Quality", risk: "Risk" };
+export const PART_LABEL: Record<PrismPartKey, string> = { fundamental: FUND_PART_NAME, valuation: "Valuation", quality: "Quality", risk: "Safety index" };
 export const TECH_LABEL = { shortTerm: "Short-term technical", longTerm: "Long-term technical" } as const;
 export const TECH_TIP = "Signed score from −100 to +100 for the price trend: +50 or more strong uptrend, +20 to +50 uptrend, −20 to +20 sideways, −20 to −50 downtrend, −50 or less strong downtrend. It describes past prices and is not a recommendation.";
 export const NOT_RATED_TIP = "FinLit Prism has not been calculated for this company yet. Open Prism to start the calculation.";
