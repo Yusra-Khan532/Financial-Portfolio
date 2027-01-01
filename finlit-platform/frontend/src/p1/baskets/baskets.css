@@ -8,9 +8,9 @@
 .p1-root .p1-btn:hover { border-color: var(--gold); }
 .p1-root .p1-btn:focus-visible, .p1-root .p1-tabs button:focus-visible, .p1-root .p1-sw:focus-visible, .p1-root .p1-sel:focus-visible, .p1-root .p1-lk:focus-visible, .p1-root .p1-con:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .p1-root .p1-bkb { border-top: 1px solid var(--border); padding-top: 4px; min-width: 0; }
-.p1-root .p1-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); margin: 8px 0 12px; }
-.p1-root .p1-tabs button { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; border: 0; border-bottom: 2.5px solid transparent; background: none; padding: 0 12px; font: 600 var(--fs-14)/1 var(--sans); color: var(--muted); cursor: pointer; }
-.p1-root .p1-tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
+.p1-root .p1-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 12px; }
+.p1-root .p1-tabs button { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; border: 0; border-radius: var(--ui-r-pill); background: none; padding: 0 12px; font: 600 var(--fs-14)/1 var(--sans); color: var(--muted); cursor: pointer; }
+.p1-root .p1-tabs button[aria-selected="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); }
 .p1-root .p1-tabp { display: grid; gap: 10px; justify-items: start; min-width: 0; }
 .p1-root .p1-note { margin: 0; font-size: var(--fs-13); line-height: 1.5; color: var(--muted); }
 .p1-root .p1-mut { font-size: var(--fs-13); color: var(--muted); }
