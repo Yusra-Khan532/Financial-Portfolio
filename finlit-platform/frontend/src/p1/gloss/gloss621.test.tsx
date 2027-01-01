@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Task #621, pack 06 (Glossary parts): Where to find it on FinLit and Worked example on a term card, after How FinLit measures it; hidden when
 // empty or when the p1_gloss switch is off; the Company report link opens the company read last (TCS when none) on the ratio's row.
+import { tagShows } from "../../components/NewTag";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
@@ -32,7 +33,7 @@ describe("the two parts", () => {
     expect([...ex.querySelectorAll("b")].map((b) => b.textContent)).toEqual(["12.0%", "10.9%"]);
     expect(ex.textContent).toContain("The two differ because equity grew during the year.");
     expect(ex.textContent).toContain(EXAMPLE_NOTE);
-    expect(screen.getAllByText("New")).toHaveLength(2);
+    expect(screen.queryAllByText("New")).toHaveLength(tagShows("glossaryParts") ? 2 : 0);   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
   });
   it("the switch off: nothing drawn", () => {
     flag = false;
