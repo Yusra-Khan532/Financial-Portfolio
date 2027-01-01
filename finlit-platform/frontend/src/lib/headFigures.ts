@@ -24,8 +24,9 @@ const dm = (iso: string) => dateIN(iso, { day: "numeric", month: "short" });
 export function screenerFigures(q: Q<Headline>): HeadFigure[] {
   return [{ label: "Listed companies", value: count(q, (d) => d.listed) }, { label: "Prism Fundamental, full", value: count(q, (d) => d.prismFull) }, { label: "Prism Fundamental, provisional", value: count(q, (d) => d.prismProvisional) }];
 }
-export function companiesFigures(total: number | undefined | null, q: Q<Headline>): HeadFigure[] {
-  return [{ label: "Companies listed", value: total == null ? total : grp(total, 0) }, { label: "Main board", value: count(q, (d) => d.main) }, { label: "SME", value: count(q, (d) => d.sme) }];
+/** One count of listed companies for the whole site (task #660, C7): the screener's, which leaves out a listing that no longer trades. */
+export function companiesFigures(q: Q<Headline>): HeadFigure[] {
+  return [{ label: "Companies listed", value: count(q, (d) => d.listed) }, { label: "Main board", value: count(q, (d) => d.main) }, { label: "SME", value: count(q, (d) => d.sme) }];
 }
 export function prismFigures(q: Q<Headline>): HeadFigure[] {
   return [{ label: "Companies scored", value: count(q, (d) => (d.prismFull + d.prismProvisional) || null) }, { label: "Newest score", value: q.data ? (q.data.prismAsOf ? dateIN(q.data.prismAsOf) : null) : q.isError ? null : undefined }];

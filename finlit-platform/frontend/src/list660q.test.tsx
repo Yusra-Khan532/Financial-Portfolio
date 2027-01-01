@@ -78,4 +78,17 @@ describe("task #660, 27 Dec 2026", () => {
     expect(d7).toContain(".d715 .d7-tab { flex: 1 1 auto;");
     expect(d7).toMatch(/\.nv-all:not\(\.is-float\)\) \.d715 \.d7-tcap \{ display: none; \}/);
   });
+  it("C7: every page's count of listed companies is the screener's, and the Dashboard leaves out a listing that no longer trades", () => {
+    expect(src("lib/headFigures.ts")).toMatch(/label: "Companies listed", value: count\(q, \(d\) => d\.listed\)/);
+    expect(src("components/dashboard/fd/Market.tsx")).toContain("every.filter((r) => !r.not_trading)");
+    expect(src("pages/Companies.tsx")).toContain("of them no longer trade, or have no recent price");
+  });
+  it("B7: the day's change is written once when it has its own column", () => {
+    const p = src("pages/ScreenerPro.tsx");
+    expect(p).toContain('d != null && !shown.includes("ret_1d")');
+    expect(p).toContain('k === "price" && shown.includes("ret_1d") ? "₹"');
+  });
+  it("B5: a long company name or category wraps in its own column", () => {
+    expect(src("styles/market-events.css")).toMatch(/table\.mk-ann td:nth-child\(2\) \{ white-space: normal; overflow-wrap: anywhere; \}/);
+  });
 });

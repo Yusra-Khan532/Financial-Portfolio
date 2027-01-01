@@ -20,7 +20,12 @@ const KEYS = [..."abcdefghijklmnopqrstuvwxyz", "0-9"];
 const letterOf = (name: string) => { for (const ch of name) { if (/[A-Za-z0-9]/.test(ch)) { const c = ch.toLowerCase(); return c >= "a" && c <= "z" ? c : "0-9"; } } return "0-9"; };
 
 /** Task #660 (G4): the counts in the title card. */
-function Counts({ total }: { total: number | null | undefined }) { return <HeadFigures items={companiesFigures(total, useHeadline(true))} />; }
+function Counts() { return <HeadFigures items={companiesFigures(useHeadline(true))} />; }
+/** Task #660 (C7): why the letters add up to more than the listed count. */
+function OldNames({ total }: { total: number }) {
+  const listed = useHeadline(true).data?.listed, more = listed ? total - listed : 0;
+  return more > 0 ? <p className="faint">The list has {total.toLocaleString("en-IN")} names. {more.toLocaleString("en-IN")} of them no longer trade, or have no recent price; they stay so an old name or code still opens.</p> : null;
+}
 
 /** /companies and /companies/<letter>: every listed company, A to Z, each a link to its report. The server writes the same list into the page for search engines. */
 export function CompaniesPage() {
@@ -46,13 +51,13 @@ export function CompaniesPage() {
   const shown = needle ? rows.filter((r) => (r.name + " " + r.symbol + " " + r.sector).toLowerCase().includes(needle)) : rows;
   useDocTitle(kept.title ?? (one ? `Indian companies starting with ${one.toUpperCase()}` : "All listed Indian companies, A to Z"),
     one ? `${rows.length} listed Indian companies whose names start with ${one.toUpperCase()}, with their sectors. Open any to see its statements, ratios, peers and ownership.`
-      : `Browse all ${total ? total.toLocaleString("en-IN") + " " : ""}listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership.`);
+      : `Browse listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership.`);
   if (letter && !KEYS.includes(one ?? "")) return <Navigate to="/companies" replace />;
   if (kept.view) return kept.view;
   return (
     <>
       <PageHeader wrap title={one ? `Companies starting with ${one.toUpperCase()}` : "Listed companies, A to Z"} art="report" links={["/research", "/screener", "/glossary"]}
-        figures={wide ? <Counts total={total || (idx.isError ? null : undefined)} /> : undefined}
+        figures={wide ? <Counts /> : undefined}
         description="Every listed Indian company, A to Z: pick a letter, then open a company's report."
         meta="Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice." />
       <div className="wrap gx">
@@ -67,6 +72,7 @@ export function CompaniesPage() {
         {!one && !idx.isLoading && !idx.isError && (
           <ul className="cx-letters">{KEYS.filter((k) => groups[k].length).map((k) => <li key={k}><Link to={`/companies/${k}`}><b>{k.toUpperCase()}</b><span>{groups[k].length.toLocaleString("en-IN")} companies</span></Link></li>)}</ul>
         )}
+        {!one && total > 0 && <OldNames total={total} />}
         {one && rows.length > 0 && <div className="cx-find">
           <Input type="search" enterKeyHint="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Find among ${rows.length.toLocaleString("en-IN")} companies`}
             aria-label={`Find a company starting with ${one.toUpperCase()}`} aria-controls="cx-list" />

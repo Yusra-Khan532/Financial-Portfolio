@@ -209,7 +209,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
                   <ul>
                     <li>Free cash flow ({c.fcf.latest?.period ?? "—"}): {crs(c.fcf.latest?.fcf)}; 3-year average {crs(c.fcf.avg3)}; 5-year average {crs(c.fcf.avg5)}{c.fcf.cagr5 != null ? `; 5-year growth ${pc(c.fcf.cagr5)} a year` : c.fcf.cagr3 != null ? `; 3-year growth ${pc(c.fcf.cagr3)} a year` : ""}.</li>
                     <li>Net debt ({c.netDebt.period ?? "—"}): borrowings {crs(c.netDebt.borrowings)} − cash {crs(c.netDebt.cash)} = {crs(c.netDebt.value)}. Investments of {crs(c.netDebt.investments)} are not counted as cash; add the liquid part if you judge it surplus.</li>
-                    <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} crore diluted (${c.shares.period})` : `${nf(c.shares.implied ?? NaN, 2)} crore (market cap ÷ price)`}.</li>
+                    <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} Cr diluted (${c.shares.period})` : `${nf(c.shares.implied ?? NaN, 2)} Cr (market cap ÷ price)`}.</li>
                   </ul>
                   {c.fcf.history.length > 0 && <p className="faint dcf-hist">FCF history: {c.fcf.history.map((h) => `${h.period} ${crs(h.fcf, 0)}`).map(afterDot).join(" · ")}</p>}
                   <p className="faint dcf-hist">Source: the company's {c.statement} statements as filed with the exchanges; price from the latest close.</p>
@@ -338,7 +338,7 @@ function Assumptions({ form, set, err, src, dirty, resetTo, onReset }: {
           <AssumField id="marketCap" label="Market cap" help={HELP.marketCap} value={form.marketCap} onChange={set("marketCap")} rupee unit="Cr" error={err("marketCap")} src={src("marketCap")} wide />
           <AssumField id="price" label="Share price" help={HELP.price} value={form.price} onChange={set("price")} rupee error={err("price")} src={src("price")} wide />
           <AssumField id="netDebt" label="Net debt" help={HELP.netDebt} value={form.netDebt} onChange={set("netDebt")} rupee unit="Cr" error={err("netDebt")} src={src("netDebt")} wide hint="Negative for net cash" />
-          <AssumField id="shares" label="Shares" help={HELP.shares} value={form.shares} onChange={set("shares")} unit="crore" error={err("shares")} placeholder={derived} src={src("shares")} wide
+          <AssumField id="shares" label="Shares" help={HELP.shares} value={form.shares} onChange={set("shares")} unit="Cr" error={err("shares")} placeholder={derived} src={src("shares")} wide
             hint={form.shares.trim() ? "As entered, instead of market cap ÷ price" : "Empty: market cap ÷ price"} />
         </div>
       </fieldset>
@@ -408,8 +408,8 @@ function Built({ i, res }: { i: DcfInputs; res: DcfResult }) {
     ["Present value of terminal value", `${crs(res.tv)} ÷ (1 + ${pc(i.r)})^${i.midYear && gordon ? "9.5" : "10"}`, crs(res.pvTv)],
     ["Enterprise value", `${crs(res.sumPv)} + ${crs(res.pvTv)}`, crs(res.ev)],
     ["Equity value", `${crs(res.ev)} − ${crs(i.netDebt)} net debt`, crs(res.equity)],
-    ["Shares outstanding", i.shares ? "as entered" : `${crs(i.marketCap)} ÷ ${rs(i.price)}`, `${nf(res.shares, 4)} crore`],
-    ["Intrinsic value per share", `${crs(res.equity)} ÷ ${nf(res.shares, 4)} crore`, rs(res.iv)],
+    ["Shares outstanding", i.shares ? "as entered" : `${crs(i.marketCap)} ÷ ${rs(i.price)}`, `${nf(res.shares, 4)} Cr`],
+    ["Intrinsic value per share", `${crs(res.equity)} ÷ ${nf(res.shares, 4)} Cr`, rs(res.iv)],
     ["Upside / downside", `(${rs(res.iv)} ÷ ${rs(i.price)} − 1) × 100`, sgn(res.upside)],
     ["Safety price", `${rs(res.iv)} × (1 − ${pc(i.mos)})`, rs(res.buyPrice)],
   ];
@@ -425,7 +425,7 @@ function Built({ i, res }: { i: DcfInputs; res: DcfResult }) {
       <tr className="tot"><td className="op" aria-hidden="true">=</td><th scope="row">Enterprise value</th><td>{crs(res.ev)}</td></tr>
       <tr><td className="op" aria-hidden="true">{i.netDebt >= 0 ? "−" : "+"}</td><th scope="row">{i.netDebt >= 0 ? "Net debt" : "Net cash"}</th><td>{crs(Math.abs(i.netDebt))}</td></tr>
       <tr className="tot"><td className="op" aria-hidden="true">=</td><th scope="row">Equity value</th><td>{crs(res.equity)}</td></tr>
-      <tr><td className="op" aria-hidden="true">÷</td><th scope="row">Shares</th><td>{nf(res.shares, 2)} crore</td></tr>
+      <tr><td className="op" aria-hidden="true">÷</td><th scope="row">Shares</th><td>{nf(res.shares, 2)} Cr</td></tr>
       <tr className="tot big"><td className="op" aria-hidden="true">=</td><th scope="row">Intrinsic value per share</th><td>{res.equity > 0 ? rs(res.iv) : "N/M"}</td></tr>
     </tbody></table>
     <dl className="dcx-kv">

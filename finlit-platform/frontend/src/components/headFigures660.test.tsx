@@ -40,7 +40,7 @@ describe("the title card's figures (G4)", () => {
   });
   it("count companies and scores, and leave the boards out when they are not known", () => {
     expect(vals(screenerFigures({ data: H }))).toEqual(["Listed companies: 5,625", "Prism Fundamental, full: 4,099", "Prism Fundamental, provisional: 1,396"]);
-    expect(vals(companiesFigures(5898, { data: { ...H, main: null, sme: null } }))).toEqual(["Companies listed: 5,898", "Main board: null", "SME: null"]);
+    expect(vals(companiesFigures({ data: { ...H, main: null, sme: null } }))).toEqual(["Companies listed: 5,625", "Main board: null", "SME: null"]);
     expect(vals(prismFigures({ data: H }))).toEqual(["Companies scored: 5,495", "Newest score: 31 Dec 2026"]);
     expect([count({}, () => 1), count({ isError: true }, () => 1), count({ data: 1 }, () => null), count({ data: 1 }, () => 0)]).toEqual([undefined, null, null, "0"]);
   });

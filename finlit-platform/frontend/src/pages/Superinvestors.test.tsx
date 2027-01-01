@@ -53,7 +53,7 @@ describe("Superinvestor portfolios (#212)", () => {
     expect(rows[1].textContent).toMatch(/1 holding without a market value today/);
     expect(document.body.textContent).toMatch(/through FinLit's data provider/);
     // task #311 (Superinvestors row 2): how many companies and the dates; no fetch window; "the provider's own name is not shown (task #660, D)"
-    expect(document.body.textContent).toMatch(/through FinLit's data provider.* 4 companies covered\. Latest quarter Sep 2026 · Prices of /);
+    expect(document.body.textContent).toMatch(/through FinLit's data provider.* 4 companies with named holders on file\. Latest quarter Sep 2026 · Prices of /);
     expect(document.body.textContent).not.toMatch(/Built from the filings of|fetched /);
     expect(document.body.textContent).toMatch(/not investment advice/);
   });

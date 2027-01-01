@@ -725,7 +725,7 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
     pg = PUBLIC["companies"]
     nav = "<nav aria-label=\"Letters\"><ul>" + "".join(f'<li><a href="/companies/{k}">{k.upper()} ({len(groups[k])})</a></li>' for k in DIR_LETTERS if groups.get(k)) + "</ul></nav>"
     if letter is None:
-        desc = f"Browse all {total:,} listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership. Free to start."
+        desc = "Browse listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership. Free to start."
         title = pg.title
         extra = nav
         # task #665: /companies is served here, not by render_static, so it opens with its own answer and what is on it here too (the note after them)

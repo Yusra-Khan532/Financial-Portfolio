@@ -54,7 +54,7 @@ CATALOG: List[Metric] = [
     M("book_value_ps", "Book value per share", "size", "Rs", "higher", "silver", "Owners' money in the business, per share.", 2),
     M("eps", "Earnings per share", "size", "Rs", "higher", "silver", "Profit that belongs to each share, latest year.", 2),
     # ---- Returns
-    M("ret_1d", "1-day change", "returns", "%", "higher", _B, "How the price moved today.", 1),
+    M("ret_1d", "1-day change", "returns", "%", "higher", _B, "How the price moved today.", 2),
     M("ret_1m", "1-month return", "returns", "%", "higher", _B, "Price change over the last month.", 1),
     M("ret_3m", "3-month return", "returns", "%", "higher", "silver", "Price change over three months.", 1),
     M("ret_6m", "6-month return", "returns", "%", "higher", "silver", "Price change over six months.", 1),

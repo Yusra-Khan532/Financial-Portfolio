@@ -64,7 +64,7 @@ function Source({ m, covered, tracked }: { m: Meta; covered?: number; companies?
   return (
     <div className="si-src">
       {/* task #311: what it is, how many companies and the dates; no fetch window or method */}
-      <p><b>Source.</b> {m.source}{covered != null && <> <b>{covered.toLocaleString("en-IN")}</b> companies covered.</>}
+      <p><b>Source.</b> {m.source}{covered != null && <> <b>{covered.toLocaleString("en-IN")}</b> companies with named holders on file.</>}
         {(m.asOf || m.pricesAt) && <> {[m.asOf ? `Latest quarter ${m.asOf}` : null, m.pricesAt ? `${m.asOf ? "prices" : "Prices"} of ${day(m.pricesAt)}` : null].filter(Boolean).map(afterDot).join(" · ")}.</>}</p>
       {tracked ? <p><b>{tracked.split(". ")[0]}.</b> {tracked.split(". ").slice(1).join(". ")}</p> : <p><b>Who is listed.</b> {m.rule} {m.noteNames}</p>}
       <p className="si-disc">{m.disclaimer}</p>

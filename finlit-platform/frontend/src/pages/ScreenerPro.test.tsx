@@ -371,10 +371,10 @@ describe("the table (file 04 §5)", () => {
     expect(table().querySelector("thead tr.ssw-band")).toBeNull();   // before: a band row "Company | Market cap" over the same names
     expect(table().querySelectorAll("thead tr")).toHaveLength(1);
   });
-  it("task #631 S1: the band row shows only when it adds something (a band over 2+ columns, the technical scale, rules, custom ratios)", () => {
+  it("task #631 S1: the band row shows only when it adds something (the technical scale, rules, custom ratios)", () => {
     expect(bandRowShows(bandsOf(["market_cap"]), 0, 0)).toBe(false);
     expect(bandRowShows(bandsOf(["market_cap", "prism_final"]), 0, 0)).toBe(false);   // one column a band: the band names repeat the columns
-    expect(bandRowShows(bandsOf(["market_cap", "pe", "pb"]), 0, 0)).toBe(true);      // "2 columns"
+    expect(bandRowShows(bandsOf(["market_cap", "pe", "pb"]), 0, 0)).toBe(false);     // "2 columns" said nothing (task #660, B7)
     expect(bandRowShows(bandsOf(["market_cap", "prism_st_score"]), 0, 0)).toBe(true); // "1 technical pillar −100 to +100": the scale
     expect(bandRowShows(bandsOf(["market_cap"]), 1, 0)).toBe(true);                   // "Your rules"
     expect(bandRowShows(bandsOf(["market_cap"]), 0, 1)).toBe(true);                   // "Custom ratios"

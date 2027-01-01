@@ -115,7 +115,8 @@ const BREADTH_PREF = "fd748-bscope";   // 07 options rule 4: the breadth group i
 const readScope = () => { try { const v = localStorage.getItem(BREADTH_PREF); return isScope(v) ? v : SCOPE_ALL; } catch { return SCOPE_ALL; } };
 const VIX = "INDVIX";   // its change is drawn in the neutral colour (a rise in expected swings is neither good nor bad news)
 /** The section's body. `rows` is the screener's universe (every listed company with today's move). */
-export function MarketBody({ rows, compact }: { rows: readonly Row[]; compact: boolean }) {
+export function MarketBody({ rows: every, compact }: { rows: readonly Row[]; compact: boolean }) {
+  const rows = useMemo(() => every.filter((r) => !r.not_trading), [every]);   // the site's one count of listed companies leaves these out (task #660, C7)
   const [o, setO] = useState<Opt>(readOpt);
   const set = (p: Partial<Opt>) => { const n = { ...o, ...p }; setO(n); try { localStorage.setItem(KEY, JSON.stringify(n)); } catch { /* private window */ } };
   const idx = useIndices(), hist = useHistory(o.ix), mem = useMembers();
