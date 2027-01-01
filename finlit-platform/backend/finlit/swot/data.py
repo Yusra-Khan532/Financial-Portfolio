@@ -368,7 +368,8 @@ def distinct_names(funds: List[Dict[str, Any]]) -> None:
 
 def open_lots(rows: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
     """user_state.portfolio rows -> what is left of each buy per share, first in, first out within each portfolio (frontend lib/ledger.ts, the same
-    rule): buys and sales in date order (buys first on a date, a row without a date last); a sale larger than what was held then is left out."""
+    rule): buys and sales in date order (buys first on a date; a buy without a date counts as held before every sale and is used
+    last, task #929); a sale larger than what was held then is left out."""
     groups: Dict[Tuple[str, str], List[Tuple[int, int, Dict[str, Any]]]] = {}
     for i, r in enumerate(rows):
         if not r.get("owned") or not r.get("qty") or float(r["qty"]) <= 0:
@@ -377,13 +378,14 @@ def open_lots(rows: List[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
         groups.setdefault(k, []).append((1 if r.get("side") == "sell" else 0, i, r))
     out: Dict[str, List[Dict[str, Any]]] = {}
     for (sym, _pf), evs in groups.items():
-        evs.sort(key=lambda e: (e[2].get("date") or "9999-12-31", e[0], e[1]))
+        evs.sort(key=lambda e: (0 if e[0] == 0 and not e[2].get("date") else 1, e[2].get("date") or "9999-12-31", e[0], e[1]))
         open_: List[Dict[str, Any]] = []
         for side, _i, r in evs:
             q = float(r["qty"])
             if side == 0:
                 p = _f(r.get("price"))
-                open_.append({"qty": q, "price": p if p and p > 0 else None, "date": r.get("date")})
+                at = len(open_) if not r.get("date") else next((i for i, o in enumerate(open_) if not o["date"]), len(open_))
+                open_.insert(at, {"qty": q, "price": p if p and p > 0 else None, "date": r.get("date")})
                 continue
             held = sum(o["qty"] for o in open_)
             if q > held + 1e-9:

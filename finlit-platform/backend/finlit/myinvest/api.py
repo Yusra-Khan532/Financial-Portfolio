@@ -278,6 +278,12 @@ async def _bench(app) -> List[dict]:
         return []
 
 
+def status_word(status: Optional[str]) -> Optional[str]:
+    """The Prism state of a company with a score (task #929, change 3): "provisional" while the model has rated it on part of its data, else "rated";
+    None when nothing is stored or the plan has no score. The page marks a provisional score, as the Equity portfolio does."""
+    return None if not status else "provisional" if status == "PROVISIONAL" else "rated"
+
+
 async def _peers(store) -> Dict[str, str]:
     """The stored Leader / In line / Laggard code of each company, only while the label is switched on for everyone (as on the Advanced screener)."""
     from .. import leadership_api
@@ -332,7 +338,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     from ..diversification import api as div
     from ..etfportfolio import api as ep
     from ..etfportfolio import calc as ecalc
-    from ..mfportfolio.calc import label_of
+    from ..mfportfolio.calc import label_of, list_score
     gold = is_gold(ctx)
     store = app.state.store
 
@@ -476,13 +482,16 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     s_scores = [scores.get(s["symbol"], {}) for s in shares] if shares else []
     for s, sc in zip(shares, s_scores):
         s["score"], s["label"] = sc.get("score"), calc.word_case(sc.get("label"))
+        s["scoreStatus"] = status_word(sc.get("status"))
     s_bands = PRISM_BANDS
     s_avg = calc.weighted_mean([s["score"] for s in shares], split["shares"]["w"])
-    f_avg = calc.weighted_mean([f["score"] for f in funds], split["funds"]["w"])
+    f_score = list_score([{"key": f["code"], "value": f["units"] * f["nav"] if f["units"] and f["nav"] else None, "followed": not f["units"], "score": f["score"], "parts": f["parts"]}
+                          for f in funds])        # task #929 (change 7): the MF portfolio's own function, so the two pages show one figure
     health = {
         "shares": {"model": "prism", "score": calc.r(s_avg, 0), "label": label_of(s_avg) or None if s_avg is not None else None,
                    **calc.band_counts([s["label"] for s in shares], split["shares"]["w"], s_bands)} if shares and gold else None,
-        "funds": ({"locked": True} if not gold else {"locked": False, "score": calc.r(f_avg, 0), "label": label_of(f_avg) or None if f_avg is not None else None,
+        "funds": ({"locked": True} if not gold else {"locked": False, "score": calc.r(f_score["value"], 0), "label": f_score["label"] or None,
+                  "of": {k: f_score[k] for k in ("parts", "funds", "leftOut", "noScore", "covers", "byValue", "counted")},
                   **calc.band_counts([f["label"] for f in funds], split["funds"]["w"], FUND_BANDS),
                   "lowest": min(({"name": f["short"], "score": f["score"], "label": f["label"]} for f in funds if f["score"] is not None), key=lambda x: x["score"], default=None)}) if funds else None,
         "etfs": {"ter": calc.r(calc.weighted_mean([e["ter"] for e in etfs], split["etfs"]["w"]), 3),
@@ -495,7 +504,8 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     # ---- each kind's card
     def card(kind: str, items: List[Dict[str, Any]]) -> Dict[str, Any]:
         sp = split[kind]
-        chg = calc.weighted_mean([i.get("chg1y") for i in items], sp["w"])
+        # by value: the year of the quantities held today; with every holding counted the same, the plain average
+        chg = (calc.held_year if sp["valued"] else calc.weighted_mean)([i.get("chg1y") for i in items], sp["w"])
         order = sorted(zip(items, sp["w"]), key=lambda x: -x[1]) if sp["valued"] else list(zip(items, sp["w"]))
         return {"count": len(items), "valued": sp["valued"], "value": calc.r(sp["value"]) if split["byValue"] else None, "share": calc.r(split["part"][kind] * 100),
                 "chg1y": calc.r(chg), "beta": (kind_risk.get(kind) or {}).get("beta"), "betaBand": calc.beta_band((kind_risk.get(kind) or {}).get("beta")),
@@ -516,7 +526,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                          types=[{"label": k, "count": n} for k, n in Counter(e["categoryLabel"] or "Other" for e in etfs).items()])
 
     twice = {s for x in rep for s in x["symbols"]}
-    out_shares = [{**{k: s[k] for k in ("symbol", "name", "qty", "price", "priceDate", "priceAt", "chg1d", "chg1y", "beta", "score", "label")},
+    out_shares = [{**{k: s[k] for k in ("symbol", "name", "qty", "price", "priceDate", "priceAt", "chg1d", "chg1y", "beta", "score", "label", "scoreStatus")},
                    "macro": (classes.get(s["symbol"]) or {}).get("macro_sector") or calc.NOT_CLASSIFIED, "size": calc.size_of(s["mcap"]), "peer": calc.peer_word(peer_raw.get(s["symbol"]), True),
                    "value": calc.r(s["qty"] * s["price"]) if s["qty"] and s["price"] else None, "of": calc.r(split["part"]["shares"] * w * 100),
                    "alsoIn": next(({"funds": calc.r(c["funds"]), "etfs": calc.r(c["etfs"]), "all": calc.r(c["all"]), "via": [fund_name.get(x, str(x)) for x in c["viaFunds"]] + c["viaEtfs"]}
@@ -533,6 +543,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                       "size": c.get("size"), "all": calc.r(c["all"], 3), "direct": calc.r(c["direct"], 3), "funds": calc.r(c["funds"], 3), "etfs": calc.r(c["etfs"], 3), "held": c["held"],
                       "via": [fund_name.get(x, str(x)) for x in c["viaFunds"]] + list(c["viaEtfs"]),
                       "score": None if c["abroad"] or not c["symbol"] else (scores.get(c["symbol"]) or {}).get("score"),
+                      "scoreStatus": None if c["abroad"] or not c["symbol"] else status_word((scores.get(c["symbol"]) or {}).get("status")),
                       "label": None if c["abroad"] or not c["symbol"] else calc.word_case((scores.get(c["symbol"]) or {}).get("label")),
                       "peer": calc.peer_word(peer_raw.get(c["symbol"] or ""), calc.direct_held(c)), **({"noQuantity": True} if c["onList"] and c["direct"] <= 0 else {})} for c in companies]
     changes = calc.changes_list(companies)
@@ -552,7 +563,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
         "counted": {"byValue": sum(split[k]["counted"] for k in calc.KINDS), "equal": sum(split[k]["of"] for k in split["missing"]),
                     "notCounted": len(split["noQuantity"]), "of": len(shares) + len(funds) + len(etfs)},
         "counts": {"shares": len(shares), "funds": len(funds), "etfs": len(etfs)}, "quantities": {"have": have, "of": len(shares) + len(funds) + len(etfs)},
-        "chg1y": calc.r(calc.weighted_mean([cards[k]["chg1y"] for k in calc.KINDS], [split["part"][k] for k in calc.KINDS])),
+        "chg1y": calc.r((calc.held_year if split["byValue"] else calc.weighted_mean)([cards[k]["chg1y"] for k in calc.KINDS], [split["part"][k] for k in calc.KINDS])),
         "cards": cards, "madeOf": made, "sectors": sectors, "sizes": sizes, "companies": out_companies, "filters": calc.filter_counts(companies), "changes": changes,
         "health": health, "risk": {**together, "kinds": kind_risk, "bench": bench_fig},
         "shares": out_shares, "funds": out_funds, "etfs": out_etfs,

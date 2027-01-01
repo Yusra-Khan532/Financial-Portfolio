@@ -105,6 +105,16 @@ async def _sector_spellings(app) -> Dict[str, str]:
     return mapping
 
 
+def page_key(symbols: List[str], week: str) -> str:
+    """Where the spread answer of these share names is kept (names only, shared by every member who holds the same ones)."""
+    return "pfpage:" + ":".join([CACHE_VERSION, week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+
+
+def risk_key(symbols: List[str], week: str) -> str:
+    """The same for the risk answer without quantities."""
+    return "pfrisk:" + ":".join(["v5", week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+
+
 def _plan_tag(ctx: Ctx) -> str:
     """The plan part of a member-cache key: an answer kept for one plan is never read for another (task #660 A1a)."""
     return "all" if sees_all(ctx) else str(ctx.plan)
@@ -124,7 +134,7 @@ async def page(request: Request, body: PageIn, ctx: Ctx = Depends(member_ctx)) -
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
     symbols = body.symbols
     week = div.unfinished_week(div.now_ist())
-    key = "pfpage:" + ":".join([CACHE_VERSION, week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+    key = page_key(symbols, week)
     redis = app.state.store.redis
     try:
         cached = await redis.get(key)
@@ -181,7 +191,7 @@ async def risk_page(request: Request, body: RiskIn, ctx: Ctx = Depends(member_ct
     symbols = body.symbols
     qty = {s: q for s, q in zip(symbols, body.qty or []) if q}
     week = div.unfinished_week(div.now_ist())
-    key = "pfrisk:" + ":".join(["v5", week, hashlib.sha1(",".join(sorted(symbols)).encode()).hexdigest()[:24]])   # nosec B324 - cache key
+    key = risk_key(symbols, week)
     redis = app.state.store.redis
     try:
         cached = await redis.get(key)
@@ -278,7 +288,7 @@ class ScoreIn(BaseModel):
         return v
 
 
-def _score_compute(prices, nifty_rows, bench_rows, meta, symbols, values, cards, week, horizon, risk, goal, benchmark):
+def _score_compute(prices, nifty_rows, bench_rows, meta, symbols, values, cards, week, horizon, risk, goal, benchmark, proportions=None):
     """pandas part (worker thread): the diversification score and the market measures, both with the score's own weights (score.weights_of: by value when
     every share has a value, else every share the same), against the chosen index; and, by value, what the top cards show (developer file 28)."""
     import numpy as np
@@ -309,7 +319,7 @@ def _score_compute(prices, nifty_rows, bench_rows, meta, symbols, values, cards,
                 w50 = np.array([w_of[s] for s in r50.columns], dtype=float)
                 m50 = market if benchmark == "NIF50" else metrics.market_measures(r50, rn50, w50 / w50.sum())
             by_value = {"spread": page_score, "market": {k: m50[k] for k in ("beta", "vol", "vol_nifty", "max_fall", "max_fall_nifty")} if m50 else None}
-    out = score.build(symbols, values, cards, page_score, market, horizon, risk, goal, benchmark, trend.portfolio_trend)
+    out = score.build(symbols, values, cards, page_score, market, horizon, risk, goal, benchmark, trend.portfolio_trend, proportions)
     if by_value is not None:
         out["byValue"] = {**by_value, "prism": out["readings"]["strength"].get("figure"), "prismShare": out["readings"]["strength"].get("scoredShare")}
     return out
@@ -341,6 +351,7 @@ async def _score_work(app, body: "ScoreIn", week: str) -> "tuple[bytes, bool]":
     known = [s for s in symbols if s in facts]
     unknown = [s for s in symbols if s not in facts]
     cards = prism_screen.cards(await app.state.store.prism_cards(known)) if known else {}
+    proportions = await app.state.store.prism_part_weights() if cards else {}
     prices = await div._prices(app, known) if known else {}
     nifty_rows = await div._index(app)
     if known and not nifty_rows:
@@ -360,7 +371,7 @@ async def _score_work(app, body: "ScoreIn", week: str) -> "tuple[bytes, bool]":
             values[s] = float(qty[s]) * float(last)
     meta = build_meta(known, facts, await _sector_spellings(app), await app.state.store.classifications(known)) if known else {}
     try:
-        out = await asyncio.to_thread(_score_compute, prices, nifty_rows, bench_rows, meta, known, values, cards, week, body.horizon, body.risk, body.goal, body.benchmark)
+        out = await asyncio.to_thread(_score_compute, prices, nifty_rows, bench_rows, meta, known, values, cards, week, body.horizon, body.risk, body.goal, body.benchmark, proportions)
     except AssertionError:
         log.exception("a reading failed the wording check")
         raise fail(500, "wording_check", "The score could not be worked out for this list. This has been logged.")
