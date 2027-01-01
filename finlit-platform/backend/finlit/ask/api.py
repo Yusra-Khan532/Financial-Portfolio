@@ -371,7 +371,7 @@ async def suggested_answer(request: Request, symbol: str, qid: str) -> JSONRespo
         q = next((x for x in (await BQ.suggestions(conn, sym))["questions"] or [] if x["id"] == qid), None)
         if q is None:
             raise fail(404, "not_found", "Not a question suggested for this company.")
-        card = cards.passes_guard(await BQ.bank_card(conn, qid, sym)) if qid.startswith("B.") else None
+        card = cards.passes_guard(await BQ.answer_card(conn, qid, sym)) if qid.startswith("B.") else None
     if qid.startswith("F."):
         gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st), cookie="", csrf="",
                            origin=f"{request.url.scheme}://{request.headers.get('host', 'localhost')}", view_as=None)
