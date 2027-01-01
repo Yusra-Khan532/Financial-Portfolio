@@ -76,3 +76,10 @@
 :is(#content.pf-pages, #pf-layer) .pn .sc.on { box-shadow: none; }
 :is(#content.pf-pages, #pf-layer) .pn.op .ptb[aria-expanded="true"] { background: color-mix(in srgb, var(--c) 16%, var(--s1)); }
 :is(#content.pf-pages, #pf-layer) .ptb[aria-expanded="true"]::after { content: none; }
+/* a loss of a lakh or more: the browser may end a line between the minus sign and the rupee sign, which left the sign alone on a line of its own (#929) */
+:is(#content.pf-pages, #pf-layer) td :is(b, span):is(.up, .dn) { white-space: nowrap; }
+/* a score box: the figure keeps its width, and a long label ("Less than the market") takes two lines beside it instead of lying over it (#929) */
+@media (min-width: 701px) {
+  :is(#content.pf-pages, #pf-layer) .pn.w .sc .sc-h > .sc-f { flex: none; }
+  :is(#content.pf-pages, #pf-layer) .pn.w .sc .sc-h > .pill { flex: 0 1 auto; min-width: 0; height: auto; min-height: 22px; padding-block: 2px !important; white-space: normal; line-height: 1.1 !important; }
+}
