@@ -20,6 +20,7 @@ import { createPortfolioPages, type Engine, type Host, type Query } from "./engi
 import { matchLines, readFile, search } from "./files";
 import { createSaver } from "./save";
 import { usePageData } from "./usePageData";
+import { MY_REPORT_PATH, useMyReport } from "../lib/myReport";
 import { useSiteHeader } from "./useSiteHeader";
 import type { PageKey } from "./types";
 import "./portfolio-pages.css";
@@ -34,7 +35,7 @@ const DESC: Record<PageKey, string> = {
 };
 export const PATH: Record<PageKey, string> = { all: "/my-investments", equity: "/holdings", mf: "/mf-portfolio", etf: "/etf-portfolio" };
 const VIEW: Record<string, Record<string, string>> = { all: {}, equity: { p: "portfolio", d: "diversification", r: "risk" }, mf: { f: "funds", m: "mix", r: "risk" }, etf: { e: "etfs", i: "inside", r: "risk" } };
-const LINKS: Host["links"] = { ai: "/ai", alerts: "/alerts", disclosures: "/legal/disclosures", discover: "/discover", learn: "/learn", plans: "/plans", sectors: "/sectors", terms: "/legal/terms", themes: "/discover", upstox: "", watchlist: "/watchlist" };
+const LINKS: Host["links"] = { ai: "/ai", alerts: "/alerts", disclosures: "/legal/disclosures", discover: "/discover", learn: "/learn", plans: "/plans", report: "", sectors: "/sectors", terms: "/legal/terms", themes: "/discover", upstox: "", watchlist: "/watchlist" };
 /** The page while its lists are on their way: the same boxes at their full height, so nothing jumps. */
 const SKELETON = '<section class="card pad hd" aria-busy="true" role="status" aria-label="Loading your investments"><div class="pf-sk pf-w40"></div><div class="pf-sk pf-w70"></div><div class="pf-sk pf-w90"></div></section><section class="card pad pf-skt"><div class="pf-sk pf-w30"></div>' + '<div class="pf-sk"></div>'.repeat(9) + "</section>";
 const LAYER = '<div id="pop"></div>';
@@ -94,6 +95,8 @@ export function PortfolioPages({ page }: { page: PageKey }) {
 
   const offered = !!broker.data?.offered, links = useRef<Host["links"]>({ ...LINKS }).current;
   useEffect(() => { const to = offered ? "/holdings" : ""; if (links.upstox !== to) { links.upstox = to; eng.current?.redraw(); } }, [links, offered]);
+  const withReport = useMyReport();
+  useEffect(() => { const to = withReport ? MY_REPORT_PATH : ""; if (links.report !== to) { links.report = to; eng.current?.redraw(); } }, [links, withReport]);
   const host = useMemo((): Omit<Host, "root" | "layer" | "data" | "query"> => {
     const now = () => cur.current, kindName = { combined: "combined", eq: "eq", mf: "mf", etf: "etf" } as const, shownKey = { combined: "all", eq: "equity", mf: "mf", etf: "etf" } as const;
     const put = (href: string) => { at.current = href; nav(href, { replace: true, preventScrollReset: true }); };
@@ -113,6 +116,7 @@ export function PortfolioPages({ page }: { page: PageKey }) {
       upstox: () => setLinking(true), alert: (id) => { const s = id && now().data.db[id] ? id : null; void nav(s ? `/alerts?symbol=${encodeURIComponent(s)}` : "/alerts"); },
       answers: (a) => now().answers(a), retry: (k) => now().retry(k), report: reportError, // "Ask FinLit AI" opens the site's own panel over this page, as the header's button does
       go: (href) => { if (href === LINKS.ai) dispatchEvent(new Event(OPEN_AI)); else void nav(href); },
+      dropCopies: () => apiSend("DELETE", "/api/me/reports"),
       link: (k, r) => (k === "eq" ? `/stocks/${encodeURIComponent(r.s ?? "")}` : k === "etf" ? `/etfs/${encodeURIComponent(r.s ?? r.id ?? "")}` : `/funds/${r.code ?? r.id}`),
     };
   }, [page, nav, saver, top, links]);

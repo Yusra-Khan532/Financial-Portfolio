@@ -867,13 +867,14 @@ def limits_for(plan: str) -> Dict[str, int]:
 
 @router.get("/auth/me")
 async def me(request: Request):
+    from ..myreport.api import named as report_named   # here, not at the top: that module imports this one
     ctx = await current(request)
     from ..lab.access import features_of   # here, not at the top: lab.access imports this module
     body = {"user": ctx.public() if ctx.authed else None, "plan": ctx.plan_key, "tier": ctx.plan, "limits": limits_for(ctx.plan), "csrf": ctx.csrf if ctx.authed else None,
             "showcase": sorted(request.app.state.settings.showcase_symbols),  # the free example companies: their reports are sent in full to everyone
             "prismReportsPerDay": prism_reports_per_day(ctx),
             "features": await features_of(request.app.state.store.pool, ctx)   # admin-granted features (Trading Lab), whatever the plan
-            + await __import__("finlit.myreport.api", fromlist=["named"]).named(request.app.state.store.pool, ctx)}   # "my_report" while My investments report is open to this member (task #957)
+            + await report_named(request.app.state.store.pool, ctx)}   # "my_report" while My investments report is open to this member (task #957)
     if ctx.authed and ctx.role == "admin":
         body["user"]["staySignedIn"] = request.app.state.settings.admin_stay_signed_in   # task #914: the account page says so to the admin
     response = Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
