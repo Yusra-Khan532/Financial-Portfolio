@@ -135,7 +135,9 @@ class RateLimitMiddleware:
         ip = client_ip(scope, self.settings.client_ip_header)
         scope.setdefault("state", {})["client_ip"] = ip
         logo = scope["path"].startswith("/api/logos/")   # a search shows up to 40 logos at once; they get their own, larger budget
-        allowed, retry = await state.limiter.hit("logo" if logo else "api", ip, self.settings.rate_limit_per_minute * (4 if logo else 1), 60)
+        # task #927: the parts of an offer document open in the reader are counted on their own, so reading one never uses up the page's other calls
+        doc = scope["path"].startswith("/api/ipo-docs/") and scope["path"].endswith("/file")
+        allowed, retry = await state.limiter.hit("logo" if logo else "ipodoc" if doc else "api", ip, self.settings.rate_limit_per_minute * (4 if logo else 1), 60)
         if not allowed:
             response = JSONResponse({"status": "rate_limited", "detail": "Too many requests. Please slow down."},
                                     status_code=429, headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
@@ -534,6 +536,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             await app.state.prism_dhan.aclose()
         if getattr(app.state, "quotes_dhan", None):
             await app.state.quotes_dhan.aclose()
+        if getattr(app.state, "ipo_docs_http", None):      # task #927: the client the offer documents are passed through
+            await app.state.ipo_docs_http.aclose()
         if warm:
             warm.cancel()
         if store is None:
@@ -715,6 +719,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         register_stock_admin(app, settings.site_api_url)  # must come before the /api/stocks/{symbol}/{section} routes
     app.include_router(__import__("finlit.ipogmp", fromlist=["router"]).router)   # /api/ipos/gmp-record: GMP against the actual listing (IPO calendar)
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
+    app.include_router(__import__("finlit.ipodocs.api", fromlist=["router"]).router)   # /api/ipo-docs: offer documents (DRHP, RHP, prospectus), links only, the PDF streamed (task #927)
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
     app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
     app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)

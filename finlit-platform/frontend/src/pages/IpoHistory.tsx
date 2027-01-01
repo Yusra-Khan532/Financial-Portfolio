@@ -25,6 +25,8 @@ import "../styles/ipo-all.css";
 import "../styles/ipo-all-compact.css";
 import { afterDot, capFirst } from "../lib/dots";
 import { Icon } from "../lib/icons";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
+import { useBackState } from "../lib/backState";
 
 const PAGE = 50;
 const SORTS: SortKey[] = ["date", "name", "issuePrice", "issueSizeCr", "subscription", "gmpPct", "listingPct", "listingClosePct", "lastClose", "sinceIpoPct"];
@@ -159,9 +161,9 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
   const f = useMemo(() => filtersFromParams(params), [params]);
   const sort = (SORTS as string[]).includes(params.get("sort") || "") ? (params.get("sort") as SortKey) : "date";
   const dir = params.get("dir") === "asc" ? "asc" : "desc";
-  const [n, setN] = useState(PAGE);
+  const [n, setN] = useBackState("ipo-all-n", PAGE);
   const [pop, setPop] = useState<string | null>(null);
-  const [dealsCol, setDealsCol] = useState(false);                        // the optional column: bulk and block deals since listing, net (fetched when switched on)
+  const [dealsCol, setDealsCol] = useBackState("ipo-all-deals", false);                        // the optional column: bulk and block deals since listing, net (fetched when switched on)
   const ipoDeals = useIpoDeals(dealsCol);
   const rows = useMemo(() => (extra?.length ? [...(data?.items ?? []), ...extra] : data?.items ?? []), [data, extra]);
   const put = (p: Record<string, string>) => setParams({ view: "all", ...p }, { replace: true });
@@ -249,6 +251,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
               <thead><tr>
                 <th scope="col" className="fp-l" aria-sort={sort === "name" ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort("name")}>Company{sort === "name" ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>
                 {COLS.map(([k, l, c]) => <th key={k} scope="col" className={c} aria-sort={sort === k ? (dir === "asc" ? "ascending" : "descending") : "none"}><button type="button" onClick={() => onSort(k)}>{l}{sort === k ? (dir === "asc" ? " ▲" : " ▼") : ""}</button></th>)}
+                <th scope="col">Offer document</th>
                 {dealsCol && <th scope="col" className="r">Deals since listing (₹ Cr, net)</th>}
               </tr></thead>
               <tbody>{shown.slice(0, n).map((r) => (
@@ -262,6 +265,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
                   <td className={"r " + tone(r.listingPct)}>{pct(r.listingPct)}{r.listingPrice != null && <small>{rupees(r.listingPrice)}</small>}</td>
                   <td className={"r " + tone(r.listingClosePct)}>{pct(r.listingClosePct)}{r.listingClose != null && <small>{rupees(r.listingClose)}</small>}</td>
                   <td className={"r " + tone(r.sinceIpoPct)}>{pct(r.sinceIpoPct)}{r.lastClose != null && <small>{rupees(r.lastClose)}{r.lastDay ? ` on ${dateIn(r.lastDay)}` : ""}</small>}</td>
+                  <td><ReadDrhp cell id={r.id} name={r.name} /></td>
                   {dealsCol && <td className="r"><DealsCell id={r.id} listed={r.status === "listed"} q={ipoDeals} /></td>}
                 </tr>))}</tbody>
             </table>
@@ -277,7 +281,7 @@ export function IpoAllView({ extra, onGmp }: { extra?: IpoRow[]; onGmp?: () => v
                 <div><dt>GMP said</dt><dd>{pct(r.gmpPct)}</dd></div>
                 <div><dt>Since IPO</dt><dd className={tone(r.sinceIpoPct)}>{pct(r.sinceIpoPct)}</dd></div>
               </dl>
-            </IpoCardLink></li>))}</ul>
+            </IpoCardLink><div className="ia-doc"><ReadDrhp id={r.id} name={r.name} /></div></li>))}</ul>
           {shown.length > n && <div className="ia-more"><button type="button" className="ia-btn" onClick={() => setN(n + PAGE)}>Show {nf(Math.min(PAGE, shown.length - n), 0)} more</button><span className="muted">Showing {nf(n, 0)} of {nf(shown.length, 0)}</span></div>}
         </>}
         <GmpLine onOpen={onGmp} />

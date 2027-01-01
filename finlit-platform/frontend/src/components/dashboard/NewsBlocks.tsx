@@ -20,6 +20,7 @@ import { usePrefs } from "../../lib/prefs";
 import { removeBookmark } from "../../lib/wordOfDay";
 import "../../styles/word-of-day.css";
 import { afterDot } from "../../lib/dots";
+import { ReadDrhp } from "../ipo/ReadDrhp";
 
 export function ResultsToday({ symbols }: { symbols: string[] }) {
   const [scope] = useScope("resultstoday", symbols.length > 0);   // task #316: chosen with the From dropdown in the section heading
@@ -99,7 +100,7 @@ export function Ipos() {
   );
   return (
     <Card id="ipos" title="IPO open now">
-      {q.isLoading ? <Rows n={2} h={44} /> : <div className="dsh-lines">{list.map((i) => <Link key={i.id} to="/ipo" className="dsh-ipo"><b>{titleCase(i.name)}</b><span>{detail(i)}</span></Link>)}</div>}
+      {q.isLoading ? <Rows n={2} h={44} /> : <div className="dsh-lines">{list.map((i) => <div key={i.id} className="dsh-ipod"><Link to="/ipo" className="dsh-ipo"><b>{titleCase(i.name)}</b><span>{detail(i)}</span></Link><ReadDrhp id={i.recordId} name={i.name} /></div>)}</div>}
       <Link className="dsh-link foot" to="/ipo">IPO calendar →</Link>
     </Card>
   );

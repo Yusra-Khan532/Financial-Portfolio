@@ -2,7 +2,7 @@ import { defineConfig, type Plugin, type ProxyOptions } from "vite";
 import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { SHARDS, shardOf } from "./src/lib/glossaryShard";
 import { counts } from "./src/lib/glossaryPack";
 import type { Term } from "./src/lib/glossary";
@@ -69,7 +69,7 @@ const RESEARCH = process.env.RESEARCH_API || "http://127.0.0.1:8000";
 const SITE = process.env.SITE_API || "http://127.0.0.1:8001";
 const proxy: Record<string, ProxyOptions> = {
   "^/api/stocks/admin": { target: SITE, changeOrigin: true },
-  "^/api/(stocks|screener|results|health|ping|auth|me|admin|ipos|deals|feed|alerts|notifications|premium|notify|feedback|indices|compare|forum|graphs|advanced|etf|mf|dcf|search|logos|client-errors|macro|markets|flows|options|commodity-prices|prism|earnings-calls|sectors|technicals|isin|ask|discovery|mail|news-journal|world|features|learn|kpis|kpi-registry|visits|vitals)": { target: RESEARCH, changeOrigin: true },
+  "^/api/(stocks|screener|results|health|ping|auth|me|admin|ipos|ipo-docs|deals|feed|alerts|notifications|premium|notify|feedback|indices|compare|forum|graphs|advanced|etf|mf|dcf|search|logos|client-errors|macro|markets|flows|options|commodity-prices|prism|earnings-calls|sectors|technicals|isin|ask|discovery|mail|news-journal|world|features|learn|kpis|kpi-registry|visits|vitals)": { target: RESEARCH, changeOrigin: true },
   "^/mcp$": { target: RESEARCH, changeOrigin: true, bypass: (req) => (req.method === "GET" && (req.headers.accept || "").includes("text/html") ? "/index.html" : undefined) },   // MCP endpoint for AI assistants; a browser opening /mcp gets the page
   "^/.well-known/mcp.json": { target: RESEARCH, changeOrigin: true },
   "/api": { target: SITE, changeOrigin: true },
@@ -95,12 +95,43 @@ const glossaryParts = (): Plugin => {
   };
 };
 
+// Task #927: what PDF.js needs beside its code to draw every offer document (character maps for Hindi and other scripts, the standard fonts, and its
+// picture decoders in plain JavaScript, as our security policy allows no WebAssembly). Served by us under the installed version's own address.
+const pdfjsFiles = (): Plugin => {
+  const root = new URL("./node_modules/pdfjs-dist/", import.meta.url);
+  const version = (JSON.parse(readFileSync(new URL("package.json", root), "utf8")) as { version: string }).version;
+  // PDF.js checks a document's last page before it shows the first. In a 500-page file read in parts that is a walk over every page's entry, one
+  // request after another (2 to 3 seconds more before anything shows). The job has already opened each of these files, so the step is left out of our copy.
+  const worker = () => {
+    const from = readFileSync(new URL("legacy/build/pdf.worker.min.mjs", root), "utf8"), step = /await this\.ensureDoc\("checkLastPage",\[\w+\]\)/g;
+    if (from.match(step)?.length !== 1) throw new Error("pdfjsFiles: PDF.js no longer checks the last page where it did; look at vite.config.ts (task #927)");
+    // and a document left while parts are on their way says AbortException ("Worker was terminated.") to nobody: an expected end, kept out of the page's error log
+    const quiet = 'self.addEventListener?.("unhandledrejection",(e)=>{if(e.reason?.name==="AbortException"||/^Worker was terminated/.test(e.reason?.message))e.preventDefault()});';
+    return quiet + from.replace(step, "void 0");
+  };
+  const list = () => ["cmaps", "standard_fonts", "wasm"].flatMap((d) => readdirSync(new URL(d + "/", root)).filter((f) => d !== "wasm" || /_nowasm_fallback\.js$/.test(f)).map((f) => `${d}/${f}`));
+  return {
+    name: "finlit-pdfjs-files",
+    generateBundle() { for (const f of list()) this.emitFile({ type: "asset", fileName: `assets/pdfjs-${version}/${f}`, source: readFileSync(new URL(f, root)) });
+      this.emitFile({ type: "asset", fileName: `assets/pdfjs-${version}/pdf.worker.min.mjs`, source: worker() }); },
+    configureServer(s) {
+      const files = new Set(list()), at = `/assets/pdfjs-${version}/`;
+      s.middlewares.use((req, res, next) => {
+        const f = (req.url ?? "").split("?")[0].startsWith(at) ? (req.url ?? "").split("?")[0].slice(at.length) : "";
+        if (f === "pdf.worker.min.mjs") { res.setHeader("Content-Type", "text/javascript"); return res.end(worker()); }
+        if (!files.has(f)) return next();
+        res.setHeader("Content-Type", f.endsWith(".js") ? "text/javascript" : "application/octet-stream"); res.end(readFileSync(new URL(f, root)));
+      });
+    },
+  };
+};
+
 // Shared code pieces smaller than this (bytes before minifying) are built into the page files that use them (task #745; see build below).
 const INLINE_SHARED_BYTES = 32 * 1024;
 
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
-  plugins: [react(), versionFile(), themeInit(), glossaryParts()],
+  plugins: [react(), versionFile(), themeInit(), glossaryParts(), pdfjsFiles()],
   define: { __APP_VERSION__: JSON.stringify(version), __BUILT_AT__: JSON.stringify(builtAt) },
   server: { port: 5173, proxy },
   preview: { port: 4173, proxy },

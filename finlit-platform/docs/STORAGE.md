@@ -572,5 +572,13 @@ Not done yet: the deploy that makes the live app read `WAHA_URL` (with PR #2660 
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
-| `open_access` (migration `371_open_access_961.sql`): the companies whose Prism report is open to everyone, and whether Sector Pulse's all-sectors table is | new table, six short rows; changed with `PUT /api/admin/open-access`, no release needed | the database | `DROP TABLE open_access`: only the showcase company stays open |
+| `open_access` (migration `372_open_access_961.sql`): the companies whose Prism report is open to everyone, and whether Sector Pulse's all-sectors table is | new table, six short rows; changed with `PUT /api/admin/open-access`, no release needed | the database | `DROP TABLE open_access`: only the showcase company stays open |
 | `plan_notices` (same migration): the address, plan, page and locked part of each "Notify me" | new table, one short row per address and plan; used for one email per plan; a signed-in member's row goes with the account | the database | `DROP TABLE plan_notices` once the emails are sent |
+
+**1 Jan 2027, task #927** (offer documents of an IPO: three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ipo_docs` (migration `371_ipo_docs.sql`): one row per link of an offer document: the address, its source, the type and date its own first page prints, when it was last checked and how that went. **The PDF is never stored**: not on the disk, not in the database, Redis, R2 or Cloudflare's cache (`Cache-Control: no-store`); it is streamed from its source while it is read | new table; about 4,900 rows once filled, under 3 MB | the database | `DROP TABLE ipo_docs` (the job finds the links again) |
+| `ipo_doc_filings`: what SEBI's three public-issue lists named (company, type, day, address) | new table; 75 rows at first, a few a day | the database | `DROP TABLE ipo_doc_filings` |
+| `ipo_doc_hunts`: when an issue's company and lead-manager websites were last looked through | new table; one row an issue at most | the database | `DROP TABLE ipo_doc_hunts` |

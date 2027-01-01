@@ -104,9 +104,9 @@ html .wrap.sx.sp.sx-new .sp-head .spx-date { white-space: nowrap; }
 html .wrap.sx.sp.sx-new .sp-head .sp-meta > p :is(.sp-wal, .r49-wal) { margin: 0 6px 0 0 !important; vertical-align: -3px; }
 html .wrap.sx.sp.sx-new .sp-head .sp-meta b { font-weight: 600 !important; color: var(--spx-mute) !important; }
 html .wrap.sx.sp.sx-new .sp-head-bar { border-top: 1px solid var(--spx-line) !important; margin-top: 22px !important; padding: 0 !important; min-height: 58px; gap: 8px 16px !important; align-items: center !important; }
-html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs { align-self: stretch; border: 0 !important; gap: 28px !important; margin-right: auto; }
-html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab { display: inline-flex !important; align-items: center; height: auto !important; min-height: 58px !important; padding: 0 !important; margin: 0 0 -1px !important; font: 600 var(--ui-fs-15)/1 var(--sans) !important; color: var(--spx-mute) !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; }
-html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab.active, html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab[aria-current=page] { color: var(--spx-ink) !important; border-bottom-color: var(--spx-gold) !important; }
+html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs { align-self: center; border: 0 !important; gap: 8px !important; margin: 10px auto 10px 0; }
+html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab { display: inline-flex !important; align-items: center; height: auto !important; min-height: 38px !important; padding: 0 16px !important; margin: 0 !important; font: 600 var(--ui-fs-15)/1 var(--sans) !important; color: var(--spx-mute) !important; border: 0 !important; border-radius: var(--ui-r-pill) !important; }
+html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab.active, html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab[aria-current=page] { background: var(--ui-on-bg) !important; color: var(--ui-on-fg) !important; }
 /* Show / View: small segmented controls, labels beside them */
 html .wrap.sx.sp.sx-new .sp-view { gap: 8px !important; }
 html .wrap.sx.sp.sx-new .sp-view > span { font-size: var(--fs-12) !important; color: var(--spx-faint) !important; display: inline-flex; align-items: center; }
@@ -467,7 +467,7 @@ html .wrap.sx.sp.sx-new h2 .sp-i { vertical-align: 5px; }
   html .wrap.sx.sp.sx-new .sp-head.card { padding-top: 22px !important; }
   html .wrap.sx.sp.sx-new .sp-head-bar { margin-top: 18px !important; }
   html .wrap.sx.sp.sx-new .sp-find input { width: 200px !important; }
-  html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs { gap: 22px !important; }
+  html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs { gap: 6px !important; }
   html .wrap.sx.sp.sx-new .sp-view > span { display: none !important; }
 }
 @media (max-width: 760px) {
@@ -479,8 +479,8 @@ html .wrap.sx.sp.sx-new h2 .sp-i { vertical-align: 5px; }
   html .wrap.sx.sp.sx-new .sp-head .sp-meta > p { display: block !important; flex-basis: 100%; padding: 0 !important; border-left: 0; white-space: normal; }
   html .wrap.sx.sp.sx-new .sp-head .sp-meta > p:nth-child(n+3) { display: none !important; }
   html .wrap.sx.sp.sx-new .sp-head-bar { gap: 10px !important; padding-bottom: 16px !important; min-height: 0; }
-  html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs { width: 100%; border-bottom: 1px solid var(--spx-line) !important; margin: 0 0 6px; }
-  html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab { min-height: 46px !important; }
+  html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs { width: 100%; margin: 8px 0 6px; }
+  html .wrap.sx.sp.sx-new .sp-head-bar .sp-tabs a.ui-tab { min-height: 44px !important; }
   html .wrap.sx.sp.sx-new .sp-view .sp-vbtn { padding: 0 10px !important; }
   html .wrap.sx.sp.sx-new .sp-find { flex: 1 1 calc(100% - 56px); margin: 0; min-width: 0; }
   html .wrap.sx.sp.sx-new .sp-find-box, html .wrap.sx.sp.sx-new .sp-find input { width: 100% !important; }
@@ -1102,10 +1102,11 @@ html .wrap.sx.sp.sx-new .spx-h9 ~ .sx-stabrow { margin: 0 0 14px !important; }
 }
 
 /* J2. Stocks | Sub-industries tabs; centred tables */
-html .wrap.sx.sp.sx-new .spx-xtabs { display: flex; gap: 4px; margin: 12px 0 10px; border-bottom: 1px solid var(--spx-line); }
-html .wrap.sx.sp.sx-new .spx-xtabs [role=tab] { appearance: none; border: 0 !important; background: none !important; margin: 0 0 -1px; padding: 8px 14px 9px !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; font: 500 var(--fs-14)/1.2 var(--sans) !important; color: var(--spx-mute) !important; cursor: pointer; min-height: 0 !important; }
+html .wrap.sx.sp.sx-new .spx-xtabs { display: flex; gap: 4px; margin: 12px 0 10px; }
+html .wrap.sx.sp.sx-new .spx-xtabs [role=tab] { appearance: none; border: 0 !important; background: none !important; margin: 0; padding: 8px 14px !important; border-radius: var(--ui-r-pill) !important; font: 500 var(--fs-14)/1.2 var(--sans) !important; color: var(--spx-mute) !important; cursor: pointer; min-height: 0 !important; }
 html .wrap.sx.sp.sx-new .spx-xtabs [role=tab] small { margin-left: 4px; font: 500 var(--fs-12)/1 var(--sans); color: var(--spx-faint); }
-html .wrap.sx.sp.sx-new .spx-xtabs [role=tab].on { color: var(--spx-ink) !important; font-weight: 600 !important; border-bottom-color: var(--spx-gold) !important; }
+html .wrap.sx.sp.sx-new .spx-xtabs [role=tab].on { background: var(--ui-on-bg) !important; color: var(--ui-on-fg) !important; font-weight: 600 !important; }
+html .wrap.sx.sp.sx-new .spx-xtabs [role=tab].on small { color: inherit; }
 html .wrap.sx.sp.sx-new .spx-xtabs [role=tab]:focus-visible { outline: 2px solid var(--spx-gold); outline-offset: 2px; }
 html .wrap.sx.sp.sx-new .spx-tabhid { display: none !important; }
 html .wrap.sx.sp.sx-new .spx-sub.spx-tabbed { margin: 0 0 6px !important; }
@@ -1879,8 +1880,6 @@ html .wrap.sx.sp.sx-new .sp-find input { width: clamp(250px, 23vw, 310px) !impor
 /* 4.3h: a chip's arrow takes the chip's own ink (the dark-mode "bold in a table cell" rule had turned it cream on a pale chip) */
 html[data-theme=dark] .wrap.sx.sp.sx-new .sp-chip b, html[data-theme=dark] .wrap.sx.sp.sx-new .sp-chip svg { color: inherit !important; }
 /* the opened row's Stocks | Sub-industries tabs keep their underline in dark, as in light */
-html[data-theme=dark] .wrap.sx.sp.sx-new .spx-xtabs [role=tab][aria-selected=true] { background: transparent !important; color: var(--text) !important; }
-html[data-theme=dark] .wrap.sx.sp.sx-new .spx-xtabs [role=tab][aria-selected=true] small { color: var(--muted) !important; }
 html[data-theme=dark] .wrap.sx.sp.sx-new :is(td, li, div, span) .sp-chip.sp-chip b, html[data-theme=dark] .wrap.sx.sp.sx-new :is(td, li, div, span) .sp-chip.sp-chip svg { color: inherit !important; }
 /* 4.3h: a section title stays on one line on wide screens; the tools beside it wrap instead ("Momentum and strength, side by side") */
 @media (min-width: 1100px) {
