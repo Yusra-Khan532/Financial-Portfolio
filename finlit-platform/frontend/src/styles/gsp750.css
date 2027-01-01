@@ -101,10 +101,9 @@
 .gsp .gsp-esc:hover{background:var(--hover)}
 .gsp .gsp-tabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;flex:none}
 .gsp .gsp-tabs::-webkit-scrollbar{display:none}
-.gsp .gsp-tab{position:relative;height:42px;padding:0 12px;font-weight:600;font-size:var(--ui-fs-13-5);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:6px;--ui-r-mark:8px;border-radius:var(--ui-r-mark) var(--ui-r-mark) 0 0}
+.gsp .gsp-tab{position:relative;height:42px;padding:0 12px;font-weight:600;font-size:var(--ui-fs-13-5);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:6px;border:0 solid transparent;border-width:4px 0;border-radius:var(--ui-r-pill);background-clip:padding-box}
 .gsp .gsp-tab:hover{color:var(--ink);background:var(--hover)}
-.gsp .gsp-tab[aria-selected="true"]{color:var(--ink)}
-.gsp .gsp-tab[aria-selected="true"]::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:3px;--ui-r-mark:3px;border-radius:var(--ui-r-mark) var(--ui-r-mark) 0 0;background:var(--gold-2)}
+.gsp .gsp-tab[aria-selected="true"]{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent) padding-box}   /* a quiet fill, no gold bar under it (the owner, 1 Jan 2027) */
 .gsp .gsp-tab .c{font-size:var(--ui-fs-11-5);font-weight:600;color:var(--faint);background:var(--soft);border:1px solid var(--border-soft);border-radius:var(--ui-r-pill);padding:0 6px;line-height:17px}
 .gsp .gsp-tab[aria-selected="true"] .c{color:var(--gold);background:var(--gold-bg);border-color:transparent}
 .gsp .gsp-tab.zero{opacity:.55}
