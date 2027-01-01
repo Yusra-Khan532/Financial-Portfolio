@@ -26,7 +26,7 @@ def test_every_part_it_names_is_a_heading_on_the_page():
 
 def test_the_names_it_lists_are_on_the_page():
     text = words(" ".join(x for _, lines in HOME.sections for x in lines) + " ".join(x for _, items in HOME.lists for _, _, x in items))
-    for name in ("Reliance", "HDFC Bank", "Infosys", "Watch FinLit in 40 seconds", "4 Fundamental Areas", "2 Technical Views", "Advanced stock screener", "All my investments", "Chart builder",
+    for name in ("Reliance", "HDFC Bank", "Infosys", "Watch FinLit in 50 seconds", "4 Fundamental Areas", "2 Technical Views", "Advanced stock screener", "All my investments", "Chart builder",
                  "News sentiments", "Sector Rotation", "Let’s start", "Mutual Funds", "Equities", "Investment Intelligence", "Small & mid portfolios", "Businesses & teams", "stock screeners", "broker apps",
                  "fund sites", "AI chatbots"):
         assert words(name) in text and words(name) in PAGE, name

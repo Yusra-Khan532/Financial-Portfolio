@@ -20,6 +20,8 @@ export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; scr
   /** task #349 PR 2: FinLit AI keeps this member's questions for 180 days (Silver and Gold); false keeps nothing new. Older saved prefs: true */ aiMemory: boolean;
   /** task #831 (FinLit AI D10): the weekday morning brief and its trend alerts (the bell, /brief); false: none is built. Older saved prefs: true */ morningBrief: boolean;
   /** task #929: the portfolio pages' "Tell me": c when something changes, d every trading evening, w on Saturday, n never; null: not chosen yet */ portfolioNotes: "c" | "d" | "w" | "n" | null;
+  /** task #957: one bell row on the 1st when the month-end copy of the My investments report is ready; false: none. Older saved prefs: true */ reportNotice: boolean;
+  /** task #957: the My investments report opens in Full (every table and chart) instead of Short; remembered on every device */ reportFull: boolean;
   /** task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid); remembered on every device */ hiddenBlocks: string[];
   /** F&O Academy (Learn, 27 Nov 2026): lessons marked done (lesson ids), quiz scores "<lesson>:<best score>:<questions>", and the lesson opened last
    *  ("Continue where you left off"). Kept in this browser and with the account like the Word of the Day bookmarks (lib/academy.ts) */ academyDone: string[]; academyQuiz: string[]; academyLast: string;
@@ -102,7 +104,7 @@ export function to609(dash: WidgetPref[]): WidgetPref[] {
 /** Task #660 (SW-8): the menu-position version. Prefs saved before it chose "side" by default, not by the member, and move to the top bar once. */
 export const NAV_V = 2;
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
-const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, morningBrief: true, portfolioNotes: null, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "top", navV: NAV_V, navPins: [], dashLayout: FD_DEFAULT };
+const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, morningBrief: true, portfolioNotes: null, reportNotice: true, reportFull: false, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "top", navV: NAV_V, navPins: [], dashLayout: FD_DEFAULT };
 
 const KEY = "finlit-prefs-v1";
 const SIZES: readonly WidgetSize[] = ["quarter", "third", "half", "full"];
@@ -156,6 +158,8 @@ function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
     aiMemory: raw?.aiMemory !== false,
     morningBrief: raw?.morningBrief !== false,
     portfolioNotes: raw?.portfolioNotes && ["c", "d", "w", "n"].includes(raw.portfolioNotes) ? raw.portfolioNotes : null,
+    reportNotice: raw?.reportNotice !== false,
+    reportFull: raw?.reportFull === true,
     hiddenBlocks: [...new Set((Array.isArray(raw?.hiddenBlocks) ? raw!.hiddenBlocks : []).filter((x): x is string => typeof x === "string" && BLOCK_ID.test(x)))].slice(0, 40),
     // F&O Academy: older saved prefs have none of the three; they load as nothing done yet
     academyDone: [...new Set((Array.isArray(raw?.academyDone) ? raw!.academyDone : []).filter((x): x is string => typeof x === "string" && LESSON_ID.test(x)))].slice(0, 120),

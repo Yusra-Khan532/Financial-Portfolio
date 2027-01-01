@@ -560,3 +560,10 @@ days is only left out of counts, sums, medians and screens, and comes back the n
 | Checked live | from the live server: `/wa-gw/api/sessions` with the key 200, without it 401 (the gateway's own refusal); from any other address 404 with an empty body (Caddy's closed route; `/wa-gw/x` and `/wa-gw/dashboard/` too); `https://data.finlitventures.com/healthz` ok, schema 079 | — | — |
 
 Not done yet: the deploy that makes the live app read `WAHA_URL` (with PR #2660 in the 27 Dec quiet gap), the QR scan (Console > WhatsApp > Start) and the test message. The 20 Dec row above (volume `finlit_waha_sessions` on the live server) no longer applies: the gateway runs on fdp-1, and the live server's `COMPOSE_PROFILES` must not contain `whatsapp` (docs/WHATSAPP.md).
+
+**1 Jan 2027, task #957** (My investments report: one new table and one switch row, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `report_copies` (migration `354_report_copies.sql`): one row per member and month, the member's whole report as of the month's last trading day, gzip; holds rupee amounts like the member's own lists, so it has the same rights and is in the nightly backup | new table; written by the job `report-copies` from the 1st of the month. Measured on a local copy with invented holdings: 54 KB a row for 150 shares, 3 ETFs and 1 fund in three views (6.5 KB a view for 9 holdings): 1,000 members with the largest lists would be about 650 MB a year, with ordinary lists 150 to 300 MB (not measured live). Never pruned: a copy goes only with the account or at the member's own word on Clear portfolio | the database | `DROP TABLE report_copies` and revert the PR (the copies already made are lost: copy the table first) |
+| `feature_flags` row `my_report`, off | new row: while it is off only administrators get the report and the copies | the database | `DELETE FROM feature_flags WHERE name = 'my_report'` |
