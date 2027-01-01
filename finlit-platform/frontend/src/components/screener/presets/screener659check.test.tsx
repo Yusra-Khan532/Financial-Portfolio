@@ -48,7 +48,10 @@ describe("the check of 29 Dec 2026", () => {
     expect(screen.queryByText("Rank score")).toBeNull();
   });
   it("#660 G6: the gold rank numbers pass 4.5 to 1 in both themes", () => {
-    const ink = /\.sx-root \.psx-gold\{color:(#[0-9A-Fa-f]{6})\}/.exec(css)![1], gold = /\.psx-gold \{[^}]*background: (#[0-9a-f]{6})/.exec(src("styles/presets.css"))![1];
+    expect(css).toContain(".sx-root .psx-gold{color:var(--ui-on-prism)}");
+    const inks = [...src("styles/ui-tokens.css").matchAll(/--ui-on-prism: *(#[0-9A-Fa-f]{6})/g)].map((m) => m[1]);
+    expect(inks).toHaveLength(1); // one value, so the same in both themes
+    const ink = inks[0], gold = /\.psx-gold \{[^}]*background: (#[0-9a-f]{6})/.exec(src("styles/presets.css"))![1];
     expect(contrast(ink, gold)).toBeGreaterThan(4.5);
   });
   it("the CSS of faults 34, 39, 46, 48 and #660 M15", () => {
