@@ -388,7 +388,7 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
     return l ? cloneElement(td as ReactElement<{ className?: string }>, { className: ((td as ReactElement<{ className?: string }>).props.className ?? "") + l }) : td; };
   const cell0 = (r: PresetRow, c: PresetColumn): ReactNode => {
     const v = r[c.key], hatch = empty.has(c.key) ? " psx3-hatch" : "";
-    if (c.key === "price") return <td key={c.key} className={"psx-a-right" + hatch}><b>{typeof r.price === "number" ? nf(r.price, 2) : MINUS}</b>{typeof r.ret_1d === "number" && <small className={"psx-chg " + (r.ret_1d >= 0 ? "up" : "dn")}>{signed(r.ret_1d)}%</small>}{typeof r.ret_1d !== "number" && <small className="psx-chg" title={typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY} aria-label={`Day change not shown: ${typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY}`}>{MINUS}</small>}</td>;
+    if (c.key === "price") return <td key={c.key} className={"psx-a-right" + hatch}><b>{typeof r.price === "number" ? nf(r.price, 2) : MINUS}</b>{typeof r.ret_1d === "number" && <small className={"psx-chg " + (r.ret_1d >= 0.05 ? "up" : r.ret_1d <= -0.05 ? "dn" : "flat")}>{signed(r.ret_1d)}%</small>}{typeof r.ret_1d !== "number" && <small className="psx-chg" title={typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY} aria-label={`Day change not shown: ${typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY}`}>{MINUS}</small>}</td>;
     // task #555 (A6): a trend shows its label only; the reading is in the tooltip, and after the label with Columns › Trend readings
     if (TECH_KEYS.test(c.key)) return <td key={c.key} className={"psx-a-left fl-trc" + hatch} title={trendTitle(c.label, typeof v === "number" ? v : null)}><TrendChip v={typeof v === "number" ? v : null} num={trnum} /></td>;
     // task #659: the two trend labels as a list's own columns ("Uptrend on both views"), the All-rounders cells and the gainers' dates
@@ -493,6 +493,10 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
 /** Task #504 (S15): the table's scroll box, with the depth cues, the long headings marked and the frozen width for the group names (screenTable.ts). */
 /** Task #659: the page scrolls, not the table's own box (fault 18: all 25 rows show); one Expand button, the toolbar's (fault 29: no floating enlarge icon);
  *  a table wider than its box says "Scroll sideways for more columns →" and fades at its right edge (fault 19). */
+/** Task #659, point 3: why a move reads "Being checked", under the table and the phone's cards (a title alone is not seen on a touch screen). */
+export function HeldLine({ rows }: { rows: PresetRow[] }) {
+  return rows.some((r) => heldNote(r.since_added_note) || heldNote(r.since_then_note)) ? <p className="fl-unchk-p">{HELD_WORD}: {HELD_WHY}</p> : null;
+}
 export const SIDE_HINT = "Scroll sideways for more columns";
 function TableBox({ children }: { children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -610,7 +614,6 @@ export function ListCards({ rows, first, listDay }: { rows: PresetRow[]; first: 
             {(st || lt) && <small className="fl-arc-l">Short term: {st ?? MINUS} · Long term: {lt ?? MINUS}</small>}
           </li>);
       })}</ol>
-      {rows.some((r) => heldNote(r.since_added_note)) && <p className="fl-unchk-p">{HELD_WORD}: {HELD_WHY}</p>}
     </div>);
 }
 
@@ -922,7 +925,8 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
               : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null} first={d.offset ?? 0} count={d.count} topCount={d.topCount}
                   figure={key ? { label: key.header, about: key.about, show: key.value, line2: key.line2 } : null} />
               : <><TableBox><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={banded && sc.on.includes("spark") ? prices.data ?? {} : undefined} slim /></TableBox>
-                {allRounder ? <ArCards rows={cardRows ?? rows} id={d.id} first={cardRows ? 0 : d.offset ?? 0} /> : narrow ? <ListCards rows={rows} first={d.offset ?? 0} listDay={d.list?.date ?? null} /> : null}</>}
+                {allRounder ? <ArCards rows={cardRows ?? rows} id={d.id} first={cardRows ? 0 : d.offset ?? 0} /> : narrow ? <ListCards rows={rows} first={d.offset ?? 0} listDay={d.list?.date ?? null} /> : null}
+                <HeldLine rows={rows} /></>}
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && view !== "charts" && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}
           </>}

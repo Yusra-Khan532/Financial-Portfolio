@@ -783,7 +783,9 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
                          else "Changes are measured over the last 30 days."]
         both = sum(1 for z in fr.pz if z.get("prism_rise_30d") is not None)
         moved = sum(1 for z in fr.pz if z.get("prism_rise_30d"))
-        notes = notes + [f"{both:,} {'company has' if both == 1 else 'companies have'} an earlier score of the same scoring version to compare with; {moved:,} of them {'has' if moved == 1 else 'have'} a different score now."]
+        notes = notes + ["No company has an earlier score of the same scoring version to compare with yet." if not both else
+                         f"{both:,} {'company has' if both == 1 else 'companies have'} an earlier score of the same scoring version to compare with; "
+                         f"{moved:,} of them {'has' if moved == 1 else 'have'} a different score now."]
     if notes:
         out["notes"] = notes
     if preset.top10:

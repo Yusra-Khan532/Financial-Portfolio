@@ -12,7 +12,7 @@ import { useFitBelow } from "../../../lib/fitBelow";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
 import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type PresetDetail, type Rating } from "../../../lib/presets";
-import { HELD_WORD, heldNote } from "../../../lib/screener659p7";
+import { signed1, HELD_WORD, heldNote } from "../../../lib/screener659p7";
 import { INFO_BOARD, PsxInfo } from "./PsxInfo";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
@@ -28,7 +28,7 @@ import { CAP_BUCKETS } from "../../../lib/capBuckets";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "16 Nov" from "2026-11-16". */
 export const day = (iso: string | null | undefined) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? ""); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : iso ?? ""; };
-const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
+const signed = (v: number, d = 1) => signed1(v, d);      // task #659, point 13: never "+0.0%"
 
 /** The status line of one option of the date menu (pack P3). */
 export function statusLine(s: HistorySession): string {

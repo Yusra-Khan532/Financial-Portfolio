@@ -6,11 +6,11 @@
 // Every figure comes from the list's own rows; a missing one is a dash with its reason, never a made-up number.
 import type { ReactNode } from "react";
 import { MINUS, nf } from "../../../lib/format";
-import { p1, prismWord1, soundPrism } from "../../../lib/screener659p7";
+import { signed1, p1, prismWord1, soundPrism } from "../../../lib/screener659p7";
 import type { PresetColumn, PresetDetail, PresetRow, Preset } from "../../../lib/presets";
 import { TrendChip, trendTitle } from "../TrendChip";
 
-const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
+const signed = (v: number, d = 1) => signed1(v, d);      // task #659, point 13: never "+0.0%"
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 /** C31: the shorter header for a long column label (the full label stays in the header's title and the sort button's name). */

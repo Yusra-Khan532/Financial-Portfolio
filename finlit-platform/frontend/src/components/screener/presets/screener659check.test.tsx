@@ -5,7 +5,7 @@ import { MemoryRouter } from "react-router";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { arListText, ListCards, themeCols, themeCounts } from "./ScreenView";
+import { arListText, HeldLine, ListCards, themeCols, themeCounts } from "./ScreenView";
 import { AR_FOOTER } from "./listKey";
 import { signed1 } from "../../../lib/screener659p7";
 
@@ -63,11 +63,12 @@ describe("the check of 29 Dec 2026", () => {
   });
   it("point 3: a move that is held back says it is being checked and why, never a fall and never a bare dash", () => {
     const note = "Not shown: the price fell by more than 40% in one day (7 Dec).", row = { symbol: "FALLCO", name: "Fall Co", price: 42, added_on: "2026-12-01", since_added_pct: null, since_added_note: note };
-    render(<MemoryRouter><ListCards rows={[row, { symbol: "BONUSCO", name: "Bonus Co", price: 110, added_on: "2026-12-01", since_added_pct: 10 }] as never} first={0} listDay="2026-12-08" /></MemoryRouter>);
+    render(<MemoryRouter><ListCards rows={[row, { symbol: "BONUSCO", name: "Bonus Co", price: 110, added_on: "2026-12-01", since_added_pct: 10 }] as never} first={0} listDay="2026-12-08" /><HeldLine rows={[row] as never} /></MemoryRouter>);
     const [fall, bonus] = screen.getAllByRole("listitem");
     expect(fall!.textContent).toContain("Since addedBeing checked");
     expect(bonus!.textContent).toContain("Since added+10.0%");
     expect(screen.getByText(/^Being checked: the price fell by more than 40% in one day\./)).toBeTruthy();
     expect(css).toContain(".sx-root .fl-unchk{");
+    expect(render(<HeldLine rows={[{ symbol: "BONUSCO", since_added_pct: 10 }] as never} />).container.innerHTML).toBe("");
   });
 });
