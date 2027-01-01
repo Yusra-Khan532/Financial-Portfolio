@@ -193,7 +193,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         {wf.ok ? (<>
           <p className="dp-eq"><b>ROE</b> = <span className="dp-ch">Tax burden</span> × <span className="dp-ch">Interest burden</span> × <span className="dp-ch">EBIT margin</span> × <span className="dp-ch">Asset turnover</span> × <span className="dp-ch">Equity multiplier</span></p>
           <Waterfall ariaLabel={`ROE bridge from ${wf.from} to ${wf.to}: ${num(wf.start, 1)} per cent to ${num(wf.end, 1)} per cent. ${wf.steps.map((s) => `${s.label} ${s.pp >= 0 ? "adds" : "takes away"} ${nf(Math.abs(s.pp), 1)} percentage points`).join(", ")}`}
-            bars={[{ key: "s", label: [wf.from.replace("Mar ", "Mar "), "ROE"], value: wf.start, kind: "total" },
+            bars={[{ key: "s", label: [wf.from, "ROE"], value: wf.start, kind: "total" },
               ...wf.steps.map((s) => ({ key: s.key, label: SHORT[s.key][0], narrow: SHORT[s.key][1], value: s.pp, kind: "delta" as const })),
               { key: "e", label: [wf.to, "ROE"], value: wf.end, kind: "total" }]} />
           <ChartSays topic="dupont" id={uid + "-says"}><ul className="csay-lines">{dupontSays(wf).map((t) => <li key={t}>{t}</li>)}</ul></ChartSays>

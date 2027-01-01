@@ -69,7 +69,7 @@ function wcModule(key: "receivables" | "inventory", ys: PrYear[]): IntelModule {
   if (!l || g == null) return { ...base, badge: NED, tone: "na", facts: [`${rec ? "Receivables" : "Inventory"} and revenue are needed for two consecutive years.`], rule };
   const gaps = last3(ys).map(gapOf).filter((x): x is number => x != null), avg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
   const facts = [`${rec ? "Receivables" : "Inventory"} grew ${pctSigned(growOf(l) as number, 1)} vs revenue ${pctSigned(l.revenueGrowth as number, 1)} in ${fyLabel(l.period)}.`];
-  if (gaps.length >= 2) facts.push(`Average gap over the last ${gaps.length} years: ${pctSigned(avg, 1, true).replace("%", " points")}.`);
+  if (gaps.length >= 2) facts.push(`Average gap over the last ${gaps.length} years: ${pctSigned(avg, 1, true).replace(/%$/, " points")}.`);
   const bad = g >= T.workingCapitalGap || (gaps.length >= 2 && avg >= T.workingCapitalGap);
   return { ...base, badge: bad ? "Investigate" : "OK", tone: bad ? "watch" : "ok", facts, rule };
 }
