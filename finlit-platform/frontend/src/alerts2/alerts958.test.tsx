@@ -104,7 +104,7 @@ describe("task #958: the form", () => {
   });
   it("opens from a company page with the name chosen, shows what is set, saves, and says what was added", async () => {
     S.send = () => rule({ id: "r_9", label: "Goes above ₹170" });
-    show(<AddAlertButton kind="stock" code="ABC" name="Abc Steel" />);
+    show(<AddAlertButton kind="stock" code="ABC" name="Abc Steel Ltd" />);
     fireEvent.click(await screen.findByRole("button", { name: "Alerts 1, Abc Steel" }));
     expect(await screen.findByText("Already set")).toBeTruthy(); const d = screen.getByRole("dialog", { name: "Add an alert" }); expect(within(d).queryByText("Pick one")).toBeNull();
     fireEvent.click(within(d).getByLabelText("Goes above a price"));
