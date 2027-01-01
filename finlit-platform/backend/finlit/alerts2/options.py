@@ -42,6 +42,7 @@ OPTIONS: Dict[str, Tuple[Any, str, Check]] = {
     "closing_message_at": ("15:45", "The day's closing message", lambda v: isinstance(v, str) and len(v) == 5 and v[2] == ":" and v[:2].isdigit() and v[3:].isdigit() and int(v[:2]) < 24 and int(v[3:]) < 60),
     "price_max_age_min": (15, "A price older than this is skipped in market hours", _num(1, 120)),
     "shareholding_days": (["01-25", "04-25", "07-25", "10-25"], "The days the shareholding message goes out (month-day)", _dates),
+    "news_day_at": ("19:00", "Company news, \"Once a day\": when the evening message goes", lambda v: isinstance(v, str) and len(v) == 5 and v[2] == ":" and v[:2].isdigit() and v[3:].isdigit() and 15 < int(v[:2]) < 24 and int(v[3:]) < 60),
     "promoter_news_pct": (1, "Promoter sale or pledge counts as news from this share of the company, in percentage points", _num(0, 100)),
     "news_review": (True, "A team member approves each news item before it is sent", lambda v: isinstance(v, bool)),
     "whatsapp_sending": (True, "WhatsApp sending: off stops every message at once", lambda v: isinstance(v, bool)),

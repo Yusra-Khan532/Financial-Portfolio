@@ -2,6 +2,7 @@
 
   market    every 5 minutes in market hours: price, volume, circuit and 52-week alerts
   evening   after the day's figures are in, and again in the morning for what the night worked out: averages, RSI, results, scores, owners, funds
+  news      every few minutes while there are new filings: company news for the review page, and what was approved to the members (news.py)
   hourly    every 10 minutes, 8 am to 10 pm: results dates and results, calls, corporate actions, shareholding, plans that end, the weekly and monthly messages
 
 Every run can be started twice, or stopped half way and started again: each alert is saved once (alert_events.dedupe_key). While the feature is open to
@@ -15,7 +16,7 @@ import time as clock
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 
-from . import auto, catalog, facts as figures, fire, options
+from . import auto, catalog, facts as figures, fire, news, options
 from .flag import MEMBER_SQL, anyone
 from .text import IST
 
@@ -167,7 +168,7 @@ async def hourly_due(store: Any) -> bool:
 
 # ------------------------------------------------------------------------------------------------------------------ the command
 
-async def run(store: Any, settings: Any, what: str, days: int = 30, sample: bool = False) -> int:
+async def run(store: Any, settings: Any, what: str, days: int = 30, sample: bool = False, max_minutes: float = 4.0) -> int:
     now, t0 = datetime.now(timezone.utc), clock.perf_counter()
     if what == "trial":
         from . import trial
@@ -179,6 +180,6 @@ async def run(store: Any, settings: Any, what: str, days: int = 30, sample: bool
         async with DhanClient(settings, store.redis) as dc:
             out = await market(store, now, dc, teller(store, settings))
     else:
-        out = await {"evening": evening, "hourly": hourly}[what](store, now)
+        out = await {"evening": evening, "hourly": hourly, "news": lambda s, t: news.run(s, t, max_minutes=max_minutes)}[what](store, now)
     print(json.dumps({"run": what, **out, "seconds": round(clock.perf_counter() - t0, 1)}, default=str))
     return 1 if out.get("status") == "failed" else 0

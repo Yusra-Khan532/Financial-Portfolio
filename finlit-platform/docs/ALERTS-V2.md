@@ -30,6 +30,7 @@ whether it may fire and saves it (`fire.py`). The order never changes: saved in 
 | `market` | every 5 minutes, 9:15 to 15:45 on trading days | price, volume, circuit, 52-week |
 | `evening` | 20:15, and again in the morning for what the night worked out | averages, RSI, results, scores, owners, funds, the Prism change |
 | `hourly` | every 10 minutes, 8:00 to 22:00 | results dates, results, calls, corporate actions, shareholding, plans that end, the weekly and the monthly message |
+| `news --max-minutes 4` | every 5 minutes while a filing is new, a file is unread or approved news is unsent | company news (below) |
 | `trial --days 30 [--sample]` | by hand | what would have fired on the last trading days, by member and week; everything is undone at the end |
 
 * A price older than 15 minutes, or without its time, is not used. When more than half of the names have no fresh price, the team gets one mail that day.
@@ -38,6 +39,27 @@ whether it may fire and saves it (`fire.py`). The order never changes: saved in 
 * Trading days come from `finedge_capture.exchange_holidays()`: **the 2027 holidays must be added there** (or in `FINEDGE_CAPTURE_HOLIDAYS`). On a holiday that
   is not listed nothing wrong is sent: no price is of that day.
 * Members above their plan's number of alerts keep their oldest ones running; the others wait and nothing is deleted.
+
+## Company news
+
+The filings come from FinLit's own feed (`feed_items`). `alerts2/newssort.py` puts each into one of the 10 kinds, the review list ("not sure") or "left out", by
+fixed rules; no AI. `alerts2/news.py` then
+
+1. reads the file when the line does not say enough (PDF up to 4 MB, 4 pages, 20 files a run, one polite request at a time, 3 tries 40 minutes apart);
+2. measures the kinds that count only when large: an order against last year's sales (5%), a deal against the market value (5%), a tax action against the profit
+   (5%). Below it: left out. Size or yearly figure missing: review list, with the reason. Nothing is estimated and no foreign currency is converted;
+3. joins the same news from NSE and BSE (same company and kind within 24 hours);
+4. waits for the team, then sends once to every follower. "Once a day" members get one message at 19:00.
+
+Promoter sales and pledges come from the insider trades FinLit already stores (1 percentage point and more), once for each trade.
+
+**Review page: `/admin/alerts-news`** (administrators with the authenticator code; nothing links to it). Headline and kind can be changed; a headline that reads
+like advice, or has "Ltd", is refused. News more than 4 days old is not sent. The page counts the share of wrong ones: when it stays below 1 in 20 the setting
+`news_review` can be turned off there; "not sure" still waits for a person. The same page holds the settings and the members who may look before the feature opens.
+It works while the switch is off, so that a tester can be named.
+
+Limits: in market hours the feed is filled every 30 minutes, so an alert cannot be earlier than that; companies listed only on BSE are in the feed in part; a scanned
+or zipped file goes to the review list. Filings older than 120 days leave `company_news_filings`; `company_news` stays.
 
 ### Left out, because FinLit does not have the figure
 

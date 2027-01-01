@@ -147,21 +147,34 @@ CREATE TABLE IF NOT EXISTS company_news (                      -- one row for on
     symbol       text        NOT NULL,
     isin         text,
     kind         text        NOT NULL,                         -- one of the 10 kinds, or not_sure
+    guess        text        NOT NULL DEFAULT '',              -- the kind it may be: the same news on two exchanges is matched on it
     headline     text        NOT NULL,
     size_value   numeric(18, 2),
     size_percent numeric(8, 2),
     size_basis   text,                                         -- sales, profit, market_value or company
     filed_at     timestamptz NOT NULL,
+    filed_exact  boolean     NOT NULL DEFAULT true,            -- false: the exchange's time is not known, filed_at is when FinLit first had it
     sources      jsonb       NOT NULL DEFAULT '[]',            -- [{id, title, link, source}]: the filings it was read from
     why          text,                                         -- why it is in the review list (the size could not be read, ...)
     review       text        NOT NULL DEFAULT 'waiting' CHECK (review IN ('waiting', 'approved', 'rejected')),
+    changed      boolean     NOT NULL DEFAULT false,           -- the team member changed the kind or the words before approving
     reviewed_by  text,
     reviewed_at  timestamptz,
     sent_at      timestamptz,
     created_at   timestamptz NOT NULL DEFAULT now()
 );
-CREATE INDEX IF NOT EXISTS company_news_match ON company_news (symbol, kind, filed_at);
+CREATE INDEX IF NOT EXISTS company_news_match ON company_news (symbol, guess, filed_at);
 CREATE INDEX IF NOT EXISTS company_news_review ON company_news (review, filed_at DESC);
+
+CREATE TABLE IF NOT EXISTS company_news_filings (              -- each filing is sorted once; kept 120 days for the counts on the review page
+    feed_id   bigint      PRIMARY KEY,
+    sorted    text        NOT NULL,                            -- a kind, left_out, not_sure, or to_read (the file itself still has to be read)
+    why       text,
+    tries     smallint    NOT NULL DEFAULT 0,
+    next_try  timestamptz,
+    sorted_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS company_news_to_read ON company_news_filings (feed_id) WHERE sorted = 'to_read';
 
 CREATE TABLE IF NOT EXISTS community_posts (
     id         bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -186,7 +199,7 @@ DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'finlit_api') THEN
         GRANT SELECT, INSERT, UPDATE, DELETE ON alert_rules, alert_rule_state, alert_automatic, alert_settings, whatsapp_contacts, alert_events, alert_messages,
-            alert_message_events, alert_weekly, company_news, community_posts, alert_options TO finlit_api;
+            alert_message_events, alert_weekly, company_news, company_news_filings, community_posts, alert_options TO finlit_api;
         GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO finlit_api;
     END IF;
 END $$;

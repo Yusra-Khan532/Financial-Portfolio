@@ -136,6 +136,7 @@ const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => (
 const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
 const AdminLogin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.AdminLogin })));
+const NewsReviewPage = lazy(() => import("./alerts2/NewsReview").then((m) => ({ default: m.NewsReviewPage })));
 const FeedbackInbox = lazy(() => import("./pages/FeedbackInbox").then((m) => ({ default: m.FeedbackInbox })));
 
 const Fallback = () => <PageLoading label="Loading the page" route />;
@@ -318,6 +319,7 @@ export default function App() {
           <Route path="admin" element={<Admin />} />
           <Route path="admin/login" element={<AdminLogin />} />
           <Route path="admin/feedback" element={<FeedbackInbox />} />
+          <Route path="admin/alerts-news" element={<NewsReviewPage />} />   {/* task #958: the team approves company news before it is sent */}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -215,3 +215,16 @@
 }
 @media (max-width: 374px) { .al2-c2, .al2-c3 { grid-column: 1 / -1; padding-left: 35px; } .al2-c3 { grid-row: 3; } .al2-fnd { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .al2-sk :is(i, b) { animation: none; } }
+
+/* the team's two pages (/admin/alerts-news, /admin/community) */
+.al2-team-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
+.al2-team-form label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:600}
+.al2-team :is(input,select,textarea){width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--s1);color:var(--text);font:inherit}
+.al2-team-src,.al2-team-list{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.al2-team-list li{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:6px;padding:10px 0;border-top:1px solid var(--border)}
+.al2-team .pfi-bar .seg{flex-wrap:wrap;max-width:100%}
+.al2-team-set{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.al2-team-set input{flex:1 1 220px;width:auto}
+.al2-team .pfi-sum table{min-width:0;table-layout:fixed}
+.al2-team .pfi-sum th{white-space:normal;text-align:left}
+.al2-team .pfi-sum :is(th,td).num{width:84px;text-align:right}

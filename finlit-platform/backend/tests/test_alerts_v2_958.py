@@ -338,7 +338,7 @@ async def test_the_migrations_can_be_undone_and_done_again(app):  # noqa: F811
     store_ = app.state.store
     undo = Path(catalog.__file__).with_name("undo.sql").read_text()
     async with store_.pool.acquire() as conn:
-        mine = {"alert_rules", "alert_rule_state", "alert_automatic", "alert_settings", "whatsapp_contacts", "alert_events", "alert_messages", "alert_message_events", "alert_weekly", "company_news",
+        mine = {"alert_rules", "alert_rule_state", "alert_automatic", "alert_settings", "whatsapp_contacts", "alert_events", "alert_messages", "alert_message_events", "alert_weekly", "company_news", "company_news_filings",
                 "community_posts", "alert_options", "alert_testers"}
         tables = {r[0] for r in await conn.fetch("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")}
         assert mine <= tables
