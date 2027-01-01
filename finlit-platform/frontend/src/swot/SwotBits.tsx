@@ -9,7 +9,7 @@ import { QUAD_ONE, dayText, pageOf, readGoal, useSwot, type Point, type SwotKind
 import { QUAD_ICON, Sentence, useSwotAllowed, useSwotView } from "./AiSummaryCard";
 import "./swot.css";
 
-const PAGE: Record<SwotKind, string> = { mf: "/mf-portfolio", eq: "/holdings", combined: "/my-investments" };
+const PAGE: Record<SwotKind, string> = { mf: "/mf-portfolio", eq: "/holdings", combined: "/my-investments", etf: "/etf-portfolio" };
 
 /** The points of a summary about one fund (its code, alone or in a pair) or one stock. */
 export function linesFor(points: Record<string, Point[]>, own: { code?: number; symbol?: string }): Point[] {

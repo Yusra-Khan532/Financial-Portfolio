@@ -6,7 +6,8 @@
                                       accounts are written back to etf_holdings, so every figure on the page keeps working
 
 Sales are matched to buys first in, first out within each account, exactly as the page does (lib/ledger.ts): buys and sales in date order, buys first on
-the same date, a row without a date last in the order it was added; a sale larger than what was held then is left out. Pure sums; charges, taxes and
+the same date; a buy without a date counts as held before every sale and is used last, a sale without a date comes last (task #929); a sale larger than
+what was held then is left out. Pure sums; charges, taxes and
 dividends are not included. Every query filters on the member's id. Information only, not investment advice.
 """
 
@@ -59,6 +60,12 @@ def pf_set(pf: Optional[str]) -> Optional[frozenset]:
     return None if not pf or pf == "all" else frozenset(pf.split(","))
 
 
+def walk_order(t: Tuple[int, Dict[str, Any]]) -> Tuple[Any, ...]:
+    """The order buys and sales are walked in: buys without a date first (held before every sale), then by date, buys first on the same date (task #929)."""
+    buy = t[1]["side"] == "buy"
+    return (0 if buy and not t[1]["date"] else 1, t[1]["date"] or dt.date.max, 0 if buy else 1, t[0])
+
+
 def open_units(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> Dict[str, Decimal]:
     """The units still held of each ETF, first in, first out within each account; pf None adds every account. A sale larger than what was held is ignored."""
     out: Dict[str, Decimal] = {}
@@ -69,9 +76,8 @@ def open_units(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> Dict[str
             continue
         groups.setdefault((l["symbol"], l["pf"]), []).append((i, l))
     for (sym, _p), rows in groups.items():
-        key = lambda t: (t[1]["date"] or dt.date.max, 0 if t[1]["side"] == "buy" else 1, t[0])   # noqa: E731
         held = Decimal(0)
-        for _i, l in sorted(rows, key=key):
+        for _i, l in sorted(rows, key=walk_order):
             q = Decimal(l["qty"])
             if l["side"] == "buy":
                 held += q
@@ -91,12 +97,12 @@ def open_cost(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> Dict[str,
             continue
         groups.setdefault((l["symbol"], l["pf"]), []).append((i, l))
     for (sym, _p), rows in groups.items():
-        key = lambda t: (t[1]["date"] or dt.date.max, 0 if t[1]["side"] == "buy" else 1, t[0])   # noqa: E731
-        live: List[List[Any]] = []          # [units left, price]
-        for _i, l in sorted(rows, key=key):
+        live: List[List[Any]] = []          # [units left, price, date]
+        for _i, l in sorted(rows, key=walk_order):
             q = Decimal(l["qty"])
             if l["side"] == "buy":
-                live.append([q, l["price"]])
+                at = len(live) if l["date"] is None else next((i for i, b in enumerate(live) if b[2] is None), len(live))
+                live.insert(at, [q, l["price"], l["date"]])          # dated buys are used first, those without a date last
                 continue
             if q > sum((b[0] for b in live), Decimal(0)) + EPS:
                 continue
@@ -107,7 +113,7 @@ def open_cost(lots: List[Dict[str, Any]], pf: Optional[str] = None) -> Dict[str,
                 if live[0][0] <= EPS:
                     live.pop(0)
         cost: Optional[Decimal] = Decimal(0)
-        for u, p in live:
+        for u, p, _d in live:
             cost = None if cost is None or p is None else cost + u * Decimal(p)
         prev = out.get(sym, Decimal(0))
         out[sym] = None if prev is None or cost is None else prev + cost
