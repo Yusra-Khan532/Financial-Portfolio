@@ -703,7 +703,7 @@ METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
         ("/glossary", "Glossary", "Term cards with a How FinLit measures it line where FinLit works a figure out in its own way."),
     )),
 )
-PRISM_NOTE = ("FinLit Prism, the company score, is not explained here: its report shows every input it used and every result it reached, while its weights, "
+PRISM_NOTE = ("FinLit Prism, the company score, is not explained here: its report shows the main inputs it used and the result for each part, while its weights, "
               "industry ranges and rules are not published.")
 GOLD_TOOL = "The calculator needs the Gold plan; its method is open to every visitor."
 

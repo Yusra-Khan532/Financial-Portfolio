@@ -22,7 +22,7 @@
         { "heading": "How figures, scores and labels are made", "lines": [
           "Figures are taken from company filings, the exchanges, AMFI, the fund houses and official releases, through the sources on the Data sources page.",
           "Scores, labels and readings are worked out by fixed rules in FinLit's software, the same rules for every company or fund. They are not reviewed one by one by an analyst, and they can be wrong or out of date.",
-          "FinLit Prism reads four parts of a company's financial health against its industry group. A company with too few inputs is marked Provisional or Not rated instead of being given a full score. The report shows the inputs it used; the weights and rules are not published.",
+          "FinLit Prism reads four parts of a company's financial health against its industry group. A company with too few inputs is marked Provisional or Not rated instead of being given a full score. The report shows the main inputs it used and the result for each part; the weights and rules are not published.",
           "The Methodology page links to the pages that explain how the scores, labels and readings are worked out; FinLit Prism's method is the one not published."
         ] },
         { "heading": "How figures are checked", "lines": [

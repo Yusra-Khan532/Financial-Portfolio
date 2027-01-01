@@ -81,8 +81,8 @@ class Page:
 
 
 PUBLIC: Dict[str, Page] = {
-    "": Page("FinLit Ventures: Indian Stock Research and Scores | FinLit", "FinLit Ventures: financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 score that shows its working.",
-             "Every listed Indian stock, scored and explained", "FinLit reads company filings and prices and describes each listed Indian company's financial health with a 0 to 100 score that shows its working. Free to start; information only, not investment advice."),
+    "": Page("FinLit Ventures: Indian Stock Research and Scores | FinLit", "FinLit Ventures: financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 score and the reasons behind it.",
+             "Every listed Indian stock, scored and explained", "FinLit reads company filings and prices and describes each listed Indian company's financial health with a 0 to 100 score and the reasons behind it. Free to start; information only, not investment advice."),
     "companies": Page("All Listed Indian Companies, A to Z | FinLit", "Browse every listed Indian company from A to Z with its sector, and open its financial statements, ratios, peers and ownership. Free to start.",
                       "Listed Indian companies, A to Z", "Every listed Indian company in one alphabetical directory. Pick a letter, then open a company to see its statements, ratios, growth, peers and ownership.", "Companies"),
     "research": Page("Stock Research: Company Reports for Indian Stocks | FinLit", "Browse research on listed Indian companies: statements, ratios, peers, ownership and a plain-English reading of each company's financial health.", "Stock research", "Company reports for listed Indian stocks, built from filings and prices.", "Research"),

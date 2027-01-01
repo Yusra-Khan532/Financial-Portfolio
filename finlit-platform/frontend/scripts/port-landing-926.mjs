@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import postcss from "postcss";
+import { plainArticles, plainPage } from "./landing-961.mjs";
 
 const FRONTEND = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const SRC = resolve(FRONTEND, "../docs/design/landing-926/source/index.html");
@@ -277,7 +278,7 @@ export function build() {
    Task #926: the redesigned landing page, Compare page and plans view. Every rule works only while one of these views is open (<html class="lp926">). */
 ${shared.css}
 `;
-  const files = { "landing.css": css, "page.html": shared.mark(page), "contact.html": shared.mark(contact), "articles.json": articles };
+  const files = { "landing.css": css, "page.html": plainPage(shared.mark(page)), "contact.html": shared.mark(contact), "articles.json": plainArticles(articles) };   // task #961
   for (const f of ["page.html", "contact.html", "articles.json"]) { const b = BRANDS.exec(files[f]); if (b) throw new Error(`${f} names a brand: ${b[0]}`); }
   return files;
 }
