@@ -174,5 +174,14 @@ def test_the_view_of_a_plan(eq, mf, shares, funds, want):
     assert build.view_of(eq, mf, shares, funds) == want
 
 
+def test_a_copy_of_the_first_shape_can_still_be_read():
+    """One stored sample per version (invented data): a later change of the report must still cut and show it."""
+    v = json.loads((Path(__file__).parent / "data" / "myreport_copy_v1.json").read_text())["views"]
+    assert set(v) == {"all", "eq"} and v["all"]["version"] == 1
+    plain = build.cut(json.loads(json.dumps(v["all"])), False)
+    assert "prism" in v["all"]["strong"] and "prism" not in plain["strong"] and plain["strong"]["line"]
+    assert copies.scores_of(v)["scores"]["spread"] == next(x["v"] for x in v["eq"]["full"]["scores"] if x["key"] == "spread")
+
+
 def test_the_price_day_of_a_copy_is_the_months_own():
     assert copies.month_end(date(2027, 1, 1)) == date(2027, 1, 31)               # a Sunday: the closes are of 29 January (price_day upto)

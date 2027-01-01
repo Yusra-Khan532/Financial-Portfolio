@@ -48,17 +48,17 @@ def month_end(month: date) -> date:
     return (month.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)
 
 
-def scores_of(a: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
-    """Every score of an answer by its name or code."""
+def scores_of(views: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """Every score of a copy by its name or code (the shares' view alone carries the portfolio score)."""
     out: Dict[str, Dict[str, Any]] = {"scores": {}, "rows": {}}
-    full, rows = a.get("full") or {}, (a.get("all") or {}).get("rows") or []
-    for x in full.get("scores") or []:
-        if x["key"] in ("portfolio", "strength", "spread", "funds"):
-            out["scores"][x["key"]] = x["v"]
-    for x in rows:
-        v = x.get("pr") if x["k"] == "Share" else x.get("sc")
-        if v is not None:
-            out["rows"][str(x.get("s") or x.get("c"))] = v
+    for a in views.values():
+        for x in (a.get("full") or {}).get("scores") or []:
+            if x["key"] in ("portfolio", "strength", "spread", "funds"):
+                out["scores"][x["key"]] = x["v"]
+        for x in (a.get("all") or {}).get("rows") or []:
+            v = x.get("pr") if x["k"] == "Share" else x.get("sc")
+            if v is not None:
+                out["rows"][str(x.get("s") or x.get("c"))] = v
     return out
 
 
@@ -124,7 +124,7 @@ async def make(app, user_id: str, plan: str, month: date) -> Optional[Dict[str, 
     body = gzip.compress(json.dumps({"views": views}, separators=(",", ":"), ensure_ascii=False, default=float).encode(), 9)
     async with app.state.store.pool.acquire() as conn:
         new = await conn.fetchval("INSERT INTO report_copies (user_id, month, as_of, plan, scores, body, version) VALUES ($1,$2,$3::jsonb,$4,$5::jsonb,$6,$7) "
-                                  "ON CONFLICT (user_id, month) DO NOTHING RETURNING 1", user_id, month, json.dumps(as_of), plan, json.dumps(scores_of(first)), body, build.VERSION)
+                                  "ON CONFLICT (user_id, month) DO NOTHING RETURNING 1", user_id, month, json.dumps(as_of), plan, json.dumps(scores_of(views)), body, build.VERSION)
     return {"asOf": max((v for k, v in as_of.items() if k != "files" and v), default=None), "bytes": len(body), "new": bool(new)}
 
 
