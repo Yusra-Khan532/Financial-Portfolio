@@ -206,7 +206,9 @@ TER_MIN_REAL = 0.01    # a TER below this is a placeholder zero (Kind C)
 FROZEN_VOL = 0.01      # VOL_M below this (pp) means a stale or frozen NAV
 DOWN_FLOOR = -0.05     # down-capture denominator: never smaller in size than 0.05 pp
 RISK_FREE = 6.0        # percent a year, the assumption the head-to-head page already uses
-TER_MAX_AGE_DAYS = 45
+# Task #961, fix 7: 45 days until 1 Jan 2027. AMFI's file of early November then passed the limit for almost every fund in one week, the yearly cost stopped
+# counting, and the Cost part of a low-cost fund rested on its exit load alone. The last filed ratio, which the page shows with its date, now counts for half a year.
+TER_MAX_AGE_DAYS = 183
 MIN_PEERS = 8
 MIN_PEERS_FAMILY = 3
 MIN_GROUP_VALUES = 8   # funds with an actual value needed before a group value is a median (else 50)

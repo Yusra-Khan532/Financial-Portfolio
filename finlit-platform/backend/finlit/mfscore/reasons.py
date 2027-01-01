@@ -6,7 +6,7 @@ from __future__ import annotations
 import json
 import os
 from functools import lru_cache
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .model import Res, Score
 from .toolkit import is_missing
@@ -142,3 +142,52 @@ def _zero_text(r: Res) -> str:
     if r.id == "CALMAR":
         return "Its 3-year return was zero or negative, so return against its biggest fall scores 0."
     return "This measure scores 0 because the fund's return was zero or negative."
+
+
+# Task #961, fix 7: one line under a weak Cost part, with this fund's own reason. It names the cause and never how much anything counts.
+def _load_phrase(m: Dict[str, Any]) -> str:
+    days = m.get("peer")
+    if not days:
+        return f"{m['own']:g}%"
+    d = int(days)
+    for unit, n in (("year", 365), ("month", 30)):
+        if d >= n and d % n == 0:
+            k = d // n
+            return f"up to {m['own']:g}% if sold within {'a ' + unit if k == 1 else f'{k} {unit}s'}"
+    return f"up to {m['own']:g}% if sold within {d} days"
+
+
+def cost_note(metrics: Optional[Sequence[Dict[str, Any]]], cost: Optional[float], plan: Optional[str]) -> Optional[str]:
+    """Why the Cost part is Weak, from the stored measures of this fund; None when it is not Weak. `metrics` are the rows of a stored breakdown."""
+    from .scorehist import part_word
+    if cost is None or part_word(cost) != "Weak":
+        return None
+    by = {m["id"]: m for m in metrics or [] if m.get("pillar") == "cost" and m.get("state") != "N"}
+    kind = f"{plan} plans" if plan in ("Direct", "Regular") else "funds"
+    vs, own, fee, load = (by.get(k) for k in ("TER_VS_PEER", "TER_ABS", "FEE_SHARE", "EXIT_LOAD"))
+    causes: List[Tuple[float, str]] = []
+
+    def lost(m: Dict[str, Any]) -> float:
+        return float(m.get("weight") or 0) * (100.0 - float(m.get("points") or 0))
+    first = ""
+    if vs and vs["state"] == "A" and vs.get("own") is not None and vs.get("peer"):
+        side = "below" if fmt("pct2", vs["own"]) != fmt("pct2", vs["peer"]) and vs["own"] < vs["peer"] else "above" if vs["own"] > vs["peer"] else "level with"
+        first = f"The yearly cost of {fmt('pct2', vs['own'])} is {side} the median of similar {kind} ({fmt('pct2', vs['peer'])})."
+        if side == "above":
+            causes.append((lost(vs), ""))
+    elif (vs or own or fee or {}).get("state") == "F":
+        why = str((vs if vs and vs["state"] == "F" else own if own and own["state"] == "F" else fee or {}).get("why") or "")
+        first = {"ter_stale": "The yearly cost is not counted, because the expense ratio on file was too old to use when the score was worked out.",
+                 "ter_missing": "The yearly cost is not counted, because no expense ratio is on file for this plan."}.get(
+                     why, "The yearly cost is not compared, because there is no usable figure to compare it with.")
+    if load and load["state"] == "A" and load.get("own"):
+        causes.append((lost(load), f"The exit load ({_load_phrase(load)}) pulls this part down."))
+    if own and own["state"] == "A" and own.get("own") is not None:
+        causes.append((lost(own), f"{fmt('pct2', own['own'])} a year is {'still ' if 'below' in first else ''}on the higher side for {kind} of this kind of fund."))
+    if fee and fee["state"] == "Z":
+        causes.append((lost(fee), "The fund lost money over three years, so its yearly cost came on top of a loss."))
+    elif fee and fee["state"] == "A" and fee.get("value") is not None:
+        causes.append((lost(fee), f"Costs took {fmt('pct0', fee['value'])} of its return before costs."))
+    causes.sort(key=lambda x: -x[0])
+    said = [t for w, t in causes if w > 0 and w >= causes[0][0] / 2][:2]
+    return " ".join(x for x in [first, *said] if x) or None

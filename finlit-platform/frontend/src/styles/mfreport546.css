@@ -213,6 +213,7 @@
 .msr .msr-q .msr-track { margin: 8px 0; }
 .msr .msr-qf { display: flex; justify-content: space-between; gap: 8px; align-items: center; font-size: var(--fs-12); color: var(--msr-t2); flex-wrap: wrap; }
 .msr .msr-q p { font-size: var(--fs-12); color: var(--msr-t3); margin-top: 8px; }
+.msr .msr-q p.msr-why961 { color: var(--msr-t2); }   /* task #961, fix 7: why a weak Cost part is weak */
 .msr .msr-track { display: block; height: 7px; background: var(--msr-line); border-radius: var(--ui-r-pill); overflow: hidden; }
 .msr .msr-track i { display: block; height: 100%; border-radius: var(--ui-r-pill); background: var(--msr-mint); }
 .msr .msr-track i.hi { background: var(--msr-pos); } .msr .msr-track i.mid { background: var(--msr-warn); } .msr .msr-track i.lo { background: var(--msr-weak); }

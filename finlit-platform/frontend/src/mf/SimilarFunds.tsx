@@ -8,7 +8,7 @@ import { Icon } from "../lib/icons";
 import type { ApiError } from "../lib/api";
 import { amcLogo, type Quotes } from "../lib/globalSearch";
 import { dateIN } from "../lib/format";
-import { compareUrl, navFull, navText, type FundDetail } from "../lib/mf";
+import { PLAN_SCORE_NOTE, compareUrl, navFull, navText, type FundDetail } from "../lib/mf";
 import { TOP_N, basisText, noPeersText, pickTop, useSimilar, type SimItem } from "../lib/mfSimilar";
 import { Logo } from "../components/search/parts";
 import { AMC_LOGOS } from "../components/CoLogo";
@@ -79,7 +79,7 @@ export function SimilarFunds({ d }: { d: FundDetail }) {
         : <p className="muted fsim-empty">{s.failed ? "Other plans and similar funds could not be loaded right now." : "This fund has no other plan or option on file, and no comparable fund was found."}</p>}
       {noDiff && <p className="faint fsim-note">{noPeersText(s.data!.basis)}</p>}
       {s.failed && <p className="faint fsim-note">Funds from other fund houses could not be loaded right now. <button type="button" className="mf-linkbtn" onClick={s.retry}>Try again</button></p>}
-      {rows.some((r) => r.kind === "plan") && <p className="faint mf-fine">Plans of one fund hold the same investments but charge different costs, so their NAVs and returns differ. Compare Direct with Direct and Regular with Regular.</p>}
+      {rows.some((r) => r.kind === "plan") && <p className="faint mf-fine">Plans of one fund hold the same investments but charge different costs, so their NAVs and returns differ. {PLAN_SCORE_NOTE}</p>}
       <Link className="fsim-cta" to={`/funds/${d.code}/similar`}>
         <b>View all plans and similar funds <span aria-hidden="true">→</span></b>
         <small>See the complete list with filters (AMC, plan type, option and more).</small>

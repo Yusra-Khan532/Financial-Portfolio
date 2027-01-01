@@ -24,7 +24,7 @@ from ..auth.service import current
 from . import MODEL_VERSION
 from .dashboard import summarize
 from .groups import GROUP_NAMES
-from .reasons import texts
+from .reasons import cost_note, texts
 from .scorehist import part_scores, part_word, part_words
 from .sheets import PILLAR_NAMES, PILLARS, WEIGHTS
 
@@ -51,7 +51,7 @@ INHERITED_LABEL = "Growth option's score"
 INHERITED_WHY = "This option pays out or has no Growth NAV of its own, so it shows the score of the Growth option of the same fund and plan."
 # Each plan is scored against its own plan's peers, so a Regular plan can score higher than its own Direct plan (Parag Parikh Flexi Cap, 20 Nov 2026:
 # Regular 62.0, Direct 58.3). The model is unchanged; the lists and the score's tooltip say so.
-PLAN_NOTE = "Scores compare Direct plans with Direct plans and Regular with Regular."
+PLAN_NOTE = "Direct and Regular plans are each scored against their own group, so the two scores cannot be compared."   # task #961, fix 7: the brief's words
 
 
 LANDING_FUND = 122639   # task #239: Parag Parikh Flexi Cap Fund, Direct plan, Growth, the landing page's sample fund (MF_LANDING_FUND overrides; "off" shows none)
@@ -174,7 +174,7 @@ def payload(r: Dict[str, Any], *, inherited: Optional[Dict[str, Any]] = None) ->
         "family": b.get("family"), "nearIdentical": "NEAR_IDENTICAL" in (r["flags"] or []),
         "reasons": {"strengths": _plain_lines(reasons.get("strengths", [])), "watchouts": _plain_lines(reasons.get("watchouts", [])), "gaps": reasons.get("gaps", []),
                     "notApplicable": reasons.get("notApplicable", []), "substitutions": reasons.get("substitutions", [])},
-        "filled": {"n": n_f, "of": n_all}, "metrics": metrics if rated else [], "inherited": inherited, "planNote": PLAN_NOTE, "model": r["model"], "disclaimer": DISCLAIMER, "method": METHOD_URL,
+        "filled": {"n": n_f, "of": n_all}, "metrics": metrics if rated else [], "inherited": inherited, "planNote": PLAN_NOTE, "costNote": cost_note(b.get("metrics"), r["cost"] if rated else None, r["plan"]), "model": r["model"], "disclaimer": DISCLAIMER, "method": METHOD_URL,
     }
 
 

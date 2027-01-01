@@ -697,8 +697,8 @@ def assemble(period: str, ra, rb, sa: Tuple, sb: Tuple, cat: dict, facts_a: dict
     return {"period": period, "months": months, "from": _iso(start), "to": _iso(end), "pending": bool(cat.get("pending")),
             "funds": {"a": _fund_meta(ra, srca, notea, da), "b": _fund_meta(rb, srcb, noteb, db)},
             "why": {"a": ma["why"], "b": mb["why"]},
-            "planNote": (f"Fund A is on the {ra['plan']} plan and Fund B on the {rb['plan']} plan. Plans of one fund differ only by cost, so compare Direct with "
-                         f"Direct and Regular with Regular. The category average here is of the {plan} plan.") if plans_differ else None,
+            "planNote": (f"Fund A is on the {ra['plan']} plan and Fund B on the {rb['plan']} plan. Plans of one fund differ only by cost. Direct and Regular plans are each "
+                         f"scored against their own group, so the two scores cannot be compared. The category average here is of the {plan} plan.") if plans_differ else None,
             "category": category, "returns": returns, "risk": risk, "consistency": consistency, "costs": costs}
 
 

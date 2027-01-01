@@ -56,7 +56,7 @@ def sharpe_of(r3y: Optional[float], vol: Optional[float], group: str) -> Optiona
 
 
 def ter_state(f: FundIn, run_date: date) -> Tuple[bool, Optional[str]]:
-    """(usable, cause). A TER is missing, a placeholder zero (below 0.01: Kind C) or older than 45 days (stale)."""
+    """(usable, cause). A TER is missing, a placeholder zero (below 0.01: Kind C) or older than TER_MAX_AGE_DAYS (stale)."""
     if is_missing(f.ter):
         return False, "ter_missing"
     if f.ter < TER_MIN_REAL:
