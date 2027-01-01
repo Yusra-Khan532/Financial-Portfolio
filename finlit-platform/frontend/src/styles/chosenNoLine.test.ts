@@ -10,6 +10,7 @@ const CHOSEN = /\.(on|is-on|active|is-active|cur|is-cur|current|is-here|sel)(?![
 const LINE = /inset 0 -[1-9][\d.]*(px)? 0|border-bottom(-color|-width)?\s*:(?!\s*(0|none|transparent))/;
 // not a tab or a menu name: rows and headings of tables and lists, the small arrow that points from a chosen card to its panel, and the sheets of old pages whose tab already has a fill
 const NOT_A_TAB = [/\b(tr|tbody|td|th)\b/, /^\.(ptk-vc|eqx-tile|mi7-tile)\.on::after$/, /^\.d715 \.d7-[tgm]c\.on::after$/, /^\.lq-g\.on>\.lq-gh$/, /^\.mhbar\.on$/, /^\.sb-c\.on$/,
+  /^#pf-layer\) \.pn \.sc\.on$/,   // the approved pack's own sheet, kept as it came: portfolio-pages-site.css switches it off (tested below)
   /^(\.olv )?\.ol-tabs button\.on$/, /^\.mp-cat-tabs button\.on$/];   // the last two are not on any page now
 
 const found = (css: string) => [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{};]+)\{([^{}]*)\}/g)]
@@ -22,6 +23,12 @@ describe("a chosen menu name or tab has a fill, not a line under it", () => {
   it("no sheet of the site draws one", () => {
     expect(sheets.length).toBeGreaterThan(100);
     expect(sheets.flatMap((f) => found(readFileSync(join(SRC, f), "utf8")).map((s) => `${f}: ${s}`))).toEqual([]);
+  });
+  it("the portfolio pages switch off the lines the approved preview draws on a chosen card and tab", () => {
+    const css = readFileSync(join(SRC, "portfolioPages/portfolio-pages-site.css"), "utf8"), PF = ":is(#content.pf-pages, #pf-layer) ";
+    for (const r of ['.pn .sc.on { box-shadow: none; }', '.ptb[aria-expanded="true"]::after { content: none; }', '.pn.op .ptb[aria-expanded="true"] { background: color-mix(']) expect(css).toContain(PF + r);
+    const page = readFileSync(join(SRC, "portfolioPages/PortfolioPages.tsx"), "utf8");
+    expect(page.indexOf('"./portfolio-pages-site.css"')).toBeGreaterThan(page.indexOf('"./portfolio-pages.css"'));   // read after it, so it wins
   });
   it("the header's current page is filled, in the menu bar and in its menus", () => {
     const css = readFileSync(join(SRC, "styles/flh.css"), "utf8");
