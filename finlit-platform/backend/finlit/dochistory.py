@@ -175,6 +175,13 @@ def wanted(today: date) -> Tuple[List[Tuple[int, int]], List[int]]:
     return qs, [fy_now - 1 - i for i in range(ANNUAL_YEARS)]
 
 
+def just_ended(today: date) -> Tuple[int, int]:
+    """The last quarter that ended before `today`. In a quarter's first two days `wanted` does not hold it yet (its calls cannot have been held), but a
+    deck or a transcript filed on those days is dated to it (period_of) and must not be dropped: the feed is read once (found on 1 Jan 2027's clock)."""
+    from .earnings import transcripts as T
+    return T.quarter_for_call(today)
+
+
 def candidate(symbol: str, category: Optional[str], title: str, link: str, filed: Optional[date], source: str, today: date,
               feed_kind: Optional[str] = None, period: Optional[Tuple[int, int]] = None) -> Optional[Dict[str, Any]]:
     """One filing -> a history row, or None when it is not one of the kinds, has no date, or is outside the 8 quarters (the 2 annual reports)."""
@@ -186,7 +193,7 @@ def candidate(symbol: str, category: Optional[str], title: str, link: str, filed
         return None
     fy, q = period or period_of(kind, title, filed)
     quarters, years = wanted(today)
-    if (kind == "Annual report" and fy not in years) or (kind != "Annual report" and (fy, q) not in quarters):
+    if (kind == "Annual report" and fy not in years) or (kind != "Annual report" and (fy, q) not in quarters and (fy, q) != just_ended(today)):
         return None
     return {"link": link, "symbol": symbol.upper(), "kind": kind, "title": (title or "")[:300], "filed": filed, "fy": fy, "quarter": q, "source": source}
 
