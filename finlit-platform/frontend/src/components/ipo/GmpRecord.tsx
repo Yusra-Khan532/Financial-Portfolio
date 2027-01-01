@@ -15,6 +15,7 @@ import { ChartZoom } from "../ChartZoom";
 import "../../styles/ipo-gmp.css";
 import { afterDot, capFirst } from "../../lib/dots";
 import { Icon } from "../../lib/icons";
+import { ReadDrhp } from "./ReadDrhp";
 
 const CAL = <Icon name="calendar" size={16} />;
 export type GView = "range" | "dots" | "table";
@@ -141,12 +142,13 @@ function GTable({ items, shown, more }: { items: GmpPoint[]; shown: number; more
   const from = useFrom();
   return <>
     <div className="ipo-gmp-tw p4-gtw"><table className="ipo-gmp-t p4-gt"><caption className="sr-only">Listed issues: what the GMP said, the listing price against the issue price and the gap</caption>
-      <thead><tr><th scope="col">Issue</th><th scope="col">Listed</th><th scope="col" className="r">GMP said</th><th scope="col" className="r">Listed vs issue</th><th scope="col" className="r">Gap</th><th scope="col" className="r">Subscribed</th><th scope="col">Result</th></tr></thead>
+      <thead><tr><th scope="col">Issue</th><th scope="col">Listed</th><th scope="col" className="r">GMP said</th><th scope="col" className="r">Listed vs issue</th><th scope="col" className="r">Gap</th><th scope="col" className="r">Subscribed</th><th scope="col">Result</th><th scope="col">Offer document</th></tr></thead>
       <tbody>{items.slice(0, shown).map((e) => { const c = gCat(e); return (
         <tr key={e.url}><th scope="row"><Link to={`/ipo/${e.id}`} state={from}>{e.name}</Link><small>{e.board === "sme" ? "SME" : "Mainboard"}</small></th><td>{day(e.listingDate)}</td>
           <td className="r">{pct(e.gmpPct)}</td><td className={"r " + tone(e.listingPct)}>{pct(e.listingPct)}</td><td className="r">{pts(e.listingPct - e.gmpPct)}</td>
           <td className="r">{e.subscription != null ? nf(e.subscription, 2) + "x" : MINUS}</td>
-          <td><span className={"p4-gv-t g-" + c}>{GV[c]}</span>{isCap(e) && c !== "cap" ? <small>opened at the +90% cap</small> : null}</td></tr>); })}</tbody></table></div>
+          <td><span className={"p4-gv-t g-" + c}>{GV[c]}</span>{isCap(e) && c !== "cap" ? <small>opened at the +90% cap</small> : null}</td>
+          <td><ReadDrhp cell id={e.id} name={e.name} /></td></tr>); })}</tbody></table></div>
     {items.length > shown && <div className="ia-more"><button type="button" className="ia-btn" onClick={more}>Show {nf(Math.min(50, items.length - shown), 0)} more</button><span className="muted">Showing {nf(shown, 0)} of {nf(items.length, 0)}</span></div>}
   </>;
 }

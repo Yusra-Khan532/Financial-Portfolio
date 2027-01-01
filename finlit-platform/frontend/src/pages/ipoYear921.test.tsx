@@ -13,7 +13,7 @@ const row = (id: number, name: string, openDate: string | null, listingDate: str
   ({ id, name, symbol: null, board: "sme", status: listingDate ? "listed" : "open", openDate, closeDate: openDate, listingDate, listingPct: 25, gmpPct: 10, ...more }) as IpoRow;
 const ROWS = [row(1, "Alpha Tools", "2025-12-30", "2026-01-05"), row(2, "Beta Foods", "2025-03-03", "2025-03-10", { board: "mainboard" }), row(3, "Gamma Steel", "2026-12-17", null, { closeDate: "2026-12-21" }),
   row(4, "Delta Labs", null, "2024-10-14"), row(5, "Epsilon Yarns", null, null, { status: "upcoming" }), ...Array.from({ length: 12 }, (_, i) => row(20 + i, `Zeta ${i}`, "2025-06-02", "2025-06-09"))];
-const get = vi.fn(async (_: string): Promise<unknown> => ({ items: ROWS }));
+const get = vi.fn(async (p: string): Promise<unknown> => (p === "/api/ipo-docs" ? { docs: {}, notPublic: [] } : { items: ROWS }));
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), apiGet: (p: string) => get(p) }));
 import { IpoYearPage } from "./IpoYear";
 import { IpoYears } from "../ipoDashboard/IpoYears";

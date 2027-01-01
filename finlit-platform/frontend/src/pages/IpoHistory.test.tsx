@@ -27,6 +27,8 @@ const DATA: IpoHistory = {
   asOf: "2026-11-22", updatedAt: null, note: "",
   sources: { issue: { name: "FinEdge", url: "https://example.com", what: "" }, nse: { name: "NSE", url: null, what: "" }, prices: { name: "NSE", url: null, what: "" } },
 };
+// task #927: no offer document is held in these tests (the button has its own: components/ipo/ReadDrhp.test.tsx)
+vi.mock("../lib/ipoDocs", async (orig) => ({ ...(await orig<typeof import("../lib/ipoDocs")>()), useIpoDocIndex: () => ({ data: { docs: {}, notPublic: [] }, isError: false }) }));
 vi.mock("../lib/ipoHistory", async (orig) => ({ ...(await orig<typeof import("../lib/ipoHistory")>()), useIpoHistory: () => ({ data: DATA, isLoading: false, isError: false }) }));
 vi.mock("../lib/ipo", async (orig) => ({ ...(await orig<typeof import("../lib/ipo")>()), useGmpRecord: () => ({ data: undefined, isLoading: false, isError: false }) }));
 import { IpoAllView } from "./IpoHistory";
@@ -92,7 +94,7 @@ describe("All IPOs, compact layout (task #308)", () => {
 
   it("the table, its columns, the cards, Show more and the footnote stay", () => {
     const { container } = page();
-    expect([...container.querySelectorAll(".ia-t thead th")].map((t) => t.textContent?.replace(/[▲▼ ]+$/, ""))).toEqual(["Company", "Listed", "Issue price", "Issue size", "Subscribed", "GMP said", "At listing", "Day-1 close", "Since IPO"]);
+    expect([...container.querySelectorAll(".ia-t thead th")].map((t) => t.textContent?.replace(/[▲▼ ]+$/, ""))).toEqual(["Company", "Listed", "Issue price", "Issue size", "Subscribed", "GMP said", "At listing", "Day-1 close", "Since IPO", "Offer document"]);
     expect(container.querySelectorAll(".ia-t tbody tr").length).toBe(4);
     expect(container.querySelectorAll(".ia-cards li").length).toBe(4);
     expect(container.querySelector(".ia-foot")?.textContent).toMatch(/Describes the past; not a forecast or advice\./);

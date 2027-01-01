@@ -15,6 +15,7 @@ import { GMP_BOX, STATUS } from "./content";
 import { crore, daysBetween, fmtDate, fmtDay, gmpText, inr, initials, lotMaths, lots, money, nextEvent, pct, price, priceLabel, subsNote, subsWidth, times, type Detail } from "./model";
 import { I, Icon, Meter, Tile } from "./parts";
 import { Layer } from "./Compare";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 
 const SPLIT: [keyof NonNullable<Detail["split"]>, string][] = [["qib", "Qualified institutional buyers"], ["nii", "Non-institutional investors"], ["retail", "Retail investors"], ["employees", "Employees"], ["shareholders", "Shareholders"]];
 const statusOf = (s: Detail["status"]) => (s === "not_listed" ? { label: "Not listed", color: "var(--ipd-tx2)", tint: "var(--ipd-infoT)" } : STATUS[s]);
@@ -159,6 +160,7 @@ export function IpoDetails({ ipo: i, today, position, total, onPrev, onNext, onC
           {i.recordId ? <Link className="ipd-btn ipd-btn--p ipd-btn--sm" to={`/ipo/${i.recordId}`} state={from}>Full report →</Link>
             : <><button type="button" className="ipd-btn ipd-btn--p ipd-btn--sm" disabled aria-describedby="ipd-noreport">Full report →</button>
               <span className="ipd-muted-s ipd-foot-why" id="ipd-noreport">No full report yet: this issue is not in FinLit's IPO record.</span></>}
+          <ReadDrhp id={i.recordId} name={i.name} className="ipd-btn ipd-btn--sm" />
           <CalendarButton />
         </div>
       </aside>
