@@ -20,6 +20,7 @@ import { WordOfDayButton } from "../WordOfDay";
 import { AccountMenu } from "../nav/Account";
 import { useCloseOnSearch, useNavPosition } from "../nav/parts";
 import { useMenuIntent } from "../nav/useMenuIntent";
+import { useBarDown } from "../nav/useBarDown";
 import { HIcon } from "./icons";
 import { MenuBody, panelKeys, panelPlace } from "./Menus";
 import { loadPlans } from "./plansMenu";
@@ -134,6 +135,8 @@ export function SiteHeader({ onSearch }: { onSearch?: () => void }) {
   const intent = useMenuIntent();
   const [fold, setFold] = useState(false);
   const btns = useRef<Record<string, HTMLButtonElement | null>>({});
+  const bar = useRef<HTMLElement>(null);
+  useBarDown([bar], [pathname]);   // an open panel ends inside the window under the market strip too
   const member = !!user;
   // one menu at a time: while the side menu is on screen (components/AppShell: 861 px and wider, on the product pages), the header leaves its own out
   const { pos } = useNavPosition(), inShell = useInShell(), desk = useMedia("(min-width: 861px)");
@@ -174,7 +177,7 @@ export function SiteHeader({ onSearch }: { onSearch?: () => void }) {
   </>;
   const startFree = <Link to={DEMO ? "/login" : "/login?mode=signup"} className="flh-btn flh-free" aria-hidden={signIn ? undefined : true} tabIndex={signIn ? undefined : -1}>Start free</Link>;
   return (
-    <header className={"top flh" + (phone ? " is-phone" : "") + (side ? " is-side" : "") + (member ? "" : " is-out") + (pathname === "/" ? " is-land" : "") + (signIn ? "" : " is-wait")} onKeyDown={onKey}>
+    <header ref={bar} className={"top flh" + (phone ? " is-phone" : "") + (side ? " is-side" : "") + (member ? "" : " is-out") + (pathname === "/" ? " is-land" : "") + (signIn ? "" : " is-wait")} onKeyDown={onKey}>
       {phone ? <div className="flh-bar">
         <Logo phone />
         <div className="flh-tray">
