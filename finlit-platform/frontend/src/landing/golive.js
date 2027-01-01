@@ -60,7 +60,7 @@ var EX={a:1,t:0,open:R926};   /* task #926: on phones the approved page starts w
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
 /* 1 Jan 2027: the owner's new tour (50 s, both themes the same to the frame). Its sections start at 4, 12, 20, 25, 30, 36 and 41 s; FinLit Prism is the
    Prism card inside the company report's section. A part plays from 0.9 s after its start, past the change of page, and ends before the next one. */
-var REC={'Advanced stock screener':[12,19.9],'Company report':[4,10.9],'FinLit Prism':[5.6,10.9],'Sector Pulse':[20,24.9],'Sector Rotation':[25,29.2],'Mutual Fund Score':[40.3,43.9]};
+var REC={'Advanced stock screener':[12,19.9],'Company report':[4,10.9],'FinLit Prism':[5.6,10.9],'Sector Pulse':[20,24.9],'Sector Rotation':[25,29.2],'Equity portfolio':[36,40.2],'Mutual Fund Score':[40.3,43.9]};
 var CLIP=CLIPS;function recSlug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function lightPage(){return document.documentElement.getAttribute('data-theme')!=='dark'}
 function tourOf(){return R926&&lightPage()?{src:'/landing/finlit-tour-dark-720p.mp4'+MEDIA_V,p:'/landing/finlit-tour-dark-poster.webp'}:{src:TOUR,p:R926?'/landing/finlit-tour-light-poster.webp':G+'tour-poster.jpg'}}

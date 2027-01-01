@@ -1,6 +1,6 @@
 """What a visitor may open without an account (task #961, fix 4; the founders' decision B).
 
-One list in the database (open_access, migration 371) that a founder changes without a release: the companies whose full FinLit Prism report is open, and
+One list in the database (open_access, migration 372) that a founder changes without a release: the companies whose full FinLit Prism report is open, and
 whether Sector Pulse's all-sectors table is. Only those: a company on this list keeps the plan's locks on the rest of its company report, unlike the
 showcase company (SHOWCASE_SYMBOLS), which is open in full and always counted as open here.
 

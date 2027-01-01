@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Task #961, fixes 1, 5, 6 and 13: the page promises no more than the reports show, has no made-up score or return, and names the company in one way.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
@@ -10,6 +10,7 @@ import { showcaseView } from "../../lib/prismShowcase";
 import { RUN } from "../../../scripts/landing-961.mjs";
 import { LandingMarkup } from "./Landing926";
 import { SEED, fillFund, fillPrism } from "./liveScores";
+import { CLIPS } from "../goliveData.js";
 
 const FRONT = resolve(__dirname, "../../.."), read = (f: string) => readFileSync(join(FRONT, f), "utf8");
 const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? (f === "__fixtures__" ? [] : files(p)) : /\.(tsx?|js|json|html)$/.test(f) && !/\.test\./.test(f) ? [p] : []; });
@@ -55,6 +56,12 @@ describe("fix 5: real figures only", () => {
     expect(rg(0)).toEqual(rg(1));   // two downtrends wear one colour: the marks colour them, not the class
     for (const card of c.querySelectorAll(".cc-co")) { const [s, l] = card.querySelectorAll(".cc-two > span"); const m = (e: Element) => [e.className, e.getAttribute("data-rg"), e.querySelector("b")!.getAttribute("data-rg")]; expect(m(s)).toEqual(m(l)); }
     expect(c.querySelector("#prism .nx-al-b")!.textContent).toContain("Both pointing down");
+  });
+  it("no feature video shows a portfolio's gain: Equity portfolio plays the tour's part, All my investments has its new clip", () => {
+    expect(CLIPS["Equity portfolio"]).toBeUndefined();
+    expect(existsSync(resolve(process.cwd(), "public/landing/golive/clips/equity-portfolio.mp4"))).toBe(false);
+    const clip = readFileSync(resolve(process.cwd(), "public/landing/golive/clips/all-my-investments.mp4"));
+    expect(clip.length).toBe(251791);        // the clip watched frame by frame on 1 Jan 2027: watch a new one the same way, then change the number
   });
   it("a newer reading with an uptrend turns its colours back", () => {
     const c = page(), up = [...c.querySelectorAll("#prism .nx-t")[0].querySelectorAll("b, i, em")].map((e) => e.getAttribute("data-rg"));

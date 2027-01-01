@@ -63,7 +63,7 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     const CH = JSON.parse((js.match(/var CH=(\[\[[^;]+\]\]);/)?.[1] ?? "[]").replace(/'/g, '"')) as [string, number][];
     expect(CH.map((c) => c[1])).toEqual(starts);
     const REC = JSON.parse((js.match(/var REC=(\{[^;]+\});/)?.[1] ?? "{}").replace(/'/g, '"')) as Record<string, [number, number]>;
-    const page: Record<string, string> = { "Advanced stock screener": "Screener", "FinLit Prism": "Company report" };
+    const page: Record<string, string> = { "Advanced stock screener": "Screener", "FinLit Prism": "Company report", "Equity portfolio": "Portfolio" };
     for (const [tool, [s, e]] of Object.entries(REC)) {          // what plays (from 0.9 s after s, to e) lies inside that tool's own section
       const k = CH.findIndex((c) => c[0] === (page[tool] ?? tool)), end = starts[k + 1] ?? FILM;
       expect(k, tool).toBeGreaterThan(0); expect(s + 0.9, tool).toBeGreaterThan(starts[k]); expect(e, tool).toBeLessThan(end); expect(e - s - 0.9, tool).toBeGreaterThan(2);
