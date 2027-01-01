@@ -6,8 +6,8 @@ export type Look = "light" | "dark";
 /** The look of the video to play for the page's theme: the page's own. */
 export const tourLook = (site: Look): Look => site;
 
-/** The files for each look, in public/landing: the 42-second 1280x720 H.264 tour and its poster, the FinLit Prism report card in that theme.
- *  scripts/record-home-tour.mjs records the light tour and makes both posters. */
+/** The files for each look, in public/landing: the 50-second 1280x720 H.264 tour the owner supplied on 1 Jan 2027 (made from its 1080p original) and
+ *  its first picture as the poster. */
 export const TOUR_FILES: Record<Look, { video: string; poster: string }> = {
   light: { video: "finlit-tour-light-720p.mp4", poster: "finlit-tour-light-poster.webp" },
   dark: { video: "finlit-tour-dark-720p.mp4", poster: "finlit-tour-dark-poster.webp" },

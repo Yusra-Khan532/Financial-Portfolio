@@ -1,3 +1,5 @@
+// NOT the tour on the site since 1 Jan 2027: the owner supplied a new one (50 s, docs/tasks/598-landing-videos-checklist.md says how its files were made).
+// Running this writes over it, and the times CH and REC in src/landing/golive.js no longer match LEN below.
 // Records the landing page's product tour (task #310 part H; both themes since task #400, so the site's header and logo in it are the current ones):
 // frontend/public/landing/finlit-tour-light-720p.mp4 (THEME=light, the default) or finlit-tour-dark-720p.mp4 (THEME=dark), and the posters,
 // finlit-tour-light-poster.webp (the FinLit Prism report card) and finlit-tour-dark-poster.webp (the same card in the dark theme).

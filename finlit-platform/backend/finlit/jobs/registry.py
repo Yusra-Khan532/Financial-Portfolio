@@ -410,6 +410,11 @@ def _sunday(d: date) -> bool:
     return d.weekday() == 6
 
 
+def _first_five_days(d: date) -> bool:
+    """report-copies: the 1st of the month, and the days after it so that a missed morning is made up on the next."""
+    return d.day <= 5
+
+
 def _first_sunday_of_month(d: date) -> bool:
     return d.weekday() == 6 and d.day <= 7
 
@@ -1103,6 +1108,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "since their last brief about the companies they hold and follow (filings, results with their figures, insider and SAST trades), "
                  "the day's Indian policy releases, and a holding's measure that left its own range of the previous 8 quarters; one brief and one bell "
                  "item per member, each trend break its own bell item once; database only, by code; members who switched it off get none (finlit/brief/)"),
+        # task #957 (My investments report): the month-end copies. From the 1st of the month until every member has theirs: a run with nobody left asks one
+        # query and ends. It starts after the night's NAVs, ETF prices and ratings, and holds none of them back for longer than its own 15 minutes.
+        Job("report-copies", ("report-copies", "--max-minutes", "15"), priority=41, max_runtime_min=20, weight_mb=200, stall_min=15,
+            windows=(W("MORNING", 0.5),), day_rule=_first_five_days, min_gap_min=30, sla=Sla("hours", 24 * 28), prerequisites=("mf", "etf", "prism"),
+            resumable=True, catchup=True, max_attempts=3, owns=("report_copies",),
+            what="Month-end copies of My investments report (task #957): for each member with a portfolio plan and five holdings or more, the whole report as "
+                 "of the month's last trading day, kept once and never changed (report_copies), with one bell row unless the member switched it off; one "
+                 "member at a time, those done are skipped; database and Redis only, no outside request while a copy is made (finlit/myreport/copies.py)"),
         # task #826 (FinLit AI A9): official alternate data. Light and short: a live run (GST, FADA, AMFI's copy, UPI's check) took 30 s at 127 MB peak.
         Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=140, stall_min=8,
             windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,

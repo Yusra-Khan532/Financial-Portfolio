@@ -22,6 +22,7 @@ import type { Row } from "../../../lib/screener";
 import { MINUS, nf } from "../../../lib/format";
 import { Icon } from "../../../lib/icons";
 import { coOf } from "../../../lib/fdNames";
+import { MY_REPORT_PATH, useMyReport } from "../../../lib/myReport";
 import { prismWord5 } from "../../../lib/equityTop";
 import { FundScoreBadge } from "../../ScoreBadge";
 import { prismWordBand } from "../../../lib/scoreBands";
@@ -542,6 +543,7 @@ export function moneyNote(tab: MoneyTab, d: MoneyData): string {
 /** Section 01's body. `pick` gives the portfolio picker; `strip` is the Mutual funds tab's weekly checks; `onAll` opens the expanded table. */
 export function MoneyBody({ d, tab, onTab, compact, full = false, pick, onKinds, strip, onAll }: {
   d: MoneyData; tab: MoneyTab; onTab: (t: MoneyTab) => void; compact: boolean; full?: boolean; pick?: DashPick; onKinds?: () => void; strip?: ReactNode; onAll?: () => void }) {
+  const report = useMyReport();   // task #957
   const sel = pick ? pickSel(pick) : "all";
   const emptyTab = sel !== "all" && (tab === "eq" || tab === "mf" || tab === "etf") && d.counts[tab] === 0;
   useEffect(() => { if (emptyTab) onTab("all"); }, [emptyTab, onTab]);   // a picked portfolio with none of that kind goes back to All
@@ -561,7 +563,7 @@ export function MoneyBody({ d, tab, onTab, compact, full = false, pick, onKinds,
       {tab !== "watch" && !full && <>
         <Signals d={d} />
         {!compact && <Movers d={d} pickName={pickName === "All portfolios" ? null : pickName} />}
-        <div className="fd-links"><Link to="/my-investments">All my investments →</Link><Link to="/holdings">Equity portfolio →</Link><Link to="/mf-portfolio">MF portfolio →</Link><Link to="/etf-portfolio">ETF portfolio →</Link></div>
+        <div className="fd-links"><Link to="/my-investments">All my investments →</Link><Link to="/holdings">Equity portfolio →</Link><Link to="/mf-portfolio">MF portfolio →</Link><Link to="/etf-portfolio">ETF portfolio →</Link>{report && d.counts.all >= 5 && <Link to={MY_REPORT_PATH}>Read the full report →</Link>}</div>
       </>}
     </div>);
 }

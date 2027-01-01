@@ -9,6 +9,7 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
+import { ReportRoute } from "./myReport/routes";   // task #957: My investments report
 import { PortfolioRoute } from "./portfolioPages/routes";   // task #929: the four portfolio pages, new and earlier behind one switch
 import { primeGlossary } from "./lib/glossaryStore";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
@@ -221,6 +222,7 @@ export default function App() {
             <Route path="sharpe-ratio-calculator" element={<SharpeRatioCalculator />} />
             <Route path="sortino-ratio-calculator" element={<SortinoRatioCalculator />} />
             <Route path="my-investments" element={<PortfolioRoute page="all" />} />
+            <Route path="my-investments/report" element={<ReportRoute />} />
             <Route path="holdings" element={<PortfolioRoute page="equity" />} />
             <Route path="mf-portfolio" element={<PortfolioRoute page="mf" />} />
             <Route path="etf-portfolio" element={<PortfolioRoute page="etf" />} />

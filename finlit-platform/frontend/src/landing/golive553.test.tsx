@@ -270,7 +270,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
       expect(existsSync(join(FE, "public", CLIPS[n])), n).toBe(true);
     }
     // the pack's clips-map: six tools play their part of the product tour, the rest a clip of their own
-    expect(REC).toEqual({ "Advanced stock screener": [0, 6], "Company report": [6, 9.7], "FinLit Prism": [9.8, 17.7], "Sector Pulse": [17.8, 24], "Sector Rotation": [24, 28.9], "Mutual Fund Score": [29, 36.7] });
+    expect(REC).toEqual({ "Advanced stock screener": [12, 19.9], "Company report": [4, 10.9], "FinLit Prism": [5.6, 10.9], "Sector Pulse": [20, 24.9], "Sector Rotation": [25, 29.2], "Mutual Fund Score": [40.3, 43.9] });
     const tools = AREAS.flatMap((a) => a.tools.map((t) => t[1]));
     expect(tools).toHaveLength(TOOL_COUNT);
     for (const n of tools) {
@@ -315,7 +315,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     const v = vm.querySelector("video")!;
     expect(["autoplay", "muted", "loop", "playsinline", "controls"].map((a) => v.hasAttribute(a))).toEqual([true, true, true, true, true]);
     expect(v.muted).toBe(true);
-    expect([v.getAttribute("src"), v.getAttribute("poster")]).toEqual(["/landing/golive/clips/sharpe-ratio-calculator.mp4?v=849d", "/landing/golive/posters/sharpe-ratio-calculator.jpg?v=849d"]);
+    expect([v.getAttribute("src"), v.getAttribute("poster")]).toEqual(["/landing/golive/clips/sharpe-ratio-calculator.mp4?v=849e", "/landing/golive/posters/sharpe-ratio-calculator.jpg?v=849e"]);
     const t = AREAS[2].tools.find((x) => x[1] === "Sharpe ratio calculator")!;
     expect(vm.querySelector(".fl-vm-b p")!.textContent).toBe(t[3]);
     act(() => { row.click(); });   // the explorer's own button for this tool, to compare
@@ -335,9 +335,9 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     expect(vm.querySelector(".fl-vm-k")!.textContent).toBe("From the FinLit tour");
     expect([vm.querySelector(".fl-vm-go")!.textContent, vm.querySelector(".fl-vm-go")!.getAttribute("href")]).toEqual(["See what Gold includes →", "/#pricing"]);   // task #926: the plans view of this page
     const v = vm.querySelector("video")!;
-    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-dark-720p.mp4?v=849d", false, true]);   // the page is light here: the dark recording, as the hero's tour (task #926)
+    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-dark-720p.mp4?v=849e", false, true]);   // the page is light here: the dark recording, as the hero's tour (task #926)
     act(() => { v.dispatchEvent(new Event("loadedmetadata")); });
-    expect(v.currentTime).toBeCloseTo(0.9);   // the segment's start, past the tour's first fade
+    expect(v.currentTime).toBeCloseTo(12.9);   // the segment's start, past the change of page
     stop();
   });
   it("closes with x, Esc and a click outside the card; each time focus returns to the badge and data-fl-player clears", () => {
