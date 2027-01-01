@@ -4,6 +4,7 @@
 import type { CSSProperties } from "react";
 import { crore, fmtDate, initials, LISTED_COLS, money, pct, times, type Listed } from "./model";
 import { Tile } from "./parts";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 
 const gainColor = (v: number | null) => (v == null ? "var(--ipd-tx2)" : v > 0 ? "var(--ipd-pos)" : v < 0 ? "var(--ipd-neg)" : "var(--ipd-tx2)");
 
@@ -57,6 +58,7 @@ export function ListedTable({ rows, sortKey, dir, onSort, hover, onHover, onOpen
             </th>
           );
         })}
+        <th scope="col" className="ipd-t__doc">Offer document</th>
       </tr></thead>
       <tbody>
         {rows.map((l) => (
@@ -72,6 +74,7 @@ export function ListedTable({ rows, sortKey, dir, onSort, hover, onHover, onOpen
             <td className="ipd-num ipd-muted" title={l.gmpSaidPct == null ? "No GMP was recorded before listing" : undefined}>{l.gmpSaidPct == null ? "—" : pct(l.gmpSaidPct)}</td>
             <td className="ipd-num" title={l.subscribedX == null ? "Subscription not recorded" : undefined}>{times(l.subscribedX)}</td>
             <td className="ipd-num">{l.issueSizeCr == null ? <span title="Issue size not stated by the source">—</span> : crore(l.issueSizeCr)}</td>
+            <td className="ipd-t__doc"><ReadDrhp cell id={l.recordId} name={l.name} className="ipd-btn ipd-btn--sm" /></td>
           </tr>
         ))}
       </tbody>

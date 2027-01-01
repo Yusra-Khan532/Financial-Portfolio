@@ -20,6 +20,8 @@ import { Info } from "../components/Info";
 import { DealFollow } from "../components/DealFollow";
 import { DEAL_EXPLAIN, DEAL_TIPS } from "./content";
 import { cr0, cr2 } from "./model";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
+import { useBackState } from "../lib/backState";
 
 const nf = (n: number) => n.toLocaleString("en-IN");
 /** "11 Dec 2026, 6:50 pm IST"; a dash with no time. */
@@ -248,7 +250,7 @@ const LOCKIN_FIRST = 20;
 const LOCKIN_TIP = { key: "fn-lockin", label: "Anchor lock-in ends", what: "Date when big early investors may sell their IPO shares." };
 function Lockins({ onPick }: { onPick: (sym: string) => void }) {
   const q = useIpoDeals();
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useBackState("lockins-all", false);
   const rows = q.data?.lockinsAhead;
   if (q.isError) return <div className="fn-card fn-client"><h3 className="fn-h3">Anchor lock-in ends ahead</h3><p className="fn-p fn-f12 fn-t2">The lock-ins could not be loaded just now.</p></div>;
   if (!rows) return null;
@@ -261,7 +263,7 @@ function Lockins({ onPick }: { onPick: (sym: string) => void }) {
       {rows.length ? <div className="fn-tw fn-tw--lk fn-scr">
         <table className="fn-dt2 fn-lk">
           <caption className="fn-sr">Anchor lock-in ends in the next 45 days</caption>
-          <thead><tr><th scope="col">Ends</th><th scope="col" className="fn-stick">Company</th><th scope="col">Lock-in</th><th scope="col">Deals, last 30 days</th></tr></thead>
+          <thead><tr><th scope="col">Ends</th><th scope="col" className="fn-stick">Company</th><th scope="col">Lock-in</th><th scope="col">Deals, last 30 days</th><th scope="col">Offer document</th></tr></thead>
           <tbody>{(all ? rows : rows.slice(0, LOCKIN_FIRST)).map((r) => (
             <tr key={r.id + r.what}>
               <td className="fn-num">{dayIn(r.date)}</td>
@@ -269,6 +271,7 @@ function Lockins({ onPick }: { onPick: (sym: string) => void }) {
               <td>{r.what}</td>
               <td>{r.recent ? <button type="button" className="fn-lnk fn-f12" onClick={() => onPick(r.symbol)}>{nf(r.recent.deals)} {r.recent.deals === 1 ? "trade" : "trades"}: {crIn(r.recent.buyCr)} bought, {crIn(r.recent.sellCr)} sold</button>
                 : <span className="fn-t3">None{q.data?.historyFrom ? "" : " (no deals held yet)"}</span>}</td>
+              <td><ReadDrhp cell id={r.id} name={r.name} className="fn-btn fn-sm" /></td>
             </tr>))}</tbody>
         </table>
       </div> : <p className="fn-p fn-f12 fn-t3">No anchor lock-in ends in the next 45 days.</p>}

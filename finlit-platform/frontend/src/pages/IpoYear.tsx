@@ -1,6 +1,6 @@
 // Task #921 (PR C): /ipo/year/<year>, every IPO whose bidding opened that year, by month, newest first, each a link to its report. Names, boards and dates
 // only: no price, premium or gain, so nothing ranks an issue. The server writes the same list into the page (backend finlit/seo.py render_ipo_year).
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
 import { RetryButton } from "../components/LoadState";
@@ -10,6 +10,8 @@ import { byYear, useIpoHistory, type IpoRow } from "../lib/ipoHistory";
 import { useDocTitle } from "../lib/title";
 import { dateIn, windowOf } from "./IpoHistory";
 import "../styles/fundhouse.css";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
+import { useBackState } from "../lib/backState";
 
 const NOTE = "Describes each issue from the exchanges' and the offer documents' data; not a recommendation to apply. Information only, not investment advice.";
 const monthOf = (r: IpoRow) => (r.openDate || r.listingDate || "").slice(0, 7);
@@ -22,7 +24,7 @@ export function IpoYearPage() {
   const { year = "" } = useParams();
   const loc = useLocation();
   const q = useIpoHistory();
-  const [find, setFind] = useState("");
+  const [find, setFind] = useBackState("ipo-year-find", "");
   const years = useMemo(() => byYear(q.data?.items ?? []), [q.data]);
   const all = years.find(([y]) => y === year)?.[1];
   const missing = !!q.data && !all;
@@ -55,7 +57,7 @@ export function IpoYearPage() {
           {months.map(([m, v]) => (
             <section key={m} aria-label={monthName(m)}>
               <h2>{monthName(m)} <span className="faint">({v.length})</span></h2>
-              <ul className="fh-funds">{v.map((r) => <li key={r.id}><Link to={`/ipo/${r.id}`} state={{ from: loc.pathname }}>{r.name}</Link> <span className="faint">{board(r)}, {when(r)}</span></li>)}</ul>
+              <ul className="fh-funds fh-funds--doc">{v.map((r) => <li key={r.id}><span><Link to={`/ipo/${r.id}`} state={{ from: loc.pathname }}>{r.name}</Link> <span className="faint">{board(r)}, {when(r)}</span></span><ReadDrhp id={r.id} name={r.name} /></li>)}</ul>
             </section>))}
           {words && !shown && <p className="faint">No IPO of {year} matches “{find.trim()}”.</p>}
           <p className="faint">By the day bidding opened, newest first, not a ranking.{first ? ` The record begins in ${monthName(monthOf(all[all.length - 1]))}, so earlier issues are not in it.` : ""} <Link to={`/ipo?view=all&year=${year}`}>See {year} as a table with prices and subscription</Link></p>

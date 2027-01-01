@@ -22,6 +22,7 @@ import { agoWord, closesPill, reportedWord, filingsSub, ipoLine, ipoLists, ipoSu
 import type { WeekData } from "./Week";
 import { financialsOf } from "../../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
+import { ReadDrhp } from "../../ipo/ReadDrhp";
 
 type Scope = "mine" | "market";
 const DAY = 864e5;
@@ -145,9 +146,9 @@ function Reported(a: RepArgs) {
 function IpoRow({ i, today }: { i: Ipo; today: string }) {
   const open = i.status === "open", c = open ? closesPill(i.closeDate, today) : { label: `Opens ${dm(i.openDate)}`, hot: false };
   return (
-    <li><Link to="/ipo">
+    <li className="fd-ipoli"><Link to="/ipo">
       <span className="fd-wn"><b title={titleCase(i.name)}>{noLtd(titleCase(i.name))}</b><small>{ipoLine(i)}</small></span>
-      <span className="fd-nr"><em className={"fd-pill" + (c.hot ? " fd-hot" : "")}>{c.label}</em>{open && <small>{subscribed(i)}</small>}</span></Link></li>
+      <span className="fd-nr"><em className={"fd-pill" + (c.hot ? " fd-hot" : "")}>{c.label}</em>{open && <small>{subscribed(i)}</small>}</span></Link><ReadDrhp id={i.recordId} name={i.name} /></li>
   );
 }
 

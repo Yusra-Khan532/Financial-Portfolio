@@ -4,6 +4,8 @@
 // page stays where it is. The request names the path it is for, so a click that does not change the address cannot leave it waiting for a later one.
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router";
+import { dropLeft, leftAt } from "./backState";
+import { READER_PATH } from "./ipoDocs";
 
 type Keep = { path: string; place: () => void };
 let pending: Keep | null = null;
@@ -34,6 +36,9 @@ export function useRouteTop(): void {
   useEffect(() => {
     const keep = takeKeepPlace(pathname); if (keep) { keep(); return; }
     if (how === "POP" && restorePlace(pathname, key)) return;
+    const left = how === "POP" ? leftAt(pathname, key) : null;      // task #927: Back from an IPO's offer document, to where the reader was
+    if (left) { const auto = () => { dropLeft(); try { window.history.scrollRestoration = "auto"; } catch { /* not supported */ } }; if (left.y > 0) scrollBackTo(left.y, auto); else auto(); return; }
+    if (!READER_PATH.test(pathname)) dropLeft();
     if (!hash) window.scrollTo({ top: 0 });
   }, [pathname, hash]);   // eslint-disable-line react-hooks/exhaustive-deps -- the place is set once per new address, as before
 }
@@ -66,10 +71,13 @@ export function restorePlace(pathname: string, key: string): boolean {
   let to = NaN;
   try { to = Number(sessionStorage.getItem(placeKey(key))); } catch { /* storage off */ }
   if (!Number.isFinite(to) || to <= 0) return false;
-  const until = Date.now() + 3000;
-  const step = () => { window.scrollTo({ top: to }); if (Math.abs(window.scrollY - to) > 2 && Date.now() < until) requestAnimationFrame(step); };
-  step();
+  scrollBackTo(to);
   return true;
+}
+function scrollBackTo(to: number, done: () => void = () => {}): void {
+  const until = Date.now() + 3000;
+  const step = () => { window.scrollTo({ top: to }); if (Math.abs(window.scrollY - to) > 2 && Date.now() < until) requestAnimationFrame(step); else done(); };
+  step();
 }
 
 /** Task #624 (MF-16): the top of a table, just under the site's sticky bars (the top bar and, on a phone, the section chips), for a pager to scroll to. */
