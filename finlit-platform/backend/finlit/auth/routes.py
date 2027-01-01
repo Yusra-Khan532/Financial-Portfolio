@@ -430,6 +430,7 @@ class PrefsIn(BaseModel):
     # task #929: when the portfolio pages' New for you is told by a notice (finlit/portfolio_pages/tell.py): c only when something changes, d every trading
     # evening, w Saturday morning, n never. None: the member has not chosen, so nothing is sent.
     portfolioNotes: Optional[Literal["c", "d", "w", "n"]] = None
+    reportNotice: bool = True   # task #957: the bell's "Your December report is ready" when a month-end copy was made (finlit/myreport/copies.py)
     morningBrief: bool = True   # task #831 (FinLit AI D10): the weekday morning brief and its trend alerts (finlit/brief/); false: none is built
     # task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid), so it stays hidden on every device
     hiddenBlocks: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$")]] = Field(default_factory=list, max_length=40)
