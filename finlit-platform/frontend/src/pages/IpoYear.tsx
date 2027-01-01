@@ -1,9 +1,9 @@
 // Task #921 (PR C): /ipo/year/<year>, every IPO whose bidding opened that year, by month, newest first, each a link to its report. Names, boards and dates
 // only: no price, premium or gain, so nothing ranks an issue. The server writes the same list into the page (backend finlit/seo.py render_ipo_year).
-import { useMemo, useState } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
-import { FoldList } from "../components/listpage/Fold";
+import { useFold } from "../components/listpage/Fold";
 import { RetryButton } from "../components/LoadState";
 import { Input, RowSkeleton } from "../components/ui";
 import { dateFormat } from "../lib/format";
@@ -11,6 +11,8 @@ import { byYear, useIpoHistory, type IpoRow } from "../lib/ipoHistory";
 import { useDocTitle } from "../lib/title";
 import { dateIn, windowOf } from "./IpoHistory";
 import "../styles/fundhouse.css";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
+import { useBackState } from "../lib/backState";
 
 const NOTE = "Describes each issue from the exchanges' and the offer documents' data; not a recommendation to apply. Information only, not investment advice.";
 const monthOf = (r: IpoRow) => (r.openDate || r.listingDate || "").slice(0, 7);
@@ -19,11 +21,17 @@ const when = (r: IpoRow) => (r.status === "withdrawn" ? "withdrawn" : r.status =
   : r.openDate ? `bidding ${r.closeDate ? "" : "from "}${windowOf(r.openDate, r.closeDate)}` : "dates not announced yet");
 const board = (r: IpoRow) => (r.board === "sme" ? "SME" : "Mainboard");
 
+/** One month's issues. On a phone the long ones are folded (task #660); a list the reader opened is still open when they come back from a document (task #927). */
+function Month({ name, total, children }: { name: string; total: number; children: ReactNode }) {
+  const f = useFold(total, "", false, useBackState("ipo-year-" + name, false));
+  return <><ul className={("fh-funds fh-funds--doc " + f.cls).trim()}>{children}</ul>{f.more}</>;
+}
+
 export function IpoYearPage() {
   const { year = "" } = useParams();
   const loc = useLocation();
   const q = useIpoHistory();
-  const [find, setFind] = useState("");
+  const [find, setFind] = useBackState("ipo-year-find", "");
   const years = useMemo(() => byYear(q.data?.items ?? []), [q.data]);
   const all = years.find(([y]) => y === year)?.[1];
   const missing = !!q.data && !all;
@@ -56,7 +64,7 @@ export function IpoYearPage() {
           {months.map(([m, v]) => (
             <section key={m} aria-label={monthName(m)}>
               <h2>{monthName(m)} <span className="faint">({v.length})</span></h2>
-              <FoldList key={words ? "find" : "all"} total={v.length} className="fh-funds">{v.map((r) => <li key={r.id}><Link to={`/ipo/${r.id}`} state={{ from: loc.pathname }}>{r.name}</Link> <span className="faint">{board(r)}, {when(r)}</span></li>)}</FoldList>
+              <Month key={words ? "find" : "all"} name={m + (words ? "-find" : "")} total={v.length}>{v.map((r) => <li key={r.id}><span><Link to={`/ipo/${r.id}`} state={{ from: loc.pathname }}>{r.name}</Link> <span className="faint">{board(r)}, {when(r)}</span></span><ReadDrhp id={r.id} name={r.name} /></li>)}</Month>
             </section>))}
           {words && !shown && <p className="faint">No IPO of {year} matches “{find.trim()}”.</p>}
           <p className="faint">By the day bidding opened, newest first, not a ranking.{first ? ` The record begins in ${monthName(monthOf(all[all.length - 1]))}, so earlier issues are not in it.` : ""} <Link to={`/ipo?view=all&year=${year}`}>See {year} as a table with prices and subscription</Link></p>

@@ -14,6 +14,7 @@ import { useDocTitle } from "../lib/title";
 import { crore, dateIn, pct, rupees, times, tone, windowOf } from "./IpoHistory";
 import "../styles/ipo-report.css";
 import { afterDot, capFirst } from "../lib/dots";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 
 /** The day (India) of the last GMP reading we hold: a grey market figure is never shown without its own date (task #931). */
 const gmpDay = (r: { gmpHistory?: { t: string }[] }) => { const t = r.gmpHistory?.[r.gmpHistory.length - 1]?.t; return t ? dateFormat({ day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(new Date(t)) : null; };
@@ -107,7 +108,7 @@ export function IpoReportPage() {
     <div className="wrap ir">
       <PageHeader plan="free" title={`${r.name} IPO`} back={<><Link to={back.to}>← {back.label}</Link>{year && back.to !== `/ipo/year/${year}` && <> · <Link to={`/ipo/year/${year}`}>IPO list {year}</Link></>}</>}
         description={<><span className={"ir-st " + r.status}>{STATUS_LABEL[r.status]}</span> {meta}</>}
-        actions={r.companyPage && r.nse ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(r.nse)}`}>Company page →</Link> : undefined} />
+        actions={<><ReadDrhp id={r.id} name={r.name} className="ir-cta" />{r.companyPage && r.nse ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(r.nse)}`}>Company page →</Link> : null}</>} />
 
       <section className="ir-tiles" aria-label="Headline figures">
         <Tile k={r.status === "listed" || r.status === "closed" ? "Issue price" : "Price band"} v={r.status === "listed" || r.status === "closed" ? rupees(r.issuePrice) : r.priceHigh != null ? `${r.priceLow != null && r.priceLow !== r.priceHigh ? rupees(r.priceLow) + "–" : ""}${rupees(r.priceHigh)}` : MINUS}

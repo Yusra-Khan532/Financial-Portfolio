@@ -529,6 +529,8 @@
    short dark notes, and the pressed gold of the light theme's Prism button */
 :root { --ui-rep-on-gold: #fff; --ui-rep-lock: #FFFDF8; --ui-rep-shade: rgba(0, 0, 0, .35); --ui-rep-tip-ink: #F3EEE2; --ui-rep-tip-edge: rgba(255, 255, 255, .14); --ui-rep-gold-press: #64490F; }
 :root[data-theme="dark"] { --ui-rep-on-gold: #1B1508; --ui-rep-lock: #12241B; }
+/* task #927 (the reader of an IPO's offer document, styles/ipo-reader.css): a document's page is white paper in both themes, with one soft edge */
+:root { --ui-doc-paper: #fff; --ui-doc-edge: 0 1px 4px rgba(0, 0, 0, .25); }
 /* Task #779 (FinLit AI plan D17): the series colours of the charts under a FinLit AI answer (styles/ask-charts.css), in a colour-blind-safe order,
    checked with the data-viz palette validator (lightness band, chroma, CVD separation, normal-vision floor, contrast): light = --chart-1, --chart-4,
    --chart-2 on #FFFFFF; dark #3B82F6, #D97706, #0D9488 on #121317 (the dark --chart-1/4/2 are too light for the band). */

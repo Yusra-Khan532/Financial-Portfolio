@@ -2,14 +2,14 @@
 // engines read it, and a link to it opens it); styles/fold660.css hides it, only at the phone's width. A computer shows everything, as before.
 //   useFold     a list shows 8 rows, then a button that says how many more there are
 //   FoldSection a section is one line with its main figure; a tap opens it
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import "../../styles/fold660.css";
 
 export const FOLD_ROWS = 8;
 
 /** `cls` goes on the list itself (ul, ol or tbody: its children are the rows), `more` under it. `off` (a search is on, say) shows every row. */
-export function useFold(total: number, what = "", off = false): { cls: string; more: ReactNode } {
-  const [open, setOpen] = useState(false);
+export function useFold(total: number, what = "", off = false, held?: [boolean, Dispatch<SetStateAction<boolean>>]): { cls: string; more: ReactNode } {
+  const own = useState(false), [open, setOpen] = held ?? own;   // held: the page keeps the state itself, for a reader who comes back
   if (off || total <= FOLD_ROWS) return { cls: "", more: null };
   return { cls: open ? "" : "fold660", more: (
     <button type="button" className="fold660-more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>

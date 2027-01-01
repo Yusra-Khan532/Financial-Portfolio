@@ -280,6 +280,7 @@ BY_KEY: Dict[str, Page] = {p.key: p for p in PAGES}
 # Website routes no page above reads, each with why FinLit AI does not need it (tests/test_ask_614.py): the member's own account and settings,
 # admin and job routes, a file or an export, a lookup another FinLit AI tool already makes, or a page with no data of its own.
 NOT_READ: Dict[str, str] = {
+    "ipo/:id/drhp": "the reader of an IPO's offer document (task #927): the PDF itself, streamed from SEBI, the company or its lead manager and never kept; FinLit holds the link only",
     "ipo/year/:year": "one year's IPOs by name and date (task #921): a list of links to the IPO pages, which the IPO tools read",
     "funds/house/:slug": "one fund house's funds by name (task #921): a list of links to the fund pages, which the fund tools read",
     "research/data|research/data/:slug": "FinLit's monthly data stories (task #787): a table worked out once a month from the stored company figures FinLit AI already reads through the screener; the page, its CSV and its Markdown copy carry the story itself",

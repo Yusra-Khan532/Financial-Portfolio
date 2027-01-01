@@ -1,6 +1,7 @@
 // Task #660 (F1, approved on 29 Dec 2026): the IPOs as rows on a phone, so the first one comes on the first screen: its name and price band, then the
 // board, the next date and the bids. A tap opens the same details as the card (dates, lot, GMP, the star), or its IPO report; the tick box compares.
 import { Fragment } from "react";
+import { ReadDrhp } from "../components/ipo/ReadDrhp";
 import { fmtDate, money, nextEvent, pct, price, times, type Issue, type Listed } from "./model";
 
 const board = (b: string) => (b === "sme" ? "SME" : "Mainboard");
@@ -15,6 +16,7 @@ export function IpoRows({ items, today, compare, onCompare, onOpen }: { items: I
             <span className="pl660-l pl660-s"><span>{board(i.board)} · {nextEvent(today, i)}</span>
               {i.status !== "upcoming" && <span className="pl660-n">{i.subscribedX == null ? "Bids not recorded yet" : `Bids ${times(i.subscribedX)}`}</span>}</span>
           </button>
+          <ReadDrhp id={i.recordId} name={i.name} className="ipd-btn ipd-btn--sm" />
         </li>); })}
     </ul>);
 }
@@ -28,6 +30,7 @@ export function ListedRows({ rows, onOpen }: { rows: Listed[]; onOpen: (l: Liste
             <span className="pl660-l"><b>{l.name}</b><b className={"pl660-n" + (l.listingGainPct == null ? "" : l.listingGainPct > 0 ? " pl660-buy" : l.listingGainPct < 0 ? " pl660-sell" : "")}>{l.listingGainPct == null ? "Not recorded" : pct(l.listingGainPct)}</b></span>
             <span className="pl660-l pl660-s"><span>{[`${board(l.board)}, ${fmtDate(l.listedOn)}`, `issue ${money(l.issuePrice)}`, `listed ${money(l.listingPrice)}`].map((x, n) => <Fragment key={n}>{n ? " · " : ""}{x}</Fragment>)}</span></span>
           </button>
+          <ReadDrhp id={l.recordId} name={l.name} className="ipd-btn ipd-btn--sm" />
         </li>))}
     </ul>);
 }

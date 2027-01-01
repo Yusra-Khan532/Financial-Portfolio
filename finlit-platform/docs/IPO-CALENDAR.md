@@ -56,3 +56,20 @@ opened) → Listed → the as-of line.
 * An issue InvestorGain does not show as listed (Sobo Films Holdings) is marked listed by `ipo-prices` when the exchange's own file for its planned listing day has its code (NSE symbol, BSE code or
   ISIN, never the name) with an opening price. Looked for from the day after, once a day, for 30 days. Not in the file: nothing is claimed.
   First listings only: follow-on offers, InvITs and REITs are left out, and so is a code that is in the files of the three trading days before, or a symbol we held prices for. The report names the exchange beside the listing day.
+
+## Read DRHP: the offer document inside FinLit (task #927)
+
+* **The button** (`components/ipo/ReadDrhp.tsx`) is one component, used wherever an IPO is shown: the IPO cards, the details panel, Compare, the Listed table, All IPO (table and phone cards), the year
+  lists, the IPO report, "What GMP said", the anchor lock-in table, Markets today and the dashboard. It asks one small list (`GET /api/ipo-docs`, letters per IPO) once a page. It names the document as what
+  it is: Read DRHP, Read UDRHP, Read draft prospectus, Read RHP, Read prospectus. None held: "DRHP not available yet" in grey; a confidential filing: "DRHP not public yet".
+* **The reader** is `/ipo/<id>/drhp` (`?doc=rhp` for another of the issue's documents): the site's header, one bar, the PDF. Out of search results. Back returns to the same place, filters and rows
+  (`lib/backState.ts`: a page's own choices are kept with `useBackState`).
+* **Links only.** The PDF is streamed from its source through `GET /api/ipo-docs/<doc_id>/file` and never kept. The browser sends a document's number, never an address. https only, approved sites only
+  (`rules.SOURCES`, `rules.LEAD_MANAGERS`, the company's own site as its IPO record gives it), asked again at every redirect; private addresses refused (netguard); 200 MB at most.
+* **A wrong company's document is worse than no button.** The job opens each link and reads its first pages: the company's exact name must stand there. Else the link waits on the review list
+  (`GET /api/ipo-docs/coverage`, `review`); an administrator answers with `POST /api/ipo-docs/<doc_id>/decide` (`{"yes": true}` or `{"yes": false}`). Type and date shown are the document's own.
+* **Sites that refuse our server** (NSE, BSE) are marked blocked and not worked around; SEBI's, the company's or the lead manager's copy is used instead. SEBI's lists are read one page each (the newest 25
+  filings): SEBI refuses automated requests for older pages.
+* **Speed.** The job notes which 64 KB parts hold page one, so the browser asks for them at once. Our copy of PDF.js leaves out one step (reading the last page before the first: 2 to 3 seconds more);
+  the build stops if a new version of PDF.js moves it (`vite.config.ts`).
+* A new lead manager's site: add its domain and name to `rules.LEAD_MANAGERS`, after seeing it in an IPO record. Tests: `test_ipo_docs_927.py`, `test_ipo_docs_store_927.py`, `pages/IpoDocument.test.tsx`.

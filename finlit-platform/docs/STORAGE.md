@@ -567,3 +567,11 @@ Not done yet: the deploy that makes the live app read `WAHA_URL` (with PR #2660 
 |---|---|---|---|
 | `report_copies` (migration `354_report_copies.sql`): one row per member and month, the member's whole report as of the month's last trading day, gzip; holds rupee amounts like the member's own lists, so it has the same rights and is in the nightly backup | new table; written by the job `report-copies` from the 1st of the month. Measured on a local copy with invented holdings: 54 KB a row for 150 shares, 3 ETFs and 1 fund in three views (6.5 KB a view for 9 holdings): 1,000 members with the largest lists would be about 650 MB a year, with ordinary lists 150 to 300 MB (not measured live). Never pruned: a copy goes only with the account or at the member's own word on Clear portfolio | the database | `DROP TABLE report_copies` and revert the PR (the copies already made are lost: copy the table first) |
 | `feature_flags` row `my_report`, off | new row: while it is off only administrators get the report and the copies | the database | `DELETE FROM feature_flags WHERE name = 'my_report'` |
+
+**1 Jan 2027, task #927** (offer documents of an IPO: three new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `ipo_docs` (migration `371_ipo_docs.sql`): one row per link of an offer document: the address, its source, the type and date its own first page prints, when it was last checked and how that went. **The PDF is never stored**: not on the disk, not in the database, Redis, R2 or Cloudflare's cache (`Cache-Control: no-store`); it is streamed from its source while it is read | new table; about 4,900 rows once filled, under 3 MB | the database | `DROP TABLE ipo_docs` (the job finds the links again) |
+| `ipo_doc_filings`: what SEBI's three public-issue lists named (company, type, day, address) | new table; 75 rows at first, a few a day | the database | `DROP TABLE ipo_doc_filings` |
+| `ipo_doc_hunts`: when an issue's company and lead-manager websites were last looked through | new table; one row an issue at most | the database | `DROP TABLE ipo_doc_hunts` |
