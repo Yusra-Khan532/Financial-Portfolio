@@ -32,7 +32,7 @@ import {
 } from "../../../lib/presets";
 import type { PresetRoute } from "./usePresetRoute";
 import { P1Track, type TrackView } from "../../../p1/track/TrackViews";
-import { PLAN_FOR_WATCHLIST } from "../../../lib/planGates";
+import { watchMany } from "../../../lib/watchGate";
 import "../../../styles/presets.css";
 import "../../../styles/advfx.css";   // task #258: the Advanced screen header fix (.psx3-hfix) and the header-row filters
 import "../../../styles/psx45.css";   // task #504 (developer file 45, S13-S15): rank in the list and chart wall, the screen's header, its table
@@ -784,11 +784,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
     disc: d?.discover ? { placed: r.disc_placed !== false, stage: r.disc_stage as string | null, themes: r.disc_themes as string[] | undefined, ev: r.disc_ev as PanelDisc["ev"], latest: r.disc_latest as DiscLatest | null } : null }), [d]);
   const step = (dir: 1 | -1) => { const i = rows.findIndex((r) => r.symbol === chart?.symbol), n = rows[i + dir]; if (i >= 0 && n) setChart(openRow(n)); };
   const maxCompare = has("gold") ? 4 : 2;
-  const addPicked = () => {
-    if (!has(PLAN_FOR_WATCHLIST)) { upgrade(PLAN_FOR_WATCHLIST, "Watchlists come with the Equity Portfolio, combined, Gold and Platinum plans."); return; }
-    const fresh = picked.filter((x) => !watch.has(x)); fresh.forEach((x) => watch.add(x));
-    toast(fresh.length ? `${fresh.length} ${fresh.length === 1 ? "company" : "companies"} added to your watchlist.` : "These companies are already on your watchlist.");
-  };
+  const addPicked = () => { watchMany({ has, upgrade, toast }, watch, picked); };
 
   if (unknown) return (
     <section className="psx-screen card" aria-label="Prebuilt screen not found"><div className="psx-state"><h2>We could not find that screen</h2><p>There is no prebuilt screen called “{id}”. It may have been renamed or removed. Pick one from the list, or go back to the filters.</p>

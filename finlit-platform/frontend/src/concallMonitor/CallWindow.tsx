@@ -11,10 +11,9 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "../lib/api";
 import { fileUrl, type CallList } from "../lib/concalls";
 import { Icon, ExtMark } from "../lib/icons";
-import { TIER, useUIMaybe } from "../lib/ui";
+import { useUIMaybe } from "../lib/ui";
 import { watch as wl, useWatchlist } from "../lib/watchlist";
-import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
-import { limitsFor } from "../lib/auth";
+import { mayWatch, watchOpen } from "../lib/watchGate";
 import { CALL_TYPES } from "./content";
 import { dayLong, dayShort, filedOn, initials, toDeckCall, type DeckCall } from "./calls";
 import { Tile, TypeBadge, useNarrow } from "./parts";
@@ -36,11 +35,8 @@ function Follow({ c }: { c: DeckCall }) {
   useWatchlist();
   const on = wl.has(c.symbol);
   const toggle = () => {
-    if (ui && !ui.has(PLAN_FOR_WATCHLIST)) { ui.upgrade(PLAN_FOR_WATCHLIST, `Watchlist and portfolio tracking come with the ${TIER[PLAN_FOR_WATCHLIST].n} plan.`); return; }
-    if (!on) {
-      if (ui && !ui.has("gold") && wl.total() >= limitsFor("silver").watchlist_symbols) { ui.upgrade("gold", `Your plan keeps up to ${limitsFor("silver").watchlist_symbols} stocks in watchlists.`); return; }
-      wl.add(c.symbol);
-    } else wl.remove(c.symbol);
+    if (ui && (!watchOpen(ui) || (!on && !mayWatch(ui, wl.get(), c.symbol)))) return;
+    if (on) wl.remove(c.symbol); else wl.add(c.symbol);
     ui?.toast(on ? `${c.symbol} removed from your watchlist.` : `${c.symbol} added to your watchlist.`);
   };
   return (

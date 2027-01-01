@@ -8,7 +8,7 @@ import type { Gate } from "./ui";
 
 /** FinLit Prism, the company score, and everything that reads it (scores on lists, bands, score columns, the dots on chips). */
 export const PLAN_FOR_PRISM: Plan = "gold";
-/** Watchlists and adding a company to one (goliveData: Equity Portfolio 1 list, Gold 4, Platinum 8). */
+/** Watchlists and adding a company to one (how many lists and companies each keeps: landing/planLimits.json; the check for every add button: lib/watchGate). */
 export const PLAN_FOR_WATCHLIST: Gate = "equity";
 /** The parts of a company report that opened on Silver (strengths and watch-outs, price statistics, the 5D and 1M intraday charts). */
 export const PLAN_FOR_REPORT_EXTRAS: Plan = "silver";
