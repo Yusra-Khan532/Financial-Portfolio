@@ -14,6 +14,11 @@ vi.mock("../lib/askAnswers", async (orig) => ({ ...(await orig<typeof import("..
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), apiGet: async () => ({ fields: [], rows: [["RELIANCE", "Reliance Industries Ltd", null, 1], ["TCS", "Tata Consultancy Services Ltd", null, 1]] }) }));
 // Task #211: written answers from FinLit AI. Off by default here (the state of task #138: no key on the server), so every test above them is unchanged;
 // the tests at the end switch them on for a signed-in member or a visitor and script the streamed answer.
+// Task #961, fix 3: what the server says fits the company's kind of business ("usual": the questions as they were), and its answer to a filed question
+const fitted = vi.hoisted(() => ({ fit: { set: "usual", questions: null } as unknown, asked: [] as string[] }));
+vi.mock("../lib/askFit", async (orig) => ({ ...(await orig<typeof import("../lib/askFit")>()), useFit: () => fitted.fit,
+  askSuggested: async (sym: string, id: string) => { fitted.asked.push(`${sym} ${id}`); return { question: "", text: "HDFC Bank (HDFCBANK): 3.16% on total assets", pages: [{ to: "/filing/x/19?f=3.16", label: "Results filing p.19" }], label: "Answer card", disclaimer: "Not investment advice." }; } }));
+afterEach(() => { fitted.fit = { set: "usual", questions: null }; fitted.asked = []; });
 const ai = vi.hoisted(() => ({ quota: undefined as undefined | Record<string, unknown>, user: null as null | { id: string }, events: [] as unknown[], sent: [] as unknown[][] }));
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()), useAuth: () => ({ user: ai.user }) }));
 vi.mock("../lib/askAi", async (orig) => ({ ...(await orig<typeof import("../lib/askAi")>()), useAskQuota: () => ({ data: ai.quota }),
@@ -327,3 +332,49 @@ describe("written answers from FinLit AI (task #211)", () => {
   });
 });
 
+
+describe("the questions fit the company's kind of business (task #961, fix 3)", () => {
+  const BANK = ["What is HDFC Bank’s net interest margin, and how has it moved?", "Are HDFC Bank’s bad loans rising or falling?",
+    "How fast are HDFC Bank’s deposits growing?", "How strong is HDFC Bank’s capital ratio?"];
+  const bank = { set: "bank", questions: BANK.map((text, i) => ({ id: ["B.margin", "B.badloans", "B.deposits", "B.capital"][i], text })) };
+  const unfit = /ebitda|net debt|debt[- ]to[- ]equity/i;
+  const shown = () => within(screen.getByRole("list", { name: "Questions about this company" })).queryAllByRole("button").map((b) => b.textContent);
+  it("a bank shows its four questions, and no tab asks about EBITDA, net debt or debt-to-equity", () => {
+    fitted.fit = bank; open("/stocks/hdfcbank");
+    expect(shown()).toEqual(BANK);
+    for (const t of TABS) {
+      fireEvent.click(screen.getByRole("tab", { name: t.label }));
+      expect(shown().length).toBeGreaterThan(0);
+      expect(shown().join(" ")).not.toMatch(unfit);
+    }
+    fireEvent.click(screen.getByRole("tab", { name: "Valuation" }));
+    expect(shown()).toContain("What are HDFCBANK's current PE, PB and P/S ratios?");
+  });
+  it("a bank question is answered from its filings at once, with the page, on any plan", async () => {
+    fitted.fit = bank; open("/stocks/hdfcbank");
+    fireEvent.click(screen.getByRole("button", { name: BANK[0] }));
+    await waitFor(() => expect(document.body.textContent).toContain("3.16% on total assets"));
+    expect(fitted.asked).toEqual(["HDFCBANK B.margin"]);
+    expect(screen.getByRole("link", { name: /Results filing p.19/ }).getAttribute("href")).toContain("/filing/x/19");
+    expect(ai.sent).toEqual([]); expect(ask).not.toHaveBeenCalled();
+  });
+  it("Reliance keeps its questions; a lender or an insurer has the usual ones less the unfit", () => {
+    const usual = tabQuestions("suggested", "RELIANCE", false, { set: "usual", questions: null }).map((q) => q.text);
+    expect(usual).toEqual(tabQuestions("suggested", "RELIANCE", false).map((q) => q.text));
+    expect(usual.join(" ")).toMatch(/EBITDA/); expect(usual.join(" ")).toMatch(/net debt/);
+    const lender = tabQuestions("suggested", "BAJFINANCE", false, { set: "no-ebitda", questions: null }).map((q) => q.text);
+    expect(lender).toHaveLength(5); expect(lender.join(" ")).not.toMatch(unfit);
+  });
+  it("shows no list while the server is asked, and no unfit measure when it does not answer", () => {
+    fitted.fit = undefined; const { unmount } = open("/stocks/hdfcbank");
+    expect(shown()).toEqual([]);
+    unmount(); fitted.fit = null; open("/stocks/hdfcbank");
+    expect(shown()).toHaveLength(5); expect(shown().join(" ")).not.toMatch(unfit);
+  });
+  it("the typing box never offers an unfit question for a bank", () => {
+    fitted.fit = bank; open("/stocks/hdfcbank");
+    const box = screen.getByLabelText("Search the listed questions");
+    fireEvent.focus(box); fireEvent.change(box, { target: { value: "ebitda margin" } });
+    expect(screen.queryByText(/HDFCBANK.*\(EBITDA\)/)).toBeNull();
+  });
+});

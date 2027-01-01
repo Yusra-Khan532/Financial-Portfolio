@@ -49,11 +49,21 @@ export type Q = { id: string; text: string; needsSecondCompany?: boolean };
 
 const fill = (t: string, sym: string) => t.replace(/\{company_2\}/g, SECOND).replace(/\{company\}/g, sym).replace(/\{n\}/g, "5");
 
+/** Task #961, fix 3: which questions fit the company's kind of business, as the server says (GET /api/ask/suggestions/<symbol>). The kind itself stays on
+ *  the server. "bank": its four own questions; "no-ebitda" (lenders, insurers): the usual list less the unfit ones; "general": no kind is known. */
+export type Fit = { set: "bank" | "no-ebitda" | "usual" | "general"; questions: Q[] | null };
+/** Measures that do not describe a company whose business is borrowing and lending, or insuring. */
+const UNFIT = /\bebitda\b|\bnet debt\b|\bdebt[- ]to[- ]equity\b/i;
+/** Whether a listed question may be suggested. With no reply (`null`), the kind is not known, so an unfit measure is not suggested either. */
+export const fits = (text: string, fit?: Fit | null): boolean => (fit !== null && fit?.set !== "bank" && fit?.set !== "no-ebitda") || !UNFIT.test(text);
+
 /** The questions of one company tab, with the company filled in. */
-export function tabQuestions(tab: TabId, sym: string, lender: boolean): Q[] {
-  if (tab === "suggested") return suggestions.company.slice(0, 5).map((q) => ({ id: q.id, text: fill(q.text, sym) }));
+export function tabQuestions(tab: TabId, sym: string, lender: boolean, fit?: Fit | null): Q[] {
+  if (tab === "suggested") return fit?.questions ?? suggestions.company.filter((q) => fits(q.text, fit)).slice(0, 5).map((q) => ({ id: q.id, text: fill(q.text, sym) }));
   const groups = TABS.find((t) => t.id === tab)?.groups ?? [];
-  return bankGroups(`/stocks/${sym}`, { lender }).filter((g) => groups.includes(g.n)).flatMap((g) => g.items);
+  const plain = suggestions.company.find((q) => q.id === "C.6.1.1")!;              // "PE, PB and P/S", in place of the same question with EV/EBITDA
+  return bankGroups(`/stocks/${sym}`, { lender }).filter((g) => groups.includes(g.n)).flatMap((g) => g.items)
+    .map((q) => (q.id === "C.6.Q22" && !fits(q.text, fit) ? { id: plain.id, text: fill(plain.text, sym) } : q)).filter((q) => fits(q.text, fit));
 }
 
 /** Market & economy: general questions, answered from written text (task #138: no language model). */
