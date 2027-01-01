@@ -17,8 +17,8 @@ describe("sectors-premium.css (dev-47 4.4)", () => {
     for (const sel of sels) for (const part of topLevel(sel)) expect(part.trim(), sel).toMatch(/^html(\[data-theme=(dark|light)\])? \.wrap\.sx\.sp\.sx-new\b/);
   });
   it("the preview's own switch pill is not shipped", () => { expect(rules).not.toContain(".spx-pv2"); });
-  it("A1-A5: page tabs as underline tabs, steps as pills, one surface, serif titles, weights to 600 (700 in three numerals)", () => {
-    expect(rules).toMatch(/\.sp-head-bar \.sp-tabs a\.ui-tab\.active,[^{]*\{[^}]*border-bottom-color: var\(--spx-gold\)/);
+  it("A1-A5: page tabs as filled pills, steps as pills, one surface, serif titles, weights to 600 (700 in three numerals)", () => {
+    expect(rules).toMatch(/\.sp-head-bar \.sp-tabs a\.ui-tab\.active,[^{]*\{[^}]*background: var\(--ui-on-bg\)/);
     expect(rules).toMatch(/\.sp-head h1\.ui-title \{ font: 500 var\(--ui-fs-34\)\/1\.12 var\(--font-serif\)/);
     expect(rules).not.toMatch(/font(-weight)?:\s*(800|900)\b/);   // the pack keeps 700 only for three small numerals (map ring, momentum list, sorted arrow)
   });

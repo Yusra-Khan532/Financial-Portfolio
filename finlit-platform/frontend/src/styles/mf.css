@@ -229,10 +229,10 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 .mf-qcard sup { color: var(--gold); font-weight: 700; margin-left: 1px; }
 .mf-catpick { padding: 0 !important; overflow: hidden; }
 .mf-tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; border-bottom: 1px solid var(--border); padding: 0 10px; -webkit-overflow-scrolling: touch; }
-.mf-tabs button { flex: none; white-space: nowrap; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font: inherit; font-size: var(--fs-14); font-weight: 600;
+.mf-tabs button { flex: none; white-space: nowrap; border: 0; background: none; color: var(--muted); font: inherit; font-size: var(--fs-14); font-weight: 600;
   padding: 13px 12px 11px; cursor: pointer; margin-bottom: -1px; }
 .mf-tabs button:hover { color: var(--text); }
-.mf-tabs button[aria-selected="true"] { color: var(--ui-on-fg); border-bottom-color: var(--ui-on-bg); }   /* task #310: the one selected look (was gold) */
+.mf-tabs button[aria-selected="true"] { color: var(--ui-on-fg); }   /* task #310: the one selected look (was gold) */
 .mf-subcats { padding: 14px 18px 16px; }
 .mf-subcats fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mf-subcats .mf-fine { margin: 0; }
