@@ -229,6 +229,13 @@ async def test_events_twice_and_out_of_order(p):
 
 
 @db
+async def test_only_a_number_of_metas_error_reaches_the_log(p, caplog):
+    for code in ("1\nERROR all is lost", "131026", 131049, None, ["x"]):
+        await p.event("failed", "wamid.unknown", "code", errors=[{"code": code}])
+    assert [r.getMessage() for r in caplog.records if "was not delivered" in r.getMessage()] == [f"a WhatsApp code was not delivered: meta:{c}" for c in (None, 131026, 131049, None, None)]
+
+
+@db
 async def test_the_months_limit_and_its_two_notices(p):
     u = await p.on()
     async with p.pool.acquire() as conn:

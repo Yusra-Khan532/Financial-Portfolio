@@ -240,7 +240,8 @@ async def status(conn: Any, redis: Any, s: Dict[str, Any]) -> None:
         return
     mark = re.fullmatch(r"m([0-9]{1,18})\.([0-9]{1,4})", str(s.get("biz_opaque_callback_data") or ""))
     errors = s.get("errors") if isinstance(s.get("errors"), list) else []
-    code = errors[0].get("code") if errors and isinstance(errors[0], dict) else None
+    code = str(errors[0].get("code")) if errors and isinstance(errors[0], dict) else ""
+    code = int(code) if re.fullmatch(r"[0-9]{1,9}", code) else None          # Meta's error number and nothing else: it goes into the log and the record
     async with conn.transaction():
         r = await conn.fetchrow("SELECT * FROM alert_messages WHERE meta_id = $1 FOR UPDATE", wid)
         if r is None and mark:                                # our record of the send is missing: the mark says which try of which message it was
