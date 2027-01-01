@@ -7,6 +7,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ADDED, NewTag, tagShows, type Feature } from "./components/NewTag";
 import { COMPANIES_TEXT } from "./lib/companyCount";
+import { unlockPaid, unlockText } from "./components/PlanLock";
 import { VIX_NOTE } from "./lib/fdMarket";
 import { folios } from "./lib/mfInsights";
 import { providerWords } from "./lib/prism";
@@ -95,5 +96,23 @@ describe("task #660, 27 Dec 2026", () => {
 
   it("C11: Compare reads a Prism part as a whole number", () => {
     expect([68.37, 44.52, 81.91, 0, null, undefined].map(whole)).toEqual(["68", "45", "82", "0", "—", "—"]);
+  });
+
+  it("B2: one lock card everywhere, and no button promises a plan that cannot be bought yet", () => {
+    expect(unlockText("silver")).toBe("Tell me when Gold opens");   // the Silver plan is gone: its locks read Gold
+    expect(unlockText("platinum")).toBe("Tell me when Platinum opens");
+    expect(unlockPaid()).toBe("Tell me when paid plans open");
+    for (const f of code.filter((x) => !x.endsWith("PlanLock.tsx"))) {
+      expect(src(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ""), f).not.toMatch(/Unlock with/);
+      expect(src(f), f).not.toMatch(/className="(?:[^"]* )?(?:lock-card|pm-lock|msr-locked|psx-lock|dw-lock)[ "]/);
+    }
+    expect(src("pages/Account.tsx")).toContain("To hear when {planName(want)} opens, press");
+  });
+  it("B10: in the chart builder the plot comes before its settings, and saving and sharing are behind one button", () => {
+    const s = src("pages/GraphStudio.tsx"), at = (t: string) => { const i = s.indexOf(t); expect(i, t).toBeGreaterThan(-1); return i; };
+    expect(at('className="gx-body"')).toBeLessThan(at('className="gx-legend"'));
+    expect(at('className="gx-body"')).toBeLessThan(at('className="gx-set"') + 1);
+    for (const t of ["onClick={copy}", 'className="gx-yr"', "gx-bar gx-views"]) expect(at(t)).toBeGreaterThan(at('id="gx-more"'));
+    expect(s).toContain('aria-expanded={more} aria-controls="gx-more"');
   });
 });

@@ -292,6 +292,7 @@ html[data-plan="gold"] .btn .lk, html[data-plan="silver"] .btn .lk { display: no
    dark --btn-bg, as the company report's gold, task #502 R7; the card keeps the site's) */
 :root[data-theme="dark"] .lock-card, :root:not([data-theme="light"]) .lock-card { --btn-bg: var(--mint); --btn-fg: var(--on-mint); --btn-hover: var(--mint-hover); }
 /* task #660 (27 Dec 2026, B2): the one lock, standing on its own in a page or a dashboard card */
+.lock-card > .btn.primary { height: auto; min-height: 40px; padding-block: 8px; white-space: normal; text-wrap: balance; }   /* "Tell me when Equity Portfolio opens" on a 320 px phone: two lines, never cut */
 .pl-one { display: grid; justify-items: center; padding: 8px 0; } .pl-small .lock-card { padding: 18px 16px 16px; } .pl-small .lk-ic { display: none; }
 .lock-card .sub { display: block; margin-top: 10px; font-size: var(--fs-12); color: var(--faint); }
 .lock-card .sub a { color: var(--gold); font-weight: 600; text-decoration: none; }

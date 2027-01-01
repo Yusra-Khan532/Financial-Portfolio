@@ -127,9 +127,11 @@ Every point was first looked at on the live site on 1 January 2027 (1366 x 768 a
 | A6 | The Glossary drew the letters twice | One letter bar | Glossary tests; browser |
 | A9 | India VIX had its note on one page only | One sentence (VIX_NOTE) on Markets today and both Dashboard places | list660q.test |
 | B5 | The announcement's text had the narrowest column, and long names ran over the next one | Fixed widths, the text has the widest; names and categories wrap | Browser as Gold, 1366 and 390 px: 537 px for the text |
+| B2 | Six pages each drew their own lock, and the button said "Unlock with Gold" though Gold cannot be bought yet | One lock card (components/PlanLock.tsx), approved by the owner on 1 January; "Tell me when Gold opens", and the plan page it opens says which press asks for it | list660q.test, gate411.test; browser: Market events, fund report, screener |
 | B7 | The Stock screener opened with one figure, and matches of "Search filters" stood about 800 px lower | Price, 1-day change, market cap, P/E, ROE and 1-year return; matches stand right under the box; the table fits 1366 px | test_screener_04; browser: 914 of 914 px |
 | B8 | Results mixed companies without figures among the others and closed every figure | Companies with figures first, newest first; revenue open to everyone | test_results; browser |
 | B9 | "This list is full: 0 stocks on Free" | "Comes with Equity Portfolio" in the box, "Watchlists come with Equity Portfolio" in the empty list | list660q.test; browser |
+| B10 | Two rows of controls and each chart's own settings stood above the plot, which began at 587 px | One row, the settings under the chart, saving and sharing behind one button; approved by the owner on 1 January | list660q.test; browser at 1366 x 768: the first plot from 381 to 681 px |
 | C5 | "cr", "crore" and "Cr" beside figures | "Cr" beside every figure, articles included. Sentences that name the unit keep "₹ crore" | list660q.test reads every file; no hyphen stands for a minus on the four pages named |
 | C7 | Five counts from five places; A to Z and the Dashboard also counted names that no longer trade | The screener's count everywhere; the words "5,600+" come from lib/companyCount.js. Results and Superinvestors count something else and now say what | list660q.test, headFigures660.test |
 | C9 | The price strip knew ten pages by name | The whole Markets and Results group, except the News Journal (a reading page) | list660q.test; browser: Results, Seasonality |
@@ -141,7 +143,6 @@ Every point was first looked at on the live site on 1 January 2027 (1366 x 768 a
 
 In other branches of #660 or other tasks: A3 (#930), A5 and C1 (F3), B4 (O2), B6 and B11 (#751), C6 (O11), C8 (G7), 7518 A (O1), F (O3), G (O6), I (O4), J (O5), K (#752), N (O8).
 Kept as they are, as the list says: A7, A8, A10. C2 was taken off the list by note 7518.
-Preview made, waits for the owner: B2 (one lock), B10 (chart builder).
 Waits for the owner or the lawyer: B1, B3, H, C12. C3 and C4 after #929, C13 after #930 and #937 are live.
 C14 and E: the signed-in and real-device checks, after the release.
 
