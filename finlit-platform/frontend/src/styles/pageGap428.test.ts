@@ -23,7 +23,7 @@ describe("task #428: every page's first card starts at the same place under the 
   });
 
   it("the side menu is docked under the header, at rest and while the page scrolls, and reaches the foot of the window; it scrolls inside", () => {
-    expect(desk).toMatch(/\.nv-panel:not\(\.is-float\) \{ top: var\(--shell-top-h\); height: calc\(100dvh - var\(--shell-top-h\)\); \}/);
+    expect(desk).toMatch(/\.nv-panel:not\(\.is-float\) \{ top: var\(--shell-top-h\); height: calc\(100dvh - var\(--shell-top-h\) - var\(--nv-dock, 0px\)\); \}/);
     const nav = readFileSync(new URL("./nav43.css", import.meta.url), "utf8");
     expect(nav).toMatch(/\.nv-panel \{ position: sticky;[^}]*margin: 0;/);
     expect(nav).toMatch(/\.nv-scroll \{[^}]*overflow-y: auto;/);

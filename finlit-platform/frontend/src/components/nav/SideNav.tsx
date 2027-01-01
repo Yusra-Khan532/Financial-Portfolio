@@ -11,6 +11,7 @@ import {
   BLOCKS, PAGES, RAIL, TIMING, WIDE_Q, currentPage, findPages, isSectionOpen, placeFlyout, railLabel, readAllPages, readOpenSections, sectionById, sectionOf, writeAllPages, writeOpenSections,
 } from "../../lib/navMenu";
 import { useMenuIntent } from "./useMenuIntent";
+import { BAR_H, useBarDown } from "./useBarDown";
 import { closeTip, reducedMotion, tipOpen, useCloseOnSearch, useMoreBelow, useNavPosition } from "./parts";
 import { Row, usePins } from "./Row";
 import { PageIcon, SectionPic } from "./pageIcons";
@@ -42,10 +43,11 @@ function Flyout({ id, anchor, current, counts, onEnter, onLeave, onPick }: { id:
   const s = sectionById(id)!;
   const box = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  useBarDown([box], [anchor, id]);   // before it is measured: its own height depends on it
   useLayoutEffect(() => {
     if (!anchor || !box.current) return;
     const r = anchor.getBoundingClientRect(), panel = anchor.closest<HTMLElement>(".nv-panel")?.getBoundingClientRect();
-    setPos(placeFlyout({ top: r.top, right: panel?.right ?? r.right }, box.current.offsetHeight, innerHeight));
+    setPos(placeFlyout({ top: r.top, right: panel?.right ?? r.right }, box.current.offsetHeight, innerHeight, { top: Math.max(BAR_H, panel?.top ?? 0) }));
   }, [anchor, id]);
   const { member } = useNavPosition();
   const hid = "nv-fly-h-" + id;
@@ -138,9 +140,11 @@ function MenuList({ counts, onPick, focusFind, trailing, foot }: { counts: Recor
 
 /** The header's menu button (windows too narrow for the menu's words, the sign-in and landing pages too): the same list, over the page. */
 export function MenuDrawer({ unread, onClose }: { unread: number; onClose: () => void }) {
+  const veil = useRef<HTMLDivElement>(null), list = useRef<HTMLElement>(null);
+  useBarDown([veil, list]);
   return createPortal(<>
-    <div className="nv-scrim" aria-hidden="true" onClick={onClose} />
-    <nav className="nv-panel nv-all is-float is-drawer nv-side-in" aria-label="All pages">
+    <div ref={veil} className="nv-scrim" aria-hidden="true" onClick={onClose} />
+    <nav ref={list} className="nv-panel nv-all is-float is-drawer nv-side-in" aria-label="All pages">
       <MenuList counts={{ "/alerts": unread }} onPick={onClose} focusFind trailing={<button type="button" className="nv-sq" aria-label="Close the menu" title="Close" onClick={onClose}><Icon name="close" size={20} /></button>} />
     </nav></>, flyLayer());
 }
@@ -204,7 +208,8 @@ export function SideNav({ unread }: { unread: number }) {
     };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
   });
-  const railRef = useRef<HTMLDivElement>(null);
+  const railRef = useRef<HTMLDivElement>(null), side = useRef<HTMLDivElement>(null);
+  useBarDown([side], [pathname]);
   const slid = useRef(false);   // the folded menu scrolled under a still pointer: the next move over an item counts as arriving on it, or its pages would never open
   const railMore = useMoreBelow(railRef, [all]);
   const flyId = menu.open?.split(":")[1] ?? null;
@@ -232,7 +237,7 @@ export function SideNav({ unread }: { unread: number }) {
     </nav>
   );
   return (
-    <div className={"nv-side" + (all && !floating ? " is-all" : "")}>
+    <div ref={side} className={"nv-side" + (all && !floating ? " is-all" : "")}>
       {(!all || floating) && rail}
       {floating && <div className="nv-scrim" aria-hidden="true" onClick={() => setAllPages(false, true)} />}
       {all && <nav id="nv-all" className={"nv-panel nv-all" + (floating ? " is-float nv-side-in" : "")} aria-label="All pages">
