@@ -14,7 +14,7 @@ import { CLIPS } from "../goliveData.js";
 
 const FRONT = resolve(__dirname, "../../.."), read = (f: string) => readFileSync(join(FRONT, f), "utf8");
 const files = (dir: string): string[] => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? (f === "__fixtures__" ? [] : files(p)) : /\.(tsx?|js|json|html)$/.test(f) && !/\.test\./.test(f) ? [p] : []; });
-const ALL = [...files(join(FRONT, "src")), join(FRONT, "index.html"), join(FRONT, "../backend/finlit/seo.py"), join(FRONT, "../backend/finlit/seo_pages.py")].map((f) => [f, readFileSync(f, "utf8")] as const);
+const ALL = [...files(join(FRONT, "src")), join(FRONT, "index.html"), join(FRONT, "../backend/finlit/seo.py"), join(FRONT, "../backend/finlit/seo_pages.py"), join(FRONT, "../backend/finlit/normalize/glossary_data.json"), join(FRONT, "public/llms.txt")].map((f) => [f, readFileSync(f, "utf8")] as const);
 const where = (re: RegExp) => ALL.filter(([, t]) => re.test(t)).map(([f]) => f.slice(FRONT.length - 8));
 const page = () => render(<LandingMarkup tour={{ src: "", poster: "" }} />).container;
 
@@ -22,7 +22,7 @@ const PRISM = SEED.prism, FUND = SEED.fund;
 
 describe("fix 1: nothing says a Prism weight, or every input, is shown", () => {
   it("in any page, question, title or search text", () => {
-    expect(where(/input and weight shown|shows every input it used|shows its working|[Ff]ully transparent|Pillars and weights shown/)).toEqual([]);
+    expect(where(/input and weight (shown|in view)|shows every input it used|shows its working|[Ff]ully transparent|Pillars and weights shown/)).toEqual([]);
     expect(page().textContent).toContain("See the inputs behind every Prism score, and the four parts behind every Mutual Fund Score");
   });
   it("the methodology page, Prism's question and the search text say the same", () => {

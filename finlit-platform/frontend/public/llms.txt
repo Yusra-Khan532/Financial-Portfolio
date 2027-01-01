@@ -1,6 +1,6 @@
 # FinLit Ventures
 
-> FinLit describes the financial health of every listed Indian company from its filings and prices, with a 0 to 100 FinLit Prism score that shows its working. Free to start. Information only, not investment advice.
+> FinLit describes the financial health of every listed Indian company from its filings and prices, with a 0 to 100 FinLit Prism score and a report of the main inputs behind it. Free to start. Information only, not investment advice.
 
 FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indicators and FII/DII flows. Scores and readings describe; they are not recommendations.
 
