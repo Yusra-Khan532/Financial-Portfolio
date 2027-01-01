@@ -246,7 +246,7 @@ def public_inputs(inputs: Dict[str, Any]) -> Dict[str, Any]:
 def page_payload(pack: dict, co: S.Company, today: S.Scenario, *, eia_brent_next4: Optional[Sequence[float]],
                  today_dates: Dict[str, str], base_window: Tuple[str, str], closes: Dict[str, float],
                  nifty: Dict[str, float], as_of: str, size: str, price_as_of: str, inventory_days: Optional[int],
-                 latest_quarter: Optional[dict] = None) -> Dict[str, Any]:
+                 latest_quarter: Optional[dict] = None, history_closes: str = "weekly") -> Dict[str, Any]:
     prof = pack.get("profile", {}) or {}
     basic = prof.get("sector") or prof.get("subIndustry") or ""
     industry = prof.get("industry") or ""
@@ -260,6 +260,7 @@ def page_payload(pack: dict, co: S.Company, today: S.Scenario, *, eia_brent_next
         "today_inputs": public_inputs(today.inputs), "today_rows": today_rows(today, today_dates), "base_window": list(base_window),
         "eia_outlook": ({"brent": list(eia_brent_next4), "avg": round(sum(eia_brent_next4) / len(eia_brent_next4), 2)} if eia_brent_next4 else None),
         "history": history({co.symbol: closes}, nifty),
+        "history_closes": history_closes,      # "daily" or "weekly": which closes the company's falls were measured on (the Nifty 50 is always daily)
         "backtest": {"years": bt, "summary": S.backtest_summary(bt), "latest_quarter": latest_quarter},
         "calibration_years": [{"year": y.get("year"), "catch_up_year": bool(y.get("catch_up_year"))}
                               for y in co.calibration.get("years", [])],

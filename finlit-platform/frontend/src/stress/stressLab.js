@@ -635,10 +635,10 @@ export function mountStressLab(root, E, D, opts) {
   }
   function renderHist(cos) {
     var H = D.history || [], last = D.as_of || '2026-10-29', NO = { fall_pct: null, back: null };
-    var head = '<h2>What happened in real shocks' + ib('Share prices, not earnings. For each episode: the largest fall from a closing high to a later closing low inside the window, and the first close back at that high. From weekly closes; the 2026 row runs to the latest close.', 'lt', 'About this table') + '</h2>';
+    var head = '<h2>What happened in real shocks' + ib('Share prices, not earnings. For each episode: the largest fall from a closing high to a later closing low inside the window, and the first close back at that high. ' + (D.history_closes === 'daily' ? 'From daily closes, for the shares and the Nifty 50 alike; share prices are adjusted for splits, bonuses, rights issues and demergers' : D.history_closes === 'mixed' ? 'From daily closes for one company and weekly closes for the other; the Nifty 50 from daily closes' : 'The shares from weekly closes, the Nifty 50 from daily closes') + '; the 2026 row runs to the latest close.', 'lt', 'About this table') + '</h2>';
     var priced = function (c) { return H.some(function (h) { return h[c.symbol]; }); };
     if (!H.length || (!H.some(function (h) { return h.nifty; }) && !cos.some(priced))) {   // a fresh server: no share prices stored yet
-      $('hist').innerHTML = head + '<p class="sub">The weekly share prices for these episodes are not on file yet, so the falls cannot be shown.</p>'; return;
+      $('hist').innerHTML = head + '<p class="sub">The share prices for these episodes are not on file yet, so the falls cannot be shown.</p>'; return;
     }
     // a company with prices from a later date was listed later; one with no prices at all has none on file
     var firstWith = function (c) { for (var i = 0; i < H.length; i++) if (H[i][c.symbol]) return i; return -1; };

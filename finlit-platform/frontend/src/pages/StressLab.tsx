@@ -110,6 +110,7 @@ export function StressLabPage() {
       if (peer && Array.isArray(d.history)) {   // the second company's falls, matched to the same episode (not to the row's position)
         const ps = peer.company.symbol, byEp = new Map<string, any>(((peerData.history || []) as any[]).map((r) => [r.episode, r]));
         d.history = d.history.map((r: any) => (byEp.get(r.episode)?.[ps] !== undefined ? { ...r, [ps]: byEp.get(r.episode)[ps] } : r));
+        if ((d.history_closes || 'weekly') !== (peerData.history_closes || 'weekly')) d.history_closes = 'mixed';      // one company's daily closes are not stored yet: the note says so
       }
       h = mountStressLab(root, StressEngine, d, {
         view: peer && wantPeer ? "compare" : "single", peer, peerStatus, peerReason, logoUrl: (s: string) => logoRef.current?.get(String(s).toUpperCase()) ?? "",
