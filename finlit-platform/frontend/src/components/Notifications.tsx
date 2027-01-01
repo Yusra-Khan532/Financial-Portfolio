@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useNavigate } from "react-router";
 import { Icon } from "../lib/icons";
 import { useAuth } from "../lib/auth";
@@ -6,6 +6,7 @@ import { noticeLabels, timeAgo, useAlerts, useBrowserNotify, useNotices, type No
 import { useUniverse } from "../lib/screener";
 import { DEMO } from "../lib/demo";
 import { useOverlayOpen } from "../lib/oneOverlay";
+import { PageIcon } from "./nav/pageIcons";
 import { analyticsActive, useConsent } from "../lib/analytics";
 import "../styles/toast660.css";   // task #660 (37-1): on a phone the new-notice card sits under the header, not mid-page
 
@@ -33,7 +34,7 @@ export function NotificationBell() {
     <div className="nt" ref={box}>
       {/* task #553 (HEADER-SPEC "Notifications"): the header's 40 x 40 bordered tile; the red count badge reads "9+" above 9; the label names the count */}
       <button type="button" className="flh-b flh-tile nt-btn" onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open} aria-label={bellLabel(unread)}>
-        <Icon name="bell" size={20} />
+        <PageIcon to="/alerts" />
         {unread > 0 && <span className="flh-badge" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
       </button>
       {open && (
@@ -100,10 +101,18 @@ export function AlertSummary({ items, onOpen, onClose }: { items: Notice[]; onOp
 /** Task #310 part E (05-phone.md, fix 3): a toast closes by itself after 6 seconds. */
 export const TOAST_MS = 6000;
 
-/** Task #732 (QA Q02): notices the member dismissed from a toast this visit; a page opened later in the same visit does not pop them again. */
+/** Task #732 (QA Q02): notices already shown as a card or closed in this browser; a page opened later does not pop them again. */
 const DISMISSED = "finlit.alerts.dismissed";
-const readDismissed = (): Set<number> => { try { return new Set(JSON.parse(sessionStorage.getItem(DISMISSED) || "[]") as number[]); } catch { return new Set(); } };
-const addDismissed = (ids: number[]) => { try { const s = readDismissed(); ids.forEach((i) => s.add(i)); sessionStorage.setItem(DISMISSED, JSON.stringify([...s].slice(-200))); } catch { /* storage blocked: this page only */ } };
+const readDismissed = (): Set<number> => { try { return new Set(JSON.parse(localStorage.getItem(DISMISSED) || "[]") as number[]); } catch { return new Set(); } };
+const addDismissed = (ids: number[]) => { try { const s = readDismissed(); ids.forEach((i) => s.add(i)); localStorage.setItem(DISMISSED, JSON.stringify([...s].slice(-200))); } catch { /* storage blocked: this page only */ } };
+/** Task #660 (F12): the "N new notices" card shows once a day, and a notice that was shown once never comes back on another page or visit (both kept in this
+ *  browser). An alert that fires while the site is open still shows at once. */
+const SUMMARY_DAY = "finlit.alerts.summaryDay";
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+const summaryShownToday = () => { try { return localStorage.getItem(SUMMARY_DAY) === today(); } catch { return false; } };
+const markSummary = () => { try { localStorage.setItem(SUMMARY_DAY, today()); } catch { /* storage blocked */ } };
+/** The y just under the page's title when the title is on the screen, so the card never covers it (toast660.css reads it on a phone). */
+const belowTitle = () => { const r = document.querySelector("main h1")?.getBoundingClientRect(); return r && r.bottom > 0 && r.bottom < innerHeight * 0.5 ? Math.round(r.bottom + 8) : 0; };
 
 export function AlertToasts() {
   const { user } = useAuth();
@@ -111,6 +120,7 @@ export function AlertToasts() {
   useBrowserNotify(items);
   const seen = useRef<Set<number> | null>(null);
   const [shown, setShown] = useState<Notice[]>([]);
+  const [below, setBelow] = useState(0);
   const nav = useNavigate();
   const busy = useOverlayOpen(), cookie = useConsent().open && analyticsActive();   // task #961, fix 15: one thing over the page at a time; the bell has the alert
   useEffect(() => {
@@ -123,6 +133,9 @@ export function AlertToasts() {
     const fresh = items.filter((n) => !n.read && !seen.current!.has(n.id) && !gone.has(n.id));
     if (!fresh.length) return;
     fresh.forEach((n) => seen.current!.add(n.id));
+    addDismissed(fresh.map((n) => n.id));
+    if (fresh.length > 1 && !fresh.some((n) => n.kind === "alert")) { if (summaryShownToday()) return; markSummary(); }
+    setBelow(belowTitle());
     setShown((s) => [...fresh.slice(0, 3), ...s].slice(0, 3));
     fresh.forEach((n) => setTimeout(() => setShown((s) => s.filter((x) => x.id !== n.id)), TOAST_MS));
   }, [items, user, ready]);
@@ -130,7 +143,7 @@ export function AlertToasts() {
   return (
     <>
     {DEMO && <DemoSeeder />}
-    <div className="alx-toasts" role="region" aria-label="New alerts" aria-live="polite">
+    <div className="alx-toasts" style={below ? { "--alx-below": `${below}px` } as CSSProperties : undefined} role="region" aria-label="New alerts" aria-live="polite">
       {/* QA 23 Nov (item 15): two or more at once are one card ("3 alerts triggered", the first names, Open my alerts), not a stack over the page */}
       {shown.length > 1 ? <AlertSummary items={shown} onOpen={() => { setShown([]); nav("/alerts"); }} onClose={() => { addDismissed(shown.map((n) => n.id)); setShown([]); }} /> : shown.map((n) => { const lb = noticeLabels(n); return (
         <div className="alx-toast" key={n.id}>

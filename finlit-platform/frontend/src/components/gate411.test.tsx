@@ -50,7 +50,8 @@ describe("task #411 bug 1: no Silver badge on the company report", () => {
     expect((container.querySelector(".lock") as HTMLElement).style.getPropertyValue("--tc")).toBe("var(--t-gold)");
     expect(container.textContent).not.toMatch(/silver/i);
     expect(shownTier("silver")).toBe("gold");
-    for (const k of ["basic", "gold", "platinum", "equity", "mfetf", "combined"] as const) expect(shownTier(k)).toBe(k);
+    for (const k of ["basic", "gold", "platinum", "mfetf"] as const) expect(shownTier(k)).toBe(k);
+    for (const k of ["equity", "combined"] as const) expect(shownTier(k)).toBe("gold");   // task #959: those plans are no longer offered
   });
 });
 

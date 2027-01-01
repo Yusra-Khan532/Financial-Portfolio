@@ -27,7 +27,7 @@ describe("the key read (v2)", () => {
   it("Reliance: the frame, the lead with bold blue comparison, the sub-line, an amber In line badge, the two score tiles and the fact tiles", () => {
     const { container: c } = draw(read("RELIANCE"));
     expect(c.querySelector("#aiq .aiq-eye")).toBeNull();   // developer file 47: no eyebrow over the card's title
-    expect(c.querySelector(".aiq-lead")!.textContent).toBe("Reliance grew about as fast as the typical Petroleum Products company.");
+    expect(c.querySelector(".aiq-lead")!.textContent).toBe("Reliance grew about as fast as the typical company in Petroleum Products.");
     expect(c.querySelector(".aiq-lead b")!.textContent).toBe("about as fast as");
     expect(c.querySelector(".aiq-sub")!.textContent).toBe("Petroleum Products · 22 of 22 companies have declared · Revenue and net profit, Sep 2026 quarter against a year ago");
     const vb = c.querySelector(".aiq-vb")!;
@@ -49,7 +49,7 @@ describe("the key read (v2)", () => {
     const { container: c } = draw(read("TDPOWERSYS"));
     const vb = c.querySelector("a.aiq-vb")!;
     expect(vb.className).toContain("v-none"); expect(vb.textContent).toBe("Its own verdictOn Results →"); expect(vb.getAttribute("href")).toBe("/results?view=companies&q=TDPOWERSYS");
-    expect(c.querySelector(".aiq-lead")!.textContent).toBe("TD Power Systems grew faster than the typical Electrical Equipment company.");
+    expect(c.querySelector(".aiq-lead")!.textContent).toBe("TD Power Systems grew faster than the typical company in Electrical Equipment.");
     expect(c.querySelector(".aiq-sub")!.textContent).toContain("Electrical Equipment · 122 of 122 companies have declared");
     expect([...c.querySelectorAll(".aiq-gap")].map((b) => b.textContent)).toEqual(["+61.7 pts above its industry", "+94.7 pts above its industry"]);
     expect([...c.querySelectorAll(".aiq-f b")].map((e) => e.textContent)).toEqual(["In line with the market", "45% of its companies", "Mixed"]);
@@ -63,8 +63,8 @@ describe("the key read (v2)", () => {
     expect(industryKeyLine(r)).toBeNull();
   });
   it("the key-points line follows the 3-point rule and keeps the numbers", () => {
-    expect(industryKeyLine(read("RELIANCE"))).toBe("Sales and profit grew about as fast as the typical Petroleum Products company (+29.8% and +37.8%).");
-    expect(industryKeyLine(read("TDPOWERSYS"))).toBe("Sales and profit grew faster than the typical Electrical Equipment company (+24.2% and +10.9%).");
+    expect(industryKeyLine(read("RELIANCE"))).toBe("Sales and profit grew about as fast as the typical company in Petroleum Products (+29.8% and +37.8%).");
+    expect(industryKeyLine(read("TDPOWERSYS"))).toBe("Sales and profit grew faster than the typical company in Electrical Equipment (+24.2% and +10.9%).");
   });
   it("a Basic reader gets the counts and the Silver lock; a company without a comparable group says why", () => {
     const { container: c } = draw({ ...read("RELIANCE"), state: "locked" });
@@ -85,9 +85,9 @@ describe("the biggest companies (v3)", () => {
     const c = open();
     const sb = within(c.querySelector(".aiq-sb") as HTMLElement);
     expect(sb.getAllByRole("button").map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["Size", "true"], ["Revenue growth", "false"], ["Profit growth", "false"], ["Verdict", "false"]]);
-    expect(c.querySelector(".aiq-lg")!.textContent).toBe("Typical Petroleum Products company");
+    expect(c.querySelector(".aiq-lg")!.textContent).toBe("Typical company in Petroleum Products");
     const first = c.querySelector(".aiq-t tbody tr")!;
-    expect(first.className).toBe("ref"); expect(first.textContent).toContain("Typical Petroleum Products companythe middle company of the industry");
+    expect(first.className).toBe("ref"); expect(first.textContent).toContain("Typical company in Petroleum Productsthe middle company of the industry");
     const me = c.querySelector("tr.me")!;
     expect(me.querySelector("em")!.textContent).toBe("This company"); expect(me.querySelector(".sz")!.className).toBe("sz sz-L"); expect(me.querySelector(".vc")!.className).toBe("vc v-inline");
     expect([...c.querySelectorAll(".aiq-t .sz")].map((s) => s.textContent)).toEqual(["Large", "Large", "Large", "Large", "Mid", "Mid", "Mid", "Small", "Small", "Small"]);
@@ -99,24 +99,24 @@ describe("the biggest companies (v3)", () => {
     const c = open();
     expect([...c.querySelectorAll(".aiq-t thead th")].map((t) => [t.getAttribute("aria-sort"), t.querySelector(".si")!.textContent])).toEqual(Array(5).fill(["none", "↕"]));   // on load: Size in the bar, headings at rest
     fireEvent.click(within(c.querySelector(".aiq-sb") as HTMLElement).getByText("Profit growth"));
-    expect(order(c)).toEqual(["Typical Petroleum Products company", "SOTL", "PANAMAPET", "CHENNPETRO", "MRPL", "IOC", "RELIANCE", "GULFOILLUB", "HINDPETRO", "BPCL", "CASTROLIND"]);
+    expect(order(c)).toEqual(["Typical company in Petroleum Products", "SOTL", "Panamapet", "Chennpetro", "MRPL", "IOC", "Reliance Industries", "Gulfoillub", "Hindpetro", "BPCL", "Castrolind"]);
     const th = [...c.querySelectorAll(".aiq-t thead th")];
     expect(th.map((t) => t.getAttribute("aria-sort"))).toEqual(["none", "none", "none", "descending", "none"]);
     expect(th[3].querySelector(".si")!.textContent).toBe("▼"); expect(th[0].querySelector(".si")!.textContent).toBe("↕");
     fireEvent.click(th[3].querySelector("button")!);                                                                  // the heading: the other way
-    expect(order(c).slice(0, 3)).toEqual(["Typical Petroleum Products company", "CASTROLIND", "BPCL"]);
+    expect(order(c).slice(0, 3)).toEqual(["Typical company in Petroleum Products", "Castrolind", "BPCL"]);
     expect(th[3].getAttribute("aria-sort")).toBe("ascending"); expect(th[3].querySelector(".si")!.textContent).toBe("▲");
     expect(within(c.querySelector(".aiq-sb") as HTMLElement).getByText("Profit growth").getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(th[0].querySelector("button")!);                                                                  // Company: A to Z first
-    expect(order(c).slice(1, 3)).toEqual(["BPCL", "CASTROLIND"]);
+    expect(order(c).slice(1, 3)).toEqual(["BPCL", "Castrolind"]);
     expect([...c.querySelectorAll(".aiq-sb button")].every((b) => b.getAttribute("aria-pressed") === "false")).toBe(true);
     fireEvent.click(within(c.querySelector(".aiq-sb") as HTMLElement).getByText("Verdict"));
-    expect(order(c).slice(1, 5)).toEqual(["IOC", "MRPL", "SOTL", "PANAMAPET"]);                                      // Strong first, ties in the page's order
+    expect(order(c).slice(1, 5)).toEqual(["IOC", "MRPL", "SOTL", "Panamapet"]);                                      // Strong first, ties in the page's order
   });
   it("TD Power Systems: the ten biggest, no THIS COMPANY row, and the 'not among the 10 biggest' line", () => {
     const c = open("TDPOWERSYS");
-    expect(order(c).slice(1)).toEqual(["BHEL", "ABB", "POWERINDIA", "CGPOWER", "SIEMENS", "GVT&D", "WAAREEENER", "APARINDS", "SUZLON", "PREMIERENE"]);
+    expect(order(c).slice(1)).toEqual(["BHEL", "ABB", "Powerindia", "Cgpower", "Siemens", "GVT&D", "Waareeener", "Aparinds", "Suzlon", "Premierene"]);
     expect(c.querySelector("tr.me")).toBeNull();
-    expect(c.querySelector(".aiq-foot")!.textContent).toBe("TDPOWERSYS is not among the 10 biggest; its own verdict is on Results.");
+    expect(c.querySelector(".aiq-foot")!.textContent).toBe("TD Power Systems is not among the 10 biggest; its own verdict is on Results.");
   });
 });

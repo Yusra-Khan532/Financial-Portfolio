@@ -197,3 +197,11 @@ html.lp926 .lp-tl .lp-open961 a { text-decoration: underline; text-underline-off
 @media (max-width: 760px) {
   html:where(.lp926):root .hh-top .hh-top-cols > div:first-child > #lp-co { order: 1; width: 100%; }
 }
+
+/* task #660 (X6): at 320 px the headline's second line, kept in one piece, was 7 px wider than the screen on each side */
+@media (max-width: 345px) { html.lp926 h1.ui-title--marketing em { white-space: normal; } }
+
+/* task #660 (27 Dec 2026, A4): a signed-in member on a phone has one way in, the first door "Continue to your dashboard"; the start button stays for visitors */
+@media (max-width: 760px) {
+html:where(.lp926) body main .hh[data-member] .hh-go { display: none; }
+}

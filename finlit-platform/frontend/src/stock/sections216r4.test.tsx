@@ -21,7 +21,7 @@ describe("11 Earnings and cash quality (README 3.11)", () => {
   });
   it("an item's first sentence is its title and the rest its explanation; a bare question points to step 3", () => {
     expect(splitTitle("Other income is 25% of pre-tax profit (FY26). Check where it comes from.")).toEqual({ title: "Other income is 25% of pre-tax profit (FY26)", text: "Check where it comes from." });
-    expect(splitTitle("Is the tax rate unusually low?").text).toMatch(/step 3, “Is the profit clean\?”/);
+    expect(splitTitle("Is the tax rate unusually low?").text).toMatch(/under “Is the profit clean\?”/);
   });
   it("its findings become list items: red flag first, then watch, then investigate (tagged)", () => {
     const f = { flag: { title: "Customers are paying more slowly", text: "Receivables grew." }, watch: [{ id: "stock", text: "Stock is building up", why: "Inventory grew." }], investigate: ["Is the tax rate low?"] };
@@ -42,14 +42,14 @@ describe("03 Key findings (README 3.3)", () => {
     const s = src("KeyFindings.tsx");
     expect(s).toContain('<details className={"ins kf-it xdd " + kind}');
     expect(s).toContain("See the section ↓");
-    expect(s).toContain('"kf-col" + (items.length ? "" : " empty")');
+    expect(s).toContain('<div className="kf-l">');   // 25 Dec 2026: one list, red flags first, so no empty column
   });
 });
 
 describe("20 the report FAQ (README 3.20; task #283: the same FinLit Prism question for every plan)", () => {
   it("the company report's questions ask about FinLit Prism for every plan, without advice words", () => {
     const items = PAGE_FAQS.find((f) => f.id === "company-report")!.items;
-    const q = items.find((i) => i.q === "What does the FinLit Prism score at the top mean?")!;
+    const q = items.find((i) => i.q === "What does Prism Fundamental at the top mean?")!;
     expect(q.a).not.toMatch(/\b(buy|sell|hold|target|avoid)\b/i);
     expect(reportFaqFor(items, "prism")).toEqual(items); expect(reportFaqFor(items, null)).toEqual(items);
     expect(JSON.stringify(items)).not.toMatch(/\bIQ\b/);

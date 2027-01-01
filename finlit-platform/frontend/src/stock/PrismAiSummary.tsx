@@ -20,7 +20,7 @@ import { apiGet } from "../lib/api";
 import { Icon } from "../lib/icons";
 import { useAuth } from "../lib/auth";
 import { type TechAssessment, type TechHorizon, type TrendTone } from "../lib/prismTechnical";
-import { LABEL_WORD } from "../lib/prism";
+import { LABEL_WORD, providerWords } from "../lib/prism";
 import { AnswerText } from "../components/AnswerText";
 import { partWord, type CardPart } from "./prismCardLogic";
 import { type PrismLatest, type PrismReviewItem } from "./PrismCard";
@@ -42,14 +42,11 @@ const FLAG = "Cannot be interpreted";
 export type Pointer = { head: string; text: string; key?: string; fig?: string; band?: string; tone?: Tone | "na"; reason?: string; more?: string;
   group?: "score" | "price" };
 
-/** The method's own reason for a part, from its first pro (a sound part) or con (a part that weighs on it). A streak reads as growth quarters out of
- *  the quarters judged, each against the same quarter a year before (site-api premium_engine.streak). */
+/** The method's own reason for a part, from its first pro (a sound part) or con (a part that weighs on it). */
 export function reasonOf(item: PrismReviewItem | undefined): string | undefined {
   if (!item?.label) return undefined;
-  const m = /(\d+) growth quarters? across (\d+) comparable quarters?/.exec(item.summary || "");
-  if (m) return `${item.label}: growth in ${m[1]} of ${m[2]} quarters judged, each against the same quarter a year before${/Loss-making/.test(item.summary) ? "; loss-making quarters do not count" : ""}.`;
-  const first = (item.summary || "").split(/(?<=\.)\s/)[0];
-  return `${item.label}${item.valueText && !/^Not /.test(item.valueText) ? ` (${item.valueText})` : ""}: ${first}`.trim();
+  const first = providerWords(item.summary || "").split(/(?<=\.)\s/)[0];
+  return `${item.label}${item.valueText && !/^Not /.test(item.valueText) ? ` (${providerWords(item.valueText).replace(/^INR ([\d,.]+) crore$/, "₹$1 Cr")})` : ""}: ${first}`.trim();
 }
 
 /** What the card means, as short pointers from the card itself (no model). Task #228 rework 2 (the team, 20 Nov 2026): pointers with key words in
@@ -59,7 +56,7 @@ export function reasonOf(item: PrismReviewItem | undefined): string | undefined 
 export function cardSummary(name: string, r: PrismLatest["rating"], parts: CardPart[], a: TechAssessment | null, review?: PrismLatest["review"]): Pointer[] {
   const out: Pointer[] = [];
   const o = OVERALL[r.label];
-  if (r.status === "NOT RATED" || r.final == null || !o) out.push({ head: "Overall", band: FLAG, tone: "na", group: "score", text: `${name} has no Prism score at the moment: too little of the data it needs is available.` });
+  if (r.status === "NOT RATED" || r.final == null || !o) out.push({ head: "Overall", band: FLAG, tone: "na", group: "score", text: `${name} is not rated on Prism Fundamental at the moment: too little of the data it needs is available.` });
   else out.push({ head: "Overall", fig: figure(r.final), band: `${LABEL_WORD[r.label]} · ${r.status === "PROVISIONAL" ? "Provisional" : "Rated"}`,
     tone: toneOf(r.final), group: "score", more: OVERALL_DETAIL,
     text: `${name}'s business and finances read as ${o[0]}: ${o[1]}.${r.status === "PROVISIONAL" ? " A first view: some of the data it needs is missing." : ""}`, key: `read as ${o[0]}` });
@@ -110,7 +107,7 @@ function PointerText({ p }: { p: Pointer }) {
 function Pointers({ ps }: { ps: Pointer[] }) {
   const score = ps.filter((p) => p.group !== "price"), price = ps.filter((p) => p.group === "price");
   return <>
-    <p className="pai2-g">Business and finances: the FinLit Prism score</p>
+    <p className="pai2-g">Business and finances: Prism Fundamental</p>
     <ul className="pai2-list">{score.map((p) => <PointerText key={p.head} p={p} />)}</ul>
     {price.length ? <><p className="pai2-g">Share price trend: the price, not the business</p>
       <ul className="pai2-list">{price.map((p) => <PointerText key={p.head} p={p} />)}</ul></> : null}

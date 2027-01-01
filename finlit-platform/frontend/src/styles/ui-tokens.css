@@ -346,6 +346,21 @@
   --ui-nv-hi: rgba(255, 255, 255, .04); --ui-nv-gold-text: #e8c46a;
   --ui-nv-wod-ink: #5fd09a; --ui-nv-badge-plat-bg: #e9ebee; --ui-nv-badge-plat-fg: #1c1a15;   /* the ink Platinum badge would sink into the dark page: it turns light */
 }
+/* 26 Dec 2026, the top menu and the side menu. --ui-fi-*: the menus' icon family (components/nav/pageIcons.tsx, styles/flh.css): one deep green and its tints
+   (g deep, m mid, a and l lighter, o darker mid, b pale, n a needle's ink), w the surface an icon stands on (set again by each panel); near white on dark.
+   gold and gold2: the Gold plan's crown; plat: the Platinum plan's diamond. --ui-menu-*: the lighter sheet an open menu is on the dark theme, and its lines.
+   --ui-ld-*: the Leader, In line and Laggard chips on the dark theme (styles/leadership.css). */
+:root {
+  --ui-fi-g: #1c5941; --ui-fi-m: #5b9a7d; --ui-fi-l: #cfe1d6; --ui-fi-a: #8bbaa3; --ui-fi-o: #3e7d61; --ui-fi-b: #dfece4; --ui-fi-w: #fcfaf5; --ui-fi-n: #0f3325;
+  --ui-fi-gold: #c0902f; --ui-fi-gold2: #7d5712; --ui-fi-plat: #5d6b80;
+}
+:root[data-theme="dark"] {
+  --ui-fi-g: #dcebe3; --ui-fi-m: #8cc2a7; --ui-fi-l: #558570; --ui-fi-a: #6ba389; --ui-fi-o: #b3d8c5; --ui-fi-b: #2a4a3b; --ui-fi-w: #1b3127; --ui-fi-n: #ffffff;
+  --ui-fi-gold: #dfb75f; --ui-fi-gold2: #7a5514; --ui-fi-plat: #93a5bf;
+  --ui-menu-sheet: #1b3127; --ui-menu-line: #3f6654; --ui-menu-line2: #6f9b87;
+  --ui-ld-lead-bg: #16324b; --ui-ld-lead: #a9d2f5; --ui-ld-lead-bd: #3d6c95; --ui-ld-in-bg: #2b2f2a; --ui-ld-in: #dcd8ca; --ui-ld-in-bd: #5a5d52;
+  --ui-ld-lag-bg: #40281a; --ui-ld-lag: #f3bd8c; --ui-ld-lag-bd: #8a5a35;
+}
 
 /* Task #502, dev pack 44 Part D (D-style): the company report's edge for a box that sits on the page in light (B1: #CEC1A4, the tiles and lines inside a
    box keep --border #DDD3BD), the one status edge (B3: 3px on the left) and the corner of a control (B7: 8px). Used only under .co-report (task502d.css). */
@@ -420,7 +435,7 @@
   --ui-d715-bg: transparent; --ui-d715-card: #17201b; --ui-d715-edge: #34443a; --ui-d715-line: #2c3a31; --ui-d715-line2: #25312a; --ui-d715-tabedge: #3d4f44;
   --ui-d715-panel: #1b2620; --ui-d715-panel-edge: #c9a24e;
   --ui-d715-ink: #f3eee2; --ui-d715-ink2: #cfc8b8; --ui-d715-mut: #b2ab9c; --ui-d715-link: #7fcfd9;
-  --ui-d715-go: #2e8a5f; --ui-d715-go-ink: #ffffff; --ui-d715-sel: #f3eee2; --ui-d715-sel-ink: #121813;
+  --ui-d715-gn: #6fc79b; --ui-d715-go: #2e8a5f; --ui-d715-go-ink: #ffffff; --ui-d715-sel: #f3eee2; --ui-d715-sel-ink: #121813;
   --ui-d715-up: #7ed3a2; --ui-d715-dn: #f2a29a; --ui-d715-tup: #7ed3a2;
   --ui-d715-s-op: #3fae76; --ui-d715-s-ex: #5aa2c6; --ui-d715-s-pl: #d9ab4c; --ui-d715-s-mou: #b384c6; --ui-d715-s-ns: #4f5c53; --ui-d715-track: #26322b;
   --ui-d715-gold-bg: rgba(217, 185, 108, .14); --ui-d715-gold-edge: #a8873f; --ui-d715-gold-ink: #e8c46a; --ui-d715-gnote-a: rgba(217, 185, 108, .14); --ui-d715-gnote-edge: #6b5a2c;
@@ -510,6 +525,10 @@
 /* Task #751 A4 / E3: the "Hide ▴" of an opened panel in the colour of the questions line's "Show ▾" (styles/ai-top.css .pfq-card .pfq-show). */
 :root { --ui-t751-show: #0E6471; }
 :root[data-theme="dark"] { --ui-t751-show: #7CC7D2; }
+/* 25 Dec 2026: the company report (styles/report-dec25.css, ui.css): the ink on a gold day of the calendar, the card over a locked example, the words of the
+   short dark notes, and the pressed gold of the light theme's Prism button */
+:root { --ui-rep-on-gold: #fff; --ui-rep-lock: #FFFDF8; --ui-rep-shade: rgba(0, 0, 0, .35); --ui-rep-tip-ink: #F3EEE2; --ui-rep-tip-edge: rgba(255, 255, 255, .14); --ui-rep-gold-press: #64490F; }
+:root[data-theme="dark"] { --ui-rep-on-gold: #1B1508; --ui-rep-lock: #12241B; }
 /* task #927 (the reader of an IPO's offer document, styles/ipo-reader.css): a document's page is white paper in both themes, with one soft edge */
 :root { --ui-doc-paper: #fff; --ui-doc-edge: 0 1px 4px rgba(0, 0, 0, .25); }
 /* Task #779 (FinLit AI plan D17): the series colours of the charts under a FinLit AI answer (styles/ask-charts.css), in a colour-blind-safe order,

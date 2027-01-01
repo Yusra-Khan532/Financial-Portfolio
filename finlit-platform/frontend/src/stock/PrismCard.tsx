@@ -1,6 +1,7 @@
 // FinLit Prism on the stock page, data side: the newest stored report for a company, read without calculating anything.
 // The comparison block (PrismCompare.tsx) draws it; calculating a report is a separate, explicit action (generatePrism).
 // Contract: docs/prism/CONTRACT.md. Anything unexpected leaves the page as it was: the state is "hidden", never an error screen.
+import { publicPrism } from "../lib/prismPublic";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../lib/api";
 import type { PrismPart } from "./prismWords";
@@ -37,7 +38,7 @@ const isReport = (r: unknown): r is PrismLatest => {
 export async function loadPrismLatest(symbol: string, statement: string): Promise<PrismCardState> {
   try {
     const r = await apiGet<unknown>(`/api/prism/reports/latest?symbol=${encodeURIComponent(symbol)}&statement=${encodeURIComponent(statement)}`);
-    return isReport(r) ? { kind: "report", report: r } : { kind: "hidden" };
+    return isReport(r) ? { kind: "report", report: publicPrism(r) } : { kind: "hidden" };
   } catch (e) {
     if (e instanceof ApiError && e.status === 404 && e.body.status === "none") return { kind: "none" };
     if (e instanceof ApiError && (e.status === 401 || e.status === 403)) return { kind: "locked" };
@@ -45,6 +46,10 @@ export async function loadPrismLatest(symbol: string, statement: string): Promis
   }
 }
 
+/** The statements FinLit Prism is asked for, on every page (pages/Prism.tsx): there is one rating a company, and the server itself reads the standalone
+ *  accounts where the consolidated ones are too short, and says so (statementType). 25 Dec 2026: the company page asked for the statement its tables
+ *  showed, so on a company whose tables switch to standalone (HDFC AMC, IRFC, Tanfac) the score turned into "not rated yet" once the reader scrolled. */
+export const PRISM_BASIS = "consolidated";
 export const usePrismLatest = (symbol: string, statement: string, enabled: boolean) =>
   useQuery<PrismCardState>({ queryKey: ["prism-latest", symbol, statement], queryFn: () => loadPrismLatest(symbol, statement), enabled: enabled && !!symbol, staleTime: 60_000, retry: false,
     /** A company opened with an out-of-date technical view starts a refresh of that view alone; ask again every 20 s while it runs (the server stops saying "refreshing" after about 2.5 minutes). */
@@ -54,7 +59,7 @@ export const usePrismLatest = (symbol: string, statement: string, enabled: boole
 export async function generatePrism(symbol: string, statement: string, refresh: boolean): Promise<PrismLatest> {
   const r = await apiSend<unknown>("POST", "/api/prism/reports", { symbol, statement, refresh });
   if (!isReport(r)) throw new ApiError(502, { status: "unavailable", detail: "The rating came back in a form we could not read." });
-  return r;
+  return publicPrism(r);
 }
 
 /** The sentence a person is told when a calculation does not work, in plain words. */
@@ -75,6 +80,6 @@ export const fmtScore = one;
 /** The words a screen reader hears for the whole rating. */
 export function prismSummary(r: PrismLatest["rating"]): string {
   const cov = Math.round(Math.max(0, Math.min(1, r.confidence)) * 100) >= 100 ? "" : " Some figures are missing.";   // task #311: nothing at 100%
-  if (r.status === "NOT RATED" || r.final == null) return `FinLit Prism: not rated.${cov}`;
-  return `FinLit Prism: ${LABEL[r.label][0]}, ${one(r.final)} out of 100, ${STATUS[r.status].toLowerCase()}.${cov}`;
+  if (r.status === "NOT RATED" || r.final == null) return `Prism Fundamental: not rated.${cov}`;
+  return `Prism Fundamental: ${LABEL[r.label][0]}, ${one(r.final)} out of 100, ${STATUS[r.status].toLowerCase()}.${cov}`;
 }

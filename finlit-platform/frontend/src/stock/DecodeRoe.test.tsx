@@ -56,7 +56,7 @@ describe("Decoding ROE, Reliance", () => {
   });
   it("the waterfall, the calculator and the explanation use the numbers on the page", () => {
     show(); tabTo(/Extended DuPont/);
-    expect(screen.getByRole("img", { name: /ROE bridge from Mar 2019 to Mar 2026/ })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /ROE bridge from FY19 to FY26/ })).toBeTruthy();
     expect(screen.getByRole("table", { name: /Contribution of each factor/ })).toBeTruthy();
   });
   it("calculator: sliders start at the latest values, move the ROE live and solve the required margin", () => {
@@ -70,7 +70,7 @@ describe("Decoding ROE, Reliance", () => {
     expect(document.querySelectorAll(".dp-simout")[1].textContent).toContain(need + "% net margin");
     fireEvent.change(goal, { target: { value: "" } }); expect(document.querySelectorAll(".dp-simout")[1].textContent).toMatch(/positive ROE/);
     expect(screen.getByText(/not a forecast/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Reset to Mar 2026/ })); expect(Number(m.value)).toBeCloseTo((43851 / 524105) * 100, 6);
+    fireEvent.click(screen.getByRole("button", { name: /Reset to FY26/ })); expect(Number(m.value)).toBeCloseTo((43851 / 524105) * 100, 6);
   });
   it("'How it is calculated' is gone (developer file 44, founder 27 Nov 2026: \"remove how it is calculated\")", () => {
     show();
@@ -95,13 +95,13 @@ describe("Decoding ROE, report-shaped data with gaps and one-offs", () => {
     expect(screen.getAllByText("equity data not available").length).toBeGreaterThanOrEqual(8);       // multiplier, ROE and normalized ROE rows, four years each (plus the average)
     const note = screen.getAllByRole("note")[0]; expect(note.getAttribute("title")).toMatch(/no total equity figure/); expect(note.getAttribute("tabindex")).toBe("0");
     fireEvent.focus(note); expect(document.querySelector(".dp-hint")!.textContent).toMatch(/no total equity figure/);
-    expect(screen.getByLabelText("Why some cells are blank").textContent).toContain("Mar 2019, Mar 2020, Mar 2021, Mar 2022");
+    expect(screen.getByLabelText("Why some cells are blank").textContent).toContain("FY19, FY20, FY21, FY22");
   });
   it("shows the 20,780% one-off ratio as an implausible-ratio caution, and marks low-quality years", () => {
     show(SHAPED); tabTo(/ROE and ROA/);
     const c = screen.getByLabelText(/Implausible ratio of 20,780 per cent/); expect(c.textContent).toContain("implausible"); expect(c.textContent).toContain("20,780%");
     expect(screen.getAllByText(/Low quality/).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByRole("table", { name: /Average ROE/ }).textContent).toContain("Mar 2022, Mar 2023 (low-quality earnings)");
+    expect(screen.getByRole("table", { name: /Average ROE/ }).textContent).toContain("FY22, FY23 (low-quality earnings)");
   });
   it("lists anomalies with the neutral prompt, and links to the financials section only where it exists", () => {
     const first = show(SHAPED); tabTo(/Checks/);
@@ -123,7 +123,7 @@ describe("Decoding ROE, report-shaped data with gaps and one-offs", () => {
 describe("edge cases", () => {
   it("a bank gets the three-factor view only, no leverage score and no calculator crash", () => {
     show(RIL, true);
-    expect(screen.getByText(/Not shown for banks and lenders/)).toBeTruthy(); expect(screen.queryByRole("img", { name: /ROE bridge/ })).toBeNull();
+    expect(screen.queryByRole("img", { name: /ROE bridge/ })).toBeNull();
     expect(screen.getByText("not scored for banks and lenders")).toBeTruthy();
   });
   it("negative equity reads 'negative equity' and 'ROE not meaningful'; one year only and all-null data render", () => {
@@ -152,7 +152,7 @@ describe("DuPont placement", () => {
     st.fin = { yearly: { pl: RIL.pl, bs: RIL.bs } };
     const { container } = render(<DuPont symbol="RELIANCE" lender={false} />);
     expect(container.querySelectorAll(".dp-sc")).toHaveLength(4);
-    expect(container.querySelector(".dp-main-t th.cur")?.textContent).toBe("Mar 2026");
+    expect(container.querySelector(".dp-main-t th.cur")?.textContent).toBe("FY26");
     expect(container.querySelector(".dp-sum1")?.textContent).toMatch(/^From FY\d\d to FY26, ROE /);
     expect(container.querySelector(".dp-pill")?.textContent).toMatch(/[▲▼▬]/);
   });

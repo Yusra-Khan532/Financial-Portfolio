@@ -190,7 +190,7 @@ const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) 
 export type PrismPreset = { id: string; label: string; say: string; ranges: Partial<Record<RangeKey, Range>>; labels: PrismLabel[]; rated: boolean; tech?: Partial<Record<TechKey, TechBand[]>> };
 const min = (n: number): Range => ({ min: n, max: null });
 export const PRISM_PRESETS: PrismPreset[] = [
-  { id: "strongsafe", label: "Prism strong and lower risk", say: "A Prism score of 80 or more (Strong) and Prism Risk 65 or more (a higher Risk score means lower risk).", ranges: { z: min(80), zr: min(65) }, labels: [], rated: true },
+  { id: "strongsafe", label: "Prism strong and lower risk", say: "A Prism Fundamental score of 80 or more (Strong) and Safety index 65 or more (a higher Safety index means lower risk).", ranges: { z: min(80), zr: min(65) }, labels: [], rated: true },
   { id: "fairvalue", label: "Strong Growth & Profitability at a fair valuation", say: "Prism Growth & Profitability 65 or more and Prism Valuation 50 or more. Valuation is higher when the price is more modest for what the company earns.", ranges: { zf: min(65), zv: min(50) }, labels: [], rated: true },
   { id: "bothtech", label: "Uptrend on both technical views", say: "Prism's short-term and long-term technical views are both in an uptrend (+20 or more).", ranges: {}, labels: [], rated: false, tech: { st: ["pos"], lt: ["pos"] } },
   { id: "weakvalue", label: "Growth & Profitability strong but valuation weak", say: "Prism Growth & Profitability 65 or more but Prism Valuation below 50: a business that scores well, at a price that is less modest for what it earns.", ranges: { zf: min(65), zv: { min: null, max: 50, maxExcl: true } }, labels: [], rated: true },
@@ -222,7 +222,7 @@ export function chipsFor(f: Filters): Chip[] {
   RANGE_KEYS.forEach((k) => { const r = f.ranges[k]; if (r.min != null || r.max != null) {
     const pb = (PRISM_RANGE_KEYS as readonly string[]).includes(k) ? rangeToPBands(r) : [];   // a Prism part set by its band chips reads as the band names, never the cut-offs (N-31)
     out.push({ id: "range:" + k, label: `${NAMES[k]}: ${pb.length ? pb.map((b) => PBAND_WORD[b]).join(", ") : rangeText(r)}${k === "dh" ? "%" : ""}` }); } });
-  if (f.labels.length) out.push({ id: "labels", label: `FinLit Prism: ${PRISM_LABELS.filter((l) => f.labels.includes(l)).map((l) => LABEL_WORD[l]).join(", ")}` });
+  if (f.labels.length) out.push({ id: "labels", label: `Prism Fundamental: ${PRISM_LABELS.filter((l) => f.labels.includes(l)).map((l) => LABEL_WORD[l]).join(", ")}` });
   TECH_KEYS.forEach((k) => { if (f.tech[k].length) out.push({ id: "tech:" + k, label: `${TECH_NAMES[k]}: ${TECH_BAND_ORDER.filter((b) => f.tech[k].includes(b)).map((b) => TECH_BANDS[b].short).join(", ")}` }); });
   TECH_KEYS.forEach((k) => { if (f.trend?.[k]?.length) out.push({ id: "trend:" + k, label: `${k === "st" ? "Short term" : "Long term"}: ${TREND5.filter((b) => f.trend[k].includes(b)).map((b) => TREND5_WORD[b]).join(", ")}` }); });
   if (f.rated) out.push({ id: "rated", label: "Only companies rated by Prism" });

@@ -109,7 +109,7 @@ describe("Top: four calm cards, Since your last visit, Data as of, the money box
   it("T2–T5: the cards' words", () => {
     const d = D();
     expect(viewCard("all", d)).toMatchObject({ k: "All together", x: "6 shares · 3 funds · 3 ETFs" });
-    expect(viewCard("equity", d).v).toBe("Prism 57 · Moves 1.18×");
+    expect(viewCard("equity", d).v).toBe("Prism Fundamental 57 · Moves 1.18×");
     expect(viewCard("mf", d)).toMatchObject({ v: "Mutual Fund Score 66 · Average", x: "3 funds · Moves 0.71× the Nifty 500" });
     expect(viewCard("etf", d).v).toBe("0.31% a year · Moves 0.86×");
     const n = D(); n.byValue = false; n.missing = ["shares", "funds", "etfs"];
@@ -245,7 +245,7 @@ describe("Sections: names, Key figures questions, What changed, risk words, plan
   });
   it("C8, C9, F11: the plan names come from the plan list; the page's gate is unchanged", async () => {
     mount(); await screen.findByText("Where your money sits");
-    expect(text()).toContain("This page is in Combined, Gold and Platinum: your shares, mutual funds and ETFs together. On Gold the shares are read with FinLit Prism");   // task #410
+    expect(text()).toContain("This page is in Gold and Platinum: your shares, mutual funds and ETFs together. On Gold the shares are read with FinLit Prism");   // task #410
     expect(text()).not.toMatch(/Silver: your shares/);
   });
 });

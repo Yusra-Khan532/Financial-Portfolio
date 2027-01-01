@@ -39,7 +39,7 @@ describe("task #407: the pack's data", () => {
     const tools = AREAS.flatMap((a) => a.tools);
     expect(tools).toHaveLength(TOOL_COUNT);   // counted, never typed (45 with SIP Pulse and News Journal)
     expect(tools.map((t) => t[1])).toEqual(expect.arrayContaining(["SIP Pulse", "News Journal"]));
-    for (const t of tools) { expect(t[1], "name").toBeTruthy(); expect(t[2], t[1]).toMatch(/^(Free|Gold|Platinum|MF \+ ETF|Equity Portfolio)$/); expect(t[3], t[1]).toBeTruthy(); expect(t[6], t[1]).toMatch(/^\//); }
+    for (const t of tools) { expect(t[1], "name").toBeTruthy(); expect(t[2], t[1]).toMatch(/^(Free|Gold|Platinum|MF \+ ETF)$/); expect(t[3], t[1]).toBeTruthy(); expect(t[6], t[1]).toMatch(/^\//); }
   });
   it("five plans with the pack's yearly prices, and every recording file named after a tool", () => {
     expect(PLANS.P.map((p) => [p[0], p[4]?.y ?? 0])).toEqual([["Free", 0], ["Mutual Fund + ETF", 1700], ["Equity Portfolio", 3300], ["Gold", 5500], ["Platinum", 10000]]);
@@ -90,14 +90,13 @@ describe("task #407: the interactive parts on the site's data", () => {
     act(() => { stop = initGoLive({ redesign: true, navigate, searchIndex: async () => index, quote }); });
     return { container, navigate, quote, stop: () => stop() };
   };
-  // task #411 (pack of 27 Nov 2026): the tour's chapter buttons and the separate combined-plan card are gone from the landing page; the combined
-  // plan is the table's sixth column (its own tests are in the task #411 block below)
+  // task #411 (pack of 27 Nov 2026): the tour's chapter buttons and the separate combined-plan card are gone from the landing page
   it("draws the six areas, the tour without chapter buttons and the plan table with every plan and its monthly price", () => {
     const { container, stop } = start();
     expect(container.querySelectorAll(".lp-ex-a button")).toHaveLength(6);
     expect(container.querySelectorAll(".lp-vid-c button")).toHaveLength(0);
     const cq = container.querySelector("#lp-cq")!.textContent!;
-    for (const t of ["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "₹458", "₹833", "₹142", "₹275", "₹375", `${TOOL_COUNT} tools in 6 areas`, "Payments open soon. Start on Free today."]) expect(cq, t).toContain(t);
+    for (const t of ["Free", "Gold", "Platinum", "Mutual Fund + ETF", "₹458", "₹833", "₹142", `${TOOL_COUNT} tools in 6 areas`, "Payments open soon. Start on Free today."]) expect(cq, t).toContain(t);
     expect(container.querySelector(".lq-bun")).toBeNull();
     stop();
   });

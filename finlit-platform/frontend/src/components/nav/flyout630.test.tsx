@@ -28,8 +28,8 @@ class PE extends MouseEvent { pointerType: string; constructor(t: string, i: Poi
 const css = readFileSync(join(__dirname, "..", "..", "styles", "nav43.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const overlay = readFileSync(join(__dirname, "..", "..", "styles", "overlay.css"), "utf8");
 const show = () => render(<MemoryRouter initialEntries={["/eps-calculator"]}><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes><TipLayer /></MemoryRouter>);
-const calc = () => screen.getByRole("button", { name: "Valuation & SIP calculators" });
-const fly = () => screen.queryByRole("group", { name: "Valuation & SIP calculators" });
+const calc = () => screen.getByRole("button", { name: "Calculators" });
+const fly = () => screen.queryByRole("group", { name: "Calculators" });
 
 beforeEach(() => { prefs.set({ navPosition: "side" }, true); vi.useFakeTimers(); });
 afterEach(() => { cleanup(); localStorage.clear(); sessionStorage.clear(); vi.useRealTimers(); document.getElementById("root")?.remove(); });
@@ -104,14 +104,18 @@ describe("task #630 (8): the Calculators flyout closes when the pointer leaves, 
 });
 
 describe("task #630 (16, 17): one dark tooltip, a visible i, an opaque flyout", () => {
-  it("16. the flyout's tooltip is the page tooltip's dark (--pop-bg, light text) in both themes, not the cream --ui-nv-tip-bg", () => {
+  // 26 Dec 2026 (the owner: "check if the visibility in the dark mode is right and easy for the user to see"): dark on dark could not be told from the menu
+  // behind it, so on the dark theme the explanation is the light sheet again; on the light theme it stays the page tooltip's dark
+  it("16. the flyout's tooltip is the page tooltip's dark (--pop-bg, light text) on the light theme, and the light sheet with dark text on the dark theme", () => {
     const tip = css.match(/\.nv-tip \{([^}]*)\}/)![1];
     expect(tip).toContain("background: var(--pop-bg);");
     expect(tip).toContain("color: var(--ui-nv-white);");
     expect(tip).not.toContain("--ui-nv-tip-bg");
+    expect(css).toMatch(/:root\[data-theme="dark"\] \.nv-tip \{ background: var\(--ui-nv-tip-bg\); color: var\(--ui-nv-tip-fg\);/);
   });
-  it("16. the i inverts on hover (dark fill, light glyph), also on a hovered row, so the glyph never takes the fill's colour", () => {
-    expect(css).toMatch(/\.nv-i:hover, \.nv-item:hover \.nv-i:hover \{ background: var\(--pop-bg\); border-color: var\(--pop-bg\); color: var\(--ui-nv-white\); \}/);
+  it("16. the i turns green on hover, ring and glyph alike, also on a hovered row, so the glyph never takes a fill's colour", () => {
+    expect(css).toMatch(/\.nv-item \.nv-i:is\(:hover, \[aria-expanded="true"\]\) \{ border-color: var\(--pri\); color: var\(--pri\); \}/);
+    expect(css).toMatch(/^\.nv-i \{[^}]*background: none;/m);
   });
   it("17. the flyout only moves in: its animation has no opacity, so it is opaque from the first frame", () => {
     expect(css).toMatch(/\.nv-fly\.nv-in \{ animation: nv-fly-in 200ms var\(--ui-nv-ease\); \}/);

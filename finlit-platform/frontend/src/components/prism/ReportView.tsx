@@ -15,6 +15,7 @@ import { Technical } from "./pzr/Technical";
 import "../../styles/prism-technical.css";
 import "../../styles/prism726.css";   // task #726 (Prism report pack of 14 Dec 2026): the 20 fixes, scoped to this report (.pzr-rep, .ph-prism)
 import "../../styles/prism660x.css";   // task #660 part X (13 Dec v2 pack, 14-ph2 and 14-ph4), scoped to this report (.pzr-rep)
+import "../../styles/prism-dec25.css";   // 25 Dec 2026: white space and spacing, scoped to this report
 import type { PrismReport } from "../../lib/prism";
 import { DiscDrop } from "../DiscDrop";
 
@@ -55,7 +56,7 @@ export function PrismReportView({ report, actions = {}, example = false }: { rep
           <TabGroup label="Financial history" sticky views={[
             { key: "charts", label: "Charts", content: <HistoryCharts report={report} /> },
             { key: "quarterly", label: "Quarterly results", content: <HistoryTables part="quarterly" history={report.financialHistory} income={income} note={reportIncomeNote(report.rating)} benchmark={report.benchmark} /> },
-            { key: "annual", label: "Annual results", content: <HistoryTables part="annual" history={report.financialHistory} income={income} note={reportIncomeNote(report.rating)} benchmark={report.benchmark} /> },
+            { key: "annual", label: "Yearly results", content: <HistoryTables part="annual" history={report.financialHistory} income={income} note={reportIncomeNote(report.rating)} benchmark={report.benchmark} /> },
             { key: "ratios", label: "Key financial ratios", content: <HistoryTables part="ratios" history={report.financialHistory} income={income} note={reportIncomeNote(report.rating)} benchmark={report.benchmark} /> },
           ]} />
         ) : <HistoryCharts report={report} />}

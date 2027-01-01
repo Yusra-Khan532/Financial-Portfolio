@@ -304,7 +304,7 @@ describe("faults 42, 44, N5, N9, 61: names and words", () => {
 describe("faults 45, 46, 48, N2, N11: Track record and Changes", () => {
   it("the gap from the shown figures; one reason; no lone month", () => {
     expect(shownGap(1.46, 0.94)).toBeCloseTo(0.6, 5);
-    expect(sameReason("its Prism rating weakened")).toBe("its Prism score weakened");
+    expect(sameReason("its Prism rating weakened")).toBe("its Prism Fundamental weakened");
     expect(ddn("2026-11-16")).toBe("16\u00a0Nov");
     expect(readFileSync(join(process.cwd(), "src/p1/track/TrackViews.tsx"), "utf8")).toMatch(/rec\.points\.filter\(\(p\) => p\.date <= s\.to!\)/);
     expect(readFileSync(join(process.cwd(), "src/p1/track/TrackViews.tsx"), "utf8")).not.toMatch(/more left/);

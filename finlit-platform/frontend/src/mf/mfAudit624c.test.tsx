@@ -179,10 +179,10 @@ describe("MF-36: SIP Pulse uses the site's unit and dash", () => {
 });
 
 describe("MF-03 and MF-07: the side menu and the overview", () => {
-  it("the side menu's 13 items fit at shorter window heights", () => {
+  it("the folded side menu's 12 items fit at shorter window heights, their icons at full size", () => {
     const css = src("styles/nav43.css");
-    expect(css).toMatch(/\(min-width: ?861px\) and \(max-height: ?959px\)/);
-    expect(css).toMatch(/max-height: ?799px/);
+    for (const [h, row] of [[899, 54], [839, 50], [767, 46]]) expect(css, `${h}`).toMatch(new RegExp(`\\(min-width: ?861px\\) and \\(max-height: ?${h}px\\) \\{ \\.nv-ri \\{ height: ${row}px`));
+    expect(12 * 46 + 44 + 49 + 65).toBeLessThanOrEqual(720);   // twelve rows, the open button, the foot and the header, in a 720 px window
   });
   it("the overview grid uses equal columns at every width (3, then 2), never 3 + 2", () => {
     const css = src("styles/mfaudit624c.css");

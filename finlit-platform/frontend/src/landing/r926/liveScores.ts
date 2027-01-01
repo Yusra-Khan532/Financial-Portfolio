@@ -49,14 +49,14 @@ function tell(list: Element | null | undefined, lines: [string, string][]) {
 /** The example company's card under the hero search. golive.js draws it again each time the company is picked, from here once the live reading is known. */
 export const liveCard: { html: string | null } = { html: null };
 const colour: Record<Tone, string> = { good: "green", avg: "gold", bad: "red" };
-/** "Strong on risk, healthy on quality, weak on valuation", from the parts as they are now. */
+/** "Strong on safety, healthy on quality, weak on valuation", from the parts as they are now. */
 export function onLine(parts: { name: string; v: number; word: string }[]): string {
-  const s = [...parts].filter((p) => p.word !== "Average").sort((a, b) => b.v - a.v).map((p) => `${p.word.toLowerCase()} on ${p.name.toLowerCase()}`).join(", ");
+  const s = [...parts].filter((p) => p.word !== "Average").sort((a, b) => b.v - a.v).map((p) => `${p.word.toLowerCase()} on ${p.name.toLowerCase().replace("safety index", "safety")}`).join(", ");
   return s ? s[0].toUpperCase() + s.slice(1) + "." : "Average on all four parts.";
 }
 function fillCard(card: Element, v: ShowcaseView, score: string) {
   const risk = v.parts[3], f1 = card.querySelector(".lp-f1");
-  if (f1) { const i = f1.querySelector("i"); f1.textContent = ""; if (i) f1.append(i); const b = document.createElement("b"); b.textContent = String(risk.v); f1.append("Risk ", b, ` · ${risk.word}`); }
+  if (f1) { const i = f1.querySelector("i"); f1.textContent = ""; if (i) f1.append(i); const b = document.createElement("b"); b.textContent = String(risk.v); f1.append("Safety index ", b, ` · ${risk.word}`); }
   card.querySelector<HTMLElement>(".lp-ring")?.style.setProperty("--p", v.score.toFixed(1));
   text(card.querySelector(".lp-ring b"), score); text(card.querySelector(".lp-v"), v.word); text(card.querySelector(".lp-x"), onLine(v.parts));
   card.querySelectorAll<HTMLElement>(".lp-parts li").forEach((li, i) => {
@@ -81,7 +81,7 @@ export function fillPrism(root: ParentNode, v: ShowcaseView) {
   }
   const pz = root.querySelector("#prism .nx-pz");
   if (pz) {                                                                     // the scores section, the Prism side
-    pz.querySelector(".nx-fund")?.setAttribute("aria-label", `Prism score ${score} of 100, ${v.word}. ${parts.map((p) => `${p.name} ${p.v}, ${p.word}`).join(". ")}.`);
+    pz.querySelector(".nx-fund")?.setAttribute("aria-label", `Prism Fundamental ${score} of 100, ${v.word}. ${parts.map((p) => `${p.name} ${p.v}, ${p.word}`).join(". ")}.`);
     const total = pz.querySelector(".nx-total"), ofPart = like(pz, ".nx-part", TONES), ofTech = like(pz, ".nx-t:not(.nx-al)", TONES); retone(total, toneOf(v.word), new Map());
     text(total?.querySelector(".nx-total-n b"), score); text(total?.querySelector(".nx-chip"), v.word);
     total?.querySelector(".nx-ring-f")?.setAttribute("stroke-dasharray", `${(v.score * 3.267).toFixed(1)} 326.7`);

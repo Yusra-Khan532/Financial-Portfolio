@@ -1,5 +1,5 @@
 // Pointer-driven 3D tilt for cards. One delegated listener for the whole site, no per-card code and no library: a card under the pointer
-// gets --rx/--ry (tilt) and --tx/--ty (where the light sits), and styles/depth3d.css does the rest. Does nothing for touch screens,
+// gets --rx/--ry (tilt), and styles/depth3d.css does the rest. Does nothing for touch screens,
 // visitors who prefer reduced motion, or pages where the pointer is not hovering a card.
 const SELECTOR = ".plan, .who-c, [data-tilt]";
 const MAX_TILT = 6; // degrees, for a card about 380 px across; larger cards tilt less so their edges do not swing
@@ -20,8 +20,6 @@ export function initDepth(): () => void {
     const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
     active.style.setProperty("--rx", `${((0.5 - y) * 2 * k).toFixed(2)}deg`);
     active.style.setProperty("--ry", `${((x - 0.5) * 2 * k).toFixed(2)}deg`);
-    active.style.setProperty("--tx", `${(x * 100).toFixed(1)}%`);
-    active.style.setProperty("--ty", `${(y * 100).toFixed(1)}%`);
   };
   const move = (e: PointerEvent) => {
     const el = (e.target as Element | null)?.closest?.(SELECTOR) as HTMLElement | null;

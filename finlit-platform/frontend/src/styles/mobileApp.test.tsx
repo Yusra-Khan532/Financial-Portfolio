@@ -259,7 +259,7 @@ describe("upgrade rounds 2 to 5", () => {
     addEventListener(OPEN_SEARCH, opened);
     at("/dashboard", <PhoneMenu />);
     act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
-    fireEvent.click(screen.getByRole("button", { name: "Search companies, funds, indices" }));
+    fireEvent.click(screen.getByRole("button", { name: "Search stocks, funds, indices" }));
     await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
     expect(screen.queryByRole("dialog", { name: "Menu" })).toBeNull();
     expect(opened).toHaveBeenCalledTimes(1);

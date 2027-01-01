@@ -78,7 +78,7 @@
   --cdw-line: var(--border);
   --cdw-line2: var(--border-strong);
   --cdw-lineH: var(--gold);                                      /* /funds: a chip's hover edge (mf341.css .mf-freq-b:hover) */
-  --cdw-hov: color-mix(in srgb, var(--gold) 6%, var(--s1));       /* /funds: a table row's hover */
+  --cdw-hov: color-mix(in srgb, var(--row-tint) 6%, var(--s1));       /* /funds: a table row's hover */
   --cdw-tx: var(--text);
   --cdw-tx2: var(--muted);
   --cdw-tx3: var(--faint);

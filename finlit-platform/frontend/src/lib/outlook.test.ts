@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { HORIZONS, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, signedPct, type Kind, type Outlook, parseRate } from "./outlook";
+import * as O from "./outlook";
+import { HORIZONS, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, signedPct, type Outlook, parseRate } from "./outlook";
 
 describe("Build your own growth model: each input's own growth rate (task #146)", () => {
   const model = { rate: { rows: [
@@ -24,11 +25,12 @@ describe("Build your own growth model: each input's own growth rate (task #146)"
     expect([parseRate("73"), parseRate("120.57"), parseRate("+8"), parseRate("-12%"), parseRate("7,5"), parseRate(" 999 ")]).toEqual([73, 120.6, 8, -12, 7.5, 999]);
     expect([parseRate(""), parseRate("-"), parseRate("abc"), parseRate("1000"), parseRate("-100"), parseRate("1e3")]).toEqual([null, null, null, null, null, null]);
   });
-  it("carries no model weight (task #961, fix 11): the page's code names the inputs, never how much each counts", () => {
-    const src = readFileSync(join(__dirname, "outlook.ts"), "utf8");
-    expect(src).not.toMatch(/weight(?:Pct|s)?\s*:/i); expect(src).not.toMatch(/co_1y:\s*\d/);
-    for (const kind of ["profit", "revenue"] as Kind[]) expect(Object.keys(PARAM_LABELS[kind]).length).toBeGreaterThan(5);
-    expect(HORIZONS.map((h) => h.years)).toEqual([1, 3, 5]);
+  it("task #660 (O8): the browser's files hold no copy of the weights; the horizons and the names of the inputs stay", () => {
+    expect(Object.keys(O)).not.toContain("DEFAULT_WEIGHTS");
+    expect(HORIZONS.map((h) => [h.key, h.years])).toEqual([["short", 1], ["mid", 3], ["long", 5]]);
+    expect([Object.keys(PARAM_LABELS.revenue).length, Object.keys(PARAM_LABELS.profit).length]).toEqual([6, 7]);
+    const src = readFileSync(join(__dirname, "outlook.ts"), "utf8");   // task #961, fix 11: no weight figure in the source either
+    expect(src).not.toMatch(/co_1y:\s*\d/); expect(src).not.toMatch(/weight(?:Pct|s)?\s*[:=]\s*[\d{\[]/i);
   });
 });
 

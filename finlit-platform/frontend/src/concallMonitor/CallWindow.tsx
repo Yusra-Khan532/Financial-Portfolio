@@ -91,6 +91,8 @@ function Brief({ c, onOpenOther }: { c: DeckCall; onOpenOther: (c: DeckCall) => 
           <Follow c={c} />
         </div>
         <div className="cdw-row"><TypeBadge type={c.type} />{c.quarter && <span className="cdw-tag">{c.quarter}</span>}{c.upcoming && <span className="cdw-tag">Upcoming</span>}</div>
+        {/* task #660 (P10): the summary comes first; a full screen of other boxes stood before it */}
+        <AiSummaryBox c={c} />
         <div className="cdw-facts">
           <div className="cdw-fact">
             <div className="cdw-lbl">When</div>
@@ -122,8 +124,6 @@ function Brief({ c, onOpenOther }: { c: DeckCall; onOpenOther: (c: DeckCall) => 
             </div>
           </div>
         </div>
-
-        <AiSummaryBox c={c} />
 
         {more.length > 0 && (
           <div>

@@ -13,7 +13,7 @@ const between = (t, from, to, make) => {
 };
 
 /** Fix 1: what the Prism report really shows. */
-export const transparency = (t) => put(t, "Every pillar, input and weight shown</mark>, for Prism and Mutual Fund Score", "See the inputs</mark> behind every Prism score, and the four parts behind every Mutual Fund Score");
+export const transparency = (t) => put(t, "Every pillar scored, with its reasons</mark>, for Prism and Mutual Fund Score", "See the inputs</mark> behind every Prism Fundamental score, and the four parts behind every Mutual Fund Score");
 
 /** Fix 13: a heading names what the page does. ("Your money deserves an answer you can check" changes with fix 2.) */
 export function plainHeadings(t) {
@@ -87,4 +87,4 @@ export function openExamples(t) {
 }
 export const plainPage = (t) => openExamples(realFigures(plainHeadings(transparency(t))));
 /** Fix 1 again, in the comparison articles: the Mutual Fund Score shows its parts, not their weights. */
-export const plainArticles = (t) => put(t, '"Pillars and weights shown"', '"Four parts shown"', 2);
+export const plainArticles = (t) => put(t, '"Pillars and reasons shown"', '"Four parts shown"', 2);

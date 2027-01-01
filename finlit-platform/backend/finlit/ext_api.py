@@ -34,7 +34,7 @@ DETAIL_SQL = """SELECT name, sector, market_cap, pe, roe, debt_to_equity
 NAME_SQL = "SELECT name, sector FROM companies WHERE symbol = $1"
 PRISM_SQL = ("SELECT final, label, status, " + ", ".join(f"{_num('rating,parts,' + k)} AS p_{k}" for k in _PARTS)   # nosec B608: constant names only, the symbol is a bound value
              + " FROM prism_reports WHERE symbol = $1 ORDER BY (statement = 'consolidated') DESC LIMIT 1")
-PRISM_PARTS = {"fundamental": "Growth & Profitability", "valuation": "Valuation", "quality": "Quality", "risk": "Risk"}
+PRISM_PARTS = {"fundamental": "Growth & Profitability", "valuation": "Valuation", "quality": "Quality", "risk": "Safety index"}
 
 
 def _n(v: Any, nd: int = 1) -> Optional[float]:

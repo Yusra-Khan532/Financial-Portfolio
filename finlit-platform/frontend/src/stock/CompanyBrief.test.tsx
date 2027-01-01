@@ -24,7 +24,7 @@ describe("company brief section", () => {
     serve(published());
     mount();
     expect(screen.getByRole("status", { name: /loading the company brief/i })).toBeTruthy();
-    await screen.findByText(/About Reliance Industries Ltd, from its own filings/);
+    await screen.findByText(/About Reliance Industries, from its own filings/);
     expect(screen.getByText("Full brief")).toBeTruthy();
     expect(screen.getByText(/^Reviewed/)).toBeTruthy();
     expect(document.querySelector(".cbr-checks")!.textContent).toMatch(/filings? read · ✓ 65 of 65 quotes found on their page/);
@@ -142,7 +142,7 @@ describe("wording", () => {
       recent: [{ date: "2026-10-30", title: "Results", text: "Revenue rose.", cites: [{ doc: "AR", page: 3 }] }], gaps: [] };
     serve(published({ brief: neutral, chips: { AR: "AR" }, checks: { date: "2026-10-30", citations: 3, passed: 3, unchecked: 0, fixed: [] }, disclaimer: "Written from the company's own filings." }));
     mount();
-    await screen.findByText(/About Acme Ltd/);
+    await screen.findByText(/About Acme/);
     expect((document.querySelector(".cb")!.textContent || "").match(BANNED)).toBeNull();
   });
 });

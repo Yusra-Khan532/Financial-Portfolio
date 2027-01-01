@@ -87,7 +87,7 @@ export function Candles({ s, lines, h = 132, levels = true, at }: { s: FlowStock
   );
 }
 
-const big = (n: number | null) => (n == null ? "—" : Math.abs(n) >= 1e7 ? `${(n / 1e7).toFixed(2)} cr` : Math.abs(n) >= 1e5 ? `${(n / 1e5).toFixed(2)} lakh` : n.toLocaleString("en-IN"));
+const big = (n: number | null) => (n == null ? "—" : Math.abs(n) >= 1e7 ? `${(n / 1e7).toFixed(2)} Cr` : Math.abs(n) >= 1e5 ? `${(n / 1e5).toFixed(2)} lakh` : n.toLocaleString("en-IN"));
 
 export function StockPop({ s, lines, rank }: { s: FlowStock; lines: FlowLines; rank?: string }) {
   const b = s.buildup ? BUILDUP[s.buildup] : null;

@@ -1,7 +1,8 @@
 import { AdminViewStrip } from "./AdminViewSwitch";
 import { LOCKUP_DARK, lockupWidth } from "./brandLogo";
 import { ExtensionBanner } from "./ExtensionBanner";
-import { Suspense, lazy, useEffect, useState } from "react";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
+import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
+import { useMedia } from "./header/shared";   // task #624 (MF-04): Suspense, so a page that is still loading waits inside the header and menus
 import { initDepth } from "../lib/depth";
 import { ErrorBoundary } from "./ErrorBoundary";
 import { Link, Outlet, useLocation } from "react-router";
@@ -11,6 +12,7 @@ import { Tape } from "./Tape";
 import { SearchPalette } from "./SearchPalette";
 import { useWarmMyCompanies } from "../lib/mycompanies";
 import { AccountNotice, AlertToasts } from "./Notifications";
+import { startTapTitles } from "../lib/tapTitle";   // task #660 (F5)
 import { AssistantLauncher } from "./AssistantLauncher";
 // S6 (task #666): "Questions about this page" sits at the foot of every page, so its code and the site's question sets (about 24 KB compressed) load
 // after the first view instead of in it; the box draws the moment they arrive, below the page.
@@ -41,7 +43,7 @@ import { OnScreen } from "./OnScreen";
 import { PinnedTables } from "./PinnedTables";
 import { CookieBanner, CookieSettingsLink } from "./CookieBanner";
 import { OneOverlay } from "./OneOverlay";
-import { AnalyticsPageViews, analyticsActive } from "../lib/analytics";
+import { AnalyticsPageViews } from "../lib/analytics";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
    search, the phone's burger sheet) is replaced by the one header of every page, components/header/SiteHeader; the phone's bottom tabs and Menu sheet by
@@ -98,7 +100,15 @@ function Footer() {
   const enquire = useEnquiry();
   const { user } = useAuth();
   const gold = useIsGold();
+  const phone = useMedia("(max-width: 860px)");
   if (useLocation().pathname === "/") return <SlimFooter />;
+  // task #660 (P20): each link once. On a phone the six groups are closed headings (they were all open, over a second list of the same links)
+  const cols: [string, ReactNode][] = [
+    ...FOOT.map((col): [string, ReactNode] => [col.title, col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)]),
+    ["Company", <><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</>],
+    ["Help and legal", <><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/faq">FAQs</Link>
+            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/refunds">Refunds</Link><Link to="/legal/disclaimer">Disclaimer</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></>],
+  ];
   return (
     // task #725 (changes 40 and 54): a soft gold glow, gold headings with a fine line, gold hover and a boxed legal note (styles/footer725.css); the brand
     // line, the e-mail and the LinkedIn / Instagram buttons sit in the top card next to "Talk to the team", and six link groups sit side by side in one row
@@ -111,17 +121,13 @@ function Footer() {
             <div className="fx-fcontact"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div></div>
         </div>
         <div className="fcols fx-fcols fx-f6">
-          {FOOT.map((col) => <div key={col.title}><b>{col.title}</b>{col.items.filter(offeredTo(gold)).map((it) => <Link key={it.to} to={it.to}>{it.label}</Link>)}</div>)}
-          <div><b>Company</b><Link to="/about">About</Link><Link to="/why-we-exist">Why we exist</Link><Link to="/browser-extension">Browser extension</Link><Link to="/services">Services</Link><Link to="/plans">Plans</Link><Link to="/blog">Blog</Link><Link to="/forum">Discussion forums</Link><Link to="/companies">All companies</Link><Link to="/contact">Contact</Link>{!user && <Link to="/login">Sign in</Link>}</div>
-          <div><b>Help and legal</b><Link to="/calculators">Calculators</Link><Link to="/glossary">Glossary</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/faq">FAQs</Link>
-            <Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink /><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/refunds">Refunds</Link><Link to="/legal/disclaimer">Disclaimer</Link><Link to="/legal/disclosures">Research disclosures</Link><Link to="/status">Status</Link></div>
+          {cols.map(([title, links]) => (phone ? <details key={title} className="fx-fold"><summary>{title}</summary><div>{links}</div></details> : <div key={title}><b>{title}</b>{links}</div>))}
         </div>
-        <PhoneFootLinks />
         <SocialFollow phone />
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
-          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}<br />{REGISTERED.office}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
+          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}<br />{REGISTERED.office}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><LogoCredit /></span>
         </div>
       </div>
     </footer>
@@ -140,16 +146,8 @@ export function Layout() {
   const onAuth = /^\/(login|forgot-password|reset-password|verify-email)(\/|$)/.test(loc.pathname);
   useDisabledWhy();   // task #660 (GS-7): on a touch screen a tap on a switched-off button shows its reason
   useRouteTop();   // a new address opens at the top, unless the page asked to keep its place for it (task #505: Discover's view tabs, lib/keepPlace.ts)
+  useEffect(() => startTapTitles(), []);   // task #660 (F5): a tap opens the notes that only a mouse could open
   useEffect(() => initDepth(), []);
-  useEffect(() => {
-    // soft glow that follows the pointer on cards (one delegated listener)
-    const mv = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest<HTMLElement>(".feat, .bt .spot, .card, .mk-tile"); if (!el) return;
-      const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", mv, { passive: true });
-    return () => document.removeEventListener("pointermove", mv);
-  }, []);
   // every way in (the header's box, the dashboard's "Find a stock" box, All pages' "Find a page", the shortcuts) is one event, so open menus close too
   useEffect(() => {
     const o = (e: Event) => { const tab: SearchTab = (e as CustomEvent<{ tab?: SearchTab }>).detail?.tab === "pages" ? "pages" : "all"; setSearchTab((x) => ({ tab, n: x.n + 1 })); setSearch(true); };

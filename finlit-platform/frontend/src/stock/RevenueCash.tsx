@@ -166,7 +166,7 @@ export function niceTicks(lo: number, hi: number, target = 5): number[] {
   return out;
 }
 
-export function Trend({ years }: { years: Year[] }) {
+export function Trend({ years, title }: { years: Year[]; /** drawn on the enlarge button's own line, so the button never covers a label */ title?: string }) {
   const [ref, W] = useWidth();
   const [on, setOn] = useState<number | null>(null);
   const [table, setTable] = useState(false);
@@ -197,6 +197,7 @@ export function Trend({ years }: { years: Year[] }) {
   const aria = "Revenue growth and operating cash flow margin by financial year: " + years.map((yr) => `${yr.period} revenue growth ${fmtPct(yr.revenueGrowth, 1, true)}, OCF margin ${fmtPct(yr.ocfMargin)}`).join("; ") + ".";
   return (
     <ChartZoom label={"Revenue growth and operating cash flow margin"}>
+    <div>{title && <h4 className="ec-k ec-kz">{title}</h4>}
     <div className="rcx-chart" ref={ref}>
       <svg ref={svgRef} width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={aria}>
         {ticks.map((t) => <g key={t}><line className={t === 0 ? "rcx-zero" : "rcx-gl"} x1={ml} x2={ml + pw} y1={y(t)} y2={y(t)} /><text className="rcx-ax" x={ml - 8} y={y(t) + 4} textAnchor="end">{t === 0 ? "0%" : fmtPct(t, Math.abs(t) < 10 && t % 1 !== 0 ? 1 : 0)}</text></g>)}
@@ -237,7 +238,7 @@ export function Trend({ years }: { years: Year[] }) {
         <div id={tid} className="rcx-tblw"><table className="rcx-tbl"><thead><tr><th scope="col">Financial year</th><th scope="col">Revenue growth</th><th scope="col">OCF margin</th><th scope="col">Revenue</th><th scope="col">Operating cash flow</th></tr></thead>
           <tbody>{years.map((yr) => <tr key={yr.period}><th scope="row">{yr.period}</th><td>{fmtPct(yr.revenueGrowth, 1, true)}</td><td>{fmtPct(yr.ocfMargin)}</td><td>{fmtCr(yr.revenue)}</td><td>{fmtCr(yr.ocf)}</td></tr>)}</tbody></table></div>
       )}
-    </div>
+    </div></div>
     </ChartZoom>
   );
 }

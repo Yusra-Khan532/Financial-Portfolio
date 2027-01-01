@@ -480,3 +480,6 @@ input.edit:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
    still on the row just after the click, so only the scenario cell looked picked. Its open detail row carries the same left bar. */
 table.t tbody tr.on td,table.t tbody tr.click.on:hover td{background:var(--heef5f4)}
 table.t tbody tr.on+tr.xrow td:first-child{box-shadow:inset 3px 0 0 var(--teal)}
+/* Task #660 (M6): on a phone the first column of "What happened in real shocks" and of the list of settings was so narrow that its words stood in six
+   lines; it keeps a readable width and the figures slide beside it, as the page's other tables do. */
+@media (max-width:760px){#hist table.t th:first-child,#hist table.t td:first-child,#asm table.t th:first-child,#asm table.t td:first-child{min-width:150px}#asm table.t td:nth-child(3){min-width:180px}}

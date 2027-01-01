@@ -19,7 +19,7 @@ export const PRISM_DISCLAIMER = "This report describes the company's financial h
 
 /** The five sections and the colour of each number (README 1.1). */
 export const PZ_SECTIONS = [
-  { id: "factors", no: "01", nav: "Every factor", color: "var(--p-growth)" },
+  { id: "factors", no: "01", nav: "Main factors", color: "var(--p-growth)" },
   { id: "pzr-technical", no: "02", nav: "Technical view", color: "#2a78d6" },
   { id: "history", no: "03", nav: "Financial history", color: "var(--gain)" },
   { id: "valuation", no: "04", nav: "Valuation", color: "var(--p-quality)" },
@@ -38,8 +38,9 @@ export function PzHead({ no, title, desc, id, after }: { no: string; title: stri
 }
 
 /** The two proprietary notes, as words for their grey dots (task #726, change 13; they were boxed lines of their own). */
-export const PZ_PROP_FACTORS = "These are some of the parameters FinLit Prism is based on. The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.";
-export const PZ_PROP_SIGNALS = "These are some of the signals the technical view is based on. How the signals are weighted and combined is proprietary to FinLit Ventures.";
+export const PZ_PROP_FACTORS = "The score counts more parameters than the ones listed below. The full list, how each one is read, the weights and the way they are combined are FinLit Ventures' own work and are not published.";
+export const PZ_PROP_LEAD = "These are the main factors, not the whole model.";
+export const PZ_PROP_SIGNALS = "The technical view reads more than the signals listed here. How they are weighted and combined is FinLit Ventures' own work and is not published.";
 
 export function PzProp({ lead, children }: { lead: string; children: React.ReactNode }) {
   return <p className="pz-prop" role="note"><span className="pz-prop-ic" aria-hidden="true"><Icon name="lock" /></span><span><b>{lead}</b> {children}</span></p>;
@@ -129,7 +130,7 @@ export function PrismSecNav({ report }: { report: PrismReport }) {
     <div className={"pzn" + (past ? " xcmp" : "")} id="secnav" ref={ref}>
       <div className="pzn-in">
         <a className="pzn-co" href="#prism" onClick={jump("prism")} title="Back to the score card" aria-hidden={!past} tabIndex={past ? 0 : -1}>
-          <b title={coTitle(report.company)}>{shortLabel(report.company)}</b><span className="pzn-k">Prism</span>
+          <b title={coTitle(report.company)}>{shortLabel(report.company)}</b><span className="pzn-k">Prism Fundamental</span>
           {rated ? <><span className="pzn-v">{score1(r.final)}</span><LabelChip label={r.label} /></> : <span className="pzn-k">Not rated</span>}
         </a>
         <nav ref={navRef} aria-label={`${PRISM_NAME} report sections`}>

@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { Info } from "../breadth/Info";
 import type { MapSet } from "../../../lib/p2rotation";
 import "../../../styles/p2-rotation.css";   // only rules tied to a .p2-root, which the page draws only while p2_rotation_sets is on
+import { NewTag } from "../../NewTag";
 
 export type ListOption = { key: string; label: string };
 const SETS: [MapSet, string, boolean][] = [["sectors", "Sectors", false], ["industries", "Industries", false], ["size", "Company size", true], ["list", "My stocks", true]];
@@ -18,7 +19,7 @@ export function OnMap({ set, onSet, options, pick, onPick }: { set: MapSet; onSe
         <div className="p2m-track">
           <div className="p2m-seg" role="group" aria-label="On the map">
             {SETS.map(([k, label, isNew]) => (
-              <button key={k} type="button" className="p2m-sb" aria-pressed={set === k} onClick={() => onSet(k)}>{label}{isNew && <span className="p2-new">New</span>}</button>))}
+              <button key={k} type="button" className="p2m-sb" aria-pressed={set === k} onClick={() => onSet(k)}>{label}{isNew && <NewTag of="mapSets" className="p2-new" />}</button>))}
           </div>
         </div>
         {set === "list" && options.length > 0 && <label className="p2m-lbl">Show

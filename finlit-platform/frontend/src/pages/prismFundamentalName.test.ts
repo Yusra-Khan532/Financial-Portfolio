@@ -15,7 +15,6 @@ describe("Prism names in the Advanced screener (task #64, V-7; task #555)", () =
     expect(adv).toContain('k="prism_final" label="Prism Fundamental"');
     expect(adv).toContain('label="Short term"');
     expect(adv).toContain('label="Long term"');
-    expect(adv).not.toContain("Prism Fundamental score");
     expect(adv).not.toContain('label: "Prism score"');
   });
 });

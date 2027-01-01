@@ -23,7 +23,7 @@ const PRISM = SEED.prism, FUND = SEED.fund;
 describe("fix 1: nothing says a Prism weight, or every input, is shown", () => {
   it("in any page, question, title or search text", () => {
     expect(where(/input and weight (shown|in view)|shows every input it used|shows its working|[Ff]ully transparent|Pillars and weights shown/)).toEqual([]);
-    expect(page().textContent).toContain("See the inputs behind every Prism score, and the four parts behind every Mutual Fund Score");
+    expect(page().textContent).toContain("See the inputs behind every Prism Fundamental score, and the four parts behind every Mutual Fund Score");
   });
   it("the methodology page, Prism's question and the search text say the same", () => {
     for (const f of ["src/content/hubs.ts", "src/content/pageFaqs.ts", "../backend/finlit/seo_pages.py"]) expect(read(f), f).toContain("report shows the main inputs it used and the result for each part");
@@ -48,10 +48,10 @@ describe("fix 5: real figures only", () => {
   it("Reliance Industries' score is the same, newest and dated wherever it stands", () => {
     const c = page(); fillPrism(c, showcaseView(PRISM)!);
     expect([...c.querySelectorAll(".cc-co .cc-big b, #prism .nx-total-n b, .l9-wq3 > :first-child b, .l9-mscs .l9-msr:first-child b, .lp-card .lp-ring b")].map((e) => e.textContent)).toEqual(Array(6).fill("59.8"));
-    expect(c.querySelector(".lp-card .lp-x")!.textContent).toBe("Strong on risk, healthy on quality, weak on valuation.");
+    expect(c.querySelector(".lp-card .lp-x")!.textContent).toBe("Strong on safety, healthy on quality, weak on valuation.");
     expect(c.textContent).not.toContain("22 Nov 2026");
     expect(c.querySelector("#prism .lp-sh-cap")!.textContent).toBe("From the report of 31 Dec 2026 · Reliance Industries · An example, not a recommendation");
-    expect([...c.querySelectorAll<HTMLElement>("#prism .lp-tl li")].filter((l) => !l.hidden).map((l) => l.textContent)).toEqual(["Highest part: Risk85 of 100, Strong", "Lowest part: Valuation42 of 100, Weak"]);
+    expect([...c.querySelectorAll<HTMLElement>("#prism .lp-tl li")].filter((l) => !l.hidden).map((l) => l.textContent)).toEqual(["Highest part: Safety index85 of 100, Strong", "Lowest part: Valuation42 of 100, Weak"]);
     const rg = (i: number) => [...c.querySelectorAll("#prism .nx-t")[i].querySelectorAll(".nx-th > b, .nx-div i, em")].map((e) => e.getAttribute("data-rg"));
     expect(rg(0)).toEqual(rg(1));   // two downtrends wear one colour: the marks colour them, not the class
     for (const card of c.querySelectorAll(".cc-co")) { const [s, l] = card.querySelectorAll(".cc-two > span"); const m = (e: Element) => [e.className, e.getAttribute("data-rg"), e.querySelector("b")!.getAttribute("data-rg")]; expect(m(s)).toEqual(m(l)); }

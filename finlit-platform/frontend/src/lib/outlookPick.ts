@@ -49,6 +49,6 @@ export function takeaways(d: Outlook, model: Outlook | null): string[] {
         : `Your estimate for ${end.period} is ${Math.abs(diff).toFixed(1)}% ${diff > 0 ? "higher" : "lower"} than the FinLit model's ${fmtCr(m.valueCr)}.`);
     }
   } else out.push("Choose “Build your own growth model” to set your own growth rate for each input and see how the estimate changes.");
-  if (d.rate.unavailable.length) out.push(`Left out for this company: ${d.rate.unavailable.join("; ")}. The other inputs make up the rate.`);
+  if (d.rate.unavailable.length) out.push(`Left out for this company: ${d.rate.unavailable.join("; ")}. FinLit's own model combines the others.`);
   return out;
 }

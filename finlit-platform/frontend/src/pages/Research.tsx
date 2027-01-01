@@ -14,10 +14,10 @@ import { nf } from "../lib/format";
 import { CoLogo } from "../components/CoLogo";
 
 const FEATURED = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "BPCL", "ITC"];
-const TABS = [["score", "Highest FinLit Prism", "prism"], ["size", "Largest companies", ""], ["up", "Top gainers today", ""], ["down", "Top decliners today", ""]] as const;
+const TABS = [["score", "Highest Prism Fundamental", "prism"], ["size", "Largest companies", ""], ["up", "Top gainers today", ""], ["down", "Top decliners today", ""]] as const;
 
 export function Research({ onSearch }: { onSearch: () => void }) {
-  useDocTitle("Company report", "A FinLit research report for every listed Indian stock: the FinLit Prism score, financials, ratios, ownership and peers.");
+  useDocTitle("Company report", "A FinLit research report for every listed Indian stock: the Prism Fundamental score, financials, ratios, ownership and peers.");
   const { data, isLoading } = useUniverse();
   const { upgrade } = useUI();
   const rows = data?.rows || [];
@@ -33,7 +33,7 @@ export function Research({ onSearch }: { onSearch: () => void }) {
   return (
     <>
       <PageHeader wrap plan="free" title="Company report" art="report" links={["/screener", "/compare", "/prism", "/research/data"]}
-        description={<>Prism score, statements, ratios, ownership and peers for {rows.length > 0 && data ? <><b>{nf(data.listed, 0)}</b> listed Indian companies</> : "every listed Indian company"}.</>}
+        description={<>Prism Fundamental score, statements, ratios, ownership and peers for {rows.length > 0 && data ? <><b>{nf(data.listed, 0)}</b> listed Indian companies</> : "every listed Indian company"}.</>}
         stats={[{ icon: "building", value: rows.length > 0 && data ? nf(data.listed, 0) : null, label: "Companies" }, { icon: "quality", value: scored ? nf(rows.filter((r) => rowScore(r) != null).length, 0) : null, label: "Rated by Prism" }]}>
         <button className="bigsearch" onClick={onSearch}><Icon name="table" /><span>Search any company or ticker</span><span className="kbd">Ctrl K</span></button>
       </PageHeader>
@@ -52,7 +52,7 @@ export function Research({ onSearch }: { onSearch: () => void }) {
               <span style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 {model === "prism" && r.prism_final != null ? <PrismBadge score={r.prism_final} label={r.prism_label} size="sm" /> : null}{/* task #542 (item 54): the one score badge; it read "Prism Average 58" */}
                 {r.price != null && <span className="mono">₹{nf(r.price)}</span>}
-                {r.change_pct != null && <span className={"mono " + (r.change_pct >= 0 ? "up" : "down")}>{(r.change_pct >= 0 ? "▲ +" : "▼ −") + nf(Math.abs(r.change_pct), 2)}%</span>}
+                {r.change_pct != null && <span className={"mono " + (Math.abs(r.change_pct) < 0.005 ? "" : r.change_pct > 0 ? "up" : "down")}>{/* task #660 (P21): no arrow, sign or colour at 0.00% */ (Math.abs(r.change_pct) < 0.005 ? "" : r.change_pct > 0 ? "▲ +" : "▼ −") + nf(Math.abs(r.change_pct), 2)}%</span>}
               </span></Link>
           ))}
         </div>

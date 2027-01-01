@@ -75,7 +75,7 @@ export function validate(i: DcfInputs): Issue[] {
   if (e.some((x) => !SOFT_FIELDS.includes(x.field as keyof DcfInputs))) return e;
   if (i.fcf0 === 0) e.push({ field: "fcf0", text: "Starting free cash flow is zero, so there is nothing to grow: every projected year is zero too. Enter a positive figure, for example the average of the last 3 to 5 years." });
   else if (i.fcf0 < 0) e.push({ field: "fcf0", text: "A DCF needs a positive starting free cash flow: growing a negative figure only makes it more negative. Use a normalised FCF (for example the average of the last 3 to 5 years)." });
-  else if (i.fcf0 > FCF_MAX) e.push({ field: "fcf0", text: "Starting free cash flow can be at most ₹10,00,000 crore, the same limit as net profit on the P/E calculator." });
+  else if (i.fcf0 > FCF_MAX) e.push({ field: "fcf0", text: "Starting free cash flow can be at most ₹10,00,000 Cr, the same limit as net profit on the P/E calculator." });
   if (i.r <= 0) e.push({ field: "r", text: `The discount rate must be above 0% (it is ${n(i.r)}%).` });
   const exit = i.tvMethod === "exit";
   if (!exit && i.r <= i.gT) e.push({ field: "gT", text: `Terminal growth (${n(i.gT)}%) must be below the discount rate (${n(i.r)}%): otherwise the terminal value TV = FCF₁₁ ÷ (r − g) is infinite or negative.` });
@@ -154,7 +154,7 @@ export function warnings(i: DcfInputs, res: DcfResult): Issue[] {
   } else if (i.shares > 0 && i.price > 0 && i.marketCap > 0) {
     // task #732 (QA Q16): shares × price should be the market cap; more than 5% apart, one of the three figures is likely off
     const implied = i.marketCap / i.price, gap = (i.shares * i.price) / i.marketCap - 1;
-    if (Math.abs(gap) > 0.05) w.push({ field: "shares", fix: "shares", text: `${grp(i.shares, 2)} crore shares × ₹${grp(i.price, 2)} is ₹${grp(i.shares * i.price, 0)} crore, ${grp(Math.abs(gap) * 100, 0)}% ${gap > 0 ? "above" : "below"} the market cap of ₹${grp(i.marketCap, 0)} crore, which implies ${grp(implied, 2)} crore shares.` });
+    if (Math.abs(gap) > 0.05) w.push({ field: "shares", fix: "shares", text: `${grp(i.shares, 2)} Cr shares × ₹${grp(i.price, 2)} is ₹${grp(i.shares * i.price, 0)} Cr, ${grp(Math.abs(gap) * 100, 0)}% ${gap > 0 ? "above" : "below"} the market cap of ₹${grp(i.marketCap, 0)} Cr, which implies ${grp(implied, 2)} Cr shares.` });
   }
   return w;
 }

@@ -17,9 +17,8 @@ describe("ownership year selector", () => {
   it("is a radiogroup of year chips with the selected one checked and the caption", () => {
     const out = html(<OwnershipYearPicker years={[2026, 2025, 2024, 2023]} selected={2025} onPick={() => undefined} cap={cap} />);
     expect(out).toContain('role="radiogroup"'); expect((out.match(/role="radio"/g) || []).length).toBe(4);
-    expect(out).toContain('aria-checked="true"'); expect(out).toContain("All filings");
-    expect(out).toContain("Showing the latest filing in 2025: <b>Dec 2025</b>");
-    expect(out).toContain("Changes compare with the same quarter a year earlier, Dec 2024.");
+    expect(out).toContain('aria-checked="true"'); expect(out).toContain("Quarter by quarter");
+    expect(out).toContain("Showing the <b>Dec 2025</b> filing, the last one in 2025. Changes are against Dec 2024.");
   });
   it("says so when the shown filing is a quarter picked from the chart", () => {
     const out = html(<OwnershipYearPicker years={[2025]} selected={2025} onPick={() => undefined} cap={{ ...cap, now: "Sep 2025", isYearLatest: false }} />);
@@ -33,7 +32,7 @@ describe("ownership section", () => {
     const at = (t: string) => out.indexOf(t);
     expect(at("own-yr2")).toBeGreaterThan(0);
     expect(at("own-yr2")).toBeLessThan(at("Owners today"));
-    expect(at("Owners today")).toBeLessThan(at("Who raised and who cut their stake"));   // task #725 (change 14): the panel heading
-    expect(at("Who raised and who cut their stake")).toBeLessThan(at("How the shareholding pattern changed"));
+    expect(at("Owners today")).toBeLessThan(at("Whose share went up or down"));   // task #725 (change 14): the panel heading
+    expect(at("Whose share went up or down")).toBeLessThan(at("How the shareholding pattern changed"));
   });
 });

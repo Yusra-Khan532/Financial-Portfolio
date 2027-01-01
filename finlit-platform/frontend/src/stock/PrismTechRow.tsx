@@ -31,7 +31,7 @@ export function TechAsOf({ asOf, stale, refreshing }: { asOf: string | null | un
 export function techRowSummary(h: { shortTerm: TechHorizon; longTerm: TechHorizon }): string {
   const one = (n: string, x: TechHorizon) => x.score == null ? `${n} not available` : `${n} ${fmtScore(x.score)} on a scale from minus 100 to plus 100, ${ratingWord(x.rating, x.score).word.toLowerCase()}`;
   const al = trendAlignment(h.shortTerm.score, h.longTerm.score);
-  return `Technical view, separate from the Prism score: ${one("short term", h.shortTerm)}; ${one("long term", h.longTerm)}.${al ? ` Trend alignment: ${al.label}.` : ""}`;
+  return `Technical view, separate from Prism Fundamental: ${one("short term", h.shortTerm)}; ${one("long term", h.longTerm)}.${al ? ` Trend alignment: ${al.label}.` : ""}`;
 }
 
 export function PrismTechRow({ report, onRecalculate, busy }: { report: PrismLatest; onRecalculate?: () => void; busy?: boolean }) {

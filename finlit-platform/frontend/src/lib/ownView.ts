@@ -2,18 +2,18 @@
 // ownership insights (the output of finlit_technicals.ownership.analyse()). No React, no fetching; every rule of the handover lives here so it can be tested.
 import type { Ownership } from "./api";
 
-export type GroupKey = "promoters" | "fii" | "dii" | "public" | "government";
+export type GroupKey = "promoters" | "fii" | "dii" | "public" | "government" | "others";
 /** Donut and legend order. */
-export const GROUPS: GroupKey[] = ["promoters", "fii", "dii", "public", "government"];
+export const GROUPS: GroupKey[] = ["promoters", "fii", "dii", "public", "government", "others"];
 /** The four groups that get a line chart and a bar pair (Government is too small to chart: the note under the charts gives its share). */
 export const CHARTED: GroupKey[] = ["promoters", "fii", "dii", "public"];
-export const NAME: Record<GroupKey, string> = { promoters: "Promoters", fii: "Foreign institutions", dii: "Domestic institutions", public: "Retail & others", government: "Government" };
+export const NAME: Record<GroupKey, string> = { promoters: "Promoters", fii: "Foreign institutions", dii: "Domestic institutions", public: "Retail & others", government: "Government", others: "Employee trusts & others" };
 export const DESC: Record<GroupKey, string> = {
-  promoters: "Founders and their group", fii: "Foreign funds", dii: "Indian mutual funds, insurers and banks", public: "Everyday investors and others", government: "Outside the promoter group",
+  promoters: "Founders and their group", fii: "Foreign funds", dii: "Indian mutual funds, insurers and banks", public: "Everyday investors and others", government: "Outside the promoter group", others: "Neither promoters nor public, such as staff share trusts",
 };
 /** The only fixed colours on the page (checked for colour-blind separation): everything else uses the design tokens. */
 // developer file 45 (founder, 27 Nov 2026: "too many colours? yes"): domestic institutions were green, which elsewhere means up; now teal (five owners, five colours)
-export const COLOR: Record<GroupKey, string> = { promoters: "#2F67C1", fii: "#D9772F", dii: "#1F8A9E", public: "#8256B8", government: "#C2387A" };
+export const COLOR: Record<GroupKey, string> = { promoters: "#2F67C1", fii: "#D9772F", dii: "#1F8A9E", public: "#8256B8", government: "#C2387A", others: "#8A7F6C" };
 
 export type Tone = "supportive" | "neutral" | "watch";
 export const TONE: Record<Tone, { word: string; glyph: string }> = { supportive: { word: "Supportive", glyph: "+" }, neutral: { word: "Worth knowing", glyph: "i" }, watch: { word: "Watch", glyph: "!" } };
@@ -49,7 +49,8 @@ export type OwnSeries = { periods: string[]; values: Partial<Record<GroupKey, (n
 /** From the stored shareholding (`/ownership`): every filing the provider has, so the year selector reaches every year. */
 export function seriesFromOwnership(o: Pick<Ownership, "periods" | "series">): OwnSeries {
   const values: OwnSeries["values"] = {};
-  for (const k of GROUPS) if (o.series[k]?.some((x) => x != null)) values[k] = o.series[k].map((x) => x ?? null);
+  // "others" is the filing's third class, neither promoter nor public (25 Dec 2026: it was left out, so the owners of Eternal added up to 95.5%)
+  for (const k of GROUPS) if (o.series[k]?.some((x) => x != null && (k !== "others" || x >= 0.05))) values[k] = o.series[k].map((x) => x ?? null);
   return { periods: [...o.periods], values };
 }
 
@@ -72,7 +73,7 @@ export const at = (s: OwnSeries, k: GroupKey, i: number): number | null => s.val
 export type Slice = { key: GroupKey; name: string; desc: string; color: string; value: number };
 /** The donut and the legend for the filing at `index`: groups with a figure, in the fixed order. */
 export function slicesAt(s: OwnSeries, index: number): Slice[] {
-  return groupsOf(s).flatMap((key) => { const value = at(s, key, index); return value == null ? [] : [{ key, name: NAME[key], desc: DESC[key], color: COLOR[key], value }]; });
+  return groupsOf(s).flatMap((key) => { const value = at(s, key, index); return value == null || value < 0.05 ? [] : [{ key, name: NAME[key], desc: DESC[key], color: COLOR[key], value }]; });
 }
 export const DONUT_R = 80;
 /** stroke-dasharray / offset of each slice on a circle of radius 80 (a 2-unit gap between slices, as in the reference build). */
@@ -97,23 +98,23 @@ export function shareCountChange(facts: OwnFacts | undefined, from: string, to: 
   return useYearFigure && facts?.share_count_change_1y_pct != null ? facts.share_count_change_1y_pct : null;
 }
 
-/** Before and after bars for `sel` against `sel - q`. "Raised" and "Cut" (a stake, task #725 change 14: never buy or sell words) are said only when the
- *  share count is known and did not move by 0.5% or more; otherwise "Up" and "Down". */
+/** Before and after bars for `sel` against `sel - q`. The badges say Up and Down (25 Dec 2026: a share of a company can change without a trade, so never
+ *  Raised, Cut, bought or sold). `mode` says whether the share count is known, and whether it moved by 0.5% or more. */
 export function movesFor(s: OwnSeries, sel: number, q: number, facts: OwnFacts | undefined, latest: number): Moves {
   const cmp = Math.max(0, sel - Math.min(q, sel)), from = s.periods[cmp], to = s.periods[sel];
   const change = shareCountChange(facts, from, to, sel === latest && sel - cmp === 4);
   const mode: MoveMode = change == null ? "unknown" : Math.abs(change) >= SHARE_RULE_PCT - 1e-9 ? "issued" : "trade";
-  const keys = CHARTED.filter((k) => s.values[k]);
+  const keys = [...CHARTED.filter((k) => s.values[k]), ...(Math.max(at(s, "others", sel) ?? 0, at(s, "others", cmp) ?? 0) >= 0.5 ? ["others" as const] : [])];
   const vmax = Math.max(1, ...keys.flatMap((k) => [at(s, k, sel) ?? 0, at(s, k, cmp) ?? 0])) * 1.08;
   const rows = keys.map((key) => {
     const before = at(s, key, cmp), now = at(s, key, sel), delta = before == null || now == null || cmp === sel ? null : now - before;
-    const word = (up: boolean) => (mode === "trade" ? (up ? "Raised" : "Cut") : up ? "Up" : "Down");
+    const word = (up: boolean) => (up ? "Up" : "Down");
     const badge = delta == null ? "Not filed" : Math.abs(delta) < 0.05 ? "No change" : `${delta > 0 ? "▲" : "▼"} ${word(delta > 0)} ${r1(Math.abs(delta)).toFixed(1)} pts`;
     return { key, name: NAME[key], color: COLOR[key], before, now, delta, badge, barBefore: ((before ?? 0) / vmax) * 100, barNow: ((now ?? 0) / vmax) * 100 };
   });
   const note = mode === "trade" ? "No new shares were issued in this period, so a rise means the group added shares and a fall means it reduced them."
     : mode === "issued" ? `The share count ${change! > 0 ? "rose" : "fell"} by ${Math.abs(change!).toFixed(1)}% in this period (${change! > 0 ? "new shares were issued" : "shares were bought back"}), so a change in share does not always mean the group added or reduced shares; the badges say Up or Down.`
-    : `The share count for ${from} is not in the data, so a change may include new shares issued; the badges say Up or Down.`;
+    : `The share count for ${from} is not in the data, so a change may include new shares issued; the badges say Up or Down, not who bought or sold.`;
   return { mode, from, to, rows, note, shareChangePct: change };
 }
 
@@ -125,13 +126,13 @@ export type ChartModel = {
   lo: number; hi: number; step: number; ticks: { value: number; top: number }[]; path: string; yOf: (v: number) => number; xOf: (n: number) => number;
 };
 
-/** The y-scale of one chart: lowest to highest value in the window, widened to at least 4 pts around the middle, plus 8% padding; labels every 1, 2, 5 or 10 (the first step that gives at most four). */
+/** The y-scale of one chart: lowest to highest value in the window, widened to at least 4 pts around the middle, plus 8% padding; labels every 1, 2, 5, 10 or 20 (the first step that gives at most four). */
 export function yScale(values: number[]): { lo: number; hi: number; step: number; ticks: number[] } {
   let lo = Math.min(...values), hi = Math.max(...values);
   if (hi - lo < 4) { const m = (hi + lo) / 2; lo = m - 2; hi = m + 2; }
   const pad = (hi - lo) * 0.08;
   lo -= pad; hi += pad;
-  const step = [1, 2, 5, 10].find((t) => (hi - lo) / t <= 4) ?? 10;
+  const step = [1, 2, 5, 10, 20].find((t) => (hi - lo) / t <= 4) ?? 20;
   const ticks: number[] = [];
   for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) ticks.push(t);
   return { lo, hi, step, ticks };
@@ -168,8 +169,8 @@ export function crossoverNote(s: OwnSeries): string | null {
 }
 
 export function chartNote(s: OwnSeries): string {
-  const gov = at(s, "government", s.periods.length - 1);
-  return ["Each chart has its own scale, at least 4 pts tall, so small moves stay small.", gov != null ? `Government holds ${pc(gov)}.` : "", crossoverNote(s) ?? ""].filter(Boolean).join(" ");
+  const gov = at(s, "government", s.periods.length - 1), oth = at(s, "others", s.periods.length - 1);
+  return ["Each chart has its own scale, at least 4 pts tall, so small moves stay small.", gov != null && gov >= 0.05 ? `Government holds ${pc(gov)}.` : "", oth != null && oth >= 0.05 ? `Employee trusts and others hold ${pc(oth)}.` : "", crossoverNote(s) ?? ""].filter(Boolean).join(" ");
 }
 
 /** Spoken summary of one chart. */
@@ -189,6 +190,6 @@ export function factItems(f: OwnFacts | undefined, why: string | null): FactItem
     { label: "Shareholders", value: holders ? lakh(holders) : "–", note: holders ? (hch == null ? "" : `${hch > 0 ? "+" : hch < 0 ? "−" : ""}${Math.abs(Math.round(hch))}% in a year`) : none },
     { label: "Promoter shares pledged", value: pledge == null ? "–" : `${r1(pledge).toFixed(1)}%`, note: pledge == null ? none : pledge > 0 ? "of promoters’ shares" : "None pledged" },
     { label: "Shares outstanding", value: shares ? `${Math.round(shares).toLocaleString("en-IN")} crore` : "–", note: shares ? (chg == null ? "" : Math.abs(chg) < SHARE_RULE_PCT ? "Unchanged in a year" : `${chg > 0 ? "+" : "−"}${Math.abs(chg).toFixed(1)}% in a year`) : none },
-    { label: "Shares under lock-in", value: lock == null ? "–" : `${r1(lock).toFixed(1)}%`, note: lock == null ? none : lock > 0 ? "cannot be sold yet" : "No lock-in" },
+    { label: "Shares under lock-in", value: lock == null ? "–" : `${r1(lock).toFixed(1)}%`, note: lock == null ? none : r1(lock) > 0 ? "cannot be sold yet" : lock > 0 ? "Almost none" : "None locked in" },
   ];
 }

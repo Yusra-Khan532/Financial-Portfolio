@@ -132,9 +132,9 @@ describe("Global links (task #647)", () => {
   });
 
   it("shows the plan lock card on a 403 and a reason on a 404", async () => {
-    fail = { status: 403, body: { status: "plan_required", detail: "Fund exposure to world drivers is part of the Mutual Fund + ETF, Combined, Gold and Platinum plans.", plan: "mfetf" } };
+    fail = { status: 403, body: { status: "plan_required", detail: "Fund exposure to world drivers is part of the Mutual Fund + ETF, Gold and Platinum plans.", plan: "mfetf" } };
     show("etf", "GOLDBEES");
-    expect(await screen.findByText(/part of the Mutual Fund \+ ETF, Combined, Gold and Platinum plans/)).toBeTruthy();
+    expect(await screen.findByText(/part of the Mutual Fund \+ ETF, Gold and Platinum plans/)).toBeTruthy();
     expect(screen.getByRole("link", { name: "See the plans" }).getAttribute("href")).toBe("/plans");
     cleanup();
     fail = { status: 404, body: { status: "unknown_fund", detail: "FinLit does not list an ETF with this symbol." } };

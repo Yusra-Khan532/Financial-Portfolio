@@ -31,11 +31,11 @@ type Props = {
 export function PlanButton({ tier, feature, className = "btn primary", anyPaid = false, arrow = false, onUnlock }: Props) {
   const { upgrade } = useUI();
   const [open, setOpen] = useState(false), opener = useRef<HTMLButtonElement>(null);
-  const look = tier === "silver" ? "gold" : tier, name = anyPaid ? "a paid plan" : TIER[look]?.n ?? planName(tier);
+  const look: PlanGate = tier === "silver" || tier === "equity" || tier === "combined" ? "gold" : tier, name = anyPaid ? "a paid plan" : TIER[look]?.n ?? planName(tier);
   if (SHOW_PRICES) return <button type="button" className={className} onClick={onUnlock ?? (() => upgrade(tier, `${feature} is part of ${name}.`))}>Unlock with {name}{arrow && <> <Icon name="arrow" /></>}</button>;
   return (<>
     <button ref={opener} type="button" className={className} aria-haspopup="dialog" onClick={() => setOpen(true)}>Notify me</button>
-    {open && <NotifyBox plan={anyPaid ? "equity" : look} when={anyPaid ? "the paid plans open" : `${name} opens`} feature={feature} onClose={() => { setOpen(false); opener.current?.focus(); }} />}
+    {open && <NotifyBox plan={anyPaid ? "gold" : look} when={anyPaid ? "the paid plans open" : `${name} opens`} feature={feature} onClose={() => { setOpen(false); opener.current?.focus(); }} />}
   </>);
 }
 

@@ -9,9 +9,9 @@ import pytest
 from finlit.outlook import backtest as BT
 from finlit.outlook import model as M
 from finlit.outlook.inputs import Inputs, build_inputs
-from finlit.outlook.router import build_response
+from finlit.outlook.router import build_response, member_view
 from finlit.outlook.sector import peer_values
-from test_auth import ORIGIN, anon, app, new_client, signed_in  # noqa: F401  (fixtures and helpers)
+from test_auth import ORIGIN, anon, app, make_admin, new_client, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, store  # noqa: F401  (fixtures)
 
 
@@ -261,9 +261,9 @@ async def test_outlook_is_gold_only_and_validates(app, anon):  # noqa: F811
     assert j["rate"]["biggest"] in [x["label"] for x in j["rate"]["rows"]]
     d = M.default_weights("profit", "mid")
     custom = await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {**d, "co_1y": 20, "co_3y": 15}})
-    assert custom.status_code == 200 and custom.json()["mode"] == "custom"
+    assert custom.status_code == 200 and custom.json()["mode"] == "custom" and "weights" not in custom.json()
     scaled = await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {k: v * 2 for k, v in d.items()}, "normalise": True})
-    assert scaled.status_code == 200 and scaled.json()["rate"]["ratePct"] == j["rate"]["ratePct"]
+    assert scaled.status_code == 200 and scaled.json()["mode"] == "custom" and scaled.json()["rate"]["ratePct"] == j["rate"]["ratePct"]
     assert (await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {**d, "co_1y": 50}})).status_code == 422
     assert (await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {**d, "Q": 0}})).status_code == 422
     own = await gold.post("/api/outlook/RELIANCE", json={**body, "values": {"co_1y": 12.5, "sec_3y": -4}})       # task #146: own growth rates
@@ -282,4 +282,36 @@ async def test_outlook_is_gold_only_and_validates(app, anon):  # noqa: F811
     again = await gold.post("/api/outlook/RELIANCE", json=body)
     assert again.status_code == 200 and again.json() == j      # second call is served from the short cache with the same body
     for c in (silver, gold):
+        await c.aclose()
+
+
+# ------------------------------------------------------------------------------------- task #660 (O8): the weights are for administrators only
+HIDDEN = ("weights", "defaultWeights", "weightPct", "effectiveWeightPct", "contributionPts", "weightLeftPct")
+
+
+def test_the_members_answer_has_no_weight_and_the_same_numbers(reliance_sections):
+    for kind in ("profit", "revenue"):
+        full = build_response(kind, "mid", M.default_weights(kind, "mid"), False, reliance_sections, "RELIANCE", "consolidated")
+        mine = member_view(full)
+        text = json.dumps(mine)
+        assert not [k for k in HIDDEN if f'"{k}"' in text]
+        assert mine["forecast"] == full["forecast"] and mine["history"] == full["history"] and mine["rate"]["ratePct"] == full["rate"]["ratePct"]
+        assert [(r["key"], r["valuePct"], r["status"], r["reason"]) for r in mine["rate"]["rows"]] == [(r["key"], r["valuePct"], r["status"], r["reason"]) for r in full["rate"]["rows"]]
+        assert full["weights"] and "weightPct" in full["rate"]["rows"][0]           # the administrator's answer is untouched
+
+
+@pytest.mark.integration
+async def test_the_weights_reach_an_administrator_only_whoever_asks_first(app):  # noqa: F811
+    body = {"kind": "revenue", "horizon": "short"}
+    admin, member = await make_admin(app), await signed_in(app, "p@example.com", plan="platinum")
+    for first, second in ((admin, member), (member, admin)):
+        for key in [k async for k in app.state.store.redis.scan_iter("outlook4:*")]:
+            await app.state.store.redis.delete(key)
+        await first.post("/api/outlook/RELIANCE", json=body)
+        await second.post("/api/outlook/RELIANCE", json=body)                 # both answers are in the cache now: neither is given to the other
+        a, m = await admin.post("/api/outlook/RELIANCE", json=body), await member.post("/api/outlook/RELIANCE", json=body)
+        assert a.status_code == m.status_code == 200, (a.text[:200], m.text[:200])
+        assert a.json()["weights"] == M.default_weights("revenue", "short") and not [k for k in HIDDEN if f'"{k}"' in m.text]
+        assert a.json()["forecast"] == m.json()["forecast"]
+    for c in (admin, member):
         await c.aclose()

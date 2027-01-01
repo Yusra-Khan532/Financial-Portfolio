@@ -52,7 +52,7 @@ describe("FinLit Prism card", () => {
     expect(t).toContain("Healthy");
     expect(t).toContain("71.3");
     expect(t).toContain("Provisional rating");
-    for (const part of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(t).toContain(part);
+    for (const part of ["Growth & Profitability", "Valuation", "Quality", "Safety index"]) expect(t).toContain(part);
     expect(t).toContain("78");
     expect(t).toContain("No data");   // the missing Risk part says so instead of showing zero
     expect(t).toContain("Some figures are missing");   // task #311: below 100% the card says so, without the percentage
@@ -74,8 +74,8 @@ describe("FinLit Prism card", () => {
     expect(t).not.toContain("Technical analysis is not included in the financial-health score");
     expect(t).toContain("Evaluates business and financial strength using key metrics across four areas.");
     expect(html).toContain(`aria-label="${prismSummary(REPORT.rating)}"`);
-    expect(prismSummary(REPORT.rating)).toBe("FinLit Prism: Healthy, 71.3 out of 100, provisional rating. Some figures are missing.");
-    expect(prismSummary({ ...REPORT.rating, confidence: 1 })).toBe("FinLit Prism: Healthy, 71.3 out of 100, provisional rating.");
+    expect(prismSummary(REPORT.rating)).toBe("Prism Fundamental: Healthy, 71.3 out of 100, provisional rating. Some figures are missing.");
+    expect(prismSummary({ ...REPORT.rating, confidence: 1 })).toBe("Prism Fundamental: Healthy, 71.3 out of 100, provisional rating.");
   });
 
   it("draws a technical part by itself the moment the model sends one", async () => {
@@ -121,8 +121,8 @@ describe("FinLit Prism card", () => {
     answer(404, { detail: { status: "none" } });
     const html = await render();
     const t = text(html);
-    expect(t).toContain("No Prism score for Tata Consultancy Services yet");
-    expect(t).toContain("Generate the Prism score");
+    expect(t).toContain("Not rated");
+    expect(t).toContain("Calculate FinLit Prism");
     expect(html).toContain('href="/prism/TCS"');
     expect(t).not.toContain("Open the full Prism report");
     expect(t).not.toContain("Recalculate");
@@ -173,7 +173,7 @@ describe("FinLit Prism card", () => {
     const t = text(draw());
     expect(t).toContain("pros and cons by part");
     expect(t).toContain("Margins slipped.");
-    expect(t).toContain("Third pro");
+    expect(t).not.toContain("Third pro");   // 25 Dec 2026: a measure the report does not list is not quoted either
   });
 
   it("hides itself rather than locking a Gold member the server does not recognise", async () => {

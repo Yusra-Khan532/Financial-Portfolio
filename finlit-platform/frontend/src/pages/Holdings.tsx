@@ -76,7 +76,7 @@ import "../styles/dashboard.css";
 import "../portfolio/pack/equity-pack.css";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
 import { PLAN_FOR_PORTFOLIO, PLAN_FOR_PRISM } from "../lib/planGates";
-import { planName } from "../lib/planNames";   // task #388 (file 36, B2): plan names from the plan list
+import { gateName, planName } from "../lib/planNames";   // task #388 (file 36, B2): plan names from the plan list
 import { KnowPop, closePops } from "../portfolio/pack/Round388";
 import { HiddenAmountsBar } from "../p1/hide/HideAmounts";   // task #621 (pack 04): the bar while amounts are hidden   // task #388 part A (developer file 36)
 
@@ -476,7 +476,7 @@ export function HoldingsPage() {
         <section className="card eqx-top" aria-label="Equity portfolio">
           {/* task #388 reopened (developer file 38, E3): the date of the shares' own prices only; while they load, "Loading prices…" (the index's last
               close stood in for about 5 seconds and showed an older day). An empty list has no prices, so no date. */}
-          <EqTitle plan={has(PLAN_FOR_PORTFOLIO) ? null : planName(PLAN_FOR_PORTFOLIO)} asOf={priceDay} loading={!!model && !DEMO && symbols.length > 0 && ov.isPending} add={<>
+          <EqTitle plan={has(PLAN_FOR_PORTFOLIO) ? null : gateName(PLAN_FOR_PORTFOLIO)} asOf={priceDay} loading={!!model && !DEMO && symbols.length > 0 && ov.isPending} add={<>
           <form className="pfx-add" onSubmit={(e) => { e.preventDefault(); const t = one.trim(); if (!t) { setAddWin({ tab: "search", pre: null }); return; }
             const hit = suggest(index, t, isinOf)[0]; if (hit) { setOne(""); setAddWin({ tab: "search", pre: hit }); } else { void add([entryOf(t)]); setOne(""); } }}>
             <label className="pfx-input"><Icon name="search" />

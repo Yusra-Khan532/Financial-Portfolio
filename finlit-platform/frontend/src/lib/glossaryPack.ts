@@ -21,8 +21,9 @@ export function counts(terms: Term[], topics: string[]): Counts {
 
 /** The four tiles under the search box. */
 export const tiles = (c: Counts) => [
-  { k: "Terms", v: c.terms, s: "from A to Z" }, { k: "Topics", v: c.topics, s: "pick one on the left" },
-  { k: "New this update", v: c.added, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: c.updated, s: "renamed or rewritten" },
+  { k: "Terms", v: c.terms, s: "from A to Z" }, { k: "Topics", v: c.topics, s: "pick one from the list" },
+  // task #660 (M13): one count of what this update changed, the same as the "New and updated" button's (they read 846 and 901)
+  { k: "Added or changed", v: c.added + c.updated, s: "in this update" }, { k: "FinLit words", v: c.finlit, s: "behind the scores and labels" },
 ];
 /** The three big buttons: Browse A to Z, FinLit words, New and updated. */
 export const tabs = (c: Counts): { id: Tab; title: string; sub: string }[] => [
@@ -35,7 +36,7 @@ export const tabs = (c: Counts): { id: Tab; title: string; sub: string }[] => [
 export function pick(terms: Term[], o: { letter?: string; topic?: string; changed?: boolean }): Term[] {
   return terms.filter((t) => (!o.letter || t.letter === o.letter) && (!o.topic || t.topic === o.topic) && (!o.changed || !!t.change)).sort((a, b) => a.term.localeCompare(b.term));
 }
-/** How many terms each letter holds under the same topic and change filter (the letter buttons and "Other letters"). */
+/** How many terms each letter holds under the same topic and change filter (the letter buttons). */
 export function letterCounts(terms: Term[], letters: string[], o: { topic?: string; changed?: boolean }): Record<string, number> {
   return Object.fromEntries(letters.map((l) => [l, pick(terms, { ...o, letter: l }).length]));
 }

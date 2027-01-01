@@ -160,7 +160,7 @@ describe("the impact card v2 (task #643)", () => {
     expect(v.getByText(GOLD_CARD.sectors[0].text)).toBeTruthy();
     expect(v.queryByRole("link", { name: "Asian Paints" })).toBeNull();
     expect(v.getByRole("heading", { name: "Companies with disclosed exposure" })).toBeTruthy();
-    expect(v.getByText("Companies with disclosed exposure (1)").closest("p")!.textContent).toContain("is on Equity Portfolio, Combined, Gold and Platinum.");
+    expect(v.getByText("Companies with disclosed exposure (1)").closest("p")!.textContent).toContain("is on Gold and Platinum.");
     expect(v.getByText("The evidence detail (3)").closest("p")!.textContent).toContain("Gold and Platinum");
     expect(v.queryByText(/reviewed by the FinLit team/)).toBeNull();
   });

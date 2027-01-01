@@ -27,6 +27,8 @@
 .msr *, .msr *::before, .msr *::after { box-sizing: border-box; }
 .msr h1, .msr h2, .msr h3, .msr h4, .msr p, .msr ul, .msr ol, .msr figure, .msr dl, .msr dd { margin: 0; padding: 0; }
 .msr h1, .msr h2, .msr h3, .msr h4, :root main .msr h1, :root main .msr h2 { line-height: 1.2; font-weight: 700; font-family: inherit; color: var(--msr-t1); letter-spacing: 0; }   /* the pack sets every heading in the body face */
+/* task #660 (27 Dec 2026, A2): the page's name and its section titles in Source Serif at the site's heading weight, like every other page */
+.msr h1, .msr h2, :root main .msr h1, :root main .msr h2 { font-family: var(--serif); font-weight: var(--ui-fw-medium); }
 .msr b, .msr strong { font-weight: 700; }
 .msr button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; margin: 0; }
 .msr a { color: var(--msr-mint); }
@@ -96,7 +98,7 @@
 .msr .msr-who small { display: block; font-weight: 400; font-size: var(--fs-12); color: var(--msr-t3); }
 .msr .msr-who a { color: inherit; text-decoration: none; }
 .msr .msr-who a:hover { color: var(--msr-mint); }
-.msr .msr-hid h1.ui-title { font-family: inherit; font-weight: 700; font-size: var(--fs-32); letter-spacing: -.02em; margin: 16px 0 12px; line-height: 1.2; text-wrap: balance; }
+.msr .msr-hid h1.ui-title { font-family: var(--serif); font-weight: var(--ui-fw-medium); font-size: var(--fs-32); letter-spacing: -.02em; margin: 16px 0 12px; line-height: 1.2; text-wrap: balance; }
 .msr .msr-price { display: flex; align-items: baseline; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 .msr .msr-price b { font-size: var(--fs-msr-46); line-height: 1.2; letter-spacing: -.03em; }
 .msr .msr-price span { font-size: var(--fs-12); color: var(--msr-t3); }
@@ -229,10 +231,6 @@
 .msr .msr-scale .msr-mk.med { transform: translateX(-100%); color: var(--msr-t3); text-align: right; }
 .msr .msr-scale .msr-mk.med::after { background: var(--msr-t3); margin: 0 0 0 auto; }
 .msr .msr-scale .msr-mk.me { font-weight: 600; }
-.msr .msr-locked { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 24px; align-items: center; border: 1px dashed var(--msr-bdh); border-radius: var(--r-ctl); padding: 24px; }
-.msr .msr-locked ul { list-style: none; display: grid; gap: 8px; margin: 12px 0 16px; }
-.msr .msr-locked li { display: flex; gap: 8px; font-size: var(--fs-13); color: var(--msr-t2); }
-.msr .msr-locked li::before { content: "✓"; color: var(--msr-pos); font-weight: 700; }
 
 /* tables */
 .msr table { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
@@ -499,7 +497,7 @@
   .msr .msr-fig { padding: 12px 16px; }
   .msr .msr-fig b { font-size: var(--fs-24); }
   .msr .msr-figs.msr-six .msr-fig b { font-size: var(--fs-20); }
-  .msr .msr-score-grid, .msr .msr-locked { grid-template-columns: minmax(0, 1fr); }
+  .msr .msr-score-grid { grid-template-columns: minmax(0, 1fr); }
   .msr .msr-quad { grid-template-columns: minmax(0, 1fr); }
   .msr .msr-rom { gap: 2px; }
   .msr .msr-rom em { visibility: hidden; }
@@ -554,3 +552,6 @@
   .msr *, .msr *::before, .msr *::after { transition: none !important; animation: none !important; }
   .msr .msr-draw { stroke-dashoffset: 0; }
 }
+/* task #660 (27 Dec 2026, B2): the site's one lock card keeps its own spacing inside the report, whose reset takes every margin away */
+:root main .msr .pl-one .lock-card .lk-ic { margin: 0 auto 12px; } :root main .msr .pl-one .lock-card h4 { margin: 8px 0 6px; font-family: var(--serif); font-weight: var(--ui-fw-medium); }
+:root main .msr .pl-one .lock-card p { margin: 0 0 14px; } :root main .msr .pl-one .lock-card ul { margin: 0 0 18px; } :root main .msr .pl-one .lock-card .btn { font-weight: 600; }

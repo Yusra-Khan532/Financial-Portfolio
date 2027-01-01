@@ -9,7 +9,7 @@ import { afterDot, capFirst } from "./dots";
 
 /** Task #710: each day also says how many companies have their figures in (`declared`), held the meeting but have no figures yet (`awaiting`) and
  *  are still to come (`dueN`). Optional: an older server answer has `due` only (then a passed day counts as declared, see `dayCounts` in v710b). */
-export type CalDayOut = { date: string; n: number; names: string[]; due: boolean; quarter: string | null; declared?: number; awaiting?: number; dueN?: number };
+export type CalDayOut = { date: string; n: number; names: string[]; /** the same companies by name (task #660, P18) */ companies?: string[]; due: boolean; quarter: string | null; declared?: number; awaiting?: number; dueN?: number };
 export type CalResp = { today: string; from: string; to: string; days: CalDayOut[]; meaning?: string };
 
 /** The calendar's days from `from` to `to`; `symbols` (the member's or visitor's own watchlist) keeps only those companies. */

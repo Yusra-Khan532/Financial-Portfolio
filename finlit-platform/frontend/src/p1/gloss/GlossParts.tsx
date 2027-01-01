@@ -10,6 +10,7 @@ import type { Term } from "../../lib/glossary";
 import "../p1.css";
 import "./gloss.css";
 import "../../styles/glossary660ab.css";   // task #660 AB (SW-6): the glossary page's search input fills its bar (Glossary.tsx imports this module)
+import { NewTag } from "../../components/NewTag";
 
 export const EXAMPLE_NOTE = "Made-up round numbers, not a real company.";
 const FALLBACK = { symbol: "TCS", name: "TCS" };
@@ -36,7 +37,7 @@ export function GlossParts({ t }: { t: Term }) {
     <div className="p1-root" data-p1="gloss">
       {where && (
         <section className="p1-gp" aria-label="Where to find it on FinLit">
-          <span className="p1-gk">Where to find it on FinLit<span className="p1-new" aria-hidden="true">New</span></span>
+          <span className="p1-gk">Where to find it on FinLit<NewTag of="glossaryParts" className="p1-new" quiet /></span>
           <ul>{where.map((w) => {
             const report = w.href.includes("{company}");
             const to = w.href.replace("{company}", encodeURIComponent(co.symbol));
@@ -49,7 +50,7 @@ export function GlossParts({ t }: { t: Term }) {
       )}
       {example && (
         <section className="p1-gp" aria-label="Worked example">
-          <span className="p1-gk">Worked example<span className="p1-new" aria-hidden="true">New</span></span>
+          <span className="p1-gk">Worked example<NewTag of="glossaryParts" className="p1-new" quiet /></span>
           <ol>{example.map((s, i) => <li key={i}><Step s={s} /></li>)}</ol>
           <p className="p1-gnote">{EXAMPLE_NOTE}</p>
         </section>

@@ -53,9 +53,9 @@ describe("deepYears, year-end basis", () => {
     const { pl, bs } = shaped(), ys = deepYears(pl, bs, false);
     expect(ys.filter((y) => y.lowQuality).map((y) => y.period)).toEqual(["FY20", "FY22", "FY23"]);
     const a3 = averages(ys, 3);                                                                    // FY24, FY25, FY26
-    expect(a3.used).toEqual(["Mar 2024", "Mar 2025", "Mar 2026"]); expect(a3.lowQuality).toEqual([]);
+    expect(a3.used).toEqual(["FY24", "FY25", "FY26"]); expect(a3.lowQuality).toEqual([]);
     const a5 = averages(ys, 5);                                                                    // FY22 and FY23 are one-off driven; FY22 also has no equity
-    expect(a5.lowQuality).toEqual(["Mar 2022", "Mar 2023"]); expect(a5.noData).toEqual([]); expect(a5.used).toEqual(["Mar 2024", "Mar 2025", "Mar 2026"]);
+    expect(a5.lowQuality).toEqual(["FY22", "FY23"]); expect(a5.noData).toEqual([]); expect(a5.used).toEqual(["FY24", "FY25", "FY26"]);
     expect(a5.reported).toBeCloseTo((100 / 280 + 190 / 270 + 210 / 266) / 3 * 100, 1);
     expect(a5.normalized).not.toBeNull();
   });
@@ -65,7 +65,7 @@ describe("deepYears, year-end basis", () => {
     expect(ys[0].why.multiplier?.short).toBe("equity data not available"); expect(ys[0].why.roe?.short).toBe("equity data not available");
     expect(ys[0].why.multiplier?.long).toMatch(/share capital or reserves are reported/);
     expect(ys[0].why.netMargin).toBeNull(); expect(ys[0].netMargin).toBeCloseTo(30, 1);
-    expect(gapList(ys)).toHaveLength(1); expect(gapList(ys)[0].labels).toEqual(["Mar 2019", "Mar 2020", "Mar 2021", "Mar 2022"]);
+    expect(gapList(ys)).toHaveLength(1); expect(gapList(ys)[0].labels).toEqual(["FY19", "FY20", "FY21", "FY22"]);
   });
   it("says negative equity, zero revenue and near-zero equity in words, and never gives a ROE there", () => {
     const pl = t(["FY23", "FY24", "FY25"], { revenue: [100, null, 100], net_profit: [10, 10, 10], profit_before_tax: [14, 14, 14] });
@@ -145,8 +145,9 @@ describe("insight rules", () => {
     expect(say({ emLatest: 2.9, emDelta: 0.6 })).toEqual([]);
     expect(say({ marginCv: 0.62, marginMean: 20, marginStd: 12.4 })).toContain("Earnings are volatile, so ROE is unreliable as a trend.");
     expect(say({ marginCv: 0.5, marginMean: 20, marginStd: 10 })).toEqual([]);                        // not strictly above
-    expect(say({ turnoverChange: 12, marginChange: -8 })).toContain("Growth is coming with price or margin pressure.");
-    expect(say({ turnoverChange: -12, marginChange: 8 })[0]).toMatch(/^Each rupee of sales earns more/);
+    expect(say({ turnoverChange: 12, marginChange: -8, marginFirst: 14, marginLast: 6 })).toContain("Growth is coming with price or margin pressure.");
+    expect(say({ turnoverChange: 12, marginChange: -8, marginFirst: 4, marginLast: -4 })).toEqual([]);                    // 25 Dec 2026: a loss is said as a loss, not as pressure on a margin
+    expect(say({ turnoverChange: -12, marginChange: 8, marginFirst: 6, marginLast: 14 })[0]).toMatch(/^Each rupee of sales earns more/);
     expect(say({ roeChange: 4, emShare: 60 })[0]).toMatch(/^About 60% of the ROE rise comes from a higher equity multiplier/);
   });
   it("orders by importance, caps the list, drops duplicates and sentences already shown", () => {
@@ -199,7 +200,7 @@ describe("waterfall", () => {
     expect(w.method).toBe("log"); expect(w.steps).toHaveLength(5);
     expect(w.steps.reduce((a, s) => a + s.pp, 0)).toBeCloseTo(w.end - w.start, 8);
     expect(w.start).toBeCloseTo((35163 / 405322) * 100, 6); expect(w.end).toBeCloseTo((43851 / 566235) * 100, 6);
-    expect(w.from).toBe("Mar 2019"); expect(w.to).toBe("Mar 2026");
+    expect(w.from).toBe("FY19"); expect(w.to).toBe("FY26");
   });
   it("falls back to step-by-step substitution when a log is undefined (loss year) and still adds up", () => {
     const pl = t(["FY24", "FY25"], { revenue: [1000, 900], net_profit: [100, -50], profit_before_tax: [130, -40], finance_costs: [10, 20] });
@@ -214,7 +215,7 @@ describe("waterfall", () => {
   });
   it("the 'average balances' option feeds the waterfall too", () => {
     const a = waterfall(deepYears(RIL.pl, RIL.bs, false, "average"), false), b = waterfall(deepYears(RIL.pl, RIL.bs, false, "year-end"), false);
-    expect(a.ok && b.ok).toBe(true); if (a.ok && b.ok) { expect(a.start).toBeCloseTo((35163 / 405322) * 100, 6); expect(a.from).toBe("Mar 2019"); expect(a.end).not.toBeCloseTo(b.end, 3); }
+    expect(a.ok && b.ok).toBe(true); if (a.ok && b.ok) { expect(a.start).toBeCloseTo((35163 / 405322) * 100, 6); expect(a.from).toBe("FY19"); expect(a.end).not.toBeCloseTo(b.end, 3); }
   });
 });
 

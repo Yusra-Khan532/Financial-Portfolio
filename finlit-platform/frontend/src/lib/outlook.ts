@@ -5,9 +5,10 @@ import { apiSend, type ApiError } from "./api";
 
 export type Kind = "profit" | "revenue";
 export type Horizon = "short" | "mid" | "long";
+export type Weights = Record<string, number>;
 export type RateRow = {
-  key: string; label: string; who: "company" | "sector"; valuePct: number | null; rawPct: number | null; capped: boolean;
-  status: "ok" | "unavailable"; method: string | null; reason: string | null; detail: string | null;
+  key: string; label: string; who: "company" | "sector"; /** the weights and what an input adds: in an administrator's answer only (task #660, O8) */ weightPct?: number; effectiveWeightPct?: number; valuePct: number | null; rawPct: number | null; capped: boolean;
+  contributionPts?: number | null; status: "ok" | "unavailable"; method: string | null; reason: string | null; detail: string | null;
   assumed?: boolean; actualPct?: number | null;   // set by the user's own growth rate; the company's (or sector's) figure it replaced
 };
 export type Values = Record<string, number>;
@@ -15,10 +16,10 @@ export type YearRow = { period: string; valueCr: number; growthPct: number; chan
 export type HistoryPoint = { period: string; valueCr: number | null; reportedCr: number | null; adjusted: boolean };
 export type Outlook = {
   symbol: string; statement: string; kind: Kind; mode: "model" | "custom"; name: string | null; isLender: boolean; asOf: { yearly: string | null }; reportGeneratedAt: string | null;
-  values?: Values | null; adjustedYears: string[];
+  weights?: Weights; values?: Values | null; defaultWeights?: Weights; adjustedYears: string[];
   horizon: { key: Horizon; years: number; label: string; span: string };
   history: { unit: string; points: HistoryPoint[] };
-  rate: { ratePct: number | null; rows: RateRow[]; unavailable: string[]; biggest?: string | null };
+  rate: { ratePct: number | null; rows: RateRow[]; unavailable: string[]; weightLeftPct?: number; biggest?: string | null };
   forecast: { available: boolean; reason: string | null; base: { period: string; valueCr: number } | null; years: YearRow[]; rule: string };
   inputCapPct: number; minPeers: number; disclaimer: string;
 };

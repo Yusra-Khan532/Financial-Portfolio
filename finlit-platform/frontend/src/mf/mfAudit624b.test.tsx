@@ -23,7 +23,7 @@ describe("MF-24: the side menu marks Mutual funds on the score screener", () => 
   it("the score screener and its method page belong to the Mutual funds section", () => {
     expect(sectionOf("/fund-score-screener")).toBe("funds");
     expect(sectionOf("/methodology/mf-score")).toBe("funds");
-    expect([sectionOf("/funds"), sectionOf("/etfs"), sectionOf("/sip-pulse"), sectionOf("/about")]).toEqual(["funds", "funds", "funds", null]);
+    expect([sectionOf("/funds"), sectionOf("/etfs"), sectionOf("/sip-pulse"), sectionOf("/about")]).toEqual(["funds", "funds", "funds", "help"]);   // 26 Dec 2026: About FinLit is in the side menu's Plans & help
   });
 });
 
@@ -144,7 +144,7 @@ describe("MF-08, MF-13, MF-23, MF-28, MF-35", () => {
   });
   it("MF-28: the score screener names the plan under each fund, in title case", () => {
     const t = src("pages/FundScoreScreener.tsx");
-    expect(t).toContain("{displayName(it.name)}</Link><small>{[it.amc?.replace(/\\s*mutual fund\\s*$/i, \"\"), planOf(it)].filter(Boolean).join(\" · \")}</small>");
+    expect(t).toContain("{fundListName(it.name)}</Link><small>{[it.amc?.replace(/\\s*mutual fund\\s*$/i, \"\"), planOf(it)].filter(Boolean).join(\" · \")}</small>");
   });
   it("MF-35: SIP Pulse says what is loading", () => {
     expect(src("sippulse/SipPulse.tsx")).toContain("<InlineLoading>Loading SIP data…</InlineLoading>");

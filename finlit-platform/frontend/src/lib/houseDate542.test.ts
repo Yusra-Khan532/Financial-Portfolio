@@ -71,6 +71,6 @@ describe("task #542 line 150: a value that shows as zero has no sign", () => {
 describe("task #542 item 146: the company card's ratio dates go through houseDate", () => {
   it("Sections3 prints a ratio's stored period in the house style", async () => {
     const { readFileSync } = await import("node:fs"); const { join } = await import("node:path");
-    expect(readFileSync(join(__dirname, "..", "stock", "Sections3.tsx"), "utf8")).toContain('<div className="mtr-as">{houseDate(e.period)}</div>');
+    expect(readFileSync(join(__dirname, "..", "stock", "Sections3.tsx"), "utf8")).toContain('<div className="mtr-as">{perWord(houseDate(e.period))}');
   });
 });

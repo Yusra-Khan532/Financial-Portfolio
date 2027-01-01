@@ -20,20 +20,11 @@ from .sector import peer_values
 router = APIRouter(prefix="/api/outlook")
 CACHE_SECONDS = 600
 DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice."
+# Task #660 (O8; the owner, 27 Dec 2026): members do not see how FinLit's model weighs its inputs. Everyone but an administrator gets the answer without
+# these fields (what an input adds goes too: the weight can be worked out from it). The rate, the forecast and every input's figure are the same for all.
+MEMBER_DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice. FinLit's own model combines them; its settings are starting values and have not yet been validated."
+HIDDEN_TOP, HIDDEN_RATE, HIDDEN_ROW = ("weights", "defaultWeights"), ("weightLeftPct",), ("weightPct", "effectiveWeightPct", "contributionPts")
 SECTIONS = ("summary", "financials", "ratios", "segments")
-
-
-PRIVATE = ("weightPct", "effectiveWeightPct", "contributionPts")
-
-
-def without_weights(r: dict) -> dict:
-    """The answer a page gets (task #961, fix 11: "Do not show model weights"): each input's own figure and the rate they make, never how much each
-    counts. What an input adds is left out too, because what it adds over its figure is its weight; only the biggest input's name is kept."""
-    rate = r["rate"]
-    top = max((x for x in rate["rows"] if x["contributionPts"] is not None), key=lambda x: abs(x["contributionPts"]), default=None)
-    rows = [{k: v for k, v in x.items() if k not in PRIVATE} for x in rate["rows"]]
-    return {**{k: v for k, v in r.items() if k not in ("weights", "defaultWeights")},
-            "rate": {"ratePct": rate["ratePct"], "rows": rows, "unavailable": rate["unavailable"], "biggest": top["label"] if top else None}}
 
 
 class OutlookIn(BaseModel):
@@ -74,6 +65,16 @@ def build_response(kind: str, horizon: str, weights: Dict[str, float], custom: b
     }
 
 
+def member_view(full: dict) -> dict:
+    """The answer for everyone but administrators: `full` without the model's weights or anything they can be worked out from. What an input adds
+    over its figure is its weight, so only the biggest input's name is kept (task #961, fix 11)."""
+    rate = full["rate"]
+    top = max((r for r in rate["rows"] if r["contributionPts"] is not None), key=lambda r: abs(r["contributionPts"]), default=None)
+    rows = [{k: v for k, v in r.items() if k not in HIDDEN_ROW} for r in rate["rows"]]
+    return {**{k: v for k, v in full.items() if k not in HIDDEN_TOP}, "rate": {**{k: v for k, v in rate.items() if k not in HIDDEN_RATE}, "rows": rows, "biggest": top["label"] if top else None},
+            "disclaimer": MEMBER_DISCLAIMER}
+
+
 @router.post("/{symbol}")
 async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Depends(gold_ctx)):
     sym = symbol.strip().upper()
@@ -94,7 +95,8 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
     version = hashlib.sha1("|".join(f"{n}:{hits[n][1] if hits[n] else '-'}" for n in SECTIONS).encode()).hexdigest()[:16]  # nosec B324 - cache key
     whash = hashlib.sha1(json.dumps(sorted(weights.items())).encode()).hexdigest()[:12]  # nosec B324 - cache key
     vhash = hashlib.sha1(json.dumps(sorted((values or {}).items())).encode()).hexdigest()[:12] if values else "-"  # nosec B324 - cache key
-    key = f"outlook4:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
+    full = sees_all(ctx)                # an administrator, not one previewing a plan; the two answers are kept apart in the cache
+    key = f"outlook5:{'admin' if full else 'member'}:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
     redis = store.redis
     payload = None
     try:
@@ -108,7 +110,8 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
             table = await get_table(store)
         except Exception:   # the sector table is optional: the sector inputs then say why they are blank
             table = None
-        payload = jsonx.dumps(without_weights(build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values)))
+        built = build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values)
+        payload = jsonx.dumps(built if full else member_view(built))
         try:
             await redis.set(key, payload, ex=CACHE_SECONDS)
         except Exception:

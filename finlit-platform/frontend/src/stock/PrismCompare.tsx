@@ -75,10 +75,10 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
     <div className="dk-empty">
       <PrismGlyph parts={PRISM_PARTS.map(([k, n, c]) => ({ key: k, name: n, value: null, color: c }))} score={null} size={120} />
       <div className="dk-empty-t">
-        <h3>No Prism score for {name} yet</h3>
-        <p>Prism rates a company's financial health in four parts: Growth & Profitability, Valuation, Quality and Risk. It reads the latest filings and prices, which usually takes under half a minute the first time. It is being calculated now and the result then stays stored here.</p>
+        <h3>{name} is not rated on FinLit Prism yet</h3>
+        <p>Prism rates a company's financial health in four parts: Growth & Profitability, Valuation, Quality and Safety index. It reads the latest filings and prices, which usually takes under half a minute the first time. It is being calculated now and the result then stays stored here.</p>
         <div className="dk-empty-a">
-          {member && <button className={buttonClass("prism", "sm", "dk-b")} disabled={busy} onClick={() => run.mutate(false)}>{busy ? "Calculating…" : run.isError ? "Try again" : "Generate the Prism score"} <Icon name="arrow" /></button>}
+          {member && <button className={buttonClass("prism", "sm", "dk-b")} disabled={busy} onClick={() => run.mutate(false)}>{busy ? "Calculating…" : run.isError ? "Try again" : "Calculate FinLit Prism"} <Icon name="arrow" /></button>}
           <Link className="pzs-link" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page for {symbol}</Link>
         </div>
         {status}
@@ -150,7 +150,7 @@ export function PrismMethod({ symbol, statement }: { symbol: string; statement: 
   const miss = rep.review?.completeness;
   return (
     <div className="card acc pz-method" id="prism-method">
-      <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>FinLit Prism: pros and cons by part</h3><span className="s">{prismSummary(rep.rating)}</span></div>
+      <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Prism Fundamental: pros and cons by part</h3><span className="s">{prismSummary(rep.rating)}</span></div>
       <div className="pz-mgrid">
         {parts.map((p) => (
           <div key={p.key} className="pcb">

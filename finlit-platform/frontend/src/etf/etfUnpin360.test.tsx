@@ -14,6 +14,6 @@ describe("task #360: the ETF toolbar stays put; Show filters in its own column",
     expect(bar).toMatch(/\.fbar\.fb-min \{ position: sticky; top: var\(--fb-top, 64px\);/);
     expect(page).not.toContain("etf-showf");
     expect(page).not.toContain("etf-ftog");
-    expect(page).toContain('<EtfBar state={state} data={data} update={update} onReset={resetFilters} />');
+    expect(page).toContain('<EtfBar state={state} data={data} update={update} onReset={resetFilters} list=');   // task #660 (F1): on a phone its sheet also holds the sort and the columns
   });
 });

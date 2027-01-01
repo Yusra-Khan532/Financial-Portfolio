@@ -55,3 +55,19 @@
   :is(#content.nf752) .mid .fx.fx > .fc:nth-child(5) { grid-area: sv; }
   :is(#content.nf752) .mid .fx.fx > .fc:nth-child(6) { grid-area: pdf; justify-content: flex-end !important; }
 }
+
+/* task #660 (27 Dec 2026, L): with the site's "All pages" menu open beside the page (300 px), a 1366 px window leaves about 1,000 px, and a headline had 54.
+   The reader moves below the list there, as the pack has it in a window of that width (1280 px and below) */
+@media (min-width:861px) and (max-width:1500px) {
+  .nv-shell:has(> .nv-all:not(.is-float), > * .nv-all:not(.is-float)) :is(#content.nf752) .ws2 { flex-wrap: wrap; }
+  .nv-shell:has(> .nv-all:not(.is-float), > * .nv-all:not(.is-float)) :is(#content.nf752) .mid { flex: 1 1 100%; }
+  .nv-shell:has(> .nv-all:not(.is-float), > * .nv-all:not(.is-float)) :is(#content.nf752) .rpane { flex: 1 1 100%; position: static; max-height: none; }
+}
+/* and no Tone column while none of the filings shown has a reading yet (new filings are read every few hours): its width goes to the headline.
+   A phone keeps its card, where the dash costs nothing */
+@media (min-width:721px) {
+  :is(#content.nf752) .mid.notone :is(.colh > span:first-child, .fx > .fc:first-child) { display: none; }
+  :is(#content.nf752) .mid.notone.notone .colh, :is(#content.nf752) .mid.notone.notone .fx.fx { grid-template-columns: 134px minmax(0,1fr) 88px 44px 66px !important; }
+  :is(#content.nf752) .mid.notone .fx > .fc.co1 { border-left: 0; padding-left: 0 !important; }
+  :is(#content.nf752) .mid.notone .colh > span:nth-child(2) { border-left: 0; padding-left: 0 !important; }
+}

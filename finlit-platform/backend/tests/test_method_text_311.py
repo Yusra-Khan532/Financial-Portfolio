@@ -1,5 +1,6 @@
 """Task #311 (developer file 21): the server-written lines the pages show. India macro: each history line says what it measures in one sentence (the
-source is sent beside it); a stored payload is served with today's wording. Superinvestors: the source line keeps "via FinEdge" (Hold) without the method."""
+source is sent beside it); a stored payload is served with today's wording. Superinvestors: the source line names no method and, since task #660 (27 Dec 2026, D), says
+"FinLit's data provider" on public pages."""
 from finlit import macro, superinvestors
 
 
@@ -22,4 +23,4 @@ def test_a_stored_payload_is_served_with_todays_wording():
 
 
 def test_superinvestor_source_line():
-    assert superinvestors.SOURCE == "From each company's shareholding filing (named public shareholders of 1% or more), via FinEdge."
+    assert superinvestors.SOURCE == "From each company's shareholding filing (named public shareholders of 1% or more), through FinLit's data provider."

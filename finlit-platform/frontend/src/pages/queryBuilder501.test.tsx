@@ -18,27 +18,28 @@ describe("the guide: What Query builder does, and how to use it", () => {
   it("explains what it is, shows the five steps in order and the example, and Try this example hands the example to the page", () => {
     const onTry = vi.fn();
     render(<QbGuide onTry={onTry} />);
+    fireEvent.click(screen.getByRole("button", { name: /Show guide/ }));
     expect(screen.getByRole("heading", { name: "What Query builder does, and how to use it" })).toBeTruthy();
     expect(document.body.textContent).toContain("Query builder allows you to find stocks by combining multiple financial conditions. Instead of manually checking hundreds of companies, define your requirements and let FinLit identify the matching companies.");
     const steps = [...document.querySelectorAll(".qb-steps li")].map((li) => li.querySelector("small")!.textContent);
-    expect(steps).toEqual(["Start with an example or type a financial ratio.", "Add conditions such as Market Cap > 500 Cr, P/E < 15 or ROCE > 22%.", "Combine conditions using AND / OR.", "Click Run this query to see matching companies.", "Save your query as a basket to revisit it later."]);
+    expect(steps).toEqual(["Start with an example or type a financial ratio.", "Add conditions such as Market Cap > 500 Cr, P/E < 15 or ROCE > 22%.", "Combine conditions using AND / OR.", "Press Run this query to see matching companies.", "Save your query as a basket to revisit it later."]);
     expect(document.querySelector(".qb-what-x code")!.textContent).toBe("Market cap > 500 Cr AND P/E < 15 AND ROCE > 22%");
     fireEvent.click(screen.getByRole("button", { name: "Try this example" }));
     expect(onTry).toHaveBeenCalledWith("Market cap > 500 Cr AND P/E < 15 AND ROCE > 22%");
   });
-  it("is open on a first visit; Hide guide folds it and the choice is remembered on the next visit", () => {
+  it("is closed on a first visit (task #660, P12); Show guide opens it and the choice is remembered on the next visit", () => {
     render(<QbGuide onTry={vi.fn()} />);
-    const t = screen.getByRole("button", { name: /Hide guide/ });
-    expect(t.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.click(t);
+    const t = screen.getByRole("button", { name: /Show guide/ });
+    expect(t.getAttribute("aria-expanded")).toBe("false");
     expect(document.getElementById("qb-guide-b")!.hidden).toBe(true);
+    fireEvent.click(t);
+    expect(document.getElementById("qb-guide-b")!.hidden).toBe(false);
     cleanup();
     render(<QbGuide onTry={vi.fn()} />);
-    expect(screen.getByRole("button", { name: /Show guide/ }).getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(screen.getByRole("button", { name: /Show guide/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Hide guide/ }));
     cleanup();
     render(<QbGuide onTry={vi.fn()} />);
-    expect(screen.getByRole("button", { name: /Hide guide/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Show guide/ })).toBeTruthy();
   });
 });
 

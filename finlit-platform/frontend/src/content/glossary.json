@@ -1100,7 +1100,7 @@
    "formula": "True range = Largest of (High − Low, |High − Previous close|, |Low − Previous close|); ATR = Average of true range",
    "id": "average-true-range-atr",
    "letter": "A",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "ATR",
     "Average true range",
@@ -1348,7 +1348,7 @@
    "formula": "",
    "id": "base-and-breakout",
    "letter": "B",
-   "finlit": "One of the inputs to FinLit's long-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Breakout",
     "Base breakout",
@@ -2337,7 +2337,7 @@
    "formula": "",
    "id": "candlestick-patterns",
    "letter": "C",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Candlestick pattern",
     "Hammer",
@@ -4093,7 +4093,7 @@
    "term": "Coverage (Prism)",
    "topic": "FinLit words",
    "meaning": "How much of the information a FinLit Prism rating needs was actually found in the company's filings and prices, from 0% to 100%. A short sales and profit record counts only in part.",
-   "why": "Where an input is missing, Prism uses a standard estimate for the company's industry group instead, so lower coverage means more of the rating rests on estimates.",
+   "why": "Where an input is missing, Prism uses an estimate instead, so lower coverage means more of the rating rests on estimates.",
    "how": "Read coverage as how complete the data is, not as the chance that the rating is right or a guide to the share price. When coverage is low the rating is marked Provisional; when too little is found the company is Not rated.",
    "formula": "",
    "id": "coverage-prism",
@@ -7566,13 +7566,13 @@
   {
    "term": "FinLit Prism",
    "topic": "FinLit words",
-   "meaning": "FinLit's advanced financial-health rating of a listed company, part of the Gold plan. It scores four parts from the company's filings and prices (Growth & Profitability, Valuation, Quality and Risk) and combines them into a score out of 100 with a label: Strong, Healthy, Average, Weak or Poor.",
-   "why": "Each company is read against one of eight industry groups, so a bank, an insurer, a lender, a property developer, a utility, a heavy industry, a light business and a manufacturer are each judged on the measures that fit them.",
-   "how": "Read the four parts and the coverage before the score, and check the date of the report. Prism describes the company's financial health from its filings and prices; it is not a recommendation.",
+   "meaning": "FinLit's own reading of a listed company, part of the Gold plan, in three scores. Prism Fundamental, out of 100, brings together four pillars from the company's filings and prices (Growth & Profitability, Valuation, Quality and Safety index) with a label: Strong, Healthy, Average, Weak or Poor. The two technical scores, short term and long term, read the price trend and are kept separate.",
+   "why": "Companies in different industries are judged on the measures that fit them, so a bank is not read like a manufacturer.",
+   "how": "Read the four pillars before the score, and check the date of the report. Prism describes the company's financial health from its filings and prices; it is not a recommendation.",
    "formula": "",
    "id": "finlit-prism",
    "letter": "F",
-   "finlit": "Each part is weighed by industry group, with rules for losses and weak businesses; the weights stay inside the model. Every Prism report can be saved as a PDF.",
+   "finlit": "How the pillars are worked out and combined is FinLit's own work and is not published.",
    "aliases": [
     "Prism",
     "Prism rating",
@@ -11200,7 +11200,7 @@
    "formula": "MACD = EMA 12 − EMA 26; Signal line = EMA 9 of MACD; Histogram = MACD − Signal line",
    "id": "macd-moving-average-convergence-divergence",
    "letter": "M",
-   "finlit": "FinLit's short-term view uses the daily MACD and the long-term view the weekly MACD. How much it counts stays inside the model.",
+   "finlit": "Both of FinLit's technical views read momentum, daily for the short term and weekly for the long term.",
    "aliases": [
     "MACD",
     "Moving average convergence divergence",
@@ -12984,7 +12984,7 @@
    "formula": "OBV today = OBV yesterday + Volume (on an up close) or − Volume (on a down close)",
    "id": "on-balance-volume-obv",
    "letter": "O",
-   "finlit": "One of the inputs to both of FinLit's technical views, shown as the \"Volume flow\" row. How much it counts stays inside the model.",
+   "finlit": "Both of FinLit's technical views read volume on rising and falling days.",
    "aliases": [
     "OBV",
     "On-balance volume",
@@ -14260,7 +14260,7 @@
    "formula": "",
    "id": "price-gap-breakaway-and-exhaustion-gaps",
    "letter": "P",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Gap up",
     "Gap down",
@@ -14914,7 +14914,7 @@
    "topic": "FinLit words",
    "meaning": "A FinLit Prism rating given on less evidence than a full one, because some inputs are missing or the sales and profit record is short. A provisional rating is never higher than Healthy.",
    "why": "It still shows the score, while making clear that it rests on incomplete data.",
-   "how": "Read it as a first view and look at what is missing. When too little is found, or the industry group cannot be identified, Prism says Not rated and gives no score.",
+   "how": "Read it as a first view and look at what is missing. When too little is found, Prism says Not rated and gives no score.",
    "formula": "",
    "id": "provisional-rating",
    "letter": "P",
@@ -14981,7 +14981,7 @@
    "formula": "",
    "id": "pullback",
    "letter": "P",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Pullbacks",
     "Dip",
@@ -18270,7 +18270,7 @@
    "formula": "",
    "id": "stage-analysis-stage-1-to-stage-4",
    "letter": "S",
-   "finlit": "On FinLit's pages the four stages are called Accumulation, Advancing, Distribution and Declining (see Stock stages). The stage is one of the inputs to the long-term technical view.",
+   "finlit": "On FinLit's pages the four stages are called Accumulation, Advancing, Distribution and Declining (see Stock stages). The Prism report shows the stage in its technical view.",
    "aliases": [
     "Stage analysis",
     "Stage 1",
@@ -18821,7 +18821,7 @@
    "formula": "",
    "id": "swing-failure",
    "letter": "S",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Swing high",
     "Swing low",
@@ -19051,7 +19051,7 @@
    "formula": "",
    "id": "technical-views-and-trend-alignment",
    "letter": "T",
-   "finlit": "Each view is read as up, down or sideways, and the nine combinations give the labels, such as \"Bounce in a downtrend\". The short-term view uses daily trends, momentum, volume and price patterns; the long-term view uses the long trend, weekly momentum, relative strength and the stage.",
+   "finlit": "Each view is read as up, down or sideways, and the nine combinations give the labels, such as \"Bounce in a downtrend\". The Prism report lists the main signals behind each view; the full list and how they are combined are not published.",
    "aliases": [
     "Technical views",
     "Technical view",
@@ -20263,7 +20263,7 @@
    "formula": "",
    "id": "volatility-squeeze",
    "letter": "V",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Squeeze",
     "Breakout from a squeeze",
@@ -20294,7 +20294,7 @@
    "formula": "",
    "id": "volume-profile-value-area-and-point-of-control",
    "letter": "V",
-   "finlit": "One of the inputs to FinLit's short-term technical view. How much it counts stays inside the model.",
+   "finlit": "",
    "aliases": [
     "Volume profile",
     "Value area",

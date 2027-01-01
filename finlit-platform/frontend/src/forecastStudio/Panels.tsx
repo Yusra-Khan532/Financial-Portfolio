@@ -5,6 +5,7 @@ import { accuracyLines, stSeries, type Forecast2, type FcEpsSeries, type FcSerie
 import { methodValue, OWN_FIELDS, EXTRA_METHODS, METHOD_INFO, METHOD_ORDER, clampOwn, type MethodLine, type Own, type Row, type Studio } from "./data";
 import { DASH, cagr, cr, fyShort, pc, rupee, yearsWord, type Metric, type MetricKey } from "./format";
 import { I, Icon, Select } from "./ui";
+import { touchWords } from "../lib/touchWords";
 
 const tone = (v: number | null) => (v == null ? undefined : v >= 0 ? "var(--fcs-pos)" : "var(--fcs-neg)");
 
@@ -28,7 +29,7 @@ export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverM
       <div className="fcs-panel-h"><h2 className="fcs-h2">How the estimate is built</h2><span className="fcs-qb fcs-prop">Proprietary</span></div>
       <p className="fcs-muted12">Five methods each make their own {name} estimate for {row?.y ?? "the year chosen"}. {metric === "rev"
         ? "Our statistical model takes the middle one of drift, damped trend and Theta each year, the combination that came closest in FinLit's tests."
-        : PROFIT_HOW} A single method has no range of its own, so read its figure beside the range. Hover a method to draw its line.</p>
+        : PROFIT_HOW} A single method has no range of its own, so read its figure beside the range. {touchWords("Hover a method to draw its line.")}</p>
       {methods.map((m) => {
         const v = methodValue(m, metric, H), d = v != null && blend != null && blend !== 0 ? v / blend - 1 : null;
         return (

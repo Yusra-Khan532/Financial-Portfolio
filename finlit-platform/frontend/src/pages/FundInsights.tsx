@@ -18,6 +18,7 @@ import "../styles/mf.css";
 import "../styles/mfinsights.css";
 import { ChartZoom } from "../components/ChartZoom";
 import { capFirst } from "../lib/dots";
+import { touchWords } from "../lib/touchWords";
 
 const LEAD = "Where India's fund money sits and where it moved last month, from AMFI's monthly report.";
 
@@ -94,7 +95,7 @@ function Loaded({ d }: { d: InsightsOk }) {
         <p><b>{d.disclaimer}</b></p>
         <p>Source: <a href={d.sourcePage} target="_blank" rel="noopener noreferrer">{d.source}</a>, AMFI (Association of Mutual Funds in India)
           {d.sourceUrl && <> (<a href={d.sourceUrl} target="_blank" rel="noopener noreferrer">{month} file</a>)</>}. Figures as at {dateIN(d.asOf)}
-          {d.released && <>, released {dateIN(d.released)}</>}; loaded {dateIN(d.updatedAt)}. Amounts in rupees; 1 L cr is ₹1 lakh crore.</p>
+          {d.released && <>, released {dateIN(d.released)}</>}; loaded {dateIN(d.updatedAt)}. Amounts in rupees; 1 L Cr is ₹1 lakh crore.</p>
         <p className="faint">{d.coverage}{d.gaps.length > 0 && <> No report could be read for {d.gaps.map((g) => monthLabel(g)).join(", ")}; the chart joins the months either side.</>}</p>
       </footer>
     </>
@@ -251,7 +252,7 @@ function TrendChart({ s, kind, text, axis, label }: { s: LineSeries; kind: "area
       )}
       <div className="mf-tip sr-tip" aria-live="polite">
         {at != null ? <span><b>{monthLabel(s.t[at])}</b> {text(s.v[at])}</span>
-          : <span className="faint">{s.t.length} months, {monthLabel(s.t[0])} to {monthLabel(s.t[s.t.length - 1])}. Point at the chart, or focus it and use the arrow keys.</span>}
+          : <span className="faint">{s.t.length} months, {monthLabel(s.t[0])} to {monthLabel(s.t[s.t.length - 1])}. {touchWords("Point at the chart, or focus it and use the arrow keys.")}</span>}
       </div>
     </div>
   );

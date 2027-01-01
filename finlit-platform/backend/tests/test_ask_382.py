@@ -17,15 +17,15 @@ CARD = {"score": 58.5, "label": "Average", "status": "RATED", "parts": {"fundame
 def test_every_figure_of_the_task_example_has_its_band_and_meaning():
     s = "\n".join(M.meaning(CARD))
     for want in ("Overall 58.5 (Average, Rated", "Average means some parts are sound while others weigh on it",
-                 "Fundamental and growth 58.1 (Average)", "Valuation 37.8 (Weak)", "the share price looks high against its earnings and its own history",
-                 "Quality 76.6 (Healthy)", "Risk 85.5 (Strong)", "a higher Risk score means LOWER risk",
+                 "Growth & Profitability 58.1 (Average)", "Valuation 37.8 (Weak)", "the share price looks high against its earnings and its own history",
+                 "Quality 76.6 (Healthy)", "Safety index 85.5 (Strong)", "a higher Safety index means LOWER risk",
                  "Short-term trend +39.1 (Uptrend)", "price has mostly been rising", "Long-term trend -31.5 (Downtrend)", "price has mostly been falling",
                  "Alignment, Bounce in a downtrend", "Price has risen in recent weeks, but the longer trend is still down",
-                 "the same quarter a year before", "keep them apart"):
+                 "growth in sales and profit, and margins, among other measures", "keep them apart"):
         assert want in s, want
     # rule 2: what a high, moderate and low score is, which way is better, and what it is measured against; the trend has its own scale
     assert "Strong 80 and above, Healthy 65 to 79, Average 50 to 64, Weak 35 to 49, Poor below 35" in s and "Higher is better on all five" in s
-    assert "not ranked against other companies" in s and "-100 to +100" in s and "Downtrend above -50 up to -20" in s
+    assert "not a rank against other companies" in s and "-100 to +100" in s and "Downtrend above -50 up to -20" in s
     assert "CANNOT" not in s and not FORBIDDEN.search(s) and not re.search(r"\b(should|consider|recommend|best)\b", s, re.I)
 
 
@@ -46,7 +46,7 @@ def test_the_bands_are_the_cards_own_at_every_edge():
 def test_a_figure_that_cannot_be_read_is_flagged_never_guessed():
     s = "\n".join(M.meaning({"score": None, "label": "NOT RATED", "status": "NOT RATED", "parts": {"risk": None},
                              "technical": {"shortTerm": {"score": None}, "longTerm": {"score": -40.0, "rating": "Downtrend"}}}))
-    assert "Overall: CANNOT BE INTERPRETED. Not rated" in s and "Risk: CANNOT BE INTERPRETED, no score" in s
+    assert "Overall: CANNOT BE INTERPRETED. Not rated" in s and "Safety index: CANNOT BE INTERPRETED, no score" in s
     assert "Short-term trend: CANNOT BE INTERPRETED" in s and "Alignment: CANNOT BE INTERPRETED, not available (it needs both trend scores)" in s
     assert M.meaning({"unavailable": "Gold plan"}) == [] and M.meaning(None) == []
     prov = "\n".join(M.meaning({**CARD, "status": "PROVISIONAL", "technical": {"shortTerm": {"score": 30, "rating": "Uptrend", "provisional": True}}}))
@@ -70,5 +70,5 @@ def test_the_summary_asks_for_each_figure_with_its_meaning_from_the_sheet():
     q = service.summary_question("SEDEMAC")
     assert service.SUMMARY_VERSION == "v6" and "v5" in service.OLD_SUMMARY_VERSIONS     # an older cached summary is not served again
     assert "whatEachFigureMeans" in q and "3 to 4 short sentences" in q and "never a score" in q
-    assert "a higher Risk score means calmer trading" in q and "Keep the business apart from the share price" in q
+    assert "a higher Safety index means calmer trading" in q and "Keep the business apart from the share price" in q
     assert "nothing that would fit any company" in q and "Describe, never advise" in q

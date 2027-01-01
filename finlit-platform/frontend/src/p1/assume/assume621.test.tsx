@@ -2,6 +2,7 @@
 // Task #621, pack 05 (What this number assumes): the short folding panel on Stress Lab (under the result), Profit and revenue forecasting and Reverse
 // valuation (with the result). Open by default and folds; its link scrolls to the tool's own Assumptions section and lights it; its figures are the
 // page's own; with the p1_assume switch off the pages are exactly as before; no row ever names a weight, a cut-off or a look-back.
+import { tagShows } from "../../components/NewTag";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -57,7 +58,7 @@ const panelChecks = (p: Element) => {
   expect(p.closest(".p1-root")?.getAttribute("data-p1")).toBe("assume");
   const det = p as HTMLDetailsElement;
   expect(det.tagName).toBe("DETAILS"); expect(det.open).toBe(true);                                     // open by default
-  expect(det.querySelector("summary")!.textContent).toMatch(new RegExp("^" + TITLE + "New"));
+  expect(det.querySelector("summary")!.textContent).toMatch(new RegExp("^" + TITLE + (tagShows("assumptions") ? "New" : "(?!New)")));   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
   expect([...det.querySelectorAll("dt")].map((d) => d.textContent)).toEqual([...LABELS]);              // Starts from · Changes · Holds the same · Leaves out · Data to
   expect(det.querySelector(".p1-asf")!.textContent).toContain(FOOT);
   for (const [, v] of rowsOf(det)) { expect(v).not.toMatch(FORBIDDEN); expect(v).not.toMatch(/NaN|undefined|null|Infinity|—|–/); expect(v).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate)\b/i); }
@@ -190,9 +191,9 @@ describe("Reverse valuation: with the result", () => {
     expect(rows.Changes).toContain(`discounted at ${r} a year`); expect(rows.Changes).toMatch(new RegExp(`Required revenue CAGR: ${need.replace(".", "\\.")}\\.$`));
     expect(rows.Changes).not.toContain("(your input)");                                                  // nothing typed yet: the company's own figures
     expect(rows["Starts from"]).toBe("ABC Ltd’s reported revenue for FY25, ₹1,250 Cr, at an EBITDA margin of 19.2%; today’s price ₹100.00 (market value ₹5,000 Cr).");
-    expect(rows["Holds the same"]).toContain("The share count (50.00 crore), net debt (₹500 Cr), tax on operating profit 25%");
+    expect(rows["Holds the same"]).toContain("The share count (50.00 Cr), net debt (₹500 Cr), tax on operating profit 25%");
     const src = document.querySelector(".rv-dr details") as HTMLDetailsElement, srcText = src.textContent!;
-    for (const x of ["₹100.00", "₹5,000 Cr", "₹500 Cr", "50.00 crore", "₹1,250 Cr", "19.2%"]) expect(srcText).toContain(x);
+    for (const x of ["₹100.00", "₹5,000 Cr", "₹500 Cr", "50.00 Cr", "₹1,250 Cr", "19.2%"]) expect(srcText).toContain(x);
     expect(rows["Data to"]).toBe(`Price of ${srcText.match(/Latest price, ([^<]+?\d{4})/)![1]} · reported figures to FY25 · net debt FY26`);
     expect(src.open).toBe(false);
     vi.useFakeTimers();

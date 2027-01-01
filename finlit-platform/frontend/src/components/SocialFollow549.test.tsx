@@ -43,7 +43,8 @@ describe("task #549: Follow on LinkedIn and Follow on Instagram at the bottom of
   it("is in every footer: the home page's (right of the logo, links under the rule), every other page's, and both phone footers", () => {
     expect(layout).toMatch(/<div className="fslim">[\s\S]*?<h2>Research for Indian stocks and mutual funds<\/h2><\/div>\s*<SocialFollow \/>\s*<\/div>\s*<div className="fslim-nav">/);
     expect(layout).toMatch(/\{COMPANY\.email\}<\/a><SocialFollow \/><\/div>/);
-    expect(layout.match(/<PhoneFootLinks( landing)? \/>\s*<SocialFollow phone \/>/g)?.length).toBe(2);
+    expect(layout).toMatch(/<PhoneFootLinks landing \/>\s*<SocialFollow phone \/>/);
+    expect(layout.match(/<SocialFollow phone \/>/g)?.length).toBe(2);   // task #660 (P20): the other pages' phone footer has the six closed headings in place of the second list of links
     expect(layout).not.toMatch(/>LinkedIn<\/a>/);   // the plain text link it replaces
   });
 

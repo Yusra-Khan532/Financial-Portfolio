@@ -22,9 +22,9 @@ describe("task #733: the IPO page reads the /funds design values", () => {
     const base = rule(css, ".ipd");
     for (const [k, v] of [["--ipd-panel", "var(--s1)"], ["--ipd-raise", "var(--s2)"], ["--ipd-thead", "var(--s3)"], ["--ipd-line", "var(--border)"], ["--ipd-line2", "var(--border-strong)"],
       ["--ipd-tx", "var(--text)"], ["--ipd-tx2", "var(--muted)"], ["--ipd-tx3", "var(--faint)"], ["--ipd-acc", "var(--btn-bg)"], ["--ipd-accTx", "var(--btn-fg)"],
-      ["--ipd-hov", "color-mix(in srgb, var(--gold) 6%, var(--s1))"], ["--ipd-lineH", "var(--gold)"]]) expect(base, k).toContain(`${k}: ${v};`);
+      ["--ipd-hov", "color-mix(in srgb, var(--row-tint) 6%, var(--s1))"], ["--ipd-lineH", "var(--gold)"]]) expect(base, k).toContain(`${k}: ${v};`);
     // the same row hover and chip hover edge as the /funds table and quick screens
-    expect(sheet("styles/mf341.css")).toContain("color-mix(in srgb, var(--gold) 6%, var(--s1))");
+    expect(sheet("styles/mf341.css")).toContain("color-mix(in srgb, var(--row-tint) 6%, var(--s1))");
     expect(sheet("styles/mf341.css")).toMatch(/\.mf-list \.mf-freq-b:hover \{ border-color: var\(--gold\); \}/);
   });
   it("the theme blocks keep only the status colours: no surface, line or text is a hand-typed hex any more", () => {

@@ -1,6 +1,7 @@
 // Section 05's "Against its industry this quarter" card (task #222, pack finlit-company-report-update-18nov v3): the pure rules, tested in industryCard.test.ts.
 // Every figure is the server's, from Latest results -> Industries (GET /api/results/quarter): the company's row, its group's typical company (the median) and the
 // typical listed company. Nothing new is computed here beyond differences and positions on a bar. Describes; never advice.
+import { calmCaps, own } from "./changeWords";
 import type { Verdict } from "./resultsPack";
 import { sortLabel } from "./companyLabel";
 
@@ -11,16 +12,16 @@ export const pace = (company: number, industry: number): Pace => (Math.abs(compa
 
 /** The lead sentence in parts: [text, bold?]. When sales and profit differ, it names each one. */
 export function leadParts(name: string, industry: string, rev: number, profit: number, indRev: number, indProfit: number): [string, boolean][] {
-  const a = pace(rev, indRev), b = pace(profit, indProfit), who = `the typical ${industry} company.`;
+  const a = pace(rev, indRev), b = pace(profit, indProfit), who = `the typical company in ${industry}.`;
   if (a === b) return [[`${name} grew `, false], [a, true], [` ${who}`, false]];
-  return [[`${name}'s sales grew `, false], [a, true], [" and its profit ", false], [b, true], [` ${who}`, false]];
+  return [[`${own(name)} sales grew `, false], [a, true], [" and its profit ", false], [b, true], [` ${who}`, false]];
 }
 
-/** The line added to the key points (it keeps the numbers): "Sales and profit grew about as fast as the typical Petroleum Products company (+29.8% and +37.8%)." */
+/** The line added to the key points (it keeps the numbers): "Sales and profit grew about as fast as the typical company in Petroleum Products (+29.8% and +37.8%)." */
 export function keyLine(industry: string, rev: number, profit: number, indRev: number, indProfit: number): string {
   const a = pace(rev, indRev), b = pace(profit, indProfit), nums = `(${signed(indRev)} and ${signed(indProfit)})`;
-  if (a === b) return `Sales and profit grew ${a} the typical ${industry} company ${nums}.`;
-  return `Sales grew ${a} and profit ${b} the typical ${industry} company ${nums}.`;
+  if (a === b) return `Sales and profit grew ${a} the typical company in ${industry} ${nums}.`;
+  return `Sales grew ${a} and profit ${b} the typical company in ${industry} ${nums}.`;
 }
 
 /** +28.6% / −6.1% (a true minus), one decimal. */
@@ -77,4 +78,4 @@ export function sortPeers(rows: PeerRow[], k: SortKey, dir: "asc" | "desc"): Pee
 }
 
 /** The company's name as the card says it: "Reliance Industries Ltd" -> "Reliance", "TD Power Systems Ltd" -> "TD Power Systems" (the company report's rule). */
-export const shortName = (name: string) => name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || name;
+export const shortName = (name0: string, name = calmCaps(name0)) => name.replace(/\s+(industries|limited|ltd\.?|corporation|corp\.?|company)\b.*$/i, "").trim() || name;

@@ -132,3 +132,15 @@ section.ph.card { padding: 14px 18px 16px; }
 .ph-aside .pzr-pick-head .pm-sug button > * { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* the filter panel opens the same way */
 :root:root .ph-aside .pzr-pick-head .sf-panel { max-height: min(420px, 70vh); overflow-y: auto; overscroll-behavior: contain; }
+/* 25 Dec 2026: the Prism report's header (the page with a company search), without empty space */
+/* the header in one line on a wide screen: title, links, company search. The line under the title ("Consolidated statements. Another company") repeats the report's own
+   heading and the search, so it is shown only where the header is stacked */
+@media (min-width: 1100px) {
+  :root:root .ph.ph-prism.ph-haspick .ph-main { display: flex; flex-direction: row; align-items: center; gap: 10px 20px; padding-right: 0; }
+  :root:root .ph.ph-prism.ph-haspick .ph-main > .ph-desc { display: none; }
+  :root:root main .ph.ph-prism.ph-haspick .ph-row { flex: 0 1 auto; margin: 0; }
+  :root:root .ph.ph-prism.ph-haspick .ph-aside { position: static; flex: 1 1 240px; width: auto; max-width: 420px; min-width: 0; margin: 0 0 0 auto; }
+}
+/* 761 to 1,099px: the search stands beside the title only, so the links keep one line; on a phone the four links are two by two */
+@media (min-width: 761px) and (max-width: 1099px) { :root:root .ph.ph-prism.ph-haspick .ph-main { padding-right: 0; } :root:root .ph.ph-prism.ph-haspick .ph-aside { position: absolute; top: 0; right: 0; width: min(420px, 46%); margin: 0; } :root:root .ph.ph-prism.ph-haspick .ph-main > :is(.ph-title, .ph-desc) { max-width: 52%; } :root:root main .ph.ph-prism.ph-haspick .ph-row { flex-wrap: wrap; } }
+@media (max-width: 560px) { :root:root main .ph.ph-prism.ph-haspick .ph-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; } :root:root main .ph.ph-prism.ph-haspick .ph-row > * { justify-content: center; margin: 0; } }

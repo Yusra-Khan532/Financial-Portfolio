@@ -67,7 +67,7 @@ describe("the cards", () => {
     expect(more).toContain("<ProfitBridge steps={steps} year={pl.periods[last]} />");
     expect(more).toContain("<HundredChart periods={pl.periods} rows={rows} />");
     expect(more).toContain('title="Where each ₹100 of income goes"');
-    expect(more).toContain('["Total expenses", exp]');
+    expect(more).toContain('["Total expenses", exp, true]');
     expect(more).not.toMatch(/share\(exp\)/);
   });
 });

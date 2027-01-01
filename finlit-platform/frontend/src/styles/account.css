@@ -326,7 +326,7 @@ div.dn { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items
 .hold-heat thead th { white-space: nowrap; }
 .hsort { all: unset; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; padding: 2px 4px; border-radius: var(--ui-r-mark); }
 .hsort i { font-style: normal; font-size: var(--fs-12); opacity: .45; } .hsort.on { color: var(--text); } .hsort.on i { opacity: 1; color: var(--gold); } .hsort:hover { background: var(--s3); }
-.hold-heat tbody tr { transition: background-color .12s, box-shadow .12s; } .hold-heat tbody tr:hover { background: var(--row-hover); box-shadow: inset 3px 0 0 var(--gold); }
+.hold-heat tbody tr { transition: background-color .12s, box-shadow .12s; } .hold-heat tbody tr:hover { background: var(--row-hover); box-shadow: inset 3px 0 0 var(--row-mark); }
 .hsec { display: inline-block; padding: 2px 9px; border-radius: var(--ui-r-pill); background: var(--s3); font-size: var(--fs-12); white-space: nowrap; }
 .hprice { font-family: var(--mono); font-weight: 600; }
 .hchg { display: inline-block; padding: 3px 9px; border-radius: var(--r-ctl); font: 700 var(--fs-13) var(--mono); background: var(--s2); } .hchg.up { color: var(--gain); background: var(--gain-soft); } .hchg.down { color: var(--loss); background: var(--loss-soft); }

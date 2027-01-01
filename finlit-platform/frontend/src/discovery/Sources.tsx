@@ -214,7 +214,7 @@ function Details({ r, said, doc, kw }: { r: BRow; said: string; doc: string; kw:
       <dl className="dbx-facts"><div><dt>Sector</dt><dd>{[r.sct, r.ind].filter(Boolean).join(" › ") || "Not classified"}</dd></div>
         <div><dt>Size</dt><dd>{r.sz ? SIZES[r.sz] : "Not known"}</dd></div>
         <div><dt>Long-term trend</dt><dd>{r.lt ?? (c.prismOpen ? "Not rated" : "Part of Gold")}</dd></div>
-        <div><dt>FinLit Prism</dt><dd>{r.pl ? `${r.pl}${r.pr != null ? " · " + r.pr : ""}` : c.prismOpen ? "Not rated" : "Part of Gold"}</dd></div></dl></div>
+        <div><dt>Prism Fundamental</dt><dd>{r.pl ? `${r.pl}${r.pr != null ? " · " + r.pr : ""}` : c.prismOpen ? "Not rated" : "Part of Gold"}</dd></div></dl></div>
   </div>;
 }
 

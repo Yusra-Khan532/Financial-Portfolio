@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Phase 2 pack 02 (task #632, switch p2_rotation_sets): Company size and My stocks on the Sector Rotation map (step 3, Map view), and the chips' tick drawn by CSS
 // (FINDINGS 2). With the switch off (or the answer not there) the page is the page of today; with it on, the "On the map" row, the two new sets and their words.
+import { tagShows } from "../components/NewTag";
 import { act, cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
@@ -29,6 +30,7 @@ vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/ap
 vi.mock("../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), plan: "gold", upgrade: vi.fn(), has: () => true }), TIER: { basic: { n: "Basic", ic: "sprout", tc: "--t-basic" }, silver: { n: "Silver", ic: "medal", tc: "--t-silver" }, gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 import { SectorRotationPage } from "./SectorRotation";
+const tag = tagShows("mapSets") ? "New" : "";   // task #660 (27 Dec 2026, C10): a "New" tag goes by itself after 14 days
 
 configure({ asyncUtilTimeout: 10_000 });   // a whole page; a loaded machine can take more than the default second to draw it
 vi.setConfig({ testTimeout: 60_000 });   // a whole page drawn several times per test
@@ -86,7 +88,7 @@ describe("p2_rotation_sets on: On the map", () => {
   it("sits between the sub-line and the box chips, with Sectors | Industries | Company size NEW | My stocks NEW; only p2 classes", async () => {
     at();
     const g = await onMap();
-    expect(within(g).getAllByRole("button").map((b) => b.textContent)).toEqual(["Sectors", "Industries", "Company sizeNew", "My stocksNew"]);
+    expect(within(g).getAllByRole("button").map((b) => b.textContent)).toEqual(["Sectors", "Industries", "Company size" + tag, "My stocks" + tag]);
     const sec = mapSec(), row = sec.querySelector(".p2-root[data-p2=rotation]")!, tg = sec.querySelector(".rp-toggles")!;
     expect(row.compareDocumentPosition(tg) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByRole("button", { name: "About “On the map”" })).toBeTruthy();

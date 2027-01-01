@@ -32,7 +32,7 @@ describe("opening a company with no stored report", () => {
   it("shows its name and the real part count while the server builds it, and asks again after one second", async () => {
     summaryAnswers = [() => json(202, { status: "queued", done: 4, total: 16, company: { name: "Quess Corp Ltd", sector: "Services" } })];
     open(); await settle(10);
-    expect(screen.getByRole("heading", { name: "Quess Corp Ltd" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Quess Corp" })).toBeTruthy();
     expect(screen.getByText("Preparing this report")).toBeTruthy();
     expect(screen.getByText(/4 of 16 parts ready/)).toBeTruthy();
     expect(asked).toBe(1);
@@ -54,7 +54,7 @@ describe("opening a company with no stored report", () => {
   it("the name comes from the company list while the first request is still being answered", async () => {
     summaryAnswers = [() => new Promise<Response>(() => {}) as unknown as Response];
     open(); await settle(50);
-    expect(screen.getByRole("heading", { name: "Quess Corp Ltd" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Quess Corp" })).toBeTruthy();
     expect(screen.getByText("Opening the report")).toBeTruthy();
   });
 });

@@ -19,7 +19,7 @@
   },
   {
    "key": "prism_final",
-   "label": "Prism score",
+   "label": "Prism Fundamental",
    "format": "score",
    "align": "right"
   },
@@ -222,7 +222,7 @@
  "howItWorks": [
   "Every night each sector (by its Sector label) is scored on breadth, the share of its stocks within 15% of their 52-week high, and its median 3-month return against the whole market; stocks of Rs 1,000 Cr or more.",
   "In play: breadth at least 40% and 15 points above the market's, and median 3-month return at least 5 points above the market's.",
-  "Leaders (up to 5 per sector): market cap Rs 1,000 Cr or more, within 15% of their 52-week high, 3-month return above the sector median; rated companies first by Prism score, then unrated by FinLit IQ.",
+  "Leaders (up to 5 per sector): market cap Rs 1,000 Cr or more, within 15% of their 52-week high, 3-month return above the sector median; rated companies first by Prism Fundamental, then unrated by FinLit IQ.",
   "Generic labels (Capital Goods, Financial Services, Services, FMCG, Healthcare, Information Technology) and groups under 8 companies are left out of theme status.",
   "With fewer than 3 sectors in play, the 3 with the highest relative 3-month return among those with breadth above the market are shown as Closest to qualifying."
  ],

@@ -7,37 +7,37 @@ import { bandTip, BANDS, ratingWord, trendAlignment, type TechHorizon, type Tren
 import { MINUS } from "../lib/format";
 
 export type Tone = "good" | "mixed" | "weak";
-/** The card's bands for the overall score and the four parts. Higher is better on all five, Risk included (a higher Risk score means lower risk). */
+/** The card's bands for the overall score and the four parts. Higher is better on all five, Risk included (a higher Safety index means lower risk). */
 export const BAND_RULE = "Strong 80 and above, Healthy 65 to 79, Average 50 to 64, Weak 35 to 49, Poor below 35";
-export const SCALE = "0 to 100 on FinLit Prism's own scale: each measure is scored against the method's fixed bands (some valuation measures against industry peers or the company's own history), not ranked against other companies";
+export const SCALE = "0 to 100 on FinLit's own scale, not a rank against other companies";
 
 type PartMeaning = { area: string; measures: string; matters: string } & Record<Tone, string>;
 /** What each band of each part means, in the words of what the model measures. */
 export const PARTS: Record<string, PartMeaning> = {
-  fundamental: { area: "business performance", measures: "how steadily sales and profit grow, and margins",
-    good: "sales and profit have grown steadily, with sound margins", mixed: "sales and profit growth and margins are middling",
-    weak: "sales and profit growth has been slow or uneven, or margins are thin",
+  fundamental: { area: "business performance", measures: "growth in sales and profit, and margins, among other measures",
+    good: "sales and profit have grown well, with sound margins", mixed: "sales and profit growth and margins are middling",
+    weak: "sales and profit growth has been slow or uneven, or margins have slipped",
     matters: "it shows how the business itself has been doing, apart from the share price" },
   valuation: { area: "share price against earnings", measures: "the share price against earnings, book value, peers and the company's own history",
     good: "the share price looks modest against its earnings and its own history", mixed: "the share price is roughly in line with its earnings and its own history",
     weak: "the share price looks high against its earnings and its own history",
     matters: "it is about the price paid for the business, not the health of the business" },
-  quality: { area: "financial strength", measures: "borrowing, interest cover, returns on capital and cash backing for profit",
-    good: "borrowing is under control, interest is well covered and profits are backed by cash", mixed: "borrowing, interest cover, returns and cash backing are middling",
-    weak: "borrowing is heavy, interest cover or returns are thin, or profits are not well backed by cash",
-    matters: "it shows how sound the balance sheet and the cash behind the profits are" },
-  risk: { area: "market risk of the share", measures: "price swings, the largest fall, trading activity and pledged promoter shares",
-    good: "the share price has moved calmly, with smaller falls, ample trading and few pledged shares", mixed: "price swings, falls and trading activity are moderate",
-    weak: "the share price swings widely or has fallen sharply, trading is thin or shares are pledged",
-    matters: "a higher Risk score means lower risk: it describes how the share has traded and promoter pledges, not the business's results" },
+  quality: { area: "financial strength", measures: "borrowing, interest cover and returns on capital, among other measures",
+    good: "borrowing is under control, interest is well covered and returns are sound", mixed: "borrowing, interest cover and returns are middling",
+    weak: "borrowing is heavy, or interest cover or returns are thin",
+    matters: "it shows how sound the balance sheet is" },
+  risk: { area: "market risk of the share", measures: "the largest fall, trading activity and pledged promoter shares, among other measures",
+    good: "the share price has moved calmly, with smaller falls, ample trading and few pledged shares", mixed: "falls and trading activity are moderate",
+    weak: "the share price has fallen sharply or moved widely, trading is thin or shares are pledged",
+    matters: "a higher Safety index means lower risk: it describes how the share has traded and promoter pledges, not the business's results" },
 };
 /** The overall reading: its key word and what it means. */
 export const OVERALL: Record<string, [string, string]> = {
-  STRONG: ["strong", "most of what FinLit Prism measures is sound"],
-  HEALTHY: ["healthy", "more of what FinLit Prism measures is sound than weighs on it"],
+  STRONG: ["strong", "most of what Prism Fundamental measures is sound"],
+  HEALTHY: ["healthy", "more of what Prism Fundamental measures is sound than weighs on it"],
   AVERAGE: ["mixed", "some parts are sound while others weigh on it"],
-  WEAK: ["weak", "more of what FinLit Prism measures weighs on it than is sound"],
-  POOR: ["poor", "most of what FinLit Prism measures weighs on it"],
+  WEAK: ["weak", "more of what Prism Fundamental measures weighs on it than is sound"],
+  POOR: ["poor", "most of what Prism Fundamental measures weighs on it"],
 };
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(v);
@@ -52,7 +52,7 @@ export const partDetail = (key: string): string | null => {
   const p = PARTS[key];
   return p ? `Measures ${p.measures}. Why it matters: ${p.matters}. Scored ${SCALE}. ${BAND_RULE}; higher is better.` : null;
 };
-export const OVERALL_DETAIL = `The four parts taken together, weighted by the method. Scored ${SCALE}. ${BAND_RULE}; higher is better (a higher Risk score means lower risk).`;
+export const OVERALL_DETAIL = `The four parts taken together, weighted by the method. Scored ${SCALE}. ${BAND_RULE}; higher is better (a higher Safety index means lower risk).`;
 
 /** A trend horizon's word and its one-line meaning, or null when it has no score (flagged by the caller). */
 export function trendMeaning(h: Pick<TechHorizon, "score" | "rating"> | null | undefined): { word: string; tone: TrendTone; text: string } | null {

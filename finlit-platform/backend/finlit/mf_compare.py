@@ -719,26 +719,56 @@ async def compare_payload(app, ra, rb, period: str) -> dict:
 
 # ====================================================================================== API
 
-async def _cached(request: Request, kind: str, key: str, build, ttl: int) -> Response:
-    """Like mf.cached_json (Redis under the data version, ETag / 304), except that an answer still waiting for its category average is never kept."""
-    store = request.app.state.store
-    rk = f"mf:{await mf._version(store.redis)}:cmp:{kind}:{hashlib.blake2b(key.encode(), digest_size=12).hexdigest()}"
-    try:
-        hit = await store.redis.hmget(rk, ["body", "etag"])
-    except Exception:
-        hit = [None, None]
-    if hit[0] is None:
+async def _cached(request: Request, kind: str, key: str, build, ttl: int, last_s: int = 0) -> Response:
+    """Like mf.cached_json (Redis under the data version, ETag / 304), except that an answer still waiting for its category average is never kept.
+
+    `last_s` (task #660, S2): the last complete answer is also kept for this many seconds, whatever the data version. When the fresh copy has gone it is
+    served at once (its own dates say how old its figures are) while one background task works out the new one, so nobody waits for the first answer."""
+    redis = request.app.state.store.redis
+    digest = hashlib.blake2b(key.encode(), digest_size=12).hexdigest()
+    rk, lk = f"mf:{await mf._version(redis)}:cmp:{kind}:{digest}", f"mfcmp:last:{kind}:{digest}"
+
+    async def read(k: str):
+        try:
+            return await redis.hmget(k, ["body", "etag"])
+        except Exception:
+            return [None, None]
+
+    async def make() -> Tuple[bytes, str, bool]:
         payload = await build()
-        keep = not (isinstance(payload, dict) and payload.pop("_nocache", False))
+        keep = not (isinstance(payload, dict) and payload.pop("_nocache", False)) and not (isinstance(payload, dict) and payload.get("pending"))
         body = dumps(payload)
         etag = etag_for(body)
-        if isinstance(payload, dict) and (payload.get("pending") or not keep):
-            return Response(content=body, media_type="application/json", headers={"Cache-Control": NO_CACHE})
+        if keep:
+            try:
+                for k, seconds in ((rk, ttl), (lk, last_s)):
+                    if seconds:
+                        await redis.hset(k, mapping={"body": body, "etag": etag})
+                        await redis.expire(k, seconds)
+            except Exception:
+                pass
+        return body, etag, keep
+
+    async def refresh() -> None:
         try:
-            await store.redis.hset(rk, mapping={"body": body, "etag": etag})
-            await store.redis.expire(rk, ttl)
+            if await redis.set(lk + ":busy", 1, nx=True, ex=120):
+                try:
+                    await make()
+                finally:
+                    await redis.delete(lk + ":busy")
         except Exception:
-            pass
+            log.warning("compare %s: the background refresh failed; the last answer stays", kind, exc_info=True)
+
+    hit = await read(rk)
+    if hit[0] is None and last_s:
+        hit = await read(lk)
+        if hit[0] is not None:
+            spawn(refresh())
+            return Response(content=hit[0], media_type="application/json", headers={"Cache-Control": NO_CACHE})   # not kept: the next view gets the new one
+    if hit[0] is None:
+        body, etag, keep = await make()
+        if not keep:
+            return Response(content=body, media_type="application/json", headers={"Cache-Control": NO_CACHE})
     else:
         body, etag = hit[0], hit[1].decode() if isinstance(hit[1], bytes) else hit[1]
     headers = {"ETag": etag, "Cache-Control": mf.CACHE_HEADER}

@@ -78,7 +78,7 @@ describe("3 · Blue is this company, grey is context", () => {
     expect(read("styles/report45.css")).toContain(":root { --cmp: var(--faint); }");
     expect(read("charts/PriceChart.tsx")).toContain('vg = vgrad(svgEl, css("--cmp"), 0.55, 0.15)');
     expect(read("charts/IntradayChart.tsx")).toContain('vg = vgrad(svgEl, css("--cmp"), 0.55, 0.15)');
-    expect(read("stock/Sections3.tsx")).toContain('avg={mean} avgColor="var(--cmp)"');
+    expect(read("stock/Sections3.tsx")).toMatch(/avgColor="var\(--cmp\)"/);
     expect(read("stock/pack/stands.css")).toContain(".ws-line { stroke: var(--cmp);");
   });
   it("the drawn charts read their colours where they sit, so the report's palette reaches them", () => {

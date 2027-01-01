@@ -767,7 +767,7 @@ tr.dbx-d > td { padding: 2px 16px 20px; background: var(--dsc-teal-b); }
 /* rows: full-strength lines, every other row lightly shaded, the row under the pointer marked, so a row can be followed across the columns */
 .dsc-tb tbody td { border-bottom-color: var(--border); }
 .dsc-tb tbody tr.dsc-z > td, .dsc-tb tbody tr.dsc-z > td.co { background: color-mix(in srgb, var(--s2) 50%, var(--s1)); }
-.dsc-tb tbody tr:not(.dsc-det):hover > td, .dsc-tb tbody tr:not(.dsc-det):hover > td.co { background: color-mix(in srgb, var(--gold) 7%, var(--s1)); }
+.dsc-tb tbody tr:not(.dsc-det):hover > td, .dsc-tb tbody tr:not(.dsc-det):hover > td.co { background: color-mix(in srgb, var(--row-tint) 7%, var(--s1)); }
 .dsc-tb tbody tr.dsc-open > td, .dsc-tb tbody tr.dsc-open > td.co { background: var(--s2); }
 /* a company's name on one or two lines, not three */
 @media (min-width: 1100px) { .dsc-tb td.co { min-width: 210px; } }
@@ -779,7 +779,7 @@ tr.dbx-d > td { padding: 2px 16px 20px; background: var(--dsc-teal-b); }
 .dsc-map th.oth { font-style: italic; }
 .dsc-map .dw-ho { display: inline-grid; place-items: center; min-width: 36px; height: 28px; padding: 0 7px; border: 1px dashed var(--border-strong); border-radius: var(--r-ctl); font-variant-numeric: tabular-nums; }
 .dsc-map th.tot, .dsc-map td.tot { background: color-mix(in srgb, var(--s2) 50%, var(--s1)); }
-.dsc-map tbody tr:hover > td, .dsc-map tbody tr:hover > th.rowh { background: color-mix(in srgb, var(--gold) 7%, var(--s1)); }
+.dsc-map tbody tr:hover > td, .dsc-map tbody tr:hover > th.rowh { background: color-mix(in srgb, var(--row-tint) 7%, var(--s1)); }
 /* What changed's record: one row of dates */
 .dsc-rec tbody th { text-align: left; font-weight: 600; color: var(--text); }
 /* Task #431 (team, 27 Nov 2026): "What's Inside & How to Use?" as a drop-down at the start of Discover, below the header, closed at first.

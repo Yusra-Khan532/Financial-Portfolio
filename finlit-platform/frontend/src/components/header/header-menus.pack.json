@@ -83,7 +83,7 @@
               },
               {
                 "label": "Advanced stock screener",
-                "sub": "Every listed company with its Prism score: four financial-health parts and two technical views",
+                "sub": "Every listed company with its Prism Fundamental score: four financial-health parts and two technical views",
                 "href": "/advanced-score-screener",
                 "icon": "M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5",
                 "finlitModel": true,

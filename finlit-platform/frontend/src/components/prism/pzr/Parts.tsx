@@ -72,7 +72,7 @@ export function PartCards({ report, review }: { report: PrismReport; review: Pri
   const keys = partsOf(report.rating);
   return (
     <section className="pzr-sec" aria-labelledby="pzr-h-parts">
-      <header className="pzr-sh"><h3 id="pzr-h-parts">The parts of the score</h3><p>Select a card to jump to its factors. Ticks mark 35, 50, 65 and 80, where the labels change. For all four, higher is better: a higher Risk score means lower risk.</p></header>
+      <header className="pzr-sh"><h3 id="pzr-h-parts">The parts of the score</h3><p>Select a card to jump to its factors. Ticks mark 35, 50, 65 and 80, where the labels change. For all four, higher is better: a higher Safety index means lower risk.</p></header>
       {!isRated(report.rating) && <p className="pzr-withheld">{partsSentence(report.rating)}</p>}
       <div className="pzr-parts">
         {keys.map((k, i) => <PartCard key={k} k={k} index={i} report={report} review={review} rows={report.rating.metrics.filter((m) => m.part === k)} />)}

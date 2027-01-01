@@ -43,13 +43,13 @@ function FundBox({ r, example = false, status }: { r: PrismLatest["rating"]; exa
         <div className="pzs-score">
           <SegRing parts={parts} score={rated ? (r.final as number) : null} word={LABEL[r.label][0]} tone={tone} hot={hot} onHot={setHot} example={example} plain />
           <ScoreScale score={rated ? (r.final as number) : null} band={tone} />
-          <p className="pzs-cap">Prism score<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>
+          <p className="pzs-cap">Prism Fundamental<InfoTip text={`The total of the component scores. Each arc is one component; the coloured part shows its score. ${BAND_RULE}`} /></p>
           <p className="pzs-hint">Higher is better</p>
         </div>
         <Join />
         <div className="pzs-pl">
           <PillarsHead n={n} className="pzs-pk" />
-          <div className="pzs-grid" role="group" aria-label={example ? "The components of a Prism score (example numbers)" : "The components of the Prism score"}>
+          <div className="pzs-grid" role="group" aria-label={example ? "The components of Prism Fundamental (example numbers)" : "The components of Prism Fundamental"}>
             {parts.map((p, i) => <PartCard key={p.key} p={p} index={i} hot={hot} onHot={setHot} last={i === parts.length - 1} example={example} row info />)}
           </div>
         </div>
@@ -83,7 +83,7 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
   if (state?.kind === "hidden" || (state?.kind === "locked" && gold)) return null;   // as the card: say nothing rather than a wrong lock
   const sym = encodeURIComponent(symbol);
   if (state?.kind === "locked") return (
-    <section className="pzs report dk-card" aria-label={`FinLit Prism scores for ${name}`}>
+    <section className="pzs report dk-card" aria-label={`Prism Fundamental scores for ${name}`}>
       <OpenAccess.Provider value={false}>
         <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS} more={<OpenPrismLine />}>
           <Head />
@@ -97,10 +97,10 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
   const a = rep ? parseTechnical(rep.technicalAssessment) : null;
   const asOf = rep?.technical?.asOf ?? a?.asOf ?? null;
   return (
-    <section className="pzs report dk-card" aria-label={`FinLit Prism scores for ${name}`}>
+    <section className="pzs report dk-card" aria-label={`Prism Fundamental scores for ${name}`}>
       <Head note={rep ? (rep.statementType === "standalone" ? "Standalone" : "Consolidated") : undefined} />
       {!state && <div className="pzs-wait" aria-busy="true"><div className="skeleton s-line" /><div className="skeleton s-card" /></div>}
-      {state?.kind === "none" && <p className="pzs-none">No Prism score for {name} yet. It is being calculated from the latest filings and prices; the full card shows its progress.</p>}
+      {state?.kind === "none" && <p className="pzs-none">{name} is not rated on FinLit Prism yet. It is being calculated from the latest filings and prices; the full card shows its progress.</p>}
       {rep && <>
         <PrismAiSummary symbol={symbol} name={name} r={rep.rating} parts={partsOf(rep.rating).parts} a={a} scoredAt={rep.completedAt || rep.createdAt} review={rep.review} />
         <FundBox r={rep.rating} status={<div className="dk-words"><div className="dk-chips"><span className={"dk-chip pz-status " + rep.rating.status.toLowerCase().replace(" ", "-")}>{STATUS[rep.rating.status]}</span></div></div>} />

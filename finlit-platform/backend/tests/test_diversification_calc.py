@@ -172,7 +172,7 @@ def test_style_tilt_percentiles_and_leans():
     t = calc.style_tilt(uni, SAMPLE)
     assert t["universe"] == 650 and t["notRated"] == []
     got = [(p["part"], p["avgPercentile"], p["lean"]) for p in t["parts"]]
-    assert got == [("Growth & Profitability", 53, "typical"), ("Valuation", 61, "typical"), ("Quality", 65, "high"), ("Risk", 82, "high"),
+    assert got == [("Growth & Profitability", 53, "typical"), ("Valuation", 61, "typical"), ("Quality", 65, "high"), ("Safety index", 82, "high"),
                    ("Short-term technical view", 72, "high"), ("Long-term technical view", 48, "typical")]
     assert t["parts"][3]["wording"] == "lower-risk companies" and t["parts"][0]["wording"] is None
     assert calc.tilt_sentence(t["parts"]) == ("This list leans towards lower-risk and higher-quality companies, and stocks in short-term uptrends. "

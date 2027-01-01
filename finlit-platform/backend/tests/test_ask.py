@@ -203,7 +203,7 @@ def test_a_summary_request_carries_only_the_company_and_the_server_writes_what_i
     q = service.summary_question("RELIANCE")
     # task #404 (26 Nov 2026): the conclusion the card leads to, in 3-4 sentences, no score and no band word (replaces task #228 rework 3's buckets)
     assert "RELIANCE" in q and "conclusion" in q and "and nothing else" in q and "Use only the card's facts" in q
-    assert "topPros and topCons" in q and "a higher Risk score means calmer trading" in q and "Describe, never advise" in q
+    assert "topPros and topCons" in q and "a higher Safety index means calmer trading" in q and "Describe, never advise" in q
 
 
 # ------------------------------------------------------------------------------------------------------------------ the endpoint (Postgres, Redis, members)
@@ -440,7 +440,8 @@ async def store_prism(app, sym="RELIANCE", final=85.4, label="Strong"):
     from finlit.prism import REQUIRED_MODEL_VERSION
     report = {"rating": {"final": final, "label": label, "status": "RATED", "confidence": "High", "modelVersion": REQUIRED_MODEL_VERSION,
                          "parts": {"fundamental": 88, "valuation": 71, "quality": 90, "risk": 84}},
-              "review": {"parts": [{"pros": [{"summary": "Strong margins"}], "cons": [{"summary": "Cyclical demand"}]}]}}
+              "review": {"parts": [{"key": "fundamental", "pros": [{"metric": "MARGIN_CHANGE", "summary": "Strong margins"}],
+                                    "cons": [{"metric": "SALES_GROWTH", "summary": "Cyclical demand"}, {"metric": "NOT_ON_THE_LIST", "summary": "A measure the report does not list"}]}]}}
     async with app.state.store.pool.acquire() as c:
         await c.execute("""INSERT INTO prism_reports (symbol, statement, id, report, model_version, final, label, status) VALUES ($1, 'consolidated', $2, $3::jsonb, $4, $5, $6, 'RATED')
                            ON CONFLICT (symbol, statement) DO UPDATE SET report = EXCLUDED.report, final = EXCLUDED.final, label = EXCLUDED.label, status = EXCLUDED.status""",

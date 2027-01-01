@@ -76,12 +76,11 @@ describe("the card (task #215)", () => {
     fireEvent.click(within(screen.getAllByRole("group")[1]).getByRole("button", { name: /^1Y/ }));
     expect(screen.getByText(/^Profit$/).parentElement!.textContent).toContain("FY27 · At the 1-year rate (FY25 to FY26)");
   });
-  it("says what it is and never advises; opens section 05, above the key figures (developer file 47: it sat in the heading's right side)", () => {
+  it("says what it is and never advises; the forecast is a section of its own, apart from the filed results (the founder, 25 Dec 2026; it opened section 05)", () => {
     const { container } = render(<ForecastCard f={fin(PL)} />);
     expect(container.textContent).toContain("Arithmetic on past growth, not a forecast and not advice");
     expect((container.textContent ?? "").toLowerCase()).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate|best)\b/);
-    const src = readFileSync(join(__dirname, "Sections.tsx"), "utf8");
-    expect(src).toContain('<div className="fin-top"><ForecastCard f={f} />');
-    expect(src).not.toContain('aside={<ForecastCard f={f} />}');
+    expect(readFileSync(join(__dirname, "Sections.tsx"), "utf8")).not.toContain("<ForecastCard");
+    expect(readFileSync(join(__dirname, "StockPage.tsx"), "utf8")).toContain("<ForecastSection f={");
   });
 });

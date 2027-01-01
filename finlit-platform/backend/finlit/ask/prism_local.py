@@ -3,7 +3,7 @@ their reasons"). The summary at the top of the Prism card (task #228, the stance
 this writes the same 3-4 sentence stance from the same card by rules, with the phrases the method already uses for each part
 (ask/prism_meaning.PARTS: what a high, middling or low Fundamental, Quality, Valuation and Risk score means) and the two price trends:
 
-  1. the business (Fundamental and growth, Quality), 2. the share price against earnings (Valuation), 3. how the share has traded (Risk, and
+  1. the business (Growth & Profitability, Quality), 2. the share price against earnings (Valuation), 3. how the share has traded (Safety index, and
   whether the recent and the longer trends agree), 4. what the parts mean together, said plainly where they pull apart.
 
 No score, no band word, no list, no advice: the text passes service.stance_problems, the same rule the model's summary must pass, or it is not
@@ -76,9 +76,9 @@ def summary(card: Any) -> Optional[str]:
         elif low_biz and v == "high":
             out.append("Taken together, the share price asks little of a business whose results have been uneven.")
         elif good_biz and v == "high":
-            out.append("Taken together, both the business and its price against earnings read well on FinLit Prism's measures.")
+            out.append("Taken together, both the business and its price against earnings read well on Prism Fundamental's measures.")
         elif low_biz and v == "low":
-            out.append("Taken together, neither the business nor its price against earnings reads well on FinLit Prism's measures.")
+            out.append("Taken together, neither the business nor its price against earnings reads well on Prism Fundamental's measures.")
         else:
             out.append("Taken together, the parts pull in different directions, so no single part tells the whole story.")
     if len(out) < 2:

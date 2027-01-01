@@ -1,5 +1,5 @@
 // Task #410 (owner, 27 Nov 2026): /plans shows the plans on sale exactly as the landing page does, from the same data (landing/goliveData.js: PLANS,
-// COMBINED) through the same table code (landing/golive.js): every plan, price, tool, part and limit, the combined plan, the add-ons and "About these
+// the plans on offer) through the same table code (landing/golive.js): every plan, price, tool, part and limit, the add-ons and "About these
 // plans", with one plan at a time on a phone. Nothing on this page is a copied number. Payments are not live yet, so the buttons say what happens today:
 // a visitor creates a free account; a member asks for a plan from the account page and the team switches it on.
 import { useEffect } from "react";
@@ -11,7 +11,7 @@ import { planOffers, rupees } from "../lib/planOffer";
 import { useDocTitle } from "../lib/title";
 import { SHOW_PRICES } from "../lib/config";
 import { GoLiveCompare } from "../landing/GoLiveMarkup";
-import { COMBINED, PLANS } from "../landing/goliveData.js";
+import { PLANS } from "../landing/goliveData.js";
 import { initGoLive } from "../landing/golive";
 import "../landing/golive.css";
 import "../landing/landing-overrides.css";   // task #553: the pack's plan table and price styles, after the landing CSS
@@ -30,10 +30,10 @@ export function plansDescription(show: boolean = SHOW_PRICES): string {
  *  written from the same plan data as the table below it (goliveData PLANS: each plan's name and tool count), so it cannot disagree with it.
  *  Exported for tests. */
 export function plansLede(): string {
-  const [free, mf, eq, gold, plat] = PLANS.P.map((p, i) => ({ name: p[0], n: PLANS.cnt[i] }));
+  const [free, mf, , gold, plat] = PLANS.P.map((p, i) => ({ name: p[0], n: PLANS.cnt[i] }));
   const all = PLANS.n;
-  return `Free to start, with ${free.n} of ${all} tools. ${mf.name} (${mf.n} tools) and ${eq.name} (${eq.n}) are each built for one kind of investor, `
-    + `and the ${COMBINED.head[0]} plan brings the two together. ${gold.name} has ${gold.n} of the ${all} tools; ${plat.name} has ${plat.n === all ? `all ${all}` : `${plat.n}`}.`;
+  return `Free to start, with ${free.n} of ${all} tools. ${mf.name} (${mf.n} tools) is built for people who invest through funds. `
+    + `${gold.name} has ${gold.n} of the ${all} tools; ${plat.name} has ${plat.n === all ? `all ${all}` : `${plat.n}`}.`;
 }
 
 export function PlansPage() {
@@ -45,8 +45,8 @@ export function PlansPage() {
     navigate: (to: string) => { void navigate(to); },
     searchIndex: () => Promise.resolve({ rows: [] }),
     quote: () => Promise.resolve(null),
-    // task #411: the landing page moved the combined plan into its table; /plans keeps its own layout (five columns, the combined plan's card)
-    combinedCard: true,
+    // task #411: /plans keeps its own table (no band, no gap before the plan for one need); task #959: the combined plan's card is gone
+    plainTable: true,
     // task #553: prices follow the site's one switch (lib/config SHOW_PRICES) here as on the landing page; task #436's pricesLive is gone
     signedIn: !!user,   // task #542 item 15: a member's Free button reads "Go to dashboard"
     notify: notifyPlan,   // task #631 H11: a member's Notify me registers in place

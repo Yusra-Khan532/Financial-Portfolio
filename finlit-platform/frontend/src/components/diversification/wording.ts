@@ -112,12 +112,12 @@ export const fellText = (n: number, of: number) => `${n} of ${of} weeks`;
 
 const LEAN: Record<string, [string, string]> = {
   "Growth & Profitability": ["leans towards faster growth", "leans towards slower growth"], Valuation: ["leans towards cheaper stocks", "leans towards more expensive stocks"],
-  Quality: ["leans towards higher quality", "leans towards lower quality"], Risk: ["leans towards lower risk", "leans towards higher risk"],
+  Quality: ["leans towards higher quality", "leans towards lower quality"], "Safety index": ["leans towards lower risk", "leans towards higher risk"],
   "Short-term technical view": ["leans towards uptrends", "leans towards downtrends"], "Long-term technical view": ["leans towards uptrends", "leans towards downtrends"],
 };
 export const tiltRead = (p: TiltPart) => (p.avgPercentile == null ? "no rated stock in the list" : p.lean === "typical" ? "close to typical" : (LEAN[p.part] || ["leans high", "leans low"])[p.lean === "high" ? 0 : 1]);
 export const tiltPercentile = (p: TiltPart) => (p.avgPercentile == null ? "" : `${ordinal(p.avgPercentile)} percentile`);
-export const tiltFoot = (universe: number) => `Each stock's percentile among the ${universe} companies Prism rates, averaged across the list. The shaded band (35th to 65th) reads as typical. Valuation: higher means cheaper. Risk: higher means lower risk.`;
+export const tiltFoot = (universe: number) => `Each stock's percentile among the ${universe} companies Prism rates, averaged across the list. The shaded band (35th to 65th) reads as typical. Valuation: higher means cheaper. Safety index: higher means lower risk.`;
 export const notRatedNote = (xs: string[]) => (xs.length ? `${plural(xs.length, "stock is", "stocks are")} not rated by Prism yet (${xs.join(", ")}), so ${xs.length === 1 ? "it is" : "they are"} left out of the style tilt only.` : "");
 
 export function excludedNotes(d: Diversification): string[] {

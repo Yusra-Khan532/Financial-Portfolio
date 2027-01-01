@@ -11,6 +11,8 @@ import logging
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
+from .history import reason_now
+
 
 log = logging.getLogger("finlit.presets.listalerts")
 KIND = "list_change"
@@ -59,7 +61,7 @@ async def _change(conn, preset_id: str, chips: str, since: date) -> Optional[Tup
     joined, gone = sorted(now - before), sorted(before - now)
     if not joined and not gone:
         return None
-    why = {r["symbol"]: r["left_reason"] for r in await conn.fetch(
+    why = {r["symbol"]: reason_now(r["left_reason"]) for r in await conn.fetch(
         "SELECT symbol, left_reason FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND left_on = $3", preset_id, chips, now_d)}
     return now_d, joined, [(s, why.get(s)) for s in gone]
 

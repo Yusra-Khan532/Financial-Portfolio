@@ -61,7 +61,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus-visib
 /* ---- tables: quiet header, hairlines, a gold marker on the row you point at ---- */
 table th { font-size: var(--fs-12); letter-spacing: .01em; text-transform: none; font-weight: 600; color: var(--faint); }   /* task #542 item 11: sentence case (was capitals, .09em) */
 table tbody tr { transition: background-color .12s; }
-table tbody tr:hover > td:first-child, table tbody tr:hover > th:first-child { box-shadow: inset 3px 0 0 var(--gold); }
+table tbody tr:hover > td:first-child, table tbody tr:hover > th:first-child { box-shadow: inset 3px 0 0 var(--row-mark); }
 table td, table th { border-color: color-mix(in srgb, var(--border) 75%, transparent); }
 
 /* ---- the app sidebar ---- */
@@ -122,12 +122,6 @@ hr { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var
 
 /* ======================================================================== round two: signature details */
 
-/* a soft light that follows the pointer across cards and tiles (only where there is a mouse) */
-@media (hover: hover) and (pointer: fine) {
-  .card:not([data-tilt])::after, :root .mk-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--gold) 9%, transparent), transparent 62%); }
-  .card:not([data-tilt]):hover::after, :root .mk-tile:hover::after { opacity: 1; }
-}
 :root .mk-tile { position: relative; }
 
 /* home: sections numbered like chapters of a printed report */

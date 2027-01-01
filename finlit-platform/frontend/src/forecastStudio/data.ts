@@ -41,7 +41,7 @@ export const METHOD_INFO: Record<string, { label: string; full: string; desc: st
   drift: { label: "Drift", full: "Drift (the past yearly growth, carried on)", desc: "Carries on the average yearly growth of the reported years, from the latest figure." },
   damped_trend: { label: "Damped trend", full: "Holt's damped-trend exponential smoothing", desc: "Follows the recent trend but lets it flatten out over time, so one strong year is not projected forever." },
   theta: { label: "Theta method", full: "Theta method", desc: "Blends a smoothed level with the long-run trend line; a strong performer in forecasting competitions." },
-  finlit: { label: "FinLit growth model", full: "FinLit growth model (one yearly growth rate)", desc: "One yearly growth rate from the company's own growth over 1, 3 and 5 years and its sector's, some counted for more than others." },
+  finlit: { label: "FinLit growth model", full: "FinLit growth model (one growth rate)", desc: "One yearly growth rate from the company's own growth over 1, 3 and 5 years and its sector's, which FinLit's own model combines." },
 };
 export const METHOD_ORDER = ["naive", "drift", "damped_trend", "theta", "finlit"];
 /** More parts of the model, listed by name in the model card (the pack lists seven; the net profit rule of known issue "cz" makes eight). */

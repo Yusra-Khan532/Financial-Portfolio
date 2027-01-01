@@ -29,6 +29,7 @@ import "../styles/sip.css";          // the disclaimer drop-down is the SIP calc
 import "../styles/risk-ratios.css";
 import { capFirst } from "../lib/dots";
 import { CalcTour, TOURS } from "../components/CalcTour";
+import { touchWords } from "../lib/touchWords";
 
 export type Kind = "sharpe" | "sortino";
 type Input = "r" | "p";
@@ -625,7 +626,7 @@ function RatioPage({ kind }: { kind: Kind }) {
       set("text", t);
       const n = parseSeries(t, s.input === "p").values.length;
       toast(`Pasted from the clipboard: ${nf(n, 0)} ${n === 1 ? noun : noun + "s"} read.`);
-    } catch { toast("The browser did not allow reading the clipboard. Click in the box and paste with Ctrl+V (on a phone, press and hold, then Paste)."); textRef.current?.focus(); }
+    } catch { toast(touchWords("The browser did not allow reading the clipboard. Click in the box and paste with Ctrl+V.", "The browser did not allow reading the clipboard. Press and hold in the box, then choose Paste.")); textRef.current?.focus(); }
   };
   const csv = () => {
     const rows: (string | number)[][] = [[`FinLit ${c.name.toLowerCase()} calculator`, new Date().toISOString().slice(0, 10)], [],

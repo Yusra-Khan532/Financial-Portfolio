@@ -76,9 +76,6 @@
 .gp-own { display: inline-block; margin-top: 10px; font: 600 var(--fs-13) var(--sans); color: var(--sp-info); }
 .gp-empty { margin: 8px 0 0; padding: 14px 16px; border-radius: var(--r-ctl); background: var(--s2); font-size: var(--fs-16); }
 .gp-back { margin: 0 0 6px; font-size: var(--fs-14); } .gp-back a { color: var(--sp-info); font-weight: 600; }
-.gp-other { margin-top: 16px; } .gp-other > div { display: flex; flex-wrap: wrap; gap: 6px; }
-.gp-other button { display: inline-flex; gap: 4px; align-items: center; min-height: 30px; padding: 0 10px; border: 1px solid var(--sp-line); border-radius: var(--r-ctl); background: var(--gp-row); color: var(--sp-mute); font: 400 var(--fs-13) var(--sans); cursor: pointer; }
-.gp-other button b { color: var(--sp-ink); } .gp-other button:hover { border-color: var(--sp-ink); }
 .gp-foot { margin: 14px 0 0; font-size: var(--fs-13); color: var(--sp-mute); }
 
 .gp-solo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 12px 14px 10px; }

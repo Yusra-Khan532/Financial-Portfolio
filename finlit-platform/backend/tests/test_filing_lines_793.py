@@ -180,3 +180,12 @@ async def test_bse_only_filings_are_added_once_and_only_while_the_switch_is_on(s
             await conn.execute("UPDATE feature_flags SET enabled = false WHERE name = $1", FF.BSE_FLAG)
             await conn.execute("DELETE FROM feed_items WHERE symbol LIKE 'ZZBSE%'")
             await conn.execute("DELETE FROM companies WHERE symbol LIKE 'ZZBSE%'")
+
+
+def test_a_credit_rating_keeps_its_plus_or_minus():
+    """25 Dec 2026: "CRISIL AA+" was stored as "CRISIL AA": one notch lost, on the company report too."""
+    say = lambda text: FL.line_of("Credit Rating", "X has informed the Exchange about Credit Rating", text)[0]      # noqa: E731
+    assert say("CRISIL has reaffirmed its rating CRISIL AA+ on the bank facilities.").startswith("Credit rating: CRISIL CRISIL AA+")
+    assert say("ICRA has upgraded the long term rating to ICRA A- from BBB+.").startswith("Credit rating: ICRA ICRA A\u2212")
+    assert "A1+" in say("CARE Ratings has assigned a rating of CARE A1+ to the commercial paper.")
+    assert " a," not in say("India Ratings has assigned a rating of IND AA (CE) to the bonds.").lower() and "IND AA (CE)" in say("India Ratings has assigned a rating of IND AA (CE) to the bonds.")

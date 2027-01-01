@@ -129,3 +129,5 @@ on to the same control in the real header. It is made only when it first has to 
 is up to 300 px past the bars and checks that what is drawn just under them is a header cell with the table's own names, that the copy's cells
 sit within 1 px of the real ones (also after a sideways scroll) and that no copy is left once the table has gone. Env: `PH_ONLY`, `PH_WIDTHS`
 (default 1440,375), `PH_THEMES` (default light; `light,dark`), `PH_SHOTS=1`, `PH_OUT`, `PH_API`. Unit test: `npx vitest run src/lib/pinnedTable.test.tsx`.
+
+**320 and 344 px (task #660, 29 Dec 2026).** The guard now starts at 320 px: a small phone, or a normal one with a larger "display size". `GUARD_WIDTHS=344,320` checks only the widths named, without the saved-state runs.

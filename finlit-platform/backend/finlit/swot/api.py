@@ -45,10 +45,10 @@ TTL = 26 * 3600
 MODEL_TOKENS = 1600
 DAILY_MODEL_WRITES = 12          # per member: the model rewords at most this many summaries a day; after that the rules' sentences stay
 PLAN_WHY = {
-    "mf": ("The mutual fund summary is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf"),
-    "etf": ("The ETF summary is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf"),
-    "eq": ("The stock summary is part of the Equity Portfolio, combined, Gold and Platinum plans.", "equity"),
-    "combined": ("The overall summary of funds and stocks together is part of the combined, Gold and Platinum plans.", "combined"),
+    "mf": ("The mutual fund summary is part of the Mutual Fund + ETF, Gold and Platinum plans.", "mfetf"),
+    "etf": ("The ETF summary is part of the Mutual Fund + ETF, Gold and Platinum plans.", "mfetf"),
+    "eq": ("The stock summary is part of the Gold and Platinum plans.", "equity"),
+    "combined": ("The overall summary of funds and stocks together is part of the Gold and Platinum plans.", "combined"),
 }
 
 

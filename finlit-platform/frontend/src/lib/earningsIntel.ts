@@ -69,7 +69,7 @@ function wcModule(key: "receivables" | "inventory", ys: PrYear[]): IntelModule {
   if (!l || g == null) return { ...base, badge: NED, tone: "na", facts: [`${rec ? "Receivables" : "Inventory"} and revenue are needed for two consecutive years.`], rule };
   const gaps = last3(ys).map(gapOf).filter((x): x is number => x != null), avg = gaps.reduce((a, b) => a + b, 0) / gaps.length;
   const facts = [`${rec ? "Receivables" : "Inventory"} grew ${pctSigned(growOf(l) as number, 1)} vs revenue ${pctSigned(l.revenueGrowth as number, 1)} in ${fyLabel(l.period)}.`];
-  if (gaps.length >= 2) facts.push(`Average gap over the last ${gaps.length} years: ${pctSigned(avg, 1, true).replace("%", " points")}.`);
+  if (gaps.length >= 2) facts.push(`Average gap over the last ${gaps.length} years: ${pctSigned(avg, 1, true).replace(/%$/, " points")}.`);
   const bad = g >= T.workingCapitalGap || (gaps.length >= 2 && avg >= T.workingCapitalGap);
   return { ...base, badge: bad ? "Investigate" : "OK", tone: bad ? "watch" : "ok", facts, rule };
 }
@@ -147,7 +147,7 @@ export function earningsIntel(r: ProfitReality, sector?: string | null, industry
     if (rf && inf) parts.push("Receivables and inventory are also growing faster than revenue.");
     else if (rf) parts.push("Receivables are also growing faster than revenue.");
     else if (inf) parts.push("Inventory is also growing faster than revenue.");
-  } else parts.push("Cash-flow and working-capital checks are left out for lenders.");
+  } else parts.push("Cash-flow and working-capital checks are left out for banks, lenders and insurers.");
   const nm = m("normalized");
   if (nm?.badge === "Unstable") parts.push("Reported profit differs noticeably from normalized profit.");
   const happening = parts.length ? parts.join(" ") : "There is not enough reported data to describe the earnings picture.";
@@ -162,7 +162,7 @@ export function earningsIntel(r: ProfitReality, sector?: string | null, industry
 
   const caveats = ["Some businesses have seasonal or project-based cash cycles."];
   if (soft) caveats.push("This industry often has project-based, seasonal or cyclical cash flows, so the Profit vs Cash Flow status is softened.");
-  if (lender) caveats.push("Banks, NBFCs and insurers carry loans and deposits inside operating cash flow, so cash-flow analysis is not comparable for lenders.");
+  if (lender) caveats.push("Banks, NBFCs and insurers carry loans and deposits inside operating cash flow, so cash-flow analysis is not comparable for them.");
 
   const risks: string[] = [];
   if (!lender) {

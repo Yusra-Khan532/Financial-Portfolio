@@ -45,6 +45,9 @@
   .co-report .hx-d .dth { margin-top: 10px; }
   .co-report .hx-d .hxd-more { margin-top: 8px; }
 
+}
+/* 25 Dec 2026: the card itself from 1,000 px (at 1,024 its pillars and the technical side were loose, with a hole under them) */
+@media (min-width: 1000px) {
   /* ---------- 2b. FinLit Prism card ---------- */
   .co-report .pz-pair { margin-top: 16px; }
   .co-report #prism { container: pzcard / inline-size; }
@@ -141,12 +144,12 @@
 .co-report .lay-pick button:hover { border-color: var(--text); }
 .co-report .lay-pick button[aria-pressed="true"] { background: var(--ui-on-bg, var(--text)); border-color: var(--ui-on-bg, var(--text)); color: var(--ui-on-fg, var(--s1)); }
 .co-report .lay-pick button:focus-visible { outline: 2px solid var(--focus, var(--gold-line)); outline-offset: 2px; }
-@media (max-width: 1099px) { .co-report .lay-pick { display: none; } .co-report section.band.hero .crumbs { padding-right: 0; } }
+@media (max-width: 1179px) { .co-report .lay-pick { display: none; } .co-report section.band.hero .crumbs { padding-right: 0; } }
 
 /* ==================== 5. Side by side: which boxes show, and the two columns ==================== */
-/* below 1,100 px: always Full view (there, today's layout); the reader's choice is kept for a wider screen */
-@media (max-width: 1099px) { .co-report :is(.tbs, .pzs, .sbp) { display: none !important; } }
-@media (min-width: 1100px) {
+/* below 1,180 px: always Full view (there, today's layout); the reader's choice is kept for a wider screen */
+@media (max-width: 1179px) { .co-report :is(.tbs, .pzs, .sbp) { display: none !important; } }
+@media (min-width: 1180px) {
   .co-report:not([data-layout="side"]) :is(.tbs, .pzs, .sbp) { display: none !important; }
   .co-report[data-layout="side"] .hx.hx-d:not(.tbs) { display: none !important; }
   .co-report[data-layout="side"]:not([data-prism-card="open"]) .pz-pair { display: none !important; }   /* the score history always shows */

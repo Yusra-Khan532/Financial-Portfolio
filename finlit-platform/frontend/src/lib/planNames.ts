@@ -4,26 +4,32 @@
 // combined plan, Gold and Platinum. A gate still names an access tier (basic, silver, gold) or a new gate ("platinum", "equity", "mfetf"); each reads
 // as the plans that open it. The old Silver tier is opened by the one-area plans for their own area and in full by Gold and Platinum, so a Silver gate
 // reads "Gold"; Basic reads "Free".
+// Task #959 (1 Jan 2027, "remove these plans from everywhere"): Equity Portfolio and Combined are no longer offered. They are in OFF_SALE: no list, menu,
+// lock or sentence names them, and a gate they opened ("equity", "combined") names Gold. A member who already has one keeps its name and its access.
 import type { PlanKey } from "./auth";
 
-/** The plans in order, lowest first, with the name a member reads. */
+/** The plans on offer in order, lowest first, with the name a member reads. */
 export const PLAN_LIST: readonly { id: PlanKey; name: string }[] = [
   { id: "free", name: "Free" },
   { id: "mfetf", name: "Mutual Fund + ETF" },
-  { id: "equity", name: "Equity Portfolio" },
-  { id: "combined", name: "Combined" },
   { id: "gold", name: "Gold" },
   { id: "platinum", name: "Platinum" },
 ];
-const NAME: Record<string, string> = Object.fromEntries(PLAN_LIST.map((p) => [p.id, p.name]));
-/** The plans that open each gate, lowest first. */
+/** Task #959: plans no longer offered; only a member who already has one reads its name (memberPlanName, planName of the member's own plan). */
+export const OFF_SALE: readonly { id: PlanKey; name: string }[] = [{ id: "equity", name: "Equity Portfolio" }, { id: "combined", name: "Combined" }];
+export const isOffered = (k: PlanKey): boolean => !OFF_SALE.some((p) => p.id === k);
+const NAME: Record<string, string> = Object.fromEntries([...PLAN_LIST, ...OFF_SALE].map((p) => [p.id, p.name]));
+/** The plans on offer that open each gate, lowest first. */
 const FROM: Record<string, PlanKey[]> = {
-  basic: ["free", "mfetf", "equity", "combined", "gold", "platinum"], free: ["free", "mfetf", "equity", "combined", "gold", "platinum"],
+  basic: ["free", "mfetf", "gold", "platinum"], free: ["free", "mfetf", "gold", "platinum"],
   silver: ["gold", "platinum"], gold: ["gold", "platinum"], platinum: ["platinum"],
-  equity: ["equity", "combined", "gold", "platinum"], mfetf: ["mfetf", "combined", "gold", "platinum"], combined: ["combined", "gold", "platinum"],
+  equity: ["gold", "platinum"], mfetf: ["mfetf", "gold", "platinum"], combined: ["gold", "platinum"],
 };
 
-/** A plan's or a gate's name: "Platinum", "Equity Portfolio"; a Silver gate reads "Gold" (the smallest full plan that opens it), Basic reads "Free". */
+/** What a lock calls the plan that opens it: the smallest plan on offer ("Gold" for the shares you own, "Mutual Fund + ETF" for funds). */
+export const gateName = (gate: string): string => (gate === "equity" || gate === "combined" ? NAME.gold : planName(gate));
+
+/** A member's plan's name ("Platinum"); a Silver gate reads "Gold" (the smallest full plan that opens it), Basic reads "Free". For a gate: gateName. */
 export const planName = (p: string): string => NAME[p] ?? (p === "basic" ? "Free" : p === "silver" ? "Gold" : p);
 
 /** The plans that open a gate, in order, with their names. */
@@ -32,7 +38,7 @@ export const plansOpening = (from: string): readonly { id: PlanKey; name: string
 /** The names of the plans that open a gate, in order: ["Gold", "Platinum"]. */
 export const plansFrom = (from: string): string[] => (FROM[from] ?? []).map((k) => NAME[k]);
 
-/** The same list in words: "Gold and Platinum", "Platinum", "Equity Portfolio, Combined, Gold and Platinum". */
+/** The same list in words: "Gold and Platinum", "Platinum", "Mutual Fund + ETF, Gold and Platinum". */
 export const plansFromText = (from: string): string => { const xs = plansFrom(from); return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`; };
 
 /** Task #701: the plans that open a gate, in words for "… is part of {partOf(gate)}.", as the server words it (entitlements.part_of): a Silver gate is
@@ -41,20 +47,20 @@ export const partOf = (from: string): string => {
   if (from === "silver") return "every paid plan";
   if (from === "basic" || from === "free") return "the Free plan";
   const n = plansFrom(from).length;
-  return n ? `the ${plansFromText(from)} plan${n > 1 ? "s" : ""}` : `the ${planName(from)} plan`;
+  return n ? `the ${plansFromText(from)} plan${n > 1 ? "s" : ""}` : `the ${gateName(from)} plan`;
 };
 
 /** Task #701: a gate's short tag (a lock chip, a table cell): a Silver gate reads "Paid plans" (lib/alertCatalog TIER_LABEL, lib/forum BOARD_NAME), any
  *  other gate its plan name. */
-export const gateTag = (from: string): string => (from === "silver" ? "Paid plans" : planName(from));
+export const gateTag = (from: string): string => (from === "silver" ? "Paid plans" : gateName(from));
 
 /** Task #701: the plans on each access tier (auth tierOf; entitlements.TIER_OF on the server), lowest first: the forum has one board per tier. Here, not
  *  read from auth at load, so a test that mocks auth still loads the pages that name them (planNames701.test keeps the two equal). */
 export const TIER_PLANS: Record<"basic" | "silver" | "gold", readonly PlanKey[]> = { basic: ["free"], silver: ["mfetf", "equity", "combined"], gold: ["gold", "platinum"] };
 
-/** The names of a tier's plans in words: "Mutual Fund + ETF, Equity Portfolio and Combined". */
+/** The names of a tier's plans on offer in words: "Mutual Fund + ETF", "Gold and Platinum". */
 export const tierPlansText = (t: "basic" | "silver" | "gold"): string => {
-  const xs = TIER_PLANS[t].map((k) => NAME[k]);
+  const xs = TIER_PLANS[t].filter(isOffered).map((k) => NAME[k]);
   return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 };
 

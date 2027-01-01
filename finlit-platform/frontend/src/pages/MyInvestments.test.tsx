@@ -140,7 +140,7 @@ describe("task #137: All my investments (15 Nov pack)", () => {
   it("B3, D18, B9: Health shows each kind with its own measure; one fund carries its own band label", async () => {
     mount("/my-investments?step=all"); await screen.findByText("How healthy it is");
     for (const c of document.querySelectorAll(".mi-hc .mi-hv")) expect(c.textContent).not.toMatch(/\d+\s*·\s*\d+/);    // never two scores in one number
-    expect(text()).toContain("Shares · FinLit Prism");
+    expect(text()).toContain("Shares · Prism Fundamental");
     expect(text()).toContain("Mutual funds · Mutual Fund Score");
     const one = withQty(); one.funds = [one.funds[2]]; one.counts.funds = 1; one.cards.funds.count = 1;
     cleanup(); st.answer = one; mount("/my-investments?step=all"); await screen.findByText("How healthy it is");
@@ -212,7 +212,7 @@ describe("task #137: All my investments (15 Nov pack)", () => {
     expect(document.querySelector(".mi-co thead")!.textContent).not.toMatch(/FinLit Prism|\bIQ\b/);
     expect(document.body.textContent).not.toMatch(/\bIQ\b/);
     cleanup(); st.plan = "gold"; st.answer = withQty(); mount("/my-investments?step=all"); await screen.findByText("Every company you own, counted once");
-    expect(document.querySelector(".mi-co thead")!.textContent).toContain("FinLit Prism");
+    expect(document.querySelector(".mi-co thead")!.textContent).toContain("Prism Fundamental");
     cleanup(); st.plan = "basic"; mount();
     expect(screen.getByTestId("gate").textContent).toBe("See all your investments together");
   });

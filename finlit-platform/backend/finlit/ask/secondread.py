@@ -22,7 +22,13 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Dict, List, Mapping, Optional, Pattern, Sequence, Tuple
 
-_LTD = re.compile(r"\s+(?:ltd|limited)\.?$", re.I)
+
+def no_ltd(name: str) -> str:
+    """A company's name without Ltd or Limited at its end. By words, not by a pattern: a pattern ending in "$" runs slow on a name of many blanks."""
+    w = name.split()
+    return " ".join(w[:-1] if len(w) > 1 and w[-1].lower().rstrip(".") in ("ltd", "limited") else w)
+
+
 NOT_FOUND = "I could not find this in the documents I read."
 KINDS = ("Results filing", "Investor presentation", "Investor day", "Call transcript")
 RANK = {k: i for i, k in enumerate(KINDS)}
@@ -267,7 +273,7 @@ _OWN_PART = re.compile(r"^(?:consolidated|standalone|group|company|bank|overall|
 def part_pages(pages: Sequence[str], name: str = "") -> List[str]:
     """The pages with those headed for another company of the group or one line of business emptied, and the pages that go on with its numbered
     list ("10. ...") after it. `name`: the company asked. Pure: tested."""
-    core = re.sub(r"[^a-z ]", "", _LTD.sub("", name).lower()).split()
+    core = re.sub(r"[^a-z ]", "", no_ltd(name).lower()).split()
     initials = "".join(w[0] for w in core)
     out: List[str] = []
     inside, upto = False, 0
@@ -275,7 +281,7 @@ def part_pages(pages: Sequence[str], name: str = "") -> List[str]:
         t = flow(p)
         m = _NAMED_PART.search(t[:260])
         who = m.group("who") if m else ""
-        words = re.sub(r"[^a-z ]", "", _LTD.sub("", who).lower()).split()
+        words = re.sub(r"[^a-z ]", "", no_ltd(who).lower()).split()
         mine = not who or _OWN_PART.match(who) or words[:len(core) or 1] == core or words[:1] in ([initials], [initials + "l"])
         nums = [int(x) for x in re.findall(r"(?:^|\s)(\d{1,2})\.\s+(?=[A-Z])", t)]
         goes_on = inside and not who and bool(nums) and (nums[0] in (upto, upto + 1) if upto else nums[0] == 1)
@@ -910,7 +916,7 @@ async def document_card(conn: Any, question: str, names: Any, symbols: set) -> O
     if not docs:
         return None
     name = next((n for n in [await conn.fetchval("SELECT name FROM companies WHERE symbol = $1", sym)] if n), sym)
-    lines = [f"{_LTD.sub("", str(name))} ({sym}): what its filings give for what was asked:"]
+    lines = [f"{no_ltd(str(name))} ({sym}): what its filings give for what was asked:"]
     links: List[Dict[str, str]] = []
     missing: List[Measure] = []
     for m, hits in got:
