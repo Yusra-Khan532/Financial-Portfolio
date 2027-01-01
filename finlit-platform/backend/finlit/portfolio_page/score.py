@@ -24,6 +24,10 @@ BENCHMARKS = {"NIF50": "NIFTY 50", "NIF500": "NIFTY 500", "NIFMID150": "NIFTY Mi
 # private: how the readings combine, by horizon and goal
 _BASE = {"strength": 0.30, "spread": 0.20, "risk": 0.20, "trend": 0.10, "valuation": 0.10, "concentration": 0.10}
 _COMFORT_BETA = {"low": 0.85, "medium": 1.0, "high": 1.2}
+# The Business part of the total is FinLit Prism without Valuation and Risk, in Prism's own proportions. Both of those have a part of their own in the
+# total, so taking the whole Prism here counted them twice (developer file, 25 Dec 2026). The proportions are never typed here: the caller passes the ones
+# the stored rating carries (store.prism_part_weights).
+_BUSINESS = ("fundamental", "quality")
 
 
 def word3(v: float) -> str:
@@ -35,6 +39,12 @@ def _wavg(pairs: List[tuple]) -> Optional[float]:
     p = [(v, w) for v, w in pairs if v is not None and w > 0]
     t = sum(w for _, w in p)
     return sum(v * w for v, w in p) / t if t else None
+
+
+def business_of(card: Dict[str, Any], proportions: Optional[Dict[str, float]]) -> Optional[float]:
+    """Growth, profitability and quality of one share, 0 to 100; None when either Prism part, or its proportion, is missing."""
+    v = [(card.get("prism_" + k), (proportions or {}).get(k)) for k in _BUSINESS]
+    return None if any(x is None or not w for x, w in v) else _wavg(v)
 
 
 def weights_of(symbols: List[str], values: Dict[str, float]) -> Tuple[Dict[str, float], str]:
@@ -55,10 +65,10 @@ def risk_points(beta: float, comfort: float) -> float:
 
 
 def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[str, Any]], page_score: Optional[Dict[str, Any]], market: Optional[Dict[str, Any]],
-          horizon: str, risk: str, goal: str, benchmark: str, trend_fn) -> Dict[str, Any]:
+          horizon: str, risk: str, goal: str, benchmark: str, trend_fn, proportions: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
     """symbols: the list; values: symbol -> rupee value (qty x last stored price), missing when unknown; cards: symbol -> prism_screen shape;
     page_score: metrics page 'score' (diversification); market: market_measures against the benchmark for the value weights, or None;
-    trend_fn(items) -> trend.portfolio_trend-style dict."""
+    trend_fn(items) -> trend.portfolio_trend-style dict; proportions: the stored rating's own part proportions (store.prism_part_weights)."""
     w, basis = weights_of(symbols, values)
     quantities = basis == "value"
     total_w = {s: w[s] for s in symbols}
@@ -67,6 +77,7 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     strength = _wavg([(cards.get(s, {}).get("prism_final"), total_w[s]) for s in symbols])
     scored_share = sum(total_w[s] for s in symbols if cards.get(s, {}).get("prism_final") is not None)
     valuation = _wavg([(cards.get(s, {}).get("prism_valuation"), total_w[s]) for s in symbols])
+    business = _wavg([(business_of(cards.get(s, {}), proportions), total_w[s]) for s in symbols])
 
     # price trend: the short-term trend for a horizon under three years (task #385, developer file 33 open item 9: "for a 1-3 year horizon the trend part
     # reads the short-term trend"), the long-term trend otherwise
@@ -93,6 +104,9 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     # Weak, Poor), the word the Strength card and every share use; it read Fair (Strong 70+, Fair 50+) beside a card saying Healthy for the same 67
     readings["strength"] = ({"word": label_of(strength), "figure": round(strength), "scoredShare": round(scored_share, 2)} if strength is not None
                             else {"word": "Not scored", "why": "None of the shares has a stored FinLit Prism score yet."})
+    # the total's first part: shown on "What makes up your score" in place of the average Prism, which stays on the Strength card
+    readings["business"] = ({"word": label_of(business), "figure": round(business)} if business is not None
+                            else {"word": "Not scored", "why": "None of the shares has its FinLit Prism parts yet."})
     readings["spread"] = ({"word": page_score["band"], "figure": page_score["score"]} if page_score else {"word": "Not enough data", "why": "Needs 3 shares with a year of weekly prices."})
     if market:
         b = market["beta"]
@@ -111,8 +125,8 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     readings["concentration"] = ({"word": "High" if conc["top"] > 0.20 else "Moderate" if conc["top"] > 0.10 else "Low", "largest": round(conc["top"], 3), "largestName": conc["name"], "topFive": round(conc["top5"], 3)}
                                  if conc else {"word": "Needs quantities", "why": "Largest holding and top five, once amounts are in."})
 
-    # the total (private blend)
-    pts = {"strength": strength, "spread": page_score["score"] if page_score else None, "risk": risk_pts, "trend": trend_points, "valuation": valuation,
+    # the total (private blend). "strength" is the weight's name; its points are the Business part, so valuation and risk count once
+    pts = {"strength": business, "spread": page_score["score"] if page_score else None, "risk": risk_pts, "trend": trend_points, "valuation": valuation,
            "concentration": max(0.0, 100 - max(0.0, conc["top"] * 100 - 5) * 4) if conc else None}
     wt = dict(_BASE)
     if horizon == "lt1":

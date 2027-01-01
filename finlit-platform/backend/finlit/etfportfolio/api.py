@@ -207,7 +207,7 @@ async def scores_for(app, symbols: List[str], gold: bool) -> Dict[str, Dict[str,
         return {}
     from .. import prism_screen
     cards = prism_screen.cards(await app.state.store.prism_cards(symbols))
-    return {s: {"model": "prism", "score": fnum(c.get("prism_final"), 0), "label": c.get("prism_label")} for s, c in cards.items() if c.get("prism_final") is not None}
+    return {s: {"model": "prism", "score": fnum(c.get("prism_final"), 0), "label": c.get("prism_label"), "status": c.get("prism_status")} for s, c in cards.items() if c.get("prism_final") is not None}
 
 
 async def size_of_isins(app, isins: List[str]) -> Dict[str, str]:

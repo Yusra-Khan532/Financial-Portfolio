@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Link, useLocation, useNavigate } from "react-router";
 import { watch } from "../../../lib/watchlist";
 import { useUI } from "../../../lib/ui";
-import { limitsFor } from "../../../lib/auth";
+import { mayWatch, watchOpen } from "../../../lib/watchGate";
 import {
   ALL_COLS, BANDS, COLS, CORNERS, EVENTS, GROUPS, SIZES, SIZE_WORD, STAGES, TRENDS, VIEWS, anySet, clearGold, colWidths, defaultCols, facet, filterRows,
   firstDir, fresh, groupSpans, moreCount, readAddress, reset, sortOptions, sortRows, viewCounts, visibleCols,
@@ -60,7 +60,7 @@ const cornerOf = (k: string | null) => CORNERS.find((c) => c.k === k) ?? null;
 
 export function AllCompanies715() {
   const data = useCompanies715(), me = useMember(), phone = usePhone();
-  const { toast, upgrade, has, plan } = useUI();
+  const { toast, upgrade, has } = useUI();
   const loc = useLocation(), nav = useNavigate();
   const rows = data.rows, reading = data.reading;
   const names = useMemo(() => ({
@@ -153,12 +153,9 @@ export function AllCompanies715() {
   };
   const toggleWatch = (s: string, name: string) => {
     if (!me.signedIn) { toast("Sign in to keep a watchlist."); return; }
+    if (!watchOpen({ has, upgrade, toast })) return;
     if (watch.has(s)) { watch.remove(s); toast(`${name} removed from your watchlist.`); return; }
-    const lim = limitsFor(plan);
-    if (watch.total() >= lim.watchlist_symbols) {
-      if (has("gold")) toast(`Your watchlist is full (${lim.watchlist_symbols} stocks).`); else upgrade("gold", `Your plan keeps up to ${lim.watchlist_symbols} stocks.`);
-      return;
-    }
+    if (!mayWatch({ has, upgrade, toast }, watch.get(), s)) return;
     watch.add(s); toast(`${name} added to your watchlist.`);
   };
   const setSort = (k: SortKey, dir?: 1 | -1) => setF((x) => ({ ...x, sort: k, dir: dir ?? (x.sort === k ? (-x.dir as 1 | -1) : firstDir(k)), page: 0 }));

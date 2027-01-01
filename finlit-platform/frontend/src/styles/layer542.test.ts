@@ -98,6 +98,9 @@ describe("task #542 R1: every table heading is 12 px semibold, in every sheet", 
   // row above the column headings ("THE STOCK", "ITS SECTOR": 11 px bold capitals), measured against the preview by compare_live.py; its column
   // headings are 12 px through the sheet's own --ui-fs-sp-12 (12px).
   const PACK_753 = (f: string, s: string) => f.endsWith("sectorPages/sector-pages.css") && /tr\.grp th$/.test(s);
+  // task #929: the portfolio pages' packs of 25 Dec 2026 (portfolioPages/portfolio-pages.css, generated from the pack) state their table heading as
+  // "Inter, 13px / 17px, 600" (03b computed styles) and 12 px where a wide table is fitted; the weight rule still holds there.
+  const PACK_929 = (f: string, k: string, v: string) => f.endsWith("portfolioPages/portfolio-pages.css") && k === "font-size" && /^var\(--ui-fs-pf-1[23]\)$/.test(v);
   it("no `thead th` rule sets a size other than 12 px or a weight other than 600", () => {
     const bad: string[] = [];
     for (const f of sheets(join(process.cwd(), "src"))) {
@@ -110,7 +113,7 @@ describe("task #542 R1: every table heading is 12 px semibold, in every sheet", 
           const ok = k === "font-size" ? /fs-12\)|fs-sp-12\)|fs-label|fs-caption|^12px$|^inherit$/.test(val)
             : k === "font-weight" ? /^(600|var\(--ui-fw-semibold\)|inherit)$/.test(val) || sel.includes("[scope=\"row\"]")
             : /^inherit$|^600 (var\(--fs-12\)|var\(--fs-label(, 12px)?\)|12px)(?=[\s/]|$)/.test(val);
-          if (!ok) bad.push(`${relative(process.cwd(), f)}: ${heads[0]} { ${k}: ${val} }`);
+          if (!ok && !PACK_929(f, k, val)) bad.push(`${relative(process.cwd(), f)}: ${heads[0]} { ${k}: ${val} }`);
         }
       }
     }
