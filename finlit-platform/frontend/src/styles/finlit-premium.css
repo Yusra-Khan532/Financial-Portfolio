@@ -94,8 +94,8 @@
    maps each header to its column; a table with merged headers marks the
    cells itself (CompaniesGrid.tsx).
    --------------------------------------------------------------------- */
-:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]),
-:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]):not(:where(.pf-pages th, .rpt th)),
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]):not(:where(.pf-pages th, .rpt th)) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }   /* tasks #929 and #957: the portfolio pages and the report keep the colour of the heading's group */
 :where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) { font-weight: 700; }
 :where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(1):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(1),
 :where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(2):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(2),

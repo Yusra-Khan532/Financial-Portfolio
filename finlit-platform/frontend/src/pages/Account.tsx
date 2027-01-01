@@ -12,6 +12,7 @@ import { aiQuestionsShown, watchlistsShown } from "../lib/planLimits";
 import { useUI } from "../lib/ui";
 import { PALETTES, PALETTE_IDS } from "../lib/palettes";
 import { prefs, usePrefs } from "../lib/prefs";
+import { MY_REPORT_PATH, useMyReport } from "../lib/myReport";
 import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { PasswordField } from "./PasswordField";
@@ -168,7 +169,7 @@ function Security() {
 const browser = (ua: string) => { const os = /Windows/i.test(ua) ? "Windows" : /Android/i.test(ua) ? "Android" : /iPhone|iPad/i.test(ua) ? "iOS" : /Mac OS/i.test(ua) ? "macOS" : /Linux/i.test(ua) ? "Linux" : "Unknown device"; const b = /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Browser"; return `${b} on ${os}`; };
 
 export function Appearance() {
-  const p = usePrefs();
+  const p = usePrefs(), withReport = useMyReport();
   const { theme, toggleTheme } = useUI();
   return (
     <>
@@ -201,6 +202,8 @@ export function Appearance() {
         <label className="sw" style={{ marginTop: 14 }}><input type="checkbox" checked={p.rotationCorner} onChange={(e) => prefs.set({ rotationCorner: e.target.checked })} /><span aria-hidden="true" /><b>Tell me when the industry of a watchlist stock moves to another corner on Sector Rotation ({plansFromText("gold")})</b></label>
         <label className="sw" style={{ marginTop: 14 }}><input type="checkbox" checked={p.rotationRank} onChange={(e) => prefs.set({ rotationRank: e.target.checked })} /><span aria-hidden="true" /><b>Tell me when the industry of a watchlist stock climbs or falls 5 or more places in 4 weeks ({plansFromText("gold")})</b></label>
         <p className="muted" style={{ marginTop: 6 }}>Sent once, after a week's last session, so a corner change is the confirmed one. It describes how the industry's returns compare with the average industry; it is information, not advice.</p>
+        {withReport && <><label className="sw" style={{ marginTop: 14 }}><input type="checkbox" checked={p.reportNotice} onChange={(e) => prefs.set({ reportNotice: e.target.checked })} /><span aria-hidden="true" /><b>Monthly report</b></label>
+        <p className="muted" style={{ marginTop: 6 }}>One bell notification a month, when the month-end copy of <Link to={MY_REPORT_PATH}>My investments report</Link> is ready.</p></>}
         <p className="muted" style={{ marginTop: 16 }}>Choose which widgets your dashboard shows, and in what order, from the <Link to="/dashboard?edit=1">dashboard</Link>.</p>
         <button className="btn" onClick={() => prefs.reset()}>Reset to the FinLit default</button>
       </section>

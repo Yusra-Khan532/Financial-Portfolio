@@ -9,6 +9,8 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
+import { ReportRoute } from "./myReport/routes";   // task #957: My investments report
+import { PortfolioRoute } from "./portfolioPages/routes";   // task #929: the four portfolio pages, new and earlier behind one switch
 import { primeGlossary } from "./lib/glossaryStore";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
 const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
@@ -119,10 +121,6 @@ const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ 
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
 const BriefPage = lazy(() => import("./pages/Brief").then((m) => ({ default: m.BriefPage })));   // task #831 (FinLit AI D10): the morning brief
-const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
-const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
-const HoldingsPage = lazy(() => import("./pages/Holdings").then((m) => ({ default: m.HoldingsPage })));
-const MyInvestmentsPage = lazy(() => import("./pages/MyInvestments").then((m) => ({ default: m.MyInvestmentsPage })));   // task #137
 const ForumPage = lazy(() => import("./pages/Forum").then((m) => ({ default: m.ForumPage })));
 const EtfListPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfListPage })));
 const EtfDetailPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfDetailPage })));
@@ -223,10 +221,11 @@ export default function App() {
             <Route path="xirr-calculator" element={<XirrCalculator />} />
             <Route path="sharpe-ratio-calculator" element={<SharpeRatioCalculator />} />
             <Route path="sortino-ratio-calculator" element={<SortinoRatioCalculator />} />
-            <Route path="my-investments" element={<MyInvestmentsPage />} />
-            <Route path="holdings" element={<HoldingsPage />} />
-            <Route path="mf-portfolio" element={<MfPortfolioPage />} />
-            <Route path="etf-portfolio" element={<EtfPortfolioPage />} />
+            <Route path="my-investments" element={<PortfolioRoute page="all" />} />
+            <Route path="my-investments/report" element={<ReportRoute />} />
+            <Route path="holdings" element={<PortfolioRoute page="equity" />} />
+            <Route path="mf-portfolio" element={<PortfolioRoute page="mf" />} />
+            <Route path="etf-portfolio" element={<PortfolioRoute page="etf" />} />
             <Route path="alerts" element={<AlertsPage />} />
             <Route path="brief" element={<BriefPage />} />
             <Route path="forum/*" element={<ForumPage />} />

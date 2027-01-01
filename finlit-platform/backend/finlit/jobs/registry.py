@@ -410,6 +410,11 @@ def _sunday(d: date) -> bool:
     return d.weekday() == 6
 
 
+def _first_five_days(d: date) -> bool:
+    """report-copies: the 1st of the month, and the days after it so that a missed morning is made up on the next."""
+    return d.day <= 5
+
+
 def _first_sunday_of_month(d: date) -> bool:
     return d.weekday() == 6 and d.day <= 7
 
@@ -527,6 +532,9 @@ LIMIT_POLICY: Dict[str, str] = {
     "alerts-daily": "fixed: members' own alerts only; measured about 4 s",
     "whatsapp-send": "fixed: opted-in paid members only, one message each a run with a random 3 to 8 s gap, at most WHATSAPP_MEMBER_DAILY a member and WHATSAPP_DAILY_CAP in all a day; one WAHA call a member",
     "screens": "fixed: members' saved screens only; measured about 2 s",
+    "portfolio-notes": "fixed: only members who chose a note on a portfolio page, one notice each a day; database, saved indices and the nightly sector files, no provider call per member",
+    "portfolio-notes-week": "fixed: as portfolio-notes, for the members who chose the Saturday note",
+    "portfolio-warm": "deadline: no new list after --max-minutes 8 (limit 12); lists of members seen in the last 14 days, one at a time; Redis and database only",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
     "index-history": "fixed: database only (no provider call): the capture's stored index answers read in batches of 200 into index_levels, one upsert per day; measured in tests at well under a minute",
     "errors-mail": "fixed: three Redis reads of one day's error counts (at most 300 rows) and one mail to the team; measured under 1 s",
@@ -656,6 +664,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             deploy_hold_exempt=True, what="the day's errors list mailed to the team (one message a day)"),
         Job("screens", ("check-screens",), priority=9, max_runtime_min=15, weight_mb=180, windows=(W("MORNING", 20),), day_rule=_weekdays,
             sla=Sla("hours", 80), catchup=False, what="emails members when a company newly matches a saved screen"),
+        # task #929: the portfolio pages' "Tell me" notes (finlit/portfolio_pages/tell.py) and the saved lists' spread and risk worked out before the day starts (warm.py)
+        Job("portfolio-notes", ("portfolio-notes",), priority=9, max_runtime_min=10, weight_mb=170, stall_min=10, daily_at=(19, 25), day_rule=_weekdays, sla=Sla("hours", 80),
+            catchup=False, what="New for you on the portfolio pages, as a notice to members who asked for one each evening or on a change"),
+        Job("portfolio-notes-week", ("portfolio-notes",), priority=9, max_runtime_min=10, weight_mb=170, stall_min=10, daily_at=(8, 40), day_rule=_saturday, sla=Sla("hours", 192),
+            catchup=False, what="New for you on the portfolio pages, as one notice on Saturday morning to members who asked for it weekly"),
+        Job("portfolio-warm", ("portfolio-notes", "--warm", "--max-minutes", "8"), priority=60, max_runtime_min=12, weight_mb=330, stall_min=12, daily_at=(7, 35), sla=Sla("hours", 48),
+            catchup=False, what="spread and risk of the saved share lists, ready before the day starts so the Equity portfolio opens at once"),
         Job("digest", ("send-digest",), priority=9, max_runtime_min=15, weight_mb=80, daily_at=(19, 10), day_rule=_sunday, sla=Sla("hours", 192),
             catchup=False, what="weekly week-ahead email"),
         # task #664 (search pipeline S4): IndexNow. Company pages whose own figures changed, and addresses never sent, 250 a run (finlit/indexnow.py);
@@ -1093,6 +1108,14 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "since their last brief about the companies they hold and follow (filings, results with their figures, insider and SAST trades), "
                  "the day's Indian policy releases, and a holding's measure that left its own range of the previous 8 quarters; one brief and one bell "
                  "item per member, each trend break its own bell item once; database only, by code; members who switched it off get none (finlit/brief/)"),
+        # task #957 (My investments report): the month-end copies. From the 1st of the month until every member has theirs: a run with nobody left asks one
+        # query and ends. It starts after the night's NAVs, ETF prices and ratings, and holds none of them back for longer than its own 15 minutes.
+        Job("report-copies", ("report-copies", "--max-minutes", "15"), priority=41, max_runtime_min=20, weight_mb=200, stall_min=15,
+            windows=(W("MORNING", 0.5),), day_rule=_first_five_days, min_gap_min=30, sla=Sla("hours", 24 * 28), prerequisites=("mf", "etf", "prism"),
+            resumable=True, catchup=True, max_attempts=3, owns=("report_copies",),
+            what="Month-end copies of My investments report (task #957): for each member with a portfolio plan and five holdings or more, the whole report as "
+                 "of the month's last trading day, kept once and never changed (report_copies), with one bell row unless the member switched it off; one "
+                 "member at a time, those done are skipped; database and Redis only, no outside request while a copy is made (finlit/myreport/copies.py)"),
         # task #826 (FinLit AI A9): official alternate data. Light and short: a live run (GST, FADA, AMFI's copy, UPI's check) took 30 s at 127 MB peak.
         Job("alt-data", ("alt-data",), priority=46, max_runtime_min=10, weight_mb=140, stall_min=8,
             windows=(W("NIGHT", 20),), interval_min=720, sla=Sla("hours", 50), resumable=True, catchup=True, max_attempts=3,

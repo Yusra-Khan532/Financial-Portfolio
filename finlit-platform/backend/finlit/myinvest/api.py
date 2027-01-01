@@ -278,6 +278,12 @@ async def _bench(app) -> List[dict]:
         return []
 
 
+def status_word(status: Optional[str]) -> Optional[str]:
+    """The Prism state of a company with a score (task #929, change 3): "provisional" while the model has rated it on part of its data, else "rated";
+    None when nothing is stored or the plan has no score. The page marks a provisional score, as the Equity portfolio does."""
+    return None if not status else "provisional" if status == "PROVISIONAL" else "rated"
+
+
 async def _peers(store) -> Dict[str, str]:
     """The stored Leader / In line / Laggard code of each company, only while the label is switched on for everyone (as on the Advanced screener)."""
     from .. import leadership_api
@@ -328,12 +334,21 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     if not allowed:
         return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
+    out = await compute(app, ctx.user_id, body, is_gold(ctx))
+    return Response(jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+
+
+async def compute(app, user_id: str, body: Body, gold: bool, *, closes: Optional[Dict[str, Tuple[float, str]]] = None, keep: bool = True,
+                  raw: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """The page's answer for this member. Task #957: My investments report reads the same answer, so a figure the two show is worked out once.
+    `closes`: {symbol: (price, ISO date)}, the official closes the report values shares at (in place of the stored quote); `keep` False: the list for the
+    "All my investments" alert is not written (reading a report changes nothing). `raw`: filled with what was read for the answer (price series, NAVs,
+    portfolio files), so the report does not read it a second time."""
     from .. import mf, portfolios
     from ..diversification import api as div
     from ..etfportfolio import api as ep
     from ..etfportfolio import calc as ecalc
-    from ..mfportfolio.calc import label_of
-    gold = is_gold(ctx)
+    from ..mfportfolio.calc import label_of, list_score
     store = app.state.store
 
     # ---- shares: one row per company, quantities added up (a row without a quantity makes the company's quantity unknown)
@@ -347,17 +362,20 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     known = [s for s in symbols if s in facts]
     prices = await div._prices(app, known) if known else {}
     async with store.pool.acquire() as conn:
-        held = [] if body.mfPf == "none" else await holdings_of(conn, ctx.user_id, body.mfPf)
+        held = [] if body.mfPf == "none" else await holdings_of(conn, user_id, body.mfPf)
         codes = sorted({h["code"] for h in held})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)} if codes else {}  # nosec B608 - fixed column list; codes are bound
         navs = {c: await nav_history(conn, schemes[c]) for c in codes if c in schemes}
         fscores = await scores_for(conn, codes) if gold and codes else {}
-    etfs, etf_gone = await _etfs(app, ctx.user_id, body.etfPf)
+    etfs, etf_gone = await _etfs(app, user_id, body.etfPf)
     peer_raw, bench_rows = await asyncio.gather(_peers(store), _bench(app))
     bench = {date.fromisoformat(r["d"]).toordinal(): float(r["c"]) for r in bench_rows}
     end = max(bench) if bench else None
 
     quotes = await _quotes(store, known) if known else {}
+    for s, (px, day) in (closes or {}).items():
+        if s in known:
+            quotes[s] = {"price": px, "changePct": None, "asOf": day}
     shares: List[Dict[str, Any]] = []
     for s in known:
         f = facts[s]
@@ -476,13 +494,16 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     s_scores = [scores.get(s["symbol"], {}) for s in shares] if shares else []
     for s, sc in zip(shares, s_scores):
         s["score"], s["label"] = sc.get("score"), calc.word_case(sc.get("label"))
+        s["scoreStatus"] = status_word(sc.get("status"))
     s_bands = PRISM_BANDS
     s_avg = calc.weighted_mean([s["score"] for s in shares], split["shares"]["w"])
-    f_avg = calc.weighted_mean([f["score"] for f in funds], split["funds"]["w"])
+    f_score = list_score([{"key": f["code"], "value": f["units"] * f["nav"] if f["units"] and f["nav"] else None, "followed": not f["units"], "score": f["score"], "parts": f["parts"]}
+                          for f in funds])        # task #929 (change 7): the MF portfolio's own function, so the two pages show one figure
     health = {
         "shares": {"model": "prism", "score": calc.r(s_avg, 0), "label": label_of(s_avg) or None if s_avg is not None else None,
                    **calc.band_counts([s["label"] for s in shares], split["shares"]["w"], s_bands)} if shares and gold else None,
-        "funds": ({"locked": True} if not gold else {"locked": False, "score": calc.r(f_avg, 0), "label": label_of(f_avg) or None if f_avg is not None else None,
+        "funds": ({"locked": True} if not gold else {"locked": False, "score": calc.r(f_score["value"], 0), "label": f_score["label"] or None,
+                  "of": {k: f_score[k] for k in ("parts", "funds", "leftOut", "noScore", "covers", "byValue", "counted")},
                   **calc.band_counts([f["label"] for f in funds], split["funds"]["w"], FUND_BANDS),
                   "lowest": min(({"name": f["short"], "score": f["score"], "label": f["label"]} for f in funds if f["score"] is not None), key=lambda x: x["score"], default=None)}) if funds else None,
         "etfs": {"ter": calc.r(calc.weighted_mean([e["ter"] for e in etfs], split["etfs"]["w"]), 3),
@@ -495,7 +516,8 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     # ---- each kind's card
     def card(kind: str, items: List[Dict[str, Any]]) -> Dict[str, Any]:
         sp = split[kind]
-        chg = calc.weighted_mean([i.get("chg1y") for i in items], sp["w"])
+        # by value: the year of the quantities held today; with every holding counted the same, the plain average
+        chg = (calc.held_year if sp["valued"] else calc.weighted_mean)([i.get("chg1y") for i in items], sp["w"])
         order = sorted(zip(items, sp["w"]), key=lambda x: -x[1]) if sp["valued"] else list(zip(items, sp["w"]))
         return {"count": len(items), "valued": sp["valued"], "value": calc.r(sp["value"]) if split["byValue"] else None, "share": calc.r(split["part"][kind] * 100),
                 "chg1y": calc.r(chg), "beta": (kind_risk.get(kind) or {}).get("beta"), "betaBand": calc.beta_band((kind_risk.get(kind) or {}).get("beta")),
@@ -516,7 +538,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                          types=[{"label": k, "count": n} for k, n in Counter(e["categoryLabel"] or "Other" for e in etfs).items()])
 
     twice = {s for x in rep for s in x["symbols"]}
-    out_shares = [{**{k: s[k] for k in ("symbol", "name", "qty", "price", "priceDate", "priceAt", "chg1d", "chg1y", "beta", "score", "label")},
+    out_shares = [{**{k: s[k] for k in ("symbol", "name", "qty", "price", "priceDate", "priceAt", "chg1d", "chg1y", "beta", "score", "label", "scoreStatus")},
                    "macro": (classes.get(s["symbol"]) or {}).get("macro_sector") or calc.NOT_CLASSIFIED, "size": calc.size_of(s["mcap"]), "peer": calc.peer_word(peer_raw.get(s["symbol"]), True),
                    "value": calc.r(s["qty"] * s["price"]) if s["qty"] and s["price"] else None, "of": calc.r(split["part"]["shares"] * w * 100),
                    "alsoIn": next(({"funds": calc.r(c["funds"]), "etfs": calc.r(c["etfs"]), "all": calc.r(c["all"]), "via": [fund_name.get(x, str(x)) for x in c["viaFunds"]] + c["viaEtfs"]}
@@ -533,13 +555,14 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                       "size": c.get("size"), "all": calc.r(c["all"], 3), "direct": calc.r(c["direct"], 3), "funds": calc.r(c["funds"], 3), "etfs": calc.r(c["etfs"], 3), "held": c["held"],
                       "via": [fund_name.get(x, str(x)) for x in c["viaFunds"]] + list(c["viaEtfs"]),
                       "score": None if c["abroad"] or not c["symbol"] else (scores.get(c["symbol"]) or {}).get("score"),
+                      "scoreStatus": None if c["abroad"] or not c["symbol"] else status_word((scores.get(c["symbol"]) or {}).get("status")),
                       "label": None if c["abroad"] or not c["symbol"] else calc.word_case((scores.get(c["symbol"]) or {}).get("label")),
                       "peer": calc.peer_word(peer_raw.get(c["symbol"] or ""), calc.direct_held(c)), **({"noQuantity": True} if c["onList"] and c["direct"] <= 0 else {})} for c in companies]
     changes = calc.changes_list(companies)
-    if body.mfPf in (None, "all") and body.etfPf in (None, "all"):   # task #277 (change 19): all accounts: keep the list for the "All my investments" alert
+    if keep and body.mfPf in (None, "all") and body.etfPf in (None, "all"):   # task #277 (change 19): all accounts: keep the list for the "All my investments" alert
         try:
             async with store.pool.acquire() as conn:
-                await conn.execute("INSERT INTO user_state (user_id, invest_list) VALUES ($1, $2::jsonb) ON CONFLICT (user_id) DO UPDATE SET invest_list = EXCLUDED.invest_list", ctx.user_id,
+                await conn.execute("INSERT INTO user_state (user_id, invest_list) VALUES ($1, $2::jsonb) ON CONFLICT (user_id) DO UPDATE SET invest_list = EXCLUDED.invest_list", user_id,
                                    jsonx.dumps({"at": datetime.now(timezone.utc).isoformat(), **changes}).decode())
         except Exception:   # the page never fails because the alert list could not be kept
             log.warning("myinvest: could not keep the What changed list", exc_info=True)
@@ -552,7 +575,7 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
         "counted": {"byValue": sum(split[k]["counted"] for k in calc.KINDS), "equal": sum(split[k]["of"] for k in split["missing"]),
                     "notCounted": len(split["noQuantity"]), "of": len(shares) + len(funds) + len(etfs)},
         "counts": {"shares": len(shares), "funds": len(funds), "etfs": len(etfs)}, "quantities": {"have": have, "of": len(shares) + len(funds) + len(etfs)},
-        "chg1y": calc.r(calc.weighted_mean([cards[k]["chg1y"] for k in calc.KINDS], [split["part"][k] for k in calc.KINDS])),
+        "chg1y": calc.r((calc.held_year if split["byValue"] else calc.weighted_mean)([cards[k]["chg1y"] for k in calc.KINDS], [split["part"][k] for k in calc.KINDS])),
         "cards": cards, "madeOf": made, "sectors": sectors, "sizes": sizes, "companies": out_companies, "filters": calc.filter_counts(companies), "changes": changes,
         "health": health, "risk": {**together, "kinds": kind_risk, "bench": bench_fig},
         "shares": out_shares, "funds": out_funds, "etfs": out_etfs,
@@ -563,7 +586,9 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                     "navsTo": max((f["navDate"] for f in funds if f.get("navDate")), default=None), "filesFrom": min(files, default=None), "filesTo": max(files, default=None)},
         "unknown": [s for s in symbols if s not in known], "gone": etf_gone, "disclaimer": DISCLAIMER,
     }
-    return Response(jsonx.dumps(body_out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    if raw is not None:
+        raw.update(shares=shares, funds=funds, etfs=etfs, prices=prices, bench=bench, facts=facts, classes=classes, companies=companies)
+    return body_out
 
 
 # task #616 (pack 01): the dashboard's Your money asks for each holding's change this week, this month and over a year (myinvest/periods.py); any signed-in

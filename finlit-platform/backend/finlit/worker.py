@@ -1671,6 +1671,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
+    p_pn = sub.add_parser("portfolio-notes", help="the portfolio pages' New for you as a notice, for members who chose when to be told (task #929)")
+    p_pn.add_argument("--warm", action="store_true", help="instead: work out the spread and risk answers of the saved lists of members seen lately, so the page opens at once")
+    p_pn.add_argument("--max-minutes", type=float, default=8.0, help="with --warm: no new list after this long")
     sub.add_parser("errors-mail", help="mail the team yesterday's errors list (server 5xx and browser errors by fingerprint; task #672)")
     p_q = sub.add_parser("refresh-quotes")
     p_q.add_argument("--max-minutes", type=float, default=QUOTES_BUDGET_S / 60, help="no new slice of companies after this long (the rest waits for the next run)")
@@ -1766,6 +1769,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rw.add_argument("--import", dest="import_files", nargs="+", metavar="FILE", help="rewritten sections (JSON: one object or a list) to audit and publish or hold")
     p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
     p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
+    p_rc = sub.add_parser("report-copies", help="mornings of the 1st to the 5th: each member's month-end copy of My investments report, once a month, with one bell row (task #957; finlit/myreport/copies.py)")
+    p_rc.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows, CEA's power generation, capacity and peak demand; UPI recorded as refused (tasks #826, #894; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi", "cea"), help="only this family (repeatable)")
     p_tp = sub.add_parser("trade-policy", help="nightly: official trade-policy notices: DGFT's notifications, public notices and trade notices, new ones kept with their links; CBIC recorded as not covered, never asked (task #884; finlit/tradepolicy/)")
@@ -2284,6 +2289,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from . import errortrack
             mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
             print(json.dumps(await errortrack.send_daily(store.redis, mailer, errortrack.mail_to(settings), settings.public_site_url)))
+            return 0
+        if args.cmd == "portfolio-notes":
+            if args.warm:
+                from .portfolio_pages import warm
+                print(await warm.run(store, settings, args.max_minutes))
+                return 0
+            from .auth.mailer import ConsoleMailer
+            from .portfolio_pages import tell
+            print(await tell.run(store, settings, ConsoleMailer(store.pool), settings.public_site_url))   # bell and browser notices only: no mail leaves here
+            from .push import dispatch as push_dispatch
+            print({"push": await push_dispatch.run(store, reminders=False)})
             return 0
         if args.cmd in ("check-screens", "send-digest"):
             from .auth.mailer import ConsoleMailer, ResendMailer
@@ -3158,6 +3174,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
+        if args.cmd == "report-copies":
+            from types import SimpleNamespace as _NS
+            from .mf import record_run
+            from .myreport import copies as report_copies
+            res = await report_copies.run(_NS(state=_NS(store=store, settings=settings)), max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0 if not res["failed"] or res["made"] else 1
         if args.cmd == "alt-data":
             from .altdata import job as alt_job
             from .mf import record_run

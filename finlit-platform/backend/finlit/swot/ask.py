@@ -27,7 +27,7 @@ DECLINE = ("I can't make that choice between your funds or stocks for you: it de
            "rather than advises.")
 PAGE = {"mf": ("/mf-portfolio", "Mutual fund portfolio"), "eq": ("/holdings", "Equity portfolio"), "combined": ("/my-investments", "All my investments")}
 LINKS = {"compare": ("/funds/compare", "Compare"), "overlap": ("/mf-portfolio", "Overlap"), "funds": ("/funds", "Mutual funds"), "sectors": ("/sectors", "Sector Pulse"),
-         "results": ("/results", "Results"), "mfportfolio": PAGE["mf"], "holdings": PAGE["eq"], "myinvestments": PAGE["combined"]}
+         "results": ("/results", "Results"), "mfportfolio": PAGE["mf"], "holdings": PAGE["eq"], "myinvestments": PAGE["combined"], "etfportfolio": ("/etf-portfolio", "ETF portfolio"), "etf": ("/etf-portfolio", "ETF portfolio")}
 
 
 MAX_Q = 600  # a question is short; the patterns never run on more than this
