@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Task #957: My investments report draws the server's answer as the approved design, for each kind of member, in every state. The answer is the server's own
 // for invented companies and amounts (__fixtures__/made.json).
+import { bookOf } from "../portfolioPages/books";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -217,9 +218,24 @@ describe("the words of the approved design", () => {
     expect(cell("under 12 months of NAV history (5 months)")).toEqual(["Too new", true]);
     expect(cell("Not scored: this scheme has stopped publishing NAVs.")).toEqual(["Not rated", true]);
   });
+  it("the Equity portfolio page books the same profit and holds the same buys as the report's server part", () => {
+    const d = JSON.parse(readFileSync(join(FRONTEND, "../backend/tests/data/myreport_same_book.json"), "utf8")), b = bookOf(d.rows, "eq", (k) => k);
+    expect(b.sales.filter((x) => x.sd >= d.since).reduce((a, x) => a + x.q * (x.p - (x.b as number)), 0)).toBeCloseTo(d.booked, 6);
+    const held = [...b.held].map(([k, h]) => [k, h.q as number, (h.q as number) * (h.b as number)] as const);
+    expect(Object.fromEntries(held.map(([k, q]) => [k, q]))).toEqual(d.left);
+    for (const [k, , paid] of held) expect(paid).toBeCloseTo(d.paid[k], 6);
+    expect(held.reduce((a, [k, q, paid]) => a + q * d.prices[k] - paid, 0)).toBeCloseTo(d.gain, 6);
+  });
   it("the ring prints the amount it is given, not one worked out from a rounded percentage", () => {
     const a = copy("all"); a.top.value = 10_000_000; a.full.mix = [{ key: "indian", label: "Indian shares", of: 64.46, v: 6_445_554 }, { key: "notLoaded", label: "File not loaded", of: 35.54, v: 3_554_446 }];
     const t = shown(a).text(); expect(t).toContain("64,45,554"); expect(t).toContain("35,54,446"); expect(t).not.toContain("64,46,000");
+  });
+  it("on a phone, the peer label of Combined and a buy of long ago have room", () => {
+    const table = (a: unknown) => shown(a as never, { full0: true }).root.querySelector("#s-own .tw.stk")!.classList.contains("cmb");
+    expect([table(copy("all")), table(plain("all")), table(plain("eq"))]).toEqual([false, true, false]);
+    const a = copy("all"), w = a.did.when[0]; a.did.when = [{ ...w, label: "Before January 2026" }, { ...w, label: "Jul to Dec 2026" }];
+    expect([...shown(a).root.querySelectorAll(".whn tbody tr:not(.tot) td:first-child")].map((t) => t.className)).toEqual(["bfr", "nw"]);
+    const css = readFileSync(join(FRONTEND, "src/myReport/report-site.css"), "utf8"); expect(css).toMatch(/\.whn td\.bfr \{ white-space: normal/); expect(css).toMatch(/\.tw\.cmb td \.pill \{ width: 62px !important/);
   });
   it("the report's sorted column keeps the approved weight", () => {
     const css = readFileSync(join(FRONTEND, "src/styles/finlit-premium.css"), "utf8").split("\n").filter((l) => /tbody > tr > :is\(td, th\):nth-child/.test(l));

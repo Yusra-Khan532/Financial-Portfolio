@@ -8,11 +8,11 @@ import pytest
 from finlit.jobs.freshness import judge_report_copies
 from finlit.jobs.registry import build_jobs
 from finlit.myreport import build, copies
-from test_auth import app, login, new_client, signed_in  # noqa: F401
+from test_auth import PW, app, login, new_client, signed_in  # noqa: F401
 from test_etfportfolio_api import etf_data  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
 from test_mfportfolio_api import BASE, add, schemes  # noqa: F401
-from test_myreport_957_api import DAY, IST, ROWS, TODAY, line, market, member  # noqa: F401
+from test_myreport_957_api import CO, DAY, IST, PX, ROWS, TODAY, line, market, member  # noqa: F401
 
 pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("schemes", "etf_data", "market")]
 URL = "/api/me/report"
@@ -260,3 +260,28 @@ def test_a_copy_of_the_first_shape_can_still_be_read():
 
 def test_the_price_day_of_a_copy_is_the_months_own():
     assert copies.month_end(date(2027, 1, 1)) == date(2027, 1, 31)               # a Sunday: the closes are of 29 January (price_day upto)
+
+
+async def test_closing_the_account_removes_its_copies_and_no_others(app):  # noqa: F811
+    c, uid = await member(app, "gone@example.com")
+    _c2, uid2 = await member(app, "stays@example.com")
+    for u in (uid, uid2):
+        await copies.make(app, u, "gold", MONTH)
+    assert (await c.request("DELETE", "/api/me", json={"password": PW})).status_code == 200
+    async with app.state.store.pool.acquire() as conn:
+        assert [str(r["user_id"]) for r in await conn.fetch("SELECT user_id FROM report_copies")] == [uid2]
+
+
+async def test_after_the_close_every_value_is_the_one_all_my_investments_shows(app):  # noqa: F811
+    c, _uid = await member(app, "same@example.com")
+    async with app.state.store.pool.acquire() as conn:
+        for f in ("352_portfolio_pages_929.sql",):
+            await conn.execute((Path(build.__file__).parent.parent / "migrations" / f).read_text())
+        for s in CO:                                                       # the evening: the quote the portfolio pages read stands at the official close
+            q = {"quote": {"price": PX[s][-1], "changePct": 0.1, "asOf": f"{DAY.isoformat()}T15:30:00+05:30"}}
+            await conn.execute("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1,'consolidated','summary',$2,'x',now()) ON CONFLICT (symbol, statement, section) DO UPDATE SET body = EXCLUDED.body", s, json.dumps(q))
+    a, page = (await c.get(URL)).json(), (await c.get("/api/me/portfolio-pages/all")).json()["parts"]["all"]
+    mine = {(r["k"], str(r.get("s") or r.get("c"))): r["v"] for r in a["all"]["rows"] if r["v"] is not None}
+    theirs = {(k, str(x.get("symbol") or x.get("code"))): x["value"] for k, L in (("Share", page["shares"]), ("ETF", page["etfs"]), ("Fund", page["funds"])) for x in L if x["value"] is not None}
+    assert len(mine) >= 8 and mine == pytest.approx(theirs, abs=0.01)
+    assert a["top"]["value"] == pytest.approx(sum(theirs.values()), abs=0.05)

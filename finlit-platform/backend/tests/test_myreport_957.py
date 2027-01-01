@@ -257,3 +257,14 @@ def test_the_industries_stay_for_every_plan_with_shares():
     a = {"prism": True, "view": "eq", "month": {"industries": [{"n": "Pumps"}]}, "strong": {"prism": {}, "line": "x", "linePlain": "y"}, "all": {"rows": [{"n": "A", "pr": 70, "st": 1}]}}
     b = build.cut(a, False)
     assert b["month"]["industries"] == [{"n": "Pumps"}] and b["strong"] == {"line": "y"} and b["all"]["rows"] == [{"n": "A"}]
+
+
+def test_the_book_is_the_one_the_equity_portfolio_page_shows():
+    """One invented list with the figures worked out by hand; the website's test reads the same file (myReport957.test.tsx)."""
+    import json
+    from pathlib import Path
+    d = json.loads((Path(__file__).parent / "data" / "myreport_same_book.json").read_text())
+    lots, sales = ag.walk(d["rows"])
+    assert ag.booked(sales, D(d["since"]))["total"] == pytest.approx(d["booked"])
+    assert {k: sum(x["qty"] for x in v) for k, v in lots.items() if v} == d["left"]
+    assert {k: sum(x["qty"] * x["price"] for x in v) for k, v in lots.items() if v} == pytest.approx(d["paid"])
