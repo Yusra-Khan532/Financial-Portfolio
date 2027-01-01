@@ -1,0 +1,29 @@
+/* Task #751 E3: the tone scale card at the top of News & filings (ToneScale751.tsx), in the page's own colours and sizes (news-filings-752.css).
+   Every class starts with nfts- and every rule is scoped to the page. Four columns on a wide screen, two by two, then one under the other. */
+#content.nf752 .card.nfts { padding: 14px 20px !important; }
+#content.nf752 .card.nfts.is-folded { padding: 2px 20px !important; }
+#content.nf752 .nfts-head { display: flex; align-items: center; justify-content: space-between !important; gap: 12px; min-height: 40px; }
+#content.nf752 .nfts-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.9fr); gap: 12px 24px; padding: 6px 0 12px !important; }
+#content.nf752 .nfts-row { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 8px; align-content: start; }
+#content.nf752 .nfts-meter { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; align-self: center; }
+#content.nf752 .nfts-meter i { width: 4px; height: 60%; background: var(--line); }
+#content.nf752 .nfts-meter i:nth-child(2) { height: 80%; }
+#content.nf752 .nfts-meter i:nth-child(3) { height: 100%; }
+#content.nf752 .nfts-meter i.is-lit { background: var(--nfts-c); }
+#content.nf752 .nfts-row.is-neg { --nfts-c: var(--neg); }
+#content.nf752 .nfts-row.is-neu { --nfts-c: var(--tx2); }
+#content.nf752 .nfts-row.is-pos { --nfts-c: var(--pos); }
+#content.nf752 .nfts-row.is-none { --nfts-c: var(--tx3); }
+#content.nf752 .nfts-name { font-size: var(--ui-fs-nf-12-5) !important; font-weight: 600; color: var(--nfts-c); }
+#content.nf752 .nfts-desc { grid-column: 2; font-size: var(--ui-fs-nf-12) !important; line-height: 1.5 !important; color: var(--tx2); }
+#content.nf752 .nfts-foot { margin: 0; padding: 10px 0 0 !important; border-top: 1px solid var(--line); font-size: var(--ui-fs-nf-12) !important; line-height: 1.6 !important; color: var(--tx3); }
+#content.nf752 .nfts-more { display: block; margin-top: 4px; }
+#content.nf752 .nfts-act { border: 0; background: none; cursor: pointer; padding: 6px 2px !important; font-family: inherit; font-size: var(--ui-fs-nf-12-5) !important; font-weight: 600; color: var(--ui-t751-show); white-space: nowrap; }
+#content.nf752 .nfts-act:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+@media (max-width: 1100px) { #content.nf752 .nfts-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  #content.nf752 .card.nfts { padding: 10px 14px !important; }
+  #content.nf752 .card.nfts.is-folded { padding: 2px 14px !important; }
+  #content.nf752 .nfts-rows { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #content.nf752 .nfts-head .nfts-act { min-height: 44px; min-width: 44px; }
+}
