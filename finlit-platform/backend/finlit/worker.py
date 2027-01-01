@@ -1750,6 +1750,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_ig.add_argument("--nse-limit", type=int, default=40, help="listed mainboard issues whose NSE book is asked for in this run")
     p_ig.add_argument("--max-minutes", type=float, default=8.0, help="start no new page or NSE request after this many minutes")
     p_ig.add_argument("--pause", type=float, default=2.0, help="seconds between two requests to the same site")
+    p_id = sub.add_parser("refresh-ipo-docs", help="each IPO's offer documents (DRHP, RHP, prospectus) as links: new ones found, every one checked at its source (task #927; finlit/ipodocs/)")
+    p_id.add_argument("--limit", type=int, default=200, help="links checked in this run")
+    p_id.add_argument("--hunts", type=int, default=6, help="issues without a document whose company's and lead managers' websites are looked through in this run")
+    p_id.add_argument("--max-minutes", type=float, default=10.0, help="start no new check after this many minutes; the next run continues")
+    p_id.add_argument("--not-public", type=int, default=None, metavar="IPO", help="by hand: this IPO's draft was filed confidentially and is not public yet (its button then says so)")
     p_rm = sub.add_parser("rebuild-metrics", help="recompute every screener filter value from stored snapshots (no provider calls)")
     p_rm.add_argument("--only-missing", action="store_true")
     sub.add_parser("refresh-indices", help="download NIFTY index constituent lists for the screener")
@@ -3847,6 +3852,18 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(res)
                 if res["status"] != "ok":                  # pages that give nothing are a fault to look at, never a quiet "ok" (task #931)
                     return PARTIAL_EXIT if res["status"] == "partial" else 1
+            elif args.cmd == "refresh-ipo-docs":
+                from .ipodocs import job as ipo_docs_job
+                from .jobs.reasons import PARTIAL_EXIT
+                from .mf import record_run
+                if args.not_public:
+                    print("marked" if await ipo_docs_job.mark_not_public(store, args.not_public) else "no IPO with that number")
+                    return 0
+                res = await ipo_docs_job.run(store, limit=args.limit, max_minutes=args.max_minutes, hunts=args.hunts)
+                await record_run(store, args.cmd, res)
+                print(res)
+                if res["status"] == "partial":             # SEBI's lists did not answer; the checks of the links held went on
+                    return PARTIAL_EXIT
             elif args.cmd == "refresh-calendars":
                 from .calendars import refresh_calendars
                 rep: dict = {}

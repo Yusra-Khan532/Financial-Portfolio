@@ -609,6 +609,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("ipo-gmp", ("refresh-ipo-gmp", "--limit", "300", "--nse-limit", "80", "--pause", "1", "--max-minutes", "10"), priority=3, max_runtime_min=14, weight_mb=170, honours_pause=False,
             stall_min=12, interval_min=30, sla=Sla("none"),     # round the clock, every 30 min: the first fill of ~1,400 issues takes hours, not days; later runs read only new and unlisted issues
             what="Every IPO's record and GMP from InvestorGain's IPO page, one page at a time, then NSE's subscription by category of listed mainboard issues (IPO calendar, all-IPOs table, IPO report)"),
+        # task #927: the offer documents. A new link is checked before its button shows; an open or upcoming issue's every day, the others every 45 days.
+        # Hourly so the first fill (about 4,800 links, 3,000 of them on the exchanges' sites) takes days, not months; once it is done a run with nothing due asks the database and ends.
+        Job("ipo-docs", ("refresh-ipo-docs", "--limit", "600", "--hunts", "6", "--max-minutes", "10"), priority=4, max_runtime_min=14, weight_mb=170,
+            stall_min=12, interval_min=60, sla=Sla("none"), resumable=True,
+            what="Each IPO's offer documents (DRHP, RHP, prospectus) as links: from our IPO data, SEBI's lists, the company's and the lead managers' websites; each opened at its "
+                 "source and kept only when its first page names the company. Links only, never the PDF (the Read DRHP button and /ipo/<id>/drhp)"),
         Job("ipo-prices", ("refresh-ipo-prices", "--max-dates", "250", "--max-minutes", "10"), priority=3, max_runtime_min=14, weight_mb=120, honours_pause=False,
             stall_min=12, interval_min=30, sla=Sla("none"),
             what="Each listed IPO's listing-day open, high, low and close, and its latest close, from the NSE and BSE daily price files (all-IPOs table, IPO report)"),

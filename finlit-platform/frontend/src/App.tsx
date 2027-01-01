@@ -94,6 +94,7 @@ const IpoPage = lazy(() => import("./pages/Ipo").then((m) => ({ default: m.IpoPa
 const BlockBulkDealsPage = lazy(() => import("./pages/BlockBulkDeals").then((m) => ({ default: m.BlockBulkDealsPage })));   // task #751 E1: the deals' Markets page
 const DealsRedirect = lazy(() => import("./pages/Deals").then((m) => ({ default: m.DealsRedirect })));   // /deals -> /markets/block-bulk-deals (tasks #727, #751)
 const IpoAllRedirect = lazy(() => import("./pages/IpoHistory").then((m) => ({ default: m.IpoAllRedirect })));   // task #329: /ipo/all -> /ipo?view=all
+const IpoDocumentPage = lazy(() => import("./pages/IpoDocument"));   // task #927
 const IpoReportPage = lazy(() => import("./pages/IpoReport").then((m) => ({ default: m.IpoReportPage })));
 const StatusPage = lazy(() => import("./pages/Status").then((m) => ({ default: m.StatusPage })));
 const ConcallMonitorPage = lazy(() => import("./pages/ConcallMonitor").then((m) => ({ default: m.ConcallMonitorPage })));
@@ -236,6 +237,7 @@ export default function App() {
             <Route path="ipo/all" element={<IpoAllRedirect />} />
             <Route path="deals" element={<DealsRedirect />} />
             <Route path="ipo/year/:year" element={<IpoYearPage />} />{/* task #921: a year of IPOs */}
+            <Route path="ipo/:id/drhp" element={<IpoDocumentPage />} />{/* task #927: the offer document, read on our own page */}
             <Route path="ipo/:id" element={<IpoReportPage />} />
             <Route path="status" element={<StatusPage />} />
             <Route path="concalls" element={<ConcallMonitorPage />} />

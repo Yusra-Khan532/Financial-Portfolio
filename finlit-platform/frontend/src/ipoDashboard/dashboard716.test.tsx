@@ -12,6 +12,8 @@ import type { Ipo } from "../lib/ipo";
 const st = vi.hoisted(() => ({ data: [] as unknown[], loading: false, error: false }));
 const HIST = vi.hoisted(() => ({ items: [] as unknown[], asOf: "2026-12-14", updatedAt: null, note: "",
   sources: { issue: { name: "InvestorGain", url: "https://www.investorgain.com/", what: "" }, nse: { name: "NSE", url: null, what: "" }, prices: { name: "NSE", url: null, what: "" } } }));
+// task #927: no offer document is held in these tests (the button has its own: components/ipo/ReadDrhp.test.tsx)
+vi.mock("../lib/ipoDocs", async (orig) => ({ ...(await orig<typeof import("../lib/ipoDocs")>()), useIpoDocIndex: () => ({ data: { docs: {}, notPublic: [] }, isError: false }) }));
 vi.mock("../lib/deals", async (orig) => ({ ...(await orig<typeof import("../lib/deals")>()), useIpoDeals: () => ({ data: undefined, isLoading: true, isError: false }) }));
 vi.mock("../lib/ipo", async (orig) => ({ ...(await orig<typeof import("../lib/ipo")>()), useIpos: () => ({ data: st.loading ? undefined : st.data, isLoading: st.loading, isError: st.error, refetch: () => undefined }),
   useGmpRecord: () => ({ data: undefined, isLoading: false, isError: false }) }));
@@ -170,7 +172,7 @@ describe("quick filters, watchlist and compare", () => {
     fireEvent.click(screen.getByRole("button", { name: "Compare: Govindah Nutrition" }));
     fireEvent.click(within(tray).getByRole("button", { name: "Compare side by side" }));
     const dlg = screen.getByRole("dialog", { name: "Compare IPO" });
-    expect([...dlg.querySelectorAll("tbody th")].map((t) => t.textContent)).toEqual(["Status", "Board · exchange", "Price band", "Minimum amount", "Lot size", "Issue size", "Dates", "Subscribed", "GMP (unofficial)", "Sector"]);
+    expect([...dlg.querySelectorAll("tbody th")].map((t) => t.textContent)).toEqual(["Status", "Board · exchange", "Price band", "Minimum amount", "Lot size", "Issue size", "Dates", "Subscribed", "GMP (unofficial)", "Sector", "Offer document"]);
     expect([...dlg.querySelectorAll("td.is-best")].map((t) => t.textContent)).toEqual(["₹14,986", "1.28x"]);
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -228,7 +230,7 @@ describe("the Listed tab (pack: Listed tab)", () => {
     expect(document.querySelector(".ipd-chart__s")!.textContent).toBe("1 listed above issue price · 1 flat · 1 below · average +13.4%");
     expect(document.querySelectorAll(".ipd-lb")).toHaveLength(3);
     const heads = [...document.querySelectorAll(".ipd-t thead th")].map((t) => t.textContent);
-    expect(heads).toEqual(["Company", "Listed ↓", "Issue price", "Listing price", "Listing gain", "GMP said", "Subscribed", "Issue size"]);
+    expect(heads).toEqual(["Company", "Listed ↓", "Issue price", "Listing price", "Listing gain", "GMP said", "Subscribed", "Issue size", "Offer document"]);
     const names = () => [...document.querySelectorAll(".ipd-t tbody .ipd-nm__n")].map((e) => e.textContent);
     expect(names()).toEqual(["Cloud Interiors", "Yogiraj Powertech", "Encube Ethicals"]);
     fireEvent.click(screen.getByRole("button", { name: /^Listing gain/ }));
