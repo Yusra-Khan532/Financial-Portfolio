@@ -20,10 +20,21 @@ DISCLAIMER = ("Estimates from the company's own reported history, with ranges fr
               "Not a prediction or advice.")
 NO_CALIBRATION = "The range appears after tonight's accuracy test has run."
 NOT_POSITIVE = "No range for an estimate of zero or below: the range comes from past percentage misses, which need a figure above zero."
-LOSS_FLAT = ("The latest year was a loss, so the estimate holds the loss flat. No range: the range comes from past percentage misses, "
-             "which need a figure above zero.")
 NOT_CHECKED = "This range could not yet be checked on later results (too few later reports)."
-TOO_WIDE = "Past estimates this far ahead missed by too much for a useful range."
+# Task #961, fix 11 (1 Jan 2027): say how unsure an estimate is before saying the estimate. Three rules, on the server, so no page can skip one:
+#   1. a stand-in (the latest year held flat because revenue x margin could not be used) is not a forecast: it is not sent (NOT_STEADY);
+#   2. an estimate goes with the company's own past error, measured on years it had not seen (past_error); with none, it is not sent (NO_PAST_ERROR);
+#   3. an estimate goes with its range: a year without one has no middle figure either (`value` None, `rangeReason` says why).
+# RANGE_LIMIT is the founders' limit on the range's width, (high - low) / middle for the last forecast year. It is not chosen yet (decision G: "show range
+# and past error first; hide nothing yet"), so None: every range is shown, however wide, and a very wide one is called that (A.too_wide, WIDE).
+RANGE_LIMIT: Optional[float] = None
+NOT_STEADY = "Not enough steady history to forecast this."
+TOO_WIDE = "The range is too wide to be useful, so we do not show a forecast."
+WIDE = "A very wide range: its top is more than {n:g} times its bottom, so the middle figure says little."
+NO_PAST_ERROR = "No past {one} could be tested for this company, so how far this forecast misses is not known and it is not shown."
+ESTIMATE_LINE = "An estimate from past figures, not advice."
+PAST_ERROR = "Over the last {n} {many}, this forecast missed by {x}% on average."
+PAST_ERROR_ONE = "In the one past {one} that could be tested, this forecast missed by {x}%."
 SPREAD_OWN = ("Ranges marked 'scaled' are sized to how much this company's {what} has moved: its yearly changes have a spread (standard deviation) of "
               "about {own}%, against {typical}% for the typical company.")
 SPREAD_FLOOR = ("Ranges marked 'scaled' are sized to how much this company's {what} has moved: its yearly changes have a spread of about {own}%; "
@@ -46,7 +57,6 @@ PROFIT_NOTE = (PROFIT_HOW + " In past tests on {n} companies, one year ahead, it
 PROFIT_NOTE_NO_BEATS = PROFIT_HOW + " In past tests on {n} companies, the range shows how far such estimates missed."
 PROFIT_NOTE_NO_TABLE = (PROFIT_HOW + " The nightly accuracy test compares it with holding the latest year's profit flat; until it has run on this "
                         "estimate, no accuracy figures are shown. " + NO_CALIBRATION).format(y=M.MARGIN_YEARS)
-PROFIT_HELD = "For this company the estimate holds the latest year's profit flat, because {why} "
 LENDER_NOTE = "For a bank or lender, revenue here is its total income (interest and other income), as on the Outlook page."
 LENDER_MARGIN = (" For a bank or lender, revenue is its total income (interest and other income), so the margin is net profit as a share of total "
                  "income, the same figure its revenue estimate is made of.")
@@ -59,7 +69,6 @@ EPS_UNIT = "Rs per share"
 EPS_BASIS = "diluted EPS as reported; estimates: net profit without one-off items, divided by the latest diluted share count"
 EPS_NOTE = ("EPS estimates are the net profit estimate (without one-off items) divided by {p}'s diluted share count ({sh} crore shares), held for "
             "every year ahead. The range is the tested net profit range divided the same way; a change in the share count is not in it.")
-EPS_FLAT = " Net profit is held flat, so EPS is too."
 EPS_NO_SHARES = "The latest year's diluted share count ({p}) is not stored, so the profit estimate cannot be turned into EPS."
 EPS_NO_PROFIT = "No EPS estimate, because there is no net profit estimate: {why}"
 EPS_QUARTERLY = "EPS is estimated by year only: quarterly EPS is not shown on this page."
@@ -177,7 +186,8 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
     model = A.SHOWN[(kind, freq)]
     out: dict = {"available": False, "reason": None, "model": model, "modelLabel": A.LABEL[model], "method": None,
                  "basis": (s.source if s else None), "unit": UNIT, "history": [], "points": [], "rangeLevel": A.TARGET_LEVEL, "rangeWindow": None,
-                 "spread": None, "accuracy": [], "note": None, "heldFlat": None}
+                 "spread": None, "accuracy": [], "note": None, "heldFlat": None,
+                 "pastError": None, "rangeWidth": None, "follows": "revenue" if kind == "profit" and freq == "annual" else None}
     if s is not None:
         out["history"] = [{"period": p, "value": _r2(v)} for p, v in zip(s.labels, s.values)][-HISTORY[freq]:]
     if kind == "revenue" and lender:
@@ -189,7 +199,7 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
     if vals is None:
         if kind == "revenue" and lender and s is not None and s.values and not any(v is not None for v in s.values):
             why = "For a bank or lender, revenue here is its total income; it is not stored for this company, so no estimate is shown."
-        out["reason"] = why
+        out["reason"] = f"{NOT_STEADY} {why}" if s is not None and s.values and s.values[-1] is not None else why
         return out
     H = BT.MAX_H[freq]
     st = BT.run_starts(freq, s)[-1]   # type: ignore[arg-type]
@@ -198,13 +208,18 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
     if not fc.ok or fc.values is None:
         out["reason"] = fc.reason or "The model gave no estimate for this company."
         return out
-    out["available"] = True
-    flat = by_margin and fc.model == "naive"            # revenue x margin could not be used: the latest year held flat, and why
-    out["method"] = METHOD_THETA if model == "theta_nsa" else fc.method
-    if flat:
+    if by_margin and fc.model == "naive":               # revenue x margin could not be used: holding the latest year flat is a stand-in, not a forecast
         out["heldFlat"] = fc.method[len(M.REV_MARGIN_FLAT):]
-        out["note"] = PROFIT_HELD.format(why=out["heldFlat"]) + out["note"]
-    elif by_margin and lender:
+        out["reason"] = f"{NOT_STEADY} {_cap(out['heldFlat'])}"
+        out["note"] = None
+        return out
+    one, many = WORD[freq]
+    out["pastError"] = past_error(kind, freq, vals, s.labels[st:], revenue, st)   # type: ignore[union-attr]
+    if out["pastError"] is None:
+        out["reason"] = NO_PAST_ERROR.format(one=one)
+        return out
+    out["method"] = METHOD_THETA if model == "theta_nsa" else fc.method
+    if by_margin and lender:
         out["method"] += LENDER_MARGIN
     labels = next_labels(s.labels[-1], H) if freq == "annual" else next_quarters(s.ends[-1], s.labels[-1], H)   # type: ignore[union-attr]
     rows = [A.pick(table, kind, freq, h, size) for h in range(1, H + 1)]
@@ -212,20 +227,17 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
     scaled = [r for r in rows if r is not None and r.method == A.SCALED]
     if scaled:
         out["spread"] = spread_info(kind, own, scaled[0])
-    wide = False
     measured = any(k[0] == kind and k[1] == freq for k in table)   # this model's rows (a model changed today has none until tonight's test)
     for h, (lab, est, row) in enumerate(zip(labels, fc.values, rows), start=1):
         enough = row is not None and (row.n >= A.MIN_ROWS or row.scaled_from is not None)   # a measured row needs MIN_ROWS misses even pooled
         sd = A.spread(own, row.spread_floor, row.spread_typical) if row is not None else None
         rg = A.band(row, est, sd) if enough else None
         reason = None
-        if A.too_wide(rg) or (wide and rg is not None):  # top more than MAX_WIDTH times the bottom (lead review, 13 Dec 2026), and every
-            rg, reason, wide = None, TOO_WIDE, True      # later horizon after one too wide: a range does not come back further ahead
-        elif rg is None:
+        if rg is None:
             if not measured:
                 reason = NO_CALIBRATION
             elif not est > 0:
-                reason = LOSS_FLAT if flat and vals[-1] <= 0 else NOT_POSITIVE
+                reason = NOT_POSITIVE
             elif row is None:
                 reason = "No past tests for this horizon yet, so no measured range."
             else:
@@ -234,18 +246,73 @@ def block(kind: str, freq: str, s: Optional[BT.Series], size: Optional[str], tab
             reason = scaled_reason(row)
         elif row is not None and not row.range_checked:
             reason = NOT_CHECKED
+        wide = A.too_wide(rg)
+        if wide:
+            reason = " ".join(x for x in (WIDE.format(n=A.MAX_WIDTH), reason) if x)
         lo_pct, hi_pct = A.QUANTILES[row.level] if row is not None else (None, None)
-        out["points"].append({"period": lab, "h": h, "value": _r2(est), "lo": _r2(rg[0]) if rg else None, "hi": _r2(rg[1]) if rg else None,
+        out["points"].append({"period": lab, "h": h, "value": _r2(est) if rg else None, "lo": _r2(rg[0]) if rg else None, "hi": _r2(rg[1]) if rg else None,
                               "percentiles": [round(lo_pct * 100, 1), round(hi_pct * 100, 1)] if rg and lo_pct is not None else None,
                               "rangeMethod": row.method if rg and row is not None else None,
-                              "rangeChecked": bool(rg and row is not None and row.range_checked), "rangeReason": reason})
+                              "rangeChecked": bool(rg and row is not None and row.range_checked), "rangeWide": wide, "rangeReason": reason})
+    out["rangeWidth"] = range_width(out["points"])
+    shown = [p for p in out["points"] if p["value"] is not None]
+    if not shown or (RANGE_LIMIT is not None and (out["rangeWidth"] is None or out["rangeWidth"] > RANGE_LIMIT)):
+        out["reason"] = out["points"][0]["rangeReason"] if not shown else TOO_WIDE
+        out["points"] = []
+        return out
+    out["available"] = True
     out["accuracy"] = _accuracy(rows, list(range(1, H + 1)), model == "naive")
     if freq == "annual":
         out["methods"] = methods(kind, vals, H, fc if by_margin else None)
+        for m in out["methods"]:     # a year whose estimate is not shown has no figure from a single method either
+            m["values"] = [v if p["value"] is not None else None for v, p in zip(m["values"], out["points"])] if m["values"] else None
         out["check"] = self_check(kind, vals, s.labels[st:], revenue, st)   # type: ignore[union-attr]
     w = next((window(r) for r in rows if r is not None and r.window_from), None)
     out["rangeWindow"] = {"from": w["from"], "to": w["to"], "text": f"Ranges come from how estimates missed in {w['from']} to {w['to']} results."} if w else None
     return out
+
+
+def _cap(t: str) -> str:
+    return t[:1].upper() + t[1:]
+
+
+def range_width(points: List[dict]) -> Optional[float]:
+    """How wide the range is: (high - low) / middle for the last forecast period (task #961, fix 11). None when that period has no range."""
+    p = points[-1] if points else None
+    if p is None or p["lo"] is None or p["hi"] is None or not p["value"]:
+        return None
+    return _r4((p["hi"] - p["lo"]) / p["value"])
+
+
+def _estimate_before(kind: str, freq: str, vals: List[float], cut: int, revenue: Optional[BT.Series], start: int) -> M.Forecast:
+    """The shown model's estimate of period `cut`, made from the periods before it only. A stand-in (the year before held flat) is refused: it is not
+    the forecast the page shows."""
+    rw = BT.revenue_window(revenue, start, start + cut - 1) if kind == "profit" and freq == "annual" else None
+    f = A.estimate(kind, freq, vals[:cut], 1, rw)
+    if kind == "profit" and freq == "annual" and f.ok and f.model == "naive":
+        return M.Forecast(f.model, None, f"{NOT_STEADY} {_cap(f.method[len(M.REV_MARGIN_FLAT):])}")
+    return f
+
+
+def past_error(kind: str, freq: str, vals: List[float], labels: List[str], revenue: Optional[BT.Series] = None, start: int = 0) -> Optional[dict]:
+    """This company's own past error (task #961, fix 11): every past period of the latest unbroken run that has enough periods before it is estimated
+    from those only, one period ahead, and compared with what was reported. The average of the misses, and each of them, so the figure can be worked
+    out again. Periods reported at zero or a loss have no percentage miss and are left out. None when no period could be tested."""
+    rows = []
+    for cut in range(BT.MIN_TRAIN[freq], len(vals)):
+        act = vals[cut]
+        f = _estimate_before(kind, freq, vals, cut, revenue, start)
+        est = f.values[0] if f.ok and f.values else None
+        if est is None or not act > 0:
+            continue
+        rows.append({"period": labels[cut], "estimate": _r2(est), "reported": _r2(act), "missPct": _r2((est - act) / act * 100)})
+    if not rows:
+        return None
+    avg = round(sum(abs(r["missPct"]) for r in rows) / len(rows), 1)
+    one, many = WORD[freq]
+    x = f"{avg:,.1f}".removesuffix(".0")
+    text = PAST_ERROR.format(n=len(rows), many=many, x=x) if len(rows) > 1 else PAST_ERROR_ONE.format(one=one, x=x)
+    return {"periods": len(rows), "from": rows[0]["period"], "to": rows[-1]["period"], "avgMissPct": avg, "text": text, "rows": rows}
 
 
 def methods(kind: str, vals: List[float], H: int, shown_fc: Optional[M.Forecast] = None) -> List[dict]:
@@ -280,8 +347,7 @@ def self_check(kind: str, vals: List[float], labels: List[str], revenue: Optiona
             out.append({"period": labels[cut], "estimate": None, "reported": _r2(act), "missPct": None,
                         "reason": f"Needs at least {BT.MIN_TRAIN['annual']} years reported before {labels[cut]} to estimate it from them."})
             continue
-        rw = BT.revenue_window(revenue, start, start + cut - 1) if kind == "profit" else None
-        f = A.estimate(kind, "annual", vals[:cut], 1, rw)
+        f = _estimate_before(kind, "annual", vals, cut, revenue, start)
         est = f.values[0] if f.ok and f.values else None
         miss = (est - act) / act * 100 if est is not None and act > 0 else None
         why = None if est is not None else (f.reason or "The model gave no estimate.")
@@ -314,7 +380,8 @@ def eps_block(fin: dict, profit: dict) -> dict:
     history = [{"period": p, "value": _r2(at(eps, i)), "shares": _r2(at(shares, i)), "netProfit": _r2(at(np_, i))} for i, p in enumerate(periods)]
     out: dict = {"available": False, "reason": None, "model": profit.get("model"), "modelLabel": profit.get("modelLabel"), "method": None,
                  "basis": EPS_BASIS, "unit": EPS_UNIT, "history": history[-HISTORY["annual"]:], "points": [], "rangeLevel": profit.get("rangeLevel"),
-                 "rangeWindow": profit.get("rangeWindow"), "spread": None, "accuracy": [], "note": None, "shares": None, "methods": [], "latest": None}
+                 "rangeWindow": profit.get("rangeWindow"), "spread": None, "accuracy": [], "note": None, "shares": None, "methods": [], "latest": None,
+                 "pastError": profit.get("pastError"), "rangeWidth": profit.get("rangeWidth"), "follows": "profit"}
     last = history[-1] if history else None
     if last:
         sh = last["shares"]
@@ -332,7 +399,7 @@ def eps_block(fin: dict, profit: dict) -> dict:
     per = lambda v: None if v is None else _r2(v / sh)   # noqa: E731
     out.update(available=True, shares={"period": period, "value": sh},
                method=f"Net profit: {profit.get('method') or 'the estimate shown'} EPS: that estimate divided by {period}'s diluted share count.",
-               note=EPS_NOTE.format(p=period, sh=f"{sh:,.2f}") + (EPS_FLAT if profit.get("heldFlat") else ""),
+               note=EPS_NOTE.format(p=period, sh=f"{sh:,.2f}"),
                accuracy=profit.get("accuracy") or [])
     out["points"] = [{**p, "value": per(p["value"]), "lo": per(p["lo"]), "hi": per(p["hi"])} for p in profit.get("points") or []]
     out["methods"] = [{**m, "values": [per(v) for v in m["values"]] if m.get("values") else None} for m in profit.get("methods") or []]
@@ -363,4 +430,5 @@ def build_response(symbol: str, statement: str, sections: Dict[str, Optional[dic
                 "quarterly": {"available": False, "reason": EPS_QUARTERLY, "unit": EPS_UNIT, "history": [], "points": []}},
         "fyEndMonth": fy_end_month(sections.get("financials") or {}),
         "disclaimer": DISCLAIMER,
+        "estimateLine": ESTIMATE_LINE,
     }

@@ -177,7 +177,7 @@
 /* an assumption's name is the /funds sheet's field name (filterbar656.css .fb-sset legend): 13/600 in the text colour */
 .fcs .fcs-fl-l { font-size: var(--fs-13); font-weight: 600; color: var(--fcs-tx); }
 /* a select is the /funds drop-down: s1, the control line, 12px corners, 13/600, the action green on hover and focus */
-.fcs .fcs-sel { height: 38px; border-radius: var(--r-ctl); border: 1px solid var(--fcs-line2); background-color: var(--fcs-panel); color: var(--fcs-tx); font: inherit; font-size: var(--fs-13) !important; font-weight: 600; padding: 0 32px 0 12px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--fcs-t); max-width: 100%;
+.fcs .fcs-sel { height: 38px; border-radius: var(--r-ctl); border: 1px solid var(--fcs-line2); background-color: var(--fcs-panel); color: var(--fcs-tx); font: inherit; font-size: var(--fs-13); font-weight: 600; padding: 0 32px 0 12px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--fcs-t); max-width: 100%;
   background-image: linear-gradient(45deg, transparent 50%, var(--fcs-tx2) 50%), linear-gradient(135deg, var(--fcs-tx2) 50%, transparent 50%); background-position: calc(100% - 16px) 16px, calc(100% - 11px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
 .fcs .fcs-sel:hover { border-color: var(--fcs-acc); }
 .fcs .fcs-sel:focus { border-color: var(--fcs-acc); outline: none; }
@@ -343,10 +343,10 @@
 .fcs .fcs-t { width: 100%; border-collapse: separate; border-spacing: 0; overflow: clip; }
 /* task #734: the tables are the /funds table: the header row s3 at 12/600 in the text colour, figures 13px, a row's hover the /funds gold tint */
 .fcs .fcs-t th { height: 38px; background: var(--fcs-thead); font-size: var(--fs-12); font-weight: 600; letter-spacing: .02em; color: var(--fcs-tx); text-align: right; padding: 0 16px; border-bottom: 1px solid var(--fcs-line); white-space: nowrap; }
-/* the site's tables centre every cell (finlit-premium.css, with !important) and keep the first column in view when a table scrolls sideways: the
+/* the site's tables centre every cell (finlit-premium.css, with) and keep the first column in view when a table scrolls sideways: the
    pack's alignment wins here, and the first column stays in view on the card's own colour */
-.fcs .fcs-t th, .fcs .fcs-t td { text-align: right !important; }
-.fcs .fcs-t th:first-child, .fcs .fcs-t td:first-child { text-align: left !important; position: sticky; left: 0; z-index: 1; }
+.fcs .fcs-t th, .fcs .fcs-t td { text-align: right; }
+.fcs .fcs-t th:first-child, .fcs .fcs-t td:first-child { text-align: left; position: sticky; left: 0; z-index: 1; }
 .fcs .fcs-t td { background: var(--fcs-panel); }
 .fcs .fcs-t td { height: 48px; padding: 0 16px; border-bottom: 1px solid var(--fcs-line); font-size: var(--fs-13); text-align: right; white-space: nowrap; transition: background var(--fcs-t); }
 .fcs .fcs-t tbody tr:last-child td { border-bottom: 0; }
@@ -356,7 +356,7 @@
 .fcs .fcs-t td.fcs-b { font-weight: 600; }
 .fcs .fcs-t td.fcs-muted { color: var(--fcs-tx2); }
 .fcs .fcs-t tfoot th, .fcs .fcs-t tfoot td { height: 40px; padding: 0 16px; border-top: 1px solid var(--fcs-line2); font-size: var(--fs-13); text-align: right; }
-.fcs .fcs-t tfoot th { text-align: left !important; background: var(--fcs-panel); color: var(--fcs-tx); font-weight: 600; }
+.fcs .fcs-t tfoot th { text-align: left; background: var(--fcs-panel); color: var(--fcs-tx); font-weight: 600; }
 .fcs .fcs-t-gm td { height: auto; padding: 8px 12px; white-space: normal; vertical-align: middle; }
 .fcs .fcs-t-gm th { padding: 0 12px; }
 .fcs .fcs-t-gm tr.is-na td { color: var(--fcs-tx3); }
@@ -409,7 +409,7 @@
   .fcs .fcs-controls > * { flex: 1 1 100%; }
   .fcs .fcs-controls .fcs-sel { width: 100%; }
   /* a phone: the longest choice ("FY29 (Apr 2028 – Mar 2029) · 3 years ahead") fits whole at 12/500 in the 330px field; the lead is the /funds phone description (14px) */
-  .fcs .fcs-sel { font-size: var(--fs-12) !important; font-weight: 500; }
+  .fcs .fcs-sel { font-size: var(--fs-12); font-weight: 500; }
   .fcs .fcs-lead { font-size: var(--fs-14); }
   .fcs .fcs-basis { margin-left: 0; }
   .fcs .fcs-t { min-width: 640px; }
@@ -424,3 +424,10 @@
 @media (prefers-reduced-motion: reduce) {
   .fcs *, .fcs *::before, .fcs *::after { transition: none !important; animation: none !important; }
 }
+/* Task #961, fix 11: the range leads, then the past error, then the middle figure, smaller */
+.fcs .fcs-rg961 { flex-direction: column; align-items: flex-start; gap: 2px; }
+.fcs .fcs-rg961 span:last-child:not(:first-child) { font-size: var(--fs-13); font-weight: 400; letter-spacing: 0; }
+.fcs .fcs-past961 { color: var(--fcs-tx); }
+.fcs .fcs-rgc961 { color: var(--fcs-tx); font-weight: 600; }
+.fcs .fcs-blend961 { margin-bottom: 0; }
+.fcs .fcs-miss961 { max-width: 62ch; }

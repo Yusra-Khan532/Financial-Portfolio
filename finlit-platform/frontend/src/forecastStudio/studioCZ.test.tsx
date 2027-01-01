@@ -14,7 +14,6 @@ import OREV from "./__fixtures__/ol722-TCS-revenue-mid.json";
 import OPROF from "./__fixtures__/ol722-TCS-profit-mid.json";
 import { SWITCHED_ALL, SWITCHED_ALL_HERE, SWITCHED_OWN } from "./content";
 import { buildStudio } from "./data";
-import { profitHow } from "./Panels";
 
 const st = vi.hoisted(() => ({ fc: null as unknown }));
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
@@ -55,9 +54,10 @@ describe("net profit and EPS move by year and by company (the server's revenue x
     expect(s.est[0].np! / s.est[0].rev!).toBeCloseTo(s.est[4].np! / s.est[4].rev!, 6);     // one margin, on revenue's path
     expect(s.est.map((r) => r.mar!.toFixed(4))).toEqual(Array(5).fill(s.est[0].mar!.toFixed(4)));
   });
-  it("the tiles no longer say +0.0% a year for net profit and EPS", () => {
+  it("net profit and EPS say what they follow, never a growth rate of their own (task #961, fix 11: three matching rates read as three forecasts)", () => {
     open(); fireEvent.change(select("Up to year"), { target: { value: "5" } });
-    for (const t of [/^Net profit/, /^EPS/]) { expect(tile(t).textContent).not.toContain("+0.0% a year"); expect(tile(t).textContent).toMatch(/\+\d+\.\d% a year over 5 years/); }
+    for (const t of [/^Net profit/, /^EPS/]) { expect(tile(t).textContent).not.toMatch(/% a year/); expect(tile(t).textContent).toMatch(/Follows the (revenue|net profit) forecast/); }
+    expect(tile(/^Revenue/).textContent).toMatch(/\+\d+\.\d% a year over 5 years/);
     expect(tile(/^Net profit/).textContent).toContain("₹70,478 Cr"); expect(tile(/^EPS/).textContent).toContain("₹194.79");
   });
   it("the side panel says how net profit is made, and marks no single line as our estimate for it (revenue keeps its three)", () => {
@@ -66,13 +66,21 @@ describe("net profit and EPS move by year and by company (the server's revenue x
     expect(panel.textContent).toContain("multiplies each year's revenue estimate by the company's median net margin over its latest three reported years");
     expect(panel.querySelectorAll(".fcs-in").length).toBe(0);
     expect(panel.textContent).toContain(cz.kinds.profit.annual.note!);
-    expect(cz.kinds.profit.annual.note).toContain("The range appears after tonight's accuracy test has run.");   // no result claimed before the test
     fireEvent.click(tile(/^Revenue/));
     expect([...panel.querySelectorAll(".fcs-wrow")].filter((r) => r.querySelector(".fcs-in")).map((r) => r.querySelector(".fcs-wrow-l")!.childNodes[0].textContent)).toEqual(["Drift", "Damped trend", "Theta method"]);
   });
-  it("a company whose estimate holds the latest year flat says why", () => {
-    expect(profitHow("the median net margin of the latest 3 reported years is -3.0% (zero or below).")).toBe("For this company our statistical model holds the latest year flat, because the median net margin of the latest 3 reported years is -3.0% (zero or below).");
-    expect(profitHow("")).toBe("Our statistical model holds the latest year flat.");
+  it("a company without steady margins has no net profit forecast: the tile and the panel say why, and its assumptions start from the latest year's margin", () => {
+    const why = "Not enough steady history to forecast this. The median net margin of the latest 3 reported years is -3.0% (zero or below), so revenue times that margin would give a loss for every year ahead.";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const fc = structuredClone(CZ) as any;
+    fc.kinds.profit.annual = { ...fc.kinds.profit.annual, available: false, reason: why, points: [], methods: undefined, pastError: null };
+    fc.eps.annual = { ...fc.eps.annual, available: false, reason: `No EPS estimate, because there is no net profit estimate: ${why}`, points: [], methods: [], pastError: null };
+    st.fc = fc; open();
+    expect(tile(/^Net profit/).textContent).toContain(`No forecast: ${why}`); expect(tile(/^Net profit/).textContent).toContain("Not shown");
+    fireEvent.click(tile(/^Net profit/));
+    expect((screen.getByRole("heading", { name: "How the estimate is built" }).closest(".fcs-panel") as HTMLElement).textContent).toContain(why);
+    expect(within(mini()).getAllByRole("spinbutton").length).toBe(3);
+    expect(mini().textContent).toContain("Starts from the latest year");
   });
 });
 

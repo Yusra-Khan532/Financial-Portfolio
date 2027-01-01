@@ -2,7 +2,7 @@
 
 `POST /api/outlook/{symbol}` with `{kind: "profit"|"revenue", horizon: "short"|"mid"|"long", values?: {parameter key: percent a year}, weights?: {parameter key: percent}, normalise?: bool, statement?}`.
 Code: `backend/finlit/outlook/` (`model.py` the model, `sector.py` peer values, `inputs.py` stored report shape, `backtest.py` validation harness, `router.py` the API).
-Information only, not investment advice. Estimates from the company's own history and its sector, not a prediction. The weights are starting values and have not yet been validated.
+Information only, not investment advice. Estimates from the company's own history and its sector, not a prediction.
 Method, data rules and what was adapted: [outlook/METHOD.md](outlook/METHOD.md). Back-test: [outlook/BACKTEST.md](outlook/BACKTEST.md).
 
 ## Contract
@@ -11,7 +11,7 @@ Method, data rules and what was adapted: [outlook/METHOD.md](outlook/METHOD.md).
   (else 422 `invalid_weights`). Any subset; an input left out keeps the company's figure. They replace the computed inputs and the model's weights for the horizon
   combine them; each row then carries `assumed` and `actualPct` (the company's or sector's figure it replaced). The page sends only the inputs moved away from the company's figure.
 - `weights` omitted = "Use our model" (the horizon's column). The page no longer sends weights (it did before task #146); the API still accepts them. Otherwise every parameter of the kind, each 0-100, total 100 within 0.01 (else 422 `invalid_weights`), or `normalise: true` to scale them to 100.
-- Response: `horizon`, `weights`, `defaultWeights`, `rate {ratePct, rows[] {label, weightPct, effectiveWeightPct, valuePct, rawPct, capped, contributionPts, status, method, reason}, unavailable, weightLeftPct}`, `forecast {available, reason, base, years[], rule}`, `history {points[] {period, valueCr, reportedCr, adjusted}}`, `adjustedYears`, `asOf`, `disclaimer`.
+- Response: `horizon`, `rate {ratePct, rows[] {label, valuePct, rawPct, capped, status, method, reason}, unavailable, biggest}` (no weights since task #961), `forecast {available, reason, base, years[], rule}`, `history {points[] {period, valueCr, reportedCr, adjusted}}`, `adjustedYears`, `asOf`, `disclaimer`.
 - The chart, the "how this is built" table and the year table on `/outlook/:symbol` are all drawn from this one response.
 
 ## Page (task #722, 14 Dec 2026: the "Forecast studio")
@@ -35,7 +35,7 @@ not used.
   chart (the site's range rules: axis from the figures, a range past it clipped and named, the band stops at the first estimate without a range, the
   reason under the chart), How the estimate is built (each method's estimate and its difference from ours), Year to year, Guess the EPS (options a
   round step apart, about 30), How EPS is calculated (with the latest year's check of filed EPS against profit / shares), the year table (EPS and its
-  range, Yearly | Quarterly, CSV), the FinLit growth model card (every input, weight, weight used and contribution, your own rate per input, takeaways,
+  range, Yearly | Quarterly, CSV), the FinLit growth model card (every input with its own figure, your own rate per input, takeaways,
   `WEIGHTS_TESTED`, "What this number assumes" where on), the scenario planner (unchanged), the model card (seven methods by name, this company's own
   check of its latest two years, the accuracy across companies) and Questions (the page's set from `content/pageFaqs.ts`; the layout's copy skips
   /outlook). The plan gate (title and points) is unchanged.
@@ -87,6 +87,16 @@ Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)
   `modelLabel`, `method` and `basis`, and the disclaimer. Every `available: false` shows its `reason`.
 - The test fixture (`lib/__fixtures__/forecast2Reliance.ts`) is real output of the backend's `service.build_response` on cached reports.
 
+## Honest about how unsure a forecast is (task #961, fix 11, 1 Jan 2027)
+- Order on the tiles, the chart's tooltip, the tables and the company report's card: the range, then this company's own past error, then the middle
+  figure, smaller. A year without a range has no middle figure. The forecast date and "An estimate from past figures, not advice." show on the chart card.
+- Why revenue, net profit and EPS showed one growth rate: net profit is the revenue estimate x one margin and EPS is that profit / one share count, so the
+  three move together. Only revenue shows a growth rate now; net profit and EPS say what they follow.
+- The latest year held flat (no margin to use) is a stand-in, not a forecast: it is not shown. "Not enough steady history to forecast this."
+- No model weights on the page, in its code or in the answers of `POST /api/outlook`: the rows carry each input's own figure, and `rate.biggest` the name
+  of the biggest input. What an input adds is left out too, because what it adds over its figure is its weight.
+- The founders' limit on the range's width is `RANGE_LIMIT` in `forecast/service.py`: (high - low) / middle for the last year. None until they choose it.
+
 ## Words and help (forecasting v2, part 7, 13 Dec 2026)
 - The page's "Questions about this page" (`content/pageFaqs.ts` and `scripts/data/page-faqs.json`, the same set) were rewritten: the old six
   described a "forecasting score" and "an indicative range for the next four quarters" that the page no longer has. The nine now cover the
@@ -94,6 +104,6 @@ Data: `GET /api/forecast/{symbol}` (contract: [forecast/API.md](forecast/API.md)
   `pages/outlookFaq7.test.tsx` keeps them in step.
 - "The weights ... have not yet been validated" is replaced by what the walk-forward test measured for the unchanged model and its default
   weights (`WEIGHTS_TESTED` in `lib/outlook.ts`, numbers from the "Key numbers" table of `docs/forecast/TEST.md`; the test reads that table,
-  so a new run that changes the numbers fails it until the sentence is updated). The server's own disclaimer is unchanged.
+  so a new run that changes the numbers fails it until the sentence is updated). The server's own disclaimer no longer names the weights (task #961).
 - Glossary: the "FinLit outlook" entry mentions the tested models and the range (edit `backend/finlit/normalize/glossary_data.json`, then
   `backend/scripts/sync_glossary.py`).

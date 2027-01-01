@@ -44,9 +44,9 @@ describe("the projection (lib/forecast)", () => {
 });
 
 describe("the card (task #215)", () => {
-  it("shows Revenue (Forecast) and Profit (Forecast) with 1Y · 3Y · 5Y chips; 3Y is selected on load and shows FY29", () => {
+  it("shows Revenue and Profit (not called a forecast since task #961, fix 11) with 1Y · 3Y · 5Y chips; 3Y is selected on load and shows FY29", () => {
     render(<ForecastCard f={fin(PL)} />);
-    expect(screen.getByText("Revenue (Forecast)")).toBeTruthy(); expect(screen.getByText("Profit (Forecast)")).toBeTruthy();
+    expect(screen.getByText("Revenue")).toBeTruthy(); expect(screen.getByText("Profit")).toBeTruthy();
     const groups = screen.getAllByRole("group");
     expect(groups).toHaveLength(2);
     for (const g of groups) expect(within(g).getAllByRole("button").map((b) => b.textContent?.slice(0, 2))).toEqual(["1Y", "3Y", "5Y"]);
@@ -74,11 +74,11 @@ describe("the card (task #215)", () => {
     expect(screen.getAllByText("Needs 4 years of figures (FY23 to FY26)")).toHaveLength(2);
     expect(screen.getAllByText("—", { selector: "b" })).toHaveLength(2);
     fireEvent.click(within(screen.getAllByRole("group")[1]).getByRole("button", { name: /^1Y/ }));
-    expect(screen.getByText(/^Profit \(Forecast\)$/).parentElement!.textContent).toContain("FY27 · At the 1-year rate (FY25 to FY26)");
+    expect(screen.getByText(/^Profit$/).parentElement!.textContent).toContain("FY27 · At the 1-year rate (FY25 to FY26)");
   });
   it("says what it is and never advises; opens section 05, above the key figures (developer file 47: it sat in the heading's right side)", () => {
     const { container } = render(<ForecastCard f={fin(PL)} />);
-    expect(container.textContent).toContain("If past growth carried on · Not a prediction");
+    expect(container.textContent).toContain("Arithmetic on past growth, not a forecast and not advice");
     expect((container.textContent ?? "").toLowerCase()).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate|best)\b/);
     const src = readFileSync(join(__dirname, "Sections.tsx"), "utf8");
     expect(src).toContain('<div className="fin-top"><ForecastCard f={f} />');

@@ -23,7 +23,8 @@ import "../styles/scenario.css";
 import { chartGeometry } from "./chart";
 import { StudioChart } from "./Chart";
 import { GATE_POINTS, GATE_TITLE, LEAD, MODES, SHORT_DISCLAIMER, SWITCHED_ALL, SWITCHED_ALL_HERE, SWITCHED_OWN, TITLE, horizonFor, type Mode } from "./content";
-import { buildStudio, finlitLine, ownCases, ownRows, ownWhy, shareDrift, studioCsv, type Own, type Studio } from "./data";
+import { Estimate } from "./Estimate";
+import { buildStudio, forecastDate, missText, finlitLine, ownCases, ownRows, ownWhy, shareDrift, studioCsv, type Own, type Studio } from "./data";
 import { cagr, fyEnd, fySpan, metricsFor, METRIC_KEYS, monthName, pc, yearsWord, type MetricKey } from "./format";
 import { GrowthModel } from "./GrowthModel";
 import { loadError } from "./reportCard";
@@ -202,7 +203,7 @@ export function OutlookPage() {
   const lastH = studio.est[H - 1];
   const hints = {
     g: cases ? `Our estimate: ${pc(cases.mid.g)} in ${studio.est[0]?.y} · last ${yearsWord(studio.history.length - 1)}: ${pc(cagr(studio.history[0]?.rev, latest?.rev, studio.history.length - 1))}` : "",
-    m: cases ? `Our estimate: ${(cases.mid.m * 100).toFixed(1)}% · ${latest?.y}: ${latest?.mar == null ? "not reported" : `${(latest.mar * 100).toFixed(1)}%`}` : "",
+    m: cases ? `${studio.est[0]?.np == null ? "Starts from the latest year" : "Our estimate"}: ${(cases.mid.m * 100).toFixed(1)}% · ${latest?.y}: ${latest?.mar == null ? "not reported" : `${(latest.mar * 100).toFixed(1)}%`}` : "",
     s: `Buybacks lower it; new shares, ESOPs and conversions raise it. Last 3 years: ${shareDrift(studio) == null ? "not enough share history (0% used)" : pc(shareDrift(studio))}`,
   };
   const noRange = rows.filter((r) => r[metric] != null && r[`${metric}Lo` as const] == null);
@@ -220,11 +221,13 @@ export function OutlookPage() {
         const X = metrics[k], a = latest?.[k] ?? null, b = last?.[k] ?? null, gr = cagr(a, b, H), on = metric === k;
         return (
           <button key={k} type="button" className={`fcs-card fcs-mt${on ? " on" : ""}`} aria-pressed={on} onClick={() => { setMetric(k); setHoverYear(null); }}>
-            <span className="fcs-lbl">{X.label}</span>
-            <span className="fcs-mt-v"><span className="fcs-num">{X.fmt(b)}</span><span className="fcs-num">in {last?.y}</span></span>
+            <span className="fcs-lbl">{X.label}{last ? ` in ${last.y}` : ""}</span>
+            {mode !== "own" && b != null
+              ? <Estimate X={X} k={k} row={last!} from={`${X.fmt(a)} in ${latest?.y}`} rate={k === "rev" && gr != null ? `${pc(gr)} a year over ${yearsWord(H)}` : null} past={missText(studio, k, H)?.own ?? null} months={fySpan(last!.y, studio.fyEnd)} />
+              : <><span className="fcs-mt-v"><span className="fcs-num">{b == null ? "Not shown" : X.fmt(b)}</span></span>
             <span className="fcs-num fcs-mt-s">{last ? fySpan(last.y, studio.fyEnd) : ""}</span>
-            <span className="fcs-num fcs-mt-s">{b == null ? `No estimate: ${(mode === "own" ? null : studio.why[k]) ?? last?.[`${k}Why` as const] ?? "not available."}`
-              : <>From {X.fmt(a)} in {latest?.y} · <b style={{ color: gr == null ? "var(--fcs-tx3)" : gr >= 0 ? "var(--fcs-pos)" : "var(--fcs-neg)" }}>{gr == null ? "no yearly rate (a loss or zero at one end)" : `${pc(gr)} a year over ${yearsWord(H)}`}</b></>}</span>
+            <span className="fcs-num fcs-mt-s">{b == null ? `No forecast: ${(mode === "own" ? null : studio.why[k]) ?? last?.[`${k}Why` as const] ?? "not available."}`
+              : <>From {X.fmt(a)} in {latest?.y} · <b style={{ color: gr == null ? "var(--fcs-tx3)" : gr >= 0 ? "var(--fcs-pos)" : "var(--fcs-neg)" }}>{gr == null ? "no yearly rate (a loss or zero at one end)" : `${pc(gr)} a year over ${yearsWord(H)}`}</b></>}</span></>}
             <span className="fcs-arrow">{on ? "Showing on the chart" : "Show on the chart →"}</span>
             <span className="fcs-bar" />
           </button>
@@ -238,9 +241,11 @@ export function OutlookPage() {
           <div>
             <h2 className="fcs-h2">{M.label} · {mode === "own" ? "your assumptions" : mode === "all" ? "all five methods" : "our statistical model"}</h2>
             <div className="fcs-hint fcs-mt2">{M.what} ({M.unit})</div>
+            {mode !== "own" && (() => { const t = missText(studio, metric, H), on = forecastDate(studio); return (
+              <p className="fcs-hint fcs-mt2 fcs-miss961">{t && <>{t.own}{t.ahead ? ` ${t.ahead}` : ""} </>}{on ? `Forecast worked out on ${on}, from results up to ${studio.latestFY}. ` : ""}{studio.estimateLine}</p>); })()}
             <div className="fcs-showing"><span className="fcs-num">{showing}</span><span className="fcs-dots" aria-hidden="true">{[1, 2, 3, 4, 5].map((h) => <i key={h} className={h < H ? "on" : h === H ? "cur" : ""} />)}</span></div>
           </div>
-          <div className="fcs-legend"><span><i className="fcs-lg-solid" />Reported</span><span><i className="fcs-lg-dash" />{mode === "own" ? "Your estimate" : "Our estimate"}</span>{g?.band && <span><i className="fcs-lg-band" />80% range</span>}</div>
+          <div className="fcs-legend"><span><i className="fcs-lg-solid" />Reported</span><span><i className="fcs-lg-dash" />{mode === "own" ? "Your estimate" : "Middle figure"}</span>{g?.band && <span><i className="fcs-lg-band" />80% range</span>}</div>
         </div>
         {g && <StudioChart g={g} M={M} hoverYear={hoverYear} onHoverYear={setHoverYear} playing={playing} playLabel={`Year ${H} of 5`} playSub={last ? `${last.y} · ${fySpan(last.y, studio.fyEnd)}` : ""}
           ariaLabel={`${M.label} of ${studio.name ?? sym} from ${studio.history[0]?.y} to ${last?.y ?? studio.latestFY}, reported then ${mode === "own" ? "your assumptions" : "estimated"}`} mine={mode === "own"} />}
@@ -255,7 +260,7 @@ export function OutlookPage() {
       </div>
       <div className="fcs-side-col">
         {mode !== "own" && <MethodsPanel methods={methods} H={H} row={base[H - 1]} metric={metric} M={M} hoverMethod={hoverMethod} onHoverMethod={setHoverMethod} note={noteFor}
-          flatWhy={metric === "rev" ? null : studio.profit?.heldFlat ?? (studio.profit?.model === "naive" ? "" : null)} />}
+          why={studio.why[metric]} />}
         <AssumptionsPanel values={ownValues} scenario={own ? "custom" : scenario} compact={mode !== "own"} hints={hints} why={ownWhy(studio)}
           onScenario={(k) => { setScenario(k); setOwn(null); toMode("own", SWITCHED_OWN); }}
           onChange={(k, v) => { if (ownValues) { setOwn({ ...ownValues, [k]: v }); toMode("own", SWITCHED_OWN); } }} />

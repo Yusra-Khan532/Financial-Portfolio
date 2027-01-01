@@ -39,3 +39,9 @@
 .fin-top .fcst .fcst-r.fcst-e { order: 5; }
 .fin-top .fcst .fcst-g.is-3 .fcst-chips { flex: 1 1 100%; margin: 2px 0 4px; }   /* three halves: the chips under the figure, in the same place in each half */
 @media (max-width: 900px) { .fcst .fcst-g.is-3 { grid-template-columns: minmax(0, 1fr); gap: 12px; } .fcst .fcst-g.is-3 .fcst-h, .fcst .fcst-g.is-3 .fcst-h + .fcst-h { padding: 0; border-left: 0; } .fcst .fcst-g.is-3 .fcst-h + .fcst-h { padding-top: 12px; border-top: 1px solid var(--border); } }
+/* Task #961, fix 11: the range leads, then the past error, then the years to choose and the middle figure, smaller */
+.fcst .fcst-v b.fcst-rg961 { white-space: normal; font-size: var(--fs-16); }
+.fin-top .fcst .fcst-g.is-3 .fcst-v b.fcst-rg961 { font-size: var(--fs-18, 18px); }
+.fin-top .fcst .fcst-r.fcst-r1, .fin-top .fcst .fcst-r.fcst-r2 { order: 1; }
+.fcst .fcst-d961 { margin: 10px 0 0; font: 400 var(--fs-12, 12px)/1.4 var(--sans); color: var(--muted); }
+.fin-top .fcst .fcst-d961 { grid-column: 1 / -1; margin: 0; }

@@ -19,8 +19,21 @@ from .sector import peer_values
 
 router = APIRouter(prefix="/api/outlook")
 CACHE_SECONDS = 600
-DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated."
+DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice."
 SECTIONS = ("summary", "financials", "ratios", "segments")
+
+
+PRIVATE = ("weightPct", "effectiveWeightPct", "contributionPts")
+
+
+def without_weights(r: dict) -> dict:
+    """The answer a page gets (task #961, fix 11: "Do not show model weights"): each input's own figure and the rate they make, never how much each
+    counts. What an input adds is left out too, because what it adds over its figure is its weight; only the biggest input's name is kept."""
+    rate = r["rate"]
+    top = max((x for x in rate["rows"] if x["contributionPts"] is not None), key=lambda x: abs(x["contributionPts"]), default=None)
+    rows = [{k: v for k, v in x.items() if k not in PRIVATE} for x in rate["rows"]]
+    return {**{k: v for k, v in r.items() if k not in ("weights", "defaultWeights")},
+            "rate": {"ratePct": rate["ratePct"], "rows": rows, "unavailable": rate["unavailable"], "biggest": top["label"] if top else None}}
 
 
 class OutlookIn(BaseModel):
@@ -81,7 +94,7 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
     version = hashlib.sha1("|".join(f"{n}:{hits[n][1] if hits[n] else '-'}" for n in SECTIONS).encode()).hexdigest()[:16]  # nosec B324 - cache key
     whash = hashlib.sha1(json.dumps(sorted(weights.items())).encode()).hexdigest()[:12]  # nosec B324 - cache key
     vhash = hashlib.sha1(json.dumps(sorted((values or {}).items())).encode()).hexdigest()[:12] if values else "-"  # nosec B324 - cache key
-    key = f"outlook3:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
+    key = f"outlook4:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
     redis = store.redis
     payload = None
     try:
@@ -95,7 +108,7 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
             table = await get_table(store)
         except Exception:   # the sector table is optional: the sector inputs then say why they are blank
             table = None
-        payload = jsonx.dumps(build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values))
+        payload = jsonx.dumps(without_weights(build_response(body.kind, body.horizon, weights, body.weights is not None or values is not None, sections, sym, st, table, values)))
         try:
             await redis.set(key, payload, ex=CACHE_SECONDS)
         except Exception:

@@ -40,7 +40,7 @@ describe("forecasting page FAQ", () => {
   });
 });
 
-describe("what the weights did on past results", () => {
+describe("how the FinLit growth model did on past results", () => {
   it("quotes TEST.md's numbers for the FinLit model and naive", () => {
     // columns: 1 kind, 2 freq, 3 h, 4 model, 5 n, 6 MdAPE, 7 naive, 8 gap, 9 FinLit model
     expect(WEIGHTS_TESTED).toContain(`${cell("revenue", 1, 9)}% of the revenue`);
@@ -51,6 +51,6 @@ describe("what the weights did on past results", () => {
   it("the page no longer says the weights have not been validated, and shows the test instead (task #722: in the FinLit growth model card)", () => {
     const page = readFileSync(resolve(__dirname, "../forecastStudio/GrowthModel.tsx"), "utf8");
     expect(page).not.toMatch(/not yet been validated/);
-    expect(page).toContain("{WEIGHTS_TESTED}</p>");
+    expect(page).toContain("{WEIGHTS_TESTED} This method has no range of its own");
   });
 });

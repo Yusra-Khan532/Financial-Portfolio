@@ -2,7 +2,7 @@
 // company) is NOT used: every reported figure, estimate, range and method line here comes from GET /api/forecast/{symbol} (the tested models,
 // docs/forecast/API.md) and POST /api/outlook/{symbol} (the FinLit growth model, docs/OUTLOOK.md). "Your assumptions" is the reader's own
 // arithmetic on the latest reported year. A figure that is not there stays null and carries its reason. Pure functions, tested in data722.test.ts.
-import type { FcCheck, FcEpsSeries, FcMethod, FcPoint, FcSeries, Forecast2 } from "../lib/forecast2";
+import type { FcCheck, FcEpsSeries, FcMethod, FcPastError, FcPoint, FcSeries, Forecast2 } from "../lib/forecast2";
 import type { Outlook } from "../lib/outlook";
 import { fyNum, type MetricKey } from "./format";
 
@@ -13,6 +13,8 @@ export type Row = {
   /** why a range is missing (or that it is not yet checked), per measure; null for a reported year */
   revWhy: string | null; npWhy: string | null; epsWhy: string | null;
   revChecked: boolean; npChecked: boolean; epsChecked: boolean;
+  /** the range is very wide (its top more than three times its bottom) */
+  revWide: boolean; npWide: boolean; epsWide: boolean;
 };
 /** `inEstimate` per measure: revenue's estimate is the median of drift, damped trend and Theta; net profit's (and EPS's) is revenue x margin since known
  *  issue "cz" (none of the five lines; "Latest year held flat" where the company's estimate falls back to it). */
@@ -25,6 +27,8 @@ export type Studio = {
   notes: Record<MetricKey, string | null>; method: Record<MetricKey, string | null>; modelLabel: Record<MetricKey, string | null>;
   methods: MethodLine[];
   check: Record<"rev" | "np", FcCheck[]>;
+  /** task #961, fix 11: the past error shown before each middle figure, and the line shown with every estimate */
+  past: Record<MetricKey, FcPastError | null>; estimateLine: string;
   eps: FcEpsSeries | null; rev: FcSeries | null; profit: FcSeries | null;
   disclaimer: string; calibratedAt: string | null; sizeBucket: string | null; sizeNote: string | null;
 };
@@ -37,7 +41,7 @@ export const METHOD_INFO: Record<string, { label: string; full: string; desc: st
   drift: { label: "Drift", full: "Drift (the past yearly growth, carried on)", desc: "Carries on the average yearly growth of the reported years, from the latest figure." },
   damped_trend: { label: "Damped trend", full: "Holt's damped-trend exponential smoothing", desc: "Follows the recent trend but lets it flatten out over time, so one strong year is not projected forever." },
   theta: { label: "Theta method", full: "Theta method", desc: "Blends a smoothed level with the long-run trend line; a strong performer in forecasting competitions." },
-  finlit: { label: "FinLit growth model", full: "FinLit growth model (weighted growth rate)", desc: "One yearly growth rate from the company's own growth over 1, 3 and 5 years and its sector's, each counted by a weight shown below the table." },
+  finlit: { label: "FinLit growth model", full: "FinLit growth model (one yearly growth rate)", desc: "One yearly growth rate from the company's own growth over 1, 3 and 5 years and its sector's, some counted for more than others." },
 };
 export const METHOD_ORDER = ["naive", "drift", "damped_trend", "theta", "finlit"];
 /** More parts of the model, listed by name in the model card (the pack lists seven; the net profit rule of known issue "cz" makes eight). */
@@ -50,16 +54,18 @@ export const EXTRA_METHODS = [
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const byFY = (a: string, b: string) => (fyNum(a) ?? 0) - (fyNum(b) ?? 0);
 const rowOf = (y: string, est: boolean, h: number | null): Row => ({ y, est, h, rev: null, np: null, eps: null, sh: null, mar: null, revLo: null, revHi: null, npLo: null,
-  npHi: null, epsLo: null, epsHi: null, revWhy: null, npWhy: null, epsWhy: null, revChecked: false, npChecked: false, epsChecked: false });
+  npHi: null, epsLo: null, epsHi: null, revWhy: null, npWhy: null, epsWhy: null, revChecked: false, npChecked: false, epsChecked: false, revWide: false, npWide: false, epsWide: false });
 const margin = (r: Row) => (r.rev != null && r.np != null && r.rev > 0 ? r.np / r.rev : null);
 
 function putPoints(rows: Map<string, Row>, pts: FcPoint[] | undefined, k: MetricKey) {
   for (const p of pts ?? []) {
     const r = rows.get(p.period) ?? rowOf(p.period, true, p.h);
     const lo = num(p.lo), hi = num(p.hi), has = lo != null && hi != null;
-    r[k] = num(p.value); r[`${k}Lo`] = has ? lo : null; r[`${k}Hi`] = has ? hi : null;
+    r[k] = has ? num(p.value) : null;      // task #961, fix 11: no middle figure without its range
+    r[`${k}Lo`] = has ? lo : null; r[`${k}Hi`] = has ? hi : null;
     r[`${k}Why`] = p.rangeReason ?? (has ? null : "No range for this estimate.");
     r[`${k}Checked`] = has && p.rangeChecked !== false;
+    r[`${k}Wide`] = has && !!p.rangeWide;
     rows.set(p.period, r);
   }
 }
@@ -101,6 +107,7 @@ export function buildStudio(d: Forecast2): Studio {
     method: { rev: rev?.method ?? null, np: profit?.method ?? null, eps: eps?.method ?? null },
     modelLabel: { rev: rev?.modelLabel ?? null, np: profit?.modelLabel ?? null, eps: eps?.modelLabel ?? null },
     methods, check: { rev: rev?.check ?? [], np: profit?.check ?? [] }, eps, rev, profit,
+    past: { rev: rev?.pastError ?? null, np: profit?.pastError ?? null, eps: eps?.pastError ?? null }, estimateLine: d.estimateLine ?? "An estimate from past figures, not advice.",
     disclaimer: d.disclaimer, calibratedAt: d.calibratedAt, sizeBucket: d.sizeBucket, sizeNote: d.sizeNote ?? null,
   };
 }
@@ -136,19 +143,21 @@ export function shareDrift(s: Studio): number | null {
   return Math.pow(b / a, 1 / 3) - 1;
 }
 /** Lower / Middle / Higher starting points. Middle: the tested estimate's first-year revenue growth and net margin, and the company's own share drift.
+ *  A company whose net profit cannot be forecast (task #961, fix 11: not enough steady history) starts from its latest reported net margin instead.
  *  Lower and Higher move growth by 5 points and the margin by -2 / +1 point, as the scenario planner's cases do (docs/OUTLOOK.md). Null when the
  *  latest reported year or the first estimate is missing a figure (the reason is `ownWhy`). */
 export function ownCases(s: Studio): { low: Own; mid: Own; high: Own } | null {
   const last = s.history[s.history.length - 1], e = s.est[0];
-  if (!last || !e || last.rev == null || last.rev <= 0 || e.rev == null || e.np == null || e.rev <= 0) return null;
-  const g = e.rev / last.rev - 1, m = e.np / e.rev, sd = shareDrift(s) ?? 0;
+  const mar = e ? margin(e) ?? last?.mar ?? null : null;
+  if (!last || !e || last.rev == null || last.rev <= 0 || e.rev == null || mar == null || e.rev <= 0) return null;
+  const g = e.rev / last.rev - 1, m = mar, sd = shareDrift(s) ?? 0;
   return { low: { g: g - 0.05, m: m - 0.02, s: sd }, mid: { g, m, s: sd }, high: { g: g + 0.05, m: m + 0.01, s: sd } };
 }
 export function ownWhy(s: Studio): string | null {
   const last = s.history[s.history.length - 1];
   if (!last || last.rev == null) return "Your assumptions start from the latest reported revenue, which is not stored for this company.";
   if (last.rev <= 0) return "Your assumptions need a latest reported revenue above zero.";
-  if (!s.est[0] || s.est[0].rev == null || s.est[0].np == null) return "Your assumptions start from the tested estimate's first year, which this company does not have: " + (s.why.rev ?? s.why.np ?? "no estimate.");
+  if (!s.est[0] || s.est[0].rev == null || (s.est[0].np == null && last.mar == null)) return "Your assumptions start from the tested estimate's first year, which this company does not have: " + (s.why.rev ?? s.why.np ?? "no estimate.");
   return null;
 }
 /** Every year from your growth, margin and share change, line by line from the latest reported year: revenue x (1 + g), net profit = revenue x margin,
@@ -165,10 +174,24 @@ export function ownRows(s: Studio, u: Own, H: number): Row[] {
 }
 
 // ---------------------------------------------------------------------------------------------------------- the year table as CSV
+/** Task #961, fix 11: what the reader sees before a middle figure, h years ahead: this company's own past error (one year ahead) and, further ahead, how far
+ *  such estimates missed across listed companies, because a miss grows with the years. Null when the forecast itself is not shown. */
+export function missText(s: Studio, k: MetricKey, h: number): { own: string; ahead: string | null } | null {
+  const own = s.past[k];
+  if (!own) return null;
+  const a = (k === "rev" ? s.rev : k === "np" ? s.profit : s.eps)?.accuracy?.find((x) => x.h === h);
+  return { own: own.text, ahead: h > 1 && a?.mdape != null ? `That is one year ahead. ${h} years ahead, half of such estimates across listed companies missed by more than ${a.mdape.toFixed(0)}%.` : null };
+}
+/** "1 January 2027": the day the forecast and its range were worked out (the nightly run), in India. */
+export function forecastDate(s: Studio): string | null {
+  const t = s.calibratedAt ? Date.parse(s.calibratedAt) : NaN;
+  return Number.isFinite(t) ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" }).format(t) : null;
+}
+
 export function studioCsv(s: Studio, rows: Row[], label: string): string {
   const q = (v: string | number | null) => (v == null ? "" : typeof v === "number" ? String(Math.round(v * 100) / 100) : /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
   const head = [`Revenue, net profit and EPS of ${s.symbol}. Rs crore; EPS in Rs per share. Reported years from the company's results; estimates from ${label}. Estimates, not a prediction or advice.`];
-  const cols = ["Year", "Type", "Revenue (Rs crore)", "Net margin (%)", "Net profit (Rs crore)", "Diluted shares (crore)", "EPS (Rs)", "EPS range low (Rs)", "EPS range high (Rs)", "Note"];
-  const body = [...s.history, ...rows].map((r) => [r.y, r.est ? "Estimate" : "Reported", r.rev, r.mar == null ? null : r.mar * 100, r.np, r.sh, r.eps, r.epsLo, r.epsHi, r.est && r.epsLo == null ? r.epsWhy : null].map(q).join(","));
+  const cols = ["Year", "Type", "Revenue (Rs crore)", "Net margin (%)", "Net profit (Rs crore)", "Diluted shares (crore)", "EPS range low (Rs)", "EPS range high (Rs)", "EPS (Rs)", "Revenue range low (Rs crore)", "Revenue range high (Rs crore)", "Net profit range low (Rs crore)", "Net profit range high (Rs crore)", "Note"];
+  const body = [...s.history, ...rows].map((r) => [r.y, r.est ? "Estimate" : "Reported", r.rev, r.mar == null ? null : r.mar * 100, r.np, r.sh, r.epsLo, r.epsHi, r.eps, r.revLo, r.revHi, r.npLo, r.npHi, r.est && r.epsLo == null ? r.epsWhy : null].map(q).join(","));
   return "﻿" + [q(head[0]), cols.join(","), ...body].join("\n");
 }

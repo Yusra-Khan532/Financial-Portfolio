@@ -31,7 +31,7 @@ vi.mock("../../components/SearchFilters", () => ({
 const OD = {
   symbol: "TCS", statement: "consolidated", kind: "profit", mode: "model", name: "Tata Consultancy Services", isLender: false, asOf: { yearly: "FY26" }, reportGeneratedAt: null,
   weights: {}, defaultWeights: {}, adjustedYears: [], horizon: { key: "mid", years: 3, label: "Mid-term", span: "3 years" }, history: { unit: "Cr", points: [] },
-  rate: { ratePct: 8.37, rows: [{ key: "co_1y", label: "Company growth, last year", status: "ok", method: "Reported", valuePct: 8.5, weightPct: 100, effectiveWeightPct: 100, contributionPts: 8.37 }], unavailable: [], weightLeftPct: 0 },
+  rate: { ratePct: 8.37, rows: [{ key: "co_1y", label: "Company growth, last year", status: "ok", method: "Reported", valuePct: 8.5, effectiveWeightPct: 100, contributionPts: 8.37 }], unavailable: [], weightLeftPct: 0 },
   forecast: { available: true, reason: null, rule: "The weighted rate is held constant for every forecast year.", base: { period: "FY26", valueCr: 48797 },
     years: [{ period: "FY27", valueCr: 52881, growthPct: 8.37, changeCr: 4084 }, { period: "FY28", valueCr: 57307, growthPct: 8.37, changeCr: 4426 }, { period: "FY29", valueCr: 62104, growthPct: 8.37, changeCr: 4797 }] },
   inputCapPct: 40, minPeers: 5, disclaimer: "Estimates, not predictions.",

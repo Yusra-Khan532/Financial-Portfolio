@@ -47,10 +47,12 @@ export function StudioChart({ g, M, hoverYear, onHoverYear, playing, playLabel, 
       {hov && (
         <div className="fcs-ctip" style={{ left: `${tipLeft}%` }}>
           <div className="fcs-ctip-y">{hov.y} · {hov.est ? (mine ? "your assumptions" : "estimate") : "reported"}</div>
-          <div className="fcs-ctip-v fcs-num">{hov.v == null ? DASH : M.fmt(hov.v)}</div>
+          {hov.est && !mine && hov.lo != null && hov.hi != null
+            ? <><div className="fcs-ctip-v fcs-num">{M.fmt(hov.lo)} – {M.fmt(hov.hi)}</div><div className="fcs-num">80% range · middle figure {M.fmt(hov.v)}</div></>
+            : <div className="fcs-ctip-v fcs-num">{hov.v == null ? DASH : M.fmt(hov.v)}</div>}
           {change && <div className="fcs-num">{change} vs {hov.prev?.y}</div>}
           <div className="fcs-num fcs-ctip-r">{!hov.est ? (hov.v == null ? "Not reported for this year" : "From the company's reported results")
-            : hov.lo != null && hov.hi != null ? `80% range ${M.fmt(hov.lo)} – ${M.fmt(hov.hi)}` : `No range: ${hov.why ?? "none for this estimate."}`}</div>
+            : hov.lo != null && hov.hi != null ? "From past figures, not advice" : `No range: ${hov.why ?? "none for this estimate."}`}</div>
         </div>
       )}
     </div>

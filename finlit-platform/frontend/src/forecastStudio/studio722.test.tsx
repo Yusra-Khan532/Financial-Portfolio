@@ -45,7 +45,7 @@ describe("the plan gate is as before", () => {
   it("a visitor without Gold sees the same lock card, its four points, and no forecast is asked for", () => {
     st.gold = false; open();
     expect(screen.getByRole("heading", { name: "Profit and revenue forecasting" })).toBeTruthy();
-    for (const p of ["Revenue and net profit estimates for the next 1, 3 or 5 years, drawn after the reported years", "Every input, its weight and its contribution shown, with the reason for any blank",
+    for (const p of ["Revenue and net profit estimates for the next 1, 3 or 5 years, drawn after the reported years", "Every input and its own figure shown, with the reason for any blank",
       "Use our model, or set your own expected growth rate for each input", "Statistical models tested on past results, each estimate with a range, yearly or quarterly"]) expect(screen.getByText(p)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Notify me" })).toBeTruthy();
     expect(st.asked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
@@ -72,9 +72,14 @@ describe("Gold: the studio on the real answer", () => {
     expect([...select("Up to year").options].map((o) => o.text)[2]).toBe("FY29 (Apr 2028 – Mar 2029) · 3 years ahead");
     const eps = tile(/^EPS/);
     expect(eps.getAttribute("aria-pressed")).toBe("true");
-    const fy29 = TCS.eps.annual.points[2].value;
-    expect(eps.textContent).toContain(`₹${fy29.toFixed(2)}`); expect(eps.textContent).toContain("in FY29"); expect(eps.textContent).toContain("Apr 2028 – Mar 2029");
-    expect(tile(/^Revenue/).textContent).toContain("From ₹2.67 L Cr in FY26");
+    const p29 = TCS.eps.annual.points[2], t29 = eps.textContent!;
+    // task #961, fix 11: the range, then the past error, then the middle figure, smaller
+    const at = [`₹${p29.lo!.toFixed(2)} – ₹${p29.hi!.toFixed(2)}`, TCS.eps.annual.pastError.text, `Middle figure ₹${p29.value!.toFixed(2)}`].map((x) => t29.indexOf(x));
+    expect(at[0]).toBeGreaterThan(-1); expect(at[1]).toBeGreaterThan(at[0]); expect(at[2]).toBeGreaterThan(at[1]);
+    expect(eps.querySelector(".fcs-mt-v")!.textContent).not.toContain("Middle figure"); expect(t29).toContain("in FY29");
+    expect(screen.getByText(/Forecast worked out on 1 January 2027, from results up to FY26\. An estimate from past figures, not advice\./)).toBeTruthy();
+    expect(screen.getByText(/3 years ahead, half of such estimates across listed companies missed by more than \d+%\./)).toBeTruthy(); expect(eps.textContent).toContain("Apr 2028 – Mar 2029");
+    expect(tile(/^Revenue/).textContent).toContain("from ₹2.67 L Cr in FY26");
     expect(screen.getByText("Consolidated · FY ends March · latest year FY26")).toBeTruthy();
   });
   it("the chart card says how many years show, and the side panel lists five methods with our estimate", () => {
@@ -125,28 +130,31 @@ describe("Gold: the studio on the real answer", () => {
     expect(reveal.disabled).toBe(true);
     fireEvent.change(guess, { target: { value: guess.options[5].value } });
     fireEvent.click(screen.getByRole("button", { name: "Reveal our estimate" }));
-    expect(document.querySelector(".fcs-reveal")!.textContent).toContain(`Our estimate ₹${TCS.eps.annual.points[2].value.toFixed(2)}`);
+    expect(document.querySelector(".fcs-reveal")!.textContent).toMatch(new RegExp(`80% range ₹.* middle figure ₹${TCS.eps.annual.points[2].value!.toFixed(2)}`));
     const f = screen.getByRole("heading", { name: "How EPS is calculated" }).closest(".fcs-l3c")!;
     expect(f.textContent).toContain("weighted average diluted shares"); expect(f.textContent).toContain(`${TCS.eps.annual.shares.value.toFixed(2)} Cr`);
   });
   it("the year table has EPS and its range by year, the reason where there is none, quarters, and a CSV", () => {
     open();
     const table = screen.getByRole("table", { name: /Revenue, net margin, net profit, diluted shares and EPS by financial year/ });
-    expect(within(table).getAllByRole("columnheader").map((c) => c.textContent)).toEqual(["Year", "Revenue", "Net margin", "Net profit", "Diluted shares (Cr)", "EPS", "EPS 80% range"]);
+    expect(within(table).getAllByRole("columnheader").map((c) => c.textContent)).toEqual(["Year", "Revenue", "Net margin", "Net profit", "Diluted shares (Cr)", "EPS 80% range", "EPS"]);
     expect(within(table).getAllByRole("row").length).toBe(1 + TCS.eps.annual.history.length + 3);
     expect(table.textContent).toContain("₹136.01");
+    const fy27 = [...table.querySelectorAll("tbody tr")].find((r) => r.textContent!.startsWith("FY27"))!, rp = TCS.kinds.revenue.annual.points[0];
+    expect(fy27.children[1].textContent).toBe([rp.lo, rp.hi].map((v) => Math.round(v!).toLocaleString("en-IN")).join(" – ") + Math.round(rp.value!).toLocaleString("en-IN"));   // the range before the figure
     const noRange = TCS.eps.annual.points.slice(0, 3).filter((p) => p.lo == null);
     for (const p of noRange) expect(screen.getAllByText((_, el) => el?.textContent === `${p.period}: ${p.rangeReason}`).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: "Quarterly" }));
     expect(screen.getByRole("table", { name: /quarterly revenue and net profit/ })).toBeTruthy();
     expect(screen.getByText(/EPS is estimated by year only/)).toBeTruthy();
   });
-  it("keeps the FinLit growth model (inputs, weights, your rates, takeaways), the scenario planner and the questions", () => {
+  it("keeps the FinLit growth model (inputs, your rates, takeaways) without a single weight (task #961, fix 11), the scenario planner and the questions", () => {
     open();
     const gm = screen.getByRole("region", { name: "FinLit growth model" });
-    expect(within(gm).getByRole("table", { name: /Inputs, weights and what each adds/ })).toBeTruthy();
+    expect(within(gm).getByRole("table", { name: /^Inputs to the revenue growth rate$/ })).toBeTruthy();
     expect(within(gm).getAllByRole("textbox", { name: /Your rate for/ }).length).toBe(OREV.rate.rows.length);
-    expect(gm.textContent).toContain("The weights are the team's starting values");
+    expect(gm.textContent).toContain("In FinLit's test on the past results of more than 1,100 listed companies");
+    expect(gm.textContent).not.toMatch(/weight/i);
     expect(st.olAsked.some((a) => (a as { horizon: string; enabled: boolean }).horizon === "mid" && (a as { enabled: boolean }).enabled)).toBe(true);
     expect(screen.getByRole("region", { name: "Scenario planner" }).textContent).toBe("TCS");
     const q = document.getElementById("faq")!;
@@ -188,7 +196,7 @@ describe("?model= and every blank says why", () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const fc = structuredClone(TCS) as any; fc.eps.annual = { ...fc.eps.annual, available: false, reason: "The latest year's diluted share count (FY26) is not stored, so the profit estimate cannot be turned into EPS.", points: [] };
     st.fc = fc; open();
-    expect(tile(/^EPS/).textContent).toContain("No estimate: The latest year's diluted share count (FY26) is not stored");
+    expect(tile(/^EPS/).textContent).toContain("No forecast: The latest year's diluted share count (FY26) is not stored");
   });
   it("the /outlook start page has the intro and the switcher, and opens a company from it", () => {
     open("/outlook");
