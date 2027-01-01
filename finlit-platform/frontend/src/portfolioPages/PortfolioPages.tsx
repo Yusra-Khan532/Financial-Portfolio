@@ -15,13 +15,12 @@ import { useDocTitle } from "../lib/title";
 import { readHidden, setHidden, subscribe as onHidden } from "../p1/hide/mask";
 import { BACK_WORDS, BrokerConsent, takeImport, useBrokerStatus } from "../portfolio/BrokerLink";
 import { sendFeedback, type Goal } from "../swot/api";
-import { BARS_MOVED, BAR_AWAY } from "../lib/stuckBars";
-import { headerBottom } from "../portfolio/pack/PageTop";
 import { useUI } from "../lib/ui";
 import { createPortfolioPages, type Engine, type Host, type Query } from "./engine";
 import { matchLines, readFile, search } from "./files";
 import { createSaver } from "./save";
 import { usePageData } from "./usePageData";
+import { useSiteHeader } from "./useSiteHeader";
 import type { PageKey } from "./types";
 import "./portfolio-pages.css";
 import "./portfolio-pages-site.css";
@@ -62,20 +61,6 @@ export const addressOf = (page: PageKey, view?: string, step?: string, pf?: stri
 const YEARS: [string, number][] = [["Under 3 years", 2], ["3 to 5 years", 4], ["5 to 7 years", 6], ["Over 7 years", 10]];
 export const goalOf = (goal?: string, comfort?: string): Goal => ({ years: YEARS.find((y) => y[0] === goal)?.[1] ?? null, risk: (["low", "medium", "high"] as const).find((r) => r === comfort?.toLowerCase()) ?? null });
 export const goalWords = (g: Goal) => ({ goal: YEARS.find((y) => y[1] === g.years)?.[0], comf: g.risk ? g.risk[0].toUpperCase() + g.risk.slice(1) : undefined });
-
-function useSiteHeader() {
-  const h = useRef(0);
-  useLayoutEffect(() => {
-    const hd = document.querySelector<HTMLElement>("header.top");
-    // on a phone the header scrolls away or stays, and the site's row of section chips (.ma-hub) sticks under it: what counts is how much stays on top
-    const hub = document.querySelector<HTMLElement>(".ma-hub");
-    const set = () => { const fixed = hd && /sticky|fixed/.test(getComputedStyle(hd).position); h.current = hd && fixed ? Math.max(0, Math.round(headerBottom(hd, hub?.hasAttribute(BAR_AWAY) ? null : hub))) : 0; document.documentElement.style.setProperty("--pf-hb", `${h.current}px`); };
-    set(); addEventListener("resize", set); addEventListener(BARS_MOVED, set);   // the row slides away on the way down (lib/stuckBars.ts)
-    const ro = typeof ResizeObserver !== "undefined" && hd ? new ResizeObserver(set) : null; if (hd) ro?.observe(hd); if (hub) ro?.observe(hub);
-    return () => { removeEventListener("resize", set); removeEventListener(BARS_MOVED, set); ro?.disconnect(); document.documentElement.style.removeProperty("--pf-hb"); };
-  }, []);
-  return h;
-}
 
 export function PortfolioPages({ page }: { page: PageKey }) {
   useDocTitle(TITLE[page], DESC[page]);
