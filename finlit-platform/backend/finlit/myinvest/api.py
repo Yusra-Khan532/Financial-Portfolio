@@ -37,7 +37,7 @@ async def member_ctx(request: Request, ctx: Ctx = Depends(secure_ctx)) -> Ctx:
     """Task #410: All my investments puts shares, funds and ETFs together, so it opens where both areas do: the combined plan, Gold and Platinum
     (goliveData; not the one-area plans on their own)."""
     if not (in_area(ctx, "mf") and in_area(ctx, "eq")):
-        raise fail(403, "plan_required", "All my investments is part of the combined, Gold and Platinum plans.", plan="combined")
+        raise fail(403, "plan_required", "All my investments is part of the Gold and Platinum plans.", plan="combined")
     return ctx
 
 log = logging.getLogger("finlit.myinvest")
