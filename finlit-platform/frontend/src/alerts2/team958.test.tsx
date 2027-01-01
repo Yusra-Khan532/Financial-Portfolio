@@ -21,7 +21,7 @@ beforeEach(() => {
   vi.stubGlobal("fetch", vi.fn(async (u: RequestInfo | URL, init?: RequestInit) => {
     const path = String(u), json = (b: unknown, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json" } });
     if (init?.method && init.method !== "GET") { sent.push({ path, body: init.body ? JSON.parse(String(init.body)) : null }); return refuse ? json({ detail: { status: "not_taken", detail: refuse } }, 409) : json({}); }
-    if (path.includes("/settings")) return json({ on: false, settings: [{ name: "news_review", what: "A team member approves each news item before it is sent", value: true, start: true }, { name: "large_order_pct", what: "An order counts as large", value: 5, start: 5 }], testers: [] });
+    if (path.includes("/settings")) return json({ on: false, whatsapp: { ready: false, numbers: 0, month: 0, cost: null }, settings: [{ name: "news_review", what: "A team member approves each news item before it is sent", value: true, start: true }, { name: "large_order_pct", what: "An order counts as large", value: 5, start: 5 }], testers: [] });
     return json({ news: path.includes("waiting") ? [SURE, UNSURE] : [], next: null, counts: COUNTS, kinds: KINDS, review: true });
   }));
 });

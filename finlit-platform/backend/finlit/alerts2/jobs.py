@@ -17,7 +17,7 @@ import time as clock
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 
-from . import auto, catalog, deliver, facts as figures, fire, news, options
+from . import auto, catalog, community, deliver, facts as figures, fire, news, options
 from .flag import MEMBER_SQL, anyone
 from .text import IST
 
@@ -129,11 +129,14 @@ async def hourly(store: Any, now: datetime) -> Dict[str, Any]:
             if t.day == 1 and t.hour >= 9:
                 did["monthly_messages"] = await _marked(store.redis, f"monthly:{t:%Y-%m}", lambda: auto.monthly_messages(conn, ms, now, opts))
 
+        async def posts() -> None:
+            did["community"] = await community.prepare(conn, store.redis, now)
+
         # one kind that fails leaves the others running; the run then ends with an error, so the jobs page shows it
         failed = []
         for what, step in (("results_dates", lambda: add("results_dates", auto.results_dates)), ("results_out", lambda: add("results_out", auto.results_out)),
                            ("corporate_actions", lambda: add("corporate_actions", auto.corporate_actions)), ("plan_expiring", lambda: add("plan_expiring", auto.plan_expiring)),
-                           ("shareholding", holders), ("weekly", week), ("monthly", month)):
+                           ("shareholding", holders), ("weekly", week), ("monthly", month), ("community", posts)):
             if what in ("results_dates", "corporate_actions", "plan_expiring") and t.hour < 9:
                 continue                                # a reminder is for the morning, not for 8 o'clock
             try:

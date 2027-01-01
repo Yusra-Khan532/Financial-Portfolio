@@ -1,7 +1,6 @@
 """Task #958, step 6: WhatsApp through Meta with a fake sender: the code, the queue (quiet hours, pause, limits, tries), STOP and START, Meta's events twice and
 out of order, and that no number, code or token stands in a log. Test cases 26 to 33 and 58 of the pack."""
 import asyncio
-import json
 import logging
 import re
 from datetime import datetime, time, timedelta, timezone
@@ -10,7 +9,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from finlit.alerts2 import contacts, deliver, fire, jobs, meta, options, words
+from finlit.alerts2 import contacts, deliver, fire, jobs, meta, options
 from finlit.alerts2.text import IST
 from finlit.auth.crypto import encrypt_secret
 from test_alerts_v2_runs_958 import World, at

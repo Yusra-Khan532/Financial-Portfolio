@@ -114,6 +114,21 @@ Until then the page says "WhatsApp is not ready yet" and nothing is sent.
 * "Fund falling behind" compares with the category average only: no benchmark return is stored for each fund.
 * Corporate actions of type rights: the pack names dividend, bonus, split and buyback.
 
+## WhatsApp Community
+
+`alerts2/community.py` prepares the texts, `/admin/community` shows them (administrators only; nothing on the site links to it). A person copies a text, posts it in WhatsApp
+and taps Posted. Nothing is posted by software: Meta has no official way for it.
+
+| Text | From | Ready |
+| --- | --- | --- |
+| IPO opens, last day to apply; listing day | the IPO calendar (`ipos`) | 9:00 |
+| IPO allotment | the planned allotment day of the calendar | 9:00 on that day; the team posts it once the registrar's site shows it, because FinLit has the day and not the minute |
+| Market close note | closing levels of the index page, FII and DII figures (`flows_daily`, the exchange's), 14 sector indices | when the FII and DII figures are in, else 18:30 with "not out yet"; the figures are added when they come |
+| News insight | a post published in Console > News journal | within 10 minutes |
+
+* A text is worked out again until it is posted; after that it does not change. No close note is made on a day without a session, or from a level read before 15:45.
+* "Late" is 30 minutes after the ready time (setting `community_late_min`); the allotment text is late at 21:00. After two days a text is under Missed.
+
 ## Undo
 
 `backend/finlit/alerts2/undo.sql`, by hand, after the switch is off and after a backup.

@@ -1,7 +1,7 @@
 """The names an alert can be about: a share, an ETF, an index or a mutual fund, each by its kind and FinLit's own code, with its ISIN, name and last price."""
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Tuple
 
 from .. import livequote
 from ..filingalerts import _parse, lists_of

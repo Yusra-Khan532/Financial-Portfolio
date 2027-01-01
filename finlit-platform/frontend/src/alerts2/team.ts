@@ -8,12 +8,17 @@ export type NewsItem = { id: number; symbol: string; name: string; kind: string 
 export type NewsCounts = { days: number; filings: number; kinds: Record<string, number>; left_out: number; not_sure: number; to_read: number; waiting: number; late: number; approved: number; rejected: number; sure: number; wrong: number };
 export type NewsPage = { news: NewsItem[]; next: number | null; counts: NewsCounts; kinds: { id: string; name: string; when: string }[]; review: boolean };
 export type Setting = { name: string; what: string; value: unknown; start: unknown };
-export type Settings = { on: boolean; settings: Setting[]; testers: { id: string; email: string }[] };
+export type Settings = { on: boolean; whatsapp: { ready: boolean; numbers: number; month: number; cost: number | null }; settings: Setting[]; testers: { id: string; email: string }[] };
+export type ShowPosts = "waiting" | "posted" | "missed";
+export type CommunityPost = { id: number; kind: "ipo" | "close" | "insight"; title: string; body: string; note: string | null; ready_at: string; due_at: string; posted_at: string | null; posted_by: string | null; state: "waiting" | "late" | "posted" | "missed" };
+export type PostsPage = { posts: CommunityPost[]; next: number | null; counts: { waiting: number; late: number; posted: number; missed: number }; invite: string | null };
 export type { Kind };
 
 const AT = "/api/admin/alerts2";
 export const readNews = (show: Show, before: number | null) => apiGet<NewsPage>(`${AT}/news?show=${show}${before ? `&before=${before}` : ""}`, { cache: "reload" });
 export const decideNews = (id: number, b: { approve: boolean; kind?: string; headline?: string }) => apiSend<NewsItem>("POST", `${AT}/news/${id}`, b);
+export const readPosts = (show: ShowPosts, before: number | null) => apiGet<PostsPage>(`${AT}/community?show=${show}${before ? `&before=${before}` : ""}`, { cache: "reload" });
+export const markPosted = (id: number, posted: boolean) => apiSend<CommunityPost>("POST", `${AT}/community/${id}`, { posted });
 export const readSettings = () => apiGet<Settings>(`${AT}/settings`, { cache: "reload" });
 export const putSetting = (name: string, value: unknown) => apiSend("PUT", `${AT}/settings/${name}`, { value });
 export const addTester = (email: string) => apiSend("POST", `${AT}/testers`, { email });

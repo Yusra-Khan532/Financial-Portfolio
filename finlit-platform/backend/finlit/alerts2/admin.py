@@ -3,6 +3,8 @@
 
   GET  /api/admin/alerts2/news?show=waiting|late|approved|rejected&before=    the review list, and how the sorting does
   POST /api/admin/alerts2/news/{id}                                           {"approve": true, "kind", "headline"} or {"approve": false}
+  GET  /api/admin/alerts2/community?show=waiting|posted|missed&before=        the texts for the WhatsApp Community
+  POST /api/admin/alerts2/community/{id}                                      {"posted": true}, or false to take it back
   GET  /api/admin/alerts2/settings                                            every setting with its value and what it is, and who may look before the feature opens
   PUT  /api/admin/alerts2/settings/{name}                                     {"value": ...}
   POST /api/admin/alerts2/testers    DELETE /api/admin/alerts2/testers/{id}   a member who may look before the feature opens
@@ -19,7 +21,7 @@ from pydantic import BaseModel, Field
 
 from .. import jsonx
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, audit, fail, ip_of
-from . import meta, news, newskinds, options
+from . import community, meta, news, newskinds, options
 from . import service as svc
 
 router = APIRouter(prefix="/api/admin/alerts2")
@@ -63,6 +65,29 @@ async def decide_news(request: Request, nid: int, body: NewsDecision, ctx: Ctx =
         except news.Refused as e:
             raise fail(409, "not_taken", str(e)) from None
     await audit(pool, ctx.user_id, "alerts_news_" + out["review"], str(nid), ip_of(request), kind=out["kind"])
+    return answer(out)
+
+
+class PostedIn(BaseModel):
+    posted: bool
+
+
+@router.get("/community")
+async def get_posts(request: Request, show: Literal["waiting", "posted", "missed"] = Query("waiting"), before: Optional[int] = Query(None, ge=1), ctx: Ctx = Depends(admin_ctx)):
+    async with request.app.state.store.pool.acquire() as conn:
+        return answer({**await community.listing(conn, show, datetime.now(timezone.utc), before), "invite": (await options.read(conn))["community_invite"] or None})
+
+
+@router.post("/community/{pid}")
+async def mark_post(request: Request, pid: int, body: PostedIn, ctx: Ctx = Depends(admin_ctx)):
+    pool = request.app.state.store.pool
+    async with pool.acquire() as conn:
+        by = await conn.fetchval("SELECT email FROM users WHERE id = $1", ctx.user_id)
+        try:
+            out = await community.mark(conn, pid, body.posted, by, datetime.now(timezone.utc))
+        except LookupError:
+            raise fail(404, "not_found") from None
+    await audit(pool, ctx.user_id, "alerts_community_posted" if body.posted else "alerts_community_not_posted", str(pid), ip_of(request))
     return answer(out)
 
 

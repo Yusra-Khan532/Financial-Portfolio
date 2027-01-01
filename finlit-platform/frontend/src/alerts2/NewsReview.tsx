@@ -69,6 +69,7 @@ export function AlertSettings() {
       {q.isError && <div className="pf-err" role="alert">{why(q.error, "Could not read the settings.")}</div>}
       {q.data && <>
         <p className="muted">{q.data.on ? "The new Alerts are open to every member." : "The new Alerts are off. Only the members below can see them."}</p>
+        <p className="muted">{q.data.whatsapp.ready ? "WhatsApp is connected to Meta." : "WhatsApp is not connected yet: Meta's keys are missing on the server."} {q.data.whatsapp.numbers.toLocaleString("en-IN")} confirmed numbers, {q.data.whatsapp.month.toLocaleString("en-IN")} messages this month{q.data.whatsapp.cost ? `, about ₹${q.data.whatsapp.cost.toLocaleString("en-IN")}` : ""}.</p>
         <form className="al2-team-set" onSubmit={(e) => { e.preventDefault(); add.mutate(); }}><label htmlFor="al-tester">Let a member look before it opens</label><input id="al-tester" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@example.com" /><button className="btn sm" disabled={add.isPending}>Add</button></form>
         {add.isError && <div className="pf-err" role="alert">{why(add.error)}</div>}
         <ul className="al2-team-list">{q.data.testers.map((t) => <li key={t.id}>{t.email} <button type="button" className="btn sm" onClick={() => drop.mutate(t.id)}>Remove</button></li>)}</ul>

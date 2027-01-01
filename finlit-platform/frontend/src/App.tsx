@@ -137,6 +137,7 @@ const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ def
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
 const AdminLogin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.AdminLogin })));
 const NewsReviewPage = lazy(() => import("./alerts2/NewsReview").then((m) => ({ default: m.NewsReviewPage })));
+const CommunityPostsPage = lazy(() => import("./alerts2/CommunityPosts").then((m) => ({ default: m.CommunityPostsPage })));
 const FeedbackInbox = lazy(() => import("./pages/FeedbackInbox").then((m) => ({ default: m.FeedbackInbox })));
 
 const Fallback = () => <PageLoading label="Loading the page" route />;
@@ -319,6 +320,7 @@ export default function App() {
           <Route path="admin" element={<Admin />} />
           <Route path="admin/login" element={<AdminLogin />} />
           <Route path="admin/feedback" element={<FeedbackInbox />} />
+          <Route path="admin/community" element={<CommunityPostsPage />} />   {/* task #958: the texts for the WhatsApp Community, posted by a person */}
           <Route path="admin/alerts-news" element={<NewsReviewPage />} />   {/* task #958: the team approves company news before it is sent */}
           <Route path="*" element={<NotFound />} />
         </Route>

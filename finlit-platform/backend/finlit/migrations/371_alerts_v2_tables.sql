@@ -183,7 +183,9 @@ CREATE TABLE IF NOT EXISTS community_posts (
     id         bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     kind       text        NOT NULL CHECK (kind IN ('ipo', 'close', 'insight')),
     dedupe_key text        NOT NULL UNIQUE,                    -- one text for one event
-    body       text        NOT NULL,
+    title      text        NOT NULL,
+    body       text        NOT NULL,                           -- worked out again until it is posted
+    note       text,                                           -- for the team member, not part of the text
     ready_at   timestamptz NOT NULL,
     due_at     timestamptz NOT NULL,                           -- late after this
     posted_at  timestamptz,

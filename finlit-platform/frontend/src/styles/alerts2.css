@@ -220,6 +220,7 @@
 .al2-team-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0}
 .al2-team-form label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-weight:600}
 .al2-team :is(input,select,textarea){width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--s1);color:var(--text);font:inherit}
+.al2-team .al2-team-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .al2-team-src,.al2-team-list{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
 .al2-team-list li{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:6px;padding:10px 0;border-top:1px solid var(--border)}
 .al2-team .pfi-bar .seg{flex-wrap:wrap;max-width:100%}
