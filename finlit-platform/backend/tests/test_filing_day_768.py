@@ -255,7 +255,8 @@ async def test_a_new_filing_is_read_indexed_written_up_and_reaches_its_industrys
 async def test_a_later_transcript_joins_the_same_quarter_line_and_moves_its_date(store, monkeypatch):  # noqa: F811
     await _clean(store)
     today = datetime.now(IST).date()
-    fy, q = TR.quarter_for_call(today)
+    fy, q = TR.quarter_for_call(today - timedelta(days=2))              # the deck's quarter, two days ago; the transcript names it (on the first two days
+    of = f" for the quarter ended {TR.quarter_end(fy, q):%B %d, %Y}"      # of a quarter one without a name is about the quarter that has just ended)
     await _setup(store, monkeypatch, {})
     now = datetime.now(IST)
     ip, tr = _filing("IP", now - timedelta(days=2)), _filing("TR", now - timedelta(minutes=5))
@@ -267,7 +268,7 @@ async def test_a_later_transcript_joins_the_same_quarter_line_and_moves_its_date
         first = await conn.fetchrow("SELECT happened_on, text_html FROM doc_change WHERE doc_id = $1 AND line_key = $2", BANKS, f"filing:{SYM}:{fy}Q{q}")
     assert first["happened_on"] == today - timedelta(days=2) and "call transcript" not in first["text_html"]
     await _announce(store, [{"date": today.isoformat(), "category": "Analysts/Institutional Investor Meet/Con. Call Updates",
-                             "description": f"{SYM} has informed the Exchange about Transcript", "link": tr}])
+                             "description": f"{SYM} has informed the Exchange about Transcript{of}", "link": tr}])
     rep = await FD.run(store, fetcher=FakeFetcher(files), gap_s=0)
     assert rep["kept"] == 1 and rep["lines"] == 1
     async with store.pool.acquire() as conn:

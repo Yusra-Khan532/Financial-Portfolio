@@ -1417,6 +1417,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.forecast.router", fromlist=["router"]).router)  # /api/forecast/{symbol}: the tested estimates with measured ranges (docs/forecast/API.md)
     app.include_router(__import__("finlit.mfportfolio.api", fromlist=["router"]).router)   # /api/me/mf-portfolio: My mutual funds (before the site-backend catch-all)
     app.include_router(__import__("finlit.myinvest.api", fromlist=["router"]).router)   # POST /api/me/all-investments: All my investments (task #137)
+    app.include_router(__import__("finlit.portfolio_pages.api", fromlist=["router"]).router)   # /api/me/portfolio-pages/{page} and /api/me/whats-new: the four portfolio pages (task #929)
+    app.include_router(__import__("finlit.myreport.api", fromlist=["router"]).router)   # /api/me/report, /api/me/reports: My investments report (task #957; switch my_report)
     app.include_router(__import__("finlit.swot.api", fromlist=["router"]).router)   # /api/me/portfolio-summary: the AI portfolio summary (SWOT), task #551
     app.include_router(__import__("finlit.etfportfolio.api", fromlist=["router"]).router)   # /api/me/etf-portfolio: ETF portfolio, task #136 (before the site-backend catch-all)
     app.include_router(__import__("finlit.calendar_feed", fromlist=["router"]).router)   # /api/me/calendar and /api/calendar/<token>.ics: task #297, Google Calendar

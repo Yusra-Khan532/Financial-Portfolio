@@ -57,7 +57,7 @@ with one sentence for every id in "show". Write each holding name exactly as giv
 the first time (for example overlap, XIRR, expense ratio).
 """
 
-KIND_WORD = {"mf": "MF", "eq": "equity", "combined": "combined"}
+KIND_WORD = {"mf": "MF", "eq": "equity", "combined": "combined", "etf": "ETF"}
 MAX_WORDS = 25
 TAX_NOTE = "current rules; confirm with a tax adviser"
 

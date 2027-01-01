@@ -59,3 +59,15 @@ describe("All accounts and the money row (pack B1, B7)", () => {
     expect(Math.round(moneyOf(hs, "upstox", () => 1, () => 0).booked)).toBe(471);
   });
 });
+
+describe("a sale of shares added without a buy date (task #929)", () => {
+  const b = (id: string, qty: number, price: number, date?: string, side?: "sell") => ({ id, symbol: "AAA", qty, price, owned: true, ...(date ? { date } : {}), ...(side ? { side } : {}) });
+  it("counts the undated buy as held before the sale, and uses dated buys first", () => {
+    const l = ledgerOf([b("a", 10, 100), b("b", 5, 50, "2026-01-05"), b("s", 7, 120, "2026-06-01", "sell")], "AAA", "main");
+    expect(l.qty).toBe(8); expect(l.bad).toBe(0); expect(l.sales[0].from).toEqual([{ id: "b", date: "2026-01-05", qty: 5 }, { id: "a", date: undefined, qty: 2 }]);
+    expect(l.booked).toBe(7 * 120 - 5 * 50 - 2 * 100);
+  });
+  it("still leaves out a sale larger than everything held", () => {
+    expect(ledgerOf([b("a", 10, 100), b("s", 11, 120, "2026-06-01", "sell")], "AAA", "main")).toMatchObject({ qty: 10, bad: 1, nSales: 0 });
+  });
+});

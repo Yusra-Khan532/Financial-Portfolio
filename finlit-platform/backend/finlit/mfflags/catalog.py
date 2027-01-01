@@ -117,7 +117,7 @@ RULES: Tuple[Rule, ...] = (
     _r("R1", "R", "High volatility", "All", "daily", persistent=True, nav=True),
     _r("R2", "R", "Volatility jump", "All", "daily", persistent=True, nav=True),
     _r("R3", "R", "Beta out of band", "Diversified equity", "daily", "data", (TRI,), persistent=True, nav=True),
-    _r("R4", "R", "Poor Sharpe", "Active funds", "daily", dedup="riskadj", persistent=True, nav=True, missing=(RISK_FREE,)),
+    _r("R4", "R", "Poor Sharpe", "Active funds; not liquid, overnight or money market funds", "daily", dedup="riskadj", persistent=True, nav=True, missing=(RISK_FREE,)),
     _r("R5", "R", "Poor Sortino", "Active equity, hybrid", "daily", dedup="riskadj", persistent=True, nav=True, missing=(RISK_FREE,)),
     _r("R6", "R", "Weak information ratio", "Active equity", "daily", "data", (TRI,), persistent=True, nav=True),
     _r("R7", "R", "Deep drawdown", "All", "daily", "data", (TRI,), persistent=True, nav=True),

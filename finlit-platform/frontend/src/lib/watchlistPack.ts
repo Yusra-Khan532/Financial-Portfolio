@@ -10,7 +10,7 @@ export type LeadLabel = "leader" | "in_line" | "laggard";
 /** One stock's answer from /api/leadership/list. */
 export type ListLead =
   | { available: true; label: LeadLabel; rank: number; ranked: number; group: string; groupName?: string | null; sector: string | null; sectorKind?: string | null; rel52: number | null;
-      fundamentalRank: number | null; fundamentalOf: number | null; fundamentalNote: "below_peers" | "stronger_than_price" | null; stale?: boolean;
+      fundamentalRank: number | null; fundamentalOf: number | null; fundamentalNote: "below_peers" | "stronger_than_price" | null; stale?: boolean; /** the label waiting for a second weekly run, in words */ pending?: string | null;
       /** task #235 (E4): the week's own reading and its direction, for the Equity portfolio's table */ rawLabel?: LeadLabel | null; direction?: "gaining" | "weakening" | null;
       /** task #408: the weekly record's latest row changed the label in a real weekly run, and that row's week */ changed?: boolean | null; weekEnd?: string | null }
   | { available: false; reason: string; text: string };

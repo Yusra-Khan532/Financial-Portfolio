@@ -1,0 +1,122 @@
+// @vitest-environment jsdom
+// Task #929: the faults listed in the four packs (05_live_faults_and_fixes.md), one test each. Every company, fund and ETF is invented (__fixtures__/made.ts).
+// Proven elsewhere: A1, E1 (backend test_myinvest_held_year.py, test_portfolio_score_once.py), M1 (test_portfolio_pages_929.py), A6, S1, S5, S7, A7, S3 (portfolioPages929.test.ts, books.test.ts, save.test.ts).
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
+import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
+import { made, type Made } from "./__fixtures__/made";
+import type { PageKey } from "./types";
+
+beforeAll(() => {
+  window.matchMedia = ((q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
+  window.scrollTo = (() => {}) as typeof window.scrollTo;
+  const w = window as unknown as Record<string, unknown> & { CSS?: { escape?: (s: string) => string } };
+  w.CSS = { ...w.CSS, escape: (v: string) => v.replace(/[^\w-]/g, (c) => "\\" + c) };
+  w.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} };
+  w.IntersectionObserver ??= class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+  Range.prototype.getBoundingClientRect = () => ({ x: 0, y: 0, width: 0, height: 0, top: 0, left: 0, right: 0, bottom: 0, toJSON() {} });
+  const pen = new Proxy({} as Record<string, unknown>, { get: (t, k) => t[k as string] ?? (k === "measureText" ? () => ({ width: 0 }) : () => {}), set: (t, k, v) => { t[k as string] = v; return true; } });
+  HTMLCanvasElement.prototype.getContext = (() => pen) as never;
+});
+type M = ReturnType<typeof made>;
+let last: Drawn | null = null;
+const show = (page: PageKey, o: Made, view = "", step = "all", change?: (m: M) => void) => { last?.engine.destroy(); const m = made(o); change?.(m); last = draw(page, dataOf(page, m), { view: view || null, step }); expect(last.errors).toEqual([]); return last; };
+afterEach(() => { last?.engine.destroy(); last = null; });
+const FULL: Made = { n: 9, funds: 4, etfs: 5 };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const any = (v: unknown) => v as any;
+
+describe("All my investments", () => {
+  it("A2: leads with everything, and says what the gain covers when a price is missing", () => {
+    const total = made(FULL).all.first.parts.all!.total!, d = show("all", FULL, "", "all", (x) => { delete any(x.state).portfolio.holdings[0].price; });
+    expect(d.text()).toContain(`Value now₹${Math.round(total).toLocaleString("en-IN")}`); expect(d.text()).toContain("Gain covers 17 of 18 holdings.");
+  });
+  it("A3: the swing of shares, funds and ETFs is over the same three years", () => {
+    expect(new Set(Object.values(dataOf("all", made(FULL)).all!.kinds).map((k) => k.yrs))).toEqual(new Set([3]));
+  });
+  it("A4: one line for each company, held directly and through a fund", () => {
+    const L = dataOf("all", made(FULL)).all!.comp.map((c) => c.n);
+    expect(new Set(L).size).toBe(L.length); expect(L.length).toBe(9);
+  });
+});
+
+describe("Equity portfolio", () => {
+  it("E2: each score part says whether it helps, and one sentence says why", () => {
+    const d = show("equity", FULL); (d.root.querySelector('[data-a="six"]') as HTMLElement).click();
+    const parts = [...d.root.querySelectorAll(".box.sx")].map((b) => b.textContent ?? ""); expect(parts.length).toBe(6);
+    for (const t of parts) expect(t).toMatch(/Helps|Neutral|Holds it back|Not scored|Locked/);
+    expect(parts.filter((t) => /Helps|Neutral|Holds it back/.test(t)).length).toBeGreaterThan(2);
+  });
+  it("E4: a provisional score says so under it, and a full one does not", () => {
+    const n = (d: Drawn) => (d.text().match(/Provisional/g) ?? []).length, one = n(show("equity", { n: 8 }, "portfolio", "shares")), none = n(show("equity", { n: 7 }, "portfolio", "shares"));
+    expect(one).toBeGreaterThan(none);
+  });
+  it("E5: a label waiting for its second week says it may change, and only then", () => {
+    const set = (v: unknown) => (m: M) => { const r = any(m.equity.first.parts.leadership).rows; r[m.symbols[0]].pending = v; };
+    expect(show("equity", { n: 6 }, "portfolio", "shares", set("laggard")).text()).toContain("may change");
+    expect(show("equity", { n: 6 }, "portfolio", "shares", set(null)).text()).not.toContain("may change");
+  });
+  it("E11, S2: one scale of five words everywhere: 80 is Strong, 65 Healthy, 50 Average, 35 Weak", () => {
+    const want: [number, string][] = [[80, "Strong"], [79, "Healthy"], [65, "Healthy"], [64, "Average"], [50, "Average"], [49, "Weak"], [35, "Weak"], [34, "Poor"]];
+    const d = show("equity", { n: 8 }, "portfolio", "shares", (m) => any(m.equity.first.parts.overview).holdings.forEach((h: { prism: unknown }, i: number) => { h.prism = { ...any(h.prism), state: "rated", final: want[i][0] }; }));
+    for (const w of ["Strong", "Healthy", "Average", "Weak", "Poor"]) expect(d.text(), w).toContain(w);
+    for (const [n, w] of want) expect([...d.root.querySelectorAll("tr, .hc")].some((r) => { const t = (r.textContent ?? "").replace(/\s+/g, " "); return t.includes(`${n}${w}`) || t.includes(`${n} ${w}`); }), `${n} ${w}`).toBe(true);
+  });
+  it("E12: no question asks why FinLit does not ask for quantities", () => {
+    expect(show("equity", FULL).text()).not.toMatch(/why (does|do).{0,20}not ask for quantit/i);
+  });
+});
+
+describe("MF portfolio", () => {
+  it("M2: a yearly rate only after a year held, never a huge one", () => {
+    const d = show("mf", { n: 1, funds: 3 }, "funds", "funds", (m) => any(m.mf.first.parts.portfolio).holdings.forEach((h: { xirr: number; xirrDays: number; lines: { boughtOn: string }[] }) => { h.xirr = 6635501799670; h.xirrDays = 35; h.lines.forEach((l) => { l.boughtOn = "2026-11-20"; }); }));
+    expect(d.text()).not.toMatch(/6635501799670|66,35/);
+  });
+  it("M3: a fund with years of NAVs never reads Under a year", () => {
+    expect(show("mf", { n: 1, funds: 3 }, "risk").text()).not.toContain("Under a year");
+  });
+  it("M4: says first how much of the money the files cover", () => {
+    const d = show("mf", { n: 1, funds: 3 }, "mix", "all", (m) => { const s = any(m.mf.rest.parts.spread); s.knownShares = 0.07; s.coverage = { ...s.coverage, disclosed: 1, missing: [s.funds[1].code, s.funds[2].code] }; s.funds.slice(1).forEach((f: { holdingsAsOf: null; assetSplit: null }) => { f.holdingsAsOf = null; f.assetSplit = null; }); });
+    expect(d.text()).toMatch(/% of your fund money|cannot be read yet/);
+  });
+  it("M5: the fall is in the member's own rupees", () => {
+    const d = show("mf", { n: 1, funds: 2 }, "risk", "fall"); expect(d.text()).toContain("₹"); expect(d.text()).not.toMatch(/₹10 lakh|₹10,00,000/);
+  });
+});
+
+describe("ETF portfolio", () => {
+  it("T1: has the AI summary button of the other pages", () => {
+    for (const p of ["all", "equity", "mf", "etf"] as const) expect(show(p, FULL).text(), p).toContain("AI summary");
+  });
+  it("T2: one yearly cost, by value, wherever it is told", () => {
+    const d = show("etf", { n: 1, etfs: 4 }, "", "all", (m) => any(m.etf.first.parts.portfolio).items.forEach((e: { ter: unknown }, i: number) => { e.ter = { value: [0.05, 0.96, 0.5, 0.2][i] }; }));
+    const F = d.engine && dataOf("etf", (() => { const m = made({ n: 1, etfs: 4 }); any(m.etf.first.parts.portfolio).items.forEach((e: { ter: unknown }, i: number) => { e.ter = { value: [0.05, 0.96, 0.5, 0.2][i] }; }); return m; })()).list.etf as unknown as { q: number; p: number; ter: number }[];
+    const T = F.reduce((a, r) => a + r.q * r.p, 0), v = (F.reduce((a, r) => a + r.q * r.p * r.ter, 0) / T).toFixed(2);
+    expect(d.text()).toContain(`${v}%`);
+  });
+  it("a gold ETF whose file lists only its cash still reads as gold, as the server counts it", () => {
+    const rows = dataOf("etf", made({ n: 1, etfs: 5 })).eti!.rows, gold = rows.find((r) => r.ty === "Gold")!;
+    expect(gold.mix).toEqual([["Gold", 100]]); expect(rows.find((r) => r.ty === "Indian shares")!.mix).toEqual([["Indian shares", 99], ["Overnight lending and debt", 1]]);
+  });
+  it("T3: an ETF the Nifty 500 hardly explains reads Own market, not calm", () => {
+    const d = show("etf", { n: 1, etfs: 2 }, "risk"), gold = [...d.root.querySelectorAll("tr")].find((r) => /Gold/.test(r.textContent ?? "") && /Own market/.test(r.textContent ?? ""));
+    expect(gold, "gold row").toBeTruthy(); expect(gold!.textContent).not.toMatch(/sensitive/);
+  });
+});
+
+describe("all four pages", () => {
+  it("every bar and dot has its colour: nothing is drawn with a colour that is not there", () => {
+    for (const [p, V] of [["all", [""]], ["equity", ["portfolio", "diversification", "risk"]], ["mf", ["funds", "mix", "risk"]], ["etf", ["etfs", "inside", "risk"]]] as const)
+      for (const v of V) expect(show(p, { n: 12, funds: 4, etfs: 5 }, v).root.innerHTML.match(/(background|color|fill|stroke)[:=]"?(undefined|null|NaN)|var\(undefined/g), `${p} ${v}`).toBeNull();
+  });
+  it("a very small holding says under 0.1%, short enough for its column", () => {
+    const d = show("equity", { n: 3 }, "portfolio", "shares", (m) => { any(m.state).portfolio.holdings.forEach((h: { qty: number }, i: number) => { h.qty = i ? 100000 : 1; }); });
+    expect(d.text()).toContain("under 0.1%"); expect(d.text()).not.toContain("under 0.1% of list");
+  });
+  it("six funds and their index are drawn so that a phone can lie them on their side", () => {
+    expect(show("mf", { n: 1, funds: 9 }, "risk", "fall").root.querySelector(".ff.many .fallbars")!.children.length).toBe(8);
+    expect(show("mf", { n: 1, funds: 3 }, "risk", "fall").root.querySelector(".ff.many")).toBeNull();
+  });
+  it("S6: counts and grammar follow the number", () => {
+    for (const n of [1, 2]) for (const p of ["all", "equity", "mf", "etf"] as const) { const t = show(p, { n, funds: n, etfs: n }).text(); expect(t, p).not.toMatch(/(?<![\d.,])1 (shares|funds|ETFs|sizes|sectors|companies|holdings|things)\b(?! (hold|to))|same than|(?<![\d.,])[2-9] (share|fund|ETF|company)\b(?![- ’'])/); }
+  });
+});

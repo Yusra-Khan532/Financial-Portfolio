@@ -87,7 +87,7 @@ describe("29 Nov pack: the hero video", () => {
     const fig = container.querySelector("#lp-vid")!, v = fig.querySelector("video")!;
     expect(v.hasAttribute("controls")).toBe(false);
     const bar = fig.querySelector(".lp-vid-f + .lp-vc")!;
-    expect(bar.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 40 sec");
+    expect(bar.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 50 sec");
     const pb = bar.querySelector(".lp-vc-p") as HTMLButtonElement, fb = bar.querySelector(".lp-vc-f")!;
     expect(fb.getAttribute("aria-label")).toBe("Watch the tour full screen");
     act(() => { v.pause(); });

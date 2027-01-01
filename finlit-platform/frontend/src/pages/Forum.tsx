@@ -2,17 +2,16 @@ import { useMemo, useState } from "react";
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiGet, useSearchIndex } from "../lib/api";
-import { limitsFor, useAuth } from "../lib/auth";
+import { useAuth } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
-import { useUI, TIER } from "../lib/ui";
+import { useUI } from "../lib/ui";
 import { watch as wl, useWatchlist } from "../lib/watchlist";
 import { MINUS, nf } from "../lib/format";
 import { BOARD_NAME, BOARD_PLANS_TEXT, DISCLAIMER, PLANS, useForumMe, pickCompanies, send, type CompanyFilter, type ForumCompany, type QueueItem } from "../lib/forum";
 import { BoardNote, CompanyLogo, Disclaimer, MeFailed, ThreadList, ThreadView, msg, useCompanyQuotes } from "../components/forum/ForumParts";
 import "../styles/forum.css";
 import { codeText, coTitle, subLine, titleOf } from "../lib/companyLabel";
-import { PLAN_FOR_FORUM } from "../lib/planGates";
-import { plansFromText } from "../lib/planNames";
+import { mayWatch, watchOpen } from "../lib/watchGate";
 import { capFirst } from "../lib/dots";
 import { Icon } from "../lib/icons";
 
@@ -51,13 +50,12 @@ function Companies({ active, board }: { active?: string; board: string }) {
   );
 }
 
-/** Follow = the member's watchlist (Mutual Fund + ETF, combined, Gold and Platinum), the same as the report's Watchlist button. */
+/** Follow = the member's watchlist (Equity Portfolio, combined, Gold and Platinum: lib/watchGate), the same as the report's Watchlist button. */
 function FollowButton({ symbol }: { symbol: string }) {
   const { has, toast, upgrade } = useUI(), wlState = useWatchlist(); void wlState;
   const on = wl.has(symbol);
   return <button type="button" className={"btn" + (on ? " on" : "")} aria-pressed={on} onClick={() => {
-    if (!has(PLAN_FOR_FORUM)) { upgrade(PLAN_FOR_FORUM, `Following companies comes with the ${TIER[PLAN_FOR_FORUM].n} plan.`); return; }
-    if (!on && !has("gold") && wl.total() >= 30) { upgrade("gold", `Your plan follows up to ${limitsFor("silver").watchlist_symbols} stocks; ${plansFromText("gold")} follow up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.`); return; }
+    if (!watchOpen({ has, upgrade, toast }) || (!on && !mayWatch({ has, upgrade, toast }, wl.get(), symbol))) return;
     if (on) wl.remove(symbol); else wl.add(symbol);
     toast(on ? `${symbol} removed from your watchlist.` : `${symbol} added to your watchlist.`);
   }}>{on ? "✓ Following" : "Follow"}</button>;
