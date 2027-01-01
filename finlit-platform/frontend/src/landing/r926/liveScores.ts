@@ -80,7 +80,7 @@ export function fillPrism(root: ParentNode, v: ShowcaseView) {
     c.querySelectorAll(".cc-two > span").forEach((s, i) => { const t = v.tech[i], d = t.v >= 0 ? "up" : "dn"; if (!s.classList.contains(d)) { s.className = d; recolour(s, of.get(d)); } text(s.querySelector("b"), `${signed(t.v)} · ${t.word}`); });
   }
   const pz = root.querySelector("#prism .nx-pz");
-  if (pz) {                                                                     // "FinLit scores", the Prism side
+  if (pz) {                                                                     // the scores section, the Prism side
     pz.querySelector(".nx-fund")?.setAttribute("aria-label", `Prism score ${score} of 100, ${v.word}. ${parts.map((p) => `${p.name} ${p.v}, ${p.word}`).join(". ")}.`);
     const total = pz.querySelector(".nx-total"), ofPart = like(pz, ".nx-part", TONES), ofTech = like(pz, ".nx-t:not(.nx-al)", TONES); retone(total, toneOf(v.word), new Map());
     text(total?.querySelector(".nx-total-n b"), score); text(total?.querySelector(".nx-chip"), v.word);

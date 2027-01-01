@@ -16,7 +16,7 @@ const open = (scripts: boolean) => {
 };
 
 describe("a page opened without scripts", () => {
-  it("shows the server's text: the opening logo is not drawn over it", () => {
+  it("shows the server's text: the page's outline is not drawn over it", () => {
     expect(open(false).logo).toBe("none");
   });
   it("has a theme, so the text has its colours", () => {
@@ -31,7 +31,7 @@ describe("a page opened without scripts", () => {
 });
 
 describe("a page opened with scripts", () => {
-  it("still opens with the logo, and theme-init.js still sets the theme on every load", () => {
+  it("still opens with the page's outline, and theme-init.js still sets the theme on every load", () => {
     expect(open(true).logo).not.toBe("none");
     expect(readFileSync(join(FE, "public/theme-init.js"), "utf8")).toMatch(/^ {2}root\.setAttribute\("data-theme", t\);/m);   // no condition before it
     expect(html.indexOf("theme-init.js\"></script>")).toBeLessThan(html.indexOf("<body>"));   // before anything is painted

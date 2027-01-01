@@ -10,8 +10,11 @@
   root.setAttribute("data-theme", t);
   root.setAttribute("data-plan", p);
   if (d === "compact") root.setAttribute("data-density", d);
-  // The opening logo animation plays once per browser session: a visitor who has already seen it this session goes straight in.
-  try { if (sessionStorage.getItem("finlit-splash") === "1") root.setAttribute("data-splash", "seen"); } catch (e) {}
+  // Search or Menu pressed on the page's outline (index.html #ll-boot), before the app is here: remembered, and opened when it is (lib/splash.tsx).
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("#ll-boot [data-early]") : null;
+    if (b) { root.setAttribute("data-early", b.getAttribute("data-early")); b.classList.add("on"); }
+  });
   // "Desktop site" chosen in the phone Menu (lib/mobileNav.ts): lay the page out 1180px wide before the first paint, so the desktop site shows
   try { if (localStorage.getItem("finlit-desktop-site") === "1") { var vp = document.querySelector('meta[name="viewport"]'); if (vp) vp.setAttribute("content", "width=1180"); } } catch (e) {}
   // The landing page's main picture is the product tour's poster (the dark recording's on the light page, the light one's on the dark: pages/Home.tsx

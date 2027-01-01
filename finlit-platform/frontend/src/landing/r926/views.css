@@ -191,3 +191,9 @@ html.lp926[data-theme] body main .hpz .nx-more { color: var(--l926-more) !import
 /* task #961 (fix 4): the open reports, under "Open FinLit Prism" */
 html.lp926 .lp-tl .lp-open961 { margin: 14px 0 0; font-size: var(--fs-14); line-height: 1.6; }
 html.lp926 .lp-tl .lp-open961 a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* task #961, fix 15: on a phone the company search comes straight after the headline, above the tour, so a first visit shows both with only the cookie
+   bar on top (it sat under the tour, below the first screen: at 693 px on a 360 x 640 phone) */
+@media (max-width: 760px) {
+  html:where(.lp926):root .hh-top .hh-top-cols > div:first-child > #lp-co { order: 1; width: 100%; }
+}

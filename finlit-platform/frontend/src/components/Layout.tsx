@@ -40,6 +40,7 @@ import { StuckBars } from "./StuckBars";
 import { OnScreen } from "./OnScreen";
 import { PinnedTables } from "./PinnedTables";
 import { CookieBanner, CookieSettingsLink } from "./CookieBanner";
+import { OneOverlay } from "./OneOverlay";
 import { AnalyticsPageViews, analyticsActive } from "../lib/analytics";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
@@ -182,6 +183,7 @@ export function Layout() {
         <StuckBars />{/* task #660 (SW-33): on a phone the stuck bars slide away on scroll down and come back on scroll up */}
         <OnScreen />{/* task #660 (SW-30): menus, tips and popovers open fully on screen */}
         <TipLayer />
+        <OneOverlay />{/* task #961 (fix 15): one overlay at a time: what the visitor opened, then the cookie bar */}
         <CookieBanner />{/* task #685: the cookie choice; Google Analytics only after Accept (lib/analytics.ts) */}
         <AnalyticsPageViews />
         <PinnedTables />{/* task #660 (SW-29): long tables keep their header row in view */}

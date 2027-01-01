@@ -28,13 +28,8 @@ describe("task #660 J: text at 4.5:1 or more (SW-n8)", () => {
     expect(ratio(TEXT_L, mix(LOSS, CARD, 0.6))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("Fund page: 'Unusual since' takes the band's ink tone (3.75:1 before)", () => {
-    const css = src("mf/aumWatch.css");
-    expect(rule(css, ".mf-awr .mf-awr-row > div.u dt")).toContain("color: var(--band-lo-ink)");
-    const tint = mix(hex("#D33A3F"), CARD, 0.14);
-    expect(ratio(hex("#D33A3F"), tint)).toBeLessThan(4.5);
-    expect(ratio(hex("#B82A30"), tint)).toBeGreaterThanOrEqual(4.5);
-    expect(ratio(hex("#FF7A7F"), mix(hex("#E5484D"), DCARD, 0.14))).toBeGreaterThanOrEqual(4.5);
+  it("Fund page: the fund-size change is ink on the page's own ground, no red (task #961, fix 8; 'Unusual since' was 3.75:1 in red)", () => {
+    expect(src("mf/aumWatch.css")).not.toMatch(/\.mf-awr[^{]*\{[^}]*--band-lo/);
   });
 
   it("Fund page: the mint chips, badges and section numbers use the deeper mint (4.06 to 4.47:1 before)", () => {

@@ -5,6 +5,8 @@ import { useAuth } from "../lib/auth";
 import { noticeLabels, timeAgo, useAlerts, useBrowserNotify, useNotices, type Notice } from "../lib/alerts";
 import { useUniverse } from "../lib/screener";
 import { DEMO } from "../lib/demo";
+import { useOverlayOpen } from "../lib/oneOverlay";
+import { analyticsActive, useConsent } from "../lib/analytics";
 import "../styles/toast660.css";   // task #660 (37-1): on a phone the new-notice card sits under the header, not mid-page
 
 /** Demo only: puts a few sample alerts and a notification in place so the bell and the alerts page have something to show. */
@@ -110,6 +112,7 @@ export function AlertToasts() {
   const seen = useRef<Set<number> | null>(null);
   const [shown, setShown] = useState<Notice[]>([]);
   const nav = useNavigate();
+  const busy = useOverlayOpen(), cookie = useConsent().open && analyticsActive();   // task #961, fix 15: one thing over the page at a time; the bell has the alert
   useEffect(() => {
     if (!user) { seen.current = null; setShown((s) => (s.length ? [] : s)); return; }
     // task #732 (QA Q02): wait for the server's list before taking what is "already there". Seeded from the empty stand-in shown while it loads, every
@@ -123,7 +126,7 @@ export function AlertToasts() {
     setShown((s) => [...fresh.slice(0, 3), ...s].slice(0, 3));
     fresh.forEach((n) => setTimeout(() => setShown((s) => s.filter((x) => x.id !== n.id)), TOAST_MS));
   }, [items, user, ready]);
-  if (!shown.length) return DEMO && user ? <DemoSeeder /> : null;
+  if (!shown.length || busy || cookie) return DEMO && user ? <DemoSeeder /> : null;
   return (
     <>
     {DEMO && <DemoSeeder />}

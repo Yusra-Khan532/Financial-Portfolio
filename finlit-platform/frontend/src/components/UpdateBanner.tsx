@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { freshReload } from "../lib/freshReload";
 import { APP_VERSION, fetchServerVersion, isCrawler, isStale, nextDelay, type ServerVersion } from "../lib/version";
+import { analyticsActive, useConsent } from "../lib/analytics";
+import { useOverlayOpen } from "../lib/oneOverlay";
 import "../styles/update-banner.css";
 
 const DISMISS = "finlit-update-dismissed";
@@ -38,9 +40,10 @@ export function UpdateBanner({ fetchFn, enabled }: { fetchFn?: () => Promise<Ser
   const [dismissed, setDismissed] = useState<string | null>(readDismissed);
   const [stuck, setStuck] = useState(false);   // a page file failed to load and the automatic reload was already used
   useEffect(() => { const f = () => setStuck(true); window.addEventListener("finlit:stale-assets", f); return () => window.removeEventListener("finlit:stale-assets", f); }, []);
+  const busy = useOverlayOpen(), cookie = useConsent().open && analyticsActive();   // task #961, fix 15: it waits for what the visitor opened, and for the cookie bar
   const newer = isStale(APP_VERSION, server);
   const key = server?.version ?? "stuck";
-  if (!(newer || stuck) || dismissed === key) return null;
+  if (!(newer || stuck) || dismissed === key || busy || cookie) return null;
   const dismiss = () => { setDismissed(key); try { sessionStorage.setItem(DISMISS, key); } catch { /* private mode: hidden until the next page load */ } };
   return <BannerBar onRefresh={() => freshReload()} onDismiss={dismiss} />;
 }

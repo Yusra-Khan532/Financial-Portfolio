@@ -20,6 +20,14 @@ const versionFile = (): Plugin => ({
   generateBundle() { this.emitFile({ type: "asset", fileName: "version.json", source: JSON.stringify({ version, builtAt }) + "\n" }); },
 });
 
+// Task #961, fix 15: the site's style sheet is asked for after the page's outline (index.html #ll-boot), not in the head, where the browser draws nothing
+// until all of it has arrived (several seconds on a slow phone). The outline has its own few rules in the head; the app still starts after the sheet.
+const sheetsAfterOutline = (html: string): string => {
+  const SHEET = /\s*<link rel="stylesheet"[^>]*>/g, sheets = html.match(SHEET) ?? [], END = "</nav><span class=\"po-sr\" role=\"status\">Loading the page</span></div>";
+  if (!html.includes(END)) throw new Error("index.html lost the page's outline (#ll-boot)");
+  return html.replace(SHEET, "").replace(END, END + sheets.join(""));
+};
+
 // The theme script runs before the first paint, so the page waits for it. As /theme-init.js it was cached at Cloudflare for only four hours and
 // then fetched again from the origin, which took up to 16 s while the server was busy (27 Nov 2026). The build also ships it under a hashed name
 // in assets/ (cached for a year, like the bundles) and the page asks for that one; /theme-init.js stays for pages cached before.
@@ -43,7 +51,8 @@ const themeInit = (): Plugin => {
       handler(html, ctx) {
         if (!building) return html;
         write(ctx.bundle as unknown as Out);
-        return html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+        const page = html.replace(/(<script src=")([^"]*?)theme-init\.js(")/, (_m, a, at, b) => `${a}${at}${fileName}${b}`);
+        return sheetsAfterOutline(page);
       },
     },
     generateBundle: {
