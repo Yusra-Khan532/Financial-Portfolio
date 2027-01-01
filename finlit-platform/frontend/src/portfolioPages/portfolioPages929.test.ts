@@ -304,6 +304,10 @@ describe("the AI summary card (A5, S4) and its ready questions", () => {
     for (const w of ["Look at these first", "Ask about your shares", "Your goal is", "Comfort with swings", "Strengths", "Weaknesses", "Threats", "Opportunities: checked, nothing stands out.", "1 check we could not run", "it is not advice"]) expect(ai.textContent, w).toContain(w);
     expect(ai.querySelectorAll('[data-a="vote"]').length).toBe(0);
   });
+  it("says so when the summary counts fewer holdings than the list shows (#660, M10), and nothing when they agree", () => {
+    const line = (count: number) => { const d = draw("equity", { ...dataOf("equity", made({ n: 6 })), ai: { equity: { data: { ...summary, snapshot: { text: `\u20b910 L in ${count} stocks`, count } }, at: "24 Dec 2026, 21:00" } } }); if (!d.root.querySelector("#ai")) d.engine.open("pn", "a"); return d.root.querySelector("#ai .pp")!.textContent; };
+    expect(line(4)).toBe("\u20b910 L in 4 stocks. This summary counts 4 of the 6 shares in your list."); expect(line(6)).toBe("\u20b910 L in 6 stocks");
+  });
   it("asks the approved questions on each page and answers them from the page's own figures", () => {
     const d = card("all"); expect(asks(d)).toEqual(["What if the market falls 10%?", "Which companies do I hold twice?", "How much is outside India?", "Which part is healthiest?"]);
     d.engine.open("aiq", "3"); expect(d.root.querySelector(".ans")!.textContent).toMatch(/Prism Fundamental \d+, .*Mutual Fund Score \d+.*read by cost, \d\.\d\d% a year/);

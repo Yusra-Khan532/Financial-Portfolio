@@ -70,3 +70,5 @@
 }
 @media (min-width: 701px) and (max-width: 1279px) { #content.pf-pages .tw[data-tw="etf"] table { min-width: 1180px !important; } #content.pf-pages .tw[data-tw="etf"] .ppc { padding-inline: 5px !important; } }
 #content.pf-pages .tw[data-tw="er"] td .rc.rk1 { white-space: normal; max-width: 100%; }
+/* the Ask box is a link here and a button in the preview: no line under its words */
+:is(#content.pf-pages,#pf-layer) a.aask, :is(#content.pf-pages,#pf-layer) a.aask:hover { text-decoration: none; }
