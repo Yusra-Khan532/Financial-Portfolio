@@ -296,6 +296,29 @@ def check(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], link_of=N
             "lines": sorted(set(missing_lines)), "reads": len(src.reads)}
 
 
+def unsourced_lines(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> List[int]:
+    """The points with a figure found in no read and not worked out from two figures of the same line that were (task #961): "₹346.2 billion, up
+    9.7% from ₹315.5 billion" keeps its 9.7% whether or not it was read. Pure: tested."""
+    src = Sources(reads)
+    by_line: Dict[int, List[Tuple[Dict[str, Any], bool]]] = {}
+    for f in figures_in(text):
+        ok = bool(src.count) and src.find(f["value"], f["decimals"], SCALES[scale_key(f["unit"], f["money"])]) is not None
+        by_line.setdefault(f["line"], []).append((f, ok))
+    out: List[int] = []
+    for line, figs in by_line.items():
+        have = [abs(f["value"]) for f, ok in figs if ok]
+        pairs = [(a, b) for i, a in enumerate(have) for j, b in enumerate(have) if i != j]
+
+        def worked(f: Dict[str, Any]) -> bool:
+            v, d = abs(f["value"]), f["decimals"]
+            made = [x for a, b in pairs for x in ((a - b), (a - b) * 100, *(((a / b - 1) * 100, a / b * 100, a / b) if b else ()))]
+            return any(_same(abs(x), v, d) for x in made)
+
+        if any(not ok and not f["lead"] and not f["table"] and not worked(f) for f, ok in figs):
+            out.append(line)
+    return sorted(out)
+
+
 def source_label(name: str, args: Dict[str, Any]) -> str:
     """A read named for the member ("TCS: get ratios" -> "TCS ratios"). Pure."""
     from . import tools as T

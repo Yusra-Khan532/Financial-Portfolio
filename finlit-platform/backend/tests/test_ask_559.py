@@ -120,13 +120,17 @@ async def test_a_not_disclosed_answer_is_checked_against_the_three_documents_and
 
 
 @pg
-async def test_when_no_document_names_the_terms_the_answer_stands(app, monkeypatch):
+async def test_when_no_document_names_the_terms_the_answer_says_it_could_not_find_them(app, monkeypatch):
     fake_documents(monkeypatch, [], terms=False)
     client = FakeClient(turns(NOT_GIVEN))
     enable(app, client)
     m = await signed_in(app, "d559b@example.com", plan="gold")
     _, ev = await ask(m, S10)
-    assert len(client.calls) == 2 and not [e for e, _ in ev if e == "replace" and _["text"]] and ev[-1][0] == "done"
+    # task #961, fix 2: no answer says a document lacks a figure; the exact line and the documents read take its place, with no further model call
+    shown = [d["text"] for e, d in ev if e == "replace"][-1]
+    assert len(client.calls) == 2 and ev[-1][0] == "done" and "does not give" not in shown
+    assert shown.startswith("Stage 1, Stage 2 and Stage 3 assets or ECL provisions: I could not find this in the documents I read.")
+    assert "Documents read:\n- " in shown and "filed 28 Oct 2026" in shown
 
 
 @pg
@@ -138,7 +142,7 @@ async def test_with_no_time_for_a_rewrite_the_pages_that_name_the_terms_go_under
     m = await signed_in(app, "d559c@example.com", plan="gold")
     _, ev = await ask(m, S10)
     shown = [d["text"] for e, d in ev if e == "replace"][-1]
-    assert len(client.calls) == 2 and shown.startswith(NOT_GIVEN) and "Also see the investor presentation" in shown and "\"ecl\" on page 56" in shown
+    assert len(client.calls) == 2 and "does not give" not in shown and "I could not find this in the documents I read." in shown and "Also see the investor presentation" in shown and "\"ecl\" on page 56" in shown
 
 
 @pg

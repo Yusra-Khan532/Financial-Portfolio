@@ -45,6 +45,9 @@ def honest_gap(answer: str) -> bool:
     if not body:
         return False
     first = body[0]
+    from .secondread import NOT_FOUND
+    if first.endswith(NOT_FOUND) and "." not in first[:-len(NOT_FOUND)].rstrip(): # task #961: "<measure>: I could not find this in the documents I read."
+        return True
     if first.lower().startswith(tuple(x.lower() for x in leads)):
         return True
     # the coordinator (27 Dec 2026, 12:33, D): "FinLit doesn't hold <subject>." is the old line's equal, never wider: a subject the Glossary

@@ -146,4 +146,4 @@ async def test_with_no_time_left_for_a_rewrite_the_checked_figure_goes_under_the
     m = await signed_in(app, "h558a@example.com", plan="gold")
     _, ev = await ask(m, Q5)
     shown = [d["text"] for e, d in ev if e == "replace"][-1]
-    assert len(client.calls) == 2 and shown.startswith(WRONG) and "10.4% a year" in shown and ev[-1][0] == "done"
+    assert len(client.calls) == 2 and shown.startswith(WRONG.splitlines()[0]) and "26.9%" not in shown and "10.4% a year" in shown and ev[-1][0] == "done"

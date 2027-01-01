@@ -144,6 +144,12 @@ def _without_names(question: str, sym: str, names: List[Tuple[str, str, bool]]) 
     return " ".join(q.split())
 
 
+def period_asked(question: str) -> str:
+    """"Q1 FY27" when the question names one quarter that way, else "". Pure: tested."""
+    m = re.search(r"\bq([1-4])\s*(?:of\s*)?(?:fy)?\s*'?(?:20)?(\d{2})\b", (question or "").lower())
+    return f"Q{m.group(1)} FY{m.group(2)}" if m else ""
+
+
 def _filed(row: Dict[str, Any], kpi: str) -> List[Dict[str, Any]]:
     return [c for c in (row.get("kpis") or {}).get(kpi) or [] if c.get("status") == "filed" and c.get("value") is not None and c.get("valueText")]
 
@@ -210,7 +216,69 @@ def blank_line(row: Dict[str, Any], kpi: str, label: str) -> Optional[str]:
     return f"- {label}, {c.get('quarter')}: no filed value. {why} [FinLit KPI registry]"
 
 
-def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]:
+NOT_SETTLED = ("due", "not_applicable")      # nothing was filed to search, or the measure is not this company's
+
+
+async def second_reads(conn: Any, sym: str, block: Dict[str, Any], kpis: Sequence[str], period: str = "") -> Dict[str, Dict[str, Any]]:
+    """Task #961, fix 2: before a card says a KPI is missing, that quarter's kept documents are searched again, every page, by every name the
+    measure is printed under (ask/secondread.py). {kpi: {hits, docs}} for each KPI whose newest quarter is blank for a reason a second look can
+    change. A figure withdrawn by hand (kpireg/service) never comes back this way. The search runs off the event loop."""
+    import asyncio
+    from ..kpireg import service as KS
+    from . import secondread as SR
+    row, defs = block.get("company") or {}, {k["id"]: k for k in block.get("kpis") or []}
+    out: Dict[str, Dict[str, Any]] = {}
+    docs: Optional[List[Dict[str, Any]]] = None
+    for k in kpis:
+        cells = (row.get("kpis") or {}).get(k) or []
+        c = next((x for x in cells if period and x.get("quarter") == period), None) or (cells[0] if cells else None)
+        m = SR.measure_of_kpi(k, (defs.get(k) or {}).get("name") or k, (defs.get(k) or {}).get("unit") or "")
+        if c is None or m is None or c.get("status") == "filed" or c.get("reason") in NOT_SETTLED or not c.get("periodEnd"):
+            continue
+        end = date.fromisoformat(str(c["periodEnd"])[:10])
+        if docs is None:
+            docs = await SR.documents(conn, sym, end)
+        if not docs:
+            continue
+        hits = [h for h in await asyncio.to_thread(SR.search, docs, m, str(c.get("quarter") or ""))
+                if not any(KS._figure_withdrawn({"symbol": sym, "kpi": k, "period_end": end, "value": SR._num(f)[0]}) for f in h.figures)]
+        out[k] = {"hits": hits, "docs": docs, "measure": m}
+    return out
+
+
+async def filled(pool: Any, sym: str, block: Dict[str, Any], question: str) -> Dict[str, Any]:
+    """The registry's company block with the figures the second search found put in their blank cells, for the explainer's measure answer (task
+    #961). The block comes back as it was when nothing was asked, found or read. Never raises."""
+    import copy
+    from . import secondread as SR
+    try:
+        row, defs = block.get("company") or {}, [k["id"] for k in block.get("kpis") or []]
+        asked = kpis_asked(question, defs)
+        if pool is None or not row or not asked:
+            return block
+        async with pool.acquire() as conn:
+            got = await second_reads(conn, sym, block, asked)
+    except Exception:            # not read: the registry's own words
+        return block
+    out = copy.deepcopy(block)
+    for k, g in got.items():
+        if not g["hits"]:
+            continue
+        h = g["hits"][0]
+        c = next(x for x in out["company"]["kpis"][k] if x.get("quarter") == h.period) if any(
+            x.get("quarter") == h.period for x in out["company"]["kpis"][k]) else None
+        if c is None:
+            continue
+        c.update(value=SR._num(h.figures[0])[0], valueText=" and ".join(f"{f.text}{' ' + f.base if f.base else ''}" for f in h.figures), unit="%",
+                 status="filed", basis=h.basis or None, quote=h.quote, quoteHasLabel=True, source="second search",
+                 document={"kind": h.doc.get("kind"), "filed": h.doc["filed"].isoformat() if h.doc.get("filed") else None, "page": h.page,
+                           "link": h.doc.get("link"), "title": h.doc.get("title")})
+        c.pop("reason", None)
+        c.pop("why", None)
+    return out
+
+
+def card(block: Dict[str, Any], kpis: Sequence[str], second: Optional[Dict[str, Dict[str, Any]]] = None) -> Optional[Dict[str, Any]]:
     """The card from a registry company block (service.company_table) and the KPIs asked: the filed values, and for a KPI with none its settled
     reason; None when a KPI has neither (the written answer reads the document). Pure: tested."""
     row = block.get("company") or {}
@@ -221,8 +289,23 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
     name = row.get("name") or sym
     lines = [f"{name} ({sym}), {block.get('industry')}: the company's own figures, copied from its filings (FinLit KPI registry):"]
     any_filed = False
+    links: List[Dict[str, str]] = []
+    from . import secondread as SR
     for k in kpis:
         cells = _filed(row, k)
+        again = (second or {}).get(k)
+        name_ = (defs.get(k) or {}).get("name") or k
+        if again and again["hits"]:                        # task #961: printed after all, found by the second search
+            any_filed = True
+            lines += [SR.found_line(name_, h) for h in again["hits"]] + [x for x in (SR.both_line(again["hits"]),) if x]
+            links += SR.hit_links(again["hits"])
+            lines += [f"- {name_}, {c['quarter']}: {c['valueText']} [{cite(c)}]" for c in cells[:MOST - 1]]
+            continue
+        if again and not cells:                            # searched twice and not found: the one other ending, with what was read
+            said, more = SR.not_found(again["docs"], [again["measure"]])
+            lines += [f"- {name_}: {said.splitlines()[0]}"] + said.splitlines()[1:]
+            links += more
+            continue
         if not cells:
             gap = blank_line(row, k, (defs.get(k) or {}).get("name") or k)
             if gap is None:
@@ -243,10 +326,10 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
             lines.append(f"- What it measures: {d} [FinLit KPI registry: {label}]")
     if not any_filed:
         lines[0] = f"{name} ({sym}), {block.get('industry')}: what the company's filings hold for what was asked (FinLit KPI registry):"
-    out = {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + doc_links(row, kpis),
+    out = {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + links + doc_links(row, kpis),
            "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
     from . import answershape, shapedcards       # the qualitative shape (24 Dec 2026), with ASK_EXPLAIN on: one KPI with filed values
-    if answershape.enabled() and len(kpis) == 1 and _filed(row, kpis[0]):
+    if answershape.enabled() and len(kpis) == 1 and _filed(row, kpis[0]) and not (second or {}).get(kpis[0]):
         k = kpis[0]
         cells = _filed(row, k)
         lab = (defs.get(k) or {}).get("name") or cells[0].get("label") or k
@@ -289,7 +372,7 @@ async def kpi_card(conn: Any, question: str, names: List[Tuple[str, str, bool]],
     if not asked:
         return None
     block = await KS.company_table(conn, sym, today)
-    return card(block, asked)
+    return card(block, asked, await second_reads(conn, sym, block, asked, period_asked(question)))
 
 
 # ------------------------------------------------------------------------------------------------ a KPI never ranked across companies

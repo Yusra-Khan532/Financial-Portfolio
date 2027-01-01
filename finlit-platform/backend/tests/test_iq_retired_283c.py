@@ -116,6 +116,8 @@ async def test_no_browser_facing_answer_carries_the_retired_score_for_any_plan(a
 async def test_the_mcp_score_tool_returns_finlit_prism_or_says_it_needs_a_plan(app):  # noqa: F811
     from test_mcp import ok
     app.state.settings.showcase_symbols[:] = ["SOMETHINGELSE"]
+    await app.state.store.pool.execute("DELETE FROM open_access WHERE key = 'RELIANCE'")      # task #961: RELIANCE is also on the open list; off both, it needs a plan
+    app.state.open_access = None
     async with new_client(app) as c:
         res = await ok(c, "get_finlit_score", {"symbol": "RELIANCE"})
         text = json.dumps(res)

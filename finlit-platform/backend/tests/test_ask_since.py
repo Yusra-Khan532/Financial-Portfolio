@@ -12,6 +12,7 @@ import dataclasses
 import inspect
 import json
 import re
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List
 
@@ -133,6 +134,7 @@ def test_a_different_prism_model_version_gives_the_formula_line_only_when_both_a
 async def test_a_plan_downgrade_is_said_as_not_included_never_as_a_change(app):
     await store_prism(app)
     app.state.settings = dataclasses.replace(app.state.settings, showcase_symbols=[])            # Reliance's Prism: Gold only now
+    app.state.open_access = (time.monotonic() + 3600, {"prism": [], "sectorTable": False})         # nor one of the five open to everyone (task #961)
     client = FakeClient([{"text": ["Prism is part of Gold."]}])
     enable(app, client)
     m = await signed_in(app, "since-4@example.com", plan="silver")

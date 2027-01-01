@@ -65,7 +65,7 @@ export function FilingPage() {
       {d && <>
         <p className="fp840-note">
           {d.title ? <>{d.title}. </> : null}
-          The page as FinLit read it from the company's filing{fig ? <>; {hits ? <>the {hits === 1 ? "sentence" : `${hits} sentences`} holding <b>{fig}</b> {hits === 1 ? "is" : "are"} marked</> : <><b>{fig}</b> is not printed on this page as written (it may be a total or a rounding of figures here)</>}</> : null}.
+          The page as FinLit read it from the company's filing{fig ? <>; {hits ? <>the {hits === 1 ? "sentence" : `${hits} sentences`} holding <b>{fig}</b> {hits === 1 ? "is" : "are"} marked</> : <>FinLit did not find <b>{fig}</b> on this page as written (it may be a total or a rounding of figures here)</>}</> : null}.
           {d.source && <> <a href={d.source} target="_blank" rel="noopener noreferrer">Open the exchange's file at page {d.page}</a>.</>}
         </p>
         <div className="fp840-page" lang="en">

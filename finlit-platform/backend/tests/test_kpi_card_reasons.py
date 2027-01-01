@@ -38,7 +38,7 @@ CASA_WHY = ("CASA ratio is printed in the investor presentation or call transcri
     ("not_kept", CASA_WHY),
     ("no_document", "FinLit keeps no results filing, investor presentation or call transcript of ZZ A Bank for Q2 FY27."),
     ("due", "ZZ A Bank's results for Q3 FY27 are due by 14 Feb 2027; not filed yet."),
-    ("not_printed", "Not printed in the investor presentation of 18 Oct 2026. Some smaller banks print it in neither.")])
+    ("not_printed", "FinLit could not find it in the investor presentation of 18 Oct 2026. Some smaller banks print it in neither.")])
 def test_a_settled_reason_is_said_on_the_card_in_the_registry_words(reason, why):
     c = KC.card(_block(casa=[_blank("Q2 FY27", reason, why), _blank("Q1 FY27", "no_document", "older quarter")]), ["casa"])
     lines = c["text"].splitlines()
