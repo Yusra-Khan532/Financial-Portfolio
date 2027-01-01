@@ -57,6 +57,7 @@ class FakeDatabase:
 def isolated_app(monkeypatch):
     database = FakeDatabase()
     monkeypatch.setattr(server, "db", database)
+    monkeypatch.setattr(server, "_form_attempts", {})   # each test starts its own count of the forms' hourly limit
 
     async def fake_contact_email(_lead, auto_reply=True):
         return "test-contact-email-id"
