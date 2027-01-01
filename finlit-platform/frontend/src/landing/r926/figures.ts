@@ -27,6 +27,7 @@ export const TOKENS: Record<string, string> = {
   FUNCTIONS: `${MEASURED.functions}+`,
   FUNCTIONS_N: String(MEASURED.functions),
   AREAS: countWord(AREA_COUNT),
+  AREAS_L: countWord(AREA_COUNT).toLowerCase(),
   TOOLS: String(TOOL_COUNT),
   TOOLS_ROUND: roundedCount(TOOL_COUNT),
   FREE_TOOLS: String(PLANS.cnt[0]),

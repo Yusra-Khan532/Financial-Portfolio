@@ -211,7 +211,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     const { container, stop } = landing();
     const n = PLANS.n, c = PLANS.cnt;
     expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1], c[2], CMB_N].map((x) => `${x} of ${n} tools`));
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(n)} tools. One scoring model underneath.`);   // task #596: 40+
+    expect(container.querySelector("#xt-title")!.textContent).toBe("All the tools, in six areas");   // task #596: 40+
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${n} tools in 6 areas`);
     act(() => { (container.querySelector('.lp-ex-a [data-area="4"]') as HTMLElement).click(); });
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
@@ -250,13 +250,12 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect([roundedCount(9), roundedCount(10), roundedCount(45), roundedCount(49), roundedCount(50), roundedCount(61)]).toEqual(["9", "10+", "40+", "40+", "50+", "60+"]);
     expect(TOOL_COUNT).toBeGreaterThanOrEqual(40);
     const { container, stop } = landing();
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(TOOL_COUNT)} tools. One scoring model underneath.`);
-    if (TOOL_COUNT < 50) expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 40+ tools. One scoring model underneath.");
+    expect(container.querySelector("#xt-title")!.textContent).toBe("All the tools, in six areas");
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${PLANS.n} tools in 6 areas`);
     stop();
   });
   it("'43' no longer appears in the site's copy (the heading is counted from the data)", () => {
-    expect(read("src/landing/r926/page.html")).toContain("{{AREAS}} areas. {{TOOLS_ROUND}} tools.");
+    expect(read("src/landing/r926/page.html")).toContain("All the tools, <em>in {{AREAS_L}} areas</em>");
     for (const p of ["src/landing/r926/page.html", "src/pages/Home.tsx", "public/llms.txt"]) expect(read(p), p).not.toMatch(/\b43 tools\b/);
   });
 });

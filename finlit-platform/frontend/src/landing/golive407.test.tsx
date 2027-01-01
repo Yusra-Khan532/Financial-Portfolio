@@ -8,7 +8,7 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { LandingMarkup } from "./r926/Landing926";
 import { initGoLive } from "./golive";
-import { AREAS, PLANS, CLIPS, TOOL_COUNT, roundedCount } from "./goliveData";
+import { AREAS, PLANS, CLIPS, TOOL_COUNT } from "./goliveData";
 import { checkText } from "../../scripts/check-ui.mjs";
 
 // task #553: prices follow lib/config SHOW_PRICES (off until paid plans launch); these tests draw the table with prices on, as the switch brings
@@ -69,7 +69,7 @@ describe("task #407: the markup", () => {
     expect(container.querySelector("h1")!.textContent).toBe("Research deeperInvest with clarity");   // 29 Nov pack, change 3: no full stops
     const tops = [...container.querySelectorAll("section")].filter((s) => !s.parentElement!.closest("section")).map((s) => s.id || [...s.classList].pop());
     expect(tops).toEqual(["lp-fill", "problem", "scores", "ai", "watch", "platform", "start", "cmphub", "begin", "compare"]);   // task #926: the redesign's six sections, then the Compare page and the plans view (each shown on its own address)
-    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining([`Six areas. ${roundedCount(TOOL_COUNT)} tools. One scoring model underneath.`, "Where would you like to begin?", "Start free. Add Prism when you need it.", "Your investment research journey starts here."]));
+    expect([...container.querySelectorAll("h2")].map((h) => h.textContent)).toEqual(expect.arrayContaining(["All the tools, in six areas", "Where would you like to begin?", "Start free. Add Prism when you need it.", "Start with a company you own"]));
     expect(src("../components/Layout.tsx")).toContain("Information only · Not investment advice · An educational research platform");   // task #926: one disclaimer per view, a dropdown in the landing footer
     const v = container.querySelector("video.lp-tour") as HTMLVideoElement;
     expect(v.getAttribute("preload")).toBe("none"); expect(v.hasAttribute("autoplay")).toBe(false);   // 9 Dec 2026: fetched after the page has loaded expect(v.getAttribute("poster")).toBe(TOUR.poster); expect(v.getAttribute("aria-label")).toMatch(/A tour of FinLit/);

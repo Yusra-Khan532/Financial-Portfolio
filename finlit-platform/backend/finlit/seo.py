@@ -39,9 +39,9 @@ ALT_NAMES = [SITE_NAME, "finlitventures"]
 # The share picture and the publisher logo are the 6 Dec 2026 logo pack's (task #553), since search pipeline stage S1 (task #661, 13 Dec 2026): the share
 # picture is made from the pack's lockup by frontend/scripts/make-share-images.py under a new name (the 28 Nov one was og-finlit-1200x630.png), and the
 # publisher logo is the pack's own lockup PNG, 1212 x 367, the same file the e-mails use.
-OG_IMAGE = "/brand/finlit-share-900-1200x630.png"   # task #900: the new logo, under a new name so share previews fetch it afresh
+OG_IMAGE = "/brand/finlit-share-961-1200x630.png"   # task #961 fix 13: the line under the logo changed; a new name so share previews fetch it afresh
 PUBLISHER_LOGO = "/brand/finlit-lockup-light@1x.png"
-OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Follow the numbers, not the noise."
+OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Research for Indian stocks and mutual funds"
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
 # Task #687 (13 Dec 2026, found while checking the glossary pages Copilot cites for the AI answers panel, P9): DISCLAIMER speaks of "the company", so it

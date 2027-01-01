@@ -48,7 +48,7 @@ def share_image() -> None:
         d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(FOREST, FOREST_DEEP)) + (255,))
     art = lockup(212)
     im.alpha_composite(art, ((W - art.width) // 2, 112))
-    tag = "Follow the numbers, not the noise."          # the site's own line (the footer, components/Layout.tsx)
+    tag = "Research for Indian stocks and mutual funds"          # the site's own line (the footer, components/Layout.tsx)
     ft = ImageFont.truetype(FONTS + "InterDisplay-SemiBold.otf", 44)
     d.text(((W - d.textlength(tag, font=ft)) / 2, 382), tag, font=ft, fill="#fbfaf6")
     fu = ImageFont.truetype(FONTS + "Inter-Medium.otf", 24)
@@ -56,7 +56,7 @@ def share_image() -> None:
     d.text((72, H - 66), "finlitventures.com", font=fu, fill="#b9d9c6")
     note = "Information only, not advice"
     d.text((W - 72 - d.textlength(note, font=fu), H - 66), note, font=fu, fill="#d4b26a")
-    for name in ("finlit-share-900-1200x630.png", "finlit-share-1200x630.png"):
+    for name in ("finlit-share-961-1200x630.png", "finlit-share-900-1200x630.png", "finlit-share-1200x630.png"):
         im.convert("RGB").save(f"public/brand/{name}", optimize=True)
 
 

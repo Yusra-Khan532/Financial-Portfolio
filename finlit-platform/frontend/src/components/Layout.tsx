@@ -72,7 +72,7 @@ function SlimFooter() {
     <footer className="band foot-slim">
       <div className="wrap">
         <div className="fslim">
-          <div><FootLogo small /><h2>Follow the numbers, not the noise</h2></div>
+          <div><FootLogo small /><h2>Research for Indian stocks and mutual funds</h2></div>
           <SocialFollow />
         </div>
         <div className="fslim-nav">
@@ -104,7 +104,7 @@ function Footer() {
     <footer className="band fx-foot fx-foot2">
       <div className="wrap">
         <div className="fcta">
-          <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}
+          <div><FootLogo /><h2>Research for Indian stocks and mutual funds</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}
             <p className="fx-ftag">Research and tools for Indian stocks and funds.</p></div>
           <div className="cta-row fx-frow"><div className="fx-fbtns">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button></div>
             <div className="fx-fcontact"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div></div>

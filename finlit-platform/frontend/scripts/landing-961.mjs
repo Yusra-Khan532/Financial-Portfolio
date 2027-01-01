@@ -9,6 +9,18 @@ function put(t, from, to, times = 1) {
 /** Fix 1: what the Prism report really shows. */
 export const transparency = (t) => put(t, "Every pillar, input and weight shown</mark>, for Prism and Mutual Fund Score", "See the inputs</mark> behind every Prism score, and the four parts behind every Mutual Fund Score");
 
-export const plainPage = (t) => transparency(t);
+/** Fix 13: a heading names what the page does. ("Your money deserves an answer you can check" changes with fix 2.) */
+export function plainHeadings(t) {
+  t = put(t, 'Your research lives in ten places. <em>The answer lives in <span class="rd-none">none.</span></em>', "Research a company <em>without opening ten tabs</em>");
+  t = put(t, "Every company and fund, <em>scored and explained.</em>", "Scores for companies and funds, <em>with the reasons</em>");
+  t = put(t, "A score you can trust <em>explains itself.</em>", "What goes into <em>a FinLit score</em>");
+  t = put(t, "Life gets busy. <em>FinLit watches what you can’t.</em>", "Get told when <em>something you own changes</em>");
+  t = put(t, "<h3>Your portfolio, X-rayed</h3>", "<h3>See what your portfolio holds</h3>");
+  t = put(t, "From first look to last check, <em>one connected workflow.</em>", "Find a company, understand it, <em>keep watch</em>");
+  t = put(t, "{{AREAS}} areas. {{TOOLS_ROUND}} tools. <em>One scoring model underneath.</em>", "All the tools, <em>in {{AREAS_L}} areas</em>");
+  return put(t, "Your investment research journey <em>starts here.</em>", "Start with <em>a company you own</em>");
+}
+
+export const plainPage = (t) => plainHeadings(transparency(t));
 /** Fix 1 again, in the comparison articles: the Mutual Fund Score shows its parts, not their weights. */
 export const plainArticles = (t) => put(t, '"Pillars and weights shown"', '"Four parts shown"', 2);
