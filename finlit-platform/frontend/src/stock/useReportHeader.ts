@@ -1,9 +1,8 @@
 // What the company header and the slim company bar share: the plan the scores are drawn for, the Prism input, and the watchlist button's state and action.
 import { useContext } from "react";
 import { OpenAccess } from "../components/Gate";
-import { limitsFor, useAuth } from "../lib/auth";
-import { nf } from "../lib/format";
-import { plansFromText } from "../lib/planNames";
+import { useAuth } from "../lib/auth";
+import { mayWatch, watchOpen } from "../lib/watchGate";
 import { useUI, TIER } from "../lib/ui";
 import { watch as wl, useWatchlist } from "../lib/watchlist";
 import type { Summary } from "../lib/api";
@@ -31,11 +30,7 @@ export function useReportHeader(s: Summary) {
   const p = s.profile, watch = wl.has(p.symbol);
   const need = (tier: "silver" | "gold", what: string) => { if (has(tier)) return true; upgrade(tier, `${what} come with the ${TIER[tier].n} plan.`); return false; };
   // task #660 (06-ab2): adding is split out so the report's list menu can add to a chosen list; the plan checks are the same as before
-  const canAdd = () => {
-    if (!need(PLAN_FOR_WATCHLIST as "silver" | "gold", "Watchlist and portfolio tracking")) return false;
-    if (!has("gold") && wl.total() >= 30) { upgrade("gold", `Your plan keeps up to ${limitsFor("silver").watchlist_symbols} stocks; ${plansFromText("gold")} keep up to ${nf(limitsFor("gold").watchlist_symbols, 0)}.`); return false; }
-    return true;
-  };
+  const canAdd = () => mayWatch({ has, upgrade, toast }, wl.get(), p.symbol);
   const addTo = (listId?: string) => {
     if (!canAdd()) return;
     wl.add(p.symbol, listId);
@@ -44,7 +39,7 @@ export function useReportHeader(s: Summary) {
   };
   const toggleWatch = () => {
     if (!watch) { addTo(); return; }
-    if (!need(PLAN_FOR_WATCHLIST as "silver" | "gold", "Watchlist and portfolio tracking")) return;
+    if (!watchOpen({ has, upgrade, toast })) return;
     wl.remove(p.symbol);
     toast(`${p.nse || p.symbol} removed from your watchlist.`);
   };

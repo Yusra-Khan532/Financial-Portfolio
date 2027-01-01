@@ -237,8 +237,8 @@ async def test_the_dates_card_for_the_page_company(monkeypatch):
         "- Record date for the dividend: 30 Dec 2026 [Exchange filing of 15 Dec 2026]"]
     assert c["pages"] == [{"to": "/stocks/RELIANCE", "label": "RELIANCE company report"}, {"to": "/results", "label": "Results calendar"}]
     assert c["kind"] == "page" and c["shared"] is False and c["subject"] == {"kind": "company", "id": "RELIANCE"}
-    # the company's own rows only, from today on for the next results
-    assert all(a[0] == "RELIANCE" for _, a in conn.calls) and conn.calls[0][1][2] == date(2026, 12, 22)
+    # the company's own rows only, from today on for the next results (task #946: besides them only the one kept row on BSE filings, no company's)
+    assert all(a[0] == "RELIANCE" for _, a in conn.calls if a != ("bse-filings:held",)) and conn.calls[0][1][2] == date(2026, 12, 22)
     # only the results asked: the filings are not read
     conn2 = DatesConn(nxt=None, last=date(2026, 10, 17))
     c2 = await PG.page_card(gw_for(), "When are the next results?", "RELIANCE", DatesStore(conn2))

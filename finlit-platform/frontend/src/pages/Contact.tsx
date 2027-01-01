@@ -1,7 +1,7 @@
 import { PageArt } from "../components/PageArt";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { COMPANY } from "../content/site";
+import { COMPANY, GRIEVANCE_LINE, REGISTERED } from "../content/site";
 import { sendContact } from "../lib/siteApi";
 import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
@@ -33,7 +33,8 @@ export function Contact() {
               <button className="btn primary lg" disabled={m.isPending}>{m.isPending ? "Sending…" : "Send message"}</button>
             </form>)}
         </div>
-        <div><div className="feat" style={{ "--ac": "var(--gold)" } as React.CSSProperties}><h3 aria-level={2}>Prefer email?</h3><p style={{ margin: "10px 0" }}><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p><p><a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer">FinLit on LinkedIn</a></p><p style={{ marginTop: 6 }}><a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">FinLit on Instagram</a></p><p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 14 }}>We cannot give personal advice on what to buy or sell, so please do not send account numbers or passwords.</p><p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 14 }}>{COMPANY.disclaimer}</p></div></div>
+        <div><div className="feat" style={{ "--ac": "var(--gold)" } as React.CSSProperties}><h3 aria-level={2}>Prefer email?</h3><p style={{ margin: "10px 0" }}><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p><p><a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer">FinLit on LinkedIn</a></p><p style={{ marginTop: 6 }}><a href={COMPANY.instagram} target="_blank" rel="noopener noreferrer">FinLit on Instagram</a></p><p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 14 }}>We cannot give personal advice on what to buy or sell, so please do not send account numbers or passwords.</p><p className="faint" style={{ fontSize: "var(--fs-13)", marginTop: 14 }}>{COMPANY.disclaimer}</p></div>
+          <div className="feat" style={{ "--ac": "var(--gold)", marginTop: 16 } as React.CSSProperties}><h3 aria-level={2}>Company details</h3><p style={{ margin: "10px 0" }}>{COMPANY.name} is run by {REGISTERED.name}.</p><p>CIN: <span style={{ overflowWrap: "anywhere" }}>{REGISTERED.cin}</span></p><p style={{ marginTop: 6 }}>Registered office: {REGISTERED.office}</p>{GRIEVANCE_LINE && <p style={{ marginTop: 6 }}>{GRIEVANCE_LINE}</p>}</div></div>
       </div></section>
     </>
   );

@@ -1,0 +1,315 @@
+{
+ "rows": [
+  {
+   "id": "BGB-02",
+   "home": "B100",
+   "q": "Is a high P/E bad?",
+   "alt": [
+    "Does a high PE ratio mean a stock is expensive?",
+    "What does a high price-to-earnings ratio tell me?",
+    "Is a high price to earnings ratio a bad sign?"
+   ],
+   "facts": [
+    "neither bad nor good by itself",
+    "gives no verdict on any share",
+    "earnings per share of ₹4.50",
+    "a P/E of 20",
+    "a P/E of 40",
+    "5% at a P/E of 20 and 2.5% at 40",
+    "about 20 times those later earnings"
+   ],
+   "first": "A high P/E (price-to-earnings ratio) is neither bad nor good by itself: it means investors pay more for each rupee of a company's current profit, usually expecting fast growth, though it can also follow a dip in profit; FinLit gives no verdict on any share."
+  },
+  {
+   "id": "BGB-03",
+   "home": "B99",
+   "q": "How do I start investing with a small amount?",
+   "alt": [
+    "How can I start investing with ₹500 a month?",
+    "What do I need to start investing as a beginner in India?",
+    "Can I invest with very little money?"
+   ],
+   "facts": [
+    "a bank account, a PAN and KYC",
+    "a demat and a trading account",
+    "three years in an ELSS",
+    "about ₹15.2 lakh",
+    "₹4.8 lakh paid in"
+   ],
+   "first": "Starting to invest with a small amount takes a bank account, a PAN and KYC, the identity and address checks; small regular sums can then go into mutual funds through a SIP, while shares need a demat and a trading account with a broker."
+  },
+  {
+   "id": "BGB-04",
+   "home": "B100",
+   "q": "How do I read a profit and loss account?",
+   "alt": [
+    "How to understand a company's income statement?",
+    "What is a P&L statement and how do I read it?",
+    "How do I read revenue, operating profit and net profit?"
+   ],
+   "facts": [
+    "statement of profit and loss",
+    "a 16% margin",
+    "₹120 crore before tax",
+    "a net profit of ₹90 crore",
+    "₹4.50 a share",
+    "₹60 crore against ₹90 crore of profit"
+   ],
+   "first": "A profit and loss account, the statement of profit and loss, shows a company's income and costs over a period, a quarter or a year, and the profit left at each step: revenue less operating costs, then interest, then tax, down to net profit."
+  },
+  {
+   "id": "BGB-05",
+   "home": "B91",
+   "q": "Is the fund manager important when choosing a fund?",
+   "alt": [
+    "Does the fund manager matter in a mutual fund?",
+    "Does a new fund manager change a mutual fund?",
+    "Should I check the fund manager before investing?"
+   ],
+   "facts": [
+    "actively managed fund",
+    "an index fund, which copies its index",
+    "a fund's rank within its category over past periods",
+    "which names its manager",
+    "beat the index by more than that gap",
+    "past returns are not a guide to future ones"
+   ],
+   "first": "The fund manager matters most in an actively managed fund, where the manager decides what it owns within the scheme's rules, and very little in an index fund, which copies its index."
+  },
+  {
+   "id": "BGB-06",
+   "home": "B91",
+   "q": "Who regulates mutual funds in India?",
+   "alt": [
+    "Is SEBI the regulator of mutual funds?",
+    "Who controls mutual fund companies in India?",
+    "Which body supervises AMCs in India?"
+   ],
+   "facts": [
+    "SEBI Act, 1992",
+    "Mutual Funds Regulations, 2026",
+    "(regulation 3)",
+    "(regulation 15)",
+    "26 Feb 2026",
+    "20 Mar 2026"
+   ],
+   "first": "SEBI, the Securities and Exchange Board of India, regulates mutual funds in India under the SEBI Act, 1992 and its Mutual Funds Regulations, 2026: it registers each mutual fund, approves its fund house, and sets the rules schemes follow."
+  },
+  {
+   "id": "BGB-07",
+   "home": "B92",
+   "q": "What is the coupon of a bond?",
+   "alt": [
+    "What does coupon rate mean for a bond?",
+    "How is bond interest paid?",
+    "What is the difference between coupon and yield?"
+   ],
+   "facts": [
+    "pays ₹70 a year",
+    "₹35 each half-year",
+    "current yield of 7.37%",
+    "zero-coupon bond",
+    "floating-rate bond"
+   ],
+   "first": "A bond's coupon is the interest it pays, fixed as a yearly percentage of its face value, so the payment stays the same in rupees whatever price the bond later trades at."
+  },
+  {
+   "id": "BGB-08",
+   "home": "B98",
+   "q": "What are circuit limits (price bands) in stocks?",
+   "alt": [
+    "What is upper circuit and lower circuit?",
+    "Why can't I trade a stock that hit its circuit?",
+    "What is the market-wide circuit breaker in India?"
+   ],
+   "facts": [
+    "up to 20% either way",
+    "10%, 15% or 20%",
+    "30 Dec 2024",
+    "for an hour",
+    "for two hours",
+    "The last 15 minutes of each halt",
+    "dynamic price bands at 10% of the previous close",
+    "between ₹190 and ₹210"
+   ],
+   "first": "Circuit limits, or price bands, cap how far a share's price may move in a day: shares without futures and options have bands of up to 20% either way, and trading halts market-wide when the Nifty 50 or Sensex moves 10%, 15% or 20%."
+  },
+  {
+   "id": "BGB-09",
+   "home": "B93",
+   "q": "What is the grey market premium in an IPO?",
+   "alt": [
+    "What is GMP in IPO?",
+    "Is the grey market premium reliable?",
+    "What does IPO GMP mean?"
+   ],
+   "facts": [
+    "an unofficial figure, not an exchange price",
+    "FinLit's IPO page shows the last GMP recorded",
+    "as InvestorGain recorded it",
+    "make no mention of a grey market",
+    "(T+3)",
+    "no clearing corporation"
+   ],
+   "first": "The grey market premium (GMP) is the amount above the issue price at which an IPO's shares are said to change hands informally before they list; it is an unofficial figure, not an exchange price."
+  },
+  {
+   "id": "BGB-10",
+   "home": "B93",
+   "q": "What is the record date, and what is the ex-date?",
+   "alt": [
+    "What is the difference between record date and ex-date?",
+    "Do I get the dividend if I buy on the record date?",
+    "What does ex-dividend date mean?"
+   ],
+   "facts": [
+    "the record date itself",
+    "at least three working days",
+    "at least seven for a scheme of arrangement",
+    "(regulation 42(2))",
+    "(regulation 68)",
+    "(T+1)",
+    "shares bought on Thursday settle on Friday"
+   ],
+   "first": "The record date decides which shareholders get a dividend, bonus, rights entitlement or other benefit; the ex-date is the first day a buyer of the share no longer gets it, and with T+1 settlement it is the record date itself."
+  },
+  {
+   "id": "BGB-11",
+   "home": "B93",
+   "q": "What is a promoter pledge, and is there a limit?",
+   "alt": [
+    "What does pledging of promoter shares mean?",
+    "Why is a high promoter pledge risky?",
+    "Is there a SEBI limit on promoter pledging?"
+   ],
+   "facts": [
+    "invoke the pledge",
+    "FinLit has no rule that sets a limit on it",
+    "within seven working days",
+    "as amended up to 5 Dec 2025",
+    "pledged 40% of their holding",
+    "their stake falls to 40%",
+    "every quarter"
+   ],
+   "first": "A promoter pledge is a promoter's shares put up as security for a loan, which the lender can take if the loan isn't repaid; FinLit has no rule that sets a limit on it."
+  },
+  {
+   "id": "BGB-12",
+   "home": "B49",
+   "q": "What does a bank merger mean for its shareholders?",
+   "alt": [
+    "What happens to my shares when two banks merge?",
+    "What is a share swap ratio in a merger?",
+    "Do shareholders lose money in a bank amalgamation?"
+   ],
+   "facts": [
+    "at a swap ratio",
+    "400 new shares",
+    "worth ₹1,00,000",
+    "at least seven working days",
+    "regulation 42",
+    "earnings per share once the new shares are counted"
+   ],
+   "first": "In a bank merger, shareholders of the bank being absorbed get shares of the combined bank at a swap ratio set in the scheme, and shareholders of the acquiring bank keep their shares in a larger bank, each now owning a smaller part of it."
+  },
+  {
+   "id": "BGB-13",
+   "home": "B93",
+   "q": "What is the difference between a rights issue and a bonus issue?",
+   "alt": [
+    "Rights issue vs bonus issue: what is the difference?",
+    "Do I have to pay for a rights issue?",
+    "Is a bonus issue free money?"
+   ],
+   "facts": [
+    "(regulation 294(3) and (4))",
+    "(regulation 68)",
+    "(regulation 77A)",
+    "still ₹30,000",
+    "= ₹280",
+    "worth ₹35,000",
+    "worth ₹28,000"
+   ],
+   "first": "A bonus issue gives shareholders extra shares free, out of the company's reserves, so no money comes in and each share is worth less; a rights issue offers them new shares for money, in proportion to what they own, so the company raises cash."
+  },
+  {
+   "id": "BGB-14",
+   "home": "B92",
+   "q": "What is modified duration in a debt fund?",
+   "alt": [
+    "What does modified duration mean in a debt mutual fund factsheet?",
+    "How does duration affect a debt fund's NAV?",
+    "What is Macaulay duration in a debt fund?"
+   ],
+   "facts": [
+    "the opposite way",
+    "3% down on a rise",
+    "Macaulay duration ÷ (1 + yield)",
+    "a modified duration of 3.0",
+    "26 Feb 2026",
+    "3 to 6 months",
+    "more than 7 years"
+   ],
+   "first": "A debt fund's modified duration is roughly how many percent its NAV moves, the opposite way, for a 1-point change in yields: with a modified duration of 3, about 3% up on a 1-point fall and 3% down on a rise."
+  },
+  {
+   "id": "BGB-17",
+   "home": "B93",
+   "q": "What is T+0 settlement?",
+   "alt": [
+    "What is same-day settlement in the stock market?",
+    "Is T+0 settlement available in India?",
+    "How does T+0 settlement work in India?"
+   ],
+   "facts": [
+    "optional cycle",
+    "28 Mar 2024",
+    "21 Mar 2024",
+    "10 Dec 2024",
+    "from 31 Jan 2025",
+    "as on 31 Dec 2024",
+    "100 at a time",
+    "from 1 May 2025",
+    "1 Nov 2025",
+    "29 Apr 2025",
+    "30 Oct 2025",
+    "no later T+0 circular on 28 Dec 2026"
+   ],
+   "first": "T+0 settlement, or same-day settlement, means a share trade settles the same day, with shares and money changing hands on the trade date rather than the next working day; in India it is an optional cycle that runs alongside the standard T+1."
+  }
+ ],
+ "pack": [
+  {
+   "id": "BGB-15",
+   "doc": "B27|quick",
+   "q": "Why does the price of gold rise?",
+   "alt": [
+    "Why is gold getting more expensive?",
+    "What makes gold prices go up?",
+    "Why does gold rise when the rupee falls?"
+   ],
+   "facts": [
+    "outpaces supply",
+    "the rupee weakens",
+    "15% (10% basic customs duty plus 5% AIDC) since 13 May 2026",
+    "against 6% before",
+    "$3,821 an ounce",
+    "6.9% below October's",
+    "makes no forecast"
+   ],
+   "first": "The price of gold rises when demand from investors, central banks and jewellery buyers outpaces supply; in India it also rises when the rupee weakens or import duty goes up, because the world price is set in dollars."
+  }
+ ],
+ "skipped": [
+  [
+   "1",
+   "How does a SIP work, with an example?",
+   "B91's row \"What is a SIP?\" already explains how a SIP works, with a made-up worked example, and leads Learn search for the question."
+  ],
+  [
+   "16",
+   "What is Muhurat trading, and when is it?",
+   "No open official source for this year's session times: FinLit holds no exchange notice giving them, and the exchange site that publishes them could not be read."
+  ]
+ ]
+}

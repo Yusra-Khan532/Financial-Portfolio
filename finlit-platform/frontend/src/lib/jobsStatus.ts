@@ -17,7 +17,9 @@ export type JobsStatus = {
   disabledByConfig: { name: string; reason: string }[];
   degraded?: { name: string; reason: string | null }[];
   /** Jobs that are getting close to their time limit (they are not failing yet): the early warning. */
-  nearLimit?: { name: string; usePct: number; limitMin: number; timedOut: boolean }[];
+  nearLimit?: { name: string; usePct: number; limitMin: number; timedOut: boolean;
+    /** Only for a job that stops itself: after how many minutes, whether its long runs ended soon after that (byDesign), its longest run and what was left. */
+    ownDeadlineMin?: number; byDesign?: boolean; longestMin?: number; leftMin?: number }[];
   jobs: JobRow[];
   /** The names of the offloaded tasks among `jobs` (Part 24). */
   offloaded?: string[];
@@ -41,7 +43,8 @@ export const useJobsStatus = (enabled = true) => useQuery({ queryKey: ["jobs-sta
 /** The neutral public line when the results jobs are late; null otherwise (no admin detail, no job names). */
 export const resultsDelayedNote = (s?: Pick<JobsStatus, "resultsDelayed"> | null): string | null => (s?.resultsDelayed ? "Results refresh is delayed; we are retrying." : null);
 
-export type BannerLine = { level: "bad" | "warn"; text: string };
+/** "info" is said for completeness and needs nobody's attention. */
+export type BannerLine = { level: "bad" | "warn" | "info"; text: string };
 /** The admin banner: what is wrong, in plain words, most serious first. Empty when everything is fine. */
 export function bannerLines(s?: JobsStatus | null): BannerLine[] {
   if (!s) return [];
@@ -59,11 +62,13 @@ export function bannerLines(s?: JobsStatus | null): BannerLine[] {
   for (const j of starved) out.push({ level: "bad", text: `${j.job} has not run for ${j.waitedH.toFixed(1)} h: it is waiting for its turn (memory or another job).` });
   const starvedNames = new Set(starved.map((j) => j.job));
   for (const j of (s.degraded || []).filter((x) => !(starvedNames.has(x.name) && (x.reason || "").startsWith("starved")))) out.push({ level: "warn", text: `${j.name} finished degraded (the last good figures stay in use): ${j.reason || "an optional step did not work"}` });
-  for (const n of s.nearLimit || []) out.push({ level: "warn", text: n.timedOut ? `${n.name} reached its ${n.limitMin}-minute time limit recently: it needs its work split or its limit raised before it starts failing.` : `${n.name} is using ${n.usePct}% of its ${n.limitMin}-minute time limit: it needs attention before it starts failing.` });
+  const byDesign = (s.nearLimit || []).filter((n) => n.byDesign === true && !n.timedOut);
+  for (const n of (s.nearLimit || []).filter((x) => !byDesign.includes(x))) out.push({ level: "warn", text: n.timedOut ? `${n.name} reached its ${n.limitMin}-minute time limit recently: it needs its work split or its limit raised before it starts failing.` : `${n.name} is using ${n.usePct}% of its ${n.limitMin}-minute time limit: it needs attention before it starts failing.` });
   for (const d of s.disabledByConfig) out.push({ level: "warn", text: `${d.name} is switched off by configuration: ${d.reason}.` });
   if (cov?.old) out.push({ level: "warn", text: `The stored-reports count is ${cov.ageHours} h old: the nightly refresh or the prune has not measured it since.` });
   if (s.pause.paused) out.push({ level: "warn", text: `Heavy data loads are paused until ${s.pause.untilIST}; they resume automatically.` });
   for (const d of s.data.datasets.filter((x) => x.status === "late")) out.push({ level: "warn", text: `${d.label} is a little late (expected ${d.expected}, found ${d.actual ?? "nothing"}).` });
+  for (const n of byDesign) out.push({ level: "info", text: `${n.name} stops itself at ${n.ownDeadlineMin} of its ${n.limitMin} minutes by design; its longest recent run took ${n.longestMin}, ${n.leftMin} minutes left to the limit.` });
   return out;
 }
 

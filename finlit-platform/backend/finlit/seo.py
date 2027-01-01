@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
+from .normalize.sanity import NO_SALES_RATIOS, TOTAL_ONLY, TOTAL_ONLY_RATIOS, no_sales_section, unsold_of
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
@@ -187,7 +188,10 @@ PUBLIC: Dict[str, Page] = {
                         "Learning paths", "Five ordered reading lists through the FinLit glossary.", "Learning paths"),   # task #786 (seo.render_paths_hub)
     "learn/sector-rotation": Page("How to Read Sector Rotation: Four Corners | FinLit", "A step-by-step guide to the four corners of the sector rotation chart and the rotation rank, and what each position describes.", "How to use Sector Rotation", "Reading the four corners and the rotation rank.", "Sector Rotation guide"),
     "legal/terms": Page("Terms of Use of the FinLit Website | FinLit Ventures", "The terms for using the FinLit Ventures website: who we are, what the information is and is not, accuracy, plans and liability.", "Terms of use", "The terms for using this website.", "Terms"),
-    "legal/privacy": Page("Privacy Notice: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy notice", "What we collect and why.", "Privacy"),
+    "legal/privacy": Page("Privacy Policy: Your Data and Rights | FinLit Ventures", "What FinLit collects, why it is collected, who sees it, where it is stored and your rights to access, correct or delete it.", "Privacy policy", "What we collect and why.", "Privacy"),
+    "legal/cookies": Page("Cookie Policy: What This Site Sets | FinLit Ventures", "The cookies the FinLit Ventures website sets: one that keeps you signed in, and Google Analytics cookies only after you accept them. How to change your choice.", "Cookie policy", "The cookies this website sets and how to change your choice.", "Cookies"),
+    "legal/refunds": Page("Refund and Cancellation Policy | FinLit Ventures", "When a payment to FinLit Ventures can be refunded, how to ask for a cancellation, when it takes effect and how an approved refund is paid back to you.", "Refund and cancellation policy", "When a payment can be refunded and how to cancel.", "Refunds"),
+    "legal/disclaimer": Page("Disclaimer: Information Only, Not Advice | FinLit Ventures", "What FinLit's scores, research, tools and AI answers are for: information, education and analysis only. The limits of the data and the market risk.", "Disclaimer", "What the site's information is for, and its limits.", "Disclaimer"),
     "legal/disclosures": Page("Research Disclosures | FinLit Ventures", "How FinLit scores are made, the limits of the model and any conflicts, disclosed in plain words.", "Research disclosures", "How the scores are made and their limits.", "Disclosures"),
 }
 
@@ -388,7 +392,7 @@ def is_known(path: str) -> Optional[bool]:
         return fno_item(value) is not None
     if head == "learn/paths":           # task #786: the learning paths are fixed (data/learning_paths.json)
         return learning_path(value) is not None
-    if head in ("funds", "legal"):       # a fund is a number (above); the three legal documents are pages of their own (PUBLIC)
+    if head in ("funds", "legal"):       # a fund is a number (above); the legal documents are pages of their own (PUBLIC)
         return False
     if head == "blog" and blog_article(value):
         return True
@@ -418,7 +422,7 @@ COFOUNDERS = (
 
 def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]]:
     """Organization and WebSite JSON-LD for the home page (search growth M1: one clear identity, the same everywhere)."""
-    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
+    org: Dict[str, Any] = {"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "legalName": seo_pages.COMPANY["name"], "alternateName": list(ALT_NAMES), "url": base + "/", "logo": base + "/icon-512.png",
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
@@ -1071,13 +1075,17 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             metrics[m["key"]] = {"v": _num(m["value"]), "p": m.get("period")}
     out["metrics"] = metrics
     fin = sections.get("financials") or {}
-    q = ((fin.get("quarterly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
+    fin = no_sales_section(fin) if isinstance(fin, dict) else {}     # tasks #940 and #944: the crawler page reads the stored bytes
+    q = (fin.get("quarterly") or {}).get("pl") or {}
     per, rows = q.get("periods") or [], q.get("rows") or {}
     if len(per) >= 5:
         def pair(key: str) -> Optional[List[Optional[float]]]:
             vals = rows.get(key) or []
             return [_num(vals[-1]), _num(vals[-5])] if len(vals) == len(per) else None
         out["quarter"] = {"now": per[-1], "before": per[-5], "revenue": pair("revenue"), "profit": pair("net_profit")}
+        e = unsold_of(q).get(str(per[-1]))
+        if e:   # tasks #940 and #944: said plainly, never other income or total income as revenue
+            out["quarter"]["noSales"] = {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
     y = ((fin.get("yearly") or {}).get("pl") or {}) if isinstance(fin, dict) else {}
     yp, yr = y.get("periods") or [], y.get("rows") or {}
     if len(yp) >= 6:
@@ -1085,6 +1093,10 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             vals = yr.get(key) or []
             return [_num(vals[-6]), _num(vals[-1])] if len(vals) == len(yp) else None
         out["years"] = {"from": yp[-6], "to": yp[-1], "revenue": span("revenue"), "profit": span("net_profit")}
+        none = {k: {"income": _num(e.get("totalIncome")), **({"only": True} if e.get("rule") == TOTAL_ONLY else {})}
+                for k, e in unsold_of(y).items() if k in (yp[-6], yp[-1])}
+        if none:   # task #940
+            out["years"]["noSales"] = none
     own = sections.get("ownership") or {}
     ser = own.get("series") or {} if isinstance(own, dict) else {}
     if ser and own.get("asOf"):
@@ -1113,10 +1125,17 @@ def _growth(now: Optional[float], before: Optional[float]) -> Optional[float]:
 
 
 def _change(word: str, now: float, before: Optional[float]) -> str:
-    g = _growth(now, before)
+    g = _growth(now, before) if not (word == "revenue" and (now <= 0 or (before or 0) <= 0)) else None   # tasks #789, #940
     if g is None or before is None:
         return f"{word} was ₹{inr(now)} crore"
     return f"{word} was ₹{inr(now)} crore, {'up' if g >= 0 else 'down'} {abs(g):.1f}% from ₹{inr(before)} crore"
+
+
+def _no_sales(e: Dict[str, Any]) -> str:
+    """Task #940: a period without revenue from operations, with its total income: "no revenue from operations; its total income was ₹96 crore"."""
+    if e.get("only"):   # task #944: its revenue is not known, which is not "none"
+        return f"a total income of ₹{inr(e.get('income') or 0, 2)} crore (its source gives total income only, so revenue from operations is not known)"
+    return "no revenue from operations" + (f"; its total income was ₹{inr(e['income'], 2)} crore" if e.get("income") else "")
 
 
 def _term_link(tid: Optional[str], text: str) -> str:
@@ -1214,7 +1233,9 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     # 3. the latest quarter against the same quarter a year before
     qd = f.get("quarter") or {}
     qs = []
-    if (qd.get("revenue") or [None])[0] is not None:
+    if qd.get("noSales"):
+        qs.append(f"it had {_no_sales(qd['noSales'])}")
+    elif (qd.get("revenue") or [None])[0] is not None:
         qs.append(_change("revenue", qd["revenue"][0], qd["revenue"][1]))
     if (qd.get("profit") or [None])[0] is not None:
         qs.append(_change("net profit", qd["profit"][0], qd["profit"][1]))
@@ -1223,7 +1244,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if nxt:
         links.append("/results")
     if qs or nxt:
-        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") and " from ₹" in qs[-1] else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
         h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
@@ -1231,6 +1252,12 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     ys = []
     for word, key in (("Revenue", "revenue"), ("Net profit", "profit")):
         a, b = (yd.get(key) or [None, None])
+        none = yd.get("noSales") if key == "revenue" else None
+        if none:   # task #940: a year without revenue from operations is said to have none, and gives no growth
+            ys += [f"In {p} it had {_no_sales(none[p])}." if p in none else f"Revenue was ₹{inr(v)} crore in {p}."
+                   for p, v in ((yd["from"], a), (yd["to"], b)) if p in none or v is not None]
+            ys.append(f"A growth rate in revenue is {TOTAL_ONLY_RATIOS if any(e.get('only') for e in none.values()) else NO_SALES_RATIOS}.")
+            continue
         if a is not None and b is not None:
             ys.append(f"{word} went from ₹{inr(a)} crore in {yd['from']} to ₹{inr(b)} crore in {yd['to']}.")
     if ys:

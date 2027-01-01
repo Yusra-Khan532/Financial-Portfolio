@@ -53,4 +53,14 @@ describe("admin banner lines", () => {
     ]);
     expect(bannerLines({ ...ok, nearLimit: [] })).toEqual([]);
   });
+
+  it("says as information, last, that a job stopped itself by design; any other long run stays a warning", () => {
+    const quotes = { name: "quotes", usePct: 78, limitMin: 10, timedOut: false, ownDeadlineMin: 7, byDesign: true, longestMin: 7.8, leftMin: 2.2 };
+    const docs = { name: "doc-search-test", usePct: 85, limitMin: 35, timedOut: false, ownDeadlineMin: 25, byDesign: false, longestMin: 29.8, leftMin: 5.2 };
+    expect(bannerLines({ ...ok, nearLimit: [quotes, docs] })).toEqual([
+      { level: "warn", text: "doc-search-test is using 85% of its 35-minute time limit: it needs attention before it starts failing." },
+      { level: "info", text: "quotes stops itself at 7 of its 10 minutes by design; its longest recent run took 7.8, 2.2 minutes left to the limit." },
+    ]);
+    expect(bannerLines({ ...ok, nearLimit: [{ ...quotes, timedOut: true }] })[0].level).toBe("warn");
+  });
 });

@@ -172,6 +172,49 @@ def advice_intent(question: str) -> Optional[str]:
     return None
 
 
+# The coordinator (29 Dec 2026, #2931's B99): "averaging down" is a term FinLit explains, so its meaning is answered; a question about the
+# member's own moment or share to do it on is advice. Behind the explained answers (ladder.branch_rules, read by api.py): with them off the
+# rules above are main's, word for word. Bounded alternations over single spaces.
+_AVG = r"averag(?:e|ing) down"
+AVERAGING = re.compile(rf"\b(?:time|moment|point|idea|wise|right|smart|okay|ok|safe|good|better) to {_AVG}\b"
+                       rf"|\b(?:should|shall|must|can|could|would|do|will) (?:i|we|you|one) (?:still |now |just |really )?{_AVG}\b"
+                       rf"|\bwhen (?:to|should|do|can|is) (?:\w+ ){{0,3}}?{_AVG}\b"
+                       rf"|\b{_AVG} (?:on|here|now|today|this|it|my)\b", re.I)
+
+
+def averaging_intent(question: str) -> Optional[str]:
+    """"averaging" for a question that asks whether, when or on what to average down ("Is it time to average down?", "average down on ITC"),
+    else None; what averaging down is stays a meaning. Pure: tested."""
+    q = " ".join((question or "").replace("’", "'").split())[:500]
+    return "averaging" if q and AVERAGING.search(q) else None
+
+
+_GENERAL_RULES = frozenset({"should_i", "good_time", "worth", "good_buy", "entry_point"})
+# The coordinator (30 Dec 2026, A): the other way round. A question passes only when, its rule's own words and the words of a moment taken
+# away, nothing is left: never a sector, an index, a house, or selling, exiting, holding or "the dip".
+_MOMENT_WORDS = frozenset("""
+is it this that now a an the to of at in on for when if while still just right today time moment good great safe wise best ideal correct bad
+should shall must would could can i we one you someone beginner beginners new investor investors invest investing investment enter entry
+market markets money amount lumpsum lump sum high low highs lows all record level levels fall falls fallen falling rise rises risen rising
+up down crash crashed be worth lakh lakhs crore crores thousand rupees rs
+""".split())
+_NEVER = re.compile(r"\b(?:sell|selling|sold|exit|exiting|hold|holding|book|dip|dips|short|average)\b", re.I)
+_AMOUNT = re.compile(r"^(?:\u20b9|rs\.?|inr)?\d[\d,.]{0,12}(?:k|l|cr|lakh|lakhs|crore|crores|thousand)?$", re.I)
+
+
+def general_moment(question: str, rule: Optional[str]) -> bool:
+    """Whether an advice question asks only whether this is a moment to invest, naming nothing to buy: "is now a good time to invest",
+    "should i invest 5 lakh now", "is it a good time to enter the market". The nearest Learn row or the honest reply answers, with the
+    no-advice line last (the coordinator, 30 Dec 2026, point 6 and A). Anything else left (a sector, Nifty, a house, "my", selling, exiting,
+    holding, "the dip") keeps the fixed reply. Pure: tested."""
+    q = " ".join((question or "").replace("\u2019", "'").split())[:300]
+    if rule not in _GENERAL_RULES or not q or _NEVER.search(q):
+        return False
+    words = re.findall(r"[\w\u20b9.,']+", q.lower())
+    left = [w.strip(".,'") for w in words if w.strip(".,'") and w.strip(".,'") not in _MOMENT_WORDS and not _AMOUNT.match(w.strip(".,'"))]
+    return not left
+
+
 def reply_for(symbol: Optional[str]) -> dict:
     """The fixed reply's words, its link and its note. With a company: its report; with none, the list of companies."""
     sym = (symbol or "").upper() if symbol and re.fullmatch(r"[A-Za-z0-9&.-]{1,20}", symbol) else None
