@@ -224,14 +224,17 @@ async def _rating_changes(store, prism: Dict[str, dict], as_of: date) -> int:
     except Exception:
         log.warning("prism history not read: the rating-change fields stay blank", exc_info=True)
         return 0
-    span = 0
+    span, rises = 0, []
     for r in rows:
         z = prism.get(r["symbol"])
         if z is None:
             continue
         now = z.get("prism_final") if isinstance(z.get("prism_final"), (int, float)) else r["f1"]
         z.update(rise_fields(now, r["f0"]))
+        rises.append(z["prism_rise_30d"])
         span = max(span, int(r["span"]))
+    # a list of 0 can be told from a history that did not move (1 Jan 2027: 0 on 28 to 31 December, and nothing on file said which)
+    log.info("rating changes: %d companies compared over up to %d days, %d with another score, largest rise %s", len(rises), span, sum(1 for x in rises if x), max(rises, default=None))
     return span
 
 

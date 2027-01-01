@@ -781,6 +781,9 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.id == "rating-upgrades":
         notes = notes + [f"The Prism history on file covers {fr.history_days} day{'' if fr.history_days == 1 else 's'}, so changes are measured over that span, up to 30 days." if fr.history_days < 30
                          else "Changes are measured over the last 30 days."]
+        both = sum(1 for z in fr.pz if z.get("prism_rise_30d") is not None)
+        moved = sum(1 for z in fr.pz if z.get("prism_rise_30d"))
+        notes = notes + [f"{both:,} {'company has' if both == 1 else 'companies have'} an earlier score of the same scoring version to compare with; {moved:,} of them {'has' if moved == 1 else 'have'} a different score now."]
     if notes:
         out["notes"] = notes
     if preset.top10:
