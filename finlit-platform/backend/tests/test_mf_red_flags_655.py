@@ -44,7 +44,7 @@ def universe(funds, as_written=False, **kw) -> engine.Universe:
     """as_written: the rulebook's own levels, without the owner's softer ones (27 Dec 2026), for the tests of the triggers themselves."""
     T = config.default_thresholds()
     if as_written:
-        T.v = {k: v for k, v in T.v.items() if k[3] not in ("red_shows_as_amber", "one_level_softer")}
+        T.v = {k: v for k, v in T.v.items() if k[3] not in ("red_shows_as_amber", "one_level_softer", "shows_as_watch")}
     return engine.Universe(funds={f.fkey: f for f in funds}, T=T, run=RUN, anchor=ANCHOR, **kw)
 
 
