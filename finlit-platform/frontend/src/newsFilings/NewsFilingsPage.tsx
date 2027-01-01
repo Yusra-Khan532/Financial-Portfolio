@@ -511,6 +511,8 @@ function TheFeed({ v }: { v: View }) {
   // more days as the reader scrolls (30D and 90D, F-4): the next seven come in when the end of the list is near
   const end = useRef<HTMLDivElement>(null);
   const moreDays = feedDays.laterDays > 0;
+  // the Tone column stays away while none of the filings on screen has a reading, or a "Routine" mark, to show in it (task #660, 27 Dec 2026, L)
+  const noTone = v.feedDays.rows.length > 0 && !v.feedDays.rows.some((r) => r.groups.slice(0, r.cap).some((g) => g.items.some((x) => !!x.tone || x.lv === "rtn")));
   // the tone tape takes as many of the latest filings as fit (a tick and its gap are 4 px; 120 at most): a phone shows fewer, never wider than the screen
   const tool = useRef<HTMLDivElement>(null);
   const [fit, setFit] = useState(120);
@@ -532,7 +534,7 @@ function TheFeed({ v }: { v: View }) {
     return () => io.disconnect();
   }, [moreDays, ui.days, set]);
   return (
-    <section className="mid card" aria-labelledby="st-h" aria-busy={v.loading}>
+    <section className={"mid card" + (noTone ? " notone" : "")} aria-labelledby="st-h" aria-busy={v.loading}>
       <div className="mtool" ref={tool}>
         <div {...sx({ display: "flex", gap: 12, alignItems: "baseline", flexWrap: "wrap" })}><h2 id="st-h" className="h2">The feed</h2><span className="num cnt">{v.data ? (matched === 1 ? "1 filing matches" : `${nIN(matched)} filings match`) : ""}</span></div>
         <div className="tapemini"><div className="tape" role="group" aria-label="Tone tape" title={`One tick per filing, the latest ${nIN(tape.length)} of the period, oldest on the left. Taller means further from neutral.`}>

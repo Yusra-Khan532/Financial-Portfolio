@@ -15,7 +15,7 @@ export const TIPS: Record<Exclude<TipKey, "calls" | "rotc">, Tip> = {
   r3m: { t: "3 months", b: "Price change over the last 3 months." },
   r1y: { t: "1 year", b: "Price change over the last 12 months." },
   high: { t: "Below 52-week high", b: "How far the last close is below the highest close of the last 52 weeks. “At the high” means within 0.05%." },
-  mc: { t: "Market cap", b: "Market value in ₹ crore at the last close. FinLit’s four sizes, the same on every page: Large above ₹75,000 cr, Mid ₹25,000 to ₹75,000 cr, Small ₹10,000 to ₹25,000 cr, Micro below ₹10,000 cr." },
+  mc: { t: "Market cap", b: "Market value in ₹ crore at the last close. FinLit’s four sizes, the same on every page: Large above ₹75,000 Cr, Mid ₹25,000 to ₹75,000 Cr, Small ₹10,000 to ₹25,000 Cr, Micro below ₹10,000 Cr." },
   tone: { t: "Tone", b: "Positive minus negative finance words in the presentation or the filings, on a scale from −1 to +1. It describes the wording, not the business." },
   srot: { t: "Sector Rotation", b: "FinLit’s weekly reading of each industry against the average industry: ↗ Ahead and gaining, → Ahead but slowing, ↑ Behind but gaining, ↘ Behind and slowing. Same colours as the Sector Rotation page." },
   peers: { t: "Against peers", b: "Where the company stands in its NSE peer group in the latest weekly comparison: Leader, In line or Laggard, with its rank." },

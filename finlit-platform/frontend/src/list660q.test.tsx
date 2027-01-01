@@ -9,6 +9,7 @@ import { COMPANIES_TEXT } from "./lib/companyCount";
 import { VIX_NOTE } from "./lib/fdMarket";
 import { folios } from "./lib/mfInsights";
 import { providerWords } from "./lib/prism";
+import { EMPTY_LIST, emptyText } from "./lib/watchlistPack";
 import { STATS } from "./lib/platformTools";
 import { withFigures } from "./landing/r926/figures";
 
@@ -40,6 +41,7 @@ describe("task #660, 27 Dec 2026", () => {
     expect(src("styles/task364.css")).toContain(".wrap.ssw :is(.srt-grp, .ssw-start, .srt-quick)[hidden] { display: none; }");
   });
   it("C5: folio counts read Cr, as every amount does", () => expect(folios(289_600_000)).toBe("28.96 Cr"));
+  it("C5: no page or article writes an amount in cr", () => { for (const f of code) expect(src(f).match(/[0-9] cr\b.{0,20}/)?.[0], f).toBeUndefined(); });
   it("C7: one company count in words, from one place", () => {
     expect(STATS.find((s) => s.label === "Listed companies")!.value).toBe(COMPANIES_TEXT);
     expect(withFigures("{{COMPANIES}}")).toBe(COMPANIES_TEXT);
@@ -61,5 +63,19 @@ describe("task #660, 27 Dec 2026", () => {
     expect(providerWords("Each is read against FinEdge's list of similar companies.")).toBe("Each is read against the data provider's list of similar companies.");
     render(<p>{providerWords("FinEdge")}</p>);
     expect(screen.getByText("The data provider")).toBeTruthy();
+  });
+  it("B9: a plan without watchlists reads which plan brings them, in the box and in the empty list", () => {
+    expect(emptyText(0)).toBe("This list is empty. Watchlists come with Equity Portfolio.");
+    expect(emptyText(15)).toBe(EMPTY_LIST);
+    expect(src("styles/watchlist-pack.css")).toContain(".wp-add input { width: 320px;");   // the sentence fits the box
+  });
+
+  it("L: with All pages open the News reader moves below the list, a blank Tone column goes, and Discover's tabs keep their words", () => {
+    const css = src("newsFilings/news-filings-752-site.css"), d7 = src("styles/discover715.css");
+    expect(css).toMatch(/min-width:861px\) and \(max-width:1500px\) \{\n {2}\.nv-shell:has\([^{]*\.nv-all:not\(\.is-float\)\) [^{]*\.ws2 \{ flex-wrap: wrap; \}/);
+    expect(css).toMatch(/\.mid\.notone :is\(\.colh > span:first-child, \.fx > \.fc:first-child\) \{ display: none; \}/);
+    expect(src("newsFilings/NewsFilingsPage.tsx")).toContain('(noTone ? " notone" : "")');
+    expect(d7).toContain(".d715 .d7-tab { flex: 1 1 auto;");
+    expect(d7).toMatch(/\.nv-all:not\(\.is-float\)\) \.d715 \.d7-tcap \{ display: none; \}/);
   });
 });

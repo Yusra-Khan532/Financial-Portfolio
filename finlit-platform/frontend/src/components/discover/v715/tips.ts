@@ -40,7 +40,7 @@ export function tipText(k: TipKey, c: TipCtx = TIP_CTX_DEFAULT): [string, string
     case "r3m": return ["3 months", "Price change over the last 3 months."];
     case "r1y": return ["1 year", "Price change over the last 12 months."];
     case "high": return ["Below 52-week high", "How far the last close is below the highest close of the last 52 weeks. “At the high” means within 0.05%."];
-    case "mc": return ["Market cap", "Market value in ₹ crore at the last close. FinLit’s four sizes, the same on every page: Large above ₹75,000 cr, Mid ₹25,000 to ₹75,000 cr, Small ₹10,000 to ₹25,000 cr, Micro below ₹10,000 cr."];
+    case "mc": return ["Market cap", "Market value in ₹ crore at the last close. FinLit’s four sizes, the same on every page: Large above ₹75,000 Cr, Mid ₹25,000 to ₹75,000 Cr, Small ₹10,000 to ₹25,000 Cr, Micro below ₹10,000 Cr."];
     case "tone": return ["Tone", "Positive minus negative finance words in the presentation or the filings, on a scale from −1 to +1. It describes the wording, not the business."];
     case "groups": return ["What changed", "Companies with at least one exchange filing of that kind in the last 90 days. A company can be in more than one group."];
     case "sectors": return ["Sectors", "NSE’s own classification, with each macro sector’s three biggest themes. Open one for its sectors and companies."];
@@ -64,7 +64,7 @@ export const FAQ_715: { q: string; a: string }[] = [
   { q: "What does the stage mean?", a: "The most advanced step the company’s own presentation describes for the theme: Operating, Under execution, Planned, MoU / pilot, or Not stated." },
   { q: "What are macro sectors, sectors and industries?", a: "NSE’s own classification, broad to narrow: 12 macro sectors, 22 sectors and 59 industries." },
   { q: "What do Sector Rotation and Sector Pulse show here?", a: "Where a company’s industry sits in FinLit’s weekly Sector Rotation and Sector Pulse readings. The column shows only when there is a reading." },
-  { q: "How are company sizes set?", a: "Large above ₹75,000 cr, Mid ₹25,000 to ₹75,000 cr, Small ₹10,000 to ₹25,000 cr, Micro below ₹10,000 cr, the same on every page." },
+  { q: "How are company sizes set?", a: "Large above ₹75,000 Cr, Mid ₹25,000 to ₹75,000 Cr, Small ₹10,000 to ₹25,000 Cr, Micro below ₹10,000 Cr, the same on every page." },
   { q: "Why is there no quote for some companies?", a: "The price feed has no close for the day yet, or the company is newly listed. The cell shows “—”." },
   { q: "Does Discover tell me what to invest in?", a: "No. It shows what companies say about themselves and their financial health from filings and prices. Information only, not investment advice." },
 ];

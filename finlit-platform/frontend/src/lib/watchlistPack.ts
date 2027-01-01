@@ -329,4 +329,6 @@ export function alertsLine(a: ListAlerts): string {
  *  stocks across every list); `plan` is the plan's name as a member reads it (lib/planNames.ts). */
 /** A plan that keeps no watchlist (Free) has nothing "full": the box says which plan brings them (task #660, 27 Dec 2026, B9). */
 export const NO_LISTS_TEXT = "Watchlists come with Equity Portfolio";
+/** The empty list's line: a plan without watchlists is told which plan brings them, not to type in a box it cannot use (task #660, B9). */
+export const emptyText = (limit: number) => limit <= 0 ? `This list is empty. ${NO_LISTS_TEXT}.` : EMPTY_LIST;
 export const fullText = (limit: number, plan: string) => limit <= 0 ? NO_LISTS_TEXT : `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;

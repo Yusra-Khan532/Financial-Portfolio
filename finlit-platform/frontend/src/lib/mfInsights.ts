@@ -31,14 +31,14 @@ export type Insights = InsightsEmpty | InsightsOk;
 const LAKH = 1e5, CRORE = 1e7;
 const sign = (n: number, plus: boolean) => (n < 0 ? MINUS : plus && n > 0 ? "+" : "");
 
-/** Rupees crore as people read industry sums: ₹82.64 L cr from ₹1 lakh crore up, else whole crore (₹41,354 cr). */
+/** Rupees crore as people read industry sums: ₹82.64 L cr from ₹1 lakh crore up, else whole crore (₹41,354 Cr). */
 export function money(cr: number | null | undefined, plus = false): string {
   if (cr == null) return "—";
   const a = Math.abs(cr);
   return sign(cr, plus) + "₹" + (a >= LAKH ? nf(a / LAKH, 2) + " L Cr" : nf(a, 0) + " Cr");   // task #660 L (SW-15): the site's "Cr" and "L Cr"
 }
 
-/** A count of folios (investor accounts): 28.62 cr, 27.13 lakh, or the plain number below a lakh. */
+/** A count of folios (investor accounts): 28.62 Cr, 27.13 lakh, or the plain number below a lakh. */
 export function folios(n: number | null | undefined, plus = false): string {
   if (n == null) return "—";
   const a = Math.abs(n);

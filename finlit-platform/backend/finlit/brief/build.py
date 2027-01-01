@@ -48,7 +48,7 @@ def money(v: Optional[float]) -> Optional[str]:
         return None
     a = abs(v)
     s = f"{v:,.0f}" if a >= 100 else f"{v:,.1f}" if a >= 10 else f"{v:,.2f}"
-    return f"Rs {s} cr"
+    return f"Rs {s} Cr"
 
 
 def pct(v: Optional[float], signed: bool = True) -> Optional[str]:
@@ -63,7 +63,7 @@ def quarter_label(q: str) -> str:
 
 
 def result_figure(q: Optional[Dict[str, Any]]) -> Optional[str]:
-    """'Revenue Rs 1,234 cr (+12.3% YoY) · net profit Rs 123 cr (-4.0% YoY), quarter to Sep 2026' from a quarter_light row."""
+    """'Revenue Rs 1,234 Cr (+12.3% YoY) · net profit Rs 123 Cr (-4.0% YoY), quarter to Sep 2026' from a quarter_light row."""
     if not q:
         return None
     parts = []
