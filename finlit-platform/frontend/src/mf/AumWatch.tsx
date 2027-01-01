@@ -3,8 +3,9 @@
 // its month-end AUM against the similar funds' median, what AUM alone cannot tell, and the source with its date. A fund in line, or not judged yet, shows the
 // same box with its verdict, the brief's row of figures (AUM, 1, 3 and 12 months, unusual since) and the chart open (6 Dec 2026 rework); a fund with no AUM
 // history on file shows no box. The ETF report shows it too, by the ETF's ISIN. Figures: /api/mf/{code}/aum-watch (finlit/mfaum.py). Describes; never advice.
-// Task #636: the red dot blinks beside the fund's name in the lists and on the fund page, with a brief note on hover; on the fund page the alert
-// opens by itself once and shrinks back into the dot (AumAlert).
+// Task #636: the red dot blinks beside the fund's name in the lists, with a brief note on hover.
+// Task #961, fix 8: on the fund page nothing opens by itself and nothing floats: a flagged fund shows one closed row under the glance notes, which opens in
+// place ("Show details"), in the page's own grey and ink, with the reason it was flagged. One start month is used: the month the change is measured from.
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -33,7 +34,7 @@ export const crore = (x: number) => `₹${Math.round(Math.abs(x)).toLocaleString
 
 /** Task #660 part S (31-d3: "Unusual AUM move" table 35 rows, 1,369 px, no paging): the months the figures table shows first; "Show all" adds the rest. */
 const ROWS_FIRST = 12;
-/** The chart: the fund's month-end AUM and the similar funds' median, both indexed to 100 at the first month (one axis), the unusual stretch in red. */
+/** The chart: the fund's month-end AUM and the similar funds' median, both indexed to 100 at the first month (one axis), the unusual stretch as a thicker line. */
 export function AumChart({ w }: { w: AumWatchFull }) {
   const pts = (w.series ?? []).filter((p) => p.index != null);
   const [hi, setHi] = useState<number | null>(null);
@@ -62,7 +63,7 @@ export function AumChart({ w }: { w: AumWatchFull }) {
   })();
   return (
     <figure className="mf-awr-fig">
-      <figcaption className="mf-awr-cap">Month-end AUM, indexed to 100 in {monthLabel(pts[0].month)}{w.flag ? "; red marks the unusual stretch, the ring the month before it began" : ""}.</figcaption>
+      <figcaption className="mf-awr-cap">Month-end AUM, indexed to 100 in {monthLabel(pts[0].month)}{w.flag ? "; the thicker line is the unusual stretch, from the ring" : ""}.</figcaption>
       <ul className="mf-awr-key" aria-hidden="true"><li><i className="f" />This fund</li><li><i className="p" />Similar funds ({w.group}), median</li>{w.flag && <li><i className="u" />Unusual stretch</li>}</ul>
       <ChartZoom label="Month-end AUM of this fund against similar funds">
       <div className="mf-awr-plot">
@@ -157,94 +158,14 @@ export function AumDot({ w }: { w: AumWatch }) {
 }
 
 export const useAumWatch = (code: number | string, enabled = true) => useQuery<AumWatchFull>({ queryKey: ["mf", "aum-watch", code], queryFn: () => apiGet<AumWatchFull>(`/api/mf/${code}/aum-watch`), staleTime: 30 * 60_000, retry: (n, e) => !(e instanceof ApiError && e.status === 404) && n < 1, enabled: enabled && code !== "" });
-type AlertState = "closed" | "open" | "closing";
-/** Task #636 (the team's design file, fund-page-aum-alert.html: "see the alert pop up, how it comes and hides"): on a flagged fund's page, the blinking
- *  red dot right after the fund's name. Hover or focus shows the brief note; a click or tap opens the alert. The alert also opens by itself once, a
- *  moment (0.9 s) after the page loads, growing out of the dot; the cross, Esc, or any scroll outside it shrinks it back into the dot. Nothing else on
- *  the page changes: the AUM watch box under the glance stays as it is. Same figures and cache as the box (/api/mf/{code}/aum-watch). */
-export function AumAlert({ code }: { code: number | string }) {
-  const q = useAumWatch(code);
-  const w = q.data;
-  if (!w || w.status !== "flag" || !w.flag) return null;
-  return <AumAlertDot w={w} f={w.flag} />;
-}
-function AumAlertDot({ w, f }: { w: AumWatchFull; f: NonNullable<AumWatchFull["flag"]> }) {
-  const dot = useRef<HTMLButtonElement>(null), pop = useRef<HTMLElement>(null);
-  const [st, setSt] = useState<AlertState>("closed"), [shown, setShown] = useState(false);
-  const [tipAt, setTipAt] = useAumTip();
-  const openedAt = useRef(0), byUser = useRef(false), auto = useRef(false);
-  const hid = useId();
-  const brief = f as unknown as AumWatch;   // the flag carries every field of the list's AumWatch
-  const open = useCallback((user: boolean) => { auto.current = true; setTipAt(null); byUser.current = user; openedAt.current = Date.now(); setShown(false); setSt("open"); }, [setTipAt]);
-  const close = useCallback(() => {
-    if (pop.current?.contains(document.activeElement)) dot.current?.focus({ preventScroll: true });   // focus goes back to the dot it came from
-    setSt((s) => (s === "open" ? "closing" : s));
-  }, []);
-  // it opens by itself once, a moment after the page has settled
-  useEffect(() => { const t = window.setTimeout(() => { if (!auto.current) open(false); }, 900); return () => window.clearTimeout(t); }, [open]);
-  // it grows from, and shrinks back into, its dot
-  useLayoutEffect(() => {
-    const p = pop.current, d = dot.current;
-    if (!p || !d || st === "closed") return;
-    const r = d.getBoundingClientRect();
-    p.style.transformOrigin = `${r.left + r.width / 2 - p.offsetLeft}px ${r.top + r.height / 2 - (p.offsetTop - p.offsetHeight / 2)}px`;
-    if (st !== "open") return;
-    if (byUser.current) p.focus({ preventScroll: true });   // opened by the reader: focus moves into it; opened by itself: focus stays where it is
-    const raf = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(raf);
-  }, [st]);
-  useEffect(() => {
-    if (st === "closing") {
-      const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const t = window.setTimeout(() => { setSt((s) => (s === "closing" ? "closed" : s)); setShown(false); }, reduce ? 0 : 280);
-      return () => window.clearTimeout(t);
-    }
-    if (st !== "open") return;
-    const zoomed = () => !!document.querySelector(".cz-modal");   // the chart enlarged from inside the alert keeps it open
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape" && !zoomed()) close(); };
-    const scroll = (e: Event) => {
-      const t = e.target;
-      if (t instanceof Node && (pop.current?.contains(t) || (t instanceof Element && t.closest(".cz-modal")))) return;
-      if (zoomed() || Date.now() - openedAt.current < 400) return;
-      close();
-    };
-    addEventListener("keydown", key); addEventListener("scroll", scroll, true);
-    return () => { removeEventListener("keydown", key); removeEventListener("scroll", scroll, true); };
-  }, [st, close]);
-  const title = aumTitle(f);
-  return (<>
-    <button type="button" ref={dot} className="mf-aw mf-aw-h1" aria-label={`${title}: open the alert`} aria-expanded={st === "open"} aria-haspopup="dialog"
-      onMouseEnter={(e) => { if (st !== "open") setTipAt(e.currentTarget); }} onMouseLeave={() => setTipAt(null)}
-      onFocus={(e) => { if (st !== "open") setTipAt(e.currentTarget); }} onBlur={() => setTipAt(null)}
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); open(true); }}><span className="mf-aw-d mf-aw-blink" aria-hidden="true" /></button>
-    {tipAt && st !== "open" && <AumTip anchor={tipAt} w={brief} hint="Click or tap the dot to open the chart and figures." />}
-    {st !== "closed" && createPortal(
-      <section ref={pop} className={"mf-awr flag mf-awp" + (st === "closing" ? " to-dock" : shown ? " show" : "")} role="dialog" aria-labelledby={hid} tabIndex={-1}>
-        <div className="mf-awp-head">
-          <span className="mf-aw-d mf-aw-blink" aria-hidden="true" />
-          <h2 id={hid}>{title}</h2>
-          <button type="button" className="mf-awp-x" aria-label="Close the alert" onClick={close}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg></button>
-        </div>
-        <p className="mf-awr-lead">{f.text}</p>
-        <FlagFigs f={f} />
-        {w.figures && <AumRow f={w.figures} judged />}
-        {/* data-ct-panel: the chart's enlarge arrow stays in the chart's own corner, not the alert's (where the cross is) */}
-        <div data-ct-panel=""><AumChart w={w} /></div>
-        <p className="mf-awr-note">{CAVEAT}</p>
-        <Src w={w} />
-      </section>, document.body)}
-  </>);
-}
-
 const CAVEAT = "AUM alone cannot separate money flowing in or out from the fund's own performance, a merger, a new offer or a reclassification; the fund house's factsheet says which. A screen, not a diagnosis, and not a recommendation.";
 
 /** The brief's "How an alert is decided" (task #497 document, page 5), folded under the box on every fund. */
 const HOW = [
   "Each month's change in AUM is compared with the median change of the other funds in the same group, which takes out market movement.",
   "Each fund is held to its own history: its usual month-to-month move sets the yardstick, and no fund is judged tighter than ±1.5% a month. A fund that usually grows faster (or slower) than similar funds is judged against that usual pace, which the note then gives.",
-  "A fund gets a red dot when one month is far outside that yardstick, or when smaller moves in the same direction keep adding up.",
-  "“Since when” is the month that run of unusual moves began. “How much” is the change in AUM from the month before it began to the latest month.",
+  "A fund is flagged when one month is far outside that yardstick, or when smaller moves in the same direction keep adding up.",
+  "“Since” is the month end just before that run of unusual moves began, and “How much” is the change in AUM from then to the latest month end.",
   "An alert stays on for six months after the last unusual month. It reads “still moving” if the latest two months, taken together, are still out of line, “moved, then held” if AUM has settled near its new level, and “moved, then reversed” if it has since given most of the move back.",
 ];
 function AumHow() {
@@ -275,7 +196,7 @@ function FlagFigs({ f }: { f: NonNullable<AumWatchFull["flag"]> }) {
   return (
     <dl className="mf-awr-figs">
       <div><dt>How much</dt><dd>{f.changeCrore >= 0 ? "+" : "−"}{crore(f.changeCrore)}<small>{signed(f.changePct)} since {monthLabel(f.fromMonth)}</small></dd></div>
-      <div><dt>Since</dt><dd>{f.sinceLabel}<small>{f.months} {f.months === 1 ? "month" : "months"} · {capFirst(f.status)}</small></dd></div>
+      <div><dt>Since</dt><dd>{monthLabel(f.fromMonth)}<small>{f.months} {f.months === 1 ? "month" : "months"} · {capFirst(f.status)}</small></dd></div>
       <div><dt>Similar funds</dt><dd>{f.peerPct == null ? "–" : signed(f.peerPct)}<small>median of {f.peers} {f.group} funds</small></dd></div>
       <div><dt>Its usual month</dt><dd>{showsPace(f.usual) ? `${signed(f.usual)} ±${f.band.toFixed(1)}%` : `±${f.band.toFixed(1)}%`}<small>{showsPace(f.usual) ? `${f.usual > 0 ? "ahead of" : "behind"} similar funds, from its own history` : "against similar funds, from its own history"}</small></dd></div>
     </dl>
@@ -302,25 +223,66 @@ function useAumHidden(code: number | string | undefined, since: string | undefin
   return [hidden, setHidden];
 }
 
-export function AumWatchView({ w, code, hideAll = false }: { w: AumWatchFull; code?: number | string; hideAll?: boolean }) {
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthName = (iso: string) => { const [y, m] = iso.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
+const moved = (x: number) => (x >= 0 ? "rose" : "fell");
+type Flag = NonNullable<AumWatchFull["flag"]>;
+/** Task #961, fix 8: the closed row's words, from the figures. */
+export const aumLine = (f: Flag) => `Fund size ${moved(f.changeCrore)} ${crore(f.changeCrore)} (${Math.abs(f.changePct).toFixed(1)}%) since ${monthName(f.fromMonth)}.`
+  + (f.peerPct == null ? "" : ` Similar funds ${moved(f.peerPct)} ${Math.abs(f.peerPct).toFixed(1)}%.`);
+/** Why a fund is flagged, in one line: its own usual pace against similar funds, and which way it left it (the rule of finlit/mfaum.py). */
+export function aumReason(f: Flag) {
+  const usual = showsPace(f.usual) ? `usually grows about ${Math.abs(f.usual).toFixed(1)}% a month ${f.usual > 0 ? "faster" : "slower"} than similar funds` : "usually moves in line with similar funds";
+  return `Shown because this fund ${usual}, and since ${monthName(f.fromMonth)} it has ${f.dir === "down" ? "fallen behind" : "run ahead of"} that pace${/reversed/.test(f.status) ? ", then given most of the move back" : ""}.`;
+}
+/** Why the size at the top of the page differs from the month-end figure here, said once. `avg` is that figure as the page's fact gives it. */
+export type AvgSize = { value: string; note?: string };
+const sizeNote = (w: AumWatchFull, avg?: AvgSize) => {
+  if (!avg || w.figures?.aumCrore == null || !w.figures.month) return null;
+  const over = avg.note?.match(/over (.+?),/)?.[1]?.replace(" - ", " to ");
+  return `The fund size at the top of this page (${avg.value.replace(" crore", " Cr")}) is an average${over ? ` over ${over}` : " over a quarter"}. The ${crore(w.figures.aumCrore)} here is the size at the end of ${monthName(w.figures.month)}, so the two differ.`;
+};
+
+/** The fund page's flagged fund: one row, closed on every visit, that opens in place and pushes the page down. */
+function AumClosedRow({ w, f, avg }: { w: AumWatchFull; f: Flag; avg?: AvgSize }) {
+  const [open, setOpen] = useState(false), id = useId(), note = sizeNote(w, avg);
+  return (
+    <section className="mf-awr flag mf-awr-line961" aria-label="Fund size" id="aum-watch">
+      <button type="button" className="mf-awr-open961" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)}>
+        <span>{aumLine(f)}</span><b>{open ? "Hide details" : "Show details"}</b></button>
+      <div id={id} hidden={!open}>{open && <>
+        <p className="mf-awr-lead">{aumReason(f)}</p>
+        <FlagFigs f={f} />
+        {w.figures && <AumRow f={w.figures} judged />}
+        {note && <p className="mf-awr-note">{note}</p>}
+        <div data-ct-panel=""><AumChart w={w} /></div>
+        <p className="mf-awr-note">{CAVEAT}</p>
+        <AumHow />
+        <Src w={w} />
+      </>}</div>
+    </section>);
+}
+
+export function AumWatchView({ w, code, hideAll = false, avg }: { w: AumWatchFull; code?: number | string; hideAll?: boolean; avg?: AvgSize }) {
   const [hidden, setHidden] = useAumHidden(code, w.status === "flag" ? w.flag?.since : hideAll ? w.status : undefined);
   const H = hideAll ? "h3" : "h2";   // task #656: on the ETF page the box sits under its numbered part heading "AUM watch"
   const src = <Src w={w} />;
   const row = w.figures ? <AumRow f={w.figures} judged={w.status !== "pending"} /> : null;
   if (w.status === "flag" && w.flag) {
     const f = w.flag;
+    if (!hideAll) return <AumClosedRow w={w} f={f} avg={avg} />;
     if (hidden) return (
       <section className="mf-awr flag mf-awr-hidden" aria-labelledby="mf-awr-h" id="aum-watch">
         <H id="mf-awr-h" className="mf-awr-t"><span className="mf-aw-d" aria-hidden="true" />{aumTitle(f)}
           <button type="button" className="mf-awr-hide" aria-expanded={false} onClick={() => setHidden(false)}>Show</button></H>
-        <p className="mf-awr-src">{hideAll ? "Hidden on this device. Show opens it again." : "Hidden on this device. The red dot beside the fund's name still opens the alert."}</p>
+        <p className="mf-awr-src">Hidden on this device. Show opens it again.</p>
       </section>
     );
     return (
       <section className="mf-awr flag" aria-labelledby="mf-awr-h" id="aum-watch">
         <H id="mf-awr-h" className="mf-awr-t"><span className="mf-aw-d" aria-hidden="true" />{aumTitle(f)}
           {code != null && <button type="button" className="mf-awr-hide" aria-expanded onClick={() => setHidden(true)}>Hide</button>}</H>
-        <p className="mf-awr-lead">{f.text}</p>
+        <p className="mf-awr-lead">{aumLine(f)} {aumReason(f)}</p>
         <FlagFigs f={f} />
         {row}
         {/* data-ct-panel: the chart's enlarge arrow stays in the chart's own corner, clear of the Hide button (task #652) */}
@@ -363,11 +325,11 @@ export function AumWatchView({ w, code, hideAll = false }: { w: AumWatchFull; co
 }
 
 /** `code`: the scheme code, or (the ETF page) the ETF's ISIN, which /api/mf/{isin}/aum-watch answers for its scheme. */
-export function AumWatchPanel({ code, hideAll = false }: { code: number | string; hideAll?: boolean }) {
-  const q = useAumWatch(code);   // task #636: the same query (and cache) as the fund page's red dot and alert
+export function AumWatchPanel({ code, hideAll = false, avg }: { code: number | string; hideAll?: boolean; avg?: AvgSize }) {
+  const q = useAumWatch(code);   // task #636: the same query (and cache) as the page's own read
   if (q.isPending) return null;
   // an ETF whose ISIN is not in the fund list (404) has no AUM history to show: no box, as for "none"
   if (q.error instanceof ApiError && q.error.status === 404) return null;
   if (q.isError || !q.data) return <section className="mf-awr none" aria-labelledby="mf-awr-h"><h2 id="mf-awr-h" className="mf-awr-h2">AUM watch</h2><p className="mf-awr-lead">The AUM watch could not be read right now; the fund's other figures are not affected.</p></section>;
-  return <AumWatchView w={q.data} code={code} hideAll={hideAll} />;
+  return <AumWatchView w={q.data} code={code} hideAll={hideAll} avg={avg} />;
 }

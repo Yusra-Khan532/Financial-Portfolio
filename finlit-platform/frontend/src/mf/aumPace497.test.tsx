@@ -2,7 +2,7 @@
 // Task #497 check (11 Dec 2026): 19 of 225 flagged notes read as in line or contradictory. Parag Parikh Flexi Cap was flagged down at +25.3% while
 // similar funds were +27.7%, because it usually outgrows them by about 1.8% a month; the note now says that usual pace. A move given back reads
 // "moved, then reversed", not "moved, then held". Notes from before the next nightly run (no `usual`) keep their old words.
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { AumWatch } from "../lib/mf";
 import { AumWatchView, aumBrief, type AumWatchFull } from "./AumWatch";
@@ -25,6 +25,7 @@ describe("task #497: an AUM note says the fund's usual pace against similar fund
   });
   it("the report's figure shows the signed usual pace, and a given-back move reads moved, then reversed", () => {
     render(<AumWatchView w={FULL} />);
+    fireEvent.click(screen.getByRole("button", { name: /Show details/ }));   // task #961, fix 8
     expect(screen.getByText("+1.8% ±2.0%")).toBeTruthy();
     expect(screen.getByText("ahead of similar funds, from its own history")).toBeTruthy();
     expect(aumBrief({ ...W, status: "moved, then reversed" })).toMatch(/Moved, then reversed\.$/);

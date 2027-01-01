@@ -33,18 +33,18 @@ def test_a_sudden_rise_is_flagged_with_since_how_much_similar_funds_and_still_mo
     osprey = series(16000, lambda m: 0.012 + (0.07 if m >= date(2026, 5, 1) else 0), seed=99)
     v = verdict(group({"osprey": osprey}), "osprey")
     f = v.flag
-    assert f and f["dir"] == "up" and f["sinceLabel"] == "May 2026" and f["months"] == 6 and f["status"] == "still moving"
+    assert f and f["dir"] == "up" and f["sinceLabel"] == "Apr 2026" and f["months"] == 6 and f["status"] == "still moving"
     a0 = dict(osprey)[date(2026, 4, 1)]; a1 = dict(osprey)[date(2026, 10, 1)]
     assert abs(f["changeCrore"] - (a1 - a0)) < 0.01 and abs(f["changePct"] - (a1 / a0 - 1) * 100) < 0.01
     assert 5 < f["peerPct"] < 10 and f["band"] == 1.5 and f["group"] == "Small Cap Fund" and f["asOfLabel"] == "Oct 2026"
-    assert f["text"].startswith(f"AUM rose ₹{A.crore(a1 - a0)} Cr (+") and "since May 2026 while similar funds (Small Cap Fund) moved +" in f["text"]
+    assert f["text"].startswith(f"AUM rose ₹{A.crore(a1 - a0)} Cr (+") and "since Apr 2026 while similar funds (Small Cap Fund) moved +" in f["text"]
     assert f["text"].endswith("its usual month is within ±1.5%. Still moving.")
 
 
 def test_a_fall_that_then_settles_reads_moved_then_held():
     thistle = series(11000, lambda m: 0.012 - (0.06 if date(2026, 6, 1) <= m <= date(2026, 8, 1) else 0), seed=7)
     f = verdict(group({"thistle": thistle}), "thistle").flag
-    assert f and f["dir"] == "down" and f["sinceLabel"] == "Jun 2026" and f["status"] == "moved, then held"
+    assert f and f["dir"] == "down" and f["sinceLabel"] == "May 2026" and f["status"] == "moved, then held"
     assert f["text"].startswith("AUM fell ₹") and f["changePct"] < 0
 
 
@@ -53,7 +53,7 @@ def test_a_fund_that_usually_outgrows_similar_funds_says_its_usual_pace():
     # them, its note read "+25.3% while similar funds moved +27.7%; its usual month is within ±2.0%" and looked in line. The usual pace is now said.
     fast = series(16000, lambda m: 0.012 + (0.025 if m < date(2026, 3, 1) else 0), seed=31)
     f = verdict(group({"fast": fast}), "fast").flag
-    assert f and f["dir"] == "down" and f["sinceLabel"] == "Mar 2026" and 2.0 < f["usual"] < 2.5
+    assert f and f["dir"] == "down" and f["sinceLabel"] == "Feb 2026" and 2.0 < f["usual"] < 2.5
     assert f["changePct"] > f["peerPct"] - 1                                  # in rupees it grew about as much as similar funds ...
     assert f"its usual month runs {f['usual']:.1f}% ahead of similar funds, give or take {f['band']:.1f}%." in f["text"]   # ... which is far below its usual pace
 
@@ -62,7 +62,7 @@ def test_a_move_given_back_reads_moved_then_reversed_not_held():
     # task #497 check (11 Dec 2026): an alert whose move was mostly given back read "Moved, then held" (JM Liquid: flagged up, now 51 points below)
     back = series(12000, lambda m: 0.012 + (0.12 if m == date(2026, 6, 1) else 0) - (0.022 if date(2026, 7, 1) <= m <= date(2026, 10, 1) else 0), seed=41)
     f = verdict(group({"back": back}), "back").flag
-    assert f and f["dir"] == "up" and f["sinceLabel"] == "Jun 2026" and f["status"] == "moved, then reversed"
+    assert f and f["dir"] == "up" and f["sinceLabel"] == "May 2026" and f["status"] == "moved, then reversed"
     assert f["text"].endswith("its usual month is within ±1.5%. Moved, then reversed.") and f["usual"] is not None and abs(f["usual"]) < 0.5
 
 
@@ -93,7 +93,7 @@ def test_an_alert_stays_six_months_after_the_last_unusual_month_then_clears():
     assert v.flag is None and v.why == "In line now: its last unusual month was Sep 2025, more than 6 months ago."
     recent = series(9000, lambda m: 0.012 + (0.15 if m == date(2026, 6, 1) else 0), seed=11)      # 4 months before Oct 2026: still on
     f = verdict(group({"recent": recent}), "recent").flag
-    assert f and f["sinceLabel"] == "Jun 2026" and f["status"] == "moved, then held"
+    assert f and f["sinceLabel"] == "May 2026" and f["status"] == "moved, then held"
 
 
 def test_each_fund_is_held_to_its_own_history_and_never_tighter_than_1_5_percent():
@@ -198,17 +198,17 @@ async def test_the_aum_history_step_fills_months_newest_first_and_the_watch_flag
     assert r2["flagged"] == 1
     async with pool.acquire() as c:
         flag = json.loads(await c.fetchval("SELECT flag FROM mf_aum_watch WHERE fkey = 'fam-osprey'"))
-    assert flag["dir"] == "up" and flag["sinceLabel"] == "Aug 2026" and flag["status"] == "still moving" and flag["group"] == "Small Cap Fund"
+    assert flag["dir"] == "up" and flag["sinceLabel"] == "Jul 2026" and flag["status"] == "still moving" and flag["group"] == "Small Cap Fund"
 
     c = await signed_in(app, "aumwatch@example.com", plan="free")
     rows = (await c.get("/api/mf/rows?codes=497006,497000")).json()["items"]
     assert rows[0]["aumWatch"]["text"] == flag["text"] and rows[0]["aumWatch"]["status"] == "still moving"
     assert "aumWatch" not in rows[1]                                                            # a fund in line carries no dot
     w = (await c.get("/api/mf/497006/aum-watch")).json()
-    assert w["status"] == "flag" and w["flag"]["sinceLabel"] == "Aug 2026" and w["source"].startswith("AMFI fund performance")
+    assert w["status"] == "flag" and w["flag"]["sinceLabel"] == "Jul 2026" and w["source"].startswith("AMFI fund performance")
     assert w["series"][0]["index"] == 100.0 and w["series"][-1]["index"] > 140 and 115 < w["series"][-1]["peerIndex"] < 125
     f = w["figures"]
-    assert f["unusualSince"] == "Aug 2026" and f["monthLabel"] == "Nov 2026" and f["chg12"] is not None and f["chg3"] > f["chg1"] > 0   # the brief's row: 1, 3, 12 months
+    assert f["unusualSince"] == "Jul 2026" and f["monthLabel"] == "Nov 2026" and f["chg12"] is not None and f["chg3"] > f["chg1"] > 0   # the brief's row: 1, 3, 12 months
     w0 = (await c.get("/api/mf/497000/aum-watch")).json()
     assert w0["status"] == "clear" and w0["why"].startswith("In line: its AUM moved with similar funds (Small Cap Fund)")
     assert w0["figures"]["unusualSince"] is None and w0["figures"]["aumCrore"] > 0
@@ -251,3 +251,14 @@ async def test_the_nightly_job_runs_the_aum_history_step(monkeypatch):
     out = await P.refresh(Store(), only=list(P.STEP_NAMES), client=Client(), today=date(2026, 12, 5))
     assert set(ran) == {"isin", "performance", "aum-history", "loads", "managers", "ter"} == set(out["steps"]) == set(P.STEP_NAMES)
     assert out["status"] == "ok"
+
+
+def test_a_flag_stored_before_the_change_reads_with_one_start_month():
+    """Task #961, fix 8: the live note of Parag Parikh Flexi Cap said both "since Apr 2026" and "since Mar 2026"."""
+    old = {"dir": "down", "since": "2026-04-01", "sinceLabel": "Apr 2026", "fromMonth": "2026-03-01", "changeCrore": 32595.62, "changePct": 25.27, "peerPct": 29.77, "group": "Flexi Cap",
+           "band": 2.0, "usual": 1.81, "status": "moved, then held", "text": "AUM rose since Apr 2026"}
+    new = A.one_start(old)
+    assert new["sinceLabel"] == "Mar 2026" and new["since"] == "2026-04-01" and old["sinceLabel"] == "Apr 2026"
+    assert new["text"] == ("AUM rose ₹32,596 Cr (+25.3%) since Mar 2026 while similar funds (Flexi Cap) moved +29.8%; its usual month runs 1.8% ahead of similar funds, "
+                           "give or take 2.0%. Moved, then held.")
+    assert A.one_start(None) is None and A.one_start({"dir": "up"}) == {"dir": "up"}

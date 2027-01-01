@@ -44,10 +44,10 @@ describe("the red dot in the screener (task #497; task #636: a brief note, and i
 describe("the fund report shows the issue directly (task #497)", () => {
   it("a flagged fund: the heading, the sentence, how much, since when, similar funds, its usual month, the chart, what AUM cannot tell, the source and date", () => {
     render(<AumWatchView w={FULL} />);
-    const s = screen.getByRole("region", { name: "Unusual AUM rise since May 2026" });
-    expect(within(s).getByText(TEXT)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /^Fund size rose ₹8,903 Cr \(55\.8%\) since April 2026\. Similar funds rose 16\.5%\./ }));   // task #961, fix 8: one closed row
+    const s = screen.getByRole("region", { name: "Fund size" });
     expect([...s.querySelectorAll(".mf-awr-figs > div")].map((d) => d.textContent)).toEqual([
-      "How much+₹8,903 Cr+55.8% since Apr 2026", "SinceMay 20266 months · Still moving", "Similar funds+16.5%median of 23 Small Cap Fund funds", "Its usual month±1.6%against similar funds, from its own history"]);
+      "How much+₹8,903 Cr+55.8% since Apr 2026", "SinceApr 20266 months · Still moving", "Similar funds+16.5%median of 23 Small Cap Fund funds", "Its usual month±1.6%against similar funds, from its own history"]);
     expect(within(s).getByRole("img").getAttribute("aria-label")).toBe("Month-end AUM of this fund against the median of similar funds, indexed to 100 in May 2024: this fund 226, similar funds 146 in Oct 2026.");
     expect(s.querySelector(".mf-awr-ring")).toBeTruthy();                                       // the month before the move began
     expect(s.textContent).toContain("A screen, not a diagnosis, and not a recommendation.");
@@ -91,6 +91,7 @@ describe("the fund report shows the issue directly (task #497)", () => {
   });
   it("a flagged fund's row names the month the unusual run began", () => {
     render(<AumWatchView w={{ ...FULL, figures: { ...ROW, unusualSince: "May 2026" } }} />);
+    fireEvent.click(screen.getByRole("button", { name: /Show details/ }));
     const u = document.querySelector(".mf-awr-row > div.u")!;
     expect(u.textContent).toBe("Unusual sinceMay 2026");
   });

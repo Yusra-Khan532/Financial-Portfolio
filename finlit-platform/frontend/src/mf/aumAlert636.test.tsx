@@ -1,9 +1,8 @@
 // @vitest-environment jsdom
 // Task #636 (team, 10 Dec 2026): "for unusual changes in AUM it shall look like this in list, only the red dot change anything else; when hover over it
 // just give a brief about, and light shall blink; and the html file shows the fund page: don't change anything in page, just see the alert pop up, how it
-// comes and hides". The list's red dot moves from the fund size to right after the fund's name and blinks; hover, focus or tap shows a brief note. On
-// the fund page a flagged fund gets the same blinking dot after its name, and the alert opens by itself once, then hides on the cross, Esc or a scroll.
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+// comes and hides". (The fund page's dot and pop-up went with task #961, fix 8: aumRow961.test.tsx.) The list's red dot moves from the fund size to right after the fund's name and blinks; hover, focus or tap shows a brief note.
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -12,8 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EMPTY_QUERY, type AumWatch, type FundRow } from "../lib/mf";
 import { UIProvider } from "../lib/ui";
 import { FundTable } from "./FundTable";
-import { AumAlert, AumDot, AumWatchView, aumWord, type AumWatchFull } from "./AumWatch";
-import * as api from "../lib/api";
+import { AumDot, AumWatchView, aumWord, type AumWatchFull } from "./AumWatch";
 
 vi.mock("../lib/auth", async (orig) => ({ ...(await orig<typeof import("../lib/auth")>()),
   useAuth: () => ({ ready: true, user: null, plan: "basic", limits: {}, isAdmin: false, seesAll: false, showcase: [], prismReportsPerDay: null, refresh: async () => {}, signOut: async () => {} }) }));
@@ -73,85 +71,8 @@ describe("task #636: the alert's title says the real direction of the change (th
     expect(aumWord("down", -12)).toBe("fall");
     expect(aumWord("down", 25.27)).toBe("move");   // the live case: AUM rose ₹32,596 Cr, but by less than similar funds; it read "Unusual AUM fall"
     expect(aumWord("up", -3)).toBe("move");
-    render(<AumWatchView w={FULL} />);
+    render(<AumWatchView w={FULL} hideAll />);
     expect(screen.getByRole("region", { name: "Unusual AUM move since Apr 2026" })).toBeTruthy();
-  });
-});
-
-describe("task #636: on the fund page the alert comes by itself, and hides on the cross, Esc or a scroll", () => {
-  const mount = () => {
-    vi.spyOn(api, "apiGet").mockResolvedValue(FULL as never);
-    return render(<QueryClientProvider client={new QueryClient()}><h1>Parag Parikh Flexi Cap Fund<AumAlert code={122639} /></h1></QueryClientProvider>);
-  };
-  const pop = () => document.querySelector<HTMLElement>(".mf-awp");
-  const settle = async (ms: number) => { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); };
-
-  it("the blinking dot follows the name; the alert opens by itself 0.9 s after load with the figures, chart, caveat and source", async () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
-    mount();
-    await settle(50);
-    const dot = screen.getByRole("button", { name: "Unusual AUM move since Apr 2026: open the alert" });
-    expect(dot.parentElement!.tagName).toBe("H1");
-    expect(dot.querySelector(".mf-aw-blink")).toBeTruthy();
-    expect(pop()).toBeNull();
-    await settle(900);
-    const p = pop()!;
-    expect(p.getAttribute("role")).toBe("dialog");
-    expect(within(p).getByRole("heading", { name: "Unusual AUM move since Apr 2026" })).toBeTruthy();
-    expect(p.textContent).toContain(TEXT);
-    expect([...p.querySelectorAll(".mf-awr-figs dt")].map((d) => d.textContent)).toEqual(["How much", "Since", "Similar funds", "Its usual month"]);
-    expect([...p.querySelectorAll(".mf-awr-row dt")].map((d) => d.textContent)).toEqual(["AUM, Nov 2026", "1 month", "3 months", "12 months", "Unusual since"]);
-    expect(p.querySelector("svg[role=img]")).toBeTruthy();
-    expect(p.textContent).toContain("A screen, not a diagnosis, and not a recommendation.");
-    expect(p.textContent).toContain("Source: AMFI fund performance (Daily AUM, month end), to Nov 2026.");
-    expect(document.activeElement).not.toBe(p);                                                   // opened by itself: focus stays where the reader is
-    expect(dot.getAttribute("aria-expanded")).toBe("true");
-    expect(p.textContent!.toLowerCase()).not.toMatch(/\b(buy|sell|hold on|avoid|exit now|switch out)\b/);
-  });
-
-  it("the cross shrinks it back into the dot; a click on the dot opens it again (focus moves in); Esc hides it and focus returns to the dot", async () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
-    mount();
-    await settle(1000);
-    fireEvent.click(within(pop()!).getByRole("button", { name: "Close the alert" }));
-    expect(pop()!.className).toContain("to-dock");                                                 // shrinking into the dot
-    await settle(300);
-    expect(pop()).toBeNull();
-    const dot = screen.getByRole("button", { name: /open the alert/ });
-    await settle(2000);
-    expect(pop()).toBeNull();                                                                       // it opens by itself only once
-    fireEvent.click(dot);
-    await settle(20);
-    expect(document.activeElement).toBe(pop());
-    fireEvent.keyDown(window, { key: "Escape" });
-    await settle(300);
-    expect(pop()).toBeNull();
-    expect(document.activeElement).toBe(dot);
-  });
-
-  it("any scroll outside it hides it (not a scroll inside it, nor one in the first 0.4 s); hover on the dot gives the brief note while it is closed", async () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
-    mount();
-    await settle(1000);
-    fireEvent.scroll(window);
-    expect(pop()).toBeTruthy();                                                                     // the first 0.4 s after opening
-    await settle(500);
-    fireEvent.scroll(pop()!);
-    expect(pop()!.className).not.toContain("to-dock");                                             // a scroll inside it keeps it
-    fireEvent.scroll(window);
-    await settle(300);
-    expect(pop()).toBeNull();
-    const dot = screen.getByRole("button", { name: /open the alert/ });
-    fireEvent.mouseEnter(dot);
-    expect(document.querySelector(".mf-awt")!.textContent).toContain("Click or tap the dot to open the chart and figures.");
-  });
-
-  it("a fund with no alert has no dot and no pop-up", async () => {
-    vi.spyOn(api, "apiGet").mockResolvedValue({ ...FULL, status: "clear", flag: null } as never);
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
-    render(<QueryClientProvider client={new QueryClient()}><h1>Fund<AumAlert code={1} /></h1></QueryClientProvider>);
-    await settle(1500);
-    expect(document.querySelector(".mf-aw, .mf-awp")).toBeNull();
   });
 });
 
@@ -159,15 +80,10 @@ describe("task #636: the styles (the light blinks, stops for reduced motion, 44p
   const css = readFileSync(resolve(__dirname, "aumWatch.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   it("blinks, and does not for readers who ask for reduced motion", () => {
     expect(css).toMatch(/\.mf-aw-blink\s*\{\s*animation:\s*mf-aw-blink 1\.1s ease-in-out infinite/);
-    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mf-aw-blink\s*\{\s*animation:\s*none;\s*\}\s*\.mf-awr\.flag\.mf-awp\s*\{\s*transition:\s*none;/);
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.mf-aw-blink\s*\{\s*animation:\s*none;/);
   });
-  it("a touch screen's tap area is 44px (24px button + 10px each side); the alert's cross is 44px", () => {
+  it("a touch screen's tap area is 44px (24px button + 10px each side)", () => {
     expect(css).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.mf-aw::before\s*\{[^}]*inset:\s*-10px/);
     expect(css).toMatch(/\.mf-aw\s*\{[^}]*width:\s*24px;\s*height:\s*24px/);
-    expect(css).toMatch(/\.mf-awp-x\s*\{[^}]*width:\s*44px;\s*height:\s*44px/);
-  });
-  it("the alert grows and shrinks (scale .96 to 1 to .03) and fits a phone (width and height capped to the window)", () => {
-    expect(css).toMatch(/\.mf-awr\.flag\.mf-awp\s*\{[^}]*width:\s*min\(800px, calc\(100vw - 32px\)\)[^}]*max-height:\s*calc\(100dvh - 94px\)[^}]*scale\(\.96\)/);
-    expect(css).toMatch(/\.mf-awr\.flag\.mf-awp\.to-dock\s*\{[^}]*scale\(\.03\)/);
   });
 });

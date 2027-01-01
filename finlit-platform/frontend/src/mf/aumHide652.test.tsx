@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Task #652 (the team, 11 Dec 2026: "give a hide button for it after alert is closed"): the flagged AUM box on the fund report folds to its title line
-// with Hide and opens again with Show, remembered on this device for this fund and this alert only.
+// with Hide and opens again with Show, remembered on this device for this fund and this alert only. (Since task #961, fix 8, the fund page has a row that
+// starts closed instead, aumRow961.test.tsx; the ETF page keeps this.)
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -21,13 +22,13 @@ const box = () => document.getElementById("aum-watch")!;
 
 describe("task #652: Hide and Show on the flagged AUM box", () => {
   it("the flagged box has a Hide button (the bug: it had none, so the box could not be put away after the alert was closed)", () => {
-    render(<AumWatchView w={FULL} code={120} />);
+    render(<AumWatchView w={FULL} code={120} hideAll />);
     const b = screen.getByRole("button", { name: "Hide" });
-    expect(b.closest("h2")?.textContent).toContain("Unusual AUM rise since May 2026");
+    expect(b.closest("h3")?.textContent).toContain("Unusual AUM rise since May 2026");
     expect(b.getAttribute("aria-expanded")).toBe("true");
   });
   it("Hide folds it to its title line with a reason; Show brings back every figure, the chart, the caveat and the source", () => {
-    render(<AumWatchView w={FULL} code={120} />);
+    render(<AumWatchView w={FULL} code={120} hideAll />);
     fireEvent.click(screen.getByRole("button", { name: "Hide" }));
     expect(box().className).toContain("mf-awr-hidden");
     expect(box().textContent).toContain("Unusual AUM rise since May 2026");
@@ -39,16 +40,16 @@ describe("task #652: Hide and Show on the flagged AUM box", () => {
     expect(box().textContent).toContain("Source: AMFI fund performance");
   });
   it("is remembered for this fund and this alert only: another fund, or a new alert on the same fund, shows in full", () => {
-    const a = render(<AumWatchView w={FULL} code={120} />);
+    const a = render(<AumWatchView w={FULL} code={120} hideAll />);
     fireEvent.click(screen.getByRole("button", { name: "Hide" }));
     a.unmount();
-    render(<AumWatchView w={FULL} code={120} />);
+    render(<AumWatchView w={FULL} code={120} hideAll />);
     expect(box().className).toContain("mf-awr-hidden");
     cleanup();
-    render(<AumWatchView w={FULL} code={121} />);
+    render(<AumWatchView w={FULL} code={121} hideAll />);
     expect(screen.getByRole("button", { name: "Hide" })).toBeTruthy();
     cleanup();
-    render(<AumWatchView w={{ ...FULL, flag: { ...FULL.flag!, since: "2026-11-01" } }} code={120} />);
+    render(<AumWatchView w={{ ...FULL, flag: { ...FULL.flag!, since: "2026-11-01" } }} code={120} hideAll />);
     expect(screen.getByRole("button", { name: "Hide" })).toBeTruthy();
   });
   it("blocked storage: the box still shows and Hide still works for this visit", () => {
@@ -56,7 +57,7 @@ describe("task #652: Hide and Show on the flagged AUM box", () => {
     Storage.prototype.getItem = () => { throw new Error("blocked"); };
     Storage.prototype.setItem = () => { throw new Error("blocked"); };
     try {
-      render(<AumWatchView w={FULL} code={120} />);
+      render(<AumWatchView w={FULL} code={120} hideAll />);
       fireEvent.click(screen.getByRole("button", { name: "Hide" }));
       expect(box().className).toContain("mf-awr-hidden");
     } finally { Storage.prototype.getItem = get; Storage.prototype.setItem = set; }
@@ -69,7 +70,7 @@ describe("task #652: Hide and Show on the flagged AUM box", () => {
     const css = readFileSync(join(__dirname, "aumWatch.css"), "utf8");
     expect(css).toMatch(/\.mf-awr-hide \{[^}]*min-height: 44px/);
     expect(css).toContain("#aum-watch.mf-awr [data-ct-panel] .cz { padding-top: 40px; }");   // the arrow's own strip, clear of the "This fund" label
-    render(<AumWatchView w={FULL} code={120} />);
+    render(<AumWatchView w={FULL} code={120} hideAll />);
     expect(box().querySelector("[data-ct-panel] svg")).not.toBeNull();
   });
 });

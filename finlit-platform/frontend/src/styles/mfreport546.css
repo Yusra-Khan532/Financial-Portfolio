@@ -136,6 +136,7 @@
 .msr .msr-aum { margin-top: 12px; min-width: 0; overflow-x: auto; }   /* task #497's panel as it is; its month table scrolls inside the report on the narrowest phones */
 /* task #918: the AUM watch's own height while its answer is on the way (measured 22 Dec 2026: 822 px, 675 px on a tablet, 886 px on a phone), so what follows stays below the screen */
 .msr .msr-aum.is-wait { min-height: 822px; } @media (max-width: 1000px) { .msr .msr-aum.is-wait { min-height: 675px; } } @media (max-width: 640px) { .msr .msr-aum.is-wait { min-height: 886px; } }
+.msr .msr-aum.is-wait.row961 { min-height: 90px; } @media (max-width: 640px) { .msr .msr-aum.is-wait.row961 { min-height: 128px; } }   /* task #961, fix 8: a flagged fund shows one closed row */
 
 /* section bar and sections */
 .msr .msr-secbar { position: sticky; top: calc(var(--msr-top) + 8px); z-index: 10; display: flex; gap: 2px; overflow-x: auto; background: var(--msr-side); border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); padding: 4px; margin: 24px 0 16px; scrollbar-width: none; }

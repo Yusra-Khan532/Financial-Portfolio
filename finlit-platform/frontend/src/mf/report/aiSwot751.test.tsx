@@ -54,7 +54,7 @@ describe("task #751 A1: the AI summary (SWOT) card", () => {
   it("sits under the hero, after the AUM-watch strip and before the 01-09 section bar, and the page makes no model call", () => {
     const src = readFileSync(join(__dirname, "FundReport.tsx"), "utf8");
     const at = (s: string) => { const i = src.indexOf(s); expect(i, s).toBeGreaterThan(-1); return i; };
-    expect(at("<AumWatchPanel code={r.d.code} />")).toBeLessThan(at("<AiSwotCard code={r.d.code} />"));
+    expect(at("<AumWatchPanel code={r.d.code} ")).toBeLessThan(at("<AiSwotCard code={r.d.code} />"));
     expect(at("<AiSwotCard code={r.d.code} />")).toBeLessThan(at('<nav className="msr-secbar"'));
     const card = readFileSync(join(__dirname, "AiSwot751.tsx"), "utf8");
     expect(card).not.toMatch(/anthropic|messages\.create|\/api\/ask/);

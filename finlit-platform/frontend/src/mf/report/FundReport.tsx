@@ -17,7 +17,7 @@ import { categoryShort, etfAddress, navFull, navText, rememberName } from "../..
 import { displayName } from "../../lib/displayName";
 import { useFundWishlist, WISH_MAX } from "../../lib/fundWishlist";
 import { croreOfText, croreText, glancePoints, ordinal, pctOfText, pctS, pctU, romLevel, toneOf } from "../../lib/mfReport";
-import { AumAlert, AumWatchPanel, useAumWatch } from "../AumWatch";
+import { AumWatchPanel, useAumWatch } from "../AumWatch";
 import { SwotStrip } from "../../swot/SwotBits";
 import { AiSwotCard } from "./AiSwot751";
 import { AmcMark } from "../SimilarFunds";
@@ -133,6 +133,7 @@ function Report({ r }: { r: Report }) {
   useEffect(() => { const b = barRef.current?.querySelector<HTMLElement>(".on"); const p = barRef.current; if (b && p && p.scrollWidth > p.clientWidth) p.scrollLeft = b.offsetLeft - p.clientWidth / 2 + b.offsetWidth / 2; }, [on]);
 
   const aumWait = useAumWatch(r.d.code).isPending;   // task #918: the panel's room is kept while it loads (mfreport546.css .is-wait)
+  const avg = fact(r.facts, "aum");
   const f = figures(r);
   const peeks: Record<SecKey, string> = {
     score: peekScore(r), trend: peekTrend(r), returns: (f.idcw ? "Growth option: " : "") + peekReturns(r), risk: peekRisk(r), cost: peekCost(r),
@@ -149,8 +150,8 @@ function Report({ r }: { r: Report }) {
       <Header r={r} go={go} />
       <Notes r={r} />
       <Glance r={r} go={go} />
+      <div className={"msr-aum" + (aumWait ? " is-wait" + (r.me?.aumWatch ? " row961" : "") : "")}><AumWatchPanel code={r.d.code} avg={avg.v != null ? { value: String(avg.v), note: avg.note || undefined } : undefined} /></div>{/* task #497; #961, fix 8: an unusual move is one closed row, here under the glance notes */}
       <SwotStrip code={r.d.code} />{/* task #551: "In your portfolio", the member's own AI summary lines about this fund */}
-      <div className={"msr-aum" + (aumWait ? " is-wait" : "")}><AumWatchPanel code={r.d.code} /></div>{/* task #497: an unusual AUM move is shown directly on the report (unchanged) */}
       <AiSwotCard code={r.d.code} />{/* task #751 A1: the AI summary (SWOT), read from the nightly job's store; hidden when there is none */}
       <nav className="msr-secbar" aria-label="All sections" ref={barRef}>
         {SECS.map((s, i) => <button type="button" key={s.k} className={on === s.k ? "on" : ""} aria-current={on === s.k ? "true" : undefined} onClick={() => go(s.k)}><i>{String(i + 1).padStart(2, "0")}</i>{s.short}</button>)}
@@ -207,7 +208,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
       <div className="msr-htop">
         <div className="msr-hid">
           <div className="msr-who"><AmcMark amc={d.amc} /><span><Link to={`/funds?amc=${encodeURIComponent(d.amc)}`}>{d.amc}</Link><small>{d.categoryGroup}, {categoryShort(d.category)}</small></span></div>
-          <h1 className="ui-title">{displayName(d.name)}<AumAlert code={d.code} /></h1>{/* task #636: a flagged fund's blinking red dot and its alert pop-up */}
+          <h1 className="ui-title">{displayName(d.name)}</h1>
           <ul className="msr-chips" aria-label="About this scheme" style={{ listStyle: "none" }}>
             <li><span className="msr-chip">{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : `${d.plan} plan`}</span></li>
             <li><span className="msr-chip on">{d.option}</span></li>
