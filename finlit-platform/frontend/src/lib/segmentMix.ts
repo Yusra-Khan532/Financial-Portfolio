@@ -1,7 +1,7 @@
 // Pure logic for the "How the mix has changed" views of the revenue-segment card: colours, stacked-chart model, axis ticks and the trend table.
 // The trend numbers themselves (CAGR, share change, tags, sentences) come from the server (backend/finlit/normalize/segment_trends.py);
 // nothing here recomputes them. A report stored before `insights` existed still gets a chart and a plain table.
-import type { SegmentInsights, SegmentTrend, SegmentTrendRow, Segments } from "./api";
+import type { SegmentTrend, SegmentTrendRow, Segments } from "./api";
 import { MINUS, nf } from "./format";
 
 export const MIN_YEARS = 3;
@@ -82,8 +82,8 @@ export const axisCr = (v: number) => {
 };
 export const axisPct = (v: number) => `${nf(v, 0)}%`;
 
-/** "▲ +3.8 pp" / "▼ −0.4 pp" for a change in share or margin. */
-export const pp = (n: number | null | undefined, d = 1) => (n == null ? "—" : Math.abs(n) < 0.05 && d === 1 ? "0.0 pp" : (n > 0 ? "▲ +" : "▼ " + MINUS) + nf(n, d) + " pp");
+/** "▲ +3.8 pts" / "▼ −0.4 pts" for a change in share or margin. */
+export const pp = (n: number | null | undefined, d = 1) => (n == null ? "—" : Math.abs(n) < 0.05 && d === 1 ? "0.0 pts" : (n > 0 ? "▲ +" : "▼ " + MINUS) + nf(n, d) + " pts");
 export const cagrText = (n: number | null | undefined) => (n == null ? "—" : (n > 0 ? "+" : n < 0 ? MINUS : "") + nf(n, 1) + "%");
 
 export type MixStatus = "ok" | "short" | "single" | "none";
@@ -91,7 +91,8 @@ export type MixStatus = "ok" | "short" | "single" | "none";
 export function mixStatus(seg: Segments | undefined): { status: MixStatus; text: string } {
   const names = Object.keys(seg?.segments || {}), years = seg?.periods?.length || 0;
   if (seg?.insights && ["ok", "short", "single", "none"].includes(seg.insights.status)) {
-    const t = seg.insights.statusText;
+    // 25 Dec 2026: "Only 9 years of segment data are available, so no trends are drawn yet (at least 3 comparable years are needed)" read as a mistake: the years are there, the segments changed
+    const t = seg.insights.status === "short" && years >= MIN_YEARS ? `The company has changed how it reports its segments, so there are not yet ${MIN_YEARS} comparable years to draw a trend from.` : seg.insights.statusText;
     return { status: seg.insights.status, text: t || (seg.insights.status === "single" ? "This company reports a single business segment." : seg.insights.status === "none" ? "Segment history is not available for this company." : "") };
   }
   if (!names.length || !years) return { status: "none", text: "Segment history is not available for this company." };
@@ -146,4 +147,6 @@ export function chartSummary(m: ChartModel, mode: "revenue" | "share" = "share")
   return `Line chart of each segment's ${mode === "share" ? "share of the segments' revenue" : "revenue"}, one line a segment, for each fiscal year, ${m.years[0]} to ${m.years[i]}. Latest year ${m.years[i]}: ${parts.join(", ")}. The table below the chart lists every value.`;
 }
 
-export type { SegmentInsights };
+
+/** 25 Dec 2026: one segment under one name, sales between segments left out (lib/segmentTidy.ts). */
+export { tidySegments } from "./segmentTidy";

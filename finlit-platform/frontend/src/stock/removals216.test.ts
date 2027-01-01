@@ -21,9 +21,9 @@ describe("task #216 round 1: removals", () => {
   it("no section of the report offers a download: no \"Download CSV\" in 09 or 12, no \"Download table (CSV)\" in 10", () => {
     for (const f of files(__dirname)) expect(visible(readFileSync(f, "utf8")), f).not.toMatch(/>[^<{]*download|["'`][^"'`]*\bdownload\b[^"'`]*["'`]/i);
   });
-  it("the FAQ has no \"What can I download?\", reads 9 questions, and \"What can I do from the report?\" does not say download", () => {
+  it("the FAQ has no \"What can I download?\", reads 10 questions, and \"What can I do from the report?\" does not say download", () => {
     const faq = PAGE_FAQS.find((f) => f.id === "company-report")!;
-    expect(faq.items).toHaveLength(9);
+    expect(faq.items).toHaveLength(10);   // 25 Dec 2026: + "What does the Forecast section show?"
     expect(faq.items.some((i) => /download/i.test(i.q + i.a))).toBe(false);
     expect(faq.items.find((i) => i.q === "What can I do from the report?")!.a).toBe("Set an alert, add the company to a watchlist, value it in the DCF calculator, or share the report.");
   });

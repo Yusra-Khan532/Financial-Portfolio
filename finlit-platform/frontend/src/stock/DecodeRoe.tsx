@@ -14,7 +14,7 @@ import {
   anomalies, averages, completeness, deepYears, driver, driverRows, evaluateInsights, gapList, insightContext, move, qualityScore, requiredMargin, roeVerdict, simRanges, simRoe, simStart, clampTo, tableRows, waterfall,
   type Basis, type TableRow, type View, type Why,
 } from "../lib/dupontDeep";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, num } from "../lib/format";
 import { capFirst } from "../lib/dots";
 import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
 
@@ -32,6 +32,8 @@ function Blank({ why, onHint }: { why: Why | null; onHint: (t: string | null) =>
   );
 }
 
+/** 25 Dec 2026 (the founder: do not hand over the model): a part of the check in a word, not in the points it carries. */
+const partWord = (p: { points: number | null; max: number }) => { const s = p.points == null || !p.max ? null : p.points / p.max; return s == null ? { word: "Not counted", cls: "na" } : s >= 0.7 ? { word: "Good", cls: "hi" } : s >= 0.4 ? { word: "Mixed", cls: "mid" } : { word: "Weak", cls: "lo" }; };
 /** The Decoding ROE sub-section inside the DuPont block: normalized ROE, ROA, data gaps, anomaly checks, rule-based insight cards, the five-factor waterfall and a what-if calculator.
  *  All numbers come from lib/dupontDeep.ts; this component only lays them out. */
 export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefined; bs: Table | undefined; lender: boolean; said?: string[] }) {
@@ -52,7 +54,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
   const drv = useMemo(() => driver(mv), [mv]);
   const score = useMemo(() => qualityScore(years, lender), [years, lender]);
   const ins = useMemo(() => evaluateInsights(insightContext(years), lender, { skip: said }), [years, lender, said]);
-  const avgs = useMemo(() => LIM.averageWindows.map((n) => averages(years, n)), [years]);
+  const avgs = useMemo(() => [...new Set(LIM.averageWindows.map((n) => Math.min(n, years.length)))].filter((n) => n > 1).map((n) => averages(years, n)), [years]);
   const wf = useMemo(() => waterfall(years, lender), [years, lender]);
   const start = useMemo(() => simStart(years), [years]);
 
@@ -67,7 +69,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
     const y = years[i];
     if (v == null) return <Blank why={row.whys[i]} onHint={setHint} />;
     if (row.key === "oneOff" && y.oneOffShare != null && y.oneOffShare > LIM.implausibleOneOffShare)
-      return <span className="dp-na dp-caution" tabIndex={0} role="note" title="Implausible ratio: likely a tiny pre-tax profit or a data issue." aria-label={`Implausible ratio of ${nf(y.oneOffShare * 100, 0)} per cent of pre-tax profit: likely a tiny pre-tax profit or a data issue`} onMouseEnter={() => setHint("Implausible ratio: likely a tiny pre-tax profit or a data issue.")} onFocus={() => setHint("Implausible ratio: likely a tiny pre-tax profit or a data issue.")} onMouseLeave={() => setHint(null)} onBlur={() => setHint(null)}>implausible<small>{nf(y.oneOffShare * 100, 0)}%</small></span>;
+      return <span className="dp-na dp-caution" tabIndex={0} role="note" title="Implausible ratio: likely a tiny pre-tax profit or a data issue." aria-label={`Implausible ratio of ${num(y.oneOffShare * 100, 0)} per cent of pre-tax profit: likely a tiny pre-tax profit or a data issue`} onMouseEnter={() => setHint("Implausible ratio: likely a tiny pre-tax profit or a data issue.")} onFocus={() => setHint("Implausible ratio: likely a tiny pre-tax profit or a data issue.")} onMouseLeave={() => setHint(null)} onBlur={() => setHint(null)}>implausible<small>{num(y.oneOffShare * 100, 0)}%</small></span>;
     if (typeof v === "string") return <span className={v === "Low quality" ? "dp-lq" : ""}>{v === "Low quality" ? "⚑ " : ""}{v}</span>;
     return <>{sg(v, DIGITS[row.key] ?? 1)}{row.kind === "x" ? "×" : "%"}</>;
   };
@@ -80,7 +82,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
   const goNum = Number(goal), goalOk = goal.trim() !== "" && Number.isFinite(goNum) && goNum > 0;
   const need = goalOk && cur ? requiredMargin(goNum, cur.t, cur.e) : null;
   const goStatements = (e: React.MouseEvent) => { const el = document.getElementById("financials"); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); } };
-  const driverWhy = !mv ? "Needs two years with margin, turnover and multiplier." : "Return on equity barely moved, or a loss year makes the log shares undefined.";
+  const driverWhy = !mv ? "Needs two years with margin, turnover and multiplier." : "Return on equity barely moved, or one of the two years was a loss, so the move cannot be split between the three.";
 
   return (
     <section className="dp-deep" id="decoding-roe" aria-labelledby={uid + "-h"}>
@@ -100,8 +102,8 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
           <small>{drv && mv ? `${nf(Math.abs(drv.share), 0)}% of the ROE move from ${mv.first.label} to ${mv.last.label}, the largest of the three` : driverWhy}</small>
           {/* task #328 (developer file 27, change 6): the three drivers from the table above, largest effect first, so the box is filled */}
           {mv && <><ul className="dp-drv" aria-label={`The three drivers, ${mv.first.label} to ${mv.last.label}`}>{driverRows(mv).map((d) => (
-            <li key={d.key} className={d.top ? "top" : undefined}><span className="n">{d.name}<small>{d.how}</small></span><span className="v">{d.first} → {d.last}</span><span className={"e" + (d.dir > 0 ? " up" : d.dir < 0 ? " dn" : "")}>{d.effect}</span></li>))}</ul>
-            <p className="dp-drv-f">ROE went from {nf(mv.first.roe as number, 2)}% to {nf(mv.last.roe as number, 2)}% over the period.</p></>}
+            <li key={d.key} className={drv && d.top ? "top" : undefined}><span className="n">{d.name}<small>{d.how}</small></span><span className="v">{d.first} → {d.last}</span><span className={"e" + (!drv ? "" : d.dir > 0 ? " up" : d.dir < 0 ? " dn" : "")}>{drv ? d.effect : d.dir > 0 ? "▲ rose" : d.dir < 0 ? "▼ fell" : "• no change"}</span></li>))}</ul>
+            <p className="dp-drv-f">ROE went from {num(mv.first.roe as number, 2)}% to {num(mv.last.roe as number, 2)}% over the period.</p></>}
         </div>
         {(() => {
           const total = score.total, v = total == null ? null : roeVerdict(total), b = v ? v.band : "na";
@@ -117,8 +119,8 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
                   <em style={{ left: "50%" }}>50</em><em style={{ left: "70%" }}>70</em>
                 </div></>}
               <small>{total == null ? score.reason : "A description of how clean and steady the ROE is, not a rating of the company."}</small>
-          <ul className="dp-parts" aria-label="How the score was made">{score.parts.map((p) => <li key={p.key} title={p.how}><span>{p.label}</span><b>{p.points == null ? "–" : `${nf(p.points, 1)} of ${p.max}`}</b><small>{p.detail}</small></li>)}</ul>
-          {score.scaled && score.total != null && <small>Scored on the two parts that apply and scaled to 100.</small>}
+          <ul className="dp-parts" aria-label="How the score was made">{score.parts.map((p) => { const w = partWord(p); return <li key={p.key}><span>{p.label}</span><b className={w.cls}>{w.word}</b><small>{p.detail}</small></li>; })}</ul>
+          {score.scaled && score.total != null && <small>Only the parts that apply to a lender are counted.</small>}
             </div>);
         })()}
       </div>
@@ -128,20 +130,17 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
       <TabGroup label="Decoding ROE" hint="ROE by year shown here" views={[
         { key: "year", label: "ROE by year", content: <>
       <div className="card dp-card">
-        <div className="card-h"><h3><span className="ci"><Icon name="growth" /></span>ROE by year, reported and normalized<NoteDot title="Normalized ROE">Normalized ROE removes exceptional items (after tax at the year's own tax rate) and profit from discontinued operations: normalized profit = net profit − exceptional items × (1 − tax rate) − discontinued profit.{years.some((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0) ? ` Where tax and pre-tax profit could not give a rate (${years.filter((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0).map((y) => y.label).join(", ")}), a ${nf(LIM.fallbackTaxRate * 100, 0)}% rate was assumed.` : ""}</NoteDot></h3><span className="s">{view === "reported" ? "Dotted line: normalized" : "Dotted line: reported"} · ⚑ ring marks low-quality earnings</span></div>
-        {/* task #328 (developer file 27, change 6b): the chart at most 760 px wide; the legend and the note on normalized ROE beside it */}
+        <div className="card-h"><h3><span className="ci"><Icon name="growth" /></span>ROE by year, reported and normalized<NoteDot title="Normalized ROE">Normalized ROE removes exceptional items (after tax at the year's own tax rate) and profit from discontinued operations: normalized profit = net profit − exceptional items × (1 − tax rate) − discontinued profit.{years.some((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0) ? ` Where tax and pre-tax profit could not give a rate (${years.filter((y) => y.taxRateFallback && (y.exceptional ?? 0) !== 0).map((y) => y.label).join(", ")}), a ${num(LIM.fallbackTaxRate * 100, 0)}% rate was assumed.` : ""}</NoteDot></h3><ul className="dp-legend s" aria-hidden="true"><li><i className="ln" style={{ background: "var(--c1)" }} />Reported</li><li><i className="ln dot" style={{ color: "var(--c2)" }} />Normalized</li>{years.some((y) => y.lowQuality) && <li>⚑ low-quality earnings that year</li>}</ul></div>
         <div className="dp-roe"><div className="dp-roe-g">
-        <RoeLines labels={labels} series={rowOrder} flags={years.map((y) => y.lowQuality)} notes={years.map((y) => y.why.roe?.short ?? null)} fmt={(v) => `${sg(v, 1)}%`} ariaLabel={`Return on equity by year, reported and normalized. ${years.map((y) => `${y.label}: reported ${y.roe == null ? "not available" : nf(y.roe, 1) + " per cent"}, normalized ${y.normRoe == null ? "not available" : nf(y.normRoe, 1) + " per cent"}`).join("; ")}`} />
-        <div className="dp-aside">
-        <ul className="dp-legend" aria-hidden="true"><li><i className="ln" style={{ background: "var(--c1)" }} />ROE, reported (circle)</li><li><i className="ln dot" style={{ color: "var(--c2)" }} />ROE, normalized (square)</li></ul>
-        {/* Task #725 (change 29): the long note on normalized ROE is behind the grey dot at the end of the card title */}
-        </div></div></div>
+        <RoeLines labels={labels} series={rowOrder} flags={years.map((y) => y.lowQuality)} notes={years.map((y) => y.why.roe?.short ?? null)} fmt={(v) => `${sg(v, 1)}%`} ariaLabel={`Return on equity by year, reported and normalized. ${years.map((y) => `${y.label}: reported ${y.roe == null ? "not available" : num(y.roe, 1) + " per cent"}, normalized ${y.normRoe == null ? "not available" : num(y.normRoe, 1) + " per cent"}`).join("; ")}`} />
+        {/* 25 Dec 2026: the key is on the title's line and the chart runs the card's width (the key had a third of the card to itself) */}
+        </div></div>
       </div>
         </> },
         { key: "roa", label: "ROE and ROA", content: <>
       <div className="card dp-card">
         <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>ROE and ROA by year</h3><span className="s">{basis === "average" ? "Average balances" : "Year-end balances"} · {capFirst(view)} figures</span></div>
-        <PeriodCut periods={years.length}><HScroll className="" label="ROE and ROA table">
+        <PeriodCut periods={years.length}><HScroll className="" zoomClass="cz-in2" label="ROE and ROA table" head={<p className="faint dp-avh">One-offs are exceptional items and profit from discontinued operations.</p>}>
           <table className="dp-t">
             <caption className="sr-only">Net margin, asset turnover, equity multiplier, ROA, reported and normalized ROE and one-off share, by year</caption>
             <thead><tr><th scope="col" className="fp-l">Measure</th>{years.map((y) => <th scope="col" key={y.period}>{y.label}{y.fellBack ? <sup title="Average balances are not possible for this year, so its year-end figures are used">†</sup> : ""}</th>)}</tr></thead>
@@ -151,11 +150,11 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
               </tr>))}</tbody>
           </table>
         </HScroll></PeriodCut>
-        <p className="dp-hint faint" aria-live="polite">{hint ?? (gaps.length ? "Hover or tab to a dash to read why the figure is missing." : "")}</p>
+        <p className="dp-hint faint" aria-live="polite">{hint ?? (gaps.length ? "Point at or tap a dash to read why the figure is missing." : "")}</p>
         {gaps.length > 0 && <ul className="dp-gaps" aria-label="Why some cells are blank">{gaps.map((g) => <li key={g.reason.long}><b>{g.labels.join(", ")}:</b> {g.reason.long}</li>)}</ul>}
         <div className="dp-avgs">
-          <HScroll className="" label="average ROE table"><table className="dp-t dp-at">
-            <caption>Average ROE over the last years shown (low-quality years left out)</caption>
+          <HScroll className="" zoomClass="cz-in2" label="average ROE table" head={<h4 className="dp-avh">Average ROE over the last years shown (low-quality years left out)</h4>}><table className="dp-t dp-at">
+            <caption className="sr-only">Average ROE over the last years shown (low-quality years left out)</caption>
             <thead><tr><th scope="col">Window</th><th scope="col">Reported</th><th scope="col">Normalized</th><th scope="col">Years used</th><th scope="col">Left out</th></tr></thead>
             <tbody>{avgs.map((a) => (
               <tr key={a.window}><th scope="row">{a.window}-year average</th>
@@ -164,7 +163,7 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
                 <td>{a.used.length} of {a.years}</td>
                 <td className="left">{a.lowQuality.length || a.noData.length ? <>{a.lowQuality.length > 0 && <>{a.lowQuality.join(", ")} (low-quality earnings)</>}{a.lowQuality.length > 0 && a.noData.length > 0 && "; "}{a.noData.length > 0 && <>{a.noData.join(", ")} (no meaningful ROE)</>}</> : "none"}</td></tr>))}</tbody>
           </table></HScroll>
-          <p className="faint dp-note">A year is low-quality earnings when one-off items (exceptional items and discontinued-operations profit) are above {nf(LIM.lowQualityShare * 100, 0)}% of its pre-tax profit. It is shown in the table and chart but not averaged. The average is a simple mean of the yearly ROE.</p>
+          <p className="faint dp-note">A year is low-quality earnings when one-off items (exceptional items and discontinued-operations profit) are above {num(LIM.lowQualityShare * 100, 0)}% of its pre-tax profit. It is shown in the table and chart but not averaged. The average is a simple mean of the yearly ROE.</p>
         </div>
       </div>
         </> },
@@ -184,50 +183,50 @@ export function DecodeRoe({ pl, bs, lender, said = NONE }: { pl: Table | undefin
         <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>What the ROE figures say</h3><span className="s">Descriptive only · Reported figures</span></div>
         {ins.cards.length ? <div className="dp-ins" role="list">{ins.cards.map((c) => (
           <details className="dp-insc xdd" role="listitem" key={c.id}><summary><b>{c.text}</b><DropChev /></summary><ul>{c.evidence.map((e, i) => <li key={i}>{e}</li>)}</ul></details>))}</div>
-          : <p className="faint">{mv ? "None of the observation rules applies to this range." : "Needs at least two years with margin, turnover, multiplier and a meaningful ROE."}</p>}
+          : <p className="faint">{mv ? "Nothing stands out in the ROE figures of these years." : "Needs at least two years with margin, turnover, multiplier and a meaningful ROE."}</p>}
         {ins.fired > ins.cards.length && <p className="faint dp-note">Showing the {ins.cards.length} most important of {ins.fired} observations.</p>}
       </div>
         </> },
-        { key: "ext", label: "Extended DuPont", content: <>
+        ...(lender && !wf.ok ? [] : [{ key: "ext", label: "Extended DuPont", content: <>
       <div className="card dp-card">
         <div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>Extended DuPont: tax, interest or operations?</h3><span className="s">{wf.ok ? `${wf.from} to ${wf.to} · Reported figures` : "Five factors"}</span></div>
         {wf.ok ? (<>
           <p className="dp-eq"><b>ROE</b> = <span className="dp-ch">Tax burden</span> × <span className="dp-ch">Interest burden</span> × <span className="dp-ch">EBIT margin</span> × <span className="dp-ch">Asset turnover</span> × <span className="dp-ch">Equity multiplier</span></p>
-          <Waterfall ariaLabel={`ROE bridge from ${wf.from} to ${wf.to}: ${nf(wf.start, 1)} per cent to ${nf(wf.end, 1)} per cent. ${wf.steps.map((s) => `${s.label} ${s.pp >= 0 ? "adds" : "takes away"} ${nf(Math.abs(s.pp), 1)} percentage points`).join(", ")}`}
+          <Waterfall ariaLabel={`ROE bridge from ${wf.from} to ${wf.to}: ${num(wf.start, 1)} per cent to ${num(wf.end, 1)} per cent. ${wf.steps.map((s) => `${s.label} ${s.pp >= 0 ? "adds" : "takes away"} ${nf(Math.abs(s.pp), 1)} percentage points`).join(", ")}`}
             bars={[{ key: "s", label: [wf.from.replace("Mar ", "Mar "), "ROE"], value: wf.start, kind: "total" },
               ...wf.steps.map((s) => ({ key: s.key, label: SHORT[s.key][0], narrow: SHORT[s.key][1], value: s.pp, kind: "delta" as const })),
               { key: "e", label: [wf.to, "ROE"], value: wf.end, kind: "total" }]} />
           <ChartSays topic="dupont" id={uid + "-says"}><ul className="csay-lines">{dupontSays(wf).map((t) => <li key={t}>{t}</li>)}</ul></ChartSays>
-          <HScroll className="" label="ROE bridge table">
+          <HScroll className="" zoomClass="cz-in2" label="ROE bridge table">
             <table className="dp-t">
               <caption className="sr-only">Contribution of each factor to the change in ROE from {wf.from} to {wf.to}</caption>
               <thead><tr><th scope="col" className="fp-l">Factor</th><th scope="col">{wf.from}</th><th scope="col">{wf.to}</th><th scope="col">Adds to ROE</th></tr></thead>
-              <tbody>{wf.steps.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th><td>{s.key === "ebitMargin" ? nf(s.first * 100, 2) + "%" : nf(s.first, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td>{s.key === "ebitMargin" ? nf(s.last * 100, 2) + "%" : nf(s.last, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td className={"ch " + (s.pp > 0 ? "up" : s.pp < 0 ? "down" : "")}>{s.pp > 0 ? "▲ +" : s.pp < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(s.pp), 1)} pp</td></tr>)}
-                <tr className="tot"><th scope="row" className="fp-l">Change in ROE</th><td>{sg(wf.start, 1)}%</td><td>{sg(wf.end, 1)}%</td><td>{wf.end - wf.start > 0 ? "+" : wf.end - wf.start < 0 ? MINUS : ""}{nf(Math.abs(wf.end - wf.start), 1)} pp</td></tr></tbody>
+              <tbody>{wf.steps.map((s) => <tr key={s.key}><th scope="row" className="fp-l">{s.label}</th><td>{s.key === "ebitMargin" ? num(s.first * 100, 2) + "%" : num(s.first, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td>{s.key === "ebitMargin" ? num(s.last * 100, 2) + "%" : num(s.last, 2) + (s.key === "turnover" || s.key === "multiplier" ? "×" : "")}</td><td className={"ch " + (s.pp > 0 ? "up" : s.pp < 0 ? "down" : "")}>{s.pp > 0 ? "▲ +" : s.pp < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(s.pp), 1)} pts</td></tr>)}
+                <tr className="tot"><th scope="row" className="fp-l">Change in ROE</th><td>{sg(wf.start, 1)}%</td><td>{sg(wf.end, 1)}%</td><td>{wf.end - wf.start > 0 ? "+" : wf.end - wf.start < 0 ? MINUS : ""}{nf(Math.abs(wf.end - wf.start), 1)} pts</td></tr></tbody>
             </table>
           </HScroll>
           <p className="faint dp-note">{wf.note} Pre-tax profit includes exceptional items. Contributions are rounded to one decimal, so they can differ from the total by 0.1.</p>
         </>) : <p className="faint">{wf.reason}</p>}
       </div>
-        </> },
+        </> }]),
         { key: "whatif", label: "What-if calculator", crown: "Key view", content: <>
       <div className="card dp-card">
         <div className="card-h"><h3><span className="ci"><Icon name="gauge" /></span>What-if calculator</h3><span className="s">{start ? `Starts at ${start.year.label} · ${basis === "average" ? "Average" : "Year-end"} balances` : "Needs a year with all three factors"}</span></div>
         {cur && start && rng ? (<>
           <div className="dp-sliders">
-            <Slider id={uid + "-m"} label="Net margin" value={cur.m} min={rng.m[0]} max={rng.m[1]} step={0.1} fmt={(v) => `${nf(v, 1)}%`} onChange={(v) => setSim({ ...cur, m: clampTo(v, rng.m) })} />
-            <Slider id={uid + "-t"} label="Asset turnover" value={cur.t} min={rng.t[0]} max={rng.t[1]} step={0.01} fmt={(v) => `${nf(v, 2)}×`} onChange={(v) => setSim({ ...cur, t: clampTo(v, rng.t) })} />
-            <Slider id={uid + "-e"} label="Equity multiplier" value={cur.e} min={rng.e[0]} max={rng.e[1]} step={0.01} fmt={(v) => `${nf(v, 2)}×`} onChange={(v) => setSim({ ...cur, e: clampTo(v, rng.e) })} />
+            <Slider id={uid + "-m"} label="Net margin" value={cur.m} min={rng.m[0]} max={rng.m[1]} step={0.1} fmt={(v) => `${num(v, 1)}%`} onChange={(v) => setSim({ ...cur, m: clampTo(v, rng.m) })} />
+            <Slider id={uid + "-t"} label="Asset turnover" value={cur.t} min={rng.t[0]} max={rng.t[1]} step={0.01} fmt={(v) => `${num(v, 2)}×`} onChange={(v) => setSim({ ...cur, t: clampTo(v, rng.t) })} />
+            <Slider id={uid + "-e"} label="Equity multiplier" value={cur.e} min={rng.e[0]} max={rng.e[1]} step={0.01} fmt={(v) => `${num(v, 2)}×`} onChange={(v) => setSim({ ...cur, e: clampTo(v, rng.e) })} />
           </div>
-          <p className="dp-simout" aria-live="polite" role="status"><b>{nf(simRoe(cur.m, cur.t, cur.e), 1)}%</b> ROE = {nf(cur.m, 2)}% × {nf(cur.t, 2)} × {nf(cur.e, 2)}
-            {start.year.roe != null && <small> ({(() => { const d = simRoe(cur.m, cur.t, cur.e) - (start.year.roe as number); return Math.abs(d) < 0.05 ? "same as" : `${d > 0 ? "▲ +" : "▼ " + MINUS}${nf(Math.abs(d), 1)} pp against`; })()} {nf(start.year.roe, 1)}% in {start.year.label})</small>}</p>
+          <p className="dp-simout" aria-live="polite" role="status"><b>{num(simRoe(cur.m, cur.t, cur.e), 1)}%</b> ROE = {num(cur.m, 2)}% × {num(cur.t, 2)} × {num(cur.e, 2)}
+            {start.year.roe != null && <small> ({(() => { const d = simRoe(cur.m, cur.t, cur.e) - (start.year.roe as number); return Math.abs(d) < 0.05 ? "same as" : `${d > 0 ? "▲ +" : "▼ " + MINUS}${nf(Math.abs(d), 1)} pts against`; })()} {num(start.year.roe, 1)}% in {start.year.label})</small>}</p>
           <button type="button" className="alx-link" onClick={() => setSim(null)}>Reset to {start.year.label}</button>
-          {start.year.lowQuality && <p className="faint dp-note">{start.year.label} includes one-off items above {nf(LIM.lowQualityShare * 100, 0)}% of pre-tax profit, so its margin is not a usual level.</p>}
+          {start.year.lowQuality && <p className="faint dp-note">{start.year.label} includes one-off items above {num(LIM.lowQualityShare * 100, 0)}% of pre-tax profit, so its margin is not a usual level.</p>}
           <div className="dp-need">
             <label htmlFor={uid + "-g"}>What net margin would give an ROE of <input id={uid + "-g"} className="dp-goal" type="number" inputMode="decimal" min={0} step={1} value={goal} onChange={(e) => setGoal(e.target.value)} aria-describedby={uid + "-need"} />% at the current asset turnover and leverage?</label>
-            <p id={uid + "-need"} aria-live="polite" role="status" className="dp-simout">{!goalOk ? "Enter a positive ROE." : need == null ? "Not defined: asset turnover × equity multiplier must be above zero." : <><b>{nf(need, 1)}%</b> net margin = {nf(goNum, 1)}% ÷ ({nf(cur.t, 2)} × {nf(cur.e, 2)}){(() => { const d = need - cur.m; return <small> ({Math.abs(d) < 0.05 ? "the same as" : `${d > 0 ? "▲ " : "▼ "}${nf(Math.abs(d), 1)} pp ${d > 0 ? "above" : "below"}`} the {nf(cur.m, 1)}% now set)</small>; })()}</>}</p>
+            <p id={uid + "-need"} aria-live="polite" role="status" className="dp-simout">{!goalOk ? "Enter a positive ROE." : need == null ? "Not defined: asset turnover × equity multiplier must be above zero." : <><b>{num(need, 1)}%</b> net margin = {num(goNum, 1)}% ÷ ({num(cur.t, 2)} × {num(cur.e, 2)}){(() => { const d = need - cur.m; return <small> ({Math.abs(d) < 0.05 ? "the same as" : `${d > 0 ? "▲ " : "▼ "}${nf(Math.abs(d), 1)} pts ${d > 0 ? "above" : "below"}`} the {num(cur.m, 1)}% now set)</small>; })()}</>}</p>
           </div>
-          <p className="faint dp-note">required margin = ROE ÷ (asset turnover × equity multiplier). This is arithmetic on the ratios set above, not a forecast of what the company will earn.</p>
+          <p className="faint dp-note">Required margin = ROE ÷ (asset turnover × equity multiplier). This is arithmetic on the ratios set above, not a forecast of what the company will earn.</p>
         </>) : <p className="faint">No year has margin, asset turnover and equity multiplier together, so there is nothing to start from.</p>}
       </div>
         </> },

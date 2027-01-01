@@ -1,3 +1,4 @@
+import { calmCaps } from "../lib/changeWords";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { canon } from "../lib/aliases";
@@ -14,17 +15,20 @@ import { OpenAccess } from "../components/Gate";
 import { useAuth } from "../lib/auth";
 import { Hero } from "./Hero";
 import { Defer, usualHeight } from "./Defer";
+import { holdOn } from "../lib/holdOn";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { BankKpis } from "./BankKpis";   // task #887: a bank's own KPIs from its filings (the Industry KPI registry)
 import { FinancialsSection, PriceSection } from "./Sections";
 import { PeersSection, RatiosSection, SegmentsSection } from "./Sections3";
 import { QuarterSection, TrendsSection } from "./Sections4";
+import { ForecastSection } from "./ForecastSection";   // 25 Dec 2026: the forecast is its own section, after the past
 import { PlFlagsLayer } from "./PlFlagsLayer";
 import { CommunitySection } from "./CommunitySection";
 import { useStats } from "../lib/forum";
 import { MacroOutlookSection } from "./MacroOutlook";
 import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";   // task #647: Global Desk Part 18, inside section 15 (D113)
 import { BusinessSection, DividendsSection, OwnershipSection } from "./Sections2";
+import { plainName } from "../lib/companyLabel";
 import { NewsSection } from "./NewsSection";
 import { useBseHeld } from "./BseHeld";
 import { WhereStands } from "./pack/WhereStands";
@@ -58,6 +62,7 @@ import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio
 import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
 import "../styles/task725b.css";   // task #725 part B: sections 11 to 17 (dividends, shareholding, peers, industry, macro and Global links, news, discussions)
 import "../styles/report660u.css";   // task #660 part U (13 Dec v2 pack, company report rows), under .co-report, after every sheet it adjusts
+import "../styles/report-dec25.css";   // 25 Dec 2026: statements one below the other, Forecast section, document boxes, and the spacing and type faults of the 26-company scan
 import { ChartHelpBrief } from "../components/ChartHelp";
 
 /** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
@@ -104,7 +109,8 @@ export function StockPage() {
   // task #932: an old symbol (a saved list, a link inside the site) is answered with the company's current report; the address follows it, as the server's 301 does
   const now = sum.data?.meta.formerly?.includes(symbol) ? sum.data.meta.symbol : null;
   useEffect(() => { if (now && now !== symbol) nav(`/stocks/${encodeURIComponent(now)}${loc.search}${loc.hash}`, { replace: true }); }, [now, symbol]); // eslint-disable-line react-hooks/exhaustive-deps
-  const s = useWithLatest(sum.data);   // task #338: the latest price (asked again every 30 s in market hours), the same on every page
+  const named = useMemo(() => (sum.data ? { ...sum.data, profile: { ...sum.data.profile, name: calmCaps(sum.data.profile.name) } } : sum.data), [sum.data]);   // 25 Dec 2026: "ETERNAL Ltd" reads "Eternal Ltd"
+  const s = useWithLatest(named);   // task #338: the latest price (asked again every 30 s in market hours), the same on every page
   const ready = !!s;
   const names = useSearchIndex(!s);   // the company's name for the waiting page, before its report exists (the list is cached for the search box anyway)
   // A report stored with its key numbers while ownership, peers, segments and announcements are still being fetched: ask again every 2.5 s (for up to 2 minutes) until it is complete.
@@ -198,7 +204,7 @@ export function StockPage() {
   }, [active]);
 
   // The Prism section hides itself when there is nothing to show; its links then open the Prism page instead.
-  const jump = (id: string, tries = 0) => { const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - LAND, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
+  const jump = (id: string, tries = 0) => { const t = document.getElementById(id); if (t && tries === 0) revealFold(t);   /* a phone: open the closed section first (PhoneFold) */ if (t && t.closest("[hidden]") && tries < 4) { requestAnimationFrame(() => requestAnimationFrame(() => jump(id, tries + 1))); return; }   /* a target inside a tab group's hidden panel (17's "Announcements"): the group opens that panel on the click; scroll once it is drawn */ if (!t && id !== "prism" && !opened.current) { opened.current = true; setOpenAll(true); setTimeout(() => jump(id), 80); setTimeout(() => jump(id), 600); return; } if (t) { window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - LAND, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); holdOn(id, LAND); } else if (id === "prism") nav(`/prism/${encodeURIComponent(symbol)}`); };
   // task #621 (pack 06): a link from the glossary's "Where to find it" (/stocks/TCS#ratios-pe) opens the report on that ratio row: the sections
   // below the top load as they come into view, so the row is found the way a section link finds it (jump opens them all, then the tab holding it)
   useEffect(() => {
@@ -262,18 +268,19 @@ export function StockPage() {
         {/* developer file 41 (founder, 25 Nov 2026): a funnel, from the company out to its industry, its sector and the economy, in the order of lib/sectionNav NAV;
            News and filings and the Discussions stay last. Chart lab (old 08) is merged into Price, Financials and Dividends; Gold insights (old 15) is gone.
            Task #532 (developer file 44c, P3): this order again, with Company description first; dev-44's R3 order is undone. */}
-        <PhoneFold page="stock" {...foldOf("business")}><ErrorBoundary section="This section"><BusinessSection s={s} /></ErrorBoundary></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("business")}><ErrorBoundary section="This section"><BusinessSection s={s} cagr={ratios?.latest?.sales_cagr?.period} /></ErrorBoundary></PhoneFold>
         {/* developer file 44 (founder, 27 Nov 2026: "remove company brief"): the Company brief section is no longer drawn here (stock/CompanyBrief.tsx, its
            server answer and its overnight writing job are unchanged; Discover's company table still shows a published brief). */}
         <PhoneFold page="stock" {...foldOf("notes")}><ErrorBoundary section="This section"><KeyFindings s={s} f={fin} lender={!!s.dataQuality.isBank} /></ErrorBoundary></PhoneFold>
         <PhoneFold page="stock" {...foldOf("price")}><ErrorBoundary section="This section"><PriceSection s={s} symbol={symbol} ratios={ratios} /></ErrorBoundary></PhoneFold>
         <PhoneFold page="stock" {...foldOf("quarter")}><PlFlagsLayer f={fin} lender={!!s.dataQuality.isBank} /><Defer all={openAll} height={usualHeight("quarter")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><QuarterSection f={fin} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("financials")}><Defer all={openAll} height={usualHeight("financials")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><FinancialsSection f={fin} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("financials")}><Defer all={openAll} height={usualHeight("financials")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><FinancialsSection f={fin} lender={!!s.dataQuality.isBank} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("trends")}><Defer all={openAll} height={usualHeight("trends")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><TrendsSection f={fin} e={events} r={ratios} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("forecast")}><Defer all={openAll} height={usualHeight("forecast")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><ForecastSection f={fin} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("segments")}><Defer all={openAll} height={usualHeight("segments")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><SegmentsSection seg={seg} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("ratios")}><Defer all={openAll} height={usualHeight("ratios")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><RatiosSection r={ratios} lender={!!s.dataQuality.isBank} sector={s.profile.sector} industry={s.profile.industry} labels={[s.profile.sector, s.profile.industry, s.profile.subIndustry]} /></ErrorBoundary>{s.dataQuality.isBank && <ErrorBoundary section="Bank KPIs"><BankKpis symbol={symbol} /></ErrorBoundary>}</Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("dividends")}><Defer all={openAll} height={usualHeight("dividends")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><DividendsSection e={events} price={q?.price} r={ratios} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("ownership")}><Defer all={openAll} height={usualHeight("ownership")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><OwnershipSection o={own} ins={ownIns.data} insWhy={ownInsWhy} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("ownership")}><Defer all={openAll} height={usualHeight("ownership")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><OwnershipSection o={own} ins={ownIns.data} insWhy={ownInsWhy} symbol={symbol} name={plainName(s.profile)} /></ErrorBoundary></Defer></PhoneFold>
         {/* its industry, its sector and the economy */}
         <PhoneFold page="stock" {...foldOf("peers")}><Defer all={openAll} height={usualHeight("peers")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><PeersSection p={peers} self={symbol} s={s} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("sector")}><Defer all={openAll} height={usualHeight("sector")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="Industry"><WhereStands symbol={symbol} name={s.profile.name} /></ErrorBoundary></Defer></PhoneFold>

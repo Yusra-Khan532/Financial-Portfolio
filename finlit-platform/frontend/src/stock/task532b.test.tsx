@@ -30,9 +30,9 @@ const css = readFileSync(join(__dirname, "../styles/task532b.css"), "utf8");
 const tokens = readFileSync(join(__dirname, "../styles/ui-tokens.css"), "utf8");
 const noComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 
-/** matchMedia for a window `wide` (1,100 px or more) or narrower. */
+/** matchMedia for a window `wide` (1,180 px or more) or narrower. */
 function setWide(wide: boolean) {
-  window.matchMedia = ((q: string) => ({ matches: q.includes("1100") ? wide : false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof window.matchMedia;
+  window.matchMedia = ((q: string) => ({ matches: q.includes("1180") ? wide : false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })) as unknown as typeof window.matchMedia;
 }
 beforeEach(() => { localStorage.clear(); setWide(true); st.gold = true; st.state = undefined; });
 afterEach(cleanup);
@@ -61,7 +61,7 @@ describe("L1, L2: the Layout control and the reader's choice", () => {
     expect(pick(/Full view/).getAttribute("aria-pressed")).toBe("true");
     expect(pick(/Side by side/).getAttribute("aria-pressed")).toBe("false");
     expect(pick(/Full view/).title).toBe("The company box, then the full FinLit Prism card and the score history");
-    expect(pick(/Side by side/).title).toBe("The company box and the FinLit Prism scores side by side; the full card opens on request");
+    expect(pick(/Side by side/).title).toBe("The company box and the Prism Fundamental scores side by side; the full card opens on request");
     expect(root().getAttribute("data-layout")).toBe("full");
     expect(readLayout()).toBe("full");
   });
@@ -89,16 +89,16 @@ describe("L1, L2: the Layout control and the reader's choice", () => {
     expect(readLayout()).toBe("full");
     get.mockRestore();
   });
-  it("below 1,100 px: Full view is shown and the control hidden, but the saved choice is kept", () => {
+  it("below 1,180 px: Full view is shown and the control hidden, but the saved choice is kept", () => {
     localStorage.setItem(LAYOUT_KEY, "side");
     setWide(false);
     render(<Harness />);
     const lp = root().querySelector(".lay-pick")!; expect(lp.getAttribute("aria-label")).toBe("Layout of the top of the report"); expect(lp.hasAttribute("hidden")).toBe(true);
     expect(screen.getByTestId("root").querySelector("section")!.getAttribute("data-shown")).toBe("full");
     expect(localStorage.getItem(LAYOUT_KEY)).toBe("side");
-    expect(root().getAttribute("data-layout")).toBe("side");   // the CSS shows Full view below 1,100 px (task532b.css §5)
-    expect(noComments(css)).toMatch(/@media \(max-width: 1099px\) \{ \.co-report \.lay-pick \{ display: none; \}/);
-    expect(noComments(css)).toMatch(/@media \(max-width: 1099px\) \{ \.co-report :is\(\.tbs, \.pzs, \.sbp\) \{ display: none !important; \} \}/);
+    expect(root().getAttribute("data-layout")).toBe("full");   // 25 Dec 2026: the page carries the layout it shows, so no style of the other one can apply; the CSS too shows Full view below 1,180 px (task532b.css §5)
+    expect(noComments(css)).toMatch(/@media \(max-width: 1179px\) \{ \.co-report \.lay-pick \{ display: none; \}/);
+    expect(noComments(css)).toMatch(/@media \(max-width: 1179px\) \{ \.co-report :is\(\.tbs, \.pzs, \.sbp\) \{ display: none !important; \} \}/);
   });
 });
 
@@ -207,7 +207,7 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     const { container } = box();
     const s = container.querySelector("section.pzs")!;
     expect(s.className).toBe("pzs report dk-card");
-    expect(s.getAttribute("aria-label")).toBe("FinLit Prism scores for Reliance Industries Ltd");
+    expect(s.getAttribute("aria-label")).toBe("Prism Fundamental scores for Reliance Industries Ltd");
     expect([...s.querySelectorAll(".pzs-hd .dk-ht > span")].map((x) => x.textContent)).toEqual(st.gold ? ["FinLit Prism", "Consolidated"] : ["FinLit Prism", "Gold", "Consolidated"]);   // task #542 item 16: Gold only when locked
     expect(within(s.querySelector(".pzs-hd") as HTMLElement).getByRole("link", { name: "What the score means" }).getAttribute("href")).toBe("/glossary#finlit-prism");
     expect(within(s as HTMLElement).getByTestId("ai")).toBeTruthy();
@@ -215,7 +215,7 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     expect(fund.querySelector(".pcx-ht")!.textContent).toMatch(/^Fundamental analysis0 to 100/);
     expect(fund.querySelector(".pcx-ht .pcx-i")!.getAttribute("aria-label")).toBe("Evaluates business and financial strength using key metrics across four areas.");
     expect(fund.querySelector(".pcx-fs .pz-status")!.textContent).toBe("Rated");
-    expect(fund.querySelector(".pzs-fb")!.getAttribute("aria-label")).toBe("FinLit Prism: Average, 57.3 out of 100, rated.");
+    expect(fund.querySelector(".pzs-fb")!.getAttribute("aria-label")).toBe("Prism Fundamental: Average, 57.3 out of 100, rated.");
     expect([...fund.querySelectorAll(".pzs-score > *")].map((x) => x.className)).toEqual(["pcx-ring", "pzb", "pzs-cap", "pzs-hint"]);
     expect(fund.querySelector(".pzs-hint")!.textContent).toBe("Higher is better");
     expect(fund.querySelector(".pzs-join path")!.getAttribute("d")).toBe("M22 2 C12 2 12 2 12 12 L12 44 C12 50 8 50 2 50 C8 50 12 50 12 56 L12 88 C12 98 12 98 22 98");
@@ -236,8 +236,8 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     const { container } = box();
     const rows = [...container.querySelectorAll(".pzs .pzs-grid > .pcx-card")];
     expect(rows).toHaveLength(4);
-    expect(rows[0].getAttribute("aria-label")).toBe("Growth & Profitability 58 of 100: Average. Higher is better: a higher score is a stronger result. Measures: Sales and profit growth, steadiness and margins.");
-    expect(rows[3].getAttribute("aria-label")).toMatch(/^Risk 85 of 100: Strong\..* Measures: Price swings, largest fall, trading activity, pledged shares\.$/);
+    expect(rows[0].getAttribute("aria-label")).toBe("Growth & Profitability 58 of 100: Average. Higher is better: a higher score is a stronger result. Measures: Sales and profit growth, and margins.");
+    expect(rows[3].getAttribute("aria-label")).toMatch(/^Safety index 85 of 100: Strong\..* Measures: Largest fall, trading activity, pledged shares\.$/);
     for (const r of rows) {
       expect([...r.children].map((c) => c.className.split(" ")[0])).toEqual(["pcx-ct", "", "dk-st", "pcx-hint", "pcx-bar", "pcx-tip"]);
       expect(r.querySelector(".pcx-tip")!.textContent).toContain("Measures: ");

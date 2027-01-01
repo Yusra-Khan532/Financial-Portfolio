@@ -160,6 +160,7 @@ EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opene
 // task #722: the forecasting page as the design pack "Forecast studio" draws it: the chart sits beside its method panel, every figure of it is in the
 // Year by year table under it and in its hover and arrow-key readout; the pack has no enlarge arrow
 EXEMPT["forecastStudio/Chart.tsx"] = "the Forecast studio chart (task #722): every reported and estimated figure and range is in the Year by year table under it and in its tooltip, read year by year with the arrow keys; the pack draws no enlarge arrow";
+EXEMPT["stock/ForecastSection.tsx"] = "the company report's small forecast cards (25 Dec 2026): each figure is written beside its bar and in the table under them; the full chart is the Forecast studio's";
 EXEMPT["forecastStudio/ui.tsx"] = "not a chart: the search, chevron and swap icons of the Forecast studio (task #722)";
 EXEMPT["forecastStudio/ForecastStudioPage.tsx"] = "not a chart: only the play and pause icon of Play the years (task #722); the chart is forecastStudio/Chart.tsx";
 EXEMPT["components/world/MarketTile.tsx"] = "a 120 x 28 line of the month's closes inside each world markets tile (task #588), no axis; the week's and month's moves, the figure and its as-of time are written above it";

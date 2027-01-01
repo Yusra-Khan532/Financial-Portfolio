@@ -11,7 +11,7 @@ const L = { rank: 7, label: "laggard", rawLabel: "in_line", display: { pending: 
 describe("Where Reliance stands", () => {
   it("the lead sentence", () => {
     const h = headline("Reliance", "Petroleum Products", "Bouncing back", S, rot, L)!;
-    expect(h.lead + h.rest).toBe("A strong industry, a lagging share. Petroleum Products is bouncing back and is the 2nd strongest of 37 industries, but Reliance is its weakest stock over 6 months and 7th of 11 energy peers.");
+    expect(h.lead + h.rest).toBe("A strong industry, a lagging share. The Petroleum Products industry is bouncing back and is 2nd of 37 industries by strength, but Reliance is its weakest stock over 6 months and 7th of 11 energy peers.");
     expect(h.recent).toBe("The recent direction is better: this week's peer reading says In line.");
   });
   it("Its industry: the three cards and the rotation line", () => {
@@ -37,7 +37,7 @@ describe("Where Reliance stands", () => {
   });
   it("Risk (the price chart's notes left with its tab in developer file 43: 03 Price & technicals reads the price)", () => {
     expect(riskCards("Reliance", 86, -11.9, -2.1)).toEqual([
-      { kind: "good", title: "One of the steadier shares on NSE", text: "Prism Risk 86 puts Reliance among the lower-risk companies on NSE." },
+      { kind: "good", title: "One of the steadier shares on NSE", text: "Safety index 86 puts Reliance among the lower-risk companies on NSE." },
       { kind: "insight", title: "Lower risk is not the same as a good return", text: "Over the last 12 months the share fell 12% while the Nifty 50 fell 2%. Steady and strong are different things." }]);
   });
   it("never advises", () => {

@@ -33,8 +33,8 @@ export const TIP = {
   m: "Whether the accounts look like those of companies that later restated profit. The study’s line is −1.78; higher looks more like them.",
   z: "How stretched the balance sheet is. In the study, below 1.81 often meant trouble within two years; above 2.99 rarely did.",
 } as const;
-export const NOT_USED = "Not used for banks and finance companies";
-export const GUARD = "Not part of the FinLit Prism score, and not a rating. Each formula comes from a published study of companies in other markets and years; read the notes to the accounts before drawing a view.";
+export const NOT_USED = "Not used for banks, lenders and insurers";
+export const GUARD = "Not part of FinLit Prism, and not a rating. Each formula comes from a published study of companies in other markets and years; read the notes to the accounts before drawing a view.";
 
 /** −2.36 with the site's minus sign, two decimals. */
 export const mn = (v: number | null | undefined, d = 2): string => (v == null || !isFinite(v) ? "–" : (v < 0 ? MINUS : "") + Math.abs(v).toFixed(d));
@@ -102,7 +102,7 @@ export function AccountingChecks({ c, alone = false }: { c: Checks; alone?: bool
       {pts && nr.length > 0 && <p className="p2-xs p2-mut p2m-note">Banks and finance companies report no {nr.includes(5) ? "current assets or current liabilities" : ""}{nr.includes(5) && nr.includes(7) ? ", and some no " : ""}{nr.includes(7) ? "operating profit" : ""}, so {nr.length === 1 ? "that question scores" : "those questions score"} no point.</p>}
     </>;
   } else if (tab === "m") {
-    if (finance) body = <p className="p2-read p2m-top"><b>{NOT_USED}.</b> M was built for companies that make goods or provide services; a bank’s or finance company’s balance sheet works differently, so no score is shown.</p>;
+    if (finance) body = <p className="p2-read p2m-top"><b>{NOT_USED}.</b> M was built for companies that make goods or provide services; the balance sheet of a bank, lender or insurer works differently, so no score is shown.</p>;
     else if (M == null || !c.m?.parts) body = <><Missing lines={c.m?.missing} /><p className="p2-xs p2-mut p2m-note">{NOT_USED}.</p></>;
     else {
       const lo = -4, hi = 0, p = Math.max(0, Math.min(1, (M - lo) / (hi - lo))), l = (M_LINE - lo) / (hi - lo), parts = c.m.parts;
@@ -113,11 +113,11 @@ export function AccountingChecks({ c, alone = false }: { c: Checks; alone?: bool
           <span className="p2m-ends"><span className="p2m-e">−4</span><span className="p2m-e">0</span></span></div>
         <div className="p2-tw"><table className="p2-t p2m-parts"><thead><tr><th>Part</th><th>What it compares</th><th className="p2m-r">{fy} value</th><th className="p2m-r">Weight in the formula</th></tr></thead>
           <tbody>{MPARTS.map(([k, name, what, w]) => <tr key={k}><td><b>{name}</b></td><td className="p2-mut">{what}</td><td className="p2m-r">{mn(parts[k])}</td><td className="p2m-r p2-mut">{weight(w)}</td></tr>)}</tbody></table></div>
-        <p className="p2-xs p2-mut p2m-note">Formula: −4.84 plus each part times its weight. FinLit has no gross-profit or overheads line, so margin uses operating margin and overheads is held at 1.00. Not used for banks and finance companies.</p>
+        <p className="p2-xs p2-mut p2m-note">Formula: −4.84 plus each part times its weight. FinLit has no gross-profit or overheads line, so margin uses operating margin and overheads is held at 1.00. Not used for banks, lenders and insurers.</p>
       </>;
     }
   } else {
-    if (finance) body = <p className="p2-read p2m-top"><b>{NOT_USED}.</b> Z was built for companies that make goods or provide services; a bank’s or finance company’s balance sheet works differently, so no score is shown.</p>;
+    if (finance) body = <p className="p2-read p2m-top"><b>{NOT_USED}.</b> Z was built for companies that make goods or provide services; the balance sheet of a bank, lender or insurer works differently, so no score is shown.</p>;
     else if (Z == null || !c.z?.parts) body = <><Missing lines={c.z?.missing} /><p className="p2-xs p2-mut p2m-note">{NOT_USED}.</p></>;
     else {
       const mx = 6, p = Math.min(1, Math.max(0, Z / mx)), parts = c.z.parts, day = closeDay(c.z.price_date);
@@ -129,7 +129,7 @@ export function AccountingChecks({ c, alone = false }: { c: Checks; alone?: bool
           <i className="p2m-dot" style={{ left: `${(p * 100).toFixed(1)}%` }} /><span className="p2m-ends"><span className="p2m-e">0</span><span className="p2m-e">6 and above</span></span></div>
         <div className="p2-tw"><table className="p2-t p2m-parts"><thead><tr><th>Part</th><th className="p2m-r">{fy}</th><th className="p2m-r">Weight</th><th className="p2m-r">Adds</th></tr></thead>
           <tbody>{ZPARTS.map(([k, name, w]) => <tr key={k}><td><b>{name}</b></td><td className="p2m-r">{mn(parts[k])}</td><td className="p2m-r p2-mut">× {w}</td><td className="p2m-r">{mn(parts[k] * w)}</td></tr>)}</tbody></table></div>
-        <p className="p2-xs p2-mut p2m-note">Market value is taken at the {day ? `${day} close` : "latest close"}, so the score moves with the share price. Not used for banks and finance companies.</p>
+        <p className="p2-xs p2-mut p2m-note">Market value is taken at the {day ? `${day} close` : "latest close"}, so the score moves with the share price. Not used for banks, lenders and insurers.</p>
       </>;
     }
   }

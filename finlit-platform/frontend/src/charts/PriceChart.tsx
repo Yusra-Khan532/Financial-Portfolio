@@ -32,7 +32,7 @@ function armMeasure(svgEl: SVGSVGElement, at: { idx: (mx: number) => number; x: 
 /** Close line with 50/200-day averages (computed server-side on full history) and volume bars. Developer file 42: `candles` draws the same
  *  range as candles (open, high, low, close), on the same axes, averages, volume and hover; joined into weeks, months or quarters when the
  *  width has no room for one a bar (lib/candles), with a note saying how long one candle is. */
-export function PriceChart({ data, showEma50, showEma200, showVol, candles = false, measure = false, onMeasure }: { data: PriceRange; showEma50: boolean; showEma200: boolean; showVol: boolean; candles?: boolean; measure?: boolean; onMeasure?: (out: string | null) => void }) {
+export function PriceChart({ data, showEma50, showEma200, showVol, candles = false, measure = false, onMeasure, min = 470 }: { /** the height to draw at on a wide card */ min?: number; data: PriceRange; showEma50: boolean; showEma200: boolean; showVol: boolean; candles?: boolean; measure?: boolean; onMeasure?: (out: string | null) => void }) {
   const tip = useRef<HTMLDivElement>(null), note = useRef<HTMLParagraphElement>(null), mStart = useRef<number | null>(null);
   const s = data.series, asCandles = candles && hasOhlc(s);
   const { wrap, svg } = useChart((svgEl, W, first, fill) => {
@@ -40,7 +40,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     const n = s.t.length;
     if (n < 2) return;
     // task #167: in the full-screen view the chart fills the height (fill), else its own height
-    const H = Math.max(W < 520 ? 260 : 470, fill ?? 0), pl = 4, pr = 56, pt = 16, pb = 28, volH = showVol ? 46 : 0;
+    const H = Math.max(W < 520 ? 260 : min, fill ?? 0), pl = 4, pr = 56, pt = 16, pb = 28, volH = showVol ? 46 : 0;
     svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`); svgEl.style.height = H + "px";
     mStart.current = null; svgEl.onclick = null; svgEl.style.cursor = "";   // a redraw (new range, width or theme) starts Measure again
     if (asCandles) { drawCandleChart(svgEl, W, H, { pl, pr, pt, pb, volH }); return; }
@@ -82,7 +82,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     el("circle", { cx: x(li), cy: y(s.c[li]), r: 9, fill: css("--gold"), opacity: 0.2 }, svgEl);
     el("circle", { cx: x(li), cy: y(s.c[li]), r: 4.5, fill: css("--gold"), stroke: css("--s1"), "stroke-width": 2 }, svgEl);
     el("rect", { x: W - pr + 4, y: y(s.c[li]) - 10, width: 50, height: 20, rx: 6, fill: css("--gold") }, svgEl);
-    el("text", { x: W - pr + 29, y: y(s.c[li]) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: inkOn(css("--gold")), "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(s.c[li], 0);   // task #725 (change 3): white on the deep gold
+    el("text", { x: W - pr + 29, y: y(s.c[li]) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: inkOn(css("--gold")), style: `fill:${inkOn(css("--gold"))}`, "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(s.c[li], 0);   // task #725 (change 3): white on the deep gold
 
     const cross = el("line", { y1: pt, y2: pt + ph, stroke: css("--border-strong"), "stroke-dasharray": "3 3", visibility: "hidden" }, svgEl);
     const dot = el("circle", { r: 5, fill: css("--line"), stroke: css("--s1"), "stroke-width": 2, visibility: "hidden" }, svgEl);
@@ -105,7 +105,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     };
     svgEl.onpointerleave = () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); if (tip.current) tip.current.hidden = true; };
     if (measure && onMeasure) armMeasure(svgEl, { idx: (mxp) => Math.max(0, Math.min(li, Math.round(((mxp - pl) / (W - pl - pr)) * li))), x, y: (i) => y(s.c[i]), pt: (i) => ({ t: s.t[i], p: s.c[i] }), unit: data.grain === "weekly" ? "week" : "session" }, mStart, onMeasure);
-  }, [data, showEma50, showEma200, showVol, asCandles, measure]);
+  }, [data, showEma50, showEma200, showVol, asCandles, measure, min]);
 
   function drawCandleChart(svgEl: SVGSVGElement, W: number, H: number, { pl, pr, pt, pb, volH }: { pl: number; pr: number; pt: number; pb: number; volH: number }) {
     const css = (v: string) => cssAt(v, svgEl);
@@ -143,7 +143,7 @@ export function PriceChart({ data, showEma50, showEma200, showVol, candles = fal
     const lastC = g.c[li];
     el("line", { x1: x(li), x2: W - pr + 4, y1: y(lastC), y2: y(lastC), stroke: css("--gold"), "stroke-dasharray": "2 3" }, svgEl);
     el("rect", { x: W - pr + 4, y: y(lastC) - 10, width: 50, height: 20, rx: 6, fill: css("--gold") }, svgEl);
-    el("text", { x: W - pr + 29, y: y(lastC) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: inkOn(css("--gold")), "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(lastC, 0);
+    el("text", { x: W - pr + 29, y: y(lastC) + 4, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: inkOn(css("--gold")), style: `fill:${inkOn(css("--gold"))}`, "font-family": "Inter Variable, Inter, sans-serif" }, svgEl).textContent = nf(lastC, 0);
 
     const band = el("rect", { y: pt, height: H - pt - pb, width: Math.max(step, 2), fill: css("--border-strong"), opacity: 0.18, visibility: "hidden" }, svgEl);
     svgEl.onpointermove = (ev) => {

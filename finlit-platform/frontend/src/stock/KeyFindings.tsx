@@ -1,17 +1,18 @@
 // Section 02, "What's going well and what to watch": every red flag, watch item and strength in one place (it replaces the two blocks that repeated each other: Scorecard notes and Key findings), each linking to the section it comes from.
 // Red flags and watch items from the profit-and-loss checks (lib/plFlags) and the scorecard notes; strengths from the scorecard notes. They describe
 // what the figures did and are not a recommendation. Same Silver plan as the scorecard notes they repeat.
+import { minus, plainWords } from "../lib/changeWords";
 import { useMemo, useState } from "react";
 import type { Financials, Summary } from "../lib/api";
 import { plInsights } from "../lib/plFlags";
 import { earningsIntel, type Intel, type ModuleKey } from "../lib/earningsIntel";
 import { useProfitReality } from "./ProfitReality";
-import { Gate } from "../components/Gate";
-import { Icon } from "../lib/icons";
+import { Gate, usePlanLocked } from "../components/Gate";
 import { SectionHead, type HeadCount } from "./Sections";
 import "../styles/insights.css";
 import { DropChev } from "../components/DropChev";
 import { useEarningsList } from "./EarningsCash";
+import { useOpenMark } from "../lib/openMark";
 import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
 
 export type Findings = { flags: Item[]; watch: Item[]; good: Item[] };
@@ -77,22 +78,26 @@ export function findingsOf(s: Summary, f: Financials | undefined, lender: boolea
 const jump = (id: string) => (e: React.MouseEvent) => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
 /** How many findings a column shows before its "Show N more" drop-down (founder, 26 Nov 2026: "too long, add a drop and show only 2/3"). */
-export const KF_FIRST = 3;
+export const KF_FIRST = 6;
 
-export function FindingsColumn({ kind, tag, icon, items, empty }: { kind: "f" | "w" | "s"; tag: string; icon: string; items: Item[]; empty: string }) {
-  const [all, setAll] = useState(false);
+/** 25 Dec 2026 (founder: "too much white space"): three columns, one a kind, left two of them empty for most companies (0 red flags, 0 to watch, 3 strengths).
+ *  The counts are already beside the section's title, so the findings are one list: red flags first, then what to watch, then strengths, in rows that are
+ *  always full (4 as two and two, 5 as three and two). */
+export function FindingsList({ flags, watch, good }: { flags: Item[]; watch: Item[]; good: Item[] }) {
+  const [all, setAll] = useState(false), mark = useOpenMark<HTMLDivElement>();
+  const items = [...flags.map((i) => ({ i, kind: "f", tag: "Red flag" })), ...watch.map((i) => ({ i, kind: "w", tag: "Watch" })), ...good.map((i) => ({ i, kind: "s", tag: "Strength" }))];
   const shown = all ? items : items.slice(0, KF_FIRST), rest = items.length - KF_FIRST;
   return (
-    <div className={"kf-col" + (items.length ? "" : " empty")}>
-      <h3><span className={"ins-dot " + kind} aria-hidden="true"><Icon name={icon} /></span>{tag}<span className="kf-n">{items.length}</span></h3>
+    <div className="kf-l">
+      <div className="rowfill" data-n={shown.length} ref={mark}>
       {/* task #216 (README 3.3): each finding is a drop-down: kind and title in the summary; the explanation and "See the section" inside */}
-      {items.length ? shown.map((i) => (
-        <details className={"ins kf-it xdd " + kind} key={i.key}><summary><span className="ins-tag">{i.tag ?? tag}</span><b>{i.title}</b><DropChev /></summary>
+      {shown.map(({ i, kind, tag }) => (
+        <details className={"ins kf-it xdd " + kind} key={i.key}><summary><span className="ins-tag">{i.tag ?? tag}</span><b>{minus(i.title)}</b><DropChev /></summary>
           {/* task #502 (dev-44 R14): an earnings and cash finding ("Customers are paying more slowly") is told in full in 10 Earnings and cash, so here it is
               its title and a link there, not the same paragraph twice; 08's Debtor days row links to 10 the same way */}
           {i.to === "earnings" ? <p className="kf-ref">The figures and the full reading are in Earnings and cash. <a href={"#" + i.to} onClick={jump(i.to)}>Read it there ↓</a></p>
-            : <><p>{i.text}</p><a href={"#" + i.to} onClick={jump(i.to)}>See the section ↓</a></>}</details>
-      )) : <p className="kf-none">{empty}</p>}
+            : <><p>{plainWords(minus(i.text))}</p><a href={"#" + i.to} onClick={jump(i.to)}>See the section ↓</a></>}</details>
+      ))}</div>
       {rest > 0 && <button type="button" className={"kf-more" + (all ? " open" : "")} aria-expanded={all} onClick={() => setAll(!all)}>
         {all ? "Show fewer" : `Show ${rest} more`}<DropChev /></button>}
     </div>);
@@ -104,16 +109,16 @@ export function KeyFindings({ s, f, lender }: { s: Summary; f?: Financials; lend
   const earn = useEarningsList(s.profile.symbol, lender, s.profile.sector, s.profile.industry, [s.profile.sector, s.profile.industry, s.profile.subIndustry]);
   const k = useMemo(() => findingsOf(s, f, lender, checks, earn), [s, f, lender, checks, earn]);
   const total = k.flags.length + k.watch.length + k.good.length;
-  if (!total) return null;
+  // 25 Dec 2026: the server sends a Free reader no findings, so the section was not drawn and the numbers jumped from 01 to 03 with nothing said; now its lock says what is here
+  const locked = usePlanLocked(PLAN_FOR_REPORT_EXTRAS);
+  if (!total && !locked) return null;
   const counts: HeadCount[] = [{ n: k.flags.length, label: k.flags.length === 1 ? "red flag" : "red flags", tone: "red" }, { n: k.watch.length, label: "to watch", tone: "amb" }, { n: k.good.length, label: k.good.length === 1 ? "positive" : "positives", tone: "pos" }];
   return (
     <section className="block">
-      <SectionHead id="notes" no="Strengths & watch-outs" icon="notes" tier={PLAN_FOR_REPORT_EXTRAS} sub="Plain-language findings from the statements, ratios and price history, in one list." counts={counts} />
+      <SectionHead id="notes" no="Strengths & watch-outs" icon="notes" tier={PLAN_FOR_REPORT_EXTRAS} sub="Plain-language findings from the statements, ratios and price history, in one list." counts={locked ? undefined : counts} />
       <Gate tier={PLAN_FOR_REPORT_EXTRAS} title="See the full scorecard notes" points={["Red flags, items to watch and strengths together", "Each links to its section", "Updated with every result"]}>
         <div className="kf-g card acc acc-key kf-box">
-          <FindingsColumn kind="f" tag="Red flag" icon="alert" items={k.flags} empty="No red flags from the profit and loss checks." />
-          <FindingsColumn kind="w" tag="Watch" icon="info" items={k.watch} empty="Nothing to watch right now." />
-          <FindingsColumn kind="s" tag="Strength" icon="check" items={k.good} empty="Nothing stands out yet." />
+          <FindingsList flags={k.flags} watch={k.watch} good={k.good} />
         </div>
       </Gate>
     </section>

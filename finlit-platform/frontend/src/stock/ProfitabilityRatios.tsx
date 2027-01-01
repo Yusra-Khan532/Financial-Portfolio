@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { HScroll } from "../components/HScroll";
 import { LineChart } from "../charts/LineChart";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, num } from "../lib/format";
 import { ptsChange } from "../lib/profitChange";
 import { capFirst } from "../lib/dots";
 import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
@@ -13,11 +13,11 @@ type Series = (number | null)[];
 type Def = { key: string; label: string; group: "Margins" | "Tax" | "Returns"; say: string };
 const DEFS: Def[] = [
   { key: "gross_margin", label: "Gross margin", group: "Margins", say: "Profit left from each ₹100 of sales after the direct cost of making or buying what was sold." },
-  { key: "operating_margin", label: "Operating margin", group: "Margins", say: "Profit from the core business, after running costs and depreciation, per ₹100 of sales." },
-  { key: "ebitda_margin", label: "EBITDA margin", group: "Margins", say: "Operating profit before depreciation and interest, per ₹100 of sales." },
-  { key: "ebit_margin", label: "EBIT margin", group: "Margins", say: "Profit before interest and tax, per ₹100 of sales." },
-  { key: "pretax_margin", label: "Pre-tax margin", group: "Margins", say: "Profit before tax, per ₹100 of sales." },
-  { key: "net_margin", label: "Net margin", group: "Margins", say: "What is finally left for shareholders out of each ₹100 of sales." },
+  { key: "operating_margin", label: "Operating margin (after depreciation)", group: "Margins", say: "Profit from the core business, after running costs and depreciation, per ₹100 of total income." },
+  { key: "ebitda_margin", label: "EBITDA margin", group: "Margins", say: "Operating profit before depreciation and interest, per ₹100 of total income." },
+  { key: "ebit_margin", label: "EBIT margin", group: "Margins", say: "Profit before interest and tax, per ₹100 of total income." },
+  { key: "pretax_margin", label: "Pre-tax margin", group: "Margins", say: "Profit before tax, per ₹100 of total income." },
+  { key: "net_margin", label: "Net margin", group: "Margins", say: "What is finally left for shareholders out of each ₹100 of total income." },
   { key: "effective_tax_rate", label: "Effective tax rate", group: "Tax", say: "The share of pre-tax profit actually paid as tax." },
   { key: "roe", label: "Return on equity", group: "Returns", say: "Net profit per ₹100 of shareholders' money in the business." },
   { key: "roce", label: "Return on capital", group: "Returns", say: "Operating profit per ₹100 of all the capital (shareholders' and lenders') in use." },
@@ -25,7 +25,7 @@ const DEFS: Def[] = [
   { key: "rota", label: "Return on tangible assets", group: "Returns", say: "Net profit per ₹100 of physical assets, leaving out goodwill and other intangibles." },
 ];
 const LINE_COLORS = ["#4C8DF6", "#E8743B", "#2FB57E", "#B589F0", "#E0B341", "#E25D91", "#7BC4C4"];
-const monthLabel = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
+const monthLabel = (p: string) => p;   // 25 Dec 2026: "FY19", as in every other table of the report ("Mar 2019" was the same year under a second name)
 
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const pp = (v: number, d = 2) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
@@ -50,17 +50,17 @@ function reading(periods: string[], rows: Record<string, Series>): { head: strin
   const p0 = periods[first];
   if (m.ebitda != null && m.net != null) {
     const dep = m.ebitda != null && m.op != null ? m.ebitda - m.op : null;
-    lines.push(["Margins", `EBITDA margin is ${pp(m.ebitda, 1)} pts since ${p0} at ${nf(at("ebitda_margin", last) as number, 1)}%${m.op != null ? `, operating margin ${pp(m.op, 1)} pts` : ""} and net margin ${pp(m.net, 1)} pts.${dep != null && dep > 0.3 && m.ebitda > 0 ? ` Depreciation took ${nf(dep, 1)} pts of the EBITDA gain; interest, tax and minorities took most of the rest.` : ""}`]);
+    lines.push(["Margins", `EBITDA margin is ${pp(m.ebitda, 1)} pts since ${p0} at ${num(at("ebitda_margin", last) as number, 1)}%${m.op != null ? `, operating margin ${pp(m.op, 1)} pts` : ""} and net margin ${pp(m.net, 1)} pts.${dep != null && dep > 0.3 && m.ebitda > 0 ? ` Depreciation took ${num(dep, 1)} pts of the EBITDA gain; interest, tax and minorities took most of the rest.` : ""}`]);
   }
   const roeV = rows.roe?.filter((x): x is number => x != null) || [];
   if (m.roe != null && roeV.length >= 4) {
     const low = Math.min(...roeV), lowI = (rows.roe as Series).indexOf(low);
-    lines.push(["Returns", `Return on equity is ${nf(at("roe", last) as number, 1)}%, ${m.roe >= 0 ? "above" : "below"} ${p0}'s ${nf(at("roe", first) as number, 1)}%${m.net != null && m.net > 0 && m.roe < 0 ? " even though margins are higher: the capital base has grown faster than profit" : ""}. Its lowest was ${nf(low, 1)}% in ${periods[lowI]} (${roeV.length}-year median ${nf(median(roeV), 1)}%).`]);
+    lines.push(["Returns", `Return on equity is ${num(at("roe", last) as number, 1)}%, ${m.roe >= 0 ? "above" : "below"} ${p0}'s ${num(at("roe", first) as number, 1)}%${m.net != null && m.net > 0 && m.roe < 0 ? " even though margins are higher: the capital base has grown faster than profit" : ""}. Its lowest was ${num(low, 1)}% in ${periods[lowI]} (${roeV.length}-year median ${num(median(roeV), 1)}%).`]);
   }
   const tax = rows.effective_tax_rate, ta = tax ? analyse(tax) : null;
   if (tax && ta && ta.med != null) for (const i of ta.odd) {
     const net = rows.net_margin?.[i], nm = rows.net_margin ? analyse(rows.net_margin).med : null;
-    if (tax[i] != null && net != null && nm != null && net > nm) lines.push(["One-off", `${periods[i]}'s tax rate of ${nf(tax[i] as number, 1)}% (usually about ${nf(ta.med, 1)}%) lifted that year's net margin to ${nf(net, 1)}%, so leave ${periods[i]} out when judging the trend.`]);
+    if (tax[i] != null && net != null && nm != null && net > nm) lines.push(["One-off", `${periods[i]}'s tax rate of ${num(tax[i] as number, 1)}% (usually about ${num(ta.med, 1)}%) lifted that year's net margin to ${num(net, 1)}%, so leave ${periods[i]} out when judging the trend.`]);
   }
   if (!lines.length) return null;
   const marginsUp = (m.net ?? 0) > 0.3 || (m.ebitda ?? 0) > 0.3, retDown = (m.roe ?? 0) < -0.3;
@@ -89,7 +89,7 @@ function Heat({ periods, rows, defs }: { periods: string[]; rows: Record<string,
         <table className="pr-t"><thead><tr><th scope="col" className="fp-l">Metric</th>{periods.map((p) => <th scope="col" key={p}>{monthLabel(p)}</th>)}<th scope="col" className="pr-chg-h" aria-sort={sort === "none" ? "none" : sort === "desc" ? "descending" : "ascending"}><button type="button" className={"pr-sort " + sort} onClick={() => setSort((s0) => (s0 === "none" ? "desc" : s0 === "desc" ? "asc" : "none"))} title="Last year minus first year shown, in percentage points. Click to sort within each group: biggest rise first, biggest fall first, then original order.">CHANGE<small>{monthLabel(periods[0])} to {monthLabel(periods[last])}</small></button></th></tr></thead>
           <tbody>{groups.flatMap((g) => { const ds = ordered(defs.filter((d) => d.group === g)); return ds.length ? [<tr key={g} className="pr-g"><td className="fp-l" colSpan={periods.length + 2}>{g}</td></tr>, ...ds.map((d) => { const a = analyse(rows[d.key]); return (
             <tr key={d.key} data-k={d.key}>
-              <td className="fp-l" title={d.say}>{d.label}</td>{rows[d.key].map((x, i) => <td key={i} className={x == null || a.med == null ? undefined : x >= a.med ? "pr-ab" : "pr-be"} style={heat(x, a.med, a.spread)} title={x != null && a.med != null ? `${nf(Math.abs(x - a.med), 2)} pts ${x >= a.med ? "above" : "below"} the row median ${nf(a.med, 2)}%` : x == null ? "No figure reported" : undefined}>{x == null ? MINUS : <>{a.odd.has(i) && <b className="pr-odd" title="Unusual year: far from this row's other years" />}{nf(x, 2)}%</>}</td>)}{(() => { const c = chg[d.key], tone = d.key === "effective_tax_rate" || c.dir === "flat" || c.dir === "none" ? "" : c.dir; return <td className={"pr-chg " + tone} title={c.reason ?? undefined} aria-label={c.reason ?? `${d.label}, ${monthLabel(periods[0])} to ${monthLabel(periods[last])}: ${c.text.replace("pts", "percentage points")}`}>{c.dir === "up" ? "▲ " : c.dir === "down" ? "▼ " : ""}{c.text}</td>; })()}</tr>); })] : []; })}</tbody></table>
+              <td className="fp-l" title={d.say}>{d.label}</td>{rows[d.key].map((x, i) => <td key={i} className={x == null || a.med == null ? undefined : x >= a.med ? "pr-ab" : "pr-be"} style={heat(x, a.med, a.spread)} title={x != null && a.med != null ? `${nf(Math.abs(x - a.med), 2)} pts ${x >= a.med ? "above" : "below"} the row median ${num(a.med, 2)}%` : x == null ? "No figure reported" : undefined}>{x == null ? MINUS : <>{a.odd.has(i) && <b className="pr-odd" title="Unusual year: far from this row's other years" />}{num(x, 2)}%</>}</td>)}{(() => { const c = chg[d.key], tone = d.key === "effective_tax_rate" || c.dir === "flat" || c.dir === "none" ? "" : c.dir; return <td className={"pr-chg " + tone} title={c.reason ?? undefined} aria-label={c.reason ?? `${d.label}, ${monthLabel(periods[0])} to ${monthLabel(periods[last])}: ${c.text.replace("pts", "percentage points")}`}>{c.dir === "up" ? "▲ " : c.dir === "down" ? "▼ " : ""}{c.text}</td>; })()}</tr>); })] : []; })}</tbody></table>
       </HScroll></PeriodCut>
     </>
   );
@@ -104,8 +104,8 @@ function Lines({ periods, rows, defs }: { periods: string[]; rows: Record<string
     return (
       <div className="pr-pan"><h4>{title}</h4>
         <div className="pr-chips" role="group" aria-label={`${title} to show`}>{ds.map((d, i) => { const c = LINE_COLORS[i % LINE_COLORS.length]; return <button key={d.key} type="button" className={"pr-chip" + (on.has(d.key) ? " on" : "")} aria-pressed={on.has(d.key)} style={{ "--lc": c } as React.CSSProperties} onClick={() => toggle(d.key)}><i />{d.label}</button>; })}</div>
-        {shown.length ? <LineChart periods={periods.map(monthLabel)} fmt={(x) => nf(x, 1) + "%"} height={260}
-          series={shown.map((d) => ({ key: d.key, label: d.label, color: LINE_COLORS[ds.indexOf(d) % LINE_COLORS.length], values: rows[d.key] }))} /> : <p className="muted" style={{ padding: "36px 0", textAlign: "center" }}>Tap a ratio above to show its line.</p>}
+        {shown.length ? <LineChart periods={periods.map(monthLabel)} fmt={(x) => num(x, 1) + "%"} height={260}
+          series={shown.map((d) => ({ key: d.key, label: d.label, short: d.group === "Returns" ? d.label.replace(/^Return on /, "On ") : undefined, color: LINE_COLORS[ds.indexOf(d) % LINE_COLORS.length], values: rows[d.key] }))} /> : <p className="muted" style={{ padding: "36px 0", textAlign: "center" }}>Tap a ratio above to show its line.</p>}
       </div>
     );
   };
@@ -125,7 +125,7 @@ function ThenNow({ periods, rows, defs }: { periods: string[]; rows: Record<stri
           {ds.map((d) => { const v = rows[d.key], have = v.filter((x): x is number => x != null), lo = Math.min(...have), hi = Math.max(...have), pos = (x: number) => (hi === lo ? 50 : ((x - lo) / (hi - lo)) * 100), x0 = v[a], x1 = v[b], ch = x0 != null && x1 != null ? x1 - x0 : null;
             return <div key={d.key} className="pr-tn-r"><span className="n">{d.label}</span>
               <div className="trk"><u style={{ left: 0, right: 0 }} />{x0 != null && <i className="from" style={{ left: `${pos(x0)}%` }} />}{x1 != null && <i className="to" style={{ left: `${pos(x1)}%` }} />}{x0 != null && x1 != null && <em style={{ left: `${Math.min(pos(x0), pos(x1))}%`, width: `${Math.abs(pos(x1) - pos(x0))}%` }} />}</div>
-              <span className={"ch " + (ch == null || Math.abs(ch) < 0.005 ? "" : ch > 0 ? "up" : "down")}>{ch == null ? MINUS : <>{ch > 0 ? "▲ " : ch < 0 ? "▼ " : ""}{pp(ch)} pts<small>{x0 != null ? nf(x0, 2) : MINUS} → {x1 != null ? nf(x1, 2) : MINUS}</small></>}</span></div>; })}</div>) : null; })}
+              <span className={"ch " + (ch == null || Math.abs(ch) < 0.005 ? "" : ch > 0 ? "up" : "down")}>{ch == null ? MINUS : <>{ch > 0 ? "▲ " : ch < 0 ? "▼ " : ""}{pp(ch)} pts<small>{x0 != null ? num(x0, 2) : MINUS} → {x1 != null ? nf(x1, 2) : MINUS}</small></>}</span></div>; })}</div>) : null; })}
     </>
   );
 }
@@ -139,9 +139,9 @@ export function ProfitabilityRatios({ periods, rows }: { periods: string[]; rows
     <div className="pr">
       <div className="pr-top"><div className="pm-seg" role="tablist" aria-label="How to read it">
         {([["table", "Table"], ["lines", "Trend lines"], ["change", "Then vs now"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={view === k} onClick={() => setView(k)}>{l}</button>)}</div>
-        <span className="faint">Annual · {capFirst(monthLabel(periods[0]))} – {monthLabel(periods[periods.length - 1])}{view === "table" ? " · Tap a row to chart it" : view === "lines" ? " · Tap a ratio to show or hide it" : " · Pick any two years"}</span></div>
+        <span className="faint">{capFirst(monthLabel(periods[0]))} – {monthLabel(periods[periods.length - 1])}{view === "table" ? "" : view === "lines" ? " · Tap a ratio to show or hide it" : " · Pick any two years"}</span></div>
       {view === "table" ? <Heat periods={periods} rows={rows} defs={defs} /> : view === "lines" ? <Lines periods={periods} rows={rows} defs={defs} /> : <ThenNow periods={periods} rows={rows} defs={defs} />}
-      {defs.length < DEFS.length && <p className="faint pr-miss">Not shown for this company: {DEFS.filter((d) => !defs.includes(d)).map((d) => d.label).join(", ")}. Banks and lenders are not measured on gross, EBITDA or EBIT margin (their interest is their trade, not a cost of making goods), and a ratio also stays out when the company's statements do not hold what it needs.</p>}
+      {defs.length < DEFS.length && <p className="faint pr-miss">Not shown for this company: {DEFS.filter((d) => !defs.includes(d)).map((d) => d.label).join(", ")}. Banks, lenders and insurers are not measured on gross, EBITDA or EBIT margin (interest and policy money are their trade, not a cost of making goods), and a ratio also stays out when the company's statements do not hold what it needs.</p>}
       {read && view !== "table" && <div className="card pr-read"><span className="chip gold">{read.head}</span>{read.lines.map(([k, t]) => <p key={k}><b>{k}:</b> {t}</p>)}</div>}
     </div>
   );

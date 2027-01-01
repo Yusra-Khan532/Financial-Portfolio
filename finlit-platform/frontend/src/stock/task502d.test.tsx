@@ -116,7 +116,7 @@ describe("R17 / B4 · Gold for one key card per section", () => {
     expect(rule(".co-report .card.acc:not(.acc-key)")).toMatch(/border-top:\s*1px solid var\(--ui-ds-card-edge\)/);
     const all = ["stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/Sections4.tsx", "stock/KeyFindings.tsx", "stock/Leadership.tsx", "stock/NewsSection.tsx"].map(src).join("\n");
     // 01, 02, 03, 04, 05 (its loading and its shown state), 07, 08, 11, 14, 16
-    expect(all.match(/acc acc-key/g)?.length).toBe(11);
+    expect(all.match(/acc acc-key/g)?.length).toBe(12);
     expect(src("stock/Sections3.tsx")).not.toContain("card acc acc-key hover-lift rg");   // the ratio group cards are not key cards
   });
 });
@@ -137,9 +137,9 @@ describe("R18 · Meaning on hover or tap of the ratio name", () => {
     expect(screen.getByText("Revenue")).toBeTruthy();
   });
   it("05's rows and 08's ratios carry no i buttons; their names explain; each section says so once", () => {
-    const s5 = src("stock/Sections.tsx"), s8 = src("stock/Sections3.tsx");
-    expect(s5).toContain("<InfoTerm g={PL_INFO[k]}>");
-    expect(s5).not.toContain("<Info g={PL_INFO[k]} />");
+    const s5 = src("stock/Sections.tsx") + src("stock/Statements.tsx"), s8 = src("stock/Sections3.tsx");
+    expect(s5).toContain("<InfoTerm g={INFO[kind][k]}>");
+    expect(s5).not.toContain("<Info g={INFO");
     expect(s8).not.toMatch(/<Info g=/);
     expect(s8).toContain("Point at or tap a ratio's name for what it means");
     expect(s5).toContain("Point at or tap a row's name for what it means");

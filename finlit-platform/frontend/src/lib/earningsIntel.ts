@@ -147,7 +147,7 @@ export function earningsIntel(r: ProfitReality, sector?: string | null, industry
     if (rf && inf) parts.push("Receivables and inventory are also growing faster than revenue.");
     else if (rf) parts.push("Receivables are also growing faster than revenue.");
     else if (inf) parts.push("Inventory is also growing faster than revenue.");
-  } else parts.push("Cash-flow and working-capital checks are left out for lenders.");
+  } else parts.push("Cash-flow and working-capital checks are left out for banks, lenders and insurers.");
   const nm = m("normalized");
   if (nm?.badge === "Unstable") parts.push("Reported profit differs noticeably from normalized profit.");
   const happening = parts.length ? parts.join(" ") : "There is not enough reported data to describe the earnings picture.";
@@ -162,7 +162,7 @@ export function earningsIntel(r: ProfitReality, sector?: string | null, industry
 
   const caveats = ["Some businesses have seasonal or project-based cash cycles."];
   if (soft) caveats.push("This industry often has project-based, seasonal or cyclical cash flows, so the Profit vs Cash Flow status is softened.");
-  if (lender) caveats.push("Banks, NBFCs and insurers carry loans and deposits inside operating cash flow, so cash-flow analysis is not comparable for lenders.");
+  if (lender) caveats.push("Banks, NBFCs and insurers carry loans and deposits inside operating cash flow, so cash-flow analysis is not comparable for them.");
 
   const risks: string[] = [];
   if (!lender) {

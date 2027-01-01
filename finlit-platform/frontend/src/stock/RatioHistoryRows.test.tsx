@@ -19,7 +19,7 @@ describe("ratio history rows", () => {
     expect(first.length).toBe(8);
     for (const k of ["roe", "roce", "net_margin", "debt_to_equity", "interest_coverage", "current_ratio", "asset_turnover", "debtor_days"]) expect(first).toContain(r.glossary[k].label);
     const total = Object.keys(r.history.rows).filter((k) => r.glossary[k]?.label).length;
-    fireEvent.click(screen.getByRole("button", { name: `Show all ${total}` }));
+    fireEvent.click(screen.getByRole("button", { name: /^Show all \d+ ratios/ }));
     expect(labels().length).toBe(total);
     fireEvent.click(screen.getByRole("button", { name: "Show the main eight" }));
     expect(labels().length).toBe(8);

@@ -1,6 +1,7 @@
 // A company listed only on the BSE has its 6-digit BSE code as its symbol (for example 526775). Lists show such a company by its NAME, never by the bare number;
 // the code stays in the address (/stocks/526775) and on the company's own page. One rule for every list, so a new list cannot forget it.
 import { withoutLtd } from "./companyNames";
+import { calmCaps } from "./changeWords";
 import { displayName } from "./displayName";
 import { afterDot } from "./dots";
 type Co = { symbol: string; name?: string | null; exchange?: string | null };
@@ -49,3 +50,5 @@ export const coTitle = (r: Co): string | undefined => (isBseCode(r.symbol) ? coL
 export const codeText = (symbol: string): string => (isBseCode(symbol) ? `BSE ${symbol}` : symbol);
 /** Sort key for a company column: the label that is shown. */
 export const sortLabel = (r: Co): string => coLabel(r).main.toLowerCase();
+/** 25 Dec 2026: in the company report's sentences and lists the company's name, not its ticker: "HDFC Bank", "Karur Vysya Bank" (the legal ending dropped). */
+export const plainName = (r: { symbol: string; name?: string | null }): string => { const n = calmCaps(r.name ?? "").replace(/\s+(Ltd\.?|Limited)$/i, "").replace(/\s+Company$/i, "").replace(/ (Of|And|The|For) /g, (w) => w.toLowerCase()).trim(); return n || (isBseCode(r.symbol) ? `BSE ${r.symbol}` : r.symbol); };
