@@ -45,7 +45,6 @@ vi.mock("../../lib/api", async (orig) => ({
 }));
 import { OutlookPage } from "../../pages/Outlook";
 import { ReverseValuationPage } from "../../pages/ReverseValuation";
-const TITLE_RE = tagShows("assumptions") ? /^What this number assumesNew/ : /^What this number assumes(?!New)/;   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
 
 const scrolled: Element[] = [];
 beforeEach(() => {
@@ -59,7 +58,7 @@ const panelChecks = (p: Element) => {
   expect(p.closest(".p1-root")?.getAttribute("data-p1")).toBe("assume");
   const det = p as HTMLDetailsElement;
   expect(det.tagName).toBe("DETAILS"); expect(det.open).toBe(true);                                     // open by default
-  expect(det.querySelector("summary")!.textContent).toMatch(new RegExp("^" + TITLE + "New"));
+  expect(det.querySelector("summary")!.textContent).toMatch(new RegExp("^" + TITLE + (tagShows("assumptions") ? "New" : "(?!New)")));   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
   expect([...det.querySelectorAll("dt")].map((d) => d.textContent)).toEqual([...LABELS]);              // Starts from · Changes · Holds the same · Leaves out · Data to
   expect(det.querySelector(".p1-asf")!.textContent).toContain(FOOT);
   for (const [, v] of rowsOf(det)) { expect(v).not.toMatch(FORBIDDEN); expect(v).not.toMatch(/NaN|undefined|null|Infinity|—|–/); expect(v).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate)\b/i); }
