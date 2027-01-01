@@ -1196,7 +1196,7 @@ export const PAGE_FAQS: PageFaq[] = [
    },
    {
     "q": "Can I export the tables?",
-    "a": "Yes. Each tab has Export CSV. Data comes from FinEdge."
+    "a": "Yes. Each tab has Export CSV. The figures come from FinLit's data provider."
    }
   ]
  },

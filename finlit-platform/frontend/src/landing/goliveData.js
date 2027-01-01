@@ -6,6 +6,7 @@
 // (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
 // from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row, 31 of 44 since task #550 added the free SIP Pulse row, 32 of 45 since task #553 added the free News Journal row). The founder is
 // to confirm these values before go-live.
+import { COMPANIES_TEXT } from "../lib/companyCount.js";
 export const AREAS = [
  {
   "id": "discover",
@@ -16,7 +17,7 @@ export const AREAS = [
     "ss",
     "Stock screener",
     "Gold",
-    "Cut 5,800+ companies down to the few that fit your rules.",
+    `Cut ${COMPANIES_TEXT} companies down to the few that fit your rules.`,
     [
      "200+ filters in 16 groups: valuation, growth, quarterly results, ownership and red flags",
      "Ready-made screens to start from",
@@ -1736,8 +1737,8 @@ export const PLANS = {
    "rows": [
     {
      "n": "Stock screener",
-     "line": "Cut 5,800+ companies down to the few that fit your rules.",
-     "k": "5,800+ companies · Your custom rules",
+     "line": `Cut ${COMPANIES_TEXT} companies down to the few that fit your rules.`,
+     "k": `${COMPANIES_TEXT} companies · Your custom rules`,
      "added": null,
      "usp": false,
      "v": [

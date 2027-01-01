@@ -27,6 +27,8 @@
 .msr *, .msr *::before, .msr *::after { box-sizing: border-box; }
 .msr h1, .msr h2, .msr h3, .msr h4, .msr p, .msr ul, .msr ol, .msr figure, .msr dl, .msr dd { margin: 0; padding: 0; }
 .msr h1, .msr h2, .msr h3, .msr h4, :root main .msr h1, :root main .msr h2 { line-height: 1.2; font-weight: 700; font-family: inherit; color: var(--msr-t1); letter-spacing: 0; }   /* the pack sets every heading in the body face */
+/* task #660 (27 Dec 2026, A2): the page's name and its section titles in Source Serif at the site's heading weight, like every other page */
+.msr h1, .msr h2, :root main .msr h1, :root main .msr h2 { font-family: var(--serif); font-weight: var(--ui-fw-medium); }
 .msr b, .msr strong { font-weight: 700; }
 .msr button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; margin: 0; }
 .msr a { color: var(--msr-mint); }
@@ -96,7 +98,7 @@
 .msr .msr-who small { display: block; font-weight: 400; font-size: var(--fs-12); color: var(--msr-t3); }
 .msr .msr-who a { color: inherit; text-decoration: none; }
 .msr .msr-who a:hover { color: var(--msr-mint); }
-.msr .msr-hid h1.ui-title { font-family: inherit; font-weight: 700; font-size: var(--fs-32); letter-spacing: -.02em; margin: 16px 0 12px; line-height: 1.2; text-wrap: balance; }
+.msr .msr-hid h1.ui-title { font-family: var(--serif); font-weight: var(--ui-fw-medium); font-size: var(--fs-32); letter-spacing: -.02em; margin: 16px 0 12px; line-height: 1.2; text-wrap: balance; }
 .msr .msr-price { display: flex; align-items: baseline; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
 .msr .msr-price b { font-size: var(--fs-msr-46); line-height: 1.2; letter-spacing: -.03em; }
 .msr .msr-price span { font-size: var(--fs-12); color: var(--msr-t3); }

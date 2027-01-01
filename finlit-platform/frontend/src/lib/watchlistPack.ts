@@ -327,4 +327,6 @@ export function alertsLine(a: ListAlerts): string {
 // ------------------------------------------------------------------------------------------------ the list is full (06, plan limits)
 /** The add box's placeholder when the plan's limit is reached: "This list is full: 1,000 stocks on Gold". The limit is the server's (entitlements.LIMITS,
  *  stocks across every list); `plan` is the plan's name as a member reads it (lib/planNames.ts). */
-export const fullText = (limit: number, plan: string) => `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;
+/** A plan that keeps no watchlist (Free) has nothing "full": the box says which plan brings them (task #660, 27 Dec 2026, B9). */
+export const NO_LISTS_TEXT = "Watchlists come with Equity Portfolio";
+export const fullText = (limit: number, plan: string) => limit <= 0 ? NO_LISTS_TEXT : `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;

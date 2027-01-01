@@ -1,3 +1,4 @@
+import { providerWords } from "../lib/prism";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router";
@@ -109,7 +110,7 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
         </table></div>
         <Pager total={rows.length} page={page} setPage={setPage} size={size} word={ann ? "announcements" : "filings"} />
         <p className="pm-meta">{ann ? "Routine notices are meeting schedules, newspaper copies, trading-window and certificate filings; choosing a category shows them. " + (got.length > all.length ? `${got.length - all.length} rows that say nothing or repeat an event are left out. ` : "") : "Analyst-meet and call filings: schedules, recordings and transcripts. "}
-          {applied.from || applied.to ? "Up to 7 days at a time. " : "The last 7 days. "}Updated {data?.fetchedAt ? dateFormat({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(data.fetchedAt)) : "just now"} · Source: {data?.provider || "FinEdge"}{isFetching ? " · Refreshing…" : ""}</p>
+          {applied.from || applied.to ? "Up to 7 days at a time. " : "The last 7 days. "}Updated {data?.fetchedAt ? dateFormat({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(data.fetchedAt)) : "just now"} · Source: {providerWords(data?.provider || "the data provider")}{isFetching ? " · Refreshing…" : ""}</p>
       </>}
     </section>
   );

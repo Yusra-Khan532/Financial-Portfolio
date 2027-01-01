@@ -163,6 +163,7 @@ export function ScreenerPro() {
   const [order, setOrder] = useState<string[]>([]);          // the rule cards, in the order they were added (task #75: any number at once)
   const [hot, setHot] = useState<string | null>(null);
   const [find, setFind] = useState("");   // task #364: the search over every filter in the Score and Filters panel
+  const finding = !!find.trim();
   const [picker, setPicker] = useState<false | { group?: string; q?: string }>(false), [colMenu, setColMenu] = useState(false), [colFind, setColFind] = useState("");
   const [saveOpen, setSaveOpen] = useState<null | "save" | "tell">(null), [saveName, setSaveName] = useState("");
   const [from, setFrom] = useState<string | null>(null);     // the ready-made screen the rules started from
@@ -503,11 +504,12 @@ export function ScreenerPro() {
               {/* task #364: the search over every filter, near the top; it narrows the topic groups below at once (Enter opens the full list) */}
               <label className="ssw-size-q srt-find"><Icon name="search" /><span className="sr">Search every filter</span><input type="search" placeholder="Search filters: debt, ROE…" value={find}
                 onChange={(e) => setFind(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setPicker({ q: find }); } }} /></label>
-              <p className="srt-grp">Start here</p>
-              <div className="ssw-sec ssw-start"><h3>Market cap</h3>
+              {/* task #660 (27 Dec 2026, B7): while a filter is searched for, the blocks between the box and the matches step aside, so the matches show right under it */}
+              <p className="srt-grp" hidden={finding}>Start here</p>
+              <div className="ssw-sec ssw-start" hidden={finding}><h3>Market cap</h3>
                 <div className="ssw-chips" role="group" aria-label="Market cap">{data.caps.map((c) => <button key={c.name} type="button" className="ssw-chip" aria-pressed={F.caps.includes(c.name)} onClick={() => toggle("caps", c.name)}><b>{c.name}</b> <span>{nf(c.n, 0)}</span></button>)}</div>
                 <p className="ssw-note">{CAP_BUCKETS.map((b) => `${b.short} ${b.range.replace(/^(Above|Below)/, (w) => w.toLowerCase())}`).map(afterDot).join(" · ")}</p></div>
-              <div className="ssw-sec ssw-start"><h3 className="sr">Sector, industry and index</h3>
+              <div className="ssw-sec ssw-start" hidden={finding}><h3 className="sr">Sector, industry and index</h3>
                 {!!data.macros?.length && <Fold id="macro" named title="Macro sector" summary={pickedMacros.length ? `${pickedMacros.length} picked` : `All ${data.macros?.length ?? 12}`} open={folds.macro ?? pickedMacros.length > 0} setOpen={(o) => setFolds((x) => ({ ...x, macro: o }))}>
                   <Checks items={macroItems} picked={pickedMacros} toggle={(k) => pickLevel("macros", k)} /></Fold>}
                 {!!data.nseSectors?.length && <Fold id="nsector" named title="Sector" summary={pickedNs.length ? `${pickedNs.length} picked` : `All ${pickedMacros.length ? nsItems.length : data.nseSectors?.length ?? 22}`} open={folds.nsector ?? pickedNs.length > 0} setOpen={(o) => setFolds((x) => ({ ...x, nsector: o }))}>
@@ -517,8 +519,8 @@ export function ScreenerPro() {
                 {data.indices.length > 0 && <Fold id="index" title="Index" summary={f.indices.length ? `Index: ${f.indices.map((c) => data.indices.find((i) => i.code === c)?.label ?? c).join(", ")}` : `Index: any (${data.indices.length} lists)`} open={folds.index ?? f.indices.length > 0} setOpen={(o) => setFolds((x) => ({ ...x, index: o }))}>
                   <Checks items={data.indices.map((x) => ({ key: x.code, label: x.label, n: x.n }))} picked={f.indices} toggle={(k) => toggle("indices", k)} /></Fold>}</div>
               {/* task #364: quick shortlist: the ready-made screens and the member's saved screens, one tap from here */}
-              <p className="srt-grp">Quick shortlist</p>
-              <div className="srt-quick">
+              <p className="srt-grp" hidden={finding}>Quick shortlist</p>
+              <div className="srt-quick" hidden={finding}>
                 <button type="button" className="srt-qrow" onClick={() => setPtab("ready")}><span><b>Ready-made screens</b><small>{ready.data ? `${ready.data.screens.length} screens · Pick one to apply` : "Pick one to apply"}{onScreens.length ? ` · ${capFirst(onScreens.length)} on` : ""}</small></span><Icon name="chevronRight" size={16} /></button>
                 <button type="button" className="srt-qrow" onClick={() => { setMineAsk((n) => n + 1); setPtab("ready"); }}><span><b>Saved screens</b><small>{saved.length ? `${saved.length} saved` : "None saved yet"}</small></span><Icon name="chevronRight" size={16} /></button>
               </div>

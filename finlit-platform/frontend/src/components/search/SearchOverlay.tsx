@@ -185,6 +185,9 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const fScore = useMemo(() => new Map((fsQ.data?.items || []).filter((it) => it.code != null).map((it) => [it.code as number, it])), [fsQ.data]);
   const cur = items[Math.min(act, items.length - 1)] ?? null;
   const noResults = !empty && !items.length && !D.busy;
+  // task #660 (27 Dec 2026, M): a misspelt company is known from the list in hand, so "Did you mean" shows at once, while the other lists are still asked
+  const asking = !empty && !items.length && D.busy && D.ready && !filtersOn && (tab === "all" || tab === "stock");
+  const near = useMemo(() => ((noResults && !filtersOn) || asking ? didYouMean(D.stocks, q) : []), [noResults, filtersOn, asking, D.stocks, q]);
   useEffect(() => { setAct(0); setLimit(PAGE); list.current?.scrollTo?.({ top: 0 }); }, [q, tab, f, fundF, etfCat, sort]);
   // the highlighted company's file loads only after it has stayed highlighted for a moment (pack 05 L-12: no requests for rows passed over)
   useEffect(() => { setDetail(null); if (!cur) return; const t = window.setTimeout(() => setDetail(cur.id), 150); return () => window.clearTimeout(t); }, [cur]);
@@ -387,15 +390,18 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
     ? <div className="gsp-intent">Browse <button type="button" className="gsp-chip" onClick={() => browse(R.browse!.type, R.browse!.name)}><b>{R.browse.name}</b> · {R.browse.n.toLocaleString("en-IN")} companies →</button></div> : null;
   const intentNote = tab === "all" && !empty && (R.query.intent.etf ? <div className="gsp-intent">Showing ETFs first because you typed “etf”.</div>
     : R.query.intent.fund ? <div className="gsp-intent">Showing mutual funds first because you typed “{R.query.fundWord}”.</div> : null);
-  const near = noResults && !filtersOn ? didYouMean(D.stocks, q) : [];
   const noRes = noResults && (filtersOn ? (
     <div className="gsp-empty"><h3>Nothing matches these filters</h3><p>{empty ? "Try fewer filters." : `“${q.trim()}” has results without them.`}</p><div className="gsp-chips"><button type="button" className="gsp-chip" onClick={clearFilters}>Clear filters</button></div></div>
   ) : (
-    <div className="gsp-empty"><h3>No results for “{q.trim()}”</h3><p>Check the spelling, or search by company name, ticker, fund house or page.</p>
+    <div className="gsp-empty"><h3>No results for “{q.trim()}”</h3><p>Check the spelling, or search by company name, ticker, fund house or page.{D.newsBusy ? " The news is still being searched." : ""}</p>
       {near.length ? <><p className="dym">Did you mean</p><div className="gsp-chips">{near.map((s) => <button key={s.id} type="button" className="gsp-chip" onClick={() => fill(s.name)}>{s.name}</button>)}</div></>
         : <div className="gsp-chips">{["reliance", "sbi", "gold etf", "nifty 50"].map((r) => <button key={r} type="button" className="gsp-chip" onClick={() => fill(r)}>{r}</button>)}</div>}
     </div>
   ));
+  const early = asking && near.length > 0 && (
+    <div className="gsp-empty"><p className="dym">Did you mean</p><div className="gsp-chips">{near.map((s) => <button key={s.id} type="button" className="gsp-chip" onClick={() => fill(s.name)}>{s.name}</button>)}</div>
+      <p role="status">Still looking in funds, ETFs, guides and news…</p></div>
+  );
   const emptyFiltered = empty && tab === "stock" && !stocksF.length && filtersOn && (
     <div className="gsp-empty"><h3>Nothing matches these filters</h3><p>Try fewer filters.</p><div className="gsp-chips"><button type="button" className="gsp-chip" onClick={clearFilters}>Clear filters</button></div></div>
   );
@@ -421,7 +427,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
             <input ref={input} className="gsp-q" type="search" value={q} placeholder="Company, ticker, fund, ETF, index or page" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
               role="combobox" aria-expanded={items.length > 0} aria-controls={items.length ? sections.filter((s) => s.items.length).map((s) => listId(s.id)).join(" ") : "gspList"} aria-autocomplete="list" aria-activedescendant={cur ? `gsp-o-${Math.min(act, items.length - 1)}` : undefined}
               onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
-            {D.busy && q && <span className="gsp-spin" aria-hidden="true" />}
+            {(D.busy || D.newsBusy) && q && <span className="gsp-spin" aria-hidden="true" />}
             <button type="button" className="gsp-clear" aria-label="Clear search" onClick={() => { setQ(""); input.current?.focus(); }}><XSvg /></button>
           </label>
           <button type="button" className="gsp-esc" aria-label="Close search" onClick={onClose}>Esc</button>
@@ -485,7 +491,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
               </section>
             ))}
             {tab === "index" && empty && D.indices.length > 0 && <div className="listnote">Search any of the {D.indices.length.toLocaleString("en-IN")} NSE and BSE indices by name.</div>}
-            {noRes}
+            {noRes}{early}
             {emptyFiltered}
           </div>
           {pv && (

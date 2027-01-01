@@ -60,8 +60,8 @@ describe("task #311: method text off the pages", () => {
     const files = [...new Set(ROWS.map((r) => r[1]))].map(src).join("\n");
     for (const w of ["coverage 100%", "inputs available", "square root", "standard deviation", "9, 20 and 50-day", "median points", "report is loaded", "starts calculating"]) expect(files, w).not.toContain(w);
   });
-  it("S3: FinEdge still named on Superinvestor portfolios and the IPO calendar (Hold)", () => {
-    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts via FinEdge)"');   // task #716: the source card
+  it("S3: the IPO calendar says where the facts come from, without the provider's own name (task #660, 27 Dec 2026, D)", () => {
+    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts from the data provider)"');   // task #716: the source card
     expect(src("./ipoDashboard/IpoDetails.tsx")).toContain("`Data as of ${at}`");                 // and each issue's details
   });
 });

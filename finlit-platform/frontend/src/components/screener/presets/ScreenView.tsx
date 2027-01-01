@@ -56,6 +56,7 @@ import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
 import "../../../styles/screener659p7.css";
 import { LOW_BASE_WORDS, lowBase, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
+import { NewTag } from "../../NewTag";
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
 // list stored before the box was renamed still reads "Behind and slowing".
@@ -841,7 +842,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
       tools={banded ? <span className={"psx3-seg2 psx-views" + (track && !gainers && preset?.kind !== "themes" ? " p1-views" : "")} role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
         <button key={v} type="button" aria-pressed={!p1On && view === v} onClick={() => setView(v)}>{l}</button>)}
         {track && !gainers && preset?.kind !== "themes" && ([["track", "Track record"], ["changes", "Changes"]] as const).map(([v, l]) =>
-          <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <span className="p1-new">New</span></span></button>)}</span> : undefined}>
+          <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <NewTag of="trackRecord" className="p1-new" /></span></button>)}</span> : undefined}>
       {allRounder && d && <p className="psx-meta fl-armeta"><b>{d.listText || `${nf(d.count, 0)} pass · new list`}</b><PsxInfo label="New list" text={AR_LIST_INFO} /></p>}
       {arStrip && d && d.count > 0 && <p className="fl-arsum" role="note"><b>{nf(arStrip.sound, 0)}</b> rated Healthy or Strong · <b>{nf(arStrip.leaders, 0)}</b> lead their peers · <b>{nf(arStrip.industries, 0)}</b> {arStrip.industries === 1 ? "industry" : "industries"}</p>}
       {d?.waiting && d.count > 0 && <p className="fl-wait" role="status">{d.waiting}</p>}{/* SPEC-all-rounders 7: the last list stays, with why it is not today's */}

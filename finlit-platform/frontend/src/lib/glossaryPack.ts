@@ -36,7 +36,7 @@ export const tabs = (c: Counts): { id: Tab; title: string; sub: string }[] => [
 export function pick(terms: Term[], o: { letter?: string; topic?: string; changed?: boolean }): Term[] {
   return terms.filter((t) => (!o.letter || t.letter === o.letter) && (!o.topic || t.topic === o.topic) && (!o.changed || !!t.change)).sort((a, b) => a.term.localeCompare(b.term));
 }
-/** How many terms each letter holds under the same topic and change filter (the letter buttons and "Other letters"). */
+/** How many terms each letter holds under the same topic and change filter (the letter buttons). */
 export function letterCounts(terms: Term[], letters: string[], o: { topic?: string; changed?: boolean }): Record<string, number> {
   return Object.fromEntries(letters.map((l) => [l, pick(terms, { ...o, letter: l }).length]));
 }

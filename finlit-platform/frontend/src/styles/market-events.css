@@ -37,6 +37,14 @@
 .mke .mk-u { display: block; font-size: var(--fs-12); } .mke .mk-nw { white-space: nowrap; }
 .mke .mk-cat { white-space: nowrap; font-weight: 500; }
 .mke .mk-ann td:nth-child(2) { min-width: 120px; }
+/* task #660 (27 Dec 2026, B5): the announcement's text had the narrowest column beside empty space, because the one-line columns took the width they
+   liked. Each column now has its share and the text the widest one. Below 761 px the rows are cards (further down), which this does not touch. */
+@media (min-width: 761px) {
+  .mke .mk-tw table.mk-ann { table-layout: fixed; }
+  .mke .mk-ann th:first-child { width: 100px; } .mke .mk-ann th:nth-child(2) { width: 22%; } .mke .mk-ann th:last-child { width: 96px; }
+  .mke .mk-ann:has(.mk-cat) th:nth-child(3) { width: 17%; }
+  .mke .mk-ann .mk-cat, .mke .mk-ann td.mk-nw { white-space: normal; overflow-wrap: anywhere; }
+}
 .mke .mk-none { padding: 26px 16px; text-align: center; color: var(--muted); font: 500 var(--fs-14) var(--sans); }
 .mke .mk-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mke a.pm-kpi-btn { text-decoration: none; }

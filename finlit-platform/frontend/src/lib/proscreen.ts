@@ -22,7 +22,7 @@ export type Catalog = {
   indices: { code: string; label: string; n: number }[]; caps: { name: string; n: number }[]; bands: { key: string; label: string; locked: boolean; n?: number }[];
   limits: { rows: number | null; export: boolean }; defaultColumns: string[];
   bandModel?: "prism";   // the rating chips are on FinLit Prism (task #283: the only company score; locked below Gold)
-  standardColumns?: string[];   // the columns the Stock screener opens with, only those the visitor's plan shows: the market cap, and for Gold the two technical views (tasks #145, #141)
+  standardColumns?: string[];   // the columns the Stock screener opens with, only those the visitor's plan shows: price, 1-day change, market cap, P/E, ROE and 1-year return, and for Gold the two technical views (tasks #660, #141)
   /** Phase 2 pack 05: true when the accounting checks are shown to this reader (the switch is on, or an administrator). */
   p2Checks?: boolean;
 };
@@ -141,7 +141,7 @@ export const decodeState = (raw: string | null): { state: PState; sort?: string;
 /** One ready-made screen of the Stock screener (task #64, file 04), as the server sends it: a metric screen's rules come in `state`; a screen on the FinLit model has none. */
 export type ReadyScreen = { id: string; label: string; says: string; tier: Plan; group: "everyday" | "silver" | "model"; count: number | null; state?: Partial<PState> };
 export const useReady = () => useQuery<{ asOf: string; total: number; screens: ReadyScreen[] }, ApiError>({ queryKey: ["screener-ready"], queryFn: () => apiGet("/api/screener/ready"), staleTime: 300_000, retry: 1 });
-/** The columns the table opens with (task #145: the company and its market cap) that the visitor's plan shows, else the older default set. */
+/** The columns the table opens with (task #660: six everyday figures) that the visitor's plan shows, else the older default set. */
 export const standardColumns = (cat: Pick<Catalog, "defaultColumns" | "groups" | "standardColumns"> | undefined): string[] =>
   !cat ? [] : cat.standardColumns?.length ? defaultColumns({ ...cat, defaultColumns: cat.standardColumns }) : defaultColumns(cat);
 

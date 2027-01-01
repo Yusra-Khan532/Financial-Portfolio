@@ -171,8 +171,8 @@
 /* Task #660 (F4): the small buttons and links the measuring test found under 32 px are 40 px tall for a finger (an i keeps its small ring: its tap area
    is already 44 px, finlit.css .info::after). News, the screener and the portfolio pages are with tasks #752, #659 and #929. */
 @media (max-width: 1024px) and (pointer: coarse) {
-  .mc-seg button, .r7-links a, .b7-go, .r7-menu-w > button, .fl-chips .fl-chip, .cmp-chip button, .cb-field .cb-clear, .gp-letters button, .crumbs a, .hs-tz-go, .hc-doc, .hs-badge,  .lk-eline a, .hxd-more > summary, .logo-credit a, .gp-other button, .etf-list .etf-table .etf-sort { display: inline-flex; align-items: center; min-height: 40px; }
-  .cmp-chip button { min-width: 40px; } .cmp-chip button, .gp-letters button { justify-content: center; } .gp-other button { gap: 4px; }
+  .mc-seg button, .r7-links a, .b7-go, .r7-menu-w > button, .fl-chips .fl-chip, .cmp-chip button, .cb-field .cb-clear, .gp-letters button, .crumbs a, .hs-tz-go, .hc-doc, .hs-badge,  .lk-eline a, .hxd-more > summary, .logo-credit a, .etf-list .etf-table .etf-sort { display: inline-flex; align-items: center; min-height: 40px; }
+  .cmp-chip button { min-width: 40px; } .cmp-chip button, .gp-letters button { justify-content: center; }
   /* a chip inside a line keeps the line's height; the finger's area around it grows instead */
   .ld-chip { position: relative; }
   .ld-chip::after { content: ""; position: absolute; inset: -10px 0; }

@@ -95,7 +95,7 @@ function Loaded({ d }: { d: InsightsOk }) {
         <p><b>{d.disclaimer}</b></p>
         <p>Source: <a href={d.sourcePage} target="_blank" rel="noopener noreferrer">{d.source}</a>, AMFI (Association of Mutual Funds in India)
           {d.sourceUrl && <> (<a href={d.sourceUrl} target="_blank" rel="noopener noreferrer">{month} file</a>)</>}. Figures as at {dateIN(d.asOf)}
-          {d.released && <>, released {dateIN(d.released)}</>}; loaded {dateIN(d.updatedAt)}. Amounts in rupees; 1 L cr is ₹1 lakh crore.</p>
+          {d.released && <>, released {dateIN(d.released)}</>}; loaded {dateIN(d.updatedAt)}. Amounts in rupees; 1 L Cr is ₹1 lakh crore.</p>
         <p className="faint">{d.coverage}{d.gaps.length > 0 && <> No report could be read for {d.gaps.map((g) => monthLabel(g)).join(", ")}; the chart joins the months either side.</>}</p>
       </footer>
     </>

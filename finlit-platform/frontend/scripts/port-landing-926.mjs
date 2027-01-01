@@ -167,6 +167,10 @@ function figures(t, n) {
   t = put(t, "<mark>8,500+ funds</mark>", "<mark>{{FUNDS}} funds</mark>", n.coverage);
   t = put(t, "<dd>8,500+</dd>", "<dd>{{FUNDS}}</dd>", n.panel);
   t = put(t, "60,000+", "{{DOCS}}", n.docs);
+  // task #660 (27 Dec 2026, C7): one company count for the whole site (lib/companyCount.js)
+  t = put(t, "<mark>5,800+ companies</mark>", "<mark>{{COMPANIES}} companies</mark>", n.companies);
+  t = put(t, "<dd>5,800+</dd>", "<dd>{{COMPANIES}}</dd>", n.companies);
+  t = put(t, 'data-to="5800">5,800</span>+', 'data-to="{{COMPANIES_N}}">{{COMPANIES_T}}</span>+', n.companies);
   t = put(t, "Six areas. 40+ tools.", "{{AREAS}} areas. {{TOOLS_ROUND}} tools.", n.heading);
   t = put(t, "44 functions", "{{FUNCTIONS}} functions", n.fnShort);
   t = put(t, "44 deterministic functions", "{{FUNCTIONS}} deterministic functions", n.fnLong);
@@ -228,7 +232,7 @@ export function portPage(src) {
   p = put(p, 'href="#pricing"', 'href="/#pricing"', 1);
   p = put(p, ' aria-pressed="false"', "", (p.match(/<li [^>]*aria-pressed="false"/g) ?? []).length + 4).replace(/(<button) (class="lp-go")/g, '$1 aria-pressed="false" $2');   // a list item has no pressed state (task #671)
 
-  p = figures(p, { oneScore: 2, covers: 2, coverage: 1, panel: 1, docs: 3, fnShort: 1, fnLong: 1, fnData: 1, free: 1, heading: 1 });
+  p = figures(p, { oneScore: 2, covers: 2, coverage: 1, panel: 1, docs: 3, fnShort: 1, fnLong: 1, fnData: 1, free: 1, heading: 1, companies: 1 });
   p = put(p, '<span class="cnt" data-to="60000">60,000</span>+', '<span class="cnt" data-to="{{DOCS_N}}">{{DOCS_T}}</span>+', 1);
   p = put(p, '<span class="cnt" data-to="44">44</span>', '<span class="cnt" data-to="{{FUNCTIONS_N}}">{{FUNCTIONS_N}}</span>+', 1);
   p = put(p, '<span class="cnt" data-to="8500">8,500</span>+', '<span class="cnt" data-to="{{FUNDS_SCORED_N}}">{{FUNDS_SCORED_T}}</span>+', 1);
@@ -267,7 +271,7 @@ export function portContact(src) {
 export function portArticles(src) {
   const m = /<script[^>]*id="ch-data"[^>]*>([\s\S]*?)<\/script>/.exec(src);
   let t = JSON.stringify(JSON.parse(m[1]), null, 1);
-  t = figures(t, { oneScore: 0, covers: 0, coverage: 0, panel: 0, docs: 1, fnShort: 0, fnLong: 0, fnData: 0, free: 3, heading: 0 });
+  t = figures(t, { oneScore: 0, covers: 0, coverage: 0, panel: 0, docs: 1, fnShort: 0, fnLong: 0, fnData: 0, free: 3, heading: 0, companies: 0 });
   t = put(t, /("Data functions it can call",\s*)"44"/g, '$1"{{FUNCTIONS}}"', 1);
   t = put(t, '"#pricing"', '"/#pricing"', 3);
   // the Mutual Fund Score's weights are not shown (see names() above)

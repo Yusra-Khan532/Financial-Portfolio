@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The Glossary as the pack draws it (board 02): breadcrumb, header with three links, search (Ctrl K), four tiles, three views, topics on the left,
-// letters, the letter's rows that open, Other letters, the page's questions and the note under them.
+// letters, the letter's rows that open, the page's questions and the note under them.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { readFileSync } from "node:fs";
@@ -52,9 +52,9 @@ describe("Glossary, as the pack draws it", () => {
     fireEvent.click(atr);
     expect(atr.getAttribute("aria-expanded")).toBe("true");
     expect(screen.getByText(/It is in rupees, not percent\./)).toBeTruthy();
-    const other = screen.getByText("Other letters").parentElement as HTMLElement;
-    expect(within(other).getByRole("button", { name: "B 71" })).toBeTruthy();
-    fireEvent.click(within(other).getByRole("button", { name: "S 122" }));
+    expect(screen.queryByText("Other letters")).toBeNull();   // task #660 (27 Dec 2026, A6): one letter bar, at the top
+    const bar = document.querySelector(".gp-letters") as HTMLElement;
+    fireEvent.click(within(bar).getByRole("button", { name: /^S\b/ }));
     expect(screen.getByText("122 terms · Select a term to open it")).toBeTruthy();
   });
   it("lists the topics with their counts, and a topic narrows the letters", () => {

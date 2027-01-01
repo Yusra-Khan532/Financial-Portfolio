@@ -60,7 +60,7 @@ def test_weights_values_sectors_and_the_years_changes():
 def test_the_answer_says_where_it_comes_from_and_when():
     b = built()
     assert b["covered"] == 4 and b["asOf"] == "Sep 2026" and b["fetchedFrom"] == "2026-11-09" and b["fetchedTo"] == "2026-11-11"
-    assert "FinEdge" in b["source"] and "not investment advice" in b["disclaimer"] and "1%" in b["rule"]
+    assert "data provider" in b["source"] and "FinEdge" not in b["source"] and "not investment advice" in b["disclaimer"] and "1%" in b["rule"]
     s = si.summary(b)
     assert s["count"] == 2 and s["emptyWhy"] is None and "holdings" not in s["investors"][0]
     assert si.summary(si.build([], {}, {}, {}))["emptyWhy"].startswith("No company's named-holder details are stored yet")

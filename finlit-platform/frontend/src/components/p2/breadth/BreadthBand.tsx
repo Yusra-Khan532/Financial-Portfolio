@@ -9,6 +9,7 @@ import {
 } from "../../../lib/p2breadth";
 import { Info } from "./Info";
 import "../../../styles/p2-breadth.css";
+import { NewTag } from "../../NewTag";
 
 export const BAND_ID = "p2L-br";
 export const LINK_TEXT = "How this has moved over a year, and by company size ↓";
@@ -30,7 +31,7 @@ export function BreadthBand({ b, open, onToggle, nifty, allStep = "3 All sectors
     <div className="p2-root" data-p2="breadth">
       <div className="p2L-br" id={BAND_ID}>
         <button type="button" className="p2L-brh" aria-expanded={open} aria-controls="p2L-brb" onClick={onToggle}>
-          <span className="p2L-brt">Market breadth</span><span className="p2-new">New</span>
+          <span className="p2L-brt">Market breadth</span><NewTag of="breadth" className="p2-new" />
           <span className="p2L-brs"><b>{line.rising}</b> of counted stocks rising{line.change ? `, ${line.change}` : ""} · <b>{line.above200}</b> above their 200-day average</span>
           <span className="p2L-grow" />
           <span className="p2L-bro">{open ? "Hide" : "Show a year of it"}</span><span className="p2L-cv" aria-hidden="true" />

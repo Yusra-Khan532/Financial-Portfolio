@@ -6,6 +6,7 @@ import { useFeature } from "../../lib/features";
 import { holdMask, readHidden, setHidden, subscribe } from "./mask";
 import "../p1.css";
 import "./hide.css";
+import { NewTag } from "../../components/NewTag";
 
 /** Whether amounts are hidden on this device (false while the p1_hide switch is off for this reader), kept in step across the page's parts and tabs. */
 export function useAmountsHidden(): boolean {
@@ -41,7 +42,7 @@ export function HideAmountsButton({ className = "" }: { className?: string }) {
   if (!on) return null;
   return (<span className="p1-root p1-inline" data-p1="hide">
     <button type="button" className={"p1-btn p1-eye " + className} aria-pressed={hidden} aria-keyshortcuts="Alt+H" title={`${hidden ? "Show" : "Hide"} amounts (Alt+H)`} onClick={() => setHidden(!hidden)}>
-      <Icon name={hidden ? "eyeOff" : "eye"} size={16} /><span>{hidden ? "Show amounts" : "Hide amounts"}</span><span className="p1-new" aria-hidden="true">New</span>
+      <Icon name={hidden ? "eyeOff" : "eye"} size={16} /><span>{hidden ? "Show amounts" : "Hide amounts"}</span><NewTag of="hideAmounts" className="p1-new" quiet />
     </button></span>
   );
 }

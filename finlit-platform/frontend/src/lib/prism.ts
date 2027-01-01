@@ -238,13 +238,12 @@ export function modelWords(text: string): string {
 }
 export function providerWords(raw: string): string {
   const text = modelWords(raw);
-  // task #542 item 9a: "FinEdge's list of similar companies" stays named where the data agreement needs it; the rest is "the data provider" (#726 change 3)
-  const KEEP = "FinEdge's list of similar companies";
-  return text.split(KEEP).map((part) => part
+  // task #660 (27 Dec 2026, D): the provider's name is off every page, its list of similar companies included (task #542 item 9a had kept that one)
+  return text
     .replace(/\b(?:FinEdge|Upstox)'s\b/g, "the data provider's")
     .replace(/\b(?:FinEdge|Upstox) (comparisons?|benchmarks?|ratios?|figures?|data)\b/g, "the data provider's $1")
     .replace(/\b(?:FinEdge|Upstox)\b/g, "the data provider")
-    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider")).join(KEEP);
+    .replace(/(^|[.!?]\s+)the data provider/g, (_m, a: string) => a + "The data provider");
 }
 /** Task #311 (developer file 21, Prism page row 1): "How it works" in plain words, with the member's own daily allowance when the plan has one. */
 export function howPrismWorks(perDay: number | null | undefined): string {

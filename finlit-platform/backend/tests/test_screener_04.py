@@ -15,6 +15,8 @@ from finlit.screener.ready import MODEL, READY
 from test_auth import app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
 from test_integration import ingested, store  # noqa: F401
 
+SIX = ["price", "ret_1d", "market_cap", "pe", "roe", "ret_1y"]
+
 
 def _row(sym, name=None, macro=None, industry=None, band="mixed", **m):
     return {"symbol": sym, "name": name or sym.title(), "sector": macro, "macro_sector": macro, "industry": industry, "band": band, "metrics": json.dumps(m)}
@@ -54,7 +56,7 @@ def test_every_ready_made_screen_uses_real_filters_and_the_groups_follow_the_pla
             assert all(BY_KEY[k].group == "prism" for k in r.rules), r.id
     for r in MODEL.values():                                               # model screens say it in words: no figure, no "or more"
         assert not any(ch.isdigit() for ch in r.says), r.says
-    assert set(STANDARD_COLUMNS) <= set(BY_KEY) and STANDARD_COLUMNS == ["market_cap"]   # task #145: the table opens with the company and its market cap only
+    assert set(STANDARD_COLUMNS) <= set(BY_KEY) and STANDARD_COLUMNS == SIX   # task #660 (27 Dec 2026, B7): six everyday figures, all on Free
 
 
 @pytest.fixture
@@ -80,10 +82,10 @@ async def test_catalog_lists_nse_sectors_and_the_standard_columns_each_plan_may_
     assert visitor_count() == (sum(counts), len(counts))
     said = seo.PUBLIC["screener"].description
     assert f"with {sum(counts)} filters in {len(counts)} groups" in said and len(said) <= 160
-    assert cat["standardColumns"] == ["market_cap"]   # task #145: name and market cap only
+    assert cat["standardColumns"] == SIX   # task #660 (B7): a visitor sees all six
     silver = await signed_in(app, "s04c@example.com", plan="silver")
     scat = (await silver.get("/api/screener/catalog")).json()
-    assert scat["standardColumns"] == ["market_cap"] and scat["bandModel"] is None                           # Silver: the same two
+    assert scat["standardColumns"] == SIX and scat["bandModel"] is None                           # Silver: the same six
     assert not {"prism", "model"} & {g["id"] for g in scat["groups"]}                                          # task #283: no FinLit IQ group on any plan; Prism stays Gold
     assert [(b["key"], b["locked"], "n" in b) for b in scat["bands"]] == [(k, True, False) for k in ("strong", "healthy", "average", "weak", "poor")]   # Prism's words, locked
     assert scat["limits"]["export"] is False                                                                  # no downloads on any plan
@@ -95,7 +97,7 @@ async def test_catalog_lists_nse_sectors_and_the_standard_columns_each_plan_may_
     gold = await signed_in(app, "g04@example.com", plan="gold")
     g = await gold.get("/api/screener/catalog")
     gcat = g.json()
-    assert gcat["standardColumns"] == ["market_cap", "prism_st_score", "prism_lt_score"]   # Gold: market cap, then the two technical views (tasks #145, #141)
+    assert gcat["standardColumns"] == SIX + ["prism_st_score", "prism_lt_score"]   # Gold: the six, then the two technical views (tasks #145, #141)
     by_key = {m["key"]: m["label"] for x in gcat["groups"] for m in x["metrics"]}
     assert by_key["prism_final"] == "Fundamental Prism score" and by_key["prism_st_score"] == "Short-term technical" and by_key["prism_lt_score"] == "Long-term technical"   # task #141 names
     assert "prism_st_score" not in scat["standardColumns"] and "prism_lt_score" not in scat["standardColumns"]   # Silver has no Prism views

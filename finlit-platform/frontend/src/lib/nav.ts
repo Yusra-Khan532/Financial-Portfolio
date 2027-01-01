@@ -143,6 +143,7 @@ export const ALIASES: Record<string, string[]> = {
   "/documents": ["documents", "annual report", "presentation"],
   "/news": ["news sentiments", "company timeline", "timeline", "sentiment", "tone", "announcements", "exchange filings", "corporate announcements"],   // task #752: News sentiments merged here (its words find it)
   "/advanced-score-screener": ["advanced", "prism screener", "advanced screener"],
+  "/eps-calculator": ["pe ratio", "price to earnings", "earnings per share"],   // task #660 (27 Dec 2026, M): "pe ratio" is how people type P/E
   "/query-builder": ["my baskets", "saved queries"],   // founder, 25 Nov 2026: My baskets is on the Query builder page ("baskets" is already in its line)
 };
 export function menuMatch(q: string, it: NavItem, g?: { title: string }): boolean {
@@ -226,8 +227,10 @@ export function headerHere(path: string): { menu: string; to: string } | null {
  *  on every page (mobile-app.css), so there it is none. */
 /*  Task #553: Markets today is the Markets group's first page and the sector pages have their own group; the strip's pages are the same as before. */
 export const MARKETS_TODAY: NavItem = G("markets").items[0];
-export const TAPE_PAGES: NavItem[] = [DASHBOARD, ...G("markets").items, ...G("sectors").items];
-export const showsTape = (path: string) => TAPE_PAGES.some((it) => isHere(path, it));
+/*  Task #660 (27 Dec 2026, C9): "every market page or none". Results, the Concall monitor, IPO and Seasonality are market pages too, so they show it. */
+export const TAPE_PAGES: NavItem[] = [DASHBOARD, ...G("markets").items, ...G("sectors").items, ...G("news").items.filter((x) => x.to !== "/news/journal")];
+const MARKET_PATHS = ["/markets/seasonality"];   // market pages no menu lists
+export const showsTape = (path: string) => TAPE_PAGES.some((it) => isHere(path, it)) || MARKET_PATHS.includes(path);
 
 /** Sibling pages shown as page tabs (ui-tabs) directly under the title: the two sector pages and the three portfolios (the screeners have ScreenerHead). */
 export type Sibling = { to: string; label: string };

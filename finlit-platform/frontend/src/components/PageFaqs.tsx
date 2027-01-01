@@ -10,6 +10,7 @@ import { useUntilFound } from "../lib/untilFound";
 import { faqPoints } from "../lib/faqPoints";
 import { useFaqGroup } from "../lib/p2FaqGroups";
 import { useCompanyAnswers } from "../lib/companyAnswers";
+import { NewTag } from "./NewTag";
 
 /** One answer as points (task #445): its own sentences as a bulleted list across the full width of the box; an answer of one sentence stays one line.
  *  Every Questions box on the site shows its answers through this. */
@@ -157,7 +158,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
         </>}
         <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard" && !coItems.length} only={onReport ? here : undefined} />
         {group && <>
-          <div className="p2-root" data-p2="faq-group"><h3 className="p2-fqh">{group.title}<span className="p2-new">New</span></h3></div>
+          <div className="p2-root" data-p2="faq-group"><h3 className="p2-fqh">{group.title}<NewTag of="compareFigures" className="p2-new" /></h3></div>
           <FaqAccordion faq={{ id: group.id, title: group.title, section: faq.section, routes: [], items: group.items }} bulk={false} />
         </>}
         <footer className="pfq-f"><span>Information only, not investment advice.</span><Link to="/faq">All FAQs</Link></footer>

@@ -1,4 +1,5 @@
 // The "Explore the platform" cards on the landing page (the 8 Nov 2026 landing handover, feature-cards.json). Badge = lowest plan that opens the tool; image = public/landing/tools/<id>.webp.
+import { COMPANIES_TEXT } from "./companyCount";
 export type Badge = "FREE" | "SILVER" | "GOLD" | "PLATINUM";
 export type BucketId = "discover" | "company-360" | "quant-lab" | "track" | "market" | "learn";
 /** `crown` overrides the directory row's crown, which otherwise shows for a paid tool (task #208, the team's choices of 16 Nov): false hides it on a paid tool;
@@ -7,7 +8,7 @@ export interface PlatformCard { id: string; title: string; badge: Badge; link: s
 export interface Bucket { id: BucketId; name: string; line: string; cards: PlatformCard[] }
 export const BUCKETS: Bucket[] = [
   { id: "discover", name: "Discover", line: "Find the stocks and funds worth a closer look.", cards: [
-    { id: "stock-screener", title: "Stock Screener", badge: "SILVER", link: "/screener", what: "Narrow 5,800+ listed companies down to the few that fit your rules.", points: ["190+ filters across valuation, growth, quarterly results, ownership and red flags", "Quick screens and a 3D view of the matches", "Pick your columns, sort, save the screen and download it"], image: "stock-screener-light" },
+    { id: "stock-screener", title: "Stock Screener", badge: "SILVER", link: "/screener", what: `Narrow ${COMPANIES_TEXT} listed companies down to the few that fit your rules.`, points: ["190+ filters across valuation, growth, quarterly results, ownership and red flags", "Quick screens and a 3D view of the matches", "Pick your columns, sort, save the screen and download it"], image: "stock-screener-light" },
     { id: "advanced-score-screener", title: "Advanced Stock Screener", badge: "GOLD", link: "/advanced-score-screener", what: "See the whole market through FinLit Prism, our advanced rating.", points: ["Prism Fundamental score with Growth & Profitability, Valuation, Quality and Safety index", "Short-term and long-term technical views beside each company", "Pre-built screens: highest-rated by size, momentum, emerging tech, sector themes and more"], image: "advanced-score-screener-light" },
     { id: "query-builder", title: "Query Builder", badge: "FREE", link: "/query-builder", what: "Type a rule in plain words and get the companies that match it.", points: ["Write rules like Market cap > 500 AND P/E < 15", "Start from examples: quality compounders, value, high dividend", "Keep a query as a basket and run it again later"], image: "query-builder-light" },
     { id: "mutual-funds", title: "Mutual Funds", badge: "FREE", link: "/funds/screener", what: "Filter every mutual fund by what it costs, holds and returns.", points: ["Type, category, fund house, plan, size, cost and risk filters", "Preset screens such as low-cost large caps or tax savers with a 5-year record", "1, 3 and 5 year returns and the worst fall for every scheme"], image: "mutual-funds-light" },
@@ -73,7 +74,7 @@ export const FIGURE: Record<string, [string, string]> = {
   "company-report": ["20", "sections"], "correlation-charts": ["10", "sections"], "finlit-prism": ["4", "parts + 2 tech views"], "compare-companies": ["2–4", "companies at once"],
   "reverse-valuation": ["4", "answers it solves for"], "profit-revenue-outlook": ["1, 3, 5", "year estimates"], "stress-lab": ["5", "shocks to test"], "alerts": ["5", "alert types"], "compare-funds": ["4", "return periods"],
   "sector-pulse": ["38", "industry and sector groups"], "sector-rotation": ["4", "corners"], "market-events": ["3", "calendars"],
-  "glossary": ["1,200+", "terms"], "discussion-forum": ["5,800+", "company pages"],
+  "glossary": ["1,200+", "terms"], "discussion-forum": [COMPANIES_TEXT, "company pages"],
 };
 
 /** Tools with a tall picture for the Expand view (1200 × 1500, public/landing/expanded). Chart Builder, the Discussion Forum, MF Portfolio, IPO Calendar, EPS Calculator, Stress Lab, Browser Extension and Insights & Blog have none yet: their large view uses the card picture. */
@@ -89,7 +90,7 @@ export const EXPANDED = new Set<string>(["advanced-score-screener", "alerts", "c
  *  - sectors: the 22 sectors of NSE's own classification (backend/finlit_technicals/data/nse_industries.json; a test checks the count). The design said 29;
  *  - indices: 228 market indices plus India VIX in /api/indices on 13 Nov 2026 (the design said 6, the key ones in the top strip). */
 export const STATS: { value: string; label: string; icon: string; source: string }[] = [
-  { value: "5,800+", label: "Listed companies", icon: "notes", source: "Every listed Indian company with a FinLit page (5,839 on 13 Nov 2026)" },
+  { value: COMPANIES_TEXT, label: "Listed companies", icon: "notes", source: "Every listed Indian company the Stock screener covers (5,618 on 1 Jan 2027)" },
   { value: "8,300+", label: "Mutual funds", icon: "coins", source: "Mutual fund plans still publishing a NAV, every plan and option (8,341 on 18 Nov 2026)" },
   { value: "350+", label: "ETFs", icon: "pie", source: "Exchange-traded funds with a FinLit page (359 on 18 Nov 2026)" },
   { value: "22", label: "Sectors", icon: "grid", source: "NSE's sector classification" },

@@ -51,7 +51,7 @@ SITE_NOTE = "FinLit describes companies and funds from their filings and public 
 SECTOR_NOTE = "Describes the group and its companies from their filings and prices; not a recommendation. Information only, not investment advice."
 MF_NOTE = "Describes the fund from AMFI's and the fund house's public data; not a recommendation. Information only, not investment advice."
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
-ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,800+ listed companies "
+ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,600+ listed companies "
                "and 1,700+ mutual funds from their filings, in plain English, free to start.")
 # Task #686 (the AI answers panel, P9, 13 Dec 2026): Google's AI Overview and Gemini warned readers not to confuse FinLit with similarly named
 # companies, and Gemini's answer about FinLit cited another FinLit's About page. The site says once, the same way in the JSON-LD, the About page and

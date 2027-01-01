@@ -43,7 +43,7 @@ const WORDS = /\b(fraud|manipulat\w*|safe|distress zone|red flag|avoid|buy|sell|
 describe("the card (README (a))", () => {
   it("title NEW, the basis line, the line under it, three tiles that are tabs with ⓘ, and the guard", () => {
     const { container } = card(TCS);
-    expect(screen.getByRole("heading", { name: /Three accounting checks/ }).textContent).toBe("Three accounting checksNew");
+    expect(screen.getByRole("heading", { name: /Three accounting checks/ }).textContent).toBe("Three accounting checks");
     expect(container.textContent).toContain("FY26 against FY25 · consolidated");
     expect(container.textContent).toContain("Published formulas from three studies, applied to the reported figures. A score is a prompt to read the accounts, not a verdict on the company.");
     expect(tiles().map((t) => t.textContent)).toEqual(["Piotroski F-score6 of 9checks met", "Beneish M-score−2.36below the study’s line", "Altman Z-score11.86above 2.99"]);
@@ -178,12 +178,12 @@ describe("section 10 (Earnings quality and cash conversion)", () => {
     const { container } = render(wrap(<EarningsCash symbol="TCS" lender={false} />));
     await waitFor(() => expect(screen.getAllByRole("tab").length).toBeGreaterThanOrEqual(4));
     const tablist = screen.getByRole("tablist", { name: "Earnings and cash quality" });
-    expect(within(tablist).getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Profit against cash", "2Collections and stock", "3Is the profit clean?", "4Accounting checksNew"]);
+    expect(within(tablist).getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Profit against cash", "2Collections and stock", "3Is the profit clean?", "4Accounting checks"]);
     expect(within(tablist).getAllByRole("tab")[0].getAttribute("aria-selected")).toBe("true");
     expect([...container.querySelectorAll(".ct-next-k")].map((x) => x.textContent)).toEqual(["Next view · 1 of 4", "Next view · 2 of 4", "Next view · 3 of 4", "Back to the first view · 4 of 4"]);
     expect(container.querySelector(".ctabs-h b")!.textContent).toBe("4 views");
     // the tab's NEW tag is its own .p2-root; the card is inside the fourth panel
-    expect(within(tablist).getAllByRole("tab")[3].querySelector(".p2-root .p2-new")).toBeTruthy();
+    expect(within(tablist).getAllByRole("tab")[3].querySelector(".p2-new")).toBeNull();   // task #660 (C10): its 14 days are over
     const p4 = container.querySelectorAll("[data-ct-panel]")[3];
     expect(p4.getAttribute("data-ct-panel")).toBe("p2-checks");
     expect(p4.querySelector("#p2-acc")).toBeTruthy();

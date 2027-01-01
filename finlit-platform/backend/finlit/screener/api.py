@@ -24,10 +24,10 @@ BASIC_ROWS = 25
 READ_VISITOR, READ_MEMBER = 90, 180
 # The table opens with company, market cap and price only; the website adds a column for each filter the visitor adds (and takes it away with the filter).
 DEFAULT_COLUMNS = ["market_cap", "price"]
-# The Stock screener opens with the company name and the market cap only (task #145, 14 Nov 2026: "only name of company and market cap should be visible";
-# it had opened with nine standard columns, task #64 file 04). Every other column is added from the Columns menu, or appears with a rule the visitor sets.
-# Task #141: Gold also opens with the two Prism technical views, Short-term technical and Long-term technical, beside the market cap.
-STANDARD_COLUMNS = ["market_cap"]
+# Task #660 (27 Dec 2026, B7): the Stock screener opens with the price, its change today, the market cap, P/E, return on equity and the 1-year return, all on
+# the Free plan (from 14 Nov to then it opened with the market cap only, task #145). Every other column is added from the Columns menu, or appears with a rule.
+# Task #141: Gold also opens with the two Prism technical views, Short-term technical and Long-term technical, after them.
+STANDARD_COLUMNS = ["price", "ret_1d", "market_cap", "pe", "roe", "ret_1y"]
 GOLD_TECHNICAL_COLUMNS = ["prism_st_score", "prism_lt_score"]
 PRISM_BANDS = ("strong", "healthy", "average", "weak", "poor")
 # FinLit Prism's words; "mixed" and "watch" (the retired FinLit IQ's) are still read so an older saved screen is not refused as malformed, and match nothing on Prism
@@ -42,7 +42,7 @@ def is_gold(plan: str) -> bool:
 
 
 def standard_columns(plan: str) -> List[str]:
-    """The columns the table opens with: the market cap for every plan, and for Gold the two technical views after it."""
+    """The columns the table opens with: the six everyday figures for every plan, and for Gold the two technical views after it."""
     cols = list(STANDARD_COLUMNS) + (GOLD_TECHNICAL_COLUMNS if is_gold(plan) else [])
     return [k for k in cols if allowed(plan, BY_KEY[k].tier)]
 

@@ -9,6 +9,7 @@ import { apiGet } from "../../lib/api";
 import { MINUS } from "../../lib/format";
 import { InfoButton } from "../../components/InfoButton";
 import "../../styles/p2-checks.css";
+import { NewTag, tagShows } from "../../components/NewTag";
 
 export type FPart = { score: number | null; points: number[] | null; standins: string[]; missing?: string[]; not_reported?: number[] };
 export type MPart = { score: number | null; parts: Record<string, number> | null; standins: string[]; missing?: string[] };
@@ -55,7 +56,7 @@ export function useAccChecks(symbol: string, enabled: boolean): Checks | null {
 }
 
 /** The NEW tag the section's view switch carries on this view's tab. */
-export const NewBadge = () => <span className="p2-root" data-p2="checks-tab"><span className="p2-new">New</span></span>;
+export const NewBadge = () => (tagShows("accountingChecks") ? <span className="p2-root" data-p2="checks-tab"><NewTag of="accountingChecks" className="p2-new" /></span> : null);
 
 function Missing({ lines }: { lines?: string[] }) {
   return <p className="p2-read p2m-top"><b>Not enough figures.</b> {lines && lines.length ? <>The formula needs {lines.length === 1 ? "a line" : "lines"} this company’s statements do not have: {lines.join(", ")}.</> : "A line the formula needs is not reported."}</p>;
@@ -137,7 +138,7 @@ export function AccountingChecks({ c, alone = false }: { c: Checks; alone?: bool
   return (
     <div className="p2-root" data-p2="checks">
       <div className={"p2-acc" + (alone ? " p2m-alone" : "")} id="p2-acc" aria-label="Three accounting checks">
-        <div className="p2-row p2m-head"><h3 className="p2-h3">Three accounting checks<span className="p2-new">New</span></h3><span className="p2-sp" /><span className="p2-sm p2-mut">{fy} against {vs} · {c.basis === "standalone" ? "standalone" : "consolidated"}</span></div>
+        <div className="p2-row p2m-head"><h3 className="p2-h3">Three accounting checks<NewTag of="accountingChecks" className="p2-new" /></h3><span className="p2-sp" /><span className="p2-sm p2-mut">{fy} against {vs} · {c.basis === "standalone" ? "standalone" : "consolidated"}</span></div>
         <p className="p2-sm p2-mut p2m-lead">Published formulas from three studies, applied to the reported figures. A score is a prompt to read the accounts, not a verdict on the company.<NoteDot>{GUARD}</NoteDot></p>
         <div className="p2-acct" role="tablist" aria-label="Three accounting checks" ref={tabsRef}>
           {tiles.map((t) => (

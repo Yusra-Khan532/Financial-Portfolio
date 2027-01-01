@@ -12,7 +12,7 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (t: string) => ({ basic: 0, s
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: PLAN === "basic" ? null : { id: "u", email: "m@example.com", plan: PLAN } }) }));
 vi.mock("../components/PageHeader", () => ({ PageHeader: ({ title, description, plan, eyebrow }: { title: string; description?: React.ReactNode; plan?: string; eyebrow?: React.ReactNode }) => <header data-plan={plan}><div>{eyebrow}</div><h1>{title}</h1><div>{description}</div></header> }));
 
-const META = { asOf: "Sep 2026", fetchedFrom: "2026-11-05", fetchedTo: "2026-11-21", pricesAt: "2026-11-20T10:00:00Z", source: "Each company's shareholding filing, via FinEdge.", disclaimer: "Information only, not investment advice.", noteNames: "n", rule: "r" };
+const META = { asOf: "Sep 2026", fetchedFrom: "2026-11-05", fetchedTo: "2026-11-21", pricesAt: "2026-11-20T10:00:00Z", source: "Each company's shareholding filing, through FinLit's data provider.", disclaimer: "Information only, not investment advice.", noteNames: "n", rule: "r" };
 const P = (label: string | null, score: number | null) => ({ label, score });
 const card = (key: string, name: string, o: object = {}) => ({ key, name, names: [{ key, name, kind: "person", companies: 2 }], groupedNames: 1, companies: 2, valueCr: 100, moves: { new: 1, added: 0, reduced: 1, exited: 0 }, movesTotal: 2,
   namedStakes1y: { pct: 10.5, coverPct: 100, why: null }, sameSizeMarketPct: -3.2, sizes: [], sectors: [], top: [{ symbol: "AAA", name: "Aaa Ltd", weightPct: 60 }], ...o });

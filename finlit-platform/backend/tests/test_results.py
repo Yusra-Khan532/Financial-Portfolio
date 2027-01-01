@@ -13,6 +13,12 @@ D = date
 
 
 # ---------------------------------------------------------------- quarters
+def test_visitors_read_companies_with_figures_first_task660():
+    """Task #660 (27 Dec 2026, B8): rows of dashes never open the list; each part keeps its order."""
+    rows = [{"symbol": "DUE", "hasNumbers": False}, {"symbol": "B", "hasNumbers": True}, {"symbol": "WAIT", "hasNumbers": False}, {"symbol": "A", "hasNumbers": True}]
+    assert [r["symbol"] for r in R.figures_first(rows)] == ["B", "A", "DUE", "WAIT"]
+
+
 def test_quarter_of_a_date_and_labels():
     assert R.quarter_end_before(D(2026, 10, 1)) == D(2026, 9, 30) and R.quarter_end_before(D(2026, 9, 30)) == D(2026, 6, 30)
     assert R.quarter_end_before(D(2027, 1, 3)) == D(2026, 12, 31) and R.quarter_end_before(D(2026, 5, 20)) == D(2026, 3, 31)
@@ -120,7 +126,7 @@ def test_sorting_filtering_and_summary():
     assert s["medianRevenueYoY"] == 50.0 and s["medianProfitYoY"] == 100.0 and s["profitUpShare"] == pytest.approx(66.7) and s["flagged"] == 3
     assert R.summarize([], TODAY)["medianProfitYoY"] is None
     locked = R.strip_figures(rows[0])
-    assert locked["revenue"] is None and locked["netProfit"] is None and locked["gap"] is None and not locked["flagged"] and locked["locked"] and locked["date"] == "2026-10-14" and locked["name"]
+    assert locked["revenue"] == rows[0]["revenue"] and locked["revenueYoY"] is None and locked["netProfit"] is None and locked["gap"] is None and not locked["flagged"] and locked["locked"] and locked["date"] == "2026-10-14" and locked["name"]
 
 
 # ---------------------------------------------------------------- the endpoint, against Postgres
@@ -168,15 +174,19 @@ async def test_endpoint_awaiting_and_plan_gate(app, seeded):  # noqa: F811
         assert body["locked"] and body["plan"] == "basic" and body["quarter"]["key"] == q and q in [x["key"] for x in body["quarters"]]
         rows = {x["symbol"]: x for x in body["rows"]}
         assert {"RELIANCE", "LATEX", "OLDX", "NOSCORE"} <= set(rows) and rows["RELIANCE"]["name"]
-        for x in body["rows"]:   # Basic: dates and names only, every figure withheld
-            assert all(x[k] is None for k in R.FIGURES) and x["flagged"] is False
+        for x in body["rows"]:   # Basic: dates, names and the revenue (task #660, B8); every other figure withheld
+            assert all(x[k] is None for k in R.FIGURES if k != "revenue") and x["flagged"] is False
         assert rows["RELIANCE"]["locked"] and not rows["NOSCORE"]["locked"] and body["summary"]["medianProfitYoY"] is None and body["summary"]["companies"] >= 4
         assert (await anon.get(f"/api/results/quarter?quarter={q}&sort=profitYoY")).status_code == 403     # no reading figures through the sort order
         assert (await anon.get(f"/api/results/quarter?quarter={q}&flagged=true")).status_code == 403
         assert (await anon.get(f"/api/results/quarter/export?quarter={q}")).status_code == 403
         assert (await anon.get(f"/api/results/quarter?quarter={q}&scope=watchlist")).status_code == 401
         assert (await anon.get("/api/results/quarter?quarter=2026-07")).status_code == 400 and (await anon.get("/api/results/quarter?quarter=2026-09&sort=bogus")).status_code == 400
-        assert [x["date"] for x in body["rows"]] == sorted((x["date"] for x in body["rows"]), reverse=True)
+        assert rows["RELIANCE"]["revenue"] is not None and rows["RELIANCE"]["revenueYoY"] is None
+        for part in (True, False):   # the companies with figures first, newest first in each part (task #660, B8)
+            days = [x["date"] for x in body["rows"] if x["hasNumbers"] is part]
+            assert days == sorted(days, reverse=True)
+        assert [x["hasNumbers"] for x in body["rows"]] == sorted((x["hasNumbers"] for x in body["rows"]), reverse=True)
     silver = await signed_in(app, "res-silver@example.com", plan="silver")
     body = (await silver.get(f"/api/results/quarter?quarter={q}")).json()
     rows = {x["symbol"]: x for x in body["rows"]}
@@ -327,7 +337,7 @@ async def test_endpoint_date_filter_deep_link_and_errors(app, seeded):  # noqa: 
     assert {x["symbol"] for x in exp["rows"]} >= {"RELIANCE"} and all(x["date"] == when.isoformat() for x in exp["rows"])
     async with new_client(app) as anon:                                                                     # Basic keeps dates and names, no figures, also through a date link
         b = (await anon.get(f"/api/results/quarter?date={when.isoformat()}")).json()
-        assert b["rows"] and all(x[k] is None for x in b["rows"] for k in R.FIGURES)
+        assert b["rows"] and all(x[k] is None for x in b["rows"] for k in R.FIGURES if k != "revenue")
     full = {x["symbol"]: x for x in (await silver.get(f"/api/results/quarter?quarter={q}")).json()["rows"]}
     assert "opYoY" in full["RELIANCE"] and (full["RELIANCE"]["opYoY"] is not None or full["RELIANCE"]["opYoYWhy"])
 

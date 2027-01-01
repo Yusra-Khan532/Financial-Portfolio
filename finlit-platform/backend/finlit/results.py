@@ -776,10 +776,20 @@ def summarize(rows: List[dict], today: date) -> Dict[str, Any]:
             "verdicts": verdict_counts(withnum), "beatShare": share([r["verdict"] for r in withnum if r.get("verdict")], lambda v: v in ("Strong", "Good"))}
 
 
+OPEN_FIGURES = ("revenue",)   # task #660 (27 Dec 2026, B8): the one figure every visitor and Free member sees; every other stays with the paid plans
+
+
+def figures_first(rows: List[dict]) -> List[dict]:
+    """Task #660 (27 Dec 2026, B8): visitors and Free members opened the list on rows of dashes (figures not out yet, meetings still due). The companies
+    whose figures are in come first, each part in the order it already had."""
+    return [r for r in rows if r["hasNumbers"]] + [r for r in rows if not r["hasNumbers"]]
+
+
 def strip_figures(r: dict) -> dict:
     out = dict(r)
     for k in FIGURES + PRICE_FIELDS:
-        out[k] = None
+        if k not in OPEN_FIGURES:
+            out[k] = None
     out["flagged"] = out["loss"] = False
     out["locked"] = r["hasNumbers"]
     return out
@@ -1247,6 +1257,8 @@ async def quarter_results(request: Request, quarter: str = Query("", max_length=
     gsum, psum = sums or (None, None)
     silver = has(plan, "silver")
     rows, vcounts = by_verdict(rows, verdict, silver)
+    if not silver and sort == "date" and dir == "desc":
+        rows = figures_first(rows)
     if entry is None:
         return _dump({"plan": plan, "locked": not silver, "today": today.isoformat(), "quarter": None, "quarters": quarters, "rows": [], "total": 0, "offset": 0, "limit": limit,
                       "summary": summarize([], today), "totals": summarize([], today), "days": [], "facets": {"sectors": [], "indices": []}, "dates": dates,

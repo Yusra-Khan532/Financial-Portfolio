@@ -37,12 +37,17 @@ export function wordsMatch(toks: readonly string[], text: string): boolean {
   return toks.every((t) => w.some((x) => x.startsWith(t)));
 }
 
-export type Query = { raw: string; q: string; toks: string[]; core: string[]; intent: { etf: boolean; fund: boolean }; fundWord: string | null };
+/** The words around a question: "what is pe ratio", "meaning of roe", "how to calculate xirr?" ask for "pe ratio", "roe", "xirr" (task #660, 27 Dec 2026, M).
+ *  Only a whole question phrase at the start, or "meaning" at the end, is left out: a company whose name starts with one of these words is still found. */
+const ASKS = /^(?:(?:what|whats|how|why|explain|define)(?: (?:is|are|does|do|to|s))?(?: (?:calculate|find|work out))?(?: (?:a|an|the))?|(?:meaning|definition) of(?: (?:a|an|the))?) (?=\S)/, MEANS = / (?:mean|means|meaning|definition)$/;
+export const asked = (q: string): string | null => { const t = q.replace(ASKS, "").replace(MEANS, ""); return t !== q && t ? t : null; };
+
+export type Query = { raw: string; q: string; toks: string[]; core: string[]; intent: { etf: boolean; fund: boolean }; fundWord: string | null; /** what a question asks about ("what is pe ratio": "pe ratio") */ term?: string | null };
 export function parseQuery(raw: string): Query {
-  const q = norm(withoutLtd(raw));   // task #660 (M14): the names have no Ltd, so one typed is left out ("reliance industries ltd")
+  const typed = norm(withoutLtd(raw)), term = asked(typed), q = term ?? typed;   // task #660 (M14): the names have no Ltd, so one typed is left out ("reliance industries ltd")
   const toks = q.split(" ").filter(Boolean);
   const core = toks.filter((t) => !ETF_WORDS.has(t) && !FUND_WORDS.has(t) && !STOP.has(t));
-  return { raw, q, toks, core, intent: { etf: toks.some((t) => ETF_WORDS.has(t)), fund: toks.some((t) => FUND_WORDS.has(t)) }, fundWord: toks.find((t) => FUND_WORDS.has(t)) ?? null };
+  return { raw, q, toks, core, intent: { etf: toks.some((t) => ETF_WORDS.has(t)), fund: toks.some((t) => FUND_WORDS.has(t)) }, fundWord: toks.find((t) => FUND_WORDS.has(t)) ?? null, term };
 }
 
 /* ---------------------------------------------------------------- the entries */
@@ -175,6 +180,10 @@ export function scoreText(text: string, toks: readonly string[], base = 400): nu
 
 /* ---------------------------------------------------------------- the search */
 
+/** A question ("what is pe ratio") is answered by the Glossary: one row that opens it on those words (task #660, 27 Dec 2026, M). */
+export const glossaryRow = (term: string): PageE => ({
+  k: "page", id: "p:/glossary?q=" + term, name: `“${term}” in the Glossary`, area: "Learn", path: `/glossary?q=${encodeURIComponent(term)}`, desc: "What it means, why it matters and its formula", gold: false, _n: norm(term),
+});
 export type Scored<T> = { o: T; s: number };
 export type Browse = { type: "industry" | "sector"; name: string; n: number };
 export type Result = {
@@ -213,7 +222,12 @@ export function runSearch(L: Lists, raw: string): Result {
     return { o, s: b ? b + (o.turn || 0) / 100 : 0 };
   }).filter((x) => x.s > 0).sort(byScore);
   const lT = core.length ? core : toks;
-  R.learn = [...L.pages.map((o) => ({ o: o as LearnE, s: scoreText(o._n, lT, 430) })), ...L.docs.map((o) => ({ o: o as LearnE, s: scoreText(o._n, lT, 380) || 200 }))].filter((x) => x.s > 0).sort(byScore);
+  // the page that holds every word typed comes before one that holds only the words left after "sip", "fund", "price"...: "sip calculator" opens the
+  // SIP calculator, not another calculator (task #660, 27 Dec 2026, M)
+  const whole = (n: string, name: string) => (toks.length > lT.length && wordsMatch(toks, n) ? (wordsMatch(toks, norm(name)) ? 200 : 100) : 0);
+  R.learn = [...L.pages.map((o) => ({ o: o as LearnE, s: scoreText(o._n, lT, 430) && scoreText(o._n, lT, 430) + whole(o._n, o.name) })),
+    ...L.docs.map((o) => ({ o: o as LearnE, s: (scoreText(o._n, lT, 380) || 200) + whole(o._n, o.name) })),
+    ...(query.term ? [{ o: glossaryRow(query.term) as LearnE, s: 1200 }] : [])].filter((x) => x.s > 0).sort(byScore);
   R.news = L.news.map((o) => ({ o, s: scoreText(o._n, lT, 300) || 150 })).sort(byScore);
   // an ETF or fund query does not put unrelated companies first
   if (intent.etf) R.stock.forEach((x) => { x.s -= 400; });
