@@ -115,3 +115,32 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 | S2 | The first request of the day worked out the whole answer (BANKBEES 5.7 s) | The last answer is served at once and refreshed behind it. The Global Desk's two are closed to members, so they stay for its own task | test_last_answer_660 |
 
 Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (needs the server's log; the check itself answers in 0.4 to 0.6 s); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).
+
+# The lists of 27 December 2026 (notes 7309 and 7518)
+
+Every point was first looked at on the live site on 1 January 2027 (1366 x 768 and a 390 px phone). "Browser" means: this branch's build opened with the live site's own data, read only; a signed-in view uses a stand-in for the account's answer.
+
+| Point | Cause | Change | Proof |
+|---|---|---|---|
+| A2 | The fund report's reset gave its headings the body font | Source Serif for the name and section titles | list660q.test; browser |
+| A4 | A signed-in member saw the door to the dashboard and the visitor's start button | On a phone only the door stays for a member | list660q.test |
+| A6 | The Glossary drew the letters twice | One letter bar | Glossary tests; browser |
+| A9 | India VIX had its note on one page only | One sentence (VIX_NOTE) on Markets today and both Dashboard places | list660q.test |
+| B5 | The announcement's text had the narrowest column, and long names ran over the next one | Fixed widths, the text has the widest; names and categories wrap | Browser as Gold, 1366 and 390 px: 537 px for the text |
+| B7 | The Stock screener opened with one figure, and matches of "Search filters" stood about 800 px lower | Price, 1-day change, market cap, P/E, ROE and 1-year return; matches stand right under the box; the table fits 1366 px | test_screener_04; browser: 914 of 914 px |
+| B8 | Results mixed companies without figures among the others and closed every figure | Companies with figures first, newest first; revenue open to everyone | test_results; browser |
+| B9 | "This list is full: 0 stocks on Free" | "Watchlists come with Equity Portfolio", in the box and in the empty list | list660q.test; browser |
+| C5 | "cr", "crore" and "Cr" beside figures | "Cr" beside every figure, articles included. Sentences that name the unit keep "₹ crore" | list660q.test reads every file; no hyphen stands for a minus on the four pages named |
+| C7 | Five counts from five places; A to Z and the Dashboard also counted names that no longer trade | The screener's count everywhere; the words "5,600+" come from lib/companyCount.js. Results and Superinvestors count something else and now say what | list660q.test, headFigures660.test |
+| C9 | The price strip knew ten pages by name | The whole Markets and Results group, except the News Journal (a reading page) | list660q.test; browser: Results, Seasonality |
+| C10 | "New" was written by hand, with no end date | One NewTag with the day each feature came; it goes after 14 days | list660q.test |
+| C11 | Not seen again: Compare draws Prism numbers whole | None | Code and a visitor's view; a Gold member's view is still to be seen |
+| D | FinEdge's name on public pages | "the data provider". Admin pages keep the name | list660q.test, test_superinvestors |
+| L | With All pages open at 1366 px a headline had 54 px, and Discover's tabs touched | The reader stands below the list, an empty Tone column goes, tabs are as wide as their words | Browser: 500 px; no tab touches the next |
+| M | The search waited for the news search (10.5 s on "infosis"), and a question's words were searched as a name | Each group shows as it arrives; question words are left out; a calculator asked for by name comes first | searchPanel750.test |
+
+In other branches of #660 or other tasks: A3 (#930), A5 and C1 (F3), B4 (O2), B6 and B11 (#751), C6 (O11), C8 (G7), 7518 A (O1), F (O3), G (O6), I (O4), J (O5), K (#752), N (O8).
+Kept as they are, as the list says: A7, A8, A10. C2 was taken off the list by note 7518.
+Preview made, waits for the owner: B2 (one lock), B10 (chart builder).
+Waits for the owner or the lawyer: B1, B3, H, C12. C3 and C4 after #929, C13 after #930 and #937 are live.
+C14 and E: the signed-in and real-device checks, after the release.
