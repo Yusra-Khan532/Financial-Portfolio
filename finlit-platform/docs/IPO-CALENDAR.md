@@ -56,3 +56,4 @@ opened) → Listed → the as-of line.
 * An issue InvestorGain does not show as listed (Sobo Films Holdings) is marked listed by `ipo-prices` when the exchange's own file for its planned listing day has its code (NSE symbol, BSE code or
   ISIN, never the name) with an opening price. Looked for from the day after, once a day, for 30 days. Not in the file: nothing is claimed.
   First listings only: follow-on offers, InvITs and REITs are left out, and so is a code that is in the files of the three trading days before, or a symbol we held prices for. The report names the exchange beside the listing day.
+* A price file counts only when its own rows are of the day asked for (`ipobhav.file_day`): on a weekday holiday NSE answers with the previous trading day's file under the holiday's name.

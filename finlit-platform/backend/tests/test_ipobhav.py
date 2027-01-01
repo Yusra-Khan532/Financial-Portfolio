@@ -84,11 +84,11 @@ async def test_job_reads_each_listing_date_once_and_the_latest_close(app):  # no
         if "EQ_ISINCODE_150321" in u:
             return httpx.Response(200, content=old_zip(BSE_OLD), headers={"content-type": "application/zip"})
         if "BhavCopy_BSE_CM_0_0_0_20261119" in u:                            # a quiet share last traded on 19 Nov
-            return httpx.Response(200, text=BSE_NEW.replace("545010", "999999").replace("WISCON", "QUIET"), headers={"content-type": "text/csv"})
+            return httpx.Response(200, text=BSE_NEW.replace("545010", "999999").replace("WISCON", "QUIET").replace("2026-11-03", "2026-11-19"), headers={"content-type": "text/csv"})
         if "sec_bhavdata_full_20112026" in u:
-            return httpx.Response(200, text=NSE.replace("268.80", "231.00"), headers={"content-type": "text/csv"})
+            return httpx.Response(200, text=NSE.replace("268.80", "231.00").replace("03-Nov", "20-Nov"), headers={"content-type": "text/csv"})
         if "20261120" in u:
-            return httpx.Response(200, text=BSE_NEW.replace("203.55", "180.00"), headers={"content-type": "text/csv"})
+            return httpx.Response(200, text=BSE_NEW.replace("203.55", "180.00").replace("2026-11-03", "2026-11-20"), headers={"content-type": "text/csv"})
         return httpx.Response(404, text="<!DOCTYPE html>", headers={"content-type": "text/html"})
 
     rows = [(1, "BLSPOLY", "545011", "2026-11-03"), (2, None, "545010", "2026-11-03"), (3, None, "543270", "2021-03-15"), (4, "GONE", None, "2026-11-03")]
@@ -123,3 +123,66 @@ async def test_job_reads_each_listing_date_once_and_the_latest_close(app):  # no
             r6 = await conn.fetchrow("SELECT last_px, last_px_date FROM ipo_gmp WHERE ig_id = 6")
             assert (float(r6["last_px"]), r6["last_px_date"]) == (203.55, date(2026, 11, 19))
             assert await conn.fetchval("SELECT bse_ticker FROM ipo_gmp WHERE ig_id = 2") == "WISCON"       # BSE's ticker kept for Yahoo
+
+
+# ------------------------------------------------------------------------------------------------ a holiday's file is the day before's (28 Dec 2026)
+def test_the_day_is_read_from_the_rows_not_the_name():
+    assert ipobhav.file_day(NSE) == date(2026, 11, 3) == ipobhav.file_day(BSE_NEW) and ipobhav.file_day(BSE_OLD) == date(2021, 3, 15)
+    assert ipobhav.file_day("SYMBOL, SERIES\nX, EQ\n") is None and ipobhav.file_day("") is None and ipobhav.file_day("<html></html>") is None
+
+
+@pytest.mark.integration
+async def test_on_christmas_the_latest_close_keeps_its_own_day(app):  # noqa: F811
+    """25 Dec 2026: NSE's file named 25122026 holds the rows of 24 Dec, BSE's address answers a web page. The latest close is of 24 Dec."""
+    import httpx
+    day24 = NSE.replace("03-Nov-2026", "24-Dec-2026")
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        u = str(req.url)
+        if "full_25122026" in u or "full_24122026" in u:
+            return httpx.Response(200, text=day24, headers={"content-type": "text/csv"})
+        if "CM_0_0_0_20261224" in u:
+            return httpx.Response(200, text=BSE_NEW.replace("2026-11-03", "2026-12-24"), headers={"content-type": "text/csv"})
+        return httpx.Response(200, text="<!DOCTYPE html>", headers={"content-type": "text/html"})
+
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ipo_gmp")
+        for i, n, b in ((1, "BLSPOLY", None), (2, None, "545010")):
+            await conn.execute("INSERT INTO ipo_gmp (ig_id, url, name, nse, bse, board, issue_price, listed, listing_date, day1_close) VALUES ($1, 'u', 'X', $2, $3, 'mainboard', 100, true, "
+                               "'2026-11-03', 200)", i, n, b)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+        out = await ipobhav.refresh(app.state.store, pause_s=0, http=http, today=date(2026, 12, 25), ca_limit=0)
+    assert out["latestDate"] == "2026-12-24" and out["latest"] == 2
+    async with app.state.store.pool.acquire() as conn:
+        assert {r["last_px_date"] for r in await conn.fetch("SELECT last_px_date FROM ipo_gmp")} == {date(2026, 12, 24)}
+
+
+@pytest.mark.integration
+async def test_the_stored_holiday_dates_are_set_right_and_can_be_put_back(app):  # noqa: F811
+    from pathlib import Path
+    sql = (Path(ipobhav.__file__).parent / "migrations" / "360_ipo_last_close_holiday.sql").read_text()
+    undo = next(line for line in sql.splitlines() if line.startswith("--   UPDATE ipo_gmp g"))[2:]           # the way back, exactly as the file says it
+    changed = {1: ("2026-12-25", "2026-12-24"), 2: ("2026-11-24", "2026-11-23")}
+    stays = {3: ("2026-12-24", "NSE", 10), 4: ("2026-12-23", "NSE", 10), 5: ("2026-11-25", "NSE", 10), 6: ("2026-12-26", "NSE", 10), 7: ("2025-12-25", "NSE", 10),
+             8: ("2026-12-25", "BSE", 10), 9: ("2026-12-25", None, None)}                        # any other day, another exchange, a row with no close
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ipo_gmp")
+        await conn.execute("DELETE FROM ipo_last_close_day_360")
+        for i, (d, src, px) in {**{i: (old, "NSE", 10) for i, (old, _) in changed.items()}, **stays}.items():
+            await conn.execute("INSERT INTO ipo_gmp (ig_id, url, name, board, issue_price, listed, last_px, last_px_date, last_px_src) VALUES ($1, 'u', 'X', 'sme', 100, true, $2, $3, $4)",
+                               i, px, date.fromisoformat(d), src)
+
+        async def rows():
+            return {r["ig_id"]: dict(r) for r in await conn.fetch("SELECT * FROM ipo_gmp")}
+        before = await rows()
+        for _ in range(2):                                                          # run twice: the same
+            await conn.execute(sql)
+            now = await rows()
+            assert {i: now[i]["last_px_date"].isoformat() for i in changed} == {i: new for i, (_, new) in changed.items()}
+            assert all(now[i] == before[i] for i in stays)
+            assert all({**now[i], "last_px_date": None} == {**before[i], "last_px_date": None} for i in changed)      # nothing but the day
+            kept = {r["ig_id"]: r["old_date"].isoformat() for r in await conn.fetch("SELECT * FROM ipo_last_close_day_360")}
+            assert kept == {i: old for i, (old, _) in changed.items()}
+        await conn.execute("UPDATE ipo_gmp SET last_px_date = '2026-12-28' WHERE ig_id = 2")      # a newer close since
+        await conn.execute(undo)
+        assert {i: r["last_px_date"].isoformat() for i, r in (await rows()).items() if i in changed} == {1: "2026-12-25", 2: "2026-12-28"}

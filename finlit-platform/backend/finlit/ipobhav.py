@@ -21,7 +21,7 @@ import io
 import logging
 import time
 import zipfile
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 log = logging.getLogger("finlit.ipobhav")
@@ -42,6 +42,22 @@ def _f(v: Any) -> Optional[float]:
     except (TypeError, ValueError):
         return None
     return x if x > 0 else None
+
+
+def file_day(text: str) -> Optional[date]:
+    """The trading day the file's own rows are of (NSE DATE1 "24-Dec-2026", BSE TradDt "2026-12-24", BSE's old TRADING_DATE "15-Mar-21"), from its first
+    row that has one; None when no row says."""
+    rd = csv.reader(io.StringIO(text))
+    head = [h.strip().upper() for h in next(rd, [])]
+    i = next((head.index(h) for h in ("DATE1", "TRADDT", "TRADING_DATE") if h in head), None)
+    for r in rd:
+        v = r[i].strip() if i is not None and i < len(r) else ""
+        for form in ("%d-%b-%Y", "%Y-%m-%d", "%d-%b-%y"):
+            try:
+                return datetime.strptime(v, form).date()
+            except ValueError:
+                pass
+    return None
 
 
 def nse_rows(text: str) -> Dict[str, Ohlc]:
@@ -111,7 +127,9 @@ def pick(row: Dict[str, Any], nse: Optional[Dict[str, Ohlc]], bse: Optional[Dict
 
 
 class Files:
-    """The day's files, fetched once each and kept for the run. None when the exchange has no file for that day (a holiday) or will not answer."""
+    """The day's files, fetched once each and kept for the run. None when the exchange has no file for that day (a holiday) or will not answer. On a
+    weekday holiday NSE answers with the previous trading day's file under the holiday's name (25 Dec 2026: rows of 24-Dec-2026), so a file counts only
+    when its rows are of the day asked for; another day's file is "no file for that day", never a failure."""
 
     def __init__(self, http, pause_s: float):
         self.http, self.pause_s = http, pause_s
@@ -133,10 +151,18 @@ class Files:
             return None
         return r.content
 
+    @staticmethod
+    def _of(text: str, d: date, exch: str) -> bool:
+        day = file_day(text)
+        if day != d:
+            log.info("%s's file for %s holds %s: no file for that day", exch, d, day or "no dated row")
+        return day == d
+
     async def nse_day(self, d: date) -> Optional[Dict[str, Ohlc]]:
         if d not in self.nse:
             b = await self._get(NSE_FILE.format(d=d))
-            self.nse[d] = nse_rows(b.decode("utf-8", "ignore")) if b else None
+            text = b.decode("utf-8", "ignore") if b else ""
+            self.nse[d] = nse_rows(text) if b and self._of(text, d, "NSE") else None
         return self.nse[d]
 
     async def bse_day(self, d: date) -> Optional[Dict[str, Ohlc]]:
@@ -144,13 +170,16 @@ class Files:
             if d >= BSE_NEW_FROM:
                 b = await self._get(BSE_NEW.format(d=d))
                 text = b.decode("utf-8", "ignore") if b else ""
-                self.bse[d] = bse_rows(text) if b else None
-                if b:
+                ok = bool(b) and self._of(text, d, "BSE")
+                self.bse[d] = bse_rows(text) if ok else None
+                if ok:
                     self.tickers.update(bse_tickers(text))
             else:
                 b = await self._get(BSE_OLD.format(d=d))
                 try:
-                    self.bse[d] = bse_rows(bse_old_text(b)) if b else None
+                    text = bse_old_text(b) if b else ""
+                    # the old format has carried its day only in later years: a file without one is taken by its name, as before
+                    self.bse[d] = bse_rows(text) if b and (file_day(text) is None or self._of(text, d, "BSE")) else None
                 except Exception:
                     self.bse[d] = None
         return self.bse[d]
