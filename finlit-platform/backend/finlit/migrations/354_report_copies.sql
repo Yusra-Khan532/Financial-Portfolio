@@ -7,7 +7,7 @@
 CREATE TABLE IF NOT EXISTS report_copies (
     user_id    uuid        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     month      date        NOT NULL,            -- the 1st of the month it is about
-    as_of      jsonb       NOT NULL,            -- {"shares": "2026-12-31", "etfs": ..., "funds": ..., "files": ...}
+    as_of      jsonb       NOT NULL,            -- {"shares": "2026-12-31", "etfs": ..., "funds": ..., "files": ..., "views": {"all" | "eq" | "fd": the day of that view}}
     plan       text        NOT NULL,            -- the plan on that day
     scores     jsonb       NOT NULL,            -- {"scores": {name: score}, "rows": {symbol or scheme code: score}}, for the change marks
     body       bytea       NOT NULL,            -- {"views": {"all" | "eq" | "fd": answer}}, gzip
