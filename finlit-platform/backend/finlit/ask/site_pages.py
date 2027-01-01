@@ -283,7 +283,7 @@ NOT_READ: Dict[str, str] = {
     "ipo/year/:year": "one year's IPOs by name and date (task #921): a list of links to the IPO pages, which the IPO tools read",
     "funds/house/:slug": "one fund house's funds by name (task #921): a list of links to the fund pages, which the fund tools read",
     "research/data|research/data/:slug": "FinLit's monthly data stories (task #787): a table worked out once a month from the stored company figures FinLit AI already reads through the screener; the page, its CSV and its Markdown copy carry the story itself",
-    "login|forgot-password|reset-password|verify-email|unsubscribe|account|account/:tab|admin|admin/login|admin/feedback|console": "the member's account or the team's console",
+    "login|forgot-password|reset-password|verify-email|unsubscribe|account|account/:tab|admin|admin/login|admin/feedback|admin/alerts-news|admin/community|console": "the member's account or the team's console",
     "plans|faq|services|about|contact|feedback|why-we-exist|mcp|browser-extension|legal/:doc|status|leadership-label|tools|premium|my-investments|research|calculators|methodology":
         "the site's own information and menu pages (Research is the menu of research tools; Calculators and Methodology, task #665, list the calculators and the method pages), no market data of their own",
     "editorial-policy|corrections|data-sources": "the trust pages (task #679): how FinLit makes, checks and corrects what it publishes and where its figures come from, fixed text with no market data of their own",
@@ -292,7 +292,7 @@ NOT_READ: Dict[str, str] = {
         "learning pages: lookup_glossary and get_insights_and_blogs read them (learn/paths, task #786: ordered lists of glossary terms)",
     "forum/*": "members' forum posts: their own words, not FinLit's data",
     "filing/:id/:page": "one page of a kept filing, opened from an answer's figure (task #840, D7): search_documents reads the same pages",
-    "alerts|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",
+    "alerts|alerts/sent|watchlist|holdings|mf-portfolio|etf-portfolio|portfolio": "the member's own lists: get_my_portfolio, get_my_funds and get_my_watchlists read them",
     "my-investments/report": "My investments report (task #957): the member's own holdings in one report, worked out by code from the lists, scores, prices and filings that get_my_portfolio, get_my_funds and the company tools already read",
     "brief": "the member's own morning brief (task #831, D10): built from their holdings and watchlists, which get_my_portfolio and get_my_watchlists read; its filings, results and policy lines are read by get_news_and_filings and get_india_economy",
     "research-reports": "the member's own requested research reports (task #804): built by code from the company pages and FinLit Learn documents that get_company_card, get_company_section, get_financials and search_documents already read; a report itself is the member's own",
