@@ -48,7 +48,7 @@
 .flh a { color: inherit; text-decoration: none; }
 .flh .flh-b, .flh-pm .flh-b, .flh-bb .flh-b { font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; margin: 0; }
 .flh .flh-ar:hover { background: var(--hover); }
-.flh :is(.flh-tile, .flh-mb, .flh-pill-btn, .flh-ai.is-phone):hover { background: none !important; }
+.flh :is(.flh-tile, .flh-mb:not(.is-here, .is-open), .flh-pill-btn, .flh-ai.is-phone):hover { background: none !important; }
 .flh :is(.flh-tile, .flh-pill-btn, .flh-search, .flh-ai):is(:hover, :active, [aria-expanded="true"]):not(:focus-visible) { box-shadow: none !important; }   /* the site-wide hover tint draws a box behind an icon */
 .flh :focus-visible, .flh-pm :focus-visible, .flh-bb :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
 
@@ -310,7 +310,8 @@ html:has(.flh-dim.is-on, .wod-panel, .flh-amenu, .flh .nt-p) .pf-tab { visibilit
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flh .flh-chev, .flh .flh-dim,   .flh .flh-host, .flh .flh-pnl, .flh .flh-amenu, .flh-pm { animation: none; }
+  .flh .flh-chev, .flh .flh-dim, .flh .flh-host.is-moving, .flh-pms .flh-chev, .flh-pm .flh-sw, .flh-pm .flh-sw::after { transition: none; }
+  .flh .flh-host, .flh .flh-pnl, .flh .flh-amenu, .flh-pm { animation: none; }
 }
 @media print { .flh, .flh-bb, .flh-pm { display: none !important; } }
 
