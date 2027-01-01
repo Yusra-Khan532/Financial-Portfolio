@@ -7,7 +7,7 @@ import type { Changes } from "../lib/whatChanged";
 import { themeView } from "../portfolio/pack/EqThemes";
 import type { PageResponse } from "../portfolio/types";
 import type { ScoreAnswer } from "../portfolio/useScore";
-import { newsOf, NOT_PLACED, SIZE_OF, filings, nr, stateOf, tidy, whole, worst, type Answer, type Names, type State } from "./shared";
+import { newsOf, pressOf, NOT_PLACED, SIZE_OF, filings, nr, stateOf, tidy, whole, worst, type Answer, type Names, type Press, type State } from "./shared";
 import type { Has, Against, Co, Industry, NewsItem, PageData, RiskSide, SpreadSide, Theme } from "./types";
 
 type Mark = { available: boolean; label?: string | null; rank?: number | null; ranked?: number | null; group?: string | null; sector?: string | null; sectorKind?: string | null; rel52?: number | null; direction?: string | null; pending?: string | null };
@@ -18,7 +18,7 @@ type Vs = { name: string; swing: number | null; worstFall: number | null; worst1
 export type EqRiskView = { to: string | null; counted: number; shares: RiskShare[]; sizes: RiskSize[]; betas: { weighted: number | null; nifty: number | null } | null;
   glance: { list: { swing: number | null; worstFall: number | null; years: number | null } | null; vs?: Record<string, Vs> } | null; unknown?: string[] };
 export type EqRest = {
-  page: PageResponse; risk: EqRiskView & { byValue?: EqRiskView | null }; changes: Changes; dividends: DivAnswer; whatsNew: { items: NewsItem[]; tell: string | null };
+  page: PageResponse; risk: EqRiskView & { byValue?: EqRiskView | null }; changes: Changes; press?: Press; dividends: DivAnswer; whatsNew: { items: NewsItem[]; tell: string | null };
   trend: { locked?: boolean; why?: string; perShare?: Record<string, { st: string | null; lt: string | null }> }; score: ScoreAnswer & { readings?: { business?: { figure?: number } } };
   industries: { rows?: Industry[]; week?: string | null; groups?: number; why?: string; locked?: boolean; plan?: string };
 };
@@ -121,7 +121,7 @@ export function equityData(x: EqInput): Partial<PageData> {
     },
     div: Object.fromEntries(Object.entries(r?.dividends?.companies ?? {}).map(([s, c]) => [s, c.dividends.filter((d) => d.amount > 0).map((d) => ({ d: d.date, a: d.amount, k: DIVK[d.type] ?? "Dividend" }))])),
     corr: page ? { syms: page.order, m: page.corr } : { syms: [], m: [] }, n500: n500?.swing != null && n500.worstFall != null ? { sw: n500.swing, wf: n500.worstFall } : null,
-    news: newsOf(r?.whatsNew), tell: r?.whatsNew?.tell ?? null, ind: r?.industries?.rows ?? [], groups: r?.industries?.groups ?? 0, indWeek: r?.industries?.week ?? null,
+    news: newsOf(r?.whatsNew), press: pressOf(r?.press, x.symbols), tell: r?.whatsNew?.tell ?? null, ind: r?.industries?.rows ?? [], groups: r?.industries?.groups ?? 0, indWeek: r?.industries?.week ?? null,
     wc: filings(r?.changes), wcn: x.symbols.length - (r?.changes?.notPlaced.length ?? 0), wcDays: r?.changes?.days ?? 90, nid: (r?.changes?.notPlaced ?? []).map((c) => c.s),
     eqr: R && e ? { to: R.to, counted, left: x.symbols.filter((s) => uncounted.has(s)), v, e } : null, sprd: page ? { v: side(S?.byValue?.spread, S?.valued ?? page.order.length), e: side(P, page.order.length) } : null,
     scr: S && !S.locked ? { total: whole(S.total), why: S.totalWhy ?? null, of: S.valued ?? S.of ?? x.symbols.length, biz: whole((S.readings as EqRest["score"]["readings"])?.business?.figure),

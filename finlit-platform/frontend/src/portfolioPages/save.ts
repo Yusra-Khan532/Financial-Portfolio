@@ -5,9 +5,9 @@
 import { apiSend } from "../lib/api";
 import { savePortfolio } from "../lib/account";
 import { toLots } from "../lib/etfBook";
-import { savable } from "../lib/ledger";
+import { pfOf, savable } from "../lib/ledger";
 import { DEFAULT_PF, portfolio, type Holding, type Portfolio, type PState } from "../lib/portfolio";
-import { changedKeys, rowsBack, type Account, type Held, type Keyed, type Kind, type Sale } from "./books";
+import { changedKeys, FIRST_ACCOUNT, rowsBack, type Account, type Held, type Keyed, type Kind, type Sale } from "./books";
 
 const MF = "/api/me/mf-portfolio", ETF = "/api/me/etf-portfolio";
 export type PageList = { PF: { eq: (Held & { s: string })[]; mf: (Held & { id: string; code?: number; folio?: string })[]; etf: (Held & { id: string })[]; sx: Sale[] }; ACC: Account[] };
@@ -40,6 +40,8 @@ export function createSaver(first: Stored, deps: Deps) {
   const seen: Record<Kind, Map<string, Holding>> = { eq: new Map(), mf: new Map(), etf: new Map() };
   const amounts = new Map<string, { units: number; invested: number | null }>(), funds = new Map<string, { code: number; folio: string }>(), alias = new Map<string, string>();
   let cleared: { was: string } | null = null;
+  /** Equity accounts met so far, and the rows that left with a removed one: an undo brings back both as they were. */
+  const met = new Map<string, Portfolio>(), parked = new Map<string, Holding[]>();
   const learn = (s: Stored) => {
     s.eq.holdings.forEach((h) => seen.eq.set(h.id, h)); s.etf.rows.forEach((h) => seen.etf.set(h.id, h)); s.mf.rows.forEach((h) => seen.mf.set(h.id, h));
     s.mf.amounts.forEach((v, k) => amounts.set(k, v)); s.mf.funds.forEach((v, k) => funds.set(k, v));
@@ -47,14 +49,20 @@ export function createSaver(first: Stored, deps: Deps) {
   learn(first);
 
   async function equity(ch: Keyed[], acc: Account[]) {
-    const old = cur.eq.portfolios ?? [], named = acc.length > 1 || old.length > 0;
-    const pfs: Portfolio[] = named ? acc.map((a) => { const p = old.find((x) => x.id === a.id); return p ? { ...p, name: a.n } : { id: a.id, name: a.n, created: new Date().toISOString().slice(0, 10) }; }) : [];
-    const holdings = rowsBack(cur.eq.holdings, cur.eqShown, ch, seen.eq, true, deps.isinOf);
+    const was = cur.eq.holdings, old = cur.eq.portfolios ?? [], named = acc.length > 1 || old.length > 0 || (acc.length === 1 && acc[0].n !== FIRST_ACCOUNT);
+    old.forEach((p) => met.set(p.id, p));
+    const pfs: Portfolio[] = named ? acc.map((a) => { const p = met.get(a.id); return p ? { ...p, name: a.n } : { id: a.id, name: a.n, created: new Date().toISOString().slice(0, 10) }; }) : [];
+    const all = rowsBack(cur.eq.holdings, cur.eqShown, ch, seen.eq, true, deps.isinOf), gone = new Set(old.map((p) => p.id).filter((id) => !acc.some((a) => a.id === id)));
+    // rows the page does not show: another account's own row of a share that left with this one stays; an undo gives an account its rows back
+    const unseen = gone.size ? cur.eq.holdings.filter((h) => !cur.eqShown.has(h.id) && !gone.has(pfOf(h))) : [];
+    const back = [...unseen, ...acc.flatMap((a) => parked.get(a.id) ?? [])].filter((h) => !all.some((x) => x.id === h.id)), holdings = [...all.filter((h) => !gone.has(pfOf(h))), ...back];
     const state: PState = { holdings, ...(pfs.length ? { portfolios: pfs } : {}) };
     await savePortfolio(savable(holdings), pfs);
     portfolio.replace(state);
     holdings.forEach((h) => seen.eq.set(h.id, h));
+    gone.forEach((id) => parked.set(id, was.filter((h) => pfOf(h) === id))); acc.forEach((a) => parked.delete(a.id));
     cur = { ...cur, eq: state, eqShown: shownAfter(cur.eqShown, cur.eq.holdings, holdings) };
+    back.forEach((h) => cur.eqShown.delete(h.id));                              // still rows the page does not show
   }
 
   async function etfs(ch: Keyed[]) {

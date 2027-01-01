@@ -194,3 +194,13 @@ def test_a_dated_sale_of_an_undated_buy_counts_everywhere():
     assert [(x["id"], x["units"], x["invested"]) for x in left] == [(0, D(8), D("800.00"))] and [x["id"] for x in applied] == [2]
     s = lambda q, p, d, side=None: {"symbol": "AAA", "owned": True, "qty": q, "price": p, "date": d, **({"side": side} if side else {})}   # noqa: E731
     assert open_lots([s(10, 100, None), s(5, 50, "2026-01-05"), s(7, 120, "2026-06-01", "sell")]) == {"AAA": [{"qty": 8.0, "price": 100.0, "date": None}]}
+
+
+def test_in_the_news_keeps_the_newest_headline_of_each_company_and_no_call():
+    from datetime import datetime, timezone
+    from finlit.portfolio_pages import press
+    at = lambda d, h: datetime(2026, 12, d, h, tzinfo=timezone.utc)  # noqa: E731
+    row = lambda s, when, t: {"s": s, "published_at": when, "title": t, "outlet": "Mint", "url": "https://example.org/" + s}  # noqa: E731
+    got = press.pick([row("A", at(16, 20), "A to buy a  rival"), row("B", at(16, 19), "B opens a plant"), row("A", at(15, 4), "A names a\nnew chief"), row("B", at(14, 4), "B older")])
+    assert got == [{"s": "B", "d": "2026-12-17", "t": "B opens a plant", "o": "Mint", "u": "https://example.org/B"},      # 19:00 UTC is the next day in India
+                   {"s": "A", "d": "2026-12-15", "t": "A names a new chief", "o": "Mint", "u": "https://example.org/A"}]

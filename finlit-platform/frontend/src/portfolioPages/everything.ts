@@ -8,12 +8,12 @@ import { cname } from "../lib/screener659p7";
 import { insideFunds, mixOf } from "./funds";
 import { insideEtfs } from "./etfs";
 import { macroName } from "./inside";
-import { newsOf, asOfLine, nr, onDay, stateOf, whole, type Answer, type Names } from "./shared";
+import { newsOf, pressOf, asOfLine, nr, onDay, stateOf, whole, type Answer, type Names, type Press } from "./shared";
 import { bareCo } from "./equity";
 import type { Has, Co, Everything, Industry, NewsItem, PageData } from "./types";
 
 export type AllFirst = { kinds?: Has; all: AllInvestments; mfBook: { portfolios: Portfolio[] }; etfBook: Book };
-export type AllRest = { industries: { rows?: Industry[]; groups?: number; week?: string | null; why?: string; locked?: boolean }; whatsNew: { items: NewsItem[]; tell: string | null } };
+export type AllRest = { press?: Press; industries: { rows?: Industry[]; groups?: number; week?: string | null; why?: string; locked?: boolean }; whatsNew: { items: NewsItem[]; tell: string | null } };
 
 const MADE: Record<string, string> = { indian: "Indian shares", abroad: "Shares abroad", gold: "Gold and silver", debt: "Debt and cash", other: "Other", notLoaded: "File not loaded yet" };
 const KIND = { shares: "Shares", funds: "Mutual funds", etfs: "ETFs" } as const, LAST: Record<string, number> = { "Listed abroad": 1, "Not classified": 2, Unsized: 2 };
@@ -55,6 +55,6 @@ export function allData(x: AllInput): Partial<PageData> {
   }
   const prism = a?.plan !== "silver" || (a?.shares ?? []).some((s) => s.score != null);
   return { db, all: everything(a, x.inside), prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: src?.pricesTo ?? null, navDate: src?.navsTo ?? null, ind: r?.industries?.rows ?? [], groups: r?.industries?.groups ?? 0, indWeek: r?.industries?.week ?? null,
-    news: newsOf(r?.whatsNew), tell: r?.whatsNew?.tell ?? null, st: { all: first, facts: first },
+    news: newsOf(r?.whatsNew), press: pressOf(r?.press, x.symbols), tell: r?.whatsNew?.tell ?? null, st: { all: first, facts: first },
     asOf: asOfLine([src?.pricesTo && `Prices: close of ${onDay(src.pricesTo)}`, src?.navsTo && `NAVs of ${onDay(src.navsTo)}`, src?.filesTo && `Fund and ETF files up to ${onDay(src.filesTo)}`]) };
 }

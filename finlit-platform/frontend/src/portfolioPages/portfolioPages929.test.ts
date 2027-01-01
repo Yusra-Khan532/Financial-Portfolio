@@ -8,7 +8,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
 import { made, type Made } from "./__fixtures__/made";
 import { addressOf, goalOf, goalWords, movedTo, queryOf } from "./PortfolioPages";
-import { newsOf, noNames } from "./shared";
+import { newsOf, noNames, pressOf } from "./shared";
 import type { PageKey } from "./types";
 
 const HERE = __dirname, FRONTEND = join(HERE, "../.."), PAGES: PageKey[] = ["all", "equity", "mf", "etf"];
@@ -35,6 +35,29 @@ const MEMBERS: [string, Made][] = [
   ["two accounts", { n: 12, funds: 4, etfs: 4, accounts: 2 }], ["no buy prices", { n: 8, funds: 3, etfs: 3, bare: "price" }], ["no quantities", { n: 8, funds: 3, etfs: 3, bare: "qty" }],
   ["one sector", { n: 6, oneSector: true }], ["little known yet", { n: 5, funds: 3, etfs: 3, thin: true }],
 ];
+
+describe("accounts: rename and remove (kept from the pages before)", () => {
+  type List = { PF: { eq: { s: string; ac: string; q: number | null; buys?: { ac?: string }[] }[]; sx: { k: string; ac: string }[] }; ACC: { id: string; n: string }[] };
+  const q = <T extends Element>(x: string) => document.querySelector<T>(x)!, press = (x: string) => q<HTMLElement>(x).click(), saved = () => last!.calls.filter((c) => c[0] === "save").map((c) => c[1][0] as List);
+  it("one account: it can be renamed, not removed", () => {
+    const d = show("equity", { n: 5 }, "portfolio"); press("[data-a=more]");
+    expect(q("[data-a=acren]").textContent).toBe("Rename this account"); expect(q("[data-a=acrem]")).toBeNull();
+    press("[data-a=acren]"); q<HTMLInputElement>("#acn").value = "  "; press("[data-a=acrenok]");
+    expect(q("#acer").textContent).toBe("Give the account a name."); expect(saved()).toEqual([]);
+    q<HTMLInputElement>("#acn").value = "Long term"; press("[data-a=acrenok]");
+    expect(saved()[0].ACC.map((x) => x.n)).toEqual(["Long term"]); expect(q(".dlg")).toBeNull(); expect(d.errors).toEqual([]);
+  });
+  it("two accounts: no name twice; removing one leaves the other whole, and Undo brings it back", () => {
+    const m = made({ n: 12, accounts: 2 }), data = dataOf("equity", m), [one, two] = data.list.acc, was = structuredClone(data.list) as unknown as List["PF"];
+    last = draw("equity", data, { view: "portfolio" }); last.engine.open("acren", two.id);
+    q<HTMLInputElement>("#acn").value = one.n.toUpperCase(); press("[data-a=acrenok]"); expect(q("#acer").textContent).toMatch(/^You already have an account called/); expect(saved()).toEqual([]);
+    last.engine.open("acrem", two.id); expect(q(".dlg .bd").textContent).toContain("Nothing changes at your broker."); press("[data-a=acremok]");
+    const now = saved()[0], inOne = was.eq.filter((h) => (h.buys?.length ? h.buys.some((b) => (b.ac ?? h.ac) === one.id) : h.ac === one.id)).map((h) => h.s);
+    expect(now.ACC.map((x) => x.id)).toEqual([one.id]); expect(now.PF.eq.map((h) => h.s)).toEqual(inOne); expect(inOne.length).toBeGreaterThan(0); expect(inOne.length).toBeLessThan(12);
+    expect(now.PF.eq.every((h) => h.ac === one.id && (h.buys ?? []).every((b) => (b.ac ?? h.ac) === one.id))).toBe(true); expect(now.PF.sx.some((x) => x.ac === two.id)).toBe(false);
+    press("[data-a=undo]"); expect(saved()[1].ACC.map((x) => x.id)).toEqual([one.id, two.id]); expect(saved()[1].PF.eq).toHaveLength(12); expect(last.errors).toEqual([]);
+  });
+});
 
 describe("every section draws for every kind of member", () => {
   for (const [name, m] of MEMBERS) it(name, () => {
@@ -67,6 +90,30 @@ describe("the words follow the figures", () => {
   });
   it("every page carries the one disclaimer and no advice", () => {
     for (const page of PAGES) { const t = show(page, { n: 8, funds: 4, etfs: 4 }, VIEWS[page][0]).text(); expect(t, page).toMatch(/not (investment )?advice|not a recommendation/i); expect(t, page).not.toMatch(/\b(you should|we recommend|buy now|sell now)\b/i); }
+  });
+});
+
+describe("In the news", () => {
+  const tab = (d: Drawn) => [...d.root.querySelectorAll<HTMLButtonElement>("button")].find((b) => /^In the news/.test(b.textContent ?? ""));
+  it("is a second tab of What changed on Equity and on All my investments, with each headline's outlet, date and page", () => {
+    for (const page of ["equity", "all"] as PageKey[]) {
+      const d = show(page, { n: 8, funds: 3, etfs: 3, press: true }), b = tab(d);
+      expect(b?.textContent, page).toMatch(/^In the news (· 2|2 new)$/);      // the third names a person, so it is left out
+      b!.click();
+      const t = d.text(), links = [...d.root.querySelectorAll<HTMLAnchorElement>('a[href^="https://press.example/"]')];
+      expect(t, page).toContain("Opens a plant in Pune"); expect(t, page).toContain('Wins a "green" award & a grant'); expect(t, page).toContain("24 Dec"); expect(t, page).not.toContain("Arun Mehta");
+      expect(links.map((x) => [x.textContent, x.target, x.rel]), page).toEqual([["The Daily Ledger", "_blank", "noopener noreferrer"], ["The Daily Ledger", "_blank", "noopener noreferrer"]]);
+      expect(d.errors, page).toEqual([]);
+    }
+  });
+  it("is not there while no headline names a share, and never on funds or ETFs", () => {
+    expect(tab(show("equity", { n: 8 }))).toBeUndefined();
+    for (const page of ["mf", "etf"] as PageKey[]) expect(tab(show(page, { n: 8, funds: 3, etfs: 3, press: true }, VIEWS[page][1])), page).toBeUndefined();
+  });
+  it("leaves out a page that is not https and a share that is not on the list", () => {
+    const row = { s: "AAA", d: "2026-12-24", t: "Opens a plant", o: "The Daily Ledger", u: "https://press.example/1" };
+    expect(pressOf({ open: true, days: 7, rows: [row, { ...row, u: "javascript:alert(1)" }, { ...row, s: "BBB" }] }, ["AAA"])).toEqual([{ s: "AAA", iso: "2026-12-24", d: "24 Dec", t: "Opens a plant", o: "The Daily Ledger", u: "https://press.example/1" }]);
+    expect(pressOf(undefined, ["AAA"])).toEqual([]);
   });
 });
 

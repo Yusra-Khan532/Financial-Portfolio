@@ -38,6 +38,19 @@ describe("saving a change", () => {
     expect(b.p.map((x) => [x.id, x.name])).toEqual([["main", "My portfolio"], ["p2", "Broker two"]]);
     expect(b.h[1]).toMatchObject({ symbol: "BBB", qty: 2, price: 0, pf: "p2", owned: true, isin: "INE000A01011" }); expect(b.h[1].id).toMatch(/^[a-z0-9]{1,16}$/);
   });
+  it("Equity: an account is renamed, the one unnamed account too", async () => {
+    await go((p) => { p.ACC[0].n = "Long term"; });
+    expect(calls).toHaveLength(1); expect(calls[0][2]).toMatchObject({ h: [{ id: EQ[0].id }], p: [{ id: "main", name: "Long term" }] });
+  });
+  it("Equity: an account that is removed takes its rows with it, the ones the page does not show too; an undo brings all of it back", async () => {
+    const two = { id: "p2", name: "Broker two", broker: "zerodha", created: "2025-01-02" }, mine = { ...EQ[0], pf: undefined }, other = { ...EQ[0], id: "b1", symbol: "BBB", pf: "p2" }, hidden = { ...EQ[0], id: "b2", symbol: "BBB", qty: 7, pf: "p2", owned: false }, named = { ...EQ[0], id: "a2", symbol: "BBB", qty: 1, price: 0, owned: false };
+    const s0 = stored(), s = createSaver({ ...s0, eq: { holdings: [mine, other, hidden, named], portfolios: [{ id: "main", name: "My portfolio" }, two] }, eqShown: new Set([mine.id, "b1"]) }, { isinOf: () => null, after: () => undefined });
+    const was = page(); was.ACC.push({ id: "p2", n: "Broker two" }); was.PF.eq.push({ s: "BBB", q: other.qty, b: other.price, dt: other.date ?? "", ac: "p2", buys: [{ q: other.qty, b: other.price, dt: other.date ?? "", ac: "p2", lid: "b1" }] } as never);
+    const now = structuredClone(was); now.ACC.pop(); now.PF.eq.pop();
+    type Sent = { h: Holding[]; p: unknown[] };
+    await s.save(now, was); expect((calls[0][2] as Sent).h.map((h) => h.id)).toEqual([mine.id, "a2"]); expect((calls[0][2] as Sent).p).toHaveLength(1);
+    await s.save(was, now); expect((calls[1][2] as Sent).h.map((h) => h.id).sort()).toEqual([mine.id, "a2", "b1", "b2"].sort()); expect((calls[1][2] as Sent).p[1]).toEqual(two);
+  });
   it("ETFs: buys go in the book; a removed one is removed from the list", async () => {
     await go((p) => { p.PF.etf[1].q = 3; p.PF.etf[1].b = 9; });
     expect(calls).toHaveLength(1); expect(calls[0].slice(0, 2)).toEqual(["PUT", "/api/me/etf-portfolio/book"]);

@@ -21,13 +21,12 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import mf
 from ..mfscreen import calc as SC
-from ..mfscreen.job import exit_figures
-from . import calc as C, catalog, config, engine
+from . import calc as C, caplist, catalog, config, engine, exitload
 
 log = logging.getLogger("finlit.mfflags")
 
 PORTS_KEPT = 3
-HISTORY_KINDS = ("ter_direct", "benchmark", "managers", "category", "mix")
+HISTORY_KINDS = ("ter_direct", "benchmark", "managers", "category", engine.MIX_KIND)
 
 
 # ====================================================================================== pure parts
@@ -87,7 +86,7 @@ def build_universe(data: dict, T: config.Thresholds, run: date) -> engine.Univer
         reg, dirr, tday = ter if ter else (None, None, None)
         if dirr is None and reg is not None and not any(c["plan"] == "Direct" for c in fam_codes[fk]):
             dirr = reg                                   # a scheme with one plan (most ETFs): its one TER is the figure the rules read
-        _, ex_pct, ex_days = exit_figures(data["exits"].get(fk))
+        ex_pct, ex_days = exitload.figures(data["exits"].get(fk))
         aum_m = {SC.month_key(m): v for m, v in data["aum_m"].get(fk, {}).items()}
         now_lakh = max((c["aum_lakh"] for c in fam_codes[fk] if c.get("aum_lakh")), default=None)
         now_day = max((c["aum_asof"] for c in fam_codes[fk] if c.get("aum_lakh") and c.get("aum_asof")), default=None)
@@ -102,7 +101,7 @@ def build_universe(data: dict, T: config.Thresholds, run: date) -> engine.Univer
             aum_now=now_lakh / 100.0 if now_lakh else None, aum_now_mk=SC.month_key(now_day) if now_day else None,
             ports=ports, benchmark=bench, managers=list(data["managers"].get(fk) or []), etf_traded=traded, isins=isins)
     a = anchor_month(list(funds.values()), run)
-    return engine.Universe(funds=funds, T=T, run=run, anchor=a if a is not None else SC.month_key(run) - 1, cap_rank=data["cap_rank"],
+    return engine.Universe(funds=funds, T=T, run=run, anchor=a if a is not None else SC.month_key(run) - 1, cap_lists=data["cap_lists"],
                            loss=data["loss"], prism=data["prism"], isin_fkey=isin_fkey, history=data["history"])
 
 
@@ -149,19 +148,19 @@ def new_history(U: engine.Universe, categories: Dict[str, str]) -> List[Tuple[st
     for f in U.funds.values():
         if f.tab != "equity" or f.passive:
             continue
-        H = U.history.setdefault(f.fkey, {}).setdefault("mix", [])
+        H = U.history.setdefault(f.fkey, {}).setdefault(engine.MIX_KIND, [])
         seen = {d for d, _ in H}
         for p in reversed(f.ports):                       # oldest first
             day = date.fromisoformat(p["as_of"])
             if day in seen or not p["holdings"]:
                 continue
-            m = engine.size_mix(U, p["holdings"], f.classes())
-            if not m or not m["equity"] or m["known"] / m["equity"] * 100 < (U.T.get("E1", "param", "min_known", f.classes()) or 90):
+            m = next(iter(engine.size_mixes(U, p["holdings"], p["mk"])), None)
+            if not m or m["known"] / m["equity"] * 100 < (U.T.get("E1", "param", "min_known", f.classes()) or 90):
                 continue
             share = {k: round(m[k] / m["equity"] * 100, 2) for k in ("large", "mid", "small")}
             H.append((day, share))
             H.sort(key=lambda x: x[0])
-            rows.append((f.fkey, "mix", day, json.dumps(share)))
+            rows.append((f.fkey, engine.MIX_KIND, day, json.dumps(share)))
     return rows
 
 
@@ -253,11 +252,10 @@ async def _load(conn) -> dict:
             ports[r["fkey"]].append({"as_of": r["as_of"], "benchmark": r["benchmark"], "holdings": _j(r["holdings"]) or []})
     etf = {r["isin"]: r["avg_turnover"] for r in await conn.fetch("SELECT isin, avg_turnover FROM etf_funds WHERE isin IS NOT NULL")}
     caps = await conn.fetch(
-        "SELECT c.isin, s.market_cap, (s.metrics->>'ttm_net_profit')::float8 AS ttm FROM company_classification c "
-        "JOIN LATERAL (SELECT market_cap, metrics FROM scores WHERE symbol = c.symbol ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true "
+        "SELECT c.isin, (s.metrics->>'ttm_net_profit')::float8 AS ttm FROM company_classification c "
+        "JOIN LATERAL (SELECT metrics FROM scores WHERE symbol = c.symbol ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true "
         "WHERE c.isin IS NOT NULL")
-    ranked = sorted((r for r in caps if r["market_cap"] is not None and float(r["market_cap"]) > 0), key=lambda r: -float(r["market_cap"]))
-    cap_rank = {r["isin"]: i + 1 for i, r in enumerate(ranked)}
+    cap_lists = await caplist.load(conn)
     loss = {r["isin"]: r["ttm"] < 0 for r in caps if r["ttm"] is not None}
     prism = {r["isin"]: float(r["final"]) for r in await conn.fetch(
         "SELECT DISTINCT ON (c.isin) c.isin, p.final FROM prism_reports p JOIN company_classification c ON c.symbol = p.symbol "
@@ -266,7 +264,7 @@ async def _load(conn) -> dict:
     for r in await conn.fetch("SELECT fkey, kind, day, value FROM mf_flag_history ORDER BY fkey, kind, day"):
         history[r["fkey"]][r["kind"]].append((r["day"], _j(r["value"])))
     return {"schemes": schemes, "monthly": monthly, "launch": launch, "ters": ters, "exits": exits, "bench": bench, "managers": managers,
-            "aum_m": dict(aum_m), "ports": dict(ports), "etf": etf, "cap_rank": cap_rank, "loss": loss, "prism": prism,
+            "aum_m": dict(aum_m), "ports": dict(ports), "etf": etf, "cap_lists": cap_lists, "loss": loss, "prism": prism,
             "history": {k: dict(v) for k, v in history.items()}}
 
 

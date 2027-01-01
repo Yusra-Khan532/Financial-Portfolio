@@ -4,7 +4,7 @@ import type { EtfBook } from "./etfs";
 import type { EtfPortfolio } from "../lib/etfPortfolio";
 import type { MfPortfolio } from "../lib/mfPortfolio";
 import { DEFAULT_PF, type Holding, type PState } from "../lib/portfolio";
-import { accountsOf, bookOf, type Account, type Held, type Sale } from "./books";
+import { accountsOf, bookOf, FIRST_ACCOUNT, type Account, type Held, type Sale } from "./books";
 import type { Stored } from "./save";
 import { toRow } from "../lib/etfBook";
 
@@ -13,7 +13,7 @@ const none: Held = { q: null, b: null, dt: "", ac: "" };
 export type EqList = { eq: (Held & { s: string })[]; sx: Sale[]; acc: Account[]; odd: number; stored: { eq: PState; eqShown: Set<string> } };
 export function equityList(state: PState, nameOf: (s: string) => string): EqList {
   const b = bookOf(state.holdings, "eq", nameOf);
-  return { eq: [...b.held].map(([s, h]) => ({ ...h, s })), sx: b.sales, acc: accountsOf(state.portfolios, "My portfolio"), odd: b.odd, stored: { eq: state, eqShown: b.shown } };
+  return { eq: [...b.held].map(([s, h]) => ({ ...h, s })), sx: b.sales, acc: accountsOf(state.portfolios, FIRST_ACCOUNT), odd: b.odd, stored: { eq: state, eqShown: b.shown } };
 }
 
 /** An index fund of Indian shares is an equity fund; one of bonds is not. */

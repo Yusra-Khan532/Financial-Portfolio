@@ -1,7 +1,7 @@
 """Task #929 end to end against real Postgres and Redis: the one-answer route of the four portfolio pages (plan rules, the member's own list only, one part
 failing never fails the rest, private answers), New for you with its read marks, the notes a member asked for, and the morning's worked-out answers."""
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -102,7 +102,7 @@ async def test_the_equity_page_in_two_answers_from_the_saved_list(app):  # noqa:
     assert set(first["parts"]["facts"]) == {SYMS[0], SYMS[1], SYMS[3]}       # sold in full: not in the list; added by name only: in it, with no quantity
     rest = (await c.get(f"{URL}/equity", params={"part": "rest"})).json()
     assert rest["failed"] == {}, rest["failed"]
-    assert set(rest["parts"]) == {"page", "risk", "trend", "score", "changes", "dividends", "industries", "whatsNew"}
+    assert set(rest["parts"]) == {"page", "risk", "trend", "score", "changes", "dividends", "industries", "press", "whatsNew"}
     # each part is what its own route answers for the same list
     own = (await c.post("/api/portfolio/risk", json={"symbols": [SYMS[0], SYMS[1], SYMS[3]], "qty": [10, 5, None]})).json()
     assert rest["parts"]["risk"] == own and own.get("byValue") is None                # one share has no quantity: nothing is counted by value
@@ -264,3 +264,39 @@ async def test_group_leaders_in_one_answer(app, monkeypatch):  # noqa: F811
     assert (row["s"], row["lead"], row["leadName"], row["group"]) == (SYMS[0], "TOPPUMP", "Top Pumps", "Pumps")
     assert row["d"] == days and row["a"][-1] == 48.0 and row["b"][-1] == 256.0
     assert (await c.get(f"{URL}/mf", params={"part": "leaders"})).status_code == 422
+
+
+async def test_in_the_news_only_while_the_desk_is_open_to_the_reader(app, monkeypatch):  # noqa: F811
+    """The world_desk switch decides, as on every desk route; a tip, a near spelling, a translated headline and a share of nobody's list never come."""
+    from finlit.world import api as wapi, media, register, wire
+    pool, now = app.state.store.pool, datetime.now(timezone.utc)
+    await register.sync(pool)
+    rows = [("Opens a plant in Pune", SYMS[0], "exact", False, False, 1), ("An older one", SYMS[0], "exact", False, False, 3), ("Buy it; target of Rs 1100", SYMS[1], "exact", True, False, 1),
+            ("A near spelling", SYMS[1], "fuzzy", False, False, 1), ("A translated headline", SYMS[2], "exact", False, True, 1), ("Nobody here owns it", "T929ELSE", "exact", False, False, 1),
+            ("Ten days old", SYMS[3], "exact", False, False, 10)]
+    async with pool.acquire() as conn:
+        for i, (title, sym, how, tip, tl, days) in enumerate(rows):
+            await conn.execute("INSERT INTO entities (id, kind, name, source) VALUES ($1, 'company', $2, 'test') ON CONFLICT (id) DO NOTHING", f"co:{sym}", sym)
+            url = f"https://example.org/t929-{i}"
+            iid = await conn.fetchval("INSERT INTO news_items (source_id, dedup_hash, dedup_key, url, title, title_simhash, published_at, kind, tip_flag, translated, outlet, title_norm) "
+                                      "VALUES ('mint-markets', $1, $2, $2, $3, $4, $5, 'media', $6, $7, 'Mint', $8) RETURNING id",
+                                      wire.digest(url), url, title, wire.simhash(title), now - timedelta(days=days), tip, tl, media.norm_title(title))
+            await conn.execute("INSERT INTO news_item_entities (item_id, entity_id, method, confidence) VALUES ($1, $2, $3, 1)", iid, f"co:{sym}", how)
+    try:
+        c = await signed_in(app, "news929@example.com", plan="gold")
+        await put(c, [(s, 10, {}) for s in SYMS])
+        on = {"is": False}
+
+        async def desk(_store):
+            return on["is"]
+        monkeypatch.setattr(wapi, "desk_on", desk)
+        for page in ("equity", "all"):
+            on["is"] = False
+            got = (await c.get(f"{URL}/{page}", params={"part": "rest"})).json()["parts"]
+            assert got["press"] == {"open": False, "days": 7, "rows": []}
+            on["is"] = True
+            got = (await c.get(f"{URL}/{page}", params={"part": "rest"})).json()["parts"]
+            assert [(r["s"], r["t"], r["o"], r["u"]) for r in got["press"]["rows"]] == [(SYMS[0], "Opens a plant in Pune", "Mint", "https://example.org/t929-0")]
+    finally:
+        async with pool.acquire() as conn:
+            await conn.execute("DELETE FROM news_items WHERE url LIKE 'https://example.org/t929-%'")

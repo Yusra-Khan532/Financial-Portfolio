@@ -28,7 +28,7 @@ from .. import sector_data as sd
 from ..auth.entitlements import in_area
 from ..auth.routes import Ctx, fail, limit, secure_ctx
 from ..sector_api import opens_sectors
-from . import industries, lists
+from . import industries, lists, press
 from . import whatsnew as W
 
 log = logging.getLogger("finlit.portfolio_pages")
@@ -110,7 +110,7 @@ async def equity_parts(request: Request, ctx: Ctx, part: str, pf: Optional[str],
             "trend": lambda: pp.trend_page(request, pp.PageIn(symbols=syms), ctx),
             "score": lambda: pp.score_page(request, pp.ScoreIn(items=[pp.ScoreItem(symbol=s, qty=qty[s]) for s in syms], **choice), ctx),   # type: ignore[arg-type]
             "changes": lambda: _changes(app, syms), "dividends": lambda: dividends(request, DivIn(symbols=syms), ctx),
-            "industries": lambda: _industries(ctx, syms), "whatsNew": lambda: whats_new(request, ctx, "equity")}
+            "industries": lambda: _industries(ctx, syms), "press": lambda: _press(request, syms), "whatsNew": lambda: whats_new(request, ctx, "equity")}
 
 
 async def _facts(div: Any, app: Any, syms: List[str]) -> Dict[str, Any]:
@@ -149,6 +149,13 @@ async def _leaders(request: Request, syms: List[str]) -> Dict[str, Any]:
 async def _changes(app: Any, syms: List[str]) -> Dict[str, Any]:
     from ..discovery import changes as C
     return await C.changes(app.state.store, syms)
+
+
+async def _press(request: Request, syms: List[str]) -> Dict[str, Any]:
+    """In the news: press headlines that name these shares, while the Global Desk is open to the caller. Without them the page still has every filing."""
+    from ..world.api import desk_for
+    none = {"open": False, "days": press.DAYS, "rows": []}
+    return await _quiet(press.press(request.app.state.store.pool, syms, await desk_for(request), datetime.now(timezone.utc)), none)
 
 
 async def _industries(ctx: Ctx, syms: List[str]) -> Dict[str, Any]:
@@ -204,7 +211,7 @@ async def all_parts(request: Request, ctx: Ctx, part: str) -> Dict[str, Part]:
     if part == "first":
         return {"all": lambda: all_investments(request, Body(shares=[ShareIn(symbol=s, qty=q) for s, q in list(qty.items())[:500]]), ctx),
                 "mfBook": lambda: book_of(mp.router)(request, ctx), "etfBook": lambda: book_of(ep.router)(request, ctx)}
-    return {"industries": lambda: _industries(ctx, list(qty)), "whatsNew": lambda: whats_new(request, ctx, "all")}
+    return {"industries": lambda: _industries(ctx, list(qty)), "press": lambda: _press(request, list(qty)), "whatsNew": lambda: whats_new(request, ctx, "all")}
 
 
 @router.get("/portfolio-pages/{page}")
