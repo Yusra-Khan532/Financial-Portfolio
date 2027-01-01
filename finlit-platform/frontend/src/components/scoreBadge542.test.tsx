@@ -105,13 +105,15 @@ const PACK_555 = ["Prism Fundamental score moved in the last month", "Prism Fund
 const PACK_753 = ["its Prism Fundamental score and its technicals", "Prism Fundamental score: a price flag says nothing about the business"];
 // task #929: the portfolio pages' packs of 25 Dec 2026, word for word (02 texts: the part of each company and the peers' trend notes)
 const PACK_929 = ["a name is its Prism Fundamental score", "Listed abroad, so they have no Prism Fundamental score.", "listed abroad, so they have no Prism Fundamental score", "Companies listed abroad have no Prism Fundamental score.", "The number beside a name is its Prism Fundamental score"];
+// task #957: the My investments report's pack of 29 Dec 2026, word for word (02 texts; its decision 5: FinLit Prism is the whole, its number Prism Fundamental)
+const PACK_957 = ["The Prism Fundamental score of each share, its four parts and the price trends", "The Prism Fundamental score of each share, weighted by what you hold of it.", "The Prism Fundamental score reads each company’s", "by Prism Fundamental score", "One of the four parts of the Prism Fundamental score.", "Higher is steadier. Part of the Prism Fundamental score."];
 describe("item 55: one name per model", () => {
   it("no visible string calls FinLit Prism a 'Fundamental rating', 'Prism rating', 'Prism Fundamental score' or 'Cumulative fundamental score'", () => {
     const hits: string[] = [];
     for (const f of files(ROOT)) {
       const src = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
       for (const m of src.matchAll(/(["'`>])([^"'`<>\n]*(Prism rating|[Ff]undamental rating|Prism Fundamental score|Cumulative fundamental score)[^"'`<>\n]*)(?=["'`<])/g)) {
-        if ([...PACK_555, ...PACK_753, ...PACK_929].some((x) => m[2].includes(x))) continue;
+        if ([...PACK_555, ...PACK_753, ...PACK_929, ...PACK_957].some((x) => m[2].includes(x))) continue;
         hits.push(`${f.replace(ROOT, "")}: ${m[2].trim().slice(0, 80)}`);
       }
     }
