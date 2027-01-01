@@ -36,6 +36,18 @@ const MEMBERS: [string, Made][] = [
   ["one sector", { n: 6, oneSector: true }], ["little known yet", { n: 5, funds: 3, etfs: 3, thin: true }],
 ];
 
+describe("words for the screen in hand (#660, F8)", () => {
+  const was = window.innerWidth, wide = (w: number) => Object.defineProperty(window, "innerWidth", { value: w, configurable: true, writable: true });
+  const tips = () => [...new Map([...document.querySelectorAll<HTMLElement>("[data-tip]")].filter((e) => /\b(click|hover|point at)\b/i.test(e.dataset.tip!)).map((e) => [e.dataset.tip, e])).values()].map((e) => { e.dispatchEvent(new MouseEvent("mouseover", { bubbles: true })); return document.querySelector(".tipx")?.textContent ?? ""; }).join(" ");
+  afterEach(() => wide(was));
+  it("a phone never speaks of a mouse, and a wide screen keeps the approved words", () => {
+    const M = /\b(click|hover|point at)\b/i;
+    for (const [w, mouse] of [[390, false], [1440, true]] as const) { wide(w); let seen = "";
+      for (const page of PAGES) for (const view of VIEWS[page]) seen += show(page, { n: 12, funds: 4, etfs: 4 }, view).text() + tips();
+      expect(M.test(seen), `${w}: ${M.exec(seen)?.[0]}`).toBe(mouse); }
+  });
+});
+
 describe("accounts: rename and remove (kept from the pages before)", () => {
   type List = { PF: { eq: { s: string; ac: string; q: number | null; buys?: { ac?: string }[] }[]; sx: { k: string; ac: string }[] }; ACC: { id: string; n: string }[] };
   const q = <T extends Element>(x: string) => document.querySelector<T>(x)!, press = (x: string) => q<HTMLElement>(x).click(), saved = () => last!.calls.filter((c) => c[0] === "save").map((c) => c[1][0] as List);
