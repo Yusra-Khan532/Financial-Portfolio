@@ -19,7 +19,7 @@ const ROWS: [string, string, string[], string[]][] = [
   ["P3 screener", "./pages/ScreenerPro.tsx", ["until a company's report is loaded", "no full report loaded yet", "Report loaded"], []],   // task #364: "have no ratios yet" and "With ratios" left with the coverage ring, which the team asked off the page; the foot line still gives the count
   ["P3 screener", "./components/screener/PageParts.tsx", ["({nf(pct, 0)}%)</li>"], []],
   ["P4 superinvestors", "./superinvestors/TrackedTab.tsx", ["the same-size market is the median move"], ["against companies of the same size. It is not the investor's own return."]],
-  ["P4 superinvestors", "./pages/Superinvestors.tsx", ["Built from the filings of", "(fetched"], ["companies covered."]],
+  ["P4 superinvestors", "./pages/Superinvestors.tsx", ["Built from the filings of", "(fetched"], ["with named holders on file"]   /* task #660 (27 Dec 2026, C7): the number says what it counts */],
   ["P5 IPO calendar", "./pages/Ipo.tsx", ["updated automatically from exchange data"], ["For information only; the offer document is the authoritative source."]],
   ["P6 fund page", "./mf/report/sectionsA.tsx" /* task #546: the scheme page is the report */, ["standard deviation of daily NAV changes", "square root of 252"], ["How much the NAV moves from day to day, shown as a yearly figure.", "The deepest fall from a NAV high"]],
   ["P6 fund page", "./mf/ScoreCard.tsx", ["How it works</Link>{s.runDate", "worked out ${dateIN"], ["What the score means</Link>"]],

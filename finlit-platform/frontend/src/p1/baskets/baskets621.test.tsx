@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // Task #621, pack 02 (Basket change log and alerts): on each saved basket, the run line, the change chip, and the tabs Companies, Changes and Alerts
 // inside the row; left rows name the rule crossed and the new value; the alert switch persists and counts against the allowance; switch off: nothing.
+import { tagShows } from "../../components/NewTag";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
@@ -11,6 +12,7 @@ import { resolve } from "node:path";
 let flag = true;
 vi.mock("../../lib/features", () => ({ useFeature: () => flag }));
 import { BasketAlertsNote, BasketLog, chipText, dayText, metaText, type AlertBody, type ChangesBody, type LogBasket } from "./BasketLog";
+const tag = tagShows("basketLog") ? "New" : "";   // task #660 (27 Dec 2026, C10): a "New" tag goes by itself after 14 days
 
 const basket: LogBasket = {
   id: "11111111-2222-3333-4444-555555555555", name: "Low P/E, high ROCE", query: "Market Cap > 500 Cr\nP/E < 15\nROCE > 22%", note: null, columns: [], sort: null, recent: false,
@@ -63,7 +65,7 @@ describe("pack 02: the basket row", () => {
     const root = document.querySelector('.p1-root[data-p1="baskets"]')!;
     expect(root).toBeTruthy();
     expect(within(root as HTMLElement).getByText("24 companies · last run after the 7 Dec close · saved on 1 Dec")).toBeTruthy();
-    expect(root.querySelector(".p1-chg")!.textContent).toBe("+1 joined · 2 left after the 7 Dec close" + "New");
+    expect(root.querySelector(".p1-chg")!.textContent).toBe("+1 joined · 2 left after the 7 Dec close" + tag);
     expect(/after the \d+ \w+ close/.test(root.textContent!)).toBe(true);           // the pack's regression check
     expect(screen.getByRole("button", { name: /Changes and alerts · 3 new/ }).getAttribute("aria-expanded")).toBe("false");
   });
@@ -90,7 +92,7 @@ describe("pack 02: the tabs inside the row", () => {
     draw();
     fireEvent.click(screen.getByRole("button", { name: /Changes and alerts/ }));
     const tabs = screen.getAllByRole("tab").map((t) => t.textContent);
-    expect(tabs).toEqual(["Companies · 24", "ChangesNew", "AlertsNew"]);
+    expect(tabs).toEqual(["Companies · 24", "Changes" + tag, "Alerts" + tag]);
     await screen.findByText("After the 7 Dec close");
     expect(screen.getByText("Alpha").closest("li")!.textContent).toContain("meets every rule now");
     expect(screen.getByText("Beta").closest("li")!.textContent).toContain("P/E rose to 15.4 (rule: P/E < 15)");
