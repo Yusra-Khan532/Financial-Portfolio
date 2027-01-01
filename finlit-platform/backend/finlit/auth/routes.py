@@ -427,6 +427,8 @@ class PrefsIn(BaseModel):
     wordSeen: Optional[Annotated[str, StringConstraints(pattern=r"^(?:\d{4}-\d{2}-\d{2})?$")]] = None
     dashUi: Optional[DashUi] = None   # task #316: the dashboard's section, portfolio, region, sort, results-and-filings scope and hidden cards
     aiMemory: bool = True   # task #349 PR 2: FinLit AI keeps the member's questions for 180 days (ask/memory.py); false writes nothing new
+    reportNotice: bool = True   # task #957: the bell's "Your December report is ready" when a month-end copy was made (finlit/myreport/copies.py)
+    reportFull: bool = False    # task #957: the report opens in Full instead of Short
     morningBrief: bool = True   # task #831 (FinLit AI D10): the weekday morning brief and its trend alerts (finlit/brief/); false: none is built
     # task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid), so it stays hidden on every device
     hiddenBlocks: List[Annotated[str, StringConstraints(pattern=r"^[a-z0-9]{1,12}:[a-z0-9-]{1,24}$")]] = Field(default_factory=list, max_length=40)
@@ -862,12 +864,14 @@ def limits_for(plan: str) -> Dict[str, int]:
 
 @router.get("/auth/me")
 async def me(request: Request):
+    from ..myreport.api import named as report_named   # here, not at the top: that module imports this one
     ctx = await current(request)
     from ..lab.access import features_of   # here, not at the top: lab.access imports this module
     body = {"user": ctx.public() if ctx.authed else None, "plan": ctx.plan_key, "tier": ctx.plan, "limits": limits_for(ctx.plan), "csrf": ctx.csrf if ctx.authed else None,
             "showcase": sorted(request.app.state.settings.showcase_symbols),  # the free example companies: their reports are sent in full to everyone
             "prismReportsPerDay": prism_reports_per_day(ctx),
-            "features": await features_of(request.app.state.store.pool, ctx)}   # admin-granted features (Trading Lab), whatever the plan
+            "features": await features_of(request.app.state.store.pool, ctx)   # admin-granted features (Trading Lab), whatever the plan
+            + await report_named(request.app.state.store.pool, ctx)}   # "my_report" while My investments report is open to this member (task #957)
     if ctx.authed and ctx.role == "admin":
         body["user"]["staySignedIn"] = request.app.state.settings.admin_stay_signed_in   # task #914: the account page says so to the admin
     response = Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})

@@ -37,7 +37,7 @@ async def test_no_access_until_an_admin_grants_it_whatever_the_plan(app):
         assert (await anon.get("/api/auth/me")).json()["features"] == []
     admin = await admin_with_mfa(app, "boss@example.com")
     assert (await admin.get("/api/lab/access")).json()["reason"] == "admin"           # administrators always have access
-    assert (await admin.get("/api/auth/me")).json()["features"] == ["trading_lab", "trading_lab_signals"]
+    assert (await admin.get("/api/auth/me")).json()["features"] == ["trading_lab", "trading_lab_signals", "my_report"]      # my_report: task #957, administrators see the report while its switch is off
     r = await admin.put("/api/admin/lab/grants", json={"email": "Gold-Member@example.com", "note": "beta tester"})
     assert r.status_code == 200 and r.json()["expiresAt"] is None
     assert (await gold.get("/api/lab/access")).json() == {"access": True, "reason": "granted", "expiresAt": None, "signals": False}

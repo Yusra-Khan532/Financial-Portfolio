@@ -328,12 +328,21 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     if not allowed:
         return Response(jsonx.dumps({"status": "rate_limited", "detail": "Too many requests. Please wait and try again.", "retryAfter": retry}), status_code=429,
                         media_type="application/json", headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
+    out = await compute(app, ctx.user_id, body, is_gold(ctx))
+    return Response(jsonx.dumps(out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+
+
+async def compute(app, user_id: str, body: Body, gold: bool, *, closes: Optional[Dict[str, Tuple[float, str]]] = None, keep: bool = True,
+                  raw: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """The page's answer for this member. Task #957: My investments report reads the same answer, so a figure the two show is worked out once.
+    `closes`: {symbol: (price, ISO date)}, the official closes the report values shares at (in place of the stored quote); `keep` False: the list for the
+    "All my investments" alert is not written (reading a report changes nothing). `raw`: filled with what was read for the answer (price series, NAVs,
+    portfolio files), so the report does not read it a second time."""
     from .. import mf, portfolios
     from ..diversification import api as div
     from ..etfportfolio import api as ep
     from ..etfportfolio import calc as ecalc
     from ..mfportfolio.calc import label_of
-    gold = is_gold(ctx)
     store = app.state.store
 
     # ---- shares: one row per company, quantities added up (a row without a quantity makes the company's quantity unknown)
@@ -347,17 +356,20 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
     known = [s for s in symbols if s in facts]
     prices = await div._prices(app, known) if known else {}
     async with store.pool.acquire() as conn:
-        held = [] if body.mfPf == "none" else await holdings_of(conn, ctx.user_id, body.mfPf)
+        held = [] if body.mfPf == "none" else await holdings_of(conn, user_id, body.mfPf)
         codes = sorted({h["code"] for h in held})
         schemes = {r["code"]: dict(r) for r in await conn.fetch(f"SELECT {SCHEME_COLS} FROM mf_schemes WHERE code = ANY($1::int[])", codes)} if codes else {}  # nosec B608 - fixed column list; codes are bound
         navs = {c: await nav_history(conn, schemes[c]) for c in codes if c in schemes}
         fscores = await scores_for(conn, codes) if gold and codes else {}
-    etfs, etf_gone = await _etfs(app, ctx.user_id, body.etfPf)
+    etfs, etf_gone = await _etfs(app, user_id, body.etfPf)
     peer_raw, bench_rows = await asyncio.gather(_peers(store), _bench(app))
     bench = {date.fromisoformat(r["d"]).toordinal(): float(r["c"]) for r in bench_rows}
     end = max(bench) if bench else None
 
     quotes = await _quotes(store, known) if known else {}
+    for s, (px, day) in (closes or {}).items():
+        if s in known:
+            quotes[s] = {"price": px, "changePct": None, "asOf": day}
     shares: List[Dict[str, Any]] = []
     for s in known:
         f = facts[s]
@@ -536,10 +548,10 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                       "label": None if c["abroad"] or not c["symbol"] else calc.word_case((scores.get(c["symbol"]) or {}).get("label")),
                       "peer": calc.peer_word(peer_raw.get(c["symbol"] or ""), calc.direct_held(c)), **({"noQuantity": True} if c["onList"] and c["direct"] <= 0 else {})} for c in companies]
     changes = calc.changes_list(companies)
-    if body.mfPf in (None, "all") and body.etfPf in (None, "all"):   # task #277 (change 19): all accounts: keep the list for the "All my investments" alert
+    if keep and body.mfPf in (None, "all") and body.etfPf in (None, "all"):   # task #277 (change 19): all accounts: keep the list for the "All my investments" alert
         try:
             async with store.pool.acquire() as conn:
-                await conn.execute("INSERT INTO user_state (user_id, invest_list) VALUES ($1, $2::jsonb) ON CONFLICT (user_id) DO UPDATE SET invest_list = EXCLUDED.invest_list", ctx.user_id,
+                await conn.execute("INSERT INTO user_state (user_id, invest_list) VALUES ($1, $2::jsonb) ON CONFLICT (user_id) DO UPDATE SET invest_list = EXCLUDED.invest_list", user_id,
                                    jsonx.dumps({"at": datetime.now(timezone.utc).isoformat(), **changes}).decode())
         except Exception:   # the page never fails because the alert list could not be kept
             log.warning("myinvest: could not keep the What changed list", exc_info=True)
@@ -563,7 +575,9 @@ async def all_investments(request: Request, body: Body, ctx: Ctx = Depends(membe
                     "navsTo": max((f["navDate"] for f in funds if f.get("navDate")), default=None), "filesFrom": min(files, default=None), "filesTo": max(files, default=None)},
         "unknown": [s for s in symbols if s not in known], "gone": etf_gone, "disclaimer": DISCLAIMER,
     }
-    return Response(jsonx.dumps(body_out, option=jsonx.OPT_SERIALIZE_NUMPY), media_type="application/json", headers=NO_STORE)
+    if raw is not None:
+        raw.update(shares=shares, funds=funds, etfs=etfs, prices=prices, bench=bench, facts=facts, classes=classes, companies=companies)
+    return body_out
 
 
 # task #616 (pack 01): the dashboard's Your money asks for each holding's change this week, this month and over a year (myinvest/periods.py); any signed-in
