@@ -294,7 +294,7 @@ def made_of(shares: Sequence[Dict[str, Any]], funds: Sequence[Dict[str, Any]], e
         tot = sum(vals.values())
         if key == "other" and tot <= 0:
             continue
-        rows.append({"key": key, "label": word, **{k: round(v, 2) for k, v in vals.items()}, "all": round(tot, 2)})
+        rows.append({"key": key, "label": word, **{k: round(v, 2) for k, v in vals.items()}, "all": round(tot, 2), "exact": round(tot, 8)})      # exact: for an amount in rupees (task #957)
     outside = sum(x["all"] for x in rows if x["key"] not in ("indian", "notLoaded"))
     return {"rows": rows, "each": each, "notLoaded": not_loaded, "byType": by_type, "outsideIndianShares": round(outside, 2)}
 
@@ -309,7 +309,7 @@ def macro_sectors(companies: Sequence[Dict[str, Any]], macro_of: Dict[str, Optio
         sec = LISTED_ABROAD if c["abroad"] else (macro_of.get(c["symbol"] or "") or c.get("macro") or NOT_CLASSIFIED)
         for k in ("direct", "funds", "etfs"):
             by[sec][k] += c[k]
-    out = [{"sector": s, **{k: round(v, 2) for k, v in d.items()}, "all": round(sum(d.values()), 2), "named": s not in (LISTED_ABROAD, NOT_CLASSIFIED)} for s, d in by.items()]
+    out = [{"sector": s, **{k: round(v, 2) for k, v in d.items()}, "all": round(sum(d.values()), 2), "exact": round(sum(d.values()), 8), "named": s not in (LISTED_ABROAD, NOT_CLASSIFIED)} for s, d in by.items()]
     return sorted(out, key=lambda x: (not x["named"], -x["all"], x["sector"]))
 
 

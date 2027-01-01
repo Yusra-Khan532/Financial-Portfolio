@@ -18,3 +18,11 @@ Open items
 - The MF portfolio, ETF portfolio and Alerts clips show the member's empty starting state (the recording member holds no funds or alerts); they are on the current platform.
 
 Tests: `src/landing` 147 passed (golive411 checks the tour files and pictures exist and are not empty).
+
+## 1 January 2027: the owner's new product tour
+
+The owner sent a new tour in a light and a dark version (1920x1080, 60 frames a second, 50 s, with sound, 31 MB each) to take the place of the 45-second one.
+- Files, under the old names: `public/landing/finlit-tour-{light,dark}-720p.mp4` (1280x720, 30 frames a second, 3.8 to 3.9 MB each, under the 4 MB limit of tourTheme.test.ts, was 2.6 to 2.7 MB; still fetched only after the page has loaded, and not on a data saver). Made with `ffmpeg -i <original> -vf "scale=1280:720:flags=lanczos,fps=30,format=yuv420p,setsar=1" -c:v libx264 -profile:v high -preset veryslow -crf 33.5 -g 150 -bf 5 -x264-params "aq-mode=3:aq-strength=0.8:rc-lookahead=60" -c:a aac -b:a 64k -movflags +faststart -map_metadata -1`. The sound is kept; the site still starts the tour muted.
+- Pictures: the tour's first frame, four files as in point 5.
+- Sections, in seconds: search 0, company report 4, advanced stock screener 12, Sector Pulse 20, Sector Rotation 25, Discover 30, equity portfolio 36, Mutual Fund Score 41, all pages together 44, end 46. Six tools play their part of it (`REC` in `src/landing/golive.js`).
+- As before, the page in the light theme shows the dark tour and the page in the dark theme the light one (task #926).

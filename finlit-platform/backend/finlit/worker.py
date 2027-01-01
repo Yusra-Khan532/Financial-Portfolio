@@ -1769,6 +1769,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rw.add_argument("--import", dest="import_files", nargs="+", metavar="FILE", help="rewritten sections (JSON: one object or a list) to audit and publish or hold")
     p_mb = sub.add_parser("member-brief", help="weekday mornings: each member's brief of what was filed and published about the companies they hold and follow, and trend alerts on holdings (task #831; finlit/brief/)")
     p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
+    p_rc = sub.add_parser("report-copies", help="mornings of the 1st to the 5th: each member's month-end copy of My investments report, once a month, with one bell row (task #957; finlit/myreport/copies.py)")
+    p_rc.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows, CEA's power generation, capacity and peak demand; UPI recorded as refused (tasks #826, #894; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi", "cea"), help="only this family (repeatable)")
     p_tp = sub.add_parser("trade-policy", help="nightly: official trade-policy notices: DGFT's notifications, public notices and trade notices, new ones kept with their links; CBIC recorded as not covered, never asked (task #884; finlit/tradepolicy/)")
@@ -3172,6 +3174,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0
+        if args.cmd == "report-copies":
+            from types import SimpleNamespace as _NS
+            from .mf import record_run
+            from .myreport import copies as report_copies
+            res = await report_copies.run(_NS(state=_NS(store=store, settings=settings)), max_minutes=args.max_minutes)
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0 if not res["failed"] or res["made"] else 1
         if args.cmd == "alt-data":
             from .altdata import job as alt_job
             from .mf import record_run
