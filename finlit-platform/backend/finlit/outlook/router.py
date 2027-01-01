@@ -23,7 +23,7 @@ DISCLAIMER = "Estimates from the company's own history and its sector, not a pre
 SECTIONS = ("summary", "financials", "ratios", "segments")
 
 
-PRIVATE = ("weightPct", "effectiveWeightPct", "contributionPts")
+HIDDEN_ROW = ("weightPct", "effectiveWeightPct", "contributionPts")
 
 
 def without_weights(r: dict) -> dict:
@@ -31,7 +31,7 @@ def without_weights(r: dict) -> dict:
     counts. What an input adds is left out too, because what it adds over its figure is its weight; only the biggest input's name is kept."""
     rate = r["rate"]
     top = max((x for x in rate["rows"] if x["contributionPts"] is not None), key=lambda x: abs(x["contributionPts"]), default=None)
-    rows = [{k: v for k, v in x.items() if k not in PRIVATE} for x in rate["rows"]]
+    rows = [{k: v for k, v in x.items() if k not in HIDDEN_ROW} for x in rate["rows"]]
     return {**{k: v for k, v in r.items() if k not in ("weights", "defaultWeights")},
             "rate": {"ratePct": rate["ratePct"], "rows": rows, "unavailable": rate["unavailable"], "biggest": top["label"] if top else None}}
 

@@ -190,3 +190,9 @@ async def test_the_card_gives_hdfc_bank_s_figure_and_its_page_instead_of_not_pri
         finally:
             for t in ("document_pages", "kpi_rule_reads", "company_classification", "companies"):
                 await c.execute(f"DELETE FROM {t} WHERE symbol = $1", SYM)   # nosec B608 - fixed names
+
+
+def test_ltd_is_dropped_from_the_end_of_a_name_only_and_a_name_of_blanks_is_quick():
+    from finlit.ask.secondread import no_ltd
+    assert [no_ltd(n) for n in ("HDFC Bank Ltd", "Trent Limited", "Bosch LTD.", "Limited Brands", "Ltd", "")] == ["HDFC Bank", "Trent", "Bosch", "Limited Brands", "Ltd", ""]
+    assert no_ltd("A" + "\t" * 200_000 + "B") == "A B"       # the pattern it took the place of needed minutes for this one

@@ -42,7 +42,6 @@ MEANS = {"B.margin": "Net interest margin is the interest a bank earns less the 
          "B.deposits": "Deposits are the money customers keep with the bank, and the main source of what it lends.",
          "B.capital": "A capital ratio is the bank's own money as a share of its loans and other assets, each counted by how risky it is. The total ratio (CRAR) counts every kind of capital; "
                       "CET1 counts only the core part, mostly shareholders' money."}
-LTD = re.compile(r"\s+(?:ltd|limited)\.?$", re.I)
 
 
 def asked(question: str) -> Optional[str]:
@@ -71,11 +70,11 @@ async def kind_of(conn: Any, symbol: str) -> Optional[str]:
 async def suggestions(conn: Any, symbol: str) -> Dict[str, Any]:
     """What the panel shows for a company: {set, questions}. `questions` is None when the page's own list is used (less the unfit ones for
     "no-ebitda"). A question on a filing is offered only when FinLit keeps one of the company's filings."""
-    from .secondread import KINDS
+    from .secondread import KINDS, no_ltd
     kind = await kind_of(conn, symbol)
     docs = bool(await conn.fetchval("SELECT 1 FROM document_pages WHERE symbol = $1 AND kind = ANY($2::text[]) LIMIT 1", symbol, list(KINDS[:2])))
     which = set_for(kind, docs)
-    name = LTD.sub("", str(await conn.fetchval("SELECT name FROM companies WHERE symbol = $1", symbol) or symbol))
+    name = no_ltd(str(await conn.fetchval("SELECT name FROM companies WHERE symbol = $1", symbol) or symbol))
     if which == "bank":
         return {"set": which, "questions": [{"id": i, "text": t.replace("{company}", name)} for i, t, _, _ in BANK_QUESTIONS]}
     if which == "general":
@@ -263,7 +262,7 @@ async def bank_card(conn: Any, which: str, sym: str) -> Optional[Dict[str, Any]]
             q = SR.back(latest, n)
             end: Optional[date] = SR._end(q)
             seasons.append((q, await SR.documents(conn, sym, end, KINDS_BEFORE) if end else []))
-    name = LTD.sub("", str(docs[0].get("company") or sym))
+    name = SR.no_ltd(str(docs[0].get("company") or sym))
     return await asyncio.to_thread(answer, which, sym, name, seasons)
 
 
