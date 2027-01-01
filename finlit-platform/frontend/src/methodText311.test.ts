@@ -11,7 +11,7 @@ const ROWS: [string, string, string[], string[]][] = [
   ["P1 company report", "./stock/PrismCompare.tsx", ["Advanced model ·", ">how it works<"], [">What the score means<"]],
   ["P1 company report", "./stock/prismCardLogic.ts", ["Technical indicators assess price trend and momentum separately", "Assesses price trend and momentum using technical indicators."], ["Price trend and momentum, shown separately from the score."]],
   ["P1 company report", "./stock/PrismCardView.tsx", ["{TECH_SEPARATE_NOTE}", "FUND_NOTE"], []],
-  ["P1 company report", "./stock/ScoreMoves.tsx", ["Recording began", "it is not a forecast or a recommendation"], ["Risk: higher means lower risk</p>"]],
+  ["P1 company report", "./stock/ScoreMoves.tsx", ["Recording began", "it is not a forecast or a recommendation"], ["Safety index: higher means lower risk"]],
   ["P1 company report", "./stock/DiscoverThemes.tsx", ["Information only, not a recommendation."], []],
   ["P1 company report", "./stock/KeyFindings.tsx", ["not investment advice"], []],
   ["P1 company report", "./stock/MacroOutlook.tsx", ["How this reading is made", "model v{c.modelVersion}"], ["An early estimate for the company's"]],

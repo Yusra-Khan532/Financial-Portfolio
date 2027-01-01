@@ -47,11 +47,11 @@ describe("Top of the page: four calm cards (file 33)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Open the Risk view" })); expect(onView).toHaveBeenCalledWith("risk");
     expect(document.querySelector(".eqc-sc")!.className).toMatch(/b-mid/);   // the score card takes its band's colour
   });
-  it("the cards read the pack's lines: the score's six parts, FinLit Prism · Fundamental score with its counts, By what you hold now, 1.12× with no β", () => {
+  it("the cards read the pack's lines: the score's six parts, FinLit Prism · Prism Fundamental with its counts, By what you hold now, 1.12× with no β", () => {
     wrap(<ScoreCards c={CARDS} view="portfolio" onView={() => {}} sixOpen={false} onSix={() => {}} />);
     const t = document.querySelector(".eqc-strip")!.textContent!;
     expect(t).toContain("Six parts together: strength, spread, risk, price trend, valuation and concentration.");
-    expect(t).toContain("FinLit Prism · Fundamental score");
+    expect(t).toContain("Prism Fundamental");
     expect(t).toContain("1 strong · 3 healthy · 4 average · 2 weak");
     expect(t).toContain("By what you hold now · 63 counting each share equally");
     expect(t).toContain("1.12×"); expect(t).toContain("Above · Swings more"); expect(t).toContain("as much as the Nifty 50 moves");
@@ -125,7 +125,7 @@ describe("Since your last visit, Data as of, the end of the page", () => {
     expect(EQ_SOURCES).toMatch(/Information only, not investment advice\.$/);
     // the six questions and the disclaimer text are the page's own, unchanged
     expect(q.querySelectorAll(".pfq-i")).toHaveLength(6);
-    expect(d.querySelector(":scope > p")!.textContent).toMatch(/^This page describes the shares in your list using FinLit Prism scores/);
+    expect(d.querySelector(":scope > p")!.textContent).toMatch(/^This page describes the shares in your list using Prism Fundamental scores/);
     expect(d.textContent).toContain("is not registered with SEBI or AMFI");
     expect(d.querySelector('a[href="/legal/disclosures"]')).toBeTruthy();
     expect(document.querySelector(".eqc-end, .eqc-endbtn")).toBeNull();   // the old compact row is gone
@@ -242,19 +242,19 @@ describe("Your shares (file 33)", () => {
   it("task #542 item 30: Strong = cheaper and Strong = safer are in the FinLit Prism heading's i, not under the headings", () => {
     table();
     expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = /);
-    const i = within(document.querySelector(".eq-gpr") as HTMLElement).getByRole("button", { hidden: true, name: "About “FinLit Prism”" });   // the band row is aria-hidden; the i is still a button
+    const i = within(document.querySelector(".eq-gpr") as HTMLElement).getByRole("button", { hidden: true, name: "About “Prism Fundamental”" });   // the band row is aria-hidden; the i is still a button
     fireEvent.click(i);
-    expect(document.body.textContent).toContain("Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Risk part means it is safer.");
+    expect(document.body.textContent).toContain("Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Safety index means it is safer.");
   });
   it("the count reads up to the plan's limit; one heading over the score and its four parts; Strong = cheaper / safer; Technical view as Short term and Long term (file 38, A3)", () => {
     table();
     expect(document.querySelector(".pfx-count")!.textContent).toBe("3 shares · Up to 50");
     const band = [...document.querySelectorAll(".eq-band th")].map((t) => t.textContent).filter(Boolean);
     // task #660 (team add-on, 1): the 4 parts fold behind Prism until "from the 4 pillars →" opens them
-    expect(band).toContain("FinLit Prismi"); expect(band).toContain("Technical viewi");
+    expect(band).toContain("Prism Fundamentali"); expect(band).toContain("Technical viewi");
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("1");
     fireEvent.click(screen.getByRole("button", { name: /^from the 4 pillars/ }));
-    expect([...document.querySelectorAll(".eq-band th")].map((t) => t.textContent)).toContain("FinLit Prism · Fundamental scorei");
+    expect([...document.querySelectorAll(".eq-band th")].map((t) => t.textContent)).toContain("Prism Fundamentali");
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("5");
     // task #542 item 30: "Strong = cheaper" and "Strong = safer" moved from under the Val. and Risk headings into the FinLit Prism heading's i
     expect(document.querySelector("#pf-panel thead")!.textContent).not.toMatch(/Strong = cheaper|Strong = safer/);
@@ -288,7 +288,7 @@ describe("Your shares (file 33)", () => {
     const heads = [...document.querySelectorAll("#pf-panel thead tr:last-child th")].map((t) => t.textContent ?? "");
     expect(heads.some((t) => /^Industry · Size/.test(t))).toBe(false);                 // no column of its own (was 19 columns, 2,147 px)
     expect(heads[0]).toMatch(/^Share.*Industry · Size/);                                // its sort button sits under Share
-    expect(heads.some((t) => /^(G&P|Val\.|Qual\.|Risk)/.test(t))).toBe(false);          // folded by default
+    expect(heads.some((t) => /^(G&P|Val\.|Qual\.|Safety)/.test(t))).toBe(false);          // folded by default
     const row = document.querySelector('tr[data-sym="AAA"]')!;
     expect(row.querySelector("td.pfs-ind")).toBeNull();
     expect(row.querySelector("td.pfs-name .pfs-tags")!.textContent).toMatch(/^Banks.*Large/);
@@ -296,7 +296,7 @@ describe("Your shares (file 33)", () => {
     expect(open.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(open);
     const after = [...document.querySelectorAll("#pf-panel thead tr:last-child th")].map((t) => t.textContent ?? "");
-    expect(after.filter((t) => /^(G&P|Val\.|Qual\.|Risk)/.test(t))).toHaveLength(4);
+    expect(after.filter((t) => /^(G&P|Val\.|Qual\.|Safety)/.test(t))).toHaveLength(4);
     fireEvent.click(screen.getByRole("button", { name: /^hide the 4 pillars/ }));
     expect(document.querySelector(".eq-gpr")!.getAttribute("colspan")).toBe("1");
     const css = readFileSync(join(__dirname, "../add-shares.css"), "utf8");

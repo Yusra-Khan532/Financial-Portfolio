@@ -82,14 +82,14 @@ export function Results({ symbols, names }: { symbols: string[]; names: Map<stri
 export function secondLook(r: Row): string | null {
   const v = rowView(r), val = r.prism_valuation ?? null, b = prismBandOf(r.prism_final);
   if (v.score == null || val == null || !Number.isFinite(val) || (b !== "strong" && b !== "healthy") || val < 65) return null;
-  return `FinLit Prism ${v.score}, ${PRISM_BAND_WORD[b]} · Valuation part ${Math.round(val)}`;
+  return `Prism Fundamental ${v.score}, ${PRISM_BAND_WORD[b]} · Valuation part ${Math.round(val)}`;
 }
 export function SecondLook({ items }: { items: Row[]; meta?: Record<string, { target?: number }> }) {
   const model = usePlanModel();
   const flagged = model ? items.map((r) => ({ r, s: secondLook(r) })).filter((x): x is { r: Row; s: string } => !!x.s)
     .sort((x, y) => (y.r.prism_valuation ?? 0) - (x.r.prism_valuation ?? 0)).slice(0, 5) : [];
-  if (!items.length) return <Empty icon="quality" title="Nothing to review yet" text="Add stocks to your watchlist and FinLit lists the ones with a Strong or Healthy FinLit Prism score and a high Valuation part." to="/watchlist" cta="Open watchlist" />;
-  if (!flagged.length) return <p className="muted dw-ok"><Icon name="check" /> No company on your watchlist has a Strong or Healthy FinLit Prism score with a Valuation part of 65 or more right now.</p>;
+  if (!items.length) return <Empty icon="quality" title="Nothing to review yet" text="Add stocks to your watchlist and FinLit lists the ones with a Strong or Healthy Prism Fundamental score and a high Valuation part." to="/watchlist" cta="Open watchlist" />;
+  if (!flagged.length) return <p className="muted dw-ok"><Icon name="check" /> No company on your watchlist has a Strong or Healthy Prism Fundamental score with a Valuation part of 65 or more right now.</p>;
   return <ul className="sl">{flagged.map(({ r, s }) => { const b = prismBandOf(r.prism_final)!; return <li key={r.symbol}><Link to={`/stocks/${r.symbol}`}><b title={codeNote(r)}><CoLogo symbol={r.symbol} name={r.name} size={20} inline />{titleOf(r)}</b><span className={"band-dot " + b}>Prism {PRISM_BAND_WORD[b]}</span></Link><span>{s}</span></li>; })}</ul>;
 }
 /** Task #283: the watchlist split across FinLit Prism's four bands (Strong 80+, Healthy 65 to 79, Average 50 to 64, Weak below 50). */
@@ -97,7 +97,7 @@ export function Buckets({ items }: { items: Row[] }) {
   const colour: Record<PrismBand, string> = { strong: "var(--v-strong)", healthy: "var(--v-healthy)", average: "var(--v-mixed)", weak: "var(--v-weak)" };
   const counts = PRISM_BANDS.map((b) => ({ ...b, n: items.filter((r) => prismBandOf(rowScore(r)) === b.key).length }));
   const total = counts.reduce((a, c) => a + c.n, 0);
-  if (!total) return <Empty icon="layers" title="No scored stocks" text="Add stocks to a watchlist to see them grouped by FinLit Prism band." to="/watchlist" cta="Open watchlist" />;
+  if (!total) return <Empty icon="layers" title="No scored stocks" text="Add stocks to a watchlist to see them grouped by Prism Fundamental band." to="/watchlist" cta="Open watchlist" />;
   return (
     <div><div className="breadth big" role="img" aria-label="Watchlist by band">{counts.filter((c) => c.n).map((c) => <i key={c.key} style={{ flex: c.n, background: colour[c.key] }} />)}</div>
       <ul className="bandk">{counts.map((c) => <li key={c.key}><i style={{ background: colour[c.key] }} /><span>{c.word} · Prism {c.rule}</span><b>{c.n}</b></li>)}</ul></div>

@@ -42,11 +42,11 @@ describe("item 14: while the scores load, the Portfolio tile says so", () => {
   });
 });
 
-describe("item 16: the Portfolio tile says it is the average FinLit Prism of the shares", () => {
+describe("item 16: the Portfolio tile says it is the average Prism Fundamental of the shares", () => {
   it("names what it averages, so it reads apart from the six-part portfolio score", () => {
     const [p] = topTiles([sh("A", 70), sh("B", 64)], PAGE as never, "prism", SPREAD);
     expect(p.v).toBe("Healthy · 67");
-    expect(p.sub).toMatch(/^Average FinLit Prism of your shares: /);
+    expect(p.sub).toMatch(/^Average Prism Fundamental of your shares: /);
   });
 });
 

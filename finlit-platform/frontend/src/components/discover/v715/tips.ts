@@ -34,7 +34,7 @@ export function tipText(k: TipKey, c: TipCtx = TIP_CTX_DEFAULT): [string, string
     case "tmap": return ["Theme map", "Each tile is a theme. A bigger tile has more companies; the colour is the median price move over the period you pick: green rising, red falling, paler is closer to zero. Click a tile to open the theme."];
     case "sector": return ["Sector · industry", "The company’s sector (NSE’s 22) and, under it, its industry (NSE’s 59). Hover for the macro sector too."];
     case "place": return ["Theme · stage", "The theme the company’s newest presentation talks about most, and how far along it says it is in that theme."];
-    case "prism": return ["FinLit Prism", "FinLit Prism, 0 to 100: FinLit’s overall reading of the business and the stock (Strong, Healthy, Average, Weak, Poor). Not rated: a new listing or too little data."];
+    case "prism": return ["Prism Fundamental", "Prism Fundamental, 0 to 100: FinLit’s overall reading of the business and the stock (Strong, Healthy, Average, Weak, Poor). Not rated: a new listing or too little data."];
     case "st": return ["Short term", "Short-term trend of the price over the recent weeks (about 5 to 20 trading sessions), from FinLit’s technical score: Strong uptrend, Uptrend, Sideways, Downtrend, Strong downtrend. Not rated: the stock trades too thinly or has too little history."];
     case "lt": return ["Long term", "Long-term trend of the price, from FinLit’s technical score: Strong uptrend, Uptrend, Sideways, Downtrend, Strong downtrend. Not rated: the stock trades too thinly or has too little history."];
     case "r3m": return ["3 months", "Price change over the last 3 months."];

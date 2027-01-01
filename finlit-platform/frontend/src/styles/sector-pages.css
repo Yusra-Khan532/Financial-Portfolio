@@ -175,7 +175,7 @@
 .sx-new .sx-t td { padding: 9px 10px; font: 400 var(--fs-14)/1.4 var(--sans); vertical-align: top; background: transparent; border-right: 0; }
 .sx-new .sx-t td:first-child, .sx-new .sx-t th:first-child { position: static; border-right: 0; box-shadow: none; }
 .sx-new .sx-t tbody tr:nth-child(even) > td { background: var(--s2); }
-.sx-new .sx-t tbody tr:hover > td { background: color-mix(in srgb, var(--gold) 10%, var(--s1)); }
+.sx-new .sx-t tbody tr:hover > td { background: color-mix(in srgb, var(--row-tint) 10%, var(--s1)); }
 .sx-new .sx-t tbody tr.sx-mine > td { background: color-mix(in srgb, var(--gold) 9%, transparent); }
 .sx-new .sx-t tbody tr.sx-mine > td:first-child { box-shadow: inset 4px 0 0 var(--gold); }
 :where(.sx) .sx-t th.num, :where(.sx) .sx-t td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }

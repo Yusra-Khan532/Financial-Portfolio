@@ -96,7 +96,8 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   const GOLD_SINCE = new Set(["/sectors", "/sectors/rotation"]);
   // task #701: the pack's Concall monitor line still named recordings and transcripts, which task #339 (23 Nov 2026) took off the page; the menu says
   // what the page has (pages/ConcallMonitor.tsx HEAD_DESC)
-  const INFO_SINCE: Record<string, string> = { "/concalls": "Earnings call investor presentations, AI summaries and upcoming result meets" };
+  // 25 Dec 2026 (founder): the 0 to 100 score is called Prism Fundamental
+  const INFO_SINCE: Record<string, string> = { "/advanced-score-screener": "Every listed company with its Prism Fundamental score: four financial-health parts and two technical views", "/concalls": "Earnings call investor presentations, AI summaries and upcoming result meets" };
   it("every page: its name, its link, its i text and its order; NEW and the Gold mark where the pack marks them", () => {
     for (const g0 of GROUPS.filter((x) => x.id !== "dash")) {
       const g = { ...g0, pages: g0.pages.filter((p) => !OFF_MENU.has(p.link ?? "") && !SECTORS_553.has(p.link ?? "") && !MOVED_709.has(p.link ?? "")) };   // task #484; task #553: the sector pages moved; task #709
@@ -291,7 +292,7 @@ describe("the side menu, folded (Part D)", () => {
     fireEvent.click(is[0]);
     expect(screen.queryByRole("tooltip")).toBeNull();
     fireEvent.focus(is[1]);
-    expect(screen.getByRole("tooltip").textContent).toContain("with its Prism score");
+    expect(screen.getByRole("tooltip").textContent).toContain("with its Prism Fundamental score");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("tooltip")).toBeNull();
     expect(screen.getByRole("group", { name: "Find stocks" })).toBeTruthy();   // Esc hid the tooltip first; the flyout stays

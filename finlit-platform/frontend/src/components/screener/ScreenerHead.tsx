@@ -26,7 +26,7 @@ export const SCREENERS: { to: string; label: string }[] = [
 export const WHICH_Q = "Which screener should I use?";
 
 /** Each page's description, shown in its header (pack H.3), in one line (founder, 22 Nov 2026). The open-screen view shows the same one. */
-export const ADVANCED_DESC = "Every company's Prism score, its four health parts and two trend views: filter, sort, compare.";
+export const ADVANCED_DESC = "Every company's Prism Fundamental score, its four health parts and two trend views: filter, sort, compare.";
 export const STOCK_DESC = "Filter every listed company by size, valuation, growth, debt, ownership and price trend.";
 
 /** The anchor of "Which screener should I use?" in this page's questions, or null when the page has no such question. */

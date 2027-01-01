@@ -38,7 +38,7 @@ describe("Watchlist by band", () => {
 
 describe("Worth a second look", () => {
   it("lists Strong or Healthy FinLit Prism companies whose Valuation part is 65 or more, highest Valuation first", () => {
-    expect(secondLook(row("A", 82, 70))).toBe("FinLit Prism 82, Strong · Valuation part 70");
+    expect(secondLook(row("A", 82, 70))).toBe("Prism Fundamental 82, Strong · Valuation part 70");
     expect(secondLook(row("B", 64, 90))).toBeNull();          // Average: not listed
     expect(secondLook(row("C", 70, 60))).toBeNull();          // Valuation part below 65
     render(<MemoryRouter><SecondLook items={[row("A", 82, 70), row("B", 66, 88), row("C", 40, 95)]} /></MemoryRouter>);

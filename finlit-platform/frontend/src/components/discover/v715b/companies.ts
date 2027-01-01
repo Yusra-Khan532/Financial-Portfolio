@@ -169,7 +169,7 @@ export const reset = (f: FState): FState => ({ ...fresh(), sort: f.sort, dir: f.
 
 // ------------------------------------------------------------------------------------------------ sorting (04 §5)
 export const SORTS: { k: SortKey; l: string; dir: 1 | -1; gold: boolean }[] = [
-  { k: "pr", l: "FinLit Prism", dir: -1, gold: true }, { k: "ev", l: "Most filings, 90 days", dir: -1, gold: false },
+  { k: "pr", l: "Prism Fundamental", dir: -1, gold: true }, { k: "ev", l: "Most filings, 90 days", dir: -1, gold: false },
   { k: "st", l: "Short-term trend", dir: -1, gold: true }, { k: "lt", l: "Long-term trend", dir: -1, gold: true },
   { k: "r3m", l: "3-month move", dir: -1, gold: false }, { k: "r1y", l: "1-year move", dir: -1, gold: false },
   { k: "hi", l: "Nearest its 52-week high", dir: 1, gold: false }, { k: "mc", l: "Largest company", dir: -1, gold: false },
@@ -185,7 +185,7 @@ export function sortOptions(gold: boolean, sort: SortKey, dir: 1 | -1): { v: str
   if (!o.some((x) => x.v === cur)) o.push({ v: cur, l: sortLabel(sort, dir) });
   return o;
 }
-const NAME: Record<SortKey, string> = { co: "Company", cls: "Sector · industry", th: "Theme", ev: "Filings, 90 days", pr: "FinLit Prism", st: "Short-term trend",
+const NAME: Record<SortKey, string> = { co: "Company", cls: "Sector · industry", th: "Theme", ev: "Filings, 90 days", pr: "Prism Fundamental", st: "Short-term trend",
   lt: "Long-term trend", r3m: "3-month move", r1y: "1-year move", hi: "Below 52-week high", mc: "Market cap" };
 export function sortLabel(k: SortKey, dir: 1 | -1): string {
   const s = SORTS.find((x) => x.k === k && x.dir === dir);

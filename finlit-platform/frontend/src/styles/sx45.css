@@ -91,7 +91,7 @@
 :is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t :is(tbody td, thead tr:not(.gh) th):is(.ss-px, .sxp-tr1, .ss-act, .sxp-tr1 + * + *) { border-left: 1px solid var(--col-line, var(--border)); }
 :is(.sx-root, .cz-modal:has(table.sx-t)) .sx-t :is(tbody td.pzs-c, thead tr:not(.gh) th.pzs-h) { border-left: 2px solid color-mix(in srgb, var(--text) 30%, var(--s1)); }
 /* whole-row hover, frozen cells included */
-:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody tr:hover > td { background-color: color-mix(in srgb, var(--gold) 7%, var(--s1)); }
+:is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody tr:hover > td { background-color: color-mix(in srgb, var(--row-tint) 7%, var(--s1)); }
 :is(.sx-root .scr-main, .cz-modal:has(table.sx-t)) table.ss-t.sx-t tbody tr.sx-sel > td { background-color: var(--gold-soft); }
 
 /* ---------- S8. The page uses the width on large screens ---------- */

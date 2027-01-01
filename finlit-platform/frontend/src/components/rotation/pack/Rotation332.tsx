@@ -341,7 +341,7 @@ export function Inside({ m, held, watched, pulse, sectors, syms }: { m: Rotation
   usePinnedHead(tbl, [shown.length, so.rows, tab, slug]);              // K7: the header stays under the bars at the top
   return (
     <section className="sp-sec sx-add" aria-labelledby="sx-inside-h" id="sx-inside">
-      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism{newSince(SECTIONS_ADDED) && <span className="sx-new-b">New</span>}</>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its Prism score. A list to start research from, not a recommendation.</p>} />
+      <SecH id="sx-inside-h" title={<>{sectors ? "Inside a sector" : "Inside an industry"}: its strongest stocks, with FinLit Prism{newSince(SECTIONS_ADDED) && <span className="sx-new-b">New</span>}</>} sub={<p className="sp-sub">Pick {sectors ? "a sector" : "an industry"} to see its 12 strongest stocks over 6 months, how each compares with its peers, and its Prism Fundamental score. A list to start research from, not a recommendation.</p>} />
       <div className="sx-inh">
         <SectorPicker label={sectors ? "Sector" : "Industry"} rows={m.rows} value={slug} held={new Set(held)} onPick={(s) => { setSlug(s); setAll(false); setTech(false); }} />
         {r && <span className="sx-inst">{g && <StateChip k={keyOf(g)} />}<BoxChip corner={r.corner} /></span>}

@@ -174,6 +174,35 @@ function figures(t, n) {
   return put(t, "19 of 45", "{{FREE_TOOLS}} of {{TOOLS}}", n.free);
 }
 
+/** The founder's names of 25 Dec 2026 (task #930): FinLit Prism is the whole, its 0 to 100 number is "Prism Fundamental", its fourth part the "Safety
+ *  index" ("Safety" where the room is small). The Mutual Fund Score keeps its own part called Risk. The parts of the example card name only measures the
+ *  Prism report lists, and no page says that weights are shown: Prism's and the Mutual Fund Score's are not (pages/MfScoreMethod.tsx). */
+function names(p) {
+  // the example card of the first screen
+  p = put(p, "</i>Risk <b>86</b>", "</i>Safety index <b>86</b>", 1);
+  p = put(p, '<p class="lp-k">Prism score</p>', '<p class="lp-k">Prism Fundamental</p>', 1);
+  p = put(p, "Strong on risk, healthy on quality", "Strong on safety, healthy on quality", 1);
+  p = put(p, "<span>Risk<b>86</b></span>", "<span>Safety index<b>86</b></span>", 1);
+  // the two moving example cards, and the picture of step 2
+  p = put(p, /(<span data-rx="c(?:15|268)"[^>]*>)FinLit Prism · /g, "$1Prism Fundamental · ", 2);
+  p = put(p, /(<dt data-rx="c(?:28|281)"[^>]*>)Risk(?=<\/dt>)/g, "$1Safety", 2);
+  p = put(p, '<small>Risk</small><i style="--v:86%', '<small>Safety</small><i style="--v:86%', 1);
+  // the FinLit Prism card
+  p = put(p, "Quality, Risk</span>", "Quality, Safety</span>", 1);
+  p = put(p, 'aria-label="Prism score 58 of 100', 'aria-label="Prism Fundamental 58 of 100', 1);
+  p = put(p, "Quality 77, Healthy. Risk 86, Strong.", "Quality 77, Healthy. Safety index 86, Strong.", 1);
+  p = put(p, /(<span data-rx="p68"[^>]*>)Risk(?=<\/span>)/g, "$1Safety index", 1);
+  p = put(p, /(<small data-rx="p47"[^>]*>)[^<]*/g, "$1Sales and profit growth, and margins", 1);
+  p = put(p, /(<small data-rx="p65"[^>]*>)[^<]*/g, "$1Borrowing, interest cover and returns", 1);
+  p = put(p, /(<small data-rx="p74"[^>]*>)[^<]*/g, "$1Largest fall, trading activity, pledged shares · Higher = lower risk", 1);
+  p = put(p, /(Steadier than most<\/b><span [^>]*>)[^<]*/g, "$1Smaller falls, sound balance sheet", 1);
+  // the comparison table, the screener's picture and the company's three scores
+  p = put(p, "from growth &amp; profitability, valuation, quality and risk", "from growth &amp; profitability, valuation, quality and the safety index", 1);
+  p = put(p, /(<mark [^>]*)data-tip="See exactly why a company or fund scores what it does">Every pillar, input and weight shown/g, '$1data-tip="See what supports a score and what weighs on it">Every pillar scored, with its reasons', 1);
+  p = put(p, "<span>Prism fundamental</span>", "<span>Prism Fundamental</span>", 1);
+  return put(p, "<small>FinLit Prism · fundamentals</small>", "<small>Prism Fundamental</small>", 1);
+}
+
 export function portPage(src) {
   const body = src.slice(src.indexOf("<body"));
   let p = noScripts(body.slice(body.indexOf("<main"), body.indexOf("</main>")));
@@ -203,7 +232,7 @@ export function portPage(src) {
   p = put(p, '<span class="cnt" data-to="60000">60,000</span>+', '<span class="cnt" data-to="{{DOCS_N}}">{{DOCS_T}}</span>+', 1);
   p = put(p, '<span class="cnt" data-to="44">44</span>', '<span class="cnt" data-to="{{FUNCTIONS_N}}">{{FUNCTIONS_N}}</span>+', 1);
   p = put(p, '<span class="cnt" data-to="8500">8,500</span>+', '<span class="cnt" data-to="{{FUNDS_SCORED_N}}">{{FUNDS_SCORED_T}}</span>+', 1);
-  return forScreenReaders(ownInMarkup(p)).trim() + "\n";
+  return forScreenReaders(ownInMarkup(names(p))).trim() + "\n";
 }
 
 /** What a screen reader needs and the pack's page lacks; nothing of it can be seen. */
@@ -241,6 +270,9 @@ export function portArticles(src) {
   t = figures(t, { oneScore: 0, covers: 0, coverage: 0, panel: 0, docs: 1, fnShort: 0, fnLong: 0, fnData: 0, free: 3, heading: 0 });
   t = put(t, /("Data functions it can call",\s*)"44"/g, '$1"{{FUNCTIONS}}"', 1);
   t = put(t, '"#pricing"', '"/#pricing"', 3);
+  // the Mutual Fund Score's weights are not shown (see names() above)
+  t = put(t, "Shows its pillars and weights", "Shows its pillars and the reasons", 1);
+  t = put(t, "Pillars and weights shown", "Pillars and reasons shown", 2);
   return t + "\n";
 }
 

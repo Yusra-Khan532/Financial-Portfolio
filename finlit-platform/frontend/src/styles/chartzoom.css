@@ -54,3 +54,15 @@
 
 /* the tooltip that follows the pointer over chart points and score bars (components/HoverTip.tsx) */
 .hv-tip { position: fixed; z-index: var(--z-tip, 9999); max-width: 240px; padding: 7px 11px; border-radius: var(--r-ctl); border: 1px solid var(--border-strong); background: var(--s2); color: var(--text); font: 600 var(--fs-13)/1.4 var(--sans); white-space: pre-line; pointer-events: none; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .55); }
+
+/* 25 Dec 2026: the enlarged view opens at the biggest scale that fits (components/ChartZoom fitSteps); a view shorter than the screen gets a dialog of its
+   own height instead of an empty lower half; the title is not said twice; the header row stays in view while a long table scrolls. */
+.cz-modal.cz-settling > .cz-body { opacity: 0; }
+@media (min-width: 641px) { .cz-modal.cz-short { height: fit-content; max-height: 94vh; margin: auto; } .cz-modal.cz-short > .cz-body { flex: 0 1 auto; } }
+.cz-body [data-cz-same] { display: none !important; }
+.cz-body[data-cz-nox] .cz-host :is(.tw, .hs-box, .hs) { overflow: visible; }
+.cz-body[data-cz-nox] .cz-host table > thead > tr:last-child > th { position: sticky; top: 0; z-index: 4; background: var(--s1); }
+.cz-only { display: none !important; } .cz-body .cz-only { display: flex !important; margin: 0 0 8px; }
+/* names stay on the left in the enlarged view too (outside .shell the site-wide centring caught them) */
+.cz-body .co-report table :is(th, td).fp-l, .cz-body .co-report table > :is(thead, tbody) > tr > :is(th, td):first-child:not([class*="rk"]) { text-align: left !important; }
+.cz-body .co-report table > thead th:first-child > button { justify-content: flex-start; }

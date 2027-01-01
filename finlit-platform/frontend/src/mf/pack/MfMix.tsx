@@ -123,7 +123,7 @@ export function OwnSection({ sp, level, onLevel, readingOf, gold, mfOnly }: { sp
   cards.push({ kind: "insight", title: "Weights follow the fund files", text: `From each fund house's latest monthly file. ${countLine(sp)}${sp.coverage.notMatched ? ` ${sp.coverage.notMatched} share ${sp.coverage.notMatched === 1 ? "ISIN is" : "ISINs are"} not matched to a listed company: counted as "Not sized".` : ""}` });
   return (
     <Section id="mfp-own" hide title="What your funds own: sector and size" help="The shares inside your funds, added up from each fund house's latest monthly file, by NSE sector and company size. Each chip is one company." how="Darker cells hold more of your list. A chip's dot is its reading on your plan; +N more opens the rest of the cell."
-      sub={`The shares inside your funds, added up from each fund house's latest monthly file. ${mfOnly || !gold ? "Each chip is one company." : "Each chip is one company; its dot shows its FinLit Prism band."} Darker cells hold more of your list.`}>
+      sub={`The shares inside your funds, added up from each fund house's latest monthly file. ${mfOnly || !gold ? "Each chip is one company." : "Each chip is one company; its dot shows its Prism Fundamental band."} Darker cells hold more of your list.`}>
       <LevelSwitch level={level} onLevel={onLevel} sp={sp} />
       {/* task #653: the diversification pie and one pie per sector (picked in its drop-down), above the grid; same figures, same switch */}
       <SectorPies rows={rows} shares={sp.knownShares} level={level} asOf={filesMonth(sp)} />
@@ -367,9 +367,9 @@ export function BiggestSection({ rows, sp, readingOf, gold, mfOnly }: { rows: Bi
   const [all, setAll] = useState(false), nm = (c: number) => mixName(sp.funds.find((f) => f.code === c));
   const shown = all ? rows : rows.slice(0, 5);
   return (
-    <Section id="mfp-biggest" hide title="Biggest stocks underneath" help="The largest holdings across your funds: each company's weight inside each fund times the fund's share of your list, added up." how={`"Of your funds" is that share of your list. The reading is the company's FinLit Prism score, on a plan that has it.`}
-      sub={`The ${rows.length} largest holdings across your funds, and which funds hold them. Reading: ${mfOnly || !gold ? "names only on this plan" : "FinLit Prism"}.`}>
-      <Scroll label="biggest stocks underneath"><table className="sp-tb mfm-big kit-grid"><thead><tr><th scope="col">Stock</th><th scope="col">Macro sector</th><th scope="col">Size</th><th scope="col" className="r">Of your funds</th><th scope="col">Held by</th><th scope="col">FinLit Prism</th></tr></thead>
+    <Section id="mfp-biggest" hide title="Biggest stocks underneath" help="The largest holdings across your funds: each company's weight inside each fund times the fund's share of your list, added up." how={`"Of your funds" is that share of your list. The reading is the company's Prism Fundamental score, on a plan that has it.`}
+      sub={`The ${rows.length} largest holdings across your funds, and which funds hold them. Reading: ${mfOnly || !gold ? "names only on this plan" : "Prism Fundamental"}.`}>
+      <Scroll label="biggest stocks underneath"><table className="sp-tb mfm-big kit-grid"><thead><tr><th scope="col">Stock</th><th scope="col">Macro sector</th><th scope="col">Size</th><th scope="col" className="r">Of your funds</th><th scope="col">Held by</th><th scope="col">Prism Fundamental</th></tr></thead>
         <tbody>{shown.map((r) => { const rd = readingOf(r.symbol); return <tr key={r.symbol ?? r.name}>
           {/* task #389 (file 32, Mix 9, W22): the company's short name first, its share code under it */}
           <th scope="row">{r.symbol ? <Link to={`/stocks/${encodeURIComponent(r.symbol)}`} title={`${holdingName(r.name) || r.symbol}. Open the company report`}>{holdingShort(r.name, r.symbol)}</Link> : <span title={holdingName(r.name)}>{holdingShort(r.name)}</span>}

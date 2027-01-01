@@ -31,7 +31,7 @@ type Withheld = { pf?: boolean; noBreadth?: boolean; live?: boolean; prismNotRea
 function draw(page: PageKey, search: string, o: Withheld = {}) {
   const { model, who } = (o.live ? liveLikeModel() : previewModel()) as { model: SectorPagesData; who: Record<string, [string, number, string]> };
   if (o.seven) for (const rows of Object.values(model.D2.top) as unknown[][][]) rows.splice(7);   // every sector lists 7 stocks: one more than the 6 shown
-  if (o.prismNotRead) {   // the server could not read the Prism scores (send-back of 18 Dec 2026, point 2): every score null and META.notRead names it
+  if (o.prismNotRead) {   // the server could not read the Prism Fundamental scores (send-back of 18 Dec 2026, point 2): every score null and META.notRead names it
     for (const rows of Object.values(model.D2.top) as unknown[][][]) for (const r of rows) r[5] = null;
     model.META.notRead = ["prism"];
   }
@@ -145,7 +145,7 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %
       for (const r of rows) expect(r.textContent).toContain("Micro cap");
     }
   });
-  it("H-2: when the server could not read the Prism scores, a company says 'Prism not loaded', not 'Not rated'", () => {
+  it("H-2: when the server could not read the Prism Fundamental scores, a company says 'Prism not loaded', not 'Not rated'", () => {
     const { root } = draw(page, "?show=sectors&sec=all", { pf: true, prismNotRead: true });
     const sec = root.querySelector<HTMLElement>(SECTOR_TOP(page))!;
     expect(sec.textContent).toContain("Prism not loaded");

@@ -55,7 +55,7 @@ export const AREAS = [
     "Gold",
     "Rank the whole market by FinLit Prism, such as the top 10 large caps, or open a momentum screener, in one click.",
     [
-     "Prism score with Growth & Profitability, Valuation, Quality and Risk",
+     "Prism Fundamental score with Growth & Profitability, Valuation, Quality and Safety index",
      "Short-term and long-term technical views beside each company",
      "*Ready-made screens: highest-rated by size, momentum, themes and chart patterns"
     ],
@@ -65,8 +65,8 @@ export const AREAS = [
     true,
     [
      [
-      "Prism score",
-      "Growth · Valuation · Quality · Risk",
+      "Prism Fundamental",
+      "Growth · Valuation · Quality · Safety index",
       "layers"
      ],
      [
@@ -358,7 +358,7 @@ export const AREAS = [
     "Gold",
     "A statistical model: a fundamental score on 4 pillars and a technical score on 2, kept apart, with an AI summary of the whole report.",
     [
-     "Growth & Profitability, Valuation, Quality and Risk, each with its readings",
+     "Growth & Profitability, Valuation, Quality and Safety index, each with its readings",
      "Short-term and long-term technical views, kept apart from the score",
      "Every factor with its value, its reading and what is missing",
      "An AI summary of the whole report in a few lines"
@@ -370,7 +370,7 @@ export const AREAS = [
     [
      [
       "Fundamental",
-      "4 pillars: Growth · Valuation · Quality · Risk",
+      "4 pillars: Growth · Valuation · Quality · Safety index",
       "layers"
      ],
      [
@@ -928,7 +928,7 @@ export const AREAS = [
     "Gold",
     "Your shares scored by FinLit Prism, with diversification and risk analytics.",
     [
-     "Prism score for every stock you hold",
+     "Prism Fundamental score for every stock you hold",
      "Diversification across sectors, share by share",
      "Risk exposure and concentration"
     ],

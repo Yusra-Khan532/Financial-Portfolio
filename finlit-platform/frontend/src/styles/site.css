@@ -288,12 +288,6 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .ss > span { display: block; margin-top: 8px; color: var(--muted); font-size: var(--fs-14); }
 @media (max-width: 760px) { .statstrip .wrap { grid-template-columns: 1fr 1fr; } .ss:nth-child(odd) { border-right: 1px solid var(--border); } }
 
-/* spotlight cards: a soft glow follows the pointer */
-.feat, .bt .spot, .card.hover-lift { --mx: 50%; --my: 0%; }
-.feat::before, .bt .spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--ac, var(--gold)) 22%, transparent), transparent 60%); }
-.feat:hover::before, .bt .spot:hover::before { opacity: 1; }
-
 /* service illustrations */
 .art-wrap { margin: -26px -26px 18px; height: 130px; position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background: radial-gradient(80% 120% at 50% 0%, color-mix(in srgb, var(--ac) 18%, transparent), transparent 70%); }
 .art { width: 100%; height: 100%; display: block; }

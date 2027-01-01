@@ -110,7 +110,7 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "gp": return <td {...L}><Part v={s.gp} why={prismWhy} /></td>;
     case "val": return <td data-l="Val. (strong = cheaper)"><Part v={s.val} why={prismWhy} /></td>;
     case "qual": return <td {...L}><Part v={s.qual} why={prismWhy} /></td>;
-    case "risk": return <td data-l="Risk (strong = safer)"><Part v={s.risk} why={prismWhy} /></td>;
+    case "risk": return <td data-l="Safety index (strong = safer)"><Part v={s.risk} why={prismWhy} /></td>;
     case "st": return <td className="wl-dv" {...L}><Tech sc={s.stS} w={s.stW} why={prismWhy} /></td>;
     case "lt": return <td {...L}><Tech sc={s.ltS} w={s.ltW} why={prismWhy} /></td>;
     case "peer": return <td className="wl-dv wl-pr" {...L}>{el ? <Retry fn={el} /> : s.peer ? <div><b title={s.pending && s.rawLabel ? pendingNote(s.rawLabel) : undefined}>{LABEL_WORD[s.peer]}{s.pending && s.rawLabel && s.rawLabel !== s.peer ? "*" : ""}</b><small>{s.peerRank} of {s.peerOf} peers</small></div>
@@ -191,7 +191,7 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         <li key={f.d + f.t}><span className="wl-fd">{dMon(f.d)}</span>{f.l ? <a href={f.l} rel="noopener noreferrer" target="_blank">{f.t}<ExtMark /></a> : <span>{f.t}</span>}</li>)}</ul> : <p className="wl-none2">No filings stored yet.</p>}
         {!ee && <p className="wl-foot2">Last results: {s.resD ? `${dMon(s.resD)}${s.resQ ? ` (${s.resQ})` : ""}` : "none among its latest filings"}</p>}</section>
       <section className="wl-xc d-peers"><h3>Prism and peers</h3>{d.err.lead(s.s) ? <Retry fn={d.err.lead(s.s)!} /> : <dl className="wl-kv">
-        {kv("FinLit Prism", s.prism != null ? <PrismBox s={s} why={NO_SCORE} /> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
+        {kv("Prism Fundamental", s.prism != null ? <PrismBox s={s} why={NO_SCORE} /> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
         {kv("Technical view", s.stS != null || s.ltS != null ? <><span className="wl-tv"><Tech sc={s.stS} w={s.stW} why={NO_SCORE} /><small className="wl-mut">short</small></span><span className="wl-tv"><Tech sc={s.ltS} w={s.ltW} why={NO_SCORE} /><small className="wl-mut">long</small></span></> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
         {kv("Vs its peers", s.peer ? <><span className={"wp-chip " + LABEL_TONE[s.peer]}>{LABEL_WORD[s.peer]}</span> {s.peerRank} of {s.peerOf} {s.peerGroup}</> : s.noLabelYet ? NO_LABEL_DETAIL : s.peerWhy ?? "Not in the last weekly check.")}
         {s.peer && kv("Label since", s.labelSince ? `${LABEL_WORD[s.peer]} since ${dMon(s.labelSince)}` : "—")}

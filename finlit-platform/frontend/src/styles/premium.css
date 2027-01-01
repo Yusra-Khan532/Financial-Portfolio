@@ -1,7 +1,7 @@
 /* Gold dashboards: hub, market events & index, fundamentals, report. Uses the site's own tokens only. */
 .pm-hub { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); margin: 28px 0 8px; }
 .pm-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 26px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--s1); color: var(--text); text-decoration: none; overflow: hidden; transition: transform .25s, border-color .25s, box-shadow .25s; }
-.pm-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 18px 40px -22px var(--gold); }
+.pm-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 18px 40px -22px var(--hover-shade); }
 .pm-card::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 260px; height: 260px; background: radial-gradient(closest-side, var(--gold-soft), transparent); pointer-events: none; }
 .pm-card .ic { width: 46px; height: 46px; display: grid; place-items: center; border-radius: var(--r-ctl); color: var(--gold); background: var(--gold-soft); } .pm-card .ic svg { width: 24px; height: 24px; --flic-w: 1.75px; }
 .pm-card h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0; } .pm-card p { margin: 0; color: var(--muted); font-size: var(--fs-16); line-height: 1.55; }

@@ -193,8 +193,8 @@ export function AllCompanies715() {
   const evSel = (cls = "d7b-pf") => sel("Filings, last 90 days", f.ev, (v) => upd({ ev: v }), <><option value="">Any filing</option>{EVENTS.map((e) => <option key={e.k} value={e.k}>{e.l}</option>)}</>, cls);
   const goldSels = me.gold
     ? <>{sel("Long-term trend", f.lt, (v) => upd({ lt: v }), <><option value="">Any</option>{TRENDS.map((t) => <option key={t}>{t}</option>)}</>, "d7b-pf")}
-      {sel("FinLit Prism", f.pr, (v) => upd({ pr: v }), <><option value="">Any</option>{BANDS.map((t) => <option key={t}>{t}</option>)}</>, "d7b-pf")}</>
-    : <div className="d7b-pf d7b-lkline"><span className="d7b-lockb"><Lock />Gold</span><span>Long-term trend and FinLit Prism filters</span></div>;
+      {sel("Prism Fundamental", f.pr, (v) => upd({ pr: v }), <><option value="">Any</option>{BANDS.map((t) => <option key={t}>{t}</option>)}</>, "d7b-pf")}</>
+    : <div className="d7b-pf d7b-lkline"><span className="d7b-lockb"><Lock />Gold</span><span>Long-term trend and Prism Fundamental filters</span></div>;
   const rotBox = <div className="d7b-pf">
     <span className="d7b-pfl">Sector Rotation box<Tip k="srot" /></span>
     <div className={"d7b-rbx" + (reading ? "" : " off")}>{CORNERS.map((c) => {
@@ -246,7 +246,7 @@ export function AllCompanies715() {
         <button type="button" className="d7b-main" onClick={() => setSheet(false)}>{`Show ${plural(list.length, "company", "companies")}`}</button></>}>
         <div className="d7b-shf">
           {themeSel("d7b-st")}{stageSel("d7b-st")}{macSel("d7b-st")}{indSel("d7b-st")}{sizeSel("d7b-st")}{evSel("d7b-st")}
-          {me.gold ? goldSels : <div className="d7b-pf d7b-lkline"><span className="d7b-lockb"><Lock />Gold</span><span>Long-term trend and FinLit Prism filters</span></div>}
+          {me.gold ? goldSels : <div className="d7b-pf d7b-lkline"><span className="d7b-lockb"><Lock />Gold</span><span>Long-term trend and Prism Fundamental filters</span></div>}
           {rotBox}
           <div className="d7b-pf"><span className="d7b-pfl">Ready-made views<Tip k="views" /></span>{viewRows}</div>
           {mineSw}

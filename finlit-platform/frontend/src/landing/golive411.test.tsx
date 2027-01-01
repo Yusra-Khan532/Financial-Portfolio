@@ -100,7 +100,7 @@ describe("task #411: the markup", () => {
     const fund = pz.querySelector(".nx-fund")!, tech = pz.querySelector(".nx-tech")!;
     expect(fund.querySelector(".nx-total-n b")!.textContent).toBe("58");
     expect([...fund.querySelectorAll(".nx-part")].map((p) => [p.querySelector(".nx-pn")!.textContent, p.querySelector("b")!.textContent, p.querySelector("em")!.textContent]))
-      .toEqual([["Growth & Profitability", "58", "Average"], ["Valuation", "36", "Weak"], ["Quality", "77", "Healthy"], ["Risk", "86", "Strong"]]);
+      .toEqual([["Growth & Profitability", "58", "Average"], ["Valuation", "36", "Weak"], ["Quality", "77", "Healthy"], ["Safety index", "86", "Strong"]]);
     expect(fund.textContent).toMatch(/Higher = lower risk/);
     expect([...tech.querySelectorAll(".nx-th b")].map((b) => b.textContent)).toEqual(["+46", "−32"]);
     expect(tech.querySelector(".nx-al-b")!.textContent).toBe("Bounce in a downtrend");

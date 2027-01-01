@@ -9,7 +9,7 @@ export const TIPS: Record<Exclude<TipKey, "calls" | "rotc">, Tip> = {
   filings: { t: "Filings, 90 days", b: "Exchange filings of the last 90 days, by type. “2 orders” means two order or contract filings. Results, meeting notices and routine filings are not counted here." },
   sector: { t: "Sector · industry", b: "The company’s sector (NSE’s 22) and, under it, its industry (NSE’s 59). Hover for the macro sector too." },
   place: { t: "Theme · stage", b: "The theme the company’s newest presentation talks about most, and how far along it says it is in that theme." },
-  prism: { t: "FinLit Prism", b: "FinLit Prism, 0 to 100: FinLit’s overall reading of the business and the stock (Strong, Healthy, Average, Weak, Poor). Not rated: a new listing or too little data." },
+  prism: { t: "Prism Fundamental", b: "Prism Fundamental, 0 to 100: FinLit’s overall reading of the business and the stock (Strong, Healthy, Average, Weak, Poor). Not rated: a new listing or too little data." },
   st: { t: "Short term", b: "Short-term trend of the price over the recent weeks (about 5 to 20 trading sessions), from FinLit’s technical score: Strong uptrend, Uptrend, Sideways, Downtrend, Strong downtrend. Not rated: the stock trades too thinly or has too little history." },
   lt: { t: "Long term", b: "Long-term trend of the price, from FinLit’s technical score: Strong uptrend, Uptrend, Sideways, Downtrend, Strong downtrend. Not rated: the stock trades too thinly or has too little history." },
   r3m: { t: "3 months", b: "Price change over the last 3 months." },

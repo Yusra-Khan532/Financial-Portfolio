@@ -65,11 +65,11 @@ export function LatestMoves({ d, names, onSince }: { d: Tab; names: Record<strin
         {KINDS.map(([k, w]) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); reset(); }}>{w} <small>{count(k)}</small></button>)}
       </span></div>
       {phone ? <><PhoneSort label="Sort the moves" ids={[["value", "Value of the change"], ["stake", "Stake now"]]} sort={sort} tips={[SI_TIPS.stake, SI_TIPS.value, SI_TIPS.prism]} />
-        <ul className="sx-pl" aria-label="Latest moves">{sort.sorted.slice(0, n).map((m) => <PhoneCard key={m.investor + m.symbol} title={<Co symbol={m.symbol} name={m.name} size={m.size} asOf={m.asOf} />} sub={<span className="sx-pc-p"><span className="sr-only">FinLit Prism: </span><PrismTag p={m.prism} /></span>}
+        <ul className="sx-pl" aria-label="Latest moves">{sort.sorted.slice(0, n).map((m) => <PhoneCard key={m.investor + m.symbol} title={<Co symbol={m.symbol} name={m.name} size={m.size} asOf={m.asOf} />} sub={<span className="sx-pc-p"><span className="sr-only">Prism Fundamental: </span><PrismTag p={m.prism} /></span>}
           pairs={[["Investor", inv1(m)], ["Move", <MoveTag key="m" m={m.move} />], ["Stake then → now", <StakeThenNow key="s" then={m.stakeThen} now={m.stakeNow} move={m.move} change={m.changePts} />], ["Value of the change", value(m)]]} />)}</ul></>
       : <div className="si-scroll" tabIndex={0} role="region" aria-label="Latest moves, scrolls sideways">
         <table data-pin-head className="si-t sx-t">
-          <thead><tr><th scope="col" className="fp-l">Investor</th><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><SortTh id="stake" label="Stake then → now" className="n" sort={sort} tip={SI_TIPS.stake} /><SortTh id="value" label="Value of the change" className="n" sort={sort} tip={SI_TIPS.value} /><TipTh label="FinLit Prism" tip={SI_TIPS.prism} /><th scope="col">Size</th></tr></thead>
+          <thead><tr><th scope="col" className="fp-l">Investor</th><th scope="col">Move</th><th scope="col" className="fp-l">Company</th><SortTh id="stake" label="Stake then → now" className="n" sort={sort} tip={SI_TIPS.stake} /><SortTh id="value" label="Value of the change" className="n" sort={sort} tip={SI_TIPS.value} /><TipTh label="Prism Fundamental" tip={SI_TIPS.prism} /><th scope="col">Size</th></tr></thead>
           <tbody>{sort.sorted.slice(0, n).map((m) => (
             <tr key={m.investor + m.symbol}>
               <td className="sx-inv fp-l">{inv1(m)}</td>
@@ -106,12 +106,12 @@ export function TheyAgree({ d, names }: { d: Tab; names: Record<string, string> 
         {VIEWS.map(([k, w]) => <button key={k} type="button" aria-pressed={view === k} onClick={() => { setView(k); reset(); }}>{w}</button>)}</span></div>
       {rows.length === 0 ? <p className="si-empty">No company has two or more tracked investors in this view.</p> : <>
         {phone ? <><PhoneSort label="Sort the companies" ids={[["stake", "Combined stake"], ["ret", "1-year move"]]} sort={sort} tips={[SI_TIPS.combined, SI_TIPS.prism, SI_TIPS.technical, SI_TIPS.peers, SI_TIPS.ret]} />
-          <ul className="sx-pl sx-pl3" aria-label="Stocks they agree on">{sort.sorted.slice(0, n).map((a) => <PhoneCard key={a.symbol} title={<Co symbol={a.symbol} name={a.name} size={a.size} />} sub={<span className="sx-pc-p"><span className="sr-only">FinLit Prism: </span><PrismTag p={a.prism} /></span>}
+          <ul className="sx-pl sx-pl3" aria-label="Stocks they agree on">{sort.sorted.slice(0, n).map((a) => <PhoneCard key={a.symbol} title={<Co symbol={a.symbol} name={a.name} size={a.size} />} sub={<span className="sx-pc-p"><span className="sr-only">Prism Fundamental: </span><PrismTag p={a.prism} /></span>}
             pairs={[[head, who(a), "wide"], ["Combined stake", a.stake ? pct(a.stake) : "—"], ["This year", year(a)], ["Technical", <TechCell key="t" t={a.technical} />],
               ["Peers", <PeersTag key="r" p={a.peers} />], ["1-year move", <Ret key="y" v={a.return1y} />]]} />)}</ul></>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Stocks they agree on, scrolls sideways">
           <table data-pin-head className="si-t sx-t">
-            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">{head}</th><SortTh id="stake" label="Combined stake" className="n" sort={sort} tip={SI_TIPS.combined} /><th scope="col">This year</th><TipTh label="FinLit Prism" tip={SI_TIPS.prism} /><TipTh label="Technical" tip={SI_TIPS.technical} /><TipTh label="Peers" tip={SI_TIPS.peers} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">{head}</th><SortTh id="stake" label="Combined stake" className="n" sort={sort} tip={SI_TIPS.combined} /><th scope="col">This year</th><TipTh label="Prism Fundamental" tip={SI_TIPS.prism} /><TipTh label="Technical" tip={SI_TIPS.technical} /><TipTh label="Peers" tip={SI_TIPS.peers} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
             <tbody>{sort.sorted.slice(0, n).map((a) => (
               <tr key={a.symbol}>
                 <th scope="row" className="fp-l"><Co symbol={a.symbol} name={a.name} size={a.size} /></th>

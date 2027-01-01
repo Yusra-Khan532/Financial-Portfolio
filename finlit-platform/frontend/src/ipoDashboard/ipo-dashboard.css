@@ -22,7 +22,7 @@
   --ipd-line2: var(--border-strong);
   --ipd-lineH: var(--gold);                                      /* /funds: a chip's hover edge (mf341.css .mf-freq-b:hover) */
   --ipd-thead: var(--s3);                                        /* /funds: the table's header row */
-  --ipd-hov: color-mix(in srgb, var(--gold) 6%, var(--s1));       /* /funds: a table row's hover */
+  --ipd-hov: color-mix(in srgb, var(--row-tint) 6%, var(--s1));       /* /funds: a table row's hover */
   --ipd-tx: var(--text);
   --ipd-tx2: var(--muted);
   --ipd-tx3: var(--faint);

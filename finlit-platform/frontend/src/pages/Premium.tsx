@@ -15,7 +15,7 @@ const CARDS = [
   { to: "/premium/markets", icon: "activity", title: "Market Events & Index Dashboard", text: "What is happening in the market this week, and how the indices and commodities are valued.",
     points: ["IPO and results calendars", "Announcements and call transcripts", "Index prices, valuation history and commodities"] },
   { to: "/premium/report", icon: "notes", title: "Premium Report", text: "A clean, printable research report for any company. Save it as a PDF to share.",
-    points: ["The FinLit Prism score and its four parts", "Key ratios, ownership and peers", "One page you can print or save"] },
+    points: ["The Prism Fundamental score and its four parts", "Key ratios, ownership and peers", "One page you can print or save"] },
 ];
 
 /** The number of tools in words, for the hub's one-line description. */

@@ -170,7 +170,7 @@ describe("Inside a sector: the 6-month bar (J7) and sorting (K8)", () => {
     fireEvent.click(head(/^Sort by Against its peers$/));
     expect(syms()).toEqual(own);
     // FinLit Prism and both technical scores: the highest first; S5 has no score and goes last both ways
-    for (const [n, col] of [[/^Sort by FinLit Prism$/, 4], [/^Sort by Short.term technical$/, 5], [/^Sort by Long.term technical$/, 6]] as [RegExp, number][]) {
+    for (const [n, col] of [[/^Sort by Prism Fundamental$/, 4], [/^Sort by Short.term technical$/, 5], [/^Sort by Long.term technical$/, 6]] as [RegExp, number][]) {
       const val = () => rows().map((r) => { const m = r.querySelector(`td:nth-child(${col})`)!.textContent!.match(/[+−-]?\d+/); return m ? Number(m[0].replace("−", "-")) : null; });
       fireEvent.click(head(n));
       const down = val();

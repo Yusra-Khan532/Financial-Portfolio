@@ -45,6 +45,7 @@ import { installDemo } from "./lib/demo";
 import { installResilience } from "./lib/resilience";
 import { dropFreshMark } from "./lib/freshReload";
 import { installSvgTextFit } from "./lib/svgText";
+import { installSortedColumns } from "./lib/sortedColumn";
 // Loaded last so these (sidebar, earnings dialog, opaque overlays) win over the page styles above. Kept apart from the style list so a team change there never collides with it.
 import "./styles/sidebar.css";
 import "./styles/earnings.css";
@@ -74,6 +75,7 @@ dropFreshMark();   // task #673: before anything reads the address
 installDemo();
 installResilience();
 installSvgTextFit();
+installSortedColumns();
 // Layout/behaviour flags written by releases before lib/persist.ts (raw, unversioned): drop them so stale values cannot reshape this release.
 purgeLegacy(["finlit-side", "finlit-side-groups", "finlit-dash-open", "finlit-etf-cols-v2", "finlit-mf-cols-v4"], ["finlit.side."]);
 

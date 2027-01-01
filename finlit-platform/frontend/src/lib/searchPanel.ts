@@ -101,7 +101,7 @@ export function scoreState(list: { data?: unknown; isError?: boolean }, row: Sco
 /** The row's words and the details' sentence for a score that is not there. */
 export const NO_SCORE: Record<Exclude<ScoreState, "rated">, { cell: string; note: string }> = {
   wait: { cell: "…", note: "Reading the score…" },
-  error: { cell: "Could not load", note: "The Prism scores could not be loaded just now. The company’s full report says whether it has one." },
+  error: { cell: "Could not load", note: "The Prism Fundamental scores could not be loaded just now. The company’s full report says whether it has one." },
   none: { cell: "Not rated yet", note: "Not rated yet. Ratings are added every night, largest companies first." },
   declined: { cell: "Not rated", note: "Prism could not rate this company: its filed history or data is not enough for a rating." },
 };

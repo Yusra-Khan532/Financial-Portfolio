@@ -51,7 +51,7 @@ describe("Glossary, as the pack draws it", () => {
     expect(atr.getAttribute("aria-expanded")).toBe("false"); expect(within(atr).getByText("Updated")).toBeTruthy();
     fireEvent.click(atr);
     expect(atr.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText(/How much it counts stays inside the model\./)).toBeTruthy();
+    expect(screen.getByText(/It is in rupees, not percent\./)).toBeTruthy();
     const other = screen.getByText("Other letters").parentElement as HTMLElement;
     expect(within(other).getByRole("button", { name: "B 71" })).toBeTruthy();
     fireEvent.click(within(other).getByRole("button", { name: "S 122" }));

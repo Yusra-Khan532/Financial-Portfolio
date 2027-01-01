@@ -38,9 +38,9 @@ describe("board 03: the change list is applied", () => {
     const size = T("Company size (Large, Mid, Small, Micro)"), prism = T("FinLit Prism"), lead = T("Leader label (Leader, In line, Laggard)");
     expect(size.meaning).toBe("FinLit sorts every listed company into four sizes by its market value: Large above ₹75,000 crore, Mid from ₹25,000 crore to ₹75,000 crore, Small from ₹10,000 crore to ₹25,000 crore, and Micro below ₹10,000 crore.");
     expect(size.finlit).toBe("The same four sizes are used on every FinLit page: the screener, Markets pages, portfolios, watchlists and company reports. Until 20 Nov 2026 there were three; what was Small then (below ₹10,000 crore) is now Micro. FinLit does not use mega or nano labels.");
-    expect(prism.meaning).toBe("FinLit's advanced financial-health rating of a listed company, part of the Gold plan. It scores four parts from the company's filings and prices (Growth & Profitability, Valuation, Quality and Risk) and combines them into a score out of 100 with a label: Strong, Healthy, Average, Weak or Poor.");
+    expect(prism.meaning).toBe("FinLit's own reading of a listed company, part of the Gold plan, in three scores. Prism Fundamental, out of 100, brings together four pillars from the company's filings and prices (Growth & Profitability, Valuation, Quality and Safety index) with a label: Strong, Healthy, Average, Weak or Poor. The two technical scores, short term and long term, read the price trend and are kept separate.");
     expect(prism.formula).toBe("");
-    expect(prism.finlit).toBe("Each part is weighed by industry group, with rules for losses and weak businesses; the weights stay inside the model. Every Prism report can be saved as a PDF.");
+    expect(prism.finlit).toBe("How the pillars are worked out and combined is FinLit's own work and is not published.");
     expect(lead.how).toBe("The label describes the past, not what comes next. Leaders can fall as hard as everyone else in a market-wide sell-off.");
     expect(lead.finlit).toBe("FinLit compares the share's return with its closest peers and with their sector index. \"Gaining\" or \"weakening\" shows the recent direction. Labels refresh weekly after Friday's close.");
   });

@@ -19,7 +19,7 @@ const LEVELS: { level: Level; key: "macros" | "nsecs" | "indus"; facet: "macros"
 ];
 const SLUG: Record<string, string> = { STRONG: "strong", HEALTHY: "healthy", AVERAGE: "average", WEAK: "weak", POOR: "poor", "NOT RATED": "notrated" };
 const RANGES: { k: ScoreRangeKey; label: string; em?: string }[] = [
-  { k: "z", label: "Prism" }, ...PRISM_PARTS.map((x) => ({ k: x.range as ScoreRangeKey, label: x.label, em: x.range === "zr" ? "high = low risk" : undefined })),
+  { k: "z", label: "Prism Fundamental" }, ...PRISM_PARTS.map((x) => ({ k: x.range as ScoreRangeKey, label: x.label, em: x.range === "zr" ? "high = low risk" : undefined })),
 ];
 const flip = (xs: string[] | undefined, x: string) => ((xs ?? []).includes(x) ? (xs ?? []).filter((y) => y !== x) : [...(xs ?? []), x]);
 /** Task #659 (B9): the words under a range whose From is not lower than its To; such a range is not applied. */
@@ -69,12 +69,12 @@ function PrismMenu({ d, bar, set }: { d: PresetDetail; bar: BarFilter; set: Set 
     set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: rangeOk(next) ? next : [null, null] } });
   };
   return (
-    <Dropdown label={n ? `Prism score · ${capFirst(n)}` : "Prism score"} on={n > 0} wide>
+    <Dropdown label={n ? `Prism scores · ${capFirst(n)}` : "Prism scores"} on={n > 0} wide>
       <div className="afx afx-in">
         {/* task #660 (team add-on, 2): the sections scroll inside the panel; Clear score filters stays in its footer */}
         <div className="fx-list afx-sf">
         <section className="afx-sfs"><h4>FinLit Prism<OwnModelMark /></h4>
-          <div className="afx-bands" role="group" aria-label="FinLit Prism">
+          <div className="afx-bands" role="group" aria-label="Prism Fundamental">
             {PRISM_LABELS.map((l) => { const s = SLUG[l], on = (bar.pl ?? []).includes(s), c = fc?.ratings?.[s] ?? 0;
               return <label key={l} className={"afx-bchk" + (!c && !on ? " fx-zero" : "")}><input type="checkbox" checked={on} disabled={!c && !on} onChange={() => set({ ...bar, pl: flip(bar.pl, s) })} />
                 <span className={"afx-bw afx-bw-" + s}>{LABEL_WORD[l]}</span><small>{nf(c, 0)}</small></label>; })}
@@ -135,7 +135,7 @@ export function advChips(bar: BarFilter, set: Set): { k: string; label: string; 
     ...(bar.macros ?? []).map((x) => ({ k: "m" + x, label: `Macro sector: ${x}`, off: () => set({ ...bar, macros: (bar.macros ?? []).filter((y) => y !== x) }) })),
     ...(bar.nsecs ?? []).map((x) => ({ k: "c" + x, label: `Sector: ${x}`, off: () => set({ ...bar, nsecs: (bar.nsecs ?? []).filter((y) => y !== x) }) })),
     ...(bar.indus ?? []).map((x) => ({ k: "d" + x, label: `Industry: ${x}`, off: () => set({ ...bar, indus: (bar.indus ?? []).filter((y) => y !== x) }) })),
-    ...(bar.pl?.length ? [{ k: "pl", label: `FinLit Prism: ${bar.pl.map((s) => RW[s] ?? s).join(", ")}`, off: () => set({ ...bar, pl: [] }) }] : []),
+    ...(bar.pl?.length ? [{ k: "pl", label: `Prism Fundamental: ${bar.pl.map((s) => RW[s] ?? s).join(", ")}`, off: () => set({ ...bar, pl: [] }) }] : []),
     ...SCORE_RANGE_KEYS.filter((k) => bar.rg?.[k] && (bar.rg[k]![0] != null || bar.rg[k]![1] != null)).map((k) => {
       const [lo, hi] = bar.rg![k]!, name = RANGES.find((x) => x.k === k)?.label ?? k;
       return { k: "rg" + k, label: `${name}: ${lo != null && hi != null ? `${lo} to ${hi}` : lo != null ? `${lo} or more` : `${hi} or less`}`, off: () => set({ ...bar, rg: { ...(bar.rg ?? {}), [k]: [null, null] } }) };

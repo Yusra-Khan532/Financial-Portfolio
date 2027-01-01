@@ -138,7 +138,7 @@ const EDITS = [
   ["app2", "[['L','Large'],['M','Mid'],['S','Small']].filter(z=>zc[z[0]])", "[['L','Large'],['M','Mid'],['S','Small'],['X','Micro']].filter(z=>zc[z[0]])", 1],
   ["app2", "${x.size?` \u00b7 ${sizeW[x.size]} cap`:''}", "${sizeW[x.size]?` \u00b7 ${sizeW[x.size]} cap`:''}", 1],
   // H-2: a company with no score reads "Not rated" only when the scores were read; when the server could not read them (META.notRead) it says so
-  ["app1", "const prismCell=v=>{if(v==null)return'<span class=\"pscore none\">Not rated</span>';", "const prismCell=v=>{if(v==null)return(META.notRead||[]).includes('prism')?'<span class=\"pscore none\" data-tip=\"The Prism scores could not be read just now; they are read again within a minute or two.\">Prism not loaded</span>':'<span class=\"pscore none\">Not rated</span>';", 1],
+  ["app1", "const prismCell=v=>{if(v==null)return'<span class=\"pscore none\">Not rated</span>';", "const prismCell=v=>{if(v==null)return(META.notRead||[]).includes('prism')?'<span class=\"pscore none\" data-tip=\"The Prism Fundamental scores could not be read just now; they are read again within a minute or two.\">Prism not loaded</span>':'<span class=\"pscore none\">Not rated</span>';", 1],
   // H-4: a list never hides one row behind a button ("Show all 6" for the last of 6): with one more row than it shows, it shows them all (the
   // preview's own rule for the +N more lists, a.length===n+1). cap() is that rule; more() shows its button only when two or more rows are hidden.
   ["app1", "const more=(key,shown,total,label)=>total>shown||S.open[key]?", "const more=(key,shown,total,label)=>total>shown+1?", 1],

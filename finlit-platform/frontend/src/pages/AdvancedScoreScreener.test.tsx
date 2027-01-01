@@ -76,7 +76,7 @@ describe("Advanced stock screener (Gold)", () => {
     expect(document.querySelector("aside.scr-side, .sx-fbtn, .scr-split")).toBeNull();
     expect(document.querySelector(".scr.hf-full")).toBeTruthy();
     const row = screen.getByRole("toolbar", { name: "Filters" });
-    expect([...row.querySelectorAll(".fx-btn")].map((b) => b.querySelector(".fx-l")!.firstChild!.textContent)).toEqual(["Market cap", "Macro sector", "Sector", "Industry", "Prism score", "Technical view", "52-week high"]);
+    expect([...row.querySelectorAll(".fx-btn")].map((b) => b.querySelector(".fx-l")!.firstChild!.textContent)).toEqual(["Market cap", "Macro sector", "Sector", "Industry", "Prism scores", "Technical view", "52-week high"]);
     expect(screen.queryByRole("button", { name: /Macro sector & industr/ })).toBeNull();
   });
 
@@ -137,13 +137,13 @@ describe("Advanced stock screener (Gold)", () => {
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Score screener results" })).toBeNull());
   });
 
-  it("shows the Prism score with its word, the four parts and the two technical views in the site's words, and nothing of the FinLit IQ", () => {
+  it("shows the Prism Fundamental score with its word, the four parts and the two technical views in the site's words, and nothing of the FinLit IQ", () => {
     open();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
     const h = heads().map((x) => x?.replace(/\s*from the 4 pillars →$/, ""));
     expect(heads()).toContain("Prism Fundamental from the 4 pillars →");   // task #555 (A4): the line under it
     // task #64, V-7; #504 S7: one-line headings; task #555 (A4): the total is "Prism Fundamental"
-    expect(h).toEqual(expect.arrayContaining(["Prism Fundamental", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]));
+    expect(h).toEqual(expect.arrayContaining(["Prism Fundamental", "Growth", "Valuation", "Quality", "Safety index", "Short term", "Long term"]));
     expect(screen.getByRole("button", { name: /^Sort by Growth & Profitability/ })).toBeTruthy();   // the full name stays the button's name
     expect(h.join("|").replace(/\bGrowth\b/, "").replace("Prism Fundamental", "")).not.toMatch(/Overall|Growth|Profit|Balance|Fundamental|^Technical$|Sector/);
     const r = rowOf("AAA").textContent!;
@@ -156,7 +156,7 @@ describe("Advanced stock screener (Gold)", () => {
     // task #504 (file 45, S17): FinLit Prism is one band over the score, the four parts and the two technical views (was a separate "Technical views" band)
     const cols = [...document.querySelectorAll("thead tr:not(.gh) th")];
     const under = (label: string) => { let at = 0; for (const th of document.querySelectorAll(".gh.tg-row th")) { const n = Number(th.getAttribute("colspan") || 1); if (th.textContent?.startsWith(label)) return cols.slice(at, at + n).map((c) => c.textContent?.replace(/[▲▼▾]/g, "").trim()); at += n; } return []; };
-    expect(under("FinLit Prism")).toEqual(["Prism Fundamental from the 4 pillars →", "Growth", "Valuation", "Quality", "Risk", "Short term", "Long term"]);
+    expect(under("FinLit Prism")).toEqual(["Prism Fundamental from the 4 pillars →", "Growth", "Valuation", "Quality", "Safety index", "Short term", "Long term"]);
     expect(under("Technical views")).toEqual([]);
   });
 
@@ -173,35 +173,35 @@ describe("Advanced stock screener (Gold)", () => {
     expect(d.textContent).toMatch(/Not rated/); expect(d.textContent).not.toMatch(/Rate now/);
   });
 
-  const prismPanel = () => { fireEvent.click(screen.getByRole("button", { name: /^Prism score/ })); return within(screen.getByRole("dialog", { name: "Prism score" })); };
+  const prismPanel = () => { fireEvent.click(screen.getByRole("button", { name: /^Prism scores/ })); return within(screen.getByRole("dialog", { name: "Prism scores" })); };
 
-  it("SPEC §3: the Prism score panel filters by the rating words (with counts, zero greyed) and writes them to the address", async () => {
+  it("SPEC §3: the Prism Fundamental score panel filters by the rating words (with counts, zero greyed) and writes them to the address", async () => {
     open();
-    const p = prismPanel(), rating = within(p.getByRole("group", { name: "FinLit Prism" }));
+    const p = prismPanel(), rating = within(p.getByRole("group", { name: "Prism Fundamental" }));
     expect(rating.getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Strong1", "Healthy1", "Average1", "Weak0", "Poor1", "Not rated2"]);
     expect((rating.getByRole("checkbox", { name: /^Weak/ }) as HTMLInputElement).disabled).toBe(true);
     fireEvent.click(rating.getByRole("checkbox", { name: /^Strong/ })); fireEvent.click(rating.getByRole("checkbox", { name: /^Healthy/ }));
     await waitFor(() => expect(symbols()).toEqual(["AAA", "BBB"]));
     expect(loc()).toBe("/advanced-score-screener?pl=strong%2Chealthy");
-    expect(screen.getByRole("button", { name: "Prism score, 2 on" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Prism scores, 2 on" })).toBeTruthy();
     expect(p.getByText("2 on")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Remove filter FinLit Prism: Strong, Healthy" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove filter Prism Fundamental: Strong, Healthy" }));
     await waitFor(() => expect(symbols()).toHaveLength(6));
   });
 
   it("SPEC §3: a from-to range for Prism and each part; a missing value never passes; an empty box is no limit and a typed value is held to 0-100", async () => {
     open();
     const p = prismPanel();
-    expect(p.getAllByRole("group").map((g) => g.getAttribute("aria-label")).filter((n) => n?.endsWith("score range"))).toEqual(["Prism score range", "Growth & Profitability score range", "Valuation score range", "Quality score range", "Risk score range"]);
-    expect(p.getByRole("group", { name: "Risk score range" }).textContent).toMatch(/high = low risk/);
+    expect(p.getAllByRole("group").map((g) => g.getAttribute("aria-label")).filter((n) => n?.endsWith("score range"))).toEqual(["Prism Fundamental score range", "Growth & Profitability score range", "Valuation score range", "Quality score range", "Safety index score range"]);
+    expect(p.getByRole("group", { name: "Safety index score range" }).textContent).toMatch(/high = low risk/);
     fireEvent.change(p.getByLabelText("Valuation from"), { target: { value: "50" } });
-    fireEvent.change(p.getByLabelText("Risk from"), { target: { value: "65" } });
+    fireEvent.change(p.getByLabelText("Safety index from"), { target: { value: "65" } });
     await waitFor(() => expect(symbols()).toEqual(["AAA"]));
     expect(loc()).toBe("/advanced-score-screener?zvmin=50&zrmin=65");
     expect(screen.getByRole("button", { name: "Remove filter Prism Valuation: Average, Healthy, Strong" })).toBeTruthy();   // band names, never the cut-off (14 Nov N-31)
     fireEvent.change(p.getByLabelText("Quality to"), { target: { value: "150" } });
     expect((p.getByLabelText("Quality to") as HTMLInputElement).value).toBe("100");
-    fireEvent.change(p.getByLabelText("Prism from"), { target: { value: "70" } });
+    fireEvent.change(p.getByLabelText("Prism Fundamental from"), { target: { value: "70" } });
     await waitFor(() => expect(loc()).toContain("zmin=70"));
     expect(symbols()).not.toContain("EEE");   // EEE is not rated: a blank never counts as a pass
     fireEvent.click(p.getByRole("button", { name: "Clear score filters" }));
@@ -244,7 +244,7 @@ describe("Advanced stock screener (Gold)", () => {
     expect(document.body.textContent?.toLowerCase()).not.toMatch(forbidden);
   });
 
-  it("sorts on the Prism score, each part and each technical view, companies without a value last", () => {
+  it("sorts on the Prism Fundamental score, each part and each technical view, companies without a value last", () => {
     open("?size=50");
     fireEvent.click(screen.getByRole("button", { name: "Sort by Prism Fundamental" }));
     expect(symbols()).toEqual(["AAA", "BBB", "CCC", "FFF", "DDD", "EEE"]);
@@ -252,7 +252,7 @@ describe("Advanced stock screener (Gold)", () => {
     expect(symbols()).toEqual(["FFF", "CCC", "BBB", "AAA", "DDD", "EEE"]);
     fireEvent.click(screen.getByRole("button", { name: "Sort by Long term" }));
     expect(loc()).toContain("sort=prism_lt_score"); expect(symbols().slice(-2)).toEqual(["DDD", "EEE"]);
-    fireEvent.click(screen.getByRole("button", { name: "Sort by Risk" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sort by Safety index" }));
     expect(loc()).toContain("sort=prism_risk");
   });
 
@@ -306,7 +306,7 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
       nothing();
       // task #542 item 18: the screener family's header, as on the Gold view (it was a page header saying "Screen every company with FinLit Prism.")
       expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Advanced stock screener");
-      expect(document.querySelector(".sp-head")!.textContent).toMatch(/Prism score/);
+      expect(document.querySelector(".sp-head")!.textContent).toMatch(/Prism Fundamental score/);
       expect(screen.getByText("Example")).toBeTruthy();
       expect(screen.getByText(/Sample companies and figures, only to show the layout/)).toBeTruthy();
       expect(screen.getByRole("table", { hidden: true, name: /Example of the advanced stock screener/ }).textContent).toMatch(/Example Company A/);

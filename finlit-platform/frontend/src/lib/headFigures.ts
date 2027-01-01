@@ -22,7 +22,7 @@ const updown = (v: number | null | undefined): HeadFigure["tone"] => (v == null 
 const dm = (iso: string) => dateIN(iso, { day: "numeric", month: "short" });
 
 export function screenerFigures(q: Q<Headline>): HeadFigure[] {
-  return [{ label: "Listed companies", value: count(q, (d) => d.listed) }, { label: "Prism score, full", value: count(q, (d) => d.prismFull) }, { label: "Prism score, provisional", value: count(q, (d) => d.prismProvisional) }];
+  return [{ label: "Listed companies", value: count(q, (d) => d.listed) }, { label: "Prism Fundamental, full", value: count(q, (d) => d.prismFull) }, { label: "Prism Fundamental, provisional", value: count(q, (d) => d.prismProvisional) }];
 }
 export function companiesFigures(total: number | undefined | null, q: Q<Headline>): HeadFigure[] {
   return [{ label: "Companies listed", value: total == null ? total : grp(total, 0) }, { label: "Main board", value: count(q, (d) => d.main) }, { label: "SME", value: count(q, (d) => d.sme) }];

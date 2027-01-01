@@ -43,4 +43,4 @@ export const METHOD_GROUPS: MethodGroup[] = [
 ];
 
 // The method behind FinLit Prism is not published (content/pageFaqs.ts, Prism's questions: "The weights, the industry ranges and the rules stay on our side").
-export const PRISM_NOTE = "FinLit Prism, the company score, is not explained here: its report shows every input it used and every result it reached, while its weights, industry ranges and rules are not published.";
+export const PRISM_NOTE = "FinLit Prism, the company score, is not explained here: its report lists the main factors with their figures; the score counts more parameters than are shown, and the full list, its weights, industry ranges and rules are not published.";

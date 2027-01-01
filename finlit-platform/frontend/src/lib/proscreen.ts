@@ -225,7 +225,7 @@ export const READY: Ready[] = [
   { id: "oversold", label: "Oversold quality", says: "RSI under 35 but ROE above 12% and debt under 1×", tier: "silver", state: r({ rsi14: { max: 35 }, roe: { min: 12 }, debt_to_equity: { max: 1 } }) },
   { id: "clean", label: "No red flags", says: "None of the eight warnings apply, large and mid companies", tier: "silver", state: { ranges: { flag_count: { max: 0 } }, caps: ["Large", "Mid"] } },
   // task #283: FinLit Prism is the only company score: "FinLit Strong" is Prism's Strong (80 or more); the screens on the retired score's parts have no Prism twin and are gone
-  { id: "strong", label: "FinLit Strong", says: "FinLit Prism 80 or more", tier: "gold", state: r({ prism_final: { min: 80 } }) },
+  { id: "strong", label: "FinLit Strong", says: "Prism Fundamental 80 or more", tier: "gold", state: r({ prism_final: { min: 80 } }) },
 ];
 
 /** The colour of a result cell: green in the best quarter of the results shown for its column, red in the weakest quarter, where "better" is clear (never for a flag or

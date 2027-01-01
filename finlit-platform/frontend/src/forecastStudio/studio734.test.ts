@@ -23,8 +23,8 @@ describe("task #734: the forecast page reads the /funds design values", () => {
     const base = rule(css, ".fcs");
     for (const [k, v] of [["--fcs-bg", "var(--s1)"], ["--fcs-panel", "var(--s1)"], ["--fcs-raise", "var(--s2)"], ["--fcs-thead", "var(--s3)"], ["--fcs-line", "var(--border)"],
       ["--fcs-line2", "var(--border-strong)"], ["--fcs-tx", "var(--text)"], ["--fcs-tx2", "var(--muted)"], ["--fcs-tx3", "var(--faint)"], ["--fcs-acc", "var(--btn-bg)"],
-      ["--fcs-accTx", "var(--btn-fg)"], ["--fcs-hov", "color-mix(in srgb, var(--gold) 6%, var(--s1))"], ["--fcs-lineH", "var(--gold)"]]) expect(base, k).toContain(`${k}: ${v};`);
-    expect(sheet("styles/mf341.css")).toContain("color-mix(in srgb, var(--gold) 6%, var(--s1))");
+      ["--fcs-accTx", "var(--btn-fg)"], ["--fcs-hov", "color-mix(in srgb, var(--row-tint) 6%, var(--s1))"], ["--fcs-lineH", "var(--gold)"]]) expect(base, k).toContain(`${k}: ${v};`);
+    expect(sheet("styles/mf341.css")).toContain("color-mix(in srgb, var(--row-tint) 6%, var(--s1))");
   });
   it("the theme blocks keep only the chart's warning, loss and pulse colours: no surface, line or text is a hand-typed hex any more", () => {
     const blocks = [...css.matchAll(/:root[^{]*\.fcs \{([^}]*)\}/g)].map((m) => m[1]);

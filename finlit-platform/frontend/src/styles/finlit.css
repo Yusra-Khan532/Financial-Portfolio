@@ -26,7 +26,7 @@
   --focus: #F4EFE3;
   --pop-bg: #1C1F25; --tape-bg: #08090B;
   --band-a: #15161B; --band-b: #0B0C0F; --rep-a: #16181D; --rep-b: #0F1013; --rep-border: #343842; --foot-a: #121317; --foot-b: #0B0C0F;
-  --sel: rgba(217,185,108,.30); --zebra: rgba(255,255,255,.022); --row-hover: rgba(217,185,108,.07);
+  --sel: rgba(217,185,108,.30); --zebra: rgba(255,255,255,.022); --row-hover: rgba(226,238,231,.06); --row-tint: #E2EEE7; --row-mark: rgba(226,238,231,.45); --hover-shade: #000;   /* 25 Dec 2026 (founder: no yellow glow where the cursor goes, dark theme): neutral, was gold */
   color-scheme: dark;
   --serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -51,7 +51,7 @@
   --focus: #1C1A15;
   --pop-bg: #29251C; --tape-bg: #0E0D0A;
   --band-a: #1B1915; --band-b: #13110D; --rep-a: #211F1A; --rep-b: #17150F; --rep-border: #4A4436; --foot-a: #232018; --foot-b: #191610;
-  --sel: rgba(168,132,58,.28); --zebra: rgba(0,0,0,.02); --row-hover: rgba(138,106,37,.07);
+  --sel: rgba(168,132,58,.28); --zebra: rgba(0,0,0,.02); --row-hover: rgba(138,106,37,.07); --row-tint: var(--gold); --row-mark: var(--gold); --hover-shade: var(--gold);
   color-scheme: light only;
 }
 /* Rich bands (hero, plans, footer) keep their own palette in both themes */

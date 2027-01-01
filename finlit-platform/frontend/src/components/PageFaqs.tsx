@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePlanModel } from "../lib/planGate";
 import { Icon } from "../lib/icons";
 import { usePlanLocked } from "./Gate";
@@ -127,7 +127,11 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   // task #663 (search pipeline S3): a company report's own questions, answered with its dated figures, in the words of its crawler page
   const co = useCompanyAnswers(faq?.id === "company-report" ? /^\/stocks\/([^/]+)\/?$/.exec(pathname)?.[1] : null).data;
   const coItems = co?.questions ?? [];
-  const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0) + coItems.length;
+  const onReport = faq?.id === "company-report" && /^\/stocks\/[^/]+/.test(pathname);
+  const here = useMemo(() => new Set(faq?.items.map((x) => x.q).filter((q) => q !== "How do I open a company's report?")), [faq]);
+  // the company report and a Prism report: questions in two columns on a wide screen, at the width of the page above
+  const wideCls = onReport ? " pfq-2 pfq-rep" : /^\/prism\/[^/]+/.test(pathname) ? " pfq-2 pfq-prism" : "";
+  const count = (onReport ? here.size : faq?.items.length ?? 0) + (group?.items.length ?? 0) + coItems.length;
   useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView?.({ behavior: "smooth" }), 150); }, [faq, hash]);
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
@@ -140,16 +144,18 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
       <div className="pfq-in">
         {head ? <header className="pfq-h">
           <div>
-            <span className="pfq-k">Questions about this page</span>
+            <span className="pfq-k">{onReport && coItems.length ? "Questions and answers" : "Questions about this page"}</span>
             <h2 id="pfq-h">{faq.title} <small>{count} questions</small></h2>
           </div>
           <FaqPlan plan={faq.plan} />
         </header> : <div className="pfq-h pfq-h-plan"><FaqPlan plan={faq.plan} /></div>}
-        <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard"} />
+        {/* 25 Dec 2026: on a company's report its own questions come first; "How do I open a company's report?" is left out there (the reader has it open) */}
         {co && coItems.length > 0 && <>
           <h3 className="pfq-coh">{co.questionsHeading}</h3>
           <FaqAccordion faq={{ id: "company", title: co.questionsHeading, section: faq.section, routes: [], items: coItems }} bulk={false} />
+          <h3 className="pfq-coh">Questions about this page</h3>
         </>}
+        <FaqAccordion faq={faq} openFirst={wide && pathname !== "/dashboard" && !coItems.length} only={onReport ? here : undefined} />
         {group && <>
           <div className="p2-root" data-p2="faq-group"><h3 className="p2-fqh">{group.title}<span className="p2-new">New</span></h3></div>
           <FaqAccordion faq={{ id: group.id, title: group.title, section: faq.section, routes: [], items: group.items }} bulk={false} />
@@ -163,31 +169,31 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   // The dashboard keeps its questions folded away: one line with the question count, opened on request (or by a #faq link). On a phone every page
   // does the same (docs/MOBILE-APP.md, checklist 23: the questions added 400-1,100px to most pages there).
   if (fold && allLink) return (
-    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
+    <section className={"pfq pm-noprint pzr-noprint" + wideCls} id="faq" aria-label="Questions about this page" key={faq.id}>
       <LinkFold open={fold.open} onOpen={fold.onOpen} to={all} title={<b>Questions about this page · {count}</b>}>{inner}</LinkFold>
     </section>
   );
   if (fold) return (
-    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
+    <section className={"pfq pm-noprint pzr-noprint" + wideCls} id="faq" aria-label="Questions about this page" key={faq.id}>
       <details className="pfq-fold pfq-card" open={fold.open} onToggle={(e) => { const o = (e.currentTarget as HTMLDetailsElement).open; if (o !== fold.open) fold.onOpen(o); }}>
         <summary><span><b>Questions about this page · {count}</b></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
     </section>
   );
   const always = FOLD_ALWAYS.has(pathname.replace(/\/+$/, ""));
   if (always) return (
-    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
+    <section className={"pfq pm-noprint pzr-noprint" + wideCls} id="faq" aria-label="Questions about this page" key={faq.id}>
       <HashFold hash={hash} to={all} title={<><b>Questions about this page</b><small>{faq.title} · {count} questions</small></>}>{inner}</HashFold>
     </section>
   );
   const folded = (
-    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-label="Questions about this page" key={faq.id}>
+    <section className={"pfq pm-noprint pzr-noprint" + wideCls} id="faq" aria-label="Questions about this page" key={faq.id}>
       <details className="pfq-fold pfq-card" open={hash === "#faq"}><summary><span><b>Questions about this page</b><small>{faq.title} · {count} questions</small></span><span className="pfq-show" aria-hidden="true" /></summary>{inner}</details>
     </section>
   );
   const phone = typeof matchMedia === "function" && matchMedia("(max-width: 860px)").matches;
   if (pathname === "/dashboard" || phone) return (folded);
   return (
-    <section className="pfq pm-noprint pzr-noprint" id="faq" aria-labelledby="pfq-h" key={faq.id}>
+    <section className={"pfq pm-noprint pzr-noprint" + wideCls} id="faq" aria-labelledby="pfq-h" key={faq.id}>
       {body(true)}
     </section>
   );

@@ -40,7 +40,7 @@ function UpdateSteps() {
  *  "Example Industries Ltd", so made-up figures are never read as a real company's (it showed Reliance at 78 Healthy while its report said 58 Average). Task #283: the company score is FinLit Prism, FinLit's
  *  only company score, on a plan that has it; other plans see the key figures and "FinLit Prism · see plans". */
 function Preview() {
-  const label = "FinLit Prism 78 out of 100, Healthy, with its four parts";
+  const label = "Prism Fundamental 78 out of 100, Healthy, with its four parts";
   return (
     <div className="ext-pv">
       <div className="ext-demo" role="img" aria-label={`Example of the FinLit card for a made-up company, Example Industries: ${label}, and key figures`}>
@@ -48,9 +48,9 @@ function Preview() {
         <div className="eb">
           <h4>Example Industries Ltd</h4><small>EXAMPLE · Industrials · Made-up company and figures</small>
           <div className="ep">
-            <div className="ephd"><b>FinLit Prism</b><span><strong>78</strong> <small>/100</small><i>Healthy</i></span></div>
+            <div className="ephd"><b>Prism Fundamental</b><span><strong>78</strong> <small>/100</small><i>Healthy</i></span></div>
             <div className="eb2">
-              {([["Growth & Profitability", 84], ["Valuation", 61], ["Quality", 79], ["Risk", 72]] as const).map(([k, v]) => <div key={k}><span>{k} {v}/100</span><i><u style={{ width: `${v}%` }} /></i></div>)}
+              {([["Growth & Profitability", 84], ["Valuation", 61], ["Quality", 79], ["Safety index", 72]] as const).map(([k, v]) => <div key={k}><span>{k} {v}/100</span><i><u style={{ width: `${v}%` }} /></i></div>)}
             </div>
             <small className="epn">The card shows FinLit Prism and its four parts on a plan that has it (Gold); other plans see the key figures.</small>
           </div>
@@ -64,7 +64,7 @@ function Preview() {
 }
 
 export function BrowserExtensionPage() {
-  useDocTitle("Browser extension", "Select any financial term or listed company on any web page and see its FinLit meaning or its FinLit Prism score (Gold) in a small card, without leaving the page. Free.");
+  useDocTitle("Browser extension", "Select any financial term or listed company on any web page and see its FinLit meaning or its Prism Fundamental score (Gold) in a small card, without leaving the page. Free.");
   const installed = useExtensionInstalled();
   const old = extensionOutdated(installed);
   const can = canInstallExtension();
@@ -125,7 +125,7 @@ export function BrowserExtensionPage() {
 
         <div className="ext-three">
           <section className="ext-card"><h3>Terms in plain words</h3><p>Select any term in the FinLit glossary and see what it means, the formula and why it matters. No internet request is made for this.</p></section>
-          <section className="ext-card"><h3>A company's score at a glance</h3><p>Select a listed company's name or ticker to see its FinLit Prism score with its four parts, on a plan that has it (Gold). Plus market value, PE, ROE and debt to equity, then open the full analysis on FinLit.</p></section>
+          <section className="ext-card"><h3>A company's score at a glance</h3><p>Select a listed company's name or ticker to see its Prism Fundamental score with its four parts, on a plan that has it (Gold). Plus market value, PE, ROE and debt to equity, then open the full analysis on FinLit.</p></section>
           <section className="ext-card"><h3>Private by design</h3><p>It acts only on text you select. It never reads the page or what is around your selection, and the words you select stay in your browser.</p></section>
         </div>
 

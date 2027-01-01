@@ -293,7 +293,7 @@ h2.mf-h4 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-ser
 .mf-meter i.fail { background: color-mix(in srgb, var(--loss) 22%, transparent); border-color: color-mix(in srgb, var(--loss) 60%, transparent); }
 .mf-meter i.unknown { border-style: dashed; opacity: .6; }
 .mf-chk-n { font-variant-numeric: tabular-nums; }
-.mf-table tbody tr:hover th.mf-name, .mf-table tbody tr:hover td { background: color-mix(in srgb, var(--gold) 5%, var(--s1)); }
+.mf-table tbody tr:hover th.mf-name, .mf-table tbody tr:hover td { background: color-mix(in srgb, var(--row-tint) 5%, var(--s1)); }
 /* a denser table: shorter cells so more figures fit before it scrolls */
 .mf-table td.mf-c-category { max-width: 150px; white-space: nowrap; }
 .mf-table th.mf-retcol, .mf-table td.mf-retcol { min-width: 78px; }

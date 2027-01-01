@@ -147,15 +147,6 @@ export function Layout() {
   useRouteTop();   // a new address opens at the top, unless the page asked to keep its place for it (task #505: Discover's view tabs, lib/keepPlace.ts)
   useEffect(() => startTapTitles(), []);   // task #660 (F5): a tap opens the notes that only a mouse could open
   useEffect(() => initDepth(), []);
-  useEffect(() => {
-    // soft glow that follows the pointer on cards (one delegated listener)
-    const mv = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest<HTMLElement>(".feat, .bt .spot, .card, .mk-tile"); if (!el) return;
-      const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", mv, { passive: true });
-    return () => document.removeEventListener("pointermove", mv);
-  }, []);
   // every way in (the header's box, the dashboard's "Find a stock" box, All pages' "Find a page", the shortcuts) is one event, so open menus close too
   useEffect(() => {
     const o = (e: Event) => { const tab: SearchTab = (e as CustomEvent<{ tab?: SearchTab }>).detail?.tab === "pages" ? "pages" : "all"; setSearchTab((x) => ({ tab, n: x.n + 1 })); setSearch(true); };

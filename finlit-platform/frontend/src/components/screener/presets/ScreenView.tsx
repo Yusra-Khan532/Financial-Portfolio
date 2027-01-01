@@ -197,7 +197,7 @@ const PRISM_KEYS = new Set(["prism_final", "prism_label"]);
 /** The screen's own first figure, as the list and the chart cards show it: a Prism column is the score badge under "Prism score" (task #542, items 54
  *  and 55: it read "Prism rating Strong"); any other column its own label and format. */
 export function ownFigure(c: PresetColumn, r: PresetRow): [string, ReactNode] | null {
-  if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism score", b] : null; }
+  if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism Fundamental", b] : null; }
   return r[c.key] != null ? [c.label, <CellValue key="f" v={r[c.key]} f={c.format} k={c.key} />] : null;
 }
 const SHORT_HEAD: Record<string, string> = { prism_fundamental: "Growth" };   // S19, as in the main table (S7): the full name in title and aria-label
@@ -263,11 +263,11 @@ export const GROUP_TIP: Partial<Record<Group, string>> = {
 };
 /** task #660 (09-i1): what the Prism score and each of its four parts reads (lib/scoreBands.ts and the company report's own words). */
 export const PILLAR_TIP: Record<string, string> = {
-  prism_final: "FinLit Prism Fundamental: one score from 0 to 100 made from the four parts (Growth & Profitability, Valuation, Quality and Risk). Higher is better: a higher score is a stronger result.",
+  prism_final: "Prism Fundamental: one score from 0 to 100 made from the four parts (Growth & Profitability, Valuation, Quality and Safety index). Higher is better: a higher score is a stronger result.",
   prism_fundamental: "Growth & Profitability, a part of Prism from 0 to 100: how steadily the company's sales and profit have grown. Higher is better: a higher score is a stronger result.",
   prism_valuation: "Valuation, a part of Prism from 0 to 100: the price against earnings, book value and the company's own history. Higher is better: a higher score means a more modest price.",
   prism_quality: "Quality, a part of Prism from 0 to 100: borrowing, interest cover, returns on capital and how well profit is backed by cash. Higher is better: a higher score is a stronger result.",
-  prism_risk: "Risk, a part of Prism from 0 to 100: price swings, the largest fall, trading activity and pledged shares. Higher is better: a higher Risk score means lower risk.",
+  prism_risk: "Safety index, a part of Prism from 0 to 100: the largest fall, trading activity and pledged shares, among other measures. Higher is better: a higher Safety index means lower risk.",
 };
 /** 09-i2: the trend views. */
 export const ST_TIP = "Short term: Prism's reading of the price trend over the last 5 to 20 sessions, from −100 to +100 (Uptrend, Sideways or Downtrend). It describes past price moves.";
@@ -282,7 +282,7 @@ export const COL_TIP: Record<string, string> = {
   // 09-i2: the two trend views, what each reads and over what period
   prism_st_score: ST_TIP, prism_st: ST_TIP, prism_lt_score: LT_TIP, prism_lt: LT_TIP,
   // 09-s10: the figures some screens now show for what they pick on
-  risk_why: "Which of this list's three rules the company meets: a Risk score below 40, a Prism score below 35, or 40% or more below its 52-week high with a long-term downtrend.",
+  risk_why: "Which of this list's three rules the company meets: a Safety index below 40, a Prism Fundamental score below 35, or 40% or more below its 52-week high with a long-term downtrend.",
   volatility: "How much the share price has swung over the last year, as a yearly figure in %. A lower figure means calmer past price moves.",
   max_drawdown: "The largest fall from a high to a later low in the price history FinLit holds for the company.",
 };
@@ -676,7 +676,7 @@ export function columnSections(cols: PresetColumn[], sc: ScreenCols, set: (f: (c
     { title: "In this table", items: [
       ...(cols.some((c) => c.key === "rank_score") ? [show("rank", "Rank score", "The list is already in this order")] : []),
       ...(tech ? [show("trnum", "Trend readings", `The number, ${MINUS}100 to +100, after each trend`)] : []),
-      ...(fund ? [setPillars ? { id: "fund", label: "4 fundamental pillars", say: "Growth, Valuation, Quality, Risk", checked: sc.show.fund, set: setPillars } : show("fund", "4 fundamental pillars", "Growth, Valuation, Quality, Risk")] : []),
+      ...(fund ? [setPillars ? { id: "fund", label: "4 fundamental pillars", say: "Growth, Valuation, Quality, Safety index", checked: sc.show.fund, set: setPillars } : show("fund", "4 fundamental pillars", "Growth, Valuation, Quality, Safety index")] : []),
       ...(tech ? [show("tech", "Short and long-term trend", "Which way the price has been moving")] : [])] },
     { title: "FinLit Prism", items: of("prism") },
     { title: "Sector reading", items: of("sector") },

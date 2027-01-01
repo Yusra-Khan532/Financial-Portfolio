@@ -174,11 +174,11 @@ export const sizeItems = (S: Pick<TState, "size">, cnt: (p: Partial<TState>) => 
 export const stageItems = (S: Pick<TState, "stage">, cnt: (p: Partial<TState>) => number): Opt[] =>
   [{ v: "", t: "Any stage", c: cnt({ stage: "" }), sel: !S.stage }, ...STAGES.map((s) => ({ v: s, t: s, c: cnt({ stage: s }), sel: S.stage === s }))];
 
-/** More filters' "About the company": long-term trend, FinLit Prism (both Gold) and the Sector Rotation box. */
+/** More filters' "About the company": long-term trend, Prism Fundamental (both Gold) and the Sector Rotation box. */
 export function AboutCompany({ S, set, cnt, prismOpen }: { S: TState; set: (p: Partial<TState>) => void; cnt: (p: Partial<TState>) => number; prismOpen: boolean }) {
   return <>
     <FSel label="Long-term trend" value={S.lt} any="Any trend" locked={!prismOpen} opts={[...TRENDS.map((t) => [t, t] as [string, string]), ["none", "Not rated"]]} count={(v) => cnt({ lt: v })} onChange={(v) => set({ lt: v, page: 0 })} />
-    <FSel label="FinLit Prism" value={S.pr} any="Any rating" locked={!prismOpen} opts={BANDS.map((t) => [t, t] as [string, string])} count={(v) => cnt({ pr: v })} onChange={(v) => set({ pr: v, page: 0 })} />
+    <FSel label="Prism Fundamental" value={S.pr} any="Any rating" locked={!prismOpen} opts={BANDS.map((t) => [t, t] as [string, string])} count={(v) => cnt({ pr: v })} onChange={(v) => set({ pr: v, page: 0 })} />
     <FSel label="Sector Rotation" value={S.cn} any="Any box" opts={(Object.keys(CORNERS) as (keyof typeof CORNERS)[]).map((k) => [k, `${ARROW[k]} ${CORNERS[k]}`] as [string, string])} count={(v) => cnt({ cn: v })} onChange={(v) => set({ cn: v, page: 0 })} />
   </>;
 }

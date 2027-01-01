@@ -97,22 +97,24 @@
 :where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]),
 :where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }
 :where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) { font-weight: 700; }
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(1):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(1),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(2):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(2),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(3):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(3),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(4):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(4),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(5):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(5),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(6):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(6),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(7):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(7),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(8):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(8),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(9):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(9),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(10):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(10),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(11):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(11),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(12):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(12),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(13):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(13),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(14):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(14),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(15):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(15),
-:where(.shell) table:not(:has(> thead th[rowspan], > thead > tr:last-child > th[colspan])):has(> thead > tr:last-child > :nth-child(16):is([aria-sort="ascending"], [aria-sort="descending"])) > tbody > tr > :is(td, th):nth-child(16),
+/* 25 Dec 2026: the sorted column's number is written on the table by lib/sortedColumn.ts. It was found here with sixteen :has() rules, which a browser works out again at every
+   redraw of a page with tables: one press on a company report took about a second, most of it these rules. Same columns, same colour, same weight. */
+:where(.shell) table[data-sorted="1"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(1),
+:where(.shell) table[data-sorted="2"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(2),
+:where(.shell) table[data-sorted="3"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(3),
+:where(.shell) table[data-sorted="4"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(4),
+:where(.shell) table[data-sorted="5"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(5),
+:where(.shell) table[data-sorted="6"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(6),
+:where(.shell) table[data-sorted="7"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(7),
+:where(.shell) table[data-sorted="8"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(8),
+:where(.shell) table[data-sorted="9"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(9),
+:where(.shell) table[data-sorted="10"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(10),
+:where(.shell) table[data-sorted="11"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(11),
+:where(.shell) table[data-sorted="12"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(12),
+:where(.shell) table[data-sorted="13"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(13),
+:where(.shell) table[data-sorted="14"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(14),
+:where(.shell) table[data-sorted="15"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(15),
+:where(.shell) table[data-sorted="16"][data-sorted][data-sorted][data-sorted][data-sorted] > tbody > tr > :is(td, th):nth-child(16),
 :where(.shell) td.fp-sort { font-weight: 600 !important; color: var(--text); }
 :where(.shell) td.fp-sort > :is(span, b, a, div, small):not(.sr):not(.sr-only):not(.ssp):not(.sx-cap) { font-weight: 600 !important; }
 

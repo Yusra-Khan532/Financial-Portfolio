@@ -37,7 +37,7 @@ export function ScoreCard({ a, state, error }: { a?: ScoreAnswer; state: "loadin
   const note = (k: keyof typeof r): string => {
     const x = r[k] as Record<string, any>;
     if (x.why) return x.why;
-    if (k === "strength") return `Average FinLit Prism score, by value. ${pct(x.scoredShare ?? 0)} of the value is scored.`;
+    if (k === "strength") return `Average Prism Fundamental score, by value. ${pct(x.scoredShare ?? 0)} of the value is scored.`;
     if (k === "spread") return "How spread the list is, not how safe it is.";
     if (k === "risk") return `${x.against}. Typical swing ${x.swing}% against ${x.swingIndex}% for the ${x.benchmark}; worst fall ${x.worstFall}% against ${x.worstFallIndex}%.`;
     if (k === "trend") return `${x.term === "short" ? "Short" : "Long"}-term trend of the rated shares, by value: ${pct(x.downShare)} in a downtrend.`;
@@ -48,7 +48,7 @@ export function ScoreCard({ a, state, error }: { a?: ScoreAnswer; state: "loadin
     <section className="pfx-card pfx-wide x-sc" aria-labelledby="pfx-ps">
       <div className="x-sc-top"><div><p className="pfx-eyebrow" id="pfx-ps">Your portfolio score</p>
         <p className="pfx-big-row"><span className="pfx-big">{a.total ?? "–"}</span><span className="pfx-of">/ 100</span>{a.band && <span className={"pfx-pill " + tone(a.band)}>{a.band}</span>}</p></div>
-        <p className="pfx-note">{a.needsQuantities ? "Needs quantities: type how many of each share you own in Your shares below. Until then the readings count every share the same." : `Counted by the value you entered, against the ${a.benchmark}. ${a.confidence === "Lower" ? "Much of the value has no Prism score yet, so treat it with care. " : ""}A description of the list, not a recommendation.`}</p></div>
+        <p className="pfx-note">{a.needsQuantities ? "Needs quantities: type how many of each share you own in Your shares below. Until then the readings count every share the same." : `Counted by the value you entered, against the ${a.benchmark}. ${a.confidence === "Lower" ? "Much of the value has no Prism Fundamental score yet, so treat it with care. " : ""}A description of the list, not a recommendation.`}</p></div>
       <ul className="x-sc-parts">{ROWS.map(([k, label]) => <li key={k}><span className="pfx-eyebrow">{label}</span><span className={"pfx-pill " + tone(r[k].word)}>{r[k].word}</span><b>{fig(k)}</b><small>{note(k)}</small></li>)}</ul>
       {a.noQuantity && a.noQuantity.length > 0 && !a.needsQuantities && <p className="pfx-note">No quantity or no stored price for {a.noQuantity.join(", ")}, so they count at zero in the amounts.</p>}
       {a.unknown && a.unknown.length > 0 && <p className="pfx-note">Not in FinLit's company list: {a.unknown.join(", ")}.</p>}

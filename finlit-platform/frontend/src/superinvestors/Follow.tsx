@@ -58,11 +58,11 @@ export function YourStocks() {
         : q.isError ? <p className="formerr" role="alert">Your stocks could not be checked ({q.error.status || "network"}). Please try again in a moment.</p>
         : q.data.empty ? <p className="si-empty">Add stocks to your <Link to="/holdings">portfolio</Link> or a <Link to="/watchlist">watchlist</Link> to see who else holds them.</p>
         : <>{phone ? <><PhoneSort label="Sort your stocks" ids={[["ret", "1-year move"]]} sort={sort} tips={[SI_TIPS.prism, SI_TIPS.ret]} />
-          <ul className="sx-pl" id="sx-yours" aria-label="Your stocks they hold">{shown.map((r) => <PhoneCard key={r.symbol} title={co(r)} sub={<span className="sx-pc-p"><span className="sr-only">FinLit Prism: </span><PrismTag p={r.prism} /></span>}
+          <ul className="sx-pl" id="sx-yours" aria-label="Your stocks they hold">{shown.map((r) => <PhoneCard key={r.symbol} title={co(r)} sub={<span className="sx-pc-p"><span className="sr-only">Prism Fundamental: </span><PrismTag p={r.prism} /></span>}
             pairs={[["Tracked investors", <span key="w" className="sx-who">{who(r)}</span>, "wide"], ["In your", r.in.join(", ")], ["1-year move", <Ret key="y" v={r.return1y} />]]} />)}</ul></>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Your stocks they hold, scrolls sideways">
           <table data-pin-head className="si-t sx-t" id="sx-yours">
-            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><TipTh label="FinLit Prism" tip={SI_TIPS.prism} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><TipTh label="Prism Fundamental" tip={SI_TIPS.prism} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
             <tbody>{shown.map((r) => (
               <tr key={r.symbol}>
                 <th scope="row" className="fp-l">{co(r)}</th>

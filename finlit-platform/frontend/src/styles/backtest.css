@@ -24,7 +24,7 @@
 .bt-sort:hover { color: var(--text); }
 .bt-sort i { font-style: normal; font-size: var(--fs-12); min-width: 10px; }
 .bt-table th[aria-sort] .bt-sort { color: var(--text); }
-.bt-table tbody tr:hover { background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.bt-table tbody tr:hover { background: color-mix(in srgb, var(--row-tint) 6%, transparent); }
 .bt-table tbody tr:has(.bt-pick[aria-pressed="true"]) { background: color-mix(in srgb, var(--text) 5%, transparent); }
 .bt-table tbody th { font-weight: 400; }
 /* the site's global th/td rules give dark-mode cells their own fill and body th capitals: plain cells here, so the row hover and the chosen row show */
@@ -95,7 +95,7 @@
 .bt-sigs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .bt-sig { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.3fr) 100px; gap: 4px 12px; padding: 8px 4px; border-bottom: 1px solid var(--border);
   font-size: var(--fs-14); font-variant-numeric: tabular-nums; }
-.bt-sig:hover { background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.bt-sig:hover { background: color-mix(in srgb, var(--row-tint) 6%, transparent); }
 .bt-sig > span { display: flex; flex-direction: column; min-width: 0; }
 .bt-sig small { font-size: var(--fs-12); }
 .bt-sig .r { text-align: right; align-items: flex-end; }
