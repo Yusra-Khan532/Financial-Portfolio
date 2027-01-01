@@ -58,19 +58,17 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     }
   });
 
-  it("both tours are the new recordings, and each section starts where the chapter buttons and the tool previews expect it", () => {
-    const rec = read("../scripts/record-home-tour.mjs");
-    const LEN = JSON.parse(rec.match(/const LEN = (\[[^\]]+\])/)?.[1] ?? "[]") as number[];
-    const FADE = Number(rec.match(/const FADE = ([\d.]+)/)?.[1]);
-    expect(LEN.length).toBe(8);                                                  // seven sections and the end card
-    const starts = LEN.slice(0, 7).map((_, k) => +(LEN.slice(0, k).reduce((a, b) => a + b, 0) - k * FADE).toFixed(2));
-    const js = read("src/landing/golive.js");
+  it("both tours are the owner's 50-second one (1 Jan 2027), and the chapter buttons and the tool previews sit on its sections", () => {
+    const js = read("src/landing/golive.js"), starts = [0, 4, 12, 20, 25, 30, 36, 41], FILM = 44;      // where each page comes on, read off the film in both themes; from 44 s all pages together
     const CH = JSON.parse((js.match(/var CH=(\[\[[^;]+\]\]);/)?.[1] ?? "[]").replace(/'/g, '"')) as [string, number][];
     expect(CH.map((c) => c[1])).toEqual(starts);
     const REC = JSON.parse((js.match(/var REC=(\{[^;]+\});/)?.[1] ?? "{}").replace(/'/g, '"')) as Record<string, [number, number]>;
-    for (const [s] of Object.values(REC)) expect(starts).toContain(s);         // every tool preview starts on a section
-    const total = LEN.reduce((a, b) => a + b, 0) - (LEN.length - 1) * FADE;
-    for (const t of ["light", "dark"]) expect(mp4Seconds(resolve(FE, `public/landing/finlit-tour-${t}-720p.mp4`))).toBeCloseTo(total, 1);
-    expect(rec).toContain("finlit-lockup-' + theme + '.svg?v=901");               // task #900: the end card shows the new lockup in either theme
+    const page: Record<string, string> = { "Advanced stock screener": "Screener", "FinLit Prism": "Company report" };
+    for (const [tool, [s, e]] of Object.entries(REC)) {          // what plays (from 0.9 s after s, to e) lies inside that tool's own section
+      const k = CH.findIndex((c) => c[0] === (page[tool] ?? tool)), end = starts[k + 1] ?? FILM;
+      expect(k, tool).toBeGreaterThan(0); expect(s + 0.9, tool).toBeGreaterThan(starts[k]); expect(e, tool).toBeLessThan(end); expect(e - s - 0.9, tool).toBeGreaterThan(2);
+    }
+    for (const t of ["light", "dark"]) expect(mp4Seconds(resolve(FE, `public/landing/finlit-tour-${t}-720p.mp4`))).toBeCloseTo(50, 1);
+    expect(read("../scripts/record-home-tour.mjs")).toContain("finlit-lockup-' + theme + '.svg?v=901");               // task #900: the end card shows the new lockup in either theme
   });
 });

@@ -91,7 +91,7 @@ describe("task #411: the markup", () => {
     expect(fig.querySelector("figcaption")).toBeNull();
     expect(fig.querySelector(".lp-vid-c")).toBeNull();
     expect(fig.querySelectorAll("h2, h3")).toHaveLength(0);                       // no "Product tour" heading (28 Nov, change 5)
-    expect(fig.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 40 sec");
+    expect(fig.querySelector(".lp-vc-k")!.textContent).toBe("Product tour · 50 sec");
   });
   it("FinLit Prism is built on the page (HTML, no pictures): the ring 58 (a whole number, task #542 item 54), the four parts, the technical views and the caption", () => {
     const { container } = render(<LandingMarkup tour={TOUR} />);
@@ -128,12 +128,12 @@ describe("task #411: the tour", () => {
     for (const f of ["finlit-tour-light-720p.mp4", "finlit-tour-dark-720p.mp4", "golive/tour-poster.jpg", "golive/tour-dark-poster.jpg"]) expect(statSync(join(PUB, f)).size, f).toBeGreaterThan(50_000);
     document.documentElement.setAttribute("data-theme", "light");
     let r = landing();
-    expect(r.container.querySelector("video.lp-tour")!.getAttribute("src")).toBe("/landing/finlit-tour-dark-720p.mp4?v=849d");
+    expect(r.container.querySelector("video.lp-tour")!.getAttribute("src")).toBe("/landing/finlit-tour-dark-720p.mp4?v=849e");
     r.stop(); cleanup();
     document.documentElement.setAttribute("data-theme", "dark");
     r = landing();
     const v = r.container.querySelector("video.lp-tour") as HTMLVideoElement;
-    expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4?v=849d");
+    expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4?v=849e");
     expect(v.getAttribute("poster")).toBe("/landing/finlit-tour-light-poster.webp");   // S6 (task #666): the same frame as golive/tour-poster.jpg, half the bytes
     r.stop();
   });
