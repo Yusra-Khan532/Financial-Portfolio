@@ -129,7 +129,7 @@ Every point was first looked at on the live site on 1 January 2027 (1366 x 768 a
 | B5 | The announcement's text had the narrowest column, and long names ran over the next one | Fixed widths, the text has the widest; names and categories wrap | Browser as Gold, 1366 and 390 px: 537 px for the text |
 | B7 | The Stock screener opened with one figure, and matches of "Search filters" stood about 800 px lower | Price, 1-day change, market cap, P/E, ROE and 1-year return; matches stand right under the box; the table fits 1366 px | test_screener_04; browser: 914 of 914 px |
 | B8 | Results mixed companies without figures among the others and closed every figure | Companies with figures first, newest first; revenue open to everyone | test_results; browser |
-| B9 | "This list is full: 0 stocks on Free" | "Watchlists come with Equity Portfolio", in the box and in the empty list | list660q.test; browser |
+| B9 | "This list is full: 0 stocks on Free" | "Comes with Equity Portfolio" in the box, "Watchlists come with Equity Portfolio" in the empty list | list660q.test; browser |
 | C5 | "cr", "crore" and "Cr" beside figures | "Cr" beside every figure, articles included. Sentences that name the unit keep "₹ crore" | list660q.test reads every file; no hyphen stands for a minus on the four pages named |
 | C7 | Five counts from five places; A to Z and the Dashboard also counted names that no longer trade | The screener's count everywhere; the words "5,600+" come from lib/companyCount.js. Results and Superinvestors count something else and now say what | list660q.test, headFigures660.test |
 | C9 | The price strip knew ten pages by name | The whole Markets and Results group, except the News Journal (a reading page) | list660q.test; browser: Results, Seasonality |
@@ -137,7 +137,7 @@ Every point was first looked at on the live site on 1 January 2027 (1366 x 768 a
 | C11 | Not seen again: Compare draws Prism numbers whole | None | Code and a visitor's view; a Gold member's view is still to be seen |
 | D | FinEdge's name on public pages | "the data provider". Admin pages keep the name | list660q.test, test_superinvestors |
 | L | With All pages open at 1366 px a headline had 54 px, and Discover's tabs touched | The reader stands below the list, an empty Tone column goes, tabs are as wide as their words | Browser: 500 px; no tab touches the next |
-| M | The search waited for the news search (10.5 s on "infosis"), and a question's words were searched as a name | Each group shows as it arrives; question words are left out; a calculator asked for by name comes first | searchPanel750.test |
+| M | The search waited for the news search (10.5 s on "infosis"), and a question's words were searched as a name | Each group shows as it arrives; question words are left out; a calculator asked for by name comes first | searchPanel750.test, searchOverlay750.test; browser: "infosis" answers in 0.8 s |
 
 In other branches of #660 or other tasks: A3 (#930), A5 and C1 (F3), B4 (O2), B6 and B11 (#751), C6 (O11), C8 (G7), 7518 A (O1), F (O3), G (O6), I (O4), J (O5), K (#752), N (O8).
 Kept as they are, as the list says: A7, A8, A10. C2 was taken off the list by note 7518.

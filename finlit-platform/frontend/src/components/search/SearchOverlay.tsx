@@ -389,7 +389,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const BrowseChip = R.browse && !filtersOn && (tab === "all" || tab === "stock") && !empty
     ? <div className="gsp-intent">Browse <button type="button" className="gsp-chip" onClick={() => browse(R.browse!.type, R.browse!.name)}><b>{R.browse.name}</b> · {R.browse.n.toLocaleString("en-IN")} companies →</button></div> : null;
   const intentNote = tab === "all" && !empty && (R.query.intent.etf ? <div className="gsp-intent">Showing ETFs first because you typed “etf”.</div>
-    : R.query.intent.fund ? <div className="gsp-intent">Showing mutual funds first because you typed “{R.query.fundWord}”.</div> : null);
+    : R.query.intent.fund && groupsOf(R, stocksF)[0]?.key !== "learn" ? <div className="gsp-intent">Showing mutual funds first because you typed “{R.query.fundWord}”.</div> : null);
   const noRes = noResults && (filtersOn ? (
     <div className="gsp-empty"><h3>Nothing matches these filters</h3><p>{empty ? "Try fewer filters." : `“${q.trim()}” has results without them.`}</p><div className="gsp-chips"><button type="button" className="gsp-chip" onClick={clearFilters}>Clear filters</button></div></div>
   ) : (

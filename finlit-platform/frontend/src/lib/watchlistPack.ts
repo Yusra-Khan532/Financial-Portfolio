@@ -331,4 +331,4 @@ export function alertsLine(a: ListAlerts): string {
 export const NO_LISTS_TEXT = "Watchlists come with Equity Portfolio";
 /** The empty list's line: a plan without watchlists is told which plan brings them, not to type in a box it cannot use (task #660, B9). */
 export const emptyText = (limit: number) => limit <= 0 ? `This list is empty. ${NO_LISTS_TEXT}.` : EMPTY_LIST;
-export const fullText = (limit: number, plan: string) => limit <= 0 ? NO_LISTS_TEXT : `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;
+export const fullText = (limit: number, plan: string) => limit <= 0 ? "Comes with Equity Portfolio" /* the box of a 320 px phone holds 30 letters */ : `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;
