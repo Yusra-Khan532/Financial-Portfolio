@@ -23,6 +23,7 @@ from finlit.swot import metrics as M
 from finlit.swot import summary as S
 from finlit.swot import words as w
 from finlit.swot import writer as WR
+from finlit.swot.etf import etf_metrics
 
 from swot_fakes import TODAY, eq_input, fund, look, mf_input, monthly, series, stock
 
@@ -38,7 +39,7 @@ def test_rules_file_is_complete_and_consistent():
     need = {"id", "portfolio_type", "quadrant", "focus", "metric", "comparator", "threshold", "severity", "say", "headline", "page", "spec"}
     for r in RULES:
         assert need <= set(r), r["id"]
-        assert r["portfolio_type"] in ("mf", "eq", "combined")
+        assert r["portfolio_type"] in ("mf", "eq", "combined", "etf")
         assert r["quadrant"] in "SWOT"
         assert r["severity"] in (1, 2, 3)
         assert r["page"] in E.PAGES
@@ -67,7 +68,8 @@ def _scopes():
     e = M.eq_metrics(eq_input([stock("AAA", 100000), stock("BBB", 50000), stock("CCC", 60000)]), CFG)
     c = M.combined_metrics(mf_input([fund(1, "A", 1)]), eq_input([stock("AAA", 1)]), m, e, CFG)
     out = {}
-    for src in (m, e):
+    f = etf_metrics({"etfs": [{"symbol": "E1", "name": "E One", "value": 10.0}, {"symbol": "E2", "name": "E Two", "value": 5.0}]}, CFG)
+    for src in (m, e, f):
         out.update({k: v["scope"] for k, v in src.items() if not k.startswith("_")})
     out["__combined"] = {k: v["scope"] for k, v in c.items() if not k.startswith("_")}
     return out

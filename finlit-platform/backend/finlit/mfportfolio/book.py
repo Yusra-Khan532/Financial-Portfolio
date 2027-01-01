@@ -6,8 +6,8 @@
     POST /api/me/mf-portfolio/book/remove   remove one platform, moving its lines to another platform or deleting them, and say how many (A1)
 
 Each purchase line names its platform and whether it is a buy or a sale (PUT /{id} and POST ""). Sales are matched to buys first in, first out within each
-fund and platform, exactly as the page does (lib/ledger.ts): lines in date order, buys first on the same date, a line without a date last in the order it
-was added; a sale larger than what was held then is left out. The figures of the page (value, weights, mix, risk) use what is left of each buy, its cost
+fund and platform, exactly as the page does (lib/ledger.ts): lines in date order, buys first on the same date; a buy without a date counts as held before
+every sale and is used last, a sale without a date comes last (task #929); a sale larger than what was held then is left out. The figures of the page (value, weights, mix, risk) use what is left of each buy, its cost
 cut in the same proportion. Pure sums; charges, taxes and dividends are not included. Information only, not investment advice.
 """
 
@@ -74,12 +74,14 @@ def _fifo(lots: List[Dict[str, Any]], pf: Optional[str]) -> Tuple[List[Dict[str,
         groups.setdefault(p, []).append((i, l))
     out: List[Dict[str, Any]] = []
     for _p, rows in groups.items():
-        key = lambda t: (t[1].get("bought_on") or dt.date.max, 0 if (t[1].get("side") or "buy") == "buy" else 1, t[1].get("pos") or 0, t[0])   # noqa: E731
+        key = lambda t: (0 if (t[1].get("side") or "buy") == "buy" and not t[1].get("bought_on") else 1,   # noqa: E731   a buy with no date: held before every sale
+                         t[1].get("bought_on") or dt.date.max, 0 if (t[1].get("side") or "buy") == "buy" else 1, t[1].get("pos") or 0, t[0])
         live: List[Dict[str, Any]] = []
         for _i, l in sorted(rows, key=key):
             u = Decimal(str(l["units"]))
             if (l.get("side") or "buy") == "buy":
-                live.append({**l, "units": u, "_u0": u})
+                at = len(live) if not l.get("bought_on") else next((i for i, b in enumerate(live) if not b.get("bought_on")), len(live))
+                live.insert(at, {**l, "units": u, "_u0": u})      # dated buys are used first, those without a date last
                 continue
             if u > sum((b["units"] for b in live), Decimal(0)) + EPS:
                 continue                                          # larger than what was held then: left out
