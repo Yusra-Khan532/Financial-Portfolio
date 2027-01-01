@@ -281,7 +281,7 @@ CATALOG: List[Metric] = [
     M("strengths_count", "Strengths found", "model", "n", "higher", "silver", "How many strengths the company report lists for the company.", 0),
     M("watchouts_count", "Watch-outs found", "model", "n", "lower", "silver", "How many watch-outs the company report lists for the company.", 0),
     # ---- FinLit Prism (Gold): the stored rating of each company, 0 to 100 (the two views -100 to +100); a company not rated yet has no figure
-    M("prism_final", "Fundamental Prism score", "prism", "pts", "higher", "gold", "FinLit Prism's rating of the company, 0 to 100. Higher is better.", 0),
+    M("prism_final", "Prism Fundamental", "prism", "pts", "higher", "gold", "FinLit Prism's score of the company, 0 to 100. Higher is better.", 0),
     M("prism_fundamental", "Prism Growth & Profitability", "prism", "pts", "higher", "gold", "Prism's Growth & Profitability part, 0 to 100: how steadily sales and profit grow.", 0),
     M("prism_valuation", "Prism Valuation", "prism", "pts", "higher", "gold", "Prism's Valuation part, 0 to 100: a higher score is a more modest price for what the company earns.", 0),
     M("prism_quality", "Prism Quality", "prism", "pts", "higher", "gold", "Prism's Quality part, 0 to 100: borrowing, interest cover, returns and cash behind profit.", 0),

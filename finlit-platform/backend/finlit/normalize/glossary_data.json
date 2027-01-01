@@ -23705,7 +23705,7 @@
    "formula": "Mean of (close × volume) over the last 20 sessions ÷ 1 crore."
   },
   "prism_final": {
-   "label": "Prism score",
+   "label": "Prism Fundamental",
    "unit": "pts",
    "better": "higher",
    "group": "prism",
@@ -23749,13 +23749,13 @@
    "formula": "Worked out by FinLit Prism from the company's filed statements and prices. The model's cut-offs and weights stay with the model."
   },
   "prism_risk": {
-   "label": "Prism Risk",
+   "label": "Safety index",
    "unit": "pts",
    "better": "higher",
    "group": "prism",
    "term": "finlit-prism",
-   "what": "Prism's Risk part, 0 to 100: price swings, the largest fall, trading activity and pledged shares.",
-   "read": "A higher Risk score means lower risk. It describes the company; it is not advice to buy, sell or hold.",
+   "what": "Prism's Safety index, 0 to 100: falls in the price, trading activity, pledged shares and more.",
+   "read": "A higher Safety index means lower risk. It describes the company; it is not advice to buy, sell or hold.",
    "why": "Two companies with the same business can carry very different market risk.",
    "formula": "Worked out by FinLit Prism from the company's filed statements and prices. The model's cut-offs and weights stay with the model."
   },

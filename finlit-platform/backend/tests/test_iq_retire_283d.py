@@ -49,9 +49,9 @@ def test_saved_screens_retired_ready_made_screens_are_removed_and_converted_ones
 
 def test_a_basket_query_is_rewritten_on_finlit_prism():
     q, was = r.convert_query("FinLit IQ > 70 AND ROE > 15")     # saved before PR D, "FinLit IQ" named the retired score
-    assert q == "Fundamental Prism score > 65 AND Return on equity > 15" and was == ["FinLit IQ above 70 → Prism Fundamental above 65 (Healthy)"]
-    assert r.convert_query("overall score >= 78")[0] == "Fundamental Prism score >= 80"
-    assert r.convert_query("overall between 60 and 75")[0] == "Fundamental Prism score >= 65 AND Fundamental Prism score <= 80"
+    assert q == "Prism Fundamental > 65 AND Return on equity > 15" and was == ["FinLit IQ above 70 → Prism Fundamental above 65 (Healthy)"]
+    assert r.convert_query("overall score >= 78")[0] == "Prism Fundamental >= 80"
+    assert r.convert_query("overall between 60 and 75")[0] == "Prism Fundamental >= 65 AND Prism Fundamental <= 80"
     q, was = r.convert_query("Growth score > 50 OR ROE > 20")    # a part of the retired score has no Prism twin: its condition goes
     assert q == "Return on equity > 20" and "removed" in was[0]
     assert r.convert_query("quality score > 60") == (None, ["“Quality (retired) > 60”: removed (FinLit Prism has no matching part)"])
@@ -88,8 +88,8 @@ def test_typing_the_retired_name_in_the_query_builder_gets_a_clear_message_and_a
     assert not a.ok and ql.metrics_in(a.root) == ["overall"]                       # the levels differ: 70 on one is not 70 on the other
     (p,) = a.problems
     assert p.code == "plan_score" and "FinLit Prism is FinLit's only company score" in p.message and "FinLit IQ" not in p.message
-    assert p.fixes == [{"label": "Use Prism score", "start": 0, "end": 9, "text": "Prism score"}]
-    fixed = "Prism score" + "FinLit IQ > 70"[p.fixes[0]["end"]:]
+    assert p.fixes == [{"label": "Use Prism Fundamental", "start": 0, "end": 9, "text": "Prism Fundamental"}]
+    fixed = "Prism Fundamental" + "FinLit IQ > 70"[p.fixes[0]["end"]:]
     b = ql.analyze(fixed, "gold")
     assert b.ok and ql.metrics_in(b.root) == ["prism_final"]                       # one click and it runs on FinLit Prism
     assert [q.code for q in ql.analyze("Growth score > 70", "gold").problems] == ["plan_score"]          # a part: no twin, no fix
@@ -141,7 +141,7 @@ async def test_a_member_with_an_iq_screen_alert_and_label_alert_gets_prism_versi
     assert (await c.get("/api/me/state")).json()["screens"][0]["converted"] == got[0]["converted"]
 
     baskets = {b["name"]: b for b in (await c.get("/api/screener/baskets")).json()["baskets"]}
-    assert set(baskets) == {"Strong IQ"} and baskets["Strong IQ"]["query"] == "Fundamental Prism score > 80 AND Return on equity > 15"
+    assert set(baskets) == {"Strong IQ"} and baskets["Strong IQ"]["query"] == "Prism Fundamental > 80 AND Return on equity > 15"
     assert baskets["Strong IQ"]["status"] == "ok" and "scales differ" in baskets["Strong IQ"]["converted"]["text"]
 
     alerts = {a["id"]: a for a in (await c.get("/api/alerts")).json()["alerts"]}

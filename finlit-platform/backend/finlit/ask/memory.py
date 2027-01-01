@@ -705,7 +705,7 @@ def _dates(a: Any, b: Any) -> str:
     return f" ({db})" if db else ""
 
 
-_PART_NAMES = {"fundamental": "fundamental and growth", "valuation": "valuation", "quality": "quality", "risk": "risk"}
+_PART_NAMES = {"fundamental": "fundamental and growth", "valuation": "valuation", "quality": "quality", "risk": "Safety index"}
 
 
 def locked_of(tool_results: Iterable[Tuple[str, Dict[str, Any], Any]]) -> Dict[str, Set[str]]:

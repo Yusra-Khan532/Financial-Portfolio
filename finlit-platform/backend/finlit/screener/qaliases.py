@@ -229,7 +229,7 @@ CURATED: Dict[str, List[str]] = {
     # Task #283 PR D: the retired score's names still name it, so "FinLit IQ > 70" gets a clear message with a one-click "Use Prism score" fix
     # (ql.plan_problems), never a silent swap: the two scores' levels differ, so 70 on one is not 70 on the other.
     "overall": ["FinLit IQ", "overall score", "finlit overall", "overall", "score", "finlit rating score"],
-    "prism_final": ["prism", "prism score", "finlit prism", "prism rating"],
+    "prism_final": ["prism", "prism score", "finlit prism", "prism rating", "prism fundamental score", "fundamental prism score"],      # the last one: its label until Jan 2027, in saved queries
     "prism_fundamental": ["prism growth", "prism growth and profitability", "prism g&p"],
     "prism_valuation": ["prism valuation"],
     "prism_quality": ["prism quality"],
@@ -251,6 +251,10 @@ for _base, _words in (("pe", ["pe", "p/e", "price to earnings"]), ("pb", ["pb", 
         CURATED[f"{_base}_avg_{_n}y"] = [f"{w} {_n} year average" for w in _words] + [f"{w} {_n}y average" for w in _words] + [f"{w} {_n}y avg" for w in _words] + \
             [f"{_n} year average {w}" for w in _words] + [f"{_n}y avg {w}" for w in _words] + [f"average {w} {_n} years" for w in _words] + [f"{w} avg {_n}y" for w in _words]
 
+# Task #930: "Prism Fundamental" is the 0 to 100 number on every page. Spelled with a space, the key of the Growth & Profitability part reads the same, so
+# only the key itself, typed with its underscore, still names that part (ql.match_metric); the words name the number.
+KEY_ONLY = frozenset({"prism_fundamental"})
+
 # Words that are units after a number, never part of a ratio name.
 UNIT_WORDS = {"cr": "Cr", "crore": "Cr", "crores": "Cr", "lakh": "lakh", "lakhs": "lakh", "lac": "lakh", "lacs": "lakh", "x": "x", "times": "x", "days": "d", "day": "d"}
 
@@ -258,7 +262,7 @@ UNIT_WORDS = {"cr": "Cr", "crore": "Cr", "crores": "Cr", "lakh": "lakh", "lakhs"
 def _variants(m) -> List[str]:
     """Names made from the catalogue itself (priority order): the key, the label, the label without its bracket, the glossary label."""
     key = m.key.replace("_", " ")
-    out = [key, m.label]
+    out = [m.label] if m.key in KEY_ONLY else [key, m.label]
     nob = re.sub(r"\s*\([^)]*\)", "", m.label).strip()
     if nob and nob != m.label:
         out.append(nob)
@@ -291,7 +295,8 @@ def _build() -> Tuple[Dict[str, str], Dict[str, str], List[str], List[Tuple[str,
 
     # 1. the key and the catalogue label are the contract: they may never clash
     for m in CATALOG:
-        put(m.key.replace("_", " "), m.key, True)
+        if m.key not in KEY_ONLY:
+            put(m.key.replace("_", " "), m.key, True)
         put(m.label, m.key, True)
     # 2. curated names: must not clash with anything
     for m in CATALOG:

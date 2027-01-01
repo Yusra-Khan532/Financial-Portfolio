@@ -121,8 +121,16 @@ def chip_text(joined: int, left: int, day: date) -> str:
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ one basket
+# Task #930: two ratios got new names. The mark of a saved basket is made from names, so it keeps their old ones: a new name on the page is not a change of
+# the member's rules, and that night's "joined" and "left" are not lost.
+SIG_NAMES = (("Prism Fundamental", "Fundamental Prism score"), ("Safety index", "Prism Risk"))
+
+
 def qsig(query: str, recent: bool, root) -> str:
-    return hashlib.sha1((canonical(root) + ("|recent" if recent else "")).encode(), usedforsecurity=False).hexdigest()[:16]
+    text = canonical(root)
+    for new, old in SIG_NAMES:
+        text = text.replace(new, old)
+    return hashlib.sha1((text + ("|recent" if recent else "")).encode(), usedforsecurity=False).hexdigest()[:16]
 
 
 def pack_states(t: Table, cl: List[List[int]], q_end: List[float]) -> bytes:

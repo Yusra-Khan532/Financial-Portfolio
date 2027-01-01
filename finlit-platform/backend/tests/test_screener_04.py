@@ -97,7 +97,7 @@ async def test_catalog_lists_nse_sectors_and_the_standard_columns_each_plan_may_
     gcat = g.json()
     assert gcat["standardColumns"] == ["market_cap", "prism_st_score", "prism_lt_score"]   # Gold: market cap, then the two technical views (tasks #145, #141)
     by_key = {m["key"]: m["label"] for x in gcat["groups"] for m in x["metrics"]}
-    assert by_key["prism_final"] == "Fundamental Prism score" and by_key["prism_st_score"] == "Short-term technical" and by_key["prism_lt_score"] == "Long-term technical"   # task #141 names
+    assert by_key["prism_final"] == "Prism Fundamental" and by_key["prism_st_score"] == "Short-term technical" and by_key["prism_lt_score"] == "Long-term technical"   # task #141 names; the number is Prism Fundamental since task #930
     assert "prism_st_score" not in scat["standardColumns"] and "prism_lt_score" not in scat["standardColumns"]   # Silver has no Prism views
     assert "model" not in {x["id"] for x in gcat["groups"]} and "prism" in {x["id"] for x in gcat["groups"]}
     assert gcat["bandModel"] == "prism" and [b["key"] for b in gcat["bands"]] == ["strong", "healthy", "average", "weak", "poor"]
@@ -293,7 +293,7 @@ async def test_gold_two_sectors_and_prism_average_returns_the_companies_not_an_e
 
 @pytest.mark.integration
 async def test_the_catalog_names_the_prism_total_and_sends_each_scores_scale(app):  # noqa: F811
-    """Task #144: Gold's Prism total is called "Fundamental Prism score" (task #141's name, kept at the founder's choice), and every score carries its fixed
+    """Task #144: Gold's Prism total is called "Prism Fundamental" (task #930; "Fundamental Prism score" until then), and every score carries its fixed
     scale (0 to 100; the technical views -100 to +100) so the page's From and To boxes keep a value inside it. A figure with no fixed scale has none."""
     rows = [_row(f"C{i}", macro="Energy", industry="Oil", market_cap=1000 * (i + 1), price=100) for i in range(5)]
     prism = {f"C{i}": {"prism_final": 40 + 5 * i, "prism_label": "AVERAGE", "prism_status": "RATED", "prism_st_score": -20 + 10 * i} for i in range(5)}
@@ -301,7 +301,7 @@ async def test_the_catalog_names_the_prism_total_and_sends_each_scores_scale(app
     try:
         gold = await signed_in(app, "g144@example.com", plan="gold")
         ms = {m["key"]: m for g in (await gold.get("/api/screener/catalog")).json()["groups"] for m in g["metrics"]}
-        assert ms["prism_final"]["label"] == "Fundamental Prism score" and ms["prism_final"]["scale"] == [0.0, 100.0]
+        assert ms["prism_final"]["label"] == "Prism Fundamental" and ms["prism_final"]["scale"] == [0.0, 100.0]
         assert ms["prism_st_score"]["scale"] == [-100.0, 100.0] and ms["prism_lt_score"]["scale"] == [-100.0, 100.0]
         assert all(ms[k]["scale"] == [0.0, 100.0] for k in ("prism_fundamental", "prism_valuation", "prism_quality", "prism_risk"))
         assert ms["market_cap"]["scale"] is None

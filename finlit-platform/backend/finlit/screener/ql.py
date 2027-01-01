@@ -25,7 +25,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..auth.entitlements import part_of
 from .catalog import BY_KEY, GROUP_LABEL, allowed, offered
-from .qaliases import ALIAS, ALIAS_TEXT, PREFIXES, UNIT_WORDS, norm
+from .qaliases import ALIAS, ALIAS_TEXT, KEY_ONLY, PREFIXES, UNIT_WORDS, norm
 from . import qcompare   # Phase 2 pack 04 (flag p2_compare): the new fields' names and kinds, read only when `extra` is asked for
 
 MAX_CHARS = 2000
@@ -508,6 +508,8 @@ class Parser:
         read so far is the beginning of some name; punctuation inside a name (P/E, F&O, 3-year) is skipped."""
         buf, depth, best, j = "", 0, None, i
         toks = self.toks
+        if toks[i].kind == "WORD" and toks[i].text.lower() in KEY_ONLY:     # a key whose words name another figure (task #930)
+            return toks[i].text.lower(), i + 1
         while j < len(toks):
             t = toks[j]
             piece = ""
@@ -877,11 +879,11 @@ def plan_problems(root: Node, plan: str) -> List[Problem]:
             m = BY_KEY[n.key]
             if m.group == "model" and not offered(plan, m.group):   # task #283: the retired score is offered to no plan
                 if n.key == "overall":   # task #283 PR D: the retired overall score has a Prism twin: say so and offer it (its levels differ, so never swapped silently)
-                    out.append(Problem("plan_score", "That score has been retired: FinLit Prism is FinLit's only company score. Write Prism score instead, "
+                    out.append(Problem("plan_score", "That score has been retired: FinLit Prism is FinLit's only company score. Write Prism Fundamental instead, "
                                                      "and check the number, since the two scores' levels differ (Prism: Strong 80, Healthy 65, Average 50).",
-                                       n.start, n.end, "error", [fix("Use Prism score", n.start, n.end, "Prism score")], {"key": n.key}))
+                                       n.start, n.end, "error", [fix("Use Prism Fundamental", n.start, n.end, "Prism Fundamental")], {"key": n.key}))
                 else:
-                    out.append(Problem("plan_score", "That ratio is not offered: queries use the FinLit Prism score and its parts.", n.start, n.end, "error", [], {"key": n.key}))
+                    out.append(Problem("plan_score", "That ratio is not offered: queries use Prism Fundamental and its parts.", n.start, n.end, "error", [], {"key": n.key}))
             elif not allowed(plan, m.tier):
                 out.append(Problem("plan_locked", f"{m.label} is part of {part_of(m.tier)}. Pick another ratio, or ask for a plan from your account.", n.start, n.end, "error", [],
                                    {"plan": m.tier, "key": n.key}))

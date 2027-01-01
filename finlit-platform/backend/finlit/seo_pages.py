@@ -140,7 +140,7 @@ TEXT: Dict[str, PageText] = {
         (
             ("Compare companies", ("The header line reads: Compare size, valuation, quality, growth and price behaviour across listed companies.", "Quick links lead to Company report, FinLit Prism and Stock screener.",)),
             ("Choose companies", ("A search box, Search a stock: name or ticker, and a Popular row of pairs; with nothing picked the page opens on Reliance and a company from its sector.", "A note reads: Compare up to 4 companies at once with Gold. Copy link shares the comparison.",)),
-            ("Overview", ("The first of the tabs Overview, Financials, Spider, Valuation, Quality & Risk, Growth, Technical, Stress test and Build your own.", "Each company card shows its price, the day's change, Market cap, P/E, ROE and Debt/Equity; its FinLit Prism score sits behind a Gold lock.", "Quality & Risk, Growth and Technical carry a lock, and Stress test opens with Gold.",)),
+            ("Overview", ("The first of the tabs Overview, Financials, Spider, Valuation, Quality & Risk, Growth, Technical, Stress test and Build your own.", "Each company card shows its price, the day's change, Market cap, P/E, ROE and Debt/Equity; its Prism Fundamental score sits behind a Gold lock.", "Quality & Risk, Growth and Technical carry a lock, and Stress test opens with Gold.",)),
             ("Eight measures, against every company", ("The Spider tab plots ROE, ROCE, Margin, Sales growth, Profit growth, Low debt, Low P/E and Dividend, each as the share of all companies the company beats.",)),
             ("Questions about this page", ("Questions such as How many companies can I compare?, What does each tab show? and How do I share a comparison?",)),
         ),
@@ -338,7 +338,7 @@ TEXT: Dict[str, PageText] = {
         ),
         (("News", "/news"), ("Results", "/results"), ("Research", "/research"),)),
     "browser-extension": PageText(
-        "The FinLit browser extension is a free add-on for desktop Chrome, Edge and other Chromium browsers. Highlight a finance word or the name of a listed company on any website and a compact card opens with the term's meaning and formula, or the company's key figures and, on Gold, its FinLit Prism score. This page covers setup and privacy.",
+        "The FinLit browser extension is a free add-on for desktop Chrome, Edge and other Chromium browsers. Highlight a finance word or the name of a listed company on any website and a compact card opens with the term's meaning and formula, or the company's key figures and, on Gold, its Prism Fundamental score. This page covers setup and privacy.",
         (
             ("Add FinLit to your browser", ("An Add to Chrome button opens the Chrome Web Store; on a phone, Firefox or Safari the box reads Open this page in Chrome or Edge on a computer.", "Four lines list what it does: Any term, in plain words; A company's score at a glance; One click, any page; Only what you select.",)),
             ("Example card", ("An example card for a made-up company, Example Industries Ltd, shows FinLit Prism with its four parts and the key figures MCap, PE, ROE and Debt/Equity.",)),
