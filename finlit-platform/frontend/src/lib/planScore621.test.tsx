@@ -60,3 +60,12 @@ describe("the Advanced screener's Prism cell", () => {
     expect(document.body.textContent).toContain("59");
   });
 });
+
+describe("29 Dec, N1: the score beside the chart has one decimal and the word of the number shown", () => {
+  it.each([[81.8, "81.8", "Strong"], [80.5, "80.5", "Strong"], [79.96, "80.0", "Strong"], [79.6, "79.6", "Healthy"]])("%s reads %s %s, whatever label is stored", (final, n, word) => {
+    const { container } = render(<ScoreChip v={scoreView({ rated: true, final, label: "HEALTHY" } as never)} />);
+    expect(container.textContent).toContain(n);
+    expect(container.textContent).toContain(word);
+    expect(container.querySelector("[title]")?.getAttribute("title")).toBe(`FinLit Prism ${n} out of 100: ${word}. Higher is better.`);
+  });
+});

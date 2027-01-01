@@ -63,7 +63,7 @@ export const PTS_KEYS = new Set(["inst", "inst_chg_both", "own_fii_chg_1q", "own
 // ---------- All-rounders ----------
 export const AR_GROUP = "combined";
 export const AR_NUMBER: Record<string, number> = { "combined-quality-momentum": 1, "combined-growth-fair-price": 2, "combined-low-risk-leaders": 3, "combined-strong-results-setup": 4 };
-export const AR_FOOTER = "On how many shows how many of the four All-rounders screens a company is on, and which. A screen narrows a list. It is not a recommendation.";
+export const AR_FOOTER = "On how many shows how many of the four All-rounders screens a company is on, and which.";
 export const AR_LIST_INFO = "Refreshed after every close. Its record starts on launch day.";
 export const AR_ON_FULL = "How many of the four All-rounders screens it is on today, and which";
 export const isAllRounder = (id: string | null | undefined): boolean => !!id && id.startsWith("combined-");

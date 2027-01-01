@@ -99,24 +99,27 @@ def build(series: Dict[str, Dict[str, list]], as_of: date) -> Dict[str, Dict[str
     return {sym: fields_for(s, as_of) for sym, s in series.items()}
 
 
-async def load(store, symbols: Sequence[str], as_of: date) -> Optional[Dict[str, Dict[str, Any]]]:
+async def load(store, symbols: Sequence[str], as_of: date, why: Optional[list] = None) -> Optional[Dict[str, Dict[str, Any]]]:
     """{symbol: fields} for every company in `symbols` (a company with no candles at all gets blank fields). None when the candles cannot be read at
-    all: the frame then keeps the table's figures and the job says so, rather than emptying every price list."""
-    from .. import candles as exch
+    all, with the reason added to `why`: no list is then published (the table's figures are older than the list's day)."""
+    from ..store import describe_error
+    from .modellists import read_candles
     syms = sorted(set(symbols))
     days = READ_DAYS + max(0, (date.today() - as_of).days)
     out: Dict[str, Dict[str, Any]] = {}
     try:
         for i in range(0, len(syms), CHUNK):
             part = syms[i:i + CHUNK]
-            got = await exch.bulk(store, part, days)
+            got = await read_candles(store, part, days)
             out.update(await asyncio.to_thread(build, got, as_of))
             for sym in part:
                 if sym.upper() not in got and sym not in out:
                     out[sym] = {**blank(), "why": "no candles"}
             got = None
-    except Exception:
-        log.warning("the candles were not read: the lists keep the table's price figures tonight", exc_info=True)
+    except Exception as exc:
+        log.error("the candles were not read (%s): no list is built on the table's older price figures", describe_error(exc), exc_info=True)
+        if why is not None:
+            why.append(f"the price figures of the list's day: {describe_error(exc)}")
         return None
     return out
 

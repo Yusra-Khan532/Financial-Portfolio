@@ -24,7 +24,7 @@ from . import savedlists
 log = logging.getLogger("finlit.presets.record")
 TOP = 10
 CACHE_S = 6 * 3600
-CACHE_KEY = "p1:rec:v1:"
+CACHE_KEY = "p1:rec:v2:"      # v2 (task #659): the running period ends where NIFTY 500 does
 PRISM_KEYS = ("prism_final", "prism_label", "prism_status", "prism_fundamental", "prism_valuation", "prism_quality", "prism_risk", "prism_st_score", "prism_lt_score")
 
 
@@ -160,9 +160,14 @@ def rule_periods(sv: Saved) -> List[Tuple[int, int]]:
 
 def segments(sv: Saved, idx: Sequence[float], bix: Sequence[Optional[float]]) -> List[dict]:
     out = []
-    for s, e in rule_periods(sv):
+    periods = rule_periods(sv)
+    for s, e in periods:
         be = max((k for k in range(s, e + 1) if bix[k] is not None), default=-1)
         bench = pct(bix[s], bix[be]) if bix[s] is not None and be > s else None
+        # task #659 (fault 45): the period still running ends where NIFTY 500 does, as the verdict and the chart do: "17 Dec to 28 Dec" stood beside a
+        # NIFTY 500 that stops at 24 Dec, and the gap compared two different stretches of days
+        if bench is not None and (s, e) == periods[-1]:
+            e = be
         out.append({"from": sv.days[s].isoformat(), "to": sv.days[e].isoformat(), "lists": e - s, "list_pct": pct(idx[s], idx[e]) if e > s else None,
                     "bench_pct": bench, "bench_to": sv.days[be].isoformat() if bench is not None else None})
     return out

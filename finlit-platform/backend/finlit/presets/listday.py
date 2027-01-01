@@ -55,6 +55,7 @@ class Market:
     loaded: int = 0                                                 # companies with a candle on the list day
     busiest: int = 0                                                # companies on the busiest day of the window
     sig: Optional[str] = None                                       # closes_sig of the list day at the build (has_work: a close rewritten since)
+    failed: Optional[str] = None                                    # task #659: why the candles could not be read (None: they were read, or there are none)
 
     @property
     def complete(self) -> bool:
@@ -183,9 +184,10 @@ async def load(store, symbols: Sequence[str], expected: date) -> Market:
                 for r in await conn.fetch("SELECT symbol, max(day) FILTER (WHERE volume IS NULL OR volume > 0) AS traded FROM daily_candles "
                                           "WHERE symbol = ANY($1::text[]) AND day <= $2 GROUP BY symbol", stale, day):
                     older[r["symbol"]] = r["traded"].isoformat() if r["traded"] else None
-    except Exception:
-        log.warning("the exchange candles were not read for the lists' day and closes; the weekday rule's day and the table's prices are used", exc_info=True)
-        return Market()
+    except Exception as exc:
+        from ..store import describe_error
+        log.error("the exchange candles were not read for the lists' day and closes (%s): no list is built on the table's prices", describe_error(exc), exc_info=True)
+        return Market(failed=describe_error(exc))
     sessions = [d.isoformat() for d in sess if d <= day]
     untraded = untraded_of(closes, older, sessions)
     if untraded:
@@ -209,12 +211,15 @@ async def has_work(store, now=None) -> bool:
         had_sig = await conn.fetchval("SELECT value->>'closesSig' FROM preset_meta WHERE key = 'last_run'")
         held = await conn.fetchval("SELECT jsonb_array_length(value->'heldStale') FROM preset_meta WHERE key = 'last_run' AND jsonb_typeof(value->'heldStale') = 'array'")
         trend_built = await conn.fetchval("SELECT value->>'trendDay' FROM preset_meta WHERE key = 'last_run'")
+        held_prices = await conn.fetchval("SELECT value->>'pricesNotRead' FROM preset_meta WHERE key = 'last_run'")
         late_index = await conn.fetchval("SELECT (value->>'nifty500Late')::boolean FROM preset_meta WHERE key = 'last_run'")
         day = list_day(sessions_from_counts(counts, expected), expected)
         now_sig = await closes_sig(conn, day) if day is not None and had_sig and built and built[:10] == day.isoformat() else None
     if day is None:
         return False
     if not built or built < day.isoformat():
+        return True
+    if held_prices:       # task #659 (28 Dec 2026): the last run could not read the daily prices and kept lists as they were: built again
         return True
     if now_sig is not None and now_sig != had_sig:      # the same day, its closes rewritten since the build (the official close replaced the first)
         return True
