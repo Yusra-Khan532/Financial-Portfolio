@@ -223,8 +223,8 @@ PAGE = [
          "view), key ratios, returns, strengths and watch-outs, rank against NSE peers, F&O and margin trading. "
          "Use it first for almost any question about one company.", SYM, get_company_card, ["symbol"]),
     Tool("get_finlit_prism", "FinLit Prism", "FinLit Prism for one company: the score (0 to 100) and its label (for example Strong), the four parts (fundamental "
-         "and growth, valuation, quality, risk), the short- and long-term technical view, the main positives and negatives, and when it was calculated. "
-         "Also called the Prism score, Prism rating or the advanced model. Gold plan; other plans get a message saying so.", SYM, get_finlit_prism, ["symbol"]),
+         "and growth, valuation, quality, safety index), the short- and long-term technical view, the main positives and negatives, and when it was calculated. "
+         "Also called Prism Fundamental, the Prism score, Prism rating or the advanced model. Gold plan; other plans get a message saying so.", SYM, get_finlit_prism, ["symbol"]),
     Tool("get_company_section", "Company page section", "One section of a company's FinLit page: " + "; ".join(f"{k}: {v}" for k, v in SECTIONS.items()) + ".",
          {**SYM, "section": {"type": "string", "enum": list(SECTIONS), "description": "Which section"}}, get_company_section, ["symbol", "section"]),
     BR.tool(),       # task #883: the brief has its own tool (it was the company_brief section, which the A8 coverage check could not see)

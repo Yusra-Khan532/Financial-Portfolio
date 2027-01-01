@@ -130,13 +130,13 @@ FEATURED_GROUPS = ("top-rated", "trend", "combined", "sectors", "growth", "theme
 # ------------------------------------------------------------------------------------------------------------------------------ columns
 RANK = Col("rank", "#", "text", "right")
 STOCK = Col("name", "Stock", "text", "left")
-PRISM = Col("prism_final", "Prism score", "score")
+PRISM = Col("prism_final", "Prism Fundamental", "score")
 PLABEL = Col("prism_label", "FinLit Prism", "label", "left")
 PSTATUS = Col("prism_status", "Rating status", "badge", "left")
 FUND = Col("prism_fundamental", "Growth & Profitability", "score")
 VAL = Col("prism_valuation", "Valuation", "score")
 QUAL = Col("prism_quality", "Quality", "score")
-RISK = Col("prism_risk", "Risk", "score")
+RISK = Col("prism_risk", "Safety index", "score")
 ST = Col("prism_st", "Short-term view", "label", "left")
 LT = Col("prism_lt", "Long-term view", "label", "left")
 STS = Col("prism_st_score", "Short-term view score", "score")
@@ -421,7 +421,7 @@ PRESETS = PRESETS[:-2] + SETUPS_ADV + PATTERNS_ADV + PRESETS[-2:]
 _BASICS_COLS = with_status((RANK, STOCK, SECTOR, PRISM, PLABEL, FUND, VAL, QUAL, RISK, STS, LTS, MCAP))
 _BASICS_ORDER = (("prism_final", "desc"), ("market_cap", "desc"))
 QUICK_VIEWS: List[Preset] = [
-    Preset("strongsafe", "Strong and safe", "prism-basics", "Strong on FinLit Prism, with a Risk part that reads lower risk.", "rules", _m(zmin=80, zrmin=65, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
+    Preset("strongsafe", "Strong and safe", "prism-basics", "Strong on Prism Fundamental, with a high Safety index.", "rules", _m(zmin=80, zrmin=65, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("fairvalue", "Growth at a reasonable valuation", "prism-basics", "Strong Growth & Profitability, with a fair valuation.", "rules", _m(zfmin=65, zvmin=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("weakvalue", "Growth with a stretched valuation", "prism-basics", "Strong Growth & Profitability, with a weak valuation.", "rules", _m(zfmin=65, zvbelow=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
 ]
@@ -437,8 +437,8 @@ MERGED_INTO: Dict[str, Tuple[str, Tuple[str, ...]]] = {"bothtech": ("both-views-
 # The standard columns of every list (the 11 Nov design, file 01 and 02): Company | Price & size | FinLit Prism | Technical views | [Returns, behind a switch].
 # A screen adds only its own "This screen" columns after them. (key, label, format, align, band)
 STD_PRICE = (("price", "LTP (Rs)", "num2", "right", "Price & size"), ("ret_1d", "Day change", "pct", "right", "Price & size"), ("market_cap", "Market cap (Rs Cr)", "cr", "right", "Price & size"))
-STD_ADVANCED = STD_PRICE + (("prism_final", "Prism", "score", "right", "FinLit Prism"), ("prism_fundamental", "Growth & Profitability", "score", "right", "FinLit Prism"), ("prism_valuation", "Valuation", "score", "right", "FinLit Prism"),
-                            ("prism_quality", "Quality", "score", "right", "FinLit Prism"), ("prism_risk", "Risk", "score", "right", "FinLit Prism"),
+STD_ADVANCED = STD_PRICE + (("prism_final", "Prism Fundamental", "score", "right", "FinLit Prism"), ("prism_fundamental", "Growth & Profitability", "score", "right", "FinLit Prism"), ("prism_valuation", "Valuation", "score", "right", "FinLit Prism"),
+                            ("prism_quality", "Quality", "score", "right", "FinLit Prism"), ("prism_risk", "Safety index", "score", "right", "FinLit Prism"),
                             ("prism_st_score", "Short term", "score", "right", "Technical views"), ("prism_lt_score", "Long term", "score", "right", "Technical views"))
 STD_RETURNS = (("ret_3m", "3-month return", "pct", "right", "Returns"), ("ret_6m", "6-month return", "pct", "right", "Returns"), ("ret_1y", "1-year return", "pct", "right", "Returns"),
                ("pct_from_high", "Down from 52-week high", "pct_down", "right", "Returns"))

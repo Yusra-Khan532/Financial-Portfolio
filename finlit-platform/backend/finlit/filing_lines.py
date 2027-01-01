@@ -82,7 +82,7 @@ RESULTS_PERIOD = re.compile(r"(?:quarter|period|half[- ]year|year|nine months)\s
 QUOTED = re.compile(r"[\"\u201c]([^\"\u201d]{4,140})[\"\u201d]")
 ALLOT = re.compile(r"allotment of\s+([\d,]+)\s+(?:equity\s+)?(?:shares|securities)(?:[^.]{0,60}?\b(esop|esps|esos|preferential|rights|qip|warrants?|conversion))?", re.I)
 DIVIDEND = re.compile(r"(?:dividend of|dividend at|dividend)\s+(?:rs\.?|inr|₹)\s*([\d.,]+)\s*(?:/-)?\s*per\s+(?:equity\s+)?share", re.I)
-RATING = re.compile(r"\b(CRISIL|ICRA|CARE|India Ratings|Ind-?Ra|Brickwork|Acuite|Infomerics|Fitch|Moody'?s|S&P)\b[^.]{0,80}?\b((?:IND\s?|CRISIL\s?|CARE\s?|ICRA\s?)?[A-D]{1,3}[+-]?(?:\s?\((?:CE|SO)\))?)\b(?:[^.]{0,40}?\b(reaffirm\w*|upgrad\w*|downgrad\w*|assign\w*|withdraw\w*))?", re.I)
+RATING = re.compile(r"\b(CRISIL|ICRA|CARE|India Ratings|Ind-?Ra|Brickwork|Acuite|Infomerics|Fitch|Moody'?s|S&P)\b[^.]{0,80}?\b((?:IND\s?|CRISIL\s?|CARE\s?|ICRA\s?)?(?-i:[A-D]{1,3}\d?)[+-]?(?:\s?\((?:CE|SO)\))?)(?![A-Za-z0-9])(?:[^.]{0,40}?\b(reaffirm\w*|upgrad\w*|downgrad\w*|assign\w*|withdraw\w*))?", re.I)
 MEET_DATE = re.compile(r"\b(?:on|dated?)\s+(\d{1,2})(?:st|nd|rd|th)?[\s-]+([A-Za-z]{3,9})[,\s-]+(\d{4})", re.I)
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 SPACES = re.compile(r"\s+")
@@ -205,7 +205,8 @@ def line_of(category: Optional[str], title: Optional[str], lead: Optional[str] =
     elif kind == "Credit rating":
         r = RATING.search(text)
         if r:
-            line = f"Credit rating: {r.group(1)} {r.group(2).strip()}" + (f", {r.group(3).lower()}" if r.group(3) else "")
+            grade = r.group(2).strip().replace("-", "\u2212")          # a true minus: the plain one at the end of a line is taken for a dash and cut
+            line = f"Credit rating: {r.group(1)} {grade}" + (f", {r.group(3).lower()}" if r.group(3) else "")
     elif kind in ("Investor meet", "Board meeting"):
         md = MEET_DATE.search(subj) or MEET_DATE.search(lead or "")
         base = subj if len(subj) > 6 else ("Analyst or investor meeting" if kind == "Investor meet" else "Board meeting")

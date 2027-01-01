@@ -757,6 +757,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_cb.router)   # /api/stocks/{symbol}/brief: before the generic section route too
     app.include_router(_cb.admin)   # /api/admin/company-brief/*
     from . import milestones as _ms
+    app.include_router(__import__("finlit.report_documents", fromlist=["router"]).router)   # /api/stocks/{symbol}/documents: annual reports and older calls (25 Dec 2026)
     app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
     app.include_router(_ms.admin)   # /api/admin/milestones/*
     from . import whatsapp as _wa

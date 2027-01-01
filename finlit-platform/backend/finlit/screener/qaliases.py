@@ -233,7 +233,7 @@ CURATED: Dict[str, List[str]] = {
     "prism_fundamental": ["prism growth", "prism growth and profitability", "prism g&p"],
     "prism_valuation": ["prism valuation"],
     "prism_quality": ["prism quality"],
-    "prism_risk": ["prism risk"],
+    "prism_risk": ["prism risk", "safety index", "prism safety index"],
     "prism_st_score": ["short term view", "short-term view", "prism short term"],
     "prism_lt_score": ["long term view", "long-term view", "prism long term"],
     "pillar_quality": ["quality pillar", "quality score", "quality pillar score", "quality"],

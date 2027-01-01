@@ -78,7 +78,7 @@ TEXT: Dict[str, PageText] = {
             ("Check a company you own", ("A search box takes a company's name, with quick picks for Reliance, HDFC Bank, Infosys and ITC.", "Beside it: Start free, See a sample company report and Watch FinLit in 40 seconds, a tour of the live site.", "The line under it reads: Updated after every market close · Information only · Not investment advice.",)),
             ("Your research lives in ten places. The answer lives in none.", ("Six everyday research problems, such as scattered tools, funds that are hard to compare and filings that get buried, each next to what FinLit gives instead.",)),
             ("Every company and fund, scored and explained.", (
-                "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Risk), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
+                "FinLit Prism: a company score on 4 Fundamental Areas (Growth, Valuation, Quality, Safety index), with 2 Technical Views kept apart, shown on an example of Reliance Industries.",
                 "Mutual Fund Score: one fund score from Performance, Risk, Cost and Quality against similar funds, shown on an example fund; it describes the past, not a forecast.")),
             ("A score you can trust explains itself.", ("A table sets an AI chatbot rating and a typical platform score beside FinLit Prism and Mutual Fund Score: the method, the sector context, the years of data and how much of the working is shown.",)),
             ("Your money deserves an answer you can check.", ("FinLit AI beside standard AI chatbots: the documents and data functions its answers come from, and the check of each figure against its source. It describes and does not advise.",)),
@@ -101,7 +101,7 @@ TEXT: Dict[str, PageText] = {
     "research": PageText(
         "Company report on FinLit is where a visitor starts reading about one listed Indian company. It offers a search for any company or ticker, short lists of companies to open, such as the largest companies and the day's biggest gainers and decliners, and links to the screener, Compare companies and FinLit Prism.",
         (
-            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies, FinLit Prism and Data stories.",)),
+            ("Company report", ("The header lists what a report covers: Prism Fundamental score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies, FinLit Prism and Data stories.",)),
             ("Start exploring", ("Twelve company cards under the tabs Largest companies (shown first), Top gainers today and Top decliners today.", "Each card shows the company's symbol and name, its last price in ₹ and the day's change, and opens its report; Open the screener sits below.", "The Highest FinLit Prism tab carries a lock: ranking by FinLit Prism comes with a plan that has FinLit Prism.",)),
             ("Questions about this page", ("Questions on the Company report, such as How do I open a company's report?, What is in a report? and What is the difference between Consolidated and Standalone?",)),
         ),
@@ -146,11 +146,11 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Reliance Industries report", "/stocks/RELIANCE"), ("FinLit Prism", "/prism"),)),
     "prism": PageText(
-        "FinLit Prism is FinLit's financial-health rating for a listed company: a score out of 100 built from Growth & Profitability, Valuation, Quality and Risk, with two price-trend views kept apart from it. A signed-out visitor sees what a rating includes and a locked example report; full ratings are part of the Gold plan.",
+        "FinLit Prism is FinLit's financial-health rating for a listed company: a score out of 100 built from Growth & Profitability, Valuation, Quality and the Safety index, with two price-trend views kept apart from it. A signed-out visitor sees what a rating includes and a locked example report; full ratings are part of the Gold plan.",
         (
             ("FinLit Prism", ("The header line reads: A company's financial health in four parts, the way a prism splits light.", "A Gold tag with a lock, a note that it describes the company's financial health from its filings and prices, and links to Company report and Compare companies.",)),
-            ("FinLit Prism is part of Gold", ("A lock card lists what a rating gives: a score out of 100 and a label from Strong to Poor, or Not rated when the evidence is thin.", "Four parts: Growth & Profitability, Valuation, Quality and Risk, each with what supports it and what weighs on it, and every factor with its reading from Very strong to Very weak.", "The card ends with Unlock with Gold and Pricing at launch · Compare plans.",)),
-            ("Example only: a fictional company.", ("Behind the lock sits a sample report for a made-up company, with the parts Every factor, Technical view, Financial history, Valuation against the benchmark and Notes.",)),
+            ("FinLit Prism is part of Gold", ("A lock card lists what a rating gives: a score out of 100 and a label from Strong to Poor, or Not rated when the evidence is thin.", "Four parts: Growth & Profitability, Valuation, Quality and the Safety index, each with what supports it and what weighs on it, and the main factors with its reading from Very strong to Very weak.", "The card ends with Unlock with Gold and Pricing at launch · Compare plans.",)),
+            ("Example only: a fictional company.", ("Behind the lock sits a sample report for a made-up company, with the parts The main factors, Technical view, Financial history, Valuation against the benchmark and Notes.",)),
             ("Questions about this page", ("Questions marked Plan: Gold, such as What do I get from Prism?, How long does a rating take? and Is the technical view part of the score?",)),
         ),
         (("Reliance Industries on FinLit Prism", "/prism/RELIANCE"), ("Company report", "/research"), ("Compare companies", "/compare"),)),
@@ -643,7 +643,7 @@ TEXT: Dict[str, PageText] = {
         (
             ("Not a registered adviser", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, and research shown on the site is information only, not investment advice.", f"The same is true of {COMPANY['name']}, the company that runs FinLit.")),
             ("How scores are made", ("Scores, pros and cons, and notes are made automatically by fixed rules from filings and market data, are not reviewed one by one by an analyst and can be wrong or out of date; the FinLit AI chat's answers are built from FinLit's own data, filings and reports, with sources, and can also make mistakes.",)),
-            ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Risk), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
+            ("Model", ("FinLit Prism, FinLit's only company score, weighs four financial-health parts (Growth & Profitability, Valuation, Quality, Safety index), each read against the company's industry group; its two technical views are shown separately and are not part of the score, and the score has not been back-tested against future returns and does not predict them.",)),
             ("Conflicts", ("Team members may own or trade securities discussed on the site, before or after anything is published, and the Portfolio page's realised results from one broker statement are an unaudited record of past trades that says nothing about future returns.",)),
             ("Company names and logos", ("Names, logos and trademarks belong to their owners; a logo appears unchanged beside its company's name only to identify it and implies no endorsement or link, and a company can ask through the contact page to change or remove it.",)),
             ("Risk", ("Investments in securities markets carry market risks, including the loss of your capital, and the page asks you to read all related documents carefully before investing.",)),
@@ -703,8 +703,8 @@ METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
         ("/glossary", "Glossary", "Term cards with a How FinLit measures it line where FinLit works a figure out in its own way."),
     )),
 )
-PRISM_NOTE = ("FinLit Prism, the company score, is not explained here: its report shows every input it used and every result it reached, while its weights, "
-              "industry ranges and rules are not published.")
+PRISM_NOTE = ("FinLit Prism, the company score, is not explained here: its report lists the main factors with their figures; "
+              "the score counts more parameters than are shown, and the full list, its weights, industry ranges and rules are not published.")
 GOLD_TOOL = "The calculator needs the Gold plan; its method is open to every visitor."
 
 TEXT["calculators"] = PageText(

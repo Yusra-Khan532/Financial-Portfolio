@@ -285,7 +285,7 @@ CATALOG: List[Metric] = [
     M("prism_fundamental", "Prism Growth & Profitability", "prism", "pts", "higher", "gold", "Prism's Growth & Profitability part, 0 to 100: how steadily sales and profit grow.", 0),
     M("prism_valuation", "Prism Valuation", "prism", "pts", "higher", "gold", "Prism's Valuation part, 0 to 100: a higher score is a more modest price for what the company earns.", 0),
     M("prism_quality", "Prism Quality", "prism", "pts", "higher", "gold", "Prism's Quality part, 0 to 100: borrowing, interest cover, returns and cash behind profit.", 0),
-    M("prism_risk", "Prism Risk", "prism", "pts", "higher", "gold", "Prism's Risk part, 0 to 100: a higher score means lower risk (price swings, falls, pledged shares).", 0),
+    M("prism_risk", "Safety index", "prism", "pts", "higher", "gold", "Prism's Safety index, 0 to 100: a higher score means lower risk (falls in the price, trading activity, pledged shares and more).", 0),
     M("prism_st_score", "Short-term technical", "prism", "pts", "higher", "gold", "Prism's short-term price trend, -100 to +100 (weeks). It describes past prices only.", 0),
     M("prism_lt_score", "Long-term technical", "prism", "pts", "higher", "gold", "Prism's long-term price trend, -100 to +100 (months). It describes past prices only.", 0),
 ]

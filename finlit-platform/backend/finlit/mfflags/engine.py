@@ -572,7 +572,7 @@ def portfolio_hits(U: Universe, f: Fund, pairs: Dict[str, Tuple[float, str, bool
         x, _ = share_of(hs, lambda i: (U.prism[i] < cut) if i in U.prism else None, cover)
         lv = level_of(x, T, "E14", "share_above", cl, below=False, levels=("red", "amber"))
         if lv:
-            out.append(Hit("E14", lv, x, d, f"{x:.1f}% of the fund was in companies with a weak FinLit Prism score ({when})."))
+            out.append(Hit("E14", lv, x, d, f"{x:.1f}% of the fund was in companies with a weak Prism Fundamental score ({when})."))
         if len(f.ports) > 1 and f.ports[1]["mk"] == p["mk"] - 1 and f.ports[1]["holdings"]:
             ch = C.churn(weights(hs), weights(f.ports[1]["holdings"]))
             lv = level_of(ch, T, "E15", "churn_above", cl, below=False, levels=("red", "amber"))
