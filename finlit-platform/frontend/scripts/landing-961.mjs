@@ -24,6 +24,7 @@ export function plainHeadings(t) {
   t = put(t, "<h3>Your portfolio, X-rayed</h3>", "<h3>See what your portfolio holds</h3>");
   t = put(t, "From first look to last check, <em>one connected workflow.</em>", "Find a company, understand it, <em>keep watch</em>");
   t = put(t, "{{AREAS}} areas. {{TOOLS_ROUND}} tools. <em>One scoring model underneath.</em>", "All the tools, <em>in {{AREAS_L}} areas</em>");
+  t = put(t, "Your money deserves <em>an answer you can check.</em>", "Answers with <em>the source page beside them</em>");
   return put(t, "Your investment research journey <em>starts here.</em>", "Start with <em>a company you own</em>");
 }
 
