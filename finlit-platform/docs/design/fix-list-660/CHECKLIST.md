@@ -114,7 +114,7 @@ The team's width check is `npm run layout-guard` (`ui-check` reads colours and s
 | M9 | On a phone each section grew as it loaded (Market today 619 to 1,228 px) | Each starts with its last height, or a measured one on the first visit | heldHeight.test; browser as a Gold member: 4 px at most |
 | S2 | The first request of the day worked out the whole answer (BANKBEES 5.7 s) | The last answer is served at once and refreshed behind it. The Global Desk's two are closed to members, so they stay for its own task | test_last_answer_660 |
 
-Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (needs the server's log; the check itself answers in 0.4 to 0.6 s); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).
+Still open: M14 (two rules for "Ltd" disagree: the owner decides), S3 (see below); X4, P11 (preview made, waits for the owner); F1, F2, F3, P16, G4 (preview first).
 
 # The lists of 27 December 2026 (notes 7309 and 7518)
 
@@ -144,3 +144,9 @@ Kept as they are, as the list says: A7, A8, A10. C2 was taken off the list by no
 Preview made, waits for the owner: B2 (one lock), B10 (chart builder).
 Waits for the owner or the lawyer: B1, B3, H, C12. C3 and C4 after #929, C13 after #930 and #937 are live.
 C14 and E: the signed-in and real-device checks, after the release.
+
+## S3, the Status page (server log read on 1 January 2027)
+
+Cause: the server runs short of memory. "Company report data" failed 5 of its last 100 checks, each time only because the answer took 3.5 to 12.7 s (the limit is 3 s; the status was 200); asked at a quiet moment it takes 0.3 to 0.4 s. Deploys that restarted the website in place, an image built on the server and the website's container stopped at its memory limit account for the rest.
+Changed here, without touching a job: "Background jobs" was red all the time because two data sets wait for files uploaded by hand, so a job that really failed sent no new mail; jobs and data freshness are now two checks, both for administrators and both mailing. Each record says how long it is, as 100 checks are 1 h 39 min of one service and 8 hours of another. Proof: test_status_checks_660, test_monitoring, monitorText.test.
+Not changed: the 3 s limit (a higher one would hide real waiting). Still open until the page shows 99% or more for a full day, which needs the memory work of #898 and #899.
