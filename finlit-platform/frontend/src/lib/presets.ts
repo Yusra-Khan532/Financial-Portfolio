@@ -249,7 +249,7 @@ export function usePresetHistory(id: string | null, chips: string[], enabled: bo
   return useQuery<{ sessions: HistorySession[] }, ApiError>({ queryKey: ["preset-history", id, [...chips].sort().join(",")], enabled: enabled && !!id, staleTime: 600_000, retry: false,
     queryFn: () => apiGet(`/api/screener/presets/${encodeURIComponent(id!)}/history` + (chips.length ? "?" + chips.map((c) => "chip=" + encodeURIComponent(c)).join("&") : "")) });
 }
-export type LeftRow = { symbol: string; added_on: string | null; left_on: string; sessions: number | null; lists_on?: number; change_pct: number | null; reason: string | null };
+export type LeftRow = { symbol: string; added_on: string | null; left_on: string; sessions: number | null; lists_on?: number; change_pct: number | null; change_note?: string; reason: string | null };
 export type LeftMode = "on" | "upto" | "after";
 /** Left the list (task #243, pack P8): follows the date picked; built only from saved lists. */
 export function usePresetLeft(id: string | null, chips: string[], enabled: boolean, asOn: string | null = null, mode: LeftMode = "on") {

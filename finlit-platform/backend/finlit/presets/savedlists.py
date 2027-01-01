@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from . import footing
+
 
 @dataclass
 class SavedLists:
@@ -26,6 +28,7 @@ class SavedLists:
     members: Dict[date, Dict[str, Optional[float]]] = field(default_factory=dict)   # day -> symbol -> price saved with the list
     rules_changed: Dict[date, bool] = field(default_factory=dict)       # the registry version moved on this day
     counts: Dict[date, int] = field(default_factory=dict)               # the screen's full pass count that day (screen_runs.n)
+    breaks: Dict[str, List[date]] = field(default_factory=dict)         # task #659: the one-day falls of over 40% waiting for a check (footing.py)
 
     def prev(self, d: date) -> Optional[date]:
         i = self.days.index(d)
@@ -34,12 +37,25 @@ class SavedLists:
     def on(self, d: date) -> Dict[str, Optional[float]]:
         return self.members.get(d, {})
 
+    def held(self, sym: str, a: Optional[date], b: Optional[date]) -> Optional[date]:
+        """The unchecked one-day fall a move from `a` to `b` would run across (the move is then left out), or None."""
+        return footing.crossed(self.breaks, sym, a, b)
 
-async def load(store, preset_id: str, chips: str) -> SavedLists:
+    def move(self, sym: str, a: Optional[date], pa: Optional[float], b: Optional[date], pb: Optional[float]) -> Optional[float]:
+        """The price move from `a` to `b` in percent; None when a price is missing or an unchecked fall lies between."""
+        return None if self.held(sym, a, b) else pct(pa, pb)
+
+
+async def load(store, preset_id: str, chips: str, prices: bool = True) -> SavedLists:
+    """The saved lists of a screen, their prices on today's footing (task #659). prices=False: only who was on which list is needed."""
     async with store.pool.acquire() as conn:
         runs = await conn.fetch("SELECT session, n, registry FROM screen_runs WHERE preset_id=$1 AND chips=$2 ORDER BY session", preset_id, chips)
         snaps = await conn.fetch("SELECT session, symbol, close FROM screen_snapshots WHERE preset_id=$1 AND chips=$2", preset_id, chips)
-    return build([(r["session"], r["n"], r["registry"]) for r in runs], [(s["session"], s["symbol"], s["close"]) for s in snaps])
+        fixed, breaks = await footing.read(conn, [(s["symbol"], s["session"], s["close"]) for s in snaps]) if prices else ({}, {})
+    sl = build([(r["session"], r["n"], r["registry"]) for r in runs],
+               [(s["session"], s["symbol"], fixed.get((s["symbol"], s["session"]), s["close"])) for s in snaps])
+    sl.breaks = breaks
+    return sl
 
 
 def build(runs: Sequence[Tuple[date, int, object]], snaps: Sequence[Tuple[date, str, Optional[float]]]) -> SavedLists:
@@ -86,6 +102,12 @@ def pct(a: Optional[float], b: Optional[float]) -> Optional[float]:
     return round((b / a - 1) * 100, 3)
 
 
+def held_note(key: str, day: Optional[date]) -> Dict[str, str]:
+    """{key: why a move is left out} (task #659, point 3), or {} when nothing is held back."""
+    return {} if day is None else {key: (f"Not shown: the price fell by more than 40% in one day ({day.day} {day.strftime('%b')}). A bonus or a split does that too, "
+                                         "so the move is shown once that day has been checked.")}
+
+
 def trading_days(bench: Dict[str, float]) -> List[date]:
     return sorted(date.fromisoformat(k) for k in bench)
 
@@ -129,11 +151,11 @@ def row_figures(sl: SavedLists, sym: str, d: date, latest_price: Optional[float]
     p_d = sl.on(d).get(sym)
     if added is not None:
         p_a = sl.on(added).get(sym)
-        out.update({"since_added_pct": pct(p_a, p_d), "price_added": p_a, "price_on": p_d,
+        out.update({"since_added_pct": sl.move(sym, added, p_a, d, p_d), **held_note("since_added_note", sl.held(sym, added, d)), "price_added": p_a, "price_on": p_d,
                     "bench_since_added_pct": pct(_bench_at(bench, added.isoformat()), _bench_at(bench, d.isoformat()))})
     latest = sl.days[-1] if sl.days else None
     if latest is not None and d != latest:
-        out.update({"since_then_pct": pct(p_d, latest_price), "price_latest": latest_price,
+        out.update({"since_then_pct": sl.move(sym, d, p_d, latest, latest_price), **held_note("since_then_note", sl.held(sym, d, latest)), "price_latest": latest_price,
                     "bench_since_then_pct": pct(_bench_at(bench, d.isoformat()), _bench_at(bench, latest.isoformat()))})
     return out
 
@@ -159,7 +181,8 @@ def left_rows(sl: SavedLists, d: date, mode: str, reasons: Optional[Dict[Tuple[s
                 continue
             start, n = run_start(sl, sym, prev)
             out.append({"symbol": sym, "added_on": start.isoformat() if start else None, "left_on": day.isoformat(), "lists_on": n,
-                        "change_pct": pct(sl.on(start).get(sym) if start else None, sl.on(prev).get(sym)), "reason": reasons.get((sym, day.isoformat()))})
+                        "change_pct": sl.move(sym, start, sl.on(start).get(sym) if start else None, prev, sl.on(prev).get(sym)),
+                        **held_note("change_note", sl.held(sym, start, prev)), "reason": reasons.get((sym, day.isoformat()))})
     return sorted(out, key=lambda r: (r["left_on"], r["symbol"]), reverse=False if mode == "on" else True)
 
 

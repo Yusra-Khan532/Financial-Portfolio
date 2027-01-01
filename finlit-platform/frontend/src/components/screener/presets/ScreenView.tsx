@@ -55,7 +55,7 @@ import { barFromParams, pageFromParams, sortFromParams, stateParams, type Histor
 import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
 import "../../../styles/screener659p7.css";
-import { industryOf, LOW_BASE_WORDS, lowBase, lowBaseLast, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
+import { HELD_WHY, HELD_WORD, heldNote, industryOf, LOW_BASE_WORDS, lowBase, lowBaseLast, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
 // list stored before the box was renamed still reads "Behind and slowing".
@@ -412,9 +412,10 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
       // task #659 (faults 22, 70): the gain and the day it was added; NIFTY 500 over the same days is in the title; a company added at this close reads "Added today"
       const today = c.key === "since_added_pct" && typeof r.added_on === "string" && r.added_on === (d.list?.date ?? null) && r.added_baseline !== true;
       const idx = typeof bench === "number" ? `NIFTY 500 ${signed(bench)}% over the same days.` : "";
+      const held = heldNote(c.key === "since_added_pct" ? r.since_added_note : c.key === "since_then_pct" ? r.since_then_note : null);      // task #659, point 3
       const left = c.key === "since" ? leftOn(r) : null;      // fault 13: a Top gainer that has left its list is marked beside its gain
-      return <td key={c.key} className={"psx-a-right" + hatch + (left ? " fl-leftrow" : "")} title={[lead, sum, idx, left ? `${left}: the gain runs to the close of that day.` : ""].filter(Boolean).join(" ") || undefined}>
-        {today ? <span className="fl-today">Added today</span> : typeof v === "number" ? <span className={"psx3-ret " + (v > 0.05 ? "up" : v < -0.05 ? "dn" : "flat")}>{signed(v)}%</span> : <CellValue v={v} f={c.format} />}
+      return <td key={c.key} className={"psx-a-right" + hatch + (left ? " fl-leftrow" : "")} title={[lead, held, held ? "" : sum, held ? "" : idx, left ? `${left}: the gain runs to the close of that day.` : ""].filter(Boolean).join(" ") || undefined}>
+        {today ? <span className="fl-today">Added today</span> : typeof v === "number" ? <span className={"psx3-ret " + (v > 0.05 ? "up" : v < -0.05 ? "dn" : "flat")}>{signed(v)}%</span> : held ? <span className="fl-unchk">{HELD_WORD}</span> : <CellValue v={v} f={c.format} />}
         {inside && !today && <small className="psx3-since">{day(inside)}</small>}
         {left && <small className="fl-lefton">{left}</small>}
         {c.key === "q_profit_yoy" && lowBase(v) && <small className="fl-lowbase">{LOW_BASE_WORDS}</small>}</td>;
@@ -603,12 +604,13 @@ export function ListCards({ rows, first, listDay }: { rows: PresetRow[]; first: 
             <span className="fl-arc-h"><span className="fl-arc-n">{typeof r.rank === "number" ? r.rank : first + i + 1}</span><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><b title={codeNote(r)}>{shownName(r)}</b></Link>{prismBadgeOf(r)}</span>
             <small className="fl-arc-s">{[codeText(r), cap, ind].filter(Boolean).join(" · ")}</small>
             <span className="fl-arc-k"><span><small>Close</small>{typeof r.price === "number" ? `₹${nf(r.price, 2)}` : MINUS}</span><span><small>Day</small>{pct(r.ret_1d)}</span>
-              <span><small>Since added</small>{today ? "Added today" : pct(since)}{left && <small className="fl-lefton">{left}</small>}</span>
+              <span><small>Since added</small>{today ? "Added today" : since == null && heldNote(r.since_added_note) ? <span className="fl-unchk">{HELD_WORD}</span> : pct(since)}{left && <small className="fl-lefton">{left}</small>}</span>
               {/* #660 P6: a list in the order of its Rank score shows that score on every card, or it looks unsorted beside the Prism scores */}
               {typeof r.rank_score === "number" && <span className="fl-rk"><small>Rank score</small>{p1(r.rank_score)}</span>}</span>
             {(st || lt) && <small className="fl-arc-l">Short term: {st ?? MINUS} · Long term: {lt ?? MINUS}</small>}
           </li>);
       })}</ol>
+      {rows.some((r) => heldNote(r.since_added_note)) && <p className="fl-unchk-p">{HELD_WORD}: {HELD_WHY}</p>}
     </div>);
 }
 

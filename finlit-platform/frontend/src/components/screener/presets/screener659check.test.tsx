@@ -61,4 +61,13 @@ describe("the check of 29 Dec 2026", () => {
     expect(css).toMatch(/\.p1ch-top\{align-items:start\}/);
     expect(css).toMatch(/\.psx3-dl\{max-height:min\(420px,60vh\);overflow-y:auto/);
   });
+  it("point 3: a move that is held back says it is being checked and why, never a fall and never a bare dash", () => {
+    const note = "Not shown: the price fell by more than 40% in one day (7 Dec).", row = { symbol: "FALLCO", name: "Fall Co", price: 42, added_on: "2026-12-01", since_added_pct: null, since_added_note: note };
+    render(<MemoryRouter><ListCards rows={[row, { symbol: "BONUSCO", name: "Bonus Co", price: 110, added_on: "2026-12-01", since_added_pct: 10 }] as never} first={0} listDay="2026-12-08" /></MemoryRouter>);
+    const [fall, bonus] = screen.getAllByRole("listitem");
+    expect(fall!.textContent).toContain("Since addedBeing checked");
+    expect(bonus!.textContent).toContain("Since added+10.0%");
+    expect(screen.getByText(/^Being checked: the price fell by more than 40% in one day\./)).toBeTruthy();
+    expect(css).toContain(".sx-root .fl-unchk{");
+  });
 });

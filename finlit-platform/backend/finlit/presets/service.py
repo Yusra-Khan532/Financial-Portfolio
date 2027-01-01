@@ -854,6 +854,7 @@ async def refresh_presets(store, settings=None) -> dict:
         dropped = await hist_mod.drop_off_session_lists(store, getattr(fr, "market", None))   # task #394: a list saved for a holiday is never the "Latest"
         history_note = await hist_mod.record(store, fr, kept)
         history_note.update(dropped)
+        history_note.update(await hist_mod.join_split_spells(store))       # task #659: what left and joined again on one close never left
         history_note.update(await hist_mod.repair_closes(store))
         bench = await hist_mod._bench(store, fr.as_of)
         if not fr.prices_failed:        # Top gainers are never worked out on older prices

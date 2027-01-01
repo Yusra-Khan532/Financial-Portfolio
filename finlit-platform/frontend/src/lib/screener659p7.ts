@@ -68,3 +68,8 @@ export const sectorName = (s: string | null | undefined): string => { const t = 
 
 /** Fault 42: the industry a row shows in List + chart, the same name the Industry filter uses (cls_industry), then the older sector field. */
 export const industryOf = (r: Record<string, unknown>): string => (typeof r.cls_industry === "string" && r.cls_industry.trim() ? r.cls_industry.trim() : typeof r.sector === "string" ? sectorName(r.sector) : "");
+
+/** Task #659, point 3: a move the server holds back (a one-day fall of more than 40% that no recorded bonus or split explains) says so instead of a dash. */
+export const HELD_WORD = "Being checked";
+export const HELD_WHY = "the price fell by more than 40% in one day. A bonus or a split does that too, so the move is shown once that day has been checked.";
+export const heldNote = (v: unknown): string | null => (typeof v === "string" && v ? v : null);

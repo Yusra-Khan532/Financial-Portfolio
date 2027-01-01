@@ -10,7 +10,7 @@ import { Icon } from "../../lib/icons";
 import { MINUS, nf } from "../../lib/format";
 import { trendWord } from "../../lib/scoreScreen";
 import { codeText } from "../../lib/companyLabel";
-import { cname, p1 as score1, prismWord1 } from "../../lib/screener659p7";
+import { HELD_WORD, cname, heldNote, p1 as score1, prismWord1 } from "../../lib/screener659p7";
 import { RecordChart } from "./RecordChart";
 import {
   FAIR, NO_REASON, capFirst, cleanQuery, dd, ddn, movesOf, sameReason, shownGap, pct, pts, reasonsOf, tone, useListAlert, usePrevVisit, useRecord, useSignedIn, visitPage, weekOf,
@@ -200,11 +200,11 @@ function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
     <div className="p1tr-stock p1-onec">
       <div className="p1-card">
         <span className="p1-cap">{m.symbol} on this list</span>
-        <p className="p1tr-say"><b>{nm ?? codeText(m.symbol)}</b>{nm ? ` (${codeText(m.symbol)})` : ""} {stayed ? <>has been on the list since the first saved list, {dd(rec.first)},</> : <>last joined on {dd(m.added_on)},</>} and has moved <b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b> since
-          {m.bench_since_added_pct != null ? <>, against <b className={tone(m.bench_since_added_pct)}>{pct(m.bench_since_added_pct)}</b> for the NIFTY 500{m.bench_to && m.bench_to !== rec.latest ? ` (to ${dd(m.bench_to)})` : ""}: <b className={tone(gap)}>{pts(gap)}</b>.</> : <>. The NIFTY 500 for those days is not in yet.</>}</p>
+        <p className="p1tr-say"><b>{nm ?? codeText(m.symbol)}</b>{nm ? ` (${codeText(m.symbol)})` : ""} {stayed ? <>has been on the list since the first saved list, {dd(rec.first)},</> : <>last joined on {dd(m.added_on)},</>} {heldNote(m.since_added_note) ? m.since_added_note : <>and has moved <b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b> since
+          {m.bench_since_added_pct != null ? <>, against <b className={tone(m.bench_since_added_pct)}>{pct(m.bench_since_added_pct)}</b> for the NIFTY 500{m.bench_to && m.bench_to !== rec.latest ? ` (to ${dd(m.bench_to)})` : ""}: <b className={tone(gap)}>{pts(gap)}</b>.</> : <>. The NIFTY 500 for those days is not in yet.</>}</>}</p>
       </div>
       <div className="p1-kpis">
-        <div className="p1-kpi"><small>Since it joined</small><b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b><span>since {dd(m.added_on)} · NIFTY 500 {m.bench_since_added_pct == null ? "not in yet" : pct(m.bench_since_added_pct)}</span></div>
+        <div className="p1-kpi"><small>Since it joined</small><b className={tone(m.since_added_pct)}>{heldNote(m.since_added_note) ? HELD_WORD : pct(m.since_added_pct)}</b><span>since {dd(m.added_on)} · NIFTY 500 {m.bench_since_added_pct == null ? "not in yet" : pct(m.bench_since_added_pct)}</span></div>
         <div className="p1-kpi"><small>FinLit Prism today</small><b>{typeof m.prism_final === "number" ? `${score1(m.prism_final)} ${prismWord1(m.prism_final)}` : "Not rated"}</b><span>{parts.length ? parts.join(" · ") : "No Prism parts saved with today's list"}</span></div>
         <div className="p1-kpi"><small>Trend today</small><b>{st ?? "—"}</b><span>{st ? `short term${lt ? ` · long term ${lt.toLowerCase()}` : ""}` : "not saved with today's list"}</span></div>
         <div className="p1-kpi"><small>Times on and off</small><b>{mv ? `${mv.in} in · ${mv.out} out` : "Never left"}</b><span>since {dd(rec.first)}</span></div>
@@ -261,7 +261,7 @@ function Changes({ id, chips }: Props) {
   // task #659 (faults 17, 48): the name first, without Ltd; the code small after it; one short line for why it left. The first six, the rest on a press
   const who = (x: string) => { const nm = nameOf(x); return nm ? <><b>{nm}</b> <small>{x}</small></> : <b>{x}</b>; };
   const some = <T,>(xs: T[]): T[] => (allNow ? xs : xs.slice(0, SHOWN_LINES)), more = Math.max(fj.length, fl.length) > SHOWN_LINES;
-  const leftWords = (l: RecDay["left"][number]) => <>{who(l.symbol)}<span className="p1-jlw">{capFirst(sameReason(l.reason || NO_REASON))}{l.change_pct != null && <> · <span className={tone(l.change_pct)} title={`While on the list, from ${ddn(l.added_on)}`}>{pct(l.change_pct)}</span></>}</span></>;
+  const leftWords = (l: RecDay["left"][number]) => <>{who(l.symbol)}<span className="p1-jlw">{capFirst(sameReason(l.reason || NO_REASON))}{l.change_pct != null && <> · <span className={tone(l.change_pct)} title={`While on the list, from ${ddn(l.added_on)}`}>{pct(l.change_pct)}</span></>}{heldNote(l.change_note) && <> · <span title={l.change_note}>move being checked</span></>}</span></>;
   const sym = (x: string) => { const nm = nameOf(x); return nm ? <><span className="p1m-sym">{nm}</span><span className="p1m-nm">{x}</span></> : <span className="p1m-sym">{x}</span>; };
   const st = alert.q.data, busy = alert.m.isPending, alertErr = alert.m.error;
   const head = (
@@ -330,7 +330,7 @@ function Changes({ id, chips }: Props) {
       if (!J.length && !L.length) { if (f === "all") quiet.push(dd(d.date)); continue; }
       const lines = [...J.map((x) => <li key={"+" + x} className="p1m-in"><span className="p1m-sg" aria-label="joined">+</span>{sym(x)}</li>),
         ...L.map((l) => <li key={"-" + l.symbol} className="p1m-out"><span className="p1m-sg" aria-label="left">{MINUS}</span>{sym(l.symbol)}
-          <span className="p1m-ex">{sameReason(l.reason || NO_REASON)} · on since {ddn(l.added_on)}{l.change_pct != null ? <> · <b className={tone(l.change_pct)}>{pct(l.change_pct)}</b> while on it</> : ""}</span></li>)];
+          <span className="p1m-ex">{sameReason(l.reason || NO_REASON)} · on since {ddn(l.added_on)}{l.change_pct != null ? <> · <b className={tone(l.change_pct)}>{pct(l.change_pct)}</b> while on it</> : heldNote(l.change_note) ? <> · <span title={l.change_note}>move being checked</span></> : ""}</span></li>)];
       const folds = lines.length > FOLD_OVER, opened = open.has(d.date);
       add(d.date, <div key={d.date} className="p1ch-day"><div className="p1ch-d"><b>{dd(d.date)}</b><small>{nf(d.count ?? 0, 0)} companies</small>{d.rulesUpdated && <span className="p1-tag">Rules updated</span>}</div>
         <div><ul>{folds && !opened ? lines.slice(0, SHOWN_LINES) : lines}</ul>

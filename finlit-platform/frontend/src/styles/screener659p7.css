@@ -43,6 +43,8 @@
 /* fault 22, 70, N15: Since added is the gain and a small date, two lines at most */
 .sx-root .psx3-since,.sx-root .fl-lefton,.sx-root .fl-lowbase{display:block;font:500 var(--fs-12)/1.3 var(--sans);color:var(--muted);white-space:nowrap}
 .sx-root .fl-lefton{color:var(--gold)}
+.sx-root .fl-unchk{font:500 var(--fs-13) var(--sans);color:var(--muted);white-space:nowrap}
+.sx-root .fl-unchk-p{margin:8px 0 0;font:400 var(--fs-13)/1.45 var(--sans);color:var(--muted)}
 .sx-root .fl-today{font:600 var(--fs-13) var(--sans);color:var(--gain);white-space:nowrap}
 
 /* faults 18, 19: the page scrolls, not the table box; a sideways hint and a fade while more columns are to the right */

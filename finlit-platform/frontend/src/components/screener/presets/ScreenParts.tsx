@@ -12,6 +12,7 @@ import { useFitBelow } from "../../../lib/fitBelow";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
 import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type PresetDetail, type Rating } from "../../../lib/presets";
+import { HELD_WORD, heldNote } from "../../../lib/screener659p7";
 import { INFO_BOARD, PsxInfo } from "./PsxInfo";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
@@ -284,7 +285,7 @@ export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: {
           <tbody>{shown.map((r) => <tr key={r.symbol + r.left_on}>
             <td><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.symbol}</Link></td><td>{day(r.added_on) || MINUS}</td><td>{day(r.left_on) || MINUS}</td>
             <td className="num">{r.lists_on ?? r.sessions ?? MINUS}</td>
-            <td className="num">{r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
+            <td className="num">{r.change_pct == null && heldNote(r.change_note) ? <span className="fl-unchk" title={r.change_note}>{HELD_WORD}</span> : r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
             <td>{r.reason || <span className="psx3-muted">Not stated</span>}</td></tr>)}</tbody>
         </table></div></>)}
     </details>);

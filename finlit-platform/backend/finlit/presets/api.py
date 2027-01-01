@@ -19,7 +19,7 @@ from datetime import date as _date, datetime, timezone
 from zoneinfo import ZoneInfo
 
 from ..screener.data import get_table
-from . import engine, history, savedlists, service
+from . import engine, footing, history, savedlists, service
 from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, MERGED_INTO, WORDS, Preset, render_card
 from .registry import chip_by_id as registry_chip
 from .sectorread import CORNER_NAMES
@@ -174,7 +174,7 @@ def _history_columns(cols: List[dict], p: Preset, then: bool) -> List[dict]:
     return cols[:at] + extra + cols[at:]
 
 
-SAVED_KEYS = ("added_on", "lists_on", "added_baseline", "since_added_pct", "price_added", "price_on", "bench_since_added_pct", "since_then_pct", "price_latest", "bench_since_then_pct")
+SAVED_KEYS = ("added_on", "lists_on", "added_baseline", "since_added_pct", "price_added", "price_on", "bench_since_added_pct", "since_then_pct", "price_latest", "bench_since_then_pct", "since_added_note", "since_then_note")
 
 
 async def _saved_figures(store, p: Preset, active: List[str], rows: List[dict], day: _date) -> Optional[dict]:
@@ -191,13 +191,21 @@ async def _saved_figures(store, p: Preset, active: List[str], rows: List[dict], 
             t = await get_table(store)
         except Exception:
             t = None
+    now: Dict[str, Optional[float]] = {}
     for r in rows:
         sym = r.get("symbol")
-        lp = sl.on(latest).get(sym)
-        if lp is None and t is not None and sym in t.pos and "price" in t.cols:      # no longer on the latest list: the latest close
+        now[sym] = sl.on(latest).get(sym)
+        if now[sym] is None and t is not None and sym in t.pos and "price" in t.cols:      # no longer on the latest list: the latest close
             v = t.cols["price"][t.pos[sym]]
-            lp = v if v == v else None
-        r.update(savedlists.row_figures(sl, sym, day, lp, bench))
+            now[sym] = v if v == v else None
+    off = [s for s, v in now.items() if v is not None and sl.on(latest).get(s) is None]
+    if off:      # task #659: a company that left before its bonus or split, its latest close beside the one saved with the list
+        async with store.pool.acquire() as conn:
+            _, late = await footing.read(conn, [(s, day, sl.on(day).get(s)) for s in off] + [(s, latest, now[s]) for s in off])
+        for s, ds in late.items():
+            sl.breaks[s] = sorted(set(sl.breaks.get(s, [])) | set(ds))
+    for r in rows:
+        r.update(savedlists.row_figures(sl, r.get("symbol"), day, now[r.get("symbol")], bench))
     j, l, prev = savedlists.joined_left(sl, day)
     return {"date": day.isoformat(), "latest": latest.isoformat(), "count": sl.counts.get(day, len(sl.on(day))), "joined": len(j) if prev else None,
             "left": len(l) if prev else None, "prev": prev.isoformat() if prev else None, "first": sl.days[0].isoformat(), "rulesUpdated": bool(sl.rules_changed.get(day))}
@@ -1007,7 +1015,7 @@ async def followed(request: Request):
                 "options": [c.label for c in (registry_chip(p, cid) for cid in chips) if c and not c.default], "locked": not gold}
         if gold:
             bench = bench if bench is not None else await history._bench(store, _date.today())
-            sessions = [x for x in savedlists.sessions_view(await savedlists.load(store, p.id, key), bench) if x["saved"]]
+            sessions = [x for x in savedlists.sessions_view(await savedlists.load(store, p.id, key, prices=False), bench) if x["saved"]]
             last = sessions[0] if sessions else None
             item.update({"date": last and last["date"], "count": last and last["count"], "joined": last and last["joined"], "left": last and last["left"],
                          "prev": last and last["prev"]})
@@ -1129,7 +1137,7 @@ async def history_route(request: Request, pid: str):
         return _json({"id": p.id, "sessions": await history.gainer_sessions(request.app.state.store, p.tab, p.id.rsplit("-", 1)[-1])})
     store = request.app.state.store      # task #243 (pack P3, L7): every saved list with joined / left, and the trading days with no saved list
     hid, key = _stored_as(pid, p, active)
-    sl = await savedlists.load(store, hid, key)
+    sl = await savedlists.load(store, hid, key, prices=False)
     return _json({"id": p.id, "sessions": savedlists.sessions_view(sl, await history._bench(store, _date.today()))})
 
 
