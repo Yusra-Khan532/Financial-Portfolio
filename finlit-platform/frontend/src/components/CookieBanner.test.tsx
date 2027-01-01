@@ -24,9 +24,9 @@ describe("CookieBanner", () => {
     expect(accept.className).toBe(decline.className);
     expect(accept.parentElement).toBe(decline.parentElement);
     expect(region.textContent).toContain("Nothing is sent to Google unless you choose Accept");
-    expect(screen.getByRole("link", { name: "Privacy notice" }).getAttribute("href")).toBe("/legal/privacy#google-analytics");
+    expect(screen.getByRole("link", { name: "Privacy policy" }).getAttribute("href")).toBe("/legal/privacy#google-analytics");
     // task #918: the words, the link, then the buttons, in this order; on a phone all three are items of one wrapping line, never placed over each other
-    expect(region.querySelector(".ck-text > p + a")!.textContent).toBe("Privacy notice");
+    expect(region.querySelector(".ck-text > p + a")!.textContent).toBe("Privacy policy");
     const css = readFileSync(resolve(__dirname, "../styles/cookie.css"), "utf8");
     expect(css).not.toMatch(/position: absolute/);
     expect(css).toMatch(/\.ck-in \{ flex-wrap: wrap;/);

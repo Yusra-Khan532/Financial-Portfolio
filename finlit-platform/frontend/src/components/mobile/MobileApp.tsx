@@ -184,7 +184,7 @@ export const LandingFootLinks = () => <><Link to="/#pricing">Plans</Link><Link t
 export function PhoneFootLinks({ landing = false }: { landing?: boolean } = {}) {
   const desk = useSyncExternalStore(() => () => {}, desktopSiteOn, () => false);
   return <nav className="ma-foot" aria-label="Footer">
-    <Link to="/about">About</Link>{landing ? <LandingFootLinks /> : <Link to="/plans">Plans</Link>}<Link to="/contact">Contact</Link><Link to="/faq">Help</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink className="" /><Link to="/legal/disclosures">Disclosures</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/status">Status</Link>
+    <Link to="/about">About</Link>{landing ? <LandingFootLinks /> : <Link to="/plans">Plans</Link>}<Link to="/contact">Contact</Link><Link to="/faq">Help</Link><Link to="/legal/terms">Terms</Link><Link to="/legal/privacy">Privacy</Link><CookieSettingsLink className="" /><Link to="/legal/cookies">Cookie policy</Link><Link to="/legal/refunds">Refunds</Link><Link to="/legal/disclaimer">Disclaimer</Link><Link to="/legal/disclosures">Disclosures</Link><Link to="/editorial-policy">Editorial policy</Link><Link to="/corrections">Corrections</Link><Link to="/data-sources">Data sources</Link><Link to="/status">Status</Link>
     {desk && <button type="button" onClick={() => setDesktopSite(false)}>Mobile site</button>}
   </nav>;
 }
