@@ -235,13 +235,16 @@ async def test_only_gold_and_administrators_reach_prism_and_showcase_is_open(env
     assert len(fake.reports) == 3
 
 
-async def test_the_full_report_needs_a_sign_in_and_the_stock_page_card_does_not(env):
+async def test_an_open_company_s_report_needs_no_sign_in_but_a_calculation_does(env):
+    """Until 1 Jan 2027 the full report of the showcase company asked for a sign-in; task #961 (fix 4, the founders' decision B) opens the stored report and
+    its history to everyone for the companies on the open list (tests/test_open_access_961.py). Ordering a calculation still needs an account."""
     app, fake = env
     await generate(await member(app, "gold"), "RELIANCE")
     visitor = client(app)
-    for r in (await generate(visitor, "RELIANCE"), await visitor.get("/api/prism/reports/latest?symbol=RELIANCE"),
-              await visitor.get("/api/prism/history?symbol=RELIANCE")):
-        assert r.status_code == 401 and r.json()["status"] == "sign_in_required" and "rating" not in r.json()
+    r = await generate(visitor, "RELIANCE")
+    assert r.status_code == 401 and r.json()["status"] == "sign_in_required" and "rating" not in r.json()
+    for path in ("reports/latest?symbol=RELIANCE", "history?symbol=RELIANCE"):
+        assert (await visitor.get(f"/api/prism/{path}")).status_code == 200
     card = await visitor.get("/api/prism/reports/latest?symbol=RELIANCE&view=summary")     # the public stock page's small card
     assert card.status_code == 200 and card.json()["summary"]["final"] == round(SNAPSHOT["rating"]["final"], 1)
     assert len(fake.reports) == 1
@@ -1258,14 +1261,14 @@ async def test_220_plan_allows_n_different_reports_a_day_and_says_so_with_429(en
     app, fake = env
     monkeypatch.setitem(prism.PLAN_REPORTS, "gold", 2)
     gold = await member(app, "gold")
-    assert (await generate(gold, "TCS")).status_code == 200 and (await generate(gold, "INFY")).status_code == 200
+    assert (await generate(gold, "TCS")).status_code == 200 and (await generate(gold, "LT")).status_code == 200
     assert (await gold.get("/api/prism/reports/latest?symbol=TCS")).status_code == 200          # a report opened today does not count again
     r = await generate(gold, "WIPRO")
     assert r.status_code == 429 and r.json()["code"] == "daily" and "2 FinLit Prism reports" in r.json()["detail"] and 0 < int(r.headers["retry-after"]) <= 86400
     assert (await gold.get("/api/prism/reports/latest?symbol=WIPRO")).status_code == 429
     assert (await generate(gold, "RELIANCE")).status_code == 200                                # the free example company does not count
     admin = await member(app, "gold", role="admin")
-    for s in ("TCS", "INFY", "WIPRO"):
+    for s in ("TCS", "LT", "WIPRO"):
         assert (await generate(admin, s)).status_code == 200                                    # administrators are not limited
 
 

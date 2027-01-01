@@ -33,7 +33,7 @@ export function AdvancedUpgrade() {
     <>
       <div className="wrap scr-wrap" style={{ paddingTop: 22 }}>
         {/* task #542 (item 18): the screener family's header, as on the Gold view: the three screener pills and the one date line. Task #327: the
-            same one line as the Gold view, plus the plan it is part of; "Unlock with Gold" and "Compare plans" are in the card below. */}
+            same one line as the Gold view, plus the plan it is part of; the card's button and "Compare plans" are in the card below. */}
         <ScreenerHead title="Advanced stock screener" tier={PLAN_FOR_PRISM} desc={<>{ADVANCED_DESC} Part of the Gold plan.</>} date={date} />
         <div className="sx-up">
           <div className="sx-ex-h"><span className="tier gold">Example</span><span className="muted">Sample companies and figures, only to show the layout. Not real data.</span></div>

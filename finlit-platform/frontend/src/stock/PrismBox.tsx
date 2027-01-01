@@ -21,6 +21,7 @@ import { BAND_RULE } from "../lib/scoreBands";
 import { PRISM_NOTE, PRISM_POINTS } from "./prismWords";
 import { TECH_SUBTITLE, fundSubtitle } from "./prismCardLogic";
 import { dateIN } from "../lib/format";
+import { OpenPrismLine } from "../components/OpenPrism";
 
 /** The bracket that joins the ring to the four pillars it is made of. */
 const Join = () => <span className="pzs-join" aria-hidden="true"><svg viewBox="0 0 24 100" preserveAspectRatio="none"><path d="M22 2 C12 2 12 2 12 12 L12 44 C12 50 8 50 2 50 C8 50 12 50 12 56 L12 88 C12 98 12 98 22 98" fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg></span>;
@@ -84,7 +85,7 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
   if (state?.kind === "locked") return (
     <section className="pzs report dk-card" aria-label={`FinLit Prism scores for ${name}`}>
       <OpenAccess.Provider value={false}>
-        <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
+        <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS} more={<OpenPrismLine />}>
           <Head />
           <LockedParts />
         </Gate>

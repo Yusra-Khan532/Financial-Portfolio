@@ -235,12 +235,15 @@ READ_LIMIT = 120          # full reports one member (or one address) may open in
 READ_WINDOW = 600
 
 
-async def _access(request: Request, symbol: str, full: bool = True) -> Tuple[Ctx, Optional[JSONResponse]]:
-    """Gold members and administrators see every company; the showcase companies are open to every signed-in member.
+async def _access(request: Request, symbol: str, full: bool = True, visitor: bool = False) -> Tuple[Ctx, Optional[JSONResponse]]:
+    """Gold members and administrators see every company; the companies on the open list (open_access.py) are open to everyone.
+    `visitor`: a stored report or its history may also be read signed out, for a company on that list (task #961, fix 4; the founders' decision B). A new
+    calculation and the PDF still need a sign-in.
     The full report needs a sign-in (the small stock-page card, `full=False`, does not) and is rate-limited, so the report data cannot be
     collected in bulk by a script or a crawler."""
-    ctx = await current(request)
-    if full and not ctx.authed:
+    from . import open_access
+    ctx, is_open = await current(request), await open_access.prism_open(request.app, symbol)
+    if full and not ctx.authed and not (visitor and is_open):
         return ctx, _reply({"status": "sign_in_required", "detail": f"Sign in to open the {PRISM_NAME} report. It is free.", "plan": "basic"}, 401)
     if full and ctx.role != "admin":
         limiter = getattr(request.app.state, "limiter", None)
@@ -248,7 +251,7 @@ async def _access(request: Request, symbol: str, full: bool = True) -> Tuple[Ctx
             allowed, wait = await limiter.hit("prism-read", ctx.user_id or "ip:" + ip_of(request), READ_LIMIT, READ_WINDOW, fail_open=True)
             if not allowed:
                 return ctx, _reply({"status": "limit", "detail": f"Too many {PRISM_NAME} reports opened in a short time. Please wait a few minutes."}, 429, wait or 60)
-    if symbol in request.app.state.settings.showcase_symbols or sees_all(ctx) or has(ctx.plan, "gold"):
+    if is_open or sees_all(ctx) or has(ctx.plan, "gold"):
         return ctx, None
     detail = f"{PRISM_NAME} is part of the Gold plan." if ctx.authed else f"Sign in with the Gold plan to see {PRISM_NAME}."
     return ctx, _reply({"status": "plan_required", "detail": detail, "plan": "gold"}, 403)
@@ -640,7 +643,8 @@ async def _guard(request: Request, ctx: Ctx, symbol: str, statement: str, recalc
     report = f"{symbol}:{statement}"
     try:
         allowance = _plan_reports(ctx.plan)
-        if allowance is not None and symbol not in app.state.settings.showcase_symbols:
+        from . import open_access
+        if allowance is not None and not await open_access.prism_open(app, symbol):
             now = datetime.now(timezone.utc)
             day = f"prism:opened:{who}:{now.astimezone(IST):%Y%m%d}"
             if not await redis.sismember(day, report):
@@ -745,7 +749,7 @@ async def latest(request: Request, symbol: str = Query("", max_length=40), state
     wanted = target(symbol, statement)
     if not wanted:
         return _bad("Choose a company symbol and a statement basis (consolidated or standalone).")
-    ctx, refusal = await _access(request, wanted[0], full=view != "summary")
+    ctx, refusal = await _access(request, wanted[0], full=view != "summary", visitor=True)
     if refusal:
         return refusal
     if view != "summary":
@@ -772,7 +776,7 @@ async def history(request: Request, symbol: str = Query("", max_length=40), stat
     wanted = target(symbol, statement)
     if not wanted:
         return _bad("Choose a company symbol and a statement basis (consolidated or standalone).")
-    _, refusal = await _access(request, wanted[0])
+    _, refusal = await _access(request, wanted[0], visitor=True)
     if refusal:
         return refusal
     rows = await request.app.state.store.pool.fetch(

@@ -36,6 +36,7 @@ import { Info } from "../components/Info";
 import { afterDot, capFirst } from "../lib/dots";
 import { COMPARE_FAQ, ComparedLines, CompareFigures, FyTag, NewTag } from "./p2/CompareFigures";
 import { setFaqGroup } from "../lib/p2FaqGroups";
+import { PlanButton } from "../components/PlanButton";
 
 const PAGE = 50;
 const DRAFT = "finlit-qb-draft";
@@ -171,7 +172,7 @@ function RatioDrawer({ ratios, open, onClose, seed, onAdd, onInsert, ask }: { ra
               {r.definition && <p>{r.definition}</p>}
               <small className="qb-names">You can also write: {r.names.slice(1, 6).join(", ") || r.label}</small>
               <div className="qb-allx"><code>{r.example}</code>
-                {r.locked ? <button className="btn" onClick={() => ask(r.tier, `${r.label} is part of the ${TIER[r.tier].n} plan.`)}>Unlock with {TIER[r.tier].n}</button>
+                {r.locked ? <PlanButton tier={r.tier} feature={`Query builder: ${r.label}`} className="btn" onUnlock={() => ask(r.tier, `${r.label} is part of the ${TIER[r.tier].n} plan.`)} />
                   : <><button className="btn" onClick={() => { onAdd(r); onClose(); }}>Add this example</button><button className="btn" onClick={() => { onInsert(r); onClose(); }}>Insert the name</button></>}</div>
             </li>))}
           {!list.length && <li className="faint qb-none">No ratio matches “{q}”. We only offer ratios we can calculate, so a name that is not here cannot be used.</li>}
@@ -564,7 +565,7 @@ export function QueryBuilder() {
             <ResultsTable res={res} byKey={byKey} running={running} onSort={onSort} onOpen={openCompany} />
             {res.capped ? (
               <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.limit} of {nf(total, 0)} matches.</b> Every paid plan shows every match and lets you download them.</span>
-                <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")}>Unlock with a paid plan</button></div>
+                <PlanButton tier={PLAN_FOR_SCREENER} anyPaid feature="Query builder, every match" onUnlock={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")} /></div>
             ) : total > PAGE && (
               <div className="pm-pager"><span>{page * PAGE + 1}–{Math.min(total, page * PAGE + PAGE)} of {nf(total, 0)}</span>
                 <button className="btn" disabled={page === 0 || running} onClick={() => run((page - 1) * PAGE)}>Previous</button><button className="btn" disabled={(page + 1) * PAGE >= total || running} onClick={() => run((page + 1) * PAGE)}>Next</button></div>)}

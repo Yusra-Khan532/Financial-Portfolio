@@ -188,3 +188,6 @@ html.lp926[data-theme] body main .hpz .nx-more { color: var(--l926-more) !import
   :where(html.lp926) .cc-two.cc-three { grid-template-columns: minmax(0,1fr); gap: 4px; }
   :where(html.lp926) .cc-two.cc-three > span { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; }
 }
+/* task #961 (fix 4): the open reports, under "Open FinLit Prism" */
+html.lp926 .lp-tl .lp-open961 { margin: 14px 0 0; font-size: var(--fs-14); line-height: 1.6; }
+html.lp926 .lp-tl .lp-open961 a { text-decoration: underline; text-underline-offset: 3px; }

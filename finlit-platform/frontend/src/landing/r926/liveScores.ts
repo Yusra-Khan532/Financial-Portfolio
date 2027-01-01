@@ -149,6 +149,14 @@ export const SEED: { prism: ShowcaseReading; fund: MfShowcaseReading } = {
   fund: { code: 122639, name: "Parag Parikh Flexi Cap Fund", plan: "Direct", category: "Equity Scheme - Flexi Cap Fund", categoryLabel: "Flexi Cap", final: 54.7, label: "Average", status: "RATED", runDate: "2026-12-31",
     parts: [{ key: "performance", name: "Performance", points: 43, reading: "Weak" }, { key: "risk", name: "Risk", points: 87.2, reading: "Strong" }, { key: "cost", name: "Cost", points: 35.1, reading: "Weak" }, { key: "quality", name: "Quality", points: 41, reading: "Weak" }] },
 };
+/** Fix 4: the companies whose full Prism report is open to everyone, and the Sector Pulse table, as the founders' list has them now (finlit/open_access.py). */
+export function fillOpen(root: ParentNode, list: { prism?: { symbol: string; name: string }[]; sectorTable?: boolean }) {
+  const box = root.querySelector("[data-open-prism]");
+  if (!box || !list?.prism?.length) return;
+  box.textContent = "";
+  list.prism.forEach((c, i) => { const a = document.createElement("a"); a.href = `/prism/${encodeURIComponent(c.symbol)}`; a.textContent = c.name; if (i) box.append(", "); box.append(a); });
+  const s = root.querySelector<HTMLElement>("[data-open-sectors]"); if (s) s.hidden = !list.sectorTable;
+}
 /** Fills the page with the dated readings above at once, then with the newest of each. Returns a stop. */
 export function startLiveScores(root: ParentNode): () => void {
   let gone = false;
@@ -156,5 +164,6 @@ export function startLiveScores(root: ParentNode): () => void {
   prism(SEED.prism); fund(SEED.fund);
   void apiGet<ShowcaseReading>("/api/prism/showcase").then(prism).catch(() => {});
   void apiGet<MfShowcaseReading>("/api/mf/score-showcase").then(fund).catch(() => {});
+  void apiGet<Parameters<typeof fillOpen>[1]>("/api/open-access").then((l) => { if (!gone) fillOpen(root, l); }).catch(() => {});
   return () => { gone = true; };
 }

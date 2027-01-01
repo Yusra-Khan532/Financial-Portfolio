@@ -2518,7 +2518,7 @@ def timeline_moved(symbol: str) -> Rendered:
 def render_prism(base: str, symbol: str, name: str) -> Rendered:
     """FinLit Prism for one company (/prism/<symbol>). Noindex, and the head never carries a score: the scores are plan-gated."""
     co = short_name(name)
-    desc = _fit(f"FinLit Prism for {co} ({symbol}): the company's financial health in four parts, each with its working.", "For Gold members.")
+    desc = _fit(f"FinLit Prism for {co} ({symbol}): the company's financial health in four parts, each with its working.", "Gold members see every company.")
     return _kept_out(base, f"prism/{symbol}", f"{co} FinLit Prism | {BRAND}", desc, f"{co} FinLit Prism", [desc], [("FinLit Prism", "/prism"), (co, f"/prism/{symbol}")])
 
 

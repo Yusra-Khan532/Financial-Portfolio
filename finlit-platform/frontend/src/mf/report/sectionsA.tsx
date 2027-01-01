@@ -14,6 +14,7 @@ import { BAND_COLOR, Dd, Fig, HBar, Lead, LockIcon, Ring, Seg, labelBadge, label
 import { fundBadgeParts } from "../../components/ScoreBadge";
 import { Info } from "../../components/Info";
 import { MF_TIP } from "../../lib/mfTips";
+import { PlanButton } from "../../components/PlanButton";
 
 /** Task #660 L (SW-15): the score reads as the badge reads it everywhere else on the site, a whole number ("59", "59 out of 100"), not "58.9";
  *  changes ("rose 0.4 points") and the parts' points keep their decimal. */
@@ -70,7 +71,7 @@ function Locked({ what }: { what: "score" | "history" }) {
         <ul>{(what === "score"
           ? ["A 0 to 100 health score in four parts: Performance, Risk, Cost and Quality", "Rank among funds of the same category and plan, and the category median", "What lifts it and what to watch, in plain words"]
           : ["The total score week by week, with the four parts", "How the label and the rank moved", "The week-by-week numbers"]).map((x) => <li key={x}>{x}</li>)}</ul>
-        <button type="button" className="msr-btn primary" onClick={() => upgrade("gold", "The Mutual Fund Score is part of Gold.")}>Unlock with Gold</button>
+        <PlanButton tier="gold" feature={what === "score" ? "Mutual Fund Score" : "Mutual Fund Score history"} className="msr-btn primary" onUnlock={() => upgrade("gold", "The Mutual Fund Score is part of Gold.")} />
         <span className="msr-tiny" style={{ marginLeft: 12 }}><Link to="/plans">Compare plans</Link></span>
       </div>
     </div>

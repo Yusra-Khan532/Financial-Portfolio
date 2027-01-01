@@ -26,6 +26,7 @@ vi.mock("../../lib/prism", async (orig) => {
     usePrismStatus: () => ({ data: { name: "FinLit Prism", available: true, reason: null } }),
   };
 });
+vi.mock("../../lib/openAccess", () => ({ useOpenList: () => ({ isPending: false, data: { prism: [], sectorTable: false } }), usePrismOpen: () => false }));   // task #961
 vi.mock("../../lib/premium", () => ({ useGold: () => true, useSlashFocus: () => undefined, pushRecent: () => undefined, readRecent: () => [] }));
 vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()), useSearchIndex: () => ({ data: undefined }), useQuotesFor: () => ({ data: undefined }) }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ has: () => true, upgrade: () => undefined }), TIER: { gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));

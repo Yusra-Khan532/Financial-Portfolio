@@ -1,8 +1,10 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { Link } from "react-router";
+import { SHOW_PRICES } from "../lib/config";
 import { Icon } from "../lib/icons";
 import { planName } from "../lib/planNames";
 import { TIER, useUI, type Gate as PlanGate } from "../lib/ui";
+import { PlanButton } from "./PlanButton";
 
 /** True on the page of a free example company: the server already sent everything, so nothing on it is locked. */
 export const OpenAccess = createContext(false);
@@ -13,8 +15,8 @@ export const shownTier = (tier: PlanGate): PlanGate => (tier === "silver" ? "gol
 
 /** Locks content the current plan doesn't include. In production the API never sends locked
  *  data; this overlay is what users see in its place. */
-export function Gate({ tier, title, points, children }: { tier: PlanGate; title: string; points: string[]; children: ReactNode }) {
-  const { has, upgrade } = useUI();
+export function Gate({ tier, title, points, more, children }: { tier: PlanGate; title: string; points: string[]; /** One more line under the card's button. */ more?: ReactNode; children: ReactNode }) {
+  const { has } = useUI();
   const open = useContext(OpenAccess);
   const locked = !open && !has(tier);
   const look = shownTier(tier), t = TIER[look] ?? { n: planName(tier), ic: "crown", tc: "--t-gold" };   // task #410: a gate a mocked or older table does not name reads its plan name
@@ -30,10 +32,9 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
           <ul>{points.map((p) => <li key={p}><Icon name="check" /><span>{p}</span></li>)}</ul>
           {/* task #542 follow-up: the card's one action is the main (primary) button, so dark mode keeps its green fill; as a plain .btn the dark theme's
               .btn:not(.primary) rule painted it the card's own colour */}
-          <button type="button" className="btn primary" onClick={() => upgrade(tier, `${title} is part of ${t.n}.`)}>
-            Unlock with {t.n} <Icon name="arrow" />
-          </button>
-          <span className="sub">Pricing at launch · <Link to="/plans">Compare plans</Link></span>
+          <PlanButton tier={tier} feature={title.replace(/^Unlock /, "")} arrow />
+          <span className="sub">{!SHOW_PRICES && "Pricing at launch · "}<Link to="/plans">Compare plans</Link></span>
+          {more}
         </div>
       </div>
     </div>

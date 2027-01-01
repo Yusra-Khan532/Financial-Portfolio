@@ -31,6 +31,7 @@ import { Fragment, useRef, type ReactNode } from "react";
 import { useReportLayout, type ReportLayout } from "../lib/reportLayout";
 import { PrismBox } from "./PrismBox";
 import { afterDot, capFirst } from "../lib/dots";
+import { PrismAccess } from "../components/OpenPrism";
 
 const KPI_SPEC: [key: string, label: string, icon: string, color: string][] = [
   ["market_cap", "Market cap", "cap", "--p-growth"], ["pe", "P/E", "tag", "--p-quality"], ["pb", "P/B", "id", "--p-quality"], ["ev_ebitda", "EV/EBITDA", "gauge", "--p-quality"],
@@ -183,15 +184,15 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
         {side && <CompanyColumn s={s} jump={jump} acts={acts} />}
         {side && <div className="sbp"><p className="sbp-pk"><b>Against peers</b><span>12 months</span></p><LeadLine symbol={p.symbol} jump={jump} /></div>}
 
-        {side && <PrismBox symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} />}
+        {side && <PrismAccess symbol={s.profile.symbol}><PrismBox symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} /></PrismAccess>}
 
         {/* Task #283: FinLit Prism is FinLit's only company score. Every plan sees the Prism card full width: the rating on a plan with Prism (and on the
             open example company), a locked Prism teaser on others. */}
         <div className="pz-pair dk-pair">
-        <PrismCompare symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} />
+        <PrismAccess symbol={s.profile.symbol}><PrismCompare symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} /></PrismAccess>
         </div>
         {/* task #216: "How the scores have moved" sits under the Prism card (it was in live section 17, which is removed) */}
-        <ScoreMovesCard symbol={s.meta.symbol} statement={s.meta.statement} />
+        <PrismAccess symbol={s.meta.symbol}><ScoreMovesCard symbol={s.meta.symbol} statement={s.meta.statement} /></PrismAccess>
 
         {/* task #502 (dev-44 R14): the market value was here a second time (₹18.08 L Cr, beside the header's ₹18,07,541 Cr); it is shown once, in the
             header's Market cap with its size word, so this row keeps the seven other figures */}

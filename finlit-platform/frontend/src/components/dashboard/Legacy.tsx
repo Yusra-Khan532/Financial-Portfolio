@@ -7,7 +7,7 @@ import { titleOf, subOf, codeNote } from "../../lib/companyLabel";
 import { apiGet, type ApiError, type Financials } from "../../lib/api";
 import type { DcfInputs } from "../../lib/dcf";
 import { direction, inr, istTime, signedPct, useCommodities } from "../../lib/commodities";
-import { TIER, useUI, type Plan } from "../../lib/ui";
+import { TIER, type Plan } from "../../lib/ui";
 import { type Row } from "../../lib/screener";
 import { DEMO } from "../../lib/demo";
 import { Icon } from "../../lib/icons";
@@ -17,6 +17,7 @@ import { useExpanded } from "./dx";
 import { QuarterWide } from "./QuarterWide604";
 import { capFirst } from "../../lib/dots";
 import { financialsOf } from "../../lib/finBatch";   // task #660 (A1c): one call for all the companies on the Dashboard
+import { PlanButton } from "../PlanButton";
 
 const sgn = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d) + "%");
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "up" : "down");
@@ -104,8 +105,7 @@ export function Buckets({ items }: { items: Row[] }) {
   );
 }
 export function Locked({ tier, label }: { tier: Plan; label: string }) {
-  const { upgrade } = useUI();
-  return <div className="dw-lock"><span className="dw-ei"><Icon name="lock" /></span><b>{label}</b><p>Part of the {TIER[tier].n} plan.</p><button className="btn" onClick={() => upgrade(tier, `${label} is part of ${TIER[tier].n}.`)}>Unlock with {TIER[tier].n}</button></div>;
+  return <div className="dw-lock"><span className="dw-ei"><Icon name="lock" /></span><b>{label}</b><p>Part of the {TIER[tier].n} plan.</p><PlanButton tier={tier} feature={label} className="btn" /></div>;
 }
 export function CommoditiesW() {
   const q = useCommodities();

@@ -6,6 +6,7 @@ import { nf } from "../../lib/format";
 import { UNIT_SUFFIX, fmtMetric, type MetricInfo, type Range } from "../../lib/proscreen";
 import { TIER, type Plan } from "../../lib/ui";
 import { capFirst } from "../../lib/dots";
+import { PlanButton } from "../PlanButton";
 
 const STEPS = 300;
 type Stats = NonNullable<MetricInfo["stats"]>;
@@ -66,7 +67,7 @@ export function RuleCard({ m, cur, r, set, remove, ask, period, setPeriod, count
     return (
       <div className="ssr-rule is-locked" role="group" aria-labelledby={id} data-rule={m.key}>{head}
         <p className="ssr-say">{m.say}</p>
-        <button type="button" className="btn" onClick={() => ask(cur.tier, `${cur.label} is part of the ${TIER[cur.tier].n} plan.`)}>Unlock with {TIER[cur.tier].n}</button>
+        <PlanButton tier={cur.tier} feature={cur.label} className="btn" onUnlock={() => ask(cur.tier, `${cur.label} is part of the ${TIER[cur.tier].n} plan.`)} />
       </div>
     );
   }

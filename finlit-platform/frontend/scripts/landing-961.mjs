@@ -76,6 +76,14 @@ export function realFigures(t) {
   if (/21\.6%|ample scores|sample values|polyline data-rx="c134"/.test(t)) throw new Error("task #961: a made-up score or a return is left");
   return t;
 }
-export const plainPage = (t) => realFigures(plainHeadings(transparency(t)));
+/** Fix 4: the five open Prism reports and the open Sector Pulse table, one click from here. The page's list is the one of 1 Jan 2027; liveScores.ts puts the
+ *  server's in its place, so a change of the founders' list shows without a release. */
+const OPEN = [["RELIANCE", "Reliance Industries"], ["HDFCBANK", "HDFC Bank"], ["INFY", "Infosys"], ["ITC", "ITC"], ["SUNPHARMA", "Sun Pharma"]];
+export function openExamples(t) {
+  const i = t.indexOf('href="/prism/RELIANCE">Open FinLit Prism'), j = t.indexOf("</a>", i) + 4;
+  if (i < 0) throw new Error("task #961: no Open FinLit Prism link");
+  return t.slice(0, j) + `<p class="lp-open961">Open without an account: <span data-open-prism>${OPEN.map(([s, n]) => `<a href="/prism/${s}">${n}</a>`).join(", ")}</span><span data-open-sectors> and <a href="/sectors">today’s Sector Pulse table</a></span>.</p>` + t.slice(j);
+}
+export const plainPage = (t) => openExamples(realFigures(plainHeadings(transparency(t))));
 /** Fix 1 again, in the comparison articles: the Mutual Fund Score shows its parts, not their weights. */
 export const plainArticles = (t) => put(t, '"Pillars and weights shown"', '"Four parts shown"', 2);

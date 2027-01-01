@@ -44,7 +44,7 @@ export function PrismReportView({ report, actions = {}, example = false }: { rep
         <div className="pzr-caution" role="note"><Icon name="alert" /><span><b>Data check: review required.</b> {notRatedReason(report.rating) ?? "Some inputs could not be fully verified"} (see the <a className="pzc-link" href="#notes">review notes below</a>). The caution does not change the score; read the result with it in mind.</span></div>
       )}
       {legacy && (
-        <div className="pzr-caution" role="note"><Icon name="info" /><span>This stored report predates the reader commentary. <button type="button" className="pzr-link pzr-noprint" onClick={actions.onRecalculate}>Recalculate</button> for the full review.</span></div>
+        <div className="pzr-caution" role="note"><Icon name="info" /><span>This stored report predates the reader commentary. {actions.onRecalculate && <><button type="button" className="pzr-link pzr-noprint" onClick={actions.onRecalculate}>Recalculate</button> for the full review.</>}</span></div>
       )}
       <FactorExplorer report={report} review={review} />
       <Technical report={report} onRecalculate={actions.onRecalculate} />

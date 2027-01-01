@@ -185,8 +185,9 @@ describe("screen view", () => {
     detail.large = [403, { detail: { status: "plan_required" } }];
     mount("?preset=large");
     expect(await screen.findByText(/part of Gold/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Unlock with Gold/ }));
-    expect(st.upgrade).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Notify me" }));   // task #961: no plan is on sale, so it offers the one email
+    expect(screen.getByRole("dialog", { name: "Get one email when Gold opens." })).toBeTruthy();
+    expect(st.upgrade).not.toHaveBeenCalled();
     expect(screen.queryByRole("table")).toBeNull();
   });
 });

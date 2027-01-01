@@ -22,6 +22,8 @@ import { buttonClass } from "../components/ui";
 import "../styles/prism-compare.css";
 import "../styles/prism-card.css";
 import { capFirst } from "../lib/dots";
+import { OpenPrismLine } from "../components/OpenPrism";
+import { useAuthMaybe } from "../lib/auth";
 
 const STATUS_NOTE: Record<PrismLatest["rating"]["status"], string> = {
   RATED: "Enough of the data was available for a full rating.",
@@ -55,7 +57,7 @@ export function StatusWords({ r, symbol }: { r: PrismLatest["rating"]; symbol: s
 }
 
 function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardState, { kind: "locked" | "hidden" }>; symbol: string; statement: string; name: string }) {
-  const qc = useQueryClient();
+  const qc = useQueryClient(), signedIn = !!useAuthMaybe()?.user, member = useGold() || signedIn;   // task #961: a visitor reads the stored report of an open company; ordering a calculation needs an account
   const run = useMutation({
     mutationFn: (refresh: boolean) => generatePrism(symbol, statement, refresh),
     onSuccess: (report) => { const next: PrismCardState = { kind: "report", report }; qc.setQueryData(["prism-latest", symbol, statement], next); qc.invalidateQueries({ queryKey: ["prism", "latest", symbol] }); },
@@ -65,8 +67,8 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
   const started = useRef("");
   const key = `${symbol}|${statement}`;
   useEffect(() => {
-    if (state.kind === "none" && started.current !== key && !run.isPending) { started.current = key; run.mutate(false); }
-  }, [state.kind, key]);   // eslint-disable-line react-hooks/exhaustive-deps
+    if (member && state.kind === "none" && started.current !== key && !run.isPending) { started.current = key; run.mutate(false); }
+  }, [member, state.kind, key]);   // eslint-disable-line react-hooks/exhaustive-deps
   const status = busy ? <p className="pz-busy" role="status"><span className="pzs-spin" aria-hidden="true" />Calculating the rating from the latest filings and prices. This usually takes under half a minute; you can keep reading.</p>
     : run.isError ? <p className="pz-err" role="alert"><Icon name="alert" />{generateFailure(run.error)}</p> : null;
   if (state.kind === "none") return (
@@ -76,7 +78,7 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
         <h3>No Prism score for {name} yet</h3>
         <p>Prism rates a company's financial health in four parts: Growth & Profitability, Valuation, Quality and Risk. It reads the latest filings and prices, which usually takes under half a minute the first time. It is being calculated now and the result then stays stored here.</p>
         <div className="dk-empty-a">
-          <button className={buttonClass("prism", "sm", "dk-b")} disabled={busy} onClick={() => run.mutate(false)}>{busy ? "Calculating…" : run.isError ? "Try again" : "Generate the Prism score"} <Icon name="arrow" /></button>
+          {member && <button className={buttonClass("prism", "sm", "dk-b")} disabled={busy} onClick={() => run.mutate(false)}>{busy ? "Calculating…" : run.isError ? "Try again" : "Generate the Prism score"} <Icon name="arrow" /></button>}
           <Link className="pzs-link" to={`/prism/${encodeURIComponent(symbol)}`}>Open the Prism page for {symbol}</Link>
         </div>
         {status}
@@ -93,7 +95,7 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
         <FundamentalSection r={r} parts={parts} report infos>
           <StatusWords r={r} symbol={symbol} />
         </FundamentalSection>
-        <TechnicalSection a={parseTechnical(rep.technicalAssessment)} report={rep} onRecalculate={() => run.mutate(true)} busy={busy}
+        <TechnicalSection a={parseTechnical(rep.technicalAssessment)} report={rep} onRecalculate={member ? () => run.mutate(true) : undefined} busy={busy}
           foot={<div className="dk-cta"><span className="pcx-upd" title="The day this company's Prism report was calculated. The technical view above names the last trading day its prices run to; the screener's header shows the newest day of any company.">{prismCalcLabel(rep.completedAt || rep.createdAt)}</span><Link className={buttonClass("prism", "sm", "dk-b")} to={`/prism/${encodeURIComponent(symbol)}`}>Open the full Prism report <Icon name="arrow" /></Link></div>} />
       </div>
       {status}
@@ -118,7 +120,7 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
     <section className="report dk-card pz-right" id="prism" aria-label={`FinLit Prism for ${name}`}>
       {state?.kind === "locked" ? (
         <OpenAccess.Provider value={false}>
-          <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
+          <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS} more={<OpenPrismLine />}>
             {head()}
             <div className="dk-body"><div className="pcx-body"><LockedParts /></div></div>
           </Gate>

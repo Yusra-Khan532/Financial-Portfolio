@@ -122,7 +122,7 @@ describe("fault 16: a loading state until the member's plan is known, never 'Unl
     authState.ready = false; ui.gold = false;
     mountPage();
     expect(screen.getByRole("status", { name: "Checking your plan" })).toBeTruthy();
-    expect(screen.queryByText(/Unlock with Gold/)).toBeNull();
+    expect(screen.queryByText(/Unlock with Gold|Notify me/)).toBeNull();
   });
 });
 
@@ -346,7 +346,7 @@ describe("N16: signed out, one name and one Unlock", () => {
   it("Ready-made screens, no second Unlock", async () => {
     render(<QueryClientProvider client={client()}><LockedPresets /></QueryClientProvider>);
     expect((await screen.findByRole("heading", { level: 2 })).textContent).toMatch(/^Ready-made screens/);
-    expect(screen.queryByRole("button", { name: /Unlock with Gold/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Unlock with Gold|Notify me/ })).toBeNull();
   });
 });
 
