@@ -94,8 +94,8 @@
    maps each header to its column; a table with merged headers marks the
    cells itself (CompaniesGrid.tsx).
    --------------------------------------------------------------------- */
-:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]),
-:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]):not(:where(.pf-pages th)),
+:where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]):not(:where(.pf-pages th)) :is(button, span:not(.sr):not(.sr-only)) { color: var(--gold) !important; }   /* task #929: the portfolio pages keep the colour of the heading's group */
 :where(.shell) th:is([aria-sort="ascending"], [aria-sort="descending"]) { font-weight: 700; }
 /* 25 Dec 2026: the sorted column's number is written on the table by lib/sortedColumn.ts. It was found here with sixteen :has() rules, which a browser works out again at every
    redraw of a page with tables: one press on a company report took about a second, most of it these rules. Same columns, same colour, same weight. */

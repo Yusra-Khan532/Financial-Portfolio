@@ -3,14 +3,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, apiSend, type ApiError } from "../lib/api";
 
-export type SwotKind = "mf" | "eq" | "combined";
+export type SwotKind = "mf" | "eq" | "combined" | /** task #929: the ETF portfolio page's own summary; never one of `tabs` */ "etf";
 export type Quad = "S" | "W" | "O" | "T";
 export const QUADS: Quad[] = ["S", "W", "O", "T"];
 export const QUAD_NAME: Record<Quad, string> = { S: "Strengths", W: "Weaknesses", O: "Opportunities", T: "Threats" };
 export const QUAD_ONE: Record<Quad, string> = { S: "Strength", W: "Weakness", O: "Opportunity", T: "Threat" };
-export const KIND_NAME: Record<SwotKind, string> = { combined: "Overall", mf: "Mutual funds", eq: "Stocks" };
+export const KIND_NAME: Record<SwotKind, string> = { combined: "Overall", mf: "Mutual funds", eq: "Stocks", etf: "ETFs" };
 
-export type Ref = { kind: "fund" | "stock" | "pair" | "sector" | "amc"; code?: number; symbol?: string; codes?: number[] } | null;
+export type Ref = { kind: "fund" | "stock" | "pair" | "sector" | "amc" | "etf"; code?: number; symbol?: string; codes?: number[] } | null;
 export type How = { metric: string; value: string; yardstick: string; source: string | null; date: string | null; dateWhy?: string | null };
 export type Point = {
   id: string; quadrant: Quad; focus: string; severity: 1 | 2 | 3; holding: string | null; ref: Ref; valueText: string; yard: string; share: number;
@@ -25,7 +25,7 @@ export type Summary = {
   notes: { name: string; checks: string[]; why: string; text: string }[]; dates: DateRow[]; goalNote: string | null; note: string | null;
   disclaimer: string; nothing?: string; wording: "rules" | "model" | "pending"; updatedAt?: string; rulesVersion?: string;
   goal?: { years: number | null; risk: string | null; band: { label: string; equity_min: number; equity_max: number; smallmid_max: number } };
-  tabs: SwotKind[]; counts: { mf: number; eq: number };
+  tabs: SwotKind[]; counts: { mf: number; eq: number; etf?: number };
 };
 export type Goal = { years: number | null; risk: "low" | "medium" | "high" | null };
 
@@ -75,7 +75,7 @@ export function pageOf(page: string, ref: Ref): { to: string; label: string } {
     compare: { to: "/funds/compare", label: "Compare" }, overlap: { to: "/mf-portfolio", label: "Overlap" }, mfportfolio: { to: "/mf-portfolio", label: "Mutual fund portfolio" },
     holdings: { to: "/holdings", label: "Equity portfolio" }, myinvestments: { to: "/my-investments", label: "All my investments" }, funds: { to: "/funds", label: "Mutual funds" },
     sectors: { to: "/sectors", label: "Sector Pulse" }, results: { to: "/results", label: "Results" }, fund: { to: "/mf-portfolio", label: "Mutual fund portfolio" },
-    stock: { to: "/holdings", label: "Equity portfolio" },
+    stock: { to: "/holdings", label: "Equity portfolio" }, etf: { to: "/etf-portfolio", label: "ETF portfolio" }, etfportfolio: { to: "/etf-portfolio", label: "ETF portfolio" },
   };
   return fixed[page] ?? { to: "/mf-portfolio", label: "Portfolio" };
 }

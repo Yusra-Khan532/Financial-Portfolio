@@ -289,13 +289,16 @@ def test_summary_totals_cover_only_comparable_funds_and_say_so():
     assert s["navFrom"] == s["navTo"] == "2026-10-29"
 
 
-def test_weighted_score_needs_every_fund_scored():
+def test_the_list_score_counts_the_funds_with_units_and_a_score():
+    """Task #929 (change 7): a fund without a score is left out and said, it no longer hides the score of the whole list."""
     def mk(cur, final):
         return {"current": cur, "invested": cur, "navDate": "2026-10-29", "xirr": None, "lots": [], "score": {"final": final}}
     s = calc.summarize([mk(300, 80), mk(100, 60)], score_locked=False)
     assert s["score"]["value"] == 75.0 and s["score"]["label"] == "Healthy" and s["score"]["why"] is None            # (300x80 + 100x60) / 400
     s = calc.summarize([mk(300, 80), mk(100, None)], score_locked=False)
-    assert s["score"]["value"] is None and "1 of 2 funds has no score" in s["score"]["why"]
+    assert s["score"]["value"] == 80.0 and (s["score"]["funds"], s["score"]["noScore"], s["score"]["covers"]) == (1, 1, 75.0)
+    s = calc.summarize([mk(300, None), mk(100, None)], score_locked=False)
+    assert s["score"]["value"] is None and s["score"]["why"] == "None of your 2 funds has a score yet."
     assert calc.summarize([], score_locked=False)["score"]["value"] is None
 
 

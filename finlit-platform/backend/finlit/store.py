@@ -1965,6 +1965,14 @@ class Store:
                 "WHERE ($2::text[] IS NULL OR symbol = ANY($2::text[])) ORDER BY symbol, (statement = $1) DESC, generated_at DESC", statement, symbols)
         return [dict(r) for r in rows]
 
+    async def prism_part_weights(self) -> Dict[str, float]:
+        """The parts' proportions the newest stored FinLit Prism rating was made with. Server-side only: never sent to a page or written in the code."""
+        async with self.pool.acquire() as conn:
+            raw = await conn.fetchval("SELECT report #> '{rating,partWeights}' FROM prism_reports WHERE jsonb_typeof(report #> '{rating,partWeights}') = 'object' "
+                                      "ORDER BY generated_at DESC LIMIT 1")
+        got = json.loads(raw) if isinstance(raw, str) else (raw or {})
+        return {k: float(v) for k, v in got.items() if isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0}
+
     async def diversification_facts(self, symbols: List[str]) -> List[dict]:
         """For the Diversification card: each listed company's name, Sector label, market value (Rs crore, the nightly listing first, else the stored
         score) and its market-value rank among all listed companies (1 = largest). Companies the list does not hold are simply absent."""
