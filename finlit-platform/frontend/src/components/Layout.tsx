@@ -87,7 +87,7 @@ function SlimFooter() {
             <p>FinLit Ventures is a technology company and is not registered with SEBI or AMFI. FinLit scores are research indicators, not promises of returns or buy or sell calls.</p>
             <p>Screens on this page are samples for illustration. Company figures and scores are dated examples from FinLit’s research database; portfolio, alert and chart figures are example data.</p>
             <p>Market data may be delayed. Past performance does not indicate future results. Investments in securities markets are subject to market risks; read all related documents carefully, and do your own research or consult a qualified adviser before investing.</p>
-          </div></details><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name} · CIN {REGISTERED.cin}</span></div>
+          </div></details><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name} · CIN {REGISTERED.cin}<br />{REGISTERED.office}</span></div>
       </div>
     </footer>
   );
@@ -120,7 +120,7 @@ function Footer() {
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
-          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
+          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}<br />{REGISTERED.office}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><br /><Link to="/legal/terms">Terms</Link> · <Link to="/legal/privacy">Privacy</Link>{analyticsActive() && <> · <CookieSettingsLink /></>} · <Link to="/legal/disclosures">Disclosures</Link><LogoCredit /></span>
         </div>
       </div>
     </footer>
