@@ -217,6 +217,10 @@ describe("the words of the approved design", () => {
     expect(cell("under 12 months of NAV history (5 months)")).toEqual(["Too new", true]);
     expect(cell("Not scored: this scheme has stopped publishing NAVs.")).toEqual(["Not rated", true]);
   });
+  it("the ring prints the amount it is given, not one worked out from a rounded percentage", () => {
+    const a = copy("all"); a.top.value = 10_000_000; a.full.mix = [{ key: "indian", label: "Indian shares", of: 64.46, v: 6_445_554 }, { key: "notLoaded", label: "File not loaded", of: 35.54, v: 3_554_446 }];
+    const t = shown(a).text(); expect(t).toContain("64,45,554"); expect(t).toContain("35,54,446"); expect(t).not.toContain("64,46,000");
+  });
   it("the report's sorted column keeps the approved weight", () => {
     const css = readFileSync(join(FRONTEND, "src/styles/finlit-premium.css"), "utf8").split("\n").filter((l) => /tbody > tr > :is\(td, th\):nth-child/.test(l));
     expect(css.length).toBeGreaterThan(10);

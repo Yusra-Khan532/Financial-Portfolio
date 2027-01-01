@@ -693,10 +693,12 @@ class Report:
         up, down = [h for h in self.shares if (h["g"] or 0) > 0], [h for h in self.shares if h["g"] is not None and h["g"] <= 0]
         sides = [{"side": k, "n": len(x), "v": r(total([h["v"] for h in x])), "g": r(total([h["g"] for h in x])), "gp": r(total([h["g"] for h in x]) / total([h["i"] for h in x]) * 100) if x else None}
                  for k, x in (("above", up), ("below", down))]
-        mix = [{"key": x["key"], "label": x["label"].replace(" yet", ""), "of": x["all"]} for x in self.inv["madeOf"]["rows"] if x["all"] > 0]
+        def rupees(pct: float) -> Optional[float]:      # from the unrounded part: 0.005% of a crore is ₹500, and the table beside the ring shows the exact amount
+            return r(self.value * pct / 100) if self.value else None
+        mix = [{"key": x["key"], "label": x["label"].replace(" yet", ""), "of": x["all"], "v": rupees(x["exact"])} for x in self.inv["madeOf"]["rows"] if x["all"] > 0]
         if self.view == "eq":
             ss = [s for s in self.inv["sectors"] if s["all"] > 0]
-            mix = [{"key": "sector", "label": s["sector"], "of": s["all"]} for s in ss[:5]] + ([{"key": "rest", "label": f"{len(ss) - 5} other sectors" if len(ss) > 6 else ss[5]["sector"], "of": r(sum(s["all"] for s in ss[5:]))}] if len(ss) > 5 else [])
+            mix = [{"key": "sector", "label": s["sector"], "of": s["all"], "v": rupees(s["exact"])} for s in ss[:5]] + ([{"key": "rest", "label": f"{len(ss) - 5} other sectors" if len(ss) > 6 else ss[5]["sector"], "of": r(sum(s["all"] for s in ss[5:])), "v": rupees(sum(s["exact"] for s in ss[5:]))}] if len(ss) > 5 else [])
         return {"covers": f"Covers {say.names(parts)}, in all your accounts.", "five": say.five(self.facts), "kinds": kinds, "sides": sides if self.view == "eq" else None, "mix": mix,
                 "notLoaded": [short(x["name"]) for x in self.inv["madeOf"]["notLoaded"]], "scores": self._scores()}
 

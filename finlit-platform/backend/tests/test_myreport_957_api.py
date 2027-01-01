@@ -310,3 +310,16 @@ def test_a_percentage_is_rounded_once():
     for v in (19.348, 19.3462, -7.0492, 0.0449):
         assert say.pct(build.r(v)) == say.pct(v)          # the figure on the page and the same figure in a sentence
     assert build.r(1234567.891) == 1234567.89 and build.r(None) is None and build.r(float("nan")) is None
+
+
+async def test_the_ring_and_the_table_beside_it_show_the_same_rupees(app):  # noqa: F811
+    """The ring's amounts came from a percentage rounded to two decimals: on a large portfolio hundreds of rupees beside the exact amount in the table."""
+    rows = [line(i, s, q, 300 - i) for i, (s, q) in enumerate({"INVA": 30007, "INVB": 20011, "INVC": 10007, "INVD": 7001, "INVE": 5003}.items())]
+    c, uid = await member(app, "ring@example.com", rows=rows, funds=False)
+    assert (await add(c, BASE + 1, "1234.567", invested="100000")).status_code in (200, 201)
+    a = await build.report(app, uid, "all", True)
+    ring, table = {m["key"]: m["v"] for m in a["full"]["mix"]}, {k["kind"]: k["v"] for k in a["full"]["kinds"]}
+    assert a["top"]["value"] > 5_000_000 and set(ring) == {"indian", "notLoaded"}
+    assert ring["indian"] == pytest.approx(table["shares"], abs=0.5) and ring["notLoaded"] == pytest.approx(table["funds"], abs=0.5)
+    e = await build.report(app, uid, "eq", True)
+    assert sum(m["v"] for m in e["full"]["mix"]) == pytest.approx(e["top"]["value"], abs=0.5)
