@@ -383,3 +383,34 @@ def test_the_doc_lists_every_rule_finlit_cannot_work_out():
         if g["state"] == "data":
             assert re.search(rf"\b{g['id']}\b", gap_part) or (g["id"].startswith("PX") and "PX3M-PX5Y" in gap_part), g["id"]
     assert "docs/MF-RED-FLAGS.md" in (Path(__file__).resolve().parents[2] / "docs/JOBS.md").read_text()
+
+
+def test_every_flag_carries_the_date_of_the_data_it_rests_on():
+    """#655 asks for the data date on every flag. On 2 Jan 2027 the live run had 508 of 4,518 flags without one: all of I8 (thin ETF trading), M3 (manager
+    load), M5 (manager's record elsewhere) and H11 (lock-in), and G1 / C6 where the launch date or the TER date was missing."""
+    d = empty_data([scheme(1, "etf", "Regular", "Other Scheme - Other ETFs", launch=None), scheme(2, "elss", "Direct", "Equity Scheme - ELSS"),
+                    *[scheme(10 + i, f"m{i}", "Direct") for i in range(12)], scheme(40, "young", "Direct")])
+    d["monthly"] = {**{c: ([SC.month_last(ANCHOR - i) for i in range(48, -1, -1)], [10 * 1.01 ** (48 - i) for i in range(48, -1, -1)]) for c in [2, *range(10, 22)]},
+                    40: ([SC.month_last(ANCHOR - i) for i in range(3, -1, -1)], [10, 10.1, 10.2, 10.3])}
+    d["etf"] = {"INF000000001": 3.0e5}
+    d["managers"] = {f"m{i}": ["A. Rao"] for i in range(12)}
+    d["exits"] = {"m0": "3% if redeemed within 1 year"}
+    d["dates"] = {"etf": {"INF000000001": date(2026, 12, 31)}, "managers": {f"m{i}": date(2026, 11, 30) for i in range(12)},
+                  "exitload": {"m0": date(2026, 12, 20)}}
+    U = job.build_universe(d, config.default_thresholds(), RUN)
+    assert U.funds["etf"].etf_traded_date == date(2026, 12, 31) and U.funds["m0"].managers_date == date(2026, 11, 30)
+    res = engine.evaluate(U)
+    got = {(fk, x["id"]): x["dataDate"] for fk, r in res.items() for x in r["flags"]}
+    assert got[("etf", "I8")] == "2026-12-31"                         # the last session the 20-session average covers
+    assert got[("m0", "M3")] == "2026-11-30"                          # the disclosure that names the manager
+    assert got[("m0", "C6")] == "2026-12-20"                          # the disclosure that gives the exit load, not the TER date
+    assert got[("elss", "H11")] == RUN.isoformat()
+    assert got[("young", "G1")] == SC.month_last(ANCHOR - 3).isoformat()   # no launch date: the first stored month-end its age is counted from
+    assert all(v for v in got.values()), [k for k, v in got.items() if not v]
+
+
+def test_the_managers_record_elsewhere_is_dated_at_the_month_end_of_the_ranks():
+    weak = [fund(f"w{i}", by=navs(84, 0.001, i), managers=["A. Rao"]) for i in range(4)]
+    res = engine.evaluate(universe([*peers(20), *weak, fund("mine", by=navs(84, 0.03, 77), managers=["A. Rao"])], as_written=True))
+    m5 = flags_of(res, "mine")["M5"]
+    assert m5["dataDate"] == SC.month_last(ANCHOR).isoformat()

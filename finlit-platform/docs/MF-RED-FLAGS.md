@@ -29,6 +29,7 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
 * `GET /api/mf/{code}/red-flags` (open, cached by data version): the fund's flags, `notEnough` ("Not enough history", with why), `notWorkedOut` (the rules
   FinLit cannot work out and the missing field), `readFrom` (the direct-plan growth code the figures came from), `computedAt`. No threshold is sent.
   An ISIN redirects to the code. A fund the job has not reached answers with `unavailable` and the reason.
+* Every flag carries `dataDate`, the date of the figure it rests on (2 Jan 2027; 508 flags had none before): the month-end or disclosure for portfolio, AUM and NAV rules; the TER date for cost rules; for C6 the exit-load disclosure; for I8 the last session of the 20-session average; for M3 the disclosure that names the manager; for M5 the month-end of the 3-year ranks; for H11 the run's day (the category as read); for G1 the launch date, or the first stored month-end when no launch date is held.
 * `GET /api/admin/mf-red-flags` (administrators): latest counts, the back-test, the threshold table, the rule list with states, the gap list and what
   the history has recorded.
 
