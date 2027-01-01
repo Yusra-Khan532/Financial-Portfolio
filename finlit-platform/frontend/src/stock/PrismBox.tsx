@@ -2,7 +2,7 @@
 // ("report dk-card", which set the card's colour variables), the same parts (header, AI summary, the ring with its own gradient id, the score scale, the
 // four component cards as pillar rows, the two technical blocks and trend alignment) and the same data (the stored report, read once with the card's
 // query). "Show the Prism card" opens the full card under the two columns ("Hide the Prism card" closes it); it is not remembered.
-// A plan without Prism (a visitor) sees what the full card shows today: the Gold lock over example numbers marked as an example, and the same unlock panel.
+// A plan without Prism (a visitor) sees what the full card shows today: the names of the four parts with no figure (task #961 fix 5) and the same unlock panel.
 // Describes, never advises: the foot carries the card's disclaimer. Styles: styles/task532b.css (§7).
 import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -14,7 +14,7 @@ import { parseTechnical, TECH_NOTE } from "../lib/prismTechnical";
 import { PLAN_FOR_PRISM } from "../lib/planGates";
 import { prismWordBand } from "../lib/scoreBands";
 import { LABEL, STATUS, prismSummary, usePrismLatest, type PrismCardState, type PrismLatest } from "./PrismCard";
-import { EXAMPLE, StatusWords, partsOf, prismCalcLabel } from "./PrismCompare";
+import { LockedParts, StatusWords, partsOf, prismCalcLabel } from "./PrismCompare";
 import { InfoTip, PartCard, PillarsHead, ScoreScale, SegRing, TechCompact } from "./PrismCardView";
 import { PrismAiSummary } from "./PrismAiSummary";
 import { BAND_RULE } from "../lib/scoreBands";
@@ -85,9 +85,8 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
     <section className="pzs report dk-card" aria-label={`FinLit Prism scores for ${name}`}>
       <OpenAccess.Provider value={false}>
         <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
-          <Head note="Example" />
-          <FundBox r={EXAMPLE} example />
-          <div className="pzs-words"><p className="dk-note">Example numbers, to show the layout.</p></div>
+          <Head />
+          <LockedParts />
         </Gate>
       </OpenAccess.Provider>
       <div className="pzs-ft"><OpenCard open={open} onToggle={onToggle} /><p className="pzs-disc">{PRISM_NOTE}</p></div>

@@ -101,8 +101,8 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
   );
 }
 
-/** Made-up numbers shown behind the unlock panel, marked as an example. */
-export const EXAMPLE: PrismLatest["rating"] = { final: 68.4, label: "HEALTHY", status: "RATED", parts: { fundamental: 74, valuation: 58, quality: 71, risk: 66 }, confidence: 0.91 };
+/** What stands behind the unlock panel: the names of the four parts, no figure (task #961 fix 5: a made-up score beside a real company's name reads as its own). */
+export const LockedParts = () => <ul className="pcx-locked" aria-label="The four parts of Prism Fundamental">{PRISM_PARTS.map(([k, name]) => <li key={k}>{name}</li>)}</ul>;
 
 export function PrismCompare({ symbol, name, statement }: { symbol: string; name: string; statement: string }) {
   const gold = useGold();
@@ -114,15 +114,13 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
   // task #502 (dev-44 R21): the rating's status (Rated, Provisional rating, Not rated) sits in the card's header next to GOLD and Consolidated; it was a
   // lone pill centred under the fundamental gauge
   const head = (note?: string, st?: PrismLatest["rating"]["status"]) => <header className="dk-head"><div className="dk-ht"><span className="eyebrow">FinLit Prism</span><LockTier tier="gold" />{note && <span className="dk-chip">{note}</span>}{st && <span className={"dk-chip pz-status " + st.toLowerCase().replace(" ", "-")}>{STATUS[st]}</span>}</div><div className="dk-hm"><Link to="/glossary#finlit-prism">What the score means</Link></div></header>;
-  const ex = partsOf(EXAMPLE).parts;
   return (
     <section className="report dk-card pz-right" id="prism" aria-label={`FinLit Prism for ${name}`}>
       {state?.kind === "locked" ? (
         <OpenAccess.Provider value={false}>
           <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
-            {head("Example")}
-            <div className="dk-body"><div className="pcx-body"><FundamentalSection r={EXAMPLE} parts={ex} example report infos><p className="dk-note">Example numbers, to show the layout.</p></FundamentalSection></div>
-            </div>
+            {head()}
+            <div className="dk-body"><div className="pcx-body"><LockedParts /></div></div>
           </Gate>
         </OpenAccess.Provider>
       ) : (

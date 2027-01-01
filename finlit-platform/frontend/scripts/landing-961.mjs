@@ -6,6 +6,12 @@ function put(t, from, to, times = 1) {
   if (n !== times) throw new Error(`task #961: expected ${times} of ${from}, found ${n}`);
   return t.split(from).join(to);
 }
+const between = (t, from, to, make) => {
+  const i = t.indexOf(from), j = t.indexOf(to, i + from.length);
+  if (i < 0 || j < 0) throw new Error(`task #961: no ${from} … ${to}`);
+  return t.slice(0, i) + make(t.slice(i, j)) + t.slice(j);
+};
+
 /** Fix 1: what the Prism report really shows. */
 export const transparency = (t) => put(t, "Every pillar, input and weight shown</mark>, for Prism and Mutual Fund Score", "See the inputs</mark> behind every Prism score, and the four parts behind every Mutual Fund Score");
 
@@ -21,6 +27,55 @@ export function plainHeadings(t) {
   return put(t, "Your investment research journey <em>starts here.</em>", "Start with <em>a company you own</em>");
 }
 
-export const plainPage = (t) => plainHeadings(transparency(t));
+/** The FinLit screener's own run of 1 Jan 2027 on the live site: size Large (the 100 largest), ROE 18% or more, debt to equity 0.5 or less, sales growth of
+ *  12% a year or more over 5 years. 17 matches; the first 9 by market value. Scores are not shown: these companies' scores are not public. */
+export const RUN = { date: "1 Jan 2027", matches: 17, rows: [
+  ["Infosys", "Information Technology", "31.0%", "0.00", "12.2%"], ["Bharat Electronics", "Industrials", "24.4%", "0.00", "14.4%"],
+  ["Eicher Motors", "Consumer Discretionary", "23.0%", "0.01", "21.8%"], ["Coal India", "Energy", "26.2%", "0.12", "13.3%"],
+  ["Solar Industries India", "Commodities", "29.5%", "0.22", "31.4%"], ["Trent", "Consumer Discretionary", "24.4%", "0.06", "50.6%"],
+  ["BSE", "Financial Services", "38.8%", "0.00", "57.3%"], ["Bosch", "Consumer Discretionary", "34.6%", "0.00", "15.6%"],
+  ["Pidilite Industries", "Commodities", "23.9%", "0.00", "14.9%"]] };
+const SHOWN = 6;   // the card has room for six (landing.css hides the rest)
+const HOLDS = [["Shares", 39, "₹4,82,350"], ["Mutual funds", 44, "₹5,46,150"], ["ETFs", 17, "₹2,12,000"]];   // the example portfolio, which adds up to ₹12,40,500
+
+/** Fix 5: real rows in the screener cards, and what the example portfolio holds in place of its return and its value chart. */
+export function realFigures(t) {
+  const row = ([n, s, ...v], k) => `<div class="l9-mstr l9-m4" style="--k:${k}"><span><b>${n}</b><small>${s}</small></span>${v.map((x) => `<em class="l9-rt">${x}</em>`).join("")}</div>`;
+  t = between(t, '<div class="l9-mstb">', '<div class="l9-msact">', () => '<div class="l9-mstb"><div class="l9-mstr l9-m4 l9-hd"><span>Company</span><em class="l9-rt">ROE</em><em class="l9-rt">Debt / eq.</em><em class="l9-rt">Sales 5 yr</em></div>'
+    + `${RUN.rows.slice(0, SHOWN).map(row).join("")}</div><p class="l9-msnote">Ratios from a real run of the FinLit screener, ${RUN.date}. The first ${SHOWN} of ${RUN.matches} matches, by market value.</p>`);
+  t = put(t, "<b>19 matches</b><small>19 Dec 2026 · by market value</small>", `<b>${RUN.matches} matches</b><small>${RUN.date} · by market value</small>`);
+  let cards = 0;
+  t = t.replace(/<article data-rx="c\d+" data-rg="g7" class="l9-cc cc-scr">[\s\S]*?<\/article>/g, (c) => {
+    cards++;
+    c = put(c, "19 matches · 19 Dec 2026", `${RUN.matches} matches · ${RUN.date}`).replace(/<i [^>]*class="cc-tag">Sample scores<\/i>/, "");
+    c = put(put(put(c, ">Prism</th>", ">ROE</th>"), ">Short</th>", ">Debt / eq.</th>"), ">Long</th>", ">Sales 5 yr</th>");
+    return c.replace(/<tr [^>]*><td[\s\S]*?<\/tr>/g, (r) => {
+      const name = /<td[^>]*>([^<]*)<\/td>/.exec(r)[1], real = RUN.rows.find((x) => x[0] === name);
+      if (!real) throw new Error(`task #961: ${name} is not in the run`);
+      let i = 1;
+      return r.replace(/<td([^>]*)>([^<]*)<\/td>/g, (td, a) => (i === 1 && td.includes(`>${name}<`) ? td : `<td${a.replace(/ class="[^"]*"/, "").replace(/data-rg="[^"]*"/, 'data-rg="g4"')}>${real[++i]}</td>`));
+    });
+  });
+  if (cards !== 2) throw new Error(`task #961: expected 2 screener cards, found ${cards}`);
+  cards = 0;
+  const plain = /<div data-rx="c\d+" data-rg="([^"]*)" class="cc-two"><span data-rx="c\d+" data-rg="([^"]*)"><small data-rx="c\d+" data-rg="([^"]*)">Read against/.exec(t);   // the plain tile of the fund card
+  if (!plain) throw new Error("task #961: no plain tile to copy the marks of");
+  const split = `<div class="cc-split" role="img" aria-label="Example portfolio: ${HOLDS.map(([n, w]) => `${n.toLowerCase().replace("etfs", "ETFs")} ${w}%`).join(", ")}">${HOLDS.map(([, w]) => `<i style="flex:${w}"></i>`).join("")}</div>`
+    + `<div data-rg="${plain[1]}" class="cc-two cc-three">${HOLDS.map(([n, w, v]) => `<span data-rg="${plain[2]}"><small data-rg="${plain[3]}">${n} · ${w}%</small><b data-rg="${plain[1]}">${v}</b></span>`).join("")}</div>\n`;
+  t = t.replace(/<article data-rx="c\d+" data-rg="g7" class="l9-cc cc-pf">[\s\S]*?<\/article>/g, (c) => {
+    cards++;
+    c = c.replace(/<span [^>]*class="up">\+21\.6% this year<\/span>/, "");
+    const i = c.indexOf("<svg", c.indexOf("₹12,40,500")), j = c.lastIndexOf("<span", c.indexOf('class="cc-go"'));
+    return c.slice(0, i) + split + c.slice(j);
+  });
+  if (cards !== 2) throw new Error(`task #961: expected 2 portfolio cards, found ${cards}`);
+  t = put(t, "<b>₹12,40,500</b><em>+21.6% this year</em>", "<b>₹12,40,500</b><em>Example</em>");
+  const a = t.indexOf('<div class="l9-mchw"><p class="l9-mchh">Value over the year'), b = t.indexOf("</svg></div>", a) + "</svg></div>".length;
+  if (a < 0) throw new Error("task #961: no value chart");
+  t = t.slice(0, a) + `<div class="l9-mchw l9-hold"><p class="l9-mchh">What it holds <span>Example data</span></p><ul>${HOLDS.map(([n, w], k) => `<li style="--k:${k}"><span>${n}</span><i><u style="width:${w}%"></u></i><b>${w}%</b></li>`).join("")}</ul></div>` + t.slice(b);
+  if (/21\.6%|ample scores|sample values|polyline data-rx="c134"/.test(t)) throw new Error("task #961: a made-up score or a return is left");
+  return t;
+}
+export const plainPage = (t) => realFigures(plainHeadings(transparency(t)));
 /** Fix 1 again, in the comparison articles: the Mutual Fund Score shows its parts, not their weights. */
 export const plainArticles = (t) => put(t, '"Pillars and weights shown"', '"Four parts shown"', 2);
