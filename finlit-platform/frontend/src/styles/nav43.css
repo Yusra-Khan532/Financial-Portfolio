@@ -75,7 +75,8 @@
 .nv-row:hover .nv-ic { transform: scale(1.1); }   /* the object comes a touch closer; its colours stay */
 .nv-row:hover .nv-row-t { color: var(--pri); }
 .nv-item.is-current .nv-row-t { color: var(--pri); font-weight: 600; }
-.nv-item.is-current.is-big::before { content: ""; position: absolute; left: -14px; top: 9px; bottom: 9px; width: 2px; background: var(--pri); }
+.nv-item.is-current.is-big .nv-row-t { color: var(--ink); }   /* in the top menus the page you are on stands on a fill, no line beside it (the owner, 1 Jan 2027) */
+.nv-item.is-current.is-big::before { content: ""; position: absolute; z-index: -1; inset: 1px -4px 1px -8px; border-radius: var(--r-ctl); background: var(--active); }
 .nv-tags { flex: none; display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding-left: 2px; }
 .nv-tags:empty { display: none; }
 .nv-t { font: 600 var(--fs-13)/18px var(--font-sans); color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }

@@ -68,14 +68,13 @@ function SearchField({ onSearch }: { onSearch: () => void }) {
 }
 
 type Reader = ReturnType<typeof useMenuReader>;
-/** The seven menus as one piece: the words, the line that stands under the one you are in and slides to the one you open, and one panel that glides and
+/** The seven menus as one piece: the words (the one you are in stands on a fill), and one panel that glides and
  *  grows from menu to menu (it does not close and open again). The first opening only fades in; under reduced motion nothing moves. */
 function TopMenus({ here, intent, btns, counts, myPlan }: { here: { menu: string; to: string } | null; intent: ReturnType<typeof useMenuIntent>; btns: React.RefObject<Record<string, HTMLButtonElement | null>>;
   counts: Record<string, number>; myPlan: Reader["myPlan"] }) {
   const home = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null), kb = useRef(false);
   const id = intent.open?.startsWith("top:") ? intent.open.slice(4) : null, m = HEADER_MENUS.find((x) => x.id === id);
   const [box, setBox] = useState<{ left: number; width: number; height: number; moving: boolean } | null>(null);
-  const [line, setLine] = useState<{ left: number; width: number } | null>(null), lineAt = id ?? here?.menu ?? null;
   const { pins } = usePins();
   const place = (moving: boolean) => {
     const b = id ? btns.current[id] : null;
@@ -90,10 +89,6 @@ function TopMenus({ here, intent, btns, counts, myPlan }: { here: { menu: string
     const ro = new ResizeObserver(() => place(true)); ro.observe(body.current);
     return () => ro.disconnect();
   }, [id, pins.length > 0]);   // eslint-disable-line react-hooks/exhaustive-deps
-  useLayoutEffect(() => {
-    const f = () => { const b = lineAt ? btns.current[lineAt] : null; if (b?.offsetWidth) setLine({ left: b.offsetLeft + 10, width: b.offsetWidth - 20 }); };
-    f(); addEventListener("resize", f); void document.fonts?.ready.then(f); return () => removeEventListener("resize", f);
-  }, [lineAt]);   // eslint-disable-line react-hooks/exhaustive-deps
   const first = () => home.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
   useEffect(() => { if (id && kb.current) { kb.current = false; requestAnimationFrame(first); } }, [id]);
   const warm = (x: HeaderMenu) => { if (x.plans) void loadPlans().catch(() => undefined); };
@@ -105,7 +100,6 @@ function TopMenus({ here, intent, btns, counts, myPlan }: { here: { menu: string
         onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); warm(x); if (open) first(); else { kb.current = true; intent.click(key); } } }}>
         <span data-t={x.label}>{x.label}</span>{x.arrow && <HIcon name="chevron" size={16} className="flh-chev" />}
       </button>); })}
-    <i className={"flh-line" + (lineAt ? "" : " is-off") + (id && id !== here?.menu ? " is-open" : "")} aria-hidden="true" style={line ? { transform: `translateX(${line.left}px)`, width: line.width } : { width: 0 }} />
     <i className={"flh-dim" + (m ? " is-on" : "")} aria-hidden="true" />
     {m && <div className={"flh-host" + (box?.moving ? " is-moving" : "")} style={box ? { left: box.left, width: box.width, height: box.height } : { visibility: "hidden" }}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") intent.hoverIn("top:" + m.id); }} onPointerLeave={(e) => { if (e.pointerType === "mouse") intent.hoverOut(); }}>

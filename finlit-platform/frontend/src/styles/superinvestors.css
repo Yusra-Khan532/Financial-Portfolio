@@ -10,10 +10,10 @@
 .si-find input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .si-count { margin: 0; font-size: var(--fs-13); color: var(--muted); }
 
-.si-tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border); }
-.si-tab { font: inherit; font-size: var(--fs-14); padding: 8px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.si-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.si-tab { font: inherit; font-size: var(--fs-14); padding: 8px 12px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: var(--ui-r-pill); }
 .si-tab small { font-size: var(--fs-12); color: var(--faint); }
-.si-tab.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+.si-tab.on { background: var(--ui-on-bg); color: var(--ui-on-fg); font-weight: 600; } .si-tab.on small { color: inherit; }
 .si-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .si-empty .linkish { font: inherit; padding: 0; border: 0; background: none; color: var(--text); text-decoration: underline; cursor: pointer; }
 .si-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -208,8 +208,8 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-spark{display:block;color:var(--gold-deep,var(--gold))}
 
 /* Task #660 (12-i1, 12-d3, 12-ph2): the tabs with their i; sortable headings (the label is a button); on a phone the tables become cards. */
-.sx-tabrow{display:flex;align-items:center;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--border)}
-.sx-tabrow .si-tabs{margin:0;border-bottom:0}
+.sx-tabrow{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.sx-tabrow .si-tabs{margin:0}
 .sx-sort{display:inline-flex;align-items:center;gap:3px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;cursor:pointer}
 .sx-sort i{font-style:normal;font-size:var(--fs-12)}
 .sx-psort{margin:0 0 10px}

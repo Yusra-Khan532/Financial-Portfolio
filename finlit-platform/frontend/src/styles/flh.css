@@ -55,19 +55,17 @@
 .flh .flh-logo { display: flex; align-items: center; flex: 0 0 auto; margin-right: 12px; border-radius: var(--ui-r-mark); }
 .flh .flh-logo img { display: block; height: 38px; width: auto; }
 
-/* the seven menus: plain words the full height of the bar. One straight 2 px line sits on the bar's own edge under the section you are in, and slides to the
-   menu you open (it was a gold line drawn on a rounded box, so its ends curled up) */
+/* the seven menus: plain words the full height of the bar. The section you are in, and the menu you open, stand on a quiet fill; no line under them
+   (the owner, 1 Jan 2027) */
 .flh .flh-nav { display: flex; align-items: stretch; align-self: stretch; flex: 0 0 auto; }
 .flh .flh-menus { position: relative; display: flex; align-items: stretch; }
-.flh .flh-mb { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 64px; padding: 0 10px; border: 0; border-radius: 0; background: none; color: var(--ink);
+.flh .flh-mb { position: relative; display: inline-flex; align-items: center; align-self: center; gap: 4px; height: 40px; padding: 0 10px; border: 0; border-radius: var(--r-ctl); background: none; color: var(--ink);
   font-size: var(--fs-14); font-weight: 500; white-space: nowrap; box-shadow: none !important; transition: color .16s ease; }
 .flh .flh-mb > span { display: inline-grid; }
 .flh .flh-mb > span::after { content: attr(data-t); height: 0; visibility: hidden; overflow: hidden; font-weight: 600; }   /* the bold word's room is kept, so nothing shifts from page to page */
-.flh .flh-mb.is-here { font-weight: 600; }   /* every name is as bright as the next: the section you are in is told by its weight and the line under it, never by greying the others */
-.flh .flh-mb:focus-visible { outline-offset: -6px; border-radius: var(--ui-r-mark); }
-.flh .flh-line { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--pri); pointer-events: none; transition: transform .28s cubic-bezier(.3, .7, .2, 1), width .28s cubic-bezier(.3, .7, .2, 1), background-color .2s ease, opacity .16s ease; }
-.flh .flh-line.is-open { background: var(--ink); }
-.flh .flh-line.is-off { opacity: 0; }
+.flh .flh-mb.is-open { background: var(--active); }
+.flh .flh-mb.is-here { font-weight: 600; background: var(--active); }   /* every name is as bright as the next: the section you are in is told by its weight and its fill, never by greying the others */
+.flh .flh-mb::before { content: ""; position: absolute; inset: -12px 0; }   /* the button answers over the bar's full height, so the way to its panel has no gap */
 .flh .flh-chev { flex: 0 0 auto; color: var(--mute); transition: transform .16s ease; }
 .flh .flh-mb.is-open .flh-chev, .flh .flh-pill-btn[aria-expanded="true"] .flh-chev, .flh-pms-h[aria-expanded="true"] .flh-chev { transform: rotate(180deg); }
 
@@ -275,8 +273,7 @@ html:has(.flh-dim.is-on, .wod-panel, .flh-amenu, .flh .nt-p) .pf-tab { visibilit
 .flh-pm .flh-pmi { position: relative; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0; font-size: var(--fs-16); font-weight: 500; color: var(--ink); box-sizing: border-box; }
 .flh-pm .flh-pmi .nv-tags { margin-left: auto; }
 .flh-pm .flh-pmi > .nvp { margin-right: 6px; }
-.flh-pm .flh-pmi:is(.is-cur, .is-mine) { color: var(--pri); font-weight: 600; }
-.flh-pm .flh-pmi.is-cur::before { content: ""; position: absolute; left: -16px; top: 10px; bottom: 10px; width: 3px; background: var(--pri); }
+.flh-pm .flh-pmi:is(.is-cur, .is-mine) { margin: 0 -8px; padding: 0 8px; border-radius: var(--r-ctl); background: var(--active); font-weight: 600; }
 .flh-pm .flh-pm-foot { padding: 4px 16px 28px; }
 .flh-pm .flh-pm-acct { display: flex; align-items: center; gap: 12px; min-height: 72px; border-bottom: 1px solid var(--line); }
 .flh-pm .flh-pm-acct > span:last-child { display: flex; flex-direction: column; min-width: 0; }
@@ -313,8 +310,7 @@ html:has(.flh-dim.is-on, .wod-panel, .flh-amenu, .flh .nt-p) .pf-tab { visibilit
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flh .flh-chev, .flh .flh-dim, .flh .flh-line, .flh .flh-host.is-moving, .flh-pms .flh-chev, .flh-pm .flh-sw, .flh-pm .flh-sw::after { transition: none; }
-  .flh .flh-host, .flh .flh-pnl, .flh .flh-amenu, .flh-pm { animation: none; }
+  .flh .flh-chev, .flh .flh-dim,   .flh .flh-host, .flh .flh-pnl, .flh .flh-amenu, .flh-pm { animation: none; }
 }
 @media print { .flh, .flh-bb, .flh-pm { display: none !important; } }
 
