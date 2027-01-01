@@ -8,7 +8,7 @@ import pytest
 from finlit.screener import ql
 from finlit.screener.catalog import BY_KEY, CATALOG
 from finlit.screener.data import Table
-from finlit.screener.qaliases import ALIAS, CURATED, DROPPED, display_names, norm
+from finlit.screener.qaliases import ALIAS, CURATED, DROPPED, KEY_ONLY, display_names, norm
 from finlit.screener.qapi import EXAMPLES
 from finlit.screener.qeval import data_warnings, run
 
@@ -86,7 +86,11 @@ def test_aliases_are_unambiguous_and_case_punctuation_blind():
     assert len(ALIAS) > 1000
     assert all(k in BY_KEY for k in ALIAS.values()) and set(CURATED) <= set(BY_KEY)
     for m in CATALOG:      # every metric answers to its key and label, and the label comes back from its own name
-        assert ALIAS[norm(m.label)] == m.key and ALIAS[norm(m.key)] == m.key
+        assert ALIAS[norm(m.label)] == m.key
+        if m.key in KEY_ONLY:      # task #930: its key's words name another figure, so only the key itself, with its underscore, names it
+            assert ql.analyze(f"{m.key} > 1", "gold").root.l.key == m.key
+        else:
+            assert ALIAS[norm(m.key)] == m.key
         assert ALIAS[norm(display_names(m.key)[0])] == m.key
     for q, key in (("P/E", "pe"), ("pe", "pe"), ("Price to earning", "pe"), ("market cap", "market_cap"), ("MCAP", "market_cap"), ("m-cap", "market_cap"), ("ROCE", "roce"),
                    ("ROE", "roe"), ("D/E", "debt_to_equity"), ("debt to equity", "debt_to_equity"), ("Dividend  Yield", "dividend_yield"),

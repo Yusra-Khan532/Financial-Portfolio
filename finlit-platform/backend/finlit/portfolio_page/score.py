@@ -103,7 +103,7 @@ def build(symbols: List[str], values: Dict[str, float], cards: Dict[str, Dict[st
     # task #385 (developer file 33, open item 4): the strength reading is the average FinLit Prism, so its word is Prism's own (Strong, Healthy, Average,
     # Weak, Poor), the word the Strength card and every share use; it read Fair (Strong 70+, Fair 50+) beside a card saying Healthy for the same 67
     readings["strength"] = ({"word": label_of(strength), "figure": round(strength), "scoredShare": round(scored_share, 2)} if strength is not None
-                            else {"word": "Not scored", "why": "None of the shares has a stored FinLit Prism score yet."})
+                            else {"word": "Not scored", "why": "None of the shares has a stored Prism Fundamental score yet."})
     # the total's first part: shown on "What makes up your score" in place of the average Prism, which stays on the Strength card
     readings["business"] = ({"word": label_of(business), "figure": round(business)} if business is not None
                             else {"word": "Not scored", "why": "None of the shares has its FinLit Prism parts yet."})

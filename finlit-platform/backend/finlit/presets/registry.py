@@ -5,8 +5,8 @@ To add or change a screen, edit the record, bump REGISTRY_VERSION (it is part of
 
 Record fields (spec names in brackets)
   id, name, group, card_text           what the user sees; names describe, never advise (a test scans every name and card for the banned words)
-  prism_filters                        the page's own Prism parameters: zmin (Prism score), zfmin / zvmin / zqmin / zrmin (Growth & Profitability / Valuation / Quality / Risk
-                                       part, "or more"), zvbelow (Valuation strictly BELOW the number: with zvmin=50 on its twin it makes a clean split, nobody falls between), st / lt (short / long-term technical view score, "or more"), rated=1 (has a Prism score; Provisional
+  prism_filters                        the page's own Prism parameters: zmin (Prism Fundamental score), zfmin / zvmin / zqmin / zrmin (Growth & Profitability / Valuation / Quality / Risk
+                                       part, "or more"), zvbelow (Valuation strictly BELOW the number: with zvmin=50 on its twin it makes a clean split, nobody falls between), st / lt (short / long-term technical view score, "or more"), rated=1 (has a Prism Fundamental score; Provisional
                                        included and badged), status="RATED" (Rated only: the three Top-10 screens), cap = Large | Mid | Small (the site's size buckets)
   ql                                   rules in the Query builder's own language, one condition per line (same parser, same units, same missing-data rule: unknown fails)
   derived                              rules that need a nightly field or a Prism part: (rule, plain-words label), see expr.py for the little language
@@ -158,19 +158,19 @@ TOP_COLS = (RANK, STOCK, SECTOR, PRISM, PLABEL, FUND, VAL, QUAL, RISK, STS, LTS,
 with_status = lambda cols: tuple(cols) + (PSTATUS,)   # noqa: E731
 VIEWS = (STS, LTS)
 
-PROVISIONAL = Chip("include-provisional", "Include provisional", "Also lists companies with a Provisional Prism score (a score built on limited history), each with its badge.", False,
+PROVISIONAL = Chip("include-provisional", "Include provisional", "Also lists companies with a Provisional Prism Fundamental score (a score built on limited history), each with its badge.", False,
                    _m(prism_set={"status": None}), ("Provisional ratings are included, with a Provisional badge.",))
 TURNING_UP = Chip("turning-up", "Turning up", "Keeps only names where the short-term technical view is no longer negative: the price has stopped falling.", False,
                   _m(derived_add=(("prism_st_score >= 0", "Short-term technical view 0 or more"),)), ("Turning up: the short-term technical view must be 0 or more.",))
 ALL_CAPS = Chip("all-caps", "All caps", "Also lists small and micro caps (the default is large and mid caps).", False, _m(derived_drop=("is_large_mid = 1",)), ("All caps: small and micro caps are included.",))   # task #262: four sizes
 FAST_G = Chip("fast-growers", "Fast growers", "Asks for stronger growth and profitability.", False, _m(prism_set={"zfmin": 85}), ("Fast growers: Prism Growth & Profitability 85 or more.",))
-SHOW_ALL_THEME = Chip("show-all-theme", "Show all theme members", "Drops the Growth & Profitability and Risk gates: every theme member of Rs 1,000 Cr or more is listed.", False,
-                      _m(derived_drop=("has_prism = 0 or (prism_fundamental >= 50 and prism_risk >= 40)",)), ("Every theme member of Rs 1,000 Cr or more is listed, whatever its Growth & Profitability and Risk.",))
+SHOW_ALL_THEME = Chip("show-all-theme", "Show all theme members", "Drops the Growth & Profitability and Safety index gates: every theme member of Rs 1,000 Cr or more is listed.", False,
+                      _m(derived_drop=("has_prism = 0 or (prism_fundamental >= 50 and prism_risk >= 40)",)), ("Every theme member of Rs 1,000 Cr or more is listed, whatever its Growth & Profitability and Safety index.",))
 SMALL_GROUPS = Chip("small-groups", "Include small groups", "Also lists smaller groups, which are too few to call a theme with the same confidence.", False,
                     _m(small_groups=True), ("Smaller groups are included.",))
 SUB_CHIPS = tuple(Chip(slug(sub), sub, f"Only companies in {sub}. Pick several to see any of them.", False, _m(sub=sub), (f"Sub-theme: {sub}.",)) for sub in THEME_SUBS)
 
-TOP_RANK = (("prism_final", 0.55), ("prism_lt_score", 0.40), ("prism_st_score", 0.05))      # fix 9: each input once (the Prism score already holds Valuation and Risk)
+TOP_RANK = (("prism_final", 0.55), ("prism_lt_score", 0.40), ("prism_st_score", 0.05))      # fix 9: each input once (the Prism Fundamental score already holds Valuation and Risk)
 TOP_ORDER = (("rank_score", "desc"), ("prism_quality", "desc"), ("prism_final", "desc"), ("market_cap", "desc"))   # fix 12: exact ties go to the larger market cap
 
 
@@ -203,11 +203,11 @@ def has_size(bucket: str) -> bool:
 def _top(n: int, bucket: str, label: str) -> Preset:
     filters = {"cap": bucket, "rated": 1, "status": "RATED", "zmin": 65, "zqmin": 50, "zrmin": 50}      # fix 12: Healthy or Strong only; one Risk minimum for every size
     how = [f"Only {label} caps: a market value {size_range(bucket)}, as the site sizes companies.",
-           "Only companies with a full Prism score (Provisional scores appear only with the Include provisional chip, with their badge). Market cap Rs 1,000 Cr or more.",
+           "Only companies with a full Prism Fundamental score (Provisional scores appear only with the Include provisional chip, with their badge). Market cap Rs 1,000 Cr or more.",
            "Healthy or Strong on Prism, with sound quality and risk, a firm long-term trend and a price not far below its 52-week high.",
            "The strongest ten come first, at most three from one Sector label, then every other company that passes, ranked by the same score.",
            "If fewer than 10 pass, the list is filled with the next names that fail only the trend or the 52-week gate, badged Trend not confirmed."]
-    return Preset(f"highest-rated-{label}", f"Highest-rated {label} caps", "top-rated", f"{label.title()} caps ({size_range(bucket)}) with a strong Prism score and a firm long-term trend. The 10 strongest come first, then every other company that passes.", "rules",
+    return Preset(f"highest-rated-{label}", f"Highest-rated {label} caps", "top-rated", f"{label.title()} caps ({size_range(bucket)}) with a strong Prism Fundamental score and a firm long-term trend. The 10 strongest come first, then every other company that passes.", "rules",
                   _m(**filters), "Below 52-week high <= 30", (("prism_lt_score > -20", "Long-term technical view above -20"), RUN_GUARD, MCAP1000), TOP_ORDER, 10, TOP_COLS, (PROVISIONAL,), tuple(how), True, None, ("provisional",),
                   f"p4 (Top 10, {label})", "advanced", TOP_RANK, 3, ("technical view", "52-week high"))
 
@@ -243,26 +243,26 @@ PRESETS: List[Preset] = [
     Preset("both-views-positive", "Uptrend on both views", "trend", "Companies whose short-term and long-term technical views are both positive; pick the sizes to see.", "rules",
            _m(rated=1, st=20, lt=20), "", (("is_large_mid = 1", "Large or mid cap"),), (("prism_final", "desc"),), 25,
            with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), SIZE_CHIPS,
-           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps unless you pick sizes: Large, Mid, Small or Micro, any of them.", "Ranked by Prism score."),
+           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps unless you pick sizes: Large, Mid, Small or Micro, any of them.", "Ranked by Prism Fundamental."),
            False, None, ("provisional",), "p10 (merged with F&O stocks)"),
 
     # task #659 (RULE-CHANGES 5): sales growth in most years and over 3 years, and profit growth too; Prism 50 or more
-    Preset("consistent-growers", "Consistent growers", "growth", "Sales grew in at least 4 of the last 5 years and by 12% or more a year over 3 years, with profit up 10% or more a year over 3 years; Prism 50 or more.", "rules",
+    Preset("consistent-growers", "Consistent growers", "growth", "Sales grew in at least 4 of the last 5 years and by 12% or more a year over 3 years, with profit up 10% or more a year over 3 years; Prism Fundamental 50 or more.", "rules",
            _m(rated=1, zmin=50), "", (("years_sales_up >= 4", "Sales grew in at least 4 of the last 5 years"), ("sales_cagr_3y >= 12", "Sales growth 12% or more a year over 3 years"),
                                      ("profit_cagr_3y >= 10", "Profit growth 10% or more a year over 3 years")),
            (("prism_fundamental", "desc"), ("prism_final", "desc")), 25,
            with_status((STOCK, Col("years_sales_up", "Years grown", "num0"), Col("sales_cagr_3y", "Sales 3-yr", "pct"), Col("profit_cagr_3y", "Profit 3-yr", "pct"), PRISM, FUND, QUAL, RISK, STS, LTS, R6M, SECTOR, MCAP)), (FAST_G,),
-           ("Sales grew in at least 4 of the last 5 years, by 12% or more a year over 3 years, and profit by 10% or more a year over 3 years; Prism score 50 or more.",
+           ("Sales grew in at least 4 of the last 5 years, by 12% or more a year over 3 years, and profit by 10% or more a year over 3 years; Prism Fundamental score 50 or more.",
             "Ranked by Growth & Profitability. The Fast growers chip also asks for Growth & Profitability of 85 or more."),
            False, None, ("provisional",), "p11 (Consistent growers)"),
 
     Preset("emerging-tech", "Emerging tech", "themes", "Companies in new-technology businesses (electronics, defence and shipbuilding, software and data, digital platforms, fintech, EVs, clean energy), still growing.",
            "tags", _m(), "Market cap >= 1000",
-           (("has_prism = 0 or (prism_fundamental >= 50 and prism_risk >= 40)", "Rated: Growth & Profitability 50 or more and Risk 40 or more"),),
+           (("has_prism = 0 or (prism_fundamental >= 50 and prism_risk >= 40)", "Rated: Growth & Profitability 50 or more and Safety index 40 or more"),),
            (("has_prism", "desc"), ("rank_score", "desc")), 25,
            with_status((STOCK, SUBT, PRISM, FUND, RISK, STS, LTS, R6M, W52, SECTOR, MCAP)), (SHOW_ALL_THEME,) + SUB_CHIPS,
            ("Companies in a sub-theme: every company whose Sector label belongs to it (for example Aerospace & Defense, Ship Building, Explosives, Consumer Electronics, E-Retail, Exchange and Data Platform) joined with a short named list that the research team reviews every quarter. The sub-theme is shown as a column.",
-            "Market cap Rs 1,000 Cr or more.", "Rated or Provisional by Prism: Growth & Profitability 50 or more (still growing) and Risk 40 or more. No trend gate: the two technical views are shown as columns.",
+            "Market cap Rs 1,000 Cr or more.", "Rated or Provisional by Prism: Growth & Profitability 50 or more (still growing) and Safety index 40 or more. No trend gate: the two technical views are shown as columns.",
             "Ranked by the same weighted score as the Top 10 lists. Companies Prism has not rated yet are listed below, by market cap, with no score."),
            False, None, ("provisional", "unrated"), "p6-9 (Emerging tech)", "advanced", TOP_RANK),
 
@@ -271,7 +271,7 @@ PRESETS: List[Preset] = [
            with_status((STOCK, SECTOR, PRISM, STS, LTS, R3M, Col("vs_industry_3m", "3-month return against the sector median (points)", "num1"), W52, MCAP)), (SMALL_GROUPS,),
            ("Every night each sector (by its Sector label) is scored on breadth, the share of its stocks within 15% of their 52-week high, and its median 3-month return against the whole market; stocks of Rs 1,000 Cr or more.",
             "In play: breadth at least 40% and 15 points above the market's, and median 3-month return at least 5 points above the market's.",
-            "Leaders (up to 5 per sector): market cap Rs 1,000 Cr or more, within 15% of their 52-week high, 3-month return above the sector median; rated companies first by Prism score, then the unrated ones by market cap.",
+            "Leaders (up to 5 per sector): market cap Rs 1,000 Cr or more, within 15% of their 52-week high, 3-month return above the sector median; rated companies first by Prism Fundamental, then the unrated ones by market cap.",
             "Generic labels (Capital Goods, Financial Services, Services, FMCG, Healthcare, Information Technology) and groups under 8 companies are left out of theme status.",
             "With fewer than 3 sectors in play, the 3 with the highest relative 3-month return among those with breadth above the market are shown as Closest to qualifying."),
            False, None, ("provisional",), "p12 (Sector themes in play)"),
@@ -280,47 +280,47 @@ PRESETS: List[Preset] = [
            _m(rated=1, zqmin=70, zfmin=60, zvmin=60), "", (), (("prism_final", "desc"), ("prism_quality", "desc")), 25,
            # task #659 (RULE-CHANGES, own columns): P/E against its own 5-year median, then P/E (Quality is one of the standard Prism columns)
            with_status((STOCK, Col("pe_vs_median_5y", "P/E vs 5-yr", "pct"), Col("pe", "P/E", "num1"), PRISM, QUAL, FUND, VAL, RISK, STS, LTS, R6M, SECTOR, MCAP)), (),
-           ("Prism Quality 70 or more, Growth & Profitability 60 or more, Valuation 60 or more.", "Ranked by Prism score."), False, None, ("provisional",), "p12 (Quality at a fair price)"),
+           ("Prism Quality 70 or more, Growth & Profitability 60 or more, Valuation 60 or more.", "Ranked by Prism Fundamental."), False, None, ("provisional",), "p12 (Quality at a fair price)"),
 
     Preset("quality-off-highs", "Quality off its highs", "value-income", "High quality, 25%+ below the 52-week high.", "rules",
            _m(rated=1, zqmin=75, zfmin=65, zrmin=50), "Below 52-week high >= 25", (), (("prism_final", "desc"), ("prism_quality", "desc")), 25,
            with_status((STOCK, W52_PICK, PRISM, QUAL, FUND, RISK, STS, LTS, R6M, SECTOR, MCAP)), (TURNING_UP,),
-           ("Prism Quality 75 or more, Growth & Profitability 65 or more, Risk 50 or more.", "At least 25% below the 52-week high.", "Both technical views are shown; the Turning up chip keeps names whose short-term view is 0 or more.", "Ranked by Prism score."),
+           ("Prism Quality 75 or more, Growth & Profitability 65 or more, Safety index 50 or more.", "At least 25% below the 52-week high.", "Both technical views are shown; the Turning up chip keeps names whose short-term view is 0 or more.", "Ranked by Prism Fundamental."),
            False, None, ("provisional",), "p12 (Quality off its highs)"),
 
     Preset("value-with-quality", "Value with quality", "value-income", "Companies with a lower valuation that also score well on quality, risk and growth & profitability.", "rules",
            _m(rated=1, zvmin=75, zqmin=60, zrmin=60, zfmin=50), "", (), (("prism_valuation", "desc"), ("prism_final", "desc")), 25,
            with_status((STOCK, Col("pe", "P/E", "num1"), Col("pe_vs_median_5y", "P/E vs 5-yr", "pct"), VAL, QUAL, RISK, FUND, PRISM, STS, LTS, R6M, SECTOR, MCAP)), (),
-           ("Prism Valuation 75 or more, Quality 60 or more, Risk 60 or more, Growth & Profitability 50 or more.", "Ranked by Valuation, highest first (a higher Valuation score means a lower valuation)."),
+           ("Prism Valuation 75 or more, Quality 60 or more, Safety index 60 or more, Growth & Profitability 50 or more.", "Ranked by Valuation, highest first (a higher Valuation score means a lower valuation)."),
            False, None, ("provisional",), "p13 (Value with quality)"),
 
     Preset("low-risk-compounders", "Low-risk compounders", "safety", "Companies that score high on risk, quality and growth & profitability together.", "rules",
            _m(rated=1, zrmin=80, zqmin=75, zfmin=65), "", (), (("prism_final", "desc"),), 25,
            with_status((STOCK, Col("volatility", "Volatility", "num1"), Col("max_drawdown", "Worst fall", "pct"), PRISM, RISK, QUAL, FUND, STS, LTS, R6M, SECTOR, MCAP)), (),
-           ("Prism Risk 80 or more (a higher Risk score means lower risk), Quality 75 or more, Growth & Profitability 65 or more.", "Ranked by Prism score."),
+           ("Safety index 80 or more (a higher Safety index means lower risk), Quality 75 or more, Growth & Profitability 65 or more.", "Ranked by Prism Fundamental."),
            False, None, ("provisional",), "p13 (Low-risk compounders)"),
 
     # task #659 (RULE-CHANGES 12): the yearly price swings themselves, cut at about the calmest 15% of rated companies (LOW_VOL_CUT); Prism 50 or more
-    Preset("low-volatility", "Low-volatility names", "safety", f"Yearly price swings of {LOW_VOL_CUT}% or less (about the calmest 15% of rated companies), and a Prism score of 50 or more as well.", "rules", _m(rated=1, zmin=50), "",
+    Preset("low-volatility", "Low-volatility names", "safety", f"Yearly price swings of {LOW_VOL_CUT}% or less (about the calmest 15% of rated companies), and a Prism Fundamental score of 50 or more as well.", "rules", _m(rated=1, zmin=50), "",
            ((f"volatility <= {LOW_VOL_CUT}", f"Yearly price swings {LOW_VOL_CUT}% or less"),),
            (("prism_risk", "desc"), ("prism_final", "desc")), 25, with_status((STOCK, Col("high_over_low", "52-week range", "pct"), Col("volatility", "Volatility", "num1"), PRISM, RISK, QUAL, STS, LTS, R6M, SECTOR, MCAP)), (),
-           (f"Yearly price swings (volatility) {LOW_VOL_CUT}% or less and Prism score 50 or more.", "Ranked by the Prism Risk part."), False, None, ("provisional",), "p13 (Low-volatility names)"),
+           (f"Yearly price swings (volatility) {LOW_VOL_CUT}% or less and Prism Fundamental score 50 or more.", "Ranked by the Safety index."), False, None, ("provisional",), "p13 (Low-volatility names)"),
 
     Preset("higher-risk-list", "Higher-risk list", "safety", "Companies with more warning signs than usual. Read the company page before acting.", "rules",
-           _m(rated=1), "", (("prism_risk < 40 or prism_final < 35 or (pct_from_high >= 40 and prism_lt_score <= -50)", "Risk below 40, or Prism below 35, or 40% or more below the high with a long-term view of -50 or lower"),),
+           _m(rated=1), "", (("prism_risk < 40 or prism_final < 35 or (pct_from_high >= 40 and prism_lt_score <= -50)", "Safety index below 40, or Prism Fundamental below 35, or 40% or more below the high with a long-term view of -50 or lower"),),
            (("prism_risk", "asc"), ("prism_final", "asc")), 25, with_status((STOCK, Col("risk_why", "Why on it", "text", "left"), RISK, PRISM, PLABEL, W52, LTS, R6M, SECTOR, MCAP)), (),
-           ("Rated or provisional by Prism.", "Prism Risk below 40, or Prism score below 35, or 40% or more below the 52-week high with a long-term technical view of -50 or lower.", "Ranked by the Risk part, lowest first. This is a caution list, not a recommendation."),
+           ("Rated or provisional by Prism.", "Safety index below 40, or Prism Fundamental score below 35, or 40% or more below the 52-week high with a long-term technical view of -50 or lower.", "Ranked by the Safety index, lowest first. This is a caution list, not a recommendation."),
            False, None, ("provisional",), "p14 (Higher-risk list)"),
 
     # ---- not built: the data does not exist yet. Listed so the cards can say so in plain words, never computed.
-    Preset("rating-upgrades", "Rating upgrades", "top-rated", "Companies whose Prism score moved up a band, or whose score rose 8 points or more, over the last 30 days.", "rules",
-           _m(rated=1, status="RATED"), "", ((f"prism_band_up = 1 or prism_rise_30d >= {SHARP_RISE}", f"Prism score up a band, or score up {SHARP_RISE} points or more"),), (("prism_rise_30d", "desc"), ("prism_final", "desc")), 25,
+    Preset("rating-upgrades", "Rating upgrades", "top-rated", "Companies whose Prism Fundamental score moved up a band, or whose score rose 8 points or more, over the last 30 days.", "rules",
+           _m(rated=1, status="RATED"), "", ((f"prism_band_up = 1 or prism_rise_30d >= {SHARP_RISE}", f"Prism Fundamental score up a band, or score up {SHARP_RISE} points or more"),), (("prism_rise_30d", "desc"), ("prism_final", "desc")), 25,
            with_status((STOCK, SECTOR, PRISM, PLABEL, Col("prism_rise_30d", "Score change", "num1"), MCAP)), (PROVISIONAL,),
-           ("Only companies with a full Prism score, compared over the last 30 days of the site's own daily Prism history. The Include provisional chip adds the provisional ones, badged.",
+           ("Only companies with a full Prism Fundamental score, compared over the last 30 days of the site's own daily Prism history. The Include provisional chip adds the provisional ones, badged.",
             "Listed when the rating moved up a band (Poor under 35, Weak 35 to 49, Average 50 to 64, Healthy 65 to 79, Strong 80 or more) or the score rose 8 points or more.",
             "Ranked by the size of the rise. A company with fewer than two days of history is left out; while the history is shorter than 30 days the card says how many days it covers."),
            False, None, ("provisional",), "p9 (Rating upgrades)", "advanced"),
-    Preset("psu-stocks", "PSU stocks", "ownership", "Public-sector companies with a Prism score of 55 or more, ranked by Prism score.", "blocked",
+    Preset("psu-stocks", "PSU stocks", "ownership", "Public-sector companies with a Prism Fundamental score of 55 or more, ranked by Prism Fundamental.", "blocked",
            blocked_reason="Needs a maintained list of public-sector companies; coming once that list is shown as a column.", spec="p14"),
 ]
 
@@ -479,7 +479,7 @@ R_FRESH = (("res_fresh2 = 1", "Results declared in the last 2 sessions, with num
            ("res_profit_yoy >= 20", "Profit growth against the same quarter last year 20% or more"), ("res_rank >= 4", "A Strong or Good result against its industry"))
 R_WEAK = (("q_profit_yoy <= -20", "Profit down 20% or more against the same quarter last year"), ("verdict_rank >= 1 and verdict_rank <= 2", "A Weak or Poor result against its industry"))
 SOUND_ADV = _m(rated=1, zmin=65)
-SOUND55 = _m(rated=1, zmin=55)        # task #659: "Prism 55 or more" on the results and institutions screens
+SOUND55 = _m(rated=1, zmin=55)        # task #659: "Prism Fundamental 55 or more" on the results and institutions screens
 C_VERDICT = Col("verdict", "Result", "verdict", "left")      # task #659: the Results page's verdict badge; sorts Strong to Poor (verdict_rank)
 C_SG = Col("q_sales_yoy", "Sales growth", "pct")
 C_PG = Col("q_profit_yoy", "Profit growth", "pct")
@@ -498,10 +498,10 @@ NEW_ADV: List[Preset] = [
     # task #659 (RULE-CHANGES 11): a turnaround starts from a weak patch: the Prism score a month ago under 55, higher now (40 or more), profit up 50% or more.
     # Fault 10 (17 Dec 2026: ABCAPITAL 52.4 to 52.4, GRINFRA 48.3 to 48.3 were listed): higher means up 1 point or more, not a change too small to show
     _new("turnarounds", "Turnarounds", "value-income", "advanced", (("q_profit_yoy >= 50", "Profit up 50% or more against the same quarter last year"),
-                                                                    ("prism_month_ago < 55", "Prism score under 55 a month ago"),
-                                                                    ("prism_month_rise >= 1", "Prism score up 1 point or more on a month ago"), MCAP1000),
+                                                                    ("prism_month_ago < 55", "Prism Fundamental score under 55 a month ago"),
+                                                                    ("prism_month_rise >= 1", "Prism Fundamental score up 1 point or more on a month ago"), MCAP1000),
          (("prism_st_score", "desc"), ("prism_final", "desc")), (C_PG, Col("prism_change", "Prism change", "num1"), C_SG), _m(rated=1, zmin=40)),
-    _new("rating-downgrades", "Rating downgrades", "safety", "advanced", ((f"prism_band_down = 1 or prism_change <= -{SHARP_FALL}", f"Prism score down a band, or score down {SHARP_FALL} points or more"), MCAP1000),
+    _new("rating-downgrades", "Rating downgrades", "safety", "advanced", ((f"prism_band_down = 1 or prism_change <= -{SHARP_FALL}", f"Prism Fundamental score down a band, or score down {SHARP_FALL} points or more"), MCAP1000),
          (("prism_change", "asc"), ("prism_final", "desc")), (C_PB, C_PBR, C_PBD, C_PCH), _m(rated=1)),
     _new("institutions-buying", "Institutions buying, sound rating", "ownership", "advanced", R_INST + (MCAP1000,), (("inst", "desc"), ("prism_final", "desc")),
          (Col("inst", "Institutions", "num2"), Col("own_fii_chg_1q", "Foreign inst.", "num2"), Col("own_dii_chg_1q", "Domestic inst.", "num2")), SOUND55),
@@ -575,7 +575,7 @@ PRESETS = PRESETS + SECTOR_ADV
 # that reads it (never zero, an old value or a guess). The rule labels name no score threshold (they can show in an empty list's closest misses).
 AR_GROUP = "combined"
 AR_ADDED = "2026-12-12"     # launch day: the NEW tag runs NEW_DAYS from it (presets/api.py), like every other new screen
-AR_COMMON = (("prism_ok_label = 1", "A Prism rating that is not Weak (Average, Healthy or Strong)"),
+AR_COMMON = (("prism_ok_label = 1", "A Prism Fundamental score that is not Weak (Average, Healthy or Strong)"),
              ("closes_n >= 252", "A full year of prices (252 daily closes or more)"),
              ("close_c >= 30", "Latest close Rs 30 or more"),
              ("tv20_cr >= 1.5", "Rs 1.5 Cr or more traded a day, on average over 20 sessions"),
@@ -601,7 +601,7 @@ COMBINED_ADV: List[Preset] = [
          ("ret_6m > 0", "A positive 6-month return"), ("pct_from_high <= 15", "Within 15% of its 52-week high"),
          ("st_up = 1 and lt_up = 1", "An uptrend on the short-term and the long-term view")), (("prism_fundamental", "desc"), ("ret_6m", "desc")), False),
     _ar("combined-low-risk-leaders",
-        (("prism_risk >= 70", "A sound Risk score"), ("prism_quality >= 60", "A sound Quality score"),
+        (("prism_risk >= 70", "A sound Safety index"), ("prism_quality >= 60", "A sound Quality score"),
          ("ar_debt_ok = 1", "Debt no larger than equity (not used for financial companies)"), AR_N500,
          ("sr_lead = 1", "Leads its industry peers (peer label Leader)"), ("adr20 <= adr20_median", "Calmer daily moves than most actively traded companies"),
          ("pct_from_high <= 10", "Close to its 52-week high")), AR_BY_6M, True),
