@@ -2,6 +2,7 @@
 // Task #621, pack 05 (What this number assumes): the short folding panel on Stress Lab (under the result), Profit and revenue forecasting and Reverse
 // valuation (with the result). Open by default and folds; its link scrolls to the tool's own Assumptions section and lights it; its figures are the
 // page's own; with the p1_assume switch off the pages are exactly as before; no row ever names a weight, a cut-off or a look-back.
+import { tagShows } from "../../components/NewTag";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -44,6 +45,7 @@ vi.mock("../../lib/api", async (orig) => ({
 }));
 import { OutlookPage } from "../../pages/Outlook";
 import { ReverseValuationPage } from "../../pages/ReverseValuation";
+const TITLE_RE = tagShows("assumptions") ? /^What this number assumesNew/ : /^What this number assumes(?!New)/;   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
 
 const scrolled: Element[] = [];
 beforeEach(() => {
