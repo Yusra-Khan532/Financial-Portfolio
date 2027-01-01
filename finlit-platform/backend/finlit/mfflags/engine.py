@@ -65,6 +65,9 @@ class Fund:
     benchmark: Optional[str] = None
     managers: List[str] = field(default_factory=list)
     etf_traded: Optional[float] = None                            # ₹ a day, 20-session average on NSE
+    etf_traded_date: Optional[date] = None                        # the last session that average covers
+    managers_date: Optional[date] = None                          # the date of the disclosure that names the managers
+    exit_date: Optional[date] = None                              # the date of the disclosure that gives the exit load
     isins: Tuple[str, ...] = ()
 
     @property
@@ -462,7 +465,7 @@ def cost_hits(U: Universe, f: Fund, cat_ter: Dict[str, List[float]], index_ter: 
                 lv = "amber"
         if lv:
             span = f" for up to {f.exit_days} days" if f.exit_days else ""
-            out.append(Hit("C6", lv, f.exit_pct, d, f"An exit load of {f.exit_pct:g}% applies{span}."))
+            out.append(Hit("C6", lv, f.exit_pct, f.exit_date.isoformat() if f.exit_date else d, f"An exit load of {f.exit_pct:g}% applies{span}."))
     if f.passive and f.ter_direct is not None and f.benchmark:
         peers = [t for k, t in index_ter.get(norm_bench(f.benchmark), []) if k != f.fkey]
         if len(peers) >= (T.get("COMMON", "param", "min_peers_median") or 3):
@@ -730,12 +733,13 @@ def other_hits(U: Universe, f: Fund) -> List[Hit]:
     T, cl, out = U.T, f.classes(), []
     ag = age_years(f, U.run)
     if ag is not None and ag < (T.get("G1", "watch", "age_below_years", cl) or 1):
-        out.append(Hit("G1", "watch", ag, f.launch.isoformat() if f.launch else None,
+        first = f.launch or (C.month_last(min(f.by_month)) if f.by_month else None)     # the date its age is counted from
+        out.append(Hit("G1", "watch", ag, first.isoformat() if first else None,
                        f"Less than 1 year of track record{': launched on ' + C.day_label(f.launch) if f.launch else ''}."))
     if f.etf_traded is not None and f.ckey in ETF_KEYS:
         lv = level_of(f.etf_traded, T, "I8", "traded_below", cl, below=True, levels=("red", "amber"))
         if lv:
-            out.append(Hit("I8", lv, f.etf_traded, None, f"It traded {C.inr_day(f.etf_traded)} a day on NSE on average over the last 20 sessions."))
+            out.append(Hit("I8", lv, f.etf_traded, f.etf_traded_date.isoformat() if f.etf_traded_date else None, f"It traded {C.inr_day(f.etf_traded)} a day on NSE on average over the last 20 sessions."))
     if (f.aclass in ("debt", "liquid") and not f.passive and f.ckey not in D12_SKIP and f.nav and f.prev_nav and f.prev_nav > 0
             and ag is not None and ag >= 1):
         fall = (1 - f.nav / f.prev_nav) * 100
@@ -745,7 +749,7 @@ def other_hits(U: Universe, f: Fund) -> List[Hit]:
                            f"Its NAV fell {fall:.2f}% in one day{', on ' + C.day_label(f.nav_date) if f.nav_date else ''}."))
     years = T.get("H11", "param", "years", [f.ckey, "solution" if f.ckey in SOLUTION_KEYS else ""])
     if years is not None and (f.ckey == "elss" or f.ckey in SOLUTION_KEYS):
-        out.append(Hit("H11", "watch", years, None, f"Money put in is locked in for {years:g} years from each purchase."))
+        out.append(Hit("H11", "watch", years, U.run.isoformat(), f"Money put in is locked in for {years:g} years from each purchase."))
     return out
 
 
@@ -758,7 +762,7 @@ def manager_hits(U: Universe, f: Fund, mgr: Dict[str, List[str]], p3: Dict[str, 
     n = len(runs)
     lv = level_of(n, T, "M3", "schemes_above", cl, below=False, levels=("red", "amber"))
     if lv:
-        out.append(Hit("M3", lv, n, None, f"Its lead fund manager, {f.managers[0]}, runs at least {n} schemes."))
+        out.append(Hit("M3", lv, n, f.managers_date.isoformat() if f.managers_date else U.run.isoformat(), f"Its lead fund manager, {f.managers[0]}, runs at least {n} schemes."))
     others = [p3.get(k) for k in runs if k != f.fkey]
     others = [x for x in others if x is not None]
     if len(others) >= (T.get("M5", "param", "min_others", cl) or 1):      # one other scheme is 0% or 100%: not a record
@@ -766,7 +770,7 @@ def manager_hits(U: Universe, f: Fund, mgr: Dict[str, List[str]], p3: Dict[str, 
         lv = level_of(share, T, "M5", "share_above", cl, below=False, levels=("red", "amber"))
         if lv:
             k = sum(1 for x in others if x < 25)
-            out.append(Hit("M5", lv, share, None, f"{k} of the {len(others)} other active schemes run by its lead manager are in the bottom quarter of their "
+            out.append(Hit("M5", lv, share, C.month_last(U.anchor).isoformat(), f"{k} of the {len(others)} other active schemes run by its lead manager are in the bottom quarter of their "
                                                   f"categories over 3 years."))
     return out
 
