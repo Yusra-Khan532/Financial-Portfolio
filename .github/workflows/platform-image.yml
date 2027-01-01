@@ -6,10 +6,12 @@ name: platform-image
 # (.dockerignore keeps any env file out), and the server needs no login to pull it.
 # 22 Dec 2026: published under a second name too, finlit-server, which holds only images from this change on. deploy.sh asks for that name first and for
 # finlit-app after it, so the old name can be retired without a deploy ever waiting for an image.
+# 1 Jan 2027: no path filter. It used to run only when finlit-platform/** changed, but the server deploys the newest green commit whatever it changed. On
+# 31 Dec 2026 a merge of the root CLAUDE.md alone had no image: the server waited its 20 minutes, built the image itself and the site hardly answered for
+# about half an hour. An image of unchanged code comes from the build cache. Checked by finlit-platform/backend/tests/test_ci_scope.py.
 on:
   push:
     branches: [main]
-    paths: ["finlit-platform/**", ".github/workflows/platform-image.yml"]
   workflow_dispatch:
 
 permissions:

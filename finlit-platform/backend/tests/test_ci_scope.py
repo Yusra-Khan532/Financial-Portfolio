@@ -81,6 +81,16 @@ def test_codeql_push_and_schedule_are_never_filtered():
 FILTERED = {"dependencies": "deps_python", "website-dependencies": "deps_website", "code": "bandit"}
 
 
+def test_every_commit_on_main_gets_a_server_image():
+    """The server deploys the newest green commit, whatever it changed, and builds the image itself on 2 GB when GitHub made none (31 Dec 2026: a
+    merge of the root CLAUDE.md alone, and the site hardly answered for about half an hour). So the image build is filtered by nothing."""
+    doc = _doc("platform-image.yml")
+    assert _on(doc)["push"] == {"branches": ["main"]}
+    for job in doc["jobs"].values():
+        assert "if" not in job
+        assert not any("if" in step for step in job["steps"])
+
+
 def test_security_has_no_workflow_level_path_filter():
     for event, spec in _on(_doc("platform-security.yml")).items():
         if isinstance(spec, dict):
