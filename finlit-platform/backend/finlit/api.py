@@ -110,6 +110,9 @@ LOGO_MANUAL_PATH = "/api/logos/admin/manual"
 MAX_LOGO_BODY = 192 * 1024   # logos.ManualLogoIn: a file of at most 128 KB, as base64 in JSON
 OFFLOAD_RESULTS_PREFIX = "/api/world/offload/results/"   # Global Desk Part 24: a runner's signed results (gzip JSON); the route checks the signature
 MAX_OFFLOAD_BODY = 8 * 1024 * 1024
+META_HOOK_PATH = "/api/webhooks/whatsapp"
+MAX_META_HOOK_BODY = 3 * 1024 * 1024
+MAX_META_HOOK_CALLS = 6000   # a minute, for each address
 CACHE_PRIVATE = "private, no-cache"  # the browser keeps a copy but asks (cheap 304) every time, so a new plan shows at once
 
 
@@ -135,7 +138,10 @@ class RateLimitMiddleware:
         ip = client_ip(scope, self.settings.client_ip_header)
         scope.setdefault("state", {})["client_ip"] = ip
         logo = scope["path"].startswith("/api/logos/")   # a search shows up to 40 logos at once; they get their own, larger budget
-        allowed, retry = await state.limiter.hit("logo" if logo else "api", ip, self.settings.rate_limit_per_minute * (4 if logo else 1), 60)
+        if scope["path"] == META_HOOK_PATH:   # task #958: Meta sends up to three events for each WhatsApp message, from a few addresses; a STOP among them must not wait
+            allowed, retry = await state.limiter.hit("metahook", ip, MAX_META_HOOK_CALLS, 60)
+        else:
+            allowed, retry = await state.limiter.hit("logo" if logo else "api", ip, self.settings.rate_limit_per_minute * (4 if logo else 1), 60)
         if not allowed:
             response = JSONResponse({"status": "rate_limited", "detail": "Too many requests. Please slow down."},
                                     status_code=429, headers={"Retry-After": str(retry), "Cache-Control": "no-store"})
@@ -162,6 +168,8 @@ class BodyLimitMiddleware:
             limit = MAX_LOGO_BODY   # an administrator's hand-set logo: a 128 KB image is about 175 KB as base64, over the 64 KB JSON cap
         elif scope["method"] == "POST" and scope.get("path", "").startswith(OFFLOAD_RESULTS_PREFIX) and headers.get(b"x-offload-signature"):
             limit = MAX_OFFLOAD_BODY   # Part 24: an offloaded run's results; the route refuses an unsigned or out-of-window post before reading it
+        elif scope["method"] == "POST" and scope.get("path", "") == META_HOOK_PATH and headers.get(b"x-hub-signature-256"):
+            limit = MAX_META_HOOK_BODY   # task #958: Meta can put up to 1,000 delivery events in one call; the route checks the signature
         too_big = JSONResponse({"status": "too_large", "detail": "Request is too large."}, status_code=413,
                                headers={"Cache-Control": "no-store"})
         if declared and declared.isdigit() and int(declared) > limit:
@@ -1419,6 +1427,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.myinvest.api", fromlist=["router"]).router)   # POST /api/me/all-investments: All my investments (task #137)
     app.include_router(__import__("finlit.portfolio_pages.api", fromlist=["router"]).router)   # /api/me/portfolio-pages/{page} and /api/me/whats-new: the four portfolio pages (task #929)
     app.include_router(__import__("finlit.alerts2.api", fromlist=["router"]).router)   # /api/alerts/v2/*: the new Alerts feature (task #958; switch alerts_v2)
+    app.include_router(__import__("finlit.alerts2.contacts", fromlist=["router"]).router)   # /api/alerts/v2/whatsapp* and /api/webhooks/whatsapp: WhatsApp through Meta (task #958)
     app.include_router(__import__("finlit.alerts2.admin", fromlist=["router"]).router)   # /api/admin/alerts2/*: the team's news review page, Community posts and settings (task #958)
     app.include_router(__import__("finlit.myreport.api", fromlist=["router"]).router)   # /api/me/report, /api/me/reports: My investments report (task #957; switch my_report)
     app.include_router(__import__("finlit.swot.api", fromlist=["router"]).router)   # /api/me/portfolio-summary: the AI portfolio summary (SWOT), task #551

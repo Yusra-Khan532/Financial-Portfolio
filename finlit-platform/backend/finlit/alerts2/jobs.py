@@ -3,6 +3,7 @@
   market    every 5 minutes in market hours: price, volume, circuit and 52-week alerts
   evening   after the day's figures are in, and again in the morning for what the night worked out: averages, RSI, results, scores, owners, funds
   news      every few minutes while there are new filings: company news for the review page, and what was approved to the members (news.py)
+  send      every minute while a message waits: the WhatsApp queue (deliver.py)
   hourly    every 10 minutes, 8 am to 10 pm: results dates and results, calls, corporate actions, shareholding, plans that end, the weekly and monthly messages
 
 Every run can be started twice, or stopped half way and started again: each alert is saved once (alert_events.dedupe_key). While the feature is open to
@@ -16,7 +17,7 @@ import time as clock
 from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Dict, List, Optional
 
-from . import auto, catalog, facts as figures, fire, news, options
+from . import auto, catalog, deliver, facts as figures, fire, news, options
 from .flag import MEMBER_SQL, anyone
 from .text import IST
 
@@ -146,6 +147,8 @@ async def hourly(store: Any, now: datetime) -> Dict[str, Any]:
 async def tidy(conn: Any, now: datetime) -> None:
     """Alerts the member removed are kept 30 days (Undo, and questions to the team), then go. What was sent stays in Sent alerts."""
     await conn.execute("DELETE FROM alert_rules WHERE deleted_at < $1", now - timedelta(days=KEEP_DELETED_DAYS))
+    # a number that was typed but never confirmed is not kept
+    await conn.execute("DELETE FROM whatsapp_contacts WHERE confirmed_at IS NULL AND agreed_at < $1", now - timedelta(days=1))
 
 
 # ------------------------------------------------------------------------------------------------------------------ is there anything to do (jobs/probes.py)
@@ -179,6 +182,8 @@ async def run(store: Any, settings: Any, what: str, days: int = 30, sample: bool
         from ..dhan import DhanClient
         async with DhanClient(settings, store.redis) as dc:
             out = await market(store, now, dc, teller(store, settings))
+    elif what == "send":
+        out = await deliver.run(store, settings.secret_key, now, None, teller(store, settings), max_minutes, ticking=True)
     else:
         out = await {"evening": evening, "hourly": hourly, "news": lambda s, t: news.run(s, t, max_minutes=max_minutes)}[what](store, now)
     print(json.dumps({"run": what, **out, "seconds": round(clock.perf_counter() - t0, 1)}, default=str))

@@ -392,6 +392,8 @@ async def change_settings(conn: Any, ctx: Ctx, fields: Dict[str, Any]) -> Dict[s
                 # a pause that is ended keeps its start until now, so the queue can tell a long pause from a short one (rules, section 5)
                 await conn.execute("UPDATE alert_settings SET paused_from = CASE WHEN $2::timestamptz IS NULL THEN paused_from ELSE now() END, "
                                    "paused_until = CASE WHEN $2::timestamptz IS NULL AND paused_until > now() THEN now() ELSE $2 END WHERE user_id = $1", ctx.user_id, end)
+        # messages that wait for the end of a pause or of the quiet hours are looked at again with the new times
+        await conn.execute("UPDATE alert_messages SET send_after = now() WHERE user_id = $1 AND status = 'held'", ctx.user_id)
         s = await conn.fetchrow("SELECT * FROM alert_settings WHERE user_id = $1", ctx.user_id)
     return settings_json(s, now_ist())
 

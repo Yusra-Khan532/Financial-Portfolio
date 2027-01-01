@@ -24,7 +24,7 @@ def _dates(v: Any) -> bool:
 
 _TEMPLATES = {n: n for n in (
     "finlit_code", "finlit_price_move", "finlit_price_moves_many", "finlit_ready_alert", "finlit_results_reminder", "finlit_concall_today", "finlit_results_out",
-    "finlit_shareholding", "finlit_company_news", "finlit_corporate_action", "finlit_weekly", "finlit_monthly", "finlit_plan_expiring", "finlit_limit")}
+    "finlit_shareholding", "finlit_company_news", "finlit_corporate_action", "finlit_weekly", "finlit_monthly", "finlit_plan_expiring", "finlit_limit", "finlit_held")}
 
 # name: (starting value, what it is, check)
 OPTIONS: Dict[str, Tuple[Any, str, Check]] = {

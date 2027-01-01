@@ -73,6 +73,8 @@ CREATE TABLE IF NOT EXISTS whatsapp_contacts (
     code_hash       text,
     code_expires_at timestamptz,
     code_tries      integer     NOT NULL DEFAULT 0,
+    meta_user       text,                                      -- Meta's own id of the person: a STOP can come without the number
+    changed_at      timestamptz,                               -- the last confirmation, STOP or START, by Meta's clock: an older event that comes late changes nothing
     told_at         timestamptz                                -- the last "This number only sends alerts" answer: at most once a day
 );
 -- one number belongs to one account; only a confirmed number holds it, so nobody can block a number by typing it
@@ -110,7 +112,8 @@ CREATE TABLE IF NOT EXISTS alert_messages (                    -- one WhatsApp m
     meta_id     text        UNIQUE,
     tries       integer     NOT NULL DEFAULT 0,
     counts      boolean     NOT NULL DEFAULT true,             -- false for the two plan alerts
-    send_after  timestamptz NOT NULL DEFAULT now(),
+    send_after  timestamptz NOT NULL DEFAULT now(),          -- the next time it is looked at
+    due_at      timestamptz NOT NULL DEFAULT now(),          -- when it was meant to go: more than a day later it is not sent
     created_at  timestamptz NOT NULL DEFAULT now(),
     sent_at     timestamptz,
     UNIQUE (user_id, group_key)

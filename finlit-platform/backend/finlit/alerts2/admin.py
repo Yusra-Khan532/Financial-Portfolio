@@ -19,7 +19,8 @@ from pydantic import BaseModel, Field
 
 from .. import jsonx
 from ..auth.routes import NO_STORE, Ctx, admin_ctx, audit, fail, ip_of
-from . import news, newskinds, options
+from . import meta, news, newskinds, options
+from . import service as svc
 
 router = APIRouter(prefix="/api/admin/alerts2")
 
@@ -71,7 +72,9 @@ async def get_settings(request: Request, ctx: Ctx = Depends(admin_ctx)):
         now = await options.read(conn)
         testers = await conn.fetch("SELECT u.id, u.email FROM alert_testers t JOIN users u ON u.id = t.user_id ORDER BY u.email")
         on = await conn.fetchval("SELECT coalesce((SELECT enabled FROM feature_flags WHERE name = 'alerts_v2'), false)")
-    return answer({"on": on, "settings": [{"name": k, "what": v[1], "value": now[k], "start": v[0]} for k, v in options.OPTIONS.items()], "testers": [{"id": str(t["id"]), "email": t["email"]} for t in testers]})
+        wa = {"ready": meta.sender() is not None, "numbers": await conn.fetchval("SELECT count(*) FROM whatsapp_contacts WHERE confirmed_at IS NOT NULL AND stopped_at IS NULL"),
+              "month": await conn.fetchval("SELECT count(*) FROM alert_messages WHERE sent_at >= $1", svc.month_start(svc.now_ist()))}
+    return answer({"on": on, "whatsapp": {**wa, "cost": round(wa["month"] * now["whatsapp_message_cost"], 2) or None}, "settings": [{"name": k, "what": v[1], "value": now[k], "start": v[0]} for k, v in options.OPTIONS.items()], "testers": [{"id": str(t["id"]), "email": t["email"]} for t in testers]})
 
 
 @router.put("/settings/{name}")

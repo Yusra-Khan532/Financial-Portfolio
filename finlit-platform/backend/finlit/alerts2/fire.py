@@ -94,12 +94,12 @@ async def _queue(conn: Any, events: Sequence[Tuple[int, Event]], now: datetime, 
             if first and first["status"] == "waiting" and first["send_after"] > now:
                 mid = first["id"]
             elif first:
-                mid = await conn.fetchval("INSERT INTO alert_messages (user_id, group_key, template, send_after, created_at) VALUES ($1, $2, '', $3, $4) ON CONFLICT (user_id, group_key) DO UPDATE SET "
+                mid = await conn.fetchval("INSERT INTO alert_messages (user_id, group_key, template, send_after, due_at, created_at) VALUES ($1, $2, '', $3, $3, $4) ON CONFLICT (user_id, group_key) DO UPDATE SET "
                                           "template = alert_messages.template RETURNING id", user, key + ":2", closing(now, opts), now)
             key += ":1"
         if mid is None:
             at = max(now, items[0][1].send_at or now + (timedelta(0) if one else timedelta(minutes=opts["group_wait_min"])))
-            mid = await conn.fetchval("INSERT INTO alert_messages (user_id, group_key, template, counts, send_after, created_at) VALUES ($1, $2, '', $3, $4, $5) RETURNING id",
+            mid = await conn.fetchval("INSERT INTO alert_messages (user_id, group_key, template, counts, send_after, due_at, created_at) VALUES ($1, $2, '', $3, $4, $4, $5) RETURNING id",
                                       user, key, items[0][1].counts, at, now)
         await conn.executemany("INSERT INTO alert_message_events (message_id, event_id) VALUES ($1, $2) ON CONFLICT DO NOTHING", [(mid, i) for i, _ in items])
 
