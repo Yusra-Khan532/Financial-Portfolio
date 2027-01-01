@@ -1,3 +1,4 @@
+import { PlanLock } from "../components/PlanLock";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
@@ -6,7 +7,6 @@ import type { PhLink } from "../lib/pageHeader";
 import { Icon } from "../lib/icons";
 import { prefetchMarkets, useGold } from "../lib/premium";
 import { useDocTitle } from "../lib/title";
-import { useUI } from "../lib/ui";
 import type { ReactNode } from "react";
 import { PRISM_NOTE, PRISM_PARTS } from "../stock/prismWords";
 import "../styles/prism-compare.css";
@@ -42,13 +42,9 @@ function PrismHubCard() {
 
 /** Locked view for people not on Gold: what the dashboard holds and one clear way to unlock it. */
 export function GoldLock({ title }: { title: string }) {
-  const { upgrade } = useUI();
   return (
     <div className="wrap" style={{ padding: "56px 0" }}>
-      <div className="pm-lock"><span className="tier gold"><Icon name="lock" />Gold plan</span><h2>{title}</h2>
-        <p>This dashboard is part of the Gold plan. Gold members get the full research tools, live market events and the complete financials of every company.</p>
-        <button className="btn primary" onClick={() => upgrade("gold", `${title} is part of Gold.`)}>Unlock with Gold <Icon name="arrow" /></button>
-        <p style={{ marginTop: 14 }}><Link to="/plans">Compare plans</Link></p></div>
+      <div className="pl-one"><PlanLock tier="gold" title={title} points={["The full research tools", "Live market events", "The complete financials of every company"]} /></div>
     </div>
   );
 }

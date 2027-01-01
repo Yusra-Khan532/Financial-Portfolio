@@ -47,7 +47,7 @@ describe("the plan gate is as before", () => {
     expect(screen.getByRole("heading", { name: "Profit and revenue forecasting" })).toBeTruthy();
     for (const p of ["Revenue and net profit estimates for the next 1, 3 or 5 years, drawn after the reported years", "Every input shown with its figure, and the reason for any blank",
       "Use our model, or set your own expected growth rate for each input", "Statistical models tested on past results, each estimate with a range, yearly or quarterly"]) expect(screen.getByText(p)).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Unlock with Platinum/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Tell me when Platinum opens/ })).toBeTruthy();
     expect(st.asked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
     expect(st.olAsked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
     expect(document.querySelector(".gate.is-locked")).toBeTruthy();
@@ -55,7 +55,7 @@ describe("the plan gate is as before", () => {
   });
   it("a Gold member (not Platinum) sees the Platinum lock and asks the server for nothing (the server answers forecasting to Platinum only)", () => {
     st.gold = false; st.goldOnly = true; open();
-    expect(screen.getByRole("button", { name: /Unlock with Platinum/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Tell me when Platinum opens/ })).toBeTruthy();
     expect(st.asked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
     expect(st.olAsked.every((a) => (a as { enabled: boolean }).enabled === false)).toBe(true);
     st.goldOnly = false;

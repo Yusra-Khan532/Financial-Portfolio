@@ -2,6 +2,7 @@
 // screens, then "Your rules" (funnel, size, the one Sector filter, index, FinLit rating, rule cards, + Add a rule, Type rules) beside the results (count,
 // Save screen, Download, the active rules, search, the standard columns (the company and its market cap; Gold also the two technical views, tasks #145 and #141) plus a "Your rules" band, the pager). A click on a row opens the chart panel
 // with the company's figures, your rules first.
+import { unlockPaid } from "../components/PlanLock";
 import { useHeadWide } from "../components/HeadFigures";
 import { screenerFigures, useHeadline } from "../lib/headFigures";
 import { HScroll } from "../components/HScroll";
@@ -635,7 +636,7 @@ export function ScreenerPro() {
                   {(shown.includes("beneish_m") || shown.includes("altman_z")) && <ChecksFoot />}
                   {res.data.capped ? (
                     <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.data.limit} of {nf(total, 0)} matches.</b> Every paid plan shows every match and opens more filters.</span>
-                      <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match and use every filter on a paid plan.")}>Unlock with a paid plan</button></div>
+                      <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match and use every filter on a paid plan.")}>{unlockPaid()}</button></div>
                   ) : total > PAGE && (
                     <div className="pm-pager ssw-pager"><span>Showing {nf(page * PAGE + 1, 0)}–{nf(Math.min(total, page * PAGE + PAGE), 0)} of {nf(total, 0)}</span><button className="btn" disabled={page === 0} onClick={() => setPage(page - 1)}>‹ Previous</button><button className="btn" disabled={(page + 1) * PAGE >= total} onClick={() => setPage(page + 1)}>Next {PAGE} ›</button></div>)}
                   {webgl && cloud && <div className="scr-3d">

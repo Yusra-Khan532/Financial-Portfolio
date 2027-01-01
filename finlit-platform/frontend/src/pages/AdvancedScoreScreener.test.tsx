@@ -301,7 +301,7 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
     expect(screen.queryByRole("table", { name: /matching the filters/ })).toBeNull();
   };
   for (const plan of ["basic", "silver"] as const) {
-    it(`${plan}: explanation, a labelled static example, the benefits and an Unlock with Gold button; no request, no real value`, () => {
+    it(`${plan}: explanation, a labelled static example, the benefits and an Tell me when Gold opens button; no request, no real value`, () => {
       st.plan = plan; open();
       nothing();
       // task #542 item 18: the screener family's header, as on the Gold view (it was a page header saying "Screen every company with FinLit Prism.")
@@ -311,7 +311,7 @@ describe("Advanced stock screener: every plan below Gold gets the upgrade page",
       expect(screen.getByText(/Sample companies and figures, only to show the layout/)).toBeTruthy();
       expect(screen.getByRole("table", { hidden: true, name: /Example of the advanced stock screener/ }).textContent).toMatch(/Example Company A/);
       expect(screen.getAllByText(/Four financial-health parts, each 0 to 100/).length).toBeGreaterThan(0);
-      fireEvent.click(screen.getAllByRole("button", { name: /Unlock with Gold/ })[0]);
+      fireEvent.click(screen.getAllByRole("button", { name: /Tell me when Gold opens/ })[0]);
       expect(st.upgrade).toHaveBeenCalledWith("gold", expect.any(String));
       expect(document.body.textContent?.toLowerCase()).not.toMatch(forbidden);
       expect(screen.queryByRole("link", { name: "Basic stock screener" })).toBeNull();   // task #283: retired, and no sentence compares the two

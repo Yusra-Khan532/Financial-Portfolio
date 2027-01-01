@@ -173,7 +173,7 @@ describe("Prism page", () => {
     state.gold = false;
     const html = page("/prism/TCS"), t = text(html);
     expect(t).toContain("FinLit Prism is part of Gold");
-    expect(t).toContain("Unlock with Gold");
+    expect(t).toContain("Tell me when Gold opens");
     expect(t).toContain("a fictional company, not TCS");
     expect(t).not.toMatch(/\b(buy|sell|avoid)\b/i);
   });

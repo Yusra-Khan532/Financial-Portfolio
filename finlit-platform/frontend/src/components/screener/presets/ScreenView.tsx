@@ -6,6 +6,7 @@
 // Task #555 (advanced-screener v6): the table has two heading rows (groups without dates, each with an (i); the column names), "Prism Fundamental" built
 // from its 4 pillars, a line where each group starts, trends as labels only (TrendChip), no "in brief" strip (Include provisional joins the toolbar) and a
 // Columns panel of single columns (ColumnsPanel, lib/screenCols) with three new ones: Prism change, Sector and Also on.
+import { PlanLock } from "../../PlanLock";
 import { capBucket } from "../../../lib/capBuckets";
 import { titleOf, subOf, codeNote, exchangeTag, isBseCode } from "../../../lib/companyLabel";
 import { Fragment, cloneElement, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
@@ -797,8 +798,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   if (preset && blocked) return (
     <Frame route={route} name={preset.name} cardText={preset.cardText}><div className="psx-state"><h2>Coming soon</h2><p>{preset.blockedReason || "Coming soon: this screen needs data we do not hold yet."}</p></div><Disclaimer /></Frame>);
   if (lockedList || (err instanceof ApiError && err.status === 403)) return (
-    <Frame route={route} name={name} cardText={preset?.cardText}><div className="psx-state psx-lock"><h2><Icon name="lock" /> This screen is part of {planLabel}</h2><p>{preset?.cardText ?? "Prebuilt screens narrow the whole market with ready-made rules."} Upgrade to see which companies pass.</p>
-      <button type="button" className="btn primary" onClick={() => upgrade(plan, `Prebuilt screens on this page are part of ${partOf(plan)}.`)}>Unlock with {planLabel} <Icon name="arrow" /></button></div><Disclaimer /></Frame>);
+    <Frame route={route} name={name} cardText={preset?.cardText}><div className="pl-one"><PlanLock tier={plan} title={`This screen is part of ${planLabel}`} why={`Prebuilt screens on this page are part of ${partOf(plan)}.`}>{preset?.cardText ?? "Prebuilt screens narrow the whole market with ready-made rules."} The list of companies that pass is part of the plan.</PlanLock></div><Disclaimer /></Frame>);
   if (err instanceof ApiError && err.status === 404 && err.body.status === "no_history") return (
     <Frame route={route} name={name} cardText={preset?.cardText}>
       <div className="psx-state" role="status"><h2>{asOn ? "Nothing is stored for that day" : gainers ? "No company has joined a list yet" : "No list is stored yet"}</h2>

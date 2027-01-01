@@ -1,5 +1,6 @@
 // Optional blocks of the earlier dashboard, kept for Customise (off in the default layout): quarter results, watchlist movers, second look, bands, DCF scenarios and Gold & silver.
 // "Gold & silver today" shows MCX futures prices that come through Dhan, whose terms do not allow showing them on the site: it stays off until a licensed source is connected.
+import { PlanLock } from "../PlanLock";
 import { PRISM_BANDS, PRISM_BAND_WORD, prismBandOf, rowScore, rowView, usePlanModel, type PrismBand } from "../../lib/planScore";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
@@ -7,7 +8,7 @@ import { titleOf, subOf, codeNote } from "../../lib/companyLabel";
 import { apiGet, type ApiError, type Financials } from "../../lib/api";
 import type { DcfInputs } from "../../lib/dcf";
 import { direction, inr, istTime, signedPct, useCommodities } from "../../lib/commodities";
-import { TIER, useUI, type Plan } from "../../lib/ui";
+import { type Plan } from "../../lib/ui";
 import { type Row } from "../../lib/screener";
 import { DEMO } from "../../lib/demo";
 import { Icon } from "../../lib/icons";
@@ -104,8 +105,7 @@ export function Buckets({ items }: { items: Row[] }) {
   );
 }
 export function Locked({ tier, label }: { tier: Plan; label: string }) {
-  const { upgrade } = useUI();
-  return <div className="dw-lock"><span className="dw-ei"><Icon name="lock" /></span><b>{label}</b><p>Part of the {TIER[tier].n} plan.</p><button className="btn" onClick={() => upgrade(tier, `${label} is part of ${TIER[tier].n}.`)}>Unlock with {TIER[tier].n}</button></div>;
+  return <div className="pl-one pl-small"><PlanLock tier={tier} title={label} level={3} /></div>;
 }
 export function CommoditiesW() {
   const q = useCommodities();

@@ -554,3 +554,6 @@
   .msr *, .msr *::before, .msr *::after { transition: none !important; animation: none !important; }
   .msr .msr-draw { stroke-dashoffset: 0; }
 }
+/* task #660 (27 Dec 2026, B2): the site's one lock card keeps its own spacing inside the report, whose reset takes every margin away */
+:root main .msr .pl-one .lock-card .lk-ic { margin: 0 auto 12px; } :root main .msr .pl-one .lock-card h4 { margin: 8px 0 6px; font-family: var(--serif); font-weight: var(--ui-fw-medium); }
+:root main .msr .pl-one .lock-card p { margin: 0 0 14px; } :root main .msr .pl-one .lock-card ul { margin: 0 0 18px; } :root main .msr .pl-one .lock-card .btn { font-weight: 600; }
