@@ -57,7 +57,9 @@ function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if
 var CROWN=namedIcon('crown','lp-crown flic-inline',16,'FinLit\u2019s own model');
 var EX={a:1,t:0,open:R926};   /* task #926: on phones the approved page starts with the area's first tool open */
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
-var REC={'Advanced stock screener':[0,6],'Company report':[6,9.7],'FinLit Prism':[9.8,17.7],'Sector Pulse':[17.8,24],'Sector Rotation':[24,28.9],'Mutual Fund Score':[29,36.7]};
+/* 1 Jan 2027: the owner's new tour (50 s, both themes the same to the frame). Its sections start at 4, 12, 20, 25, 30, 36 and 41 s; FinLit Prism is the
+   Prism card inside the company report's section. A part plays from 0.9 s after its start, past the change of page, and ends before the next one. */
+var REC={'Advanced stock screener':[12,19.9],'Company report':[4,10.9],'FinLit Prism':[5.6,10.9],'Sector Pulse':[20,24.9],'Sector Rotation':[25,29.2],'Mutual Fund Score':[40.3,43.9]};
 var CLIP=CLIPS;function recSlug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function lightPage(){return document.documentElement.getAttribute('data-theme')!=='dark'}
 function tourOf(){return R926&&lightPage()?{src:'/landing/finlit-tour-dark-720p.mp4'+MEDIA_V,p:'/landing/finlit-tour-dark-poster.webp'}:{src:TOUR,p:R926?'/landing/finlit-tour-light-poster.webp':G+'tour-poster.jpg'}}
@@ -302,7 +304,7 @@ on(document,'click',function(e){var t=e.target.closest&&e.target.closest('[data-
 })();
 /* product tour in the hero, and a recording behind the i button of every tool */
 (function(){
-var CH=[['Screener',0],['Company report',6],['FinLit Prism',9.8],['Sector Pulse',17.8],['Sector Rotation',24],['Mutual Fund Score',29],['Portfolio',36.8]];   /* task #411: the hero has no chapter buttons now (no figcaption), so these draw only if a holder comes back */
+var CH=[['Search',0],['Company report',4],['Screener',12],['Sector Pulse',20],['Sector Rotation',25],['Discover',30],['Portfolio',36],['Mutual Fund Score',41]];   /* task #411: the hero has no chapter buttons now (no figcaption), so these draw only if a holder comes back */
 var fig=document.getElementById('lp-vid'),v=fig&&fig.querySelector('video'),cc=fig&&fig.querySelector('.lp-vid-c');
 if(v&&cc){cc.innerHTML=CH.map(function(c,i){return '<button type="button" data-ch="'+i+'">'+esc(c[0])+'</button>'}).join('');
  var bs=cc.querySelectorAll('button');function mark(){var t=v.currentTime,k=0;CH.forEach(function(c,i){if(t>=c[1])k=i});[].forEach.call(bs,function(b,i){b.setAttribute('aria-pressed',i===k)})}
@@ -359,8 +361,8 @@ function vmClose(quiet){if(!vm)return;if(vmV)vmV.pause();if(vm.parentNode)vm.par
 var dlg=document.createElement('div');dlg.className='lp-rec';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Recording from the live site');
 dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="'+START.to+'">'+START.label+' →</a><span></span></footer></div>';
 document.body.appendChild(dlg);added.push(dlg);var rv=null,last=null;
-/* the window below now plays only the product tour (the phone's "Watch FinLit in 40 seconds"); a tool's video opens the player above (task #553) */
-function openTour(){if(R926){var tr=tourOf();vmShow('FinLit in 40 seconds',{src:tr.src,p:tr.p,s:0,e:null},'Product tour · About 45 seconds','Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.',START.to,START.label+' →');return}popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 40 seconds';dlg.querySelector('.lp-rec-l').textContent='Screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio.';
+/* the window below now plays only the product tour (the phone's "Watch FinLit in 50 seconds"); a tool's video opens the player above (task #553) */
+function openTour(){if(R926){var tr=tourOf();vmShow('FinLit in 50 seconds',{src:tr.src,p:tr.p,s:0,e:null},'Product tour · About 50 seconds','Company report, FinLit Prism, advanced stock screener, sector pages, Discover, equity portfolio and Mutual Fund Score.',START.to,START.label+' →');return}popHide();last=document.activeElement;dlg.querySelector('h3').textContent='FinLit in 50 seconds';dlg.querySelector('.lp-rec-l').textContent='Company report, FinLit Prism, advanced stock screener, sector pages, Discover, equity portfolio and Mutual Fund Score.';
  var box=dlg.querySelector('.lp-rec-v');box.classList.remove('zoom');box.style.backgroundImage='url("'+G+'tour-poster.jpg")';box.innerHTML='<video src="'+TOUR+'" poster="'+G+'tour-poster.jpg" muted playsinline controls preload="auto" aria-label="A tour of FinLit"></video>';rv=box.querySelector('video');var p=rv.play();if(p&&p.catch)p.catch(function(){});
  dlg.querySelector('footer span').textContent='Screen recording from the live site.';var a=dlg.querySelector('footer a');a.href=START.to;a.textContent=START.label+' →';fsBtn();dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus()}
 function fsBtn(){var f=dlg.querySelector('.lp-rec-fs');if(f)f.hidden=!(rv&&(rv.requestFullscreen||rv.webkitEnterFullscreen))}

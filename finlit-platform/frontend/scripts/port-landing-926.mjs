@@ -192,6 +192,9 @@ export function portPage(src) {
   // the site's own media and addresses
   p = put(p, /<video ([^>]*?)class="lp-tour"[^>]*>/g, (_m, a) => `<video ${a}class="lp-tour" data-dark="/landing/finlit-tour-dark-720p.mp4{{V}}" data-dark-poster="/landing/finlit-tour-dark-poster.webp" data-light="/landing/finlit-tour-light-720p.mp4{{V}}" data-light-poster="/landing/finlit-tour-light-poster.webp" height="720" loop="" muted="" playsinline="" poster="{{TOUR_POSTER}}" preload="none" src="{{TOUR_SRC}}" width="1280">`, 1);
   p = put(p, `<a class="btn lg hh-go" href="${SITE}/login?mode=signup">Start free `, '<a class="btn lg hh-go" data-start="" href="/login?mode=signup"><span>Start free</span> ', 1);   // Landing926.tsx sends a member to the Dashboard
+  // the owner's new tour of 1 Jan 2027: 50 seconds, and what it shows, in its order
+  p = put(p, "Product tour · 40 sec", "Product tour · 50 sec", 1); p = put(p, "Watch FinLit in 40 seconds", "Watch FinLit in 50 seconds", 1);
+  p = put(p, "A tour of FinLit: screener, company report, FinLit Prism, sector pages, Mutual Fund Score and portfolio", "A tour of FinLit: company report, FinLit Prism, advanced stock screener, sector pages, Discover, equity portfolio and Mutual Fund Score", 1);
   p = put(p, '<button type="button" class="lp-vc-f"', '<button type="button" class="lp-vc-f" data-tour="1"', 1);   // opens the video window, as the pack's live.js does
   p = put(p, ' aria-label="Scroll down to the platform"', "", 1);   // its own words name it (WCAG 2.5.3)
   p = p.split(`href="${SITE}/`).join('href="/');
