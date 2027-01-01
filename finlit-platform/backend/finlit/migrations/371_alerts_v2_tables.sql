@@ -125,6 +125,23 @@ CREATE TABLE IF NOT EXISTS alert_message_events (
 );
 CREATE INDEX IF NOT EXISTS alert_message_events_event ON alert_message_events (event_id);
 
+CREATE TABLE IF NOT EXISTS alert_weekly (                      -- what waits for the weekly message: alerts set to "Once a week", and late shareholding filings
+    id         bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id    uuid        NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    rule_id    bigint      REFERENCES alert_rules(id) ON DELETE CASCADE,
+    alert      text        NOT NULL,
+    kind       text,
+    code       text,
+    line       text        NOT NULL,                           -- "Deccan Midcap Fund: NAV down 3.4% in a week"
+    channel    text        NOT NULL CHECK (channel IN ('whatsapp', 'dashboard')),
+    dedupe_key text        NOT NULL,
+    event_id   bigint      REFERENCES alert_events(id) ON DELETE SET NULL,  -- the weekly message it went into
+    sent_at    timestamptz,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (user_id, dedupe_key)
+);
+CREATE INDEX IF NOT EXISTS alert_weekly_waiting ON alert_weekly (user_id) WHERE sent_at IS NULL;
+
 CREATE TABLE IF NOT EXISTS company_news (                      -- one row for one piece of news, however many exchanges carry it
     id           bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     symbol       text        NOT NULL,
@@ -169,7 +186,7 @@ DO $$
 BEGIN
     IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'finlit_api') THEN
         GRANT SELECT, INSERT, UPDATE, DELETE ON alert_rules, alert_rule_state, alert_automatic, alert_settings, whatsapp_contacts, alert_events, alert_messages,
-            alert_message_events, company_news, community_posts, alert_options TO finlit_api;
+            alert_message_events, alert_weekly, company_news, community_posts, alert_options TO finlit_api;
         GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO finlit_api;
     END IF;
 END $$;
