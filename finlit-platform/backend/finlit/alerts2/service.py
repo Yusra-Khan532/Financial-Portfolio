@@ -5,10 +5,12 @@ cannot be added twice and the plan's limit cannot be passed.
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, timedelta
+import re
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Any, Dict, List, Optional, Tuple
 
+from ..alertapi import previewing
 from ..alertengine import ALERT_LIMITS
 from ..auth.entitlements import has, part_of, plan_key, sees_all, tier_of
 from ..auth.routes import Ctx, fail
@@ -127,7 +129,15 @@ def settings_json(s: Any, now: datetime) -> Dict[str, Any]:
             "weekly_at": s["weekly_at"] if s else "sat_0900", "paused_until": paused_until(s, now)}
 
 
-UNREAD_SQL = ("SELECT count(*) FROM alert_events e LEFT JOIN notifications n ON n.id = e.notification_id WHERE e.user_id = $1 AND e.read_at IS NULL AND n.read_at IS NULL")
+UNREAD_SQL = """
+SELECT (SELECT count(*) FROM alert_events e LEFT JOIN notifications n ON n.id = e.notification_id WHERE e.user_id = $1 AND e.read_at IS NULL AND n.read_at IS NULL)
+     + (SELECT count(*) FROM notifications n WHERE n.user_id = $1 AND n.read_at IS NULL AND (NOT $2 OR n.kind <> 'system') AND NOT EXISTS (SELECT 1 FROM alert_events e WHERE e.notification_id = n.id))
+"""
+
+
+async def unread_count(conn: Any, ctx: Ctx) -> int:
+    """What the bell counts: the new alerts, and the other notices (today's alerts, saved screens, the account's notices)."""
+    return int(await conn.fetchval(UNREAD_SQL, ctx.user_id, previewing(ctx)))
 
 
 async def page(conn: Any, redis: Any, ctx: Ctx) -> Dict[str, Any]:
@@ -150,7 +160,7 @@ async def page(conn: Any, redis: Any, ctx: Ctx) -> Dict[str, Any]:
             "old": [{**alert_json(r), "name": (old_names.get(("stock", r["symbol"])) or {}).get("name") or r["symbol"] or None} for r in old],
             "automatic": list(autos.values()),
             "closed": {i: closed_text(i) for i in (*catalog.READY, *catalog.PERSONAL) if not plan_open(ctx, i)},
-            "unread": int(await conn.fetchval(UNREAD_SQL, ctx.user_id))}
+            "unread": await unread_count(conn, ctx)}
 
 
 # ------------------------------------------------------------------------------------------------------------------ alerts the member adds
@@ -394,12 +404,20 @@ async def joined(conn: Any, ctx: Ctx) -> None:
 # ------------------------------------------------------------------------------------------------------------------ Sent alerts
 
 SENT_SQL = """
-SELECT e.*, (e.read_at IS NOT NULL OR n.read_at IS NOT NULL) AS seen, m.status AS wa, m.reason AS wa_reason
-FROM alert_events e LEFT JOIN notifications n ON n.id = e.notification_id
-LEFT JOIN LATERAL (SELECT x.status, x.reason FROM alert_message_events l JOIN alert_messages x ON x.id = l.message_id WHERE l.event_id = e.id ORDER BY x.id DESC LIMIT 1) m ON true
-WHERE e.user_id = $1 AND ($2::bigint IS NULL OR e.id < $2) AND (NOT $3 OR (e.read_at IS NULL AND n.read_at IS NULL)) AND ($5::bigint IS NULL OR e.id = $5)
-ORDER BY e.id DESC LIMIT $4
+SELECT * FROM (
+  SELECT 'e' AS src, e.id, e.alert, e.kind, e.code, e.title, e.body, e.link, e.facts, e.channel, e.created_at, (e.read_at IS NOT NULL OR n.read_at IS NOT NULL) AS seen,
+         e.rule_id, CASE WHEN r.deleted_at IS NOT NULL THEN 'deleted' ELSE r.status END AS rule_status, m.status AS wa, m.reason AS wa_reason
+  FROM alert_events e LEFT JOIN notifications n ON n.id = e.notification_id LEFT JOIN alert_rules r ON r.id = e.rule_id
+  LEFT JOIN LATERAL (SELECT x.status, x.reason FROM alert_message_events l JOIN alert_messages x ON x.id = l.message_id WHERE l.event_id = e.id ORDER BY x.id DESC LIMIT 1) m ON true
+  WHERE e.user_id = $1
+  UNION ALL
+  SELECT 'n', n.id, NULL, NULL, n.symbol, n.title, n.body, n.link, '{}'::jsonb, 'dashboard', n.created_at, n.read_at IS NOT NULL, NULL, NULL, NULL, NULL
+  FROM notifications n WHERE n.user_id = $1 AND (NOT $6 OR n.kind <> 'system') AND NOT EXISTS (SELECT 1 FROM alert_events e WHERE e.notification_id = n.id)
+) x
+WHERE ($2::timestamptz IS NULL OR (created_at, src, id) < ($2, $3::text, $4::bigint)) AND (NOT $5 OR NOT seen) AND ($8::text IS NULL OR src || '_' || id = $8)
+ORDER BY created_at DESC, src DESC, id DESC LIMIT $7
 """
+SENT_ID = re.compile(r"([en])_(\d{1,18})", re.ASCII)
 
 
 def place(r: Any) -> Dict[str, Any]:
@@ -418,24 +436,38 @@ def place(r: Any) -> Dict[str, Any]:
 
 def event_json(r: Any) -> Dict[str, Any]:
     f = json.loads(r["facts"]) if isinstance(r["facts"], str) else (r["facts"] or {})
-    return {"id": r["id"], "alert": r["alert"], "kind": r["kind"], "code": r["code"], "title": r["title"], "body": r["body"], "link": r["link"], "lines": f.get("lines") or [],
+    return {"id": f"{r['src']}_{r['id']}", "alert": r["alert"], "kind": r["kind"], "code": r["code"], "title": r["title"], "body": r["body"], "link": r["link"], "lines": f.get("lines") or [],
+            "rule": {"id": f"r_{r['rule_id']}", "status": r["rule_status"]} if r["rule_id"] else None,
             "place": place(r), "read": r["seen"], "created_at": r["created_at"].isoformat()}
 
 
-async def sent(conn: Any, ctx: Ctx, unread: bool, cursor: Optional[int], one: Optional[int] = None) -> Dict[str, Any]:
-    rows = await conn.fetch(SENT_SQL, ctx.user_id, cursor, unread, SENT_PAGE + 1, one)
-    shown = rows[:SENT_PAGE]
-    return {"sent": [event_json(r) for r in shown], "next": shown[-1]["id"] if len(rows) > SENT_PAGE else None, "unread": int(await conn.fetchval(UNREAD_SQL, ctx.user_id))}
+def _cursor(raw: Optional[str]) -> Tuple[Optional[datetime], Optional[str], Optional[int]]:
+    """Where the last page ended: <microseconds>.<e or n>_<number>. Anything else starts again from the top."""
+    at, _, last = (raw or "").partition(".")
+    m = SENT_ID.fullmatch(last)
+    if not m or not (at.isascii() and at.isdigit() and len(at) < 18):
+        return None, None, None
+    return datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(microseconds=int(at)), m[1], int(m[2])
 
 
-async def read(conn: Any, ctx: Ctx, ids: Optional[List[int]]) -> int:
-    """Marks the alerts read here and in the bell, which shows the same ones."""
+async def sent(conn: Any, ctx: Ctx, unread: bool, cursor: Optional[str], one: Optional[str] = None) -> Dict[str, Any]:
+    """Every alert sent, and every other notice of the bell, newest first."""
+    rows = await conn.fetch(SENT_SQL, ctx.user_id, *_cursor(cursor), unread, previewing(ctx), SENT_PAGE + 1, one)
+    shown, last = rows[:SENT_PAGE], rows[min(len(rows), SENT_PAGE) - 1] if rows else None
+    more = f"{(last['created_at'] - datetime(1970, 1, 1, tzinfo=timezone.utc)) // timedelta(microseconds=1)}.{last['src']}_{last['id']}" if len(rows) > SENT_PAGE else None
+    return {"sent": [event_json(r) for r in shown], "next": more, "unread": await unread_count(conn, ctx)}
+
+
+async def read(conn: Any, ctx: Ctx, ids: Optional[List[str]]) -> int:
+    """Marks the alerts read here and in the bell, which shows the same ones. None: all of them."""
+    got = [m for m in (SENT_ID.fullmatch(i) for i in ids or []) if m]
+    events, notices = [int(m[2]) for m in got if m[1] == "e"], [int(m[2]) for m in got if m[1] == "n"]
     async with conn.transaction():
-        rows = await conn.fetch("UPDATE alert_events SET read_at = now() WHERE user_id = $1 AND read_at IS NULL AND ($2::bigint[] IS NULL OR id = ANY($2)) RETURNING notification_id", ctx.user_id, ids)
-        got = [r["notification_id"] for r in rows if r["notification_id"]]
-        if got:
-            await conn.execute("UPDATE notifications SET read_at = now() WHERE user_id = $1 AND id = ANY($2::bigint[]) AND read_at IS NULL", ctx.user_id, got)
-    return int(await conn.fetchval(UNREAD_SQL, ctx.user_id))
+        rows = await conn.fetch("UPDATE alert_events SET read_at = now() WHERE user_id = $1 AND read_at IS NULL AND ($2 OR id = ANY($3::bigint[])) RETURNING notification_id", ctx.user_id, ids is None, events)
+        notices += [r["notification_id"] for r in rows if r["notification_id"]]
+        await conn.execute("UPDATE notifications SET read_at = now() WHERE user_id = $1 AND (NOT $4 OR kind <> 'system') AND ($2 OR id = ANY($3::bigint[])) AND read_at IS NULL",
+                           ctx.user_id, ids is None, notices, previewing(ctx))
+    return await unread_count(conn, ctx)
 
 
 def member_tier(plan: Optional[str], until: Optional[datetime], role: Optional[str], now: datetime) -> Tuple[str, str]:

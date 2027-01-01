@@ -10,6 +10,8 @@ import { useUntilFound } from "../lib/untilFound";
 import { faqPoints } from "../lib/faqPoints";
 import { useFaqGroup } from "../lib/p2FaqGroups";
 import { useCompanyAnswers } from "../lib/companyAnswers";
+import { ALERTS2_FAQ } from "../alerts2/faq";
+import { useAlertsV2 } from "../alerts2/open";
 
 /** One answer as points (task #445): its own sentences as a bulleted list across the full width of the box; an answer of one sentence stays one line.
  *  Every Questions box on the site shows its answers through this. */
@@ -120,7 +122,8 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   const { pathname, hash } = useLocation();
   // /glossary/<term> is placed by its page too; a Prism report (/prism/<SYMBOL>) places its questions inside its own container (task #220)
   const placed = [...OWN_PLACE].some((r) => pathname === r || pathname.startsWith(r + "/")) || OWN_PLACE_EXACT.has(pathname) || /^\/prism\/[^/]+/.test(pathname);
-  const found = own ?? (placed && !inline && !fold ? undefined : faqForPath(pathname));
+  const v2 = useAlertsV2() && pathname === "/alerts";   // task #958: the new Alerts page has its own five questions
+  const found = own ?? (v2 ? ALERTS2_FAQ : undefined) ?? (placed && !inline && !fold ? undefined : faqForPath(pathname));
   const model = usePlanModel();
   const faq = found && found.id === "company-report" ? { ...found, items: reportFaqFor(found.items, model) } : found;   // task #216: one score per screen
   const group = useFaqGroup(pathname);   // Phase 2: a group a page adds while its switch is on (lib/p2FaqGroups.ts); none, so today's box, otherwise

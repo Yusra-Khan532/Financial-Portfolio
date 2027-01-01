@@ -119,7 +119,7 @@ const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => (
 const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
 const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
-const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
+import { AlertsRoute, SentAlertsRoute } from "./alerts2/routes";
 const BriefPage = lazy(() => import("./pages/Brief").then((m) => ({ default: m.BriefPage })));   // task #831 (FinLit AI D10): the morning brief
 const ForumPage = lazy(() => import("./pages/Forum").then((m) => ({ default: m.ForumPage })));
 const EtfListPage = lazy(() => import("./pages/Etfs").then((m) => ({ default: m.EtfListPage })));
@@ -226,7 +226,8 @@ export default function App() {
             <Route path="holdings" element={<PortfolioRoute page="equity" />} />
             <Route path="mf-portfolio" element={<PortfolioRoute page="mf" />} />
             <Route path="etf-portfolio" element={<PortfolioRoute page="etf" />} />
-            <Route path="alerts" element={<AlertsPage />} />
+            <Route path="alerts" element={<AlertsRoute />} />
+            <Route path="alerts/sent" element={<SentAlertsRoute />} />{/* task #958: the new Alerts feature, behind the switch alerts_v2 (off by default); "/alerts" stays today's page while it is off */}
             <Route path="brief" element={<BriefPage />} />
             <Route path="forum/*" element={<ForumPage />} />
             <Route path="ipo" element={<IpoPage />} />

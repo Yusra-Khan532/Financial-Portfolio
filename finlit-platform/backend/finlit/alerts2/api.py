@@ -27,7 +27,7 @@ from pydantic import BaseModel, Field
 
 from .. import jsonx, wake
 from ..auth.routes import NO_STORE, SYMBOL, Ctx, fail, limit, secure_ctx
-from . import catalog, flag, instruments
+from . import catalog, flag, instruments, newskinds
 from . import service as svc
 
 router = APIRouter(prefix="/api/alerts/v2")
@@ -69,7 +69,7 @@ class SettingsPatch(BaseModel):
 
 
 class ReadIn(BaseModel):
-    ids: Optional[List[int]] = Field(default=None, max_length=200)
+    ids: Optional[List[str]] = Field(default=None, max_length=200)
     all: bool = False
 
 
@@ -114,7 +114,7 @@ async def get_page(request: Request, ctx: Ctx = Depends(secure_ctx)):
 
 @router.get("/catalog")
 async def get_catalog() -> Response:
-    return Response(jsonx.dumps(catalog.DATA), media_type="application/json", headers={"Cache-Control": "public, max-age=3600"})
+    return Response(jsonx.dumps({**catalog.DATA, "news": newskinds.KINDS, "news_left_out": newskinds.LEFT_OUT}), media_type="application/json", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @router.get("/names")
@@ -201,9 +201,9 @@ async def change_settings(request: Request, body: SettingsPatch, ctx: Ctx = Depe
 
 
 @router.get("/sent")
-async def get_sent(request: Request, unread: bool = False, cursor: Optional[int] = Query(None, ge=1, le=2**62), id_: Optional[int] = Query(None, alias="id", ge=1, le=2**62), ctx: Ctx = Depends(secure_ctx)):
+async def get_sent(request: Request, unread: bool = False, cursor: Optional[str] = Query(None, max_length=60), one: Optional[str] = Query(None, alias="id", max_length=24), ctx: Ctx = Depends(secure_ctx)):
     async with Conn(request, ctx) as conn:
-        return answer(await svc.sent(conn, ctx, unread, cursor, id_))
+        return answer(await svc.sent(conn, ctx, unread, cursor, one))
 
 
 @router.post("/sent/read")

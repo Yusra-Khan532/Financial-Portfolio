@@ -98,7 +98,8 @@ async def test_the_page_of_a_new_member(app):  # noqa: F811
     assert p["settings"] == {"quiet_from": "20:00", "quiet_to": "08:00", "weekly_at": "sat_0900", "paused_until": None}
     autos = {a["alert"]: a for a in p["automatic"]}
     assert len(autos) == 13 and autos["results_date_concall"] == {"alert": "results_date_concall", "frequency": "q1", "channel": "whatsapp", "on": True}
-    assert (await c.get(V2 + "/catalog")).json() == catalog.DATA
+    cat = (await c.get(V2 + "/catalog")).json()
+    assert {k: cat[k] for k in catalog.DATA} == catalog.DATA and len(cat["news"]) == 10
 
 
 @pytest.mark.integration
@@ -175,8 +176,8 @@ async def test_another_members_alert_is_not_found(app):  # noqa: F811
         assert await code_of(await call) == (404, "not_found")
     async with app.state.store.pool.acquire() as conn:
         ev = await conn.fetchval("INSERT INTO alert_events (user_id, alert, title, body, dedupe_key) VALUES ($1, 'price_move_day', 't', 'b', 'k') RETURNING id", await uid(conn))
-    assert (await b.get(V2)).json()["rules"] == [] and (await b.get(f"{V2}/sent?id={ev}")).json()["sent"] == []
-    assert (await b.post(V2 + "/sent/read", json={"ids": [ev]})).status_code == 200 and (await a.get(V2 + "/sent")).json()["unread"] == 1
+    assert (await b.get(V2)).json()["rules"] == [] and (await b.get(f"{V2}/sent")).json()["sent"] == []
+    assert (await b.post(V2 + "/sent/read", json={"ids": [f"e_{ev}"]})).status_code == 200 and (await a.get(V2 + "/sent")).json()["unread"] == 1
     assert (await a.get(V2)).json()["rules"][0]["status"] == "on"
 
 
@@ -302,9 +303,15 @@ async def test_sent_alerts(app):  # noqa: F811
     assert len(one["sent"]) == 30 and one["unread"] == 35 and [x["place"]["text"] for x in one["sent"][:4]] == ["WhatsApp failed, kept here", "WhatsApp limit used, kept here", "WhatsApp", "Dashboard"]
     two = (await c.get(f"{V2}/sent?cursor={one['next']}")).json()
     assert len(two["sent"]) == 5 and two["next"] is None
-    assert (await c.post(V2 + "/sent/read", json={"ids": [ids[34]]})).json()["unread"] == 34
+    assert (await c.post(V2 + "/sent/read", json={"ids": [f"e_{ids[34]}", "x", "e_"]})).json()["unread"] == 34
     assert (await c.get("/api/notifications")).json()["unread"] == 0                                                         # the bell shows the same one
-    assert len((await c.get(V2 + "/sent?unread=1&cursor=" + str(ids[2]))).json()["sent"]) == 2
+    assert len((await c.get(f"{V2}/sent?unread=1&cursor={one['next']}")).json()["sent"]) == 5 and len((await c.get(V2 + "/sent?cursor=junk")).json()["sent"]) == 30
+    # the other notices of the bell (today's alerts, saved screens) stand in the same list and the same count
+    async with app.state.store.pool.acquire() as conn:
+        old = await conn.fetchval("INSERT INTO notifications (user_id, kind, title, body, link, symbol) VALUES ($1, 'screen', 'A new match', 'b', '/screener', 'TCS') RETURNING id", u)
+    top = (await c.get(V2 + "/sent?unread=1")).json()
+    assert top["unread"] == 35 and top["sent"][0]["id"] == f"n_{old}" and top["sent"][0]["title"] == "A new match" and top["sent"][0]["rule"] is None
+    assert (await c.post(V2 + "/sent/read", json={"ids": [f"n_{old}"]})).json()["unread"] == 34
     assert await code_of(await c.post(V2 + "/sent/read", json={})) == (400, "nothing_to_change")
     assert (await c.post(V2 + "/sent/read", json={"all": True})).json()["unread"] == 0
 

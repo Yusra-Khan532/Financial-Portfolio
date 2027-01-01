@@ -21,6 +21,7 @@ import { useEtfTracking } from "../lib/etf";
 import { displayName } from "../lib/displayName";   // task #542 (item 12): names from data in capitals, for display
 import { AumWatchPanel, useAumWatch } from "../mf/AumWatch";      // task #497 rework: the AUM watch on the ETF report too, found by the ETF's ISIN
 import { capFirst } from "../lib/dots";
+import { AddAlertButton, useAlertsV2 } from "../alerts2/AddAlert";   // task #958
 import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
 import "../styles/etf656.css";   // task #656: numbered parts, the section strip, the header with its chart
 import { PageTour } from "../components/PageTour";
@@ -38,7 +39,7 @@ export function EtfDetailPage() {
   const eq = useEtf(sym, range), { data, isLoading, isError, error, refetch } = eq;
   const kept = useKeptText(eq, "this ETF");   // task #922: the server's own text until the data is in
   useDocTitle(data ? `${displayName(data.name)} (${data.symbol})` : kept.title ?? `${sym} ETF`, data ? `${displayName(data.name)}: price, returns and risk. Information only, not investment advice.` : undefined);
-  const tray = useTray();
+  const tray = useTray(), v2 = useAlertsV2();
   const tq = useEtfTracking(sym);   // task #134: the index it follows, tracking and the others on that index
   const aq = useAumWatch(data?.isin ?? "", !!data?.isin);   // task #656: whether the AUM watch part shows (the same query as the panel)
   const aumShown = aq.isError ? !(aq.error instanceof ApiError && aq.error.status === 404)
@@ -85,6 +86,7 @@ export function EtfDetailPage() {
               <div className="faint etf-asof">Close on {day(d.priceDate)}{d.priceNote ? ` · ${capFirst(d.priceNote)}` : ""}</div>
               <button className={"btn" + (tray.has(d.symbol) ? " on" : "")} aria-pressed={tray.has(d.symbol)} disabled={!tray.has(d.symbol) && tray.full} onClick={() => tray.toggle(d.symbol)}>
                 <Icon name="compare" />{tray.has(d.symbol) ? "In your comparison" : tray.full ? `Compare is full (${MAX_COMPARE})` : "Add to compare"}</button>
+              {v2 && <AddAlertButton kind="etf" code={d.symbol} name={displayName(d.name)} className="btn" />}{/* task #958 */}
               {tray.tray.length >= 2 && tray.has(d.symbol) && <Link className="etf-link" to={`/etfs/compare?symbols=${tray.tray.join(",")}`}>Compare {tray.tray.length} ETFs →</Link>}
             </div>
           </header>
