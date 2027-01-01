@@ -18,7 +18,7 @@ import hmac
 import logging
 import re
 from datetime import date, datetime
-from typing import Any, Optional
+from typing import Any, List, Optional
 
 from fastapi import APIRouter, Depends, Query, Request
 from fastapi.responses import Response
@@ -45,6 +45,19 @@ SELECT md5(concat_ws('|',
   (SELECT string_agg(concat_ws(',', symbol, side, qty, price, bought_on, pf), ';' ORDER BY symbol, pos, id) FROM etf_lots WHERE user_id = $1),
   (SELECT max(s.nav_date)::text FROM mf_holdings h JOIN mf_schemes s ON s.code = h.code WHERE h.user_id = $1),
   (SELECT max(f.price_date)::text FROM etf_holdings e JOIN etf_funds f ON f.symbol = e.symbol WHERE e.user_id = $1)))"""
+
+
+async def named(pool: Any, ctx: Ctx) -> List[str]:
+    """["my_report"] in /api/auth/me when the report is open to this member (the switch, or an administrator), so the site knows whether to show the ways to it."""
+    if not ctx.authed:
+        return []
+    if getattr(ctx, "role", None) == "admin":
+        return [copies.FLAG]
+    try:
+        async with pool.acquire() as conn:
+            return [copies.FLAG] if await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", copies.FLAG) else []
+    except Exception:          # no table yet, or a database hiccup: signing in never waits on this
+        return []
 
 
 async def _open(request: Request, ctx: Ctx) -> None:

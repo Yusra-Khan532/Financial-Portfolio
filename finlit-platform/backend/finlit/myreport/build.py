@@ -42,8 +42,10 @@ MAIN_KIND = {"order": 0, "mna": 1, "management": 2, "fundraise": 3}
 KIND_WORDS = {"shares": "shares", "funds": "mutual funds", "etfs": "ETFs"}
 
 
-def r(v: Optional[float], d: int = 2) -> Optional[float]:
-    return None if v is None or not math.isfinite(v) else round(float(v), d)
+def r(v: Optional[float], d: Optional[int] = None) -> Optional[float]:
+    """A figure as the answer carries it. Small ones, percentages among them, keep four decimals: the page rounds them once more, and 19.348 cut to 19.35
+    would read 19.4% beside a sentence that says 19.3%."""
+    return None if v is None or not math.isfinite(v) else round(float(v), (2 if abs(v) >= 1000 else 4) if d is None else d)
 
 
 def total(xs: Sequence[Optional[float]]) -> float:
@@ -743,13 +745,22 @@ class Report:
                 "spread": {"v": sp.get("score"), "word": sp.get("band")} if self.view == "eq" and sp else None, "move": self._move_together(), "madeOf": [{"key": x["key"], "of": x["all"]} for x in inv["madeOf"]["rows"]]}
 
     def _move_together(self) -> Optional[Dict[str, Any]]:
-        """The largest six shares' weekly moves against each other over the year (0 no link, 1.00 in step)."""
-        rows = sorted((self.look or {}).get("rows", {}).get("sh") or [], key=lambda x: -x["w"])[:6]
+        """The largest six shares' weekly moves against each other over the year (0 no link, 1.00 in step); same, diff: the average over every pair of
+        shares of one sector, and of two sectors."""
+        every = sorted((self.look or {}).get("rows", {}).get("sh") or [], key=lambda x: -x["w"])
+        rows = every[:6]
         if self.view != "eq" or len(rows) < 3:
             return None
         from ..etfportfolio.calc import corr
         m = [[1.0 if i == j else r(corr(a["ch"], b["ch"])) for j, b in enumerate(rows)] for i, a in enumerate(rows)]
-        return {"n": [x["h"]["n"] for x in rows], "m": m, "left": [n for n in self.look["out"]]}
+        pairs: Dict[bool, List[float]] = {True: [], False: []}
+        for i, a in enumerate(every):
+            for b in every[i + 1:]:
+                c = corr(a["ch"], b["ch"]) if a["h"]["mac"] and b["h"]["mac"] else None
+                if c is not None:
+                    pairs[a["h"]["mac"] == b["h"]["mac"]].append(c)
+        same, diff = (r(sum(x) / len(x)) if x else None for x in (pairs[True], pairs[False]))
+        return {"n": [x["h"]["n"] for x in rows], "m": m, "same": same, "diff": diff, "left": [n for n in self.look["out"]]}
 
     def did(self) -> Dict[str, Any]:
         out: Dict[str, Any] = {"line": say.did_line(self.facts), "look": self._look_block()}
@@ -860,8 +871,15 @@ class Report:
             for h in tr:
                 k = f"{trend(h['lt'])}|{trend(h['st'])}"
                 grid[k] = grid.get(k, 0) + 1
-            out["prism"] = {"strength": st, "long": {k: sum(1 for h in tr if trend(h["lt"]) == k) for k in ("up", "sideways", "down")}, "grid": grid, "trended": len(tr)}
+            out["prism"] = {"strength": st, "long": {k: sum(1 for h in tr if trend(h["lt"]) == k) for k in ("up", "sideways", "down")}, "grid": grid, "trended": len(tr), "under": self._under()}
         return out
+
+    def _under(self) -> Optional[Dict[str, Any]]:
+        """Every company the member owns a part of, directly or inside a fund or ETF, by Prism Fundamental band: the part of the share money in each."""
+        u = (self.inv.get("health") or {}).get("underneath") if self.view == "all" else None
+        if not u:
+            return None
+        return {"n": sum(b["count"] for b in u["bands"]) + u["notRated"]["count"], "bands": {b["label"]: b["share"] for b in u["bands"]}, "left": u["notRated"]["share"]}
 
     def price_(self) -> Dict[str, Any]:
         p = self.facts["price"]
@@ -946,7 +964,8 @@ class Report:
                 "etfs": [{**{k: h[k] for k in ("s", "n", "t", "tr", "file", "on")}, **{k: r(h[k]) for k in ("v", "m1", "y1", "y3", "ter", "pv", "sw", "wf")}, "cost": r(h["v"] * h["ter"] / 100) if h["ter"] is not None else None} for h in sorted(es, key=lambda h: -h["v"])],
                 "together": {k: r(together(k), 1) for k in ("m1", "y1", "y3")}, "funds": [{**{k: h[k] for k in ("c", "n", "h", "file", "on", "why")}, "sc": h["sc"] if self.gold else None, "pt": h["pt"] if self.gold else None,
                  **{k: r(h[k]) for k in ("v", "y1", "y3", "ter")}, "cost": r(h["v"] * h["ter"] / 100) if h["v"] and h["ter"] is not None else None} for h in sorted(self.funds, key=lambda h: -(h["v"] or 0))],
-                "repeats": self.facts["repeats"], "alike": say.alike_box(sorted(pairs, key=lambda p: -p["corr"]))}
+                "repeats": self.facts["repeats"], "alike": say.alike_box(sorted(pairs, key=lambda p: -p["corr"])),
+                "like": {"v": v, "n": len(rows)} if (v := self._bets("etf")) else None}
 
     def month(self) -> Dict[str, Any]:
         rows = []
@@ -1080,7 +1099,13 @@ def assemble(d: Dict[str, Any]) -> Dict[str, Any]:
     held = sum(1 for h in rep.holdings if h["v"] is not None)
     out: Dict[str, Any] = {"version": VERSION, "view": d["view"], "prism": d["gold"], "ready": held >= MIN_HOLDINGS, "held": held, "needs": MIN_HOLDINGS}
     if not out["ready"]:
-        out["dates"], out["fix"] = rep.dates(), rep.fix()
+        # one to four holdings: the page shows what can already be read of them, and says what is missing for the rest
+        for name, few in (("dates", rep.dates), ("fix", rep.fix)) + ((("top", rep.top), ("all", rep.all_)) if held else ()):
+            try:
+                out[name] = few()
+            except Exception as exc:
+                log.error("report block %s failed: %s", name, type(exc).__name__, exc_info=False)
+                out[name] = [] if name == "fix" else {"error": ERROR}
         return out
     for name, method in blocks_for(d["view"]):
         fn: Callable[[], Any] = getattr(rep, method)

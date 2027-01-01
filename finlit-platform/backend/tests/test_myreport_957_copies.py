@@ -42,6 +42,28 @@ async def test_who_may_open_it(app):  # noqa: F811
     assert (await c.get(URL)).status_code == 404 and (await c.get("/api/me/reports")).status_code == 404
 
 
+async def test_the_site_learns_whether_to_show_the_ways_to_it(app):  # noqa: F811
+    async def features(c):
+        return (await c.get("/api/auth/me")).json()["features"]
+    c, _uid = await member(app, "c2a@example.com")
+    visitor = new_client(app)
+    assert "my_report" in await features(c) and "my_report" not in await features(visitor)
+    await switch(app, False)
+    assert "my_report" not in await features(c)
+    from types import SimpleNamespace
+    from finlit.myreport.api import named
+    assert await named(app.state.store.pool, SimpleNamespace(authed=True, role="admin")) == ["my_report"]      # administrators see it before members do
+    assert await named(app.state.store.pool, SimpleNamespace(authed=True, role="investor")) == []
+    assert await named(None, SimpleNamespace(authed=True, role="investor")) == []                       # the database does not answer: signing in never waits on it
+
+
+async def test_short_or_full_and_the_monthly_notice_stay_on_the_account(app):  # noqa: F811
+    from finlit.auth.routes import PrefsIn
+    fresh = PrefsIn()
+    assert fresh.reportFull is False and fresh.reportNotice is True
+    assert PrefsIn(reportFull=True, reportNotice=False).model_dump()["reportFull"] is True
+
+
 async def test_kept_for_one_member_and_made_new_on_every_change(app, monkeypatch):  # noqa: F811
     c, uid = await member(app, "c3@example.com")
     calls = []

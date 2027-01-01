@@ -177,7 +177,7 @@ async def test_each_view_has_its_own_parts_and_counts(app):  # noqa: F811
     _c, uid = await member(app, "r4@example.com")
     eq, fd = await build.report(app, uid, "eq", True), await build.report(app, uid, "fd", True)
     assert "funds" not in eq and "tax" not in fd and "strong" not in fd and "price" not in fd
-    assert fd["ready"] is False and fd["held"] == 4 and "top" not in fd                                          # four of five
+    assert fd["ready"] is False and fd["held"] == 4 and "full" not in fd and len(fd["all"]["rows"]) >= 4 and fd["top"]["value"]                                          # four of five
     assert eq["top"]["counts"] == {"shares": 5, "etfs": 0, "funds": 0} and all(r["k"] == "Share" for r in eq["all"]["rows"])
 
 
@@ -247,3 +247,9 @@ async def test_the_price_day_waits_for_both_exchanges(app):  # noqa: F811
     assert (await build.price_day(st))[0] == DAY
     await st.redis.set(f"eod:done:{TODAY.isoformat()}:BSE", "1")
     assert await build.price_day(st) == (TODAY, DAY)
+
+
+def test_a_percentage_is_rounded_once():
+    for v in (19.348, 19.3462, -7.0492, 0.0449):
+        assert say.pct(build.r(v)) == say.pct(v)          # the figure on the page and the same figure in a sentence
+    assert build.r(1234567.891) == 1234567.89 and build.r(None) is None and build.r(float("nan")) is None
