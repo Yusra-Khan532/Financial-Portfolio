@@ -244,10 +244,10 @@ async def card(conn: Any, question: str, names: Any, symbols: set, page_symbol: 
     found = C.find(question, names, symbols, limit=2)
     page = (page_symbol or "").upper()
     sym = page if page and (page in found or not found) else found[0] if len(found) == 1 else None
-    return await bank_card(conn, which, sym) if sym and await kind_of(conn, sym) == BANK else None
+    return await answer_card(conn, which, sym) if sym and await kind_of(conn, sym) == BANK else None
 
 
-async def bank_card(conn: Any, which: str, sym: str) -> Optional[Dict[str, Any]]:
+async def answer_card(conn: Any, which: str, sym: str) -> Optional[Dict[str, Any]]:
     """The card for one bank question from the filings FinLit keeps of the bank; None when it keeps none. The reading runs off the event loop."""
     from . import secondread as SR
     from ..kpireg.bank_results import _label_of
