@@ -65,7 +65,7 @@
 .wrap.ssw.lp660-page .ssw-actv { flex-wrap: nowrap; overflow-x: auto; margin: 0 0 8px; }
 .wrap.ssw.lp660-page .ssw-actv > * { flex: none; }
 .lp660-which { padding: 14px; display: grid; gap: 10px; }
-.lp660-which h2 { margin: 0; font-size: var(--fs-16); }
+.lp660-which h2 { margin: 0; --ui-fs-h3: var(--fs-16); font-size: var(--ui-fs-h3); }
 
 /* a list whose rows carry a tick box to compare */
 .lp660-ticked { display: grid; grid-template-columns: 44px minmax(0, 1fr); }

@@ -92,9 +92,9 @@ describe("pack 02: the tabs inside the row", () => {
     const tabs = screen.getAllByRole("tab").map((t) => t.textContent);
     expect(tabs).toEqual(["Companies · 24", "ChangesNew", "AlertsNew"]);
     await screen.findByText("After the 7 Dec close");
-    expect(screen.getByText("Alpha Ltd").closest("li")!.textContent).toContain("meets every rule now");
-    expect(screen.getByText("Beta Ltd").closest("li")!.textContent).toContain("P/E rose to 15.4 (rule: P/E < 15)");
-    expect(screen.getByText("Gamma Ltd").closest("li")!.textContent).toContain("ROCE fell to 21.6% in its new results (rule: ROCE > 22%)");
+    expect(screen.getByText("Alpha").closest("li")!.textContent).toContain("meets every rule now");
+    expect(screen.getByText("Beta").closest("li")!.textContent).toContain("P/E rose to 15.4 (rule: P/E < 15)");
+    expect(screen.getByText("Gamma").closest("li")!.textContent).toContain("ROCE fell to 21.6% in its new results (rule: ROCE > 22%)");
     expect(screen.getByText("No change.")).toBeTruthy();
     expect(screen.getByText("Saved on 1 Dec")).toBeTruthy();
     expect(screen.getByText(/Kept for 12 months/)).toBeTruthy();

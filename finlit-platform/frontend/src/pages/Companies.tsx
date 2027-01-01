@@ -11,13 +11,16 @@ import { useDocTitle } from "../lib/title";
 import "../styles/glossary.css";
 import "../styles/companies.css";
 import { capFirst } from "../lib/dots";
-import { useHeadWide } from "../components/HeadFigures";
+import { HeadFigures, useHeadWide } from "../components/HeadFigures";
 import { companiesFigures, useHeadline } from "../lib/headFigures";
 
 const REPEAT = { retry: quickRetry(3), retryDelay: quickDelay };
 const KEYS = [..."abcdefghijklmnopqrstuvwxyz", "0-9"];
 /** The directory page a name belongs on: its first letter or digit (the server uses the same rule). */
 const letterOf = (name: string) => { for (const ch of name) { if (/[A-Za-z0-9]/.test(ch)) { const c = ch.toLowerCase(); return c >= "a" && c <= "z" ? c : "0-9"; } } return "0-9"; };
+
+/** Task #660 (G4): the counts in the title card. */
+function Counts({ total }: { total: number | null | undefined }) { return <HeadFigures items={companiesFigures(total, useHeadline(true))} />; }
 
 /** /companies and /companies/<letter>: every listed company, A to Z, each a link to its report. The server writes the same list into the page for search engines. */
 export function CompaniesPage() {
@@ -32,7 +35,7 @@ export function CompaniesPage() {
     KEYS.forEach((k) => g[k].sort((a, b) => a.name.localeCompare(b.name)));
     return g;
   }, [idx.data]);
-  const headline = useHeadline(useHeadWide());
+  const wide = useHeadWide();
   const total = KEYS.reduce((n, k) => n + groups[k].length, 0);
   const one = letter?.toLowerCase();
   const rows = one ? groups[one] ?? [] : [];
@@ -49,7 +52,7 @@ export function CompaniesPage() {
   return (
     <>
       <PageHeader wrap title={one ? `Companies starting with ${one.toUpperCase()}` : "Listed companies, A to Z"} art="report" links={["/research", "/screener", "/glossary"]}
-        figures={companiesFigures(total || (idx.isError ? null : undefined), headline)}
+        figures={wide ? <Counts total={total || (idx.isError ? null : undefined)} /> : undefined}
         description="Every listed Indian company, A to Z: pick a letter, then open a company's report."
         meta="Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice." />
       <div className="wrap gx">

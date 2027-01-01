@@ -152,7 +152,7 @@ describe("switch on: Track record", () => {
     expect(document.querySelector(".p1m-lw")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "One company" }));
     const card = (await screen.findByText(/AAA on this list/)).closest<HTMLElement>(".p1tr-stock")!;
-    expect(card.querySelector(".p1tr-say")!.textContent).toBe("AAA (Aaa Ltd) has been on the list since the first saved list, 11 Nov, and has moved +21.0% since, against +2.5% for the NIFTY 500 (to 4 Dec): +18.5 pts.");
+    expect(card.querySelector(".p1tr-say")!.textContent).toBe("AAA (Aaa) has been on the list since the first saved list, 11 Nov, and has moved +21.0% since, against +2.5% for the NIFTY 500 (to 4 Dec): +18.5 pts.");
     expect([...card.querySelectorAll(".p1-kpi b")].map((x) => x.textContent)).toEqual(["+21.0%", "81.0 Strong", "Strong uptrend", "Never left"]);   // task #659 (N7): Prism to one decimal with its band
     expect(within(card).getByRole("link", { name: "Open the AAA report →" }).getAttribute("href")).toBe("/stocks/AAA");
     fireEvent.change(screen.getByRole("combobox", { name: "Company" }), { target: { value: "DDD" } });

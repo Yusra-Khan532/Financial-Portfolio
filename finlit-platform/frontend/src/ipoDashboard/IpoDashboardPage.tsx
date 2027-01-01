@@ -270,13 +270,13 @@ export function IpoDashboardPage() {
     <div className="wrap ipd">
       <div className={"ipd-main" + (phone ? " ipd-main--rows" : "")}>
         {phone ? <>
-          <ListHead title="IPO dashboard" about={`Open, upcoming, closed and recently listed IPOs, and every IPO since 2020. ${GMP_NOTE}`} line={<span role="status">{isLoading ? "Loading the IPOs" : `${counts[tab]} ${T.label.toLowerCase()}`} · updated {updatedLabel ?? "at a time the source did not record"}</span>} />
+          <ListHead title="IPO dashboard" about={`Open, upcoming, closed and recently listed IPO, and every IPO since 2020. ${GMP_NOTE}`} line={<span role="status">{isLoading ? "Loading the IPO list" : `${counts[tab]} ${T.label.toLowerCase()}`} · updated {updatedLabel ?? "at a time the source did not record"}</span>} />
           <FilterBar id="ipo" pills={phonePills} canReset={phonePills.length > 0} onReset={reset} noun="filters"
             search={<input type="search" className="lp660-find" aria-label="Search for any IPO" placeholder="Search an IPO" value={f.q} autoComplete="off" onChange={(e) => set({ q: e.target.value })} />}
             row={<><FbSeg label="Type" value={f.board} onChange={(b) => set({ board: b as Filters["board"] })} options={[["all", `All (${typeCounts.all})`], ["mainboard", `Mainboard (${typeCounts.mainboard})`], ["sme", `SME (${typeCounts.sme})`]]} />
               <FbSeg label="Exchange" value={f.exchange} onChange={(x) => set({ exchange: x as Filters["exchange"] })} options={[["all", "All"], ["NSE", `NSE (${exchCounts.NSE})`], ["BSE", `BSE (${exchCounts.BSE})`]]} />
               {tab !== "listed" && <div className="ipd lp660-in">{quickBar}</div>}</>}
-            list={{ show: `Show ${ids.length} ${ids.length === 1 ? "IPO" : "IPOs"}`, sort: <SortList plain value={f.sort} dir="desc" onPick={(sort) => set({ sort, dir: 1 })} items={SORTS[tab].map(([v, label]) => ({ v, label }))} /> }} />
+            list={{ show: `Show ${ids.length} IPO`, sort: <SortList plain value={f.sort} dir="desc" onPick={(sort) => set({ sort, dir: 1 })} items={SORTS[tab].map(([v, label]) => ({ v, label }))} /> }} />
         </> : <PageHead filters={f} set={set} tab={tab} typeCounts={typeCounts} exchCounts={exchCounts} updatedLabel={updatedLabel} showFilters={view === "now"} figures={headFigures}
           crumb={view === "all" ? <><Link className="ipd-lnk" to="/ipo">IPO</Link><span aria-hidden="true">›</span><span>Every IPO since 2020</span></> : undefined} />}
         <StatusTabs tab={tab} counts={counts} onTab={onTab} loading={isLoading} />

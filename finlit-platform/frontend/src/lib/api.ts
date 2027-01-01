@@ -221,7 +221,7 @@ export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(apiUrl(path), { credentials: API_BASE ? "include" : "same-origin", ...init, headers: { Accept: "application/json", ...viewAsHeader(), ...(init?.headers as Record<string, string> | undefined) } });
   if (res.status === 202 || !res.ok) {
     let body: ApiError["body"] = {};
-    try { body = errorBody(await res.json()); } catch { /* not JSON */ }
+    try { body = errorBody(plainNames(await res.json())); } catch { /* not JSON */ }   // 202: the name of a report being built, without Ltd too
     body = gatewayOr(res.status, null, body);
     body.retryAfter = Number(res.headers.get("Retry-After") || 0) || undefined;
     throw new ApiError(res.status, body);

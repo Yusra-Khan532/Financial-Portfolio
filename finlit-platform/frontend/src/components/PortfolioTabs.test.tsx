@@ -28,7 +28,7 @@ describe("Overview tab", () => {
   it("Silver (task #283): no company score, no parts and no retired score; the shares with their figures, and where FinLit Prism is", () => {
     const t = text(table(silver, "finlit", "overview"));
     expect(t).not.toMatch(/\bIQ\b|Mixed|Watch|Quality|Profitability|Balance sheet|Technical|Prism score|Rate now/);
-    expect(t).toContain("Reliance Industries Ltd"); expect(t).toContain("₹1,184.00"); expect(t).toContain("₹16,02,253 Cr"); expect(t).toContain("Large cap");
+    expect(t).toContain("Reliance Industries"); expect(t).toContain("₹1,184.00"); expect(t).toContain("₹16,02,253 Cr"); expect(t).toContain("Large cap");
     expect(t).toContain("FinLit Prism, FinLit&#x27;s only company score, comes with Gold.");
     expect(t).toContain("Preparing… Its report is being prepared"); expect(t).toContain("FinLit does not list a company");
   });

@@ -6,7 +6,7 @@ import { fmtDate, money, nextEvent, pct, price, times, type Issue, type Listed }
 const board = (b: string) => (b === "sme" ? "SME" : "Mainboard");
 export function IpoRows({ items, today, compare, onCompare, onOpen }: { items: Issue[]; today: string; compare: string[]; onCompare: (id: string) => void; onOpen: (id: string, el: HTMLElement) => void }) {
   return (
-    <ul className="pl660 lp660-list" aria-label="IPOs">
+    <ul className="pl660 lp660-list" aria-label="IPO list">
       {items.map((i) => { const on = compare.includes(i.id); return (
         <li key={i.id} className="pl660-it lp660-ticked" data-ipo={i.id}>
           <label className="lp660-cb"><input type="checkbox" checked={on} disabled={!on && compare.length >= 3} onChange={() => onCompare(i.id)} aria-label={`Compare ${i.name}`} /></label>
