@@ -41,12 +41,17 @@ ROWS_SQL = """SELECT g.ig_id, g.url, g.name, g.nse, g.bse, g.isin, g.board, g.se
     g.issue_size_cr, g.gmp, g.gmp_pct, g.listing_pct, g.listed, g.open_date, g.close_date, g.fetched_at,
     g.detail -> 'issue' AS issue, g.day1_open, g.day1_high, g.day1_low, g.day1_close, g.day1_src, g.last_px, g.last_px_date, g.last_px_src, g.ca_factor, g.detail -> 'timetable' AS tt, g.nse_book -> 'categories' AS cats,
     lc.open AS listing_open, lc.close AS listing_close, NULL::numeric AS last_close, NULL::date AS last_day,
-    EXISTS (SELECT 1 FROM companies c WHERE c.symbol = g.nse) AS has_page, q.price AS quote_price, q.traded_at AS quote_at
+    COALESCE(cn.symbol, cs.symbol, cb.symbol) AS page_symbol, q.price AS quote_price, q.traded_at AS quote_at
     FROM ipo_gmp g
     -- one indexed lookup per issue (its listing day in our daily prices, for the adjustment factor). The latest close is the exchange file's
     -- (last_px, every listed issue): the per-issue 'newest day' lookup in our daily prices made this list slow enough to time out (22 Nov 2026)
     LEFT JOIN price_daily lc ON lc.symbol = g.nse AND lc.day = g.listing_date AND g.listed
     LEFT JOIN listing_quotes q ON q.symbol = g.nse AND g.listed
+    -- the issue's company page (27 Dec 2026): by its NSE symbol; else by its BSE code, which is a BSE-only company's own symbol (545054); else the one
+    -- company that carries that BSE code (renamed since the issue: Barbeque Nation is UFBL). A code two companies carry names neither.
+    LEFT JOIN companies cn ON cn.symbol = g.nse
+    LEFT JOIN companies cs ON cs.symbol = g.bse
+    LEFT JOIN (SELECT bse_code, min(symbol) AS symbol FROM companies WHERE bse_code <> '' GROUP BY bse_code HAVING count(*) = 1) cb ON cb.bse_code = g.bse
     WHERE ($1::int IS NULL OR g.ig_id = $1)
     ORDER BY COALESCE(g.open_date, g.listing_date) DESC NULLS LAST, g.ig_id DESC"""
 FULL_SQL = "SELECT detail, nse_book, nse_checked_at, history FROM ipo_gmp WHERE ig_id = $1"
@@ -137,7 +142,7 @@ def row(r: Dict[str, Any], today: date) -> Dict[str, Any]:
         "subscription": _f(r["subscription"]), "subQib": cats.get("qib"), "subNii": cats.get("nii"), "subRetail": cats.get("retail"),
         "gmp": _f(r["gmp"]), "gmpPct": _f(r["gmp_pct"]), "listingPrice": lp if r["listed"] else None, "listingPct": lpct if r["listed"] else None,
         "listingClose": lclose, "listingClosePct": lclose_pct, "day1": day1, "lastClose": last, "lastDay": last_day.isoformat() if last_day else None,
-        "companyPage": bool(r.get("has_page")), "sinceIpoPct": pct(last, since_base), "adjustedBy": round(k, 4) if k and k != 1.0 else None, "verdict": verdict(_f(r["gmp_pct"]), lpct) if r["listed"] else None,
+        "companyPage": bool(r.get("page_symbol")), "companySymbol": r.get("page_symbol"), "sinceIpoPct": pct(last, since_base), "adjustedBy": round(k, 4) if k and k != 1.0 else None, "verdict": verdict(_f(r["gmp_pct"]), lpct) if r["listed"] else None,
     }
 
 

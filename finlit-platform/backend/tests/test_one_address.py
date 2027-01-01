@@ -95,6 +95,14 @@ def test_an_ampersand_in_a_symbol_is_written_one_way_in_the_canonical_the_sitema
         assert 'href="/stocks/M&amp;MFIN"' in text and "%26" not in text
 
 
+def test_the_ipo_page_links_to_the_company_pages_own_symbol():
+    """27 Dec 2026: a BSE-only company's page is at its BSE code, and a company renamed since its issue at the symbol it has now."""
+    bse_only = seo.ipo_facts({"symbol": "999201", "name": "Example Foods", "companyPage": True, "companySymbol": "999201"})[1]
+    renamed = seo.ipo_facts({"symbol": "OLDNAME", "name": "Example Foods", "companyPage": True, "companySymbol": "NEWNAME"})[1]
+    assert 'href="/stocks/999201"' in bse_only and 'href="/stocks/NEWNAME"' in renamed and "OLDNAME" not in renamed
+    assert "/stocks/" not in seo.ipo_facts({"symbol": "999201", "name": "Example Foods", "companyPage": False, "companySymbol": None})[1]
+
+
 def test_a_csv_download_link_is_not_followed():
     """The newest 25 examples of "Duplicate without user-selected canonical" were CSV downloads. Their answers say noindex (above), and no page passes
     a crawler on to one; robots.txt does not block them, or the noindex could not be read."""

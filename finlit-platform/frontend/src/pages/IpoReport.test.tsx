@@ -93,6 +93,20 @@ describe("the IPO report", () => {
     expect(groupDemand(rec.nseBook!.demand).map((d) => d.price)).toEqual(["142", "150", "Cut-off"]);      // a short band is shown whole
   });
 
+  it("links a BSE-only company to its page at the BSE code, and a renamed one to its present symbol (27 Dec 2026)", () => {
+    st.rec = { ...rec, symbol: "545054", nse: null, bse: "545054", companySymbol: "545054" };
+    at("/ipo/1849");
+    expect(screen.getByRole("link", { name: "Company page →" }).getAttribute("href")).toBe("/stocks/545054");
+    cleanup();
+    st.rec = { ...rec, nse: "BARBEQUE", companySymbol: "UFBL" };
+    at("/ipo/1849");
+    expect(screen.getByRole("link", { name: "Company page →" }).getAttribute("href")).toBe("/stocks/UFBL");
+    cleanup();
+    st.rec = { ...rec, nse: null, companyPage: false, companySymbol: null };
+    at("/ipo/1849");
+    expect(screen.queryByRole("link", { name: "Company page →" })).toBeNull();
+  });
+
   it("leaves out what it does not have", () => {
     st.rec = { ...rec, nseBook: null, gmpHistory: [], companyPage: false, detail: { ...rec.detail!, financials: null, anchors: null, objects: null, kpis: [] } };
     at("/ipo/1849");

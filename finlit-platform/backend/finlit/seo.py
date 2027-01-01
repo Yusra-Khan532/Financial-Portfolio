@@ -2273,7 +2273,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
             for u in [(more.get("documents") or {}).get(k)] if u and str(u).startswith("https://")]
     if docs:
         own += "<p>Offer documents: " + ", ".join(f'<a href="{_e(u)}" rel="nofollow noopener">{_e(lbl)}</a>' for lbl, u in docs) + ".</p>"
-    sym = r.get("symbol")
+    sym = r.get("companySymbol") or r.get("symbol")      # the company page's own symbol: a BSE-only company's BSE code, or the name it trades under since
     if r.get("companyPage") and sym:
         u = f"/stocks/{quote(str(sym), safe='&')}"      # M&M: the "&" as the company's own address, the sitemap and the other links write it
         own += f'<p>FinLit\'s company report on it: <a href="{_e(u)}">{_e(r.get("name") or sym)}</a>, from its filings.</p>'
