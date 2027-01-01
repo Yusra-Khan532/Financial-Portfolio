@@ -28,6 +28,8 @@ import { Info } from "../components/Info";
 import { useSection, type Glossary, type Ratios } from "../lib/api";
 import { PART_LINE } from "../stock/prismCardLogic";
 
+/** Task #660 (27 Dec 2026, C11): a Prism part is stored with decimals and read as a whole number, as on the company report. */
+export const whole = (n: number | null | undefined) => n == null ? "—" : String(Math.round(n));
 /** Task #660 T (17-i3): the company report's line for each Prism part (stock/prismCardLogic PART_LINE), and its spans for the two trend readings. */
 const PART_KEY: Record<string, string> = { prism_fundamental: "fundamental", prism_valuation: "valuation", prism_quality: "quality", prism_risk: "risk" };
 const TREND_SAYS: Record<string, string> = {
@@ -200,10 +202,10 @@ export function Compare() {
                   <Radar axes={[...PRISM_PARTS.map((x) => x.label), ...PRISM_TREND.map((t) => t.axis)]} scale="The four parts run from 0 to 100; the two trend axes place -100 at the centre, 0 halfway and +100 on the outer ring"
                     series={picked.map((r, i) => ({ key: r.symbol, label: r.name || r.symbol, cls: "k" + i,
                       values: [...PRISM_PARTS.map((x) => r[x.col] ?? null), ...PRISM_TREND.map((t) => trendPos(r[t.col]))],
-                      tips: [...PRISM_PARTS.map((x) => r[x.col] == null ? null : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`), ...PRISM_TREND.map((t) => r[t.col] == null ? null : `${r.name || r.symbol}\n${t.label}: ${trendText(r[t.col])} (${trendWord(r[t.col]) ?? ""}, from −100 to +100)`)] }))} />
+                      tips: [...PRISM_PARTS.map((x) => r[x.col] == null ? null : `${r.name || r.symbol}\n${x.label}: ${whole(r[x.col])} / 100`), ...PRISM_TREND.map((t) => r[t.col] == null ? null : `${r.name || r.symbol}\n${t.label}: ${trendText(r[t.col])} (${trendWord(r[t.col]) ?? ""}, from −100 to +100)`)] }))} />
                   <div>{PRISM_PARTS.map((x) => { const v = picked.map((r) => r[x.col]), top = Math.max(...v.map((n) => n ?? -1)); return (
                     <div className="pil-r" key={x.col}><span className="pil-l">{x.label}<Info g={{ key: "cmp-p." + x.col, label: x.label, what: (PART_LINE[PART_KEY[x.col]] ?? x.say) + ".", read: x.col === "prism_risk" ? "Higher means lower risk." : undefined }} /></span>
-                      <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{r[x.col] ?? "—"}</b></div>)}</div></div>); })}
+                      <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${whole(r[x.col])} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{whole(r[x.col])}</b></div>)}</div></div>); })}
                     <p className="cmp-trend-h">Price trend <span>from −100 to +100 · Not part of the Prism Fundamental score</span></p>
                     {PRISM_TREND.map((t) => { const v = picked.map((r) => r[t.col]), top = Math.max(...v.map((n) => n ?? -101)); return (
                     <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}<Info g={{ key: "cmp-p." + t.col, label: t.label, what: TREND_SAYS[t.col] }} /></span>

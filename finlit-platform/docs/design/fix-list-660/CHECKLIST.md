@@ -134,7 +134,7 @@ Every point was first looked at on the live site on 1 January 2027 (1366 x 768 a
 | C7 | Five counts from five places; A to Z and the Dashboard also counted names that no longer trade | The screener's count everywhere; the words "5,600+" come from lib/companyCount.js. Results and Superinvestors count something else and now say what | list660q.test, headFigures660.test |
 | C9 | The price strip knew ten pages by name | The whole Markets and Results group, except the News Journal (a reading page) | list660q.test; browser: Results, Seasonality |
 | C10 | "New" was written by hand, with no end date | One NewTag with the day each feature came; it goes after 14 days | list660q.test |
-| C11 | Not seen again: Compare draws Prism numbers whole | None | Code and a visitor's view; a Gold member's view is still to be seen |
+| C11 | Compare printed the Prism parts as they are stored, with decimals, to Gold members | Whole numbers in the bars and the notes | list660q.test; browser as Gold with stand-in scores |
 | D | FinEdge's name on public pages | "the data provider". Admin pages keep the name | list660q.test, test_superinvestors |
 | L | With All pages open at 1366 px a headline had 54 px, and Discover's tabs touched | The reader stands below the list, an empty Tone column goes, tabs are as wide as their words | Browser: 500 px; no tab touches the next |
 | M | The search waited for the news search (10.5 s on "infosis"), and a question's words were searched as a name | Each group shows as it arrives; question words are left out; a calculator asked for by name comes first | searchPanel750.test, searchOverlay750.test; browser: "infosis" answers in 0.8 s |

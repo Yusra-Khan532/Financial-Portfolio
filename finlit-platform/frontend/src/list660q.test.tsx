@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 // Task #660, the list of 27 Dec 2026: the points that need no new design, one test each (the search points are in lib/searchPanel750.test.ts).
+import { whole } from "./pages/Compare";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { render, screen } from "@testing-library/react";
@@ -90,5 +91,9 @@ describe("task #660, 27 Dec 2026", () => {
   });
   it("B5: a long company name or category wraps in its own column", () => {
     expect(src("styles/market-events.css")).toMatch(/table\.mk-ann td:nth-child\(2\) \{ white-space: normal; overflow-wrap: anywhere; \}/);
+  });
+
+  it("C11: Compare reads a Prism part as a whole number", () => {
+    expect([68.37, 44.52, 81.91, 0, null, undefined].map(whole)).toEqual(["68", "45", "82", "0", "—", "—"]);
   });
 });
