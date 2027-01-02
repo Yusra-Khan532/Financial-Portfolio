@@ -34,6 +34,7 @@ import { Fragment, useRef, type ReactNode } from "react";
 import { useReportLayout, type ReportLayout } from "../lib/reportLayout";
 import { PrismBox } from "./PrismBox";
 import { afterDot, capFirst } from "../lib/dots";
+import { PrismAccess } from "../components/OpenPrism";
 
 /** 25 Dec 2026: the period under a key figure in plain words and one line long; the whole basis stays on hover and behind the i. */
 export const perWord = (p?: string | null): string => (!p ? "" : p === "latest" ? "Latest" : /TTM|last (4|four) quarters/i.test(p) ? "Last 12 months" : p);
@@ -179,15 +180,15 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
         {side && <CompanyColumn s={s} jump={jump} acts={acts} />}
         {side && <div className="sbp"><p className="sbp-pk"><b>Against peers</b><span>12 months</span></p><LeadLine symbol={p.symbol} jump={jump} /></div>}
 
-        {side && <PrismBox symbol={s.profile.symbol} name={p.name} statement={PRISM_BASIS} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} />}
+        {side && <PrismAccess symbol={s.profile.symbol}><PrismBox symbol={s.profile.symbol} name={p.name} statement={PRISM_BASIS} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} /></PrismAccess>}
 
         {/* Task #283: FinLit Prism is FinLit's only company score. Every plan sees the Prism card full width: the rating on a plan with Prism (and on the
             open example company), a locked Prism teaser on others. */}
         <div className="pz-pair dk-pair">
-        <PrismCompare symbol={s.profile.symbol} name={p.name} statement={PRISM_BASIS} />
+        <PrismAccess symbol={s.profile.symbol}><PrismCompare symbol={s.profile.symbol} name={p.name} statement={PRISM_BASIS} /></PrismAccess>
         </div>
         {/* task #216: "How the scores have moved" sits under the Prism card (it was in live section 17, which is removed) */}
-        <ScoreMovesCard symbol={s.meta.symbol} statement={PRISM_BASIS} />
+        <PrismAccess symbol={s.meta.symbol}><ScoreMovesCard symbol={s.meta.symbol} statement={PRISM_BASIS} /></PrismAccess>
 
         {/* task #502 (dev-44 R14): the market value was here a second time (₹18.08 L Cr, beside the header's ₹18,07,541 Cr); it is shown once, in the
             header's Market cap with its size word, so this row keeps the seven other figures */}

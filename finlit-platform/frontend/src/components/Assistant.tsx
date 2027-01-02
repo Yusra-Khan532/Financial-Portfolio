@@ -25,9 +25,10 @@ import { AskHistoryButton, AskHistoryView, AskMemoryNotice } from "./AskHistory"
 import { memoryApplies } from "../lib/askMemory";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  CATEGORIES, MARKET_QUESTIONS, QUARTERS, SEGMENTS, TABS, categoryQuestions, isLenderSector, financialYears, quarterQuestion, quarterTrendQuestion, related, tabQuestions,
+  CATEGORIES, MARKET_QUESTIONS, QUARTERS, SEGMENTS, TABS, categoryQuestions, isLenderSector, financialYears, quarterQuestion, quarterTrendQuestion, related, tabQuestions, fits,
   type CategoryId, type Q, type TabId,
 } from "../lib/askFlow";
+import { askSuggested, isFiled, useFit } from "../lib/askFit";
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
 import { writtenAnswersInPlan } from "../lib/askPlan";
@@ -315,7 +316,10 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     findCompanies(company).then((r) => { if (live) setCoName(r.find((x) => x.symbol === company)?.name ?? null); }).catch(() => undefined);
     return () => { live = false; };
   }, [company, open, big]);
-  const typed = text.trim().length >= 2 && !text.includes(SECOND) ? searchListed(text, company, 5) : [];   // the typing box searches the listed questions
+  // Task #961, fix 3: what fits the company's kind of business; an unfit measure is never suggested, in the lists or in the typing box
+  const fit = useFit(company, open);
+  const listed = (t: string, n: number, loose = false): Q[] => searchListed(t, company, n + 6, loose).filter((q) => !company || fits(q.text, fit ?? null)).slice(0, n);
+  const typed = text.trim().length >= 2 && !text.includes(SECOND) ? listed(text, 5) : [];   // the typing box searches the listed questions
   const sgShow = sgOpen && text.trim().length >= 2 && !text.includes(SECOND);
   const keys = useSuggestKeys(suggestCount(typed), sgShow, (i) => pickRef.current(i), () => setSgOpen(false));   // a hook: before the return below
   // Global Desk Part 20: a pre-answered story question the panel was opened with (from the reading pane or the story page) is shown at once
@@ -330,7 +334,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   useEffect(() => { if (!open || loc.pathname.startsWith("/admin")) return; const q = takePendingQuestion(); if (q) void ask(q, "home"); }, [open, opened]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (loc.pathname.startsWith("/admin")) return null;
 
-  const pool: Q[] = category ? categoryQuestions(category) : company ? [...tabQuestions(tab, company, lender), ...tabQuestions("suggested", company, lender)] : [];
+  const pool: Q[] = category ? categoryQuestions(category) : company ? [...tabQuestions(tab, company, lender, fit), ...tabQuestions("suggested", company, lender, fit)] : [];
   // task #349 fix C: the pinned company's related questions only under an answer about that company (not under an RBI or a sector answer)
   const lastSubject = [...msgs].reverse().find((m) => m.role === "assistant")?.subject;
   const relatedQs = !category && company && !aboutPinned(lastSubject, company) ? [] : related(pool, asked);
@@ -425,6 +429,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   /** Task #827 (FinLit AI E1): a visitor's or Free member's question answered by an answer card (POST /api/ask/card). True when the reply is shown
    *  (a card, or the server's own note with the closest Learn sections and the listed questions closest to it); false when the cards are not open
    *  or could not be reached, so the listed questions answer as before. */
+  /** Task #961, fix 3: a suggested question answered from the company's filings (a bank's four), open to everyone as the other listed questions are. */
+  async function filedAnswer(id: string, sym: string): Promise<void> {
+    setBusy(true);
+    try {
+      const a = await askSuggested(sym, id);
+      setMsgs((m) => [...m, { role: "assistant", content: a.text, subject: { kind: "company", id: sym }, ai: { disclaimer: a.disclaimer, label: a.label.slice(0, 60) }, actions: safePages(a.pages) }]);
+    } catch { setMsgs((m) => [...m, { role: "assistant", content: "This answer could not be put together just now. Please try again, or open the company report.", link: { to: `/stocks/${encodeURIComponent(sym)}`, label: `Open the ${sym} company report` } }]); }
+    finally { setBusy(false); }
+  }
   async function cardAnswer(q: string): Promise<boolean> {
     setBusy(true);
     try {
@@ -436,7 +449,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           ...(left ? [{ role: "assistant" as const, content: left, cardsLeft: true }] : [])]);
         return true;
       }
-      const close = searchListed(q, company, 6, true);
+      const close = listed(q, 6, true);
       const pages = safePages(a.pages);
       setMsgs((m) => [...m, { role: "assistant", content: [a.note || "", left].filter(Boolean).join(" ") + (close.length ? " These listed questions are closest to yours:" : ""),
         suggest: close, ...(pages.length ? { actions: pages } : {}), ai: { plans: true } }]);
@@ -479,19 +492,21 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     // task #775 (D16): "add TCS to my watchlist", "alert me when ...": the server proposes it with a button, on every plan (the site's own route
     // decides when the member presses it); written answers stay on the paid plans
     if (user && !meta?.id && isChatCommand(q)) { await written(q, before); return; }
-    const found = meta?.id && meta.sym ? (meta as Match) : matchQuestion(q, company);
+    const filed = company ? fit?.questions?.find((x) => x.text === q && isFiled(x.id)) : undefined;   // task #961: typed or opened again, the same answer
+    const found = meta?.id && meta.sym ? (meta as Match) : filed && company ? { id: filed.id, sym: company } : matchQuestion(q, company);
     if (!found && aiSend) { await written(q, before); return; }
     if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
-      const close = searchListed(q, company, 6, true);
+      const close = listed(q, 6, true);
       setMsgs((m) => [...m, { role: "assistant", content: `Written answers to your own questions are part of Gold (${aiQuestionsText("gold")} a month) and Platinum (${aiQuestionsText("platinum")} a month). The listed questions answer at once on every plan.` + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
       return;
     }
     if (!found) {
-      const close = searchListed(q, company, 6, true);
+      const close = listed(q, 6, true);
       setMsgs((m) => [...m, { role: "assistant", content: close.length ? "FinLit AI answers its listed questions. These are the closest to yours; pick one for its answer:" : `FinLit AI answers its listed questions, and none matches “${q}”. Choose a topic or a company to see them all.`, suggest: close }]);
       return;
     }
+    if (isFiled(found.id)) { await filedAnswer(found.id, found.sym); return; }
     setBusy(true);
     try {
       let second = found.second;
@@ -532,7 +547,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   };
   const tapQ = (q: Q) => {
     if (q.needsSecondCompany) { setText(q.text); setPick((n) => n + 1); return; }   // the second company is the user's to name: nothing is sent yet
-    void ask(q.text, view, company && /^C\./.test(q.id) && q.text.toUpperCase().includes(company) ? { id: q.id, sym: company } : undefined);
+    void ask(q.text, view, company && isFiled(q.id) ? { id: q.id, sym: company } : company && /^C\./.test(q.id) && q.text.toUpperCase().includes(company) ? { id: q.id, sym: company } : undefined);
   };
   const askPage = (q: string, a: string, link?: { to: string; label: string }, tag?: string) => { setBack(view); setView("chat"); setMsgs((m) => [...m, { role: "user", content: q }, { role: "assistant", content: a, ...(link ? { link } : {}), ...(tag ? { tag } : {}) }]); };
   const worldBlock = worldCtx && <AskWorldBlock ctx={worldCtx} onAnswer={(x) => askPage(x.q, x.a, x.cite, x.label)} onAsk={(q) => void ask(q, "home")}
@@ -557,7 +572,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const row = (q: Q) => <li key={q.id}><button type="button" className="aif-q" onClick={() => tapQ(q)} title={q.needsSecondCompany ? `Replace ${SECOND} with the second company, then send` : undefined}><Icon name="chat" /><span>{q.text}</span><Icon name="arrow" /></button></li>;
   // the box: a few search words ask their best listed question; a sentence that matches none exactly is offered the closest listed ones
   // with written answers on, a sentence that is not a listed question goes to FinLit AI as typed; without them, its closest listed question is asked
-  const sendNow = () => { const t = text.trim(); if (!t) return; setSgOpen(false); const top = searchListed(t, company, 1)[0]; void ask(generalAnswer(t) || matchQuestion(t, company) || aiSend || aiPlan || (!!user && isChatCommand(t)) || !top ? t : top.text, view === "chat" ? back : view); };
+  const sendNow = () => { const t = text.trim(); if (!t) return; setSgOpen(false); const top = listed(t, 1)[0]; void ask(generalAnswer(t) || matchQuestion(t, company) || aiSend || aiPlan || (!!user && isChatCommand(t)) || !top ? t : top.text, view === "chat" ? back : view); };
   const send = (e: React.FormEvent) => { e.preventDefault(); sendNow(); };
   // task #268: the suggestions show beside the box being typed in (above the bottom box, under the start screen's): the listed questions, then the words as typed
   pickRef.current = (i: number) => { setSgOpen(false); if (i < typed.length) tapQ(typed[i]); else sendNow(); };
@@ -768,7 +783,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 <div className="aif-tabs" role="tablist" aria-label="Question groups">
                   {TABS.map((t) => <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? "on" : ""} onClick={() => setTab(t.id)}>{t.label}</button>)}
                 </div>
-                <ul className="aif-qs" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)!.label}>{tabQuestions(tab, company, lender).slice(0, 10).map((q) => row(q))}</ul>
+                <ul className="aif-qs" role="tabpanel" aria-busy={fit === undefined} aria-label={TABS.find((t) => t.id === tab)!.label}>{fit === undefined ? null : tabQuestions(tab, company, lender, fit).slice(0, 10).map((q) => row(q))}</ul>
               </div>
             </div>}
             {view === "company" && company && !big && <>
@@ -784,7 +799,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                   </div>
                   <button type="button" className="aif-qtrend" onClick={() => void ask(quarterTrendQuestion(company), "company", { id: "quarter-trend", sym: company })}>Compare Q1 to Q4 over two years <Icon name="arrow" /></button>
                 </div>}
-                <ul className="aif-qs" aria-label="Questions about this company">{tabQuestions(tab, company, lender).map((q) => row(q))}</ul>
+                <ul className="aif-qs" aria-busy={fit === undefined} aria-label="Questions about this company">{fit === undefined ? null : tabQuestions(tab, company, lender, fit).map((q) => row(q))}</ul>
               </div>
             </>}
 

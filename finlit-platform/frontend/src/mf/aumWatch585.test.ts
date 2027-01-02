@@ -43,15 +43,13 @@ describe("task #585: the AUM watch boxes are centred, their names highlighted, a
     }
   });
 
-  it("each box's name is highlighted: a gold tag on the site's own gold tokens (light and dark), red for an unusual stretch", () => {
+  it("each box's name is highlighted: a gold tag on the site's own gold tokens (light and dark), and nothing in the panel is red", () => {
     for (const dt of [".mf-awr .mf-awr-row dt", ".mf-awr .mf-awr-figs dt"]) {
       const b = find(aw, dt);
       expect(b).toMatch(/color:\s*var\(--gold\)/); expect(b).toMatch(/background:\s*var\(--gold-soft\)/); expect(b).toMatch(/border-radius:\s*var\(--ui-r-pill\)/);
     }
-    // task #660 J: still red, now the darker ink of the same red so the name reads at 4.5:1 or more
-    expect(find(aw, ".mf-awr .mf-awr-row > div.u dt")).toMatch(/color:\s*var\(--band-lo-ink\)/);
-    // the red figure of an unusual stretch is kept (the new dd rule sets no colour over it)
-    expect(find(aw, ".mf-awr-row > div.u dd")).toMatch(/color:\s*var\(--band-lo\)/);
+    // task #961, fix 8: an unusual stretch is no longer red anywhere in the panel
+    expect(aw.split("}").filter((x) => /\.mf-awr/.test(x) && /--band-lo|--loss/.test(x))).toEqual([]);
     expect(find(aw, ".mf-awr .mf-awr-row dd")).not.toMatch(/color/);
   });
 });

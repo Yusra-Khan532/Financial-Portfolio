@@ -46,7 +46,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
-from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
+from ..auth.routes import admin_ctx, fail, ip_of, limit, read_limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
 from . import answermeasure, answermix, answersend, answertopic, companyblock, evidence
@@ -335,6 +335,56 @@ async def trace_replay(request: Request, tid: str, ctx: Ctx = Depends(admin_ctx)
     if got is None:
         raise fail(404, "not_found", "No kept answer with this id (answers are kept 30 days, and only while the switch is on).")
     return JSONResponse(got, headers=NO_STORE)
+
+
+@router.get("/suggestions/{symbol}")
+async def suggested_questions(request: Request, symbol: str) -> JSONResponse:
+    """Task #961, fix 3: the questions the panel suggests for a company, by its kind of business (ask/businessquestions.py). The kind itself is not
+    sent. The same for everyone."""
+    from . import businessquestions as BQ
+    sym = symbol.strip().upper()
+    if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", sym):
+        raise fail(400, "bad_symbol", "Not a company symbol.")
+    async with request.app.state.store.pool.acquire() as conn:
+        got = await BQ.suggestions(conn, sym)
+    return JSONResponse(got, headers={"Cache-Control": "public, max-age=600"})
+
+
+@router.get("/suggestions/{symbol}/{qid}")
+async def suggested_answer(request: Request, symbol: str, qid: str) -> JSONResponse:
+    """Task #961, fix 3: the answer to a suggested question that is read from the company's filings. Open to everyone and not counted, as the other
+    listed questions are: by rules, no model, no member's data, the same for everyone, so it is kept a few minutes for the next reader."""
+    from . import businessquestions as BQ, cards
+    st, store = request.app.state.settings, request.app.state.store
+    await read_limit(request, await current(request), "ask:suggested", 20, 40)
+    sym = symbol.strip().upper()
+    if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", sym) or not re.fullmatch(r"[BF]\.[a-z]{4,10}", qid):
+        raise fail(404, "not_found", "Not a suggested question.")
+    key = f"ask:suggested:1:{sym}:{qid}"
+    try:
+        raw = await store.redis.get(key)
+    except Exception:                        # the cache not reached: read again
+        raw = None
+    if raw:
+        return JSONResponse(json.loads(raw), headers={"Cache-Control": "public, max-age=300"})
+    async with store.pool.acquire() as conn:
+        q = next((x for x in (await BQ.suggestions(conn, sym))["questions"] or [] if x["id"] == qid), None)
+        if q is None:
+            raise fail(404, "not_found", "Not a question suggested for this company.")
+        card = cards.passes_guard(await BQ.answer_card(conn, qid, sym)) if qid.startswith("B.") else None
+    if qid.startswith("F."):
+        gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st), cookie="", csrf="",
+                           origin=f"{request.url.scheme}://{request.headers.get('host', 'localhost')}", view_as=None)
+        card = await cards.results_card(gw, store, q["text"], sym)
+    if card is None:
+        from . import secondread
+        card = {"kind": "kpi", "text": secondread.NOT_FOUND, "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}]}
+    out = {"question": q["text"], "text": card["text"], "pages": card.get("pages") or [], "label": cards.LABEL, "disclaimer": service.disclaimer_for("company")}
+    try:
+        await store.redis.set(key, json.dumps(out), ex=600)
+    except Exception:   # nosec B110 - a cache write never breaks an answer
+        pass
+    return JSONResponse(out, headers={"Cache-Control": "public, max-age=300"})
 
 
 @router.get("/advice-refusals")
@@ -1442,6 +1492,20 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         fc = await figure_check(store, result, done_, checking)
         if fc and fc.get("replaced"):
             yield sse("replace", {"text": result["text"]})
+        second_links: List[Dict[str, str]] = []
+        if result["text"] and kind == "question" and result["stop"] not in ("withdrawn", "withheld", "refusal"):
+            # task #961, fix 2: no answer says a document lacks a figure; its documents are searched once more first (ask/secondread.py)
+            from . import secondread
+            try:
+                mended, second_links = await secondread.checked(
+                    store.pool, question, result["text"], want,
+                    secondread.docs_of(memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])))
+            except Exception:                    # the documents not reached: the claim still goes, with no list of what was read
+                log.warning("ask: the second search of the documents failed", exc_info=True)
+                mended = secondread.settle(result["text"], [])[0] if want else result["text"]
+            if mended != result["text"]:
+                result["text"] = mended
+                yield sse("replace", {"text": mended})
         # Task #840 part 2 (D7): with the Console switch "ask_trace" on, what this answer read is kept so it can be replayed on the same data
         trace = None
         if not checking and result.get("text") and kind == "question":
@@ -1465,6 +1529,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         links = pages.page_links([("get_company_card", {"symbol": s}) for s in want[:READ_FIRST]] + list(result.get("calls") or []))
         if subject.get("kind") != "company":  # task #349 fix C: no company report or Prism link under an economy, sector or market answer
             links = [x for x in links if not x["to"].startswith(("/stocks/", "/prism/"))]
+        links += [x for x in second_links[:4] if all(x["to"] != y["to"] for y in links)]      # task #961: the filing pages the second search found
         if wn is not None:                  # task #349 PR 5: the answer is about the member's own companies
             links = (whatsnew.NOTHING_PAGES[:1] + [x for x in links if x["to"] != "/holdings"])[:4]
         # Task #349 PR 2: question memory (ask/memory.py), written in the background from what this answer already read.
@@ -1976,8 +2041,13 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
             fc = {**fc, "replaced": True, "slips": len(slips), "labelled": labelled}
         cut = 0
         held = None
-        if fc["lines"] and not checking and await figcheck.hold_on(store.pool):
-            held = True
+        # task #961, fix 2: an answer that read a company's documents shows no figure without a source, whatever the switch says; a figure worked
+        # out from two sourced figures of the same line (a growth rate, a difference) has its source beside it and stays
+        from_docs = any(n in figcheck.DOC_READS for n, _, _ in reads)
+        if from_docs:
+            fc = {**fc, "lines": figcheck.unsourced_lines(result["text"], reads)}
+        if fc["lines"] and not checking and (from_docs or await figcheck.hold_on(store.pool)):
+            held = None if from_docs else True
             text, cut = figcheck.cut(result["text"], fc)
             if cut:
                 result["text"] = text

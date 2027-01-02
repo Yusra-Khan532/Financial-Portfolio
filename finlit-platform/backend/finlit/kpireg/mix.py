@@ -56,8 +56,8 @@ def empty_reason(name: str, end: date, today: date, docs: Sequence[Dict[str, Any
         return {"reason": "not_read", "why": f"The results filing of {d['filed']:%d %b %Y} is kept but not read for its segments yet.",
                 "document": _doc(d)}
     d = max(done, key=lambda x: x["filed"] or date.min)
-    return {"reason": "not_printed", "why": f"The results filing of {d['filed']:%d %b %Y} prints no segment revenue table FinLit could read by "
-                                            f"rules. A company with one reportable segment prints none.", "document": _doc(d)}
+    return {"reason": "not_printed", "why": f"The results filing of {d['filed']:%d %b %Y} has no segment revenue table that FinLit "
+                                            f"could read. A company with one reportable segment prints none.", "document": _doc(d)}
 
 
 def _cell(v: Dict[str, Any], name: str) -> Dict[str, Any]:

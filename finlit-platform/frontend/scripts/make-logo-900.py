@@ -19,7 +19,6 @@ Writes (run from finlit-platform/frontend: pip install potracer; python3 scripts
                                                                  background made clear, scaled to 367 px high
   src/components/markPaths.ts, src/landing/lockupPaths.ts        the same shapes for the loading animation, the splash and the opening animation
   src/components/brandLogo.ts                                    the files' addresses and the lockup's width : height
-  index.html                                                     the first-load splash (the mark's shapes)
   docs/design/logo-900/trace.json                                the numbers of the trace; trace-check.json (scripts/check-logo-900.*) how closely the files match the PNGs
 """
 import json, re
@@ -264,7 +263,7 @@ open("src/components/markPaths.ts", "w").write(
     HEAD +
     "// Task #900 (21 Dec 2026): the FinLit mark, three faces of a prism and the gold growth arrow, as public/brand/finlit-mark-{light,dark}.svg\n"
     "// draw it (the dark file has the same shapes in its own colours); LogoLoader.test.tsx and logo900.test.ts check they still match both files.\n"
-    "// Used by the loading animation (LogoLoader), the first-load splash (index.html, lib/splash.tsx), the landing page's opening animation and\n"
+    "// Used by the loading animation (LogoLoader), the landing page's opening animation and\n"
     "// the launch page. It replaces the 6 Dec 2026 pack's mark (task #553) and, before it, the 28 Nov 2026 logo with the walking figure.\n"
     f'export const MARK_VIEWBOX = "{vb(MVB)}";\n'
     "/** The left face, the right face and the bottom face, as polygon points (apex, then round). */\n"
@@ -295,14 +294,6 @@ open("src/components/brandLogo.ts", "w").write(
     "/** The lockup's width in px for a height in px, to 0.1 px. */\n"
     "export const lockupWidth = (h: number) => Math.round(LOCKUP_RATIO * h * 10) / 10;\n")
 
-# --- the first-load splash in index.html: the same markup as <LogoMark play/> (LogoLoader.test.tsx compares them) ---
-html = open("index.html").read()
-g = (f'<g class="ll-all"><polygon class="ll-f1" points="{POLY["left"]}"></polygon><polygon class="ll-f3" points="{POLY["right"]}"></polygon>'
-     f'<polygon class="ll-f2" points="{POLY["bottom"]}"></polygon><path class="ll-gold ll-arrow" d="{ARROW}"></path></g>')
-html, n = re.subn(r'(<svg class="ll ll-play ll-xl" viewBox=")[^"]*(" aria-hidden="true" focusable="false">)<g class="ll-all">.*?</g>',
-                  lambda m: m.group(1) + vb(MVB) + m.group(2) + g, html, count=1, flags=re.S)
-assert n == 1, "the splash in index.html was not found"
-open("index.html", "w").write(html)
 
 json.dump({"source": {"light": "docs/design/logo-900/source-light.png", "dark": "docs/design/logo-900/source-dark.png"},
            "pxPerUnit": round(SCALE, 5), "offset": [round(float(OFF[0]), 4), round(float(OFF[1]), 4)],

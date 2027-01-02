@@ -1799,6 +1799,34 @@ async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         return None
 
 
+async def document_figure_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """Task #961, fix 2: a figure asked of one company's document, found with its page or "I could not find this in the documents I read."
+    (ask/secondread.py)."""
+    from . import secondread as SR
+    if not SR.names_document(question) or not SR.measures_asked(question):
+        return None
+    try:
+        names, symbols = await C.load(gw)
+        return passes_guard(await SR.document_card(conn, question, names, symbols))
+    except Exception as e:       # the documents not read: the ladder goes on
+        log.warning("ask cards: the document figure card was not read (%s)", type(e).__name__)
+        return None
+
+
+async def bank_question_card(gw: Any, store: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """Task #961, fix 3: one of the four questions the panel suggests for a bank, answered from its kept filings; never kept (a filing is added)."""
+    from . import businessquestions as BQ
+    if store is None or BQ.asked(question) is None:
+        return None
+    try:
+        names, symbols = await C.load(gw)
+        async with store.pool.acquire() as conn:
+            return passes_guard(await BQ.card(conn, question, names, symbols, page_symbol))
+    except Exception as e:       # the documents not read: the ladder goes on
+        log.warning("ask cards: the bank question was not answered (%s)", type(e).__name__)
+        return None
+
+
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead; named
@@ -2005,6 +2033,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         return max(0.05, min(CARD_MAX_SECONDS, left))
     if card is None:
         card = await _step("calc", lambda: passes_guard(_calc_card(question)), share())
+    if card is None:                          # task #961, fix 3: a bank's four suggested questions, from its own filings (ask/businessquestions.py)
+        card = await _step("bank question", lambda: bank_question_card(gw, store, question, page_symbol), share())
     from . import pagecards as PG
     if card is None and page_symbol and PG.doc_first(question):    # B3 (23 Dec 2026): "What are the contingent liabilities?" on a page
         card = await _step("page document", lambda: page_card(gw, question, page_symbol, store), share())
@@ -2033,7 +2063,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     if card is None:
         try:
             async with store.pool.acquire() as conn:
-                card = await _step("kpi", lambda: kpi_card(gw, conn, question), share())
+                card = await _step("document figure", lambda: document_figure_card(gw, conn, question), share())     # task #961, fix 2
+                if card is None:
+                    card = await _step("kpi", lambda: kpi_card(gw, conn, question), share())
                 if card is None:
                     card = await _step("profile", lambda: profile_card(gw, question, page_symbol), share())   # COM (B3, 22 Dec 2026): what a company does, its mix
                 if card is None:

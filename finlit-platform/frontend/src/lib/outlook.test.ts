@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as O from "./outlook";
 import { HORIZONS, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, signedPct, type Outlook, parseRate } from "./outlook";
@@ -27,6 +29,8 @@ describe("Build your own growth model: each input's own growth rate (task #146)"
     expect(Object.keys(O)).not.toContain("DEFAULT_WEIGHTS");
     expect(HORIZONS.map((h) => [h.key, h.years])).toEqual([["short", 1], ["mid", 3], ["long", 5]]);
     expect([Object.keys(PARAM_LABELS.revenue).length, Object.keys(PARAM_LABELS.profit).length]).toEqual([6, 7]);
+    const src = readFileSync(join(__dirname, "outlook.ts"), "utf8");   // task #961, fix 11: no weight figure in the source either
+    expect(src).not.toMatch(/co_1y:\s*\d/); expect(src).not.toMatch(/weight(?:Pct|s)?\s*[:=]\s*[\d{\[]/i);
   });
 });
 

@@ -157,7 +157,7 @@ def asks_table(question: str) -> bool:
                                                        or RANK.search(q))
 
 
-_SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not printed in the filing",
+_SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not found in the filing by FinLit",
           "not_applicable": "not reported by this kind of company"}
 
 

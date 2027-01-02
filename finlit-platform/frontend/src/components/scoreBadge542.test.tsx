@@ -11,7 +11,6 @@ import { OwnModelMark, OWN_MODEL } from "./OwnModelMark";
 import { badgeView } from "../lib/scoreBands";
 import { ScoreBadge } from "../stock/HeaderScore";
 import { RatingCell } from "../stock/Hero";
-import { FADE_MS, LOGO_FADE_MS } from "../lib/splash";
 
 const ROOT = resolve(__dirname, "..") + "/";
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
@@ -136,11 +135,9 @@ describe("item 56: the FinLit's own model mark, the same wherever either model i
 });
 
 describe("item 57: home, the first second", () => {
-  it("the logo fades out first, and only then the cover over the page, so the logo never sits over the headline", () => {
-    const css = read("styles/logo-loader.css");
-    expect(css).toMatch(/#ll-boot \.ll-stack \{ transition: opacity \.2s ease; \} #ll-boot\.ll-out \.ll-stack \{ opacity: 0; \}/);
-    expect(css).toMatch(/#ll-boot \{ transition: opacity \.25s ease \.2s; \}/);      // the cover waits for the logo
-    expect(LOGO_FADE_MS).toBe(200); expect(FADE_MS).toBe(450);                       // removed only after both
+  it("no logo is drawn over the headline: the page's outline goes as the page is drawn (task #961, fix 15)", () => {
+    expect(read("lib/splash.tsx")).toContain("useLayoutEffect(handOverSplash, []);");
+    expect(read("styles/logo-loader.css")).not.toContain("ll-boot");
   });
   it("the hero starts at the top of the first screen, not in its middle", () => {
     const css = read("landing/golive.css");

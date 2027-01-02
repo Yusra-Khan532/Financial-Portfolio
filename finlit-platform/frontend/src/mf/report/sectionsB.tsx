@@ -6,7 +6,7 @@ import { MUTUAL_FUNDS_FAQ } from "../../lib/pageFaqs";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
-import { categoryShort, compareUrl, navText } from "../../lib/mf";
+import { PLAN_SCORE_NOTE, categoryShort, compareUrl, navText } from "../../lib/mf";
 import { fundShort, holdingsModel, shortHolding, moveCounts, movesOf, ordinal, pctS, pctU, ptsS, ranked, toneOf, type CmpItem, type Move, type MoveKind, type RankKey } from "../../lib/mfReport";
 import { Donut, Treemap } from "./charts";
 import { OtherHoldings } from "./OtherHoldings";
@@ -273,7 +273,7 @@ export function CompareSec({ r }: { r: Report }) {
       <div className="msr-infob">
         <div><h4 aria-level={3}>AMC</h4><p>The Asset Management Company is the fund house that runs the fund. Here it is {amcShort}. The AMC list shows the other plans of this same fund: Regular and Direct, Growth and IDCW payout. They own the same shares, so only cost and returns differ.</p></div>
         <div><h4 aria-level={3}>Non-AMC</h4><p>Funds of the same kind, {cat}, run by other fund houses. They own different shares, so returns and scores can differ more.</p></div>
-        <div><h4 aria-level={3}>How to read the lists</h4><p>Compare Direct with Direct and Regular with Regular. Returns are for Growth options. The Mutual Fund Score describes the past and is out of 100.</p></div>
+        <div><h4 aria-level={3}>How to read the lists</h4><p>{PLAN_SCORE_NOTE} Returns are for Growth options. The Mutual Fund Score describes the past and is out of 100.</p></div>
       </div></details>
     <div className="msr-rankbar"><span>Rank by</span><Seg value={rankBy} label="Rank by" onChange={setBy} options={RANKS} disabled={(k) => k === "sc" && !canScore} />
       {!canScore && <span className="msr-tiny">{locked ? "Ranking by score needs the Gold plan." : "Ranking by score needs the other scores."}</span>}</div>

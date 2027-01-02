@@ -19,7 +19,7 @@ import { ACCURACY, SPANS, firstSpan, project, type Projection, type Span } from 
 import { useForecast } from "../lib/forecast2";
 import { buildStudio, type Studio } from "../forecastStudio/data";
 import { metricsFor, METRIC_KEYS, type MetricKey } from "../forecastStudio/format";
-import { CARD_SPANS, cardFigures, epsCaveat, loadError, modelInfo, type CardFigure, type CardSpan } from "../forecastStudio/reportCard";
+import { CARD_SPANS, cardFigures, cardLine, epsCaveat, loadError, modelInfo, type CardFigure, type CardSpan } from "../forecastStudio/reportCard";
 import "../styles/forecast215.css";
 
 const signedPct = (v: number) => `${v >= 0 ? "+" : "−"}${nf(Math.abs(v), 1)}%`;
@@ -29,9 +29,9 @@ const lower1 = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 export const MODEL_FOOT = "Our statistical model · Estimates, not predictions or advice";
 
 export const PAST_INFO = {
-  key: INFO_ID, label: "Forecast",
+  key: INFO_ID, label: "If past growth carried on",
   what: "For the year you choose, the figure the company would reach if it kept growing at its own past compound yearly rate. Next year uses last year's growth; In 3 years uses the growth of the past 3 years and shows the 3rd year from now; In 5 years the same over 5 years.",
-  read: "Worked out as latest year × (1 + rate) for each year ahead, from the company's filed accounts in 05. Past growth does not say what will happen; it is not a prediction or a recommendation. "
+  read: "Worked out as latest year × (1 + rate) for each year ahead, from the company's filed accounts in 05. This is arithmetic, not a forecast: it has no range and no past error of its own. Past growth does not say what will happen. "
     + ACCURACY,
 };
 
@@ -39,7 +39,7 @@ function Half({ label, ps, span, pick }: { label: string; ps: Projection[]; span
   const p = ps.find((x) => x.span === span)!;
   return (
     <div className="fcst-h">
-      <p className="fcst-l">{label} (Forecast)</p>
+      <p className="fcst-l">{label}</p>
       <div className="fcst-v">
         {p.ok ? <><b>₹{cr(p.value)} Cr</b><span className={"fcst-c " + (p.rate >= 0 ? "up" : "down")}><span aria-hidden="true">{p.rate >= 0 ? "▲" : "▼"}</span> CAGR {nf(Math.abs(p.rate), 1)}%{p.rate < 0 ? " fall" : ""}</span></>
           : <b className="fcst-na">—</b>}
@@ -76,12 +76,12 @@ export function Card({ f }: { f: Financials }) {
   const span = chosen ?? firstSpan([...rev, ...np]);
   return (
     <div className="fcst" data-testid="forecast-card">
-      <p className="fcst-t"><Icon name="bars" />Forecast<Info g={PAST_INFO} /></p>
+      <p className="fcst-t"><Icon name="bars" />If past growth carried on<Info g={PAST_INFO} /></p>
       <div className="fcst-g">
         <Half label="Revenue" ps={rev} span={span} pick={setChosen} />
         <Half label="Profit" ps={np} span={span} pick={setChosen} />
       </div>
-      <p className="fcst-n">If past growth carried on · Not a prediction</p>
+      <p className="fcst-n">Arithmetic on past growth, not a forecast and not advice</p>
     </div>);
 }
 
@@ -98,22 +98,22 @@ function ModelHalf({ x, figs, span, pick, caveat }: { x: CardFigure; figs: Recor
     <div className="fcst-h" data-measure={x.k}>
       <p className="fcst-l">{x.label} (Forecast)</p>
       <div className="fcst-v">
-        {x.value != null ? <><b>{x.text}</b><span className={"fcst-c " + tone}>{x.rate == null ? "No yearly rate" : tone === "na" ? "Held flat" : <><span aria-hidden="true">{x.rate > 0 ? "▲" : "▼"}</span> {x.rateText} a year</>}</span></>
-          : <b className="fcst-na">—</b>}
+        {x.value != null && x.range ? <b className="fcst-rg961">{x.range.lo} – {x.range.hi}</b> : <b className="fcst-na">—</b>}
       </div>
-      <p className="fcst-y">{x.value != null ? `${x.year} (${x.months}) · from ${x.from} in ${x.fromYear}` : x.why}</p>
       {x.value != null && (x.range
-        ? <p className="fcst-r" title={`The range of our statistical model's estimate for ${x.year}, from how far such estimates missed on later results${x.level ? ` (it aims to hold ${x.level}% of them)` : ""}.`}>
-          {x.level ?? 80}% range: <b>{x.range.lo} – {x.range.hi}</b>{x.range.checked ? "" : " (not yet checked on later results)"}</p>
+        ? <p className="fcst-r fcst-r1" title={`The range of our statistical model's estimate for ${x.year}, from how far such estimates missed on later results${x.level ? ` (it aims to hold ${x.level}% of them)` : ""}.`}>
+          {x.level ?? 80}% range for {x.year}{x.range.wide ? ", very wide" : ""}{x.range.checked ? "" : ", not yet checked on later results"}</p>
         : <p className="fcst-r is-none">No range for {x.year}: {lower1(x.rangeWhy ?? "none for this estimate.")}</p>)}
+      {x.value != null && x.past && <p className="fcst-r fcst-r2">{x.past}</p>}
+      <p className="fcst-y">{x.value != null ? <>Middle figure {x.text} ({x.months}), from {x.from} in {x.fromYear}{x.follows ? `. ${x.follows}` : x.rate == null ? "" : <> · <span className={tone}>{x.rateText} a year</span></>}</> : x.why}</p>
       {x.k === "eps" && x.value != null && caveat && <p className="fcst-r fcst-e">{caveat}</p>}
       <div className="fcst-chips" role="group" aria-label={`${x.label}: our statistical model 1, 3 and 5 years ahead`}>
         {CARD_SPANS.map((h) => {
           const c = figs[h];
           return (
             <button key={h} type="button" aria-pressed={h === span} onClick={() => pick(h)}
-              title={c.value != null ? `${x.label}, our statistical model for ${c.year}: ${c.text}${c.rate == null ? "" : `, ${c.rateText} a year from ${c.fromYear}`}. Press to show ${c.year}.` : c.why ?? undefined}>
-              {h}Y <span className={c.value == null || c.rate == null ? "na" : Math.abs(c.rate) < 0.0005 ? "na" : c.rate > 0 ? "up" : "down"}>{c.value == null ? "—" : c.rate == null ? "n/a" : c.rateText}</span>
+              title={c.value != null ? `${x.label}, our statistical model for ${c.year}: ${c.range ? `${c.range.lo} to ${c.range.hi}, ` : ""}middle figure ${c.text}. Press to show ${c.year}.` : c.why ?? undefined}>
+              {h}Y{c.value == null ? <span className="na"> —</span> : null}
             </button>);
         })}
       </div>
@@ -153,6 +153,7 @@ function ModelCard({ f }: { f: Financials }) {
         {METRIC_KEYS.map((k) => <ModelHalf key={k} x={figs[span][k]} span={span} pick={setSpan} caveat={caveat}
           figs={Object.fromEntries(CARD_SPANS.map((h) => [h, figs[h][k]])) as Record<CardSpan, CardFigure>} />)}
       </div>
+      <p className="fcst-d961">{cardLine(studio)}</p>
       <Foot sym={sym} />
     </div>);
 }

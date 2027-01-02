@@ -14,6 +14,7 @@ from finlit.forecast import backtest as BT
 from finlit.forecast import models as M
 from finlit.forecast import service as SV
 from test_forecast_backtest import payload
+from test_forecast_api import fake_table
 
 FIX = json.loads((Path(__file__).parent / "fixtures" / "forecast_margin" / "public_sections.json").read_text())["companies"]
 
@@ -103,7 +104,7 @@ def test_the_test_and_the_page_use_one_rule():
     c = company(rev, prof)
     rows = BT.walk_forward(c, "annual", "profit", {"naive": lambda y, h, ctx: M.naive(y, h), "rev_margin": BT.rev_margin_model}, combine=False)
     r = next(x for x in rows if x.model == "rev_margin" and x.origin == "FY23" and x.h == 1)
-    page = SV.build_response("X", "consolidated", {"summary": {}, "financials": payload(rev[:5], prof[:5])}, None, {}, None)
+    page = SV.build_response("X", "consolidated", {"summary": {}, "financials": payload(rev[:5], prof[:5])}, None, fake_table(), None)
     assert page["kinds"]["profit"]["annual"]["points"][0]["value"] == pytest.approx(r.estimate, abs=0.01)
 
 
@@ -113,7 +114,7 @@ SYMS = ("RELIANCE", "TCS", "ITC", "MARUTI", "HDFCBANK")
 
 def real(sym):
     s = FIX[sym]
-    return SV.build_response(sym, s["summary"]["dataQuality"]["statement"] or "consolidated", s, "Large", {}, None)
+    return SV.build_response(sym, s["summary"]["dataQuality"]["statement"] or "consolidated", s, "Large", fake_table(), None)
 
 
 def test_profit_and_eps_differ_by_company_and_move_year_by_year_on_real_results():
@@ -133,8 +134,7 @@ def test_profit_and_eps_differ_by_company_and_move_year_by_year_on_real_results(
         sh = e["shares"]["value"]
         assert all(ev == pytest.approx(pv / sh, abs=0.01) for ev, pv in zip(eps, p)), sym      # EPS = profit / the latest diluted shares
         growth[sym] = round((p[-1] / p[0]) ** 0.25 - 1, 4)
-        assert all(x["rangeReason"] == SV.NO_CALIBRATION for x in pa["points"])                # no range before the nightly test has scored it
-        assert pa["note"] == SV.PROFIT_NOTE_NO_TABLE and "came closer" not in pa["note"]
+        assert all(x["lo"] < x["value"] < x["hi"] for x in pa["points"]) and pa["pastError"]["periods"] >= 1     # never a middle figure alone
     assert len(set(growth.values())) == len(SYMS)                                               # each company its own growth
     rel = real("RELIANCE")["kinds"]["profit"]["annual"]                                         # the worked example: FY24..FY26 margins
     assert rel["method"].endswith("(FY24 to FY26: 7.6%, 7.1%, 7.5%; median 7.5%).")            # 69,621/9,14,472, 69,648/9,80,136, 80,775/10,75,675

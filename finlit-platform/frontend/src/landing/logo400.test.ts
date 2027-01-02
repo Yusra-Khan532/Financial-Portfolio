@@ -45,14 +45,14 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
 
   // Task #553 (the team's developer pack of 6 Dec 2026: "the loading screen still shows the old logo today"): the loader and the first-load splash are
   // the pack's mark (finlit-mark-<theme>.svg); the 28 Nov 2026 logo traced into shapes (the walking figure, the stairs, Fin) must not come back.
-  it("the loading animation and the first-load splash are the new mark, not the 28 Nov logo with the walking figure", () => {
+  it("the loading animation is the new mark, and no file draws the 28 Nov logo with the walking figure", () => {
     expect(existsSync(resolve(FE, "src/components/logoPaths.ts"))).toBe(false);
     expect(existsSync(resolve(FE, "../scripts/trace-logo.py"))).toBe(false);   // it wrote the old shapes back into the loader
     const paths = read("src/components/markPaths.ts");
     expect(paths).toContain("public/brand/finlit-mark-{light,dark}.svg");       // task #900: made from the team's logo PNGs
     const vb = paths.match(/MARK_VIEWBOX = "([^"]+)"/)?.[1] ?? "";
     expect(vb).toBe("0 0 433 367");                                           // the viewBox of public/brand/finlit-mark-*.svg
-    expect(read("index.html")).toContain(`<svg class="ll ll-play ll-xl" viewBox="${vb}"`);   // the splash is the regenerated markup
+    expect(read("index.html")).not.toContain('class="ll ');                   // task #961, fix 15: the page opens with its outline, not the logo on a full screen
     for (const f of ["src/components/LogoLoader.tsx", "src/styles/logo-loader.css", "index.html", "src/lib/splash.tsx"]) {
       expect(read(f), f).not.toMatch(/ll-person|ll-stairs|ll-walk|LOGO_PERSON|logoPaths|finlit-ventures-logo/);
     }
@@ -63,7 +63,7 @@ describe("task #400: no old FinLit logo anywhere on the site", () => {
     const CH = JSON.parse((js.match(/var CH=(\[\[[^;]+\]\]);/)?.[1] ?? "[]").replace(/'/g, '"')) as [string, number][];
     expect(CH.map((c) => c[1])).toEqual(starts);
     const REC = JSON.parse((js.match(/var REC=(\{[^;]+\});/)?.[1] ?? "{}").replace(/'/g, '"')) as Record<string, [number, number]>;
-    const page: Record<string, string> = { "Advanced stock screener": "Screener", "FinLit Prism": "Company report" };
+    const page: Record<string, string> = { "Advanced stock screener": "Screener", "FinLit Prism": "Company report", "Equity portfolio": "Portfolio" };
     for (const [tool, [s, e]] of Object.entries(REC)) {          // what plays (from 0.9 s after s, to e) lies inside that tool's own section
       const k = CH.findIndex((c) => c[0] === (page[tool] ?? tool)), end = starts[k + 1] ?? FILM;
       expect(k, tool).toBeGreaterThan(0); expect(s + 0.9, tool).toBeGreaterThan(starts[k]); expect(e, tool).toBeLessThan(end); expect(e - s - 0.9, tool).toBeGreaterThan(2);

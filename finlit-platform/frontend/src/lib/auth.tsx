@@ -61,7 +61,7 @@ type Auth = {
 const Ctx = createContext<Auth | null>(null);
 
 /** Cached API data that differs by plan: drop it whenever the account changes. */
-const KEEP_KEYS = new Set(["me", "search-index", "content", "indices", "ipos"]);
+const KEEP_KEYS = new Set(["me", "open-access", "open-sectors", "search-index", "content", "indices", "ipos"]);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();

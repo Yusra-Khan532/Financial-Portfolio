@@ -4,7 +4,8 @@
 // own helpers, so a figure on the report is the figure on /outlook for the same company and year. Pure functions, tested in reportCard724.test.ts.
 // Describes estimates only; never advice.
 import type { ApiError } from "../lib/api";
-import type { Studio } from "./data";
+import { FOLLOWS } from "./Estimate";
+import { forecastDate, missText, type Studio } from "./data";
 import { cagr, fySpan, metricsFor, METRIC_KEYS, pc, type MetricKey } from "./format";
 
 /** The report card keeps its own spans (task #215: 1, 3 and 5 years ahead); the studio offers every year from 1 to 5. */
@@ -22,7 +23,9 @@ export type CardFigure = {
   /** yearly rate (a fraction) from the latest reported year; null for a loss or zero at one end */
   rate: number | null; rateText: string;
   /** the tested range (formatted), or null with `rangeWhy` */
-  range: { lo: string; hi: string; checked: boolean } | null; rangeWhy: string | null; level: number | null;
+  range: { lo: string; hi: string; checked: boolean; wide: boolean } | null; rangeWhy: string | null; level: number | null;
+  /** task #961, fix 11: this company's own past error, said before the middle figure; what the figure follows (null for revenue, which has its own rate) */
+  past: string | null; follows: string | null;
   /** why there is no estimate (null when there is one) */
   why: string | null;
 };
@@ -41,9 +44,9 @@ export function cardFigures(s: Studio, h: number): Record<MetricKey, CardFigure>
       k, label: k === "rev" && s.isLender ? "Total income" : X.label, h, year: row?.y ?? null, months: row ? fySpan(row.y, s.fyEnd) : null,
       value: v, text: X.fmt(v), from: X.fmt(a), fromYear: latest?.y ?? null,
       rate, rateText: pc(rate),
-      range: v != null && lo != null && hi != null ? { lo: X.fmt(lo), hi: X.fmt(hi), checked: !!row?.[`${k}Checked` as const] } : null,
+      range: v != null && lo != null && hi != null ? { lo: X.fmt(lo), hi: X.fmt(hi), checked: !!row?.[`${k}Checked` as const], wide: !!row?.[`${k}Wide` as const] } : null,
       rangeWhy: v != null && (lo == null || hi == null) ? row?.[`${k}Why` as const] ?? "No range for this estimate." : null,
-      level: level(k),
+      level: level(k), past: v != null ? missText(s, k, h)?.own ?? null : null, follows: FOLLOWS[k],
       why: v != null ? null : s.why[k] ?? (row ? row[`${k}Why` as const] : null) ?? `No estimate ${h} ${h === 1 ? "year" : "years"} ahead is stored for this company.`,
     };
   }
@@ -66,10 +69,13 @@ export function modelInfo(s: Studio): { what: string; read: string } {
     + ` (${s.statement} accounts).`, s.isLender ? `Revenue here is ${M.rev.what.charAt(0).toLowerCase()}${M.rev.what.slice(1)}` : null,
   part("rev", s.method.rev), part("np", s.notes.np ?? s.method.np), part("eps", s.notes.eps ?? s.method.eps)].filter(Boolean).join(" ");
   const win = (s.rev ?? s.profit)?.rangeWindow?.text;
-  const read = [win, "The 80% range is how far such estimates missed on later results of listed companies; where they missed by too much, no range is shown and the card says why.",
+  const read = [win, "The 80% range is how far such estimates missed on later results of listed companies; a year without a range has no figure either, and the card says why.",
     s.disclaimer, "Information only, not investment advice."].filter(Boolean).join(" ");
   return { what, read };
 }
+
+/** "Forecast worked out on 1 January 2027. An estimate from past figures, not advice." */
+export const cardLine = (s: Studio) => { const on = forecastDate(s); return `${on ? `Forecast worked out on ${on}. ` : ""}${s.estimateLine}`; };
 
 /** Why the estimate could not be loaded: the studio's wording for each answer (404 not stored yet, a refused plan, anything else). */
 export function loadError(e: ApiError | null | undefined): string {

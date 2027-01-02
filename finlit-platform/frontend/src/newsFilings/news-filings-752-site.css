@@ -72,6 +72,9 @@
   :is(#content.nf752) .mid.notone .colh > span:nth-child(2) { border-left: 0; padding-left: 0 !important; }
 }
 
+/* The owner, 1 Jan 2027: no coloured line under a title or a chosen name (as #2979 did for menus and tabs). The pack drew a short one under "News & filings". */
+:is(#content.nf752,#nf752-layer) .nftop .h1::after { content: none; }
+
 /* Live check of 2 Jan 2027: some of the pack's own small-screen rules lose to later rules of the same pack stylesheet (which is kept as it is), so
    the page missed 02 §2 and §11 there. They are put back here, each with the pack's value:
    below 1280 px the reader sits under the feed at full length (no box of its own to scroll: the pack's max-height none); at 720 px and below the

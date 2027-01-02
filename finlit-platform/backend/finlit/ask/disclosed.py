@@ -57,7 +57,8 @@ def retry_note(hits: List[Tuple[str, Dict[str, Any]]], texts: List[str]) -> str:
     where = "\n".join(f"- {_where(k, d)}" for k, d in hits)
     return ("Check before this answer is sent: it says a figure is not disclosed, but these documents name the question's key terms:\n"
             f"{where}\nTheir pages are below (read_company_document, every page searched). Answer again from them: give each figure with its "
-            "page, the document and its date. Say a figure is not disclosed only if none of these pages gives it.\n\n" + "\n\n".join(texts))
+            "page, the document and its date. If none of these pages gives a figure, write exactly \"I could not find this in the documents I read.\" and name "
+            "the documents with their dates; never say that a document does not print, disclose or mention it.\n\n" + "\n\n".join(texts))
 
 
 def pointer(hits: List[Tuple[str, Dict[str, Any]]]) -> str:

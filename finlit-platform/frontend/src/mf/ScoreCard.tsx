@@ -50,6 +50,7 @@ function Pillars({ s }: { s: FundScore }) {
           </li>);
       })}
     </ul>
+    {s.costNote && <p className="faint mf-fine"><b>Cost:</b> {s.costNote}</p>}
   </>);
 }
 

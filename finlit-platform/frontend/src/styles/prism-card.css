@@ -272,3 +272,6 @@
 .pai2-x:focus-visible, .pai2 .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 560px) { .pai2-bar { flex-wrap: wrap; } .pai2-t { flex-basis: calc(100% - 50px); } .pai2 .btn.pai2-btn, .pai2 .btn.pai2-stop { width: 100%; justify-content: center; } }
 .pai2-ic svg { width: 20px; height: 20px; --flic-w: 1.6px; }
+/* task #961 fix 5: behind the lock stand the names of the four parts, never a made-up figure */
+.pcx-locked { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0,1fr); max-width: 330px; gap: 10px; }
+.pcx-locked li { padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--ui-r-mark); color: var(--ink); }

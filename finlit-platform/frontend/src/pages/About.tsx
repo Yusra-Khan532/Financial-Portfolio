@@ -1,6 +1,6 @@
 import { PageArt } from "../components/PageArt";
 import { Link } from "react-router";
-import { COFOUNDERS, FOUNDER, PILLARS, PRINCIPLES } from "../content/site";
+import { COFOUNDERS, COMPANY, FOUNDER, PILLARS, PRINCIPLES, REGISTERED } from "../content/site";
 import { Icon } from "../lib/icons";
 import { Reveal } from "../components/Reveal";
 import { useDocTitle } from "../lib/title";
@@ -38,6 +38,11 @@ export function About() {
         <Reveal className="sec-h"><div className="eyebrow">How we publish</div><h2 className="ui-h2--marketing">Our standards</h2></Reveal>
         <div className="cards3">{TRUST.about.map((t, i) => <Reveal key={t.to} delay={i * 70}><Link className="feat" to={t.to} style={{ "--ac": `var(--c${i + 1})`, height: "100%", display: "block", color: "inherit", textDecoration: "none" } as React.CSSProperties}><h3>{t.label}</h3><p>{t.text}</p></Link></Reveal>)}</div>
       </div></section>
+      {/* task #961 fix 6: who runs the site, from the one place that holds it (content/site.ts REGISTERED) */}
+      <section className="sec"><div className="wrap"><div className="feat" style={{ "--ac": "var(--gold)" } as React.CSSProperties}>
+        <h3 aria-level={2}>Who runs FinLit</h3>
+        <p>{COMPANY.name} is run by {REGISTERED.name}. CIN {REGISTERED.cin}. Registered office: {REGISTERED.office}. Contact: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p>
+      </div></div></section>
       <section className="sec"><div className="wrap">
         <Reveal className="sec-h"><div className="eyebrow">People ask</div><h2 className="ui-h2--marketing">Questions about FinLit Ventures</h2></Reveal>
         <FaqAccordion faq={QUESTIONS} openFirst bulk={false} />

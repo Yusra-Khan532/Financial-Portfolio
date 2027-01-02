@@ -16,6 +16,7 @@ import { newSince } from "../lib/nav";
 import { SHOW_PRICES } from "../lib/config";
 // Task #626 (icons v2): the crown, the lock and the tool tiles' icons come from the shared set (lib/icons), as HTML strings.
 import { ICONS, iconHtml } from "../lib/icons";
+import { liveCard } from "./r926/liveScores";   // task #961 fix 5: the example card with its newest reading
 /** A set icon as HTML with an accessible name (iconHtml hides icons from screen readers). */
 const namedIcon = (name, cls, size, label) => iconHtml(name, cls, size).replace('aria-hidden="true" focusable="false"', 'role="img" aria-label="' + label + '"');
 /** The tiles' icon keys (goliveData.js) and the set icon that replaces each; a key with no fitting set icon keeps its own line drawing,
@@ -59,7 +60,7 @@ var EX={a:1,t:0,open:R926};   /* task #926: on phones the approved page starts w
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
 /* 1 Jan 2027: the owner's new tour (50 s, both themes the same to the frame). Its sections start at 4, 12, 20, 25, 30, 36 and 41 s; FinLit Prism is the
    Prism card inside the company report's section. A part plays from 0.9 s after its start, past the change of page, and ends before the next one. */
-var REC={'Advanced stock screener':[12,19.9],'Company report':[4,10.9],'FinLit Prism':[5.6,10.9],'Sector Pulse':[20,24.9],'Sector Rotation':[25,29.2],'Mutual Fund Score':[40.3,43.9]};
+var REC={'Advanced stock screener':[12,19.9],'Company report':[4,10.9],'FinLit Prism':[5.6,10.9],'Sector Pulse':[20,24.9],'Sector Rotation':[25,29.2],'Equity portfolio':[36,40.2],'Mutual Fund Score':[40.3,43.9]};
 var CLIP=CLIPS;function recSlug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 function lightPage(){return document.documentElement.getAttribute('data-theme')!=='dark'}
 function tourOf(){return R926&&lightPage()?{src:'/landing/finlit-tour-dark-720p.mp4'+MEDIA_V,p:'/landing/finlit-tour-dark-poster.webp'}:{src:TOUR,p:R926?'/landing/finlit-tour-light-poster.webp':G+'tour-poster.jpg'}}
@@ -268,7 +269,7 @@ function acts(r){var u='/stocks/'+encodeURIComponent(r.s);return '<div class="lp
 function pxHtml(q){if(!q||q.price==null)return '<p class="lp-co-px"><small>No traded price yet</small></p>';var ch=q.changePct;return '<p class="lp-co-px"><b>₹'+inr(q.price)+'</b>'+(ch!=null?'<span class="'+(ch>=0?'up':'dn')+'">'+(ch>=0?'▲ +':'▼ −')+Math.abs(ch).toFixed(2)+'%</span>':'')+(q.priceDate?'<small>close, '+esc(when(q.priceDate))+'</small>':'')+'</p>'}
 var vid=document.getElementById('lp-vid');
 function pick(r){var my=++seq;card.hidden=false;if(vid){vid.hidden=true;var vv=vid.querySelector('video');if(vv)vv.pause()}list.hidden=true;inp.setAttribute('aria-expanded','false');inp.value=short(r.n);clr.hidden=false;inp.blur();card.classList.add('lp-co-on');
- if(r.s==='RELIANCE'){card.innerHTML=EX_HTML+acts(r)+'<p class="lp-co-bk"><button type="button" class="lp-co-back" data-coback="1">Back to the product tour</button></p>';card.setAttribute('aria-label',EX_LABEL)}
+ if(r.s==='RELIANCE'){card.innerHTML=(liveCard.html||EX_HTML)+acts(r)+'<p class="lp-co-bk"><button type="button" class="lp-co-back" data-coback="1">Back to the product tour</button></p>';card.setAttribute('aria-label',EX_LABEL)}
  else{card.setAttribute('aria-label',short(r.n)+' on FinLit');
   card.innerHTML='<header><span class="lp-co-av" aria-hidden="true">'+esc(short(r.n).charAt(0))+'</span><span class="lp-co-t"><b>'+esc(short(r.n))+'</b><small>'+(/^\d+$/.test(r.s)?'BSE: ':'NSE: ')+esc(r.s)+(D&&D.S[r.sec]?' · '+esc(D.S[r.sec]):'')+'</small></span><span class="lp-tag">'+esc(size(r.mc))+'</span></header><div class="lp-co-pxw" aria-live="polite"><p class="lp-co-px"><small>Loading the latest close…</small></p></div>'+(r.mc?'<p class="lp-co-mc">Market value ₹'+inr(r.mc,0)+' Cr</p>':'')+
   '<div class="lp-co-free"><h4>Free for this company, no card needed</h4><ul><li>'+CHK+'Company report: overview, financial statements, key ratios</li><li>'+CHK+'Latest quarter, shareholding and peers</li><li>'+CHK+'Annual reports and investor presentations</li></ul></div>'+
@@ -276,7 +277,7 @@ function pick(r){var my=++seq;card.hidden=false;if(vid){vid.hidden=true;var vv=v
   '<figcaption>What opens for '+esc(short(r.n))+' on FinLit. Shown as an example, not a recommendation. <button type="button" class="lp-co-back" data-coback="1">Back to the product tour</button></figcaption>';
   opts.quote(r.s).then(function(q){if(my!==seq)return;var w=card.querySelector('.lp-co-pxw');if(w)w.innerHTML=pxHtml(q)},function(){if(my!==seq)return;var w=card.querySelector('.lp-co-pxw');if(w)w.innerHTML='<p class="lp-co-px"><small>The latest close could not load</small></p>'})}
  if(innerWidth<980){var y=card.getBoundingClientRect().top+scrollY-76;scrollTo({top:y,behavior:'smooth'})}}
-function reset(){seq++;if(vid){card.hidden=true;vid.hidden=false;var vv=vid.querySelector('video');if(vv){var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){})}}card.innerHTML=EX_HTML;card.setAttribute('aria-label',EX_LABEL);card.classList.remove('lp-co-on');inp.value='';clr.hidden=true;list.hidden=true}
+function reset(){seq++;if(vid){card.hidden=true;vid.hidden=false;var vv=vid.querySelector('video');if(vv){var pr=vv.play();if(pr&&pr.catch)pr.catch(function(){})}}card.innerHTML=liveCard.html||EX_HTML;card.setAttribute('aria-label',EX_LABEL);card.classList.remove('lp-co-on');inp.value='';clr.hidden=true;list.hidden=true}
 inp.addEventListener('input',show);inp.addEventListener('focus',function(){load().catch(function(){});if(inp.value.trim().length>=2)show()});
 inp.addEventListener('keydown',function(e){if(list.hidden)return;if(e.key==='ArrowDown'){e.preventDefault();cur=Math.min(hits.length-1,cur+1);hi()}else if(e.key==='ArrowUp'){e.preventDefault();cur=Math.max(0,cur-1);hi()}else if(e.key==='Enter'){e.preventDefault();var r=hits[cur<0?0:cur];if(r)pick(r)}else if(e.key==='Escape'){list.hidden=true;inp.setAttribute('aria-expanded','false')}});
 list.addEventListener('mousedown',function(e){e.preventDefault()});

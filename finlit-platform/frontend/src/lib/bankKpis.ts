@@ -51,7 +51,7 @@ export function exchangeLink(c: KpiCell): string | null {
 
 const SHORT: Record<string, string> = {
   due: "Not due yet", no_document: "No filing kept for this quarter", not_kept: "Printed in a document not kept",
-  not_read: "Filing kept, not read yet", not_printed: "Not printed in the filings read",
+  not_read: "Filing kept, not read yet", not_printed: "Not found by FinLit in the filings it read",
 };
 
 /** A blank's reason as shown: the server's words, else the short form of its code. */

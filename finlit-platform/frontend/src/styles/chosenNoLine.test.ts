@@ -45,3 +45,12 @@ describe("a chosen menu name or tab has a fill, not a line under it", () => {
     expect(calm).toMatch(/\.flh \.flh-host, \.flh \.flh-pnl, \.flh \.flh-amenu, \.flh-pm \{ animation: none; \}/);
   });
 });
+
+describe("no coloured line under a page's title", () => {
+  it("News & filings: the pack's short line is taken off after the pack's own sheet", () => {
+    const own = readFileSync(join(SRC, "newsFilings/news-filings-752-site.css"), "utf8");
+    expect(own).toMatch(/\.nftop \.h1::after \{ content: none; \}/);
+    const page = readFileSync(join(SRC, "newsFilings/NewsFilingsPage.tsx"), "utf8");
+    expect(page.indexOf("news-filings-752-site.css")).toBeGreaterThan(page.indexOf("news-filings-752.css"));
+  });
+});

@@ -208,7 +208,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     const { container, stop } = landing();
     const n = PLANS.n, c = PLANS.cnt;
     expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1]].map((x) => `${x} of ${n} tools`));
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(n)} tools. One scoring model underneath.`);   // task #596: 40+
+    expect(container.querySelector("#xt-title")!.textContent).toBe("All the tools, in six areas");   // task #596: 40+
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${n} tools in 6 areas`);
     act(() => { (container.querySelector('.lp-ex-a [data-area="4"]') as HTMLElement).click(); });
     expect(container.querySelector(".lp-ex-k")!.textContent).toMatch(/^Follow the market · 10 tools/);
@@ -247,13 +247,12 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect([roundedCount(9), roundedCount(10), roundedCount(45), roundedCount(49), roundedCount(50), roundedCount(61)]).toEqual(["9", "10+", "40+", "40+", "50+", "60+"]);
     expect(TOOL_COUNT).toBeGreaterThanOrEqual(40);
     const { container, stop } = landing();
-    expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(TOOL_COUNT)} tools. One scoring model underneath.`);
-    if (TOOL_COUNT < 50) expect(container.querySelector("#xt-title")!.textContent).toBe("Six areas. 40+ tools. One scoring model underneath.");
+    expect(container.querySelector("#xt-title")!.textContent).toBe("All the tools, in six areas");
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${PLANS.n} tools in 6 areas`);
     stop();
   });
   it("'43' no longer appears in the site's copy (the heading is counted from the data)", () => {
-    expect(read("src/landing/r926/page.html")).toContain("{{AREAS}} areas. {{TOOLS_ROUND}} tools.");
+    expect(read("src/landing/r926/page.html")).toContain("All the tools, <em>in {{AREAS_L}} areas</em>");
     for (const p of ["src/landing/r926/page.html", "src/pages/Home.tsx", "public/llms.txt"]) expect(read(p), p).not.toMatch(/\b43 tools\b/);
   });
 });
@@ -266,8 +265,8 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
       expect(CLIPS[n], n).toBe(`/landing/golive/clips/${slug(n)}.mp4`);
       expect(existsSync(join(FE, "public", CLIPS[n])), n).toBe(true);
     }
-    // the pack's clips-map: six tools play their part of the product tour, the rest a clip of their own
-    expect(REC).toEqual({ "Advanced stock screener": [12, 19.9], "Company report": [4, 10.9], "FinLit Prism": [5.6, 10.9], "Sector Pulse": [20, 24.9], "Sector Rotation": [25, 29.2], "Mutual Fund Score": [40.3, 43.9] });
+    // the clips-map: these tools play their part of the product tour (Equity portfolio since task #961, fix 5: its own clip showed a portfolio gain), the rest a clip of their own
+    expect(REC).toEqual({ "Advanced stock screener": [12, 19.9], "Company report": [4, 10.9], "FinLit Prism": [5.6, 10.9], "Sector Pulse": [20, 24.9], "Sector Rotation": [25, 29.2], "Equity portfolio": [36, 40.2], "Mutual Fund Score": [40.3, 43.9] });
     const tools = AREAS.flatMap((a) => a.tools.map((t) => t[1]));
     expect(tools).toHaveLength(TOOL_COUNT);
     for (const n of tools) {
@@ -312,7 +311,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     const v = vm.querySelector("video")!;
     expect(["autoplay", "muted", "loop", "playsinline", "controls"].map((a) => v.hasAttribute(a))).toEqual([true, true, true, true, true]);
     expect(v.muted).toBe(true);
-    expect([v.getAttribute("src"), v.getAttribute("poster")]).toEqual(["/landing/golive/clips/sharpe-ratio-calculator.mp4?v=849e", "/landing/golive/posters/sharpe-ratio-calculator.jpg?v=849e"]);
+    expect([v.getAttribute("src"), v.getAttribute("poster")]).toEqual(["/landing/golive/clips/sharpe-ratio-calculator.mp4?v=849f", "/landing/golive/posters/sharpe-ratio-calculator.jpg?v=849f"]);
     const t = AREAS[2].tools.find((x) => x[1] === "Sharpe ratio calculator")!;
     expect(vm.querySelector(".fl-vm-b p")!.textContent).toBe(t[3]);
     act(() => { row.click(); });   // the explorer's own button for this tool, to compare
@@ -332,7 +331,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     expect(vm.querySelector(".fl-vm-k")!.textContent).toBe("From the FinLit tour");
     expect([vm.querySelector(".fl-vm-go")!.textContent, vm.querySelector(".fl-vm-go")!.getAttribute("href")]).toEqual(["See what Gold includes →", "/#pricing"]);   // task #926: the plans view of this page
     const v = vm.querySelector("video")!;
-    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-dark-720p.mp4?v=849e", false, true]);   // the page is light here: the dark recording, as the hero's tour (task #926)
+    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-dark-720p.mp4?v=849f", false, true]);   // the page is light here: the dark recording, as the hero's tour (task #926)
     act(() => { v.dispatchEvent(new Event("loadedmetadata")); });
     expect(v.currentTime).toBeCloseTo(12.9);   // the segment's start, past the change of page
     stop();

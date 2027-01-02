@@ -6,4 +6,5 @@
 // showed a page that has changed since).
 // 849d: Market events & index recorded again on the current page (made-up companies and filings, public index levels).
 // 849e: the product tour, light and dark, is the owner's new 50-second one (1 Jan 2027).
-export const MEDIA_V = "?v=849e";
+// 849f: All my investments shows what a portfolio holds, not its gain, and Equity portfolio plays its part of the tour (task #961, fix 5).
+export const MEDIA_V = "?v=849f";

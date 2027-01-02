@@ -11,7 +11,7 @@ import technicalBuilt from "../lib/__fixtures__/prismTechnicalBuilt.json";
 import { score1, type PrismReport } from "../lib/prism";
 import { parseTechnical, ratingWord } from "../lib/prismTechnical";
 
-const state = vi.hoisted(() => ({ perDay: 10 as number | null, latest: null as unknown, gold: true, admin: true, calc: { phase: "idle" } as unknown, ready: true, showcase: [] as string[], error: null as unknown }));
+const state = vi.hoisted(() => ({ user: { id: "1" } as null | { id: string }, perDay: 10 as number | null, latest: null as unknown, gold: true, admin: true, calc: { phase: "idle" } as unknown, ready: true, showcase: [] as string[], error: null as unknown }));
 vi.mock("../lib/prism", async (orig) => {
   const m = await orig<typeof import("../lib/prism")>();
   return {
@@ -22,8 +22,9 @@ vi.mock("../lib/prism", async (orig) => {
     usePrismStatus: () => ({ data: { name: "FinLit Prism", available: true, reason: null, modelVersion: "3.6.10" } }),
   };
 });
+vi.mock("../lib/openAccess", () => ({ useOpenList: () => ({ isPending: false, data: { prism: [{ symbol: "ITC", name: "ITC" }, { symbol: "SUNPHARMA", name: "Sun Pharma" }], sectorTable: true } }), usePrismOpen: () => false }));   // task #961
 vi.mock("../lib/premium", () => ({ useGold: () => state.gold, useSlashFocus: () => undefined, pushRecent: () => undefined, readRecent: () => [] }));
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ showcase: state.showcase, isAdmin: state.admin, ready: state.ready, prismReportsPerDay: state.perDay }), useAuthMaybe: () => ({ isAdmin: state.admin, seesAll: true }) }));
+vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: state.user, showcase: state.showcase, isAdmin: state.admin, ready: state.ready, prismReportsPerDay: state.perDay }), useAuthMaybe: () => ({ isAdmin: state.admin, seesAll: true }) }));
 vi.mock("../lib/api", async (orig) => ({ ...(await orig<typeof import("../lib/api")>()), useSearchIndex: () => ({ data: undefined }), useQuotesFor: () => ({ data: undefined }) }));
 vi.mock("../lib/screener", () => ({ useUniverse: () => ({ data: undefined, isLoading: false, isError: false }) }));
 vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => state.gold, upgrade: () => undefined }), TIER: { gold: { n: "Gold", ic: "crown", tc: "--t-gold" } } }));
@@ -173,9 +174,19 @@ describe("Prism page", () => {
     state.gold = false;
     const html = page("/prism/TCS"), t = text(html);
     expect(t).toContain("FinLit Prism is part of Gold");
-    expect(t).toContain("Tell me when Gold opens");
+    expect(t).toContain("Notify me"); expect(t).not.toContain("Unlock with");
+    expect(t.replace(/\s+/g, " ")).toMatch(/See a full Prism report for ITC ?or ?Sun Pharma/);   // task #961: the open examples are named
     expect(t).toContain("a fictional company, not TCS");
     expect(t).not.toMatch(/\b(buy|sell|avoid)\b/i);
+  });
+  it("task #961: a company on the open list opens for a visitor, with nothing to calculate; a company off it stays locked", () => {
+    state.gold = false; state.user = null; state.latest = { ...R, technicalAssessment: technicalBuilt.largecap_stage4 };
+    const t = text(page("/prism/ITC")).split("Questions about this page")[0];
+    expect(t).not.toMatch(/is part of Gold|a fictional company|Recalculate|Calculate Prism/);
+    expect(text(page("/prism/TCS"))).toContain("FinLit Prism is part of Gold");
+    state.latest = null;
+    expect(text(page("/prism/ITC"))).not.toMatch(/Calculate Prism Fundamental/);
+    state.user = { id: "1" };
   });
   it("the landing page searches and browses", () => {
     state.gold = true;

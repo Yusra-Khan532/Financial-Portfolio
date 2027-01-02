@@ -1,12 +1,12 @@
 // One rule of the Stock screener's "Your rules" panel (task #64, file 04 §3): name, tier and ×, the one-line meaning, Now / 3Y / 5Y / 7Y where the
 // figure has them, a histogram of all companies (30 bars from the 5th to the 95th percentile, the tails in the end bars, the median dashed, a log scale for
 // long-tailed figures), a two-handle slider on the same scale, From / to boxes, quick ranges with the better side first, and what the rule keeps.
-import { unlockText } from "../PlanLock";
 import { useId } from "react";
 import { nf } from "../../lib/format";
 import { UNIT_SUFFIX, fmtMetric, type MetricInfo, type Range } from "../../lib/proscreen";
 import { TIER, type Plan } from "../../lib/ui";
 import { capFirst } from "../../lib/dots";
+import { PlanButton } from "../PlanButton";
 
 const STEPS = 300;
 type Stats = NonNullable<MetricInfo["stats"]>;
@@ -67,7 +67,7 @@ export function RuleCard({ m, cur, r, set, remove, ask, period, setPeriod, count
     return (
       <div className="ssr-rule is-locked" role="group" aria-labelledby={id} data-rule={m.key}>{head}
         <p className="ssr-say">{m.say}</p>
-        <button type="button" className="btn" onClick={() => ask(cur.tier, `${cur.label} is part of the ${TIER[cur.tier].n} plan.`)}>{unlockText(cur.tier)}</button>
+        <PlanButton tier={cur.tier} feature={cur.label} className="btn" onUnlock={() => ask(cur.tier, `${cur.label} is part of the ${TIER[cur.tier].n} plan.`)} />
       </div>
     );
   }

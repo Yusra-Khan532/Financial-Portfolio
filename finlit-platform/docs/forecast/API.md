@@ -27,7 +27,7 @@ migration `246_forecast_calibration.sql`, tests `tests/test_forecast_api.py` and
   unusual year among them. With fewer such years the median is of those (the method says so).
 - A loss year stays in the three: when the latest margin is zero or below but the median is above zero, the median is used (the method says so). When
   the median itself is zero or below, when there is no revenue estimate (fewer than 4 revenue years in a row, the latest revenue not stored), or when
-  no margin can be worked out, the estimate holds the latest year flat and says why (`heldFlat`, the note and the method).
+  no margin can be worked out, there is no forecast: `available: false`, the reason "Not enough steady history to forecast this." and why (`heldFlat`).
 - Banks and lenders: revenue is total income (interest and other income), so the margin is net profit as a share of total income, the same figure
   the revenue estimate is made of (the method says so).
 - One rule for the page and the test: `backtest.profit_from_revenue` (the revenue window ends at the same year as the profit years, no later figure).
@@ -63,9 +63,13 @@ migration `246_forecast_calibration.sql`, tests `tests/test_forecast_api.py` and
   its median width (top / bottom) is smaller than the pooled rule's. Otherwise the pooled rule is kept. A horizon that cannot be checked keeps the rule
   of the horizon before (pooled at the first). On today's data scaled ranges are used for revenue years 1-3, revenue quarter 1 and profit year 1
   (docs/forecast/TEST.md has the comparison).
-- Width rule: a range whose top is more than 3 times its bottom (4 until the review of 13 Dec 2026) is not shown. The point keeps its estimate, with `rangeReason` "Past estimates this
-  far ahead missed by too much for a useful range." Every later horizon of that block is then shown without a range too, so a range does not
-  reappear further ahead.
+- Width rule: a range whose top is more than 3 times its bottom is shown and marked `rangeWide: true`, with a `rangeReason` that calls it very wide (task
+  #961, fix 11; it was hidden before, while its middle figure was not). `rangeWidth` on a block is (high - low) / middle of its last period. Once the founders
+  set `RANGE_LIMIT`, a block past it has `available: false` and the reason "The range is too wide to be useful, so we do not show a forecast."
+- Past error: `pastError {periods, from, to, avgMissPct, text, rows[] {period, estimate, reported, missPct}}`. Every past period with enough periods before it
+  is estimated from those only, one period ahead; the average of `rows`' misses is `avgMissPct`, so it can be worked out again from the answer. None: the
+  block has `available: false` and says so. Years reported at zero or a loss have no percentage miss and are left out.
+- No range, no figure: a point's `value` is null where `lo` and `hi` are, and the method lines are blank for that period.
 - No range for an estimate of zero or below, and none while even the 'All' row has fewer than 50 past tests (a new database; the reason gives the count).
 
 ## Table `forecast_calibration` (migrations 246, 248)

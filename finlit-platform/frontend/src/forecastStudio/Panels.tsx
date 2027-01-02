@@ -10,24 +10,26 @@ import { touchWords } from "../lib/touchWords";
 const tone = (v: number | null) => (v == null ? undefined : v >= 0 ? "var(--fcs-pos)" : "var(--fcs-neg)");
 
 // ---------------------------------------------------------------------------------------------------------- side panel: the methods
-/** How the shown net profit estimate is made, in one sentence (known issue "cz"): revenue x margin, or why it holds the latest year flat. `flatWhy`
- *  is the API's `heldFlat`; "" for an answer from before revenue x margin (the latest year held flat for every company). */
-export function profitHow(flatWhy: string | null): string {
-  if (flatWhy == null) return "Our statistical model multiplies each year's revenue estimate by the company's median net margin over its latest three reported years, so it moves with revenue year by year.";
-  return flatWhy ? `For this company our statistical model holds the latest year flat, because ${flatWhy}` : "Our statistical model holds the latest year flat.";
-}
+/** How the shown net profit estimate is made, in one sentence (known issue "cz"): revenue x margin. A company whose margin cannot carry it has no net
+ *  profit forecast at all since task #961, fix 11 (the latest year held flat is a stand-in, not a forecast). */
+export const PROFIT_HOW = "Our statistical model multiplies each year's revenue estimate by the company's median net margin over its latest three reported years, so it moves with revenue year by year.";
 
-export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverMethod, note, flatWhy }: {
-  methods: MethodLine[]; H: number; row: Row | undefined; metric: MetricKey; M: Metric; hoverMethod: string | null; onHoverMethod: (k: string | null) => void; note: string | null; flatWhy: string | null;
+export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverMethod, note, why }: {
+  methods: MethodLine[]; H: number; row: Row | undefined; metric: MetricKey; M: Metric; hoverMethod: string | null; onHoverMethod: (k: string | null) => void; note: string | null; why: string | null;
 }) {
   const blend = row ? row[metric] : null;
+  if (why) return (
+    <div className="fcs-card fcs-panel">
+      <div className="fcs-panel-h"><h2 className="fcs-h2">How the estimate is built</h2><span className="fcs-qb fcs-prop">Proprietary</span></div>
+      <p className="fcs-empty" role="note">{why}</p>
+    </div>);
   const name = metric === "eps" ? "EPS" : M.label.toLowerCase();
   return (
     <div className="fcs-card fcs-panel">
       <div className="fcs-panel-h"><h2 className="fcs-h2">How the estimate is built</h2><span className="fcs-qb fcs-prop">Proprietary</span></div>
       <p className="fcs-muted12">Five methods each make their own {name} estimate for {row?.y ?? "the year chosen"}. {metric === "rev"
         ? "Our statistical model takes the middle one of drift, damped trend and Theta each year, the combination that came closest in FinLit's tests."
-        : profitHow(flatWhy)} {touchWords("Hover a method to draw its line.")}</p>
+        : PROFIT_HOW} A single method has no range of its own, so read its figure beside the range. {touchWords("Hover a method to draw its line.")}</p>
       {methods.map((m) => {
         const v = methodValue(m, metric, H), d = v != null && blend != null && blend !== 0 ? v / blend - 1 : null;
         return (
@@ -41,7 +43,8 @@ export function MethodsPanel({ methods, H, row, metric, M, hoverMethod, onHoverM
           </div>
         );
       })}
-      <div className="fcs-blend"><b>Our statistical model</b><b className="fcs-num">{blend == null ? DASH : M.fmt(blend)}</b></div>
+      {row && row[`${metric}Lo` as const] != null && <div className="fcs-blend fcs-blend961"><b>80% range</b><b className="fcs-num">{M.fmt(row[`${metric}Lo` as const])} – {M.fmt(row[`${metric}Hi` as const])}</b></div>}
+      <div className="fcs-blend"><span>Our statistical model, middle figure</span><span className="fcs-num">{blend == null ? DASH : M.fmt(blend)}</span></div>
       {note && <div className="fcs-note">{note}</div>}
     </div>
   );
@@ -117,11 +120,12 @@ export function YearToYear({ years, from, to, onFrom, onTo, metrics, fyEnd }: { 
             <div className="fcs-yy-top"><b>{M.label}</b><span className="fcs-num">{M.fmt(va)} → <b>{M.fmt(vb)}</b></span></div>
             <div className="fcs-yyb"><i style={{ width: `${n && ch != null ? (Math.abs(ch) / mx) * 100 : 0}%`, background: tone(ch) }} /></div>
             <div className="fcs-yy-bot fcs-num"><b style={{ color: tone(ch) }}>{n ? (ch == null ? DASH : pc(ch)) : DASH}</b>
-              <span>{!n ? "Same year" : va == null || vb == null ? "Not reported for one of the years" : rate == null ? "No yearly rate: a loss or zero at one end" : `${pc(rate)} a year over ${yearsWord(n)}`}</span></div>
+              <span>{!n ? "Same year" : va == null || vb == null ? "Not reported for one of the years" : k !== "rev" && (a.est || b.est) ? (k === "np" ? "Follows the revenue forecast" : "Follows the net profit forecast") : rate == null ? "No yearly rate: a loss or zero at one end" : `${pc(rate)} a year over ${yearsWord(n)}`}</span></div>
           </div>
         );
       })}
-      <div className="fcs-hint">{a.est || b.est ? "Estimates come from our statistical model." : "Both years are reported figures."}</div>
+      {[a, b].filter((r) => r.est && r.epsLo != null).map((r) => <div key={r.y} className="fcs-hint fcs-num">{r.y} 80% range: revenue {metrics.rev.fmt(r.revLo)} – {metrics.rev.fmt(r.revHi)}, net profit {metrics.np.fmt(r.npLo)} – {metrics.np.fmt(r.npHi)}, EPS {metrics.eps.fmt(r.epsLo)} – {metrics.eps.fmt(r.epsHi)}.</div>)}
+      <div className="fcs-hint">{a.est || b.est ? "Estimates are middle figures and come from our statistical model." : "Both years are reported figures."}</div>
     </div>
   );
 }
@@ -164,7 +168,7 @@ export function GuessEps({ base, baseYear, target, guess, onGuess, revealed, onR
         ? <button type="button" className="fcs-btn fcs-bp fcs-self-start" onClick={() => onReveal({ inside, miss: Math.abs(diff) })} disabled={guess == null}>Reveal our estimate</button>
         : (
           <div className="fcs-reveal" aria-live="polite">
-            <div className="fcs-num">Our estimate <b className="fcs-acc-t">{rupee(t)}</b> · {hasRange ? `80% range ${rupee(target.epsLo)} – ${rupee(target.epsHi)}` : `no range: ${target.epsWhy ?? "none for this year."}`}</div>
+            <div className="fcs-num">{hasRange ? <>80% range <b className="fcs-acc-t">{rupee(target.epsLo)} – {rupee(target.epsHi)}</b></> : `No range: ${target.epsWhy ?? "none for this year."}`} · middle figure {rupee(t)}</div>
             <div className="fcs-reveal-m" style={{ color: inside ? "var(--fcs-pos)" : "var(--fcs-warn)" }}>{inside ? "Inside our 80% range — nicely judged." : Math.abs(diff) < 0.0005 ? "The same as our estimate." : `${diff > 0 ? "More hopeful" : "More cautious"} than our estimate, by ${Math.abs(diff * 100).toFixed(1)}%.`}</div>
             <button type="button" className="fcs-lnk" onClick={onAgain}>Guess again</button>
           </div>
@@ -208,15 +212,17 @@ function QuarterTable({ d }: { d: Forecast2 }) {
   const by = (s: typeof r, q: string) => s.points.find((x) => x.period === q);
   const rg = (x: ReturnType<typeof by>) => (!x || x.status === "actual" ? DASH : x.lo != null && x.hi != null ? `${cr(x.lo)} – ${cr(x.hi)}` : "No range");
   const why = [d.kinds.revenue.quarterly, d.kinds.profit.quarterly].map((s: FcSeries) => (!s.available ? s.reason : null)).filter(Boolean);
+  const miss = ([["Revenue", d.kinds.revenue.quarterly], ["Net profit", d.kinds.profit.quarterly]] as const).map(([n, s]) => (s.available && s.pastError ? `${n}: ${s.pastError.text.charAt(0).toLowerCase()}${s.pastError.text.slice(1)}` : null)).filter(Boolean);
   return (
     <>
+      {miss.length > 0 && <p className="fcs-hint fcs-mb8">{miss.join(" ")} An estimate’s figure is the middle of its range.</p>}
       <div className="fcs-card fcs-tw"><table className="fcs-t">
         <caption className="fcs-sr">Reported and estimated quarterly revenue and net profit, rupees crore</caption>
-        <thead><tr><th scope="col">Quarter</th><th scope="col">Revenue</th><th scope="col">Revenue 80% range</th><th scope="col">Net profit</th><th scope="col">Net profit 80% range</th></tr></thead>
+        <thead><tr><th scope="col">Quarter</th><th scope="col">Revenue 80% range</th><th scope="col">Revenue</th><th scope="col">Net profit 80% range</th><th scope="col">Net profit</th></tr></thead>
         <tbody>{periods.map((q) => { const a = by(r, q), b = by(p, q), est = a?.status === "estimate" || b?.status === "estimate"; return (
           <tr key={q}><td><b>{q}</b> <span className="fcs-hint">{est ? "estimate" : "reported"}</span></td>
-            <td className={`fcs-num${est ? " est" : ""}`}>{a?.value == null ? DASH : Math.round(a.value).toLocaleString("en-IN")}</td><td className="fcs-num fcs-muted" title={a?.reason ?? undefined}>{rg(a)}</td>
-            <td className={`fcs-num${est ? " est" : ""}`}>{b?.value == null ? DASH : Math.round(b.value).toLocaleString("en-IN")}</td><td className="fcs-num fcs-muted" title={b?.reason ?? undefined}>{rg(b)}</td></tr>); })}</tbody>
+            <td className="fcs-num fcs-muted" title={a?.reason ?? undefined}>{rg(a)}</td><td className={`fcs-num${est ? " est" : ""}`}>{a?.value == null ? DASH : Math.round(a.value).toLocaleString("en-IN")}</td>
+            <td className="fcs-num fcs-muted" title={b?.reason ?? undefined}>{rg(b)}</td><td className={`fcs-num${est ? " est" : ""}`}>{b?.value == null ? DASH : Math.round(b.value).toLocaleString("en-IN")}</td></tr>); })}</tbody>
       </table></div>
       {why.map((w) => <p key={w} className="fcs-hint fcs-mt8">{w}</p>)}
       {(d.kinds.profit.quarterly.note || d.kinds.revenue.quarterly.method) && <p className="fcs-hint fcs-mt8">{[d.kinds.revenue.quarterly.method && `Revenue: ${d.kinds.revenue.quarterly.method}`, d.kinds.profit.quarterly.method && `Net profit: ${d.kinds.profit.quarterly.method}`].filter(Boolean).join(" ")} EPS is estimated by year only.</p>}
@@ -242,22 +248,23 @@ export function YearTable({ s, d, rows, hoverYear, onHoverYear, mine, onCsv }: {
       {freq === "quarterly" && !mine ? <QuarterTable d={d} /> : <>
         <div className="fcs-card fcs-tw"><table className="fcs-t">
           <caption className="fcs-sr">Revenue, net margin, net profit, diluted shares and EPS by financial year, reported then estimated</caption>
-          <thead><tr><th scope="col" style={{ width: "14%" }}>Year</th><th scope="col" style={{ width: "15%" }}>Revenue</th><th scope="col" style={{ width: "11%" }}>Net margin</th><th scope="col" style={{ width: "15%" }}>Net profit</th><th scope="col" style={{ width: "14%" }}>Diluted shares (Cr)</th><th scope="col" style={{ width: "12%" }}>EPS</th><th scope="col" style={{ width: "19%" }}>EPS 80% range</th></tr></thead>
+          <thead><tr><th scope="col" style={{ width: "14%" }}>Year</th><th scope="col" style={{ width: "15%" }}>Revenue</th><th scope="col" style={{ width: "11%" }}>Net margin</th><th scope="col" style={{ width: "15%" }}>Net profit</th><th scope="col" style={{ width: "14%" }}>Diluted shares (Cr)</th><th scope="col" style={{ width: "19%" }}>EPS 80% range</th><th scope="col" style={{ width: "12%" }}>EPS</th></tr></thead>
           <tbody>
             {all.map((r) => (
               <tr key={r.y} className={hoverYear === r.y ? "on" : ""} onMouseEnter={() => onHoverYear(r.y)}>
                 <td><b>{r.y}</b> <span className="fcs-hint">{fyShort(r.y, s.fyEnd)} · {r.est ? (mine ? "yours" : "estimate") : "reported"}</span></td>
-                <td className={`fcs-num${r.est ? " est" : ""}`}>{n0(r.rev)}</td>
+                <td className={`fcs-num${r.est ? " est" : ""}`}>{r.est && r.revLo != null && <span className="fcs-blk fcs-rgc961">{n0(r.revLo)} – {n0(r.revHi)}</span>}{n0(r.rev)}</td>
                 <td className={`fcs-num${r.est ? " est" : ""}`}>{r.mar == null ? DASH : `${(r.mar * 100).toFixed(1)}%`}</td>
-                <td className={`fcs-num${r.est ? " est" : ""}`}>{n0(r.np)}</td>
+                <td className={`fcs-num${r.est ? " est" : ""}`}>{r.est && r.npLo != null && <span className="fcs-blk fcs-rgc961">{n0(r.npLo)} – {n0(r.npHi)}</span>}{n0(r.np)}</td>
                 <td className={`fcs-num${r.est ? " est" : ""}`}>{r.sh == null ? DASH : r.sh.toFixed(1)}</td>
-                <td className={`fcs-num fcs-b${r.est ? " est" : ""}`}>{rupee(r.eps)}</td>
                 <td className="fcs-num fcs-muted" title={r.est && r.epsLo == null ? r.epsWhy ?? undefined : undefined}>{!r.est ? DASH : r.epsLo != null ? `${rupee(r.epsLo)} – ${rupee(r.epsHi)}` : "No range"}</td>
+                <td className={`fcs-num fcs-b${r.est ? " est" : ""}`}>{rupee(r.eps)}</td>
               </tr>
             ))}
           </tbody>
         </table></div>
         <p className="fcs-hint fcs-mt8">Net profit is to shareholders, without one-off items; reported EPS is the diluted EPS the company filed (with any one-off items).{s.history.some((r) => r.eps == null || r.rev == null || r.np == null) ? " A dash in a reported year: the figure is not stored for that year." : ""}</p>
+        {!mine && rows.some((r) => r.revLo != null) && <p className="fcs-hint fcs-mt4">An estimated year shows its 80% range first, then the middle figure.</p>}
         {!mine && groups.map((g) => <p key={g.w} className="fcs-hint fcs-mt4"><b>{g.ys.join(", ")}:</b> {g.w}</p>)}
       </>}
     </section>
@@ -284,8 +291,7 @@ export function ModelNote({ s, d, metric, H }: { s: Studio; d: Forecast2; metric
             <span className="fcs-num">{label}: {w.estimate == null ? w.reason : `estimated ${cr(w.estimate)} · reported ${cr(w.reported)}`}</span>
             <b className="fcs-num" style={{ color: w.missPct == null ? "var(--fcs-tx3)" : Math.abs(w.missPct) < 5 ? "var(--fcs-pos)" : "var(--fcs-warn)" }}>{w.missPct == null ? DASH : `${pc(w.missPct / 100)} off`}</b></div>
         )) : <p key={label} className="fcs-hint">{label}: {s.why[label === "Revenue" ? "rev" : "np"] ?? "no check for this company."}</p>)}
-        {s.check.np.some((w) => w.estimate != null) && <p className="fcs-hint fcs-mt4">{s.profit?.model === "naive" ? "Net profit’s estimate holds the year before flat, so its miss is that year’s change."
-          : "Net profit’s estimate is that year’s revenue estimate, made from the years before it only, times the median net margin of the three years before it."}</p>}
+        {s.check.np.some((w) => w.estimate != null) && <p className="fcs-hint fcs-mt4">Net profit’s estimate is that year’s revenue estimate, made from the years before it only, times the median net margin of the three years before it.</p>}
       </div>
       <div className="fcs-walk">
         <h3 className="fcs-h3">How close it came across listed companies · {metric === "rev" ? "revenue" : metric === "eps" ? "net profit (EPS follows it)" : "net profit"}</h3>

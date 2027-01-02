@@ -2,7 +2,7 @@
 // ("report dk-card", which set the card's colour variables), the same parts (header, AI summary, the ring with its own gradient id, the score scale, the
 // four component cards as pillar rows, the two technical blocks and trend alignment) and the same data (the stored report, read once with the card's
 // query). "Show the Prism card" opens the full card under the two columns ("Hide the Prism card" closes it); it is not remembered.
-// A plan without Prism (a visitor) sees what the full card shows today: the Gold lock over example numbers marked as an example, and the same unlock panel.
+// A plan without Prism (a visitor) sees what the full card shows today: the names of the four parts with no figure (task #961 fix 5) and the same unlock panel.
 // Describes, never advises: the foot carries the card's disclaimer. Styles: styles/task532b.css (§7).
 import { useContext, useState, type ReactNode } from "react";
 import { Link } from "react-router";
@@ -14,13 +14,14 @@ import { parseTechnical, TECH_NOTE } from "../lib/prismTechnical";
 import { PLAN_FOR_PRISM } from "../lib/planGates";
 import { prismWordBand } from "../lib/scoreBands";
 import { LABEL, STATUS, prismSummary, usePrismLatest, type PrismCardState, type PrismLatest } from "./PrismCard";
-import { EXAMPLE, StatusWords, partsOf, prismCalcLabel } from "./PrismCompare";
+import { LockedParts, StatusWords, partsOf, prismCalcLabel } from "./PrismCompare";
 import { InfoTip, PartCard, PillarsHead, ScoreScale, SegRing, TechCompact } from "./PrismCardView";
 import { PrismAiSummary } from "./PrismAiSummary";
 import { BAND_RULE } from "../lib/scoreBands";
 import { PRISM_NOTE, PRISM_POINTS } from "./prismWords";
 import { TECH_SUBTITLE, fundSubtitle } from "./prismCardLogic";
 import { dateIN } from "../lib/format";
+import { OpenPrismLine } from "../components/OpenPrism";
 
 /** The bracket that joins the ring to the four pillars it is made of. */
 const Join = () => <span className="pzs-join" aria-hidden="true"><svg viewBox="0 0 24 100" preserveAspectRatio="none"><path d="M22 2 C12 2 12 2 12 12 L12 44 C12 50 8 50 2 50 C8 50 12 50 12 56 L12 88 C12 98 12 98 22 98" fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg></span>;
@@ -84,10 +85,9 @@ export function PrismBox({ symbol, name, statement, open, onToggle }: { symbol: 
   if (state?.kind === "locked") return (
     <section className="pzs report dk-card" aria-label={`Prism Fundamental scores for ${name}`}>
       <OpenAccess.Provider value={false}>
-        <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
-          <Head note="Example" />
-          <FundBox r={EXAMPLE} example />
-          <div className="pzs-words"><p className="dk-note">Example numbers, to show the layout.</p></div>
+        <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS} more={<OpenPrismLine />}>
+          <Head />
+          <LockedParts />
         </Gate>
       </OpenAccess.Provider>
       <div className="pzs-ft"><OpenCard open={open} onToggle={onToggle} /><p className="pzs-disc">{PRISM_NOTE}</p></div>

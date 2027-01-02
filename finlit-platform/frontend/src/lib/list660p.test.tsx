@@ -108,12 +108,11 @@ describe("task #660, Group 4 (the owner's decisions of 27 Dec 2026)", () => {
   const props = (d: object) => ({ horizon: "mid" as const, model: { revenue: d as never, profit: undefined }, mine: { revenue: undefined, profit: undefined }, own: { revenue: {}, profit: {} }, loading: false, onRate: () => {}, onReset: () => {} });
   const wrap = (d: object) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><GrowthModel {...props(d)} /></MemoryRouter></QueryClientProvider>).container.textContent ?? "";
   it("O8: a member's table has the inputs, their figures and the final rate, and no weight; an administrator's is as it was", () => {
-    const admin = wrap(OREV);
-    expect(admin).toContain("Weight used"); expect(admin).toContain("Adds"); expect(admin).toContain("Weights shown"); expect(admin).toContain("The weights are the team's starting values");
+    const full = OREV as unknown as { rate: { ratePct: number; rows: Record<string, unknown>[] } };   // the sample is a member's answer: it holds no weight (task #961, fix 11)
+    const admin = wrap({ ...full, rate: { ...full.rate, rows: full.rate.rows.map((r) => ({ ...r, weightPct: 1, effectiveWeightPct: 1, contributionPts: r.status === "ok" ? 1 : null })) } });   // made-up ones
+    expect(admin).toContain("Weight used"); expect(admin).toContain("Adds"); expect(admin).toContain("Weights shown");
     cleanup();
-    const full = OREV as unknown as { rate: { ratePct: number; rows: Record<string, unknown>[] } };
-    const rows = full.rate.rows.map(({ weightPct: _w, effectiveWeightPct: _e, contributionPts: _c, ...r }) => r);
-    const mine = wrap({ ...full, weights: undefined, defaultWeights: undefined, rate: { ...full.rate, weightLeftPct: undefined, rows } });
+    const rows = full.rate.rows, mine = wrap(OREV);
     expect(mine).not.toMatch(/weight|Adds|NaN|undefined/i);
     expect(mine).toContain("Company or sector figure"); expect(mine).toContain("Your rate"); expect(mine).toContain("Growth rate used, a year");
     expect(mine).toContain(full.rate.ratePct.toFixed(2)); expect(mine).toContain(String(rows[0].label));

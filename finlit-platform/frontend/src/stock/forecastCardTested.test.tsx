@@ -35,7 +35,7 @@ describe("with forecasting (task #724): the studio's model, through the same req
     open(fin(PL, "standalone"));
     await waitFor(() => expect(st.calls).toEqual(["/api/forecast/RELIANCE?statement=standalone"]));
     cleanup(); st.calls = []; st.answer = new ApiError(403, { status: "plan_required" }); open();
-    await waitFor(() => expect(screen.getByText("If past growth carried on · Not a prediction")).toBeTruthy());
+    await waitFor(() => expect(screen.getByText("Arithmetic on past growth, not a forecast and not advice")).toBeTruthy());
     expect(document.querySelector(".fcst-r")).toBeNull();
     expect(screen.getAllByText(/^FY29 · At the 3-year rate/)).toHaveLength(2);
   });
@@ -63,12 +63,12 @@ describe("everyone: the (i) says how the card's arithmetic did in past tests", (
   it("one factual sentence with the measured misses; describes, never advises; still not a prediction", async () => {
     st.gold = false; st.platinum = false;
     render(<InfoProvider><ForecastCard f={fin()} /></InfoProvider>);   // not Gold: no router or query client needed, as before
-    fireEvent.click(screen.getByRole("button", { name: /Forecast/ }));
+    fireEvent.click(screen.getByRole("button", { name: /If past growth carried on/ }));
     const text = (document.querySelector(".pop") as HTMLElement).textContent ?? "";
     expect(text).toContain(ACCURACY);
     expect(ACCURACY).toContain("carrying past growth on missed profit by more than simply holding the latest year flat");
     for (const n of ["31.8%", "24.8%", "56.5%", "45.6%", "13.3%", "11.7%", "FY22 to FY26"]) expect(ACCURACY).toContain(n);
-    expect(text).toContain("it is not a prediction or a recommendation");
+    expect(text).toContain("This is arithmetic, not a forecast: it has no range and no past error of its own.");
     expect(ACCURACY.toLowerCase()).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate|best|will grow|should)\b/);
   });
 });

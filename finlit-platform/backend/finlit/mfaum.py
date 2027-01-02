@@ -119,6 +119,23 @@ class _Fund:
     aum: Dict[date, float] = field(default_factory=dict)
 
 
+def sentence(w: dict) -> str:
+    """The flag in one sentence. Task #961, fix 8: one start month, the month end the change is measured from (it also said the month after)."""
+    usual, band = w.get("usual") or 0.0, w["band"]
+    pace = (f"its usual month runs {abs(usual):.1f}% {'ahead of' if usual > 0 else 'behind'} similar funds, give or take {band:.1f}%"
+            if abs(usual) >= USUAL_SHOWN * 100 else f"its usual month is within ±{band:.1f}%")
+    return (f"AUM {'rose' if w['changeCrore'] >= 0 else 'fell'} ₹{crore(w['changeCrore'])} Cr ({pct(w['changePct'] / 100)}) since {w['sinceLabel']}"
+            + (f" while similar funds ({w['group']}) moved {pct(w['peerPct'] / 100)}" if w.get("peerPct") is not None else "") + f"; {pace}. {capfirst(w['status'])}.")
+
+
+def one_start(flag: Optional[dict]) -> Optional[dict]:
+    """A stored flag with one start month in its label and its sentence, whichever run stored it."""
+    if not flag or not flag.get("fromMonth"):
+        return flag
+    out = {**flag, "sinceLabel": month_label(date.fromisoformat(flag["fromMonth"]))}
+    return {**out, "text": sentence(out)}
+
+
 def _ret(f: _Fund, m: date) -> Optional[float]:
     a, b = f.aum.get(add_months(m, -1)), f.aum.get(m)
     if a is None or b is None or a <= 0:
@@ -214,17 +231,12 @@ def detect(rows: Sequence[Tuple[str, date, float, str, str]], asof: Optional[dat
         held = d * sum(z[m] for m in ms if since <= m <= asof) >= CUSUM_H / 2
         status = "still moving" if still else ("moved, then held" if held else "moved, then reversed")
         n = (asof.year * 12 + asof.month) - (since.year * 12 + since.month) + 1
-        word = "rose" if a1 >= a0 else "fell"
-        usual = (f"its usual month runs {abs(mid) * 100:.1f}% {'ahead of' if mid > 0 else 'behind'} similar funds, give or take {sigma * 100:.1f}%"
-                 if abs(mid) >= USUAL_SHOWN else f"its usual month is within ±{sigma * 100:.1f}%")
-        text = (f"AUM {word} ₹{crore(a1 - a0)} Cr ({pct(chg)}) since {month_label(since)}"
-                + (f" while similar funds ({f.grp_name}) moved {pct(peer)}" if peer is not None else "")
-                + f"; {usual}. {capfirst(status)}.")
-        v.flag = {"dir": "up" if d > 0 else "down", "since": since.isoformat(), "sinceLabel": month_label(since), "months": n,
+        v.flag = {"dir": "up" if d > 0 else "down", "since": since.isoformat(), "sinceLabel": month_label(base_m), "months": n,
                   "fromMonth": base_m.isoformat(), "aumFrom": round(a0, 2), "aumNow": round(a1, 2), "changeCrore": round(a1 - a0, 2), "changePct": round(chg * 100, 2),
                   "peerPct": None if peer is None else round(peer * 100, 2), "peers": len(peers), "group": f.grp_name, "band": round(sigma * 100, 2),
                   "usual": round(mid * 100, 2), "status": status, "lastUnusual": last.isoformat(), "asOf": asof.isoformat(),
-                  "asOfLabel": month_label(asof), "text": text}
+                  "asOfLabel": month_label(asof)}
+        v.flag["text"] = sentence(v.flag)
     return out
 
 
@@ -340,7 +352,7 @@ async def watch_for_codes(conn, codes: Sequence[int]) -> Dict[int, dict]:
         return {}
     rows = await conn.fetch("SELECT s.code, w.flag FROM mf_schemes s JOIN mf_aum_watch w ON w.fkey = s.family WHERE s.code = ANY($1::int[]) AND w.flag IS NOT NULL",
                             list(codes))
-    return {r["code"]: (json.loads(r["flag"]) if isinstance(r["flag"], str) else r["flag"]) for r in rows}
+    return {r["code"]: one_start(json.loads(r["flag"]) if isinstance(r["flag"], str) else r["flag"]) for r in rows}
 
 
 async def watch_for_code(conn, code: int) -> dict:
@@ -369,7 +381,7 @@ async def watch_for_code(conn, code: int) -> dict:
         peer_idx.append(round(level, 2) if len(ch) >= MIN_PEERS else None)
     first = rows[0]["aum_crore"] or None
     flag = w["flag"]
-    flag = json.loads(flag) if isinstance(flag, str) else flag
+    flag = one_start(json.loads(flag) if isinstance(flag, str) else flag)
     why = w["why"] or ""
     # 6 Dec 2026 (the team's rework of #497): a fund that is not judged yet is "pending", never "clear" (which read as "checked, nothing unusual"), and every
     # report shows the brief's row of figures for the fund (AUM, 1, 3 and 12 month change, unusual since), so the watch is visible before any alert

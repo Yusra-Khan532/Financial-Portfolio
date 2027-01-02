@@ -1,11 +1,12 @@
 // Task #722: the FinLit growth model (the page's earlier "Our model" and "Build your own growth model", tasks #146, #166 and #395) kept as the fifth
-// method of the studio: every input with its figure (and, for administrators only, its weight and what it adds: task #660, O8) (POST /api/outlook, docs/OUTLOOK.md), the reader's own growth
-// rate for any input, the key takeaways, what the weights did on past results (WEIGHTS_TESTED, administrators), and "What this number assumes" where that is on.
+// method of the studio: every input with the company's or sector's own figure (and, for administrators only, its weight and what it adds: task #660, O8)
+// (POST /api/outlook, docs/OUTLOOK.md), the reader's own growth rate for any input, the key takeaways, how close the method came on past results
+// (WEIGHTS_TESTED), and "What this number assumes" where that is on.
 import { useEffect, useRef, useState } from "react";
 import { AssumePanel } from "../p1/assume/AssumePanel";
 import { outlookRows } from "../p1/assume/rows";
-import { useFeature } from "../lib/features";
 import { nf } from "../lib/format";
+import { useFeature } from "../lib/features";
 import { HORIZONS, KIND_LABEL, VALUE_MAX, VALUE_MIN, VALUE_STEP, WEIGHTS_TESTED, changedValues, clampValue, companyValues, parseRate, signedPct, type Horizon, type Kind, type Outlook, type Values } from "../lib/outlook";
 import { takeaways } from "../lib/outlookPick";
 import { DASH } from "./format";
@@ -44,15 +45,16 @@ export function GrowthModel({ horizon, model, mine, own, loading, onRate, onRese
   const arows = assumeOn && d ? outlookRows(d) : null;
   return (
     <section className="fcs-card fcs-pad24 fcs-gmc" aria-labelledby="fcs-gm-h">
-      <div className="fcs-panel-h"><h2 id="fcs-gm-h" className="fcs-h2">FinLit growth model</h2>{(moved || full) && <span className="fcs-qb">{moved ? "Your rates active" : "Weights shown"}</span>}</div>
+      <div className="fcs-panel-h"><h2 id="fcs-gm-h" className="fcs-h2">FinLit growth model</h2><span className="fcs-qb">{moved ? "Your rates active" : full ? "Weights shown" : "Inputs shown"}</span></div>
       <p className="fcs-muted125">The fifth method beside our statistical model: one yearly growth rate from the company’s own growth and its sector’s, and FinLit’s own model combines them for {hz.span}. Type your own growth rate for any input; its line under “All five methods” follows it. Only changed rates are used.</p>
       {note && <p className="fcs-switched" role="status">{note}</p>}
       <div className="fcs-seg fcs-seg-sm fcs-gm-seg" role="group" aria-label="Revenue or net profit">
         {(["revenue", "profit"] as Kind[]).map((k) => <button key={k} type="button" className={kind === k ? "on" : ""} aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "profit" ? "Net profit" : "Revenue"}</button>)}
       </div>
+      <p className="fcs-hint fcs-mt4">{WEIGHTS_TESTED} This method has no range of its own, so read it beside the 80% range above.</p>
       {!d ? <p className="fcs-hint">{loading ? "Loading the FinLit growth model…" : "The FinLit growth model did not load for this company."}</p> : <>
         <div ref={ref} className="fcs-tw fcs-gm-tw"><table className="fcs-t fcs-t-gm">
-          <caption className="fcs-sr">{full ? "Inputs, weights and what each adds to" : "Inputs of"} the {KIND_LABEL[kind].toLowerCase()} growth rate</caption>
+          <caption className="fcs-sr">{full ? "Inputs, weights and what each adds to" : "Inputs to"} the {KIND_LABEL[kind].toLowerCase()} growth rate</caption>
           <thead><tr><th scope="col">Input</th><th scope="col">Company or sector figure</th>{full && <><th scope="col">Weight</th><th scope="col">Weight used</th><th scope="col">Adds</th></>}<th scope="col">Your rate</th></tr></thead>
           <tbody>{d.rate.rows.map((r) => {
             const b = base?.rate.rows.find((x) => x.key === r.key), fig = b?.valuePct ?? r.actualPct ?? null;
@@ -72,7 +74,6 @@ export function GrowthModel({ horizon, model, mine, own, loading, onRate, onRese
         {!d.forecast.available && <p className="fcs-empty fcs-mt8" role="note">No estimate from this model: {d.forecast.reason}</p>}
         {lines.length > 0 && <ul className="fcs-take">{lines.map((l) => <li key={l}>{l.replace("Choose “Build your own growth model” to set", "Type a rate in the last column to set")}</li>)}</ul>}
         {arows && <AssumePanel rows={arows} tool="outlook" target={() => ref.current} />}
-        {full && <p className="fcs-hint fcs-mt8">{WEIGHTS_TESTED}</p>}
         <p className="fcs-hint fcs-mt4">Each input is limited to {signedPct(d.inputCapPct, 0).replace("+", "−")} to {signedPct(d.inputCapPct, 0)} a year before it is used; your own rate can be {VALUE_MIN}% to +{VALUE_MAX}% (steps of {VALUE_STEP}). Sector figures are the median of the company’s industry (or, with fewer than {d.minPeers} peers, its sector).{d.isLender ? " A bank or lender: total income is used as its revenue." : ""}</p>
         <button type="button" className="fcs-btn fcs-sm fcs-mt8" onClick={() => onReset(kind)} disabled={!moved}>Reset {kind === "profit" ? "net profit" : "revenue"} to the company’s figures</button>
       </>}

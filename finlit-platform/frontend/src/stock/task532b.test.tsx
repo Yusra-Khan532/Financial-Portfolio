@@ -256,8 +256,8 @@ describe("B5: the FinLit Prism box, built from the card's own parts", () => {
     const s = container.querySelector("section.pzs")!;
     expect(s.querySelector(".gate.is-locked")).toBeTruthy();
     expect(within(s as HTMLElement).getByText("Unlock FinLit Prism")).toBeTruthy();
-    expect([...s.querySelectorAll(".pzs-hd .dk-ht > span")].map((x) => x.textContent)).toEqual(["FinLit Prism", "Gold", "Example"]);
-    expect(s.textContent).toContain("Example numbers, to show the layout.");
+    expect([...s.querySelectorAll(".pzs-hd .dk-ht > span")].map((x) => x.textContent)).toEqual(["FinLit Prism", "Gold"]);
+    expect([...s.querySelectorAll(".pcx-locked li")]).toHaveLength(4); expect(s.textContent).not.toMatch(/68\.4|Example numbers/);   // task #961 fix 5
     expect(s.querySelector(".pzs-full")).toBeNull();
     expect(s.querySelector(".pzs-disc")!.textContent).toBe(PRISM_NOTE);
     expect(s.querySelector(".pzs-open")).toBeTruthy();

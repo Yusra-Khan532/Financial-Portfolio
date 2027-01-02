@@ -19,17 +19,18 @@ export const SECTOR_GOLD_POINTS = [
 export const LOCK_ROOM = 480;
 
 /** Task #642 (Global Desk Part 17): the sector heat page uses the same lock with its own points and example; the sector pages keep the defaults. */
-type LockProps = { title: string; description: string; points?: string[]; example?: ReactNode; links?: string[] };
+type LockProps = { title: string; description: string; points?: string[]; example?: ReactNode; links?: string[]; /** What is open to everyone on this page, above the lock (task #961). */ open?: ReactNode };
 
 export function SectorGoldOnly({ children, ...lock }: LockProps & { children: ReactNode }) {
   return useSectorsOpen() ? <>{children}</> : <SectorLocked {...lock} />;
 }
 
-export function SectorLocked({ title, description, points = SECTOR_GOLD_POINTS, example, links = ["/plans"] }: LockProps) {
+export function SectorLocked({ title, description, points = SECTOR_GOLD_POINTS, example, links = ["/plans"], open }: LockProps) {
   useDocTitle(title, `${description} Gold and Platinum plans.`);
   return (
     <div className="wrap sx-locked" data-testid="sector-locked">
       <PageHeader plan="gold" title={title} art="chart" links={links} description={<>{description}</>} />
+      {open}
       <Gate tier="gold" title={title} points={points}>
         <section className="card" aria-label={`Example of ${title}`} style={{ minHeight: LOCK_ROOM }}>
           {example ?? (<>

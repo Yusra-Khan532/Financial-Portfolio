@@ -106,7 +106,7 @@
     "fall_unavailable": "the month-end fall could not be worked out",
     "ter_missing": "expense ratio not reported",
     "ter_zero": "expense ratio reported as 0, a placeholder, so it is treated as missing",
-    "ter_stale": "the expense ratio on file is older than 45 days",
+    "ter_stale": "the expense ratio on file was too old to use",
     "exit_load_missing": "exit load text not loaded",
     "exit_load_unreadable": "the exit load text could not be read with confidence",
     "aum_missing": "fund size not reported",

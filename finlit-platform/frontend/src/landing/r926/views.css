@@ -114,7 +114,7 @@ html.lp926 {
   --l926-up: #1A6C4A;
 }
 html.lp926[data-theme="light"] body main .rd-dsc:not(.rd-bar, .rd-in) { opacity: 1; }
-html.lp926[data-theme="dark"] body main b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
+html.lp926[data-theme="dark"] body main .up > b[data-rx="c33"] { color: var(--l926-up) !important; -webkit-text-fill-color: var(--l926-up) !important; }
 html.lp926[data-theme="dark"] body #cmphub#cmphub :is(.ch-th .ch-fl, .ch-vs b) { background: var(--l926-chip); }
 /* The two "show more" buttons of the score cards on phones (the founder, 26 Dec 2026): the pack had recorded the browser's own grey button for them. They
    look like the site's outlined buttons now, in the colours of the card, which always wears the other theme's look. */
@@ -127,6 +127,76 @@ html.lp926[data-theme="light"] .nx-more {
   --l926-more-line: #39604F;
 }
 html.lp926[data-theme] body main .hpz .nx-more { color: var(--l926-more) !important; background: transparent !important; border-color: var(--l926-more-line) !important; }
+/* task #961 fix 5: the screener card shows real ratios only, and the portfolio cards what it holds (no score of ours that is not real, no return) */
+:where(html.lp926) .fx .l9-mstr.l9-m4, :where(html.lp926) .fx .l9-mstr.l9-m4.l9-hd {
+  grid-template-columns: minmax(0,1fr) 54px 60px 64px!important;
+}
+:where(html.lp926) .fx .l9-mstr.l9-m4 > em {
+  display: block!important;
+}
+:where(html.lp926) .cc-split {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  margin: 4px 0 14px;
+}
+:where(html.lp926) .cc-split i {
+  background: var(--mint);
+  border-radius: var(--ui-r-mark);
+}
+:where(html.lp926) .cc-split i:nth-child(2) {
+  opacity: .7;
+}
+:where(html.lp926) .cc-split i:nth-child(3) {
+  opacity: .45;
+}
+:where(html.lp926) .cc-two.cc-three {
+  grid-template-columns: repeat(3,1fr);
+}
+:where(html.lp926) .fx .l9-hold ul {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+:where(html.lp926) .fx .l9-hold li {
+  display: grid;
+  grid-template-columns: 84px minmax(0,1fr) 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ui-fs-l926-11px);
+}
+:where(html.lp926) .fx .l9-hold li i {
+  height: 10px;
+  border-radius: var(--ui-r-mark);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+:where(html.lp926) .fx .l9-hold li u {
+  display: block;
+  height: 100%;
+  border-radius: var(--ui-r-mark);
+  background: var(--mint);
+}
+:where(html.lp926) .fx .l9-hold li b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* task #961: the small cards on a phone, where three columns of figures do not fit */
+@media (max-width: 700px) {
+  :where(html.lp926) .cc-scr .cc-t :is(th,td):nth-child(3) { display: none; }
+  :where(html.lp926) .cc-two.cc-three { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  :where(html.lp926) .cc-two.cc-three > span { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; }
+}
+/* task #961 (fix 4): the open reports, under "Open FinLit Prism" */
+html.lp926 .lp-tl .lp-open961 { margin: 14px 0 0; font-size: var(--fs-14); line-height: 1.6; }
+html.lp926 .lp-tl .lp-open961 a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* task #961, fix 15: on a phone the company search comes straight after the headline, above the tour, so a first visit shows both with only the cookie
+   bar on top (it sat under the tour, below the first screen: at 693 px on a 360 x 640 phone) */
+@media (max-width: 760px) {
+  html:where(.lp926):root .hh-top .hh-top-cols > div:first-child > #lp-co { order: 1; width: 100%; }
+}
 
 /* task #660 (X6): at 320 px the headline's second line, kept in one piece, was 7 px wider than the screen on each side */
 @media (max-width: 345px) { html.lp926 h1.ui-title--marketing em { white-space: normal; } }

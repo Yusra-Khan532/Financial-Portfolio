@@ -23,7 +23,7 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | `not_kept` | the KPI is printed in a document FinLit does not keep for that quarter (CASA is in the presentation; only the results filing is kept) |
 | `not_read` | the document is kept but not read for its KPIs yet |
 | `not_applicable` | the KPI is for another kind of company of the industry (persistency for a general insurer; anything for an insurance distributor) |
-| `not_printed` | read, and not printed (with the registry's reason); for a KPI the regulator's format requires, the blank is FinLit's (the line could not be read) |
+| `not_printed` | read, and not found by FinLit (with the registry's note; the words never say the document does not print it, and an answer card searches the quarter's documents once more first: `ask/secondread.py`, task #961); for a KPI the regulator's format requires, the blank is FinLit's (the line could not be read) |
 
 ## Row format (for the report table, the company page, B3's answer cards, A14's charts and D10's alerts; agreed with B3 on 20 Dec)
 - **One vocabulary:** a KPI id is the measure key of `company_kpis` (`ask/kpis.py`: casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe);

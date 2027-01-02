@@ -42,6 +42,7 @@ import { StuckBars } from "./StuckBars";
 import { OnScreen } from "./OnScreen";
 import { PinnedTables } from "./PinnedTables";
 import { CookieBanner, CookieSettingsLink } from "./CookieBanner";
+import { OneOverlay } from "./OneOverlay";
 import { AnalyticsPageViews } from "../lib/analytics";
 
 /* Task #553 (developer files of 6 Dec 2026, 02-header): the old header (its Menu dropdowns, the members' tool bar with the top-bar row and the fitted
@@ -74,7 +75,7 @@ function SlimFooter() {
     <footer className="band foot-slim">
       <div className="wrap">
         <div className="fslim">
-          <div><FootLogo small /><h2>Follow the numbers, not the noise</h2></div>
+          <div><FootLogo small /><h2>Research for Indian stocks and mutual funds</h2></div>
           <SocialFollow />
         </div>
         <div className="fslim-nav">
@@ -89,7 +90,7 @@ function SlimFooter() {
             <p>FinLit Ventures is a technology company and is not registered with SEBI or AMFI. FinLit scores are research indicators, not promises of returns or buy or sell calls.</p>
             <p>Screens on this page are samples for illustration. Company figures and scores are dated examples from FinLit’s research database; portfolio, alert and chart figures are example data.</p>
             <p>Market data may be delayed. Past performance does not indicate future results. Investments in securities markets are subject to market risks; read all related documents carefully, and do your own research or consult a qualified adviser before investing.</p>
-          </div></details><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name} · CIN {REGISTERED.cin}</span></div>
+          </div></details><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name} · CIN {REGISTERED.cin}<br />{REGISTERED.office}</span></div>
       </div>
     </footer>
   );
@@ -114,7 +115,7 @@ function Footer() {
     <footer className="band fx-foot fx-foot2">
       <div className="wrap">
         <div className="fcta">
-          <div><FootLogo /><h2>Follow the numbers, not the noise</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}
+          <div><FootLogo /><h2>Research for Indian stocks and mutual funds</h2>{!user && <p>Open a free account to follow stocks, set alerts and read the research reports we have built so far.</p>}
             <p className="fx-ftag">Research and tools for Indian stocks and funds.</p></div>
           <div className="cta-row fx-frow"><div className="fx-fbtns">{!user && <Link className="btn primary" to="/login?mode=signup">Create free account</Link>}<button className="btn" onClick={() => enquire()}>Talk to the team</button></div>
             <div className="fx-fcontact"><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><SocialFollow /></div></div>
@@ -126,7 +127,7 @@ function Footer() {
         {desktopSiteOn() && <p className="ma-back"><button type="button" className="btn" onClick={() => setDesktopSite(false)}>Back to the mobile site</button></p>}
         <div className="ffine">
           <span data-nosnippet="">{COMPANY.disclaimer} Market data may be delayed. Past performance does not indicate future results.</span>
-          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><LogoCredit /></span>
+          <span><span data-nosnippet="">© {new Date().getFullYear()} {REGISTERED.name}<br />CIN {REGISTERED.cin}<br />{REGISTERED.office}</span><br /><span className="ver" title="Quote this when you contact support">{versionLine()}</span><LogoCredit /></span>
         </div>
       </div>
     </footer>
@@ -180,6 +181,7 @@ export function Layout() {
         <StuckBars />{/* task #660 (SW-33): on a phone the stuck bars slide away on scroll down and come back on scroll up */}
         <OnScreen />{/* task #660 (SW-30): menus, tips and popovers open fully on screen */}
         <TipLayer />
+        <OneOverlay />{/* task #961 (fix 15): one overlay at a time: what the visitor opened, then the cookie bar */}
         <CookieBanner />{/* task #685: the cookie choice; Google Analytics only after Accept (lib/analytics.ts) */}
         <AnalyticsPageViews />
         <PinnedTables />{/* task #660 (SW-29): long tables keep their header row in view */}
