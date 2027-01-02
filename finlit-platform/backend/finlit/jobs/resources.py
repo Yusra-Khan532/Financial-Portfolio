@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import os
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any, Dict, Iterable, Mapping, Optional, Sequence
 
 
@@ -111,6 +112,28 @@ class SystemResources:
         except OSError:
             load = 0.0
         return Snapshot(free, load, src)
+
+
+@dataclass
+class DiskBell:
+    """When the bell says the disk is almost full (2 Jan 2027). One reading used to be enough, so a release, which holds a third image for a few minutes
+    before the cleaning removes the oldest, rang it and was "resolved" minutes later; the mail (hostalerts.py) already waited. Now: at the alert level for
+    AFTER_S without a break, or at once where jobs stop writing. Over when it is CLEAR_BELOW under the level, so it does not ring for every wobble."""
+    since: Optional[datetime] = None
+    open: Optional[bool] = None          # None: a new supervisor, which reads the open alerts once
+    AFTER_S = 900.0
+    CLEAR_BELOW = 2.0
+
+    def over(self, pct: Optional[float], now: datetime) -> bool:
+        if pct is None:                  # not readable: nothing changes
+            return bool(self.open)
+        if pct < DISK_ALERT_PCT:
+            self.since = None
+            self.open = bool(self.open) and pct >= DISK_ALERT_PCT - self.CLEAR_BELOW
+        else:
+            self.since = self.since or now
+            self.open = bool(self.open) or pct >= DISK_STOP_WRITES_PCT or (now - self.since).total_seconds() >= self.AFTER_S
+        return self.open
 
 
 def disk_percent(path: str = "/") -> Optional[float]:
