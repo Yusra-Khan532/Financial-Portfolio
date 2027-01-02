@@ -162,3 +162,28 @@ describe("when the latest prices did not come", () => {
     const none = await search(name, "eq", { index, priceOf: () => undefined, look: () => Promise.reject(new Error("busy")) }); expect(none.map((x) => x.s)).toEqual(got.map((x) => x.s)); expect(none[0].p).toBeNull();
   });
 });
+
+// The live check of 2 Jan 2027: a list of names without quantities showed "0%" of everything, a "largest holding" and a button for buy prices.
+describe("when the list has no quantities", () => {
+  const row = (d: Drawn, name: string) => [...d.root.querySelectorAll("tr")].find((r) => r.textContent?.trim().startsWith(name))!;
+  const shares: Made = { n: 9, bare: "qty" };
+  it("All my investments gives no part, no largest holding and no value, and asks for the quantities", () => {
+    const d = show("all", shares, "", "all"), r = row(d, "Shares"), c = [...r.querySelectorAll("td, th")].map((x) => x.textContent!.trim());
+    expect(r.textContent).toContain("Add quantities"); expect(r.textContent).not.toMatch(/Add prices|\b0%|not loaded/); expect(c[2]).toBe("–"); expect(c[4]).toBe("–"); expect(c[c.length - 1]).toBe("–");
+    expect(d.root.querySelector(".cov")!.textContent).toMatch(/No quantities yet, so your value and gain cannot be shown\. All 9 holdings are on the list by name only\..*Add quantities/); expect(d.text()).not.toMatch(/Worth now|under ₹1/);
+  });
+  it("says what its percentages count, in each section that has them; a list with quantities does not say it", () => {
+    const line = "Until you add quantities, each share counts the same.", heads = (d: Drawn) => [...d.root.querySelectorAll(".sh .sub")].filter((x) => x.textContent!.includes(line)).length;
+    expect(heads(show("all", shares, "", "all"))).toBe(5); expect(heads(show("all", { n: 9 }, "", "all"))).toBe(0);
+    expect(show("all", { ...FULL, bare: "qty" }).text()).toContain("Your shares, mutual funds and ETFs have no quantities yet, so each kind counts as an equal part.");
+  });
+  it("one kind without quantities: the other kinds keep their value and no kind gets a part of everything", () => {
+    const d = show("all", FULL, "", "all", (m) => { any(m.state).portfolio.holdings.forEach((h: { qty: number; price: number }) => { h.qty = 0; h.price = 0; }); any(m.all.first.parts.all).byValue = false; });
+    expect(row(d, "Shares").textContent).toContain("Add quantities"); expect(row(d, "ETFs").textContent).toMatch(/₹[\d,]+/); for (const k of ["Shares", "Mutual funds", "ETFs"]) expect(row(d, k).querySelectorAll("td, th")[4].textContent!.trim(), k).toBe("–");
+  });
+  it("a quantity alone can be saved: the buy price can come later", () => {
+    const d = show("all", shares, "", "all"); (d.root.querySelector('[data-a="fill"]') as HTMLElement).click();
+    const save = () => document.querySelector('[data-a="fsave"]') as HTMLButtonElement, q = document.querySelector('[data-fq="0"]') as HTMLInputElement;
+    expect(save().disabled).toBe(true); q.value = "10"; q.dispatchEvent(new Event("input", { bubbles: true })); expect(save().disabled).toBe(false);
+  });
+});
