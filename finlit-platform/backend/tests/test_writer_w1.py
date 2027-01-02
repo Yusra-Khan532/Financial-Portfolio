@@ -29,15 +29,21 @@ from test_integration import ingested, store  # noqa: F401
 
 pg = pytest.mark.integration
 MIG_345 = pathlib.Path(__file__).resolve().parents[1] / "finlit" / "migrations" / "345_ai_modes_local_except_ask.sql"
+# a feature added to ai_modes.FEATURES after 345 gets its own migration to local, listed here (the same terms, the same checks)
+LATER = [MIG_345.with_name("355_mf_swot_local.sql")]                     # task #751 A1: the fund pages' SWOT
 OTHERS = [f for f in ai_modes.FEATURES if f != "ask"]
 AI_URLS = ("https://api.anthropic.com/v1/messages", "https://api.openai.com/v1/chat/completions", "https://api.perplexity.ai/chat/completions",
            "https://generativelanguage.googleapis.com/v1beta/models/x:generateContent", "https://openrouter.ai/api/v1/chat/completions")
 
 
-def listed_in_migration():
-    sql = MIG_345.read_text()
-    body = re.search(r"ARRAY\[(.*?)\]", sql, re.S).group(1)
+def listed_in(path):
+    body = re.search(r"ARRAY\[(.*?)\]", path.read_text(), re.S).group(1)
     return re.findall(r"'([a-z0-9_]+)'", body)
+
+
+def listed_in_migration():
+    """Every feature a migration sets to local: 345's list, then the later ones'."""
+    return [f for path in (MIG_345, *LATER) for f in listed_in(path)]
 
 
 class _Pool:
@@ -64,7 +70,7 @@ class _Pool:
 
 @pytest.fixture
 def after_345():
-    """This process's modes as read after migration 345 with the global switch turned on."""
+    """This process's modes as read after migration 345 (and the later ones like it) with the global switch turned on."""
     ai_modes.reset()
     yield _Pool({f: "local" for f in listed_in_migration()})
     ai_modes.reset()
@@ -76,13 +82,15 @@ def test_the_migration_lists_every_feature_but_ask_once():
     """A feature added to ai_modes.FEATURES later must get its own migration to local (a feature with no row runs as "outside")."""
     got = listed_in_migration()
     assert sorted(got) == sorted(OTHERS) and len(got) == len(set(got)) and "ask" not in got
-    sql = MIG_345.read_text()
-    assert "WHERE ai_feature_modes.mode = 'outside'" in sql and "'migration 345'" in sql
+    for path in (MIG_345, *LATER):
+        sql = path.read_text()
+        assert "WHERE ai_feature_modes.mode = 'outside'" in sql and f"'migration {path.name[:3]}'" in sql
 
 
 @pg
 async def test_migration_345_sets_every_other_feature_local_keeps_hand_set_local_and_off_and_never_touches_ask(store):  # noqa: F811
-    sql = MIG_345.read_text()
+    sql = "\n".join(path.read_text() for path in (MIG_345, *LATER))
+    by = {f: f"migration {path.name[:3]}" for path in (MIG_345, *LATER) for f in listed_in(path)}
     pool = store.pool
     async with rows_set_aside(pool, "ai_feature_modes"):
         async with pool.acquire() as conn:
@@ -100,12 +108,13 @@ async def test_migration_345_sets_every_other_feature_local_keeps_hand_set_local
             assert rows["doc_kpis"] == ("off", "admin@example.com") and rows["concall_summary"] == ("local", "admin@example.com")
             assert set(rows) == set(ai_modes.FEATURES)                                     # a missing feature is added
             assert all(rows[f][0] in ("local", "off") for f in OTHERS)
-            assert all(rows[f] == ("local", "migration 345") for f in OTHERS if f not in ("rerank", "doc_kpis", "concall_summary", "world_brief"))
-            await conn.execute("UPDATE ai_feature_modes SET mode = 'outside', updated_by = 'boss@example.com' WHERE feature = 'h2h'")
+            assert all(rows[f] == ("local", by[f]) for f in OTHERS if f not in ("rerank", "doc_kpis", "concall_summary", "world_brief"))
+            await conn.execute("UPDATE ai_feature_modes SET mode = 'outside', updated_by = 'boss@example.com' WHERE feature IN ('h2h', 'mf_swot')")
             # run again (it runs once in real life; this proves it is safe): nothing else changes
             await conn.execute(sql)
             again = {r["feature"]: (r["mode"], r["updated_by"]) for r in await conn.fetch("SELECT feature, mode, updated_by FROM ai_feature_modes")}
             assert again["doc_kpis"] == rows["doc_kpis"] and again["ask"] == rows["ask"] and again["h2h"] == ("local", "migration 345")
+            assert again["mf_swot"] == ("local", "migration 355")
             await conn.execute("DELETE FROM ai_feature_modes WHERE feature = 'ask'")           # a fresh install: no row for the answers
             await conn.execute(sql)
             assert await conn.fetchval("SELECT count(*) FROM ai_feature_modes WHERE feature = 'ask'") == 0
@@ -120,7 +129,8 @@ async def test_migration_345_sets_every_other_feature_local_keeps_hand_set_local
 @pg
 async def test_the_migration_is_in_the_list_the_store_runs(store):  # noqa: F811
     async with store.pool.acquire() as conn:
-        assert await conn.fetchval("SELECT count(*) FROM schema_migrations WHERE version = $1", MIG_345.stem) == 1
+        for path in (MIG_345, *LATER):
+            assert await conn.fetchval("SELECT count(*) FROM schema_migrations WHERE version = $1", path.stem) == 1
 
 
 # ------------------------------------------------------------------------------------------------------------------ (b) the network guard
@@ -231,11 +241,12 @@ def test_the_cap_is_hard_and_fails_closed():
 
 @pytest.fixture
 async def w1(app):  # noqa: F811
-    """The live state the owner's switch-on steps make: migration 345's rows, ai_outside on, read by the ask route as on the server."""
+    """The live state the owner's switch-on steps make: the rows of migration 345 and the later ones like it, ai_outside on, read by the ask route as on the server."""
     pool = app.state.store.pool
     async with rows_set_aside(pool, "ai_feature_modes"):
         async with pool.acquire() as conn:
-            await conn.execute(MIG_345.read_text())
+            for path in (MIG_345, *LATER):
+                await conn.execute(path.read_text())
         ai_modes.reset()
         await ai_modes.load(pool, force=True)
         assert [f for f in ai_modes.FEATURES if ai_modes.outside(f)] == ["ask"]
