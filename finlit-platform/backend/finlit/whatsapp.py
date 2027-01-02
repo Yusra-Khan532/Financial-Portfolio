@@ -544,6 +544,7 @@ FROM notifications n LEFT JOIN alerts a ON a.id = n.alert_id
 WHERE n.user_id = $1 AND n.id > $2 AND n.created_at > now() - make_interval(hours => $5)
   AND ((n.alert_id IS NOT NULL AND 'whatsapp' = ANY(a.channels))
        OR ($3 AND n.alert_id IS NULL AND n.kind = ANY($4::text[])))
+  AND NOT EXISTS (SELECT 1 FROM alert_events e WHERE e.notification_id = n.id)   -- task #958: the new Alerts send their own
 ORDER BY n.id LIMIT 50
 """
 

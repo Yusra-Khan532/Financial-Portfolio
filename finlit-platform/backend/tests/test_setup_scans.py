@@ -200,5 +200,9 @@ def test_rating_upgrades_lists_a_band_up_or_an_eight_point_rise_and_says_how_lon
     body = engine.run(fr, BY_ID["rating-upgrades"])
     assert _ids(body) == ["RISE", "UP"]                       # ranked by the size of the rise; no history means left out
     assert any("12 days" in n for n in body["notes"])
+    assert "4 companies have an earlier score of the same scoring version to compare with; 4 of them have a different score now." in body["notes"]
+    still = _frame(rows, {"UP": _pz(prism_rise_30d=0, prism_band_up=0), "RISE": _pz(prism_rise_30d=1.5, prism_band_up=0), **{s: _pz() for s in ("FLAT", "DOWN", "NEW")}})
+    empty = engine.run(still, BY_ID["rating-upgrades"])          # task #659: a list of 0 says whether anything was compared
+    assert _ids(empty) == [] and "2 companies have an earlier score of the same scoring version to compare with; 1 of them has a different score now." in empty["notes"]
     fr.history_days = 30
     assert any("last 30 days" in n for n in engine.run(fr, BY_ID["rating-upgrades"])["notes"])

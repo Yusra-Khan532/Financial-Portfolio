@@ -13,7 +13,7 @@ import { P1Info } from "../track/Info";
 import { RankMark, restLine } from "../../components/screener/presets/RankMark";
 import { chartToMark } from "../../components/screener/chartPanelParts";
 import { nf, MINUS } from "../../lib/format";
-import { industryOf, shownName } from "../../lib/screener659p7";
+import { industryOf, shownName, signed1 } from "../../lib/screener659p7";
 import type { PresetRow } from "../../lib/presets";
 import "../p1.css";
 import "../track/track.css";      // task #660 (09-s3): the key head's i note
@@ -24,7 +24,7 @@ export const PEEK_MS = 90;
 /** Whether this screen has a mouse that can point (the pack: `(hover: hover) and (pointer: fine)`); touch screens and pens do not preview. */
 export const canPeek = (): boolean => { try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch { return false; } };
 const isPhone = (): boolean => { try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 760px)").matches; } catch { return false; } };
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`;
+const signed = (v: number) => `${signed1(v)}%`;      // task #659 (fault 25): 0.0%, never "+0.0%", as in the table
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 export type ListChartProps = {

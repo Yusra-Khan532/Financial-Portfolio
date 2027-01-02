@@ -3,6 +3,7 @@
 // a source that failed shows "Could not load. Try again." in its own cells only. Describes, never advises.
 import { Fragment, useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { AddAlertButton, useAlertsV2 } from "../alerts2/AddAlert";   // task #958
 import { AlertButton } from "../components/AlertComposer";
 import { Tip } from "../components/sectors/pack/Common";
 import { Logo } from "../components/search/parts";
@@ -133,10 +134,15 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "vsix": return <td className="r wl-dv c-stk" {...L} title={s.vixName ? `Against ${s.vixName}` : undefined}>{el ? <Retry fn={el} /> : s.vix52 == null ? <Dash why="Not compared with its sector index yet." /> : <div><b className={"wl-b " + tone(s.vix52, 1)}>{pts(s.vix52)}</b><span className="wl-s">3 months {s.vix13 == null ? "—" : <span className={tone(s.vix13, 1)}>{sgn1(s.vix13)}</span>}</span></div>}</td>;
     case "ac": { const o = p.open.has(s.s), name = p.lists.find((l) => l.id === p.listId)?.name ?? "this list";
       // task #542 (item 71): Remove on the row, between the bell and Details (the same onRemove as Details' Remove link; the page offers Undo)
-      return <td className="wl-ac" data-l=""><AlertButton symbol={s.s} className="wp-ib" />
+      return <td className="wl-ac" data-l=""><RowAlert symbol={s.s} name={s.name} />
         <button type="button" className="fp-wl-rm" data-rm={s.s} aria-label={`Remove ${s.s} from ${name}`} title="Remove from this list" onClick={() => p.onRemove(s.s)}><Icon name="trash" /></button><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
     default: return <td />;
   }
+}
+
+/** The bell of a row: the new Add alert form while that feature is open to the member, else today's composer. */
+function RowAlert({ symbol, name }: { symbol: string; name: string }) {
+  return useAlertsV2() ? <AddAlertButton kind="stock" code={symbol} name={name} className="wp-ib" small /> : <AlertButton symbol={symbol} className="wp-ib" />;
 }
 
 /** Task #660 (P13): on a phone the company's name comes first and its code under it; a computer keeps the code first, in its narrow column. */

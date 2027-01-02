@@ -155,6 +155,7 @@ EXEMPT["mf/report/charts.tsx"] = "the scheme report as the FinLit-MF-Report pack
 EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and the lock icon (task #546); no chart";
 EXEMPT["mf/report/OtherHoldings.tsx"] = "the other holdings of the scheme report (task #635): only the search box's magnifier icon; the type bar is a row of boxes whose counts are written on the buttons under it";
 EXEMPT["pages/QueryBuilder.tsx"] = "only the chevrons of the guide toggle (task #501) and the icons of its steps and example cards, no chart";
+EXEMPT["alerts2/icons.tsx"] = "icons only: the drawn marks of the Alerts page and its form (task #958); no chart";
 EXEMPT["swot/AiSummaryCard.tsx"] = "only the thumbs icons on each point of the AI portfolio summary (task #551), no chart";
 EXEMPT["components/world/GaugeTile.tsx"] = "a 64 px history line inside an opened gauge tile (task #581): the day under the pointer, the low, the high and the count are written above it, and every stored day is in the picker below it";
 // task #722: the forecasting page as the design pack "Forecast studio" draws it: the chart sits beside its method panel, every figure of it is in the

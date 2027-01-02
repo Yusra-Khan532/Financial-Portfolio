@@ -1,0 +1,1683 @@
+{
+  "version": 1,
+  "note": "Copy texts come from here, so the page, the messages and the tests all agree.",
+  "channels": {
+    "w": "whatsapp",
+    "d": "dashboard",
+    "c": "community"
+  },
+  "automatic": [
+    {
+      "id": "results_date_concall",
+      "code": "rc",
+      "group": "stock",
+      "name": "Results date and concall",
+      "description": "Reminder before each company's results and investor call",
+      "trigger": "A holding or watchlist company has filed a board meeting date for results, or an investor call time.",
+      "frequency_options": [
+        {
+          "id": "q1",
+          "label": "Every quarter, 1 day before",
+          "help": "1 day before the results, and on the morning of the concall.",
+          "grouped_with": null
+        },
+        {
+          "id": "q3",
+          "label": "Every quarter, 3 days before",
+          "help": "3 days before the results, and on the morning of the concall.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "q1",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "results_out",
+      "code": "res",
+      "group": "stock",
+      "name": "Results out",
+      "description": "Revenue, profit and the change from last year",
+      "trigger": "Results filed and the numbers read. Shows sales, profit and change from the same quarter last year.",
+      "frequency_options": [
+        {
+          "id": "q",
+          "label": "Every quarter, same day",
+          "help": "Once the numbers are read, one message for each company.",
+          "grouped_with": null
+        },
+        {
+          "id": "qs",
+          "label": "Every quarter, one summary",
+          "help": "One message when all your companies have reported.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "q",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "shareholding_change",
+      "code": "hold",
+      "group": "stock",
+      "name": "Shareholding change",
+      "description": "Promoter, FII and DII holding, and pledges",
+      "trigger": "New quarterly shareholding filed, and promoter, FII, DII or pledge share differs from the last quarter.",
+      "frequency_options": [
+        {
+          "id": "q",
+          "label": "Every quarter",
+          "help": "One message with every change, after the filings are in.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "q",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "company_news",
+      "code": "chg",
+      "group": "stock",
+      "name": "Company news",
+      "description": "Only the 10 kinds of news that can move the price",
+      "trigger": "A filing matches one of the 10 kinds in alert-rules.md, section 4.",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "As it happens",
+          "help": "Within minutes of the filing, outside your quiet hours.",
+          "grouped_with": null
+        },
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "One evening message, only if there is news.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "big_deals",
+      "code": "deal",
+      "group": "stock",
+      "name": "Big deals",
+      "description": "Bulk and block deals in your portfolio",
+      "trigger": "Any bulk or block deal in a stock the user holds, since the last weekly message.",
+      "frequency_options": [
+        {
+          "id": "w",
+          "label": "Every week",
+          "help": "In one message.",
+          "grouped_with": "weekly_message"
+        },
+        {
+          "id": "m",
+          "label": "Every month",
+          "help": "In one message.",
+          "grouped_with": "monthly_message"
+        }
+      ],
+      "default_frequency": "w",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "corporate_actions",
+      "code": "corp",
+      "group": "stock",
+      "name": "Corporate actions",
+      "description": "Dividend, bonus, split or buyback dates",
+      "trigger": "A dividend, bonus, split or buyback has an ex-date or record date coming.",
+      "frequency_options": [
+        {
+          "id": "d1",
+          "label": "1 day before",
+          "help": "1 day before the ex-date, the first day a buyer no longer gets the benefit.",
+          "grouped_with": null
+        },
+        {
+          "id": "ann",
+          "label": "When announced",
+          "help": "On the day of the filing.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "d1",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "prism_score_change",
+      "code": "ps",
+      "group": "stock",
+      "name": "Prism score change",
+      "description": "A fundamental or trend score changes",
+      "trigger": "The band of the fundamental, short-term or long-term score is different from the last evening run.",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "When it changes",
+          "help": "After the evening update.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "fund_score_change",
+      "code": "fs",
+      "group": "fund",
+      "name": "Fund score change",
+      "description": "Sent only if a score has changed",
+      "trigger": "The whole-number fund score is different from the last weekly run.",
+      "frequency_options": [
+        {
+          "id": "w",
+          "label": "Every week, if changed",
+          "help": "In one message. No change, no message.",
+          "grouped_with": "weekly_message"
+        },
+        {
+          "id": "m",
+          "label": "Every month, if changed",
+          "help": "In one message. No change, no message.",
+          "grouped_with": "monthly_message"
+        }
+      ],
+      "default_frequency": "w",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "fund_falling_behind",
+      "code": "fb",
+      "group": "fund",
+      "name": "Fund falling behind",
+      "description": "A fund trails its category or benchmark",
+      "trigger": "1-year return is below the category average or the benchmark on the last trading day of the month.",
+      "frequency_options": [
+        {
+          "id": "m",
+          "label": "Every month",
+          "help": "In one message with your other monthly updates.",
+          "grouped_with": "monthly_message"
+        }
+      ],
+      "default_frequency": "m",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "fund_overlap",
+      "code": "ov",
+      "group": "fund",
+      "name": "Fund overlap",
+      "description": "Two of your funds hold many of the same stocks",
+      "trigger": "Two funds the user holds share 40% or more by weight.",
+      "frequency_options": [
+        {
+          "id": "m",
+          "label": "Every month",
+          "help": "In one message with your other monthly updates.",
+          "grouped_with": "monthly_message"
+        }
+      ],
+      "default_frequency": "m",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "portfolio_digest",
+      "code": "dig",
+      "group": "plan",
+      "name": "Portfolio digest",
+      "description": "Your stocks and mutual funds in one message",
+      "trigger": "Always sent if the user holds at least one stock or fund.",
+      "frequency_options": [
+        {
+          "id": "m",
+          "label": "Every month",
+          "help": "On the 1st, with your other monthly updates.",
+          "grouped_with": "monthly_message"
+        },
+        {
+          "id": "w",
+          "label": "Every week",
+          "help": "In one message with your other weekly updates.",
+          "grouped_with": "weekly_message"
+        }
+      ],
+      "default_frequency": "m",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "always_on": false,
+      "personal": true
+    },
+    {
+      "id": "plan_expiring",
+      "code": "exp",
+      "group": "plan",
+      "name": "Plan expiring",
+      "description": "Before your FinLit plan ends",
+      "trigger": "The plan ends in 7 days, and again in 1 day.",
+      "frequency_options": [
+        {
+          "id": "two",
+          "label": "7 days and 1 day before",
+          "help": "On WhatsApp and on the dashboard.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "two",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp"
+      ],
+      "always_on": true,
+      "personal": true
+    },
+    {
+      "id": "whatsapp_limit",
+      "code": "lim",
+      "group": "plan",
+      "name": "WhatsApp limit almost used",
+      "description": "Before your monthly messages run out",
+      "trigger": "The user has used 80%, and then 100%, of the monthly WhatsApp messages.",
+      "frequency_options": [
+        {
+          "id": "two",
+          "label": "At 80% and at 100%",
+          "help": "After 100%, alerts stay on the dashboard until next month.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "two",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp"
+      ],
+      "always_on": true,
+      "personal": true
+    },
+    {
+      "id": "ipo_alerts",
+      "code": "ipo",
+      "group": "mkt",
+      "name": "IPO alerts",
+      "description": "Opens, last day to apply, allotment and listing",
+      "trigger": "IPO opens, last day to apply, allotment is out, and listing day.",
+      "frequency_options": [
+        {
+          "id": "all",
+          "label": "At every stage",
+          "help": "Posted for everyone in the community.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "all",
+      "default_channel": "community",
+      "allowed_channels": [
+        "community"
+      ],
+      "always_on": false,
+      "personal": false
+    },
+    {
+      "id": "market_close_note",
+      "code": "close",
+      "group": "mkt",
+      "name": "Market close note",
+      "description": "NIFTY, SENSEX, FII and DII flows, and sectors",
+      "trigger": "Every trading day, after index, FII and DII figures are in.",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Every trading day",
+          "help": "Posted in the evening, once the day's figures are out.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "community",
+      "allowed_channels": [
+        "community"
+      ],
+      "always_on": false,
+      "personal": false
+    },
+    {
+      "id": "news_insights",
+      "code": "art",
+      "group": "mkt",
+      "name": "News insights",
+      "description": "Our short read on the news that matters",
+      "trigger": "An insight is published on FinLit.",
+      "frequency_options": [
+        {
+          "id": "pub",
+          "label": "When published",
+          "help": "Posted for everyone in the community.",
+          "grouped_with": null
+        }
+      ],
+      "default_frequency": "pub",
+      "default_channel": "community",
+      "allowed_channels": [
+        "community"
+      ],
+      "always_on": false,
+      "personal": false
+    }
+  ],
+  "ready_made": [
+    {
+      "id": "price_move_day",
+      "code": "mv",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "Moves {value}% or more in a day, up or down",
+      "trigger": "Change from the previous close is at or beyond the value, up or down.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "default_value": 5,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "price_rise_day",
+      "code": "up",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "Rises {value}% or more in a day",
+      "trigger": "Change from the previous close is at or above the value.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "default_value": 5,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "price_fall_day",
+      "code": "dn",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "Falls {value}% or more in a day",
+      "trigger": "Change from the previous close is at or below minus the value.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "default_value": 5,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "price_move_week",
+      "code": "wk",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "Moves {value}% or more in a week, up or down",
+      "trigger": "Close against the close 5 trading days ago is at or beyond the value, up or down.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "default_value": 10,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "price_above",
+      "code": "ab",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "Goes above {value}",
+      "trigger": "Last price was at or below the level at the last check and is now above it.",
+      "needs_one_name": true,
+      "value_type": "price",
+      "value_options": null,
+      "default_value": null,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "once",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "price_below",
+      "code": "be",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "Falls below {value}",
+      "trigger": "Last price was at or above the level at the last check and is now below it.",
+      "needs_one_name": true,
+      "value_type": "price",
+      "value_options": null,
+      "default_value": null,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "once",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "high_52w",
+      "code": "hi",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "New 52-week high",
+      "trigger": "Day high is above the highest high of the last 52 weeks.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "low_52w",
+      "code": "lo",
+      "tab": "price",
+      "applies_to": [
+        "stock",
+        "etf",
+        "index"
+      ],
+      "label": "New 52-week low",
+      "trigger": "Day low is below the lowest low of the last 52 weeks.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "volume_spike",
+      "code": "vol",
+      "tab": "trend",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Volume is {value} times the usual",
+      "trigger": "Volume today is at or above the value times the average of the last 20 trading days.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        2,
+        3,
+        5
+      ],
+      "default_value": 3,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Compared with the average of the last 20 days."
+    },
+    {
+      "id": "circuit_hit",
+      "code": "cir",
+      "tab": "trend",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Hits its upper or lower circuit",
+      "trigger": "Last price equals the upper or lower price band. Skip stocks with no fixed band.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "market_hours",
+      "frequency_options": [
+        {
+          "id": "day",
+          "label": "Once a day",
+          "help": "Within minutes in market hours, then quiet until the next day."
+        },
+        {
+          "id": "every",
+          "label": "Every time",
+          "help": "Within minutes, each time it happens."
+        },
+        {
+          "id": "once",
+          "label": "Once, then off",
+          "help": "The alert switches itself off after the first message."
+        }
+      ],
+      "default_frequency": "day",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "The most a stock is allowed to move in one day."
+    },
+    {
+      "id": "rsi_above",
+      "code": "rh",
+      "tab": "trend",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "RSI goes above {value}",
+      "trigger": "14-day RSI on closing prices was at or below the value yesterday and is above it today.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        65,
+        70,
+        75,
+        80
+      ],
+      "default_value": 70,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "RSI runs from 0 to 100. Above 70, the price has risen fast."
+    },
+    {
+      "id": "rsi_below",
+      "code": "rl",
+      "tab": "trend",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "RSI goes below {value}",
+      "trigger": "14-day RSI on closing prices was at or above the value yesterday and is below it today.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        35,
+        30,
+        25,
+        20
+      ],
+      "default_value": 30,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "RSI runs from 0 to 100. Below 30, the price has fallen fast."
+    },
+    {
+      "id": "dma_50_cross",
+      "code": "d50",
+      "tab": "trend",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Crosses its 50-day average",
+      "trigger": "Close moves to the other side of its 50-day simple average.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Tells you which way it crossed, up or down."
+    },
+    {
+      "id": "dma_200_cross",
+      "code": "d200",
+      "tab": "trend",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Crosses its 200-day average",
+      "trigger": "Close moves to the other side of its 200-day simple average.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Tells you which way it crossed, up or down."
+    },
+    {
+      "id": "profit_up",
+      "code": "pg",
+      "tab": "res",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Quarterly profit grows {value}% or more",
+      "trigger": "Net profit against the same quarter last year is up by the value or more. Skip if last year was a loss.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        10,
+        20,
+        30,
+        50
+      ],
+      "default_value": 20,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Compared with the same quarter last year."
+    },
+    {
+      "id": "profit_down",
+      "code": "pf",
+      "tab": "res",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Quarterly profit falls {value}% or more",
+      "trigger": "Net profit against the same quarter last year is down by the value or more. A profit turning to a loss counts.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        10,
+        20,
+        30,
+        50
+      ],
+      "default_value": 20,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Compared with the same quarter last year."
+    },
+    {
+      "id": "sales_up",
+      "code": "sg",
+      "tab": "res",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Quarterly sales grow {value}% or more",
+      "trigger": "Sales against the same quarter last year are up by the value or more.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        10,
+        20,
+        30,
+        50
+      ],
+      "default_value": 20,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Compared with the same quarter last year."
+    },
+    {
+      "id": "pe_below",
+      "code": "pe",
+      "tab": "res",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "P/E goes below {value}",
+      "trigger": "P/E was at or above the value yesterday and is below it today. Skip if yearly profit is zero or a loss.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "default_value": 20,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "P/E is the share price divided by a year of profit per share."
+    },
+    {
+      "id": "dividend_yield_above",
+      "code": "dy",
+      "tab": "res",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Dividend yield goes above {value}%",
+      "trigger": "Dividends of the last 12 months divided by price crosses above the value.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "default_value": 3,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "A year of dividends as a share of the price."
+    },
+    {
+      "id": "prism_below",
+      "code": "ps",
+      "tab": "res",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Prism score drops below {value}",
+      "trigger": "Fundamental score was at or above the value in the last run and is below it now.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        70,
+        60,
+        50,
+        40
+      ],
+      "default_value": 60,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "dashboard"
+      ],
+      "help": "The fundamental score on the FinLit Prism report."
+    },
+    {
+      "id": "promoter_sell",
+      "code": "pr",
+      "tab": "own",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Promoters sell {value}% or more",
+      "trigger": "Promoter share of the company is down by the value or more, in percentage points, from the last quarter.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        1,
+        2,
+        5
+      ],
+      "default_value": 1,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "As a share of the whole company, from the quarterly shareholding."
+    },
+    {
+      "id": "pledge_up",
+      "code": "pl",
+      "tab": "own",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Promoter pledge rises",
+      "trigger": "Pledged share of promoter holding is higher than in the last quarter.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Promoters have used more of their shares as security for loans."
+    },
+    {
+      "id": "fii_buy",
+      "code": "fu",
+      "tab": "own",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "FIIs buy {value}% or more",
+      "trigger": "FII share of the company is up by the value or more, in percentage points, from the last quarter.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        1,
+        2,
+        5
+      ],
+      "default_value": 1,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Change in one quarter, as a share of the whole company."
+    },
+    {
+      "id": "fii_sell",
+      "code": "fd",
+      "tab": "own",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "FIIs sell {value}% or more",
+      "trigger": "FII share of the company is down by the value or more, in percentage points, from the last quarter.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        1,
+        2,
+        5
+      ],
+      "default_value": 1,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Change in one quarter, as a share of the whole company."
+    },
+    {
+      "id": "superinvestor_trade",
+      "code": "si",
+      "tab": "own",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "A superinvestor buys or sells",
+      "trigger": "A tracked investor appears, leaves, or changes their holding in the new shareholding filing, or in a bulk or block deal.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "From the investors on the Superinvestor portfolios page."
+    },
+    {
+      "id": "insider_trade",
+      "code": "in",
+      "tab": "own",
+      "applies_to": [
+        "stock"
+      ],
+      "label": "Insiders buy or sell",
+      "trigger": "An insider trade filing shows a purchase or sale in the market. Skip gifts and staff share allotments.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Directors and senior staff, from exchange filings."
+    },
+    {
+      "id": "nav_fall_week",
+      "code": "nd",
+      "tab": "fund",
+      "applies_to": [
+        "fund"
+      ],
+      "label": "NAV falls {value}% or more in a week",
+      "trigger": "NAV against the NAV 5 trading days ago is down by the value or more.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "default_value": 3,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "wks",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "nav_rise_week",
+      "code": "nu",
+      "tab": "fund",
+      "applies_to": [
+        "fund"
+      ],
+      "label": "NAV rises {value}% or more in a week",
+      "trigger": "NAV against the NAV 5 trading days ago is up by the value or more.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        2,
+        3,
+        5,
+        7,
+        10
+      ],
+      "default_value": 3,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "wks",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "fund_score_fall",
+      "code": "sd",
+      "tab": "fund",
+      "applies_to": [
+        "fund"
+      ],
+      "label": "Fund score falls {value} points or more",
+      "trigger": "Fund score is lower than last week by the value or more.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        3,
+        5,
+        10
+      ],
+      "default_value": 5,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "wks",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "fund_score_below",
+      "code": "sb",
+      "tab": "fund",
+      "applies_to": [
+        "fund"
+      ],
+      "label": "Fund score drops below {value}",
+      "trigger": "Fund score was at or above the value last week and is below it now.",
+      "needs_one_name": false,
+      "value_type": "number",
+      "value_options": [
+        70,
+        60,
+        50
+      ],
+      "default_value": 60,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "wks",
+      "default_channel": "whatsapp",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": null
+    },
+    {
+      "id": "fund_size_fall",
+      "code": "au",
+      "tab": "fund",
+      "applies_to": [
+        "fund"
+      ],
+      "label": "Fund size falls {value}% or more in a month",
+      "trigger": "Fund size is down by the value or more from the month before.",
+      "needs_one_name": false,
+      "value_type": "percent",
+      "value_options": [
+        10,
+        20,
+        30
+      ],
+      "default_value": 10,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "Many investors may be taking money out."
+    },
+    {
+      "id": "expense_ratio_up",
+      "code": "ex",
+      "tab": "fund",
+      "applies_to": [
+        "fund"
+      ],
+      "label": "Expense ratio goes up",
+      "trigger": "Expense ratio is higher than in the last monthly figure.",
+      "needs_one_name": false,
+      "value_type": "none",
+      "value_options": null,
+      "default_value": null,
+      "checked": "evening",
+      "frequency_options": [
+        {
+          "id": "now",
+          "label": "Same evening",
+          "help": "After the day's data is in."
+        },
+        {
+          "id": "wks",
+          "label": "Once a week",
+          "help": "In your weekly summary."
+        }
+      ],
+      "default_frequency": "now",
+      "default_channel": "dashboard",
+      "allowed_channels": [
+        "whatsapp",
+        "dashboard"
+      ],
+      "help": "The yearly fee that the fund charges."
+    }
+  ]
+}

@@ -61,6 +61,15 @@ def test_periods_split_on_every_rules_day_and_never_show_nifty_500_as_zero_when_
     assert round((1 + segs[0]["list_pct"] / 100) * (1 + segs[1]["list_pct"] / 100) * 100 - 100, 3) == record.build_record(saved(), BENCH)["summary"]["list_pct_latest"]
 
 
+def test_the_running_period_stops_where_nifty_500_stops_so_both_columns_cover_the_same_days():
+    """Task #659 (fault 45): "17 Dec to 28 Dec" stood beside a NIFTY 500 that ended on 24 Dec, and the gap compared two stretches of days."""
+    bench = {d: v for d, v in BENCH.items() if d <= D2.isoformat()}
+    seg = record.build_record(saved(), bench)["segments"][0]
+    whole = record.segments(record.make([(d, n, 1) for d, n, _ in RUNS[:3]], SNAPS, SPELLS, {}), [100.0, 105.0, 115.5], [100.0, 101.0, None])[-1]
+    assert (whole["to"], whole["bench_to"], whole["lists"], whole["list_pct"], whole["bench_pct"]) == (D2.isoformat(), D2.isoformat(), 1, 5.0, 1.0)
+    assert seg["to"] == D3.isoformat() and seg["bench_to"] == D2.isoformat()      # a finished period keeps its own last day
+
+
 def test_dip_is_the_biggest_fall_from_a_running_high():
     assert record.dip([100, 110, 99, 120], 3) == -10.0 and record.dip([None, None], 1) is None
 

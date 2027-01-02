@@ -9,6 +9,7 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import { useFocusTrap } from "../../lib/focusTrap";
 import { useThemeKey } from "../../lib/ui";
 import { CoLogo } from "../CoLogo";
+import { cname } from "../../lib/screener659p7";
 import { ScoreChip, prismParts, scoreView, usePlanModel, usePlanPrism } from "../../lib/planScore";
 import "../../styles/chartpanel.css";
 import { BAR_SERIES, CANDLE_SERIES, volumeColour } from "../../charts/candleColours";
@@ -471,7 +472,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     <aside className={"cp" + (inline ? " cp-inline" : "") + (term ? " p1lc-cp" : "")} ref={box} role="complementary" aria-label={`${row.name || row.symbol} chart`}>
       <header className="cp-h">
         <CoLogo symbol={row.symbol} name={row.name} size={32} />
-        <div className="cp-t"><b>{row.name || row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${capFirst(row.sector)}` : ""}</small></div>
+        <div className="cp-t"><b>{row.name ? cname(row.name) : row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${capFirst(row.sector)}` : ""}</small></div>
         {onStep && <span className="cp-nav" role="group" aria-label="Move between companies"><button type="button" onClick={() => onStep(-1)} aria-label="Previous company (up arrow)" title="Previous company (↑)">↑</button><button type="button" onClick={() => onStep(1)} aria-label="Next company (down arrow)" title="Next company (↓)">↓</button></span>}
         {!inline && <button type="button" className="cp-x" onClick={onClose} aria-label="Close chart">×</button>}
       </header>

@@ -235,7 +235,7 @@ def test_the_job_is_light_on_weekday_nights_and_says_how_it_stops():
 
 
 def test_the_image_carries_the_per_industry_files():
-    assert "COPY docs/learn-deep/unlisted ./finlit/unlisted/files" in (ROOT / "Dockerfile").read_text()
+    assert "COPY docs/learn-deep/unlisted ./finlit/unlisted/files" in (ROOT / "Dockerfile").read_text().replace("--chown=finlit:root ", "")
     assert (ROOT / "docs" / "learn-deep" / "unlisted").is_dir()
 
 

@@ -6,6 +6,7 @@ import { noticeLabels, timeAgo, useAlerts, useBrowserNotify, useNotices, type No
 import { useUniverse } from "../lib/screener";
 import { DEMO } from "../lib/demo";
 import { useOverlayOpen } from "../lib/oneOverlay";
+import { useAlertsV2 } from "../alerts2/open";
 import { PageIcon } from "./nav/pageIcons";
 import { analyticsActive, useConsent } from "../lib/analytics";
 import "../styles/toast660.css";   // task #660 (37-1): on a phone the new-notice card sits under the header, not mid-page
@@ -17,7 +18,20 @@ function DemoSeeder() { const { data } = useUniverse(); useAlerts(data?.rows); r
 /** Task #553: "Notifications: 9 or more new" (HEADER-SPEC "Labels"), "Notifications: 3 new", or "Notifications". */
 export const bellLabel = (n: number) => (n > 9 ? "Notifications: 9 or more new" : n > 0 ? `Notifications: ${n} new` : "Notifications");
 
-export function NotificationBell() {
+export function NotificationBell() { return useAlertsV2() ? <SentBell /> : <NoticeBell />; }
+
+/** Task #958: while the new Alerts feature is open to the member the bell opens Sent alerts, the one list of everything that was sent. */
+function SentBell() {
+  const { unread } = useNotices();
+  return (
+    <Link className="flh-b flh-tile nt-btn" to="/alerts/sent" aria-label={unread > 0 ? `Sent alerts, ${unread} unread` : "Sent alerts"}>
+      <Icon name="bell" size={20} />
+      {unread > 0 && <span className="flh-badge" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
+    </Link>
+  );
+}
+
+function NoticeBell() {
   const { items, unread, markRead, clear } = useNotices();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);

@@ -10,7 +10,9 @@
   }
   if (["basic", "bronze", "gold"].indexOf(p) < 0) p = "gold";
   root.setAttribute("data-theme", t);
-  try { var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute("content", t === "dark" ? "dark" : "light only"); } catch (e) {}
+  try { var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute("content", t === "dark" ? "dark" : "light only");
+    // the phone's address bar takes the page's own colour (--bg of the two themes: luxe.css and site-green.css; lib/theme.ts keeps it right after that)
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", t === "dark" ? "#173125" : "#F5F0E4"); } catch (e) {}
   root.setAttribute("data-plan", p);
   if (d === "compact") root.setAttribute("data-density", d);
   // Search or Menu pressed on the page's outline (index.html #ll-boot), before the app is here: remembered, and opened when it is (lib/splash.tsx).

@@ -628,7 +628,7 @@ describe("SPEC 4: an All-rounders screen", () => {
     const note = h2.querySelector<HTMLElement>("[role=note]")!;
     for (const t of ["Card text", "Fundamentals", "Against the market", "The chart", "How this screen works"]) expect(note.textContent).toContain(t);
     expect(document.querySelector(".fl-armeta b")!.textContent).toBe("12 pass · new list");
-    fireEvent.click(screen.getByRole("button", { name: "About New list" }));
+    fireEvent.click(screen.getByRole("button", { name: "About this list" }));
     expect(screen.getAllByRole("note").some((n) => n.textContent === AR_LIST_INFO)).toBe(true);
     expect(document.querySelector(".fl-arsum")!.textContent).toMatch(/^\d+ rated Healthy or Strong · \d+ lead their peers · \d+ industries$/);
     expect(document.querySelector(".fl-arsum")!.textContent).toBe("7 rated Healthy or Strong · 6 lead their peers · 4 industries");   // task #659 (P3): the word of the score to one decimal (64.6 reads Average, as its badge)

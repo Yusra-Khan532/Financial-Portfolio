@@ -7,14 +7,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChartPanel, type PanelRow } from "../ChartPanel";
 import { CoLogo } from "../../CoLogo";
 import { nf, MINUS } from "../../../lib/format";
-import { industryOf, shownName } from "../../../lib/screener659p7";
+import { signed1, industryOf, shownName } from "../../../lib/screener659p7";
 import type { PresetRow } from "../../../lib/presets";
 import { chartToMark } from "../chartPanelParts";
 import { RankMark, restLine } from "./RankMark";
 import { useFeature } from "../../../lib/features";
 import { P1ListChart, type ListFigure } from "../../../p1/listchart/ListChartP1";
 
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? MINUS : ""}${nf(Math.abs(v), 1)}%`;
+const signed = (v: number) => `${signed1(v, 1)}%`;      // task #659, point 13: never "+0.0%"
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 /** Task #621, pack 08: with the p1_listchart switch on, the view with hover previews, the label in the header and the terminal-style chart

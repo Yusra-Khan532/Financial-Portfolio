@@ -382,6 +382,8 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `member_brief` (migration `310_member_brief.sql`): one row per member and weekday with something new: the brief's lines (companies, figures, source links; nothing the member typed) | new table; measured about 830 bytes a row stored (1,000 members, 21 lines each on a local copy); for 1,000 such members about 0.2 GB a year (not measured live) | the database | `DROP TABLE member_brief` and revert the PR |
+| `alert_rules`, `alert_rule_state`, `alert_automatic`, `alert_settings`, `whatsapp_contacts`, `alert_events`, `alert_messages`, `alert_message_events`, `alert_weekly`, `company_news`, `company_news_filings`, `community_posts`, `alert_options`, `alert_testers` (migrations 380 and 381, task #958) | new tables, empty while the switch `alerts_v2` is off; about 1 kB for each sent alert; a removed alert goes after 30 days; a member's rows go with the account (`ON DELETE CASCADE`) | the database | `backend/finlit/alerts2/undo.sql`, by hand and after a backup; today's `alerts` table is never changed by it |
+| Redis `alerts2:base:<day>`, `alerts2:done:<message>`, `alerts2:told:<cause>:<day>` | the 52-week range and usual volume of the names with an alert (about 150 bytes a name), and small marks | Redis | expire on their own (20 hours to 3 days) |
 | `member_trend_alert` (same migration): one short row per member, company, quarter and measure already alerted | new table | the database | `DROP TABLE member_trend_alert` |
 | `notifications` rows of kind `brief` and `trend` | one a member a morning, plus one per trend break | the existing bell table | the member clears them |
 
@@ -422,6 +424,14 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 |---|---|---|---|
 | `deep_auto_doc` (migration `322_deep_auto.sql`): one row per version of a deep report the pipeline wrote: its fact file, the writer's prose, the assembled report, the held slots with their reasons, the audit, the shadow scores, a SHA-256 of the report | new table, empty until the writer runs (steps b-d); about 250-400 KB a row; 227 docs with 5 versions each about 450 MB at most; nothing is removed (a newer published version marks the older one `superseded`) | the database | `DROP TABLE deep_auto_doc` (nothing reads it while nothing is published) |
 | feature flag `deep_auto_publish` (same migration) | new row, **off**: nothing the pipeline writes is published (laid over the repo seed by the `learn-docs` run) until it is switched on after the shadow numbers pass | `feature_flags` | switch it off in Console > Features: the next `learn-docs` run writes the repo seed again |
+
+**2 Jan 2027, what each release adds to the disk** (the admin bell: the disk read 78.2% at 10:29 IST and 83.3% from 10:58, and 76.0% at 11:17 once the cleaning had run; measured from the published images of ba002a71, e0eced64 and 36f3fd60, packed size):
+
+| What | Before | After | How |
+|---|---|---|---|
+| New layers of each release's image | 437 MB of 730 MB | about 101 MB of about 512 MB | `Dockerfile`: no `chown -R finlit /app` (it stored a second copy of everything under `/app`, 218 MB); each COPY sets its owner; the four models (118 MB) come before the code, so a release that does not change them does not store them again |
+
+Nothing was removed or moved on the server. The old images go with the usual cleaning, as before; until it has run the disk holds one image more, and the images now share most of their layers. The first release with this change still stores a whole new set. The files in the image, their owners and permissions are the same (compared file by file, 2,645 entries).
 
 ## Console > Storage (live, administrators only)
 
@@ -512,7 +522,7 @@ Proven live 21 Dec 2026, 06:23 UTC (owner's read-only check, version 6e52bb5): `
 
 ## Build cache
 
-The app image is built on GitHub and pulled, so the server seldom builds. The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
+The app image is built on GitHub and pulled, so the server seldom builds. Keep the last stage of the `Dockerfile` in its order (what changes least first) and without a recursive chown: both decide how much each release stores (`tests/test_web.py`). The daily clean keeps `BUILD_CACHE_KEEP` (512mb, was 2gb) of build cache.
 
 ## Listings that no longer trade (task #789, 18 Dec 2026)
 `listing_seen` (migration 311): one row per listed symbol: the last night the provider's whole-market quote list held it (`last_seen`), the first

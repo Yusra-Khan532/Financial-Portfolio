@@ -6,7 +6,7 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const st = vi.hoisted(() => ({ user: { email: "member" } as object | null, alerts: [] as { symbol: string; status: string }[] }));
-vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: st.user, ready: true }) }));
+vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: st.user, ready: true }), useAuthMaybe: () => null }));
 vi.mock("../lib/alerts", () => ({ useAlerts: () => ({ alerts: st.alerts }) }));
 vi.mock("../components/AlertComposer", () => ({ AlertButton: ({ label }: { label: string }) => <button type="button">{label}</button> }));
 

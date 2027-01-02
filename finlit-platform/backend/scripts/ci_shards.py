@@ -15,7 +15,7 @@ Other commands:
     python scripts/ci_shards.py merge timings-*.json     # fold one CI run's per-shard files into tests/ci_timings.json (an average with the kept times)
 
 Each CI shard writes its per-file seconds (PYTEST_FILE_TIMINGS, see tests/conftest.py) and uploads them as the artifact "backend-timings-<shard>";
-download the four from a green run on main, run `merge`, and commit the timings file when the shards drift apart.
+download them all from a green run on main, run `merge`, and commit the timings file when the shards drift apart.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from pathlib import Path
 BACKEND = Path(__file__).resolve().parent.parent
 TESTS = BACKEND / "tests"
 TIMINGS = TESTS / "ci_timings.json"
-SHARDS = 4
+SHARDS = 12   # must equal the matrix of backend-shard in .github/workflows/platform-ci.yml (tests/test_ci_shards.py checks it)
 # Shard 0 runs in verify mode (LEARN_CLEAN_VERIFY=all and LEARN_MEMO_VERIFY=all, .github/workflows/platform-ci.yml): it works out afresh every
 # Learn answer the other shards take from memory, so the same file runs slower there. Measured on 24 Dec 2026 over 8 CI runs, on the 46 files that
 # ran on shard 0 in some runs and on another shard in others: median 1.15 to 1.21 (Learn and FinLit AI files 1.36, the rest 1.17). The plan
