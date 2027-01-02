@@ -41,7 +41,8 @@ export type Ready = {
   finlit?: FinlitBlock; prism?: PrismBlock;
   provider?: ProviderMark;   // task #923: results due and missing after the feed ended (portfolio_overview.holding)
 };
-export type Waiting = { symbol: string; status: "preparing" | "unknown"; reason: string };
+/** `price`: the listed price of a company without a report to show (task #929), so a held share still counts in the value. */
+export type Waiting = { symbol: string; status: "preparing" | "unknown"; reason: string; price?: number | null; changePct?: number | null; priceAsOf?: string | null };
 export type OverviewHolding = Ready | Waiting;
 export type Overview = { model: Model; plan: PlanName; count: number; holdings: OverviewHolding[]; disclaimer: string };
 

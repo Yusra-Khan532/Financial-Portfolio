@@ -147,3 +147,19 @@ def test_symbol_cleaning():
     assert po.clean_symbols(["tcs", " TCS ", "m&m"]) == ["TCS", "M&M"]
     with pytest.raises(Exception):
         po.clean_symbols(["a b"])
+
+
+async def test_a_company_whose_report_is_held_back_keeps_its_listed_price(app):
+    """Task #929 (live check, 2 Jan 2027): one held share had no price although the screener had one, and its report was said to be ready in a minute."""
+    pool = app.state.store.pool
+    silver = await signed_in(app, "s@example.com", plan="silver")
+    tcs = (await ask(silver, ["TCS"])).json()["holdings"][0]
+    assert tcs["price"] is None and "being prepared" in tcs["reason"]                          # no listed price, no run yet: as before
+    await pool.execute("INSERT INTO listing_quotes (symbol, price, change_pct, traded_at) VALUES ('TCS', 13.95, -1.55, now() - interval '1 day') "
+                       "ON CONFLICT (symbol) DO UPDATE SET price = 13.95, change_pct = -1.55, traded_at = EXCLUDED.traded_at")
+    await pool.execute("INSERT INTO ingest_runs (symbol, statement, status, started_at) VALUES ('TCS', 'consolidated', 'rejected', now())")
+    tcs = (await ask(silver, ["RELIANCE", "TCS"])).json()["holdings"][1]
+    assert (tcs["status"], tcs["price"], tcs["changePct"], tcs["reason"]) == ("preparing", 13.95, -1.55, po.HELD_BACK) and tcs["priceAsOf"]
+    assert "ratios" not in tcs and "prism" not in tcs                                          # the held-back figures stay held back
+    await pool.execute("UPDATE listing_quotes SET traded_at = now() - interval '9 days' WHERE symbol = 'TCS'")
+    assert (await ask(silver, ["TCS"])).json()["holdings"][0]["price"] is None                 # a price from long ago is not the latest one
