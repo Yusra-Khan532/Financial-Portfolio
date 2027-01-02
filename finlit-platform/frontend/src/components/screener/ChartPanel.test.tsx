@@ -39,7 +39,7 @@ describe("ChartPanel", () => {
   it("draws candles, volume and the 50 and 200 day lines by default, switches range, and closes", () => {
     const onClose = vi.fn();
     render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><ChartPanel row={{ symbol: "AAA", name: "Alpha Ltd", sector: "IT" }} onClose={onClose} /></MemoryRouter></QueryClientProvider>);
-    expect(screen.getByText("Alpha Ltd")).toBeTruthy();
+    expect(screen.getByText("Alpha")).toBeTruthy();      // task #659: names without Ltd
     expect(added).toEqual(expect.arrayContaining(["candles", "volume", "line"]));
     expect(lines).toEqual(expect.arrayContaining(["#f59e0b", "#6366f1"]));
     fireEvent.click(screen.getByRole("button", { name: "1Y" }));

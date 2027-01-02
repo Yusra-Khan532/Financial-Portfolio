@@ -19,13 +19,13 @@ import logging
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import savedlists
+from . import footing, savedlists
 from .history import reason_now
 
 log = logging.getLogger("finlit.presets.record")
 TOP = 10
 CACHE_S = 6 * 3600
-CACHE_KEY = "p1:rec:v1:"
+CACHE_KEY = "p1:rec:v3:"      # v2 (task #659): the running period ends where NIFTY 500 does; v3: saved prices on today's footing
 PRISM_KEYS = ("prism_final", "prism_label", "prism_status", "prism_fundamental", "prism_valuation", "prism_quality", "prism_risk", "prism_st_score", "prism_lt_score")
 
 
@@ -68,8 +68,12 @@ async def load(store, preset_id: str, chips: str) -> Saved:
             for r in await conn.fetch("SELECT symbol, row FROM screen_snapshots WHERE preset_id=$1 AND chips=$2 AND session=$3", preset_id, chips, runs[-1]["session"]):
                 d = json.loads(r["row"]) if isinstance(r["row"], str) else dict(r["row"] or {})
                 latest_rows[r["symbol"]] = {k: d.get(k) for k in PRISM_KEYS if d.get(k) is not None}
-    return make([(r["session"], r["n"], r["registry"]) for r in runs], [(s["session"], s["symbol"], s["rank"], s["close"], s["name"]) for s in snaps],
-                [(s["symbol"], s["left_on"], s["close_left"], reason_now(s["left_reason"])) for s in spells], latest_rows)
+        fixed, breaks = await footing.read(conn, [(s["symbol"], s["session"], s["close"]) for s in snaps] + [(s["symbol"], s["left_on"], s["close_left"]) for s in spells])
+    sv = make([(r["session"], r["n"], r["registry"]) for r in runs],
+              [(s["session"], s["symbol"], s["rank"], fixed.get((s["symbol"], s["session"]), s["close"]), s["name"]) for s in snaps],
+              [(s["symbol"], s["left_on"], fixed.get((s["symbol"], s["left_on"]), s["close_left"]), reason_now(s["left_reason"])) for s in spells], latest_rows)
+    sv.sl.breaks = breaks
+    return sv
 
 
 # ------------------------------------------------------------------------------------------------------------------------------------------------ maths
@@ -106,7 +110,7 @@ def index_series(sv: Saved, top: Optional[int] = None) -> Tuple[List[float], Lis
         moves = []
         for s, c0 in m.items():
             c1 = close_at(sv, s, d)
-            if c0 is not None and c0 > 0 and c1 is not None and c1 > 0:
+            if c0 is not None and c0 > 0 and c1 is not None and c1 > 0 and not sv.sl.held(s, prev, d):      # an unchecked fall is never counted
                 moves.append(c1 / c0 - 1.0)
         step = sum(moves) / len(moves) if moves else 0.0
         idx.append(idx[-1] * (1.0 + step))
@@ -161,9 +165,14 @@ def rule_periods(sv: Saved) -> List[Tuple[int, int]]:
 
 def segments(sv: Saved, idx: Sequence[float], bix: Sequence[Optional[float]]) -> List[dict]:
     out = []
-    for s, e in rule_periods(sv):
+    periods = rule_periods(sv)
+    for s, e in periods:
         be = max((k for k in range(s, e + 1) if bix[k] is not None), default=-1)
         bench = pct(bix[s], bix[be]) if bix[s] is not None and be > s else None
+        # task #659 (fault 45): the period still running ends where NIFTY 500 does, as the verdict and the chart do: "17 Dec to 28 Dec" stood beside a
+        # NIFTY 500 that stops at 24 Dec, and the gap compared two different stretches of days
+        if bench is not None and (s, e) == periods[-1]:
+            e = be
         out.append({"from": sv.days[s].isoformat(), "to": sv.days[e].isoformat(), "lists": e - s, "list_pct": pct(idx[s], idx[e]) if e > s else None,
                     "bench_pct": bench, "bench_to": sv.days[be].isoformat() if bench is not None else None})
     return out
@@ -207,11 +216,12 @@ def changes(sv: Saved, bench: Dict[str, float]) -> List[dict]:
             start, n_on = savedlists.run_start(sv.sl, s, p) if p else (None, 0)
             # task #660 (09-s27): the move while on it runs to the close of the day it left (screen_spells), as the list's index does; without that close,
             # to its last close on the list, and nothing (not 0.0%) when that is the close it joined at
-            end = close_at(sv, s, d)
+            end, to = close_at(sv, s, d), d
             if end is None and p and start != p:
-                end = sv.sl.on(p).get(s)
+                end, to = sv.sl.on(p).get(s), p
             left.append({"symbol": s, "added_on": start.isoformat() if start else None, "lists_on": n_on,
-                         "change_pct": savedlists.pct(sv.sl.on(start).get(s) if start else None, end),
+                         "change_pct": sv.sl.move(s, start, sv.sl.on(start).get(s) if start else None, to, end),
+                         **savedlists.held_note("change_note", sv.sl.held(s, start, to)),
                          "reason": sv.reasons.get((s, d.isoformat()))})
         out.append({"date": d.isoformat(), "count": sv.sl.counts.get(d, len(sv.sl.on(d))), "joined": j, "left": left, "rulesUpdated": bool(sv.sl.rules_changed.get(d)),
                     "first": k == 0, "saved": True})
@@ -233,7 +243,8 @@ def today_members(sv: Saved, bench: Dict[str, float], bench_last: Optional[date]
         b0 = bench.get(added.isoformat()) if added else None
         b1 = bench.get(bench_last.isoformat()) if bench_last else None
         out.append({"symbol": s, "name": sv.names.get(s), "position": rk.get(s), "added_on": added.isoformat() if added else None, "lists_on": n_on,
-                    "first": bool(added and added == sv.days[0]), "since_added_pct": savedlists.pct(sv.sl.on(added).get(s) if added else None, sv.sl.on(d).get(s)),
+                    "first": bool(added and added == sv.days[0]), "since_added_pct": sv.sl.move(s, added, sv.sl.on(added).get(s) if added else None, d, sv.sl.on(d).get(s)),
+                    **savedlists.held_note("since_added_note", sv.sl.held(s, added, d)),
                     "bench_since_added_pct": pct(b0, b1) if added and bench_last and added < bench_last else None,
                     "bench_to": bench_last.isoformat() if bench_last and added and added < bench_last else None, **sv.latest_rows.get(s, {})})
     return out

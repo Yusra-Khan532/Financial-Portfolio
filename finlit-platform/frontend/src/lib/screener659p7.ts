@@ -54,6 +54,10 @@ export function withUnit(v: number, u: Unit, d = 1): string {
 export const LOW_BASE_PCT = 500;
 export const lowBase = (v: unknown): boolean => typeof v === "number" && Number.isFinite(v) && v >= LOW_BASE_PCT;
 export const LOW_BASE_WORDS = "from a very low base";
+/** The very-low-base profit growths after the normal figures. The server orders and numbers a paged list this way (presets/api.low_base_last); this keeps
+ *  the order for a list that comes in one piece. */
+export const lowBaseLast = <T extends Record<string, unknown>>(rows: T[]): T[] =>
+  [...rows.filter((r) => !lowBase(r.q_profit_yoy)), ...rows.filter((r) => lowBase(r.q_profit_yoy))];
 
 /** Fault 61: one name for the index and one for the first Prism part, wherever the screener writes them. */
 export const oneTerm = (s: string): string => s.replace(/\bNifty 500\b/g, "NIFTY 500").replace(/\bGrowth & Profitability\b/g, "Growth");
@@ -64,3 +68,8 @@ export const sectorName = (s: string | null | undefined): string => { const t = 
 
 /** Fault 42: the industry a row shows in List + chart, the same name the Industry filter uses (cls_industry), then the older sector field. */
 export const industryOf = (r: Record<string, unknown>): string => (typeof r.cls_industry === "string" && r.cls_industry.trim() ? r.cls_industry.trim() : typeof r.sector === "string" ? sectorName(r.sector) : "");
+
+/** Task #659, point 3: a move the server holds back (a one-day fall of more than 40% that no recorded bonus or split explains) says so instead of a dash. */
+export const HELD_WORD = "Being checked";
+export const HELD_WHY = "the price fell by more than 40% in one day. A bonus or a split does that too, so the move is shown once that day has been checked.";
+export const heldNote = (v: unknown): string | null => (typeof v === "string" && v ? v : null);

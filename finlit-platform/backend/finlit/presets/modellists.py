@@ -168,18 +168,29 @@ def build(series: Dict[str, Dict[str, list]], sector: Dict[str, Dict[str, Any]],
     return by
 
 
-async def load(store, symbols: Iterable[str], as_of: date, sector: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
-    """The readings of every company in `symbols` from the exchange candles, CHUNK companies a query. {} when the candles cannot be read."""
+async def read_candles(store, symbols: Sequence[str], days: int) -> Dict[str, Dict[str, list]]:
+    """One candles query for the lists. In a job it is tried again after a pause when the database was slow or the connection dropped; the website asks
+    once (a visitor is waiting). The last error is raised."""
     from .. import candles as exch
+    from ..store import is_job_process, retry_transient
+    return await retry_transient(lambda: exch.bulk(store, list(symbols), days), "daily prices for the ready-made lists", tries=3 if is_job_process() else 1)
+
+
+async def load(store, symbols: Iterable[str], as_of: date, sector: Dict[str, Dict[str, Any]], why: Optional[list] = None) -> Dict[str, Dict[str, Any]]:
+    """The readings of every company in `symbols` from the exchange candles, CHUNK companies a query. {} when the candles cannot be read, with the reason
+    added to `why`: the caller must not publish a list that reads them (28 Dec 2026: five lists were saved with 0 companies that way)."""
+    from ..store import describe_error
     syms = sorted(set(symbols))
     series: Dict[str, Dict[str, list]] = {}
     try:
         for i in range(0, len(syms), CHUNK):
-            got = await exch.bulk(store, syms[i:i + CHUNK], READ_DAYS + max(0, (date.today() - as_of).days))
+            got = await read_candles(store, syms[i:i + CHUNK], READ_DAYS + max(0, (date.today() - as_of).days))
             for sym, s in got.items():        # the series as the reading needs it: the candles' open is not used (the low gives the daily range, task #659)
                 series[sym] = {"t": s["t"], "h": s["h"], "l": s.get("l"), "c": s["c"], "v": s["v"], "exch": s.get("exch")}
-    except Exception:
-        log.warning("the candles were not read: Strong stocks in healthy sectors and the broad market line stay blank tonight", exc_info=True)
+    except Exception as exc:
+        log.error("the candles were not read (%s): the lists that read a year of daily prices are not built", describe_error(exc), exc_info=True)
+        if why is not None:
+            why.append(f"a year of daily prices: {describe_error(exc)}")
         return {}
     import asyncio
     return await asyncio.to_thread(build, series, sector, as_of)   # 11 Dec 2026: every company's year of candles is counted in a worker thread, not on the event loop
