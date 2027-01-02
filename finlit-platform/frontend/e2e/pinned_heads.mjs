@@ -97,6 +97,9 @@ const PROBE = ({ i, go }) => {
   if (copy) {
     const real = [...t.tHead.querySelectorAll("th, td")], mine = [...copy.querySelectorAll("thead th, thead td")];
     const d = real.map((c, k) => { const a = c.getBoundingClientRect(), b = mine[k]?.getBoundingClientRect(); return !b || a.width === 0 ? 0 : Math.max(Math.abs(a.left - b.left), Math.abs(a.width - b.width)); });
+    // the label too, not only its cell: a centred copy of a left-hand name column stood 100 px off its column (27 Dec 2026)
+    const at = (c) => { const g = document.createRange(); g.selectNodeContents(c); return g.getBoundingClientRect().left; };
+    real.forEach((c, k) => { if (mine[k] && c.getBoundingClientRect().width && c.textContent.trim()) d[k] = Math.max(d[k], Math.abs(at(c) - at(mine[k]))); });
     drift = Math.max(0, ...d);
     if (drift > 1) { const k = d.indexOf(drift), a = real[k].getBoundingClientRect(), b = mine[k].getBoundingClientRect(); console.warn(`drift at cell ${k}: real ${a.left}+${a.width}, copy ${b.left}+${b.width}`); }
     drift = Math.round(drift * 10) / 10;
@@ -119,6 +122,8 @@ try {
       try {
         await page.goto(base + path, { waitUntil: "domcontentloaded", timeout: 45000 });
         await page.waitForLoadState("networkidle", { timeout: 20000 }).catch(() => {});
+        // the opening logo covers the page for about two seconds: a scroll under it reads the logo, not the site header, as the bar at the top
+        await page.waitForFunction(() => !document.querySelector(".ll-splash"), null, { timeout: 10000 }).catch(() => {});
         for (let y = 0; y < 30; y++) { const more = await page.evaluate(() => { window.scrollBy(0, innerHeight * 0.8); return innerHeight + scrollY < document.documentElement.scrollHeight - 2; }); await page.waitForTimeout(120); if (!more) break; }
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.waitForTimeout(400);

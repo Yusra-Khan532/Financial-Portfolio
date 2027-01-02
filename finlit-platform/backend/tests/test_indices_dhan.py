@@ -214,9 +214,10 @@ def test_the_move_comes_from_the_official_previous_close_when_dhans_is_wrong_or_
     # FinEdge has already filed today: its close less its points is the previous close
     filed = {"items": [dict(sx, close=83536.51, points=-923.4, date="2026-12-16")]}
     assert indices.readings({("IDX_I", "51"): raw(83536.51, -0.81, at)}, {"SNSXSENSEX": "51"}, None, filed, None, now)["SNSXSENSEX"]["points"] == -923.4
-    # a FinEdge row too old to be the last session is not used: Dhan's figure stands
+    # a FinEdge row too old to be the last session is not used. Nothing else tells the previous close after the bell: no move is given (task #960)
     old = {"items": [dict(sx, date="2026-12-01")]}
-    assert indices.readings({("IDX_I", "51"): raw(83536.51, -0.81, at)}, {"SNSXSENSEX": "51"}, None, old, None, now)["SNSXSENSEX"]["points"] == -0.81
+    assert indices.readings({("IDX_I", "51"): raw(83536.51, -0.81, at)}, {"SNSXSENSEX": "51"}, None, old, None, now)["SNSXSENSEX"]["points"] is None
+    assert indices.readings({("IDX_I", "51"): raw(83536.51, -0.81, at)}, {"SNSXSENSEX": "51"}, None, old, None, now.replace(hour=11))["SNSXSENSEX"]["points"] == -0.81   # in the session Dhan's stands
     assert indices.stored_prev(None, now.date()) is None and indices.stored_prev(dict(sx, date="2026-12-17"), now.date()) is None
 
 
@@ -317,7 +318,7 @@ async def test_an_implausible_index_keeps_finedge_and_the_rest_stay_live(monkeyp
 
 async def test_outside_market_hours_no_dhan_call_and_finedge_closes(monkeypatch):
     fake = FakeDhan(everything_up_1pct(datetime(2026, 10, 23, 15, 29, tzinfo=IST)))
-    for at in (datetime(2026, 10, 23, 16, 0, tzinfo=IST), datetime(2026, 10, 23, 9, 10, tzinfo=IST), datetime(2026, 10, 24, 11, 0, tzinfo=IST)):
+    for at in (datetime(2026, 10, 23, 23, 30, tzinfo=IST), datetime(2026, 10, 23, 9, 10, tzinfo=IST), datetime(2026, 10, 24, 11, 0, tzinfo=IST)):
         Clock(monkeypatch, at)
         app, c = live_app(fake)
         app.state.store.redis.d[indices.DHAN_KEY] = json.dumps({"t": time.time(), "v": {"t": "2026-10-23T15:29:00+05:30", "q": {
@@ -405,15 +406,15 @@ async def test_quote_calls_keep_one_a_second_across_processes(store):  # noqa: F
 
 def test_after_the_close_the_days_final_dhan_level_stays_in_place_of_a_lagging_close_and_a_stale_one_does_not():
     feed = {"key": ["NIF50"], "asOf": "2026-10-22", "items": [{"code": "NIF50", "name": "NIFTY 50", "close": 100.0, "points": 1.0, "changePct": 1.0, "open": 99.0, "high": 101.0, "low": 98.0, "date": "2026-10-22"}]}
-    q = {"NIF50": {"close": 105.0, "points": 5.0, "changePct": 5.0, "open": 100.0, "high": 106.0, "low": 99.0, "time": "2026-10-23T15:31:00+05:30", "date": "2026-10-23"}}
+    q = {"NIF50": {"close": 105.0, "points": 5.0, "changePct": 5.0, "open": 100.0, "high": 106.0, "low": 99.0, "time": "2026-10-23T15:51:00+05:30", "date": "2026-10-23"}}
     shut = datetime(2026, 10, 23, 17, 30, tzinfo=IST)                                                   # Friday 17:30
-    out = indices.overlay(feed, {"t": "2026-10-23T15:31:00+05:30", "q": q}, shut)                         # read at 15:31 the same day: final
+    out = indices.overlay(feed, {"t": "2026-10-23T15:51:00+05:30", "q": q}, shut)                         # read at 15:51 the same day: final
     assert out["items"][0]["close"] == 105.0 and out["items"][0]["source"] == "dhan" and out["asOf"] == "2026-10-23"
     mid = indices.overlay(feed, {"t": "2026-10-23T13:00:00+05:30", "q": q}, shut)                         # a mid-session reading is not the close
     assert mid["items"][0]["close"] == 100.0
-    nxt = indices.overlay(feed, {"t": "2026-10-23T15:31:00+05:30", "q": q}, datetime(2026, 10, 26, 8, 0, tzinfo=IST))   # Monday morning: yesterday's
+    nxt = indices.overlay(feed, {"t": "2026-10-23T15:51:00+05:30", "q": q}, datetime(2026, 10, 26, 8, 0, tzinfo=IST))   # Monday morning: yesterday's
     assert nxt["items"][0]["close"] == 100.0
-    assert indices.dhan_window(datetime(2026, 10, 23, 15, 40, tzinfo=IST)) and not indices.dhan_window(datetime(2026, 10, 23, 15, 41, tzinfo=IST))
+    assert indices.dhan_window(datetime(2026, 10, 23, 16, 0, tzinfo=IST)) and not indices.dhan_window(datetime(2026, 10, 23, 16, 1, tzinfo=IST))
 
 
 # ------------------------------------------------------------------ D-02: gaps in a stored history filled from Dhan's daily candles

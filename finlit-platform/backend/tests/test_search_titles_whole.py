@@ -32,14 +32,15 @@ def title(name, code=1, **more):
 ])
 def test_the_former_name_leaves_the_title_only(name, short):
     assert seo.fund_short_name(name) == short
-    assert title(name).startswith(short + " NAV")
+    assert title(name).startswith(short + " Direct")            # task #922: the plan follows the name
 
 
 def test_the_page_and_its_description_keep_the_former_name():
     name = "ICICI Prudential Large Cap Fund (erstwhile Bluechip Fund)"
     r = seo.render_fund(BASE, 120586, row(name))
-    assert r.title == "ICICI Prudential Large Cap Fund NAV, Returns and Details | FinLit"
-    assert f"<h1>{name}</h1>" in r.body and f'<meta name="description" content="{name}' in r.head
+    assert r.title == "ICICI Prudential Large Cap Fund Direct Growth NAV | FinLit"
+    whole = "ICICI Prudential Large Cap Fund Direct Growth (erstwhile Bluechip Fund)"
+    assert f"<h1>{whole}</h1>" in r.body and f'<meta name="description" content="{whole}' in r.head and name in r.body
 
 
 def test_a_title_is_never_cut_and_funds_that_differ_at_the_end_keep_their_own():
@@ -49,14 +50,14 @@ def test_a_title_is_never_cut_and_funds_that_differ_at_the_end_keep_their_own():
     titles = [title(n) for n in names]
     assert len(set(titles)) == len(names)
     for n, t in zip(names, titles):
-        assert t.startswith(n) or t.startswith(n.replace("Fund of Fund", "FoF")), t
-    assert title("ICICI Prudential Life Cycle Fund 2031") == "ICICI Prudential Life Cycle Fund 2031 NAV and Returns | FinLit"
+        assert t.startswith(n) or t.startswith(n.replace("Fund of Fund", "FoF").replace("FOF", "FoF")), t
+    assert title("ICICI Prudential Life Cycle Fund 2031") == "ICICI Prudential Life Cycle Fund 2031 Direct Growth NAV | FinLit"
     assert len(title("Baroda BNP Paribas Income Plus Arbitrage Active Fund of Funds")) <= 70
 
 
 def test_two_schemes_of_one_name_are_told_apart_by_their_code():
-    assert title("Kotak Gilt Fund", 119757, twins=1) == "Kotak Gilt Fund (119757) NAV, Returns and Details | FinLit"
-    assert title("Kotak Gilt Fund", 119757, twins=0) == title("Kotak Gilt Fund", 119757) == "Kotak Gilt Fund NAV, Returns and Details | FinLit"
+    assert title("Kotak Gilt Fund", 119757, twins=1) == "Kotak Gilt Fund Direct Growth (119757) NAV | FinLit"
+    assert title("Kotak Gilt Fund", 119757, twins=0) == title("Kotak Gilt Fund", 119757) == "Kotak Gilt Fund Direct Growth NAV and Returns | FinLit"
 
 
 async def test_the_stored_row_counts_the_live_schemes_of_the_same_name_plan_and_option(store):  # noqa: F811
