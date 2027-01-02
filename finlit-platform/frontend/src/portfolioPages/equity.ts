@@ -7,7 +7,7 @@ import type { Changes } from "../lib/whatChanged";
 import { themeView } from "../portfolio/pack/EqThemes";
 import type { PageResponse } from "../portfolio/types";
 import type { ScoreAnswer } from "../portfolio/useScore";
-import { newsOf, pressOf, NOT_PLACED, SIZE_OF, filings, nr, stateOf, tidy, whole, worst, type Answer, type Names, type Press, type State } from "./shared";
+import { newsOf, pressOf, NOT_PLACED, SIZE_OF, filings, dayOf, nr, stateOf, tidy, whole, worst, type Answer, type Names, type Press, type State } from "./shared";
 import type { Has, Against, Co, Industry, NewsItem, PageData, RiskSide, SpreadSide, Theme } from "./types";
 
 type Mark = { available: boolean; label?: string | null; rank?: number | null; ranked?: number | null; group?: string | null; sector?: string | null; sectorKind?: string | null; rel52?: number | null; direction?: string | null; pending?: string | null };
@@ -112,7 +112,7 @@ export function equityData(x: EqInput): Partial<PageData> {
   const st = (n: string) => stateOf(x.rest, n, err.rest), day = (o?.holdings ?? []).filter(isReady).map((h) => h.priceAsOf ?? "").sort().at(-1) || null;
   const trendSt = kept(r?.trend) ?? (prism ? stateOf(x.first, "overview", err.first) : { s: "lock" as const, title: "This part comes with Gold", why: "The two trends come with FinLit Prism, on Gold." });
   return {
-    db, prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: day, to: R?.to ?? null, finYear: years.length && years.every((y) => y === years[0]) ? years[0] : null,
+    db, prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: day && dayOf(day), to: R?.to ?? null, finYear: years.length && years.every((y) => y === years[0]) ? years[0] : null,
     st: {
       all: stateOf(x.first, "overview", err.first), facts: stateOf(x.first, "overview", err.first), changes: st("changes"), risk: st("risk"), spread: st("page"), score: kept(S) ?? st("score"), dividends: st("dividends"),
       trends: trendSt, industries: kept(r?.industries) ?? (r?.industries && !r.industries.rows?.length && r.industries.why ? { s: "fail", why: r.industries.why } : st("industries")),

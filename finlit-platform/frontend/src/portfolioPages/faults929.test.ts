@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { dataOf, draw, type Drawn } from "./__fixtures__/draw";
 import { made, type Made } from "./__fixtures__/made";
 import { search } from "./files";
+import { dayOf, onDay } from "./shared";
 import type { PageKey } from "./types";
 import { askAgain } from "./usePageData";
 
@@ -185,5 +186,21 @@ describe("when the list has no quantities", () => {
     const d = show("all", shares, "", "all"); (d.root.querySelector('[data-a="fill"]') as HTMLElement).click();
     const save = () => document.querySelector('[data-a="fsave"]') as HTMLButtonElement, q = document.querySelector('[data-fq="0"]') as HTMLInputElement;
     expect(save().disabled).toBe(true); q.value = "10"; q.dispatchEvent(new Event("input", { bubbles: true })); expect(save().disabled).toBe(false);
+  });
+});
+
+// The signed-in live check of 2 Jan 2027: "prices of NaN Jan" beside Your shares. A share's price carries a full time, not only a date.
+describe("the date of the prices", () => {
+  const at = (when: string | null) => (m: M) => { any(m.equity.first.parts.overview).holdings.forEach((h: { priceAsOf: string | null }) => { h.priceAsOf = when; }); };
+  it("is read from a full time as well as from a date, as the day in India, the same as at the foot of the page", () => {
+    for (const [when, day] of [["2026-12-30T10:00:00+00:00", "30 Dec"], ["2026-12-30T15:30:00+05:30", "30 Dec"], ["2026-12-30T20:00:00Z", "31 Dec"], ["2026-12-30", "30 Dec"]]) {
+      expect(show("equity", { n: 9 }, "portfolio", "shares", at(when)).text(), when).toContain(`9 shares · prices of ${day}`); expect(onDay(when), when).toBe(`${day} 2026`); expect(dayOf(when), when).toBe(`2026-12-${day.slice(0, 2)}`);
+    }
+    expect(show("equity", { n: 9 }, "portfolio", "shares", at(null)).text()).not.toContain("prices of");
+  });
+  it("no page and no view says NaN, undefined or Invalid Date when its dates come with a time", () => {
+    const timed = (m: M) => { at("2026-12-30T10:00:00+00:00")(m); const s = any(m.all.first.parts.all).sources, e = any(m.etf.first.parts.portfolio); s.pricesTo = s.navsTo = e.asOf = "2026-12-30T10:00:00+00:00"; };
+    for (const [p, V] of [["all", [""]], ["equity", ["portfolio", "diversification", "risk"]], ["mf", ["funds", "mix", "risk"]], ["etf", ["etfs", "inside", "risk"]]] as const)
+      for (const v of V) expect(show(p, FULL, v, "all", timed).text(), `${p} ${v}`).not.toMatch(/\bNaN\b|Invalid Date|\bundefined\b/);
   });
 });

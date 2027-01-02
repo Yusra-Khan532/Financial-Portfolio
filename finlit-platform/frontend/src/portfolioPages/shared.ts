@@ -89,8 +89,10 @@ export function filings(c: Changes | undefined): WcRow[] {
   return out.sort((a, b) => Number(b.k === "Order win") - Number(a.k === "Order win") || b.iso.localeCompare(a.iso) || a.n.localeCompare(b.n));
 }
 
+/** The day in India of a date or of a full time ("2026-12-17T10:00:00+00:00"): the pages draw dates from "2026-12-17" only. */
+export const dayOf = (iso: string) => (iso.length > 10 ? istDay(iso) : iso);
 /** "17 Dec 2026", in India. */
-export const onDay = (iso: string) => { const d = iso.length > 10 ? istDay(iso) : iso; return `${dayMonth(d)} ${d.slice(0, 4)}`; };
+export const onDay = (iso: string) => { const d = dayOf(iso); return `${dayMonth(d)} ${d.slice(0, 4)}`; };
 /** "Prices: close of 17 Dec 2026" and the like, joined for the header's tip and the foot of the page; a part that is not known is left out. */
 export const asOfLine = (parts: (string | null | undefined | false)[]) => parts.filter(Boolean).join(" · ");
 export const byText = (a: string, b: string) => a.localeCompare(b);
