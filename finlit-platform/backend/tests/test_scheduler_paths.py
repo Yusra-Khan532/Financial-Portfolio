@@ -8,7 +8,7 @@ SH = (ROOT / "deploy/scheduler.sh").read_text()
 
 
 def test_the_aws_container_starts_the_scheduler():
-    dockerfile = (ROOT / "Dockerfile").read_text()
+    dockerfile = (ROOT / "Dockerfile").read_text().replace("--chown=finlit:root ", "")     # each COPY sets its owner (2 Jan 2027)
     assert "COPY deploy/start.sh deploy/scheduler.sh deploy/jobs.sh ./" in dockerfile and 'CMD ["./start.sh"]' in dockerfile
     compose = (ROOT / "deploy/aws/docker-compose.aws.yml").read_text()
     app = compose.split("\n  app:\n")[1].split("\n  jobs:\n")[0]
