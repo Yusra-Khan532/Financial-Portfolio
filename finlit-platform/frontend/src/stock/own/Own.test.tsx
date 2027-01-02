@@ -64,7 +64,7 @@ describe("the section", () => {
   it("draws the parts in the designed order with the footer: owners first, then the tab group (task #216, README 3.12)", () => {
     const { container } = wrap(<OwnershipSection o={o} ins={full} />);
     const t = container.textContent!;
-    const order = ["Owners today", "Who raised and who cut their stake", "What changed, in short", "How the shareholding pattern changed", "Also from the filing", "Largest institutional holders"].map((x) => t.indexOf(x));
+    const order = ["Owners today", "Whose share went up or down", "What changed, in short", "How the shareholding pattern changed", "Also from the filing", "Largest institutional holders"].map((x) => t.indexOf(x));
     expect(order.every((x) => x >= 0)).toBe(true); expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(t).toContain("pts = percentage points of the company. From quarterly shareholding filings. Information only, not advice.");
     expect(container.querySelector("#ownership")).toBeTruthy();
@@ -76,13 +76,13 @@ describe("the section", () => {
   it("the donut shows the promoters in the centre, and hovering a name or a slice changes it", () => {
     const { container } = wrap(<OwnershipSection o={o} ins={full} />);
     const centre = () => container.querySelector(".ow-center")!.textContent!;
-    expect(centre()).toContain("PROMOTERS"); expect(centre()).toContain("50.4%");
+    expect(centre()).toContain("Promoters"); expect(centre()).toContain("50.4%");
     fireEvent.mouseEnter(screen.getByText("Foreign institutions", { selector: ".ow-legend .ow-n" }).closest("li")!);
-    expect(centre()).toContain("FOREIGN INSTITUTIONS"); expect(centre()).toContain("16.7%");
+    expect(centre()).toContain("Foreign institutions"); expect(centre()).toContain("16.7%");
     fireEvent.mouseEnter(container.querySelector('circle[data-slice="dii"]')!);
     expect(centre()).toContain("21.7%");
     fireEvent.mouseLeave(container.querySelector(".ow-donut-wrap")!);
-    expect(centre()).toContain("PROMOTERS");
+    expect(centre()).toContain("Promoters");
     expect(container.querySelector(".ow-donut svg")!.getAttribute("aria-label")).toContain("Promoters 50.4%");
     expect(container.querySelectorAll(".ow-legend li")).toHaveLength(5);
   });
@@ -133,7 +133,7 @@ describe("who bought and who sold, in the page", () => {
   it("defaults to one year with neutral badges and the plain note", () => {
     const { container } = wrap(<OwnershipSection o={o} ins={full} />);
     const badges = [...container.querySelectorAll("#ow-moves ~ * .ow-badge, .ow-move .ow-badge")].map((b) => b.textContent);
-    expect(badges).toEqual(["▲ Raised 0.4 pts", "▼ Cut 2.0 pts", "▲ Raised 1.4 pts", "▲ Raised 0.2 pts"]);
+    expect(badges).toEqual(["▲ Up 0.4 pts", "▼ Down 2.0 pts", "▲ Up 1.4 pts", "▲ Up 0.2 pts"]);
     expect(moveNote()).toContain("No new shares were issued in this period, so a rise means the group added shares and a fall means it reduced them.");
     expect(screen.getByRole("button", { name: "1 year" }).getAttribute("aria-pressed")).toBe("true");
   });
@@ -233,7 +233,7 @@ describe("Also from the filing and the largest institutional holders", () => {
   it("shows the four facts and the named holders from the stored insights", () => {
     const { container } = wrap(<OwnFacts ins={full} />);
     const facts = [...container.querySelectorAll(".ow-fact")].map((f) => f.textContent);
-    expect(facts).toEqual(["Shareholdersi50.7 lakh+15% in a year", "Promoter shares pledgedi0.0%None pledged", "Shares outstandingi1,353 croreUnchanged in a year", "Shares under lock-ini0.0%No lock-in"]);
+    expect(facts).toEqual(["Shareholdersi50.7 lakh+15% in a year", "Promoter shares pledgedi0.0%None pledged", "Shares outstandingi1,353 croreUnchanged in a year", "Shares under lock-ini0.0%None locked in"]);
     // task #216 (README 1.4): the four new i buttons, with the pack's texts
     expect([...container.querySelectorAll(".ow-fact button.info")].map((b) => b.getAttribute("aria-label"))).toEqual(["What is Shareholders?", "What is Promoter shares pledged?", "What is Shares outstanding?", "What is Shares under lock-in?"]);
     const holders = [...container.querySelectorAll(".ow-holder")].map((h) => h.textContent);
@@ -244,9 +244,7 @@ describe("Also from the filing and the largest institutional holders", () => {
     const miss: OwnInsights = { ...full, facts: { ...full.facts, shareholders: null, promoter_pledged_pct: null, share_count_cr: null, locked_in_pct: null, top_holders: [] },
       premium: { state: "missing", reason: "These details come from the data provider and are fetched overnight for each company; they appear here after the next run.", has: { structure: false, holders: false } } };
     const { container } = wrap(<OwnFacts ins={miss} />);
-    expect(container.querySelectorAll(".ow-fact")).toHaveLength(4);
-    for (const f of container.querySelectorAll(".ow-fact")) { expect(f.textContent).toContain("–"); expect(f.textContent).toContain("fetched overnight"); }
-    expect(container.querySelector(".ow-why")!.textContent).toContain("fetched overnight");
+    expect(container.querySelectorAll(".ow-fact")).toHaveLength(0);       // 25 Dec 2026: the reason once, not four empty boxes that repeat it
     expect(container.textContent).toContain("fetched overnight");
     expect(container.querySelectorAll(".ow-holder")).toHaveLength(0);
   });

@@ -17,18 +17,17 @@ from typing import Any, Dict, List, Optional
 
 _WORDING = json.loads((Path(__file__).resolve().parents[1] / "technical_wording.json").read_text(encoding="utf-8"))
 
-# The card's five bands for the overall score and each part (higher is better on every one of them, Risk included).
+# The card's five bands for the overall score and each part (higher is better on every one of them, the Safety index included).
 BANDS = ((80, "Strong"), (65, "Healthy"), (50, "Average"), (35, "Weak"), (0, "Poor"))
 BAND_RULE = "Strong 80 and above, Healthy 65 to 79, Average 50 to 64, Weak 35 to 49, Poor below 35"
-SCALE = ("0 to 100 on FinLit Prism's own scale: each measure is scored against the method's fixed bands (some valuation measures against "
-         "industry peers or the company's own history), not ranked against other companies")
+SCALE = "0 to 100 on FinLit's own scale, not a rank against other companies"
 
 PARTS: Dict[str, Dict[str, Any]] = {
-    "fundamental": {"name": "Fundamental and growth", "area": "business performance",
-                    "measures": "how steadily sales and profit grow, and margins",
-                    "high": "sales and profit have grown steadily, with sound margins",
+    "fundamental": {"name": "Growth & Profitability", "area": "business performance",
+                    "measures": "growth in sales and profit, and margins, among other measures",
+                    "high": "sales and profit have grown well, with sound margins",
                     "mid": "sales and profit growth and margins are middling",
-                    "low": "sales and profit growth has been slow or uneven, or margins are thin",
+                    "low": "sales and profit growth has been slow or uneven, or margins have slipped",
                     "matters": "it shows how the business itself has been doing, apart from the share price"},
     "valuation": {"name": "Valuation", "area": "share price against earnings",
                   "measures": "the share price against earnings, book value, peers and the company's own history",
@@ -37,23 +36,23 @@ PARTS: Dict[str, Dict[str, Any]] = {
                   "low": "the share price looks high against its earnings and its own history",
                   "matters": "it is about the price paid for the business, not the health of the business"},
     "quality": {"name": "Quality", "area": "financial strength",
-                "measures": "borrowing, interest cover, returns on capital and cash backing for profit",
-                "high": "borrowing is under control, interest is well covered and profits are backed by cash",
-                "mid": "borrowing, interest cover, returns and cash backing are middling",
-                "low": "borrowing is heavy, interest cover or returns are thin, or profits are not well backed by cash",
-                "matters": "it shows how sound the balance sheet and the cash behind the profits are"},
-    "risk": {"name": "Risk", "area": "market risk of the share",
-             "measures": "price swings, the largest fall, trading activity and pledged promoter shares",
+                "measures": "borrowing, interest cover and returns on capital, among other measures",
+                "high": "borrowing is under control, interest is well covered and returns are sound",
+                "mid": "borrowing, interest cover and returns are middling",
+                "low": "borrowing is heavy, or interest cover or returns are thin",
+                "matters": "it shows how sound the balance sheet is"},
+    "risk": {"name": "Safety index", "area": "market risk of the share",
+             "measures": "the largest fall, trading activity and pledged promoter shares, among other measures",
              "high": "the share price has moved calmly, with smaller falls, ample trading and few pledged shares",
-             "mid": "price swings, falls and trading activity are moderate",
-             "low": "the share price swings widely or has fallen sharply, trading is thin or shares are pledged",
-             "matters": "a higher Risk score means LOWER risk: it describes how the share has traded and promoter pledges, not the business's results"},
+             "mid": "falls and trading activity are moderate",
+             "low": "the share price has fallen sharply or moved widely, trading is thin or shares are pledged",
+             "matters": "a higher Safety index means LOWER risk: it describes how the share has traded and promoter pledges, not the business's results"},
 }
-OVERALL = {"STRONG": "most of what FinLit Prism measures is sound",
-           "HEALTHY": "more of what FinLit Prism measures is sound than weighs on it",
+OVERALL = {"STRONG": "most of what Prism Fundamental measures is sound",
+           "HEALTHY": "more of what Prism Fundamental measures is sound than weighs on it",
            "AVERAGE": "some parts are sound while others weigh on it",
-           "WEAK": "more of what FinLit Prism measures weighs on it than is sound",
-           "POOR": "most of what FinLit Prism measures weighs on it"}
+           "WEAK": "more of what Prism Fundamental measures weighs on it than is sound",
+           "POOR": "most of what Prism Fundamental measures weighs on it"}
 STATUS = {"RATED": "Rated: the data the method needs is in place",
           "PROVISIONAL": "Provisional: a first view, some of the data the method needs is missing",
           "NOT RATED": "Not rated: too little of the data the method needs is available"}
@@ -111,7 +110,7 @@ def meaning(card: Any) -> List[str]:
     matters. Empty when there is no card. A figure that cannot be read is flagged, never guessed."""
     if not isinstance(card, dict) or card.get("unavailable"):
         return []
-    out: List[str] = [f"Scale of the overall score and the four parts: {SCALE}. Bands: {BAND_RULE}. Higher is better on all five (a higher Risk score means lower risk)."]
+    out: List[str] = [f"Scale of the overall score and the four parts: {SCALE}. Bands: {BAND_RULE}. Higher is better on all five (a higher Safety index means lower risk)."]
     score, label, status = _num(card.get("score")), str(card.get("label") or "").upper(), str(card.get("status") or "").upper()
     if status == "NOT RATED" or score is None or label not in OVERALL:
         out.append("Overall: CANNOT BE INTERPRETED. " + STATUS["NOT RATED"] + ".")
@@ -150,8 +149,8 @@ def meaning(card: Any) -> List[str]:
         out.append(f"Alignment, {cell['label']}: the short-term and long-term trends read together. {cell['text']}.")
     elif tech.get("shortTerm") or tech.get("longTerm"):
         out.append(f"Alignment: CANNOT BE INTERPRETED, {_ALIGN['notAvailable'].split(': ')[-1]} (it needs both trend scores).")
-    out.append("The topPros and topCons lines are the method's own reasons, measure by measure (a streak line counts growth quarters against "
-               "the same quarter a year before; loss-making quarters do not count as growth). Quote them as they stand.")
-    out.append("Business health (Fundamental and growth, Quality), the share price against earnings (Valuation) and how the share trades "
-               "(Risk, the two trends) are different things: keep them apart.")
+    out.append("The topPros and topCons lines are the method's own reasons, measure by measure. Quote them as they stand. "
+               "The score counts more measures than a report lists; which ones, and how each counts, is not published. Asked for them, say so and never guess.")
+    out.append("Business health (Growth & Profitability, Quality), the share price against earnings (Valuation) and how the share trades "
+               "(Safety index, the two trends) are different things: keep them apart.")
     return out

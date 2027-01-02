@@ -1,4 +1,5 @@
-import { useIndices } from "../lib/indices";
+import { olderDate, useIndices } from "../lib/indices";
+import { dShort } from "../lib/marketEvents";
 import { nf, MINUS, dateIN, fmtTime } from "../lib/format";
 import { capFirst } from "../lib/dots";
 
@@ -16,7 +17,7 @@ export function tapeLabel(live: boolean, marketOpen: boolean, asOf: string | nul
 export function Tape() {
   const idx = useIndices();
   const items = (idx.data?.key || []).map((c) => idx.data?.items.find((r) => r.code === c)).filter((r) => r && r.close != null)
-    .map((r) => ({ name: r!.name.replace(/^nifty/i, "NIFTY").replace(/^bse /i, ""), price: r!.close as number, c: r!.changePct ?? 0 }));
+    .map((r) => ({ name: r!.name.replace(/^nifty/i, "NIFTY").replace(/^bse /i, ""), price: r!.close as number, c: r!.changePct ?? 0, d: olderDate(idx.data, r) }));
   if (!items.length) return null;
   const row = [...items, ...items];
   const live = !!idx.data?.live && !!idx.data?.marketOpen, asOf = idx.data?.asOf;
@@ -27,7 +28,7 @@ export function Tape() {
       <span className={"tape-st" + (live ? " live" : "")} title={tapeLabel(live, !!idx.data?.marketOpen, asOf, hhmm).title}>{tapeLabel(live, !!idx.data?.marketOpen, asOf, hhmm).text}</span>
       <div className="tape-track">
         {row.map((i, k) => (
-          <span key={k} aria-hidden={k >= items.length || undefined}><b>{i.name}</b>{nf(i.price)}{" "}
+          <span key={k} aria-hidden={k >= items.length || undefined}><b>{i.name}</b>{i.d && `${dShort(i.d)}: `}{nf(i.price)}{" "}
             <span className={i.c > 0 ? "u" : i.c < 0 ? "d" : ""}>{i.c > 0 ? "▲ +" : i.c < 0 ? "▼ " + MINUS : ""}{nf(Math.abs(i.c))}%</span></span>
         ))}
       </div>

@@ -3,6 +3,8 @@
 // page. These lock in the widths it changes at (1430, 1265, 760), the hover timings (90 ms open, 160 ms close, a click within 450 ms of a hover-open
 // ignored), Esc, where you are (aria-current), the Plans menu with prices hidden and shown, the badges by plan, the account menu, the Page menu,
 // the phone header, bottom bar and phone menu, the logo, the theme and the search; signed-in states come from a mocked sign-in.
+// The menus of 26 Dec 2026: one panel that glides from menu to menu, names only with each page's words behind its (i), the small buttons in one tray, and
+// one menu at a time (with the side menu on screen the header leaves its own out). The widths are 1330 ("AI"), 1190 and 1120 (the menu button), 760 (the phone).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
@@ -37,12 +39,12 @@ vi.mock("../../lib/alerts", async (orig) => ({
 vi.mock("../SystemControl", () => ({ SystemControl: ({ rowClass }: { rowClass: string }) => <button type="button" className={rowClass}>System controls</button> }));
 vi.mock("../../lib/config", () => ({ get SHOW_PRICES() { return st.prices; } }));
 
-import { TIMING } from "../../lib/navMenu";
+import { RAIL, TIMING } from "../../lib/navMenu";
 import { HEADER_MENUS } from "../../lib/nav";
 import { prefs } from "../../lib/prefs";
 import { PLANS } from "../../landing/goliveData.js";
 import { AppShell } from "../AppShell";
-import { OPEN_SEARCH } from "../nav/parts";
+import { OPEN_SEARCH, TipLayer } from "../nav/parts";
 import { SiteHeader } from "./SiteHeader";
 import { BottomBar } from "./BottomBar";
 import { OPEN_PHONE_MENU, PhoneMenu } from "./PhoneMenu";
@@ -70,11 +72,11 @@ const show = (path: string, extra: React.ReactNode = null) => render(<MemoryRout
 </MemoryRouter>);
 const btn = (id: string) => document.querySelector<HTMLButtonElement>(`.flh-mb[data-menu="${id}"]`)!;
 const panel = (id: string) => document.querySelector<HTMLElement>(`.flh-pnl[data-menu="${id}"]`);
-const hoverIn = (id: string) => fireEvent.pointerEnter(btn(id).parentElement!, { pointerType: "mouse" });
-const hoverOut = (id: string) => fireEvent.pointerLeave(btn(id).parentElement!, { pointerType: "mouse" });
+const hoverIn = (id: string) => fireEvent.pointerEnter(btn(id), { pointerType: "mouse" });
+const hoverOut = (id: string) => fireEvent.pointerLeave(btn(id), { pointerType: "mouse" });
 const css = readFileSync(join(__dirname, "..", "..", "styles", "flh.css"), "utf8");
 
-beforeEach(() => { st.me = { user: null, planKey: "free", isAdmin: false }; st.theme = "light"; st.gold = false; st.unread = 0; st.prices = false; st.toggled = 0; width = 1440; prefs.set({ navPosition: "side" }, true);
+beforeEach(() => { st.me = { user: null, planKey: "free", isAdmin: false }; st.theme = "light"; st.gold = false; st.unread = 0; st.prices = false; st.toggled = 0; width = 1440; prefs.set({ navPosition: "top" }, true);
   Object.defineProperty(window, "innerWidth", { configurable: true, value: 1440 }); });
 afterEach(() => { cleanup(); vi.useRealTimers(); localStorage.clear(); document.documentElement.style.overflow = ""; });
 
@@ -94,18 +96,23 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect(css).toContain(':root[data-theme="dark"] .flh .flh-logo img[data-lockup="light"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="light"] { display: none; }');
     expect(css).toContain(':root[data-theme="dark"] .flh .flh-logo img[data-lockup="dark"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: block; }');
   });
-  it("the seven menus in order, then the search, Ask FinLit AI, Word of the Day, the divider, the theme and Sign in / Start free for a visitor", () => {
+  it("the seven menus in order, then the search, Ask FinLit AI, one tray with Word of the Day, the theme and Sign in, and Start free for a visitor", () => {
     show("/");
     expect([...document.querySelectorAll(".flh-mb")].map((b) => b.textContent)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "MF & ETF", "Plans", "More"]);
     for (const b of document.querySelectorAll(".flh-mb")) expect(b.textContent).not.toMatch(/^(?:Pricing|Funds)$/);   // no old "Pricing" link or "Funds" menu
-    const right = document.querySelector(".flh-right")!;
-    const parts = [...right.children].map((c) => (c.getAttribute("aria-label") ?? c.textContent)!.replace(/^Word of the Day.*/, "Word of the Day") || c.className);
-    expect(parts).toEqual(["Ask FinLit AI", "Word of the Day", "flh-div", "Switch to dark theme", "Pricing", "Sign in", "Start free"]);
+    const right = document.querySelector(".flh-right")!, tray = right.querySelector(".flh-tray")!;
+    const names = (el: Element) => [...el.children].map((c) => (c.getAttribute("aria-label") ?? c.textContent)!.replace(/^Word of the Day.*/, "Word of the Day") || c.className);
+    expect([...right.children].map((c) => (c === tray ? "tray" : c.getAttribute("aria-label") ?? c.textContent))).toEqual(["Ask FinLit AI", "tray", "Start free"]);
+    expect(names(tray)).toEqual(["Word of the Day", "Switch to dark theme", "flh-div", "Pricing", "Sign in"]);
     expect(screen.getByRole("link", { name: "Pricing" }).getAttribute("href")).toBe("/#pricing");   // task #926: the redesigned landing page's own button; no other page has it
     expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe("/login");
     expect(screen.getByRole("link", { name: "Start free" }).getAttribute("href")).toBe("/login?mode=signup");
-    expect(screen.getByRole("button", { name: /^Search companies, funds, indices.*(Ctrl K|⌘K)$/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Search stocks, funds, indices.*(Ctrl K|⌘K)$/ })).toBeTruthy();
     expect(document.querySelector(".nv-topbar")).toBeNull();
+    cleanup(); member("gold"); show("/dashboard");
+    const mine = [...document.querySelector(".flh-tray")!.children];   // a member: the bell and the account take the place of Sign in
+    expect(mine).toHaveLength(5); expect(mine[2].className).toContain("nt"); expect(mine[3].className).toBe("flh-div"); expect(mine[4].className).toBe("flh-acct");
+    expect(document.querySelector(".flh-free")).toBeNull();
   });
   it("the theme button names the theme it switches to and switches it", () => {
     show("/dashboard");
@@ -114,9 +121,12 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     cleanup(); st.theme = "dark"; show("/dashboard");
     expect(screen.getByRole("button", { name: "Switch to light theme" })).toBeTruthy();
   });
-  it("Ask FinLit AI reads 'AI' at 1430 px and narrower; the menus fold into the menu button at 1265 px and narrower (CSS); the phone header at 760 px and narrower", () => {
-    expect(css).toMatch(/@media \(max-width: 1430px\) \{[^\n]*\.flh \.flh-ai-t \{ display: none; \} \.flh \.flh-ai-s \{ display: inline; \}/);
-    expect(css).toMatch(/@media \(max-width: 1265px\) \{\s*\.flh \.flh-menus \{ display: none; \}\s*\.flh \.flh-tile\.flh-burger \{ display: grid; \}/);
+  it("Ask FinLit AI reads 'AI' at 1330 px and narrower; the menus fold into the menu button at 1120 px and narrower (a visitor 1190, the landing page 1275: more buttons there); the phone header at 760 px and narrower", () => {
+    expect(css).toMatch(/@media \(max-width: 1330px\) \{[^\n]*\.flh \.flh-ai-t \{ display: none; \} \.flh \.flh-ai-s \{ display: inline; \}/);
+    for (const [w, who] of [[1120, ".flh"], [1190, ".flh.is-out"], [1275, ".flh.is-out.is-land"]] as const) {
+      const k = who.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+      expect(css, `${w}`).toMatch(new RegExp(`@media \\(max-width: ${w}px\\) \\{\\s*${k} \\.flh-menus \\{ display: none; \\}[^@]*${k} \\.flh-tile\\.flh-burger \\{ display: grid; \\}`));
+    }
     expect(css).toMatch(/\.flh \.flh-tile\.flh-burger \{ display: none;/);
     expect(PHONE_Q).toBe("(max-width: 760px)");
     expect(css).toMatch(/\.flh-bb \{ display: none; \}\n@media \(max-width: 760px\) \{/);
@@ -128,13 +138,16 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect(document.querySelector(".flh-logo img")!.getAttribute("height")).toBe("32");
     expect(document.querySelectorAll(".flh-logo")).toHaveLength(1);
   });
-  it("the folded menu (1265 px and narrower) lists every menu as a section, Plans included", () => {
-    width = 1265; show("/dashboard");
-    fireEvent.click(within(document.querySelector("header")!).getByRole("button", { name: "Menu" }));
-    const fold = document.querySelector(".flh-fold")!;
-    expect([...fold.querySelectorAll(".flh-pms-h")].map((b) => b.textContent)).toEqual(HEADER_MENUS.map((m) => m.label));
-    fireEvent.keyDown(fold, { key: "Escape" });
-    expect(document.querySelector(".flh-fold")).toBeNull();
+  it("the menu button (narrower windows) opens the side menu's own list over the page, Find a page in hand; Esc closes it and gives the focus back", () => {
+    width = 1100; show("/dashboard");
+    const b = within(document.querySelector("header")!).getByRole("button", { name: "Menu" });
+    fireEvent.click(b);
+    const list = document.querySelector<HTMLElement>(".nv-all.is-drawer")!;
+    expect([...list.querySelectorAll(".nv-sn")].map((e) => e.textContent)).toEqual(["Dashboard", ...RAIL.map((s) => s.title)]);
+    expect(document.activeElement).toBe(within(list).getByRole("textbox", { name: "Find a page" }));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(document.querySelector(".nv-all")).toBeNull();
+    expect(document.activeElement).toBe(b);
   });
   it("the bell's label names the count, '9 or more' above 9, and its badge reads 9+", () => {
     member("gold"); st.unread = 12; show("/dashboard");
@@ -171,16 +184,20 @@ describe("hover intent, the click guard and Esc (points 13 to 16)", () => {
     act(() => { vi.advanceTimersByTime(1); });
     expect(panel("research")).toBeNull();
   });
-  it("a quick sweep opens nothing; with a menu open, another menu opens at once", () => {
+  it("a quick sweep opens nothing; with a menu open, another opens after 70 ms, so crossing a word on the way into the open panel changes nothing", () => {
     vi.useFakeTimers();
     show("/");
     hoverIn("research"); act(() => { vi.advanceTimersByTime(50); }); hoverOut("research");
     act(() => { vi.advanceTimersByTime(500); });
     expect(document.querySelector(".flh-pnl")).toBeNull();
     hoverIn("markets"); act(() => { vi.advanceTimersByTime(90); });
-    hoverOut("markets"); hoverIn("news");
+    hoverOut("markets"); hoverIn("news"); act(() => { vi.advanceTimersByTime(40); });
+    hoverOut("news"); fireEvent.pointerEnter(document.querySelector(".flh-host")!, { pointerType: "mouse" }); act(() => { vi.advanceTimersByTime(500); });
+    expect(panel("markets")).toBeTruthy();   // only crossed: Markets stays
+    fireEvent.pointerLeave(document.querySelector(".flh-host")!, { pointerType: "mouse" }); hoverIn("news"); act(() => { vi.advanceTimersByTime(70); });
     expect(panel("news")).toBeTruthy();
     expect(panel("markets")).toBeNull();
+    expect(document.querySelectorAll(".flh-host")).toHaveLength(1);   // one panel, whichever menu is open
   });
   it("a click within 450 ms of a hover-open does not close the menu; a click after that does", () => {
     vi.useFakeTimers();
@@ -205,17 +222,20 @@ describe("hover intent, the click guard and Esc (points 13 to 16)", () => {
     expect(panel("more")).toBeNull();
     expect(document.activeElement).toBe(btn("more"));
   });
-  it("a panel is a menu of real links with the json's width; the footer line shows the menu's line, then the hovered row's", () => {
-    show("/");
+  it("a panel is a menu of real links in one sheet as wide as its menu asks; every row is its icon, its name and its (i), never its description", () => {
+    show("/", <TipLayer />);
     fireEvent.click(btn("research"), { detail: 1 });
-    const p = panel("research")!;
-    expect(p.style.width).toBe("1140px");
+    const p = panel("research")!, m = HEADER_MENUS.find((x) => x.id === "research")!;
+    expect(p.closest<HTMLElement>(".flh-host")!.style.width).toBe(m.width + "px");
     expect(within(p).getByRole("menu", { name: "Research" })).toBeTruthy();
-    expect(p.querySelector(".flh-foot p")!.textContent).toBe("Research: " + HEADER_MENUS.find((m) => m.id === "research")!.line);
     const row = within(p).getByRole("menuitem", { name: /^Sector Pulse/ });
     expect(row.getAttribute("href")).toBe("/sectors");
-    fireEvent.mouseEnter(row);
-    expect(p.querySelector(".flh-foot p")!.textContent).toMatch(/^Sector Pulse: Which NSE industries/);
+    const items = m.cols.flat().flatMap((g) => g.items);
+    for (const it of items) expect(p.textContent, it.label).not.toContain(it.sub);
+    expect(p.querySelectorAll(".nv-item .nv-ic svg.nvp")).toHaveLength(items.length);
+    expect(p.querySelectorAll(".nv-item button.nv-i")).toHaveLength(items.length);
+    fireEvent.click(within(p).getByRole("button", { name: "About Sector Pulse" }));
+    expect(screen.getByRole("tooltip").textContent).toMatch(/^Which NSE industries are below trend.*FinLit’s own model.*Opens on the Gold plan$/);
     expect(p.textContent).toContain("Sector Rotation");   // the Sectors group moved to Research
     expect(p.textContent).not.toContain("Moved here from Markets");   // task #660 (SW-9): the "moved" label is gone
   });
@@ -259,42 +279,38 @@ describe("Plans (points 18 to 21, 61)", () => {
     // the tool total is the data's (PLANS.n: 44 with task #550's SIP Pulse, 45 once the landing counts the News Journal), never a typed number
     for (const f of ["plansMenu.ts", "Menus.tsx", "PhoneMenu.tsx"]) expect(readFileSync(join(__dirname, f), "utf8"), f).not.toMatch(/\b\d+ tools\b/);
   });
-  it("prices hidden (SHOW_PRICES false): every paid plan reads 'Launching soon · N of T tools', no price shown", async () => {
+  const plansRows = async () => { fireEvent.click(btn("plans"), { detail: 1 }); return waitFor(() => { const x = panel("plans")!; within(x).getByRole("menuitem", { name: /^Gold/ }); return x; }); };
+  /** What a plan's (i) says. */
+  const about = (p: HTMLElement, plan: string) => { fireEvent.click(within(p).getByRole("button", { name: `About ${plan}` })); return screen.getByRole("tooltip").textContent; };
+  it("prices hidden (SHOW_PRICES false): a paid plan's (i) reads 'Launching soon · N of T tools', no price shown; every plan has its own icon", async () => {
     const info = await loadPlans();
-    show("/");
-    fireEvent.click(btn("plans"), { detail: 1 });
-    const p = await waitFor(() => { const x = panel("plans")!; if (!x.querySelector("[data-plan=gold]")) throw new Error("not in"); return x; });
-    expect(p.querySelector(".flh-foot p")!.textContent).toBe("Plans: Free works today. Paid plans, and their prices, arrive at launch.");
-    expect(p.querySelectorAll(".flh-meta")).toHaveLength(0);
-    const gold = p.querySelector<HTMLElement>("a[data-plan=gold]")!;
-    const g = info.standard.find((r) => r.key === "gold")!;
-    expect(gold.querySelector(".flh-sr")!.textContent).toBe(`Launching soon · ${g.tools} of ${PLANS.n} tools`);
-    fireEvent.mouseEnter(gold);
-    expect(p.querySelector(".flh-foot p")!.textContent).toBe(`Gold: Launching soon · ${g.tools} of ${PLANS.n} tools`);
-    expect(p.querySelector("a[data-plan=free] .flh-sr")!.textContent).toMatch(/^Free for good · /);
-    expect([...p.querySelectorAll(".flh-gt")].map((t) => t.textContent)).toEqual(["Standard plans", "Plans for one need", "Choose a plan"]);
+    show("/", <TipLayer />);
+    const p = await plansRows(), g = info.standard.find((r) => r.key === "gold")!;
+    expect(about(p, "Gold")).toBe(`Launching soon · ${g.tools} of ${PLANS.n} tools`);
+    expect(about(p, "Free")).toMatch(/^Free for good · /);
+    expect([...p.querySelectorAll(".flh-gt")].map((t) => t.textContent)).toEqual(["Full plans", "Plans for one need", "Choose a plan"]);
+    expect([...p.querySelectorAll(".nv-row-t")].map((t) => t.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "Compare all plans", "Add-ons", "FAQs"]);
+    expect(new Set([...p.querySelectorAll(".nv-ic svg")].map((s) => s.innerHTML)).size).toBe(9);
     expect(p.textContent).not.toMatch(/₹/);
   });
-  it("prices shown (SHOW_PRICES true): the yearly price + GST and the monthly price at the right", async () => {
+  it("prices shown (SHOW_PRICES true): the monthly price at the right, the yearly price + GST behind the (i)", async () => {
     st.prices = true;
     const info = await loadPlans();
-    show("/");
-    fireEvent.click(btn("plans"), { detail: 1 });
-    const p = panel("plans")!;
-    const g = info.standard.find((r) => r.key === "gold")!;
-    expect(p.querySelector("a[data-plan=gold] .flh-meta")!.textContent).toBe("₹" + Math.round(g.yearly / 12).toLocaleString("en-IN") + "/mo");
-    expect(p.querySelector("a[data-plan=gold] .flh-sr")!.textContent).toBe(`₹${Math.round(g.yearly).toLocaleString("en-IN")} + GST billed yearly · ${g.tools} of ${PLANS.n} tools`);
-    expect(p.querySelector("a[data-plan=free] .flh-meta")!.textContent).toBe("₹0");
+    show("/", <TipLayer />);
+    const p = await plansRows(), g = info.standard.find((r) => r.key === "gold")!;
+    const tail = (n: RegExp) => within(p).getByRole("menuitem", { name: n }).querySelector(".nv-tags")!.textContent;
+    expect(tail(/^Gold/)).toBe("₹" + Math.round(g.yearly / 12).toLocaleString("en-IN") + "/mo");
+    expect(tail(/^Free/)).toBe("₹0");
+    expect(about(p, "Gold")).toBe(`₹${Math.round(g.yearly).toLocaleString("en-IN")} + GST billed yearly · ${g.tools} of ${PLANS.n} tools`);
   });
-  it("a Gold member's own plan carries YOUR PLAN, in the header and the phone menu", async () => {
+  it("a Gold member's own plan reads 'Your plan', in the header and the phone menu", async () => {
     await loadPlans();
     member("gold"); show("/");
-    fireEvent.click(btn("plans"), { detail: 1 });
-    const mine = panel("plans")!.querySelectorAll(".is-mine");
-    expect([...mine].map((a) => [a.getAttribute("data-plan"), a.querySelector(".flh-pill")!.textContent])).toEqual([["gold", "YOUR PLAN"]]);
+    const p = await plansRows();
+    expect([...p.querySelectorAll('.is-current .nv-row')].map((a) => a.textContent)).toEqual(["GoldYour plan"]);
     act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
     fireEvent.click(within(screen.getByRole("dialog", { name: "Menu" })).getByRole("button", { name: "Plans" }));
-    expect([...document.querySelectorAll(".flh-pm .is-mine")].map((a) => a.textContent)).toEqual(["GoldYOUR PLAN"]);
+    expect([...document.querySelectorAll(".flh-pm .is-mine")].map((a) => a.textContent)).toEqual(["GoldYour plan"]);
   });
   it("'Plans', never 'Pricing': the header, the phone menu and the footers (but for the landing page's one button, task #926)", () => {
     show("/plans");
@@ -309,38 +325,38 @@ describe("Plans (points 18 to 21, 61)", () => {
 });
 
 describe("badges (points 22 to 24)", () => {
-  const golds = () => { fireEvent.click(btn("research"), { detail: 1 }); return panel("research")!.querySelectorAll(".flh-pill-gold").length; };
-  it("the Gold pill shows for a visitor and a Free member, never for Gold or Platinum", () => {
+  const golds = () => { fireEvent.click(btn("research"), { detail: 1 }); return panel("research")!.querySelectorAll(".nv-crown").length; };
+  it("the gold crown shows for a visitor and a Free member, never for Gold or Platinum", () => {
     show("/"); expect(golds()).toBeGreaterThan(3); cleanup();
     member("free"); show("/"); expect(golds()).toBeGreaterThan(3); cleanup();
     member("gold"); show("/"); expect(golds()).toBe(0); cleanup();
     member("platinum"); show("/"); expect(golds()).toBe(0);
   });
-  it("FinLit's own models carry the model mark, and the panel's footer names it", () => {
+  it("FinLit's own models carry the model mark, and the panel's foot names it and the crown", () => {
     show("/");
     fireEvent.click(btn("research"), { detail: 1 });
     const p = panel("research")!;
     const marked = HEADER_MENUS.find((m) => m.id === "research")!.cols.flat().flatMap((g) => g.items).filter((i) => i.model).length;
     expect(marked).toBeGreaterThan(0);
-    expect(p.querySelectorAll('.flh-il svg.flh-own[aria-label="FinLit’s own model"]')).toHaveLength(marked);
-    expect(p.querySelector(".flh-own-key")).toBeTruthy();
+    expect(p.querySelectorAll('.nv-row svg.flh-own[aria-label="FinLit’s own model"]')).toHaveLength(marked);
+    expect([...p.querySelectorAll(".flh-foot > *")].map((e) => e.textContent!.replace("Opens on the Gold plan", ""))).toEqual(["FinLit’s own model", "Gold plan", "See the plans"]);
   });
 });
 
 describe("the account menu and the Page menu (points 25 to 28)", () => {
   const open = () => { fireEvent.click(document.querySelector(".flh-pill-btn")!); return screen.getByRole("group", { name: "Your account" }); };
-  it("'Your account · <plan> plan', Account and plan, Settings, the Page menu's two picture buttons (aria-pressed), Sign out", () => {
+  it("the member's name and plan, Account and plan, Settings, where the menu sits (two picture buttons, aria-pressed), Sign out", () => {
     member("gold"); show("/dashboard");
     const m = open();
-    expect(m.querySelector(".flh-ahead")!.textContent).toBe("Your account · Gold plan");
+    expect([m.querySelector(".flh-ahead b")!.textContent, m.querySelector(".flh-ahead span")!.textContent]).toEqual(["Asha Rao", "Gold"]);
     expect([...m.querySelectorAll("a.flh-ar")].map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Account and plan", "/account/plan"], ["Settings", "/account/appearance"]]);
     const cards = [...m.querySelectorAll(".flh-pos-c")];
-    expect(cards.map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["At the side", "true"], ["Top bar only", "false"]]);
+    expect(cards.map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["Top menu", "true"], ["Side menu", "false"]]);
     expect(m.querySelectorAll(".flh-pos-pic")).toHaveLength(2);
     expect(m.textContent).toContain("Sign out");
     expect(m.textContent).not.toContain("Admins only");
-    fireEvent.click(screen.getByRole("button", { name: "Top bar only" }));
-    expect(prefs.get().navPosition).toBe("top");
+    fireEvent.click(screen.getByRole("button", { name: "Side menu" }));
+    expect(prefs.get().navPosition).toBe("side");
   });
   it("an administrator also gets 'Admins only': View the site as… and System controls", () => {
     member("platinum", true); show("/dashboard");
@@ -356,15 +372,21 @@ describe("the account menu and the Page menu (points 25 to 28)", () => {
     open();
     expect(panel("markets")).toBeNull();
   });
-  it("'Top bar only' hides the side menu and adds no top-bar row (.nv-topbar)", () => {
+  it("one menu at a time: with the top menu there is no side menu; with the side menu the header leaves its seven menus out, and keeps the search and the tray", () => {
     member("gold"); prefs.set({ navPosition: "top" }, true);
     const { container } = render(<MemoryRouter initialEntries={["/dashboard"]}><SiteHeader /><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
     expect(container.querySelector(".nv-panel, .nv-side")).toBeNull();
-    expect(container.querySelector(".nv-topbar")).toBeNull();
+    expect(container.querySelectorAll(".flh-mb")).toHaveLength(7);
     expect(container.querySelector(".shell")!.classList.contains("is-top")).toBe(true);
     cleanup(); prefs.set({ navPosition: "side" }, true);
     const r = render(<MemoryRouter initialEntries={["/dashboard"]}><SiteHeader /><Routes><Route element={<AppShell />}><Route path="*" element={<p>page</p>} /></Route></Routes></MemoryRouter>);
     expect(r.container.querySelector(".nv-side")).toBeTruthy();
+    expect(r.container.querySelector("header")!.classList.contains("is-side")).toBe(true);
+    expect(r.container.querySelectorAll(".flh-mb, .flh-burger")).toHaveLength(0);
+    expect(r.container.querySelectorAll("header .flh-search, header .flh-tray")).toHaveLength(2);
+  });
+  it("with the side menu on, the search stands in the middle of the window: equal ends, and never wider than keeps it there", () => {
+    expect(css).toMatch(/\.flh\.is-side \.flh-bar \{ display: grid; grid-template-columns: minmax\(auto, 1fr\) minmax\(200px, clamp\(320px, 100vw - 2 \* var\(--end\), 640px\)\) minmax\(auto, 1fr\);/);
   });
   it("the side menu sits under the 65 px header", () => {
     for (const f of ["sidebar.css", "nav43.css"]) expect(readFileSync(join(__dirname, "..", "..", "styles", f), "utf8"), f).toMatch(/--shell-top-h[,:] 65px/);
@@ -379,23 +401,24 @@ describe("search (point 29)", () => {
     hero.getClientRects = () => [{}] as unknown as DOMRectList; hero.scrollIntoView = vi.fn();
     document.body.appendChild(hero);
     show("/");
-    fireEvent.click(screen.getByRole("button", { name: /^Search companies/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Search stocks/ }));
     expect(document.activeElement).toBe(hero);
     expect(opened).not.toHaveBeenCalled();
     cleanup(); hero.remove();
     show("/dashboard");
-    fireEvent.click(screen.getByRole("button", { name: /^Search companies/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Search stocks/ }));
     expect(opened).toHaveBeenCalledTimes(1);
     removeEventListener(OPEN_SEARCH, opened);
   });
 });
 
 describe("the phone: header, bottom bar and phone menu (points 30 to 37, 62)", () => {
-  it("the phone header: the 32 px logo, Word of the Day, AI, search and Start free; no menus", () => {
+  it("the phone header: the 32 px logo, one tray with Word of the Day, AI and search, and Start free; no menus", () => {
     width = 390; show("/dashboard");
-    const bar = document.querySelector("header .flh-bar")!;
+    const bar = document.querySelector("header .flh-bar")!, tray = bar.querySelector(".flh-tray")!;
     expect(bar.querySelector(".flh-logo img")!.getAttribute("height")).toBe("32");
-    expect([...bar.children].map((c) => (c.getAttribute("aria-label") ?? c.textContent)!.replace(/^Word of the Day.*/, "Word of the Day"))).toEqual(["FinLit Ventures home", "Word of the Day", "Ask FinLit AI", "Search", "Start free"]);
+    expect([...bar.children].map((c) => (c === tray ? "tray" : c.getAttribute("aria-label") ?? c.textContent))).toEqual(["FinLit Ventures home", "tray", "Start free"]);
+    expect([...tray.children].map((c) => c.getAttribute("aria-label")!.replace(/^Word of the Day.*/, "Word of the Day"))).toEqual(["Word of the Day", "Ask FinLit AI", "Search"]);
     expect(bar.querySelector(".flh-ai")!.textContent).toBe("AI");
     expect(document.querySelector(".flh-mb")).toBeNull();
   });
@@ -426,7 +449,7 @@ describe("the phone: header, bottom bar and phone menu (points 30 to 37, 62)", (
     for (const n of ["Sign in", "Start free"]) expect(within(pm).getByRole("link", { name: n })).toBeTruthy();
     expect(within(pm).getByRole("switch", { name: "Dark theme" })).toBeTruthy();
     expect(document.documentElement.style.overflow).toBe("hidden");
-    fireEvent.click(within(pm).getByRole("button", { name: "My portfolio" }));
+    expect(within(pm).getByRole("button", { name: "My portfolio" }).getAttribute("aria-expanded")).toBe("true");   // the section you are in is open already
     expect(pm.querySelector('[aria-current="page"]')!.getAttribute("href")).toBe("/dashboard");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "Menu" })).toBeNull();
@@ -435,7 +458,7 @@ describe("the phone: header, bottom bar and phone menu (points 30 to 37, 62)", (
     member("gold"); width = 390; show("/dashboard");
     act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
     const pm = screen.getByRole("dialog", { name: "Menu" });
-    expect(pm.querySelector(".flh-pm-acct small")!.textContent).toBe("Your account · Gold plan");
+    expect(pm.querySelector(".flh-pm-acct small")!.textContent).toBe("Gold plan · Account and settings");
     expect(pm.textContent).not.toContain("System controls");
     cleanup(); member("platinum", true); show("/dashboard");
     act(() => { dispatchEvent(new Event(OPEN_PHONE_MENU)); });
@@ -454,8 +477,8 @@ describe("the phone: header, bottom bar and phone menu (points 30 to 37, 62)", (
 
 describe("tokens (HEADER-SPEC 'Tokens')", () => {
   it("the spec's tokens live on the header's own roots in both themes, not on the page", () => {
-    expect(css).toMatch(/^\.flh, \.flh-pm, \.flh-bb \{/m);
-    expect(css).toMatch(/^:root\[data-theme="dark"\] :is\(\.flh, \.flh-pm, \.flh-bb\) \{/m);
+    expect(css).toMatch(/^\.flh, \.flh-pm, \.flh-bb, \.nv-panel, \.nv-fly \{/m);   // the side menu wears the same tokens as the top one
+    expect(css).toMatch(/^:root\[data-theme="dark"\] :is\(\.flh, \.flh-pm, \.flh-bb, \.nv-panel, \.nv-fly\) \{/m);
     expect(css).not.toMatch(/^:root \{/m);
   });
   it("theme is saved under 'finlit-theme'", () => {

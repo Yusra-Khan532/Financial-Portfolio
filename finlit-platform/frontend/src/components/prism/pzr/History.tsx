@@ -153,7 +153,7 @@ function seriesFor(report: PrismReport, basis: Basis) {
   return {
     rev: base.map((r) => ({ period: r.period, value: r.sales })), prof: base.map((r) => ({ period: r.period, value: r.profit })), eps: base.map((r) => ({ period: r.period, value: r.eps })),
     m1: { name: "Net profit margin", pts: base.map((r) => ({ period: r.period, value: ratioPct(r.profit, r.sales) })), note: "net profit ÷ income" },
-    m2: { name: "Return on book equity", pts: base.map((r) => ({ period: r.period, value: ratioPct(r.profit, r.nw) })), note: "net profit ÷ year-end book equity" },
+    m2: { name: "Return on book equity", pts: base.map((r) => ({ period: r.period, value: ratioPct(r.profit, r.nw) })), note: "net profit ÷ year-end book equity, other owners' share of subsidiaries included" },
     m3: null as null | { name: string; pts: Series; note: string },
   };
 }
@@ -178,7 +178,7 @@ export function HistoryCharts({ report }: { report: PrismReport }) {
     <>
       <div className="pzr-bar-tools pzr-noprint">
         <div className="seg pzr-seg" role="group" aria-label="Period">
-          <button type="button" className={basis === "annual" ? "on" : ""} aria-pressed={basis === "annual"} disabled={!hasA} onClick={() => setBasis("annual")}>Annual</button>
+          <button type="button" className={basis === "annual" ? "on" : ""} aria-pressed={basis === "annual"} disabled={!hasA} onClick={() => setBasis("annual")}>Yearly</button>
           <button type="button" className={basis === "quarterly" ? "on" : ""} aria-pressed={basis === "quarterly"} disabled={!hasQ} onClick={() => setBasis("quarterly")}>Quarterly</button>
         </div>
         <p>{statementWord(report.statementType)} statements. Amounts in ₹ crore; EPS in ₹ per share. Percent labels compare with the same {per === "year" ? "year" : "quarter"} a year earlier.{note ? ` ${note}` : ""}</p>
@@ -202,7 +202,7 @@ export function HistoryCharts({ report }: { report: PrismReport }) {
   );
 }
 
-const cell = (v: number | null | undefined, d?: number) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(Math.abs(v), d ?? (Math.abs(v) >= 1000 ? 0 : 2)));
+const cell = (v: number | null | undefined, d?: number) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(Math.abs(v), d ?? (Math.abs(v) >= 100 ? 0 : 2)));
 
 /** Task #660 part X (14-ph4): how many of the latest quarters a phone shows first (the latest quarter and the same quarter a year earlier). */
 export const QUARTERS_SHOWN = 5;
@@ -211,11 +211,12 @@ export const QUARTERS_SHOWN = 5;
  *  reads "Scroll sideways for more →" (it goes once the reader reaches the end, and never shows when the table fits). Styles: styles/prism660x.css. */
 export function SideScroll({ label, children }: { label: string; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState(false);
+  const [more, setMore] = useState(false), [older, setOlder] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const upd = () => setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2);
+    let placed = false;   // 25 Dec 2026: oldest to newest, so it opens at the newest figures (once it is on screen: a closed tab has no width)
+    const upd = () => { if (!placed && el.clientWidth > 0) { placed = true; el.scrollLeft = el.scrollWidth; } setMore(el.scrollWidth - el.clientWidth - el.scrollLeft > 2); setOlder(el.scrollLeft > 2); };
     upd();
     el.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd);
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(upd) : null;   // a hidden tab panel shown, or "Show all quarters" pressed
@@ -225,7 +226,7 @@ export function SideScroll({ label, children }: { label: string; children: React
   return (
     <>
       <div ref={ref} className={"pzr-tw" + (more ? " pzx-more" : "")} tabIndex={0} role="region" aria-label={label}>{children}</div>
-      {more && <p className="pzx-hint" aria-hidden="true">Scroll sideways for more →</p>}
+      {more ? <p className="pzx-hint" aria-hidden="true">Scroll sideways for more →</p> : older && <p className="pzx-hint" aria-hidden="true">← Scroll sideways for the older ones</p>}
     </>
   );
 }
@@ -243,7 +244,7 @@ export function HistoryTables({ history, income, note = null, benchmark, part }:
         {cut && <button type="button" className="pzx-qall pzr-noprint" aria-expanded={allQ} onClick={() => setAllQ(!allQ)}>{allQ ? `Show the latest ${keep} only` : `Show all ${rows.length} ${noun}`}</button>}
         {rows.length ? <SideScroll label={`${title}, scrolls sideways on a small screen`}>
           <table className="pzr-t"><thead><tr><th scope="col">Measure</th>{rows.map((r, i) => <th scope="col" key={r.period} className={old(i)}>{periodLabel(r.period)}</th>)}</tr></thead>
-            <tbody>{fields.map(([k, label]) => <tr key={k}><th scope="row">{label}</th>{rows.map((r, i) => <td key={r.period} className={old(i)}>{cell(r[k] as number | null)}</td>)}</tr>)}</tbody></table></SideScroll>
+            <tbody>{fields.map(([k, label]) => <tr key={k}><th scope="row">{label}</th>{rows.map((r, i) => <td key={r.period} className={old(i)}>{cell(r[k] as number | null, k === "eps" ? 2 : undefined)}</td>)}</tr>)}</tbody></table></SideScroll>
           : <p className="pzr-empty">No reported history available for this statement basis.</p>}</div>
     );
   };
@@ -251,8 +252,8 @@ export function HistoryTables({ history, income, note = null, benchmark, part }:
   return (
     <div className="pzr-tables">
       {part !== "ratios" && <p className="pzr-small">Oldest to newest · Amounts in ₹ crore · EPS in ₹ per share · Missing values shown as a dash.{note ? ` ${note}` : ""}</p>}
-      {(!part || part === "quarterly") && table("Quarterly results", history.quarterly, [["sales", inc], ["profit", "Owner-attributable net profit"], ["ebitda", "EBITDA"], ["eps", "EPS (₹)"]], QUARTERS_SHOWN)}
-      {(!part || part === "annual") && table("Annual results", history.annual, [["sales", inc], ["profit", "Owner-attributable net profit"], ["cashFlow", "Operating cash flow"], ["netWorth", "Book equity"]])}
+      {(!part || part === "quarterly") && table("Quarterly results", history.quarterly, [["sales", inc], ["profit", "Net profit"], ["ebitda", "EBITDA"], ["eps", "EPS (₹)"]], QUARTERS_SHOWN)}
+      {(!part || part === "annual") && table("Yearly results", history.annual, [["sales", inc], ["profit", "Net profit"], ["cashFlow", "Operating cash flow"], ["netWorth", "Book equity"]])}
       {(!part || part === "ratios") && <KeyRatios latest={history.latest} benchmark={benchmark} />}
     </div>
   );
@@ -263,8 +264,8 @@ type Ratio = PrismHistory["latest"][number];
 const RATIO_GROUPS: [string, [string, string][]][] = [
   ["Per share and size", [["price", "Price"], ["eps_ttm", "Trailing EPS"], ["shares", "Shares outstanding"], ["market_cap", "Market capitalisation"], ["ev", "Enterprise value"]]],
   ["Balance sheet and profit", [["total_debt", "Total debt"], ["cash", "Cash and bank balances"], ["net_worth", "Latest book equity"], ["profit_before_tax", "Profit before tax, last FY"],
-    ["interest_cost", "Interest cost, last FY"], ["annual_net_worth", "Book equity matching annual profit"], ["annual_total_assets", "Assets matching annual profit"]]],
-  ["Risk and trading", [["volatility_pct", "Annualised volatility"], ["biggest_fall_pct", "Maximum one-year drawdown"], ["trading_value_cr", "Average daily trading value"], ["promoter_pledged_pct", "Promoter pledged shares"]]],
+    ["interest_cost", "Interest cost, last FY"], ["annual_net_worth", "Book equity, last FY end"], ["annual_total_assets", "Total assets, last FY end"]]],
+  ["Risk and trading", [["biggest_fall_pct", "Maximum one-year drawdown"], ["trading_value_cr", "Average daily trading value"], ["promoter_pledged_pct", "Promoter pledged shares"]]],
 ];
 const MULTIPLES: [string, string][] = [["pe", "P/E"], ["pb", "P/B"], ["ev_ebitda", "EV/EBITDA"]];
 /** A ratio in the site's style: ₹ for prices and crores, × for multiples, % with two decimals. */

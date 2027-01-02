@@ -35,4 +35,13 @@ describe("a chosen menu name or tab has a fill, not a line under it", () => {
     expect(css).toMatch(/\.flh \.flh-mb\.is-here \{ font-weight: 600; background: var\(--active\); \}/);
     expect(css).not.toMatch(/is-(cur|mine)[^{]*\{[^}]*inset 3px/);
   });
+  it("the fill stays while the mouse is on the name, and a reader who asked for less movement gets none (#660)", () => {
+    const css = readFileSync(join(SRC, "styles/flh.css"), "utf8");
+    const clear = [...css.matchAll(/([^{}]*):hover \{ background: none !important; \}/g)].map((m) => m[1]).join();
+    expect(clear).toContain(".flh-mb:not(.is-here, .is-open)");
+    expect(clear.replace(".flh-mb:not(.is-here, .is-open)", "")).not.toContain(".flh-mb");
+    const calm = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(calm).toMatch(/\.flh-host\.is-moving, \.flh-pms \.flh-chev, \.flh-pm \.flh-sw, \.flh-pm \.flh-sw::after \{ transition: none; \}/);
+    expect(calm).toMatch(/\.flh \.flh-host, \.flh \.flh-pnl, \.flh \.flh-amenu, \.flh-pm \{ animation: none; \}/);
+  });
 });

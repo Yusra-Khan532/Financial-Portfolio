@@ -13,7 +13,7 @@ import { ChartZoom } from "../components/ChartZoom";
 const W = 640, H = 230, L = 40, R = 14, T = 12, B = 28;
 type View = "score" | "technical";
 const LINES: Record<View, { s: Series; name: string; color: string; w: number; on: boolean }[]> = {
-  score: [{ s: "final", name: "Prism score", color: "var(--text)", w: 2.4, on: true }, ...PRISM_PARTS.map(([k, name, v]) => ({ s: k as Series, name, color: `var(${v})`, w: 1.5, on: false }))],
+  score: [{ s: "final", name: "Prism Fundamental", color: "var(--text)", w: 2.4, on: true }, ...PRISM_PARTS.map(([k, name, v]) => ({ s: k as Series, name, color: `var(${v})`, w: 1.5, on: false }))],
   technical: [{ s: "shortTerm", name: "Short term", color: "var(--gold)", w: 2.2, on: true }, { s: "longTerm", name: "Long term", color: "var(--text)", w: 2.2, on: true }],
 };
 const fmt = (v: number | null, signed = false) => (v == null ? MINUS : (signed && v > 0 ? "+" : "") + String(Math.round(v * 10) / 10).replace("-", MINUS));
@@ -51,7 +51,7 @@ export function HistoryChart({ points, view }: { points: HistPoint[]; view: View
             <i style={{ background: l.color }} aria-hidden="true" />{l.name}
           </label>))}
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${view === "score" ? "Prism score" : "Technical views"} over time, ${points.length} days recorded`} onPointerMove={move} onPointerLeave={() => setHover(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${view === "score" ? "Prism Fundamental" : "Technical views"} over time, ${points.length} days recorded`} onPointerMove={move} onPointerLeave={() => setHover(null)}>
         {ticks.map((g) => <g key={g}><line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke="var(--border)" strokeWidth={g === 0 && view === "technical" ? 1.1 : 0.6} /><text x={L - 6} y={y(g) + 3} textAnchor="end" className="phx-ax">{fmt(g)}</text></g>)}
         {changes.map((c) => <g key={c.day}><line x1={x(c.day)} x2={x(c.day)} y1={T} y2={H - B} stroke="var(--gold)" strokeDasharray="2 3" /><title>{`The scoring method was updated on ${dateIN(c.day)}`}</title></g>)}
         {defs.filter((l) => shown[l.s]).map((l) => <path key={l.s} d={path(l.s)} fill="none" stroke={l.color} strokeWidth={l.w} strokeLinejoin="round" strokeLinecap="round" />)}
@@ -86,14 +86,14 @@ export function PrismHistoryCard({ symbol, statement }: { symbol: string; statem
   const why = emptyReason(points, main);
   const ch = changeOver(points, main);
   return (
-    <section className="card acc phx-card" id="prism-history" aria-label="FinLit Prism score over time">
-      <ChartZoom label={"FinLit Prism score over time"} className="cz-r">
-      <div className="card-h"><h3><span className="ci"><Icon name="gauge" /></span>FinLit Prism: score over time</h3>
+    <section className="card acc phx-card" id="prism-history" aria-label="Prism Fundamental scores over time">
+      <ChartZoom label={"Prism Fundamental scores over time"} className="cz-r">
+      <div className="card-h"><h3><span className="ci"><Icon name="gauge" /></span>FinLit Prism: scores over time</h3>
         <div className="seg" role="group" aria-label="One point for each">{([["day", "Daily"], ["week", "Weekly"]] as const).map(([k, l]) => <button key={k} aria-pressed={step === k} onClick={() => setStep(k)}>{l}</button>)}</div>
-        <div className="seg" role="tablist" aria-label="What to plot">{([["score", "Prism score"], ["technical", "Technical views"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={view === k} aria-pressed={view === k} onClick={() => setView(k)}>{l}</button>)}</div></div>
+        <div className="seg" role="tablist" aria-label="What to plot">{([["score", "Prism Fundamental"], ["technical", "Technical views"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={view === k} aria-pressed={view === k} onClick={() => setView(k)}>{l}</button>)}</div></div>
       {q.isLoading ? <div className="skeleton" style={{ height: 160 }} /> : why ? <p className="faint phx-empty">{why}</p> : (
         <>
-          {ch && <p className="phx-sum">{view === "score" ? "Prism score" : "Short-term view"} moved from {fmt(valueOf(withValue(points, main)[0], main), view === "technical")} on {dateIN(ch.from)} to {fmt(valueOf(withValue(points, main).slice(-1)[0], main), view === "technical")} on {dateIN(ch.to)} ({fmt(ch.delta, true)} points).</p>}
+          {ch && <p className="phx-sum">{view === "score" ? "Prism Fundamental" : "Short-term view"} moved from {fmt(valueOf(withValue(points, main)[0], main), view === "technical")} on {dateIN(ch.from)} to {fmt(valueOf(withValue(points, main).slice(-1)[0], main), view === "technical")} on {dateIN(ch.to)} ({fmt(ch.delta, true)} points).</p>}
           <HistoryChart points={points} view={view} />
         </>)}
       <p className="faint phx-foot">One point for each day a figure was worked out (Weekly shows the last day recorded in each week); the history starts on the day recording began and earlier days are not estimated. It describes how the score moved; it is not a forecast. Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.</p>

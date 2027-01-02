@@ -38,9 +38,9 @@ describe("header", () => {
     }
     const g = wrap(badgeView("gold", false, { kind: "report", final: 74.2, word: "Healthy", status: "RATED" }));
     // task #660 (13-4): one decimal, as the Prism card's ring (the owner's rule of 18 Dec 2026); it was a whole number (task #542 item 54)
-    expect(g).toContain('aria-label="FinLit Prism 74.2 out of 100: Healthy"'); expect(g).toContain('<b class="sbx-n">74.2</b>'); expect(g).toContain('data-band="hi"'); expect(g).not.toMatch(/\bIQ\b/);
+    expect(g).toContain('aria-label="Prism Fundamental 74.2 out of 100: Healthy"'); expect(g).toContain('<b class="sbx-n">74.2</b>'); expect(g).toContain('data-band="hi"'); expect(g).not.toMatch(/\bIQ\b/);
     const n = wrap(badgeView("gold", false, { kind: "none" }));
-    expect(n).toContain("Prism: not rated yet"); expect(n).toContain('href="/prism/RELIANCE"');
+    expect(n).toContain("Prism Fundamental</span><span class=\"hs-bw\">Not rated yet"); expect(n).toContain('href="/prism/RELIANCE"');
   });
   const rep = { kind: "report", final: 61, word: "Average", status: "RATED", parts: { fundamental: 68.8, valuation: 42.4, quality: 73.2, risk: 80 }, short: { score: 1, rating: "Hold" }, long: { score: -60, rating: "Sell" } } as const;
   it("Gold shows the six Prism dots, never the pillar dots; the legend lists them", () => {
@@ -49,7 +49,7 @@ describe("header", () => {
     expect(h).toContain("Long-term technical −60: red, strong downtrend");
     expect(h).toContain("hs-gap"); expect(h.match(/class="hs-dot /g)).toHaveLength(6 + 6);   // six real dots + six in the legend
     expect(h).not.toMatch(/Growth(?! &amp; Profitability)/); expect(h).not.toMatch(/(?<!Growth &amp; )Profitability/);
-    expect(h).toContain("a high Risk score means lower risk"); expect(h).toContain("What do the dots mean?");
+    expect(h).toContain("a high Safety index means lower risk"); expect(h).toContain("What do the dots mean?");
   });
   it("Gold with no rating: six grey dots; while loading nothing; a plan without Prism has no dots (task #283); admin gets Prism", () => {
     const none = renderToStaticMarkup(<NameDots plan="gold" admin={false} prism={{ kind: "none" }} />);
@@ -62,14 +62,14 @@ describe("header", () => {
 });
 
 describe("the Growth & Profitability dot is marked G&P", () => {
-  it("shows G&P (not F) in the header dots, the legend and the tooltip, as a pill; the other five stay single letters", async () => {
+  it("shows G&P (not F) in the header dots, the legend and the tooltip, as a pill; the Safety index reads SI, the other four stay single letters", async () => {
     const { PrismDots } = await import("./HeaderScore");
     const prism = { kind: "report", final: 60, word: "Healthy", status: "RATED", parts: { fundamental: 70, valuation: 50, quality: 80, risk: 60 }, short: { score: 31, rating: "Buy" }, long: { score: -12, rating: "Hold" } } as never;
     const h = renderToStaticMarkup(<PrismDots prism={prism} />);
     const marks = [...h.matchAll(/<span class="hs-dot[^"]*"[^>]*>([^<]+)<\/span>/g)].map((m) => m[1]);
-    const six = ["G&amp;P", "V", "Q", "R", "S", "L"];
+    const six = ["G&amp;P", "V", "Q", "SI", "S", "L"];
     expect(marks).toEqual([...six, ...six]);                              // the six dots, then the same six marks in the legend
-    expect(h.match(/data-wide/g)?.length).toBe(2);                       // only the G&P dot is a pill, in the header and in the legend
+    expect(h.match(/data-wide/g)?.length).toBe(4);                       // the G&P and SI dots are pills, in the header and in the legend
     expect(h).toContain("Growth &amp; Profitability 70");                // the tooltip names it in full
     expect(h).not.toMatch(/>F</);
   });

@@ -151,6 +151,7 @@ export function ScoreMoves({ points: all, range }: { points: HistPoint[]; range:
             <h4 aria-level={3}>Technical views <small>−100 to +100 · Above 0 leans up</small>{pill}</h4>
             <Panel points={base} history={all} series={TECHNICAL} lo={-100} hi={100} ticks={[-100, -50, 0, 50, 100]} h={250} marks={[]} label="Technical views over time" signed mid={0} day={day} setDay={setDay} />
             <Legend series={TECHNICAL} all={all} moves={moves} hp={hp} />
+            <ul className="scm-note2"><li><i className="solid" aria-hidden="true" />Solid dot: a new rating that day</li><li><i className="hollow" aria-hidden="true" />Hollow dot: the earlier rating still holds</li><li>Valuation: higher means cheaper</li><li>Safety index: higher means lower risk</li></ul>
           </section>
         </div></ChartZoom>)}
     </div>);
@@ -171,11 +172,10 @@ export function ScoreMovesCard({ symbol, statement }: { symbol: string; statemen
         <div className="scm-ht">
           <p className="scm-eb">FinLit Prism · Score history</p>
           <h3 aria-level={2}>How the scores have moved</h3>{/* task #671: directly under the page title, so level 2 to a screen reader; the h3 look stays */}
-          {w.start && w.end && <p className="scm-dl">{short(w.start)} to {dateIN(w.end)} · As of {dateIN(w.end)}{first && w.start < first ? ` · First day recorded ${dateIN(first)}` : ""}</p>}
+          {w.start && w.end && <p className="scm-dl">{w.points[0] && w.points[0].day < w.end ? `${short(w.points[0].day)} to ` : ""}{dateIN(w.end)}{first && w.start < first ? ` · First day recorded ${dateIN(first)}` : ""}</p>}
         </div>
         <div className="scm-rng" role="group" aria-label="Period">{RANGES.map((r) => <button key={r.id} type="button" aria-pressed={range === r.id} onClick={() => setRange(r.id)}>{r.label}</button>)}</div>
       </header>
       {q.isLoading ? <div className="skeleton" style={{ height: 200 }} /> : all.length < 2 ? <p className="faint scm-empty">{q.data?.note || "The history starts on the day recording began; there are not yet enough days to draw it."}</p> : <ScoreMoves points={all} range={range} />}
-      <p className="faint scm-foot"><span className="scm-k"><i className="solid" aria-hidden="true" />new rating that day</span> <span className="scm-k"><i className="hollow" aria-hidden="true" />earlier rating still holds</span> · Valuation: higher means cheaper · Risk: higher means lower risk</p>
     </section>);
 }

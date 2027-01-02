@@ -20,13 +20,13 @@ export function OwnershipYearPicker({ years, selected, onPick, cap }: { years: n
   const idx = Math.max(0, years.indexOf(selected ?? -1));
   return (
     <div className="own-yr2">
-      <div className="own-yr2-h"><span id="own-yr-l" className="own-yr2-t">Year</span><a className="own-yr2-all" href="#own-history">All filings, quarter by quarter ↓</a></div>
+      <div className="own-yr2-one"><span id="own-yr-l" className="own-yr2-t">Year</span>
       <div className="own-yr2-row" role="radiogroup" aria-labelledby="own-yr-l" ref={row}>
         {years.map((y, i) => <button key={y} type="button" role="radio" aria-checked={y === selected} tabIndex={i === idx ? 0 : -1} className={"own-chip" + (y === selected ? " on" : "")} onClick={() => onPick(y)} onKeyDown={(e) => key(e, i)}>{y}</button>)}
-      </div>
+      </div><a className="own-yr2-all" href="#own-history">Quarter by quarter ↓</a></div>
       <p className="own-yr2-cap" aria-live="polite">
-        {cap.isYearLatest ? <>Showing the latest filing in {cap.year ?? "the year"}: <b>{cap.now}</b>{cap.isLatest ? " (most recent)" : ""}.</> : <>Showing the <b>{cap.now}</b> filing, picked from the chart. The latest filing in {cap.year} is {cap.yearLatest}.</>}{" "}
-        {cap.then ? `Changes compare with the ${cap.basis}, ${cap.then}.` : "There is no earlier filing to compare with."}
+        {cap.isYearLatest ? <>Showing the <b>{cap.now}</b> filing{cap.isLatest ? ", the latest" : `, the last one in ${cap.year ?? "the year"}`}.</> : <>Showing the <b>{cap.now}</b> filing, picked from the chart. The latest filing in {cap.year} is {cap.yearLatest}.</>}{" "}
+        {cap.then ? `Changes are against ${cap.then}.` : "There is no earlier filing to compare with."}
       </p>
     </div>
   );

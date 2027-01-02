@@ -185,7 +185,7 @@ describe("screen view", () => {
     detail.large = [403, { detail: { status: "plan_required" } }];
     mount("?preset=large");
     expect(await screen.findByText(/part of Gold/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Unlock with Gold/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Tell me when Gold opens/ }));
     expect(st.upgrade).toHaveBeenCalled();
     expect(screen.queryByRole("table")).toBeNull();
   });

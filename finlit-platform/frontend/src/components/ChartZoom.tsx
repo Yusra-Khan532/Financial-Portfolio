@@ -103,18 +103,21 @@ function lockScroll(): () => void {
 /** Developer file 49 (founder, 27 Nov 2026: "make sure to check everything"): the enlarged view sits at the end of the page, outside the section its
  *  chart or table came from, so every style the company report scopes to its section (section.block …, .ow …, .vh …) missed it: the ratio key lost its
  *  swatches, the shareholding charts showed plain grey buttons, the peer cards and the valuation history's side figures lost their layout, and legend
- *  swatches changed colour. The view now holds the chart inside empty copies of its own ancestors up to its report section: the same tags and classes, no
- *  ids or other attributes, drawn as display: contents (chartzoom.css), so the same rules match and nothing extra is drawn. Outside a report section
+ *  swatches changed colour. The view now holds the chart inside empty copies of its own ancestors up to its report section: the same tags, classes
+ *  and ids, no other attributes, drawn as display: contents (chartzoom.css), so the same rules match and nothing extra is drawn. Outside a report section
  *  (every other page) nothing is copied and the view is as before. */
 export function scopeChain(from: HTMLElement | null): { outer: HTMLElement; inner: HTMLElement } | null {
-  const sec = from?.closest<HTMLElement>("section.block");
+  const sec = from?.closest<HTMLElement>("section.block") ?? from?.closest<HTMLElement>(".co-report");   // a part above the sections (the score history) too
   if (!from || !sec) return null;
   const up: HTMLElement[] = [];
-  for (let a: HTMLElement | null = from; a; a = a === sec ? null : a.parentElement) up.push(a);
+  // 25 Dec 2026: the report's own wrapper too, so the rules scoped to the whole report (.co-report …) reach the enlarged view as they reach the page
+  const top = sec.closest<HTMLElement>(".co-report") ?? sec;
+  for (let a: HTMLElement | null = from; a; a = a === top ? null : a.parentElement) up.push(a);
   let outer: HTMLElement | null = null, inner: HTMLElement | null = null;
   for (const a of up.reverse()) {
     const c = document.createElement(/^(SECTION|ARTICLE|DIV|UL|OL|LI|ASIDE|FIGURE)$/.test(a.tagName) ? a.tagName.toLowerCase() : "div");   // never a link, button or closed details
     if (typeof a.className === "string" && a.className) c.className = a.className;
+    if (a.id && a !== from) c.id = a.id;   // 25 Dec 2026: many of the report's rules are scoped to a part's id; the copy stands after the original, so links and scripts still find the original
     c.setAttribute("data-cz-scope", "");
     if (inner) inner.appendChild(c); else outer = c;
     inner = c;
@@ -137,9 +140,20 @@ export function ChartZoom({ label, children, className = "", kind = "chart" }: {
   return <Zoomable label={label} className={className} kind={kind}>{children}</Zoomable>;
 }
 
+/** 25 Dec 2026: the scale an enlarged view opens at. Most views were drawn at their page size and left the lower half of the dialog empty, so "enlarge"
+ *  made nothing larger. The biggest step that still fits the dialog, never so big that the content has less than 640 px to lay itself out in. */
+export const fitSteps = (room: number, height: number, width: number): number[] =>
+  !room || !height ? [] : ZOOM_STEPS.filter((s) => s > 1 && s <= Math.min(1.5, width / 640) && s <= room / height).reverse();
+/** True when something in the view has to slide sideways. */
+const slides = (b: HTMLElement, h: HTMLElement) => b.scrollWidth > b.clientWidth + 1
+  || Array.from(h.querySelectorAll<HTMLElement>("div, figure")).some((e) => e.scrollWidth > e.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(e).overflowX));
+const plain = (t: string | null | undefined) => (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+
 function Zoomable({ label, children, className, kind }: { label: string; children: ReactNode; className: string; kind: "chart" | "table" }) {
   const [open, setOpen] = useState(false);
-  const [z, setZ] = useState(1);   // the scale in the enlarged view; starts at 100% each time it opens
+  const [z, setZ] = useState(1);   // the scale in the enlarged view
+  const [fit, setFit] = useState(1);   // the scale it opened at (fitSteps); Reset goes back to it
+  const [state, setState] = useState<"" | "settling" | "short">("");   // hidden for the moment the scale is chosen; short: the dialog is as tall as its content
   const server = useSyncExternalStore(subscribeNone, () => false, () => true);   // true while rendering to a string: no portals there
   const host = useMemo(() => { if (typeof document === "undefined") return null; const d = document.createElement("div"); d.className = "cz-host"; return d; }, []);
   const root = useRef<HTMLDivElement>(null);
@@ -147,7 +161,7 @@ function Zoomable({ label, children, className, kind }: { label: string; childre
   const slot = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null), dlg = useRef<HTMLDivElement>(null), btn = useRef<HTMLButtonElement>(null);
   const tid = useId();
   const close = useCallback(() => setOpen(false), []);
-  const openIt = () => { setZ(1); setOpen(true); };
+  const openIt = () => { setZ(1); setFit(1); setState("settling"); setOpen(true); };
 
   // One live copy of the chart: its DOM moves between the card and the dialog, so its React state is never lost. In the company report it goes into
   // copies of its own ancestors (scopeChain), so the report's section-scoped styles still reach it.
@@ -160,6 +174,32 @@ function Zoomable({ label, children, className, kind }: { label: string; childre
     } else if (!open && slot.current && host.parentNode !== slot.current) slot.current.appendChild(host);
   }, [open, host]);
   useEffect(() => () => { host?.remove(); }, [host]);
+  useEffect(() => {
+    const b = body.current;
+    if (!open || !host || !b) return;
+    let dead = false, id = 0;
+    const wait = (ms: number) => new Promise<void>((done) => { id = window.setTimeout(done, ms); });
+    window.dispatchEvent(new Event("scroll"));   // a table header moved down for the page goes back to its place (lib/stickyHeads)
+    // the dialog's title names the view, so the same words as its first heading are not said twice
+    const same = Array.from(host.querySelectorAll<HTMLElement>("h2, h3, h4, h5, figcaption > b")).find((x) => plain(x.textContent) === plain(label) && !x.querySelector("button"));
+    same?.setAttribute("data-cz-same", "");
+    void (async () => {
+      await wait(70);
+      if (dead) return;
+      const tall = () => host.getBoundingClientRect().height, room = b.clientHeight;
+      let pick = 1;
+      if (!slides(b, host)) for (const s of fitSteps(room, tall(), b.clientWidth)) {
+        setZ(s); await wait(80);
+        if (dead) return;
+        if (tall() <= room + 1 && !slides(b, host)) { pick = s; break; }
+      }
+      setZ(pick); setFit(pick);
+      if (pick === 1) { await wait(40); if (dead) return; }
+      b.toggleAttribute("data-cz-nox", !slides(b, host));
+      setState(tall() && tall() < room - 90 ? "short" : "");
+    })();
+    return () => { dead = true; window.clearTimeout(id); same?.removeAttribute("data-cz-same"); window.setTimeout(() => window.dispatchEvent(new Event("scroll")), 0); };
+  }, [open, host, label]);
 
   // The arrow shows only while there is a drawn chart inside: a loading skeleton or a "not available" note has nothing to enlarge.
   const [has, setHas] = useState(false);
@@ -215,11 +255,11 @@ function Zoomable({ label, children, className, kind }: { label: string; childre
       if (e.ctrlKey || e.metaKey || e.altKey || (t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))) return;
       if (e.key === "+" || e.key === "=") { e.preventDefault(); setZ((v) => zoomStep(v, 1)); }
       else if (e.key === "-" || e.key === "_") { e.preventDefault(); setZ((v) => zoomStep(v, -1)); }
-      else if (e.key === "0") { e.preventDefault(); setZ(1); }
+      else if (e.key === "0") { e.preventDefault(); setZ(fit); }
     };
     document.addEventListener("keydown", key, true);
     return () => { document.removeEventListener("keydown", key, true); unlock(); };
-  }, [open, close]);
+  }, [open, close, fit]);
   useFocusTrap(dlg, open);
 
   if (server || !host) return <div className={"cz " + (kind === "table" ? "cz-table " : "") + className}><div className="cz-slot"><div className="cz-host">{children}</div></div></div>;
@@ -233,14 +273,14 @@ function Zoomable({ label, children, className, kind }: { label: string; childre
       {open && createPortal(
         <>
           <div className="cz-scrim" onClick={close} aria-hidden="true" />
-          <div className="cz-modal" role="dialog" aria-modal="true" aria-labelledby={tid} tabIndex={-1} ref={dlg}>
+          <div className={"cz-modal" + (state ? ` cz-${state}` : "")} role="dialog" aria-modal="true" aria-labelledby={tid} tabIndex={-1} ref={dlg}>
             <div className="cz-bar">
               <h2 id={tid} className="cz-title">{label}</h2>
               <div className="cz-zoom" role="group" aria-label={`Zoom the ${kind}`}>
                 <button type="button" className="cz-zb" aria-label="Zoom out" title="Zoom out (-)" disabled={z <= ZOOM_STEPS[0]} onClick={() => setZ((v) => zoomStep(v, -1))}>−</button>
                 <output className="cz-zv" aria-live="polite">{Math.round(z * 100)}%</output>
                 <button type="button" className="cz-zb" aria-label="Zoom in" title="Zoom in (+)" disabled={z >= ZOOM_STEPS[ZOOM_STEPS.length - 1]} onClick={() => setZ((v) => zoomStep(v, 1))}>+</button>
-                <button type="button" className="cz-zb cz-zr" aria-label="Reset zoom to 100%" title="Reset (0)" disabled={z === 1} onClick={() => setZ(1)}>Reset</button>
+                <button type="button" className="cz-zb cz-zr" aria-label={`Reset zoom to ${Math.round(fit * 100)}%`} title="Reset (0)" disabled={z === fit} onClick={() => setZ(fit)}>Reset</button>
               </div>
               <button type="button" className="cz-btn cz-restore" aria-label={`Close enlarged ${kind}: ${label}`} title="Close (Esc)" onClick={close}><ZoomGlyph zoomed /><span>Close</span></button>
             </div>

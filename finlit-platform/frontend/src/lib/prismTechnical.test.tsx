@@ -193,7 +193,7 @@ describe("report page section", () => {
     expect(t).toContain("score withheld");
     expect(strip(h)).toMatch(/not available, score withheld/);   // task #220: said under the score card's trend cards
   });
-  it("older reports get a calm note and a recalculate action, and the Prism score is untouched", () => {
+  it("older reports get a calm note and a recalculate action, and the Prism Fundamental score is untouched", () => {
     const h = renderToStaticMarkup(<Technical report={OLD} onRecalculate={() => undefined} />), t = strip(h);
     expect(t).toContain("does not include the technical view");
     expect(t).toContain("Recalculate");
@@ -215,7 +215,7 @@ describe("stock page row", () => {
     for (const k of Object.keys(fx)) {
       const h = renderToStaticMarkup(<PrismTechRow report={L((fx as Record<string, unknown>)[k])} />);
       expect(h).not.toMatch(FORBIDDEN);
-      expect(h).toContain("Technical view, separate from the Prism score");
+      expect(h).toContain("Technical view, separate from Prism Fundamental");
     }
     const t = strip(renderToStaticMarkup(<PrismTechRow report={L(fx.mixed)} />));
     expect(t).toContain("−35"); expect(t).toContain("Downtrend"); expect(t).toContain("+23"); expect(t).toContain("Uptrend");
@@ -325,7 +325,7 @@ describe("trend alignment and the build-up on the report page", () => {
     for (const k of Object.keys(built)) {
       const t = strip(html((built as Record<string, unknown>)[k], () => undefined));
       for (const gone of ["How these scores are built", "Total of the points", "weights in use", "Trend factor", "The +19 limit", "How it is read", "Recalculate to add the breakdown"]) expect(t).not.toContain(gone);
-      expect(t).toContain("Every signal");
+      expect(t).toContain("Main signals");
     }
   });
   it("every string of the breakdown passes the compliance scan", () => {

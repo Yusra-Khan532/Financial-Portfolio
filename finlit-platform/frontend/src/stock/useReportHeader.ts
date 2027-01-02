@@ -9,7 +9,7 @@ import type { Summary } from "../lib/api";
 import type { Plan, PrismInput } from "../lib/scoreBands";
 import { notRatedReason } from "../lib/prism";
 import { parseTechnical } from "../lib/prismTechnical";
-import { LABEL, usePrismLatest } from "./PrismCard";
+import { LABEL, PRISM_BASIS, usePrismLatest } from "./PrismCard";
 import { PLAN_FOR_PRISM, PLAN_FOR_WATCHLIST } from "../lib/planGates";
 
 export function useReportHeader(s: Summary) {
@@ -17,7 +17,7 @@ export function useReportHeader(s: Summary) {
   const open = useContext(OpenAccess);
   const two = has(PLAN_FOR_PRISM) || open;   // a plan with FinLit Prism (and the open example company) sees the Prism rating
   const { isAdmin, seesAll } = useAuth();
-  const prism = usePrismLatest(s.profile.symbol, s.meta.statement, two || seesAll).data;
+  const prism = usePrismLatest(s.profile.symbol, PRISM_BASIS, two || seesAll).data;
   const prismRep = prism?.kind === "report" ? prism.report : null;
   const effPlan: Plan = two || seesAll ? "gold" : has(PLAN_FOR_WATCHLIST) ? "silver" : "basic";
   const tech = prismRep ? parseTechnical(prismRep.technicalAssessment) : null;

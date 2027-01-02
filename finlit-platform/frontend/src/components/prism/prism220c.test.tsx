@@ -18,9 +18,9 @@ const R = rel as unknown as PrismReport;
 describe("the shared tab group, extended (README 1.3)", () => {
   it("a tab can carry a chip and a note; controls can sit in the bar; a frozen bar is marked", () => {
     const { container } = render(<TabGroup label="x" sticky tools={<button type="button">Filter</button>}
-      views={[{ key: "a", label: "Every signal", chip: 27, content: <p>A</p> }, { key: "b", label: "Trend map", note: "3 of 4", content: <p>B</p> }]} />);
+      views={[{ key: "a", label: "Main signals", chip: 27, content: <p>A</p> }, { key: "b", label: "Trend map", note: "3 of 4", content: <p>B</p> }]} />);
     const tabs = screen.getAllByRole("tab");
-    expect(tabs[0].textContent).toBe("1Every signal27"); expect(tabs[0].querySelector(".ct-sc")!.textContent).toBe("27");
+    expect(tabs[0].textContent).toBe("1Main signals27"); expect(tabs[0].querySelector(".ct-sc")!.textContent).toBe("27");
     expect(tabs[1].querySelector(".ct-cnt")!.textContent).toBe("3 of 4");
     const bar = container.querySelector(".ctabs")!;
     expect(bar.classList.contains("ct-sticky")).toBe(true); expect(bar.classList.contains("has-tools")).toBe(true);
@@ -39,7 +39,7 @@ describe("01 Every factor (README 3.1)", () => {
   it("four part tabs with their scores; the filters and sort in the bar; while filtering each tab says N of M; a part with none says so", () => {
     const { container } = render(<FactorExplorer report={R} review={prismReview(R)} />);
     const tabs = screen.getAllByRole("tab");
-    expect(tabs.map((t) => t.textContent?.replace(/^\d/, "").replace(/[\d.]+$/, ""))).toEqual(["Growth & Profitability", "Valuation", "Quality", "Risk"]);
+    expect(tabs.map((t) => t.textContent?.replace(/^\d/, "").replace(/[\d.]+$/, ""))).toEqual(["Growth & Profitability", "Valuation", "Quality", "Safety index"]);
     for (const t of tabs) expect(t.querySelector(".ct-sc")!.textContent).toMatch(/^\d{1,3}$/);      // each part's score, a whole number (task #726, change 2; was one decimal)
     expect(container.querySelector(".ctabs .ct-tools .pzr-tools select")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /^Estimated or missing/ }));
@@ -53,14 +53,14 @@ describe("02 Technical view and 03 Financial history (README 3.2, 3.3)", () => {
     const s = src("components/prism/pzr/Technical.tsx");
     expect(s).toContain("<TechnicalSection bare alignTip={false} a={a}");   // task #660 part X (14-if): the repeat has no Trend alignment i
     expect(s).toContain("It is separate from Prism Fundamental, the 0 to 100 score.</p>");   // task #750 W-01: the score's one name
-    expect(s).toMatch(/label: "Every signal", chip: filterTechFactors\(\[\.\.\.a\.shortTerm\.factors, \.\.\.a\.longTerm\.factors\], "all"\)\.length[\s\S]*label: "Trend map"[\s\S]*label: "What the market shows"/);
+    expect(s).toMatch(/label: "Main signals", chip: filterTechFactors\(\[\.\.\.a\.shortTerm\.factors, \.\.\.a\.longTerm\.factors\], "all"\)\.length[\s\S]*label: "Trend map"[\s\S]*label: "What the market shows"/);
     // task #726 (change 13): the proprietary note is a grey dot at the end of the line that introduces the signals (it was a boxed line)
-    expect(s).toContain('<NoteDot label="Notes: the signals"><p>{PZ_PROP_SIGNALS}</p></NoteDot>');
+    expect(s).toContain('<PzProp lead="Main signals only.">{PZ_PROP_SIGNALS}</PzProp>');
     expect(src("styles/prism220.css")).toMatch(/@media \(max-width: 759px\) \{ \.pzr-rep \.pzt-clone \.pcx-tp \{ grid-template-columns: minmax\(0, 1fr\); \} \}/);
   });
-  it("03: Charts · Quarterly results · Annual results · Key financial ratios; each chart's colour travels into the enlarge window", () => {
+  it("03: Charts · Quarterly results · Yearly results · Key financial ratios; each chart's colour travels into the enlarge window", () => {
     const v = src("components/prism/ReportView.tsx");
-    expect(v).toMatch(/label: "Charts"[\s\S]*label: "Quarterly results"[\s\S]*label: "Annual results"[\s\S]*label: "Key financial ratios"/);
+    expect(v).toMatch(/label: "Charts"[\s\S]*label: "Quarterly results"[\s\S]*label: "Yearly results"[\s\S]*label: "Key financial ratios"/);
     const h = src("components/prism/pzr/History.tsx");
     expect(h.indexOf('<ChartZoom label={title} className="cz-r">')).toBeLessThan(h.indexOf('<div className="pzr-ch-in" style={{ "--c": color }'));
     expect(src("styles/prism220.css")).toContain(".pzr-ch-in figcaption { display: flex;");

@@ -27,9 +27,9 @@
      "howItWorks": [
       "Only large caps: companies ranked 1 to 100 by market cap, as the site buckets them.",
       "Only companies with a full Prism rating (Provisional ratings appear only with the Include provisional chip, with their badge).",
-      "Gates: Prism score 60 or more, Quality 50 or more, Risk 50 or more, long-term technical view above -20, no more than 30% below the 52-week high, and a 1-year return of 300% or less.",
-      "Ranked by a weighted score, 55% business and 45% price. Each input is the company's percentile among the rated companies of its size group: Prism score 40%, Valuation 7.5%, Risk 7.5%, long-term view 15%, short-term view 5%, momentum 15% (the momentum score of the Momentum leaders screen), and 52-week position 10% (100 minus the % below the high).",
-      "At most 3 companies from one Sector label. Ties go to the higher Quality, then the higher Prism score.",
+      "Gates: Prism Fundamental score 60 or more, Quality 50 or more, Safety index 50 or more, long-term technical view above -20, no more than 30% below the 52-week high, and a 1-year return of 300% or less.",
+      "Ranked by a weighted score, 55% business and 45% price. Each input is the company's percentile among the rated companies of its size group: Prism Fundamental score 40%, Valuation 7.5%, Risk 7.5%, long-term view 15%, short-term view 5%, momentum 15% (the momentum score of the Momentum leaders screen), and 52-week position 10% (100 minus the % below the high).",
+      "At most 3 companies from one Sector label. Ties go to the higher Quality, then the higher Prism Fundamental score.",
       "If fewer than 10 pass, the list is filled with the next names that fail only the trend or the 52-week gate, badged Trend not confirmed."
      ],
      "locked": false,
@@ -60,9 +60,9 @@
      "howItWorks": [
       "Only mid caps: companies ranked 101 to 250 by market cap, as the site buckets them.",
       "Only companies with a full Prism rating (Provisional ratings appear only with the Include provisional chip, with their badge).",
-      "Gates: Prism score 60 or more, Quality 50 or more, Risk 50 or more, long-term technical view above -20, no more than 30% below the 52-week high, and a 1-year return of 300% or less.",
-      "Ranked by a weighted score, 55% business and 45% price. Each input is the company's percentile among the rated companies of its size group: Prism score 40%, Valuation 7.5%, Risk 7.5%, long-term view 15%, short-term view 5%, momentum 15% (the momentum score of the Momentum leaders screen), and 52-week position 10% (100 minus the % below the high).",
-      "At most 3 companies from one Sector label. Ties go to the higher Quality, then the higher Prism score.",
+      "Gates: Prism Fundamental score 60 or more, Quality 50 or more, Safety index 50 or more, long-term technical view above -20, no more than 30% below the 52-week high, and a 1-year return of 300% or less.",
+      "Ranked by a weighted score, 55% business and 45% price. Each input is the company's percentile among the rated companies of its size group: Prism Fundamental score 40%, Valuation 7.5%, Risk 7.5%, long-term view 15%, short-term view 5%, momentum 15% (the momentum score of the Momentum leaders screen), and 52-week position 10% (100 minus the % below the high).",
+      "At most 3 companies from one Sector label. Ties go to the higher Quality, then the higher Prism Fundamental score.",
       "If fewer than 10 pass, the list is filled with the next names that fail only the trend or the 52-week gate, badged Trend not confirmed."
      ],
      "locked": false,
@@ -93,9 +93,9 @@
      "howItWorks": [
       "Only small caps: companies ranked 251 onward by market cap, as the site buckets them.",
       "Only companies with a full Prism rating (Provisional ratings appear only with the Include provisional chip, with their badge).",
-      "Gates: Prism score 60 or more, Quality 50 or more, Risk 60 or more, long-term technical view above -20, no more than 30% below the 52-week high, and a 1-year return of 300% or less.",
-      "Ranked by a weighted score, 55% business and 45% price. Each input is the company's percentile among the rated companies of its size group: Prism score 40%, Valuation 7.5%, Risk 7.5%, long-term view 15%, short-term view 5%, momentum 15% (the momentum score of the Momentum leaders screen), and 52-week position 10% (100 minus the % below the high).",
-      "At most 3 companies from one Sector label. Ties go to the higher Quality, then the higher Prism score.",
+      "Gates: Prism Fundamental score 60 or more, Quality 50 or more, Safety index 60 or more, long-term technical view above -20, no more than 30% below the 52-week high, and a 1-year return of 300% or less.",
+      "Ranked by a weighted score, 55% business and 45% price. Each input is the company's percentile among the rated companies of its size group: Prism Fundamental score 40%, Valuation 7.5%, Risk 7.5%, long-term view 15%, short-term view 5%, momentum 15% (the momentum score of the Momentum leaders screen), and 52-week position 10% (100 minus the % below the high).",
+      "At most 3 companies from one Sector label. Ties go to the higher Quality, then the higher Prism Fundamental score.",
       "If fewer than 10 pass, the list is filled with the next names that fail only the trend or the 52-week gate, badged Trend not confirmed."
      ],
      "locked": false,
@@ -200,7 +200,7 @@
       "Rated by Prism.",
       "Short-term and long-term technical views both +20 or more.",
       "Large and mid caps by default; the All caps chip adds small caps.",
-      "Ranked by Prism score."
+      "Ranked by Prism Fundamental."
      ],
      "locked": false,
      "tab": "advanced",
@@ -234,7 +234,7 @@
       }
      ],
      "howItWorks": [
-      "Prism Growth & Profitability 75 or more, Quality 60 or more, Risk 50 or more.",
+      "Prism Growth & Profitability 75 or more, Quality 60 or more, Safety index 50 or more.",
       "Ranked by Growth & Profitability. The Fast growers chip raises the cut-off to 85."
      ],
      "locked": false,
@@ -265,7 +265,7 @@
        "id": "show-all-theme",
        "label": "Show all theme members",
        "default": false,
-       "description": "Drops the Growth & Profitability and Risk gates: every theme member of Rs 1,000 Cr or more is listed."
+       "description": "Drops the Growth & Profitability and Safety index gates: every theme member of Rs 1,000 Cr or more is listed."
       },
       {
        "id": "defence-aerospace-and-shipbuilding",
@@ -319,7 +319,7 @@
      "howItWorks": [
       "Companies in a sub-theme, found from their Sector label and a short named list that the research team reviews every quarter. The sub-theme is shown as a column.",
       "Market cap Rs 1,000 Cr or more.",
-      "Rated or Provisional by Prism: Growth & Profitability 50 or more (still growing) and Risk 40 or more. No trend gate: the two technical views are shown as columns.",
+      "Rated or Provisional by Prism: Growth & Profitability 50 or more (still growing) and Safety index 40 or more. No trend gate: the two technical views are shown as columns.",
       "Ranked by the same weighted score as the Top 10 lists. Companies Prism has not rated yet are listed below, by market cap, with no score."
      ],
      "locked": false,
@@ -350,7 +350,7 @@
      "howItWorks": [
       "Every night each sector (by its Sector label) is scored on breadth, the share of its stocks within 15% of their 52-week high, and its median 3-month return against the whole market; stocks of Rs 1,000 Cr or more.",
       "In play: breadth at least 40% and 15 points above the market's, and median 3-month return at least 5 points above the market's.",
-      "Leaders (up to 5 per sector): market cap Rs 1,000 Cr or more, within 15% of their 52-week high, 3-month return above the sector median; rated companies first by Prism score, then unrated by FinLit IQ.",
+      "Leaders (up to 5 per sector): market cap Rs 1,000 Cr or more, within 15% of their 52-week high, 3-month return above the sector median; rated companies first by Prism Fundamental, then unrated by FinLit IQ.",
       "Generic labels (Capital Goods, Financial Services, Services, FMCG, Healthcare, Information Technology) and groups under 8 companies are left out of theme status.",
       "With fewer than 3 sectors in play, the 3 with the highest relative 3-month return among those with breadth above the market are shown as Closest to qualifying."
      ],
@@ -380,7 +380,7 @@
      "chips": [],
      "howItWorks": [
       "Prism Quality 70 or more, Growth & Profitability 60 or more, Valuation 60 or more.",
-      "Ranked by Prism score."
+      "Ranked by Prism Fundamental."
      ],
      "locked": false,
      "tab": "advanced",
@@ -408,10 +408,10 @@
       }
      ],
      "howItWorks": [
-      "Prism Quality 75 or more, Growth & Profitability 65 or more, Risk 50 or more.",
+      "Prism Quality 75 or more, Growth & Profitability 65 or more, Safety index 50 or more.",
       "At least 25% below the 52-week high.",
       "Both technical views are shown; the Turning up chip keeps names whose short-term view is 0 or more.",
-      "Ranked by Prism score."
+      "Ranked by Prism Fundamental."
      ],
      "locked": false,
      "tab": "advanced",
@@ -432,7 +432,7 @@
      "blockedReason": null,
      "chips": [],
      "howItWorks": [
-      "Prism Valuation 75 or more, Quality 60 or more, Risk 60 or more, Growth & Profitability 50 or more.",
+      "Prism Valuation 75 or more, Quality 60 or more, Safety index 60 or more, Growth & Profitability 50 or more.",
       "Ranked by Valuation, highest first (a higher Valuation score means cheaper)."
      ],
      "locked": false,
@@ -460,8 +460,8 @@
      "blockedReason": null,
      "chips": [],
      "howItWorks": [
-      "Prism Risk 80 or more (a higher Risk score means lower risk), Quality 75 or more, Growth & Profitability 65 or more.",
-      "Ranked by Prism score."
+      "Safety index 80 or more (a higher Safety index means lower risk), Quality 75 or more, Growth & Profitability 65 or more.",
+      "Ranked by Prism Fundamental."
      ],
      "locked": false,
      "tab": "advanced",
@@ -482,9 +482,9 @@
      "blockedReason": null,
      "chips": [],
      "howItWorks": [
-      "Prism Risk 80 or more and Prism score 60 or more.",
+      "Safety index 80 or more and Prism Fundamental score 60 or more.",
       "The 52-week high is no more than 35% above the 52-week low.",
-      "Ranked by the Prism Risk part."
+      "Ranked by the Safety index."
      ],
      "locked": false,
      "tab": "advanced",
@@ -506,8 +506,8 @@
      "chips": [],
      "howItWorks": [
       "Rated by Prism.",
-      "Prism Risk below 40, or Prism score below 35, or 40% or more below the 52-week high with a long-term technical view of -50 or lower.",
-      "Ranked by the Risk part, lowest first. This is a caution list, not a recommendation."
+      "Safety index below 40, or Prism Fundamental score below 35, or 40% or more below the 52-week high with a long-term technical view of -50 or lower.",
+      "Ranked by the Safety index, lowest first. This is a caution list, not a recommendation."
      ],
      "locked": false,
      "tab": "advanced",
@@ -526,7 +526,7 @@
      "id": "psu-stocks",
      "name": "PSU stocks",
      "group": "ownership",
-     "cardText": "Public-sector companies with a Prism score of 55 or more, ranked by Prism score.",
+     "cardText": "Public-sector companies with a Prism Fundamental score of 55 or more, ranked by Prism Fundamental.",
      "count": null,
      "listText": null,
      "asOf": null,

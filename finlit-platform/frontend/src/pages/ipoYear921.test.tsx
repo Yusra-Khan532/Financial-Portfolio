@@ -38,6 +38,13 @@ describe("a year of IPOs", () => {
     expect(document.body.textContent).not.toMatch(/%|GMP|₹|record begins/);
     expect(within(screen.getByRole("region", { name: "Other years" })).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/ipo/year/2026", "/ipo/year/2024"]);
   });
+  it("a long month is folded for a phone with its offer document buttons in place, and stays open for a reader who comes back (#660 with #927)", async () => {
+    open("/ipo/year/2025");
+    const june = await screen.findByRole("region", { name: "June 2025" });
+    const list = () => june.querySelector("ul.fh-funds--doc")!;
+    expect(list().classList.contains("fold660")).toBe(true); expect(list().querySelectorAll("li > .rdoc")).toHaveLength(12);
+    fireEvent.click(within(june).getByRole("button", { name: "Show 4 more" })); expect(list().classList.contains("fold660")).toBe(false);
+  });
   it("has its whole header while the list loads, so the page does not jump", async () => {
     open("/ipo/year/2025");
     const before = document.querySelector("header")!.textContent!;

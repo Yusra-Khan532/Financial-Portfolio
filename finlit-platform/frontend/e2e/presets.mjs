@@ -37,7 +37,7 @@ function row659(l, cols, i) {
     sr_industry: ind, sr_rank: 1 + (i % 40), sr_ranked: 59, sr_rotation: "Ahead and gaining · 3 wk", sr_corner: "ahead_gaining", sr_pulse: "Rising together", sr_pulse_code: "rising_together", sr_peer: ["Leader", "In line", "Laggard"][i % 3], sr_lead: i % 3 ? 0 : 1, sr_tailwinds: 2,
     verdict: ["Strong", "Good", "In line", "Weak", "Poor"][i % 5], verdict_rank: [5, 4, 3, 2, 1][i % 5], inst: 1.8, prism_month_ago: 38 + (k(1) % 50),
     // the merged backend's All-rounders fields (engine.ar_row): ar_fund the number it sorts on, its two lines, the screens it is on with their two lines
-    ar_fund: 60 + (i % 30), ar_fund_lines: [`Risk ${60 + (i % 30)} · Quality ${40 + (i % 50)}`, i % 4 ? "Debt to equity 0.12" : "Debt to equity not used (financial)"], ar_setups: SETUPS.slice(0, 1 + (i % 3)),
+    ar_fund: 60 + (i % 30), ar_fund_lines: [`Safety index ${60 + (i % 30)} · Quality ${40 + (i % 50)}`, i % 4 ? "Debt to equity 0.12" : "Debt to equity not used (financial)"], ar_setups: SETUPS.slice(0, 1 + (i % 3)),
     ar_on: i % 2 ? [1] : [1, 3], ar_on_n: i % 2 ? 1 : 2, ar_on_lines: i % 2 ? ["1 of 4", "Screens 1"] : ["2 of 4", "Screens 1 · 3"] };
   r.prism_label = WORDS[Math.min(4, Math.floor((100 - r.prism_final) / 15))]; r.prism_st = TREND(r.prism_st_score); r.prism_lt = TREND(r.prism_lt_score);
   for (const c of cols) if (!(c.key in r)) r[c.key] = c.format === "score" ? 40 + (k(c.key.length) % 59) : ["pct", "since"].includes(c.format) ? k(c.key.length) * 0.6 - 10.4 : ["pct_down", "pctu"].includes(c.format) ? (k(3) % 15) + 0.5
@@ -198,7 +198,7 @@ for (const [w, h] of [[390, 844], [1440, 900]]) for (const theme of ["light", "d
     await p.screenshot({ path: `${out}/phone-s35-more-filters-${theme}.png` });
     await p.keyboard.press("Escape");
     await p.getByRole("button", { name: /^Prism score/ }).first().tap(); await p.waitForTimeout(300);
-    await p.getByLabel("Prism from").fill("60"); await p.getByLabel("Prism to").fill("20"); await p.waitForTimeout(300);
+    await p.getByLabel("Prism Fundamental from").fill("60"); await p.getByLabel("Prism Fundamental to").fill("20"); await p.waitForTimeout(300);
     if (!(await p.getByText("From must be lower than To").count())) fail("09-s14 no message for 60 to 20");
     await p.keyboard.press("Escape");
   }

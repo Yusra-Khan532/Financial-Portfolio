@@ -13,13 +13,13 @@ describe("task #542 copy batch", () => {
     expect(s).not.toContain("MarketLink");
   });
 
-  it("item 9a: FinEdge, the third-party data provider, stays named where the data agreement needs it", () => {
+  it("task #660 (27 Dec 2026, D): the provider's own name is off the pages (item 9a had kept it)", () => {
     for (const f of ["./components/prism/pzr/Landing.tsx", "./components/prism/pzr/Factors.tsx", "./components/prism/pzr/Health.tsx", "./pages/Premium.tsx"]) {
-      expect(src(f), f).toContain("FinEdge's list of similar companies");
+      expect(src(f), f).toContain("the data provider's list of similar companies");
       expect(src(f), f).not.toMatch(/FinLit's list of similar companies/);
     }
-    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts via FinEdge)"');   // IPO (task #716: the source card)
-    expect(src("./pages/Markets.tsx")).toContain('Source: {data?.provider || "FinEdge"}');   // market events
+    expect(src("./ipoDashboard/HelpSection.tsx")).toContain('" (issue facts from the data provider)"');   // IPO (task #716: the source card)
+    expect(src("./pages/Markets.tsx")).toContain('Source: {providerWords(data?.provider || "the data provider")}');   // market events
   });
 });
 

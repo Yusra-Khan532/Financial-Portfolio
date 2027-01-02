@@ -22,7 +22,7 @@
   --ipd-line2: var(--border-strong);
   --ipd-lineH: var(--gold);                                      /* /funds: a chip's hover edge (mf341.css .mf-freq-b:hover) */
   --ipd-thead: var(--s3);                                        /* /funds: the table's header row */
-  --ipd-hov: color-mix(in srgb, var(--gold) 6%, var(--s1));       /* /funds: a table row's hover */
+  --ipd-hov: color-mix(in srgb, var(--row-tint) 6%, var(--s1));       /* /funds: a table row's hover */
   --ipd-tx: var(--text);
   --ipd-tx2: var(--muted);
   --ipd-tx3: var(--faint);
@@ -500,3 +500,21 @@
 .ipd .ipd-yearbox { margin-top: 20px; }
 .ipd .ipd-years { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 .ipd .ipd-years > li { padding: 6px 0; font-size: var(--fs-14); color: var(--ipd-tx2); }
+
+/* Task #660 (F1): the page as a list on a phone. One row of four tabs with the count under each name; the chart fits all its bars. */
+.ipd .ipd-main--rows { padding-top: 12px; gap: 8px; }
+.ipd .ipd-main--rows .ipd-cnt, .ipd .ipd-main--rows .ipd-blurb { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ipd .ipd-main--rows .ipd-qc { min-height: 40px; }
+.ipd .ipd-main--rows .ipd-stabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ipd .ipd-main--rows .ipd-stab { height: 48px; padding: 0 2px; flex-direction: column; justify-content: center; gap: 1px; border-top: 0; }
+.ipd .ipd-main--rows .ipd-lbars { gap: 1px; padding-right: 26px; }
+.ipd .ipd-main--rows .ipd-lb { min-width: 0; }
+.ipd .ipd-main--rows .ipd-lb .ipd-lb__tb { display: none; }
+/* Task #660 (G4): the main figures on the right of the title card, at 1280 px and wider only (components/HeadFigures.tsx draws nothing below that) */
+.ipd .ipd-figs:empty { display: none; }
+@media (min-width: 1280px) {
+  .ipd .ipd-head--figs { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; justify-items: start; }
+  .ipd .ipd-head--figs > .ipd-figs { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .ipd .ipd-head--figs > :is(.ipd-crumbs, .ipd-h1) { grid-column: 1; }
+  .ipd .ipd-head--figs > :is(.ipd-flt, .ipd-meta) { grid-column: 1 / -1; justify-self: stretch; }
+}

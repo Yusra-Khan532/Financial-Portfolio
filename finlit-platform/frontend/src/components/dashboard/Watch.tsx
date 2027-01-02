@@ -18,7 +18,7 @@ export const BAND_COLOUR: Record<PrismBand, string> = { strong: "var(--v-strong)
 export function WatchBand({ items }: { items: Row[] }) {
   const counts = PRISM_BANDS.map((b) => ({ ...b, n: items.filter((r) => prismBandOf(rowScore(r)) === b.key).length }));
   const total = counts.reduce((a, c) => a + c.n, 0);
-  if (!total) return <p className="dsh-note">No stock you follow has a FinLit Prism score yet, so the band bar is empty.</p>;
+  if (!total) return <p className="dsh-note">No stock you follow has a Prism Fundamental score yet, so the band bar is empty.</p>;
   return (
     <div className="dx-wl-band">
       <div className="breadth big" role="img" aria-label={"Watchlist by band: " + counts.map((c) => `${c.word} ${c.n}`).join(", ")}>{counts.filter((c) => c.n).map((c) => <i key={c.key} style={{ flex: c.n, background: BAND_COLOUR[c.key] }} />)}</div>
@@ -38,13 +38,13 @@ export function WatchToday({ items, loading, parts, plan }: { items: Row[]; load
   return (
     <Card id="watch" title="Watchlist today" className="dx-watch" sub={!wait && items.length ? `${items.length} ${items.length === 1 ? "stock" : "stocks"} you follow` : undefined}>
       {wait ? <Rows n={4} h={36} /> : !items.length ? (
-        <div className="dsh-empty"><b>No stocks yet</b><p>Add stocks to a watchlist to see how they moved today, how they split across the FinLit Prism bands and which have a high Valuation part.</p><Link className="dsh-btn" to="/watchlist">Open watchlist</Link></div>
+        <div className="dsh-empty"><b>No stocks yet</b><p>Add stocks to a watchlist to see how they moved today, how they split across the Prism Fundamental bands and which have a high Valuation part.</p><Link className="dsh-btn" to="/watchlist">Open watchlist</Link></div>
       ) : <>
         {parts.buckets && gate("buckets", "Watchlist by band", <WatchBand items={items} />)}
         <div className="dx-wl-grid">
           {parts.movers && <div className="dx-col" data-v="mov"><h3 className="dx-colh">Movers</h3>{gate("movers", "Watchlist movers", <Movers items={priced} />)}</div>}
           {parts.second && <div className="dx-col" data-v="sl"><h3 className="dx-colh">Worth a second look</h3>{gate("second", "Worth a second look", <><SecondLook items={items} />
-            <p className="dsh-sub">Listed: a Strong or Healthy FinLit Prism score (65 or more) with a Prism Valuation part of 65 or more.</p></>)}</div>}
+            <p className="dsh-sub">Listed: a Strong or Healthy Prism Fundamental score (65 or more) with a Prism Valuation part of 65 or more.</p></>)}</div>}
         </div>
       </>}
     </Card>

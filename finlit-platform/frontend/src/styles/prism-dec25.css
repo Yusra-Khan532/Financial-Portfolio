@@ -1,0 +1,66 @@
+/* 25 Dec 2026: the Prism report's empty space (founder: "check the whole page for similar too much white spaces"), scoped to the report. Loaded after prism660x.css. */
+/* the score card's boxes line up with the page's other boxes, and the technical side is as tall as the four pillars beside it */
+@media (min-width: 761px) { :root:root .pzr-rep > .pzr-cardtop .pcx-body { padding: 16px; } }
+@media (min-width: 900px) {
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body { align-items: stretch; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec.tech { display: flex; flex-direction: column; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec.tech > .pcx-tp { flex: 1 1 auto; grid-auto-rows: 1fr; }
+  :root:root .pzr-rep > .pzr-cardtop .pcx-sec.tech > .pcx-tp > .pcx-hz { align-content: center; display: flex; flex-direction: column; justify-content: center; }
+}
+.pzr-rep .pzh-t > p { max-width: none; }
+.pzr-rep .ctabs + .ct-panels { margin-top: 0; }
+/* the questions box: as wide as the report, two columns on a wide screen */
+@media (min-width: 1000px) { .pfq-prism .pfq-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; } .pfq-prism .pfq-bulk { grid-column: 1 / -1; } }
+.pfq.pfq-prism { margin: 24px 0 0; max-width: none; } .pfq-prism .pfq-in { width: 100%; } .pfq-prism .pfq-q { font-size: var(--fs-14); padding: 13px 4px; } .pfq-prism :is(.pfq-a p, .pfq-pts) { font-size: var(--fs-14); padding-bottom: 14px; }
+/* names on the left in every table of the report (the site-wide centring caught them) */
+.pzr-rep .pzr-t > :is(thead, tbody) > tr > th:first-child, .pzr-rep table.pzr-t th[scope="row"], .pzr-rep .pzr-ctable tr > :first-child { text-align: left !important; }
+/* 14 quarters fit a wide screen side by side */
+@media (min-width: 1180px) { .pzr-rep .pzr-htab.pzx-cut .pzr-t :is(th, td) { padding-inline: 7px; } .pzr-rep .pzr-htab.pzx-cut .pzr-t th:first-child { padding-left: 12px; } }
+/* the valuation figures as a table: in a box of its own like the cards above it */
+.pzr-rep #valuation > .pzr-ctable { margin-top: 12px; padding: 12px 16px; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); } .pzr-rep #valuation > .pzr-ctable :is(table, th, td) { background: none; } .pzr-rep #valuation > .pzr-ctable caption { font-weight: 600; color: var(--text); }
+.pzr-rep .pzd-two { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+/* a factor: the status word goes under its badge where the column is narrow (it stood outside the card at 1024 px); on a phone and a tablet a factor is
+   four short lines, not seven: name, why, value with its reading, the bar with its status */
+@media (min-width: 901px) and (max-width: 1240px) { .pzr-rep .pzr-fr-head, .pzr-rep .pzr-fr { grid-template-columns: minmax(0, 2.4fr) minmax(86px, .8fr) minmax(90px, 1fr) 104px minmax(134px, .9fr); } .pzr-rep .pzr-fr-s { flex-direction: column; align-items: flex-start; gap: 5px; } }
+@media (max-width: 900px) {
+  .pzr-rep .pzr-fr { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "n n" "v p" "b s"; gap: 8px 16px; }
+  .pzr-rep .pzr-fr-n { grid-area: n; } .pzr-rep .pzr-fr-v { grid-area: v; justify-content: flex-start; text-align: left; } .pzr-rep .pzr-fr-p { grid-area: p; justify-content: flex-end; }
+  .pzr-rep .pzr-fr-b { grid-area: b; } .pzr-rep .pzr-fr-s { grid-area: s; flex-wrap: nowrap; } .pzr-rep :is(.pzr-fr-v, .pzr-fr-p, .pzr-fr-s)::before { content: none; }
+}
+@media (max-width: 480px) {
+  .pzr-rep .pzr-kr-v .pzr-t thead th, .pzr-rep .pzr-ctable thead th { white-space: normal !important; } .pzr-rep .pzr-kr-v .pzr-t :is(th, td) { padding-inline: 8px; }
+  .pzr-rep #valuation > .pzr-ctable { padding: 10px; } .pzr-rep #valuation > .pzr-ctable :is(th, td) { padding-inline: 5px; } .pzr-rep #valuation > .pzr-ctable caption { white-space: normal; text-align: left; }
+}
+/* the trend map's last row keeps its lower edge */
+.pzr-rep .pzt-map .pzt-mc { border-bottom: 1px solid var(--border) !important; } .pzr-rep .pzt-map .pzt-mc.now { border-bottom-color: color-mix(in srgb, var(--t) 75%, var(--border)) !important; }
+/* a pillar's score stays beside its name on a phone */
+@media (max-width: 720px) { .pzr-rep .pzr-fp-h { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; column-gap: 10px; } .pzr-rep .pzr-fp-sw { margin-top: 7px; } .pzr-rep .pzr-fp-h .pzr-fp-s { grid-column: 3; } }
+/* measures that are counted but not listed: two blurred rows of empty shapes, with nothing under the blur (components/prism/pzr/LockedRows.tsx) */
+.pzr-rep .pzr-lock { border-top: 1px solid var(--border); }
+.pzr-rep .pzr-lock-w { position: relative; display: grid; place-items: center; overflow: hidden; }
+.pzr-rep .pzr-lock-w > * { grid-area: 1 / 1; }
+.pzr-rep .pzr-lock-b { width: 100%; display: grid; gap: 18px; padding: 16px 4px 14px; box-sizing: border-box; filter: blur(5px); opacity: .55; user-select: none; pointer-events: none; }
+.pzr-rep .pzr-lock-b > span { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(56px, 96px); gap: 20px; align-items: center; }
+.pzr-rep .pzr-lock-b i { display: block; height: 11px; border-radius: var(--ui-r-pill); background: linear-gradient(90deg, var(--muted) 0 30%, transparent 30% 33%, var(--muted) 33% 58%, transparent 58% 61%, var(--muted) 61%); }
+.pzr-rep .pzr-lock-b i:first-child { width: 72%; } .pzr-rep .pzr-lock-b i:last-child { height: 18px; background: var(--muted); }
+.pzr-rep .pzr-lock-c { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font-size: var(--fs-13); font-weight: 600; }
+.pzr-rep .pzr-lock-c > svg { width: 16px; height: 16px; flex: none; }
+.pzr-rep .pzr-lock-t { margin: 0; padding: 0 4px 12px; color: var(--muted); font-size: var(--fs-13); line-height: 1.5; }
+.pzr-rep .pzr-lock-t b { color: var(--text); font-weight: 600; }
+.pzr-rep .pzt-col :is(.pzr-lock-b, .pzr-lock-t) { padding-inline: 0; }
+/* the administrators' rows, in the same place (components/prism/pzr/NotListed.tsx): the report's own rows under a line that says who can see them */
+.pzr-rep .pzr-adm { border-top: 1px solid var(--border); padding: 12px 0 4px; }
+.pzr-rep .pzr-adm-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 0 4px 4px; color: var(--muted); font-size: var(--fs-13); line-height: 1.5; }
+.pzr-rep .pzr-adm-c { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border: 1px solid var(--border-strong); border-radius: var(--ui-r-pill); background: var(--s1); color: var(--text); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
+.pzr-rep .pzr-adm-c > svg { width: 16px; height: 16px; flex: none; }
+.pzr-rep .pzt-col .pzr-adm-h { padding-inline: 0; }
+.pzr-rep .pzr-adm-d { border-top: 1px solid var(--border); padding: 4px 0 8px; font-size: var(--fs-13); }
+.pzr-rep .pzr-adm-d > summary { display: flex; align-items: center; min-height: 40px; cursor: pointer; font-weight: 600; color: var(--text); }
+.pzr-rep .pzr-adm-d dl { margin: 0; display: grid; gap: 8px; } .pzr-rep .pzr-adm-d dl > div { display: grid; gap: 1px; }
+.pzr-rep .pzr-adm-d dt { font-weight: 600; color: var(--text); } .pzr-rep .pzr-adm-d :is(dd, p) { margin: 0; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; } .pzr-rep .pzr-adm-d p { padding-top: 8px; }
+.pzr-rep .pzr-adm-print { display: none; }
+@media print { .pzr-rep .pzr-adm-print { display: block; } }
+/* the small heading over the four pillars: 12 px, the smallest type of the site and its size on the company report (it was 11 here) */
+.pzr-rep > .pzr-cardtop .pcx-pk b { font-size: var(--fs-12); }
+/* the technical card's last line: the same space whether the reader comes straight to this page or from a company report, whose sheet has a rule for it too */
+.pzr-rep > .pzr-cardtop .pcx-sec.tech > .pzt-asof { margin-bottom: 14px; }

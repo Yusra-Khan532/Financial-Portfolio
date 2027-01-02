@@ -34,11 +34,11 @@ describe("task #122: the landing page's FinLit Prism part", () => {
     open();
     expect(screen.getByText("FinLit Prism", { selector: ".hpz-pill" })).toBeTruthy();
     const feats = within(screen.getByRole("list", { name: "What FinLit Prism reads" })).getAllByRole("listitem").map((li) => li.textContent);
-    expect(feats).toEqual(["4 Fundamental AreasGrowth, Valuation, Quality, Risk", "2 Technical ViewsShort term (5–20) & Long term (6–18 months)"]);
+    expect(feats).toEqual(["4 Fundamental AreasGrowth, Valuation, Quality, Safety", "2 Technical ViewsShort term (5–20) & Long term (6–18 months)"]);
     const fund = screen.getByRole("region", { name: "Fundamental analysis" });
-    for (const t of ["Fundamental analysis", "Evaluates business and financial strength across four areas.", "Reliance Industries", "59.4", "/ 100", "Prism score"]) expect(within(fund).getAllByText(t).length).toBeGreaterThan(0);
+    for (const t of ["Fundamental analysis", "Evaluates business and financial strength across four areas.", "Reliance Industries", "59.4", "/ 100", "Prism Fundamental"]) expect(within(fund).getAllByText(t).length).toBeGreaterThan(0);
     const parts = within(within(fund).getByRole("list", { name: "The four parts" })).getAllByRole("listitem").map((li) => li.textContent);
-    expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak39", "QualityHealthy79", "RiskStrong86"]);   // the number of each part (task #153)
+    expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak39", "QualityHealthy79", "Safety indexStrong86"]);   // the number of each part (task #153)
     const tech = screen.getByRole("region", { name: "Technical analysis" });
     for (const t of ["Technical short term", "5–20 sessions", "+29", "▲ Uptrend", "Technical long term", "6–18 months", "−55", "▼ Strong downtrend"]) expect(within(tech).getByText(t)).toBeTruthy();
     expect(screen.getByText("Reliance Industries on FinLit Prism, 6 Nov 2026. Shown as an example, not a recommendation.")).toBeTruthy();
@@ -103,7 +103,7 @@ describe("task #153: Reliance's live reading with the actual score of each part"
     const fund = screen.getByRole("region", { name: "Fundamental analysis" });
     expect(within(fund).getByText("59.0")).toBeTruthy();   // one decimal, as the Prism page shows it expect(within(fund).getByText("Reliance Industries", { selector: ".hpz-sample" })).toBeTruthy();
     const parts = within(within(fund).getByRole("list", { name: "The four parts" })).getAllByRole("listitem").map((li) => li.textContent);
-    expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak38", "QualityHealthy79", "RiskStrong86"]);
+    expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak38", "QualityHealthy79", "Safety indexStrong86"]);
     const tech = screen.getByRole("region", { name: "Technical analysis" });
     for (const s of ["+27", "▲ Uptrend", "−42", "▼ Downtrend"]) expect(within(tech).getByText(s)).toBeTruthy();
     expect(screen.getByText("Reliance Industries on FinLit Prism, 13 Nov 2026. Updated daily. Shown as an example, not a recommendation.")).toBeTruthy();
@@ -116,7 +116,7 @@ describe("task #153: Reliance's live reading with the actual score of each part"
     await waitFor(() => expect(vi.mocked(fetch)).toHaveBeenCalled());
     expect(screen.getByText(PRISM_SAMPLE.caption)).toBeTruthy();
     const parts = within(screen.getByRole("list", { name: "The four parts" })).getAllByRole("listitem").map((li) => li.textContent);
-    expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak39", "QualityHealthy79", "RiskStrong86"]);
+    expect(parts).toEqual(["Growth & ProfitabilityAverage58", "ValuationWeak39", "QualityHealthy79", "Safety indexStrong86"]);
   });
   it("never draws a half-filled card: a reading missing any figure keeps the example", () => {
     expect(showcaseView(LIVE)?.live).toBe(true);

@@ -15,9 +15,9 @@ const fund = (code: number, holdings: Holding[], asOf?: string): FundIn => ({ co
 // Hand-worked: A = X 10, Y 5, Z 3, cash 2; B = X 6, Y 8, W 4; C = X 2, Q 7
 //   O_AB = min(10,6) + min(5,8) = 11;  O_AC = min(10,2) = 2;  O_BC = min(6,2) = 2
 //   O_avg = 15 / 3 = 5;  D = 95.  X contributes (6+2+2)/3 = 3.3333, Y 5/3 = 1.6667: the column adds up to 5.
-const A = fund(1, [sh("001A", 10, "X Ltd"), sh("002A", 5, "Y Ltd"), sh("003A", 3, "Z Ltd"), line("cash", 2, "TREPS")]);
-const B = fund(2, [sh("001A", 6, "X Ltd"), sh("002A", 8, "Y Ltd"), sh("004A", 4, "W Ltd")]);
-const C = fund(3, [sh("001A", 2, "X Ltd"), sh("005A", 7, "Q Ltd")]);
+const A = fund(1, [sh("001A", 10, "X"), sh("002A", 5, "Y"), sh("003A", 3, "Z"), line("cash", 2, "TREPS")]);
+const B = fund(2, [sh("001A", 6, "X"), sh("002A", 8, "Y"), sh("004A", 4, "W")]);
+const C = fund(3, [sh("001A", 2, "X"), sh("005A", 7, "Q")]);
 
 describe("the brief's formula", () => {
   const o = computeOverlap([A, B, C]);
@@ -35,19 +35,19 @@ describe("the brief's formula", () => {
     expect(computeOverlap([fund(1, [sh("001A", 60), sh("002A", 40)]), fund(2, [sh("001A", 60), sh("002A", 40)])]).score).toBe(0);
   });
   it("common stocks (2+ funds) and unique stocks (one fund), with holders and contributions that add up to O_avg", () => {
-    expect(o.common.map((s) => s.name).sort()).toEqual(["X Ltd", "Y Ltd"]);
-    expect(o.unique.map((s) => s.name).sort()).toEqual(["Q Ltd", "W Ltd", "Z Ltd"]);
-    const x = o.stocks.find((s) => s.name === "X Ltd")!;
+    expect(o.common.map((s) => s.name).sort()).toEqual(["X", "Y"]);
+    expect(o.unique.map((s) => s.name).sort()).toEqual(["Q", "W", "Z"]);
+    const x = o.stocks.find((s) => s.name === "X")!;
     expect(x.holders).toBe(3);
     expect(x.weights).toEqual([10, 6, 2]);
     expect(x.contribution).toBeCloseTo(10 / 3, 4);
     expect(x.maxWeight).toBe(10);
     expect(o.stocks.reduce((a, s) => a + s.contribution, 0)).toBeCloseTo(o.avg!, 3);
-    expect(o.stocks.find((s) => s.name === "Z Ltd")!.weights).toEqual([3, 0, 0]);   // known and not held: 0
+    expect(o.stocks.find((s) => s.name === "Z")!.weights).toEqual([3, 0, 0]);   // known and not held: 0
   });
   it("unique holdings per fund: count, names and share of the fund; the rest is shared", () => {
     expect(o.perFund.map((u) => [u.index, u.count, u.pct, u.sharedPct, u.stocks.map((s) => s.name)])).toEqual([
-      [0, 1, 3, 15, ["Z Ltd"]], [1, 1, 4, 14, ["W Ltd"]], [2, 1, 7, 2, ["Q Ltd"]]]);
+      [0, 1, 3, 15, ["Z"]], [1, 1, 4, 14, ["W"]], [2, 1, 7, 2, ["Q"]]]);
   });
   it("the score with each fund left out (three or more funds)", () => {
     expect(o.without).toEqual([98, 98, 89]);   // without A: O_BC 2 -> 98; without B: O_AC 2 -> 98; without C: O_AB 11 -> 89
@@ -84,7 +84,7 @@ describe("matching by ISIN, share classes and duplicates", () => {
     expect(o.funds[0].w.get("IN:001A")).toBe(3);
     expect(o.pairs[0].pct).toBe(7);   // min(7,4) + min(3,9)
     expect(o.funds[0].combined.map((c) => [c.key, c.lines])).toEqual([["IN:397D", 2], ["IN:001A", 2]]);
-    expect(o.stocks.find((s) => s.key === "IN:397D")!.name).toBe("Bharti Airtel Ltd");   // the ordinary share's name, not the partly paid line's
+    expect(o.stocks.find((s) => s.key === "IN:397D")!.name).toBe("Bharti Airtel");   // the ordinary share's name, not the partly paid line's
   });
   it("names alone never match: two share lines with the same name and no ISIN stay each fund's own", () => {
     // 27 Dec 2026 (the coordinator, the no-ISIN weight rule): a fund that is all no-ISIN lines is now left out of the pairs, never shown as 0%; each
@@ -108,7 +108,7 @@ describe("missing data is never zero overlap, and an incomplete score is never c
     expect(o.avg).toBe(11);           // only the pair that can be worked out
     expect(o.complete).toBe(false);
     expect(o.gaps[0]).toMatch(/Fund 3: holdings not available .*not counted as zero overlap/);
-    expect(o.stocks.find((s) => s.name === "X Ltd")!.weights).toEqual([10, 6, null]);   // null, not 0
+    expect(o.stocks.find((s) => s.name === "X")!.weights).toEqual([10, 6, null]);   // null, not 0
     expect(o.without).toEqual([null, null, null]);
   });
   it("a failed request is missing too", () => {
@@ -144,9 +144,9 @@ describe("the common stocks table's three orders", () => {
   // P [30,1,0] adds min 1 over 3 pairs = 0.33; R [1,1,1] adds 3/3 = 1; S [5,5,0] adds 5/3 = 1.67
   const o = computeOverlap([fund(1, [sh("00P1", 30, "P Ltd"), sh("00R1", 1, "R Ltd"), sh("00S1", 5, "S Ltd")]), fund(2, [sh("00P1", 1, "P Ltd"), sh("00R1", 1, "R Ltd"), sh("00S1", 5, "S Ltd")]), fund(3, [sh("00R1", 1, "R Ltd")])]);
   it("by overlap contribution, by number of funds (ties by contribution), by largest single allocation", () => {
-    expect(sortStocks(o.common, "overlap").map((s) => s.name)).toEqual(["S Ltd", "R Ltd", "P Ltd"]);
-    expect(sortStocks(o.common, "holders").map((s) => s.name)).toEqual(["R Ltd", "S Ltd", "P Ltd"]);
-    expect(sortStocks(o.common, "weight").map((s) => s.name)).toEqual(["P Ltd", "S Ltd", "R Ltd"]);
+    expect(sortStocks(o.common, "overlap").map((s) => s.name)).toEqual(["S", "R", "P"]);
+    expect(sortStocks(o.common, "holders").map((s) => s.name)).toEqual(["R", "S", "P"]);
+    expect(sortStocks(o.common, "weight").map((s) => s.name)).toEqual(["P", "S", "R"]);
   });
 });
 

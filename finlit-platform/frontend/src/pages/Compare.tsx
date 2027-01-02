@@ -1,3 +1,4 @@
+import { buttonClass } from "../components/ui";
 import { PageHeader } from "../components/PageHeader";
 import { titleOf, subOf, codeNote, isBseCode } from "../lib/companyLabel";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -9,13 +10,13 @@ import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
 import { fmtDate, nf } from "../lib/format";
 import { Radar } from "../charts/Radar";
-import { CompareBar } from "../components/CompareBar";
+import { CompareBar, CrossMark } from "../components/CompareBar";
 import { METRICS, distOf, fmt, percentile, useUniverse, type Dist, type NumKey, type Row } from "../lib/screener";
 import { ChartHelp } from "../components/ChartHelp";
 import { CompareCustom } from "../components/CompareCustom";
 import { decodeKeys, encodeKeys } from "../lib/compareSets";
 import { DiversificationCard } from "../components/diversification/DiversificationCard";
-import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, toneOf, trendPos, trendText } from "../lib/scorePrism";
+import { PRISM_PARTS, PRISM_TREND, hasPrism, prismReason, trendPos, trendText } from "../lib/scorePrism";
 import { trendWord } from "../lib/scoreScreen";
 import { CoLogo } from "../components/CoLogo";
 import { PrismBadge } from "../components/ScoreBadge";
@@ -27,18 +28,20 @@ import { Info } from "../components/Info";
 import { useSection, type Glossary, type Ratios } from "../lib/api";
 import { PART_LINE } from "../stock/prismCardLogic";
 
+/** Task #660 (27 Dec 2026, C11): a Prism part is stored with decimals and read as a whole number, as on the company report. */
+export const whole = (n: number | null | undefined) => n == null ? "—" : String(Math.round(n));
 /** Task #660 T (17-i3): the company report's line for each Prism part (stock/prismCardLogic PART_LINE), and its spans for the two trend readings. */
 const PART_KEY: Record<string, string> = { prism_fundamental: "fundamental", prism_valuation: "valuation", prism_quality: "quality", prism_risk: "risk" };
 const TREND_SAYS: Record<string, string> = {
-  prism_st_score: "The share price's trend over the last 5–20 trading sessions, from −100 to +100. It describes the share price, not the business, and is not part of the Prism score.",
-  prism_lt_score: "The share price's trend over the last 6–18 months, from −100 to +100. It describes the share price, not the business, and is not part of the Prism score.",
+  prism_st_score: "The share price's trend over the last 5–20 trading sessions, from −100 to +100. It describes the share price, not the business, and is not part of the Prism Fundamental score.",
+  prism_lt_score: "The share price's trend over the last 6–18 months, from −100 to +100. It describes the share price, not the business, and is not part of the Prism Fundamental score.",
 };
 /** Task #660 T (17-i2): one (i) for the tab bar, one line on what each tab compares (the TABS blurbs). */
 const TABS_HELP = (tabs: TabDef[]): Glossary => ({ key: "cmp-tabs", label: "a comparison area", what: "What each tab compares:", lines: tabs.map((t) => ({ k: t.label, t: t.blurb })) });
 
 type TabDef = { id: string; label: string; model?: boolean; blurb: string; groups: { title: string; keys: NumKey[] }[] };
 const TABS: TabDef[] = [
-  { id: "overview", label: "Overview", blurb: "Who they are and how FinLit Prism scores them.", groups: [] },
+  { id: "overview", label: "Overview", blurb: "Who they are and how Prism Fundamental scores them.", groups: [] },
   { id: "fundamentals", label: "Financials", blurb: "Size, profit margin, returns on money and debt.", groups: [{ title: "Size and market", keys: ["market_cap", "price"] }, { title: "Profitability", keys: ["roe", "roce", "operating_margin"] }, { title: "Solvency and financial strength", keys: ["debt_to_equity"] }, { title: "Income for shareholders", keys: ["dividend_yield"] }] },
   { id: "spider", label: "Spider", blurb: "Eight measures on one chart. Further from the centre is better.", groups: [] },
   { id: "valuation", label: "Valuation", blurb: "How much the market is paying for each company.", groups: [{ title: "Price against earnings and assets", keys: ["pe", "pb"] }, { title: "Cash return on the price", keys: ["dividend_yield"] }] },
@@ -53,11 +56,6 @@ const LETTER = ["A", "B", "C", "D"];
 const KEY_WHY = { good: "Green: the company beats 67% or more of companies on this measure, so it is among the stronger third. Better means lower for debt and P/E, higher for everything else.",
   mid: "Amber: the company beats 34 to 66% of companies on this measure, around the middle.", poor: "Red: the company beats 33% or fewer of companies on this measure, so it is among the weaker third." };
 const NO_FIGURE = "No figure (grey): this company has not reported this measure, so it is left out of the chart and not counted as zero.";
-
-function Ring({ v, band }: { v: number | null; band: string | null }) {
-  const C = 2 * Math.PI * 34;
-  return <div className={"cr " + (band || "")}><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--s3)" strokeWidth="8" /><circle className="ring-in" cx="42" cy="42" r="34" fill="none" stroke="var(--gold)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${(C * (v ?? 0)) / 100} ${C}`} transform="rotate(-90 42 42)" /></svg><b>{v ?? "—"}</b></div>;
-}
 
 const TECH_LABEL = { st: "Short-term technical", lt: "Long-term technical" } as const;
 
@@ -147,7 +145,8 @@ export function Compare() {
     <>
       <PageHeader wrap plan="free" title="Compare companies" art="compare" links={["/research", "/prism", "/screener"]}
         description={<>Compare <b>size, valuation, quality, growth</b> and price behaviour across listed companies.</>}
-        stats={[{ icon: "compare", value: max > 0 ? max : null, label: "Companies at once" }]} />
+        figures={[{ label: "Companies picked", value: isLoading ? undefined : `${picked.length} of ${max}` }]}
+        figuresAction={!isLoading && picked.length < max ? <button type="button" className={buttonClass("secondary", "sm")} onClick={() => wrapRef.current?.querySelector<HTMLInputElement>('.cmp-setup input[role="combobox"]')?.focus()}>Add a company</button> : undefined} />
       <div className="wrap cmpw" ref={wrapRef}>
         {data?.sample && <div className="sample-note" role="note"><Icon name="info" /><span><b>Sample data.</b> Reliance is a real report; the other companies in this demo are fictional (symbols start with SMP-). The live site compares any listed companies.</span></div>}
         <div className="card cmp-setup">
@@ -155,7 +154,7 @@ export function Compare() {
             {picked.length >= 2 && <div className="cmp-acts"><button className="btn" onClick={() => { navigator.clipboard?.writeText(location.href).then(() => toast("Link to this comparison copied."), () => toast(location.href)); }}><Icon name="spark" />Copy link</button></div>}</div>
           {isLoading ? <div className="skeleton" style={{ height: 90 }} /> : (
             <>
-              <CompareBar rows={rows} listed={data?.listed} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
+              <CompareBar rows={rows} listed={data?.listed} chipsBelow={showPeer} ids={ids} max={max} onChange={setIds} onLimit={() => { if (!has("gold")) upgrade("gold", "Comparing up to four companies comes with the Gold plan."); else toast("You are comparing the most companies this page can show."); }} />
               {!has("gold") && <p className="cb-gold"><Icon name="lock" /> Compare up to 4 companies at once with <button className="alx-link" onClick={() => upgrade("gold", "Comparing up to four companies comes with the Gold plan.")}>Gold</button>.</p>}
             </>)}
         </div>
@@ -166,7 +165,7 @@ export function Compare() {
             <ul className="cmp-peer-cos">{picked.map((r, i) => (
               <li key={r.symbol} className={"cmp-chip c" + i}>
                 <i className={"mk k" + i} aria-hidden="true" /><span title={r.name || r.symbol}>{r.name || r.symbol}</span>
-                <button type="button" aria-label={`Remove ${r.name || r.symbol} from the comparison`} title="Remove" onClick={() => setIds(ids.filter((x) => x !== r.symbol))}>×</button>
+                <button type="button" aria-label={`Remove ${r.name || r.symbol} from the comparison`} title="Remove" onClick={() => setIds(ids.filter((x) => x !== r.symbol))}><CrossMark /></button>
               </li>))}
             </ul>
           </div>
@@ -187,27 +186,27 @@ export function Compare() {
                 <div className="cc-p"><b>{fmt(METRICS.price, r.price)}</b><span className={(r.change_pct ?? 0) >= 0 ? "pos" : "neg"}>{fmt(METRICS.change_pct, r.change_pct)}</span></div>
                 <div className="cc-g"><div><span>Market cap<Info g={term("market_cap", "Market cap")} /></span><b>{fmt(METRICS.market_cap, r.market_cap)}</b></div><div><span>P/E<Info g={term("pe", "P/E")} /></span><b>{fmt(METRICS.pe, r.pe)}</b></div><div><span>ROE<Info g={term("roe", "ROE")} /></span><b>{fmt(METRICS.roe, r.roe)}</b></div><div><span>Debt/Equity<Info g={term("debt_to_equity", "Debt/Equity")} /></span><b>{fmt(METRICS.debt_to_equity, r.debt_to_equity)}</b></div></div>
                 {!showPrism && <Gate tier={PLAN_FOR_PRISM} title="See FinLit Prism" points={["FinLit's only company score, 0 to 100", "Four financial-health parts and two technical views"]}>
-                  <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}<small>/100</small></b></div></div>
+                  <div className="cc-s cc-prism"><div><span className="label">Prism Fundamental</span><b>{"—"}<small>/100</small></b></div></div>
                 </Gate>}
                 {showPrism && <div className="cc-scores">{(hasPrism(r)
-                  ? <div className="cc-s cc-prism"><Ring v={Math.round(r.prism_final as number)} band={toneOf(r.prism_final)} /><div><span className="label">FinLit Prism</span><PrismBadge score={r.prism_final as number} label={r.prism_label} provisional={r.prism_status === "PROVISIONAL"} of100 />{r.prism_status && r.prism_status !== "RATED" && r.prism_status !== "PROVISIONAL" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
-                  : <div className="cc-s cc-prism"><div><span className="label">FinLit Prism</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism score"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
+                  ? <div className="cc-s cc-prism"><div><span className="label">Prism Fundamental</span>{" "}<PrismBadge score={r.prism_final as number} label={r.prism_label} provisional={r.prism_status === "PROVISIONAL"} of100 />{r.prism_status && r.prism_status !== "RATED" && r.prism_status !== "PROVISIONAL" && <small className="faint"> {r.prism_status.toLowerCase()}</small>}</div></div>
+                  : <div className="cc-s cc-prism"><div><span className="label">Prism Fundamental</span><b>{"—"}</b><small className="faint">{r.prism_state === "none" ? "Not rated yet" : "No stored Prism Fundamental score"} · <Link to={`/prism/${encodeURIComponent(r.symbol)}`}>Open Prism</Link></small></div></div>)}
                 {/* task #165: all three scores in the card: the Prism (fundamental) score and its two technical readings beside it, -100 to +100 */}
                 <ul className="cc-tech" aria-label={`${r.name || r.symbol}: technical scores`}>{PRISM_TREND.map((t) => { const n = r[t.col]; return (
                   <li key={t.col} title={n == null ? prismReason(r, true, t.key) : `${t.label}: ${trendText(n)} (${trendWord(n) ?? ""}, from −100 to +100)${r.prism_tech_at ? `, as of ${r.prism_tech_at.slice(0, 10)}` : ""}`}>
                     <span className="label">{TECH_LABEL[t.key]}</span><b className={n == null ? "faint" : n >= 0 ? "pos" : "neg"}>{trendText(n)}</b>{n != null && trendWord(n) && <small>{trendWord(n)}</small>}</li>); })}</ul></div>}
               </div>))}</div>
             {showPrism && (
-              <div className="card cmp-pil"><div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>The FinLit Prism parts</h3><span className="s">0–100, higher is better (a higher Risk score means lower risk); the two trend readings run from −100 to +100</span></div>
+              <div className="card cmp-pil"><div className="card-h"><h3><span className="ci"><Icon name="layers" /></span>The FinLit Prism parts</h3><span className="s">0–100, higher is better (a higher Safety index means lower risk); the two trend readings run from −100 to +100</span></div>
                 <div className="pil-grid">
                   <Radar axes={[...PRISM_PARTS.map((x) => x.label), ...PRISM_TREND.map((t) => t.axis)]} scale="The four parts run from 0 to 100; the two trend axes place -100 at the centre, 0 halfway and +100 on the outer ring"
                     series={picked.map((r, i) => ({ key: r.symbol, label: r.name || r.symbol, cls: "k" + i,
                       values: [...PRISM_PARTS.map((x) => r[x.col] ?? null), ...PRISM_TREND.map((t) => trendPos(r[t.col]))],
-                      tips: [...PRISM_PARTS.map((x) => r[x.col] == null ? null : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`), ...PRISM_TREND.map((t) => r[t.col] == null ? null : `${r.name || r.symbol}\n${t.label}: ${trendText(r[t.col])} (${trendWord(r[t.col]) ?? ""}, from −100 to +100)`)] }))} />
+                      tips: [...PRISM_PARTS.map((x) => r[x.col] == null ? null : `${r.name || r.symbol}\n${x.label}: ${whole(r[x.col])} / 100`), ...PRISM_TREND.map((t) => r[t.col] == null ? null : `${r.name || r.symbol}\n${t.label}: ${trendText(r[t.col])} (${trendWord(r[t.col]) ?? ""}, from −100 to +100)`)] }))} />
                   <div>{PRISM_PARTS.map((x) => { const v = picked.map((r) => r[x.col]), top = Math.max(...v.map((n) => n ?? -1)); return (
                     <div className="pil-r" key={x.col}><span className="pil-l">{x.label}<Info g={{ key: "cmp-p." + x.col, label: x.label, what: (PART_LINE[PART_KEY[x.col]] ?? x.say) + ".", read: x.col === "prism_risk" ? "Higher means lower risk." : undefined }} /></span>
-                      <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${r[x.col]} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{r[x.col] ?? "—"}</b></div>)}</div></div>); })}
-                    <p className="cmp-trend-h">Price trend <span>from −100 to +100 · Not part of the Prism score</span></p>
+                      <div className="pil-bars">{picked.map((r, i) => <div key={r.symbol} className={"pb k" + i + (picked.filter((q) => q[x.col] === top).length === 1 && r[x.col] === top ? " win" : "")} tabIndex={0} {...tip.bind(r[x.col] == null ? `${r.name || r.symbol}\n${x.label}: no score` : `${r.name || r.symbol}\n${x.label}: ${whole(r[x.col])} / 100`)}><i style={{ width: `${r[x.col] ?? 0}%` }} /><b>{whole(r[x.col])}</b></div>)}</div></div>); })}
+                    <p className="cmp-trend-h">Price trend <span>from −100 to +100 · Not part of the Prism Fundamental score</span></p>
                     {PRISM_TREND.map((t) => { const v = picked.map((r) => r[t.col]), top = Math.max(...v.map((n) => n ?? -101)); return (
                     <div className="pil-r cmp-trend" key={t.col}><span className="pil-l">{t.label}<Info g={{ key: "cmp-p." + t.col, label: t.label, what: TREND_SAYS[t.col] }} /></span>
                       <div className="pil-bars">{picked.map((r, i) => { const n = r[t.col], why = n == null ? prismReason(r, true, t.key) : null; return (

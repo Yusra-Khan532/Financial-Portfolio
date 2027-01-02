@@ -87,3 +87,6 @@
   .wmk-tabs::-webkit-scrollbar { display: none; }
   .wmk-tabs button { flex: none; min-height: var(--ui-ctl-h, 44px); }
 }
+
+/* task #660 (X6): 320 px, a small phone or a normal one with a larger "display size": the rows wrap, the page does not slide sideways */
+@media (max-width: 345px) { .wmk-t th, .wmk-t td { padding-inline: 4px; } .wmk-t th { overflow-wrap: anywhere; } }

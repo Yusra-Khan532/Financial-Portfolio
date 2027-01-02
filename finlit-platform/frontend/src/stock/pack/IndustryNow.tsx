@@ -5,6 +5,7 @@
 // Against other industries (Sector Rotation): the box, its four figures as tiles, and beside it the industry's path on the rotation map over the last weeks
 // and its rank over 26 weeks. Every figure is the server's (the industry page, the rotation card); the words are lib/industryPack's and lib/standsPack's.
 // Describes past prices and breadth; never advice.
+import { fixOwn } from "../../lib/changeWords";
 import { useMemo } from "react";
 import { Link } from "react-router";
 import { BoxChip, Cards, StateChip, Tip } from "../../components/sectors/pack/Common";
@@ -66,7 +67,7 @@ export function PulseView({ g, page, ind }: { g: GroupRow; page: IndustryPage | 
       <div className="sp-sec ws-box ws54-read">
         <p className="ws-cap">Sector Pulse · The last few days</p>
         <p className="ws-chiprow"><StateChip k={k} /><Tip text={STATE_HELP[k]} label="About the industry's state" />{page?.since_label && <span className="ws54-since">since {page.since_label}</span>}</p>
-        {page?.summary && <p className="ws-txt">{page.summary}</p>}
+        {page?.summary && <p className="ws-txt">{fixOwn(page.summary)}</p>}
         {page ? <div className="ws54-tiles">{tiles(page).map((t) => <Tile key={t.k} k={t.k} help={t.help} v={t.v} sub={t.sub} />)}</div>
           : row("Stocks above their short trend", "Short trend. How many of the industry's stocks are above their average price of the last few weeks. It reacts first, so it moves a lot.", f.breadth?.above_9 == null ? "–" : `${Math.round(f.breadth.above_9)} of 100`)}
         {row("Stocks that held up at the last low", "Held up at the low. When the industry last made a low, how many of its stocks did NOT make a new low with it. A low number means the fall hit almost everyone, which is what a deep fall looks like.", f.held_up == null ? (f.higher_low_note ? "–" : "No recent low") : `${Math.round(f.held_up)} of 100`)}
@@ -75,7 +76,7 @@ export function PulseView({ g, page, ind }: { g: GroupRow; page: IndustryPage | 
       </div>
       {geo && n > 1 && <div className="sp-sec ws-box ws54-viz">
         <p className="ws-cap">Six months of {ind}</p>
-        <p className="ws54-sub">Out of every 100 counted {ind} stocks, how many were above their medium trend each day. The strip under the line is the state Sector Pulse gave the industry that day.</p>
+        <p className="ws54-sub">Out of every 100 counted stocks in {ind}, how many were above their medium trend each day. The strip under the line is the state Sector Pulse gave the industry that day.</p>
         <ChartZoom label={`Six months of ${ind}`}><svg className="ws54-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${ind}: stocks above their medium trend out of 100 each day for six months${last == null ? "" : `, ${Math.round(last)} at the latest close`}; now ${WORD[k]}`}>
           <rect x={L} y={geo.y(100)} width={W - L - R} height={geo.y(70) - geo.y(100)} className="ws54-up" /><rect x={L} y={geo.y(30)} width={W - L - R} height={geo.y(0) - geo.y(30)} className="ws54-dn" />
           {[0, 50, 100].map((v) => <text key={v} x={L - 6} y={geo.y(v) + 4} className="ws54-tk" textAnchor="end">{v}</text>)}
@@ -151,12 +152,12 @@ export function RotationView({ rot, ind }: { rot: RotationCard | undefined; ind:
             <svg className="ws54-quad" viewBox={`0 0 ${S} ${S}`} role="img" aria-label={`${ind} on the rotation map, ${tail.length} weeks from ${dm(tail[0].date)} to ${dm(tail[tail.length - 1].date)}: now ${CORNER_WORD[corner]}`}>
               <rect x={tg.c} y={0} width={tg.c} height={tg.c} className="ws54-q ag" /><rect x={tg.c} y={tg.c} width={tg.c} height={tg.c} className="ws54-q as" />
               <rect x={0} y={tg.c} width={tg.c} height={tg.c} className="ws54-q bs" /><rect x={0} y={0} width={tg.c} height={tg.c} className="ws54-q bg" />
-              <line x1={tg.c} x2={tg.c} y1={0} y2={S} className="ws54-ax" /><line x1={0} x2={S} y1={tg.c} y2={tg.c} className="ws54-ax" /><text x={tg.c - 5} y={tg.c + 15} textAnchor="end" className="ws54-tk">average</text>
+              <line x1={tg.c} x2={tg.c} y1={0} y2={S} className="ws54-ax" /><line x1={0} x2={S} y1={tg.c} y2={tg.c} className="ws54-ax" /><text x={8} y={tg.c - 5} className="ws54-tk">average</text>
               <text x={S - 8} y={16} textAnchor="end" className="ws54-ql">Ahead and gaining</text><text x={S - 8} y={S - 8} textAnchor="end" className="ws54-ql">Ahead but slowing</text>
               <text x={8} y={S - 8} className="ws54-ql">Behind and slowing</text><text x={8} y={16} className="ws54-ql">Behind but gaining</text>
               <polyline points={tail.map((p) => `${tg.x(p.strength).toFixed(1)},${tg.y(p.change).toFixed(1)}`).join(" ")} className="ws54-trail" fill="none" />
               {tail.map((p, i) => { const on = i === tail.length - 1; return <circle key={p.date} cx={tg.x(p.strength)} cy={tg.y(p.change)} r={on ? 7 : 2.5 + (i / tail.length) * 2.5} className={on ? "ws54-tnow" : "ws54-tdot"} style={on ? undefined : { opacity: 0.35 + (0.6 * i) / tail.length }}><title>{`${dm(p.date)}: ${sp(p.strength, 1, " pts")} over 6 months, ${sp(p.change, 1, " pts")} last month`}</title></circle>; })}
-              <text x={tg.x(tail[0].strength)} y={tg.y(tail[0].change) + 16} textAnchor="middle" className="ws54-tk">{dm(tail[0].date)}</text>
+              <text x={tg.x(tail[0].strength) + (tg.x(tail[0].strength) > S - 60 ? -8 : 8)} y={tg.y(tail[0].change) + 4} textAnchor={tg.x(tail[0].strength) > S - 60 ? "end" : "start"} className="ws54-tk">{dm(tail[0].date)}</text>
               {(() => { const lx = tg.x(tail[tail.length - 1].strength), ly = tg.y(tail[tail.length - 1].change), right = lx < S - 60; return <text x={lx + (right ? 12 : -12)} y={ly + 4} textAnchor={right ? "start" : "end"} className="ws54-now">now</text>; })()}
             </svg>
             <div className="ws54-mapside">

@@ -30,7 +30,18 @@ describe("task #732, DCF", () => {
   it("the default case matches the independent worked example (₹57.98 a share)", () => {
     expect(run(BASE).result!.iv).toBeCloseTo(57.976869, 5);
     expect(run(BASE).result!.ev).toBeCloseTo(2159.537381, 5);
-    open(); expect(headline()).toBe("₹57.98");
+    open();
+    expect(document.querySelector(".dcx-v")).toBeNull();                                         // task #660 (P9): no value before a company or a number of one's own
+    expect(document.querySelector(".dcx-mini.show")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show the example’s value" }));
+    expect(headline()).toBe("₹57.98");
+  });
+  it("task #660 (P9): the first number of one's own brings the value; putting it back keeps the value, Reset takes it away", () => {
+    open();
+    const g = document.getElementById("dcf-g1")!;
+    fireEvent.change(g, { target: { value: "11" } }); expect(headline()).not.toBe("₹57.98");
+    fireEvent.change(g, { target: { value: "10" } }); expect(headline()).toBe("₹57.98");
+    expect(css).toMatch(/\.dcx:has\(:is\(input:not\(\[type="range"\]\),select,textarea\):focus\) \.dcx-mini\.show\{transform:translate\(-50%,160%\)/);   // the strip never lies over the box in use
   });
 
   it("Q13: a huge value is compact, the gap reads > 99.9%, and the starting FCF has the P/E calculator's ±₹10,00,000 crore limit", () => {
@@ -39,9 +50,9 @@ describe("task #732, DCF", () => {
     expect(headline()).toBe("₹1,577.60 Cr");
     expect(document.querySelector(".dcx-pill b")!.textContent).toBe("Price below value by > 99.9%");
     expect(priceNote(100, 200).by).toBe("by 50.0% on these assumptions");
-    expect(validate({ ...BASE, fcf0: 1_000_001 }).map((e) => e.text)).toEqual(["Starting free cash flow can be at most ₹10,00,000 crore, the same limit as net profit on the P/E calculator."]);
+    expect(validate({ ...BASE, fcf0: 1_000_001 }).map((e) => e.text)).toEqual(["Starting free cash flow can be at most ₹10,00,000 Cr, the same limit as net profit on the P/E calculator."]);
     cleanup(); open("?fcf=1000000000&g1=200&g2=200");
-    expect(document.querySelector(".dcx-err")!.textContent).toMatch(/can be at most ₹10,00,000 crore/);
+    expect(document.querySelector(".dcx-err")!.textContent).toMatch(/can be at most ₹10,00,000 Cr/);
   });
 
   it("Q14, Q20: the year table is compact, its units never break, it shows a scroll cue, the chart has a y-axis and a log scale, the value bar leaves room", () => {
@@ -79,7 +90,7 @@ describe("task #732, DCF", () => {
   it("Q16: shares × price far from the market cap is a note with a button to use the implied count", () => {
     // 5 crore × ₹100 = ₹500 crore, 75% below ₹2,000 crore, which implies 20 crore shares; value (2,159.54 − 1,000) ÷ 5 = ₹231.91
     const w = run({ ...BASE, shares: 5 }).warnings.find((x) => x.fix === "shares")!;
-    expect(w.text).toBe("5.00 crore shares × ₹100.00 is ₹500 crore, 75% below the market cap of ₹2,000 crore, which implies 20.00 crore shares.");
+    expect(w.text).toBe("5.00 Cr shares × ₹100.00 is ₹500 Cr, 75% below the market cap of ₹2,000 Cr, which implies 20.00 Cr shares.");
     expect(run({ ...BASE, shares: 20.5 }).warnings.some((x) => x.fix === "shares")).toBe(false);   // 2.5% apart: no note
     open("?sh=5");
     expect(headline()).toBe("₹231.91");
@@ -95,7 +106,7 @@ describe("task #732, DCF", () => {
     const w = scenarios(BASE, [{ ...c[0], probability: 60 }, { ...c[1], probability: 60 }, { ...c[2], probability: 0 }]);
     expect(w.weighted).toBeCloseTo(38.747670, 5);
     expect(w.scaled).toBe(true);
-    open();
+    open(); fireEvent.click(screen.getByRole("button", { name: "Show the example’s value" }));
     fireEvent.click(screen.getByRole("tab", { name: "Bear, base, bull" }));
     fireEvent.change(screen.getByLabelText("Bear discount rate"), { target: { value: "0" } });
     expect(document.querySelector(".dcx-why")!.textContent).toBe("Bear: no value. Its discount rate must be above 0% (it is 0%).");

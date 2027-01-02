@@ -138,9 +138,11 @@ export function useGspData(open: boolean, q: string, tab: string, fundF: FundFil
     stocks, funds: dq.length >= 2 || P.intent.fund ? funds : [], etfs: core || P.intent.etf ? etfs : [], indices, news: nq.length >= 3 ? news : [], pages: PAGES_E, docs, industries, sectors,
   }), [stocks, funds, etfs, indices, news, docs, industries, sectors, dq, core, nq, P.intent.fund, P.intent.etf]);
 
-  const busy = q.trim() !== dq || (want("fund") && fundsQ.isFetching) || (want("etf") && etfsQ.isFetching) || (want("news") && newsQ.isFetching) || (want("learn") && docQ.isFetching);
+  // task #660 (27 Dec 2026, M): the news search can take ten seconds and more; the answer of every other list, "No results" included, does not wait for it
+  const newsBusy = want("news") && newsQ.isFetching;
+  const busy = q.trim() !== dq || (want("fund") && fundsQ.isFetching) || (want("etf") && etfsQ.isFetching) || (tab === "news" && newsBusy) || (want("learn") && docQ.isFetching);
   return {
-    dq, lists, stocks, held, uniBy, industries, sectors, busy,
+    dq, lists, stocks, held, uniBy, industries, sectors, busy, newsBusy,
     ready: !!idx.data, failed: idx.isError,
     fundsTop: funds, fundTotal: fundsQ.data?.total ?? null, fundCats: (fundCatsQ.data?.categories || []).filter((c) => c.active > 0 && !/etf|fund of funds.*overseas/i.test(c.name)).map((c) => c.name),
     etfsTop: etfs, etfFacets: (etfsQ.data?.categories || []) as Facet[],

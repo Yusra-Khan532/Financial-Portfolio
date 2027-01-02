@@ -33,7 +33,7 @@ def test_the_companies_directory_opens_with_its_own_answer_and_parts():
 def test_the_letter_list_the_count_and_the_note_stay():
     r = seo.render_directory(BASE, None, GROUPS)
     assert '<a href="/companies/a">A (1)</a>' in r.body and '<a href="/companies/e">E (1)</a>' in r.body
-    assert "Browse all 2 listed Indian companies" in _text(r.body)
+    assert "Browse listed Indian companies from A to Z" in _text(r.body)   # task #660 (27 Dec 2026, C7): no count of its own beside the screener's
     assert seo.SITE_NOTE in _text(r.body)
     assert r.status == 200 and "index" in r.robots
 

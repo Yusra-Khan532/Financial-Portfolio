@@ -70,15 +70,15 @@ describe("13 · Its closest peers: no bubble; the ranks and one box a company", 
     expect(rows).toHaveLength(6);
     expect(rows[0].classList.contains("me")).toBe(true);
     expect([...document.querySelectorAll("a.pc54-go")].map((r) => r.getAttribute("href"))).toEqual(["/stocks/IOC", "/stocks/BPCL", "/stocks/HINDPETRO", "/stocks/MRPL", "/stocks/CHENNPETRO"]);
-    expect([...document.querySelectorAll(".pc54-li:not(.me) .pc54-vs")].every((r) => /^Against Reliance\S+ is .*\.$/.test(r.textContent ?? ""))).toBe(true);
-    expect(document.querySelector(".pc54-head")!.textContent).not.toContain("Prism");
+    expect([...document.querySelectorAll(".pc54-li:not(.me) .pc54-vs")].every((r) => /^Against Reliance.+ is .*\.$/.test(r.textContent ?? ""))).toBe(true);
+    expect(document.querySelector(".pc54-head")!.textContent).not.toContain("Fundamental");
     fireEvent.change(screen.getByRole("combobox", { name: /Sort the peers by/ }), { target: { value: "roe" } });
     expect([...document.querySelectorAll("a.pc54-go")].map((r) => r.getAttribute("href"))[0]).toBe("/stocks/CHENNPETRO");
   });
   it("the Prism column only for a plan that has it, as the one score badge (task #542 item 54: a whole number)", async () => {
     ui(true, { RELIANCE: { prism_final: 57.3, prism_label: "AVERAGE" }, IOC: { prism_final: 86.4, prism_label: "STRONG" } });
     await screen.findByText("Largest of 6");   // task #725 (change 50): the figures' date line moved into the table's dot, so the first rank stands for the figures having come
-    expect(document.querySelector(".pc54-head")!.textContent).toContain("Prism");
+    expect(document.querySelector(".pc54-head")!.textContent).toContain("Fundamental");
     expect(within(document.querySelector(".pc54-row.me") as HTMLElement).getByText("57")).toBeTruthy();
   });
   it("the section draws no bubble map; the class names are the section's own (a bare `sc` is a global class that laid the list out in a row)", () => {

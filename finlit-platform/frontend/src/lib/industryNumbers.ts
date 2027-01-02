@@ -11,7 +11,7 @@ import { median } from "./standsList";
 export const IND_GROUPS: [string, NumKey[]][] = [
   ["Valuation", ["pe", "pb", "dividend_yield"]],
   ["Returns and margin", ["roe", "roce", "operating_margin"]],
-  ["Growth over five years", ["sales_cagr", "profit_cagr"]],
+  ["Growth over up to five years", ["sales_cagr", "profit_cagr"]],
   ["Debt", ["debt_to_equity"]],
 ];
 export const IND_KEYS: NumKey[] = IND_GROUPS.flatMap(([, k]) => k);
@@ -23,9 +23,9 @@ export const PLAIN: Partial<Record<NumKey, { what: string; term: string }>> = {
   dividend_yield: { what: "Yearly dividend for each ₹100 invested", term: "Dividend yield" },
   roe: { what: "Profit on shareholders' money", term: "ROE" },
   roce: { what: "Profit on all the money in the business", term: "ROCE" },
-  operating_margin: { what: "Operating profit from each ₹100 of sales", term: "Operating margin" },
-  sales_cagr: { what: "Sales growth a year", term: "5-year average" },
-  profit_cagr: { what: "Profit growth a year", term: "5-year average" },
+  operating_margin: { what: "Operating profit from each ₹100 of income", term: "Operating margin (after depreciation)" },
+  sales_cagr: { what: "Sales growth a year", term: "Yearly average" },
+  profit_cagr: { what: "Profit growth a year", term: "Yearly average" },
   debt_to_equity: { what: "Debt for each ₹1 of owners' money", term: "Debt to equity" },
 };
 
@@ -67,6 +67,8 @@ export function sitText(x: IndMeasure): { word: string; detail: string } {
   if (!x.others) return { word: "The only one with a figure", detail: "" };
   const level = x.dots.filter((d) => d.v === x.me).length - 1, above = x.others - x.below - level, n = x.others + 1;
   const detail = above === 0 && level === 0 ? `the highest of the ${n}` : x.below === 0 && level === 0 ? `the lowest of the ${n}` : `higher than ${x.below} of the other ${x.others}`;
+  // 25 Dec 2026: no dividend, like most of its industry, read "Below the middle · higher than 0 of the other 47"
+  if (level > 0 && x.med != null && x.me === x.med) return { word: "Same as the typical company", detail: `level with ${level} of the other ${x.others}` };
   const p = sitAt(x) as number;
   const word = p >= 0.8 ? "Among the highest" : p >= 0.6 ? "Above the middle" : p > 0.4 ? "Near the middle" : p > 0.2 ? "Below the middle" : "Among the lowest";
   return { word, detail };
@@ -79,8 +81,8 @@ const SAY: Partial<Record<NumKey, [string, string]>> = {
   roe: ["earns more on shareholders' money", "earns less on shareholders' money"],
   roce: ["earns more on all the money in the business", "earns less on all the money in the business"],
   operating_margin: ["keeps more operating profit from its sales", "keeps less operating profit from its sales"],
-  sales_cagr: ["has grown its sales faster over five years", "has grown its sales more slowly over five years"],
-  profit_cagr: ["has grown its profit faster over five years", "has grown its profit more slowly over five years"],
+  sales_cagr: ["has grown its sales faster over the years", "has grown its sales more slowly over the years"],
+  profit_cagr: ["has grown its profit faster over the years", "has grown its profit more slowly over the years"],
   debt_to_equity: ["carries more debt for its owners' money", "carries less debt for its owners' money"],
 };
 

@@ -13,7 +13,7 @@ import "../styles/prism-showcase.css";
 
 type Key = "fund" | "tech";
 const FEATURES: { k: Key; icon: ReactNode; title: string; text: [string, string] }[] = [
-  { k: "fund", icon: <path d="M5 19V11M10 19V7M15 19v-5M20 19V4" />, title: "4 Fundamental Areas", text: ["Growth, Valuation,", "Quality, Risk"] },
+  { k: "fund", icon: <path d="M5 19V11M10 19V7M15 19v-5M20 19V4" />, title: "4 Fundamental Areas", text: ["Growth, Valuation,", "Quality, Safety"] },
   { k: "tech", icon: <path d="M4 17l5-5 4 3 7-8M15 7h5v5" />, title: "2 Technical Views", text: ["Short term (5–20) &", "Long term (6–18 months)"] },
 ];
 const glyph = (d: ReactNode) => <svg className="hpz-glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
@@ -62,7 +62,7 @@ export function PrismShowcase() {
                 <div className="hpz-score">
                   <div className="hpz-score-ring"><Ring v={S.score} size={168} stroke={14} tone={partTone(S.word)} />
                     <div className="hpz-score-in"><b>{S.score.toFixed(1)}</b><span>/ 100</span><em className={"hpz-chip " + partTone(S.word)}>{S.word}</em></div></div>
-                  <p>Prism score</p>
+                  <p>Prism Fundamental</p>
                 </div>
                 <ul className="hpz-parts" aria-label="The four parts">
                   {S.parts.map((p) => {

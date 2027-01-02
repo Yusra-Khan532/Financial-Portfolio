@@ -445,6 +445,9 @@ class PrefsIn(BaseModel):
     # a "side" saved earlier, when it was the default, to the top bar once; frontend lib/prefs.ts NAV_V)
     navPosition: Literal["side", "top"] = "top"
     navV: int = Field(default=0, ge=0, le=99)
+    # the menus of 26 Dec 2026: pages the member pinned in the menu, by address, in the order pinned, so the pins follow them to every device (frontend
+    # lib/prefs.ts keeps the same pattern and the same eight)
+    navPins: List[Annotated[str, StringConstraints(pattern=r"^/[a-z0-9/#-]{1,60}$")]] = Field(default_factory=list, max_length=8)
     dashLayout: Optional[DashLayout] = None   # task #616: the dashboard's sections, persona, width, density, "In plain words" and the tour
 
 

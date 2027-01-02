@@ -20,7 +20,7 @@ export function DealFollow({ what, value, label }: { what: "symbol" | "client"; 
   if (!user) return <span className="bbd-fl muted"><Link to={`/login?next=${encodeURIComponent(loc.pathname + loc.search)}`}>Sign in</Link> to get an alert on new deals {what === "symbol" ? "in" : "by"} {label}.</span>;
   const err = m.error instanceof ApiError ? m.error.body?.detail ?? m.error.message : m.error ? "That did not work. Please try again." : null;
   return <span className="bbd-fl">
-    <button type="button" className={"dbx-ddb" + (on ? " on" : "")} aria-pressed={on} disabled={m.isPending || f.isLoading} onClick={() => m.mutate(!on)}>
+    <button type="button" className={"btn sm" + (on ? " on" : "")} aria-pressed={on} disabled={m.isPending || f.isLoading} onClick={() => m.mutate(!on)}>
       {on ? `Alerts on: new deals ${what === "symbol" ? "in" : "by"} ${label}` : `Alert me on new deals ${what === "symbol" ? "in" : "by"} ${label}`}</button>
     {err && <small className="formerr" role="alert">{String(err)}</small>}
   </span>;

@@ -209,7 +209,7 @@ function CompanyBar({ enabled, onLoad, onClear, loaded, initial }: { enabled: bo
                   <ul>
                     <li>Free cash flow ({c.fcf.latest?.period ?? "—"}): {crs(c.fcf.latest?.fcf)}; 3-year average {crs(c.fcf.avg3)}; 5-year average {crs(c.fcf.avg5)}{c.fcf.cagr5 != null ? `; 5-year growth ${pc(c.fcf.cagr5)} a year` : c.fcf.cagr3 != null ? `; 3-year growth ${pc(c.fcf.cagr3)} a year` : ""}.</li>
                     <li>Net debt ({c.netDebt.period ?? "—"}): borrowings {crs(c.netDebt.borrowings)} − cash {crs(c.netDebt.cash)} = {crs(c.netDebt.value)}. Investments of {crs(c.netDebt.investments)} are not counted as cash; add the liquid part if you judge it surplus.</li>
-                    <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} crore diluted (${c.shares.period})` : `${nf(c.shares.implied ?? NaN, 2)} crore (market cap ÷ price)`}.</li>
+                    <li>Price {rs(c.price)}{c.priceAsOf ? ` (${dateIN(c.priceAsOf.slice(0, 10))})` : ""}; market capitalisation {crs(c.marketCap, 0)}; shares {c.shares.diluted != null ? `${nf(c.shares.diluted, 2)} Cr diluted (${c.shares.period})` : `${nf(c.shares.implied ?? NaN, 2)} Cr (market cap ÷ price)`}.</li>
                   </ul>
                   {c.fcf.history.length > 0 && <p className="faint dcf-hist">FCF history: {c.fcf.history.map((h) => `${h.period} ${crs(h.fcf, 0)}`).map(afterDot).join(" · ")}</p>}
                   <p className="faint dcf-hist">Source: the company's {c.statement} statements as filed with the exchanges; price from the latest close.</p>
@@ -338,7 +338,7 @@ function Assumptions({ form, set, err, src, dirty, resetTo, onReset }: {
           <AssumField id="marketCap" label="Market cap" help={HELP.marketCap} value={form.marketCap} onChange={set("marketCap")} rupee unit="Cr" error={err("marketCap")} src={src("marketCap")} wide />
           <AssumField id="price" label="Share price" help={HELP.price} value={form.price} onChange={set("price")} rupee error={err("price")} src={src("price")} wide />
           <AssumField id="netDebt" label="Net debt" help={HELP.netDebt} value={form.netDebt} onChange={set("netDebt")} rupee unit="Cr" error={err("netDebt")} src={src("netDebt")} wide hint="Negative for net cash" />
-          <AssumField id="shares" label="Shares" help={HELP.shares} value={form.shares} onChange={set("shares")} unit="crore" error={err("shares")} placeholder={derived} src={src("shares")} wide
+          <AssumField id="shares" label="Shares" help={HELP.shares} value={form.shares} onChange={set("shares")} unit="Cr" error={err("shares")} placeholder={derived} src={src("shares")} wide
             hint={form.shares.trim() ? "As entered, instead of market cap ÷ price" : "Empty: market cap ÷ price"} />
         </div>
       </fieldset>
@@ -408,8 +408,8 @@ function Built({ i, res }: { i: DcfInputs; res: DcfResult }) {
     ["Present value of terminal value", `${crs(res.tv)} ÷ (1 + ${pc(i.r)})^${i.midYear && gordon ? "9.5" : "10"}`, crs(res.pvTv)],
     ["Enterprise value", `${crs(res.sumPv)} + ${crs(res.pvTv)}`, crs(res.ev)],
     ["Equity value", `${crs(res.ev)} − ${crs(i.netDebt)} net debt`, crs(res.equity)],
-    ["Shares outstanding", i.shares ? "as entered" : `${crs(i.marketCap)} ÷ ${rs(i.price)}`, `${nf(res.shares, 4)} crore`],
-    ["Intrinsic value per share", `${crs(res.equity)} ÷ ${nf(res.shares, 4)} crore`, rs(res.iv)],
+    ["Shares outstanding", i.shares ? "as entered" : `${crs(i.marketCap)} ÷ ${rs(i.price)}`, `${nf(res.shares, 4)} Cr`],
+    ["Intrinsic value per share", `${crs(res.equity)} ÷ ${nf(res.shares, 4)} Cr`, rs(res.iv)],
     ["Upside / downside", `(${rs(res.iv)} ÷ ${rs(i.price)} − 1) × 100`, sgn(res.upside)],
     ["Safety price", `${rs(res.iv)} × (1 − ${pc(i.mos)})`, rs(res.buyPrice)],
   ];
@@ -425,7 +425,7 @@ function Built({ i, res }: { i: DcfInputs; res: DcfResult }) {
       <tr className="tot"><td className="op" aria-hidden="true">=</td><th scope="row">Enterprise value</th><td>{crs(res.ev)}</td></tr>
       <tr><td className="op" aria-hidden="true">{i.netDebt >= 0 ? "−" : "+"}</td><th scope="row">{i.netDebt >= 0 ? "Net debt" : "Net cash"}</th><td>{crs(Math.abs(i.netDebt))}</td></tr>
       <tr className="tot"><td className="op" aria-hidden="true">=</td><th scope="row">Equity value</th><td>{crs(res.equity)}</td></tr>
-      <tr><td className="op" aria-hidden="true">÷</td><th scope="row">Shares</th><td>{nf(res.shares, 2)} crore</td></tr>
+      <tr><td className="op" aria-hidden="true">÷</td><th scope="row">Shares</th><td>{nf(res.shares, 2)} Cr</td></tr>
       <tr className="tot big"><td className="op" aria-hidden="true">=</td><th scope="row">Intrinsic value per share</th><td>{res.equity > 0 ? rs(res.iv) : "N/M"}</td></tr>
     </tbody></table>
     <dl className="dcx-kv">
@@ -560,7 +560,7 @@ function Cases({ i, text, setText }: { i: DcfInputs; text: CaseText; setText: (t
     </table></ScrollCue>
     {badW.length > 0 && <p className="dcx-h dcx-bad" role="alert">{badW.join(" and ")} weight{badW.length > 1 ? "s are" : " is"} below 0%. A weight is a chance from 0% up; the weighted value waits for {badW.length > 1 ? "them" : "it"}.</p>}
     {out.weighted == null && !badW.length && out.rows.some((r) => r.iv == null) && <p className="dcx-h">The weighted value needs a value for every case; the row above says what is missing.</p>}
-    <p className="dcx-h">The base case follows your assumptions on the left; edit the bear and bull cases here. Weights that do not add to 100% are scaled to 100%, the same rule as the reverse valuation's weighted outcome.</p>
+    <p className="dcx-h">The base case follows the assumptions you entered; edit the bear and bull cases here. Weights that do not add to 100% are scaled to 100%, the same rule as the reverse valuation's weighted outcome.</p>
   </>);
 }
 
@@ -725,8 +725,14 @@ export function DcfPage() {
       : { text: "Edited", title: `You changed ${loaded.name ?? loaded.symbol}'s figure (${tag}: ${companyVals[k]})`, edited: true };
   };
   // × on the chosen company: its figures go back to the starting example, the person's own assumptions stay (as on the P/E, EPS & PEG calculator, #156)
-  const onClear = () => { setLoaded(null); setForm((f) => ({ ...f, symbol: "", fcf0: DEFAULT.fcf0, price: DEFAULT.price, marketCap: DEFAULT.marketCap, netDebt: DEFAULT.netDebt, shares: DEFAULT.shares })); };
+  const onClear = () => { setLoaded(null); setExample(false); setForm((f) => ({ ...f, symbol: "", fcf0: DEFAULT.fcf0, price: DEFAULT.price, marketCap: DEFAULT.marketCap, netDebt: DEFAULT.netDebt, shares: DEFAULT.shares })); };
   const copyLink = async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied: it opens the calculator with these inputs."); } catch { toast("Copy the address from the browser bar."); } };
+
+  // task #660 (P9): no value before there is a company or a number of the visitor's own; the starting example is shown only when asked for
+  const [example, setExample] = useState(false);   // once a value has shown it stays, also when a number is put back to where it began, until Reset or a cleared company
+  const own = !!loaded || !!form.symbol || (Object.keys(DEFAULT) as (keyof Form)[]).some((k) => String(form[k]) !== String(DEFAULT[k]));
+  const started = example || own;
+  useEffect(() => { if (own) setExample(true); }, [own]);
 
   // the summary strip shows while the result card is off screen
   const card = useRef<HTMLElement>(null);
@@ -738,7 +744,7 @@ export function DcfPage() {
     check();
     window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
     return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
-  }, [res != null]);
+  }, [res != null, started]);
   const toCard = () => { const el = card.current; if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); };
 
   const ok = res && res.equity > 0;
@@ -746,21 +752,25 @@ export function DcfPage() {
   const zero = (v: number | null) => (v == null ? "—" : Math.abs(v) >= 1e7 ? rupeesC(v) : "₹" + nf(v, 0));   // task #732 (Q13): never an 11-digit figure here
   const resetForm = loaded && form.symbol === loaded.symbol ? withCompany(DEFAULT, loaded, basisNow) : DEFAULT;
   const dirty = (Object.keys(DEFAULT) as (keyof Form)[]).some((k) => String(form[k]) !== String(resetForm[k]));
-  const reset = () => setForm(resetForm);
+  const reset = () => { setForm(resetForm); if (resetForm === DEFAULT) setExample(false); };
 
   return (
     <>
       <PageHeader wrap plan="gold" title="DCF valuation calculator" art="calculator" links={["/eps-calculator", "/sip-calculator", "/outlook"]} titleAside={gold ? <CalcTour id="dcf" name="DCF valuation calculator" steps={TOURS.dcf} /> : undefined}
         learn={{ onClick: () => { intro.set(true); requestAnimationFrame(() => document.querySelector(".dcf-intro")?.scrollIntoView({ behavior: "smooth", block: "start" })); } }}
         description="A company's intrinsic value from its projected cash flows, with every step shown and checked." />
-      <div className={"wrap dcf dcx" + (mini ? " dcx-mini-on" : "")}>
+      <div className={"wrap dcf dcx" + (mini && started ? " dcx-mini-on" : "")}>
         <DcfIntro open={intro.open} onOpenChange={intro.set} />
         <Gate tier="gold" title="DCF calculator" points={["Intrinsic value per share, margin of safety and the safety price", "Load any listed company's cash flow, debt and shares", "Sensitivity grids, reverse DCF and bear/base/bull cases", "Save scenarios, share links and export to Excel (CSV)"]}>
           <CompanyBar enabled={gold && !!user && !DEMO} onLoad={onCompany} onClear={onClear} loaded={loaded} initial={sp.get("load") === "1" && form.symbol ? form.symbol.toUpperCase() : null} />
           <div className="dcx-ws">
             <div id="dcx-in"><Assumptions form={form} set={set} err={err} src={src} dirty={dirty} resetTo={loaded && form.symbol === loaded.symbol ? `${loaded.name ?? loaded.symbol}'s figures and the starting assumptions` : "the starting example"} onReset={reset} /></div>
             <div id="dcx-out">
-              {!res ? (
+              {!started ? (
+                <section className="card dcx-res dcx-wait" aria-label="Result"><b>No value yet</b>
+                  <p>Choose a company above, or change any number in the boxes, and its value per share shows here. The numbers in the boxes now are only an example.</p>
+                  <button type="button" className="dcx-btn ghost" onClick={() => setExample(true)}>Show the example’s value</button></section>
+              ) : !res ? (
                 <section className="card dcx-res" aria-label="Result" ref={card}>
                   <div className="dcx-err" role="alert"><b>No value on these inputs</b>
                     <ul>{out.errors.map((e) => <li key={e.field + e.text}>{e.text}</li>)}</ul></div>
@@ -799,10 +809,10 @@ export function DcfPage() {
               </>)}
             </div>
           </div>
-          <div className={"dcx-mini" + (mini ? " show" : "")} aria-hidden={!mini}>
+          <div className={"dcx-mini" + (mini && started ? " show" : "")} aria-hidden={!(mini && started)}>
             {ok ? <><span>Value <b>{rs(res.iv)}</b></span><span>Price <b>{rs(inputs.price)}</b></span><span className={res.upside >= 0 ? "dcx-up" : "dcx-dn"}><b>{sgn(res.upside)}</b></span></>
               : <span>No value on these inputs</span>}
-            <button type="button" tabIndex={mini ? 0 : -1} onClick={toCard}>See the working</button>
+            <button type="button" tabIndex={mini && started ? 0 : -1} onClick={toCard}>See the working</button>
           </div>
         </Gate>
         <Methodology member={user?.id ?? null} />

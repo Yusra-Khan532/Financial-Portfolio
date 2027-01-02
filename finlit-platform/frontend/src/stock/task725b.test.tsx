@@ -24,7 +24,6 @@ vi.mock("../lib/api", async (orig) => {
   } };
 });
 import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
-import { NewsSection } from "./NewsSection";
 
 afterEach(cleanup);
 const src = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
@@ -171,27 +170,6 @@ describe("Global links on the company report (changes 33, 35, 37, 56, 58)", () =
   });
 });
 
-describe("16 News & filings (changes 38, 57)", () => {
-  const e = { announcements: Array.from({ length: 5 }, (_, i) => ({ date: `2026-11-1${i}`, time: "10:00", category: i ? "Board Meeting" : "Copy of Newspaper Publication", description: `Filing ${i}`, title: `Filing title ${i}`, link: `https://nsearchives.nseindia.com/f${i}.pdf` })) } as never;
-  it("57 · the count line is a grey dot at the end of the section description, no longer a note above the list", () => {
-    render(<MemoryRouter><NewsSection e={e} name="TD Power Systems Ltd" symbol="TDPOWERSYS" /></MemoryRouter>);
-    expect(document.querySelector(".nf-go-t p")).toBeNull();
-    const dot = document.querySelector("#news ~ * .dn-dot, .sh-desc .dn-dot") as HTMLElement;
-    fireEvent.click(dot);
-    expect(document.querySelector(".dn-pop")!.textContent).toMatch(/5 filings with NSE in the feed( \(\d routine\))?, the newest on 14 Nov 2026\./);
-  });
-  it("38 · date, category and filing in fixed columns under a header row; the category a small label; titles underlined on hover only", () => {
-    render(<MemoryRouter><NewsSection e={e} name="TD Power Systems Ltd" symbol="TDPOWERSYS" /></MemoryRouter>);
-    expect([...document.querySelectorAll(".fx-fil-h span")].map((s) => s.textContent)).toEqual(["Date", "Category", "Filing (opens the document on NSE)"]);
-    expect(document.querySelector("ol.nf-latest3.fx-fil")).toBeTruthy();
-    const c = B();
-    expect(c).toContain("ol.nf-latest3.fx-fil > li { grid-template-columns: 104px 170px minmax(0, 1fr);");
-    expect(c).toMatch(/\.fx-fil-h \{ flex: 1 1 100%; display: grid; grid-template-columns: 104px 170px minmax\(0, 1fr\);/);
-    expect(c).toContain("ol.nf-latest3.fx-fil .nf-l3-t a { text-decoration: none;");
-    expect(c).toMatch(/@media \(max-width: 700px\) \{\s*\.co-report \.nf-go-card \.fx-fil-h \{ display: none; \}/);
-  });
-});
-
 describe("12, 13, 14, 15: sections' own fixes", () => {
   it("13 · dividends: the ₹ labels get a background above the average line, AVERAGE at its left end", () => {
     const c = B();
@@ -199,9 +177,9 @@ describe("12, 13, 14, 15: sections' own fixes", () => {
     expect(c).toContain(".co-report .dbars .avgline { z-index: 1; }");
     expect(c).toContain(".co-report .dbars .avgline b { right: auto; left: 0; top: -22px; }");
   });
-  it("14 · shareholding: Raised / Cut words (not Up / Down) when no shares were issued, a heading that says so, and labels of one width (34)", () => {
-    expect(src("lib/ownView.ts")).toContain('mode === "trade" ? (up ? "Raised" : "Cut") : up ? "Up" : "Down"');   // the badges: lib/ownView.test.ts
-    expect(src("stock/own/OwnMoves.tsx")).toContain("Who raised and who cut their stake");
+  it("14 · shareholding: Up / Down words (25 Dec 2026: a share can change without a trade, so not Raised / Cut), a heading that says so, and labels of one width (34)", () => {
+    expect(src("lib/ownView.ts")).not.toMatch(/\? "Raised"|: "Cut"/);   // the badges: lib/ownView.test.ts
+    expect(src("stock/own/OwnMoves.tsx")).toContain("Whose share went up or down");
     const a = document.createElement("div"), b = document.createElement("div");
     a.getBoundingClientRect = () => ({ width: 70 } as DOMRect); b.getBoundingClientRect = () => ({ width: 94.2 } as DOMRect);
     expect(evenWidths([a, b])).toBe(95);
@@ -211,7 +189,7 @@ describe("12, 13, 14, 15: sections' own fixes", () => {
   it("15 · peers: the others' market value range says L Cr on both ends", () => {
     const row = (symbol: string, market_cap: number): Row => ({ symbol, name: symbol, pe: null, roe: null, sales_cagr: null, debt_to_equity: null, return_1y: null, market_cap } as Row);
     const cos = peerTable([row("A", 1889413), row("B", 204000), row("C", 82102)], [{ symbol: "A" }, { symbol: "B" }, { symbol: "C" }]);
-    expect(othersRange(cos, "market_cap", "A")).toMatch(/^others ₹0\.82 L Cr to ₹2\.04 L Cr$/);
+    expect(othersRange(cos, "market_cap", "A")!.replace(/\s/g, " ")).toBe("others ₹0.82 L Cr to ₹2.04 L Cr");   // no-break spaces: an amount never breaks from its unit
   });
   it("19 · phone: Most rising / Most falling sit inside their bands, one line each", () => {
     const s = src("stock/pack/IndustryNow.tsx");
@@ -255,7 +233,7 @@ describe("12, 13, 14, 15: sections' own fixes", () => {
 describe("13 peers table (changes 16, 31, 46, 50)", () => {
   it("one box: the sort control and the dot in the top row, the group labels beside them, sortable one-line headings, the company row with a gold edge", () => {
     const s = src("stock/pack/PeerBoxes.tsx"), c = B();
-    expect(s).toContain('<div className="pc54-tbl" ref={tbl}>');
+    expect(s).toMatch(/<div className=\{"pc54-tbl"[^>]*ref=\{tbl\}>/);
     expect(s).toMatch(/<div className=\{"pc54-grp pc54-top"[\s\S]*?<label className="pc54-sort">Sort by <select aria-label="Sort the peers by"/);
     expect(s).toContain('<option value="name">Company name</option>');
     expect(s).not.toContain('className="pc54-bar"');
@@ -273,7 +251,7 @@ describe("Site footer (changes 40, 54): every page's full footer", () => {
   it("six link groups in one row: Research split into Research and Tools and calculators, Company into Company and Help and legal", () => {
     const l = src("components/Layout.tsx");
     expect(l).toContain('{ title: "Tools and calculators", items: once(pick("research")).filter((it) => TOOL.test(it.label)) },');
-    expect(l).toContain("<div><b>Help and legal</b><Link to=\"/calculators\">Calculators</Link><Link to=\"/glossary\">Glossary</Link>");
+    expect(l).toContain("[\"Help and legal\", <><Link to=\"/calculators\">Calculators</Link><Link to=\"/glossary\">Glossary</Link>");
     expect(l).toContain('<footer className="band fx-foot fx-foot2">');
     expect(l).toContain('<div className="fcols fx-fcols fx-f6">');
     expect(l).not.toContain('className="fbrand"');

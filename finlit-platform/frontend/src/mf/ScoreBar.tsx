@@ -29,9 +29,9 @@ const pct = (v: string) => `${v}%`;
 const score = (s: string) => { const v = cleanNum(s); return v === "" ? "" : String(Math.min(100, Math.max(0, Number(v)))); };
 const planN = (n: Record<string, number> | undefined, plan: string) => (!n ? 0 : plan === "all" ? Object.values(n).reduce((a, b) => a + b, 0) : n[plan] ?? 0);
 
-export function ScoreBar({ q, set, setQ, facets, total, onReset }: {
+export function ScoreBar({ q, set, setQ, facets, total, onReset, list }: {
   q: SQuery; set: (p: Partial<SQuery>) => void; /** replaces the whole query (a preset, a removed preset pill) */ setQ: (n: SQuery) => void;
-  facets?: Facets; /** funds the list matches (null while loading) */ total: number | null; onReset: () => void;
+  facets?: Facets; /** funds the list matches (null while loading) */ total: number | null; onReset: () => void; list?: Parameters<typeof FilterBar>[0]["list"];
 }) {
   const [catQ, setCatQ] = useState("");
   const view = activeView(q);
@@ -108,5 +108,5 @@ export function ScoreBar({ q, set, setQ, facets, total, onReset }: {
   if (q.full) pills.push({ key: "full", label: "Full data only", onRemove: () => set({ full: false }) });
 
   const count = total == null ? null : <><b>{total.toLocaleString("en-IN")}</b> fund{total === 1 ? "" : "s"} match</>;
-  return <FilterBar id="fund-score" quick={quick} search={search} row={row} more={more} moreOn={moreOn} pills={pills} count={count} onReset={onReset} canReset={pills.length > 0} />;
+  return <FilterBar id="fund-score" quick={quick} search={search} row={row} more={more} moreOn={moreOn} pills={pills} count={count} onReset={onReset} canReset={pills.length > 0} list={list} />;
 }

@@ -229,17 +229,6 @@
 /* point 11: the tab bar sticks only inside the calculator (tabs, strip and panels), not over the disclaimer or the questions; a smaller gap under the page */
 .eps .eps-calc { display: grid; grid-template-columns: minmax(0, 1fr); gap: inherit; min-width: 0; }
 .wrap.dcf.eps { padding-bottom: 8px; }
-/* point 11: on this page the side menu stays in view down to the questions: the layout's disclaimer and questions sit outside the shell, so the shell's
-   two columns move up to <main> here (the menu spans the page, the disclaimer and the questions) and the menu's own sticky box keeps it on screen */
-@media (min-width: 861px) {
-  main:has(> .shell.is-side .wrap.eps) { display: grid; grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1528px) minmax(0, 1fr); align-items: start; }
-  main:has(> .shell.is-side .wrap.eps):has(.nv-side.is-all) { grid-template-columns: minmax(0, 1fr) 320px minmax(0, 1320px) minmax(0, 1fr); }
-  main:has(> .shell.is-side .wrap.eps) > * { grid-column: 1 / -1; min-width: 0; }
-  main:has(> .shell.is-side .wrap.eps) > .shell { display: contents; }
-  main:has(> .shell.is-side .wrap.eps) > .shell .nv-panel:not(.is-float) { grid-column: 2; grid-row: span 3; }
-  main:has(> .shell.is-side .wrap.eps) > .shell > .shell-main, main:has(> .shell.is-side .wrap.eps) > :is(.pgd593, .pfq) { grid-column: 3; padding-left: 0; margin-left: 0; margin-right: 0; }   /* auto side margins would shrink a grid item to its content */
-}
-
 /* point 10: in this page's explanations the formula box uses the full width */
 :root:has(.wrap.eps) .pop .fx { display: block; width: 100%; max-width: none; box-sizing: border-box; grid-column: 1 / -1; }
 

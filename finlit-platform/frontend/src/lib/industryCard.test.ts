@@ -15,22 +15,22 @@ describe("the 3-point rule (never shown on the page)", () => {
   });
   it("Reliance: both about as fast; the comparison words are the bold part", () => {
     const p = leadParts("Reliance", "Petroleum Products", 28.6, 40.6, 29.8, 37.8);
-    expect(text(p)).toBe("Reliance grew about as fast as the typical Petroleum Products company.");
+    expect(text(p)).toBe("Reliance grew about as fast as the typical company in Petroleum Products.");
     expect(bold(p)).toEqual(["about as fast as"]);
     expect(text(p)).not.toMatch(/3 (percentage )?points|within/);
   });
   it("TD Power Systems: faster than", () => {
-    expect(text(leadParts("TD Power Systems", "Electrical Equipment", 85.9, 105.6, 24.2, 10.9))).toBe("TD Power Systems grew faster than the typical Electrical Equipment company.");
+    expect(text(leadParts("TD Power Systems", "Electrical Equipment", 85.9, 105.6, 24.2, 10.9))).toBe("TD Power Systems grew faster than the typical company in Electrical Equipment.");
   });
   it("names each one when sales and profit differ", () => {
     const p = leadParts("Acme", "Cement", 20, 2, 10, 9);
-    expect(text(p)).toBe("Acme's sales grew faster than and its profit slower than the typical Cement company.");
+    expect(text(p)).toBe("Acme's sales grew faster than and its profit slower than the typical company in Cement.");
     expect(bold(p)).toEqual(["faster than", "slower than"]);
   });
   it("the key-points line keeps the numbers", () => {
-    expect(keyLine("Petroleum Products", 28.6, 40.6, 29.8, 37.8)).toBe("Sales and profit grew about as fast as the typical Petroleum Products company (+29.8% and +37.8%).");
-    expect(keyLine("Cement", 20, 2, 10, 9)).toBe("Sales grew faster than and profit slower than the typical Cement company (+10.0% and +9.0%).");
-    expect(keyLine("Cement", 5, 1, 10, -3.5)).toBe("Sales grew slower than and profit faster than the typical Cement company (+10.0% and \u22123.5%).");
+    expect(keyLine("Petroleum Products", 28.6, 40.6, 29.8, 37.8)).toBe("Sales and profit grew about as fast as the typical company in Petroleum Products (+29.8% and +37.8%).");
+    expect(keyLine("Cement", 20, 2, 10, 9)).toBe("Sales grew faster than and profit slower than the typical company in Cement (+10.0% and +9.0%).");
+    expect(keyLine("Cement", 5, 1, 10, -3.5)).toBe("Sales grew slower than and profit faster than the typical company in Cement (+10.0% and \u22123.5%).");
   });
 });
 

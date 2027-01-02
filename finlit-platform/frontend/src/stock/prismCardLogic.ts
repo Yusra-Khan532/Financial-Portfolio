@@ -14,10 +14,10 @@ export type CardPart = { key: string; name: string; color: string; value: number
 
 /** One line per part, in words that match what the model actually measures (lib/prism.ts PART_TEXT says the same at more length). */
 export const PART_LINE: Record<string, string> = {
-  fundamental: "Sales and profit growth, steadiness and margins",
+  fundamental: "Sales and profit growth, and margins",
   valuation: "Share price against earnings and its own history",
-  quality: "Borrowing, interest cover, returns, cash backing",
-  risk: "Price swings, largest fall, trading activity, pledged shares",
+  quality: "Borrowing, interest cover and returns",
+  risk: "Largest fall, trading activity, pledged shares",
   technical: "Price trend and momentum signals",
 };
 
@@ -54,9 +54,9 @@ export function arcPath(cx: number, cy: number, r: number, a0: number, a1: numbe
 
 /* ------------------------------------------------------------------ the heading texts */
 const COUNT_WORD = ["no", "one", "two", "three", "four", "five", "six"];
-/** "Higher is better (a higher Risk score means lower risk)." The Risk clause appears only when a Risk part is drawn. */
+/** "Higher is better (a higher Safety index means lower risk)." The Risk clause appears only when a Risk part is drawn. */
 export function basedOn(_n: number, hasRisk: boolean): string {
-  return `Higher is better${hasRisk ? " (a higher Risk score means lower risk)" : ""}.`;
+  return `Higher is better${hasRisk ? " (a higher Safety index means lower risk)" : ""}.`;
 }
 /** "Evaluates business and financial strength using key metrics across four areas." */
 export const fundSubtitle = (n: number): string => `Evaluates business and financial strength using key metrics across ${COUNT_WORD[n] ?? n} areas.`;
@@ -77,7 +77,7 @@ export const horizonCaption = (h: Pick<TechHorizon, "horizon">): string | null =
 export function signalsLine(h: Pick<TechHorizon, "availableCount" | "requiredCount"> & { youngListing?: boolean }): string | null {
   if (h.requiredCount <= 0) return null;
   // task #247: a young listing is scored on every row as the indicator reads it; the count is of the rows with a full reading
-  return h.youngListing ? `${h.availableCount} of ${h.requiredCount} signals complete · Young listing` : signalCount(h);
+  return h.youngListing ? `${signalCount(h)} · Young listing` : signalCount(h);
 }
 /** What a screen reader hears for one horizon panel. */
 export function horizonLabel(title: string, h: TechHorizon): string {

@@ -56,6 +56,22 @@
   :is(#content.nf752) .mid .fx.fx > .fc:nth-child(6) { grid-area: pdf; justify-content: flex-end !important; }
 }
 
+/* task #660 (27 Dec 2026, L): with the site's "All pages" menu open beside the page (300 px), a 1366 px window leaves about 1,000 px, and a headline had 54.
+   The reader moves below the list there, as the pack has it in a window of that width (1280 px and below) */
+@media (min-width:861px) and (max-width:1500px) {
+  .nv-shell:has(> .nv-all:not(.is-float), > * .nv-all:not(.is-float)) :is(#content.nf752) .ws2 { flex-wrap: wrap; }
+  .nv-shell:has(> .nv-all:not(.is-float), > * .nv-all:not(.is-float)) :is(#content.nf752) .mid { flex: 1 1 100%; }
+  .nv-shell:has(> .nv-all:not(.is-float), > * .nv-all:not(.is-float)) :is(#content.nf752) .rpane { flex: 1 1 100%; position: static; max-height: none; }
+}
+/* and no Tone column while none of the filings shown has a reading yet (new filings are read every few hours): its width goes to the headline.
+   A phone keeps its card, where the dash costs nothing */
+@media (min-width:721px) {
+  :is(#content.nf752) .mid.notone :is(.colh > span:first-child, .fx > .fc:first-child) { display: none; }
+  :is(#content.nf752) .mid.notone.notone .colh, :is(#content.nf752) .mid.notone.notone .fx.fx { grid-template-columns: 134px minmax(0,1fr) 88px 44px 66px !important; }
+  :is(#content.nf752) .mid.notone .fx > .fc.co1 { border-left: 0; padding-left: 0 !important; }
+  :is(#content.nf752) .mid.notone .colh > span:nth-child(2) { border-left: 0; padding-left: 0 !important; }
+}
+
 /* Live check of 2 Jan 2027: some of the pack's own small-screen rules lose to later rules of the same pack stylesheet (which is kept as it is), so
    the page missed 02 §2 and §11 there. They are put back here, each with the pack's value:
    below 1280 px the reader sits under the feed at full length (no box of its own to scroll: the pack's max-height none); at 720 px and below the

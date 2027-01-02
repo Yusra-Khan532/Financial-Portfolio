@@ -187,7 +187,7 @@ function WholeRecord({ rec, whole, name, top, mode, setMode }: { rec: TrackRec; 
     </>);
 }
 
-const FUND_SHORT: [keyof RecMember, string][] = [["prism_fundamental", "Growth"], ["prism_valuation", "Valuation"], ["prism_quality", "Quality"], ["prism_risk", "Risk"]];
+const FUND_SHORT: [keyof RecMember, string][] = [["prism_fundamental", "Growth"], ["prism_valuation", "Valuation"], ["prism_quality", "Quality"], ["prism_risk", "Safety index"]];
 
 function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
   const mv = movesOf(rec.changes).get(m.symbol);
@@ -205,7 +205,7 @@ function OneCompany({ m, rec }: { m: RecMember; rec: TrackRec }) {
       </div>
       <div className="p1-kpis">
         <div className="p1-kpi"><small>Since it joined</small><b className={tone(m.since_added_pct)}>{pct(m.since_added_pct)}</b><span>since {dd(m.added_on)} · NIFTY 500 {m.bench_since_added_pct == null ? "not in yet" : pct(m.bench_since_added_pct)}</span></div>
-        <div className="p1-kpi"><small>FinLit Prism today</small><b>{typeof m.prism_final === "number" ? `${score1(m.prism_final)} ${prismWord1(m.prism_final)}` : "Not rated"}</b><span>{parts.length ? parts.join(" · ") : "No Prism parts saved with today's list"}</span></div>
+        <div className="p1-kpi"><small>Prism Fundamental today</small><b>{typeof m.prism_final === "number" ? `${score1(m.prism_final)} ${prismWord1(m.prism_final)}` : "Not rated"}</b><span>{parts.length ? parts.join(" · ") : "No Prism parts saved with today's list"}</span></div>
         <div className="p1-kpi"><small>Trend today</small><b>{st ?? "—"}</b><span>{st ? `short term${lt ? ` · long term ${lt.toLowerCase()}` : ""}` : "not saved with today's list"}</span></div>
         <div className="p1-kpi"><small>Times on and off</small><b>{mv ? `${mv.in} in · ${mv.out} out` : "Never left"}</b><span>since {dd(rec.first)}</span></div>
       </div>

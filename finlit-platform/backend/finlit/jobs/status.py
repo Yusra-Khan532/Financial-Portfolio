@@ -400,8 +400,11 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         log.warning("results reader progress not read", exc_info=True)
         out["resultsReader"] = {"at": None, "note": "the results reader's last run could not be read"}
     covered = out["storedCoverage"]["ok"] is not False
-    out["healthy"] = bool(alive and db_ok and not overdue and not cred and out["canary"].get("ok") is not False and out["data"].get("dataFresh") is not False
-                          and covered)
+    # Task #660 S3 (1 Jan 2027): the jobs on their own. "healthy" also asks for fresh data, and two sets wait for a person (files uploaded by hand), so the
+    # one uptime check on it stayed red and a job that really failed sent no new mail. Gatus now asks jobsHealthy and dataFresh in two checks.
+    out["jobsHealthy"] = bool(alive and db_ok and not overdue and not cred and out["canary"].get("ok") is not False and covered)
+    out["dataFresh"] = out["data"].get("dataFresh") is not False
+    out["healthy"] = out["jobsHealthy"] and out["dataFresh"]
     out["healthNote"] = ("healthy" if out["healthy"] else "; ".join(x for x in (
         None if alive else "supervisor not reporting", None if db_ok else "database unreadable", f"overdue: {', '.join(overdue)}" if overdue else None,
         "credentials refused" if cred else None, "canary mismatch" if out["canary"].get("ok") is False else None,

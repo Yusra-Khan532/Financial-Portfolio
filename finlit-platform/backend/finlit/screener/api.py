@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import Dict, List, Literal, Optional
+from typing import Dict, List, Literal, Optional, Tuple
 
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field, field_validator, model_validator
@@ -12,6 +12,7 @@ from ..auth.entitlements import part_of
 from ..auth.routes import NO_STORE, fail, read_limit
 from ..auth.service import current
 from .. import p2a_flags
+from ..dhan import EQUITY_SERIES
 from .catalog import BY_KEY, CAPS, CATALOG, GROUP_LABEL, GROUPS, GROUP_TIER, HIDDEN, INDEX_LISTS, P2_CHECK_KEYS, P2_CHECKS, P2_CHECKS_GROUP, P2_COMPARE_KEYS, SCALE, VARIANTS, allowed, family, offered, ratioable
 from .data import get_table, nse_levels
 from .ready import BY_ID as READY_BY_ID, READY, public as ready_public, shown_to
@@ -23,10 +24,10 @@ BASIC_ROWS = 25
 READ_VISITOR, READ_MEMBER = 90, 180
 # The table opens with company, market cap and price only; the website adds a column for each filter the visitor adds (and takes it away with the filter).
 DEFAULT_COLUMNS = ["market_cap", "price"]
-# The Stock screener opens with the company name and the market cap only (task #145, 14 Nov 2026: "only name of company and market cap should be visible";
-# it had opened with nine standard columns, task #64 file 04). Every other column is added from the Columns menu, or appears with a rule the visitor sets.
-# Task #141: Gold also opens with the two Prism technical views, Short-term technical and Long-term technical, beside the market cap.
-STANDARD_COLUMNS = ["market_cap"]
+# Task #660 (27 Dec 2026, B7): the Stock screener opens with the price, its change today, the market cap, P/E, return on equity and the 1-year return, all on
+# the Free plan (from 14 Nov to then it opened with the market cap only, task #145). Every other column is added from the Columns menu, or appears with a rule.
+# Task #141: Gold also opens with the two Prism technical views, Short-term technical and Long-term technical, after them.
+STANDARD_COLUMNS = ["price", "ret_1d", "market_cap", "pe", "roe", "ret_1y"]
 GOLD_TECHNICAL_COLUMNS = ["prism_st_score", "prism_lt_score"]
 PRISM_BANDS = ("strong", "healthy", "average", "weak", "poor")
 # FinLit Prism's words; "mixed" and "watch" (the retired FinLit IQ's) are still read so an older saved screen is not refused as malformed, and match nothing on Prism
@@ -41,7 +42,7 @@ def is_gold(plan: str) -> bool:
 
 
 def standard_columns(plan: str) -> List[str]:
-    """The columns the table opens with: the market cap for every plan, and for Gold the two technical views after it."""
+    """The columns the table opens with: the six everyday figures for every plan, and for Gold the two technical views after it."""
     cols = list(STANDARD_COLUMNS) + (GOLD_TECHNICAL_COLUMNS if is_gold(plan) else [])
     return [k for k in cols if allowed(plan, BY_KEY[k].tier)]
 
@@ -326,6 +327,53 @@ async def dates(request: Request):
                                             "pricesAt": r["traded"].isoformat() if r and r["traded"] else None})
     return Response(content=__import__("json").dumps(_dates["body"], separators=(",", ":")), media_type="application/json",
                     headers={"Cache-Control": "public, max-age=300"})
+
+
+# Task #660 (G4, the owner's approval of 29 Dec 2026): the title cards of the Stock screener, "Listed companies, A to Z" and FinLit Prism show how many
+# companies are listed, on the main board and on the SME platforms, and how many have a Prism score. Counts only, no company and no score; over the screener's
+# own table, so they agree with the page's list. A company's board comes from its series in the exchange's instrument file: NSE's SM, ST and SZ and BSE's M, MT
+# and MS groups are the SME platforms. When the file has no BSE company in an SME group (or is not loaded), the boards are not known: null, never a guess.
+SME_NSE = ("SM", "ST", "SZ")
+SME_BSE = ("M", "MT", "MS")
+BOARD_SQL = """SELECT c.symbol,
+                      (SELECT array_agg(n.series) FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '') AS nse,
+                      (SELECT array_agg(b.series) FROM dhan_instruments b WHERE b.exch = 'BSE' AND b.security_id = c.bse_code AND c.bse_code <> '') AS bse
+               FROM companies c WHERE c.symbol = ANY($1::text[])"""
+HEADLINE_TTL = 3600.0
+_headline: Dict[str, object] = {"at": 0.0, "body": None}
+
+
+def boards(rows) -> Tuple[Optional[int], Optional[int]]:
+    """(main board, SME) from each company's series; an NSE share series decides, else the BSE group; a company with neither is in no count."""
+    main = sme = 0
+    bse_sme = False
+    for r in rows:
+        nse = [x for x in (r["nse"] or []) if x in EQUITY_SERIES]
+        bse = [x for x in (r["bse"] or []) if x]
+        bse_sme = bse_sme or any(x in SME_BSE for x in bse)
+        if nse:
+            small = all(x in SME_NSE for x in nse)
+        elif bse:
+            small = any(x in SME_BSE for x in bse)
+        else:
+            continue
+        sme, main = sme + small, main + (not small)
+    return (main, sme) if bse_sme else (None, None)
+
+
+@router.get("/headline")
+async def headline(request: Request):
+    """{listed, main, sme, prismFull, prismProvisional, prismAsOf} for the title cards; main and sme are null when the boards are not known. Kept an hour."""
+    if _headline["body"] is None or time.time() - float(_headline["at"]) > HEADLINE_TTL:   # type: ignore[arg-type]
+        t = await _table(request)
+        store, here = request.app.state.store, set(t.symbols)
+        async with store.pool.acquire() as conn:
+            main, sme = boards(await conn.fetch(BOARD_SQL, list(t.symbols)))
+            newest = await conn.fetchval("SELECT (max(generated_at) AT TIME ZONE 'Asia/Kolkata')::date FROM prism_reports")
+        got = [r["status"] for r in await store.prism_coverage() if r["symbol"] in here]
+        _headline.update(at=time.time(), body={"listed": t.n, "main": main, "sme": sme, "prismFull": got.count("RATED"), "prismProvisional": got.count("PROVISIONAL"),
+                                               "prismAsOf": newest.isoformat() if newest else None})
+    return Response(content=__import__("json").dumps(_headline["body"], separators=(",", ":")), media_type="application/json", headers={"Cache-Control": "public, max-age=300"})
 
 
 @router.get("/ready")

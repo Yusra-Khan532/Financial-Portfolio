@@ -17,7 +17,7 @@ export type PlanName = "basic" | "silver" | "gold";
 export const modelFor = (plan: PlanName, admin = false): Model | null => (plan === "gold" || admin ? "prism" : plan === "silver" ? "finlit" : null);
 
 export const MODEL_BANNER: Record<Model, string> = {
-  prism: "Scores on this page use FinLit Prism, our advanced model: four financial-health parts (Growth & Profitability, Valuation, Quality, Risk) and two technical views (short and long term). Higher is better for the four parts; a high Risk score means lower risk.",
+  prism: "Scores on this page use FinLit Prism, our advanced model: four financial-health parts (Growth & Profitability, Valuation, Quality, Safety index) and two technical views (short and long term). Higher is better for the four parts; a high Safety index means lower risk.",
   finlit: "FinLit Prism, FinLit's only company score, comes with Gold: on this plan your shares are listed without a score. See plans.",
 };
 
@@ -157,7 +157,7 @@ const shareCols: Col[] = [
 ];
 /** The Prism score column, for a plan with Prism; none otherwise (task #283). */
 const scoreCol = (model: Model): Col[] => (model === "prism" ? [{
-  id: "score", label: "Prism score", num: true, hint: "FinLit Prism, 0 to 100",
+  id: "score", label: "Prism Fundamental", num: true, hint: "Prism Fundamental, 0 to 100",
   sort: (h) => scoreOf(h, model).value, csv: (h) => scoreOf(h, model).value,
 }] : []);
 const priceCols: Col[] = [

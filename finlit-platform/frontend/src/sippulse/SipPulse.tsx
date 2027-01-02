@@ -11,6 +11,8 @@ import { apiGet, type ApiError } from "../lib/api";
 import { DEMO } from "../lib/demo";
 import { useDocTitle } from "../lib/title";
 import { mountSipPulse, type SipPulseData } from "./engine.js";
+import { sipFigures } from "../lib/headFigures";
+import "../styles/fold660.css";
 import "./sippulse.css";
 import "../styles/mfaudit624b.css";   // task #624 (MF-35): the loading box
 
@@ -34,7 +36,7 @@ export function SipPulsePage() {
   const d = q.data;
   return (
     <>
-      <PageHeader wrap plan="free" title="SIP Pulse" art="chart" links={["/funds", "/funds/screener", "/etfs", "/sip-calculator"]} description={SIP_PULSE_LEAD} meta={SIP_PULSE_NOTE} />
+      <PageHeader wrap plan="free" title="SIP Pulse" art="chart" links={["/funds", "/funds/screener", "/etfs", "/sip-calculator"]} description={SIP_PULSE_LEAD} meta={SIP_PULSE_NOTE} figures={sipFigures(q)} />
       <div className="wrap">
         {q.isError && !d ? (
           <div className="state card" role="alert"><h2>SIP Pulse is unavailable right now</h2><p>The figures could not be fetched. Please try again in a moment.</p>

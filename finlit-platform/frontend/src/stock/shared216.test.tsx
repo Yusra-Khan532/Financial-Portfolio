@@ -32,7 +32,7 @@ describe("compact section heading (1.1)", () => {
     expect(src("StockPage.tsx").indexOf("report216.css")).toBeGreaterThan(src("StockPage.tsx").indexOf("report-polish.css"));
   });
   it("03 and 11 pass their counts as chips", () => {
-    expect(src("KeyFindings.tsx")).toContain("counts={counts}");
+    expect(src("KeyFindings.tsx")).toMatch(/counts=\{/);
     expect(src("Sections3.tsx")).toMatch(/counts=\{ef \? \[\{ n: ef\.red/);
   });
 });

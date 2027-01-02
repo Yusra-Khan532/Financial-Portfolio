@@ -25,7 +25,7 @@ describe("item 54: one score badge for FinLit Prism and the Mutual Fund Score", 
     const b = container.querySelector(".sbx")!;
     expect(b.textContent).toBe("58Average");
     expect(b.getAttribute("data-band")).toBe("mid");
-    expect(b.getAttribute("aria-label")).toBe("FinLit Prism 58 out of 100: Average");
+    expect(b.getAttribute("aria-label")).toBe("Prism Fundamental 58 out of 100: Average");
     expect(b.querySelector(".sbx-of")).toBeNull();                                   // "/100" only where there is room
     cleanup();
     expect(render(<PrismBadge score={57.9} label="AVERAGE" of100 />).container.textContent).toBe("58/100Average");
@@ -78,7 +78,7 @@ describe("item 52: signed out or on Free, the company report's first box is a lo
     const S = {} as never;
     for (const plan of ["basic", "silver"] as const) teaser(renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan={plan} seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>));
     const g = renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={{ kind: "report", final: 81.2, word: "Strong", status: "RATED", parts: {} } as never} /></MemoryRouter>);
-    expect(g).toContain('aria-label="FinLit Prism 81.2 out of 100: Strong"');   // task #660 (13-4): the company report's header shows one decimal, as its ring expect(g).not.toContain("See what it says");
+    expect(g).toContain('aria-label="Prism Fundamental 81.2 out of 100: Strong"');   // task #660 (13-4): the company report's header shows one decimal, as its ring expect(g).not.toContain("See what it says");
   });
   it("Compare the plans goes to /plans: no link anywhere goes to /pricing", () => {
     const hits = files(ROOT).filter((f) => /["'`]\/pricing\b/.test(readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l) && !/Navigate|path=/.test(l)).join("\n")));
@@ -98,30 +98,22 @@ describe("item 53: the locked advanced-screener sample table has fixed column wi
   });
 });
 
-// Task #555 (advanced-screener v6, A4/A8) names the Prism score column "Prism Fundamental"; the pack's own words for its Prism change column say how that
-// score moved. These two descriptions are the only place the phrase may appear.
-const PACK_555 = ["Prism Fundamental score moved in the last month", "Prism Fundamental score moved over the last month"];
-// task #753: the Sector Pulse and Sector Rotation packs of 17 Dec 2026, word for word (02 texts and the preview's Standout stocks note)
-const PACK_753 = ["its Prism Fundamental score and its technicals", "Prism Fundamental score: a price flag says nothing about the business"];
-// task #929: the portfolio pages' packs of 25 Dec 2026, word for word (02 texts: the part of each company and the peers' trend notes)
-const PACK_929 = ["a name is its Prism Fundamental score", "Listed abroad, so they have no Prism Fundamental score.", "listed abroad, so they have no Prism Fundamental score", "Companies listed abroad have no Prism Fundamental score.", "The number beside a name is its Prism Fundamental score"];
-// task #957: the My investments report's pack of 29 Dec 2026, word for word (02 texts; its decision 5: FinLit Prism is the whole, its number Prism Fundamental)
-const PACK_957 = ["The Prism Fundamental score of each share, its four parts and the price trends", "The Prism Fundamental score of each share, weighted by what you hold of it.", "The Prism Fundamental score reads each company’s", "by Prism Fundamental score", "One of the four parts of the Prism Fundamental score.", "Higher is steadier. Part of the Prism Fundamental score."];
+// 25 Dec 2026 (the founder: "where ever we are writing finlit prism - we should change it because it is the fundamental part of prism"): FinLit Prism is the
+// whole reading (the score and the two technical views); its 0 to 100 score is Prism Fundamental, on every page. This replaces task #542's item 55, which
+// called the number "the Prism score". "Prism scores" (several figures of FinLit Prism together, with a date or in a filter's name) stays.
 describe("item 55: one name per model", () => {
-  it("no visible string calls FinLit Prism a 'Fundamental rating', 'Prism rating', 'Prism Fundamental score' or 'Cumulative fundamental score'", () => {
+  it("no visible string calls the score by another name", () => {
     const hits: string[] = [];
     for (const f of files(ROOT)) {
       const src = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
-      for (const m of src.matchAll(/(["'`>])([^"'`<>\n]*(Prism rating|[Ff]undamental rating|Prism Fundamental score|Cumulative fundamental score)[^"'`<>\n]*)(?=["'`<])/g)) {
-        if ([...PACK_555, ...PACK_753, ...PACK_929, ...PACK_957].some((x) => m[2].includes(x))) continue;
-        hits.push(`${f.replace(ROOT, "")}: ${m[2].trim().slice(0, 80)}`);
-      }
+      for (const m of src.matchAll(/(["'`>])([^"'`<>\n]*(?:FinLit Prism score(?!s)|Prism score(?!s)|Prism rating|[Ff]undamental rating|Total Fundamental Score|Cumulative fundamental score|Prism Risk)[^"'`<>\n]*)(?=["'`<])/g)) hits.push(`${f.replace(ROOT, "")}: ${m[2].trim().slice(0, 80)}`);
     }
     expect(hits).toEqual([]);
   });
-  it("the company header's label is FinLit Prism; the number is the Prism score", () => {
-    expect(code("stock/Hero.tsx")).toContain('<span className="hx-k">FinLit Prism<OwnModelMark /></span>');
-    expect(code("lib/scoreMoves.ts")).toContain('final: "Prism score"');
+  it("the company header, the score's history and its column all say Prism Fundamental", () => {
+    expect(code("stock/Hero.tsx")).toContain('<span className="hx-k">Prism Fundamental<OwnModelMark /></span>');
+    expect(code("lib/scoreMoves.ts")).toContain('final: "Prism Fundamental"');
+    expect(code("pages/AdvancedScoreScreener.tsx")).toContain('k="prism_final" label="Prism Fundamental"');
   });
   it("the fund screener is the Mutual Fund Score screener in its title and in the menu (task #544: Mutual funds, not Funds)", () => {
     expect(code("pages/FundScoreScreener.tsx")).toContain('title="Mutual Fund Score screener"');

@@ -77,7 +77,10 @@ export function WordPanel({ term, onClose, anchor }: { term: Term; onClose: () =
   }, [onClose]);
   // Desktop: a card under the header button, its right edge on the button's right edge. Followed on scroll and resize (the price tape scrolls away).
   useLayoutEffect(() => {
-    const place = () => { const r = anchor?.current?.getBoundingClientRect(); if (r && r.width > 0) setPos({ top: Math.round(r.bottom + 8), right: Math.max(16, Math.round(window.innerWidth - r.right)) }); };
+    // under the header bar (never over it), its right edge in line with the header's tray of small buttons
+    const place = () => { const b = anchor?.current, r = b?.getBoundingClientRect(); if (!b || !r || !(r.width > 0)) return;
+      const bar = b.closest("header")?.getBoundingClientRect(), tray = b.closest(".flh-tray")?.getBoundingClientRect();
+      setPos({ top: Math.round((bar?.bottom ?? r.bottom) + 8), right: Math.max(16, Math.round(window.innerWidth - (tray ?? r).right)) }); };
     place();
     addEventListener("resize", place); addEventListener("scroll", place, { passive: true });
     return () => { removeEventListener("resize", place); removeEventListener("scroll", place); };

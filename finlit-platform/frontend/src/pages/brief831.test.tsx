@@ -21,7 +21,7 @@ const BODY: BriefResp = {
       { kind: "trend", group: "held", symbol: "BRA", company: "Bra Ltd", title: "Operating margin below its own range",
         figure: "11.0% in the quarter to Sep 2026; the previous 8 quarters ran from 15.2% to 16.2%", source: "FinLit's quarterly results", link: "/stocks/BRA", date: null },
       { kind: "result", group: "held", symbol: "BRA", company: "Bra Ltd", title: "Financial Results: unaudited results", topic: "Results",
-        figure: "Revenue Rs 1,234 cr (+12.3% YoY) · net profit Rs 120 cr (-4.0% YoY), quarter to Sep 2026", source: "Exchange filing",
+        figure: "Revenue Rs 1,234 Cr (+12.3% YoY) · net profit Rs 120 Cr (-4.0% YoY), quarter to Sep 2026", source: "Exchange filing",
         link: "https://nsearchives.nseindia.com/corporate/BRA_0.pdf", date: "2026-12-17" },
       { kind: "policy", group: "economy", symbol: null, company: null, title: "India CPI inflation", figure: "3.1% (previous 2.9%)",
         source: "FinLit's economic calendar", link: "https://mospi.gov.in/", date: "2026-12-17" }] },
@@ -41,7 +41,7 @@ describe("the morning brief page", () => {
     open();
     const held = await screen.findByRole("region", { name: "Your holdings" });
     expect(within(held).getByText("Operating margin below its own range")).toBeTruthy();
-    expect(within(held).getByText(/Revenue Rs 1,234 cr \(\+12\.3% YoY\)/)).toBeTruthy();
+    expect(within(held).getByText(/Revenue Rs 1,234 Cr \(\+12\.3% YoY\)/)).toBeTruthy();
     const src = within(held).getByRole("link", { name: "Exchange filing" });
     expect(src.getAttribute("href")).toBe("https://nsearchives.nseindia.com/corporate/BRA_0.pdf");
     expect(src.getAttribute("rel")).toContain("noopener");

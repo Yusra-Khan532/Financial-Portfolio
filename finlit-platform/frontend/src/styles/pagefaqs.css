@@ -2,8 +2,6 @@
 /* The panel lines up with the page's content column: the same left and right edges as a .wrap (max 1260 with a 20px gutter, 14px on a phone), centred.
    On a page with the side menu the column starts after it (112px; 320px while All pages is open; none with the top bar), exactly like the page's own content. */
 .pfq { margin: 40px auto 64px; padding: 0; max-width: 1640px; box-sizing: border-box; }   /* clear space below: the panel never touches the footer */
-main:has(.shell.is-side) > .pfq { padding-left: 112px; }   /* task #499: the side menu (92px and its 20px margin), as the page column */
-main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px and its 20px margin); the top bar leaves none */
 .pfq-in { width: min(1220px, calc(100% - 40px)); margin: 0 auto; box-sizing: border-box; padding: 26px 28px 20px; border: 1.5px solid var(--frame); border-radius: var(--r-card); background: var(--s1);
   box-shadow: inset 0 3px 0 var(--gold), var(--lift); }   /* clearer boundary: a thin gold top edge and a soft lift */
 .pfq-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
@@ -57,6 +55,10 @@ main:has(.nv-side.is-all) > .pfq { padding-left: 320px; }   /* All pages (300px 
    Task #607: at every width, not only on a phone. The dashboard folds its questions on a computer too, and there the inner box kept its frame: inset
    from the card at the sides but not at the bottom, so its bottom line sat on the card's (a box in a box). One box now: the card is the frame. */
 .pfq-fold.pfq-card .pfq-in { width: auto; margin: 4px 0 0; padding: 0 0 16px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+/* Task #660 (F10): the folded card keeps the page column's edges where the panel stands on its own under the page (it ran from edge to edge on a phone):
+   the same widths as .pfq-in above. Inside a page's own column (.wrap, the dashboard) it already has them. */
+main > .pfq > .pfq-card { width: min(1220px, calc(100% - 40px)); margin-inline: auto; box-sizing: border-box; }
+@media (max-width: 760px) { main > .pfq > .pfq-card { width: calc(100% - 28px); } }
 @media (max-width: 720px) {
   .pfq { margin-top: 28px; margin-bottom: 24px; }
   .pfq-in { padding: 20px 16px 16px; border-radius: var(--r-card); }

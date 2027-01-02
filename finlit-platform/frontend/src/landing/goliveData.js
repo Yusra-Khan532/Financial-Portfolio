@@ -6,6 +6,7 @@
 // (COMBINED below), which the landing page's table shows as its sixth column. The pack's rule: the better of the two one-area plans, plus five tools
 // from Gold (All my investments, the full Dashboard, 3 watchlists, Discussion forums, FinLit AI 60 questions a month): 27 of 40 tools (29 of 42 since task #527 added two free calculators, 30 of 43 since task #528 added the free News sentiments row, 31 of 44 since task #550 added the free SIP Pulse row, 32 of 45 since task #553 added the free News Journal row). The founder is
 // to confirm these values before go-live.
+import { COMPANIES_TEXT } from "../lib/companyCount.js";
 export const AREAS = [
  {
   "id": "discover",
@@ -16,7 +17,7 @@ export const AREAS = [
     "ss",
     "Stock screener",
     "Gold",
-    "Cut 5,800+ companies down to the few that fit your rules.",
+    `Cut ${COMPANIES_TEXT} companies down to the few that fit your rules.`,
     [
      "200+ filters in 16 groups: valuation, growth, quarterly results, ownership and red flags",
      "Ready-made screens to start from",
@@ -55,7 +56,7 @@ export const AREAS = [
     "Gold",
     "Rank the whole market by FinLit Prism, such as the top 10 large caps, or open a momentum screener, in one click.",
     [
-     "Prism score with Growth & Profitability, Valuation, Quality and Risk",
+     "Prism Fundamental score with Growth & Profitability, Valuation, Quality and Safety index",
      "Short-term and long-term technical views beside each company",
      "*Ready-made screens: highest-rated by size, momentum, themes and chart patterns"
     ],
@@ -65,8 +66,8 @@ export const AREAS = [
     true,
     [
      [
-      "Prism score",
-      "Growth · Valuation · Quality · Risk",
+      "Prism Fundamental",
+      "Growth · Valuation · Quality · Safety index",
       "layers"
      ],
      [
@@ -358,7 +359,7 @@ export const AREAS = [
     "Gold",
     "A statistical model: a fundamental score on 4 pillars and a technical score on 2, kept apart, with an AI summary of the whole report.",
     [
-     "Growth & Profitability, Valuation, Quality and Risk, each with its readings",
+     "Growth & Profitability, Valuation, Quality and Safety index, each with its readings",
      "Short-term and long-term technical views, kept apart from the score",
      "Every factor with its value, its reading and what is missing",
      "An AI summary of the whole report in a few lines"
@@ -370,7 +371,7 @@ export const AREAS = [
     [
      [
       "Fundamental",
-      "4 pillars: Growth · Valuation · Quality · Risk",
+      "4 pillars: Growth · Valuation · Quality · Safety index",
       "layers"
      ],
      [
@@ -928,7 +929,7 @@ export const AREAS = [
     "Gold",
     "Your shares scored by FinLit Prism, with diversification and risk analytics.",
     [
-     "Prism score for every stock you hold",
+     "Prism Fundamental score for every stock you hold",
      "Diversification across sectors, share by share",
      "Risk exposure and concentration"
     ],
@@ -1736,8 +1737,8 @@ export const PLANS = {
    "rows": [
     {
      "n": "Stock screener",
-     "line": "Cut 5,800+ companies down to the few that fit your rules.",
-     "k": "5,800+ companies · Your custom rules",
+     "line": `Cut ${COMPANIES_TEXT} companies down to the few that fit your rules.`,
+     "k": `${COMPANIES_TEXT} companies · Your custom rules`,
      "added": null,
      "usp": false,
      "v": [

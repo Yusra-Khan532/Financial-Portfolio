@@ -8,6 +8,7 @@ import type { Ratio } from "../../lib/query";
 import { InfoButton } from "../../components/InfoButton";
 import { useInfoPop } from "../../components/Info";
 import "../../styles/p2-compare.css";
+import { NewTag as DatedTag, tagShows } from "../../components/NewTag";
 
 type Kind = "cr" | "pct" | "inr" | "xpe" | "xde" | "f" | "m" | "z";
 /** The two menus: [group title, [key, the name written into the line]]. Every name is one the query language reads (tests/test_p2_compare.py). */
@@ -54,7 +55,7 @@ export const timesOk = (k: string) => k.trim() === "" || (/^\d*\.?\d+$/.test(k.t
 export const lineOf = (a: string, op: string, k: string, b: string) => `${a} ${op} ${times(k)}${b}`;
 
 export function NewTag() {
-  return <span className="p2-root" data-p2="compare-new"><span className="p2-new">New</span></span>;
+  return tagShows("compareFigures") ? <span className="p2-root" data-p2="compare-new"><DatedTag of="compareFigures" className="p2-new" /></span> : null;
 }
 
 export function CompareFigures({ ratios, onAdd, onExample }: { ratios: Ratio[]; onAdd: (line: string) => void; onExample: (query: string) => void }) {
@@ -78,7 +79,7 @@ export function CompareFigures({ ratios, onAdd, onExample }: { ratios: Ratio[]; 
   return (
     <div className="p2-root" data-p2="compare">
       <div className="p2-cmp" id="p2-cmp" role="group" aria-labelledby={`${uid}-t`}>
-        <div className="p2-cmph"><b id={`${uid}-t`} className="p2-cmpt">Compare two figures</b><span className="p2-new">New</span><CompareInfo />
+        <div className="p2-cmph"><b id={`${uid}-t`} className="p2-cmpt">Compare two figures</b><DatedTag of="compareFigures" className="p2-new" /><CompareInfo />
           <span className="p2-cmps">Builds a line such as ROCE &gt; ROE. Both figures must be the same kind: two percentages, two amounts, two prices.</span></div>
         <div className="p2-cmpr">
           <select className="p2-sel p2m-a" aria-label="First figure" value={a} onChange={(e) => setA(e.target.value)}>{options}</select>

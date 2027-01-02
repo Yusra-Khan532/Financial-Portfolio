@@ -40,13 +40,13 @@ describe("words and captions", () => {
   });
   it("describes every part of the model, and the headline counts", () => {
     for (const [k] of PRISM_PARTS) expect(PART_LINE[k]).toBeTruthy();
-    expect(fundSubtitle(4)).toContain("four areas"); expect(basedOn(4, true)).toContain("higher Risk score means lower risk"); expect(basedOn(1, false)).toBe("Higher is better.");
+    expect(fundSubtitle(4)).toContain("four areas"); expect(basedOn(4, true)).toContain("higher Safety index means lower risk"); expect(basedOn(1, false)).toBe("Higher is better.");
     for (const [, name, color] of PRISM_PARTS) { expect(name).toBeTruthy(); expect(color).toMatch(/^--p-/); }       // no weight travels with the parts
   });
   it("uses the horizons and signal counts of the report, never invented ones", () => {
     expect(horizonCaption(H({}))).toBe("5–20 sessions"); expect(horizonCaption(H({ horizon: null }))).toBeNull();
-    expect(signalsLine(H({}))).toBe("All 14 signals available");   // task #660 part X (14-3) expect(signalsLine(H({ requiredCount: 0 }))).toBeNull();
-    expect(horizonLabel("Technical long term", H({ score: -57, rating: "Sell", horizon: "6–18 months" }))).toBe("Technical long term (6–18 months): −57 on a scale from minus 100 to plus 100, strong downtrend. All 14 signals available.");
+    expect(signalsLine(H({}))).toBe("All signals available");   // task #660 part X (14-3) expect(signalsLine(H({ requiredCount: 0 }))).toBeNull();
+    expect(horizonLabel("Technical long term", H({ score: -57, rating: "Sell", horizon: "6–18 months" }))).toBe("Technical long term (6–18 months): −57 on a scale from minus 100 to plus 100, strong downtrend. All signals available.");
     expect(horizonLabel("Technical short term", H({ score: null }))).toContain("not available");
   });
   it("writes the alignment sentence from the two bands", () => {
@@ -58,7 +58,7 @@ describe("words and captions", () => {
 
 describe("task #247: a young listing and a short history", () => {
   it("the card's chip says a young listing's rows are counted when complete, and is unchanged otherwise", () => {
-    expect(signalsLine(H({ availableCount: 11, requiredCount: 14, youngListing: true }))).toBe("11 of 14 signals complete · Young listing");
-    expect(signalsLine(H({ availableCount: 9, requiredCount: 14 }))).toBe("9 of 14 signals available");
+    expect(signalsLine(H({ availableCount: 11, requiredCount: 14, youngListing: true }))).toBe("Some signals missing · Young listing");
+    expect(signalsLine(H({ availableCount: 9, requiredCount: 14 }))).toBe("Some signals missing");
   });
 });

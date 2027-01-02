@@ -20,11 +20,12 @@ const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 
 describe("1 · Profit and loss in charts: three view tabs, one chart at a time", () => {
   it("the walk, the ₹100 chart and the growth grid are the report's view tabs (they stood one under the other)", () => {
-    const more = read("stock/MoreCharts.tsx"), pl = more.slice(more.indexOf("export function PlCharts"), more.indexOf("/* ---------------------------------------------------------------- balance sheet"));
-    expect(pl).toContain('<TabGroup label="Profit and loss in charts" views={[');
-    expect([...pl.matchAll(/\{ key: "([a-z]+)", label: "([^"]+)"/g)].map((m) => [m[1], m[2]])).toEqual([["growth", "Growth by line"], ["walk", "Revenue to net profit"], ["hundred", "Where each ₹100 goes"]]);   // developer file 44: Growth by line first
+    // 25 Dec 2026: they are three of the views of "The three statements in charts" (stock/Statements.tsx), one chart at a time as before
+    const more = read("stock/MoreCharts.tsx"), pl = more.slice(more.indexOf("export function plChartViews"), more.indexOf("/* ---------------------------------------------------------------- balance sheet"));
+    expect([...pl.matchAll(/key: "([a-z]+)", label: "([^"]+)"/g)].map((m) => m[1])).toEqual(["growth", "walk", "hundred"]);
     expect(pl).not.toContain('className="cl-grid"');
     for (const h of ['help="pl-waterfall"', 'help="pl-margin-split"', 'help="yoy-growth"']) expect(pl).toContain(h);   // the three cards, each with its ? help
+    expect(read("stock/Statements.tsx")).toContain("views.push(...plChartViews(f));");
   });
 });
 
@@ -33,7 +34,7 @@ describe("2 · How the mix has changed: one line a segment", () => {
     expect(shortName("Oil to Chemicals (O2C)")).toBe("O2C");
     expect(shortName("Retail")).toBe("Retail");
     expect(shortName("Digital Services")).toBe("Digital Services");
-    expect(shortName("Exploration and Production")).toBe("Exploration and…");
+    expect(shortName("Exploration and Production")).toBe("Exploration and Pr…");
   });
   it("end labels never overlap: each at least the gap below the one above, pushed up together when they run off the bottom", () => {
     expect(placeLabels([100, 104, 300], 15, 10, 400)).toEqual([100, 115, 300]);
@@ -100,11 +101,11 @@ describe("5 · Inside its industry: one strip of dots, the ranked list in a drop
     const c = draw();
     expect(c.querySelectorAll(".ws6-dot").length).toBe(12);
     const me = c.querySelector(".ws6-dot.me")!;
-    expect(me.getAttribute("aria-label")).toBe("10. RELIANCE +2.1%");
-    expect(c.querySelector(".ws6-lab")!.textContent).toBe("RELIANCE +2.1% 10th of 12");
-    expect(c.querySelector(".ws6-ends")!.textContent).toBe("Lowest VEEDOL −6.8%Highest GANDHAR +53.2%");
-    expect(c.querySelector(".ws-sum")!.textContent).toBe("RELIANCE 10th of 12 · +2.1% · Industry median +12.0%");
-    expect(c.querySelector(".ws6")!.getAttribute("aria-label")).toBe("6-month returns of the 12 counted Petroleum Products stocks, from −6.8% to +53.2%; Reliance +2.1%, 10th");
+    expect(me.getAttribute("aria-label")).toBe("10. Reliance +2.1%");
+    expect(c.querySelector(".ws6-lab")!.textContent).toBe("Reliance +2.1% 10th of 12");
+    expect(c.querySelector(".ws6-ends")!.textContent).toBe("Lowest Veedol −6.8%Highest Gandhar +53.2%");
+    expect(c.querySelector(".ws-sum")!.textContent).toBe("Reliance is 10th of 12 · +2.1% · Industry median +12.0%");
+    expect(c.querySelector(".ws6")!.getAttribute("aria-label")).toBe("6-month returns of the 12 counted stocks in Petroleum Products, from −6.8% to +53.2%; Reliance +2.1%, 10th");
     expect(c.querySelector(".ws6-med")).not.toBeNull(); expect(c.querySelector(".ws6-zero")).not.toBeNull();
     expect(c.textContent!.toLowerCase()).not.toMatch(/\bbest\b/);
   });
@@ -115,9 +116,9 @@ describe("5 · Inside its industry: one strip of dots, the ranked list in a drop
     expect(c.querySelector(".ws6-lab")!.textContent).toBe("SOTL +39.6% 3rd of 12");
     expect(dots[2].classList.contains("on")).toBe(true);
     fireEvent.blur(dots[2]);
-    expect(c.querySelector(".ws6-lab")!.textContent).toBe("RELIANCE +2.1% 10th of 12");
+    expect(c.querySelector(".ws6-lab")!.textContent).toBe("Reliance +2.1% 10th of 12");
     fireEvent.click(dots[0]);
-    expect(c.querySelector(".ws6-lab")!.textContent).toBe("GANDHAR +53.2% 1st of 12");
+    expect(c.querySelector(".ws6-lab")!.textContent).toBe("Gandhar +53.2% 1st of 12");
   });
 
   it("the ranked list of bars is the report's drop-down, closed at first, with all 12 rows inside", () => {

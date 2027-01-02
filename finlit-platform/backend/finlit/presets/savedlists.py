@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from .history import reason_now
+
 
 @dataclass
 class SavedLists:
@@ -167,5 +169,5 @@ async def reasons_for(store, preset_id: str, chips: str) -> Dict[Tuple[str, str]
     """The nightly run's own words for why a company left, keyed by (symbol, day it left)."""
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT symbol, left_on, left_reason FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND left_on IS NOT NULL", preset_id, chips)
-    return {(r["symbol"], r["left_on"].isoformat()): r["left_reason"] for r in rows if r["left_reason"]}
+    return {(r["symbol"], r["left_on"].isoformat()): reason_now(r["left_reason"]) for r in rows if r["left_reason"]}
 

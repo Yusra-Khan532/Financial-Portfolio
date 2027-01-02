@@ -371,10 +371,10 @@ describe("the table (file 04 §5)", () => {
     expect(table().querySelector("thead tr.ssw-band")).toBeNull();   // before: a band row "Company | Market cap" over the same names
     expect(table().querySelectorAll("thead tr")).toHaveLength(1);
   });
-  it("task #631 S1: the band row shows only when it adds something (a band over 2+ columns, the technical scale, rules, custom ratios)", () => {
+  it("task #631 S1: the band row shows only when it adds something (the technical scale, rules, custom ratios)", () => {
     expect(bandRowShows(bandsOf(["market_cap"]), 0, 0)).toBe(false);
     expect(bandRowShows(bandsOf(["market_cap", "prism_final"]), 0, 0)).toBe(false);   // one column a band: the band names repeat the columns
-    expect(bandRowShows(bandsOf(["market_cap", "pe", "pb"]), 0, 0)).toBe(true);      // "2 columns"
+    expect(bandRowShows(bandsOf(["market_cap", "pe", "pb"]), 0, 0)).toBe(false);     // "2 columns" said nothing (task #660, B7)
     expect(bandRowShows(bandsOf(["market_cap", "prism_st_score"]), 0, 0)).toBe(true); // "1 technical pillar −100 to +100": the scale
     expect(bandRowShows(bandsOf(["market_cap"]), 1, 0)).toBe(true);                   // "Your rules"
     expect(bandRowShows(bandsOf(["market_cap"]), 0, 1)).toBe(true);                   // "Custom ratios"
@@ -399,10 +399,10 @@ describe("the table (file 04 §5)", () => {
     const g = catalog(false, "gold");
     st.cat = { ...g, bandModel: "prism", standardColumns: ["market_cap", "prism_final", "prism_st_score", "prism_lt_score"],
       bands: ["strong", "healthy", "average", "weak", "poor"].map((k) => ({ key: k, label: k[0].toUpperCase() + k.slice(1), locked: false, n: 5 })),
-      groups: [...g.groups.filter((x) => x.id !== "model"), { id: "prism", label: "FinLit Prism", tier: "gold", metrics: [M("prism_final", "Fundamental Prism score", { unit: "pts", better: "higher", tier: "gold" }), M("prism_st_score", "Short-term technical", { unit: "pts", better: "higher", tier: "gold" }), M("prism_lt_score", "Long-term technical", { unit: "pts", better: "higher", tier: "gold" })] }] };
+      groups: [...g.groups.filter((x) => x.id !== "model"), { id: "prism", label: "FinLit Prism", tier: "gold", metrics: [M("prism_final", "Prism Fundamental", { unit: "pts", better: "higher", tier: "gold" }), M("prism_st_score", "Short-term technical", { unit: "pts", better: "higher", tier: "gold" }), M("prism_lt_score", "Long-term technical", { unit: "pts", better: "higher", tier: "gold" })] }] };
     mount(); await ready();
-    await waitFor(() => expect(heads()).toContain("Fundamental Prism score"));
-    expect(heads().slice(-3)).toEqual(["Fundamental Prism score", "Short-term technical", "Long-term technical"]);   // task #141
+    await waitFor(() => expect(heads()).toContain("Prism Fundamental"));
+    expect(heads().slice(-3)).toEqual(["Prism Fundamental", "Short-term technical", "Long-term technical"]);   // task #141
     const cell = table().querySelector("tbody td.ssw-iq")!;
     expect(cell.querySelector(".ssw-sc.healthy")!.textContent).toBe("12"); expect(cell.textContent).toMatch(/Healthy/);   // the Prism word, from the row's pband
     const tech = Array.from(table().querySelectorAll("tbody tr:first-child td.ssw-iq")).slice(1);   // task #141: the two technical views follow the Prism score, each a signed pill with its word
@@ -415,14 +415,14 @@ describe("the table (file 04 §5)", () => {
     expect(st.bodies[st.bodies.length - 1].columns).toContain("prism_final");
   });
 
-  it("Gold opens with the market cap and the two technical views; Fundamental Prism score is one click away in the Columns menu (tasks #145, #141)", async () => {
+  it("Gold opens with the market cap and the two technical views; Prism Fundamental is one click away in the Columns menu (tasks #145, #141)", async () => {
     const g = catalog(false, "gold");
     st.cat = { ...g, bandModel: "prism", standardColumns: ["market_cap", "prism_st_score", "prism_lt_score"],
-      groups: [...g.groups.filter((x) => x.id !== "model"), { id: "prism", label: "FinLit Prism", tier: "gold", metrics: [M("prism_final", "Fundamental Prism score", { unit: "pts", better: "higher", tier: "gold" }), M("prism_st_score", "Short-term technical", { unit: "pts", better: "higher", tier: "gold" }), M("prism_lt_score", "Long-term technical", { unit: "pts", better: "higher", tier: "gold" })] }] };
+      groups: [...g.groups.filter((x) => x.id !== "model"), { id: "prism", label: "FinLit Prism", tier: "gold", metrics: [M("prism_final", "Prism Fundamental", { unit: "pts", better: "higher", tier: "gold" }), M("prism_st_score", "Short-term technical", { unit: "pts", better: "higher", tier: "gold" }), M("prism_lt_score", "Long-term technical", { unit: "pts", better: "higher", tier: "gold" })] }] };
     mount(); await ready();
     await waitFor(() => expect(heads()).toEqual(["Company", "Market cap", "Short-term technical", "Long-term technical"]));
     fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
-    expect(within(document.querySelector(".pl-colmenu") as HTMLElement).getByRole("checkbox", { name: /^Fundamental Prism score$/ })).toBeTruthy();
+    expect(within(document.querySelector(".pl-colmenu") as HTMLElement).getByRole("checkbox", { name: /^Prism Fundamental$/ })).toBeTruthy();
   });
 
   // Task #143 (14 Nov 2026): "remove this section from stock screnner" (the FinLit Prism rating chips: Strong, Healthy, Average, Weak, Poor). The founder: both plans,
@@ -441,24 +441,24 @@ describe("the table (file 04 §5)", () => {
     }
   });
 
-  it("task #144: Gold's Prism total is 'Fundamental Prism score'; once added, 'Added · Edit' takes you to its card, whose boxes keep 0 to 100", async () => {
+  it("task #144: Gold's Prism total is 'Prism Fundamental'; once added, 'Added · Edit' takes you to its card, whose boxes keep 0 to 100", async () => {
     const g = catalog(false, "gold");
     st.cat = { ...g, bandModel: "prism", standardColumns: [...STD, "prism_final"],
       bands: ["strong", "healthy", "average", "weak", "poor"].map((k) => ({ key: k, label: k[0].toUpperCase() + k.slice(1), locked: false, n: 5 })),
       groups: [...g.groups.filter((x) => x.id !== "model"), { id: "prism", label: "FinLit Prism", tier: "gold", metrics: [
-        M("prism_final", "Fundamental Prism score", { unit: "pts", better: "higher", tier: "gold", scale: [0, 100] }),
+        M("prism_final", "Prism Fundamental", { unit: "pts", better: "higher", tier: "gold", scale: [0, 100] }),
         M("prism_st_score", "Prism short-term view", { unit: "pts", better: "higher", tier: "gold", scale: [-100, 100] })] }] };
     mount(); await ready();
-    await addRule("Fundamental Prism score");
+    await addRule("Prism Fundamental");
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Add a rule" })).toBeNull());
     fireEvent.click(screen.getByRole("button", { name: "+ Add a rule" }));             // open the list again: the filter is there, marked as added, and it can be pressed
     const dlg = await screen.findByRole("dialog", { name: "Add a rule" });
     fireEvent.change(within(dlg).getByRole("searchbox", { name: "Find a filter" }), { target: { value: "Prism Fundamental" } });
-    const added = within(dlg).getByRole("button", { name: "Fundamental Prism score is added: go to its rule" });
+    const added = within(dlg).getByRole("button", { name: "Prism Fundamental is added: go to its rule" });
     expect(added.textContent).toBe("Added · Edit");
     fireEvent.click(added);
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Add a rule" })).toBeNull());   // the list closes
-    const from = screen.getByRole("spinbutton", { name: "Fundamental Prism score from" }), to = screen.getByRole("spinbutton", { name: "Fundamental Prism score to" });
+    const from = screen.getByRole("spinbutton", { name: "Prism Fundamental from" }), to = screen.getByRole("spinbutton", { name: "Prism Fundamental to" });
     await waitFor(() => expect(document.activeElement).toBe(from));                    // the cursor is in its From box, ready to type
     expect(from.getAttribute("min")).toBe("0"); expect(from.getAttribute("max")).toBe("100");
     expect(from.closest("[data-rule]")!.querySelector(".ssr-scale")!.textContent).toBe("0 to 100");
@@ -1100,5 +1100,42 @@ describe("task #500: an (i) in the Save screen box says what Save screen does (t
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i);
     expect(rules).toMatch(/\.ssw-savebx > \.btn \{ padding-right: 40px; \}/);
     expect(rules).toMatch(/\.ssw-savebx > \.info \{ position: absolute; top: 50%; right: 12px; transform: translateY\(-50%\); \}/);
+  });
+});
+
+describe("task #660 (F1): on a phone the first company comes on the first screen", () => {
+  const phone = () => { window.matchMedia = ((q: string) => ({ matches: /max-width: (720|1000)px/.test(q), media: q, addEventListener() {}, removeEventListener() {} })) as never; };
+  const bar = () => screen.getByRole("group", { name: "Filter, sort and columns" });
+  const sheet = () => document.getElementById("ssw-rules") as HTMLElement;
+  it("shows the name, the price and the day's change of each company, and a tap opens its report", async () => {
+    phone(); mount();
+    const a = await screen.findByRole("link", { name: /^Alpha/ });
+    expect(a.getAttribute("href")).toBe("/stocks/AAA");
+    expect(a.textContent).toContain("₹12.00"); expect(a.textContent).toContain("▲ +1.50%"); expect(a.textContent).toContain("Market cap");
+    expect(screen.getByRole("link", { name: /^Beta/ }).textContent).toContain("▼ −0.40%");
+    expect(table()).toBeNull();
+    expect(last().columns).toEqual(expect.arrayContaining(["price", "ret_1d"]));
+  });
+  it("opens one sheet from Filters, Sort and Columns, whose button says how many companies are left", async () => {
+    phone(); mount(); await screen.findByRole("link", { name: /^Alpha/ });
+    expect(sheet().className).not.toContain(" open");
+    fireEvent.click(within(bar()).getByRole("button", { name: "Sort" }));
+    expect(sheet().className).toContain(" open");
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Day's change" }));
+    await waitFor(() => expect(last().sort).toEqual({ key: "ret_1d", dir: "desc" }));
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Columns" }));
+    expect(within(sheet()).getByRole("checkbox", { name: "Share price" })).toBeTruthy();
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Filters" }));
+    expect(within(sheet()).getByRole("searchbox", { name: "Search the results by name or symbol" })).toBeTruthy();
+    fireEvent.click(within(sheet()).getByRole("button", { name: "Show 2 companies" }));
+    expect(sheet().className).not.toContain(" open");
+    fireEvent.click(within(bar()).getByRole("button", { name: "Filters" })); fireEvent.keyDown(document, { key: "Escape" });
+    expect(sheet().className).not.toContain(" open");
+  });
+  it("keeps Save, the messages, the accounting checks and the other screeners, under the list", async () => {
+    phone(); mount(); await screen.findByRole("link", { name: /^Alpha/ });
+    const list = screen.getByRole("list", { name: "Companies" });
+    for (const el of [screen.getByRole("button", { name: "Save screen" }), screen.getByRole("button", { name: /Tell me when a company joins/ }), screen.getByRole("navigation", { name: "Screeners" })])
+      expect(list.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

@@ -115,7 +115,7 @@ describe("4 · Table headers stay in view while the table scrolls past", () => {
 describe("6 · 05: the forecast stands out; the four figures are one compact strip, and their trend lines draw", () => {
   it("the forecast band and the strip", () => {
     const s = read("stock/Sections.tsx");
-    expect(s).toContain('<div className="fin-top"><ForecastCard f={f} />');
+    expect(s).not.toContain("<ForecastCard");   // 25 Dec 2026: the forecast is a section of its own
     expect(s).toContain('<div className="fstrip" role="list" aria-label="Key figures, latest year">');
     expect(css47()).toMatch(/\.fin-top \.fcst \{[^}]*border-left: 5px solid var\(--gold\)/);
   });
@@ -128,7 +128,7 @@ describe("6 · 05: the forecast stands out; the four figures are one compact str
 
 describe("7 · No Balance sheet in charts", () => {
   it("the statements' charts are for profit and loss, the quarter and cash flow only", () => {
-    expect(read("stock/Sections.tsx")).toContain('{kind !== "bs" && <div className="rp-more">');
+    expect(read("stock/Sections.tsx")).toContain("<StatementCharts f={f} quarterly={q} />");   // 25 Dec 2026: one set of charts under the three statements
     expect(read("stock/MoreCharts.tsx")).not.toContain("export function BsCharts");
   });
 });
@@ -163,7 +163,7 @@ describe("10 · 13 Peers and 14 Industry repeat nothing; no Risk tab", () => {
   it("14 is the industry only: no tabs, no peer or risk reading, the summary without the peers' rank", () => {
     const w = read("stock/pack/WhereStands.tsx");
     expect(w).toContain('<SectionHead id="sector" no="Industry"');
-    expect(w).not.toMatch(/role="tab"|RiskTab|PeersTab|HeadToHead|Prism Risk <b/);
+    expect(w).not.toMatch(/role="tab"|RiskTab|PeersTab|HeadToHead|Safety index <b/);
     expect(w).toContain("headline(short1, ind, key ? WORD[key] : null, sec, rot, null)");
     expect(read("lib/sectionNav.ts")).toContain('["sector", "Industry", "activity",');
   });

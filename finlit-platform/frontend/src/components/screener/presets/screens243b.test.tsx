@@ -59,10 +59,10 @@ describe("P3: List as on", () => {
 describe("P4: filters", () => {
   const D = { facets: { sizes: { Large: 40, Mid: 60, Small: 45 }, sectors: [["Banks", 20], ["IT", 12]], strong: 49, strongOnly: 20, anyRating: 145, new: 9, ahead: 70, nse: 140, bse: 5 } } as unknown as PresetDetail;
   function F() { const [b, setB] = useState<BarFilter>(NO_BAR); return <MemoryRouter><FilterMenus d={D} f={{ bar: b, set: setB }} onAddRule={() => {}} /><FilterChips f={{ bar: b, set: setB }} /></MemoryRouter>; }
-  it("Market cap ▾ · Sector ▾ · Prism rating ▾ · More filters ▾, each option with its count; ticking keeps it open and the label says what is on", () => {
+  it("Market cap ▾ · Sector ▾ · Prism Fundamental rating ▾ · More filters ▾, each option with its count; ticking keeps it open and the label says what is on", () => {
     render(<F />);
     // task #258 (SPEC §2): an Advanced screen's row is Market cap · Macro sector · Sector · Industry · Prism score · More filters
-    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Market cap ▾", "Macro sector ▾", "Sector ▾", "Industry ▾", "Prism score ▾", "More filters ▾"]);
+    expect(screen.getAllByRole("button").map((b) => b.textContent)).toEqual(["Market cap ▾", "Macro sector ▾", "Sector ▾", "Industry ▾", "Prism scores ▾", "More filters ▾"]);
     fireEvent.click(screen.getByRole("button", { name: /Market cap/ }));
     expect(screen.getAllByRole("checkbox").map((c) => c.closest("label")!.textContent)).toEqual(["Large capAbove ₹75,000 Cr40", "Mid cap₹25,000–75,000 Cr60", "Small cap₹10,000–25,000 Cr45"]);   // task #659 (N13): each size with its ₹ range
     fireEvent.click(screen.getByRole("checkbox", { name: /Small cap/ }));

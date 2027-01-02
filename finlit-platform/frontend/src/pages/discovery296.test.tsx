@@ -97,7 +97,7 @@ describe("#296: filters on the calls and results bucket pages", () => {
     expect(within(more).getByRole("radiogroup", { name: "Keywords named" })).toBeTruthy();
     expect(within(more).getByRole("radiogroup", { name: "Filed" })).toBeTruthy();
     expect([...(within(more).getByRole("combobox", { name: "Tone of its wording" }) as HTMLSelectElement).options].map((o) => o.textContent)).toEqual(["Any tone", "Positive (2)", "Mixed (1)"]);
-    for (const n of ["Long-term trend", "FinLit Prism", "Sector Rotation"]) expect(within(more).getByRole("combobox", { name: n })).toBeTruthy();
+    for (const n of ["Long-term trend", "Prism Fundamental", "Sector Rotation"]) expect(within(more).getByRole("combobox", { name: n })).toBeTruthy();
     esc();
     expect(screen.queryByRole("button", { name: /^Stage/ })).toBeNull();
     expect(ddBtn(/^Best match/)).toBeTruthy();                                             // Sort, as a dropdown

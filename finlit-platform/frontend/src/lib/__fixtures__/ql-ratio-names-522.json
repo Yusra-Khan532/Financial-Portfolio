@@ -2251,13 +2251,15 @@
  },
  {
   "id": "prism_final",
-  "label": "Fundamental Prism score",
+  "label": "Prism Fundamental",
   "names": [
-   "Fundamental Prism score",
-   "Prism score",
+   "Prism Fundamental",
    "prism",
+   "prism score",
    "finlit prism",
-   "prism rating"
+   "prism rating",
+   "prism fundamental score",
+   "fundamental prism score"
   ]
  },
  {
@@ -2286,9 +2288,11 @@
  },
  {
   "id": "prism_risk",
-  "label": "Prism Risk",
+  "label": "Safety index",
   "names": [
-   "Prism Risk"
+   "Safety index",
+   "prism risk",
+   "prism safety index"
   ]
  },
  {
