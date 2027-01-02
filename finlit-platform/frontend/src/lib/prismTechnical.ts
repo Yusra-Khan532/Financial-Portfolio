@@ -16,9 +16,16 @@ import { MINUS } from "./format";
 // Named imports, so the bundle carries only these keys: the file's `how` table (each signal's reading rule) stays on the server.
 import { alignment, bandTips, bandWords, bands, forbidden, phrases, ratingAlias, ratings, verdictAlias, verdicts, words } from "./technicalWording.json";
 import { capFirst } from "./dots";
+import type { Lean } from "./prismPublic";
 const WORDING = { alignment, bandTips, bandWords, bands, forbidden, phrases, ratingAlias, ratings, verdictAlias, verdicts, words };
 
 /** What the technical view is, in plain words. Shown wherever it appears, next to the general Prism line. */
+/** 25 Dec 2026: the calculation's notes in the reader's words (no supplier names, no line that says nothing to a reader). */
+export function techNotes(notes: string[]): string[] {
+  return notes.filter((n) => !/^Nifty [\w ]+ history uses \w+\.$/.test(n)).map((n) => (/^Daily candles use one/.test(n)
+    ? "Daily prices come from one price source, which adjusts them for splits and bonus issues. FinLit has not checked that adjustment against a second source."
+    : /^Scores use the latest completed daily session/.test(n) ? "The technical view uses the last completed trading day; the weekly signals use the last completed week." : n));
+}
 export const TECH_NOTE = "Describes recent price and trend behaviour from past prices. It does not predict prices and is not a recommendation.";
 
 /* ------------------------------------------------------------------ types */
@@ -54,6 +61,8 @@ export type TechHorizon = {
   /** The weights in use (96 short term, 92 long term with the sector row off); null when the report has no weights. */
   divisor: number | null;
   factors: TechFactor[];
+  /** What the signals that are counted but not listed say together (lib/prismPublic.ts); null when there are none. */
+  unlisted?: Lean | null;
 };
 export type TechObservations = {
   stage: 1 | 2 | 3 | 4 | null; freshStage2: boolean | null; slope150Pct: number | null;
@@ -101,10 +110,12 @@ function parseHorizon(v: unknown): TechHorizon {
   const factors = (Array.isArray(h.factors) ? h.factors : []).map(parseFactor).filter((f): f is TechFactor => f != null);
   return {
     score, rating: str(h.rating), status: score != null && h.status !== "incomplete" ? "ready" : "incomplete", horizon: str(h.horizon),
-    availableCount: count(h.availableCount), requiredCount: count(h.requiredCount), stageCapped: h.stageCapped === true && score != null,
+    /* 25 Dec 2026: the server says only whether every signal could be worked out (signalsComplete), not how many there are; an older answer has the counts */
+    ...(typeof h.signalsComplete === "boolean" ? { availableCount: h.signalsComplete ? 1 : 0, requiredCount: 1 } : { availableCount: count(h.availableCount), requiredCount: count(h.requiredCount) }), stageCapped: h.stageCapped === true && score != null,
     provisional: h.provisional === true && score != null, provisionalNote: h.provisional === true && score != null ? str(h.provisionalNote) : null,
     youngListing: h.youngListing === true && score != null, historyNote: score == null ? str(h.historyNote) : null,
     uncappedScore: score != null && h.stageCapped === true ? num(h.uncappedScore) : null, divisor: (num(h.divisor) ?? 0) > 0 ? num(h.divisor) : null, factors,
+    unlisted: h.unlisted === "up" || h.unlisted === "down" || h.unlisted === "mixed" ? h.unlisted : null,
   };
 }
 
@@ -233,10 +244,16 @@ const PHRASES: [RegExp, string][] = (WORDING.phrases as [string, string][]).map(
 const WORDS = WORDING.words as Record<string, string>;
 const matchCase = (from: string, to: string) => (from[0] && from[0] === from[0].toUpperCase() && from[0] !== from[0].toLowerCase() ? to[0].toUpperCase() + to.slice(1) : to);
 
+/** 25 Dec 2026: a young listing's note in plain words. (Its signals are put into plain sentences in lib/prismPublic.ts.) */
+const SHORTHAND: [RegExp, string][] = [
+  [/^(Young listing: this company has )(\d+) sessions of daily prices, from ([^.]+)\..*$/s, "Young listing: this company has only $2 trading days of prices, from $3. Signals that need a longer record read what they can for now, so this view is provisional and the screeners do not use it."],
+];
+const plainSignal = (t: string) => SHORTHAND.reduce((s, [re, to]) => s.replace(re, to), t).replace(/(^|[\s(])-(?=\d)/g, "$1−");
+
 /** Model-provided text (factor labels, observations, notes) as it may be shown: advice words are replaced by descriptive ones. Idempotent. */
 export function safeText(text: string | null | undefined): string {
   if (!text) return "";
-  let out = text;
+  let out = plainSignal(text);
   for (const [re, to] of PHRASES) out = out.replace(re, (m) => matchCase(m, to));
   out = out.replace(new RegExp(FORBIDDEN.source, "gi"), (m) => { const to = WORDS[m.toLowerCase()]; return to ? matchCase(m, to) : "—"; });
   return out;
@@ -262,7 +279,7 @@ export function fmtScore(score: number | null | undefined): string {
 export const scalePos = (score: number | null): number => (score == null ? 50 : (Math.max(-100, Math.min(100, score)) + 100) / 2);
 
 export type FactorGroup = "supporting" | "adverse" | "neutral" | "unavailable";
-export const FACTOR_GROUP_WORD: Record<FactorGroup | "all", string> = { all: "All signals", supporting: "Supporting", adverse: "Adverse", neutral: "Neutral", unavailable: "Unavailable" };
+export const FACTOR_GROUP_WORD: Record<FactorGroup | "all", string> = { all: "All listed", supporting: "Supporting", adverse: "Adverse", neutral: "Neutral", unavailable: "Unavailable" };
 /** A factor's group; null for a factor that is switched off (it is listed in a note, not among the signals). */
 export function factorGroup(f: TechFactor): FactorGroup | null {
   if (f.status === "disabled") return null;

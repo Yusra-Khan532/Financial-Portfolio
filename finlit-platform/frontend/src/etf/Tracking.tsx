@@ -1,6 +1,7 @@
 // One ETF page, task #134 (the team's 14 Nov redesign, folder 05): the "At a glance" row under the header (C-1), the section links (C-2), and
 // "How closely it follows the index" (C-3): tracking difference and tracking error over the last year, with their dates, and every ETF and Direct index
 // fund on the same index. Every figure comes from the API (finlit/etf_vs_index.py and finlit/etf.py); a blank is a dash with its reason.
+import { useFold } from "../components/listpage/Fold";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
 import { MINUS, nf } from "../lib/format";
@@ -33,6 +34,7 @@ export function Glance({ d, t, failed = false }: { d: EtfDetail; t: EtfTracking 
 
 /** C-3: how closely it follows its index, and the others on the same index. */
 export function TrackingSection({ d, t, loading }: { d: EtfDetail; t: EtfTracking | undefined; loading: boolean }) {
+  const fold = useFold(t?.peers?.length ?? 0, "on this index");   // task #660 (F3): 8 on a phone
   if (loading && !t) return <section className="card etf-sec" aria-label="How closely it follows the index"><div className="skeleton" style={{ height: 160 }} /></section>;
   if (!t) return null;
   if (!t.index) return (
@@ -65,7 +67,7 @@ export function TrackingSection({ d, t, loading }: { d: EtfDetail; t: EtfTrackin
       <div className="tw"><table className="etf-ret etf-peers">
         <caption className="sr-only">Every ETF and Direct index fund that follows the {t.index.label}, with expense ratio, traded value and price against NAV</caption>
         <thead><tr><th scope="col">ETF or fund</th><th scope="col" className="num">Expense ratio</th><th scope="col" className="num">Traded a day</th><th scope="col" className="num">Price vs NAV</th></tr></thead>
-        <tbody>{peers.map((p) => (
+        <tbody className={fold.cls || undefined}>{peers.map((p) => (
           <tr key={p.kind + p.id} className={p.self ? "is-self" : ""} aria-current={p.self ? "true" : undefined}>
             <th scope="row">{p.kind === "etf" && !p.self ? <Link to={`/etfs/${encodeURIComponent(p.id)}`}>{p.name}</Link> : p.name}
               <small className="faint">{p.kind === "etf" ? p.id : "Direct plan, index fund"}{p.self ? " · This ETF" : ""}</small></th>
@@ -74,6 +76,7 @@ export function TrackingSection({ d, t, loading }: { d: EtfDetail; t: EtfTrackin
             <td className="num">{p.premium != null ? <Tone v={p.premium}>{signed(p.premium)}</Tone> : <Blank why={p.premiumWhy ?? "Not available"} />}</td>
           </tr>))}</tbody>
       </table></div>
+      {fold.more}
       {(t.counts?.funds ?? 0) > 0 && (t.counts?.etfs ?? 0) > 0 && <Link className="etf-link" to={`/etfs/compare-index-funds?index=${encodeURIComponent(t.index.key)}&etf=${encodeURIComponent(d.symbol)}`}>Compare all {n} {t.index.label} ETFs and index funds →</Link>}
       <p className="faint etf-small">{t.source}</p>
     </section>);

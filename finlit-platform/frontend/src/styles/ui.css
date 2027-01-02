@@ -12,6 +12,9 @@
 .ui-btn--quiet { background: transparent; color: var(--text); padding: 0 10px; }
 .ui-btn--quiet:hover { background: var(--s2); }
 .ui-btn--prism { background: linear-gradient(180deg, var(--gold-2), var(--gold-deep)); color: var(--ui-on-prism); }   /* Prism actions only */
+/* 25 Dec 2026, the company report on the light theme: dark words on the darker half of the gold read at 3.6 to 1 only; the same gold and cream as Summarise */
+:root[data-theme="light"] .co-report .ui-btn--prism { background: var(--ui-cr-ink-gold); border-color: var(--ui-cr-ink-gold); color: var(--ui-nv-tip-fg); }
+:root[data-theme="light"] .co-report .ui-btn--prism:hover { background: var(--ui-rep-gold-press); }
 .ui-btn[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); border-color: var(--ui-on-bg); }   /* a button that is switched on, e.g. Watching */
 .ui-btn--sm { min-height: var(--ui-ctl-h-sm); padding: 0 14px; font-size: var(--fs-13); }
 .ui-btn[disabled], .ui-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }

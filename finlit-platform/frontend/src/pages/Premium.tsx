@@ -1,3 +1,4 @@
+import { PlanLock } from "../components/PlanLock";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { PageHeader, type PageHeaderProps } from "../components/PageHeader";
@@ -6,7 +7,6 @@ import type { PhLink } from "../lib/pageHeader";
 import { Icon } from "../lib/icons";
 import { prefetchMarkets, useGold } from "../lib/premium";
 import { useDocTitle } from "../lib/title";
-import { useUI } from "../lib/ui";
 import type { ReactNode } from "react";
 import { PRISM_NOTE, PRISM_PARTS } from "../stock/prismWords";
 import "../styles/prism-compare.css";
@@ -15,7 +15,7 @@ const CARDS = [
   { to: "/premium/markets", icon: "activity", title: "Market Events & Index Dashboard", text: "What is happening in the market this week, and how the indices and commodities are valued.",
     points: ["IPO and results calendars", "Announcements and call transcripts", "Index prices, valuation history and commodities"] },
   { to: "/premium/report", icon: "notes", title: "Premium Report", text: "A clean, printable research report for any company. Save it as a PDF to share.",
-    points: ["The FinLit Prism score and its four parts", "Key ratios, ownership and peers", "One page you can print or save"] },
+    points: ["The Prism Fundamental score and its four parts", "Key ratios, ownership and peers", "One page you can print or save"] },
 ];
 
 /** The number of tools in words, for the hub's one-line description. */
@@ -28,7 +28,7 @@ function PrismHubCard() {
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <span className="ic"><Icon name="layers" /></span>
         <h2>FinLit Prism</h2>
-        <p>An advanced financial-health rating of any listed company, in four parts, with a downloadable PDF. Each company is read against its own peer group (FinEdge's list of similar companies), so a bank, an insurer and a manufacturer are each judged on the measures that fit them.</p>
+        <p>An advanced financial-health rating of any listed company, in four parts, with a downloadable PDF. Each company is read against its own peer group (the data provider's list of similar companies), so a bank, an insurer and a manufacturer are each judged on the measures that fit them.</p>
         <ul>{["A score out of 100 and a plain label, from Strong to Poor", "Shows how much of the data was available, and says so when a rating is provisional", "The same report on screen and as a PDF"].map((p) => <li key={p}><Icon name="check" />{p}</li>)}</ul>
       </div>
       <div className="pm-pv" aria-hidden="true">
@@ -42,20 +42,16 @@ function PrismHubCard() {
 
 /** Locked view for people not on Gold: what the dashboard holds and one clear way to unlock it. */
 export function GoldLock({ title }: { title: string }) {
-  const { upgrade } = useUI();
   return (
     <div className="wrap" style={{ padding: "56px 0" }}>
-      <div className="pm-lock"><span className="tier gold"><Icon name="lock" />Gold plan</span><h2>{title}</h2>
-        <p>This dashboard is part of the Gold plan. Gold members get the full research tools, live market events and the complete financials of every company.</p>
-        <button className="btn primary" onClick={() => upgrade("gold", `${title} is part of Gold.`)}>Unlock with Gold <Icon name="arrow" /></button>
-        <p style={{ marginTop: 14 }}><Link to="/plans">Compare plans</Link></p></div>
+      <div className="pl-one"><PlanLock tier="gold" title={title} points={["The full research tools", "Live market events", "The complete financials of every company"]} /></div>
     </div>
   );
 }
 
 /** The heading of the Gold dashboards: the shared page header with the Gold badge. `children` is the description (inline content, not a paragraph); `meta`, a note under it (the disclaimer). */
-export function PremiumHead({ title, children, meta, art = "report", links, stats, learn, eyebrow, aside, className }: { title: string; children?: ReactNode; meta?: ReactNode; art?: PhArtKind; links?: PhLink[]; stats?: PageHeaderProps["stats"]; learn?: PageHeaderProps["learn"]; eyebrow?: string; aside?: ReactNode; className?: string }) {
-  return <PageHeader wrap plan="gold" title={title} description={children} meta={meta} art={art} links={links} stats={stats} learn={learn} eyebrow={eyebrow} aside={aside} className={className} />;
+export function PremiumHead({ title, children, meta, art = "report", links, stats, learn, eyebrow, aside, figures, className }: { figures?: PageHeaderProps["figures"]; title: string; children?: ReactNode; meta?: ReactNode; art?: PhArtKind; links?: PhLink[]; stats?: PageHeaderProps["stats"]; learn?: PageHeaderProps["learn"]; eyebrow?: string; aside?: ReactNode; className?: string }) {
+  return <PageHeader wrap plan="gold" title={title} description={children} meta={meta} art={art} links={links} stats={stats} learn={learn} eyebrow={eyebrow} aside={aside} figures={figures} className={className} />;
 }
 
 export function PremiumHub() {

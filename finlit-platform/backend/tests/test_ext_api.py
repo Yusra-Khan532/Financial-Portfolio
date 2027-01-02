@@ -91,7 +91,7 @@ async def test_a_gold_member_sees_finlit_prism_with_its_four_parts(app):  # noqa
     assert j["figures"] == {"pe": 26.4, "roe": 9.8, "debtToEquity": 0.41}           # the key figures stay
     p = j["prism"]
     assert p["rated"] is True and p["name"] == "FinLit Prism" and p["score"] == 78 and p["label"] == "Healthy" and p["provisional"] is False
-    assert [(x["label"], x["score"]) for x in p["parts"]] == [("Growth & Profitability", 84), ("Valuation", 61), ("Quality", 79), ("Risk", 72)]
+    assert [(x["label"], x["score"]) for x in p["parts"]] == [("Growth & Profitability", 84), ("Valuation", 61), ("Quality", 79), ("Safety index", 72)]
 
 
 async def test_an_admin_counts_as_gold_for_prism(app):  # noqa: F811

@@ -133,7 +133,7 @@ describe("plan and lenders", () => {
     const { container } = show();
     expect(screen.getByRole("heading", { name: /Revenue turning into cash/ })).toBeTruthy();
     expect(container.querySelector(".gate.is-locked")).toBeTruthy();
-    expect(screen.getByText("Unlock with Gold")).toBeTruthy();
+    expect(screen.getByText("Tell me when Gold opens")).toBeTruthy();
     expect(container.textContent).not.toMatch(/57\.9|6\.4|89\.0|102\.3|Customer collection risk|crore/);
     expect(container.querySelector(".rcx-big")).toBeNull();
     expect(st.enabled.every((e) => e === false)).toBe(true);

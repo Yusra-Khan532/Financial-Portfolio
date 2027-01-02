@@ -76,7 +76,7 @@ describe("What's inside (pack 03 §3)", () => {
   it("shows the largest Indian stocks, 5 then all 8, with who holds them and the plan's reading", () => {
     wrap(<InsideTab d={d} ins={ins} rk={rk} />);
     expect(document.querySelectorAll(".mfm-big tbody tr")).toHaveLength(5);
-    expect(screen.getAllByRole("columnheader").map((c) => c.textContent)).toContain("FinLit Prism");
+    expect(screen.getAllByRole("columnheader").map((c) => c.textContent)).toContain("Prism Fundamental");
     fireEvent.click(screen.getByRole("button", { name: "Show all 8 ▾" }));
     // task #390 (file 34, I7): the company's short name first, its share code under it
     expect([...document.querySelectorAll(".mfm-big tbody th a")].map((a) => a.textContent)).toEqual(["HDFC Bank", "ICICI Bank", "Reliance Industries", "Bharti Airtel", "Larsen & Toubro", "Infosys", "State Bank of India", "Axis Bank"]);

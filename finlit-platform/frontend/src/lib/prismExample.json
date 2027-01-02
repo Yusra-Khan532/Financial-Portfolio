@@ -1,0 +1,976 @@
+{
+ "id": "5f0c9e2a7b4d4c1e9a3f6b8d2c7e1a40",
+ "state": "ready",
+ "createdAt": "2026-10-25T09:12:04+00:00",
+ "completedAt": "2026-10-25T09:12:41+00:00",
+ "statementType": "consolidated",
+ "company": {
+  "symbol": "EXAMPLE",
+  "name": "Example Components",
+  "industry": "Auto Components",
+  "sector": "Automobile and Auto Components",
+  "description": "A fictional manufacturer used to illustrate FinLit Prism."
+ },
+ "rating": {
+  "final": 54.5,
+  "label": "AVERAGE",
+  "status": "RATED",
+  "confidence": 1,
+  "dataIntegrityStatus": "PASS",
+  "parts": {
+   "fundamental": 68.8,
+   "quality": 73.3,
+   "valuation": 16.5,
+   "risk": 73.7
+  },
+  "metrics": [
+   {
+    "part": "fundamental",
+    "metric": "SALES_GROWTH",
+    "label": "Sales growth (12 months)",
+    "value": 10.467980295566504,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {
+     "basis": "Trailing 4 quarters vs previous 4 quarters",
+     "note": null,
+     "current": 4485,
+     "previous": 4060
+    },
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "middle"
+   },
+   {
+    "part": "fundamental",
+    "metric": "PROFIT_GROWTH",
+    "label": "Profit growth (12 months)",
+    "value": 9.036144578313255,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {
+     "basis": "Trailing 4 quarters vs previous 4 quarters",
+     "note": null,
+     "current": 362,
+     "previous": 332
+    },
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "weak"
+   },
+   {
+    "part": "fundamental",
+    "metric": "SALES_CAGR",
+    "label": "Sales CAGR",
+    "value": 12.344129975193807,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {
+     "note": null,
+     "current": 4295,
+     "previous": 2400,
+     "years": 5
+    },
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "middle"
+   },
+   {
+    "part": "fundamental",
+    "metric": "PROFIT_CAGR",
+    "label": "Profit CAGR",
+    "value": 18.19441839782183,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {
+     "note": null,
+     "current": 346,
+     "previous": 150,
+     "years": 5
+    },
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "strong"
+   },
+   {
+    "part": "fundamental",
+    "metric": "MARGIN_CHANGE",
+    "label": "Operating margin change",
+    "value": -0.5235294440691762,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "pp",
+    "reading": "middle"
+   },
+   {
+    "part": "quality",
+    "metric": "DEBT_TO_EQUITY",
+    "label": "Debt / equity",
+    "value": 0.45,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "x",
+    "reading": "strong"
+   },
+   {
+    "part": "quality",
+    "metric": "INTEREST_COVER",
+    "label": "Interest cover",
+    "value": 7.266666666666667,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "x",
+    "reading": "strong"
+   },
+   {
+    "part": "quality",
+    "metric": "ROE",
+    "label": "Return on equity",
+    "value": 17.299999999999997,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "middle"
+   },
+   {
+    "part": "valuation",
+    "metric": "PE_VS_INDUSTRY",
+    "label": "P/E vs industry",
+    "value": 1.2634486769409712,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "x",
+    "reading": "weak"
+   },
+   {
+    "part": "valuation",
+    "metric": "PE_VS_HISTORY",
+    "label": "P/E vs own history",
+    "value": 1.5003453038674033,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "x",
+    "reading": "very_weak"
+   },
+   {
+    "part": "risk",
+    "metric": "BIGGEST_FALL",
+    "label": "Maximum drawdown (1 year)",
+    "value": 27,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "middle"
+   },
+   {
+    "part": "risk",
+    "metric": "TRADING_VALUE",
+    "label": "Daily trading value (Cr)",
+    "value": 18,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "Cr",
+    "reading": "strong"
+   },
+   {
+    "part": "risk",
+    "metric": "PLEDGE",
+    "label": "Promoter pledged shares",
+    "value": 0,
+    "status": "A",
+    "statusLabel": "Actual",
+    "details": {},
+    "fallbackFor": null,
+    "unit": "%",
+    "reading": "very_strong"
+   }
+  ],
+  "unlisted": {
+   "fundamental": {
+    "lean": "up"
+   },
+   "valuation": {
+    "lean": "down"
+   },
+   "quality": {
+    "lean": "mixed"
+   },
+   "risk": {
+    "lean": "mixed"
+   }
+  }
+ },
+ "trends": [
+  {
+   "period": "2021",
+   "revenue": 2400,
+   "profit": 150,
+   "eps": 15
+  },
+  {
+   "period": "2022",
+   "revenue": 2150,
+   "profit": 120,
+   "eps": 12
+  },
+  {
+   "period": "2023",
+   "revenue": 2700,
+   "profit": 190,
+   "eps": 19
+  },
+  {
+   "period": "2024",
+   "revenue": 3200,
+   "profit": 240,
+   "eps": 24
+  },
+  {
+   "period": "2025",
+   "revenue": 3875,
+   "profit": 319,
+   "eps": 31.9
+  },
+  {
+   "period": "2026",
+   "revenue": 4295,
+   "profit": 346,
+   "eps": 34.6
+  }
+ ],
+ "benchmark": {
+  "source": "FinEdge",
+  "asOf": "2026-10-23",
+  "universeCount": 52,
+  "fetchedCount": 46,
+  "basis": "consolidated",
+  "metrics": {
+   "industry_median_pe": {
+    "value": 38,
+    "provider": "FinEdge",
+    "scope": "industry",
+    "method": "available peer median",
+    "positiveCount": 41,
+    "observedCount": 46,
+    "universeCount": 52,
+    "partial": true,
+    "statementBasis": "consolidated",
+    "asOf": "2026-10-23"
+   }
+  },
+  "note": "Medians use at least five available positive multiples from the FinEdge industry peer universe. Coverage and exclusions are disclosed for each benchmark; partial coverage is not a complete-industry median.",
+  "reportedObservations": [],
+  "policyVersion": "2026-10-24-provider-first"
+ },
+ "review": {
+  "parts": [
+   {
+    "key": "fundamental",
+    "name": "Fundamental",
+    "score": 68.8,
+    "notes": [],
+    "pros": [
+     {
+      "metric": "PROFIT_CAGR",
+      "label": "Profit CAGR (5-year)",
+      "valueText": "18.19%",
+      "summary": "Strong profit growth over the 5-year period.",
+      "comparisonText": "Period used: 2021 to 2026."
+     }
+    ],
+    "cons": [
+     {
+      "metric": "PROFIT_GROWTH",
+      "label": "Profit growth (12 months)",
+      "valueText": "9.04%",
+      "summary": "Recent profit growth is weak."
+     }
+    ],
+    "mixed": [
+     {
+      "metric": "SALES_GROWTH",
+      "label": "Revenue growth (12 months)",
+      "valueText": "10.47%",
+      "summary": "Recent revenue growth is moderate."
+     },
+     {
+      "metric": "SALES_CAGR",
+      "label": "Revenue CAGR (5-year)",
+      "valueText": "12.34%",
+      "summary": "Moderate revenue growth over the 5-year period.",
+      "comparisonText": "Period used: 2021 to 2026."
+     },
+     {
+      "metric": "MARGIN_CHANGE",
+      "label": "Operating margin change",
+      "valueText": "-0.52 pp",
+      "summary": "Margin performance provides limited support."
+     }
+    ],
+    "unavailable": [],
+    "notApplicable": []
+   },
+   {
+    "key": "valuation",
+    "name": "Valuation",
+    "score": 16.5,
+    "notes": [],
+    "pros": [],
+    "cons": [
+     {
+      "metric": "PE_VS_INDUSTRY",
+      "label": "P/E vs industry",
+      "valueText": "1.26x",
+      "summary": "P/E is relatively high against industry peers.",
+      "comparisonText": "Company P/E: 48.01x. Industry peer median: 38.00x. Source: FinEdge. Uses 41 positive multiples; 46 of 52 peer records available."
+     },
+     {
+      "metric": "PE_VS_HISTORY",
+      "label": "P/E vs own history",
+      "valueText": "1.50x",
+      "summary": "P/E is relatively high against the company's own history.",
+      "comparisonText": "Company P/E: 48.01x. Own-history median: 32.00x. Source: FinEdge."
+     }
+    ],
+    "mixed": [],
+    "unavailable": [],
+    "notApplicable": []
+   },
+   {
+    "key": "quality",
+    "name": "Quality",
+    "score": 73.3,
+    "notes": [],
+    "pros": [
+     {
+      "metric": "DEBT_TO_EQUITY",
+      "label": "Debt / equity",
+      "valueText": "0.45x",
+      "summary": "Low borrowing relative to equity."
+     },
+     {
+      "metric": "INTEREST_COVER",
+      "label": "Interest cover",
+      "valueText": "7.27x",
+      "summary": "Earnings provide a strong cushion for interest payments."
+     }
+    ],
+    "cons": [],
+    "mixed": [
+     {
+      "metric": "ROE",
+      "label": "Return on equity",
+      "valueText": "17.30%",
+      "summary": "Returns on equity are moderate."
+     }
+    ],
+    "unavailable": [],
+    "notApplicable": []
+   },
+   {
+    "key": "risk",
+    "name": "Risk",
+    "score": 73.7,
+    "notes": [],
+    "pros": [
+     {
+      "metric": "TRADING_VALUE",
+      "label": "Average daily trading value",
+      "valueText": "INR 18.00 crore",
+      "summary": "Higher trading activity supports liquidity."
+     },
+     {
+      "metric": "PLEDGE",
+      "label": "Promoter pledged shares",
+      "valueText": "0.00%",
+      "summary": "No promoter shares are reported as pledged."
+     }
+    ],
+    "cons": [],
+    "mixed": [
+     {
+      "metric": "BIGGEST_FALL",
+      "label": "Maximum drawdown (1 year)",
+      "valueText": "27.00%",
+      "summary": "The one-year price decline warrants monitoring."
+     }
+    ],
+    "unavailable": [],
+    "notApplicable": []
+   }
+  ],
+  "notes": []
+ },
+ "financialHistory": {
+  "quarterly": [
+   {
+    "period": "2023-03",
+    "sales": 680,
+    "profit": 48,
+    "ebitda": 88,
+    "eps": 4.8
+   },
+   {
+    "period": "2023-06",
+    "sales": 760,
+    "profit": 54,
+    "ebitda": 99,
+    "eps": 5.4
+   },
+   {
+    "period": "2023-09",
+    "sales": 790,
+    "profit": 57,
+    "ebitda": 104,
+    "eps": 5.7
+   },
+   {
+    "period": "2023-12",
+    "sales": 970,
+    "profit": 81,
+    "ebitda": 131,
+    "eps": 8.1
+   },
+   {
+    "period": "2024-03",
+    "sales": 820,
+    "profit": 62,
+    "ebitda": 107,
+    "eps": 6.2
+   },
+   {
+    "period": "2024-06",
+    "sales": 905,
+    "profit": 71,
+    "ebitda": 118,
+    "eps": 7.1
+   },
+   {
+    "period": "2024-09",
+    "sales": 940,
+    "profit": 74,
+    "ebitda": 124,
+    "eps": 7.4
+   },
+   {
+    "period": "2024-12",
+    "sales": 1210,
+    "profit": 112,
+    "ebitda": 163,
+    "eps": 11.2
+   },
+   {
+    "period": "2025-03",
+    "sales": 900,
+    "profit": 66,
+    "ebitda": 115,
+    "eps": 6.6
+   },
+   {
+    "period": "2025-06",
+    "sales": 1010,
+    "profit": 80,
+    "ebitda": 128,
+    "eps": 8
+   },
+   {
+    "period": "2025-09",
+    "sales": 1035,
+    "profit": 79,
+    "ebitda": 130,
+    "eps": 7.9
+   },
+   {
+    "period": "2025-12",
+    "sales": 1350,
+    "profit": 121,
+    "ebitda": 170,
+    "eps": 12.1
+   },
+   {
+    "period": "2026-03",
+    "sales": 980,
+    "profit": 70,
+    "ebitda": 123,
+    "eps": 7
+   },
+   {
+    "period": "2026-06",
+    "sales": 1120,
+    "profit": 92,
+    "ebitda": 139,
+    "eps": 9.2
+   }
+  ],
+  "annual": [
+   {
+    "period": "2021",
+    "sales": 2400,
+    "profit": 150,
+    "cashFlow": 110,
+    "netWorth": null
+   },
+   {
+    "period": "2022",
+    "sales": 2150,
+    "profit": 120,
+    "cashFlow": 95,
+    "netWorth": null
+   },
+   {
+    "period": "2023",
+    "sales": 2700,
+    "profit": 190,
+    "cashFlow": 150,
+    "netWorth": null
+   },
+   {
+    "period": "2024",
+    "sales": 3200,
+    "profit": 240,
+    "cashFlow": 150,
+    "netWorth": null
+   },
+   {
+    "period": "2025",
+    "sales": 3875,
+    "profit": 319,
+    "cashFlow": 210,
+    "netWorth": null
+   },
+   {
+    "period": "2026",
+    "sales": 4295,
+    "profit": 346,
+    "cashFlow": 260,
+    "netWorth": null
+   }
+  ],
+  "latest": [
+   {
+    "key": "price",
+    "label": "Price",
+    "value": 1738,
+    "unit": "INR/share"
+   },
+   {
+    "key": "eps_ttm",
+    "label": "Trailing EPS",
+    "value": 36.2,
+    "unit": "INR/share"
+   },
+   {
+    "key": "pe",
+    "label": "P/E",
+    "value": 48.011049723756905,
+    "unit": "x"
+   },
+   {
+    "key": "own_5y_median_pe",
+    "label": "Own 5-year P/E median",
+    "value": 32,
+    "unit": "x"
+   },
+   {
+    "key": "industry_median_pe",
+    "label": "Industry P/E median",
+    "value": 38,
+    "unit": "x"
+   },
+   {
+    "key": "pb",
+    "label": "P/B",
+    "value": 8.69,
+    "unit": "x"
+   },
+   {
+    "key": "own_5y_median_pb",
+    "label": "Own 5-year P/B median",
+    "value": null,
+    "unit": "x"
+   },
+   {
+    "key": "industry_median_pb",
+    "label": "Industry P/B median",
+    "value": null,
+    "unit": "x"
+   },
+   {
+    "key": "ev_ebitda",
+    "label": "EV/EBITDA",
+    "value": 32.170818505338076,
+    "unit": "x"
+   },
+   {
+    "key": "industry_median_ev_ebitda",
+    "label": "Industry EV/EBITDA median",
+    "value": null,
+    "unit": "x"
+   },
+   {
+    "key": "market_cap",
+    "label": "Market capitalisation",
+    "value": 17380,
+    "unit": "Cr"
+   },
+   {
+    "key": "ev",
+    "label": "Enterprise value",
+    "value": 18080,
+    "unit": "Cr"
+   },
+   {
+    "key": "total_debt",
+    "label": "Total debt",
+    "value": 900,
+    "unit": "Cr"
+   },
+   {
+    "key": "cash",
+    "label": "Cash and bank balances",
+    "value": 200,
+    "unit": "Cr"
+   },
+   {
+    "key": "net_worth",
+    "label": "Latest book equity",
+    "value": 2000,
+    "unit": "Cr"
+   },
+   {
+    "key": "shares",
+    "label": "Shares including reconciled receipts",
+    "value": 10,
+    "unit": "Cr shares"
+   },
+   {
+    "key": "profit_before_tax",
+    "label": "Last FY profit before tax",
+    "value": 470,
+    "unit": "Cr"
+   },
+   {
+    "key": "interest_cost",
+    "label": "Last FY interest cost",
+    "value": 75,
+    "unit": "Cr"
+   },
+   {
+    "key": "annual_net_worth",
+    "label": "Book equity matching annual profit",
+    "value": null,
+    "unit": "Cr"
+   },
+   {
+    "key": "annual_total_assets",
+    "label": "Assets matching annual profit",
+    "value": null,
+    "unit": "Cr"
+   },
+   {
+    "key": "biggest_fall_pct",
+    "label": "Maximum one-year drawdown",
+    "value": 27,
+    "unit": "%"
+   },
+   {
+    "key": "trading_value_cr",
+    "label": "Average daily trading value",
+    "value": 18,
+    "unit": "Cr"
+   },
+   {
+    "key": "promoter_pledged_pct",
+    "label": "Promoter pledged shares",
+    "value": 0,
+    "unit": "%"
+   }
+  ]
+ },
+ "cached": false,
+ "pdfAvailableUntil": "2026-10-25T09:42:41+00:00",
+ "technicalAssessment": {
+  "status": "ready",
+  "asOf": "2026-10-23",
+  "provider": "FinEdge",
+  "dailyBars": 900,
+  "usableDailyBars": 900,
+  "fresh": true,
+  "shortTerm": {
+   "score": 47,
+   "rating": "Positive",
+   "status": "ready",
+   "horizon": "5–20 sessions",
+   "availableCount": 8,
+   "requiredCount": 8,
+   "factors": [
+    {
+     "key": "ema_stack",
+     "label": "EMA alignment",
+     "status": "available",
+     "detail": "The shorter averages are above the longer ones.",
+     "direction": "supporting"
+    },
+    {
+     "key": "price_ema20",
+     "label": "Price and short-term trend",
+     "status": "available",
+     "detail": "The price is above its short-term average, and that average is rising.",
+     "direction": "supporting"
+    },
+    {
+     "key": "extension",
+     "label": "Price extension",
+     "status": "available",
+     "detail": "The price has run far above its short-term average.",
+     "direction": "adverse"
+    },
+    {
+     "key": "macd",
+     "label": "Daily MACD",
+     "status": "available",
+     "detail": "Daily momentum is rising.",
+     "direction": "supporting"
+    },
+    {
+     "key": "rsi",
+     "label": "Daily RSI",
+     "status": "available",
+     "detail": "The recent balance of gains and losses fits an upward trend.",
+     "direction": "supporting"
+    },
+    {
+     "key": "obv",
+     "label": "Volume flow (on-balance volume)",
+     "status": "available",
+     "detail": "Trading has been heavier on rising days lately.",
+     "direction": "supporting"
+    },
+    {
+     "key": "rs_rating",
+     "label": "Relative strength rating",
+     "status": "available",
+     "detail": "Against its index, it has been stronger than usual lately.",
+     "direction": "supporting"
+    },
+    {
+     "key": "gap",
+     "label": "Opening gap",
+     "status": "available",
+     "detail": "No clear signal from the latest open.",
+     "direction": "neutral"
+    }
+   ],
+   "unlisted": "mixed"
+  },
+  "longTerm": {
+   "score": 19,
+   "rating": "Neutral",
+   "status": "ready",
+   "horizon": "6–18 months",
+   "availableCount": 8,
+   "requiredCount": 8,
+   "factors": [
+    {
+     "key": "stage",
+     "label": "Market stage",
+     "status": "available",
+     "detail": "Stage 3: topping.",
+     "direction": "adverse"
+    },
+    {
+     "key": "price_ema200",
+     "label": "Price vs long-term trend",
+     "status": "available",
+     "detail": "The price is 10.7% above its long-term average.",
+     "direction": "supporting"
+    },
+    {
+     "key": "ema50_200",
+     "label": "Medium vs long-term trend",
+     "status": "available",
+     "detail": "The medium-term average is above the long-term one.",
+     "direction": "supporting"
+    },
+    {
+     "key": "structure",
+     "label": "52-week price structure",
+     "status": "available",
+     "detail": "The price is near its 52-week high and well above its low.",
+     "direction": "supporting"
+    },
+    {
+     "key": "weekly_macd",
+     "label": "Weekly MACD",
+     "status": "available",
+     "detail": "Weekly momentum is rising.",
+     "direction": "supporting"
+    },
+    {
+     "key": "weekly_rsi",
+     "label": "Weekly RSI",
+     "status": "available",
+     "detail": "The weekly balance of gains and losses fits an upward trend.",
+     "direction": "supporting"
+    },
+    {
+     "key": "obv_trend",
+     "label": "Long-term volume trend",
+     "status": "available",
+     "detail": "Over several months, trading has been heavier on falling days.",
+     "direction": "adverse"
+    },
+    {
+     "key": "rs_rating",
+     "label": "Relative strength rating",
+     "status": "available",
+     "detail": "Against its index, it has been weaker than usual over the past year.",
+     "direction": "adverse"
+    }
+   ],
+   "unlisted": "up"
+  },
+  "verdict": {
+   "label": "Rising lately",
+   "tone": "pos"
+  },
+  "notes": [
+   "Scores use the latest completed daily session; weekly signals use the preceding week.",
+   "Shares outstanding are unavailable, so benchmark selection falls back to Nifty 500 under the model's rule."
+  ],
+  "observations": {
+   "stage": 3,
+   "freshStage2": false,
+   "slope150Pct": 1.3056515864847018,
+   "benchmark": "Nifty 500",
+   "benchmarksUsed": [
+    "Nifty 500"
+   ],
+   "beta": 0.3,
+   "rsRatingST": 90.47619047619048,
+   "rsRatingLT": 30.555555555555557
+  },
+  "benchmarkSources": {
+   "Nifty 500": {
+    "provider": "FinEdge",
+    "asOf": "2026-10-23",
+    "bars": 1100
+   },
+   "Nifty 50": {
+    "provider": "FinEdge",
+    "asOf": "2026-10-23",
+    "bars": 1100
+   },
+   "Nifty Midcap 100": {
+    "provider": "FinEdge",
+    "asOf": "2026-10-23",
+    "bars": 1100
+   },
+   "Nifty Smallcap 100": {
+    "provider": "FinEdge",
+    "asOf": "2026-10-23",
+    "bars": 1100
+   }
+  },
+  "trendAlignment": {
+   "label": "Rising lately",
+   "code": "st_positive_lt_neutral",
+   "tone": "pos",
+   "stBand": "positive",
+   "ltBand": "neutral",
+   "stBandWord": "Positive",
+   "ltBandWord": "Neutral",
+   "cells": [
+    {
+     "stBand": "positive",
+     "ltBand": "positive",
+     "code": "st_positive_lt_positive",
+     "label": "Rising on both",
+     "tone": "pos",
+     "current": false
+    },
+    {
+     "stBand": "positive",
+     "ltBand": "neutral",
+     "code": "st_positive_lt_neutral",
+     "label": "Rising lately",
+     "tone": "pos",
+     "current": true
+    },
+    {
+     "stBand": "positive",
+     "ltBand": "negative",
+     "code": "st_positive_lt_negative",
+     "label": "Bounce in a downtrend",
+     "tone": "mixed",
+     "current": false
+    },
+    {
+     "stBand": "neutral",
+     "ltBand": "positive",
+     "code": "st_neutral_lt_positive",
+     "label": "Uptrend, pausing",
+     "tone": "pos",
+     "current": false
+    },
+    {
+     "stBand": "neutral",
+     "ltBand": "neutral",
+     "code": "st_neutral_lt_neutral",
+     "label": "No clear trend",
+     "tone": "mixed",
+     "current": false
+    },
+    {
+     "stBand": "neutral",
+     "ltBand": "negative",
+     "code": "st_neutral_lt_negative",
+     "label": "Downtrend, pausing",
+     "tone": "neg",
+     "current": false
+    },
+    {
+     "stBand": "negative",
+     "ltBand": "positive",
+     "code": "st_negative_lt_positive",
+     "label": "Dip in an uptrend",
+     "tone": "pos",
+     "current": false
+    },
+    {
+     "stBand": "negative",
+     "ltBand": "neutral",
+     "code": "st_negative_lt_neutral",
+     "label": "Falling lately",
+     "tone": "neg",
+     "current": false
+    },
+    {
+     "stBand": "negative",
+     "ltBand": "negative",
+     "code": "st_negative_lt_negative",
+     "label": "Falling on both",
+     "tone": "neg",
+     "current": false
+    }
+   ]
+  }
+ },
+ "warnings": []
+}

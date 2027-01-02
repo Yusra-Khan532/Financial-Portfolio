@@ -31,9 +31,9 @@ export function watchBars(sel: string, repin: () => void): () => void {
  *  first column gets a soft shadow on its edge while there is more to the right (`has-more`). */
 /** `pinBelow`: a CSS selector of a sticky bar; the column names stay under it while the page scrolls past the table (task #64, B-1 / V-1). A header inside a
  *  sideways-scrolling box cannot use position: sticky against the page, so it is moved with a transform; the box keeps no inner vertical scroll. */
-export function HScroll({ children, className = "", label = "table", tall = false, controls = true, pinBelow, pinWatch, barBottom = false, pinCells = false, zoom = true, head, foot }: { children: ReactNode; className?: string; label?: string; tall?: boolean; controls?: boolean; pinBelow?: string;
+export function HScroll({ children, className = "", label = "table", tall = false, controls = true, pinBelow, pinWatch, barBottom = false, pinCells = false, zoom = true, zoomClass, head, foot }: { children: ReactNode; className?: string; label?: string; tall?: boolean; controls?: boolean; pinBelow?: string;
   /** task #389 (S2): the bars to watch for a state change, without their state classes (MF: ".ptk-bar, .ptk-frow"); default `pinBelow` */ pinWatch?: string;
-  /** task #385 (Equity, developer file 33): false leaves out the floating enlarge arrow (the page puts its own Enlarge in the tools row) */ zoom?: boolean;
+  /** task #385 (Equity, developer file 33): false leaves out the floating enlarge arrow (the page puts its own Enlarge in the tools row) */ zoomClass?: string; zoom?: boolean;
   /** task #274: move each header cell rather than the header group (Chromium draws a moved table header group with the rows faintly showing through) */ pinCells?: boolean;
   /** task #274 (Equity, change 11): the sideways scrollbar sits at the bottom of the screen while the table is on screen */ barBottom?: boolean;
   /** developer file 49 (founder, 27 Nov 2026: the ratio key "is spilling out"): a key above the table and a line under it, inside the enlarged view but
@@ -108,5 +108,5 @@ export function HScroll({ children, className = "", label = "table", tall = fals
       {barBottom && <div className="hs-bottom">{bar}</div>}
       {foot}
     </>);
-  return zoom ? <TableZoom label={label.charAt(0).toUpperCase() + label.slice(1)}>{inner}</TableZoom> : inner;
+  return zoom ? <TableZoom label={label.charAt(0).toUpperCase() + label.slice(1)} className={zoomClass}>{inner}</TableZoom> : inner;
 }

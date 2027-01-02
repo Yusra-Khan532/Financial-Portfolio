@@ -68,8 +68,9 @@ describe("fixes 1 and 2: the header (task #553: the one header's phone bar)", ()
   it("on a phone: the logo, Word of the Day, AI, search and Start free (or the bell); no theme switch, no system controls, no account, no burger", () => {
     const header = read("components/header/SiteHeader.tsx");
     const phoneBar = header.slice(header.indexOf("{phone ? <div className=\"flh-bar\">"), header.indexOf("</div> : <div className=\"flh-bar\">"));
-    expect(phoneBar).toMatch(/<Logo phone \/>\s*<WordOfDayButton phone \/>\s*<AskAI phone member=\{member\} \/>/);
-    expect(phoneBar).toMatch(/\{member \? <NotificationBell \/> : <Link/);
+    // 26 Dec 2026: the small buttons stand in one tray; a visitor's Start free is beside it, a member's bell inside it
+    expect(phoneBar).toMatch(/<Logo phone \/>\s*<div className="flh-tray">\s*<WordOfDayButton phone \/>\s*<AskAI phone member=\{member\} \/>/);
+    expect(phoneBar).toMatch(/\{member && <NotificationBell \/>\}\s*<\/div>\s*\{!member && startFree\}/);
     expect(phoneBar).not.toMatch(/ThemeTile|AccountMenu|SystemControl|Burger/);
     const flh = strip(read("styles/flh.css"));
     expect(flh).toMatch(/\.flh \.flh-tile \{[^}]*width: 40px; height: 40px;/);
@@ -164,7 +165,7 @@ describe("fix 6: long pages open on tap", () => {
   it("the company report: every section under the header card and the Prism card is folded on a phone, each named from the section bar", () => {
     const page = read("stock/StockPage.tsx");
     const ids = [...page.matchAll(/<PhoneFold page="stock" \{\.\.\.foldOf\("([a-z-]+)"\)\}>/g)].map((m) => m[1]);
-    expect(ids).toEqual(["business", "notes", "price", "quarter", "financials", "trends", "segments", "ratios", "dividends", "ownership", "peers", "sector", "macro", "news", "community"]);   // developer file 41: the funnel order (task #532 undid dev-44 R3)
+    expect(ids).toEqual(["business", "notes", "price", "quarter", "financials", "trends", "forecast", "segments", "ratios", "dividends", "ownership", "peers", "sector", "macro", "news", "community"]);   // developer file 41: the funnel order (task #532 undid dev-44 R3)
     expect(page.indexOf("<Hero ")).toBeLessThan(page.indexOf('<PhoneFold page="stock"'));   // the header card and the Prism card stay open
     for (const id of ids) { const [t, line] = foldText(id); expect(t.length, id).toBeGreaterThan(2); expect(line.length, id).toBeGreaterThan(10); }
     expect(foldText("price")).toEqual([NAV.find((n) => n[0] === "price")![1], NAV.find((n) => n[0] === "price")![3]]);

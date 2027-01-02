@@ -30,8 +30,8 @@ describe("displayName", () => {
     expect(displayName("NIPPON INDIA ETF NIFTY BEES")).toBe("Nippon India ETF Nifty BeES");
   });
   it("a name in mixed case is the company's own spelling and is kept (a short form written Itc or Hdfc goes back to capitals)", () => {
-    expect(displayName("HGS (India) Limited")).toBe("HGS (India) Ltd");
-    expect(displayName("Itc Limited")).toBe("ITC Ltd");
+    expect(displayName("HGS (India) Limited")).toBe("HGS (India)");
+    expect(displayName("Itc Limited")).toBe("ITC");
     expect(displayName("Bank Of Baroda")).toBe("Bank of Baroda");
     expect(displayName("Nippon India Etf Nifty Bees")).toBe("Nippon India ETF Nifty BeES");
     expect(displayName("It Is Fine")).toBe("It Is Fine");
@@ -41,10 +41,10 @@ describe("displayName", () => {
 
 describe("one helper: the old ones delegate to it", () => {
   it("each gives displayName's answer for a name in capitals", () => {
-    expect(holdingName("EQ - BHARTI AIRTEL LTD.")).toBe("Bharti Airtel Ltd");
+    expect(holdingName("EQ - BHARTI AIRTEL LTD.")).toBe("Bharti Airtel");
     expect(tidyName("EQ - STATE BANK OF INDIA")).toBe(displayName("STATE BANK OF INDIA"));
-    expect(ipoTitle("NATIONAL STOCK EXCHANGE OF INDIA LIMITED")).toBe("National Stock Exchange of India Ltd");
-    expect(dashTitle("ANTALA INDUSTRIES LTD")).toBe("Antala Industries Ltd");
+    expect(ipoTitle("NATIONAL STOCK EXCHANGE OF INDIA LIMITED")).toBe("National Stock Exchange of India");
+    expect(dashTitle("ANTALA INDUSTRIES LTD")).toBe("Antala Industries");
     expect(shortFund("SBI SMALL CAP FUND")).toBe("SBI Small Cap");
     expect(shortFund("ICICI PRUDENTIAL NIFTY IT ETF FOF")).toBe("ICICI Prudential Nifty IT ETF FoF");
   });

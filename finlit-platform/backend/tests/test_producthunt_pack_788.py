@@ -43,7 +43,8 @@ def prompt() -> str:
 
 def tools_about() -> str:
     """The tool count as the landing page shows it ("40+"): counted from AREAS in goliveData.js and rounded down to the ten (roundedCount there)."""
-    areas = json.loads(re.search(r"export const AREAS = (\[.*?\n\]);", GOLIVE, re.S).group(1))
+    text = re.search(r"export const AREAS = (\[.*?\n\]);", GOLIVE, re.S).group(1)
+    areas = json.loads(re.sub(r"`([^`]*)`", lambda m: json.dumps(m.group(1)), text))   # task #660 (C7): one text takes the number of companies from lib/companyCount.js
     n = sum(len(a["tools"]) for a in areas)
     assert n >= 10, n
     return f"{n // 10 * 10}+"

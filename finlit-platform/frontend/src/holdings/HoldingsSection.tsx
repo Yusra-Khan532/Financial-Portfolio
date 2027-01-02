@@ -1,5 +1,6 @@
 // "What it invests in": donut of the major holdings, concentration, industry (NSE's, task #192) and asset split, month-on-month change, and every small holding in a table.
 // Shared by mutual funds and ETFs. Takes the portfolio JSON of finlit.disclosure.get_portfolio (or its { unavailable } reason). Numbers are shown exactly as published.
+import { useFold } from "../components/listpage/Fold";
 import { CoLogo } from "../components/CoLogo";
 import { useId, useMemo, useState } from "react";
 import { Link } from "react-router";
@@ -114,6 +115,7 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
   const [showAll, setShowAll] = useState(false);
   const [allChanges, setAllChanges] = useState(false), [allHoldings, setAllHoldings] = useState(false);
   const [kind, setKind] = useState<ChangeKind | null>(null), [allIndustries, setAllIndustries] = useState(false);   // fundPage: the count that filters the change table; every industry
+  const indFold = useFold(industries.length, "industries", fundPage);   // task #660 (F3): the ETF page shows 8 on a phone
 
   if (!p || !g) {
     return (
@@ -197,8 +199,8 @@ export function HoldingsSection({ portfolio, title = "What it invests in", unit 
         <div>
           <h4 className="hd-h4">By industry</h4>
           {industries.length ? (
-            <ul className="hd-bars">{industries.map((s) => (
-              <li key={s.industry}><span className="hd-bl">{s.industry}</span><span className="hd-bt" aria-hidden="true"><i style={{ width: `${(s.pct / maxIndustry) * 100}%` }} /></span><b>{pct(s.pct)}</b></li>))}</ul>
+            <><ul className={"hd-bars" + (indFold.cls ? " " + indFold.cls : "")}>{industries.map((s) => (
+              <li key={s.industry}><span className="hd-bl">{s.industry}</span><span className="hd-bt" aria-hidden="true"><i style={{ width: `${(s.pct / maxIndustry) * 100}%` }} /></span><b>{pct(s.pct)}</b></li>))}</ul>{indFold.more}</>
           ) : <p className="hd-none">— No industry split is published for this {unit}.</p>}
         </div>
         <div>

@@ -173,33 +173,33 @@ describe("B8: menus close on a press outside, stay open on a press inside, and o
   });
   it("a filter menu on the page: inside keeps it, outside closes it, Escape closes it", async () => {
     await openList("?preset=momentum-leaders");
-    const b = screen.getByRole("button", { name: /^Prism score/ });
+    const b = screen.getByRole("button", { name: /^Prism scores/ });
     fireEvent.click(b);
-    const from = screen.getByLabelText("Prism from");
+    const from = screen.getByLabelText("Prism Fundamental from");
     fireEvent.pointerDown(from);
-    expect(screen.queryByLabelText("Prism from")).toBeTruthy();
+    expect(screen.queryByLabelText("Prism Fundamental from")).toBeTruthy();
     fireEvent.pointerDown(document.body);
-    expect(screen.queryByLabelText("Prism from")).toBeNull();
+    expect(screen.queryByLabelText("Prism Fundamental from")).toBeNull();
     fireEvent.click(b);
     fireEvent.keyDown(document, { key: "Escape" });
-    expect(screen.queryByLabelText("Prism from")).toBeNull();
+    expect(screen.queryByLabelText("Prism Fundamental from")).toBeNull();
   });
 });
 
-describe("B9: the Prism score range check", () => {
+describe("B9: the Prism Fundamental score range check", () => {
   it("rangeOk: From must be lower than To", () => {
     expect([rangeOk([10, 20]), rangeOk([20, 10]), rangeOk([20, 20]), rangeOk([null, 10]), rangeOk([10, null])]).toEqual([true, false, false, true, true]);
   });
   it("on the page: From 70, To 40 says 'From must be lower than To' and the filter is not applied", async () => {
     await openList("?preset=momentum-leaders");
-    fireEvent.click(screen.getByRole("button", { name: /^Prism score/ }));
-    fireEvent.change(screen.getByLabelText("Prism from"), { target: { value: "70" } });
-    fireEvent.change(screen.getByLabelText("Prism to"), { target: { value: "40" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Prism scores/ }));
+    fireEvent.change(screen.getByLabelText("Prism Fundamental from"), { target: { value: "70" } });
+    fireEvent.change(screen.getByLabelText("Prism Fundamental to"), { target: { value: "40" } });
     expect(screen.getByRole("alert").textContent).toBe(RANGE_ERROR);
-    expect(screen.getByLabelText("Prism from").getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByLabelText("Prism Fundamental from").getAttribute("aria-invalid")).toBe("true");
     await act(async () => undefined);
     expect(loc().get("zmin")).toBeNull();          // the half-typed 70 with no To was a valid range; 70 to 40 is not, so nothing is applied
-    fireEvent.change(screen.getByLabelText("Prism to"), { target: { value: "90" } });
+    fireEvent.change(screen.getByLabelText("Prism Fundamental to"), { target: { value: "90" } });
     expect(screen.queryByRole("alert")).toBeNull();
     await act(async () => undefined);
     expect(loc().get("zmin")).toBe("70");
@@ -341,9 +341,9 @@ describe("C19: Expand", () => {
 describe("D20: the List + chart key column", () => {
   const show = (r: PresetRow, c: PresetColumn) => String(r[c.key]);
   const d = (id: string, columns: PresetColumn[] = [], keyCol?: string) => ({ id, columns, keyCol });
-  it("All-rounders 1 to 4: 6 months, Growth, Risk score, Result", () => {
+  it("All-rounders 1 to 4: 6 months, Growth, Safety index, Result", () => {
     expect(["combined-quality-momentum", "combined-growth-fair-price", "combined-low-risk-leaders", "combined-strong-results-setup"].map((id) => keySpec(d(id), null, show)!.header))
-      .toEqual(["6 months", "Growth", "Risk score", "Result"]);
+      .toEqual(["6 months", "Growth", "Safety index", "Result"]);
     const r = row(1);
     expect(keySpec(d("combined-growth-fair-price"), null, show)!.line2(r)).toBe("Valuation 51 · 6M +39.0%");
     expect(keySpec(d("combined-low-risk-leaders"), null, show)!.line2(r)).toBe("6M +39.0% · Quality 61");
@@ -537,8 +537,8 @@ describe("Backend #1529 shapes: waiting, verdict_rank, ar_fund_lines, ar_on_line
     expect(sortPresetRows(rs, { key: "ar_on", dir: -1 }).map((r) => r.symbol)).toEqual(["b", "c", "a"]);
   });
   it("Fundamentals shows the server's two lines (ar_fund is the number it sorts on); On how many shows ar_on_lines", () => {
-    const r = { symbol: "X", ar_fund: 71, ar_fund_lines: ["Risk 71 · Quality 64", "Debt to equity 0.12"], prism_risk: 10, prism_quality: 10 } as unknown as PresetRow;
-    expect(arFund(r, "combined-low-risk-leaders")).toEqual(["Risk 71 · Quality 64", "Debt to equity 0.12"]);
+    const r = { symbol: "X", ar_fund: 71, ar_fund_lines: ["Safety index 71 · Quality 64", "Debt to equity 0.12"], prism_risk: 10, prism_quality: 10 } as unknown as PresetRow;
+    expect(arFund(r, "combined-low-risk-leaders")).toEqual(["Safety index 71 · Quality 64", "Debt to equity 0.12"]);
     expect(arFund({ ...r, ar_fund_lines: ["Quality 80 · Growth 70", ""] } as PresetRow, "combined-quality-momentum")).toEqual(["Quality 80 · Growth 70", null]);
     expect(arFund({ symbol: "Y", ar_fund: 71, prism_quality: 80, prism_fundamental: 70 } as unknown as PresetRow, "combined-quality-momentum")).toEqual(["Quality 80 · Growth 70", null]);
     expect(onText([1, 3], ["2 of 4", "Screens 1 · 3"])).toEqual(["2 of 4", "Screens 1 · 3"]);
@@ -579,7 +579,7 @@ describe("Lead review of the shots: the live answer shapes", () => {
     const rs = [{ symbol: "a", sr_peer: "Leader", sr_lead: 1 }, { symbol: "b", sr_peer: "In line", sr_lead: 0 }, { symbol: "c", sr_lead: 1 }] as unknown as PresetRow[];
     expect(arSummary(rs).leaders).toBe(2);
   });
-  it("17 Dec: the summary strip counts Healthy or Strong from the Prism score when a row carries no label, the word its badge shows", () => {
+  it("17 Dec: the summary strip counts Healthy or Strong from the Prism Fundamental score when a row carries no label, the word its badge shows", () => {
     const rs = [{ symbol: "MENONBE", prism_final: 68 }, { symbol: "b", prism_final: 82 }, { symbol: "c", prism_final: 64.9 }, { symbol: "d", prism_final: 64.96 },
       { symbol: "e", prism_final: 40, prism_label: "Healthy" }, { symbol: "f", prism_final: 90, prism_label: "Average" }, { symbol: "g" }, { symbol: "h", prism_label: "NOT RATED" }] as unknown as PresetRow[];
     expect(arSummary(rs).sound).toBe(4);      // 68, 82, 64.96 (reads 65 Healthy, as the badge does) and the stored label Healthy; never 0 over a table of Healthy rows
@@ -659,7 +659,7 @@ describe("SPEC 4: an All-rounders screen", () => {
     expect(cards.querySelectorAll(".fl-arcard")).toHaveLength(12);
   });
   it("the cell words", () => {
-    expect(arFund({ symbol: "X", prism_risk: 80, prism_quality: 70, cls_sector: "Financial Services" } as PresetRow, "combined-low-risk-leaders")).toEqual(["Risk 80 · Quality 70", "Debt to equity not used (financial)"]);
+    expect(arFund({ symbol: "X", prism_risk: 80, prism_quality: 70, cls_sector: "Financial Services" } as PresetRow, "combined-low-risk-leaders")).toEqual(["Safety index 80 · Quality 70", "Debt to equity not used (financial)"]);
     expect(arFund({ symbol: "X", prism_fundamental: 72 } as PresetRow, "combined-strong-results-setup")).toEqual(["Growth 72", "Strong results list"]);
     expect([fromHighText(0), fromHighText(-4.25), fromHighText(null)]).toEqual(["At the high", "4.3% below", null]);
     expect([setupsText(["VCP"]), setupsText(["VCP", "Flag", "Daily base"]), setupsText([])]).toEqual(["VCP", "VCP · Flag · Daily base", null]);   // task #659 (fault 51)

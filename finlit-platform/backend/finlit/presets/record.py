@@ -20,6 +20,7 @@ from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import footing, savedlists
+from .history import reason_now
 
 log = logging.getLogger("finlit.presets.record")
 TOP = 10
@@ -70,7 +71,7 @@ async def load(store, preset_id: str, chips: str) -> Saved:
         fixed, breaks = await footing.read(conn, [(s["symbol"], s["session"], s["close"]) for s in snaps] + [(s["symbol"], s["left_on"], s["close_left"]) for s in spells])
     sv = make([(r["session"], r["n"], r["registry"]) for r in runs],
               [(s["session"], s["symbol"], s["rank"], fixed.get((s["symbol"], s["session"]), s["close"]), s["name"]) for s in snaps],
-              [(s["symbol"], s["left_on"], fixed.get((s["symbol"], s["left_on"]), s["close_left"]), s["left_reason"]) for s in spells], latest_rows)
+              [(s["symbol"], s["left_on"], fixed.get((s["symbol"], s["left_on"]), s["close_left"]), reason_now(s["left_reason"])) for s in spells], latest_rows)
     sv.sl.breaks = breaks
     return sv
 

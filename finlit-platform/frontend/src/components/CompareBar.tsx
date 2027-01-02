@@ -10,10 +10,13 @@ import { afterDot, capFirst } from "../lib/dots";
 const ITEM = 56, VIEW = 336;
 const POPULAR: string[][] = [["TCS", "INFY"], ["INFY", "WIPRO"], ["TCS", "HCLTECH"], ["WIPRO", "TECHM"], ["HDFCBANK", "ICICIBANK"], ["ICICIBANK", "SBIN"], ["HDFCBANK", "KOTAKBANK"], ["SBIN", "PNB"], ["AXISBANK", "KOTAKBANK"], ["RELIANCE", "ONGC"], ["MARUTI", "TATAMOTORS"], ["HINDUNILVR", "ITC"], ["SUNPHARMA", "CIPLA"], ["BAJFINANCE", "BAJAJFINSV"]];
 
+/** A drawn cross: the "×" letter was invisible on some phones (task #660, P8). */
+export const CrossMark = () => <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><path d="M2 2l8 8M10 2l-8 8" /></svg>;
+
 /** One field for the whole comparison: picked companies are chips with a cross, and the box beside them searches every listed company. */
 // task #631 R2: `listed` is the screener's own count of companies (one per company, as the Company report and the Stock screener say it); the
 // universe has a few extra rows for one company, so `rows.length` read 5,864 where every other page said 5,859.
-export function CompareBar({ rows, ids, max, onChange, onLimit, listed }: { rows: Row[]; ids: string[]; max: number; onChange: (ids: string[]) => void; onLimit: () => void; listed?: number }) {
+export function CompareBar({ rows, ids, max, onChange, onLimit, listed, chipsBelow = false }: { rows: Row[]; ids: string[]; max: number; onChange: (ids: string[]) => void; onLimit: () => void; listed?: number; /** task #660 (P8): the page shows the chosen companies in its own row right below, so the box does not list them again */ chipsBelow?: boolean }) {
   const [open, setOpen] = useState(false), [q, setQ] = useState(""), [active, setActive] = useState(0), [top, setTop] = useState(0);
   const box = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null), scroller = useRef<HTMLDivElement>(null);
   const bySym = useMemo(() => new Map(rows.map((r) => [r.symbol, r])), [rows]);
@@ -59,9 +62,9 @@ export function CompareBar({ rows, ids, max, onChange, onLimit, listed }: { rows
   return (
     <div className="cb" ref={box}>
       <div className={"cb-field" + (open ? " open" : "")} onClick={() => { setOpen(true); input.current?.focus(); }}>
-        {picked.map((r) => (
+        {!chipsBelow && picked.map((r) => (
           <span key={r.symbol} className="cb-chip"><b title={codeNote(r)}>{titleOf(r)}</b>
-            <button aria-label={`Remove ${r.name || r.symbol}`} onClick={(e) => { e.stopPropagation(); onChange(ids.filter((s) => s !== r.symbol)); }}>×</button></span>))}
+            <button aria-label={`Remove ${r.name || r.symbol}`} onClick={(e) => { e.stopPropagation(); onChange(ids.filter((s) => s !== r.symbol)); }}><CrossMark /></button></span>))}
         <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={onKey} role="combobox" aria-expanded={open} aria-controls="cb-list" aria-autocomplete="list"
           aria-activedescendant={open && list[active] ? `cb-o-${list[active].symbol}` : undefined} aria-label="Search a company to compare" placeholder={ids.length ? (ids.length >= max ? `You are comparing ${max}` : "Add another company: name or ticker") : "Search a stock: name or ticker"} />
         {ids.length > 0 && <button className="cb-clear" aria-label="Remove all companies" onClick={(e) => { e.stopPropagation(); onChange([]); }}>Clear</button>}

@@ -45,10 +45,7 @@ describe("the company against its industry's typical company", () => {
     expect(sitText(none)).toEqual({ word: "No figure", detail: "a loss, so no P/E" });
   });
   it("what stands out: one line each, both figures, one a group, at most three", () => {
-    expect(standouts("Reliance", r.measures).map((x) => x.text)).toEqual([
-      "Reliance is priced at more times its profit: 22.6×, against 7.0× for the typical company.",
-      "Reliance earns less on shareholders' money: 8.7%, against 21.0% for the typical company.",
-      "Reliance has grown its sales faster over five years: 17.2% a year, against 11.5% a year for the typical company."]);
+    expect(standouts("Reliance", r.measures).map((x) => x.text)).toEqual(["Reliance is priced at more times its profit: 22.6×, against 7.0× for the typical company.", "Reliance earns less on shareholders' money: 8.7%, against 21.0% for the typical company.", "Reliance has grown its sales faster over the years: 17.2% a year, against 11.5% a year for the typical company."]);
   });
   it("who makes up the industry: each member's share of the members' market value, largest first", () => {
     const sh = industryShares(rows, members, "ME")!;

@@ -18,8 +18,10 @@ const RANK: Record<LeadLabel, number> = { leader: 0, in_line: 1, laggard: 2 };
 /** How strong the industry is against the others: from its Sector Rotation box and rank. */
 export function industryTone(rot: Pick<RotationCard, "corner" | "rank" | "ranked"> | null | undefined): "strong" | "weak" | "middle" | null {
   if (!rot || rot.rank == null || !rot.ranked) return null;
-  if (rot.corner === "ahead_gaining" || rot.corner === "ahead_slowing" || rot.rank * 4 <= rot.ranked) return "strong";
-  if (rot.corner === "behind_slipping" || rot.rank * 4 > rot.ranked * 3) return "weak";
+  // 25 Dec 2026: by the rank that is printed beside it (the top third, the bottom third); "a strong industry" stood beside "the 21st strongest of 37" because
+  // the box on the rotation map alone could call it strong
+  if (rot.rank * 3 <= rot.ranked) return "strong";
+  if (rot.rank * 3 > rot.ranked * 2) return "weak";
   return "middle";
 }
 /** How the share has done inside its industry over 6 months: its quarter of the counted stocks. */
@@ -34,11 +36,11 @@ export type Lead = { lead: string; rest: string; recent: string | null };
 export function headline(name: string, ind: string | null, stateWord: string | null, s: StockSector | null, rot: RotationCard | null | undefined, lead: LeadershipOn | null): Lead | null {
   const it = industryTone(rot), st = shareTone(s, lead);
   if (!it && !st) return null;
-  const iw = it === "strong" ? "A strong industry" : it === "weak" ? "A weak industry" : it === "middle" ? "An industry in the middle" : null;
+  const slip = !!stateWord && /losing|below/i.test(stateWord), iw = it === "strong" ? (slip ? "A strong industry that is losing steam now" : "A strong industry") : it === "weak" ? "A weak industry" : it === "middle" ? "An industry in the middle" : null;
   const sw = st === "lagging" ? "a lagging share" : st === "leading" ? "a leading share" : st === "middle" ? "a share in the middle" : null;
   const head = iw && sw ? `${iw}, ${sw}.` : iw ? `${iw}.` : `${sw!.charAt(0).toUpperCase()}${sw!.slice(1)}.`;
   const parts: string[] = [];
-  if (ind && (stateWord || rot?.rank)) parts.push(`${ind} is ${[stateWord ? stateWord.toLowerCase() : null, rot?.rank && rot.ranked ? `the ${ordinal(rot.rank)} strongest of ${rot.ranked} industries` : null].filter(Boolean).join(" and is ")}`);
+  if (ind && (stateWord || rot?.rank)) parts.push(`The ${ind} industry is ${[stateWord ? stateWord.toLowerCase() : null, rot?.rank && rot.ranked ? `${ordinal(rot.rank)} of ${rot.ranked} industries by strength` : null].filter(Boolean).join(" and is ")}`);
   const inside = s?.rank_6m != null && s.ranked_6m ? (s.rank_6m === s.ranked_6m ? `${name} is its weakest stock over 6 months` : s.rank_6m === 1 ? `${name} is its strongest stock over 6 months` : `${name} is ${ordinal(s.rank_6m)} of its ${s.ranked_6m} counted stocks over 6 months`) : null;
   const peers = lead ? `${ordinal(lead.rank)} of ${lead.peerGroup.ranked} ${groupWord(lead.peerGroup.short)}peers` : null;
   const share = inside && peers ? `${inside} and ${peers}` : inside ?? (peers ? `${name} is ${peers}` : null);
@@ -113,9 +115,9 @@ export function peerValueCard(name: string, val: { pe: number | null; roe: numbe
 // ------------------------------------------------------------------------------------------------ Risk
 export function riskCards(name: string, risk: number | null, m12: number | null, nifty12: number | null): Card[] {
   const out: Card[] = [];
-  if (risk != null) out.push(risk >= 70 ? { kind: "good", title: "One of the steadier shares on NSE", text: `Prism Risk ${Math.round(risk)} puts ${name} among the lower-risk companies on NSE.` }
-    : risk < 50 ? { kind: "warning", title: "One of the riskier shares on NSE", text: `Prism Risk ${Math.round(risk)} puts ${name} among the higher-risk companies on NSE.` }
-      : { kind: "insight", title: "Middle of the range for risk", text: `Prism Risk ${Math.round(risk)} puts ${name} in the middle of NSE companies.` });
+  if (risk != null) out.push(risk >= 70 ? { kind: "good", title: "One of the steadier shares on NSE", text: `Safety index ${Math.round(risk)} puts ${name} among the lower-risk companies on NSE.` }
+    : risk < 50 ? { kind: "warning", title: "One of the riskier shares on NSE", text: `Safety index ${Math.round(risk)} puts ${name} among the higher-risk companies on NSE.` }
+      : { kind: "insight", title: "Middle of the range for risk", text: `Safety index ${Math.round(risk)} puts ${name} in the middle of NSE companies.` });
   if (m12 != null && nifty12 != null) {
     const mv = (x: number) => `${x >= 0 ? "rose" : "fell"} ${Math.abs(x).toFixed(0)}%`;
     if (risk != null && risk >= 70 && m12 < nifty12) out.push({ kind: "insight", title: "Lower risk is not the same as a good return", text: `Over the last 12 months the share ${mv(m12)} while the Nifty 50 ${mv(nifty12)}. Steady and strong are different things.` });

@@ -79,7 +79,7 @@ describe("stock page section", () => {
   it("writes where the stock ranks inside its industry, from the sector JSON", () => {
     where();
     const t = screen.getByTestId("where-stands").textContent ?? "";
-    expect(t).toContain("Sambhv Steel Tubes's place inside it, and the industry in numbers");   // developer files 47 and 52: 14 is Industry, one heading and its line expect(t).toContain("20th of 105");
+    expect(t).toContain("place inside it, and the industry in numbers");   // developer files 47 and 52: 14 is Industry, one heading and its line expect(t).toContain("20th of 105");
     expect(t).toContain("Inside its industry: 6-month return"); expect(t).toContain("Sector Pulse · The last few days");
     expect(screen.getByRole("link", { name: /Open the .* page/ }).getAttribute("href")).toBe("/sectors/industrial-products");
     expect(t).toContain("not a recommendation");

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_WEIGHTS, HORIZONS, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, signedPct, type Horizon, type Kind, type Outlook, parseRate } from "./outlook";
+import * as O from "./outlook";
+import { HORIZONS, PARAM_LABELS, VALUE_MAX, VALUE_MIN, VALUE_STEP, changedValues, clampValue, companyValues, signedPct, type Outlook, parseRate } from "./outlook";
 
 describe("Build your own growth model: each input's own growth rate (task #146)", () => {
   const model = { rate: { rows: [
@@ -22,18 +23,10 @@ describe("Build your own growth model: each input's own growth rate (task #146)"
     expect([parseRate("73"), parseRate("120.57"), parseRate("+8"), parseRate("-12%"), parseRate("7,5"), parseRate(" 999 ")]).toEqual([73, 120.6, 8, -12, 7.5, 999]);
     expect([parseRate(""), parseRate("-"), parseRate("abc"), parseRate("1000"), parseRate("-100"), parseRate("1e3")]).toEqual([null, null, null, null, null, null]);
   });
-  it("every weight column (FinLit's, which combines the rates) adds to 100 and names every input, per horizon", () => {
-    for (const kind of ["profit", "revenue"] as Kind[]) for (const h of HORIZONS) {
-      const w = DEFAULT_WEIGHTS[kind][h.key];
-      expect(Object.values(w).reduce((a, b) => a + b, 0)).toBe(100);
-      expect(Object.keys(w)).toEqual(Object.keys(PARAM_LABELS[kind]));
-    }
-  });
-  it("matches the team's table", () => {
-    expect(DEFAULT_WEIGHTS.revenue.short).toEqual({ co_1y: 50, co_3y: 10, co_5y: 5, sec_1y: 25, sec_3y: 5, sec_5y: 5 });
-    expect(DEFAULT_WEIGHTS.profit.long.margin).toBe(10);
-    expect(HORIZONS.map((h) => h.years)).toEqual([1, 3, 5]);
-    expect(Object.keys(DEFAULT_WEIGHTS.profit) as Horizon[]).toEqual(["short", "mid", "long"]);
+  it("task #660 (O8): the browser's files hold no copy of the weights; the horizons and the names of the inputs stay", () => {
+    expect(Object.keys(O)).not.toContain("DEFAULT_WEIGHTS");
+    expect(HORIZONS.map((h) => [h.key, h.years])).toEqual([["short", 1], ["mid", 3], ["long", 5]]);
+    expect([Object.keys(PARAM_LABELS.revenue).length, Object.keys(PARAM_LABELS.profit).length]).toEqual([6, 7]);
   });
 });
 

@@ -29,6 +29,7 @@ export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; scr
    *  and kept in this browser too so the menu never flashes in the wrong place while the account loads. Task #660 (SW-8, the 13 Dec v2 pack: "top-menu-only
    *  was agreed"; "make top bar the default"): the top bar is the default; `navV` 2 marks a choice made since, so a "side" saved before (when the side menu
    *  was the default and every save carried it) moves to the top bar once, and a member who picks "At the side" again keeps it */ navPosition: NavPosition; navV: number;
+  /** pages the member pinned in the menus, by address, in the order pinned (at most eight) */ navPins: string[];
   /** task #616 (dashboard packs of 8 Dec, pack 00): the dashboard's sections, persona, width, Compact / Detailed, "In plain words" and the tour, saved with the account */ dashLayout: FdLayout };
 export type NavPosition = "side" | "top";
 /** Task #316 (dashboard file 22): the section shown, the portfolio of "Your portfolios at a glance", the Global markets region, the sort of "Your investments today",
@@ -69,12 +70,12 @@ export const DASH_STEPS: { n: DashStep; id: string; title: string; line: string 
 export const WIDGETS: { id: string; label: string; nav?: string; blurb: string; min: "basic" | "silver" | "gold"; size: WidgetSize; step: DashStep; off?: boolean }[] = [
   { id: "mystocks", label: "Your investments today", blurb: "Your shares, watchlist and mutual funds: price or NAV, the day's move, 1 year, the FinLit reading and alerts. The biggest moves come first.", min: "basic", size: "full", step: 1 },
   { id: "say", label: "What your stocks say", blurb: "One card per signal from your shares' latest results and prices, with the names in a dropdown.", min: "basic", size: "full", step: 1 },
-  { id: "portfolio", label: "Your shares at a glance", blurb: "Average FinLit Prism score, score bands, the average of each Prism part and the sector and size spread of the shares you hold.", min: "basic", size: "half", step: 1 },
+  { id: "portfolio", label: "Your shares at a glance", blurb: "Average Prism Fundamental score, score bands, the average of each Prism part and the sector and size spread of the shares you hold.", min: "basic", size: "half", step: 1 },
   { id: "mfglance", label: "Your mutual funds at a glance", blurb: "The average Mutual Fund Score, overlap, the biggest stock underneath and how much your funds swing, from the MF portfolio.", min: "basic", size: "half", step: 1 },
   { id: "etfglance", label: "Your ETFs at a glance", nav: "Your ETFs", blurb: "What your ETFs track, their yearly cost and price against NAV, from the ETF portfolio.", min: "basic", size: "full", step: 1 },
   { id: "movers", label: "Watchlist movers", blurb: "Biggest moves among the stocks you follow.", min: PLAN_FOR_DASHBOARD, size: "half", step: 2 },
-  { id: "second", label: "Worth a second look", blurb: "Watchlist companies with a Strong or Healthy FinLit Prism score whose Prism Valuation part is 65 or more.", min: PLAN_FOR_PRISM, size: "half", step: 2 },
-  { id: "buckets", label: "Watchlist by band", blurb: "How your watchlist splits across the FinLit Prism bands: Strong, Healthy, Average and Weak.", min: PLAN_FOR_PRISM, size: "full", step: 2 },
+  { id: "second", label: "Worth a second look", blurb: "Watchlist companies with a Strong or Healthy Prism Fundamental score whose Prism Valuation part is 65 or more.", min: PLAN_FOR_PRISM, size: "half", step: 2 },
+  { id: "buckets", label: "Watchlist by band", blurb: "How your watchlist splits across the Prism Fundamental bands: Strong, Healthy, Average and Weak.", min: PLAN_FOR_PRISM, size: "full", step: 2 },
   { id: "market", label: "Market today", blurb: "Index levels, the Nifty 50 / Sensex chart, and the prices and rates that move company profits.", min: "basic", size: "full", step: 3 },
   { id: "worldbrief", label: "India pre-open brief", blurb: "The latest pre-open brief (from 07:50 IST) or evening wrap (from 20:30 IST) of the Global Desk, in a few lines with their sources. Shown once the Global Desk opens.", min: "basic", size: "full", step: 3 },
   { id: "globalmarkets", label: "Global markets", blurb: "US, Europe and Asia indices, gold, crude, the rupee and the US 10-year yield on a world view, with 1-day, 1-week and 1-month moves (task #294).", min: "basic", size: "full", step: 3 },
@@ -103,7 +104,7 @@ export function to609(dash: WidgetPref[]): WidgetPref[] {
 /** Task #660 (SW-8): the menu-position version. Prefs saved before it chose "side" by default, not by the member, and move to the top bar once. */
 export const NAV_V = 2;
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
-const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, morningBrief: true, portfolioNotes: null, reportNotice: true, reportFull: false, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "top", navV: NAV_V, dashLayout: FD_DEFAULT };
+const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, morningBrief: true, portfolioNotes: null, reportNotice: true, reportFull: false, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "top", navV: NAV_V, navPins: [], dashLayout: FD_DEFAULT };
 
 const KEY = "finlit-prefs-v1";
 const SIZES: readonly WidgetSize[] = ["quarter", "third", "half", "full"];
@@ -166,6 +167,7 @@ function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
     academyLast: typeof raw?.academyLast === "string" && LESSON_ID.test(raw.academyLast) ? raw.academyLast : "",
     // task #499: where the menu sits; task #660 (SW-8): the top bar unless the member chose the side menu since the top bar became the default (navV 2)
     navPosition: (raw?.navV ?? 0) >= NAV_V && raw?.navPosition === "side" ? "side" : "top", navV: NAV_V,
+    navPins: [...new Set((Array.isArray(raw?.navPins) ? raw!.navPins : []).filter((x): x is string => typeof x === "string" && /^\/[a-z0-9/#-]{1,60}$/.test(x)))].slice(0, 8),
     dashLayout: normaliseFdLayout(raw?.dashLayout) };   // task #616: older saved prefs have none: the Long-term investor layout
 }
 /** Saved prefs (this browser's or the account's), cleaned; a field an older save does not have takes its default. */

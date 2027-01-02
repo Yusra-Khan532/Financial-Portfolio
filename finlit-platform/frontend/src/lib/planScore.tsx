@@ -24,7 +24,7 @@ export function usePlanPrism(symbols: readonly string[], model: ScoreModel | nul
 export type ScoreView = { model: ScoreModel; name: string; score: number | null; word: string | null; band: ScoreBand; why: string | null; pending: boolean; failed?: boolean; /** task #659 (N1): the score as stored, for one decimal */ exact?: number };
 /** Task #621 (rework): the words of a score that could not be read, in the chip and in its tooltip. */
 export const COULD_NOT_LOAD = "could not load";
-export const COULD_NOT_LOAD_WHY = "The Prism score could not be loaded. Try again in a moment.";
+export const COULD_NOT_LOAD_WHY = "The Prism Fundamental score could not be loaded. Try again in a moment.";
 
 export function prismWord(p: PrismScore): string | null {
   return p.label ? (LABEL_WORD[p.label as PrismLabel] ?? p.label.charAt(0) + p.label.slice(1).toLowerCase()) : null;
@@ -75,8 +75,8 @@ export function prismParts(p: PrismScore | null | "error" | undefined): PartView
 export function ScoreChip({ v, className = "" }: { v: ScoreView; className?: string }) {
   if (v.pending) return null;
   // task #659 (N1, 29 Dec 2026): one decimal and the word of that number, as the list beside the chart: 81.8 read "82 Healthy" here and "81.8 Strong" there
-  if (v.exact != null) { const word = prismWord1(v.exact); return <PrismBadge score={v.exact} dp1 size="sm" className={className || undefined} title={`FinLit Prism ${p1(v.exact)} out of 100: ${word}. Higher is better.`} />; }
-  if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
+  if (v.exact != null) { const word = prismWord1(v.exact); return <PrismBadge score={v.exact} dp1 size="sm" className={className || undefined} title={`Prism Fundamental ${p1(v.exact)} out of 100: ${word}. Higher is better.`} />; }
+  if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`Prism Fundamental ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
   return <span className={`plan-chip b-${v.band}${v.failed ? " plan-chip-failed" : ""}${className ? " " + className : ""}`} title={v.why ?? undefined}>{v.name}: {v.failed ? COULD_NOT_LOAD : v.word ? v.word.toLowerCase() : "not rated yet"}</span>;
 }
 

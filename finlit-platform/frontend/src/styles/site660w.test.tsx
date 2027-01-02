@@ -175,12 +175,12 @@ describe("20-ph1: the Markets chips row fades at the edge where more chips are",
   });
 });
 
-describe("38-d1, SW-15: a letter of Companies A to Z has a find box, and names read Ltd", () => {
+describe("38-d1, SW-15: a letter of Companies A to Z has a find box", () => {
   it("narrows the 390-name list by name, code or sector, and says when nothing matches", () => {
     idx.data = { rows: [["MRF", "MRF Limited"], ["MARUTI", "Maruti Suzuki India Limited"], ["M&M", "Mahindra & Mahindra Limited"]], sec: [0, 0, 0], sectors: ["automobiles"] };
     render(<MemoryRouter initialEntries={["/companies/m"]}><Routes><Route path="/companies/:letter" element={<CompaniesPage />} /></Routes></MemoryRouter>);
     expect(screen.getAllByRole("listitem").filter((li) => li.closest("#cx-list"))).toHaveLength(3);
-    expect(screen.getByText(/MRF Ltd/)).toBeTruthy();
+    expect(screen.getAllByText("MRF").length).toBeGreaterThan(0);
     expect(screen.queryByText(/MRF Limited/)).toBeNull();
     const box = screen.getByRole("searchbox", { name: "Find a company starting with M" });
     expect(box.getAttribute("placeholder")).toBe("Find among 3 companies");

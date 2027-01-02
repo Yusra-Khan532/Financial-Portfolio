@@ -100,7 +100,7 @@ export function insideCols(prismOf: (sym: string) => PrismScore | null): SortCol
     { key: "stock", label: "Stock", get: (s) => s.symbol, best: "asc" },
     { key: "r6", label: "6-month return", get: (s) => s.return_6m_pct, best: "desc" },
     { key: "peer", label: "Against its peers", get: (s) => PEER_ORDER(s.peer_label), best: "asc" },
-    { key: "prism", label: "FinLit Prism", get: (s) => { const p = prismOf(s.symbol); return p?.rated && p.final != null ? p.final : null; }, best: "desc" },
+    { key: "prism", label: "Prism Fundamental", get: (s) => { const p = prismOf(s.symbol); return p?.rated && p.final != null ? p.final : null; }, best: "desc" },
     { key: "st", label: "Short-term technical", get: (s) => prismOf(s.symbol)?.shortTerm?.score ?? null, best: "desc" },
     { key: "lt", label: "Long-term technical", get: (s) => prismOf(s.symbol)?.longTerm?.score ?? null, best: "desc" },
   ];

@@ -12,7 +12,7 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ has: (t: string) => ({ basic: 0, s
 vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: PLAN === "basic" ? null : { id: "u", email: "m@example.com", plan: PLAN } }) }));
 vi.mock("../components/PageHeader", () => ({ PageHeader: ({ title, description }: { title: string; description?: React.ReactNode }) => <header><h1>{title}</h1><div>{description}</div></header> }));
 
-const META = { asOf: "Sep 2026", fetchedFrom: "2026-11-09", fetchedTo: "2026-11-11", pricesAt: "2026-11-17T10:00:00Z", source: "Each company's shareholding filing (named public shareholders of 1% or more), via FinEdge; values at today's market capitalisation.",
+const META = { asOf: "Sep 2026", fetchedFrom: "2026-11-09", fetchedTo: "2026-11-11", pricesAt: "2026-11-17T10:00:00Z", source: "Each company's shareholding filing (named public shareholders of 1% or more), through FinLit's data provider; values at today's market capitalisation.",
   disclaimer: "Information only, not investment advice. Holdings below 1% are not named in filings, so a portfolio here shows only stakes of 1% or more.", noteNames: "Names are matched as the filings write them.", rule: "Named public shareholders who hold 1% or more of at least 2 listed companies today." };
 const KEDIA = { key: "vijay-kedia", name: "Vijay Kedia", kind: "person", companies: 2, valueCr: 72, valueNote: null, top: [{ symbol: "BBB", name: "Bbb Tech Ltd", weightPct: 83.33 }, { symbol: "AAA", name: "Aaa Industries Ltd", weightPct: 16.67 }], changes: { new: 1, added: 0, reduced: 0, exited: 0 } };
 const KACH = { key: "ashish-kacholia", name: "Ashish Kacholia", kind: "person", tracked: { key: "ashish-kacholia", name: "Ashish Kacholia" }, companies: 3, valueCr: 47, valueNote: "1 holding without a market value today, left out of the total.", top: [{ symbol: "AAA", name: "Aaa Industries Ltd", weightPct: 53.19 }], changes: { new: 1, added: 1, reduced: 1, exited: 1 } };
@@ -51,9 +51,9 @@ describe("Superinvestor portfolios (#212)", () => {
     expect(document.body.textContent).toMatch(/This list is as the filings write it: it includes company insiders, strategic holders and family members/);
     expect(rows[1].textContent).toMatch(/₹47 Cr/);
     expect(rows[1].textContent).toMatch(/1 holding without a market value today/);
-    expect(document.body.textContent).toMatch(/via FinEdge/);
-    // task #311 (Superinvestors row 2): how many companies and the dates; no fetch window; "via FinEdge" stays (Hold)
-    expect(document.body.textContent).toMatch(/via FinEdge.* 4 companies covered\. Latest quarter Sep 2026 · Prices of /);
+    expect(document.body.textContent).toMatch(/through FinLit's data provider/);
+    // task #311 (Superinvestors row 2): how many companies and the dates; no fetch window; "the provider's own name is not shown (task #660, D)"
+    expect(document.body.textContent).toMatch(/through FinLit's data provider.* 4 companies with named holders on file\. Latest quarter Sep 2026 · Prices of /);
     expect(document.body.textContent).not.toMatch(/Built from the filings of|fetched /);
     expect(document.body.textContent).toMatch(/not investment advice/);
   });

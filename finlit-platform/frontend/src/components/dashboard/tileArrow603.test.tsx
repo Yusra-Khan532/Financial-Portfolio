@@ -27,7 +27,7 @@ describe("task #603: the dashboard's four figures show an arrow, not an underlin
       expect(a.lastElementChild).toBe(go[0]);
       expect(go[0].getAttribute("aria-hidden")).toBe("true");
     }
-    expect(links[1].textContent).toBe("Your equity, FinLit Prism−Add the shares you hold to see this");   // the arrow adds no words to the link
+    expect(links[1].textContent).toBe("Your equity, Prism Fundamental−Add the shares you hold to see this");   // the arrow adds no words to the link
   });
   it("the CSS: no underline on the figure or its parts, the arrow placed at the right, sliding 5px and turning gold on hover and focus", () => {
     for (const rule of [

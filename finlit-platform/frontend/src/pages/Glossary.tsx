@@ -1,6 +1,6 @@
 // The Glossary as the "FinLit final pages" pack draws it (board 02, 13 Nov 2026): Learn › Glossary, the header panel with three links, the search box
 // (Ctrl K), four tiles, the three views (Browse A to Z, FinLit words, New and updated), the topic list on the left, the letters, one letter's terms as
-// rows that open (Why it matters, How to use it, the formula and How FinLit measures it), Other letters, the page's questions and the note under it.
+// rows that open (Why it matters, How to use it, the formula and How FinLit measures it), the page's questions and the note under it.
 // Board 03's change list is in the data: the `change` mark and the rewritten entries. Words: lib/glossaryPack.ts. Styles: styles/glossary-pack.css.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
@@ -71,7 +71,7 @@ export function GlossaryPage() {
   const inPath = one ? pathOf(one.id) : null;   // task #786: the learning path this term is a step of
   useDocTitle(one ? `${one.term}: meaning and formula` : "Glossary", one ? one.meaning.slice(0, 155) : `FinLit Glossary: ${fmtCount(C.terms)} investing terms in plain words, from A to Z, with formulas and how FinLit measures them.`);
   const nav = useNavigate();
-  const [tab, setTab] = useState<Tab>("az"), [q, setQ] = useState(""), [topic, setTopic] = useState(""), [changed, setChanged] = useState(false);
+  const [tab, setTab] = useState<Tab>("az"), [q, setQ] = useState(() => new URLSearchParams(location.search).get("q")?.slice(0, 80) ?? "") /* ?q=: the site search's "… in the Glossary" (task #660, 27 Dec 2026, M) */, [topic, setTopic] = useState(""), [changed, setChanged] = useState(false);
   const counted = useMemo(() => letterCounts(TERMS, LETTERS, { topic, changed }), [TERMS, topic, changed]);
   // task #660 (35-g1): the chosen letter is kept in the address (?l=C), so a reload or a shared link opens on it; the pack opens on A (0–9 holds one term)
   const [params, setParams] = useSearchParams();
@@ -149,10 +149,6 @@ export function GlossaryPage() {
           {shown.length < list.length && (
             <p className="gp-more"><span>Showing {fmtCount(shown.length)} of {fmtCount(list.length)}</span>
               <button type="button" className="gp-chip" onClick={() => setPages((n) => n + 1)}>Show {fmtCount(Math.min(size, list.length - shown.length))} more</button></p>)}
-          {!one && tab === "az" && !query && (
-            <div className="gp-other"><p className="gp-k">Other letters</p>
-              <div>{LETTERS.filter((l) => l !== letter && counted[l]).map((l) => <button key={l} type="button" onClick={() => { pickLetter(l); fresh(); document.getElementById("gp-h")?.scrollIntoView?.({ block: "start", behavior: "smooth" }); }}><b>{l}</b> {counted[l]}</button>)}</div>
-            </div>)}
         </section>
   );
 

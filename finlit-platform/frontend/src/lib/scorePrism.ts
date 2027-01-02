@@ -23,8 +23,8 @@ export type PrismCol = "prism_final" | "prism_fundamental" | "prism_valuation" |
 export const PRISM_PARTS: { range: PrismRangeKey; col: PrismCol; label: string; say: string }[] = [
   { range: "zf", col: "prism_fundamental", label: FUND_PART_NAME, say: "How steadily sales and profit grow." },
   { range: "zv", col: "prism_valuation", label: "Valuation", say: "The share price against earnings, book value and the company's own history. Higher means a more modest price for what the company earns." },
-  { range: "zq", col: "prism_quality", label: "Quality", say: "Financial strength: borrowing, interest cover, returns and cash backing for profit." },
-  { range: "zr", col: "prism_risk", label: "Risk", say: "Market risk: price swings, largest fall, trading activity and pledged shares. Higher means lower risk." },
+  { range: "zq", col: "prism_quality", label: "Quality", say: "Financial strength: borrowing, interest cover and returns, among other measures." },
+  { range: "zr", col: "prism_risk", label: "Safety index", say: "Market risk: the largest fall, trading activity and pledged shares, among other measures. Higher means lower risk." },
 ];
 /** Prism's two price-trend readings (-100 to +100). They describe the trend only and are not part of the Prism score (task #123: shown beside the four parts on Compare). */
 export const PRISM_TREND: { col: "prism_st_score" | "prism_lt_score"; key: "st" | "lt"; label: string; axis: string }[] = [
@@ -39,7 +39,7 @@ export const trendText = (v: number | null | undefined): string => {
   const r = Math.round(v);
   return r > 0 ? `+${r}` : r < 0 ? `${MINUS}${-r}` : "0";
 };
-export const PRISM_NAMES: Record<PrismRangeKey, string> = { z: "Total Fundamental Score", zf: `Prism ${FUND_PART_NAME}`, zv: "Prism Valuation", zq: "Prism Quality", zr: "Prism Risk" };
+export const PRISM_NAMES: Record<PrismRangeKey, string> = { z: "Prism Fundamental", zf: `Prism ${FUND_PART_NAME}`, zv: "Prism Valuation", zq: "Prism Quality", zr: "Safety index" };
 export const PRISM_RANGE_KEYS: PrismRangeKey[] = ["z", "zf", "zv", "zq", "zr"];
 export const prismRangeValue = (r: Row, k: PrismRangeKey): number | null | undefined =>
   k === "z" ? r.prism_final : k === "zf" ? r.prism_fundamental : k === "zv" ? r.prism_valuation : k === "zq" ? r.prism_quality : r.prism_risk;
@@ -62,7 +62,7 @@ export function prismReason(r: Row, gold: boolean, col: "final" | "part" | "st" 
   const cell = prismCell(r, gold);
   if (cell === "locked") return "FinLit Prism is part of the Gold plan";
   if (cell === "not-yet") return `Not rated yet. Ratings are added every night, largest companies first. ${NOW}`;
-  if (cell === "error") return "The Prism scores could not be loaded just now. Reload the page in a moment.";
+  if (cell === "error") return "The Prism Fundamental scores could not be loaded just now. Reload the page in a moment.";
   if (cell === "model-declined") return "Prism could not rate this company: its filed history or data is not enough for a rating. Open its Prism page for the detail.";
   if (col === "st" || col === "lt") return "The short and long term technical reading was not calculated for this rating (an older rating, or price history is incomplete). Recalculate on its Prism page.";
   if (col === "part") return "This category was not scored for this company";
@@ -79,8 +79,8 @@ export function coverageLine(c: { rated: number; provisional: number; total: num
 }
 
 export const EXPLAIN = {
-  prism: "FinLit Prism (0 to 100) is the advanced rating, Gold only. It splits a company into four parts (Growth & Profitability, Valuation, Quality, Risk) and weighs them into one number with a label: Strong, Healthy, Average, Weak or Poor. Status says how complete the data was: Rated, Provisional (a rating with limited history) or Not rated (not enough data).",
-  technical: "Short term and long term are Prism's separate reading of the price trend, from -100 to +100. They describe the trend only and are not part of the Prism score.",
+  prism: "Prism Fundamental (0 to 100) is the advanced rating, Gold only. It splits a company into four parts (Growth & Profitability, Valuation, Quality, Safety index) and weighs them into one number with a label: Strong, Healthy, Average, Weak or Poor. Status says how complete the data was: Rated, Provisional (a rating with limited history) or Not rated (not enough data).",
+  technical: "Short term and long term are Prism's separate reading of the price trend, from -100 to +100. They describe the trend only and are not part of the Prism Fundamental score.",
 } as const;
 
 /** Counts for 'rated X of Y' from the rows themselves, for when the server sent none (Gold rows carry every figure). */

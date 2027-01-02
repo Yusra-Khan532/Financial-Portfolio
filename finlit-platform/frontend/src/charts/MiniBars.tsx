@@ -7,7 +7,7 @@ export type BarSeries = { key: string; label: string; values: (number | null)[];
 
 /** Compact bar chart in plain SVG: single, grouped or stacked series; negatives drop below the baseline; hover or focus a column to read it.
  *  Colours come from the caller (theme tokens) so every chart on the page shares one palette. */
-export function MiniBars({ labels, series, mode = "single", fmt, height = 150, highlight, dim = true, w = 300, fit = false, tag = false, summary, zoomLabel }: {
+export function MiniBars({ labels, series, mode = "single", fmt, height = 150, highlight, dim = true, w = 300, fit = false, tag = false, summary, zoomLabel, round = false }: { /** round axis figures (0, 10,000, 20,000) instead of the highest bar's own */ round?: boolean;
   labels: string[]; series: BarSeries[]; mode?: "single" | "group" | "stack"; fmt: (v: number) => string; height?: number; highlight?: number; dim?: boolean; w?: number;
   /** Fill the parent box at real pixel size (readable text, wide bars) instead of scaling a fixed 300 x 150 drawing. */
   fit?: boolean;
@@ -28,14 +28,14 @@ export function MiniBars({ labels, series, mode = "single", fmt, height = 150, h
     ro.observe(el); return () => ro.disconnect();
   }, [fit]);
   const n = labels.length, W = fit && size ? size.w : w, H = fit && size ? size.h : height;
-  const fs = 11, pr = fit ? 4 : 6, pt = fit && tag ? 26 : fit ? 14 : 12, pb = fit ? 26 : 24;
+  const fs = 12, pr = fit ? 4 : 6, pt = fit && tag ? 26 : fit ? 14 : 12, pb = fit ? 26 : 24;
   const sums = labels.map((_, i) => series.map((s) => s.values[i] ?? 0));
   const pos = (i: number) => (mode === "stack" ? sums[i].filter((v) => v > 0).reduce((a, b) => a + b, 0) : Math.max(0, ...sums[i]));
   const neg = (i: number) => (mode === "stack" ? sums[i].filter((v) => v < 0).reduce((a, b) => a + b, 0) : Math.min(0, ...sums[i]));
   let hi = Math.max(...labels.map((_, i) => pos(i)), 1e-9), lo = Math.min(...labels.map((_, i) => neg(i)), 0);
-  const nice = fit ? niceTicks(lo, hi, H < 190 ? 3 : 4) : null;
+  const nice = fit || round ? niceTicks(lo, hi, round ? 2 : H < 190 ? 3 : 4) : null;
   if (nice) { lo = nice[0]; hi = nice[nice.length - 1]; }
-  const pl = fit ? Math.max(30, Math.max(...axisLabels(nice as number[], fmt).map((t) => t.length)) * 6.6 + 10) : 46;
+  const pl = fit ? Math.max(30, Math.max(...axisLabels(nice as number[], fmt).map((t) => t.length)) * 7 + 10) : 46;
   const span = hi - lo || 1, X = (i: number) => pl + (i + 0.5) * ((W - pl - pr) / n), Y = (v: number) => pt + (1 - (v - lo) / span) * (H - pt - pb);
   const bw = Math.min(fit ? 24 : 15, ((W - pl - pr) / n) * (fit ? 0.62 : 0.5)), y0 = Y(0), k = series.length;
   const ticks = nice ?? (lo < 0 ? [lo, 0, hi] : [0, hi / 2, hi]);
@@ -63,10 +63,10 @@ export function MiniBars({ labels, series, mode = "single", fmt, height = 150, h
             </g>
           );
         })}
-        {labels.map((l, i) => ((n - 1 - i) % every === 0) && <text key={"l" + i} x={fit && X(i) + (l.length > 6 ? 17 : 11) > W ? W - 1 : X(i)} y={H - (fit ? 8 : 7)} textAnchor={fit && X(i) + (l.length > 6 ? 17 : 11) > W ? "end" : "middle"} fontSize={fs} fill="var(--faint)">{l.replace(/^(\w{3}) (\d{2})(\d{2})$/, "$1 '$3")}</text>)}
+        {labels.map((l, i) => ((n - 1 - i) % every === 0) && <text key={"l" + i} x={X(i) + (l.length > 6 ? 20 : 13) > W ? W - 1 : X(i)} y={H - (fit ? 8 : 7)} textAnchor={X(i) + (l.length > 6 ? 20 : 13) > W ? "end" : "middle"} fontSize={fs} fill="var(--faint)">{l.replace(/^(\w{3}) (\d{2})(\d{2})$/, "$1 '$3")}</text>)}
         {fit && tag && mode === "single" && highlight != null && series[0]?.values[highlight] != null && hv == null && (() => {
-          const v = series[0].values[highlight] as number, t = fmt(v), tw = t.length * 6.8 + 14, cx = Math.min(W - 2 - tw / 2, Math.max(pl + tw / 2, X(highlight))), ty = (v >= 0 ? Y(v) : y0) - 21;
-          return <g pointerEvents="none"><rect x={cx - tw / 2} y={Math.max(1, ty)} width={tw} height={18} rx={6} fill={`color-mix(in srgb, ${series[0].color} 24%, var(--bg-surface))`} stroke={series[0].color} strokeWidth={1} /><text x={cx} y={Math.max(1, ty) + 12.5} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--text-primary)" fontFamily="Inter Variable, Inter, monospace">{t}</text></g>;
+          const v = series[0].values[highlight] as number, t = fmt(v), tw = t.length * 6.8 + 14, cx = Math.min(W - 2 - tw / 2, Math.max(pl + tw / 2, X(highlight))), near = series[0].values.filter((x, i): x is number => x != null && Math.abs(X(i) - cx) < tw / 2 + bw / 2), ty = Math.min(...near.map((x) => (x >= 0 ? Y(x) : y0))) - 21;
+          return <g pointerEvents="none"><rect x={cx - tw / 2} y={Math.max(1, ty)} width={tw} height={18} rx={6} fill={`color-mix(in srgb, ${series[0].color} 24%, var(--bg-surface))`} stroke={series[0].color} strokeWidth={1} /><text x={cx} y={Math.max(1, ty) + 12.5} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--text-primary)" fontFamily="Inter Variable, Inter, monospace">{t}</text></g>;
         })()}
       </svg>
       {hv != null && (

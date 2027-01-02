@@ -21,7 +21,7 @@ export function HelpSection({ updatedLabel, fromProvider, deals = false }: { upd
       </div>
       <div className="ipd-card ipd-pad24 ipd-source">
         <h2 className="ipd-h2 ipd-mb8">Where this comes from</h2>
-        Exchange data and the offer documents{fromProvider ? " (issue facts via FinEdge)" : ""}, read {updatedLabel ?? "at a time the source did not record"}. GMP:{" "}
+        Exchange data and the offer documents{fromProvider ? " (issue facts from the data provider)" : ""}, read {updatedLabel ?? "at a time the source did not record"}. GMP:{" "}
         <a className="ipd-lnk ipd-lnk--body" href={GMP_SOURCE_URL} target="_blank" rel="noopener noreferrer">InvestorGain</a> (unofficial). FinLit does not take IPO applications. Information only, not investment advice.{" "}
         <button type="button" className="ipd-lnk" aria-expanded={disc} onClick={() => setDisc(!disc)}>{disc ? "Less" : "Source & disclaimer"}</button>
         {disc && <span className="ipd-disc">{DISCLAIMER}</span>}

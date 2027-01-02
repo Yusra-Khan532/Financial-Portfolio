@@ -130,6 +130,10 @@ _MON = "|".join(m[:3] + "(?:" + m[3:] + ")?" if len(m) > 3 else m for m in _MONT
 _DATE = re.compile(rf"\b(?P<m1>{_MON})\.?\s+(?P<d1>\d{{1,2}})(?:st|nd|rd|th)?\s*,?\s*(?P<y1>20\d\d)\b|\b(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s*(?:of\s+)?(?P<m2>{_MON})\.?\s*,?\s*(?P<y2>20\d\d)\b", re.I)
 
 
+# A date in figures ("16.10.2026"), the day first as India writes it. Read only right after the word "Dated": elsewhere such figures are other things.
+_DATE_FIGURES = re.compile(r"(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b")
+
+
 class Cover(NamedTuple):
     doc_type: Optional[str]      # None when no title was read
     dated: Optional[date]
@@ -149,6 +153,23 @@ def _day(m: "re.Match[str]") -> Optional[date]:
         return date(int(m.group("y1") or m.group("y2")), [x[:3] for x in _MONTHS].index(mon) + 1, int(m.group("d1") or m.group("d2")))
     except ValueError:
         return None
+
+
+def _dated(after: str) -> Optional[date]:
+    """The date a cover carries: the one after "Dated", else the first one written in words."""
+    d = re.search(r"\bdated?\b\s*[:\-–]?\s*", after, re.I)
+    if d:
+        rest = after[d.end():]
+        hit, fig = _DATE.match(rest), _DATE_FIGURES.match(rest)
+        if hit:
+            return _day(hit)
+        if fig:
+            try:
+                return date(int(fig.group(3)), int(fig.group(2)), int(fig.group(1)))
+            except ValueError:
+                return None
+    hit = _DATE.search(after)
+    return _day(hit) if hit else None
 
 
 TOP = 40        # a title stands in the first lines of its page
@@ -172,10 +193,14 @@ def read_cover(text: str) -> Cover:
             if m.group("add") or m.group("abr"):
                 return Cover(None, None, "addendum" if m.group("add") else "abridged prospectus")
             after = (t[m.end():] + " " + " ".join(lines[i + (1 if t is line else 2):i + 8]))[:300]
-            d = re.search(r"\bdated?\b\s*[:\-–]?\s*", after, re.I)
-            hit = _DATE.match(after[d.end():]) if d else None
-            hit = hit or _DATE.search(after)
-            return Cover(_KIND[str(m.lastgroup)], _day(hit) if hit else None, None)
+            return Cover(_KIND[str(m.lastgroup)], _dated(after), None)
+    # A cover laid out in boxes can give its corner last: the title then stands far down the page's text, still a line of its own with "Dated ..." under it.
+    for line, below in zip(lines[TOP:], lines[TOP + 1:]):
+        m = _TITLE.fullmatch(line)
+        if m and re.match(r"dated\b", below, re.I):
+            if m.group("add") or m.group("abr"):
+                return Cover(None, None, "addendum" if m.group("add") else "abridged prospectus")
+            return Cover(_KIND[str(m.lastgroup)], _dated(below), None)
     return Cover(None, None, None)
 
 

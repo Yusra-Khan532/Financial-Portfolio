@@ -203,7 +203,7 @@
 
 /* ---------- financial history */
 .pzr-bar-tools { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 14px; } .pzr-bar-tools p { margin: 0; font-size: var(--fs-13); color: var(--faint); flex: 1 1 260px; line-height: 1.5; }
-.pzr-chs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.pzr-chs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
 .pzr-ch { margin: 0; padding: 14px 16px 10px; border-radius: var(--r-card); border: 1px solid var(--border); background: var(--s1); box-shadow: var(--shadow); min-width: 0; }
 .pzr-ch figcaption { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; } .pzr-ch figcaption b { font: 500 var(--fs-16) var(--serif); } .pzr-ch figcaption span { font: 600 var(--fs-13) var(--mono); color: var(--text); } .pzr-ch figcaption small { font: 500 var(--fs-12) var(--sans); color: var(--faint); }
 .pzr-ch-b { position: relative; width: 100%; min-width: 0; margin-top: 6px; border-radius: var(--r-ctl); } .pzr-ch-b:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; } .pzr-ch-b svg { display: block; max-width: 100%; overflow: visible; }

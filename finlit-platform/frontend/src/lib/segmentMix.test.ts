@@ -86,8 +86,8 @@ describe("axis", () => {
     expect(axisCr(100000)).toBe("1 L");
     expect(axisCr(250000)).toBe("2.5 L");
     expect(axisCr(662000)).toBe("6.62 L");
-    expect(pp(3.84)).toBe("▲ +3.8 pp");
-    expect(pp(-0.44)).toBe("▼ −0.4 pp");
+    expect(pp(3.84)).toBe("▲ +3.8 pts");
+    expect(pp(-0.44)).toBe("▼ −0.4 pts");
     expect(pp(null)).toBe("—");
   });
 });

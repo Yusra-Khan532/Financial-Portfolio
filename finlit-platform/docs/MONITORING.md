@@ -87,6 +87,8 @@ The jobs' own health (`/api/jobs/status`) is already watched by the site; Gatus 
   - At most one alert a day for each cause, repeated the next day if it is still open, and one "all right again" mail.
   - `HOST_ALERT_EMAIL` in `.env.aws`: empty = the errors mail's fallback mailbox (`FEEDBACK_NOTIFY_EMAIL`), other addresses (commas), or `-` for no mail. `GET /api/admin/monitoring`, `host.mailAlerts`: what is open and
     when it was last mailed. A server that is down cannot mail: the outside check does that.
+- **"Data freshness"** (task #660 S3): a data set is older than it should be, also one that waits for a file uploaded by hand. The jobs themselves may
+  be fine; Console → Data health names the set.
 - **"Background jobs"**: a job is failing or overdue. Console → Data health and Console → Monitoring list it by name.
 - **"Scores export link locked"**: `/internal/export/scores/dates` answered without a key. That is a security fault: check `EXPORT_KEY` in `.env.aws`.
 - **k6 run red**: answers were slower than the limit (95% within 1.5 s from GitHub's US machines; the server is in Sydney, so about 0.4 s is distance)

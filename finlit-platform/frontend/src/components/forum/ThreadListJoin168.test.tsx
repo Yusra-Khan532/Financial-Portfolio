@@ -41,7 +41,7 @@ describe("join form placement", () => {
   it("the report's side column holds Trending only when there is a list, and the notes box always (task #216, README 3.19, which replaced task #168's empty column rule)", () => {
     const src = readFileSync(resolve(__dirname, "../../stock/CommunitySection.tsx"), "utf8");
     expect(src).toContain('(open == null ? " has-aside" : "")');
-    expect(src).toMatch(/<div className="fo-side">\s*\{n != null && n > 1 && <Trending/);
+    expect(src).toMatch(/open == null && <div className="fo-side">\s*\{n != null && n > 5 && <Trending/);
     expect(src.indexOf("<Trending symbol")).toBeLessThan(src.indexOf('<div className="fo-notes">'));
   });
 });

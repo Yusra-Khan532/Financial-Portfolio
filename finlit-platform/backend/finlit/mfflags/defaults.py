@@ -150,7 +150,7 @@ D: List[Row] = [
     ("E8", "all", "red", "overlap_special_above", 50, "the SEBI cap for those pairs"),
     ("E12", "all", "amber", "share_above", 10, "% of AUM in loss-making companies"),
     ("E12", "all", "red", "share_above", 20, ""),
-    ("E14", "all", "param", "score_below", 40, "FinLit Prism score under which a company counts"),
+    ("E14", "all", "param", "score_below", 40, "Prism Fundamental under which a company counts"),
     ("E14", "all", "amber", "share_above", 20, ""),
     ("E14", "all", "red", "share_above", 35, ""),
     ("E15", "all", "amber", "churn_above", 30, "sum of absolute weight changes / 2, month on month"),
@@ -205,9 +205,14 @@ D: List[Row] = [
     ("M9", "all", "red", "months", 6, ""),
     # ------------------------------------------------------------------------------------------- the level shown (owner, 27 Dec 2026)
     # Red is for serious problems only: a broken limit or long underperformance. Not in the rulebook, whose triggers above stay as written; set a row to 0
-    # to show the rulebook's own level again.
+    # to show the rulebook's own level again. Applied in this order (engine.shown): one_level_softer, red_shows_as_amber, then shows_as_watch.
     *((rid, "all", "param", "red_shows_as_amber", 1, "cost, size, spread, outflow and manager-load rules are Amber at most")
       for rid in ("A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C6", "M3", "M5")),
+    # The Amber round (owner, 2 Jan 2027, choice 3 of the table on workspace task #655): Red stays for broken limits and the 3-year bottom tenth.
+    *((rid, "all", "param", "red_shows_as_amber", 1, "risk-adjusted return and rank slide are Amber at most") for rid in ("R4", "R5", "P7")),
+    *((rid, "all", "param", "shows_as_watch", 1, "cost, size, outflow, volatility and manager rules show as Watch: the line stays, at the lowest level")
+      for rid in ("A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C5", "C6", "M3", "M5", "M6")),
+    ("I8", "all", "param", "shows_as_watch", 1, "thin ETF trading shows as Watch while only NSE's traded value is read (BSE's is not)"),
     ("C5", "all", "param", "one_level_softer", 1, "distributor commission: Red shows as Amber, Amber is not shown"),
     ("E4", "sectoral-thematic", "param", "one_level_softer", 1, "a sector fund's index itself has large single-stock weights"),
 ]

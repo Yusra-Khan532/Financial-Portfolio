@@ -62,7 +62,7 @@ function Shell({ back, name, ipo, doc, docs, pick, tools, under, children }: Hea
         <div className="idoc-id">
           <h1 className="sr-only">{ipo && name ? `${name}: ${doc?.label ?? "offer document"}` : "IPO offer document"}</h1>{/* the bar is one slim line, so the page's title is for screen readers */}
           <p className="idoc-name">{ipo && name ? <Link to={`/ipo/${ipo}`} title={name}>{name}</Link> : "IPO offer document"}</p>
-          {doc && <p className="idoc-meta"><b>{doc.label}</b><span>{doc.date ? fmtDate(doc.date) : <span title="The document's first page prints no date">Date not printed</span>}</span><span>{shortSource(doc.source)}</span>
+          {doc && <p className="idoc-meta"><b>{doc.label}</b><span>{doc.date ? fmtDate(doc.date) : <span title="The date on the cover could not be read: it is often part of a picture. Page 1 shows it if the document prints one.">Date not read</span>}</span><span>{shortSource(doc.source)}</span>
             <Info g={{ key: "ipo-document", label: "this document", what: `Document from ${doc.source}. FinLit does not store or edit it. Not investment advice.` }} /></p>}
         </div>
         {doc && docs.length > 1 && <label className="idoc-pick"><span className="sr-only">Document</span>

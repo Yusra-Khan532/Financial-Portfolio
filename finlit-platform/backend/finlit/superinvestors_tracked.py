@@ -17,7 +17,7 @@ Rules (one meaning everywhere; the README's "Rules" table):
     "—" when under 60% of the value has one. It is not the investor's own return: prices and dates paid, and stakes under 1%, are not filed.
   * Same-size market: sum over FinLit's four sizes of (the investor's value share in that size x the median 1-year move of all listed
     companies of that size), from the screener universe.
-  * Sizes: Large above 75,000 cr, Mid 25,000 to 75,000 cr, Small 10,000 to 25,000 cr, Micro below 10,000 cr.
+  * Sizes: Large above 75,000 Cr, Mid 25,000 to 75,000 Cr, Small 10,000 to 25,000 Cr, Micro below 10,000 Cr.
 Pure: the same input gives the same answer. Describes; never advises.
 """
 from __future__ import annotations
@@ -28,13 +28,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .sizes import size_of   # FinLit's four sizes, one rule site-wide (Large above 75,000 cr ... Micro below 10,000 cr)
+from .sizes import size_of   # FinLit's four sizes, one rule site-wide (Large above 75,000 Cr ... Micro below 10,000 Cr)
 
 MOVE = 0.01
 MIN_STAKE = 1.0
 COVER_MIN = 60.0                     # "Named stakes, 1 year" needs a 1-year price for this share of the value
 SIZES = ("Large", "Mid", "Small", "Micro")
-SIZE_TEXT = {"Large": "above ₹75,000 cr", "Mid": "₹25,000–75,000 cr", "Small": "₹10,000–25,000 cr", "Micro": "below ₹10,000 cr"}
+SIZE_TEXT = {"Large": "above ₹75,000 Cr", "Mid": "₹25,000–75,000 Cr", "Small": "₹10,000–25,000 Cr", "Micro": "below ₹10,000 Cr"}
 MOVE_WORDS = {"new": "New stake", "added": "Stake up", "reduced": "Stake cut", "exited": "No longer named", "unchanged": "No change"}
 ORDER = {"new": 0, "added": 1, "reduced": 2, "exited": 3}
 CONFIG = Path(__file__).parent / "data" / "tracked_investors.json"

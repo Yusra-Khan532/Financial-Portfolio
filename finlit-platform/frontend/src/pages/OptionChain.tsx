@@ -19,6 +19,7 @@ import {
 import "../styles/options.css";
 import { ChartZoom } from "../components/ChartZoom";
 import { capFirst } from "../lib/dots";
+import { touchWords } from "../lib/touchWords";
 
 type Pick = { key: string; name: string; kind: "index" | "stock" };
 
@@ -193,7 +194,7 @@ function OiChart({ rows, spot, atm, unit, lot }: { rows: Row[]; spot: number | n
       </div>
       <div className="oc-tip" aria-live="polite">{h
         ? <><b>Strike {strikeText(h.strike)}{h.atm ? " (ATM)" : ""}</b> · Calls OI {fmt(h.ce?.oi ?? null)} · Puts OI {fmt(h.pe?.oi ?? null)}</>
-        : <span className="faint">Point at a strike for its open interest.{atm != null ? ` Shaded column: ATM strike ${strikeText(atm)}.` : ""}</span>}</div>
+        : <span className="faint">{touchWords("Point at a strike for its open interest.")}{atm != null ? ` Shaded column: ATM strike ${strikeText(atm)}.` : ""}</span>}</div>
       <details className="oc-tbl"><summary>Show these numbers as a table</summary>
         <table><thead><tr><th scope="col">Strike</th><th scope="col">Calls OI</th><th scope="col">Puts OI</th></tr></thead>
           <tbody>{table.map((r) => <tr key={r.strike}><th scope="row">{strikeText(r.strike)}</th><td className="num">{fmt(r.ce?.oi ?? null)}</td><td className="num">{fmt(r.pe?.oi ?? null)}</td></tr>)}</tbody></table>

@@ -204,7 +204,7 @@ describe("Concall Monitor", () => {
     expect(btn.compareDocumentPosition(a.querySelector(".cdw-disc")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     fireEvent.click(btn);
     await waitFor(() => expect(st.pdf).toHaveLength(1));
-    expect(st.pdf[0]).toMatchObject({ company: "Acme Ltd", symbol: "ACME", quarter: "Q2 FY27", source: "transcript", text: st.text, disclaimer: "Not advice." });
+    expect(st.pdf[0]).toMatchObject({ company: "Acme", symbol: "ACME", quarter: "Q2 FY27", source: "transcript", text: st.text, disclaimer: "Not advice." });
   });
 
   it("Upcoming, Portfolio and search ask the server for exactly that", async () => {

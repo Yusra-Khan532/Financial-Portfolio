@@ -43,7 +43,7 @@ describe("Step 4's filter row (change 18)", () => {
   it("one chip per choice with ×, the search text as a chip, Clear filters", () => {
     render(<Row />);
     fireEvent.change(screen.getByRole("searchbox", { name: "Find a company you own" }), { target: { value: "bank" } });
-    fireEvent.click(screen.getByRole("button", { name: "FinLit Prism: All" }));
+    fireEvent.click(screen.getByRole("button", { name: "Prism Fundamental: All" }));
     fireEvent.click(screen.getByRole("checkbox", { name: /^Weak/ }));
     const chips = screen.getByRole("group", { name: "Filters on" });
     expect(chips.textContent).toContain("“bank”"); expect(chips.textContent).toContain("Weak");

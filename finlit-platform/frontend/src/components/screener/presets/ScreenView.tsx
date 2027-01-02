@@ -6,6 +6,7 @@
 // Task #555 (advanced-screener v6): the table has two heading rows (groups without dates, each with an (i); the column names), "Prism Fundamental" built
 // from its 4 pillars, a line where each group starts, trends as labels only (TrendChip), no "in brief" strip (Include provisional joins the toolbar) and a
 // Columns panel of single columns (ColumnsPanel, lib/screenCols) with three new ones: Prism change, Sector and Also on.
+import { PlanLock } from "../../PlanLock";
 import { capBucket } from "../../../lib/capBuckets";
 import { titleOf, subOf, codeNote, exchangeTag, isBseCode } from "../../../lib/companyLabel";
 import { Fragment, cloneElement, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
@@ -56,6 +57,7 @@ import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
 import "../../../styles/screener659p7.css";
 import { HELD_WHY, HELD_WORD, heldNote, industryOf, LOW_BASE_WORDS, lowBase, lowBaseLast, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
+import { NewTag } from "../../NewTag";
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
 // list stored before the box was renamed still reads "Behind and slowing".
@@ -210,7 +212,7 @@ const PRISM_KEYS = new Set(["prism_final", "prism_label"]);
 /** The screen's own first figure, as the list and the chart cards show it: a Prism column is the score badge under "Prism score" (task #542, items 54
  *  and 55: it read "Prism rating Strong"); any other column its own label and format. */
 export function ownFigure(c: PresetColumn, r: PresetRow): [string, ReactNode] | null {
-  if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism score", b] : null; }
+  if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism Fundamental", b] : null; }
   return r[c.key] != null ? [c.label, <CellValue key="f" v={r[c.key]} f={c.format} k={c.key} />] : null;
 }
 const SHORT_HEAD: Record<string, string> = { prism_fundamental: "Growth", market_cap: "Mkt cap (₹ Cr)" };   // S19, as in the main table (S7): the full name in title and aria-label
@@ -276,11 +278,11 @@ export const GROUP_TIP: Partial<Record<Group, string>> = {
 };
 /** task #660 (09-i1): what the Prism score and each of its four parts reads (lib/scoreBands.ts and the company report's own words). */
 export const PILLAR_TIP: Record<string, string> = {
-  prism_final: "FinLit Prism Fundamental: one score from 0 to 100 made from the four parts (Growth & Profitability, Valuation, Quality and Risk). Higher is better: a higher score is a stronger result.",
+  prism_final: "Prism Fundamental: one score from 0 to 100 made from the four parts (Growth & Profitability, Valuation, Quality and Safety index). Higher is better: a higher score is a stronger result.",
   prism_fundamental: "Growth & Profitability, a part of Prism from 0 to 100: how steadily the company's sales and profit have grown. Higher is better: a higher score is a stronger result.",
   prism_valuation: "Valuation, a part of Prism from 0 to 100: the price against earnings, book value and the company's own history. Higher is better: a higher score means a more modest price.",
   prism_quality: "Quality, a part of Prism from 0 to 100: borrowing, interest cover, returns on capital and how well profit is backed by cash. Higher is better: a higher score is a stronger result.",
-  prism_risk: "Risk, a part of Prism from 0 to 100: price swings, the largest fall, trading activity and pledged shares. Higher is better: a higher Risk score means lower risk.",
+  prism_risk: "Safety index, a part of Prism from 0 to 100: the largest fall, trading activity and pledged shares, among other measures. Higher is better: a higher Safety index means lower risk.",
 };
 /** 09-i2: the trend views. */
 export const ST_TIP = "Short term: Prism's reading of the price trend over the last 5 to 20 sessions, from −100 to +100 (Uptrend, Sideways or Downtrend). It describes past price moves.";
@@ -295,7 +297,7 @@ export const COL_TIP: Record<string, string> = {
   // 09-i2: the two trend views, what each reads and over what period
   prism_st_score: ST_TIP, prism_st: ST_TIP, prism_lt_score: LT_TIP, prism_lt: LT_TIP,
   // 09-s10: the figures some screens now show for what they pick on
-  risk_why: "Which of this list's three rules the company meets: a Risk score below 40, a Prism score below 35, or 40% or more below its 52-week high with a long-term downtrend.",
+  risk_why: "Which of this list's three rules the company meets: a Safety index below 40, a Prism Fundamental score below 35, or 40% or more below its 52-week high with a long-term downtrend.",
   volatility: "How much the share price has swung over the last year, as a yearly figure in %. A lower figure means calmer past price moves.",
   max_drawdown: "The largest fall from a high to a later low in the price history FinLit holds for the company.",
 };
@@ -703,7 +705,7 @@ export function columnSections(cols: PresetColumn[], sc: ScreenCols, set: (f: (c
     { title: "In this table", items: [
       ...(cols.some((c) => c.key === "rank_score") ? [show("rank", "Rank score", "The list is already in this order")] : []),
       ...(tech ? [show("trnum", "Trend readings", `The number, ${MINUS}100 to +100, after each trend`)] : []),
-      ...(fund ? [setPillars ? { id: "fund", label: "4 fundamental pillars", say: "Growth, Valuation, Quality, Risk", checked: sc.show.fund, set: setPillars } : show("fund", "4 fundamental pillars", "Growth, Valuation, Quality, Risk")] : []),
+      ...(fund ? [setPillars ? { id: "fund", label: "4 fundamental pillars", say: "Growth, Valuation, Quality, Safety index", checked: sc.show.fund, set: setPillars } : show("fund", "4 fundamental pillars", "Growth, Valuation, Quality, Safety index")] : []),
       ...(tech ? [show("tech", "Short and long-term trend", "Which way the price has been moving")] : [])] },
     { title: "FinLit Prism", items: of("prism") },
     { title: "Sector reading", items: of("sector") },
@@ -819,8 +821,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   if (preset && blocked) return (
     <Frame route={route} name={preset.name} cardText={preset.cardText}><div className="psx-state"><h2>Coming soon</h2><p>{preset.blockedReason || "Coming soon: this screen needs data we do not hold yet."}</p></div><Disclaimer /></Frame>);
   if (lockedList || (err instanceof ApiError && err.status === 403)) return (
-    <Frame route={route} name={name} cardText={preset?.cardText}><div className="psx-state psx-lock"><h2><Icon name="lock" /> This screen is part of {planLabel}</h2><p>{preset?.cardText ?? "Prebuilt screens narrow the whole market with ready-made rules."} Upgrade to see which companies pass.</p>
-      <button type="button" className="btn primary" onClick={() => upgrade(plan, `Prebuilt screens on this page are part of ${partOf(plan)}.`)}>Unlock with {planLabel} <Icon name="arrow" /></button></div><Disclaimer /></Frame>);
+    <Frame route={route} name={name} cardText={preset?.cardText}><div className="pl-one"><PlanLock tier={plan} title={`This screen is part of ${planLabel}`} why={`Prebuilt screens on this page are part of ${partOf(plan)}.`}>{preset?.cardText ?? "Prebuilt screens narrow the whole market with ready-made rules."} The list of companies that pass is part of the plan.</PlanLock></div><Disclaimer /></Frame>);
   if (err instanceof ApiError && err.status === 404 && err.body.status === "no_history") return (
     <Frame route={route} name={name} cardText={preset?.cardText}>
       <div className="psx-state" role="status"><h2>{asOn ? "Nothing is stored for that day" : gainers ? "No company has joined a list yet" : "No list is stored yet"}</h2>
@@ -864,7 +865,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
       tools={banded ? <span className={"psx3-seg2 psx-views" + (track && !gainers && preset?.kind !== "themes" ? " p1-views" : "")} role="group" aria-label="View">{([["table", "Table"], ["list", "List + chart"], ["charts", "Charts"]] as const).map(([v, l]) =>
         <button key={v} type="button" aria-pressed={!p1On && view === v} onClick={() => setView(v)}>{l}</button>)}
         {track && !gainers && preset?.kind !== "themes" && ([["track", "Track record"], ["changes", "Changes"]] as const).map(([v, l]) =>
-          <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <span className="p1-new">New</span></span></button>)}</span> : undefined}>
+          <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <NewTag of="trackRecord" className="p1-new" /></span></button>)}</span> : undefined}>
       {allRounder && d && <p className="psx-meta fl-armeta"><b>{arListText(d, sessions)}</b><PsxInfo label="this list" text={AR_LIST_INFO} /></p>}
       {arStrip && d && d.count > 0 && <p className="fl-arsum" role="note"><b>{nf(arStrip.sound, 0)}</b> rated Healthy or Strong · <b>{nf(arStrip.leaders, 0)}</b> lead their peers · <b>{nf(arStrip.industries, 0)}</b> {arStrip.industries === 1 ? "industry" : "industries"}</p>}
       {d?.waiting && d.count > 0 && <p className="fl-wait" role="status">{d.waiting}</p>}{/* SPEC-all-rounders 7: the last list stays, with why it is not today's */}

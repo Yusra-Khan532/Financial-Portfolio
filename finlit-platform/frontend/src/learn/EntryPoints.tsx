@@ -2,6 +2,7 @@
 // with one line under it (Pulse state, latest change, "Open the 2-minute view"). E2: the Advanced screener's industry gets a Doc link whose hover card
 // shows the doc's first line, company count and Pulse state (the same /api/learn/entity answer). Both read nothing when the docs are switched off
 // (the API answers 404 and these draw nothing). Styles: styles/learn640e.css (lk-e).
+import { onceEach } from "../lib/changeWords";
 import { useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
@@ -17,10 +18,10 @@ export const found = (e: EntityAnswer | null | undefined): e is Found => !!e && 
 export function DocLine({ e }: { e: Found }) {
   return (
     <p className="lk-eline">
-      <span className="lk-etag">Doc</span>
+      <span className="lk-etag hxr-k">Industry now</span>
       {e.state && <StateDot s={e.state} />}
-      {e.change && <span className="lk-echg">Changed {day(e.change.date)}: {e.change.text}</span>}
-      <Link to={e.doc.to}>Open the 2-minute view<span aria-hidden="true"> ›</span></Link>
+      {e.change && <span className="lk-echg"><time dateTime={e.change.date}>{day(e.change.date)}</time>: {onceEach(e.change.text)}</span>}
+      <Link to={e.doc.to} aria-label="Open the 2-minute view of this industry">2-minute view<span aria-hidden="true"> ›</span></Link>
     </p>
   );
 }
@@ -33,8 +34,8 @@ export function useCompanyDoc(symbol: string): { doc: Found | null; waiting: boo
 
 /** Task #915: the line's room while the doc is read, for a company whose industry has one, so what is under it does not move when it comes. */
 export function DocLineRoom() {
-  return <p className="lk-eline hx-room" aria-hidden="true"><span className="lk-etag" data-room="Doc" /><span data-room="Losing steam" />
-    <span className="lk-echg" data-room={"Changed 30 Nov 2026: " + "a change line of the usual length ".repeat(3)} /><b data-room="Open the 2-minute view ›" /></p>;
+  return <p className="lk-eline hx-room" aria-hidden="true"><span className="lk-etag" data-room="Industry now" /><span data-room="Losing steam" />
+    <span className="lk-echg" data-room={"30 Nov 2026: " + "a change line of the usual length ".repeat(3)} /><b data-room="2-minute view ›" /></p>;
 }
 
 const key = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();

@@ -26,11 +26,11 @@ describe("the leadership strip under a company's name", () => {
     const cells = [...row.children].map((c) => c.className.split(" ")[0]);
     expect(cells.slice(0, 3)).toEqual(["ld-a", "ld-b", "ld-dir"]);
     expect(row.querySelector(".ld-dir")!.textContent).toContain("weakening over 3 months");
-    expect(row.querySelector(".ld-b")!.textContent).toContain("(12 months)");
+    expect(row.querySelector(".ld-b")!.textContent).toBe("−23.2 pts vs peer average−33.0 pts vs Nifty Midcap 150");   // 25 Dec 2026: the period is in the i, once
     const notes = container.querySelector(".ld-notes")!;
     expect(notes.parentElement).toBe(container.querySelector(".ld-line"));
     expect(notes.querySelector(".ld-caution")!.textContent).toContain("Growth & Profitability score ranks 3rd of 10");
-    expect(notes.textContent).toContain("There is no matching sector index");
+    expect(notes.textContent).not.toContain("There is no matching sector index");   // in the i with the method, not a second line
   });
   it("shows no direction cell when there is no direction, and no notes row content when there are no notes", async () => {
     st.body = on({ parts: { rank: "9th of 10 peers", sector: { pts: "−1.0", name: "peer average", v: -0.1 }, market: null, direction: null }, note: null, benchmarkNote: undefined });

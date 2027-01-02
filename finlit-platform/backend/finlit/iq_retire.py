@@ -34,7 +34,7 @@ DAY, DAY_TEXT = "2026-11-21", "21 Nov 2026"
 OLD = "FinLit IQ"
 PRISM = "prism_final"
 SCORE = "overall"
-PRISM_NAME = "FinLit Prism score"
+PRISM_NAME = "Prism Fundamental"
 EDGES = ((50.0, "Average"), (65.0, "Healthy"), (80.0, "Strong"))
 WORDS = {"mixed": "average", "watch": "weak"}      # strong and healthy keep their word
 WORD_TEXT = {"strong": "Strong", "healthy": "Healthy", "mixed": "Mixed", "watch": "Watch", "average": "Average", "weak": "Weak", "poor": "Poor"}
@@ -48,7 +48,7 @@ NOTICE_TITLE = f"{OLD} has been retired"
 NOTICE_LIST_MAX = 20
 CHECK = "The two scores' scales differ: please check the levels."
 PAUSED_REASON = (f"Paused on {DAY_TEXT}: this alert watched a part of {OLD}, which has been retired. FinLit Prism, FinLit's only company score, "
-                 "has no matching part, so the alert is kept paused. You can delete it, or set a new alert on the FinLit Prism score.")
+                 "has no matching part, so the alert is kept paused. You can delete it, or set a new alert on Prism Fundamental.")
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the rules
@@ -79,7 +79,7 @@ def _band(v: Optional[float], below: bool = False) -> str:
 
 
 def range_text(name: str, lo: Optional[float], hi: Optional[float], words: bool = False) -> str:
-    """'FinLit IQ 70 or more', 'FinLit Prism score 65 or more (Healthy)', 'FinLit IQ 60 to 75'."""
+    """'FinLit IQ 70 or more', 'Prism Fundamental 65 or more (Healthy)', 'FinLit IQ 60 to 75'."""
     if lo is not None and hi is not None:
         return f"{name} {_n(lo)} to {_n(hi)}"
     if lo is not None:
@@ -120,7 +120,7 @@ def convert_state(state: Dict[str, Any]) -> Tuple[Dict[str, Any], List[str]]:
         for b in bands:
             nb = WORDS.get(b, b)
             if b in WORDS:
-                was.append(f"{OLD} rating {WORD_TEXT[b]} → FinLit Prism rating {WORD_TEXT[nb]}")
+                was.append(f"{OLD} rating {WORD_TEXT[b]} → Prism Fundamental rating {WORD_TEXT[nb]}")
             if nb not in out:
                 out.append(nb)
         st["bands"] = out

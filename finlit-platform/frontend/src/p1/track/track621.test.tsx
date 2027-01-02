@@ -119,8 +119,8 @@ describe("switch on: Track record", () => {
     mount();
     await screen.findAllByText("Aaa");
     const tr = await screen.findByRole("button", { name: /Track record/ });
-    expect(views().map((b) => b.textContent)).toEqual(["Table", "List + chart", "Charts", "Track record New", "Changes New"]);
-    expect(tr.querySelector(".p1-root .p1-new")).toBeTruthy();
+    expect(views().map((b) => b.textContent)).toEqual(["Table", "List + chart", "Charts", "Track record ", "Changes "]);
+    expect(tr.querySelector(".p1-root .p1-new")).toBeNull();   // task #660 (C10): its 14 days are over
     fireEvent.click(tr);
     const say = await sayP();
     expect(say.textContent).toBe("Since FinLit started saving this list on 11 Nov, holding its companies in equal amounts would have moved +16.0%, against +2.5% for the NIFTY 500: +13.5 pts over 4 sessions to 4 Dec. The rules changed once in that time, so read each period below on its own.");

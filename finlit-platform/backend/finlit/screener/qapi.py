@@ -145,7 +145,7 @@ def _prepare(t: Table, body: RunIn, plan: str, extra: bool = False):
         if not _known(k, extra):
             errors.append(_problem("unknown_column", f"We don't have a column called '{k}'."))
         elif BY_KEY[k].group == "model" and not offered(plan, "model"):   # task #283: the retired score is offered to no plan
-            errors.append(_problem("plan_score", "That column is not offered: queries use the FinLit Prism score and its parts."))
+            errors.append(_problem("plan_score", "That column is not offered: queries use Prism Fundamental and its parts."))
         elif not allowed(plan, BY_KEY[k].tier):
             tier = part_of(BY_KEY[k].tier)
             errors.append({**_problem("plan_locked", f"The column {BY_KEY[k].label} is part of {tier}."), "plan": BY_KEY[k].tier})
@@ -155,7 +155,7 @@ def _prepare(t: Table, body: RunIn, plan: str, extra: bool = False):
     if sort.key not in ("name", "symbol") and not _known(sort.key, extra):
         errors.append(_problem("unknown_sort", "We can't sort by that."))
     elif sort.key in BY_KEY and BY_KEY[sort.key].group == "model" and not offered(plan, "model"):
-        errors.append(_problem("plan_score", "That sort is not offered: queries use the FinLit Prism score and its parts."))
+        errors.append(_problem("plan_score", "That sort is not offered: queries use Prism Fundamental and its parts."))
     elif sort.key in BY_KEY and not allowed(plan, BY_KEY[sort.key].tier):
         errors.append({**_problem("plan_locked", f"Sorting by {BY_KEY[sort.key].label} is part of {part_of(BY_KEY[sort.key].tier)}."), "plan": BY_KEY[sort.key].tier})
     if body.recent and t.latest_quarter() is None:

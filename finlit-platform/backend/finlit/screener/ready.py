@@ -69,7 +69,7 @@ READY: List[Ready] = [
     Ready("pz_strong", "Prism Strong", "Companies FinLit Prism rates Strong", "gold", "model", bands=("strong",), score="prism"),
     Ready("pz_compound", "Quality and growth (Prism)", "Companies Prism rates high on both Quality and Growth & Profitability", "gold", "model",
           _r(prism_quality=(70, None), prism_fundamental=(60, None)), model=True, score="prism"),
-    Ready("pz_safe", "Lower risk, sound quality (Prism)", "Companies Prism rates high on Risk (lower risk) and sound on Quality", "gold", "model",
+    Ready("pz_safe", "Lower risk, sound quality (Prism)", "Companies Prism rates high on the Safety index (lower risk) and sound on Quality", "gold", "model",
           _r(prism_risk=(70, None), prism_quality=(60, None)), model=True, score="prism"),
     Ready("pz_modest", "Modest price, sound business (Prism)", "Companies Prism rates well on Valuation and sound on Quality", "gold", "model",
           _r(prism_valuation=(65, None), prism_quality=(55, None)), model=True, score="prism"),

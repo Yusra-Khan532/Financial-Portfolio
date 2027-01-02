@@ -140,12 +140,12 @@ export function riskCards(shares: Share[], shareRisk: Record<string, number>, sh
   const out: Card[] = [];
   const rated = shares.filter((s) => s.risk != null).sort((a, b) => a.risk! - b.risk!);
   const worst = rated[0];
-  if (worst && worst.risk! < 50) out.push({ kind: "warning", title: `${worst.symbol} is the riskiest share`, text: `Prism Risk ${Math.round(worst.risk!)}${weakP(worst.prism) ? ` and a weak business score (${Math.round(worst.prism!)})` : ""}.${shareRisk[worst.symbol] != null ? ` It is ${pc(shareMoney[worst.symbol] ?? 0)} of the list but ${pc(shareRisk[worst.symbol])} of the ups and downs.` : ""}` });
+  if (worst && worst.risk! < 50) out.push({ kind: "warning", title: `${worst.symbol} is the riskiest share`, text: `Safety index ${Math.round(worst.risk!)}${weakP(worst.prism) ? ` and a weak business score (${Math.round(worst.prism!)})` : ""}.${shareRisk[worst.symbol] != null ? ` It is ${pc(shareMoney[worst.symbol] ?? 0)} of the list but ${pc(shareRisk[worst.symbol])} of the ups and downs.` : ""}` });
   const fell = shares.filter((s) => s.chg != null && s.chg <= -10 && isSmaller(s.size));
   const on = day === "Today" ? "today" : `on ${day}`;
   if (fell.length) out.push({ kind: "watch", title: `${cap(num(fell.length))} smaller-company ${fell.length === 1 ? "fall" : "falls"} ${on}`, text: `${list(fell.map((s) => s.symbol))} ${fell.length === 1 ? "fell" : "each fell"} more than 10% in one day. Small and micro companies can move this much on little news.` });
   const steady = rated.filter((s) => s.risk! >= 80).sort((a, b) => a.symbol.localeCompare(b.symbol));
-  if (steady.length) out.push({ kind: "good", title: `${cap(num(steady.length))} ${steady.length === 1 ? "share steadies" : "shares steady"} the list`, text: `${list(steady.map((s) => s.symbol))} ${steady.length === 1 ? "has" : "each have"} a Prism Risk score of ${Math.floor(Math.min(...steady.map((s) => s.risk!)))} or more.` });
+  if (steady.length) out.push({ kind: "good", title: `${cap(num(steady.length))} ${steady.length === 1 ? "share steadies" : "shares steady"} the list`, text: `${list(steady.map((s) => s.symbol))} ${steady.length === 1 ? "has" : "each have"} a Safety index of ${Math.floor(Math.min(...steady.map((s) => s.risk!)))} or more.` });
   return out;
 }
 export const riskWord = (v: number | null) => (v == null ? null : v < 52 ? "Higher risk" : v < 70 ? "Medium" : "Lower risk");

@@ -2,4 +2,4 @@
 // URLs keep their old spelling. The retired overall score's former "Fundamental" (the average of four of its parts) is called "Business"; the whole Prism rating is "financial health".
 export const FUND_PART_NAME = "Growth & Profitability";
 /** The four part names as a sentence list, in the Prism order. */
-export const PRISM_PARTS_LIST = `${FUND_PART_NAME}, Valuation, Quality and Risk`;
+export const PRISM_PARTS_LIST = `${FUND_PART_NAME}, Valuation, Quality and Safety index`;

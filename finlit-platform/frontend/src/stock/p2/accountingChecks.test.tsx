@@ -43,7 +43,7 @@ const WORDS = /\b(fraud|manipulat\w*|safe|distress zone|red flag|avoid|buy|sell|
 describe("the card (README (a))", () => {
   it("title NEW, the basis line, the line under it, three tiles that are tabs with ⓘ, and the guard", () => {
     const { container } = card(TCS);
-    expect(screen.getByRole("heading", { name: /Three accounting checks/ }).textContent).toBe("Three accounting checksNew");
+    expect(screen.getByRole("heading", { name: /Three accounting checks/ }).textContent).toBe("Three accounting checks");
     expect(container.textContent).toContain("FY26 against FY25 · consolidated");
     expect(container.textContent).toContain("Published formulas from three studies, applied to the reported figures. A score is a prompt to read the accounts, not a verdict on the company.");
     expect(tiles().map((t) => t.textContent)).toEqual(["Piotroski F-score6 of 9checks met", "Beneish M-score−2.36below the study’s line", "Altman Z-score11.86above 2.99"]);
@@ -52,7 +52,7 @@ describe("the card (README (a))", () => {
     // task #725 (change 29): the guard is behind the grey dot at the end of the lead line
     fireEvent.click(container.querySelector(".p2m-lead .dn-dot")!);
     expect(document.querySelector(".dn-pop .dn-b")!.textContent).toBe(GUARD);
-    expect(GUARD).toBe("Not part of the FinLit Prism score, and not a rating. Each formula comes from a published study of companies in other markets and years; read the notes to the accounts before drawing a view.");
+    expect(GUARD).toBe("Not part of FinLit Prism, and not a rating. Each formula comes from a published study of companies in other markets and years; read the notes to the accounts before drawing a view.");
   });
   it("Piotroski: what it asks, three groups with ✓ and –, the stand-in named", () => {
     card(TCS);
@@ -71,14 +71,14 @@ describe("the card (README (a))", () => {
     expect(panel().textContent).toContain("The study’s authors drew a line at −1.78; this company is below it.");
     expect([...panel().querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Part", "What it compares", "FY26 value", "Weight in the formula"]);
     expect([...panel().querySelectorAll("tbody tr")].map((r) => r.lastElementChild!.textContent)).toEqual(["+0.92", "+0.528", "+0.404", "+0.892", "+0.115", "−0.172", "−0.327", "+4.679"]);
-    expect(panel().textContent).toContain("Formula: −4.84 plus each part times its weight. FinLit has no gross-profit or overheads line, so margin uses operating margin and overheads is held at 1.00. Not used for banks and finance companies.");
+    expect(panel().textContent).toContain("Formula: −4.84 plus each part times its weight. FinLit has no gross-profit or overheads line, so margin uses operating margin and overheads is held at 1.00. Not used for banks, lenders and insurers.");
     fireEvent.keyDown(tiles()[1], { key: "ArrowRight" });
     expect(tiles()[2].getAttribute("aria-selected")).toBe("true");
     expect(document.activeElement).toBe(tiles()[2]);
     expect(panel().textContent).toContain("In Altman’s study, companies below 1.81 often failed within two years and those above 2.99 rarely did. This company is above 2.99.");
     expect([...panel().querySelectorAll("thead th")].map((t) => t.textContent)).toEqual(["Part", "FY26", "Weight", "Adds"]);
     expect([...panel().querySelectorAll("tbody tr")].map((r) => r.firstElementChild!.textContent)).toEqual(["Working capital ÷ assets", "Reserves ÷ assets", "Operating profit ÷ assets", "Market value ÷ liabilities", "Sales ÷ assets"]);
-    expect(panel().textContent).toContain("Market value is taken at the 7 Dec close, so the score moves with the share price. Not used for banks and finance companies.");
+    expect(panel().textContent).toContain("Market value is taken at the 7 Dec close, so the score moves with the share price. Not used for banks, lenders and insurers.");
     fireEvent.keyDown(tiles()[2], { key: "ArrowRight" });
     expect(tiles()[0].getAttribute("aria-selected")).toBe("true");
   });
@@ -91,11 +91,11 @@ describe("the card (README (a))", () => {
   });
   it("a bank or finance company: M and Z n/a, F works", () => {
     const { container } = card(BANK);
-    expect(tiles().map((t) => t.textContent)).toEqual(["Piotroski F-score5 of 9checks met", "Beneish M-scoren/aNot used for banks and finance companies", "Altman Z-scoren/aNot used for banks and finance companies"]);
+    expect(tiles().map((t) => t.textContent)).toEqual(["Piotroski F-score5 of 9checks met", "Beneish M-scoren/aNot used for banks, lenders and insurers", "Altman Z-scoren/aNot used for banks, lenders and insurers"]);
     expect(container.textContent).toContain("FY26 against FY25 · standalone");
     expect(panel().textContent).toContain("Banks and finance companies report no current assets or current liabilities, so that question scores no point.");
     fireEvent.click(tiles()[2]);
-    expect(panel().textContent).toMatch(/^Not used for banks and finance companies\./);
+    expect(panel().textContent).toMatch(/^Not used for banks, lenders and insurers\./);
     expect(panel().querySelector("table")).toBeNull();
   });
   it("missing figures: Not enough figures, the missing lines named, never 0", () => {
@@ -178,12 +178,12 @@ describe("section 10 (Earnings quality and cash conversion)", () => {
     const { container } = render(wrap(<EarningsCash symbol="TCS" lender={false} />));
     await waitFor(() => expect(screen.getAllByRole("tab").length).toBeGreaterThanOrEqual(4));
     const tablist = screen.getByRole("tablist", { name: "Earnings and cash quality" });
-    expect(within(tablist).getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Profit against cash", "2Collections and stock", "3Is the profit clean?", "4Accounting checksNew"]);
+    expect(within(tablist).getAllByRole("tab").map((t) => t.textContent)).toEqual(["1Profit against cash", "2Collections and stock", "3Is the profit clean?", "4Accounting checks"]);
     expect(within(tablist).getAllByRole("tab")[0].getAttribute("aria-selected")).toBe("true");
     expect([...container.querySelectorAll(".ct-next-k")].map((x) => x.textContent)).toEqual(["Next view · 1 of 4", "Next view · 2 of 4", "Next view · 3 of 4", "Back to the first view · 4 of 4"]);
     expect(container.querySelector(".ctabs-h b")!.textContent).toBe("4 views");
     // the tab's NEW tag is its own .p2-root; the card is inside the fourth panel
-    expect(within(tablist).getAllByRole("tab")[3].querySelector(".p2-root .p2-new")).toBeTruthy();
+    expect(within(tablist).getAllByRole("tab")[3].querySelector(".p2-new")).toBeNull();   // task #660 (C10): its 14 days are over
     const p4 = container.querySelectorAll("[data-ct-panel]")[3];
     expect(p4.getAttribute("data-ct-panel")).toBe("p2-checks");
     expect(p4.querySelector("#p2-acc")).toBeTruthy();
@@ -199,7 +199,7 @@ describe("section 10 (Earnings quality and cash conversion)", () => {
     expect(container.querySelector(".ctabs")).toBeNull();
     expect(container.querySelector("#p2-acc")!.className).toBe("p2-acc p2m-alone");
     expect(container.querySelector('section[aria-labelledby="ec-3"]')!.compareDocumentPosition(container.querySelector("#p2-acc")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(container.textContent).toContain("Not used for banks and finance companies");
+    expect(container.textContent).toContain("Not used for banks, lenders and insurers");
   });
   it("the source keeps the live order and asks for the checks only when the section is open", () => {
     const s = src("../EarningsCash.tsx");

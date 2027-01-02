@@ -27,10 +27,10 @@ describe("site map", () => {
     expect(names("apps")).toEqual(["Browser extension"]);   // 21 Dec 2026 (the owner): Connect AI assistants is for administrators only, off the menu
     // the rules for a heading: four words or fewer, one line under it, no plan names as headings
     for (const g of MENU) { expect(g.title.split(/\s+/).filter((w) => w !== "&").length, g.title).toBeLessThanOrEqual(4); expect(g.line.length, g.line).toBeLessThanOrEqual(59); expect(g.title).not.toMatch(/Gold|Silver|Basic/); }
-    // task #553: the header's seven menus (header-menus.json); the group titles inside are the side menu's headings, word for word
+    // task #553: the header's seven menus; 26 Dec 2026: a group has a title only where its menu holds more than one, and the title is the side menu's word
     expect(HEADER_MENUS.map((s) => s.label)).toEqual(["My portfolio", "Research", "Markets", "Results & news", "MF & ETF", "Plans", "More"]);
     const titles = HEADER_MENUS.flatMap((s) => s.cols.flat().map((g) => g.title).filter(Boolean));
-    expect(titles).toEqual(["My portfolio & watchlists", "Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Valuation & SIP calculators", "Markets & economy", "Results, IPO & news", "Mutual funds & ETFs", "Learn", "Apps & add-ons", "About FinLit"]);
+    expect(titles).toEqual(["Find stocks", "Analyse a company", "Sectors", "Compare & chart", "Calculators", "Markets", "Economy", "Learn", "Help and add-ons", "About FinLit"]);
     expect(titles).not.toContain("Gold dashboards");
   });
   it("marks the Gold tools, and every page of the old menu is in the new one", () => {
@@ -72,6 +72,7 @@ describe("site map", () => {
     const paths = all.map((i) => i.to);
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain("/plans");
+    expect(all.some((i) => i.action || i.to.startsWith("#"))).toBe(false);   // Raise a Query and Use the side menu are rows, not pages
     // task #553: Mutual Fund Score is a second way to /funds, in the header's MF & ETF menu only (never in the side menu)
     expect(menuItems("funds").filter((i) => i.to === "/funds").map((i) => i.label)).toEqual(["Mutual funds", "Mutual Fund Score"]);
     expect(MENU.flatMap((g) => g.items)).not.toContain(MF_SCORE);

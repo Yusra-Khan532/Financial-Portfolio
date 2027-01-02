@@ -72,7 +72,7 @@ export const dd = (iso: string | null | undefined): string => { const m = /^(\d{
 export const ddn = (iso: string | null | undefined): string => dd(iso).replace(" ", "\u00a0");
 /** Task #659 (N11): near-same reasons read as one (the old "rating" wording and "its Prism score weakened"). */
 const RATING_WORDS = new RegExp("\\bPrism " + "rating\\b", "gi");     // the old word, read from saved lists
-export const sameReason = (r: string): string => r.replace(RATING_WORDS, "Prism score");
+export const sameReason = (r: string): string => r.replace(RATING_WORDS, "Prism Fundamental");
 /** Task #659 (fault 46): a gap worked out from the figures as shown (one decimal), so "+1.5% vs +0.9%" reads "+0.6 pts". */
 export const shownGap = (a: number | null | undefined, b: number | null | undefined): number | null => (a == null || b == null ? null : Math.round(a * 10) / 10 - Math.round(b * 10) / 10);
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");

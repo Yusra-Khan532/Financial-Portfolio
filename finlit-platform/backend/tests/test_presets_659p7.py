@@ -42,7 +42,7 @@ def test_wording_faults():
     assert "Nifty 500" not in json.dumps(plain) and "Nifty 500" not in words                                                    # 61
     assert "recently" in plain["sector-early-leaders"]["text"]                                                                   # 55
     assert "20-day or 50-day" in plain["shakeout"]["text"]                                                                       # 56
-    assert "Prism score of 50" in plain["low-volatility"]["text"]                                                                # 57
+    assert "Prism Fundamental score of 50" in plain["low-volatility"]["text"]                                                                # 57
     assert "300% in a year are left out" in plain["momentum-leaders"]["text"]                                                     # 58
     rules = json.dumps(BY_ID["sector-setups-behind"].derived, default=str)
     assert "11 Chart" not in rules and "12 Chart patterns" in rules                                                                                             # 52

@@ -20,7 +20,7 @@ export function Waterfall({ bars, ariaLabel, height = 250 }: { bars: WfBar[]; ar
   const all = geo.flatMap((g) => [g.from, g.to]), lo = Math.min(0, ...all), hi = Math.max(...all, 1), ticks = coverTicks(lo, hi), top = ticks[ticks.length - 1], bot = Math.min(lo, ticks[0]);
   const Y = (v: number) => pt + (1 - (v - bot) / (top - bot || 1)) * (H - pt - pb), step = (W - pl - pr) / n, X = (i: number) => pl + (i + 0.5) * step, bw = Math.min(46, step * 0.62);
   const tight = step < 72;   // narrow screens: shorter labels so neighbours never overlap
-  const text = (b: WfBar) => (tight && b.kind === "delta" ? `${b.value > 0 ? "▲" : b.value < 0 ? "▼" : ""}${nf(b.value, 1)}` : b.kind === "total" ? `${b.value < 0 ? MINUS : ""}${nf(b.value, 1)}%` : `${b.value > 0 ? "▲ +" : b.value < 0 ? `▼ ${MINUS}` : ""}${nf(b.value, 1)} pp`);
+  const text = (b: WfBar) => (tight && b.kind === "delta" ? `${b.value > 0 ? "▲" : b.value < 0 ? "▼" : ""}${nf(b.value, 1)}` : b.kind === "total" ? `${b.value < 0 ? MINUS : ""}${nf(b.value, 1)}%` : `${b.value > 0 ? "▲ +" : b.value < 0 ? `▼ ${MINUS}` : ""}${nf(b.value, 1)} pts`);
   return (
     <ChartZoom label={"Bridge chart"}>
     <div className="mb dp-chart" ref={wrap} onMouseLeave={() => setHv(null)}>

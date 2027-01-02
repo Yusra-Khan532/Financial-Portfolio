@@ -24,14 +24,22 @@ SPLIT_DOWN, SPLIT_UP = -40.0, 60.0     # a one-session move beyond this is not t
 # the reason a company left a screen, in the screen's own words; never a number. The first rule (in the screen's order) the company no longer meets decides.
 REASONS: Tuple[Tuple[str, str], ...] = (
     ("market cap", "its market cap fell below the screen's size"), ("full year", "it no longer has a full year of prices"), ("1-year return", "its one-year run went past the screen's limit"),
-    ("prism score", "its Prism score weakened"), ("technical", "its trend weakened"), ("trend", "its trend weakened"),
+    ("prism fundamental", "its Prism Fundamental score weakened"), ("technical", "its trend weakened"), ("trend", "its trend weakened"),
     ("quality", "its Quality score weakened"), ("growth", "its Growth score weakened"), ("profitab", "its Profitability score weakened"), ("balance", "its Balance sheet score weakened"),
-    ("risk", "its Risk score weakened"), ("valuation", "its Valuation score moved out of range"), ("52-week high", "it fell further below its 52-week high"),
+    ("safety index", "its Safety index weakened"), ("valuation", "its Valuation score moved out of range"), ("52-week high", "it fell further below its 52-week high"),
     ("below the high", "it fell further below its 52-week high"), ("breakout", "its close above the range is no longer recent"), ("above its range", "its close above the range is no longer recent"), ("range top", "it moved away from the range top it closed above"), ("since then", "it moved away from its highest close since then"), ("9-day", "it moved away from its 9-day average"),
     ("20-day", "it moved away from its 20-day average"), ("rsi", "its momentum moved out of range"), ("uptrend", "its uptrend ended"), ("rating", "its rating changed"),
 )
 RULES_UPDATED = "screen rules updated"
 GENERIC = "it no longer meets the screen's rules"
+
+
+# Task #930: reasons stored before the two names changed (the page reaches back two months), read with today's names.
+OLD_REASONS = {"its Prism score weakened": "its Prism Fundamental score weakened", "its Risk score weakened": "its Safety index weakened"}
+
+
+def reason_now(stored: Optional[str]) -> Optional[str]:
+    return OLD_REASONS.get(stored, stored) if stored else stored
 
 
 def reason_words(label: str) -> str:
@@ -491,7 +499,7 @@ async def snapshot(store, preset_id: str, chips: str, as_on: date) -> Optional[d
 async def left_list(store, preset_id: str, chips: str) -> List[dict]:
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT symbol, added_on, left_on, left_reason, close_added, close_left, sessions_on FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND left_on IS NOT NULL AND left_on >= CURRENT_DATE - $3::int ORDER BY left_on DESC, symbol", preset_id, chips, SHOW_DAYS)
-    return [{"symbol": r["symbol"], "added_on": _iso(r["added_on"]), "left_on": _iso(r["left_on"]), "sessions": r["sessions_on"], "change_pct": _pct(r["close_added"], r["close_left"]), "reason": r["left_reason"]} for r in rows]
+    return [{"symbol": r["symbol"], "added_on": _iso(r["added_on"]), "left_on": _iso(r["left_on"]), "sessions": r["sessions_on"], "change_pct": _pct(r["close_added"], r["close_left"]), "reason": reason_now(r["left_reason"])} for r in rows]
 
 
 async def gainers_for(store, page: str, win: str, as_on: Optional[date]) -> Optional[dict]:

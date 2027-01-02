@@ -109,7 +109,7 @@ describe("Top: four calm cards, Since your last visit, Data as of, the money box
   it("T2–T5: the cards' words", () => {
     const d = D();
     expect(viewCard("all", d)).toMatchObject({ k: "All together", x: "6 shares · 3 funds · 3 ETFs" });
-    expect(viewCard("equity", d).v).toBe("Prism 57 · Moves 1.18×");
+    expect(viewCard("equity", d).v).toBe("Prism Fundamental 57 · Moves 1.18×");
     expect(viewCard("mf", d)).toMatchObject({ v: "Mutual Fund Score 66 · Average", x: "3 funds · Moves 0.71× the Nifty 500" });
     expect(viewCard("etf", d).v).toBe("0.31% a year · Moves 0.86×");
     const n = D(); n.byValue = false; n.missing = ["shares", "funds", "etfs"];

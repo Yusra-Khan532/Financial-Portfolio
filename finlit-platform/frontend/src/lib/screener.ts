@@ -1,6 +1,7 @@
 // Shared by the Screener and Company comparison pages: one row per company, filtered and compared in the browser.
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet } from "./api";
+import { apiGet, apiSend } from "./api";
 import { MINUS, cr, nf } from "./format";
 
 /** FinLit Prism figures on a row (Gold; null when locked, not stored yet or not calculated). prism_state "stored" means a rating row exists, "none" that none does, "error" that the ratings could not be read (task #621 rework). */
@@ -11,6 +12,7 @@ export type PrismFields = {
 };
 export type PrismCoverage = { rated: number; provisional: number; not_rated: number; stored: number; total: number; as_of?: string | null; per_night?: number };
 export type Row = PrismFields & {
+  /** the day a listing stopped trading; it stays in the list so its code can be looked up (backend screener/trading.py mark) */ not_trading?: string | null;
   symbol: string; name: string | null; sector: string | null; sample?: boolean; scored?: boolean;
   /** NSE's sector (12) and industry (59), as the Stock screener files a company; null when it is in neither list. */ nse_sector?: string | null; nse_industry?: string | null;
   /** Task #258 (SHARED §1): NSE's macro sector (12), sector (22) and industry (59) from the stored classification; null when not classified. */ cls_macro?: string | null; cls_sector?: string | null; cls_industry?: string | null;
@@ -22,7 +24,7 @@ export type Row = PrismFields & {
 };
 /** Fields of the retired overall score that the universe still carries until the data change (task #283): never a filter, a column or a quick screen. */
 export type RetiredKey = "overall" | "pillar_quality" | "pillar_growth" | "pillar_profitability" | "pillar_balance" | "pillar_technical";
-export type NumKey = Exclude<keyof Row, "symbol" | "name" | "sector" | "nse_sector" | "nse_industry" | "cls_macro" | "cls_sector" | "cls_industry" | "sample" | "band" | "scored" | RetiredKey | keyof PrismFields>;
+export type NumKey = Exclude<keyof Row, "symbol" | "not_trading" | "name" | "sector" | "nse_sector" | "nse_industry" | "cls_macro" | "cls_sector" | "cls_industry" | "sample" | "band" | "scored" | RetiredKey | keyof PrismFields>;
 
 export function useUniverse(enabled = true) {
   return useQuery({
@@ -34,6 +36,18 @@ export function useUniverse(enabled = true) {
       return { rows, sample: !!d.sample || rows.some((r) => r.sample), asOf: d.as_of ?? null, prism: d.prism ?? null, listed: d.listed ?? rows.length };
     },
   });
+}
+
+/** The same rows for the named companies only (task #929): a page of a member's shares does not wait for the 5 MB list of every company. */
+export const ROWS_MAX = 2500;
+export async function rowsFor(symbols: string[]): Promise<Row[]> {
+  const list = [...new Set(symbols.map((s) => s.toUpperCase()))].sort().slice(0, ROWS_MAX);
+  if (!list.length) return [];
+  return (await apiSend<{ rows: Row[] }>("POST", "/api/screener/rows", { symbols: list })).rows.map((r) => ({ ...r, name: r.name || r.symbol }));
+}
+export function useRowsFor(symbols: string[], enabled = true) {
+  const key = useMemo(() => [...new Set(symbols)].sort().join(","), [symbols]);
+  return useQuery({ queryKey: ["universe-rows", key], staleTime: 300_000, retry: 1, enabled: enabled && !!key, queryFn: () => rowsFor(key.split(",")) });
 }
 
 export type Metric = {

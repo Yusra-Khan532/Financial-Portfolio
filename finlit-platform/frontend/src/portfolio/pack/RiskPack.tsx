@@ -314,7 +314,7 @@ const EACH_TIPS: [string, string, string, string][] = [
   ["below", "Below 1-yr high", "How far the price sits below its highest close of the past year.", ""],
   ["m1", "1 month", "The price change over the past month.", ""],
   ["risk", "Share of risk", "This share’s part of the list’s ups and downs over the past year. The Share of the list vs share of the risk section shows it beside its share of the list.", ""],
-  ["prism", "Prism Risk", "FinLit Prism's Risk part, 0 to 100, from the business's own figures, not the price.", "Higher means lower risk on those figures."],
+  ["prism", "Safety index", "The Safety index of Prism Fundamental, 0 to 100. Among the things it reads: the share's largest fall, its trading activity and pledged shares.", "Higher is safer on those figures."],
   ["so", "What stands out", "A short description of the figures in the row. It is not advice.", ""]];
 export function EachShareRisk({ r, split, shares, gold, basis = "equal" }: { r: RiskAnswer; split: Split; shares: Share[]; gold: boolean; basis?: Basis }) {
   const [open, setOpen] = useState<Set<string>>(new Set()), [more, setMore] = useState<Set<string>>(new Set());
@@ -348,7 +348,7 @@ export function EachShareRisk({ r, split, shares, gold, basis = "equal" }: { r: 
         <thead><tr className="eqr-thg"><th aria-hidden="true" /><th colSpan={2} scope="colgroup" className="eqr-gs">Against its size index · Past year</th><th colSpan={2} scope="colgroup" className="eqr-gs">Over 3 years</th><th colSpan={3} scope="colgroup" className="eqr-gs">Price</th><th className="eqr-gs" aria-hidden="true" />{gold && <th className="eqr-gs" aria-hidden="true" />}<th className="eqr-gs" aria-hidden="true" /></tr>
           <tr>{head("share", "Share", false, false)}{head("beta", "Moves with its index", false, true)}{head("expl", "Explained by its index", true, false)}{head("swing", "Swing a year", true, true)}{head("fall", "Worst fall", true, false)}
             {head("yr", "1 year", true, true)}{head("below", "Below 1-yr high", true, false)}{head("m1", "1 month", true, false)}{head("risk", "Share of risk", true, true)}
-            {gold && head("prism", "Prism Risk", true, true, <small className="eqr-safer">higher = safer</small>)}{head("so", "What stands out", false, true)}</tr></thead>
+            {gold && head("prism", "Safety index", true, true, <small className="eqr-safer">higher = safer</small>)}{head("so", "What stands out", false, true)}</tr></thead>
         {groups.map((g) => { const isOpen = open.has(g.k), c = capRows(g.xs, CAP_DEFAULT, more.has(g.k)); return <tbody key={g.k} id={"eqr-each-" + g.k}><tr className="eqr-g"><td colSpan={nCols}><button type="button" aria-expanded={isOpen} onClick={() => flip(open, setOpen, g.k)}>
           <span aria-hidden="true">{isOpen ? "▾" : "▸"}</span><b>{g.k} companies</b><span className="t">{countOf(g.xs.length, "share")}</span><span className="t">against {g.sz.benchmark}</span>
           {g.sz.avgBeta != null && <span className="t">on average {times(g.sz.avgBeta)} its index{g.sz.band ? `, ${rangeWord(g.sz.band).toLowerCase()}` : ""}</span>}<span className="t">{Math.round(g.risk)}% of the risk</span><span className="h">{isOpen ? "Hide" : "Show"}</span></button></td></tr>

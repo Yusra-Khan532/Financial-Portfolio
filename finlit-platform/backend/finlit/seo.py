@@ -51,7 +51,7 @@ SITE_NOTE = "FinLit describes companies and funds from their filings and public 
 SECTOR_NOTE = "Describes the group and its companies from their filings and prices; not a recommendation. Information only, not investment advice."
 MF_NOTE = "Describes the fund from AMFI's and the fund house's public data; not a recommendation. Information only, not investment advice."
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
-ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,800+ listed companies "
+ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,600+ listed companies "
                "and 1,700+ mutual funds from their filings, in plain English, free to start.")
 # Task #686 (the AI answers panel, P9, 13 Dec 2026): Google's AI Overview and Gemini warned readers not to confuse FinLit with similarly named
 # companies, and Gemini's answer about FinLit cited another FinLit's About page. The site says once, the same way in the JSON-LD, the About page and
@@ -126,7 +126,7 @@ PUBLIC: Dict[str, Page] = {
     **{k: Page(t, seo_pages.TRUST["pages"][k]["description"], seo_pages.TRUST["pages"][k]["h1"], seo_pages.TRUST["pages"][k]["lead"], seo_pages.TRUST["pages"][k]["title"])
        for k, t in (("editorial-policy", "Editorial Policy: How FinLit Checks Its Figures | FinLit"), ("corrections", "Corrections Policy: Report an Error on FinLit | FinLit"),
                     ("data-sources", "Data Sources: Where FinLit's Figures Come From | FinLit"))},
-    "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every minute, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
+    "status": Page("Is FinLit Up? Live Status of the Website and Data | FinLit", "Whether FinLit's website and its main data pages are answering right now, checked every few minutes, with each check's recent record of good answers.", "FinLit status", "Live checks of the website and its main data pages, run every minute.", "Status"),
     # task #665: Listen and Transcript left the page in task #339; it offers the investor presentation and, for paid members, an AI summary
     "concalls": Page("Concall Monitor: Earnings Calls and Presentations | FinLit", "Indian companies' earnings calls from their own exchange filings: the date and time, the investor presentation and, for paid members, an AI summary of the call.", "Concall Monitor", "Earnings calls from the companies' own filings, with their investor presentations and, for paid members, AI summaries.", "Concall Monitor"),
     "results": Page("Quarterly Results Calendar: Company Results India | FinLit", "Which Indian companies report results and when, with the numbers once they are out and how they compare with the year before.", "Quarterly results", "Company results calendar and the numbers as they arrive.", "Results"),
@@ -175,7 +175,7 @@ PUBLIC: Dict[str, Page] = {
     "why-we-exist": Page("Why FinLit Exists: Financial Research in Plain English", "Why FinLit Ventures was started: to make company filings and prices readable for everyone, with the working shown.", "Why we exist", "Why FinLit was started.", "Why we exist"),
     "contact": Page("Contact FinLit Ventures: Questions and Support", "Contact the FinLit Ventures team with questions about the site, the data, your account or the portfolio review and planning services.", "Contact us", "Reach the FinLit team.", "Contact"),
     # task #665: the page has its own crawler text (render_mcp), the same words people see on it
-    "browser-extension": Page("FinLit Browser Extension: Select Any Term or Company", "Select a financial term or a listed company on any web page to see its meaning or FinLit Prism score in a small card. Free for Chrome and Edge.", "Browser extension", "Select a financial term or company on any page and see what it means.", "Browser extension"),
+    "browser-extension": Page("FinLit Browser Extension: Select Any Term or Company", "Select a financial term or a listed company on any web page to see its meaning or its Prism Fundamental in a small card. Free for Chrome and Edge.", "Browser extension", "Select a financial term or company on any page and see what it means.", "Browser extension"),
     "methodology/mf-score": Page("What the Mutual Fund Score Means | FinLit", "What Mutual Fund Score describes, which parts it has and how to read it. Information only, not a recommendation.", "Mutual Fund Score: how to read it", "What Mutual Fund Score describes and how to read it.", "Fund score method"),
     "leadership-label": Page("What the FinLit Leadership Labels Mean | FinLit", "What each leadership label on a company page means and how to read it. Describes price strength; not a recommendation.", "What the leadership labels mean", "The meaning of each label.", "Leadership labels"),
     "learn/sector-signals": Page("How to Read Sector Pulse: States and Breadth | FinLit", "A step-by-step guide to the sector states, the breadth bars and the leader flags on the FinLit sector pages, and what each one describes.", "How to use Sector Pulse", "Reading the states, breadth bars and leader flags.", "Sector Pulse guide"),
@@ -730,7 +730,7 @@ def render_directory(base: str, letter: Optional[str], groups: Dict[str, List[Tu
     pg = PUBLIC["companies"]
     nav = "<nav aria-label=\"Letters\"><ul>" + "".join(f'<li><a href="/companies/{k}">{k.upper()} ({len(groups[k])})</a></li>' for k in DIR_LETTERS if groups.get(k)) + "</ul></nav>"
     if letter is None:
-        desc = f"Browse all {total:,} listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership. Free to start."
+        desc = "Browse listed Indian companies from A to Z with their sectors, and open any company's statements, ratios, peers and ownership. Free to start."
         title = pg.title
         extra = nav
         # task #665: /companies is served here, not by render_static, so it opens with its own answer and what is on it here too (the note after them)

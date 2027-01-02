@@ -34,8 +34,8 @@ export function topicOfChart(chart: string, opts: { matrix?: boolean } = {}): Ch
 type Step = { label: string; pp: number };
 /** The Extended DuPont reading: what ROE did between the two dates, which factor lifted it most and which weighed on it most. Percentage points, one decimal, as on the chart. */
 export function dupontSays(wf: { from: string; to: string; start: number; end: number; steps: Step[] }): string[] {
-  const d = wf.end - wf.start, one = (x: number) => (Math.round(Math.abs(x) * 10) / 10).toFixed(1), pp = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${one(x)} pp`;
-  const out = [`Return on equity ${Math.abs(d) < 0.05 ? "was about the same" : d > 0 ? "rose" : "fell"} from ${one(wf.start)}% in ${wf.from} to ${one(wf.end)}% in ${wf.to}${Math.abs(d) < 0.05 ? "" : ` (${pp(d)})`}.`];
+  const d = wf.end - wf.start, sg = (x: number) => (Math.round(x * 10) < 0 ? "−" : "") + one(x), one = (x: number) => (Math.round(Math.abs(x) * 10) / 10).toFixed(1), pp = (x: number) => `${x > 0 ? "+" : x < 0 ? "−" : ""}${one(x)} pts`;
+  const out = [`Return on equity ${Math.abs(d) < 0.05 ? "was about the same" : d > 0 ? "rose" : "fell"} from ${sg(wf.start)}% in ${wf.from} to ${sg(wf.end)}% in ${wf.to}${Math.abs(d) < 0.05 ? "" : ` (${pp(d)})`}.`];
   const up = [...wf.steps].filter((s) => s.pp >= 0.05).sort((a, b) => b.pp - a.pp)[0], down = [...wf.steps].filter((s) => s.pp <= -0.05).sort((a, b) => a.pp - b.pp)[0];
   if (up) out.push(`${up.label} added the most (${pp(up.pp)}).`);
   if (down) out.push(`${down.label} took away the most (${pp(down.pp)}).`);

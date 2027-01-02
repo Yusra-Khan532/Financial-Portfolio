@@ -4,6 +4,8 @@
 // Styles: styles/industry-card.css, scoped to #aiq. Describes the results; never advice.
 // Developer file 47 (founder, 27 Nov 2026: "the box is too big, way too colourful, and why is The biggest in Petroleum Products not coming"): one plain card in the
 // report's colours (ink, the gold edge, blue only for this company's bar), the eyebrow and the fact icons gone, and a failed list says why with Try again.
+import { own } from "../lib/changeWords";
+import { sectionNo } from "../lib/sectionNav";
 import { useMemo, useState } from "react";
 import { Icon } from "../lib/icons";
 import { TIER, useUI } from "../lib/ui";
@@ -15,10 +17,10 @@ import { useRotationMap } from "../lib/rotation";
 import { nameKey } from "../lib/taxonomy";
 import { agreeOf, type Ind } from "../components/results/pack/IndustriesView";
 import {
-  bulletScale, columnScale, edge, gapChip, keyLine, leadParts, nextDir, shortName, signed, sortPeers, verdictTone, type PeerRow, type SortKey,
+  bulletScale, columnScale, edge, gapChip, keyLine, leadParts, nextDir, pace, shortName, signed, sortPeers, verdictTone, type PeerRow, type SortKey,
 } from "../lib/industryCard";
 import "../styles/industry-card.css";
-import { coTitle, shortLabel } from "../lib/companyLabel";
+import { coTitle, plainName } from "../lib/companyLabel";
 
 const AGREE_TEXT: Record<string, string> = {
   Agree: "Results and share prices point the same way.", Mixed: "Results are about average; read the price trend on its own.",
@@ -79,16 +81,16 @@ function Head({ r, children }: { r: IndustryRead; children?: React.ReactNode }) 
 }
 
 /** One score tile: the company's figure, the gap chip, and the bullet bar with the industry tick above and the market tick below. */
-function Score({ label, name, mine, indV, mktV, industry }: { label: string; name: string; mine: number | null; indV: number | null; mktV: number | null; industry: string }) {
+function Score({ label, name, mine, indV, mktV, industry, filed, word }: { word?: string | null; /** the quarter is declared; only the year-ago figure is missing */ filed?: boolean; label: string; name: string; mine: number | null; indV: number | null; mktV: number | null; industry: string }) {
   const vals = [mine, indV, mktV].filter((v): v is number => v != null);
   const pos = bulletScale(vals.length ? vals : [0]);
   const gap = mine != null && indV != null ? gapChip(mine, indV) : null;
-  const aria = `${label}: ${name} ${mine == null ? "not declared yet" : signed(mine)}, typical ${industry} company ${indV == null ? "no figure" : signed(indV)}, typical company, all industries ${mktV == null ? "no figure" : signed(mktV)}`;
+  const aria = `${label}: ${name} ${mine == null ? (filed ? "no year-ago figure" : "not declared yet") : signed(mine)}, typical company in ${industry} ${indV == null ? "no figure" : signed(indV)}, typical company, all industries ${mktV == null ? "no figure" : signed(mktV)}`;
   const zero = pos(0);
   return (
     <article className="aiq-k">
       <header><h4>{label}</h4>{gap && <span className={"aiq-gap " + gap.cls}>{gap.text}</span>}</header>
-      <div className="aiq-big">{mine == null ? <b className="nd">Not declared yet</b> : <b className={mine < 0 ? "neg" : ""}>{signed(mine)}</b>}<span>{name}</span></div>
+      <div className="aiq-big">{mine == null ? <b className="nd">{word ?? (filed ? "No year-ago figure" : "Not declared yet")}</b> : <b className={mine < 0 ? "neg" : ""}>{signed(mine)}</b>}<span>{name}</span></div>
       <div className="aiq-bul" role="img" aria-label={aria}>
         {mine != null && <i className={"bar" + (mine < 0 ? " neg" : "")} style={{ left: `${Math.min(pos(mine), zero)}%`, width: `${Math.abs(pos(mine) - zero)}%` }} />}
         {zero > 0.5 && <span className="z" style={{ left: `${zero}%` }} />}
@@ -134,18 +136,18 @@ function Peers({ r }: { r: IndustryRead }) {
     <>
       <div className="aiq-tbar"><span>Sort by</span>
         <div className="aiq-sb" role="group" aria-label="Sort the companies">{SORTS.map(([k, l]) => <button key={k} type="button" aria-pressed={sk === k} onClick={() => sortBy(k)}>{l}</button>)}</div>
-        <span className="aiq-lg"><s aria-hidden="true" />Typical {ind.name} company</span></div>
+        <span className="aiq-lg"><s aria-hidden="true" />Typical company in {ind.name}</span></div>
       <div className="aiq-tw">
         <table className="aiq-t">
           <thead><tr>{HEADS.map(([k, l]) => (
-            <th key={k} scope="col" aria-sort={chose && sk === k ? (dir === "asc" ? "ascending" : "descending") : "none"}>
+            <th key={k} scope="col" className={l === "Company" ? "l" : undefined} aria-sort={chose && sk === k ? (dir === "asc" ? "ascending" : "descending") : "none"}>
               <button type="button" onClick={() => sortBy(k)}>{l}<span className="si" aria-hidden="true">{chose && sk === k ? (dir === "asc" ? "▲" : "▼") : "↕"}</span></button></th>))}</tr></thead>
           <tbody>
-            <tr className="ref"><td><b>Typical {ind.name} company</b><small>the middle company of the industry</small></td><td />
+            <tr className="ref"><td><b>Typical company in {ind.name}</b><small>the middle company of the industry</small></td><td />
               {cell(iR, rvS, iR, "Revenue growth")}{cell(iP, pfS, iP, "Profit growth")}<td /></tr>
             {rows.map((p) => (
               <tr key={p.symbol} className={"pr" + (p.symbol === symbol ? " me" : "")}>
-                <td><Link to={`/stocks/${encodeURIComponent(p.symbol)}`}><b title={coTitle(p)}>{shortLabel(p)}</b></Link>{p.symbol === symbol && <em>This company</em>}</td>
+                <td><Link to={`/stocks/${encodeURIComponent(p.symbol)}`}><b title={coTitle(p)}>{plainName(p)}</b></Link>{p.symbol === symbol && <em>This company</em>}</td>
                 <td>{p.size ? <span className={"sz sz-" + (p.size === "Micro" ? "X" : p.size[0])}>{p.size}</span> : <span className="aiq-na">–</span>}</td>
                 {cell(p.rev, rvS, iR, "Revenue growth")}{cell(p.profit, pfS, iP, "Profit growth")}
                 <td>{p.verdict ? <span className={"vc " + verdictTone(p.verdict)}>{p.verdict}</span> : <span className="aiq-na">–</span>}</td>
@@ -153,13 +155,15 @@ function Peers({ r }: { r: IndustryRead }) {
           </tbody>
         </table>
       </div>
-      {!listed && <p className="aiq-foot">{symbol} is not among the {base.length} biggest; its own verdict is on <Link to={`/results?view=companies&q=${encodeURIComponent(symbol)}`}>Results</Link>.</p>}
+      {!listed && <p className="aiq-foot">{plainName(r.row!)} is not among the {base.length} biggest; its own verdict is on <Link to={`/results?view=companies&q=${encodeURIComponent(symbol)}`}>Results</Link>.</p>}
       <p className="aiq-foot"><Link to={`/results?view=companies&industry=${encodeURIComponent(ind.name)}`}>All {ind.companies} companies in {ind.name} →</Link></p>
     </>
   );
 }
 
-export function IndustryCard({ read: r }: { read: IndustryRead }) {
+/** `hasQuarter` (25 Dec 2026): the company's own results for this quarter are on the page just above, so the card never says it has not declared them; what
+ *  is missing then is the year-ago quarter (HBL Engineering, whose results stood right above "has not declared this quarter's results yet"). */
+export function IndustryCard({ read: r, hasQuarter = false, lossWord }: { read: IndustryRead; hasQuarter?: boolean; /** "Loss narrowed", when a loss leaves the profit without a percentage */ lossWord?: string | null }) {
   const rq = useRotationMap();
   let upgrade: ReturnType<typeof useUI>["upgrade"] | undefined;
   // eslint-disable-next-line react-hooks/rules-of-hooks -- called once on every render; the try only catches a missing provider
@@ -181,7 +185,7 @@ export function IndustryCard({ read: r }: { read: IndustryRead }) {
         <button type="button" className="up-line" onClick={() => upgrade?.("silver", `How it did against its industry is part of the ${TIER.silver.n} plan.`)}><Icon name="lock" />Its growth against the industry and the market comes with every paid plan →</button></p>
     </section>);
   const i = ind!, iR = i.medianRevenueYoY ?? null, iP = i.medianProfitYoY ?? null, mR = i.market?.medianRevenueYoY ?? null, mP = i.market?.medianProfitYoY ?? null;
-  const rev = r.declared ? row.revenueYoY : null, profit = r.declared ? row.profitYoY : null;
+  const rev = r.declared || hasQuarter ? row.revenueYoY ?? null : null, profit = r.declared || hasQuarter ? row.profitYoY ?? null : null;
   const listed = (r.peers ?? []).some((p) => p.symbol === row.symbol), verdict = (r.peers ?? []).find((p) => p.symbol === row.symbol)?.verdict ?? null;
   const rot = (rq.data?.rows ?? []).find((x) => nameKey(x.name) === nameKey(i.name));
   const agree = agreeOf(i.vsMarket ?? null, rot?.corner);
@@ -190,7 +194,7 @@ export function IndustryCard({ read: r }: { read: IndustryRead }) {
     <section className="aiq" id="aiq" aria-labelledby="aiq-h">
       <div className="aiq-hd">
         <Head r={r}>{r.declared && iR != null && iP != null && <p className="aiq-lead">{leadParts(r.name, i.name, rev!, profit!, iR, iP).map(([t, b], k) => b ? <b key={k}>{t}</b> : <span key={k}>{t}</span>)}</p>}
-          {!r.declared && <p className="aiq-lead">{r.name} has not declared this quarter's results yet.</p>}</Head>
+          {!r.declared && <p className="aiq-lead">{hasQuarter ? (rev != null && iR != null ? <>{own(r.name)} sales grew <b>{pace(rev, iR)}</b> the typical company in {i.name}.{lossWord ? ` Its profit has no growth rate to compare: ${lossWord.toLowerCase()} on a year ago.` : ""}</> : `${own(r.name)} growth cannot be set against its industry: our data has no figures for its same quarter a year earlier.`) : `${r.name} has not declared this quarter's results yet.`}</p>}</Head>
         {r.peers && (listed && verdict
           ? <div className={"aiq-vb " + verdictTone(verdict)}><small>Its verdict on Results</small><b>{verdict}</b></div>
           : <Link className="aiq-vb v-none" to={`/results?view=companies&q=${encodeURIComponent(row.symbol)}`}><small>Its own verdict</small><b>On Results →</b></Link>)}
@@ -203,10 +207,10 @@ export function IndustryCard({ read: r }: { read: IndustryRead }) {
       </div>
       <div className="aiq-pane" id="aiq-p1" role="tabpanel" aria-labelledby="aiq-t1" hidden={tab !== 0}>
       <div className="aiq-kp">
-        <Score label="Revenue growth" name={r.name} mine={rev} indV={iR} mktV={mR} industry={i.name} />
-        <Score label="Profit growth" name={r.name} mine={profit} indV={iP} mktV={mP} industry={i.name} />
+        <Score label="Revenue growth" name={r.name} mine={rev} indV={iR} mktV={mR} industry={i.name} filed={hasQuarter} />
+        <Score label="Profit growth" name={r.name} mine={profit} indV={iP} mktV={mP} industry={i.name} filed={hasQuarter} word={lossWord} />
       </div>
-      <p className="aiq-key"><span><i />{r.name}</span><span><i className="tk-ind" />Typical {i.name} company</span><span><i className="tk-mkt" />Typical company, all industries</span></p>
+      <p className="aiq-key"><span><i />{r.name}</span><span><i className="tk-ind" />Typical company in {i.name}</span><span><i className="tk-mkt" />Typical company, all industries</span></p>
       <div className="aiq-facts">
         <div className="aiq-f">
           <div><small>The industry against the market</small><b>{i.vsMarket ? VS_TEXT[i.vsMarket] : "No reading yet"}</b>{!i.vsMarket && <span className="aiq-why">Too few of its companies have figures to compare.</span>}</div></div>
@@ -214,7 +218,7 @@ export function IndustryCard({ read: r }: { read: IndustryRead }) {
           <div><small>Beat their industry</small><b>{i.beatShare == null ? "No reading yet" : `${Math.round(i.beatShare)}% of its companies`}</b>
             {i.beatShare != null && <span className="aiq-meter" aria-hidden="true"><i style={{ width: `${Math.max(0, Math.min(100, i.beatShare))}%` }} /></span>}</div></div>
         <div className="aiq-f" title={agree ? AGREE_TEXT[agree] : noAgree}>
-          <div><small>Results and prices</small><b>{agree ?? "No clear reading"}</b><a href="#sector">See prices in 14 →</a></div></div>
+          <div><small>Results and prices</small><b>{agree ?? "No clear reading"}</b><a href="#sector">See prices in {sectionNo("sector")} →</a></div></div>
       </div>
       </div>
       <div className="aiq-pane peers" id="aiq-p2" role="tabpanel" aria-labelledby="aiq-t2" hidden={tab !== 1}>

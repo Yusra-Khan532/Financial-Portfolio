@@ -98,13 +98,13 @@ export function FeedbackDialog({ kind, pathname, search, plan, onClose }: { kind
 
 /** "Raise a Query" and "Share feedback" as two plain actions (task #310 part D, the 22 Nov pack's 04-navigation.md: the floating dock that sat over content on
  *  every page is gone). They sit at the foot of the left menu, in the phone menu and in the right-edge tab (task #608: no longer in the footer); `asMenu` makes them menu items. */
-export function HelpActions({ asMenu, className, onPick }: { asMenu?: boolean; className?: string; onPick?: () => void }) {
+export function HelpActions({ asMenu, className, onPick, icons }: { asMenu?: boolean; className?: string; onPick?: () => void; /** the phone menu's own drawings for the two rows */ icons?: React.ReactNode[] }) {
   const role = asMenu ? "menuitem" : undefined;
   const go = (k: Kind) => { onPick?.(); panel.set(k); };
-  const body = (icon: string, label: string) => asMenu ? <><span className="ddi"><Icon name={icon} /></span><span><b>{label}</b></span></> : <><Icon name={icon} /><span>{label}</span></>;
+  const body = (icon: string, label: string, own?: React.ReactNode) => asMenu ? <><span className="ddi"><Icon name={icon} /></span><span><b>{label}</b></span></> : <>{own ?? <Icon name={icon} />}<span>{label}</span></>;
   return <>
-    <button type="button" role={role} className={className} onClick={() => go("query")} aria-haspopup="dialog">{body("bubble", "Raise a Query")}</button>
-    <button type="button" role={role} className={className} onClick={() => go("feedback")} aria-haspopup="dialog">{body("pencil", "Share feedback")}</button>
+    <button type="button" role={role} className={className} onClick={() => go("query")} aria-haspopup="dialog">{body("bubble", "Raise a Query", icons?.[0])}</button>
+    <button type="button" role={role} className={className} onClick={() => go("feedback")} aria-haspopup="dialog">{body("pencil", "Share feedback", icons?.[1])}</button>
   </>;
 }
 

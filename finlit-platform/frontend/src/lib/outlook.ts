@@ -7,8 +7,8 @@ export type Kind = "profit" | "revenue";
 export type Horizon = "short" | "mid" | "long";
 export type Weights = Record<string, number>;
 export type RateRow = {
-  key: string; label: string; who: "company" | "sector"; weightPct: number; effectiveWeightPct: number; valuePct: number | null; rawPct: number | null; capped: boolean;
-  contributionPts: number | null; status: "ok" | "unavailable"; method: string | null; reason: string | null; detail: string | null;
+  key: string; label: string; who: "company" | "sector"; /** the weights and what an input adds: in an administrator's answer only (task #660, O8) */ weightPct?: number; effectiveWeightPct?: number; valuePct: number | null; rawPct: number | null; capped: boolean;
+  contributionPts?: number | null; status: "ok" | "unavailable"; method: string | null; reason: string | null; detail: string | null;
   assumed?: boolean; actualPct?: number | null;   // set by the user's own growth rate; the company's (or sector's) figure it replaced
 };
 export type Values = Record<string, number>;
@@ -16,10 +16,10 @@ export type YearRow = { period: string; valueCr: number; growthPct: number; chan
 export type HistoryPoint = { period: string; valueCr: number | null; reportedCr: number | null; adjusted: boolean };
 export type Outlook = {
   symbol: string; statement: string; kind: Kind; mode: "model" | "custom"; name: string | null; isLender: boolean; asOf: { yearly: string | null }; reportGeneratedAt: string | null;
-  weights: Weights; values?: Values | null; defaultWeights: Weights; adjustedYears: string[];
+  weights?: Weights; values?: Values | null; defaultWeights?: Weights; adjustedYears: string[];
   horizon: { key: Horizon; years: number; label: string; span: string };
   history: { unit: string; points: HistoryPoint[] };
-  rate: { ratePct: number | null; rows: RateRow[]; unavailable: string[]; weightLeftPct: number };
+  rate: { ratePct: number | null; rows: RateRow[]; unavailable: string[]; weightLeftPct?: number };
   forecast: { available: boolean; reason: string | null; base: { period: string; valueCr: number } | null; years: YearRow[]; rule: string };
   inputCapPct: number; minPeers: number; disclaimer: string;
 };
@@ -29,19 +29,6 @@ export const HORIZONS: { key: Horizon; label: string; span: string; years: numbe
 ];
 export const KIND_LABEL: Record<Kind, string> = { profit: "Profit", revenue: "Revenue" };
 
-/** The team's proposed starting weights (percent) for each horizon: the same numbers the server uses (it is the source; this copy lets the sliders start from them and "Reset" return to them). */
-export const DEFAULT_WEIGHTS: Record<Kind, Record<Horizon, Weights>> = {
-  revenue: {
-    short: { co_1y: 50, co_3y: 10, co_5y: 5, sec_1y: 25, sec_3y: 5, sec_5y: 5 },
-    mid: { co_1y: 10, co_3y: 40, co_5y: 10, sec_1y: 20, sec_3y: 10, sec_5y: 10 },
-    long: { co_1y: 5, co_3y: 15, co_5y: 40, sec_1y: 20, sec_3y: 5, sec_5y: 15 },
-  },
-  profit: {
-    short: { co_1y: 35, co_3y: 10, co_5y: 5, sec_1y: 25, sec_3y: 5, sec_5y: 5, margin: 15 },
-    mid: { co_1y: 10, co_3y: 25, co_5y: 10, sec_1y: 20, sec_3y: 10, sec_5y: 10, margin: 15 },
-    long: { co_1y: 5, co_3y: 15, co_5y: 30, sec_1y: 20, sec_3y: 5, sec_5y: 15, margin: 10 },
-  },
-};
 /** Names of the parameters, in table order (the server sends the same labels with every result; these show on the sliders before the first result). */
 export const PARAM_LABELS: Record<Kind, Record<string, string>> = {
   revenue: { co_1y: "Company revenue growth (1Y)", co_3y: "Company revenue CAGR (3Y)", co_5y: "Company revenue CAGR (5Y)", sec_1y: "Sector revenue growth (1Y)", sec_3y: "Sector revenue CAGR (3Y)", sec_5y: "Sector revenue CAGR (5Y)" },

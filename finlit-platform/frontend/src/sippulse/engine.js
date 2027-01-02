@@ -9,6 +9,8 @@
 
 import { afterScroll, placeTourCard, tourFits, tourGone, tourScrollY, TourSpot } from "../lib/pageTour";
 
+import { touchWords } from "../lib/touchWords";
+
 const MINUS = "−";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 // task #660 K (SW-n5, 33-2): a negative figure is written with the minus sign "−", never the hyphen toLocaleString gives; no sign when it shows as 0
@@ -63,11 +65,11 @@ export const NOTES = {
   net: ["Net inflow", "Money put in minus money taken out of a category in the month. A negative number means more was taken out than put in."],
   rot: ["Rotation index", "Out of every ₹100 that went into equity funds last month, how much switched category this month. We add the absolute changes across the 13 equity categories, halve the total and divide by last month's equity inflow. Our calculation."],
   brd: ["Breadth", "How many of the 13 equity categories received more net money than the month before."],
-  top3: ["Top-3 share", "Share of equity net inflow that went to the three categories that took in the most."],
-  big: ["Big-company share", "Large Cap plus Large & Mid Cap net inflow, as a share of all equity net inflow."],
+  top3: ["Top-3 share", "Share of equity net inflow that went to the three categories that took in the most. In a month when a category lost money, the amount is shown in rupees instead."],
+  big: ["Big-company share", "Large Cap plus Large & Mid Cap net inflow, as a share of all equity net inflow. In a month when a category lost money, it is shown in rupees instead."],
   sh100: ["Share of every ₹100 of equity buying", "Each category's net inflow as a share of the money that went into the equity categories with a net inflow that month. Categories where more was taken out than put in have no share; the note under the chart names them and their total."],
-  smid: ["Small + mid share", "Small Cap plus Mid Cap net inflow, as a share of all equity net inflow."],
-  secsh: ["Sector and theme share", "Sectoral plus thematic fund net inflow, as a share of all equity net inflow."],
+  smid: ["Small + mid share", "Small Cap plus Mid Cap net inflow, as a share of all equity net inflow. In a month when a category lost money, it is shown in rupees instead."],
+  secsh: ["Sector and theme share", "Sectoral plus thematic fund net inflow, as a share of all equity net inflow. In a month when a category lost money, it is shown in rupees instead."],
   idx: ["Equity index fund inflow", "Net money into index funds that copy an equity index (ETFs not included)."],
   gain: ["Largest rise", "The equity category whose net inflow grew the most from last month, in rupees."],
   ind: ["Industry assets", "All money managed by Indian mutual funds at month end."],
@@ -135,6 +137,9 @@ export function mountSipPulse(host, data, opts = {}) {
   const best = SX ? SECT.find((s) => s.s === SX.totals.best) : null, worst = SX ? SECT.find((s) => s.s === SX.totals.worst) : null;
 
   // ------------------------------------------------------------------------------------------ state
+  // task #660 (F3): on a phone sections 2 to 5 are one line each with their main figure; the ones opened stay open. A link to a section opens it.
+  const isPhone = () => !!win.matchMedia && win.matchMedia("(max-width: 720px)").matches;
+  const opened = new Set(win.location && win.location.hash ? [win.location.hash.slice(1)] : []);
   const S = { tm: "r1", pick: best ? best.s : SECT[0] ? SECT[0].s : "", sort: "aum", dir: -1 };
   let popPinned = null, tourOn = false, tourI = 0, tourSteps = [], io = null, lastW = 0, tourMoving = false, tourEl = null, tourRaf = 0, stopWait = null;
 
@@ -338,6 +343,19 @@ export function mountSipPulse(host, data, opts = {}) {
   const name = (id) => (byId[id] ? byId[id].n : id);
   const monthEnd = F ? `${M.days} ${mo}` : "";
   const prevOf = (id) => (P >= 0 && byId[id] ? byId[id].v[P] : null), curOf = (id) => (byId[id] ? byId[id].v[I] : null);
+  // Task #660 (O3): in a month when an equity category lost money, a share of the net inflow is not a share of anything (Nov 2026: Top-3 175.8%,
+  // Big-company −32.6%), so those tiles show rupees. A change in share is said only when both months have real shares.
+  const lost = (k) => EQ.some((c) => c.v[k] != null && c.v[k] < 0);
+  const inRs = F ? lost(I) : false, shares2 = F && P >= 0 && !inRs && !lost(P);
+  const groupNet = (ids, k) => (k < 0 || ids.some((id) => !byId[id] || byId[id].v[k] == null) ? null : sum(ids.map((id) => byId[id].v[k])));
+  const top3Net = F ? sum(EQ.map((c) => c.v[I]).filter((v) => v != null && v > 0).sort((a, b) => b - a).slice(0, 3)) : null;
+  /** One "where the money went" tile: the group's share of the net inflow, or its net inflow in rupees. */
+  const shareTile = (l, ids, now, was, g, whyNoPrev) => {
+    const rs = groupNet(ids, I), rsWas = groupNet(ids, P), d = rs != null && rsWas != null ? rs - rsWas : null;
+    if (inRs) return { l: `${l}, net`, v: rs == null ? NA : cr(rs), s: d == null ? whyNoPrev : `${chg(d, "from " + cr(rsWas))} in ${esc(pmoFull)}`, g, d };
+    return { l: `${l} share`, v: nm(now) ? NA : inr(now, 1) + "%", s: was == null ? whyNoPrev : !shares2 ? "" : `${chg(now - was, "from " + inr(was, 1) + "%")} in ${esc(pmoFull)}`, g, d: shares2 && now != null && was != null ? now - was : null };
+  };
+  const bigIds = ["lc", "lmc"], smidIds = ["sc", "mc"], sectIds = ["sec", "thm"];
   const gainerUp = M.gainer ? curOf(M.gainer) - prevOf(M.gainer) : null;
   const folioShare = M.equityFolios && M.folios ? (M.equityFolios / M.folios) * 100 : null;
   const GROUPS = !F ? [] : [
@@ -358,16 +376,16 @@ export function mountSipPulse(host, data, opts = {}) {
     ["Where the money went", "where", [
       { l: "Rotation index", v: nm(M.rotation) ? NA : inr(M.rotation, 1) + "%", s: M.rotation == null ? "a category was reported jointly last month" : "of buying switched category", g: "rot" },
       { l: "Breadth", v: nm(M.breadth) ? NA : `${M.breadth} of ${M.breadthOf}`, s: "categories gained", g: "brd", warn: M.breadth != null && M.breadth < 5 },
-      { l: "Top-3 share", v: nm(M.top3) ? NA : inr(M.top3, 1) + "%", s: esc((M.top3Names || []).join(", ")), g: "top3" },
-      { l: "Big-company share", v: nm(M.big) ? NA : inr(M.big, 1) + "%", s: M.bigPrev == null ? "" : `${chg(M.big - M.bigPrev, "from " + inr(M.bigPrev, 1) + "%")} in ${esc(pmoFull)}`, g: "big", d: M.big != null && M.bigPrev != null ? M.big - M.bigPrev : null },
-      { l: "Small + mid share", v: nm(M.smid) ? NA : inr(M.smid, 1) + "%", s: M.smidPrev == null ? "" : `${chg(M.smid - M.smidPrev, "from " + inr(M.smidPrev, 1) + "%")} in ${esc(pmoFull)}`, g: "smid", d: M.smid != null && M.smidPrev != null ? M.smid - M.smidPrev : null },
-      { l: "Sector and theme share", v: nm(M.sect) ? NA : inr(M.sect, 1) + "%", s: M.sectPrev == null ? "sectoral and thematic were reported jointly" : `${chg(M.sect - M.sectPrev, "from " + inr(M.sectPrev, 1) + "%")} in ${esc(pmoFull)}`, g: "secsh", d: M.sect != null && M.sectPrev != null ? M.sect - M.sectPrev : null },
+      { l: inRs ? "Top 3, net" : "Top-3 share", v: nm(M.top3) ? NA : inRs ? cr(top3Net) : inr(M.top3, 1) + "%", s: esc((M.top3Names || []).join(", ")), g: "top3" },
+      shareTile("Big-company", bigIds, M.big, M.bigPrev, "big", ""),
+      shareTile("Small + mid", smidIds, M.smid, M.smidPrev, "smid", ""),
+      shareTile("Sector and theme", sectIds, M.sect, M.sectPrev, "secsh", "sectoral and thematic were reported jointly"),
       { l: "Equity index fund inflow", v: nm(M.index) ? NA : cr(M.index), s: M.indexPrev == null ? "" : `after ${cr(M.indexPrev)} in ${esc(pmoFull)}`, g: "idx" },
       { l: "Largest rise", v: !M.gainer ? NA : gainerUp > 0 ? esc(name(M.gainer)) : "None rose this month", s: gainerUp == null ? "no two comparable months" : gainerUp <= 0 ? `smallest fall: ${esc(name(M.gainer))}, ${chg(gainerUp, (gainerUp < 0 ? MINUS : "") + cr(Math.abs(gainerUp)))} on ${esc(pmoFull)}` : `${chg(gainerUp, (gainerUp < 0 ? MINUS : "+") + cr(Math.abs(gainerUp)))} on ${esc(pmoFull)}`, g: "gain", small: true }]],
     ["Whole industry", "ind", [
       { l: `Industry assets, ${monthEnd}`, v: nm(M.industryAum) ? NA : lcr(M.industryAum), s: `${chg(M.industryAumChg, pc(M.industryAumChg))} on ${esc(pmoFull)}`, g: "ind", sp: tail("aum") },
       { l: "Industry net inflow", v: nm(M.industryNet) ? NA : lcr(M.industryNet), s: M.industryNetPrev == null ? "" : `after ${lcr(M.industryNetPrev)} in ${esc(pmoFull)}`, g: "indnet", sp: tail("net") },
-      { l: "Cash-parking share", v: nm(M.cashShare) ? NA : inr(M.cashShare, 0) + "%", s: M.cashShare == null ? "industry inflow was not positive, so a share means nothing" : "went to liquid and overnight funds", g: "cash" },
+      { l: "Cash-parking share", v: nm(M.cashShare) ? NA : M.cashShare > 100 || M.cashShare < 0 ? cr(M.cash) : inr(M.cashShare, 0) + "%", s: M.cashShare == null ? "industry inflow was not positive, so a share means nothing" : "went to liquid and overnight funds", g: "cash" },
       { l: "Equity ETF inflow", v: nm(M.etf) ? NA : cr(M.etf), s: M.etfChg == null ? "" : `${chg(M.etfChg, pc(M.etfChg, 0))} on ${esc(pmoFull)}`, g: "etf" },
       { l: "Gold and silver ETFs", v: nm(M.metalEtf) ? NA : cr(M.metalEtf), s: M.silverChg == null ? "net inflow, both together" : `silver ${M.silverChg >= 0 ? "up" : "down"} ${inr(Math.abs(M.silverChg), 0)}% on ${esc(pmoFull)}`, g: "etf" },
       { l: "Hybrid fund net inflow", v: nm(M.hybrid) ? NA : cr(M.hybrid), s: M.hybridPrev == null ? "" : `after ${cr(M.hybridPrev)} in ${esc(pmoFull)}`, g: "hyb", sp: tail("hybrid") }]]];
@@ -393,7 +411,7 @@ export function mountSipPulse(host, data, opts = {}) {
     out.push({ big: `₹${inr(drag / 1000, 0)}k`, t: "What 1% a year costs", x: `On ₹1 lakh left for 10 years, a 1% yearly fee takes about ₹${inr(drag, 0)} if the market returns 12% a year.`, src: "Illustration with an assumed 12% return, not a forecast" });
     return out;
   })();
-  const hidden = () => `<section class="spl-hid" id="spl-hid"><div class="spl-hid-h"><h3>Numbers most people miss</h3><span class="spl-tiny">Point at a card for the story</span></div><div class="spl-hgrid">${HID.map((h, i) => `<article class="spl-hc" tabindex="0" style="--d:${i * 60}ms" data-tip="${esc("<b>" + h.t + "</b><div>" + h.x + '</div><div class="spl-tnote">' + h.src + "</div>")}"><div class="spl-hbig">${h.big}</div><h4>${h.t}</h4></article>`).join("")}</div></section>`;
+  const hidden = () => `<section class="spl-hid" id="spl-hid"><div class="spl-hid-h"><h3>Numbers most people miss</h3><span class="spl-tiny">${touchWords("Point at a card for the story")}</span></div><div class="spl-hgrid">${HID.map((h, i) => `<article class="spl-hc" tabindex="0" style="--d:${i * 60}ms" data-tip="${esc("<b>" + h.t + "</b><div>" + h.x + '</div><div class="spl-tnote">' + h.src + "</div>")}"><div class="spl-hbig">${h.big}</div><h4>${h.t}</h4></article>`).join("")}</div></section>`;
 
   // ------------------------------------------------------------------------------------------ the page
   const NAV = [["spl-ov", "Overview"], ["spl-health", "SIP health"], ["spl-moved", "Where money moved"], ["spl-sectors", "Sector funds"], ["spl-means", "What it means"]];
@@ -403,7 +421,8 @@ export function mountSipPulse(host, data, opts = {}) {
     const li = [];
     if (F && M.equity != null) li.push(`<li><span class="spl-ico ${M.equity >= 0 ? "spl-i-up" : "spl-i-down"}"></span><span>Equity funds took in <b>${cr(M.equity)}</b> in ${esc(moFull)}${M.equityYoy != null ? `, ${pc(M.equityYoy)} on a year ago` : ""}</span></li>`);
     if (F && M.breadth != null) li.push(`<li><span class="spl-ico ${M.breadth < 7 ? "spl-i-warn" : "spl-i-up"}"></span><span><b>${M.breadth} of ${M.breadthOf} equity categories</b> took in more than in ${esc(pmoFull)}</span></li>`);
-    const mv = M.big != null && M.bigPrev != null && M.smid != null && M.smidPrev != null ? (M.big - M.bigPrev >= M.smid - M.smidPrev ? "to bigger companies" : "to small and mid companies") : null;
+    const nb = groupNet(bigIds, I), pb = groupNet(bigIds, P), ns = groupNet(smidIds, I), ps = groupNet(smidIds, P);
+    const mv = !shares2 ? ([nb, pb, ns, ps].every((v) => v != null) ? (nb - pb >= ns - ps ? "to bigger companies" : "to small and mid companies") : null) : M.big != null && M.bigPrev != null && M.smid != null && M.smidPrev != null ? (M.big - M.bigPrev >= M.smid - M.smidPrev ? "to bigger companies" : "to small and mid companies") : null;
     const parts = [];
     if (mv) parts.push(`Money moved <b>${mv}</b>.`);
     if (best && worst) parts.push(`Over 1 year, <b>${esc(best.s)}</b> funds led and <b>${esc(worst.s)}</b> lagged.`);
@@ -457,8 +476,10 @@ export function mountSipPulse(host, data, opts = {}) {
     const cards = [];
     if (F && M.equityYoy != null) cards.push(["Equity buying, year on year", pc(M.equityYoy), `${esc(moFull)} against ${esc(monthOf(M.yagoMonth))}`]);
     if (F && M.breadth != null) cards.push([M.breadth < 7 ? "Fewer categories gained" : "Most categories gained", `${M.breadth} of ${M.breadthOf}`, `equity categories took in more than in ${esc(pmoFull)}`]);
-    if (F && M.big != null && M.bigPrev != null) cards.push([M.big >= M.bigPrev ? "Big companies drew more" : "Big companies drew less", `${inr(M.bigPrev, 0)}% → ${inr(M.big, 0)}%`, "their share of equity buying"]);
-    if (F && M.sect != null && M.sectPrev != null) cards.push([M.sect < M.sectPrev ? "Sector bets cooled" : "Sector bets grew", `${inr(M.sectPrev, 1)}% → ${inr(M.sect, 1)}%`, "sector and theme share"]);
+    const rsCard = (ids, up, down, x) => { const a = groupNet(ids, P), b = groupNet(ids, I); if (a != null && b != null) cards.push([b >= a ? up : down, `${cr(a)} → ${cr(b)}`, x]); };
+    if (F && !shares2) { rsCard(bigIds, "Big companies drew more", "Big companies drew less", "their net inflow"); rsCard(sectIds, "Sector bets grew", "Sector bets cooled", "sector and theme net inflow"); }
+    if (shares2 && M.big != null && M.bigPrev != null) cards.push([M.big >= M.bigPrev ? "Big companies drew more" : "Big companies drew less", `${inr(M.bigPrev, 0)}% → ${inr(M.big, 0)}%`, "their share of equity buying"]);
+    if (shares2 && M.sect != null && M.sectPrev != null) cards.push([M.sect < M.sectPrev ? "Sector bets cooled" : "Sector bets grew", `${inr(M.sectPrev, 1)}% → ${inr(M.sect, 1)}%`, "sector and theme share"]);
     if (SX && best && worst && SX.totals.spread != null) cards.push(["Sectors split wide", `${inr(SX.totals.spread, 0)} pts`, `between ${esc(best.s)} and ${esc(worst.s)}, 1 year`]);
     if (best && best.f3 != null) cards.push(["Big gains, big falls", `${inr(-best.f3, 0)}%`, `${esc(best.s)} funds' largest fall in 3 years`]);
     if (F && M.folios6 != null && cards.length < 6) cards.push(["Investors keep joining", pc(M.folios6), "more folios in six months"]);
@@ -659,11 +680,27 @@ export function mountSipPulse(host, data, opts = {}) {
     if (st.length) dumbbell($("#spl-ch-st"), st, { rowH: 105 }); else $("#spl-ch-st").innerHTML = `<p class="spl-tiny">${esc(F.combinedWhy)}</p>`;
   }
   function drawSectors() { if (!SX) return; treemap($("#spl-ch-tm")); $("#spl-sside").innerHTML = sside(); $("#spl-sboard").innerHTML = sboard(); sectorCharts(); }
+  function foldParts() {
+    if (!isPhone()) return;
+    const T = SX && SX.totals;
+    const LINES = { "spl-health": F ? `${F.sip.measures.length} figures left blank, and why` : "Not loaded yet", "spl-moved": F && M.breadth != null ? `${M.breadth} of ${M.breadthOf} equity categories took in more than in ${pmoFull}` : "Category by category",
+      "spl-sectors": T && T.aum != null ? `${lcr(T.aum / 1e5)} in ${T.n} funds, ${T.groups} groups` : "Not loaded yet", "spl-means": "In plain words" };
+    NAV.slice(1).forEach(([id, label]) => {
+      const el = doc.getElementById(id), head = el && (el.classList.contains("spl-shd") ? el : el.querySelector(".spl-shd")); if (!head) return;
+      const body = doc.createElement("div"); body.className = "spl-fb"; body.id = id + "-body";
+      while (head.nextSibling && !(head.nextSibling.nodeType === 1 && head.nextSibling.matches(".spl-shd, #spl-means, #spl-disc"))) body.appendChild(head.nextSibling);
+      const open = opened.has(id), lead = head.querySelector("p"); if (lead) body.prepend(lead);
+      head.insertAdjacentHTML("beforeend", `<button type="button" class="spl-fo" data-act="fold" data-v="${id}" aria-expanded="${open}" aria-controls="${body.id}" aria-label="${esc(label)}: ${esc(LINES[id])}"><small>${esc(LINES[id])}</small></button>`);
+      head.classList.add("spl-foh"); body.hidden = !open; head.after(body);
+    });
+  }
+  const openPart = (id) => { if (isPhone() && !opened.has(id)) { opened.add(id); render(false); } };
   function render(anim = true) {
     readColours();
     const sy = win.scrollY;
     root.classList.toggle("spl-noanim", !anim || RM);
     root.innerHTML = view();
+    foldParts();
     drawFlows(); drawSectors();
     if (anim) countUp(); else if (win.scrollY !== sy) win.scrollTo(0, sy);
     spy();
@@ -686,11 +723,12 @@ export function mountSipPulse(host, data, opts = {}) {
   const topGap = () => { const bar = $("#spl-bar0"); const t = parseFloat(win.getComputedStyle(host).getPropertyValue("--spl-top")) || 64; return t + (bar ? bar.offsetHeight : 52) + 12; };
   on(root, "click", (e) => {
     const a = e.target.closest(".spl-snav a");
-    if (a) { e.preventDefault(); const el = doc.getElementById(a.dataset.nav); if (el) win.scrollTo({ top: el.getBoundingClientRect().top + win.scrollY - topGap(), behavior: RM ? "auto" : "smooth" }); return; }
+    if (a) { e.preventDefault(); openPart(a.dataset.nav); const el = doc.getElementById(a.dataset.nav); if (el) win.scrollTo({ top: el.getBoundingClientRect().top + win.scrollY - topGap(), behavior: RM ? "auto" : "smooth" }); return; }
     const sp = e.target.closest("a[data-spa]");
     if (sp && opts.navigate && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); opts.navigate(sp.getAttribute("href")); return; }
     const t = e.target.closest("[data-act]"); if (!t) return; const act = t.dataset.act, v = t.dataset.v;
-    if (act === "tour") startTour();
+    if (act === "fold") { if (opened.has(v)) opened.delete(v); else opened.add(v); render(false); const b = $(`.spl-fo[data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); }
+    else if (act === "tour") startTour();
     else if (act === "tm") { S.tm = v; redrawSectors(); }
     else if (act === "spick" && t.classList.contains("spl-tm")) showSector(v);
     else if (act === "spick") { S.pick = v; redrawSectors(); const sd = $("#spl-sside"); const r = sd.getBoundingClientRect(); if (r.top < 0 || r.top > win.innerHeight - 120) { const c = $("#spl-tmcard"); win.scrollTo({ top: c.getBoundingClientRect().top + win.scrollY - topGap(), behavior: RM ? "auto" : "smooth" }); } }
@@ -701,11 +739,11 @@ export function mountSipPulse(host, data, opts = {}) {
   const TOUR = [
     { sel: "#spl-tldr", t: "Start here", x: "The month in three lines, with the AMFI month and the fund data date." },
     { sel: "#spl-bar0", t: "Five parts", x: "Jump to any part. This bar stays with you." },
-    { sel: "#spl-groups", t: "Every number has an i", x: "Point at an i for a plain explanation." },
-    { sel: "#spl-hid", t: "Numbers most people miss", x: "Point at a card for its story." },
+    { sel: "#spl-groups", t: "Every number has an i", x: touchWords("Point at an i for a plain explanation.") },
+    { sel: "#spl-hid", t: "Numbers most people miss", x: touchWords("Point at a card for its story.") },
     { sel: "#spl-c-sipna", t: "Where are the SIP figures?", x: "AMFI does not put them in its data file, so this page says so instead of guessing. The charts beside it tell the story from equity inflow and folios." },
-    { sel: "#spl-tmcard", t: "Sector map", x: "Box size is money. Point at a box to see that sector on the right." },
-    { sel: "#spl-schart", t: "Sector charts", x: "Size, returns, falls, SIP return, cost and launches. Point at any bar." },
+    { sel: "#spl-tmcard", t: "Sector map", x: touchWords("Box size is money. Point at a box to see that sector's details.") },
+    { sel: "#spl-schart", t: "Sector charts", x: touchWords("Size, returns, falls, SIP return, cost and launches. Point at any bar.") },
     { sel: "#spl-disc", t: "Sources", x: "Open for where every number comes from." },
   ];
   // Task #656: each step scrolls its target into view under the sticky strip, then ties the card to it (below, above when there is no room,
@@ -732,7 +770,7 @@ export function mountSipPulse(host, data, opts = {}) {
     if (!win.requestAnimationFrame) { tourCheck(); return; }
     tourRaf = win.requestAnimationFrame(() => { tourRaf = 0; tourCheck(); });
   }
-  function startTour() { tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
+  function startTour() { if (isPhone() && NAV.some(([k]) => k !== "spl-ov" && !opened.has(k))) { NAV.forEach(([k]) => opened.add(k)); render(false); } tourSteps = TOUR.filter((s) => $(s.sel)); if (!tourSteps.length) return; tourOn = true; tourI = 0; hidePop(); tourStep(); }
   function tourStep() {
     $$(".spl-tour-hl").forEach((x) => x.classList.remove("spl-tour-hl")); const st = tourSteps[tourI]; const el = $(st.sel); el.classList.add("spl-tour-hl"); tourEl = el;
     if (stopWait) stopWait();

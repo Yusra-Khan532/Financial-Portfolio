@@ -21,6 +21,8 @@
 .wrap.ssw .xsp-tabs .xsp-t-ratio:not([aria-selected="true"]) { background: transparent; box-shadow: none; color: var(--muted); }
 
 /* the search over every filter */
+/* task #660 (27 Dec 2026, B7): the blocks between the filter search and its matches, while something is searched for */
+.wrap.ssw :is(.srt-grp, .ssw-start, .srt-quick)[hidden] { display: none; }
 .wrap.ssw .srt-find { min-height: 38px; margin: 0 0 4px; border-color: var(--border-strong); }
 .wrap.ssw .srt-find input { font-size: var(--fs-13); min-height: 36px; }
 

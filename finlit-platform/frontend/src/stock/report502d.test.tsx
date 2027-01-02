@@ -3,11 +3,9 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
-import type { Events, Ratios } from "../lib/api";
+import { render } from "@testing-library/react";
+import type { Ratios } from "../lib/api";
 import { METERS, Meter, levelRange } from "./Sections3";
-import { NewsSection } from "./NewsSection";
 import { PlfSlot } from "./PlFlagsLayer";
 import { marketCapLine, marketCapShort } from "../lib/scoreBands";
 
@@ -19,7 +17,7 @@ const meter = (key: string) => METERS.find((m) => m.key === key)!;
 describe("R6, 08 Ratios: outcome words in the pill, the level in the line under it", () => {
   it("the same level word no longer means opposite things: ROE and ROCE low read Weak, Debt/equity low reads Strong", () => {
     const r = ratios({ roe: { value: 8.69, unit: "%", period: "TTM" }, roce: { value: 9.1, unit: "%", period: "TTM" }, debt_to_equity: { value: 0.41, unit: "x", period: "TTM" } });
-    for (const [k, pill, level] of [["roe", "Weak", "Level: low, under 10.00%"], ["roce", "Weak", "Level: low, under 10.00%"], ["debt_to_equity", "Strong", "Level: low, under 0.50×"]] as const) {
+    for (const [k, pill, level] of [["roe", "Weak", "Level: low, under 10%"], ["roce", "Weak", "Level: low, under 10%"], ["debt_to_equity", "Strong", "Level: low, under 0.5×"]] as const) {
       const { container, unmount } = render(<Meter m={meter(k)} r={r} on={false} onSel={() => {}} />);
       expect(container.querySelector(".mtr-pill")!.textContent).toBe(pill);
       expect(container.querySelector(".mtr-lv")!.textContent).toBe(level);
@@ -36,8 +34,8 @@ describe("R6, 08 Ratios: outcome words in the pill, the level in the line under 
     for (const k of ["pe", "pb", "dividend_yield"]) expect(meter(k).outcome).toBeUndefined();
   });
   it("the level ranges read in the ratio's own unit", () => {
-    expect(levelRange(meter("roe"), 1, "%")).toBe("10.00% to 15.00%");
-    expect(levelRange(meter("debt_to_equity"), 2, "x")).toBe("1.50× or more");
+    expect(levelRange(meter("roe"), 1, "%")).toBe("10% to 15%");
+    expect(levelRange(meter("debt_to_equity"), 2, "x")).toBe("1.5× or more");
   });
   it("no advice words in the pills", () => {
     for (const m of METERS) for (const w of [...m.words, ...(m.outcome ?? [])]) expect(w).not.toMatch(/buy|sell|hold|avoid|best|target/i);
@@ -59,8 +57,8 @@ describe("R12, 04 Quarter, changed by task #725 (change 32): both changes in sma
   const src = read("stock/Sections4.tsx");
   it("the latest heading names the two changes; each latest figure carries them under it; no change columns", () => {
     expect(src).not.toContain('<th className="qtt-c" scope="col">vs last quarter</th>');
-    expect(src).toContain('<small className="qtt-subh">change vs last quarter · vs year ago</small>');
-    expect(src).toMatch(/<span className="qtt-chgs">\{part\(qoq, "vs last quarter", [^)]*\)\}<i aria-hidden="true">·<\/i>\{part\(yoyC, "vs year ago"/);
+    expect(src).toContain('<small className="qtt-subh"><span>vs last quarter</span>');
+    expect(src).toMatch(/<span className="qtt-chgs">\{part\(qoq, "vs last quarter"/); expect(src).toMatch(/part\(yoyC, "vs year ago"/);
   });
   it("a missing change is a dash with its reason, never a blank", () => {
     expect(src).toContain('<span className="faint" title={why} aria-label={`${label}: no figure, ${why}`}>—</span>');
@@ -87,8 +85,8 @@ describe("R14, show each fact once and link the rest", () => {
   });
   it("the row of key figures no longer repeats the market cap; 01 no longer repeats it either (task #532, dev-44c P6: the Employees box went too)", () => {
     const hero = read("stock/Hero.tsx"), biz = read("stock/Sections2.tsx");
-    expect(hero).toContain('KPI_SPEC.filter(([key]) => key !== "market_cap")');
-    expect(hero).toContain('<div className="kpis kpis-7">');
+    expect(hero).toContain('KPI_SPEC.filter(([key]) => side || key !== "market_cap")');
+    expect(hero).toContain('"kpis " + (side ? "kpis-8" : "kpis-7")');
     expect(biz).not.toMatch(/"Market cap", p\.marketCapCr|"NSE code"|"BSE code"/);
     expect(biz).not.toContain('"Employees"');
   });
@@ -118,25 +116,6 @@ describe("R19, 09 DuPont: the read and the formula cards first, the tables on de
     expect(lead).toBeGreaterThan(0); expect(strip).toBeGreaterThan(lead); expect(fold).toBeGreaterThan(strip); expect(table).toBeGreaterThan(fold);
     expect(src).not.toMatch(/<details className="dp-fold dp-years xdd" open/);
     expect((src.match(/className="dp-sum1/g) || []).length).toBe(1);   // said once
-  });
-});
-
-describe("R20, 16 News and filings: the three latest filings inline", () => {
-  const e = { announcements: [
-    { date: "2026-12-01", time: "18:00", category: "Outcome of Board Meeting", description: "Outcome of board meeting held on 1 Dec", link: "https://nsearchives.nseindia.com/a.pdf" },
-    { date: "2026-11-28", time: null, category: "Press Release", description: "Press release on the new plant", link: "https://nsearchives.nseindia.com/b.pdf" },
-    { date: "2026-11-20", time: null, category: "Investor Presentation", description: "Investor presentation for Q2", link: null },
-    { date: "2026-11-10", time: null, category: "Press Release", description: "An older press release", link: null },
-  ] } as unknown as Events;
-  it("shows the three newest, with date, group and a link to the filing; the button to the timeline stays", () => {
-    render(<MemoryRouter><NewsSection e={e} name="Reliance Industries Ltd" symbol="RELIANCE" /></MemoryRouter>);
-    const rows = document.querySelectorAll(".nf-latest3 li");
-    expect(rows.length).toBe(3);
-    expect(rows[0].querySelector("time")!.getAttribute("datetime")).toBe("2026-12-01");
-    expect(rows[0].querySelector("a")!.getAttribute("href")).toBe("https://nsearchives.nseindia.com/a.pdf");
-    expect(document.body.textContent).not.toContain("An older press release");
-    expect(screen.getByRole("link", { name: /Open filings, news & sentiment/ })).toBeTruthy();
-    expect(document.querySelector(".nf-l3-src")!.textContent).toContain("Source: the company's filings with NSE");
   });
 });
 

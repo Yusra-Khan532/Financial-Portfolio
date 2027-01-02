@@ -12,6 +12,7 @@ import { CycleLine, MonthBars } from "./charts";
 import { GROUPS, MON, MONL, QUICK, day, heat, pc, pts, sinceYear, tone, useCycles, useRank, useSeason, val, type ListItem, type Series } from "./data";
 import "../p1.css";
 import "./season.css";
+import { NewTag } from "../../components/NewTag";
 
 type Tab = "one" | "month" | "cycle";
 const TABS: { id: Tab; title: string; line: string }[] = [
@@ -47,7 +48,7 @@ export function Seasonality() {
   return (
     <div className="wrap"><div className="p1-root" data-p1="season">
       <section className="p1-hero">
-        <div className="p1-h1row"><h1 className="p1-h1">Seasonality and cycles</h1><span className="p1-new">New</span></div>{/* task #660 (N-13): the badge sits beside the heading, not inside it */}
+        <div className="p1-h1row"><h1 className="p1-h1">Seasonality and cycles</h1><NewTag of="seasonality" className="p1-new" /></div>{/* task #660 (N-13): the badge sits beside the heading, not inside it */}
         <p className="p1-sub">How each index, sector and theme has done month by month, which sectors tend to lead in which months, and how leadership has turned from year to year. It describes the past; it is not a forecast.</p>
         <p className="p1-meta">{d ? <>Full calendar years {yrs[0]} to {yrs[yrs.length - 1]} · {d.list.length} indices · history to {day(d.as_of)} · from {d.source}</> : "Reading FinLit's index history…"}</p>
         <div className="p1-row">{[["Markets today", "/markets"], ["Sector Pulse", "/sectors"], ["Sector Rotation", "/sectors/rotation"]].map(([t, to]) => <Link key={to} className="p1-pill" to={to}>{t} →</Link>)}</div>

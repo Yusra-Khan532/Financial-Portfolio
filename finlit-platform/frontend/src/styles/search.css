@@ -119,7 +119,7 @@
 .gs-pre-m span { font-size: var(--fs-12); color: var(--faint); } .gs-pre-m b { font: 700 var(--fs-18) var(--mono); } .gs-pre-m b.up { color: var(--gain); } .gs-pre-m b.down { color: var(--loss); }
 .gs-pre-m p { grid-column: 1 / -1; margin: 0; font-size: var(--fs-12); color: var(--muted); }
 .gs-open { margin-top: auto; display: inline-flex; justify-content: center; align-items: center; gap: 8px; padding: 11px 14px; border-radius: var(--r-ctl); border: 0; cursor: pointer; font: 600 var(--fs-14) var(--sans); color: var(--on-gold); background: linear-gradient(135deg, var(--gold-2), var(--gold) 55%, var(--gold-deep)); transition: transform .15s, box-shadow .15s; }
-.gs-open:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px var(--gold); }
+.gs-open:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -12px var(--hover-shade); }
 .gs-pre-f { margin: 0; text-align: center; font-size: var(--fs-12); color: var(--faint); }
 
 /* empty, loading, global */

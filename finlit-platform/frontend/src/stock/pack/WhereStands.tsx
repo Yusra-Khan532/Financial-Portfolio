@@ -6,6 +6,7 @@
 // file 43: 03 Price & technicals draws it, with the trends, the 1-year high and the returns). It replaces the report's
 // "Where its industry stands" (Sector & peers) and "Where this stock stands among its peers" (Leadership) sections. Every figure is the server's: the stock's sector
 // reading, its industry page, Sector Rotation, the peer reading and its history, the price and Prism; the words come from lib/standsPack. Describes; never advice.
+import { own } from "../../lib/changeWords";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import { LockedBlock } from "../../components/sectors/Parts";
@@ -31,7 +32,8 @@ import { KnowButton } from "../../portfolio/pack/Round388";
 import "../../portfolio/pack/eq385.css";   // the pop-up's quiet card list (scoped .eq; the pop-up carries the class)
 import type { Card } from "../../lib/pulsePack";
 import { SectionHead } from "../Sections";
-import { coTitle, shortLabel } from "../../lib/companyLabel";
+import { coTitle, plainName } from "../../lib/companyLabel";
+import { niceTicks } from "../../lib/chartAxis";
 import { IndustryNumbers, sizeReading, useIndustryNumbers } from "./IndustryNumbers";
 import { PulseView, RotationView } from "./IndustryNow";
 import { TabGroup } from "../../components/TabGroup";
@@ -53,11 +55,11 @@ export function WhereStands({ symbol, name }: { symbol: string; name: string }) 
 function WhereStandsLocked({ name }: { name: string }) {
   const short1 = shortCo(name);
   return (
-    <section className="block sp ws" aria-label={`${short1}'s industry`} data-testid="where-stands">
-      <SectionHead id="sector" no="Industry" icon="layers" tier="gold" sub={`Its industry against the others, ${short1}'s place inside it, and the industry in numbers.`} />
+    <section className="block sp ws" aria-label={`${own(short1)} industry`} data-testid="where-stands">
+      <SectionHead id="sector" no="Industry" icon="layers" tier="gold" sub={`Its industry against the others, ${own(short1)} place inside it, and the industry in numbers.`} />
       <OpenAccess.Provider value={false}>
         <Gate tier="gold" title="Sector Pulse and Sector Rotation" points={SECTOR_GOLD_POINTS}>
-          <div className="sp-sec ws-head" style={{ minHeight: LOCK_ROOM }}><p className="sp-note">Layout only. The industry's state, its place against the other industries, {short1}'s rank inside it and the industry in numbers appear here.</p></div>
+          <div className="sp-sec ws-head" style={{ minHeight: LOCK_ROOM }}><p className="sp-note">Layout only. The industry's state, its place against the other industries, {own(short1)} rank inside it and the industry in numbers appear here.</p></div>
         </Gate>
       </OpenAccess.Provider>
       <p className="sp-note ws-foot">{FOOT}</p>
@@ -81,8 +83,8 @@ function WhereStandsOpen({ symbol, name }: { symbol: string; name: string }) {
   const nums = useIndustryNumbers(symbol, g), size4 = sizeReading(nums.shares);
   const above9 = page?.breadth?.above_9 ?? g?.breadth?.above_9 ?? null;
   return (
-    <section className="block sp ws" aria-label={`${short1}'s industry`} data-testid="where-stands">
-      <SectionHead id="sector" no="Industry" icon="layers" tier="gold" sub={ind ? `${ind} against the other industries, ${short1}'s place inside it, and the industry in numbers.` : `Its industry against the others, ${short1}'s place inside it, and the industry in numbers.`} />
+    <section className="block sp ws" aria-label={`${own(short1)} industry`} data-testid="where-stands">
+      <SectionHead id="sector" no="Industry" icon="layers" tier="gold" sub={ind ? `${ind} against the other industries, ${own(short1)} place inside it, and the industry in numbers.` : `Its industry against the others, ${own(short1)} place inside it, and the industry in numbers.`} />
       {/* developer file 52 (founder, 27 Nov 2026, 5:22 pm: "improve section 14 top box"): the lead, then the four readings as one row of four, each opening
           its tab below ("Open ↓"); "3 things to know" sits in the box; the company's own chart is one line under it, pointing to 03 (it stood alone on a
           second row). The four tabs hold what was one long column. */}
@@ -176,19 +178,19 @@ export function IndustryList({ stocks, symbol, name, ind, max }: { stocks: Ranke
   const strip = useMemo(() => stripDots(stocks.map((x) => x.return_6m_pct), ((dense ? 9 : 13) / tw) * 100, 6), [stocks, tw, dense]);
   const lanes = Math.max(1, ...strip.dots.map((d) => (d ? d.lane + 1 : 1)));
   const shown = hot ?? (meI >= 0 ? meI : null), cur = shown != null ? stocks[shown] : null, curD = shown != null ? strip.dots[shown] : null;
-  const end = (k: number, word: string) => { const x = stocks[k]; return x && x.return_6m_pct != null && k !== meI ? <span>{word} {shortLabel(x)} <b className={x.return_6m_pct >= 0 ? "sp-good" : "sp-red"}>{sp(x.return_6m_pct)}</b></span> : <span />; };
+  const end = (k: number, word: string) => { const x = stocks[k]; return x && x.return_6m_pct != null && k !== meI ? <span>{word} {plainName(x)} <b className={x.return_6m_pct >= 0 ? "sp-good" : "sp-red"}>{sp(x.return_6m_pct)}</b></span> : <span />; };
   return (<div ref={box}>
-    <p className="sp-sub">One dot per counted {ind} stock; the solid line is 0%. Tap a dot for its name.</p>
-    <p className="ws-sum">{me ? <><b>{symbol} {ordinal(meI + 1)} of {n}</b> · {capFirst(sp(me.return_6m_pct))} </> : null}{med != null && <span>{me ? "· " : ""}<i className="ws6-medk" aria-hidden="true" />{me ? "Industry" : "industry"} median {sp(med)}</span>}</p>
-    <div className={"ws6" + (dense ? " dense" : "")} role="group" aria-label={`6-month returns of the ${n} counted ${ind} stocks, from ${sp(stocks[n - 1]?.return_6m_pct)} to ${sp(stocks[0]?.return_6m_pct)}${me ? `; ${name} ${sp(me.return_6m_pct)}, ${ordinal(meI + 1)}` : ""}`}>
+    <p className="sp-sub">One dot per counted stock in {ind}; the solid line is 0%. Tap a dot for its name.</p>
+    <p className="ws-sum">{me ? <><b>{name} is {ordinal(meI + 1)} of {n}</b> · {capFirst(sp(me.return_6m_pct))} </> : null}{med != null && <span>{me ? "· " : ""}<i className="ws6-medk" aria-hidden="true" />{me ? "Industry" : "industry"} median {sp(med)}</span>}</p>
+    <div className={"ws6" + (dense ? " dense" : "")} role="group" aria-label={`6-month returns of the ${n} counted stocks in ${ind}, from ${sp(stocks[n - 1]?.return_6m_pct)} to ${sp(stocks[0]?.return_6m_pct)}${me ? `; ${name} ${sp(me.return_6m_pct)}, ${ordinal(meI + 1)}` : ""}`}>
       <p className="ws6-lab" aria-live="polite">{cur && curD && <span className={hot != null && hot !== meI ? "hot" : ""} style={{ left: `${curD.pos}%`, transform: `translateX(${curD.pos < 30 ? "-6px" : curD.pos > 70 ? "calc(6px - 100%)" : "-50%"})` }}>
-        {cur.symbol === symbol ? symbol : shortLabel(cur)} <b>{sp(cur.return_6m_pct)}</b> <small>{ordinal((shown as number) + 1)} of {n}</small></span>}</p>
+        {cur.symbol === symbol ? name : plainName(cur)} <b>{sp(cur.return_6m_pct)}</b> <small>{ordinal((shown as number) + 1)} of {n}</small></span>}</p>
       <div className="ws6-track" ref={trackRef} style={{ height: 14 + lanes * (dense ? 9 : 12) }} onPointerLeave={(e) => { if (e.pointerType === "mouse") setHot(null); }}>
         <i className="ws6-zero" style={{ left: `${strip.at(0)}%` }} />
         {med != null && <i className="ws6-med" style={{ left: `${strip.at(med)}%` }} />}
         {strip.dots.map((d) => { if (!d) return null; const x = stocks[d.i], v = x.return_6m_pct as number;
           return <button key={x.symbol} type="button" className={"ws6-dot " + (v >= 0 ? "pos" : "neg") + (x.symbol === symbol ? " me" : "") + (hot === d.i ? " on" : "")} style={{ left: `${d.pos}%`, bottom: 7 + d.lane * (dense ? 9 : 12) }}
-            aria-label={`${d.i + 1}. ${shortLabel(x)} ${sp(v)}`} title={`${d.i + 1}. ${coTitle(x)} ${sp(v)}`}
+            aria-label={`${d.i + 1}. ${plainName(x)} ${sp(v)}`} title={`${d.i + 1}. ${plainName(x)} ${sp(v)}`}
             onPointerEnter={(e) => { if (e.pointerType === "mouse") setHot(d.i); }} onFocus={() => setHot(d.i)} onBlur={() => setHot(null)} onClick={() => setHot(d.i)} />; })}
       </div>
       <p className="ws6-ends">{end(n - 1, "Lowest")}{end(0, "Highest")}</p>
@@ -197,7 +199,7 @@ export function IndustryList({ stocks, symbol, name, ind, max }: { stocks: Ranke
       <ol className={"ws-bars" + (n > 15 ? " long" : "") + (all ? " all" : "")}>{items.map((it, j) => {
         if (it.kind === "gap") return <li key={"gap" + j} className="rk-gap" aria-hidden="true">{it.n} more</li>;
         const x = stocks[it.i], v = x.return_6m_pct ?? 0, mine = x.symbol === symbol;
-        return <li key={x.symbol} className={mine ? "me" : ""}><span className="ws-rk">{it.i + 1}</span><Link to={`/stocks/${x.symbol}`} title={coTitle(x)}>{shortLabel(x)}</Link><span className="ws-axis"><i className={v >= 0 ? "pos" : "neg"} style={{ width: `${(Math.abs(v) / max) * 50}%` }} /></span><b className={v >= 0 ? "sp-good" : "sp-red"}>{sp(x.return_6m_pct)}</b></li>;
+        return <li key={x.symbol} className={mine ? "me" : ""}><span className="ws-rk">{it.i + 1}</span><Link to={`/stocks/${x.symbol}`} title={coTitle(x)}>{plainName(x)}</Link><span className="ws-axis"><i className={v >= 0 ? "pos" : "neg"} style={{ width: `${(Math.abs(v) / max) * 50}%` }} /></span><b className={v >= 0 ? "sp-good" : "sp-red"}>{sp(x.return_6m_pct)}</b></li>;
       })}</ol>
       {n > 15 && <button type="button" className="ws-all" aria-expanded={all} onClick={toggle}>{all ? "Show fewer" : `Show all ${n}`}</button>}
     </details>
@@ -206,6 +208,8 @@ export function IndustryList({ stocks, symbol, name, ind, max }: { stocks: Ranke
 
 // ------------------------------------------------------------------------------------------------ the group leader (shown in 13 Peers)
 /** "What if you had owned the group leader?": ₹1 lakh in the company and in the group's leader a year ago (developer file 47: in 13 Peers, beside the ranking). */
+/** "₹3,836 Cr", and from a lakh crore "₹1.81 L Cr", as in the page header. */
+const capWords = (cr: number) => (cr >= 1e5 ? `₹${(cr / 1e5).toFixed(2)} L Cr` : `₹${Math.round(cr).toLocaleString("en-IN")} Cr`);
 export function LeaderWhatIf({ symbol, name, leader, leaderName, leaderCap, myCap }: { symbol: string; name: string; leader: string; leaderName: string; leaderCap: number | null; myCap: number | null }) {
   const a = useLeadershipHistory(symbol).data, b = useLeadershipHistory(leader).data;
   const sa = a?.series, sb = b?.series;
@@ -214,10 +218,10 @@ export function LeaderWhatIf({ symbol, name, leader, leaderName, leaderCap, myCa
   const pts = sa.dates.map((d, i) => [d, sa.stock[i], by.get(d) ?? null] as const).filter((x) => x[1] != null && x[2] != null).slice(-53);
   if (pts.length < 10) return <div className="sp-sec"><h3 className="ws-h3">What if you had owned the group leader?</h3><p className="sp-note">The two companies share too few weeks of prices for this.</p></div>;
   const m = pts.map(([, x]) => (x as number) / (pts[0][1] as number) * 100), l = pts.map(([, , x]) => (x as number) / (pts[0][2] as number) * 100);
-  const lo = Math.min(...m, ...l), hi = Math.max(...m, ...l), W = 420, H = 150, X = (i: number) => 30 + (i / (pts.length - 1)) * (W - 40), Y = (v: number) => 8 + (1 - (v - lo) / Math.max(1, hi - lo)) * (H - 24);
+  const nt = niceTicks(Math.min(...m, ...l), Math.max(...m, ...l), 4), lo = Math.min(nt[0], ...m, ...l), hi = Math.max(nt[nt.length - 1], ...m, ...l), W = 420, H = 150, X = (i: number) => 30 + (i / (pts.length - 1)) * (W - 40), Y = (v: number) => 8 + (1 - (v - lo) / Math.max(1, hi - lo)) * (H - 24);
   const line = (vs: number[]) => vs.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
   const lakh = (v: number) => "₹" + Math.round(v * 1000).toLocaleString("en-IN");
-  const ticks = [lo, (lo + hi) / 2, hi];
+  const ticks = nt.filter((t) => t >= lo && t <= hi);   // 25 Dec 2026: ticks outside the drawn range were printed over the line above the chart
   return (
     <div className="sp-sec">
       <h3 className="ws-h3">What if you had owned the group leader?<Tip text="Hindsight: it shows the past, not what will happen next." /></h3>
@@ -228,8 +232,8 @@ export function LeaderWhatIf({ symbol, name, leader, leaderName, leaderCap, myCa
         <path d={line(l)} className="ws-ll" fill="none" /><path d={line(m)} className="ws-ml" fill="none" />
       </svg>
       {/* developer file 47: green or red by whether the amount is above or below the ₹1 lakh it started at (it was red for this company and green for the leader whatever they did) */}
-      <div className="ws-wv"><span>₹1 lakh in {symbol}<b className={m[m.length - 1] >= 100 ? "sp-good" : "sp-red"}>{lakh(m[m.length - 1])}</b></span><span>₹1 lakh in {leader}<b className={l[l.length - 1] >= 100 ? "sp-good" : "sp-red"}>{lakh(l[l.length - 1])}</b></span></div>
-      {leaderCap != null && myCap != null && leaderCap * 5 < myCap && <Cards items={[{ kind: "watch", title: "Not a like-for-like swap", text: `${leaderName} is a ${size(leaderCap).toLowerCase()} company worth about ₹${Math.round(leaderCap).toLocaleString("en-IN")} Cr; ${name} is worth about ₹${Math.round(myCap).toLocaleString("en-IN")} Cr. Small companies can rise faster, and fall faster.` }]} />}
+      <div className="ws-wv"><span>₹1 lakh in {plainName({ symbol, name })}<b className={m[m.length - 1] >= 100 ? "sp-good" : "sp-red"}>{lakh(m[m.length - 1])}</b></span><span>₹1 lakh in {plainName({ symbol: leader, name: leaderName })}<b className={l[l.length - 1] >= 100 ? "sp-good" : "sp-red"}>{lakh(l[l.length - 1])}</b></span></div>
+      {leaderCap != null && myCap != null && leaderCap * 5 < myCap && <Cards items={[{ kind: "watch", title: "Not a like-for-like swap", text: `${plainName({ symbol: leader, name: leaderName })} is a ${size(leaderCap).toLowerCase()}-cap company worth about ${capWords(leaderCap)}; ${plainName({ symbol, name })} is about ${Math.round(myCap / leaderCap).toLocaleString("en-IN")} times its size. Small companies can rise faster, and fall faster.` }]} />}
     </div>
   );
 }

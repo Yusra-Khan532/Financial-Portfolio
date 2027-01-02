@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import raw from "../lib/__fixtures__/events-TDPOWERSYS-19nov.json";
 import type { Events } from "../lib/api";
 import type { PrismInput } from "../lib/scoreBands";
-import { CompanyFilings, NewsSection } from "./NewsSection";
+import { CompanyFilings } from "./NewsSection";
 import { TechRows } from "./Hero";
 import { IndustryList } from "./pack/WhereStands";
 
@@ -21,19 +21,6 @@ const months = (c: HTMLElement) => [...c.querySelectorAll(".nf-mo")].filter((m) 
 const css = (f: string) => readFileSync(join(__dirname, "..", "styles", f), "utf8");
 
 describe("18 News and filings (S1)", () => {
-  it("task #470: the report keeps the head and #announcements, with what is held and a button to the Company timeline of the same company", () => {
-    const { container: c } = render(<MemoryRouter><NewsSection e={EV} name="TD Power Systems Ltd" symbol="TDPOWERSYS" /></MemoryRouter>);
-    expect(c.querySelector("#news h2")!.textContent).toBe("Exchange filings and news");   // developer file 48: the heading says what it shows
-    expect(c.querySelector("#news .sh-desc")!.textContent).toBe("Now on the News & filings page, under Results, IPO & news.");   // task #709: the page moved to the News group of the menu; task #752: merged into News & filings
-    expect(c.querySelector("#announcements")).not.toBeNull();                 // old links still land on the card
-    expect(c.querySelector("#announcements h3")!.textContent).toBe("TD Power Systems: filings, news & sentiment");
-    // task #725 (change 57): the count line is a grey dot at the end of the section description
-    fireEvent.click(c.querySelector(".sh-desc .dn-dot")!);
-    expect(document.querySelector(".dn-pop")!.textContent).toContain("25 filings with NSE in the feed (1 routine), the newest on 16 Nov 2026.");
-    const go = screen.getByRole("link", { name: /^Open filings, news & sentiment/ });
-    expect(go.getAttribute("href")).toBe("/news?co=TDPOWERSYS&range=90");   // task #752: the company's filings on News & filings expect(go.className).toContain("ui-btn--primary");
-    expect(c.querySelector(".nf-r, .nf-f, #filing-scores")).toBeNull();      // the list, its chips and the Sentiment analysis are not on the report any more
-  });
   it("the simple words, 4 tiles that open their PDF in a new tab, the chips with counts and 6 rows first (CompanyFilings, on the Company timeline)", () => {
     const { container: c } = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter><CompanyFilings e={EV} name="TD Power Systems Ltd" /></MemoryRouter></QueryClientProvider>);
     expect(c.querySelector(".plain")!.textContent).toContain("TD Power Systems has made 24 filings with NSE since 11 Aug 2026, the latest on 16 Nov.");
@@ -78,7 +65,7 @@ describe("the header's technical rows (A)", () => {
     const a = [...c.querySelectorAll("a.hxt")];
     expect(a.map((x) => [x.textContent, x.className, x.getAttribute("href")])).toEqual([["−11Short term◆Sideways", "hxt mid", "#prism"], ["−2Long term◆Sideways", "hxt mid", "#prism"]]);
     expect(a[0].getAttribute("aria-label")).toBe("Technical short term −11, Sideways");
-    expect(a[1].getAttribute("title")).toBe("Technical long term, 6–18 months. Shown separately; not part of the FinLit Prism score.");
+    expect(a[1].getAttribute("title")).toBe("Technical long term, 6–18 months. Shown separately; not part of Prism Fundamental.");
   });
   it("an uptrend is green and a downtrend red; a plan without FinLit Prism shows no technical rows", () => {
     const { container: c } = render(<TechRows effPlan="gold" seesAll={false} prismIn={rep(22, "UPTREND", -40, "DOWNTREND")} />);
@@ -94,7 +81,7 @@ describe("14 Inside its industry (B2)", () => {
     const { container: c } = render(<MemoryRouter><IndustryList stocks={stocks} symbol="TDPOWERSYS" name="TD Power Systems" ind="Electrical Equipment" max={75} /></MemoryRouter>);
     const ranks = () => [...c.querySelectorAll(".ws-bars li")].map((li) => li.classList.contains("rk-gap") ? li.textContent : li.querySelector(".ws-rk")!.textContent);
     expect(ranks()).toEqual(["1", "2", "3", "4", "5", "10 more", "16", "17", "18", "19", "20", "25 more", "46", "47", "48", "49", "50"]);
-    expect(c.querySelector(".ws-sum")!.textContent).toBe("TDPOWERSYS 18th of 50 · +7.5% · Industry median −11.3%");
+    expect(c.querySelector(".ws-sum")!.textContent).toBe("TD Power Systems is 18th of 50 · +7.5% · Industry median −11.3%");
     fireEvent.click(screen.getByText("Show all 50"));
     expect(c.querySelectorAll(".ws-bars li:not(.rk-gap)").length).toBe(50); expect(c.querySelector(".ws-bars")!.className).toContain("all");
     fireEvent.click(screen.getByText("Show fewer")); expect(c.querySelectorAll(".ws-bars li").length).toBe(17);

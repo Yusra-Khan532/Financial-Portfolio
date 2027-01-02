@@ -11,9 +11,11 @@ describe("page FAQ panel alignment", () => {
     expect(wrap).toMatch(/max-width: 1260px/);
     expect(css).toMatch(/\.pfq-in \{[^}]*width: min\(1220px, calc\(100% - 40px\)\)[^}]*margin: 0 auto/);
   });
-  it("starts after the side menu exactly as the page does (task #499: 112px, the 92px menu plus its 20px margin; 320px with All pages open; none with the top bar), and not at all on a phone", () => {
-    expect(css).toMatch(/main:has\(\.shell\.is-side\) > \.pfq \{ padding-left: 112px/);
-    expect(css).toMatch(/main:has\(\.nv-side\.is-all\) > \.pfq \{ padding-left: 320px/);
+  it("starts after the side menu exactly as the page does (26 Dec 2026: page, disclaimer and questions stand in the same column of main, styles/nav43.css), and not at all on a phone", () => {
+    const nav = readFileSync(join(__dirname, "nav43.css"), "utf8");
+    expect(css).not.toMatch(/\.pfq \{ padding-left: (112|320)px/);   // no second copy of the menu's width
+    expect(nav).toMatch(/main:has\(> \.shell\.is-side\) > \* \{ grid-column: 2;/);
+    expect(nav).toMatch(/main:has\(> \.shell\.is-side\) > :is\(\.pgd593, \.pfq\) \{ width: 100%; max-width: none; margin-left: 0; margin-right: 0; \}/);
     expect(css).toMatch(/max-width: 860px\) \{ main:has\(\.shell\) > \.pfq \{ padding-left: 0 !important/);
   });
   it("uses the phone gutter of .wrap (14px) up to 760px", () => {

@@ -1,7 +1,7 @@
 /* FinLit Design System v1.3 — Phase 1 semantic foundation.
    Chart tokens are retained as candidates until chart-specific approval. */
 :root {
-  color-scheme: light;
+  color-scheme: light only;
   --brand-navy: #0B192C; --brand-navy-deep: #172E48; --brand-gold: #C6A76A; --brand-ivory: #F5F3ED;
   --bg-page: #F5F3ED; --bg-surface: #FFFFFF; --bg-subtle: #ECEFF3; --bg-elevated: #FFFFFF; --bg-selected: #E3ECFB; --overlay: rgba(11, 25, 44, 0.48);
   --text-primary: #0B192C; --text-body: #334155; --text-secondary: #475569; --text-muted: #5B6779; --text-disabled: #8A94A3; --text-link: #1D4ED8;

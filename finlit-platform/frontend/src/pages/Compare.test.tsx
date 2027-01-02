@@ -29,7 +29,7 @@ describe("Compare: one score per plan (tasks #13, #100)", () => {
     expect(container.textContent).toContain("The FinLit Prism parts");
     expect(container.textContent).not.toContain("The five FinLit pillars");
   });
-  it("a company with no stored Prism rating says so instead of a number", () => {
+  it("a company with no stored Prism Fundamental rating says so instead of a number", () => {
     st.plan = "gold"; const { container } = view();
     const cards = [...container.querySelectorAll(".cc-prism")].map((c) => c.textContent);
     expect(cards[0]).toContain("71"); expect(cards[1]).toContain("Not rated yet");
@@ -76,13 +76,13 @@ describe("Compare: Prism's two technical readings (task #123)", () => {
     const { container } = view();
     const card = container.querySelector(".cmp-pil") as HTMLElement;
     expect(card.textContent).toContain("Price trend");
-    expect(card.textContent).toContain("Not part of the Prism score");
+    expect(card.textContent).toContain("Not part of the Prism Fundamental score");
     const rows = [...card.querySelectorAll(".cmp-trend")].map((r) => r.textContent);
     expect(rows).toHaveLength(2);
     expect(rows[0]).toContain("Short term trend"); expect(rows[0]).toContain("+34"); expect(rows[0]).toContain("—");
     expect(rows[1]).toContain("Long term trend"); expect(rows[1]).toContain("−12");   // task #660 K: the minus sign expect(rows[1]).toContain("+8");
     const axes = [...card.querySelectorAll("svg text")].map((t) => t.textContent);
-    expect(axes).toEqual(expect.arrayContaining(["Short term", "Long term", "Valuation", "Quality", "Risk"]));
+    expect(axes).toEqual(expect.arrayContaining(["Short term", "Long term", "Valuation", "Quality", "Safety index"]));
   });
   it("task #165: each company card shows all three scores: Prism (fundamental) and the two technical readings, with a dash and its reason when one is missing", () => {
     st.plan = "gold";
@@ -119,7 +119,7 @@ describe("task #660 T (17-i1, 17-i2, 17-i3): the shared (i) on Compare", () => {
     const names = [...container.querySelectorAll("button.info")].map((b) => b.getAttribute("aria-label"));
     expect(names[0]).toBe("What is a comparison area?");                     // the tab bar: one (i) listing each tab (17-i2)
     for (const m of ["Market cap", "P/E", "ROE", "Debt/Equity"]) expect(names.filter((n) => n === `What is ${m}?`), m).toHaveLength(2);   // each company card (17-i1)
-    for (const p of ["Growth & Profitability", "Valuation", "Quality", "Risk", "Short term trend", "Long term trend"]) expect(names, p).toContain(`What is ${p}?`);   // 17-i3
+    for (const p of ["Growth & Profitability", "Valuation", "Quality", "Safety index", "Short term trend", "Long term trend"]) expect(names, p).toContain(`What is ${p}?`);   // 17-i3
     expect(container.querySelectorAll(".pil-l button.info").length).toBeGreaterThanOrEqual(6);
   });
   it("the (i) opens the popover with the text, here the tab list (the provider shows it)", async () => {

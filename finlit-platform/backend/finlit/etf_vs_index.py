@@ -873,6 +873,7 @@ async def compare(request: Request, index: str = Query(..., pattern="^[a-z0-9]{3
 
 # ====================================================================================== one ETF page: how closely it follows its index (task #134)
 FOR_TTL = 1800
+FOR_LAST = 36 * 3600   # task #660 (S2): the last answer is served at once while a new one is worked out (the first of the day took 5.7 s)
 NOT_TOLD = "The index this ETF follows could not be told from its stated benchmark or its name, so it is not compared with others."
 NOT_CARRIED = ("Its stated benchmark is the %s. We do not carry that index's daily levels, so how closely the ETF follows it is not worked out here, "
                "and it is not compared with others.")
@@ -969,4 +970,4 @@ async def for_etf(request: Request, symbol: str) -> Response:
     sym = symbol.strip().upper()
     if not etf.SYMBOL_RE.match(sym):
         raise fail(400, "bad_request", "Unknown ETF symbol.")
-    return await mf_compare._cached(request, "evi-for", sym, lambda: for_payload(request, sym), FOR_TTL)
+    return await mf_compare._cached(request, "evi-for", sym, lambda: for_payload(request, sym), FOR_TTL, FOR_LAST)

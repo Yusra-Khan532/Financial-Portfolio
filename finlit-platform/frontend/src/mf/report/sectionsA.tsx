@@ -1,16 +1,16 @@
 // Task #546: sections 01 to 05 of the mutual fund report: Mutual Fund Score, What changed, Returns, Risk, Cost and exit load.
 // The score and its history are Gold's: below Gold the section shows the Gold lock and what the plan adds, never an estimate. Every figure carries its
 // source and date; a blank says why. Describe, never advise.
+import { PlanLock } from "../../components/PlanLock";
 import { useState } from "react";
 import { Link } from "react-router";
-import { useUI } from "../../lib/ui";
 import { dateIN, nf } from "../../lib/format";
 import { MF_METHOD_URL, PART_HIGH, SCORE_BANDS, type ScoreMetric } from "../../lib/mfScore";
 import { fundShort, ordinal, parseExitLoad, pctS, pctU, ptsS, ROM_LEVELS, stepText, toneOf } from "../../lib/mfReport";
 import { AreaChart, Swatch, WeeklyChart, type Series } from "./charts";
 import { fact, type Report } from "./data";
 import { figures } from "./FundReport";
-import { BAND_COLOR, Dd, Fig, HBar, Lead, LockIcon, Ring, Seg, labelBadge, labelCls, tip } from "./ui";
+import { BAND_COLOR, Dd, Fig, HBar, Lead, Ring, Seg, labelBadge, labelCls, tip } from "./ui";
 import { fundBadgeParts } from "../../components/ScoreBadge";
 import { Info } from "../../components/Info";
 import { MF_TIP } from "../../lib/mfTips";
@@ -60,19 +60,11 @@ export function peekCost(r: Report) {
 // ------------------------------------------------------------------------------------------------ 01 Mutual Fund Score
 
 function Locked({ what }: { what: "score" | "history" }) {
-  const { upgrade } = useUI();
   return (
-    <div className="msr-locked">
-      <div className="msr-ringbox"><Ring score={null} label={null} size={176} stroke={13} color="var(--msr-mint)" /><span className="msr-lock"><LockIcon />Gold</span></div>
-      <div>
-        <p className="msr-lead" style={{ marginBottom: 8 }}>{what === "score" ? "The Mutual Fund Score is part of the Gold plan." : "The weekly history of the score is part of the Gold plan."}
-          <span>It is never estimated: below Gold no score, part or rank is shown here.</span></p>
-        <ul>{(what === "score"
-          ? ["A 0 to 100 health score in four parts: Performance, Risk, Cost and Quality", "Rank among funds of the same category and plan, and the category median", "What lifts it and what to watch, in plain words"]
-          : ["The total score week by week, with the four parts", "How the label and the rank moved", "The week-by-week numbers"]).map((x) => <li key={x}>{x}</li>)}</ul>
-        <button type="button" className="msr-btn primary" onClick={() => upgrade("gold", "The Mutual Fund Score is part of Gold.")}>Unlock with Gold</button>
-        <span className="msr-tiny" style={{ marginLeft: 12 }}><Link to="/plans">Compare plans</Link></span>
-      </div>
+    <div className="pl-one">
+      <PlanLock tier="gold" level={3} title={what === "score" ? "Mutual Fund Score" : "Weekly history of the score"} why="The Mutual Fund Score is part of Gold." points={what === "score"
+        ? ["A 0 to 100 health score in four parts: Performance, Risk, Cost and Quality", "Rank among funds of the same category and plan, and the category median", "What lifts it and what to watch, in plain words"]
+        : ["The total score week by week, with the four parts", "How the label and the rank moved", "The week-by-week numbers"]}>It is never estimated: below Gold no score, part or rank is shown here.</PlanLock>
     </div>
   );
 }

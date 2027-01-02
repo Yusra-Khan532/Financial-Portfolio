@@ -54,7 +54,7 @@ CATALOG: List[Metric] = [
     M("book_value_ps", "Book value per share", "size", "Rs", "higher", "silver", "Owners' money in the business, per share.", 2),
     M("eps", "Earnings per share", "size", "Rs", "higher", "silver", "Profit that belongs to each share, latest year.", 2),
     # ---- Returns
-    M("ret_1d", "1-day change", "returns", "%", "higher", _B, "How the price moved today.", 1),
+    M("ret_1d", "1-day change", "returns", "%", "higher", _B, "How the price moved today.", 2),
     M("ret_1m", "1-month return", "returns", "%", "higher", _B, "Price change over the last month.", 1),
     M("ret_3m", "3-month return", "returns", "%", "higher", "silver", "Price change over three months.", 1),
     M("ret_6m", "6-month return", "returns", "%", "higher", "silver", "Price change over six months.", 1),
@@ -281,11 +281,11 @@ CATALOG: List[Metric] = [
     M("strengths_count", "Strengths found", "model", "n", "higher", "silver", "How many strengths the company report lists for the company.", 0),
     M("watchouts_count", "Watch-outs found", "model", "n", "lower", "silver", "How many watch-outs the company report lists for the company.", 0),
     # ---- FinLit Prism (Gold): the stored rating of each company, 0 to 100 (the two views -100 to +100); a company not rated yet has no figure
-    M("prism_final", "Fundamental Prism score", "prism", "pts", "higher", "gold", "FinLit Prism's rating of the company, 0 to 100. Higher is better.", 0),
+    M("prism_final", "Prism Fundamental", "prism", "pts", "higher", "gold", "FinLit Prism's score of the company, 0 to 100. Higher is better.", 0),
     M("prism_fundamental", "Prism Growth & Profitability", "prism", "pts", "higher", "gold", "Prism's Growth & Profitability part, 0 to 100: how steadily sales and profit grow.", 0),
     M("prism_valuation", "Prism Valuation", "prism", "pts", "higher", "gold", "Prism's Valuation part, 0 to 100: a higher score is a more modest price for what the company earns.", 0),
     M("prism_quality", "Prism Quality", "prism", "pts", "higher", "gold", "Prism's Quality part, 0 to 100: borrowing, interest cover, returns and cash behind profit.", 0),
-    M("prism_risk", "Prism Risk", "prism", "pts", "higher", "gold", "Prism's Risk part, 0 to 100: a higher score means lower risk (price swings, falls, pledged shares).", 0),
+    M("prism_risk", "Safety index", "prism", "pts", "higher", "gold", "Prism's Safety index, 0 to 100: a higher score means lower risk (falls in the price, trading activity, pledged shares and more).", 0),
     M("prism_st_score", "Short-term technical", "prism", "pts", "higher", "gold", "Prism's short-term price trend, -100 to +100 (weeks). It describes past prices only.", 0),
     M("prism_lt_score", "Long-term technical", "prism", "pts", "higher", "gold", "Prism's long-term price trend, -100 to +100 (months). It describes past prices only.", 0),
 ]

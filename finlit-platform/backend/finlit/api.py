@@ -17,13 +17,14 @@ from pathlib import Path
 import asyncio
 from datetime import datetime
 from contextlib import asynccontextmanager
-from typing import Optional
+from typing import List, Optional
 
 from . import jsonx
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
@@ -226,7 +227,20 @@ def install_error_handlers(app: FastAPI) -> None:
 UNIVERSE_FRESH_S = 180      # the screener list is rebuilt when a request finds it older than this (in the background: see `universe`)
 UNIVERSE_KEEP_S = 1800      # an unused copy goes after half an hour: the next visitor then waits for a build
 UNIVERSE_LOCK_S = 120       # one background rebuild per access level at a time
+# Task #929 (1 Jan 2027, evening): a Gold member's list answered 503 three times out of three after 10 to 12 s. That level's copy is asked for only by
+# members, so it was gone after a quiet half-hour; the build then ran against the website's own 10 s limit for one read, was cut off on a busy server,
+# kept nothing, and every next ask began again. Now nobody waits long, and a build that was started is finished and kept:
+UNIVERSE_QUERY_S = 60       # the build's two long reads may take this long: one build a level runs at a time and no visitor is held by it
+UNIVERSE_WAIT_S = 15        # a visitor with no copy at all to show waits this long for the build, then is told the site is busy
+UNIVERSE_WAIT_LAST_S = 4    # ... and this long when the last copy is there to be shown instead
+UNIVERSE_LAST_S = 12 * 3600 # the last copy of each level (the compressed bytes only, about 0.7 MB), shown while a new one is being built
+UNIVERSE_ROWS_MAX = 2500    # companies in one ask of /api/screener/rows
 UNIVERSE_GZIP_LEVEL = 6     # compressed once per build (the GZip middleware uses 5 per answer)
+
+
+class UniverseRowsIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    symbols: List[str] = Field(min_length=1, max_length=UNIVERSE_ROWS_MAX)
 
 
 def accepts_gzip(header: Optional[str]) -> bool:
@@ -270,7 +284,7 @@ def _universe_prism(cards: list, coverage: list, listed: int, level: str) -> tup
     return stored, cover
 
 
-def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed) -> tuple:
+def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed, zipped=True) -> tuple:
     """The screener list's rows shaped for one access level, as JSON bytes, their ETag and the gzip copy (runs in a worker thread: build_universe)."""
     from .looplag import off_loop
     off_loop("screener universe body")
@@ -301,7 +315,7 @@ def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, leve
     etag = '"' + hashlib.sha1(body).hexdigest()[:20] + '"'  # nosec B324 - cache validator, not security
     # 11 Dec 2026 (the status page's "Stock screener data" check): the list is about 5 MB of JSON, and every answer used to be compressed again by the
     # GZip middleware (0.3 to 3 s of CPU on the small server, more while the jobs ran). It is now compressed once here, in a thread, and served as is.
-    gz = gzip.compress(body, UNIVERSE_GZIP_LEVEL)
+    gz = gzip.compress(body, UNIVERSE_GZIP_LEVEL) if zipped else None
     return body, etag, gz
 
 
@@ -317,6 +331,8 @@ async def single_flight(flights: dict, key: str, start):
         def release(f, key=key):
             if flights.get(key) is f:
                 flights.pop(key, None)
+            if not f.cancelled() and f.exception() is not None:      # its callers may all have stopped waiting (task #929): said here, once
+                log.warning("the shared build %s failed: %s", key, type(f.exception()).__name__)
         flight.add_done_callback(release)
     return await asyncio.shield(flight)
 
@@ -335,8 +351,25 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return await single_flight(universe_flights, level, lambda: _build_universe(level))   # the finished build is not kept (22 Dec 2026)
 
     async def _build_universe(level: str):
-        rows = await app.state.store.screener_rows()
-        light = await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
+        body, etag, gz, prism_read = await _universe_made(level)
+        try:
+            # task #621 (rework): a copy built while the Prism ratings could not be read counts as stale at once, so the next request rebuilds it
+            built = f"{time.time():.0f}" if prism_read else "0"
+            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "gz": gz, "etag": etag, "built": built})
+            await app.state.store.redis.expire(f"universe:{level}", UNIVERSE_KEEP_S)
+            if prism_read:
+                await app.state.store.redis.hset(f"universe:{level}:last", mapping={"gz": gz, "etag": etag})
+                await app.state.store.redis.expire(f"universe:{level}:last", UNIVERSE_LAST_S)
+        except Exception:
+            pass
+        return body, etag
+
+    async def _universe_made(level: str, only: Optional[list] = None) -> tuple:
+        """(JSON bytes, ETag, gzip copy, whether the Prism ratings were read) for one access level: every company, or `only` these symbols. Both go through
+        the same rows, the same shaping and the same plan rules (redact_universe), so a company reads the same in either."""
+        wait = UNIVERSE_QUERY_S if only is None else None
+        rows = await app.state.store.screener_rows(symbols=only, timeout=wait)
+        light = await app.state.store.light_rows(only, timeout=wait)      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
         # 11 Dec 2026 (website-wide stalls): the list's Python work (about 5,800 rows shaped, the 5 MB of JSON written and compressed) runs in a
         # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
         isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN; task #789: one row per ISIN
@@ -350,7 +383,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         showcase = set(settings.showcase_symbols)
         prism_read = True
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
-            cards = await app.state.store.prism_cards(None if level == "gold" else sorted(showcase))
+            cards = await app.state.store.prism_cards(only if level == "gold" else sorted(showcase))
             coverage = await app.state.store.prism_coverage()
             stored, cover = await asyncio.to_thread(_universe_prism, cards, coverage, listed, level)
         except Exception:
@@ -379,14 +412,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 cls = {x["symbol"]: (x["macro_sector"], x["sector"], x["industry"]) for x in await conn.fetch("SELECT symbol, macro_sector, sector, industry FROM company_classification")}
         except Exception:
             logging.getLogger("finlit.api").exception("screener universe: NSE classification not read")
-        body, etag, gz = await asyncio.to_thread(_universe_body, rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed)
-        try:
-            # task #621 (rework): a copy built while the Prism ratings could not be read counts as stale at once, so the next request rebuilds it
-            await app.state.store.redis.hset(f"universe:{level}", mapping={"body": body, "gz": gz, "etag": etag, "built": f"{time.time():.0f}" if prism_read else "0"})
-            await app.state.store.redis.expire(f"universe:{level}", UNIVERSE_KEEP_S)
-        except Exception:
-            pass
-        return body, etag
+        if only is not None:      # counts of the whole list would be wrong for a part of it: they are left out
+            cover = listed = None
+        body, etag, gz = await asyncio.to_thread(_universe_body, rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed, only is None)
+        return body, etag, gz, prism_read
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -410,7 +439,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             """Search list and screener list are built once at start, so the first visitor does not wait for them. Not repeated on a timer: that would keep the free database awake all day."""
             try:
                 await app.state.store.search_index()
-                for level in ("basic", "silver"):
+                for level in ("basic", "silver", "gold"):     # gold: task #929, a member was always the one who waited for it
                     await build_universe(level)
                 from .screener.data import get_table
                 await get_table(app.state.store)
@@ -762,6 +791,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_cb.router)   # /api/stocks/{symbol}/brief: before the generic section route too
     app.include_router(_cb.admin)   # /api/admin/company-brief/*
     from . import milestones as _ms
+    app.include_router(__import__("finlit.report_documents", fromlist=["router"]).router)   # /api/stocks/{symbol}/documents: annual reports and older calls (25 Dec 2026)
     app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
     app.include_router(_ms.admin)   # /api/admin/milestones/*
     from . import whatsapp as _wa
@@ -1287,6 +1317,38 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         app.state.universe_builds.add(task)          # kept until done, so the task is not collected half-way
         task.add_done_callback(app.state.universe_builds.discard)
 
+    async def universe_level(request: Request) -> str:
+        ctx = await current(request)
+        return "gold" if has(ctx.plan, "gold") or sees_all(ctx) else "silver" if has(ctx.plan, "silver") else "basic"     # FinLit Prism is a Gold feature
+
+    async def universe_waited(level: str, zipped: bool) -> tuple:
+        """(bytes, ETag, whether they are compressed) when no copy is kept: the build, or after a short wait the last copy while the build goes on and is
+        kept for the next ask. With neither, the error goes to the visitor as "busy", and the build still goes on (single_flight shields it)."""
+        try:
+            gz, etag = await app.state.store.redis.hmget(f"universe:{level}:last", ["gz", "etag"])
+        except Exception:
+            gz = etag = None
+        last = gz is not None and etag is not None
+        try:
+            body, etag_now = await asyncio.wait_for(build_universe(level), UNIVERSE_WAIT_LAST_S if last else UNIVERSE_WAIT_S)
+            return body, etag_now, False
+        except Exception as exc:
+            if not last:
+                raise
+            log.warning("screener universe (%s): no new copy in time (%s), the last one is shown", level, type(exc).__name__)
+            return (gz if zipped else await asyncio.to_thread(gzip.decompress, gz)), etag.decode(), zipped
+
+    @app.post("/api/screener/rows")
+    async def universe_rows(request: Request, body: UniverseRowsIn):
+        """The same rows as /api/screener/universe, for the companies named (task #929): a page that shows a hundred shares no longer waits for the 5 MB
+        list of them all. Open on every plan like the list, with the same plan rules. The names are in the body, never in an address or an access log,
+        and the answer is kept by nobody. `prism` and `listed`, which count the whole list, are null."""
+        symbols = list(dict.fromkeys(s.strip().upper() for s in body.symbols if s.strip()))
+        if any(not auth_routes.SYMBOL.match(s) for s in symbols):
+            raise HTTPException(400, {"status": "invalid_symbol", "detail": "That is not a stock symbol."})
+        made, _etag, _gz, _read = await _universe_made(await universe_level(request), symbols)
+        return Response(made, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie"})
+
     @app.get("/api/screener/universe")
     async def universe(request: Request):
         """Every scored company in one response; the website filters and compares in the browser.
@@ -1294,10 +1356,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         Task #542 (item 1): the copy is fresh for UNIVERSE_FRESH_S; an older one is served at once and rebuilt after the answer (stale while
         revalidate). It used to expire after 3 minutes, so a visitor (and the status page's check, every 5 minutes) usually found no copy and waited
         6 to 9 seconds for a full build: the "Stock screener data" check (8 s) failed about a third of the time. Only a missing copy is built while
-        the visitor waits."""
+        the visitor waits, and then not for long (task #929, universe_waited)."""
         started = time.perf_counter()
-        ctx = await current(request)
-        level = "gold" if has(ctx.plan, "gold") or sees_all(ctx) else "silver" if has(ctx.plan, "silver") else "basic"     # FinLit Prism is a Gold feature
+        level = await universe_level(request)
         redis = app.state.store.redis
         zipped = accepts_gzip(request.headers.get("accept-encoding"))
         try:   # the compressed copy for a browser (and the status check) that takes gzip: about 0.7 MB instead of 5 MB from Redis, no compression here
@@ -1307,8 +1368,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         except Exception:
             hit = [None, None, None]
         if hit[0] is None or hit[1] is None:
-            body, etag = await build_universe(level)
-            zipped = False
+            body, etag, zipped = await universe_waited(level, zipped)
         else:
             body, etag = hit[0], hit[1].decode()
             if universe_stale(hit[2]):

@@ -32,9 +32,9 @@ export function arcSegments(rating: Pick<PrismRating, "status" | "parts">, gap =
 
 export type FactorFilter = "all" | "strengths" | "concerns" | "estimated";
 export type FactorSort = "model" | "high" | "low";
-export const FILTER_WORD: Record<FactorFilter, string> = { all: "All factors", strengths: "Strengths", concerns: "Concerns", estimated: "Estimated or missing" };
+export const FILTER_WORD: Record<FactorFilter, string> = { all: "All listed", strengths: "Strengths", concerns: "Concerns", estimated: "Estimated or missing" };
 /** The word for a factor's input state, as the model defines it (A actual, Z loss rule, S substituted, F estimated, L not supplied, N not applicable). */
-export const BADGE_WORD: Record<PrismMetric["status"], string> = { A: "Actual", Z: "Actual, loss rule", S: "Substituted", F: "Estimated", N: "Not applicable", L: "Not available" };
+export const BADGE_WORD: Record<PrismMetric["status"], string> = { A: "Actual", Z: "Actual, a loss", S: "Substituted", F: "Estimated", N: "Not applicable", L: "Not available" };
 type FactorRow = Pick<PrismMetric, "status" | "reading" | "points">;
 export function matchesFilter(row: FactorRow, f: FactorFilter): boolean {
   if (f === "all") return true;
@@ -105,7 +105,8 @@ export function yoy(series: Series, stepMonths = 12): (number | null)[] {
 }
 /** a / b in %, null when either is missing or b is not positive. Used for margins and returns on the reported numbers. */
 export const ratioPct = (a: number | null | undefined, b: number | null | undefined): number | null => (a == null || b == null || b <= 0 ? null : (a / b) * 100);
-export const periodLabel = (p: string) => { const i = p.match(/^(\d{4})-(\d{2})$/); return i ? `${MONTHS[Number(i[2]) - 1]} ${i[1].slice(2)}` : p; };
+// 25 Dec 2026: a financial year reads FY21, as on the company report
+export const periodLabel = (p: string) => { if (/^\d{4}$/.test(p)) return `FY${p.slice(2)}`; const i = p.match(/^(\d{4})-(\d{2})$/); return i ? `${MONTHS[Number(i[2]) - 1]} ${i[1].slice(2)}` : p; };
 
 export type PeerRow = { key: "pe" | "pb" | "ev_ebitda"; label: string; company: number | null; benchmark: number | null; own: number | null; detail?: BenchmarkDetail };
 /** Valuation multiples against the benchmark, from the report's latest ratios and its benchmark block. */

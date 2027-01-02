@@ -31,7 +31,7 @@ type Withheld = { pf?: boolean; noBreadth?: boolean; live?: boolean; prismNotRea
 function draw(page: PageKey, search: string, o: Withheld = {}) {
   const { model, who } = (o.live ? liveLikeModel() : previewModel()) as { model: SectorPagesData; who: Record<string, [string, number, string]> };
   if (o.seven) for (const rows of Object.values(model.D2.top) as unknown[][][]) rows.splice(7);   // every sector lists 7 stocks: one more than the 6 shown
-  if (o.prismNotRead) {   // the server could not read the Prism scores (send-back of 18 Dec 2026, point 2): every score null and META.notRead names it
+  if (o.prismNotRead) {   // the server could not read the Prism Fundamental scores (send-back of 18 Dec 2026, point 2): every score null and META.notRead names it
     for (const rows of Object.values(model.D2.top) as unknown[][][]) for (const r of rows) r[5] = null;
     model.META.notRead = ["prism"];
   }
@@ -145,7 +145,7 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %
       for (const r of rows) expect(r.textContent).toContain("Micro cap");
     }
   });
-  it("H-2: when the server could not read the Prism scores, a company says 'Prism not loaded', not 'Not rated'", () => {
+  it("H-2: when the server could not read the Prism Fundamental scores, a company says 'Prism not loaded', not 'Not rated'", () => {
     const { root } = draw(page, "?show=sectors&sec=all", { pf: true, prismNotRead: true });
     const sec = root.querySelector<HTMLElement>(SECTOR_TOP(page))!;
     expect(sec.textContent).toContain("Prism not loaded");
@@ -178,5 +178,16 @@ describe.each([["pulse"], ["rot"]] as [PageKey][])("send-back of 18 Dec on the %
     const sec = root.querySelector<HTMLElement>(SECTOR_TOP(page))!;
     expect(sec.querySelectorAll(".t-p5 tbody tr").length).toBe(7);
     expect(sec.textContent).not.toContain("Show all 7");
+  });
+});
+
+describe("task #660 (G4): Sector Pulse's title card", () => {
+  it("counts the sectors in each of the three states, and Sector Rotation has no such figures", () => {
+    const { model } = liveLikeModel() as { model: SectorPagesData }, st = (model.D1.sectors.rows as unknown[][]).map((r) => r[3] as string);
+    const n = (...k: string[]) => `${st.filter((x) => k.includes(x)).length} of ${st.length}`;
+    const { root } = draw("pulse", "", { live: true });
+    expect([...root.querySelectorAll(".sp-hf660 dt")].map((e) => e.textContent)).toEqual(["Rising together", "Bouncing back", "Below trend"]);
+    expect([...root.querySelectorAll(".sp-hf660 dd")].map((e) => e.textContent)).toEqual([n("R"), n("U", "D"), n("B")]);
+    expect(draw("rot", "", { live: true }).root.querySelector(".sp-hf660")).toBeNull();
   });
 });

@@ -105,9 +105,9 @@ describe("09-k1 … 09-k25, 09-s2: each screen's key column shows its own figure
     expect([spec("strongsafe").key, spec("fairvalue").key, spec("weakvalue").key, spec("value-with-quality").key, spec("higher-risk-list").key])
       .toEqual(["prism_risk", "prism_fundamental", "prism_valuation", "prism_valuation", "prism_risk"]);
     expect(shown(spec("fairvalue").value(R({ prism_fundamental: 72.4, prism_valuation: 58 })))).toBe("72 · 58");
-    expect(spec("value-with-quality").line2(R({ prism_quality: 66, prism_risk: 71 }))).toBe("Quality 66 · Risk 71");
-    expect(riskWhy(R({ prism_risk: 31, prism_final: 50, pct_from_high: 44, prism_lt_score: -60 }))).toBe("Low Risk score · 44% below its high, long-term downtrend");
-    expect(spec("higher-risk-list").line2(R({ risk_why: "Low Prism score" }))).toBe("Low Prism score");
+    expect(spec("value-with-quality").line2(R({ prism_quality: 66, prism_risk: 71 }))).toBe("Quality 66 · Safety index 71");
+    expect(riskWhy(R({ prism_risk: 31, prism_final: 50, pct_from_high: 44, prism_lt_score: -60 }))).toBe("Low Safety index · 44% below its high, long-term downtrend");
+    expect(spec("higher-risk-list").line2(R({ risk_why: "Low Prism Fundamental score" }))).toBe("Low Prism Fundamental score");
   });
   it("New RS high before price: the strength line's high and its strength rank, not 'Below high' (09-k17)", () => {
     const s = spec("pattern-rs_before_price", [{ key: "pf2", label: "Below high", format: "pctu", align: "right", band: "This screen" }]);
@@ -144,7 +144,7 @@ describe("09-i1, 09-i2, 09-i3: the i notes of the Prism parts, the two views and
       expect(COL_TIP[k].length, k).toBeLessThanOrEqual(300);
       expect(COL_TIP[k], k).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);
     }
-    expect(PILLAR_TIP.prism_risk).toMatch(/higher Risk score means lower risk/);
+    expect(PILLAR_TIP.prism_risk).toMatch(/higher Safety index means lower risk/);
     expect(ST_TIP).toMatch(/5 to 20 sessions/); expect(LT_TIP).toMatch(/6 to 18 months/);
     expect(INFO.sr_peer).toMatch(/last 12 months/); expect(INFO.sr_peer).toMatch(/past/);
   });

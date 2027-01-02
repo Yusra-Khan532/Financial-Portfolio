@@ -20,24 +20,31 @@ import { useDocTitle } from "../lib/title";
 import { PremiumHead } from "./Premium";
 import { LogoLoader } from "../components/LogoLoader";
 import { buttonClass } from "../components/ui";
-import example from "../lib/__fixtures__/prismReport.json";
-// Named, so the bundle carries only this one sample: the fictional example's technical view (task #750, W-03)
-import { stage3_cap_binds as exampleTechnical } from "../lib/__fixtures__/prismTechnicalBuilt.json";
+// The fictional example, its technical view included, already cut to what a report shows (25 Dec 2026: this public page used to carry every measure and
+// signal of the model in its code). Made from the two test fixtures with lib/prismPublic.ts; prismPublic.test.ts keeps it cut.
+import example from "../lib/prismExample.json";
 import type { PhLink } from "../lib/pageHeader";
+import { HeadFigures, useHeadWide } from "../components/HeadFigures";
+import { prismFigures, useHeadline } from "../lib/headFigures";
+
+/** Task #660 (G4): how many companies are scored, on the first page (a company's report keeps its search there). */
+function Scored() { return <HeadFigures items={prismFigures(useHeadline(true))} />; }
 
 /** `symbol` (task #726, change 6): on a company's report the "Company report" button opens that company's own report (it went to the general
  *  Research page). `pick` (change 19): the company search sits in the empty right side of the header box; the report page's header also wraps its
  *  buttons onto a second line on a phone (change 7) and draws without the opening animation's leftover layer (change 17): class ph-prism. */
 function Head({ children, symbol, pick }: { children?: React.ReactNode; symbol?: string; pick?: React.ReactNode }) {
   const report: PhLink = symbol ? { to: `/stocks/${encodeURIComponent(symbol)}`, label: "Company report" } : "/research";
+  const wide = useHeadWide();
   return <PremiumHead title={PRISM_NAME} art="rating" links={["/advanced-score-screener", report, "/compare"]} meta={children ? undefined : PRISM_NOTE}
+    figures={wide && !symbol ? <Scored /> : undefined}
     aside={pick} className={symbol ? "ph-prism" + (pick ? " ph-haspick" : "") : undefined}>{children ?? "A company's financial health in four parts, the way a prism splits light."}</PremiumHead>;
 }
 
 /** The fictional example a visitor or another plan sees behind the Gold lock. The stored sample predates the technical view, so on its own the
  *  preview said "This stored report does not include the technical view… Recalculate to add it" (task #750, W-03): it now carries a fictional
  *  technical view of the same date, so the preview shows the whole report as a Gold member sees it. */
-const EXAMPLE = { ...example, technicalAssessment: exampleTechnical } as unknown as PrismReport;
+const EXAMPLE = example as unknown as PrismReport;
 
 function Locked({ symbol }: { symbol?: string }) {
   return (
@@ -151,7 +158,7 @@ export function PrismPage() {
   if (!gold && !showcase.includes(symbol)) return <Locked symbol={symbol} />;
   return (
     <>
-      <Head symbol={symbol} pick={<Picker statement={statement} head />}>{symbol} · {statementWord(basis)} statements. <Link to="/prism">Another company</Link></Head>
+      <Head symbol={symbol} pick={<Picker statement={statement} head />}>{statementWord(basis)} statements. <Link to="/prism">Another company</Link></Head>
       <div className="wrap pzr-page" style={{ paddingBottom: 56 }}>
         <CompanyView key={symbol + statement} symbol={symbol} statement={statement} />
       </div>

@@ -30,7 +30,7 @@ export const METRICS: Record<string, Metric> = {
   operating_margin: { label: "Operating margin", unit: "%", group: "Quality & growth", live: false, tier: "silver", ops: ["above", "below"], hint: "Operating profit as a share of sales.", sample: 15 },
   debt_to_equity: { label: "Debt to equity", unit: "×", group: "Quality & growth", live: false, tier: "silver", ops: ["above", "below"], hint: "Borrowings relative to shareholders' money.", sample: 1 },
   // Task #283 PR D: FinLit Prism's score, FinLit's only company score (Gold); members' alerts on the retired overall score were converted to it.
-  prism_final: { label: "FinLit Prism score", unit: "", group: "FinLit Prism", live: false, tier: "gold", ops: ["above", "below"], hint: "FinLit Prism's score of the company, 0–100: Strong 80 or more, Healthy 65–79, Average 50–64, Weak below 50. Checked after the nightly load.", sample: 65 },
+  prism_final: { label: "Prism Fundamental", unit: "", group: "FinLit Prism", live: false, tier: "gold", ops: ["above", "below"], hint: "The company's Prism Fundamental, 0–100: Strong 80 or more, Healthy 65–79, Average 50–64, Weak 35–49, Poor below 35. Checked after the nightly load.", sample: 65 },
   // Task #283: the retired overall score and its five parts. The keys stay (they mirror backend/finlit/alertengine.py, and members' existing alerts on
   // them still show); the group is not in GROUPS, so no new alert can be set on them. FinLit Prism is FinLit's only company score.
   overall: { label: "Overall score (retired)", unit: "", group: "Retired score", live: false, tier: "silver", ops: ["above", "below"], hint: "The retired overall 0–100 score. FinLit Prism is now FinLit's only company score.", sample: 70 },

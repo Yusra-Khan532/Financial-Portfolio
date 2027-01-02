@@ -14,6 +14,7 @@ import { tabClass } from "../ui";
 import { faqAnchor } from "../PageFaqs";
 import { LockTier } from "../Gate";
 import type { Plan } from "../../lib/ui";
+import { HeadFigures, type HeadFigure } from "../HeadFigures";
 import "../../styles/sectors-pack.css";
 import "../../styles/screeners243.css";
 
@@ -25,7 +26,7 @@ export const SCREENERS: { to: string; label: string }[] = [
 export const WHICH_Q = "Which screener should I use?";
 
 /** Each page's description, shown in its header (pack H.3), in one line (founder, 22 Nov 2026). The open-screen view shows the same one. */
-export const ADVANCED_DESC = "Every company's Prism score, its four health parts and two trend views: filter, sort, compare.";
+export const ADVANCED_DESC = "Every company's Prism Fundamental score, its four health parts and two trend views: filter, sort, compare.";
 export const STOCK_DESC = "Filter every listed company by size, valuation, growth, debt, ownership and price trend.";
 
 /** The anchor of "Which screener should I use?" in this page's questions, or null when the page has no such question. */
@@ -53,11 +54,12 @@ export function ScreenerBoxes() {
 /** Task #918: a date line of the usual length, drawn unseen while the real one loads, so the page below keeps its place. */
 const DATE_ROOM = "Prism scores 22 Dec 2026 · Prices of the 21 Dec close";
 
-export function ScreenerHead({ title, tier, desc, date, dateLoading, how, children }: {
+export function ScreenerHead({ title, tier, desc, date, dateLoading, how, figures, children }: {
   title: string; tier?: Plan | null; desc: ReactNode;
   /** The page's data date in words, for the chip in the head bar. */ date?: string | null;
   /** The dates are still on their way: their chip's room is kept. */ dateLoading?: boolean;
   /** "How FinLit Prism works" and the like: opens the page's explainer, as today. */ how?: { label: string; open: () => void } | null;
+  /** task #660 (G4): the main figures on the right of the card, at 1280 px and wider */ figures?: HeadFigure[];
   children?: ReactNode;
 }) {
   const { pathname, search } = useLocation();
@@ -75,6 +77,7 @@ export function ScreenerHead({ title, tier, desc, date, dateLoading, how, childr
         {anchor && <Link className="sp-link xsh-link" to={{ pathname, search, hash: anchor }}>{WHICH_Q} →</Link>}
         {children}
       </div>
+      {figures && <HeadFigures items={figures} />}
     </header>
   );
 }

@@ -26,7 +26,7 @@ import { watch as wl, useWatchlist, type List } from "../lib/watchlist";
 import { useWatchData } from "../lib/watchlistData";
 import { KIND } from "../lib/whatChanged";
 import {
-  ASC_FIRST, DEFAULT_ALERTS, EMPTY_LIST, FILING_PILLS, GROUP_BTNS, LIST_SUB, PAGE_DESC, PEER_BTNS, PLAIN, PRISM_FOOT, VIEWS, alertsLine, dayCounts, fullText, lookCards,
+  ASC_FIRST, DEFAULT_ALERTS, FILING_PILLS, GROUP_BTNS, LIST_SUB, PAGE_DESC, PEER_BTNS, PLAIN, PRISM_FOOT, VIEWS, alertsLine, dayCounts, emptyText, fullText, lookCards,
   pricesAt, quietLine, sortStocks, type GroupBy, type ListAlerts, type View,
 } from "../lib/watchlistPack";
 import { isBseCode, subLine, titleOf } from "../lib/companyLabel";
@@ -221,7 +221,7 @@ export function WatchlistPage() {
               <button type="button" className={"wp-pill wl-cmp" + (cmp.size > 1 ? " on" : "")} id="wl-cmp" onClick={() => { const c = [...cmp].filter((x) => syms.includes(x)); if (c.length > compareMax) { toast(`Compare up to ${compareMax} companies at a time.`); return; } nav(`/compare?c=${c.join(",")}`); }}>Compare {cmp.size}</button>
               {ticked.length > 0 && <button type="button" className="wp-pill wl-rmn" onClick={() => removeMany(ticked)}>Remove {ticked.length}</button>}
             </div></div>
-          <div className="wl-empty" id="wl-empty" hidden={!empty}><p>{EMPTY_LIST}</p></div>
+          <div className="wl-empty" id="wl-empty" hidden={!empty}><p>{emptyText(DEMO ? 1 : lim.watchlist_symbols)}</p></div>
           <div className="wp-tw" hidden={empty}>
             {!empty && <ColKey view={view} quarter={quarterName(data.latestPeriod)} />}
             {pxWait && <Waiting className="wl-wait" role="status" retry={data.retryQuotes}>Loading prices…</Waiting>}

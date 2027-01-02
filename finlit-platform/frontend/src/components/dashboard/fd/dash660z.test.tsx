@@ -127,7 +127,7 @@ describe("01-ph4 cut lines", () => {
     const small = screen.getAllByText("SUNPHARMA · Pharmaceuticals & Biotechnology")[0];
     expect(small.tagName).toBe("SMALL");
     expect(small.getAttribute("title")).toBe("SUNPHARMA · Pharmaceuticals & Biotechnology");
-    expect(screen.getByRole("link", { name: "Sun Pharmaceutical Industries" }).getAttribute("title")).toBe("Sun Pharmaceutical Industries Ltd");
+    expect(screen.getByRole("link", { name: "Sun Pharmaceutical Industries" }).getAttribute("title")).toBe("Sun Pharmaceutical Industries");
   });
   it("the five figures' label, value and line wrap (no \"…\")", () => {
     expect(css()).toContain(".fd .fd-bv, .fd .fd-bs { white-space: normal; overflow: visible; text-overflow: clip;");

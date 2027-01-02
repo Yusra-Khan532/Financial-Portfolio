@@ -346,8 +346,8 @@ def _n(v: Any) -> str:
 
 
 PRISM_PARAMS = {  # filter -> (field, plain words)
-    "zmin": ("prism_final", "Prism score {n} or more"), "zfmin": ("prism_fundamental", "Prism Growth & Profitability {n} or more"), "zvmin": ("prism_valuation", "Prism Valuation {n} or more"),
-    "zqmin": ("prism_quality_fit", "Prism Quality {n} or more (a bank or finance company against other lenders)"), "zrmin": ("prism_risk", "Prism Risk {n} or more"),
+    "zmin": ("prism_final", "Prism Fundamental {n} or more"), "zfmin": ("prism_fundamental", "Prism Growth & Profitability {n} or more"), "zvmin": ("prism_valuation", "Prism Valuation {n} or more"),
+    "zqmin": ("prism_quality_fit", "Prism Quality {n} or more (a bank or finance company against other lenders)"), "zrmin": ("prism_risk", "Safety index {n} or more"),
     "st": ("prism_st_score", "Short-term technical view {n} or more"), "lt": ("prism_lt_score", "Long-term technical view {n} or more"),
 }
 
@@ -361,7 +361,7 @@ def prism_rules(fr: Frame, pf: Dict[str, Any]) -> List[Rule]:
         out.append(Rule("Rated by Prism", [fr.has_prism(i) for i in range(n)]))
     if pf.get("status"):
         want = pf["status"]
-        out.append(Rule(f"Prism score status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
+        out.append(Rule(f"Prism Fundamental status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
     if pf.get("cap"):
         from ..sizes import RANGE
         out.append(Rule(f"{pf['cap']} cap (market value {RANGE[pf['cap']]})", [fr.t.cap[i] == pf["cap"] for i in range(n)]))   # task #262: the ₹ rule, not ranks
@@ -480,7 +480,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by rank score, FinLit's screen score: the Prism score with the long-term and short-term views."
+        return "Ordered by rank score, FinLit's screen score: the Prism Fundamental score with the long-term and short-term views."
     return None
 
 
@@ -585,7 +585,7 @@ def risk_why(fr: "Frame", i: int) -> Optional[str]:
     """Task #660 (09-s10): why a company is on the Higher-risk list, in the words of its three rules (the page's key column reads the same: listKey.riskWhy)."""
     risk, p, hi, lt = (fr.get(i, k) for k in ("prism_risk", "prism_final", "pct_from_high", "prism_lt_score"))
     num = lambda v: isinstance(v, (int, float)) and v == v      # noqa: E731
-    out = (["Low Risk score"] if num(risk) and risk < 40 else []) + (["Low Prism score"] if num(p) and p < 35 else [])
+    out = (["Low Safety index"] if num(risk) and risk < 40 else []) + (["Low Prism Fundamental score"] if num(p) and p < 35 else [])
     if num(hi) and num(lt) and hi >= 40 and lt <= -50:
         out.append(f"{hi:.0f}% below its high, long-term downtrend")
     return " · ".join(out) or None

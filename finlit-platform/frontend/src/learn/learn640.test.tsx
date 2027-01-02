@@ -222,13 +222,13 @@ describe("entry points and menus (spec 8)", () => {
     const e = { doc: { doc_id: "U1", name: "Private Sector Bank", level: "sub", to: "/learn/sectors/financial-services/banks/private-sector-bank", exact: true }, line: "x", companies: 20,
       state: { code: "fading", word: "Losing steam" }, change: { date: "2026-12-08", text: "The Banks industry stayed Ahead and gaining." } };
     const { container } = wrap(<DocLine e={e} />);
-    expect(container.textContent).toBe("DocLosing steamChanged 8 Dec 2026: The Banks industry stayed Ahead and gaining.Open the 2-minute view ›");
+    expect(container.textContent).toBe("Industry nowLosing steam8 Dec 2026: The Banks industry stayed Ahead and gaining.2-minute view ›");
     expect(container.querySelector("a")!.getAttribute("href")).toBe(e.doc.to);
   });
   it("E1, E2 and E6 are wired where the spec puts them; the routes exist", () => {
     const hero = readFileSync(join(SRC, "stock/Hero.tsx"), "utf8");
     expect(hero).toMatch(/<ClassPathDoc symbol=\{p\.symbol\}/);
-    expect(hero).toMatch(/className="hc-doc"><b>\{c\[l\]\}<\/b><span className="lk-etag">Doc<\/span>/);
+    expect(hero).toMatch(/className="hc-doc" title="Open its Learn page"><b>\{tidyClass\(c\[l\] \?\? ""\)\}<\/b><\/Link>/);
     expect(readFileSync(join(SRC, "components/screener/ScreenerFrame.tsx"), "utf8")).toMatch(/<DocChip industry=\{r\.lv\?\.industry\} index=\{docIndex\} \/>/);
     // task #750: the new search panel asks the same endpoint (gspData.ts) and lists the docs as "Guides in Learn"
     expect(readFileSync(join(SRC, "components/search/gspData.ts"), "utf8")).toMatch(/\/api\/learn\/search\?q=/);

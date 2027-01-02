@@ -34,7 +34,7 @@ export const DISC_EVENTS: [DiscEvent, string][] = [["order", "Order win"], ["cap
 export type DiscLatest = { d: string; e?: string; el: string; t: string; l?: string };
 export type BoardChip = { slug: string | null; name: string; n: number; corner: string | null; rotation: string | null; pulse: string | null; pulseCode: string | null };
 /** Which date each kind of data on an Advanced screen is from (prices and scores, the Setups and Chart patterns lists, Sector Pulse, Sector Rotation). */
-export type DataDates = { prices: string | null; setups: string | null; sectors: string | null; rotation: string | null; /** task #659: the newest Prism score and the Nifty 500 close the list reads */ prism?: string | null; nifty500?: string | null };
+export type DataDates = { prices: string | null; setups: string | null; sectors: string | null; rotation: string | null; /** task #659: the newest Prism Fundamental score and the Nifty 500 close the list reads */ prism?: string | null; nifty500?: string | null };
 /** The ready-made screens are built on FinLit Prism (task #283: the Basic tab, built on the retired score, is gone with the Basic stock screener). */
 export type PresetTab = "advanced";
 export const PLAN_OF: Record<PresetTab, Plan> = { advanced: PLAN_FOR_PRISM };
