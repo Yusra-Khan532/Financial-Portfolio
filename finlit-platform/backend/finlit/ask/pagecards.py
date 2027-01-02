@@ -423,7 +423,7 @@ async def kpi_page_card(store: Any, sym: str, rest: str, why: bool, minimum: boo
         if not asked or (minimum and not set(asked) & set(CAPITAL)):
             return None
         block = await KS.company_table(conn, sym)
-        card = KC.card(block, asked)
+        card = KC.card(block, asked, await KC.second_reads(conn, sym, block, asked, KC.period_asked(rest)))
     if card is None:
         return None
     extra = []

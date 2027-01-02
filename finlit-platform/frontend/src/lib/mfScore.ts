@@ -74,7 +74,8 @@ export const wordPos = (w: string | null | undefined): number | null => (w && WO
 export type FundScore = {
   locked: boolean; notOffered?: boolean; plan?: string; detail?: string; key?: string; kind?: string; group: string | null; groupName: string | null; fundPlan?: string | null;
   status: "RATED" | "PROVISIONAL" | "NOT RATED" | "NOT SCORED" | null; reason?: string | null; final: number | null; label: string | null; cap?: string | null; rawFinal?: number | null;
-  pillars: ScorePillar[]; confidence?: number | null; months?: number; flags?: string[]; categoryLabel?: string | null; runDate?: string; nearIdentical?: boolean;
+  pillars: ScorePillar[]; costNote?: string | null;   // task #961, fix 7: why a weak Cost part is weak, this fund's own reason
+  confidence?: number | null; months?: number; flags?: string[]; categoryLabel?: string | null; runDate?: string; nearIdentical?: boolean;
   rank?: { rank: number; of: number; scope: string; percentile: number | null; categoryLabel: string | null; plan: string } | null;
   peers?: { kind: string | null; n: number; text: string | null };
   family?: { key: string | null; index: string | null } | null;

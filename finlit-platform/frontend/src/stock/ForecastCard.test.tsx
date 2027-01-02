@@ -44,9 +44,9 @@ describe("the projection (lib/forecast)", () => {
 });
 
 describe("the card (task #215)", () => {
-  it("shows Revenue (Forecast) and Profit (Forecast) with 1Y · 3Y · 5Y chips; 3Y is selected on load and shows FY29", () => {
+  it("shows Revenue and Profit (not called a forecast since task #961, fix 11) with 1Y · 3Y · 5Y chips; 3Y is selected on load and shows FY29", () => {
     render(<ForecastCard f={fin(PL)} />);
-    expect(screen.getByText("Revenue (Forecast)")).toBeTruthy(); expect(screen.getByText("Profit (Forecast)")).toBeTruthy();
+    expect(screen.getByText("Revenue")).toBeTruthy(); expect(screen.getByText("Profit")).toBeTruthy();
     const groups = screen.getAllByRole("group");
     expect(groups).toHaveLength(2);
     for (const g of groups) expect(within(g).getAllByRole("button").map((b) => b.textContent?.slice(0, 2))).toEqual(["1Y", "3Y", "5Y"]);
@@ -74,11 +74,11 @@ describe("the card (task #215)", () => {
     expect(screen.getAllByText("Needs 4 years of figures (FY23 to FY26)")).toHaveLength(2);
     expect(screen.getAllByText("—", { selector: "b" })).toHaveLength(2);
     fireEvent.click(within(screen.getAllByRole("group")[1]).getByRole("button", { name: /^1Y/ }));
-    expect(screen.getByText(/^Profit \(Forecast\)$/).parentElement!.textContent).toContain("FY27 · At the 1-year rate (FY25 to FY26)");
+    expect(screen.getByText(/^Profit$/).parentElement!.textContent).toContain("FY27 · At the 1-year rate (FY25 to FY26)");
   });
   it("says what it is and never advises; the forecast is a section of its own, apart from the filed results (the founder, 25 Dec 2026; it opened section 05)", () => {
     const { container } = render(<ForecastCard f={fin(PL)} />);
-    expect(container.textContent).toContain("If past growth carried on · Not a prediction");
+    expect(container.textContent).toContain("Arithmetic on past growth, not a forecast and not advice");
     expect((container.textContent ?? "").toLowerCase()).not.toMatch(/\b(buy|sell|hold|target|avoid|accumulate|best)\b/);
     expect(readFileSync(join(__dirname, "Sections.tsx"), "utf8")).not.toContain("<ForecastCard");
     expect(readFileSync(join(__dirname, "StockPage.tsx"), "utf8")).toContain("<ForecastSection f={");

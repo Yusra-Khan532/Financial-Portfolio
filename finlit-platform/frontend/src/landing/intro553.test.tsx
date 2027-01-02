@@ -108,7 +108,7 @@ describe("point 64: the opening animation (task #926: on the landing page with ?
     };
     const mounts = users(resolve(FE, "src")).filter((p) => /<OpeningAnimation \/>|<LaunchSoon /.test(readFileSync(p, "utf8")));
     expect(mounts.map((p) => p.slice(FE.length + 1))).toEqual(["src/pages/Home.tsx"]);
-    expect(read("src/pages/Home.tsx")).toMatch(/<OpeningAnimation \/><LaunchSoon signedIn=\{signedIn\} \/>/);
+    expect(read("src/pages/Home.tsx")).toMatch(/<OpeningAnimation \/><\/>/);     // and the Launching soon pop-up is mounted nowhere: nothing opens by itself (task #961, fix 15)
   });
 
   it("lands exactly on the header logo .flh-logo: its centre, scaled to its width (the lockup is 379.8 x 111.4 when it starts)", () => {

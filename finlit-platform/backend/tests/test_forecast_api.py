@@ -126,15 +126,14 @@ def test_a_horizon_never_checked_says_so():
     assert acc5["sizeUsed"] == "All" and acc5["coverage"] is None and acc5["reason"].startswith("Coverage:")
 
 
-def test_before_the_first_accuracy_run_estimates_come_without_ranges_and_say_why():
+def test_before_the_first_accuracy_run_no_estimate_is_shown_and_it_says_why():
     r = SV.build_response("ABC", "consolidated", sections(), "Large", {}, None)
     assert r["calibratedAt"] is None
     for kind in ("revenue", "profit"):
         for freq in ("annual", "quarterly"):
             b = r["kinds"][kind][freq]
-            assert b["available"] and b["points"]
-            assert all(p["lo"] is None and p["hi"] is None and p["rangeReason"] == "The range appears after tonight's accuracy test has run."
-                       for p in b["points"])
+            assert not b["available"] and b["points"] == [] and "methods" not in b      # no range yet, so no middle figure (task #961, fix 11)
+            assert b["reason"] == SV.NO_CALIBRATION == "The range appears after tonight's accuracy test has run." and b["history"]
             assert all(a["reason"] == SV.NO_CALIBRATION for a in b["accuracy"])
     assert r["kinds"]["profit"]["annual"]["note"] == SV.PROFIT_NOTE_NO_TABLE
 
@@ -155,8 +154,8 @@ def test_too_few_years_gives_the_reason():
     r = SV.build_response("NEW", "consolidated", sections(rev=REV[:3], prof=PROF[:3], qrev=QREV[:6], qprof=QPROF[:6]), "Small", fake_table(), "x")
     ra, pq = r["kinds"]["revenue"]["annual"], r["kinds"]["profit"]["quarterly"]
     assert not ra["available"] and not ra["points"] and ra["history"]
-    assert ra["reason"] == "Needs at least 4 years reported one after another for a tested estimate; the latest unbroken run has 3."
-    assert pq["reason"] == "Needs at least 8 quarters reported one after another for a tested estimate; the latest unbroken run has 6."
+    assert ra["reason"] == "Not enough steady history to forecast this. Needs at least 4 years reported one after another for a tested estimate; the latest unbroken run has 3."
+    assert pq["reason"] == "Not enough steady history to forecast this. Needs at least 8 quarters reported one after another for a tested estimate; the latest unbroken run has 6."
     gap = SV.build_response("GAP", "consolidated", sections(rev=[100, 110, None, 130, 140, 150]), "Small", fake_table(), "x")
     assert gap["kinds"]["revenue"]["annual"]["reason"].endswith("has 3 (an earlier figure is missing or a period was skipped).")
 
@@ -164,7 +163,7 @@ def test_too_few_years_gives_the_reason():
 def test_no_range_from_too_few_past_tests_even_pooled():
     t = {k: (row(*k[:3], k[3], n=30) if k[3] == "All" and k[:3] == ("revenue", "annual", 2) else v) for k, v in fake_table(large_n=10).items()}
     p = SV.build_response("ABC", "consolidated", sections(), "Large", t, "x")["kinds"]["revenue"]["annual"]["points"]
-    assert p[0]["lo"] is not None and p[1]["lo"] is None and p[1]["value"] is not None
+    assert p[0]["lo"] is not None and p[1]["lo"] is None and p[1]["value"] is None and p[2]["value"] is not None
     assert p[1]["rangeReason"] == "Only 30 past tests for this horizon so far (at least 50 are needed), so no measured range yet."
 
 
@@ -218,24 +217,62 @@ def test_the_spread_floor_and_the_typical_spread_when_too_few_changes():
     assert p["points"][0]["hi"] == pytest.approx(p["points"][0]["value"] * math.exp(0.5 * 0.15), abs=0.01)
 
 
-def test_a_range_whose_top_is_over_three_times_its_bottom_is_not_shown():   # 4x until the lead review of 13 Dec 2026
+def test_a_very_wide_range_is_shown_and_called_very_wide(monkeypatch):   # hidden until task #961, fix 11: the founders pick the limit from the real spread
     t = fake_table()
     t[("revenue", "annual", 3, "Large")] = row("revenue", "annual", 3, "Large", q_lo=-0.56, q_hi=0.56, n=120)   # e^1.12 = 3.06
     t[("revenue", "annual", 2, "Large")] = row("revenue", "annual", 2, "Large", q_lo=-0.54, q_hi=0.54, n=120)   # e^1.08 = 2.94
     p = SV.build_response("ABC", "consolidated", sections(), "Large", t, "x")["kinds"]["revenue"]["annual"]["points"]
-    assert p[2]["value"] is not None and p[2]["lo"] is None and p[2]["hi"] is None and p[2]["rangeMethod"] is None
-    assert p[2]["rangeReason"] == SV.TOO_WIDE == "Past estimates this far ahead missed by too much for a useful range."
-    assert p[1]["lo"] is not None and p[1]["rangeReason"] is None
-    assert all(x["lo"] is None and x["rangeReason"] == SV.TOO_WIDE for x in p[3:])   # the 4- and 5-year ranges (narrower rows) do not come back
+    assert p[2]["lo"] < p[2]["value"] < p[2]["hi"] and p[2]["rangeWide"] is True
+    assert p[2]["rangeReason"] == "A very wide range: its top is more than 3 times its bottom, so the middle figure says little."
+    assert p[1]["lo"] is not None and p[1]["rangeReason"] is None and p[1]["rangeWide"] is False
+    assert all(x["lo"] is not None and not x["rangeWide"] for x in p[3:])
     assert A.too_wide((1.0, 3.01)) and not A.too_wide((1.0, 3.0)) and not A.too_wide(None)
     # scaled: the same row is too wide for a volatile company and fine for a steady one
     s = SV.build_response("V", "consolidated", sections(prof=[100, 50, 120, 60, 140, 125]), "Large", scaled_table(q=1.0), "x")
-    assert s["kinds"]["profit"]["annual"]["points"][0]["rangeReason"] == SV.TOO_WIDE
+    assert s["kinds"]["profit"]["annual"]["points"][0]["rangeReason"].startswith("A very wide range")
     s = SV.build_response("S", "consolidated", sections(prof=[100, 105, 108, 115, 118, 125]), "Large", scaled_table(q=1.0), "x")
-    assert s["kinds"]["profit"]["annual"]["points"][0]["lo"] is not None
+    assert s["kinds"]["profit"]["annual"]["points"][0]["lo"] is not None and not s["kinds"]["profit"]["annual"]["points"][0]["rangeWide"]
+    # the founders' limit, once set: (high - low) / middle of the last year; past it nothing is sent but the reason
+    b = SV.build_response("ABC", "consolidated", sections(), "Large", fake_table(), "x")["kinds"]["revenue"]["annual"]
+    last = b["points"][-1]
+    assert b["rangeWidth"] == pytest.approx((last["hi"] - last["lo"]) / last["value"], abs=1e-3) and SV.RANGE_LIMIT is None
+    monkeypatch.setattr(SV, "RANGE_LIMIT", b["rangeWidth"] - 0.01)
+    cut = SV.build_response("ABC", "consolidated", sections(), "Large", fake_table(), "x")["kinds"]["revenue"]["annual"]
+    assert not cut["available"] and cut["points"] == [] and "methods" not in cut
+    assert cut["reason"] == "The range is too wide to be useful, so we do not show a forecast."
 
 
-def test_a_loss_year_uses_the_median_margin_and_a_median_loss_is_held_flat_without_a_range():
+# ------------------------------------------------------------------------------------------------- task #961, fix 11: the past error comes first
+def test_the_past_error_can_be_worked_out_again_from_the_tests_it_sends():
+    b = SV.build_response("ABC", "consolidated", sections(), "Large", fake_table(), "x")["kinds"]
+    for kind, freq, first, many in (("revenue", "annual", 4, "years"), ("profit", "annual", 4, "years"), ("revenue", "quarterly", 8, "quarters")):
+        e = b[kind][freq]["pastError"]
+        hist = [h["value"] for h in b[kind][freq]["history"]]
+        assert [r["reported"] for r in e["rows"]] == [round(v, 2) for v in hist[first:]] and e["periods"] == len(hist) - first
+        misses = [abs(r["estimate"] / r["reported"] - 1) * 100 for r in e["rows"]]
+        assert e["avgMissPct"] == pytest.approx(sum(misses) / len(misses), abs=0.11)
+        assert e["text"] == f"Over the last {e['periods']} {many}, this forecast missed by {e['avgMissPct']:g}% on average."
+    # no later figure is used: the estimate of FY23 is the same whatever FY23 and FY24 turn out to be
+    other = SV.build_response("ABC", "consolidated", sections(rev=REV[:4] + [500, 900]), "Large", fake_table(), "x")["kinds"]["revenue"]["annual"]
+    assert other["pastError"]["rows"][0]["estimate"] == b["revenue"]["annual"]["pastError"]["rows"][0]["estimate"]
+
+
+def test_without_a_past_error_the_forecast_is_not_shown():
+    r = SV.build_response("NEW", "consolidated", sections(rev=REV[:4], prof=PROF[:4], qrev=None, qprof=None), "Small", fake_table(), "x")
+    a = r["kinds"]["revenue"]["annual"]          # four years: enough to forecast, none left to test the forecast on
+    assert not a["available"] and a["points"] == [] and a["pastError"] is None
+    assert a["reason"] == "No past year could be tested for this company, so how far this forecast misses is not known and it is not shown."
+
+
+def test_profit_and_eps_say_which_figure_they_follow():
+    r = SV.build_response("ABC", "consolidated", sections(), "Large", fake_table(), "x")
+    k = r["kinds"]
+    assert k["revenue"]["annual"]["follows"] is None and k["profit"]["annual"]["follows"] == "revenue" and r["eps"]["annual"]["follows"] == "profit"
+    assert k["profit"]["quarterly"]["follows"] is None       # quarterly profit has a method of its own
+    assert r["estimateLine"] == "An estimate from past figures, not advice."
+
+
+def test_a_loss_year_uses_the_median_margin_and_a_median_loss_is_not_a_forecast():
     r = SV.build_response("LOSS", "consolidated", sections(prof=[10, 11, 12, 13, 14, -5]), "Mid", fake_table(), "x")
     pa = r["kinds"]["profit"]["annual"]          # margins 13/133.1, 14/146.41, -5/161.05: the median (9.6%) is above zero, so it is used
     assert pa["available"] and pa["heldFlat"] is None and pa["points"][0]["value"] == pytest.approx(176.82 * MARGIN, abs=0.01)
@@ -243,14 +280,10 @@ def test_a_loss_year_uses_the_median_margin_and_a_median_loss_is_held_flat_witho
     assert pa["points"][0]["lo"] is not None
     r = SV.build_response("LOSS", "consolidated", sections(prof=[10, 11, 12, -13, -14, -5]), "Mid", fake_table(), "x")
     pa = r["kinds"]["profit"]["annual"]          # the median margin is -14/146.41 = -9.6%: revenue x margin would be a loss every year
-    assert pa["available"] and [p["value"] for p in pa["points"]] == [-5.0] * 5
+    assert not pa["available"] and pa["points"] == [] and "methods" not in pa      # the year held flat is a stand-in, not a forecast
+    assert pa["reason"].startswith("Not enough steady history to forecast this. The median net margin of the latest 3 reported years is -9.6%")
     assert pa["heldFlat"] == ("the median net margin of the latest 3 reported years is -9.6% (zero or below), so revenue times that margin would give "
                               "a loss for every year ahead.")
-    assert pa["method"].startswith("The latest reported year's figure, held flat for every year ahead, because the median net margin")
-    assert pa["note"].startswith("For this company the estimate holds the latest year's profit flat, because the median net margin")
-    assert all(p["lo"] is None and p["hi"] is None and p["rangeReason"] == SV.LOSS_FLAT for p in pa["points"])
-    assert [m["key"] for m in pa["methods"] if m["inEstimate"]] == ["naive"]
-    assert pa["methods"][-1]["key"] == "rev_margin" and pa["methods"][-1]["values"] is None and pa["methods"][-1]["reason"].startswith("Not used")
 
 
 def test_rows_of_the_model_shown_before_are_not_used_for_the_new_one():
@@ -259,7 +292,7 @@ def test_rows_of_the_model_shown_before_are_not_used_for_the_new_one():
     r = SV.build_response("ABC", "consolidated", sections(), "Large", fake_table(model=None), "2026-12-13T21:40:00Z")
     pa, ra = r["kinds"]["profit"]["annual"], r["kinds"]["revenue"]["annual"]
     assert ra["points"][0]["lo"] is not None and r["kinds"]["profit"]["quarterly"]["points"][0]["lo"] is not None
-    assert pa["available"] and all(p["lo"] is None and p["rangeReason"] == SV.NO_CALIBRATION for p in pa["points"])
+    assert not pa["available"] and pa["points"] == [] and pa["reason"] == SV.NO_CALIBRATION
     assert pa["note"] == SV.PROFIT_NOTE_NO_TABLE and all(a["reason"] == SV.NO_CALIBRATION for a in pa["accuracy"])
     assert "came closer" not in pa["note"] and r["calibratedAt"] == "2026-12-13T21:40:00Z"
     legacy = {k: v for k, v in fake_table(model=None).items()}
@@ -280,8 +313,8 @@ async def test_forecast_is_platinum_only_and_answers(app, anon):  # noqa: F811
     ok = await plat.get("/api/forecast/reliance")
     assert ok.status_code == 200 and ok.headers["cache-control"] == "private, no-store"
     j = ok.json()
-    assert j["symbol"] == "RELIANCE" and j["calibratedAt"] is None and j["kinds"]["revenue"]["annual"]["available"]
-    assert j["kinds"]["revenue"]["annual"]["points"][0]["rangeReason"] == SV.NO_CALIBRATION
+    assert j["symbol"] == "RELIANCE" and j["calibratedAt"] is None and not j["kinds"]["revenue"]["annual"]["available"]
+    assert j["kinds"]["revenue"]["annual"]["reason"] == SV.NO_CALIBRATION
     assert (await plat.get("/api/forecast/NOTSTORED")).status_code == 404
     assert (await plat.get("/api/forecast/bad%20sym")).status_code == 400
     assert (await plat.get("/api/forecast/RELIANCE?statement=other")).status_code == 422
@@ -318,7 +351,7 @@ async def test_forecast_is_platinum_only_and_answers(app, anon):  # noqa: F811
     # rows stored before the model column (none): yearly profit waits for its first night, the rest keep their ranges
     assert await J.write(store.pool, [dataclasses.replace(x, model=None) for x in rows], store.redis) == 18
     old = (await plat.get("/api/forecast/RELIANCE")).json()
-    assert old["kinds"]["profit"]["annual"]["points"][0]["rangeReason"] == SV.NO_CALIBRATION
+    assert old["kinds"]["profit"]["annual"]["reason"] == SV.NO_CALIBRATION
     assert old["kinds"]["revenue"]["annual"]["points"][0]["lo"] is not None
     for c in (gold, plat):
         await c.aclose()

@@ -44,7 +44,7 @@ export type FundRow = {
 export type GrowthReturns = { code: number; name: string; r1y: number | null; r3y: number | null; r5y: number | null; retDate: string | null; label: string };
 export const GROWTH_RETURNS_LABEL = "Growth option's returns (before payouts)";
 export const GROWTH_SCORE_LABEL = "Growth option's score";
-export const PLAN_SCORE_NOTE = "Scores compare Direct plans with Direct plans and Regular with Regular.";
+export const PLAN_SCORE_NOTE = "Direct and Regular plans are each scored against their own group, so the two scores cannot be compared.";
 /** The Growth option's figure an IDCW row shows in place of its own empty one, or null (task #281). */
 export function growthFigure(r: { optionClass: string; growthReturns?: GrowthReturns | null }, k: "r1y" | "r3y" | "r5y"): number | null {
   return r.optionClass !== "Growth" && r.growthReturns ? r.growthReturns[k] ?? null : null;

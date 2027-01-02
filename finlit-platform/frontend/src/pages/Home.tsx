@@ -10,7 +10,6 @@ import { firstName } from "../lib/personName";   // task #660 (01-6): "Welcome b
 import type { GoLiveOptions } from "../landing/golive";   // types only: the script itself loads after the first paint (S6)
 import { landingPage, loadLanding } from "../landing/r926/early";
 import { OpeningAnimation } from "../landing/OpeningAnimation";
-import { LaunchSoon } from "../landing/LaunchSoon";
 import "../styles/human-home.css";
 import "../styles/explore-tools.css";
 import "../styles/prism-showcase.css";
@@ -67,6 +66,6 @@ export function Home() {
     signedIn,
     redesign: true,   // task #926
   }), [navigate, qc, signedIn]);
-  // the Launching soon pop-up (task #553: once per visit); the opening animation only for ?splash=1 (task #926: "Skip the 4.7-second logo intro")
-  return <><Suspense fallback={<div style={{ minHeight: "100svh" }}><PageLoading label="Loading the page" /></div>}><Landing926 tour={tour} live={goLiveOptions} member={user ? firstName(user.name) : null} /></Suspense><OpeningAnimation /><LaunchSoon signedIn={signedIn} /></>;
+  // task #961, fix 15: the Launching soon pop-up is no longer shown, since nothing opens by itself; the opening animation only for ?splash=1 (task #926: "Skip the 4.7-second logo intro")
+  return <><Suspense fallback={<div style={{ minHeight: "100svh" }}><PageLoading label="Loading the page" /></div>}><Landing926 tour={tour} live={goLiveOptions} member={user ? firstName(user.name) : null} /></Suspense><OpeningAnimation /></>;
 }

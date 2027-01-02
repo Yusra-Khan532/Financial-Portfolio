@@ -108,7 +108,8 @@ async def test_a_rewrite_still_off_gets_the_checked_figure_under_it(app, monkeyp
     m = await signed_in(app, "g557b@example.com", plan="gold")
     _, ev = await ask(m, Q5)
     shown = [d["text"] for e, d in ev if e == "replace"][-1]
-    assert shown.startswith(WRONG) and "Checked against FinLit's figures: RELIANCE EPS went from Rs 36.33 in FY21 to Rs 59.69 in FY26" in shown
+    # task #961, fix 2: the points whose figure is in no read (18.17 and the wrong 26.9%) are left out, and the checked figure stands under the rest
+    assert shown.startswith(WRONG.splitlines()[0]) and "26.9%" not in shown and "Checked against FinLit's figures: RELIANCE EPS went from Rs 36.33 in FY21 to Rs 59.69 in FY26" in shown
     assert "10.4% a year" in shown and ev[-1][0] == "done"
 
 

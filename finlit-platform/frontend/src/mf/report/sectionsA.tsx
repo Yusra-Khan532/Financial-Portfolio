@@ -1,6 +1,7 @@
 // Task #546: sections 01 to 05 of the mutual fund report: Mutual Fund Score, What changed, Returns, Risk, Cost and exit load.
 // The score and its history are Gold's: below Gold the section shows the Gold lock and what the plan adds, never an estimate. Every figure carries its
 // source and date; a blank says why. Describe, never advise.
+import { PLAN_SCORE_NOTE } from "../../lib/mf";
 import { PlanLock } from "../../components/PlanLock";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -97,6 +98,7 @@ export function ScoreSec({ r }: { r: Report }) {
               <span className="msr-track"><i className={partCls(w)} style={{ width: `${Math.max(0, Math.min(100, p.points ?? 0))}%` }} /></span>
               <div className="msr-qf"><span className={"msr-badge " + (w === "Weak" ? "weak" : w === "Fair" ? "amber" : w ? "" : "grey")}>{w || "Not scored"}</span>{m && <span>Median fund: {m}</span>}</div>
               <p>Higher is better: {PART_HIGH[p.key]}</p>
+              {p.key === "cost" && s.costNote && <p className="msr-why961">{s.costNote}</p>}
             </div>);
         })}
       </div>
@@ -118,7 +120,7 @@ export function ScoreSec({ r }: { r: Report }) {
       <p className="msr-tiny msr-mt12">Median of {med.n} {med.categoryLabel || "similar"} funds, {med.plan} plan{med.final != null ? `; median score ${whole(med.final)}` : ""}.</p>
     </Dd>}
     <Dd title="How this score is measured" sum={s.peers?.n ? `${s.peers.n} similar funds` : undefined}>
-      <p className="msr-small msr-muted">Compared with {s.peers?.n ? `${s.peers.n} ` : ""}{s.peers?.text || "similar funds"}: Direct with Direct, Regular with Regular.
+      <p className="msr-small msr-muted">Compared with {s.peers?.n ? `${s.peers.n} ` : ""}{s.peers?.text || "similar funds"}. {PLAN_SCORE_NOTE}
         {s.filled?.of ? ` ${s.filled.of - s.filled.n} of ${s.filled.of} measures used the fund’s own figures` : ""}{s.months ? `, over ${s.months} months of NAV history` : ""}.
         {s.runDate ? ` Scored ${dateIN(s.runDate)}.` : ""} It describes the past; it is not a forecast or a recommendation.{r.d.optionClass !== "Growth" ? " This payout option shows the score of the Growth option of the same fund and plan." : ""}</p>
       <Link className="msr-link" to={s.method || MF_METHOD_URL}>What the score means and how it is built</Link>
@@ -327,6 +329,7 @@ export function CostSec({ r }: { r: Report }) {
       ? <Lead t={`${pctU(f.ter)} a year${med != null ? `, ${f.ter <= med ? "below" : "above"} the ${pctU(med)} median of similar ${d.plan === "Direct" || d.plan === "Regular" ? d.plan + " plans" : "funds"}` : ""}.`}
           sub={d.plan === "Regular" && dir != null ? `The Direct plan of the same fund costs ${pctU(dir)}.` : d.plan === "Direct" && reg != null ? `The Regular plan of the same fund costs ${pctU(reg)}.` : undefined} />
       : <Lead t="The expense ratio is not on file for this scheme." sub={fact(r.facts, d.plan === "Direct" ? "terDirect" : "terRegular").why || undefined} />}
+    {r.score && !r.score.locked && r.score.costNote && <p className="msr-note"><span><b>Why the Cost part of the score reads Weak:</b> {r.score.costNote}</span></p>}
     <div className="msr-g2 stretch">
       <div className="msr-panel"><h3 className="msr-h3">Yearly expense ratio</h3>
         {dir != null && <HBar name={`Direct plan${d.plan === "Direct" ? " (this)" : ""}`} value={dir} max={mx} text={pctU(dir)} cls="good" />}

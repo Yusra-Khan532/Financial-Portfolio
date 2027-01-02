@@ -1,5 +1,6 @@
+// Task #961, fix 15: no page shows this now, since nothing on the site opens by itself. Kept with its tests should the founders want it as something a visitor opens.
 // Task #553 (point 65): the Launching soon pop-up, from the team's developer pack of 6 Dec 2026 (05-launch-popup/launch-soon.html; copy and timings
-// as 07-design-source/Launch.dc.html). Mounted by pages/Home.tsx only.
+// as 07-design-source/Launch.dc.html). It was mounted by pages/Home.tsx only.
 //  - Once per visit (sessionStorage LAUNCH_KEY), the first time the visitor scrolls past 60 px.
 //  - Never while the opening animation plays or the tool clip player is open (<html data-fl-intro> / <html data-fl-player>): a scroll then is
 //    remembered, and the pop-up comes as soon as both have cleared (a MutationObserver on <html>), not while they are there.

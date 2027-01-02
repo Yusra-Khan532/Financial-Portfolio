@@ -9,6 +9,7 @@ import { useNavigate } from "react-router";
 import { apiGet, type ApiError } from "../lib/api";
 import { prefs } from "../lib/prefs";
 import { useDocTitle } from "../lib/title";
+import { OpenSectors } from "../components/sectors/OpenSectors";
 import { SectorGoldOnly } from "../components/sectors/SectorGoldOnly";
 import { createSectorPages, type AlertChoice, type AlertTarget, type Engine, type Host, type PageKey, type SectorPagesData } from "./engine";
 import { useSectorHoldings, withHoldings } from "./holdings";
@@ -61,7 +62,7 @@ function bellAlert(kind: "sector" | "industry", slug: string, on: boolean): Prom
 }
 
 export function SectorPagesRoute({ page }: { page: PageKey }) {
-  return <SectorGoldOnly title={TITLE[page]} description={DESC[page]}><SectorPagesBody page={page} /></SectorGoldOnly>;
+  return <SectorGoldOnly title={TITLE[page]} description={DESC[page]} open={page === "pulse" ? <OpenSectors /> : undefined}><SectorPagesBody page={page} /></SectorGoldOnly>;
 }
 
 function SectorPagesBody({ page }: { page: PageKey }) {

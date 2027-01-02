@@ -7,6 +7,7 @@ import { useUI, TIER } from "../lib/ui";
 import { watch as wl, useWatchlist } from "../lib/watchlist";
 import type { Summary } from "../lib/api";
 import type { Plan, PrismInput } from "../lib/scoreBands";
+import { usePrismOpen } from "../lib/openAccess";
 import { notRatedReason } from "../lib/prism";
 import { parseTechnical } from "../lib/prismTechnical";
 import { LABEL, PRISM_BASIS, usePrismLatest } from "./PrismCard";
@@ -15,7 +16,8 @@ import { PLAN_FOR_PRISM, PLAN_FOR_WATCHLIST } from "../lib/planGates";
 export function useReportHeader(s: Summary) {
   const { has, toast, upgrade } = useUI();
   const open = useContext(OpenAccess);
-  const two = has(PLAN_FOR_PRISM) || open;   // a plan with FinLit Prism (and the open example company) sees the Prism rating
+  const prismOpen = usePrismOpen(s.profile.symbol);   // task #961: or the company is on the open list
+  const two = has(PLAN_FOR_PRISM) || prismOpen;   // a plan with FinLit Prism (and the open example company) sees the Prism rating
   const { isAdmin, seesAll } = useAuth();
   const prism = usePrismLatest(s.profile.symbol, PRISM_BASIS, two || seesAll).data;
   const prismRep = prism?.kind === "report" ? prism.report : null;

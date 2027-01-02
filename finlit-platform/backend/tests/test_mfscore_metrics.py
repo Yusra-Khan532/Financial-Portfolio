@@ -1,7 +1,7 @@
 """Mutual Fund Score, part 2: every metric of spec Section 6 with a hand-computed example (each comment shows the arithmetic), the states
 A / Z / S / F / N, the zero rules of Appendix Z (Z.2 cases 3 to 13), and the peer-set rules (leave-one-out, widening to S, filling with F)."""
 
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -291,8 +291,8 @@ def test_ter_metrics_and_z2_case_3_and_4():
         assert m.state == "F" and m.why == "ter_zero" and m.points == m.gv
     assert sc[0].counters["ter_zero"] == 1
     assert metric(run(put(fund("t", "EQ-LARGE", "large-cap", seed=5), ter=0.01), []), "t", "TER_ABS").state == "A"
-    assert metric(run(put(fund("t", "EQ-LARGE", "large-cap", seed=5), ter=0.9, ter_date=date(2026, 9, 14)), []), "t", "TER_ABS").state == "A"
-    assert metric(run(put(fund("t", "EQ-LARGE", "large-cap", seed=5), ter=0.9, ter_date=date(2026, 9, 13)), []), "t", "TER_ABS").why == "ter_stale"
+    assert metric(run(put(fund("t", "EQ-LARGE", "large-cap", seed=5), ter=0.9, ter_date=RUN - timedelta(days=183)), []), "t", "TER_ABS").state == "A"
+    assert metric(run(put(fund("t", "EQ-LARGE", "large-cap", seed=5), ter=0.9, ter_date=RUN - timedelta(days=184)), []), "t", "TER_ABS").why == "ter_stale"
     d = put(fund("d", "EQ-LARGE", "large-cap", plan="Direct", seed=5), ter=0.85)
     r = put(fund("r", "EQ-LARGE", "large-cap", plan="Regular", seed=6), ter=1.6)
     assert metric(run(d, []), "d", "TER_ABS").points == pytest.approx(50.0) and metric(run(r, []), "r", "TER_ABS").points == pytest.approx(50.0)

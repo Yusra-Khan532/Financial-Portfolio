@@ -19,7 +19,7 @@ from .sector import peer_values
 
 router = APIRouter(prefix="/api/outlook")
 CACHE_SECONDS = 600
-DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice. The weights are starting values and have not yet been validated."
+DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice."
 # Task #660 (O8; the owner, 27 Dec 2026): members do not see how FinLit's model weighs its inputs. Everyone but an administrator gets the answer without
 # these fields (what an input adds goes too: the weight can be worked out from it). The rate, the forecast and every input's figure are the same for all.
 MEMBER_DISCLAIMER = "Estimates from the company's own history and its sector, not a prediction or advice. FinLit's own model combines them; its settings are starting values and have not yet been validated."
@@ -66,10 +66,12 @@ def build_response(kind: str, horizon: str, weights: Dict[str, float], custom: b
 
 
 def member_view(full: dict) -> dict:
-    """The answer for everyone but administrators: `full` without the model's weights or anything they can be worked out from."""
+    """The answer for everyone but administrators: `full` without the model's weights or anything they can be worked out from. What an input adds
+    over its figure is its weight, so only the biggest input's name is kept (task #961, fix 11)."""
     rate = full["rate"]
+    top = max((r for r in rate["rows"] if r["contributionPts"] is not None), key=lambda r: abs(r["contributionPts"]), default=None)
     rows = [{k: v for k, v in r.items() if k not in HIDDEN_ROW} for r in rate["rows"]]
-    return {**{k: v for k, v in full.items() if k not in HIDDEN_TOP}, "rate": {**{k: v for k, v in rate.items() if k not in HIDDEN_RATE}, "rows": rows},
+    return {**{k: v for k, v in full.items() if k not in HIDDEN_TOP}, "rate": {**{k: v for k, v in rate.items() if k not in HIDDEN_RATE}, "rows": rows, "biggest": top["label"] if top else None},
             "disclaimer": MEMBER_DISCLAIMER}
 
 
@@ -94,7 +96,7 @@ async def outlook(request: Request, symbol: str, body: OutlookIn, ctx: Ctx = Dep
     whash = hashlib.sha1(json.dumps(sorted(weights.items())).encode()).hexdigest()[:12]  # nosec B324 - cache key
     vhash = hashlib.sha1(json.dumps(sorted((values or {}).items())).encode()).hexdigest()[:12] if values else "-"  # nosec B324 - cache key
     full = sees_all(ctx)                # an administrator, not one previewing a plan; the two answers are kept apart in the cache
-    key = f"outlook4:{'admin' if full else 'member'}:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
+    key = f"outlook5:{'admin' if full else 'member'}:{sym}:{st}:{body.kind}:{body.horizon}:{whash if body.weights is not None else 'model'}:{vhash}:{version}"
     redis = store.redis
     payload = None
     try:

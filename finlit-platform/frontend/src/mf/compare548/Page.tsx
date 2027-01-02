@@ -9,7 +9,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useUI } from "../../lib/ui";
 import { useDocTitle } from "../../lib/title";
 import { dateIN, nf } from "../../lib/format";
-import { EMPTY_QUERY, TRAY_MAX, mfGet, parseIds, rememberName, trayName, useFundCompare, useFundList, useFundPortfolios, useTray, categoryShort, AMFI_RISK_LINE, type FundFacts } from "../../lib/mf";
+import { PLAN_SCORE_NOTE, EMPTY_QUERY, TRAY_MAX, mfGet, parseIds, rememberName, trayName, useFundCompare, useFundList, useFundPortfolios, useTray, categoryShort, AMFI_RISK_LINE, type FundFacts } from "../../lib/mf";
 import { MF_SCORE_COMPLIANCE, useScores } from "../../lib/mfScore";
 import { useManyHistory } from "../../lib/mfScoreUp";
 import { GROUPS, RANGES, RANGE_NAME, SLOTS, buildFunds, fullWindow, groupOf, isZoomed, periodLabel, quickTake, rowOf, sgn, toSeries, windowed, worth, zoom, planWord, shortName, type Fund, type GRange, type GroupKey, type Win } from "../../lib/fundCompare548";
@@ -263,7 +263,7 @@ export function FundCompare548() {
               <div className="mfc-pall">{hl.length < n && <button type="button" className="mfc-btn mfc-sm" onClick={() => setHlOff(null)}>Select all</button>}{hl.length > 0 && <button type="button" className="mfc-btn mfc-sm" onClick={() => setHlOff([...pickedCodes])}>Clear</button>}</div>
             </div>
             <p className="mfc-phint">{hint}</p>
-            {plans.length > 1 && <p className="mfc-phint mfc-plannote">These schemes are on different plans ({plans.join(", ")}). A Direct plan’s lower expense ratio shows up in its returns; scores compare Direct with Direct and Regular with Regular.</p>}
+            {plans.length > 1 && <p className="mfc-phint mfc-plannote">These schemes are on different plans ({plans.join(", ")}). A Direct plan’s lower expense ratio shows up in its returns. {PLAN_SCORE_NOTE}</p>}
           </>)}
         </section>
         <p className="mfc-sr" aria-live="polite">{said}</p>

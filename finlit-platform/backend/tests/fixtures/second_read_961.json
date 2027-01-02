@@ -1,0 +1,927 @@
+{
+ "note": "Task #961, fix 2: pages of public exchange filings of October and November 2026, as FinLit keeps them (the text of a page), and the 30 questions whose answers were read by eye on those pages. count: the pages the whole document has; the pages not kept here are blank.",
+ "questions": [
+  {
+   "q": "What is HDFC Bank's net interest margin?",
+   "symbol": "HDFCBANK",
+   "group": "bank",
+   "figures": [
+    "3.16%",
+    "3.32%"
+   ],
+   "document": "Results filing",
+   "page": 19
+  },
+  {
+   "q": "What was ICICI Bank's net interest margin in Q2 FY27?",
+   "symbol": "ICICIBANK",
+   "group": "bank",
+   "figures": [
+    "4.18%"
+   ],
+   "document": "Results filing",
+   "page": 27
+  },
+  {
+   "q": "What is the net interest margin of State Bank of India in its investor presentation?",
+   "symbol": "SBIN",
+   "group": "bank",
+   "figures": [
+    "2.94%"
+   ],
+   "document": "Investor presentation",
+   "page": 9
+  },
+  {
+   "q": "What is Axis Bank's NIM?",
+   "symbol": "AXISBANK",
+   "group": "bank",
+   "figures": [
+    "3.36%"
+   ],
+   "document": "Investor presentation",
+   "page": 3
+  },
+  {
+   "q": "IndusInd Bank net interest margin Q2 FY27",
+   "symbol": "INDUSINDBK",
+   "group": "bank",
+   "figures": [
+    "3.23%"
+   ],
+   "document": "Investor presentation",
+   "page": 5
+  },
+  {
+   "q": "What gross NPA ratio does Canara Bank report?",
+   "symbol": "CANBK",
+   "group": "bank",
+   "figures": [
+    "1.33%"
+   ],
+   "document": "Investor presentation",
+   "page": 28
+  },
+  {
+   "q": "What is Punjab National Bank's provision coverage ratio?",
+   "symbol": "PNB",
+   "group": "bank",
+   "figures": [
+    "97.32%"
+   ],
+   "document": "Results filing",
+   "page": 9
+  },
+  {
+   "q": "What is Federal Bank's net NPA?",
+   "symbol": "FEDERALBNK",
+   "group": "bank",
+   "figures": [
+    "0.17%"
+   ],
+   "document": "Investor presentation",
+   "page": 5
+  },
+  {
+   "q": "What credit cost did Bank of Baroda have in Q2 FY27?",
+   "symbol": "BANKBARODA",
+   "group": "bank",
+   "figures": [
+    "0.55%"
+   ],
+   "document": "Investor presentation",
+   "page": 21
+  },
+  {
+   "q": "What is Kotak Mahindra Bank's CASA ratio?",
+   "symbol": "KOTAKBANK",
+   "group": "bank",
+   "figures": [
+    "38.2%"
+   ],
+   "document": "Investor presentation",
+   "page": 16
+  },
+  {
+   "q": "How large were Infosys's large deal wins in Q2 FY27?",
+   "symbol": "INFY",
+   "group": "other",
+   "figures": [
+    "$5.2 billion"
+   ],
+   "document": "Results filing",
+   "page": 25
+  },
+  {
+   "q": "What operating margin did Infosys report?",
+   "symbol": "INFY",
+   "group": "other",
+   "figures": [
+    "21.0%"
+   ],
+   "document": "Results filing",
+   "page": 25
+  },
+  {
+   "q": "What is the order book of Larsen & Toubro?",
+   "symbol": "LT",
+   "group": "other",
+   "figures": [
+    "₹ 853,514 crore"
+   ],
+   "document": "Results filing",
+   "page": 4
+  },
+  {
+   "q": "What was Larsen & Toubro's order inflow in Q2 FY27?",
+   "symbol": "LT",
+   "group": "other",
+   "figures": [
+    "₹ 1477 bn"
+   ],
+   "document": "Investor presentation",
+   "page": 5
+  },
+  {
+   "q": "What is Sun Pharma's EBITDA margin?",
+   "symbol": "SUNPHARMA",
+   "group": "other",
+   "figures": [
+    "29.3%"
+   ],
+   "document": "Results filing",
+   "page": 17
+  },
+  {
+   "q": "How much did Sun Pharma spend on R&D in Q2 FY27?",
+   "symbol": "SUNPHARMA",
+   "group": "other",
+   "figures": [
+    "Rs. 7,784 million"
+   ],
+   "document": "Results filing",
+   "page": 17
+  },
+  {
+   "q": "What is UltraTech Cement's capacity utilisation?",
+   "symbol": "ULTRACEMCO",
+   "group": "other",
+   "figures": [
+    "71%"
+   ],
+   "document": "Results filing",
+   "page": 19
+  },
+  {
+   "q": "What is the employee attrition at Bajaj Finance?",
+   "symbol": "BAJFINANCE",
+   "group": "other",
+   "figures": [
+    "15.1%"
+   ],
+   "document": "Investor presentation",
+   "page": 7
+  },
+  {
+   "q": "How much capex did Tata Steel spend in Q2 FY27?",
+   "symbol": "TATASTEEL",
+   "group": "other",
+   "figures": [
+    "Rs 3,280 crores"
+   ],
+   "document": "Investor presentation",
+   "page": 20
+  },
+  {
+   "q": "What was Reliance Industries' capex in Q2 FY27?",
+   "symbol": "RELIANCE",
+   "group": "other",
+   "figures": [
+    "₹ 38,153 crore"
+   ],
+   "document": "Investor presentation",
+   "page": 12
+  },
+  {
+   "q": "Kotak Mahindra Bank return on assets",
+   "symbol": "KOTAKBANK",
+   "group": "table",
+   "figures": [
+    "1.92%"
+   ],
+   "document": "Investor presentation",
+   "page": 16
+  },
+  {
+   "q": "What is State Bank of India's capital adequacy ratio?",
+   "symbol": "SBIN",
+   "group": "table",
+   "figures": [
+    "16.09%"
+   ],
+   "document": "Investor presentation",
+   "page": 9
+  },
+  {
+   "q": "What is Canara Bank's provision coverage ratio?",
+   "symbol": "CANBK",
+   "group": "table",
+   "figures": [
+    "95.34%"
+   ],
+   "document": "Investor presentation",
+   "page": 28
+  },
+  {
+   "q": "What is Federal Bank's return on equity?",
+   "symbol": "FEDERALBNK",
+   "group": "table",
+   "figures": [
+    "13.57%"
+   ],
+   "document": "Investor presentation",
+   "page": 33
+  },
+  {
+   "q": "What is Punjab National Bank's CET1 ratio?",
+   "symbol": "PNB",
+   "group": "table",
+   "figures": [
+    "14.44%"
+   ],
+   "document": "Investor presentation",
+   "page": 35
+  },
+  {
+   "q": "What is the employee attrition at Larsen & Toubro?",
+   "symbol": "LT",
+   "group": "missing",
+   "figures": null,
+   "document": null,
+   "page": null
+  },
+  {
+   "q": "What is the employee attrition at Kotak Mahindra Bank?",
+   "symbol": "KOTAKBANK",
+   "group": "missing",
+   "figures": null,
+   "document": null,
+   "page": null
+  },
+  {
+   "q": "What is the employee attrition at Federal Bank?",
+   "symbol": "FEDERALBNK",
+   "group": "missing",
+   "figures": null,
+   "document": null,
+   "page": null
+  },
+  {
+   "q": "What capacity utilisation does Maruti Suzuki's investor presentation give?",
+   "symbol": "MARUTI",
+   "group": "missing",
+   "figures": null,
+   "document": null,
+   "page": null
+  },
+  {
+   "q": "How much does ITC spend on R&D?",
+   "symbol": "ITC",
+   "group": "missing",
+   "figures": null,
+   "document": null,
+   "page": null
+  }
+ ],
+ "companies": {
+  "HDFCBANK": {
+   "name": "HDFC Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/HDFCBANK_23102026224657_SEintimationTranscriptofearningscall17oct2026.pdf",
+     "kind": "Call transcript",
+     "title": "HDFC Bank Limited has informed the Exchange about Transcript",
+     "filed": "2026-10-23",
+     "count": 17,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/HDFCBANK_17102026151509_SE_Intimation_earningcall_presentation17oct2026.pdf",
+     "kind": "Investor presentation",
+     "title": "HDFC Bank Limited has informed the Exchange about Presentation",
+     "filed": "2026-10-17",
+     "count": 1,
+     "pages": {
+      "1": " \nRegd. Office: HDFC Bank Limited, HDFC Bank House, Senapati Bapat Marg, Lower Parel (West), Mumbai – 400 013 \n \n \n \n \n \nRef. No. SE/2026-27/129 \n \nOctober 17, 2026 \n \nBSE Limited     National Stock Exchange of India Limited \nDept of Corporate Services   The Listing Department \nPhiroze Jeejeebhoy Towers,   Exchange Plaza \nDalal Street, Fort,    Bandra Kurla Complex, \nMumbai 400 001    Mumbai 400 051 \nScrip Code: 500180    Scrip Symbol: HDFCBANK \n \nDear Sir / Madam, \n \nSub: Presentation to be made at the Earnings Call \n \nWe refer to our letter dated October 13, 2026, informing about the earnings call with analysts and investors \nto be hosted by the Bank on Saturday, October 17, 2026 at 16:00 hours (IST), regarding the unaudited \nstandalone and consolidated financial results of the Bank for the quarter and half-year ended September 30, \n2026. \n \nIn this connection, we wish to inform you that the presentation to be made at the said earnings call has been \nmade available on the website of the Bank at the link: \n \nhttps://www.hdfc.bank.in/about-us/investor-relations \n \nThis is for your information and appropriate dissemination. \n \nThank you. \n \nYours faithfully, \nFor HDFC Bank Limited \n \n \nAjay Agarwal \nCompany Secretary \nGroup Head – Secretarial & Group Oversight  \n \n   CIN: L65920MH1994PLC080618        \nEmail: shareholder.grievances@hdfc.bank.in \nWebsite: www.hdfc.bank.in \n \n        HDFC Bank Limited, \n        Sandoz House, \n        Shivsagar Estate, \n  Dr. Annie Besant Road, \n  Worli, Mumbai – 400018            \n  Tel. No.:022-66521000 \n \n "
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/HDFCBANK_17102026135520_OutcomeofBMResults_17oct2026.pdf",
+     "kind": "Results filing",
+     "title": "HDFC Bank Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-17",
+     "count": 24,
+     "pages": {
+      "19": "HDFC BANK.\nWe understand your world \nNEWS RELEASE \nHDFC Bank Limited \nJIDFC BANK LIMITED, \nSandoz House, Shivsagar Estate, \nDr. Annie Besant Road, Wor \nMumbai - 400 018. \nCIN: 1.65920MI-11994PLC080618 \nFINANCIAL RESULTS (INDIAN GAAP) FOR THE QUARTER AND HALF YEAR \nENDED SEPTEMBER 30, 2026 \nThe Board of Directors of HDFC Bank Limited approved the Bank's (Indian GAAP) results \nfor the quarter ended September 30, 2026, at its meeting held in Mumbai on Saturday, \nOctober 17, 2026. The accounts have been subjected to a 'Limited Review' by the \nstatutory auditors of the Bank. \nSTANDALONE FINANCIAL RESULTS: \nProfit & Loss Account: Quarter ended September 30, 2026 \nThe Bank's net revenue was ₹ 484.5 billion for the quarter ended September 30, 2026, \nas against ₹ 459.0 billion for the quarter ended September 30, 2025. \nNet interest income (interest earned less interest expended) for the quarter ended \nSeptember 30; 2026 grew by 9.7% to ₹ 346.2 billion from ₹ 315.5 billion for the quarter \nended September 30, 2025. Net interest margin was at 3.16% on total assets, and 3.32% \nbased on interest earning assets. \nOther income (non-interest revenue) for the quarter ended September 30, 2026 was ₹ \n138.3 billion. The four components of other income for the quarter ended September 30, \n2026 were fees & commissions of ₹ 96.9 billion (₹ 88.4 billion in the corresponding quarter \nof the previous year), foreign exchange & derivatives revenue of ₹ 15.5 billion (₹ 15.9 \nbillion in the corresponding quarter of the previous year), treasury trading gains of ₹ 7.8 \nbillion (₹ 23.9 billion in the corresponding quarter of the previous year) and miscellaneous \nincome, including recoveries and dividend of ₹ 18.1 billion (₹ 15.3 billion in the \ncorresponding quarter of the previous year). \nOperating expenses for the quarter ended September 30, 2026 were ₹ 189.7 billion, as \nagainst ₹ 179.8 billion during the corresponding quarter of the previous year. The cost-\nto-income ratio for the quarter was at 39.1%. \nProvisions and contingencies for the quarter ended September 30, 2026 were ₹ 35.7 \n\\ i\\s,billion. The total credit cost ratio was at 0.44% for the quarter ended September 30, 2026. \nRegd. Office: I-IDFC Bank Limited, IIDEC Bank [louse, Senapati Bapat Marg, Lower Pare! (West), Mumbai - 400 013 \n",
+      "22": "HDFC BANK \nWe understand your world \nNEWS RELEASE FIDFC BANK LIMITED, Sandoz I louse, Shivsagar Estate, \nDr. Annie Besant Road, Worli,\nMumbai - 400 018. \nL65920M111994PLC080618 \nherein below are in accordance with the accounting standards used in their standalone \nreporting under the applicable GAAP. \nHDB Financial Services Ltd (HDBFSL), is a non-deposit taking NBFC in which the Bank \nholds a 74.1% stake. For the quarter ended September 30, 2026, HDBFSL's net revenue \nwas at ₹ 31.9 billion. Profit after tax for the quarter ended September 30, 2026 was ₹ 7.8 \nbillion compared to ₹ 5.8 billion for the quarter ended September 30, 2025, a growth of \n34.2%. Profit after tax for the half year ended September 30, 2026 was ₹ 15.7 billion. The \ntotal loan book was ₹ 1,245 billion as on September 30, 2026. Stage 3 loans were at \n2.43% of gross loans. Total CAR was at 21.4% with Tier-I CAR at 17.4%. \nHDFC Life Insurance Company Ltd (HDFC Life), in which the Bank holds a 50.5% \nstake, is a leading life insurance solutions provider. Profit after tax for the quarter ended \nSeptember 30, 2026 was ₹ 5.1 billion compared to ₹ 4.5 billion for the quarter ended \nSeptember 30, 2025, a growth of 13.6%. Profit after tax for the half year ended \nSeptember 30, 2026 was ₹ 11.2 billion. \nHDFC ERGO General Insurance Company Ltd (HDFC ERGO), in which the Bank \nholds a 50.2% stake, offers a range of general insurance products. Profit after tax for the \nquarter ended September 30, 2026 was ₹ 1.6 billion compared to ₹ 1.8 billion for the \nquarter ended September 30, 2025. Profit after tax for the half year ended September \n30, 2026 was ₹ 3.8 billion. \nHDFC Asset Management Company Ltd (HDFC AMC), in which the Bank holds a \n52.3% stake, is the Investment Manager to HDFC Mutual Fund, and offers a• \ncomprehensive suite of savings and investment products, For the quarter ended \nSeptember 30, 2026, HDFC AMC's Quarterly Average Assets Under Management were \napproximately ₹ 9,691 billion. Profit after tax for the quarter ended September 30, 2026 \nwas ₹ 7.5 billion compared to ₹ 7.2 billion for the quarter ended September 30, 2025. \nProfit after tax for the half year ended September 30, 2026 was ₹ 15.9 billion. \nHDFC Securities Ltd (HSL), in which the Bank holds a 93.9% stake, is amongst the \nleading broking firms. For the quarter ended September 30, 2026, HSL's total revenue \nwas ₹ 9.6 billion. Profit after tax for the quarter ended September 30, 2026 was ₹ 2.7 \nbillion, as against ₹ 2.1 billion for the quarter ended September 30, 2025, a growth of \n26.1%. Profit after tax for the half year ended September 30, 2026 was ₹ 5.6 billion. \nRcgd. Office: I IDFC Bank Limited, I-IDFC Bank House, Senapati Bapat Marg, Lower Parel (West), Mumbai - 400 013 \n"
+     }
+    }
+   ]
+  },
+  "ICICIBANK": {
+   "name": "ICICI Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ICICI2022_23102026175603_NSEBSE23102026.pdf",
+     "kind": "Call transcript",
+     "title": "Analysts/Institutional Investor Meet/Con. Call Updates: ICICI Bank Limited has informed the Exchange about transcript of the call with media and of earnings call with analysts and investors on the",
+     "filed": "2026-10-23",
+     "count": 42,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026164525_BSENSE17102026.pdf",
+     "kind": "Investor presentation",
+     "title": "ICICI Bank Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-17",
+     "count": 66,
+     "pages": {
+      "1": " \n \n \n \nOctober 17, 2026 \n \nBSE Limited \nListing Department \nPhiroze Jeejeebhoy Towers \nDalal Street \nMumbai 400 001 \n   National Stock Exchange of India Limited \n   Listing Department \n   Exchange Plaza, 5th floor \n   Plot No. C/1, G Block \n   Bandra-Kurla Complex \n   Bandra (East) \n   Mumbai 400 051 \nDear Sir/Madam, \n \nSub: Investor Presentation \n \nPlease find attached the investor presentation which will be referred during the earnings \ncall with analysts and investors for the financial results of the Bank for the quarter and \nsix months ended September 30, 2026. \n \nThe said presentation is being uploaded on the website of the Bank and can be accessed \nat https://www.icici.bank.in/about-us/qfr \n \nThis is for your information and records.  \n \nYours sincerely,  \n    For ICICI Bank Limited \n \n \n \n \nVivek Ranjan \nLeadership Team \n \nEncl. : as above. \n \n \nCopy to:   \n(i) New York Stock Exchange (i i) SIX Swiss Exchange Limited \n(iii) Singapore Stock Exchange (iv) Japan  Securities Dealers Association    \n "
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ICICI2022_17102026152039_NSEBSE17102026.pdf",
+     "kind": "Results filing",
+     "title": "Outcome of Board Meeting: ICICI Bank Limited has submitted to the Exchange, the unaudited financial results of the Bank (standalone and consolidated) for the quarter",
+     "filed": "2026-10-17",
+     "count": 32,
+     "pages": {
+      "27": "ICICI Bank Limited \nICICI Bank Towers \nBandra Kurla Complex \nMumbai 400 051  \n \n \n \n \n \n \n2 \n \nProfit & loss account \n \n• Profit before tax excluding treasury  increased by 23.4% to ₹ 19,954 crore (US$ 2.1 \nbillion) in Q2-2027 compared to ₹ 16,164 crore (US$ 1.7 billion) in the quarter ended \nSeptember 30, 2025 (Q2-2026) \n• Core operating profit increased by 21.8% year-on-year to ₹ 20,805 crore (US$ 2.2 \nbillion) in Q2-2027 from ₹ 17,078 crore (US$ 1.8 billion) in Q2-2026 \n• Core operating profit excluding dividend from subsidiaries increased  by 25.0% \nyear-on-year to ₹ 20,342 crore (US$ 2.1 billion) in Q2-2027 from ₹ 16,268 crore \n(US$ 1.7 billion) in Q2-2026 \n• Net interest income (NII) increased by 17.7% year-on-year to ₹ 25,339 crore (US$ 2.6 \nbillion) in Q2-2027 from ₹ 21,529 crore (US$ 2.2 billion) in Q2-2026 \n• Net interest margin was 4.18% in Q2-2027 compared to 4.36% in Q1-2027 and 4.30% \nin Q2-2026. The benefit of interest on tax refund was negligible in Q2-2027 compared \nto 8 basis points in Q1-2027 and negligible in Q2-2026. Excluding the benefit of \ninterest on tax refund, the net interest margin was 4.28% in Q1-2027.   \n• Non-interest income, excluding treasury, increased by 12.5% year-on-year to ₹ 8,277 \ncrore (US$ 864 million) in Q2-2027 from ₹ 7,356 crore (US$ 768 million) in Q2-2026 \n• Fee income increased by 20.1% year-on-year to ₹ 7,795 crore (US$ 813 million) in Q2-\n2027 from ₹ 6,491 crore (US$ 677 million) in Q2-2026. Fees from retail, rural and \nbusiness banking customers constituted about 75% of total fees in Q2-2027 \n• Operating expenses increased by 8.5% year -on-year to ₹ 12,811 crore (US$ 1.3 \nbillion) in Q2-2027 from ₹ 11,807 crore (US$ 1.2 billion) in Q2-2026 \n• There was a treasury loss of ₹ 230 crore (US$ 24 million) in Q2-2027 as compared to \ngain of ₹ 151 crore (US$ 16 million) in Q1-2027 and ₹ 220 crore (US$ 23 million) in \nQ2-2026 primarily reflecting market movements \n• Provisions (excluding provision for tax) were ₹ 851 crore (US$ 89 million) in Q2-2027 \ncompared to ₹ 914 crore (US$ 95 million) in Q2-2026. At September 30, 2026, the \nBank continued to hold contingency provision of ₹ 13,100 crore (US$ 1.4 billion), and \nadditional standard asset provision of ₹ 1,283 crore (US$ 134 million) made in Q3-\n2026 as directed by RBI in respect of the agricultural priority sector portfolio \n• Profit before tax increased by 20.4% year-on-year to ₹ 19,724 crore (US$ 2.1 billion) \nin Q2-2027 from ₹ 16,384 crore (US$ 1.7 billion) in Q2-2026 \n• Profit after tax increased by 20.1% year-on-year to ₹ 14,843 crore (US$ 1.5 billion) in \nQ2-2027 compared to ₹ 12,359 crore (US$ 1.3 billion) in Q2-2026 \n \nCredit growth \n \nTotal advances increased by 30.0% year-on-year and 12.3% sequentially to ₹ 18,31,580 \ncrore (US$ 191.1 billion) at September 30, 2026 . Excluding loans provided by \ninternational branches of the Bank against FCNR (B) deposits, total loans grew by 24.1% \nyear-on-year and 7.3% sequentially. The retail and rural loan portfolio grew by 14.8% \nyear-on-year and 3.2% sequentially, and comprised 51.6% of the total loan portfolio at \nSeptember 30, 2026. Including non-fund outstanding, the retail and rural portfolio was    \n43.0% of the total portfolio at September 30, 2026. The business banking portfolio grew \nby 33.8% year-on-year and 11.1% sequentially at September 30, 2026 . The domestic \n({)/CIC/ Bank "
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ICICI2022_12102026180729_BSENSE_12102026.pdf",
+     "kind": "Results filing",
+     "title": "ICICI Bank Limited has informed the Exchange about Call with media on financial results for the quarter and six months ended September 30, 2026.",
+     "filed": "2026-10-12",
+     "count": 2,
+     "pages": {}
+    }
+   ]
+  },
+  "SBIN": {
+   "name": "State Bank of India",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/SBIN_07112026180825_BSE_NSE_Transcript_07112026.pdf",
+     "kind": "Call transcript",
+     "title": "State Bank Of India has informed the Exchange about Transcript",
+     "filed": "2026-11-07",
+     "count": 31,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026135925_Presentation.pdf",
+     "kind": "Investor presentation",
+     "title": "State Bank Of India has informed the Exchange about Investor Presentation",
+     "filed": "2026-11-03",
+     "count": 47,
+     "pages": {
+      "1": "   \n \nThe Listing Department,   \nBSE Limited,  \nPhiroje Jeejeebhoy Towers,  \n25th Floor, Dalal Street,  \nMumbai – 400001  \nThe Listing Department, \nNational Stock Exchange of India Limited,  \nExchange Plaza, 5th Floor, C / 1, ‘G’ Block,  \nBandra Kurla Complex, Bandra (East), \nMumbai – 400051  \n \nBSE SCRIP Code: 500112 \n \nNSE SCRIP Code: SBIN \n \nCC/S&B/AND/2026-27/502                                                               03.11.2026  \n  \nMadam / Sir, \n \nPresentation on Financial Results for the quarter and half year ended \n30.09.2026 \n \nln compliance with the provisions of Regulation 30 read with Clause 15 of Para A Part \nA of Schedule III to SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015, we submit the presentation for analysts / investors on Financial \nResults of the Bank for the quarter and half ended 30.09.2026. \n \nThe analyst presentation is available on the website of the Bank under the link: \n \nhttps://sbi.bank.in/web/investor-relations/analyst-presentation \n \nYours faithfully, \n \n \n \n \n(Aruna N. Dak) \nDGM (Compliance & Company Secretary) \n \nEncl: A/a \n \n",
+      "9": "Quarter Ended YoY \nGrowthQ2FY26 Q2FY27\nProfit & \nLoss \n(₹ in Crores)\nNet Interest Income 42,847 49,143 14.69%\nNet Interest Margin – Whole Bank (%) 2.96 2.94 -2 bps\nNet Interest Margin – Domestic (%) 3.08 3.11 3 bps\nOperating Profit 31,904 34,226 7.28%\nNet Profit 20,160 23,038 14.28%\nBalance \nSheet\n(₹ in Crores)\nGross Advances 44,19,674 52,08,344 17.84%\nTotal Deposits 55,91,700 62,77,919 12.27%\nKey Ratios \n(in %)\nCredit Cost 0.39 0.22 -17 bps\nGross NPA 1.73 1.39 -34 bps\nNet NPA 0.42 0.36 -6 bps\nPCR (Incl. AUCA) 92.29 91.83 -46 bps\nPCR 75.79 74.43 -136 bps\nCapital Adequacy 14.62 16.09 147 bps\nKey indicators\n8\n₹ in Crores\n21,24,266\n22,96,883\nSep 25 Sep 26\n8.13% YoYCASA \nDeposits\n23,85,789\n27,85,198\nSep 25 Sep 26\n16.74% YoYRetail Term \nDeposits\n25,03,694\n29,37,856\nSep 25 Sep 26\n17.34% YoYRAM \nAdvances\n12,39,346\n14,39,156\nSep 25 Sep 26\n16.12% YoYCorporate \nAdvances\n",
+      "44": "Regional Rural Banks – Sponsored by SBI \nPerformance Highlights – Q2FY27\n9 RRBs operating in 9 States\n• Deposits at ₹ 1,52,407 crores ▲ 11.55% YoY\n• CASA ▼ 27 bps YoY at 50.83%\n• Gross Advances at ₹ 1,31,454 crores ▲ 13.77% YoY\n• CD Ratio ▲ 168 bps YoY at 86.25%\n• NIM ▲ 44 bps YoY at 4.20%\nNetwork of 4,199 branches in 196 districts\n• Gross NPA ▼ 24 bp YoY at 2.43%\n• Net Profit of ₹ 2,130 crores ▲ 49.58% YoY\n• ROA ▲ 55 bps YoY at 2.05%\n• PCR ▼ 7 bps YoY at 87.07%\n• ROE ▲ 464 bps YoY at 19.97%\n43"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/SBIN_03112026134649_FR_DSC.pdf",
+     "kind": "Results filing",
+     "title": "State Bank Of India has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-11-03",
+     "count": 32,
+     "pages": {}
+    }
+   ]
+  },
+  "AXISBANK": {
+   "name": "Axis Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/AXISBANK1_26102026203250_SignedSEIntimationQ2FY27EarningsCallTranscript.pdf",
+     "kind": "Call transcript",
+     "title": "Axis Bank Limited has informed the Exchange about Transcript",
+     "filed": "2026-10-26",
+     "count": 1,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/AXISBANK1_17102026131104_PressRelease_IR_PPT_Q2FY27Signed.pdf",
+     "kind": "Investor presentation",
+     "title": "Axis Bank Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-17",
+     "count": 79,
+     "pages": {
+      "1": " \n \nAXIS/CO/CS/474/2026-27 \n \nOctober 17, 2026 \n \nNational Stock Exchange of India Limited  \nExchange Plaza,  \nPlot No. C/1, “G” Block \nBandra-Kurla Complex \nBandra (E), Mumbai – 400 051 \n \nNSE Symbol: AXISBANK \nBSE Limited \nP. J. Towers,  \nDalal Street  \nFort, Mumbai – 400 001 \n \n \nBSE Scrip Code: 532215 \n \nDear Sir/Madam, \n \nREF.: DISCLOSURE UNDER REGULATION 30 OF THE SEBI (LISTING OBLIGATIONS AND DISCLOSURE \nREQUIREMENTS) REGULATIONS, 2015 (“SEBI LISTING REGULATIONS”)  \nSUB.: PRESS RELEASE AND INVESTOR PRESENTATION ON THE FINANCIAL RESULTS OF AXIS BANK \nLIMITED (“BANK’) FOR THE QUARTER AND HALF-YEAR ENDED SEPTEMBER 30, 2026 \n \nIn reference to our letter no. AXIS/CO/CS/403/2026 -27 dated September 17, 2026 , and pursuant to \nRegulation 30 of the SEBI Listing Regulations, a copy of the Press Release and Investor Presentation \non the unaudited standalone and consolidated financial results of the Bank for the quarter and half-\nyear ended September 30, 2026, are attached herewith.  \n \nThis is for your information and records.  \n \nThanking You.  \n \nWith warm regards, \n \nFor Axis Bank Limited  \n \n \n \nSandeep Poddar  \nCompany Secretary  \n \nEncl: as above \nCC: London Stock Exchange \n        Singapore Stock Exchange \n \n \n ",
+      "3": "  \n    \n2 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nQ2FY27 Performance at a Glance    \n• Healthy core operating performance supported by strong NII \no Core operating revenue at ₹21,817 crores, up 10% YOY \no Net Interest Margin (NIM) at 3.36%; and excl. of FCNR (B) impact NIM at 3.47% \no Fee income up 6% YOY; granular fee constituted 90% of overall fees \n• Robust deposit growth sustained across average and period end balances supported by CASA & FCNR (B) inflow \no QOQ QAB1 | MEB1 basis, total deposits up 7% | 6%; TD1 up 10% | 8%, CA up 3%| -%, SA up 2% | 2%, respectively \no QAB1 | MEB1 CASA grew 14% | 11% YOY and 3% | 2% QOQ, CASA ratio at 35% | 36%, respectively \no Cost of funds decreased by 8 bps YOY \n• Strong loan growth delivered supported by sustained growth in retail disbursements \no Advances grew 23% YOY and 9% QOQ; Bank’s focus segments2 grew by 18% YOY and 6% QOQ  \no SBB2+SME+MC at ₹3,316 bn | 24% of total loans, grew 25% YOY, up ~772 bps in the last 5 years \no Retail loans grew 16% YOY of which SBB book grew 21% YOY and 7% QOQ, and Rural loans grew 20% YOY and \n4% QOQ, Retail disbursements grew 22% YOY  \n• Well capitalized with adequate liquidity buffers \no Additional cushion of ~49 bps over the reported CAR, attributable to other provisions 3 and one-time standard asset \nprovision3 aggregating ₹8,006 crores \no Excess SLR of ₹1,04,306 crores \no Average LCR4 during Q2FY27 was ~ 119% \n• Continue to maintain our strong position in Payments and Digital Banking \no Axis Mobile app continue to be among the world’s top rated 5 Mobile banking app on Google Play store and iOS app \nstore with a rating of 4.8 on both, with ~16 mn MAU6  \no Continues to be amongst the largest player in Merchant Acquiring business with terminal market share7 of ~25.7% \n• Stable asset quality \no GNPA at 1.16% down 30 bps YOY and 12 bps QOQ, NNPA at 0.35% down 9 bps YOY and 4 bps QOQ \no PCR healthy at 70%; On an aggregated basis, Coverage8 ratio at 164% up 17% YOY \no Gross slippage ratio9 at 1.48%, down 63 bps YOY & 31 bps QOQ, Net slippage ratio9 at 0.75%, down 30 bps YOY & 37 bps QOQ \no Net credit cost9 at 0.45%, down 28 bps YOY and 18 bps QOQ \n• Key domestic subsidiaries10 delivered healthy performance \no H1FY27 net profit at `1,210 crores up 29% YOY, with a return on investment in domestic subsidiaries of ~45% \no Axis Finance H1FY27 PAT at ₹546 crores up 42% YOY, Stable asset quality metrics with net NPA at 0.35% \no Axis AMC’s H1FY27 PAT11 at ₹370 crores up 36% YOY, Axis Securities H1FY27 PAT11 at ₹191 crores up 9% YOY \no Axis Capital H1FY27 PAT at ₹149 crores up 61% YOY; executed 20 ECM and 5 non-ECM deals in Q2FY27 \n \n1 QAB: Quarterly Average Balance, MEB: Month End balance, TD: Term Deposits  2 Bank’s focus segments include Small Business Banking (SBB), Small & Medium Enterprises, (SME), Mid \nCorporate, Rural, Personal Loans (PL) and Credit Card Advances; 3 not included in CAR calculation;  4 Liquidity Coverage Ratio; 5 with 3.5mn+ reviews;   6 Monthly active users, engaging in financial \nand non-financial transactions; 7 Based on RBI data as of Aug-26; 8 (specific+ standard+ additional + other contingencies) / IRAC GNPA; 9 Annualized;   10 Figures of subsidiaries are as per Indian \nGAAP, as used for consolidated financial statements of the Group; 11 Adjusted for impact of transfer of PMS business from Axis Securities to Axis AMC \n ",
+      "12": "Quarterly Results Q2FY27 2\nCumulative provisions \n(standard + additional non-NPA)\nAxis Bank at a glance\nAxis Bank\nMarket Share\n~ 55 mn \nCustomers\n1,00,900+ \nEmployees\n3.36% \nNet Interest Margin 5\n2.14% \nCost to Assets 5\n2.19% \nOperating Profit Margin 5\nBalance Sheet 16.27% |  14.61%\n \nProfitability\nKey Subsidiaries\n1Domestic network including extension counters; 2 Based on the Bank’s aggregate advances/ deposits over RBI data as of September 30, 2026 3 UPI payer PSP space market share by volume for Q2FY27 \n4 Credit Cards in force market share as of Aug’26  5 for Q2FY27   6 CAR – Capital Adequacy ratio; CET 1 – Common Equity Tier 1 ratio; \n7 for H1FY27  8 Adjusted for impact of transfer of PMS business from Axis Securities to Axis AMC;\nPCR          Net NPACAR 6 CET 16\n`159 bn | 1.16% 70% | 0.35%\n3rd \nlargest Private Bank in India\n6,414\nBranches 1\n42%  \nYOY growth in \nAxis Finance PAT 7\n61% \nYOY growth in \nAxis Capital PAT 7\n9% \nYOY growth in \nAxis Securities PAT 7, 8\n13.96% \nConsolidated ROE 5\nTraditional Banking Segment Digital Banking Segment\n5.4% \n  Assets 2\n5.8% \nAdvances 2\n5.1% \nDeposits 2\n~ 38% \nUPI 3 \n~ 13% \nCredit Cards 4\n36% \nYOY growth in \nAxis AMC PAT 7, 8"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/AXISBANK1_17102026125236_AxisBank_Q2FY27_results.pdf",
+     "kind": "Results filing",
+     "title": "Axis Bank Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-17",
+     "count": 17,
+     "pages": {}
+    }
+   ]
+  },
+  "INDUSINDBK": {
+   "name": "IndusInd Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/INDUSINDBK3_27102026112538_TranscriptofEarningCall.pdf",
+     "kind": "Call transcript",
+     "title": "IndusInd Bank Limited has informed the Exchange about Transcript of Earning Call",
+     "filed": "2026-10-27",
+     "count": 1,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/INDUSINDBK4_23102026161027_Investor_Presentationmergedfinalsigned.pdf",
+     "kind": "Investor presentation",
+     "title": "Indusind Bank Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-23",
+     "count": 42,
+     "pages": {
+      "1": " \n  \n \n \n \nSolitaire Corporate Park Office: IndusInd Bank Limited, Building No.7, Ground floor, Solitaire \nCorporate Park, Andheri –Ghatkopar Link Road, Chakala Andheri (E), Mumbai – 400 093, India, Tel: (022) \n66412442 \n \nRegistered Office: 2401 Gen. Thimmayya Road, Pune 411001, India \nContact us:(020) 2634 3201| Email us: reachus@indusind.com | Visit us: www.indusind.bank.in \n \nCIN: L65191PN1994PLC076333 \n \nOctober 23, 2026 \n \nNational Stock Exchange of India Limited (Symbol: INDUSINDBK) \nBSE Limited (Scrip Code: 532187) \nLuxembourg Stock Exchange \n \nMadam / Dear Sir, \n \nSub.:  Investor Presentation on the Unaudited Consolidated and Standalone Financial \nResults of the Bank for the quarter and half year ended September 30, 2026 \n \nRef.:  Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015 \n \nIn continuation to our Intimation dated October 13, 2026, please find enclosed herewith the  \nInvestor Presentation on the Unaudited Consolidated and Standalone Financial Results of the Bank \nfor the quarter and half year ended September 30, 2026. \n \nThis intimation is also being uploaded on the Bank's website at www.indusind.bank.in. \n \nWe request you to take the above information on record.  \n \nThanking you, \n \nYours faithfully, \n \nFor IndusInd Bank Limited \n \n \n \nAnand Kumar Das \nCompany Secretary \n \nEncl: a/a \n \n \n \n \n  ",
+      "5": "4\nHighlights for Q2FY27\nBalance Sheet\nAcceleration in Business Momentum \nAcross Segments\nAsset Quality\nContinued moderation in stress \npools with lower slippages\nProfit & Loss\nAvg Total Deposits: ↑ 7% QoQ\nAvg Retail Deposits: ↑ 5% QoQ\nRetail Deposit share: 49.0% vs. 49.5% QoQ\nAvg Total Loans: ↑ 9% QoQ\nAvg Retail Loans: ↑ 9% QoQ\nAvg Wholesale Loans: ↑ 9% QoQ\nGNPAs: 2.73% vs 3.25% QoQ\nNNPAs: 0.83% vs 0.95% QoQ\nPCR: 70% vs 71% QoQ\nNet Security Receipts: 0.03% vs 0.07% QoQ\nRestructured Book: 0.04% vs 0.05% QoQ\nSMA 1 & SMA2: 0.05% vs 0.12% QoQ\nNIM Impact coming from FCNR (B) \nmobilization; offset by other P&L line \nitems.\nNII: Rs4,569Crs ↓2% QoQ\nPPOP: Rs2,874Crs ↑4% QoQ\nPAT: Rs1,242Cr ↑ 20% QoQ\nNIM: 3.23% vs 3.57% QoQ\nRoA: 0.87% vs 0.78% QoQ\nRoE: 7.37% vs 6.26% QoQ"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/INDUSINDBK3_23102026155243_Financialresultsfinalsigned.pdf",
+     "kind": "Results filing",
+     "title": "Outcome of Board Meeting: IndusInd Bank Limited has submitted to the Exchange, the Unaudited Consolidated and Standalone Financial Results for the quarter and half ye",
+     "filed": "2026-10-23",
+     "count": 18,
+     "pages": {}
+    }
+   ]
+  },
+  "CANBK": {
+   "name": "Canara Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/CANBK_17102026190110_LettertoSE17102026Transcript.pdf",
+     "kind": "Call transcript",
+     "title": "Canara Bank has informed the Exchange about Transcript",
+     "filed": "2026-10-17",
+     "count": 34,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026121259_LettertoSE14102026IPsD.pdf",
+     "kind": "Investor presentation",
+     "title": "Canara Bank has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-14",
+     "count": 47,
+     "pages": {
+      "1": " \n_______________________________________________________________________________________________________________________ \nसिचवीय िवभाग                                             Secretarial Department  \nŮधान कायाŊलय                           Head Office                          F    +91 80 22248831 \n112, जे सी रोड, बŐगलूŜ - 560002                112 J C Road, Bengaluru - 560002    T    +91 80 22100250 \nE-Mail - hosecretarial@canarabank.com               www.canarabank.bank.in                        \n \n Ref: SD:345/346/11/12:2026-27                                                                             14.10.2026 \nThe Vice President \nBSE Ltd. \nPhiroze Jeejeebhoy Towers \nDalal Street \nMumbai - 400 001 \n \nScrip Code: 532483 \nThe Vice President \nListing Department \nNational Stock Exchange of India Ltd \nExchange Plaza \nBandra-Kurla Complex, Bandra [E] \nMumbai - 400 051 \nScrip Code: CANBK \n \nSub: Investor Presentation  \n \nPursuant to Regulation 30 and other applicable provisions of the SEBI (LODR) Regulations, \n2015, a copy of Investor Presentation on the Financial Results (Standalone & Consolidated) of \nthe Bank for the Second Quarter & Half-year ended 30.09.2026 is enclosed herewith. \n \n \nThis is for your information & records. \n \n \nThanking You, \n \n \n \nSantosh Kumar Barik \nCompany Secretary    ",
+      "28": "Page 27\nAsset Quality Ratios\n₹ in Crore\nParameters Sep'25 Mar'26 Jun'26 Sep'26\nGross NPA 27040 22740 20354 18299\nGross NPA (%) 2.35 1.84 1.57 1.33\nNet NPA 6113 5209 4653 4053\nNet NPA (%) 0.54 0.43 0.36 0.30\nProvision Coverage Ratio (%) 93.59 94.21 94.76 95.34\nCredit Cost (%) (Annualised) 0.68 0.59 0.49 0.47\nSlippage Ratio (%) 0.19 0.24 0.15 0.15\nConfidential"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/CANBK_14102026120739_LettertoSE14102026fs.pdf",
+     "kind": "Results filing",
+     "title": "Canara Bank has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-14",
+     "count": 39,
+     "pages": {}
+    }
+   ]
+  },
+  "PNB": {
+   "name": "Punjab National Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/pnb2_23102026151409_Intimation_Transcript_23102026_DS.pdf",
+     "kind": "Call transcript",
+     "title": "Punjab National Bank has informed the Exchange about Transcript",
+     "filed": "2026-10-23",
+     "count": 26,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162720_Intimation_AnalystPresentation_16102026_DS_.pdf",
+     "kind": "Investor presentation",
+     "title": "Punjab National Bank has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-16",
+     "count": 50,
+     "pages": {
+      "1": " \nShare Department, Board & Coordination Division, Head Office Plot No.4 Sector 10, Dwarka,  \nNew Delhi–110075, E-mail: hosd@pnb.bank.in  \n \nScrip Code: PNB Scrip Code: 532461 \nNational Stock Exchange of India Limited \n“Exchange Plaza” \nBandra – Kurla Complex, Bandra (E) \nMumbai – 400 051 \nBSE Limited \n1st Floor, Phiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai – 400 001 \n   Date: 16.10.2026 \nDear Sir (s), \nReg.: Analyst Presentation on Unaudited (Reviewed) Financial Results for the \nQuarter / Half-Year ended on 30th September, 2026 \nPursuant to Regulation 30 read with Clause 15 of Para A of Part A of Schedule III of the \nSEBI (LODR) Regulations, 2015, please find enclosed Analyst Presentation on the \nUnaudited (Reviewed) Financial Results of the Bank for the quarter /half-year ended 30th \nSeptember, 2026. \n \nThe same is also available at https://pnb.bank.in/financials-current.html.   \n \nYou are requested to take the above on record. \n \nThanking you, \n                                                                    \n(Bikramjit Shom) \nCompany Secretary \n \nEnclosed: As above \n \n \n \n \n \n \n \n \n \n \n \n \npnb.bank.in \n",
+      "35": "Capital Adequacy\nAmt ₹ in  Crore\n34\n12.75% 12.52% 13.62% 14.52% 14.44%\n1.66% 1.61%\n1.53%\n1.51% 1.45%2.78% 2.64% 2.59% 2.10% 2.06%\nSep'25 Dec'25 Mar'26 Jun'26 Sep'26\nCRAR %\n17.19% 16.77% 17.74% 18.13%\n14.41% 14.13% 15.15%\n16.03%\nCapital & CRAR\nSl. Parameters  Sept’25 June’26 Sept’26\n1 Total Capital (Tier 1+2) 147269 166377 170219\nCRAR % 17.19% 18.13% 17.95%\nOut of Which,\n2 Tier 1 123482 147083 150687\nTier 1% 14.41% 16.03% 15.89%\n2a Common Equity 109299 133285 136895\nCET-1 % 12.75% 14.52% 14.44%\n2b Additional Tier 1 14183 13798 13792\nAT-1 % 1.66% 1.51% 1.45%\n3 Tier 2 23787 19294 19532\nTier-2 % 2.78% 2.10% 2.06%\nRisk Weighted Assets\nSl. Parameters  Sept’25 June’26 Sept’26\n1 Total RWA 856879 917780 948163\nOut of Which,\na Credit RWA 761519 813403 842303\nb Market RWA 8404 9278 10761\nc Operational RWA 86956 95099 95099\nHighlights Business Financial Asset Quality Share/Capital Digitalisation/Analytics HR/Network/GB/RRB ESG/Award\n15.89%\n17.95%"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/pnb2_16102026162335_Intimation_Outcome_Board_Meeting_16102026_DS.pdf",
+     "kind": "Results filing",
+     "title": "Punjab National Bank has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-16",
+     "count": 27,
+     "pages": {
+      "9": "effective date. However, Bank has not entered into any new tie-up after effective\ndate of 01.01.2026, hence weighted average ROI is not applicable.\n23. The Provisioning Coverage Ratio (including Technically Written off accounts) as at\nSeptember 30, 2026 works out to 97.32% (96.91% as at September 30, 2025).\n24. In accordance with RBI circular no. RBI/DOR/2025-26/159 DOR.STR.REC.No.78/\n21.04.048/2025-26 dated November 28, 2025, the details of loans transferred/ acquired\nduring the quarter ended September 30, 2026 are given below:\n1.\n11.\nThe Bank has not acquired any Special Mention Accounts (SMA) and also not\ntransferred any loans not in default or Special Mention Accounts (SMA).\nDetails of loans not in default acquired through assignment:\nParticulars\nAmount of Loan\nWejghted average matu\nWeiqMaveraqmldinq m\nRetention of bennal ec8 nomic interest\nTangible security coverage\nBatirme distribution of rated loans\nValues\nRs. 6650.65 crore\n167.09 months\n25.49 months\n10%\n230.62%\nNA\norigjnator'\n111 The Bank has not acquired any non-performing assets.\nIV. Details of non-performing assets (NPAs) transferred:\nAmount in Rs. crore\nParticulars To ARCs To permitted\ntransferees\nTo other\ntransferees\nNo. of accounts Nil Nil Nil\nAggregate principal\nloans transferred\noutstanding of Nil Nil Nil\nWeighted average residual tenor of\nthe loans transferred Nil Nil Nil\nNet book value of loans transferred\nat the time of transfer) Nil Nil Nil\nAl lregate consideration Nil Nil Nil\nAdditional consideration realized in\nrespect of accounts transferred in\nearlier years\n35.40 Nil Nil\nQuantum of excess Provision\nreversed to the Profit & Loss account\non account of sale of stressed loans\nNil Nil Nil\n25. As per RBI Circular no. RBI/DOR/2025-26/159 DOR.STR.REC.No.78/21.04.048/ 2025-\n26 dated November 28, 2025, on Reserve Bank of India (Commercial Banks- Transfer\n\\\n"
+     }
+    }
+   ]
+  },
+  "FEDERALBNK": {
+   "name": "The Federal Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/FEDERALBNK_16102026132852_FBL_Investor_Presentation_Q2.pdf",
+     "kind": "Investor presentation",
+     "title": "The Federal Bank Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-16",
+     "count": 43,
+     "pages": {
+      "1": " \n \nSecretarial Department \n \nFederal Bank  | 6th Floor, Federal Towers, Bank Junction, Aluva | Kerala | 683101 \nPhone: 0484- 2622263| E-mail: secretarial@federalbank.co.in | Website: www.federal.bank.in \nCIN: L65191KL1931PLC000368   \n \nSEC/LODR/261/2026-27                                                                                                      October 16, 2026  \n                                                                                                                              \nThe Manager \nThe National Stock Exchange of India Limited  \nExchange Plaza, Bandra-Kurla Complex, \nBandra (E), Mumbai – 400 051. \nThe Manager  \nDepartment of Corporate Services  \nBSE Limited, Phiroze Jeejeebhoy Towers, \nFloor 25, Dalal Street, Mumbai – 400 001 \n \nRe: Scrip Symbol: FEDERALBNK/ Scrip Code: 500469 \n \nDear Madam/ Sir, \n \nSub: Investor Presentation \n \nPursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, \nplease find enclosed herewith the Investor Presentation on the Unaudited Financial Results for the quarter \nand half year ended September 30, 2026. \n \nThe same is also being made available on the Bank’s website at https://www.federal.bank.in/financial-\nresult   \n \nKindly take the same on record. \n \nThanking you, \n \nYours faithfully, \n \nFor The Federal Bank Limited \n \n \nSamir P Rajdev \nCompany Secretary ",
+      "5": "4\nROA\n1.32 %\n1.09 %\nROE\n13.57 %\n11.01 %\nEPS\n₹ 22.26\n₹ 15.42\nBVPS\n₹ 166.32\n₹ 141.58\nNIM\n3.32 %\n3.06 %\nCost to Income\n52.08 %\n54.04%\nCredit Cost\n31 bps\n50 bps\nSlippage Ratio\n59 bps\n94 bps\nBalance Sheet\n₹ 4.27 Lakh Cr\n₹ 3.56 Lakh Cr\nCRAR\n16.84 %\n15.71%\nPCR (excl TWO)\n86.78 %\n73.45 %\nFee Income\n₹ 1168 Cr\n₹886 Cr\nKEY \nHIGHLIGHTS \nFOR\n \nQ2FY27\nBusiness Franchise now stands over ₹6.4 Lakh Crore - a 20% YoY growth. \nAverage CASA crosses ₹1 Lakh Crore - a 21% YoY growth.\nCustomer Assets crosses ₹3 lakh crore – a 20% YoY growth\nDecadal Best\nRecord Core Earnings on a Strengthening Balance Sheet\nYoY comparison\nHighest Ever\nNet Profit\n1,386 Cr\nOther Income\n1,490 Cr\nGross NPA\n1.32%\nNet NPA\n0.17%\nFee to Asset\n1.11%",
+      "33": "Q2 FY26 Q3 FY26 Q4 FY26 Q1 FY27 Q2 FY27\nBook Value\n(Per Share in ₹) 141.58 145.76 157.00 161.87 166.32\nEPS (annualized) 15.42 16.79 20.73 19.15 22.26\nCASA + Deposits < ₹3Cr\n(% of Total Deposits) 83% 84% 85% 85% 81%\nROA % 1.09 1.15 1.36 1.22 1.32\nRoRWA % 1.92 2.03 2.44 2.21 2.48\nROE % 11.01 11.68 13.69 12.01 13.57\nCost / Income % 54.04 53.92 47.28 52.50 52.08\nNet NPA % 0.48 0.42 0.20 0.18 0.17\nProfitability\n(Annualized)\nShareholder value\nEfficiency\nGranularity\n32\nKey Indicators",
+      "39": "38\nStrong & Diverse Board\nESG\nWomen \nRepresentation \nin workforce\nWomen \nRepresentation \nin the Board40% 10%\nCybersecurity Awareness\n‘Twice is Wise’ – a \nCybersecurity Awareness \nCampaign conducted\nSocial Responsibility\nSpeak for India, debate \ncompetition conducted \nproviding a transformative \nplatform for student \nexpression.\nGovernance Structure\nDedicated E&S committee \nchaired by MD & CEO to track \nthe ESG strategies & actions\nTotal Board \nMembers\nIndependent \nDirectors10 60%\nCertifications\n✓ Information Security Management System\n✓ Business Continuity Management System\n✓ Payments Card Industry Data Security Standard\nStrong & \nDiverse Board\nFocus on \nGender diversity\nESG\nCertifications\nCorporate Governance & ESG snapshot"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/FEDERALBNK_16102026195845_Analyst_Call_Transcript_Q2FY27_Exchange_Intimation_S.pdf",
+     "kind": "Call transcript",
+     "title": "The Federal Bank Limited has informed the Exchange about Transcript",
+     "filed": "2026-10-16",
+     "count": 1,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/FEDERALBNK_16102026132028_FBL_BM_Outcome_Q2_S.pdf",
+     "kind": "Results filing",
+     "title": "The Federal Bank Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-16",
+     "count": 14,
+     "pages": {}
+    }
+   ]
+  },
+  "BANKBARODA": {
+   "name": "Bank of Baroda",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_04112026175646_SEQ2MMAMT.pdf",
+     "kind": "Call transcript",
+     "title": "Bank Of Baroda has informed the Exchange about Transcript",
+     "filed": "2026-11-04",
+     "count": 30,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026163504_SEPRESENTATION.pdf",
+     "kind": "Investor presentation",
+     "title": "Bank Of Baroda has informed the Exchange about Investor presentation - Q2",
+     "filed": "2026-10-30",
+     "count": 47,
+     "pages": {
+      "1": " \n \nबडौदा कॉपȾरेट सɅटर, सी-26, जी-Þ लॉक, बाÛġा कुला[ कॉà Ü लेÈ स, मुंबई 400 051, भारत. \nBaroda Corporate Centre, Bandra Kurla Complex, Mumbai 400 051, India फोन / Ph : 91 22 6698 5812 \nई मेल / E Mail : companysecretary.bcc@bankofbaroda.bank.in वेब / Web : www.bankofbaroda.bank.in \n \n   BCC:ISD:118:16:563                                                                                                        30.10.2026 \n \n \nThe Vice-President,   \nB S E Ltd.,  \nPhiroze Jeejeebhoy Towers \nDalal Street \nMumbai – 400 001 \nBSE CODE-532134 \nThe Vice-President,  \nNational Stock Exchange of India Ltd. \nExchange Plaza,  \nBandra Kurla Complex, Bandra (E) \nMumbai – 400 051 \nCODE-BANKBARODA \n \nMadam/Dear Sir,   \n \n \nRe: Bank of Baroda – Investor Presentation   \n \n \nPursuant to Regulation 30 of SEBI (Listing Obligati ons and Disclosure Requirements) Regulations, \n2015. please find enclosed a copy of Investor Presentation with regard to the Financial Results of the \nBank for the quarter ended on 30th September 2026.  \n \nA copy of the Investor Presentation will also be mad e available on the Bank's website i.e. \nwww.bankofbaroda.bank.in. \n \nThis is for your information and records. \n \n                                                                                               \nYours faithfully, \n \n \n \nS Balakumar \nCompany Secretary \nEncl. - As Above  \n ",
+      "21": "20\nMovement of NPAs \n* Technical Write off accounts \nParticulars\n(INR crore) Q2 FY26 Q1 FY27 Q2 FY27 H1 FY26 H1 FY27\nA. Opening Balance 27,572 27,059 28,150 27,835 27,059\nB. Additions 3,064 3,422 2,847 6,062 5,344\nOut of which, Fresh Slippages 2,669 3,183 2,392 5,390 4,666\nC. Reductions 3,036 2,330 4,101 6,297 5,506\nRecovery 991 880 1,240 1,707 1,934\nUpgradation 906 814 1,015 1,056 1,099\nCash Recovery + Upgradation 1,897 1,694 2,255 2,763 3,034\nWrite-Offs 1,135 625 1,840 3,274 2,466\nOther Adju/ Exchange difference 4 12 5 259 7\nClosing Balance (Gross NPA) 27,600 28,150 26,897 27,600 26,897\nNet NPA 7,141 7,017 5,520 7,141 5,520\nRecovery in TWO* 493 1,006 729 1,127 1,735\nTotal Recovery (NPA + TWO) 2,390 2,700 2,984 3,890 4,769\nSlippage Ratio (%) 0.91 0.91 0.69 0.90 0.67\nCredit cost (%) 0.29 0.29 0.55 0.42 0.42\nGross NPA Ratio (%) 2.16 1.99 1.78 2.16 1.78\nNet NPA Ratio (%) 0.57 0.50 0.37 0.57 0.37\nProvision Coverage Ratio (Including TWO) (%) 93.21 93.28 94.65 93.21 94.65\nProvision Coverage Ratio (Excluding TWO) (%) 74.13 75.07 79.48 74.13 79.48"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/BANKBARODA_30102026162256_SEFINALRESULTS.pdf",
+     "kind": "Results filing",
+     "title": "Bank Of Baroda has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-30",
+     "count": 39,
+     "pages": {}
+    }
+   ]
+  },
+  "KOTAKBANK": {
+   "name": "Kotak Mahindra Bank",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/KMBLOMKAR_30102026213817_Transcript.pdf",
+     "kind": "Call transcript",
+     "title": "Kotak Mahindra Bank Limited has informed the Exchange about Transcript",
+     "filed": "2026-10-30",
+     "count": 1,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/KMBLTAB_24102026133347_InvestorPresentationOct242026SIGNED.pdf",
+     "kind": "Investor presentation",
+     "title": "Kotak Mahindra Bank Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-24",
+     "count": 32,
+     "pages": {
+      "1": "Kotak Mahindra Bank Ltd. \nCIN: L65110MH1985PLC038137 \nRegistered Office: \n27 BKC, C 27, G Block, \nBandra Kurla Complex,  Telephone: +91 22 61660001 \nBandra (E), Mumbai 400051,  Website: www.kotak.bank.in  \nMaharashtra, India.  Corporate e-mail: KotakBank.Secretarial@kotak.com \nOctober 24, 2026 \nBSE Limited \nMumbai 400 001 \nNational Stock Exchange of India Limited \nMumbai 400 051 \nBSE Scrip \nCode: \n500247, 974396, 974682, \n974924, 975387 \nNSE \nSymbol: \nKOTAKBANK, KMB29, \nKMB30 \nIndia International Exchange (IFSC) Limited \nGandhinagar 382050 \nIndia INX Scrip Code:     500082  \nNSE IFSC Limited \nGandhinagar 382050 \nNSE IX Symbol: KMBL 5.478 \nDear Sirs, \nSub: Investor Presentation on the Consolidated and Standalone Unaudited Financial \nResults of the Bank for the quarter and half -year ended September 30, 202 6 for \nEarnings Conference Call \nFurther to our intimation today regarding the Consolidated and Standalone Unaudited Financial Results of \nKotak Mahindra Bank Limited ( “Bank”) for the quarter and half -year ended September 30, 202 6 \n(“Financial Results”) and pursuant to Regulation 30 of the of the Securities and Exchange Board of India \n(Listing Obligations and Disclosure Requirements) Regulations, 2015 ( “Listing Regulations”), we enclose \nherewith a copy of the Investor Presentation for Earnings Conference Call in connection with the aforesaid \nFinancial Results. \nThe above information is also being hosted on the Bank's website https://www.kotak.bank.in/en/investor-\nrelations/governance/sebi-listing-disclosures.html in terms of the Listing Regulations.  \nThis is for your information and appropriate dissemination. \nThanking you, \nYours faithfully, \nFor Kotak Mahindra Bank Limited \nAvan Doomasia \nPresident & Company Secretary  \nEncl.: as above ",
+      "16": "Bank’s Financial Health Indicators\nParticulars Q2FY27 Q2FY26 Q1FY27\nProfitability\nNIM 4.31% 4.54% 4.53%\nCost of Funds 4.52% 4.70% 4.46%\nReturn on Equity 11.65% 10.38% 11.98%\nReturn on Assets 1.92% 1.88% 2.14%\nEfficiency\nCost to Income 45.2% 46.8% 45.6%\nCost to Assets 2.40% 2.67% 2.66%\nBalance Sheet \nStability\nCD Ratio 88.6% 87.5% 89.4%\nCASA Ratio 38.2% 42.3% 40.3%\nCET-I 21.4% 20.9% 22.4%\nConsolidated BVPS (₹) 196 169 189\nAsset Quality\nNNPA 0.24% 0.32% 0.27%\nCredit Cost* 0.35% 0.79% 0.46%\nSlippages Ratio 0.85% 1.41% 1.03%\nPCR 78% 77% 78%\nThis is a Confidential document.\n15*Credit cost on specific provisions",
+      "31": "ESG at Kotak\n➢ Addressing emissions through renewable energy \nuse at key corporate offices and energy-efficient \ncertified Green Buildings\n➢ ~4.5 lakh+ saplings planted and 25+ lakes and \nponds rejuvenated cumulatively under CSR^\n➢ ISO/IEC 27001 certified Information security \nmanagement system\n➢ Code of Conduct for service providers is integrated\nin service agreements\n➢ Gender diversity and succession planning integrated \ninto leadership assessments affecting executive \ncompensation\n➢ Policy Advocacy : Member, Joint Committee On \nClimate Finance Taxonomy for India\n➢ Gender diversity# improved to 27.9% as of Q2, \nadvancing towards the target of 30% by FY 2028-29\n➢ ISO 45001 certified offices for workplace safety\n➢ Kotak BizLabs\n• Accelerator Programme: Launched Season 3 \nto support 100+ startups over the next year; \nExpanded the pan -India incubation network \nwith IIM C Innovation Park as a key partner\n• Women Startup Programme (WSP): Ongoing \nsupport to 2,500+ women entrepreneurs \nthrough the 6 th cohort with NSRCEL (IIM B)\n^As of 31st March 2026 | #of permanent workforce at the Bank |*(Includes non-fund based assets also) Categories as per green activities/projects indicated in the RBI’s ‘Commercial Banks - Climate Finance \nand Management of Climate Change Risks Directions, 2025’, based on internal mapping done as of 30 th Sep 2026 | **Index & Ratings data is as of 22nd Oct, 2026 unless otherwise mentioned \nSocial GovernanceEnvironment\n30\nThis is a Confidential document.\nESG Score**: 72/100\n ESG Score**: 70/100\nESG in Core Business\n➢ ₹ 8,900+ Cr Green asset book* at the Bank\n➢ Increasing access to finance for 1.76mn active \nwomen microfinance borrowers\n➢ Environment and social risk assessment integrated \nin credit process for potential high-risk sectors\n➢ Board approved green and sustainable finance \nframeworks\n➢  Developing an approach to determine impacts of \nclimate-related events on relevant assets\n➢  Developing decision-useful transition risk insights \nfor hard-to-abate sectors\nRatings and Indices\nScore of 16.9 (Low Risk) as of \nOct 2026\n Among top 10 constituents\nof MSCI India Selection Index**\n ESG Score**: 74.1/100\nUpgraded to AA rom A in \n2025\n"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/KMBLTAB_24102026131109_OutcomeofBMOct242026SIGNED.pdf",
+     "kind": "Results filing",
+     "title": "Kotak Mahindra Bank Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-24",
+     "count": 22,
+     "pages": {}
+    }
+   ]
+  },
+  "INFY": {
+   "name": "Infosys",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/Infosys_28102026173824_SE_filing_Earnings_call_transcript.pdf",
+     "kind": "Call transcript",
+     "title": "Infosys Limited has informed the Exchange regarding 'Earnings Call Transcript'.",
+     "filed": "2026-10-28",
+     "count": 48,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/Infosys_23102026160704_BM_Outcome_Oct232026_1.pdf",
+     "kind": "Results filing",
+     "title": "Infosys Limited has submitted to the Exchange, Financial Results for the quarter and half year ended September 30, 2026 and declaration of interim dividend",
+     "filed": "2026-10-23",
+     "count": 120,
+     "pages": {
+      "25": "IFRS – INR \nPress Release \n \n \nInfosys Limited – Press Release                                                                                                                                  Page 1 of 8 \n   \n11s31\\ \n \n \nBengaluru, India – October 23, 2026: Infosys (NSE, BSE, NYSE: INFY ), a global leader in AI -first \nbusiness consulting and technology services , delivered $5,145 million in Q2 revenues, year on year \ngrowth of 1.5% and sequential growth of 1.2% in constant currency. Operating margin was stable at \n21.0%. EPS growth was 8.7% year on year in rupee terms. TCV of large deal wins was $5.2 billion, with \n62% net new.  \nH1 revenues grew at 1.9% year on year in constant currency. Operating margin for H1 was at 21.0%. \n“We had strong large deals of $5.2 billion, including a mega deal of over $2 billion, reinforcing our \nposition as a trusted partner in the marketplace when clients embark on large and complex \ntransformation programs.  Our AI revenue was at 10.5% and grew 29% quarter-on-quarter.  As \nenterprises move to AI adoption at scale, the strong growth in AI revenues is a recognition of our \ndifferentiated market positioning and client confidence,” said Salil Parekh, CEO and MD . “We are \nadvising some of the largest global enterprise on their AI strategy and continue to invest in deep domain \nand technology capabilities to bring new ideas and an integrated ecosystem to help businesses unlock \nAI value at scale,” he added. \n \n \n \n \nGuidance for FY 27: \n \n• Revenue growth of 1%-2% in constant currency \n• Operating margin of 20%-22% \n \nKey highlights: \n \n“We delivered operating margin s of 21.0% in Q2 amidst heightened volatility . Focus on cost and \noperational efficiency measures while making the required investments, have led to stable margins,” said \nJayesh Sanghrajka, CFO. “Free cash flow of $928 million, representing 113.3% of net profit, underscores \nthe financial strength of the business. The Board has announced an interim dividend of ₹26 per share, an \nincrease of 13% from last year,” he added.  \n \n \n \nIFRS – INR \nPress Release \ne \n \n \n \n$5.2 Bn  \n \nLarge Deal TCV  \n(62% Net New) \n \n \n21.0%  \n \nOperating \nMargin \n \n \n1.2% QoQ \n1.5% YoY  \n \nCC Growth \n \n \n \n \n \n$0.93 Bn   \nFree Cash Flow \n(FCF) \n \n \n \n8.7% YoY \n \nEPS Increase \n(` terms) \n \n \n10.5%    \nAI as a % of \nRevenue \nFor the quarter ended September 30, 2026 \n \n• Revenues in CC terms grew by 1.5% YoY and \n1.2% QoQ \n \n• Reported revenues at ₹49,244 crore, growth of \n10.7% YoY  \n \n• Operating margin was stable at 21.0%  \n \n• Basic EPS at ₹19.32, growth of 8.7% YoY  \n \n• FCF at ₹8,898 crore, decline of 8.1% YoY;  \nFCF conversion at 113.5% of net profit \nFor the six months ended September 30, 2026 \n \n• Revenues in CC terms grew by 1.9% YoY  \n \n \n• Reported revenues at ₹97,454 crore, growth of \n12.3% YoY  \n \n• Operating margin was stable at 21.0%  \n \n• Basic EPS at ₹38.51, growth of 11.7% YoY  \n \n• FCF at ₹17,949 crore, growth of 4.3% YoY;  \nFCF conversion at 115.0% of net profit \nDifferentiated AI strategy and a sharp focus on value unlock propels 29% sequential growth in AI revenues  \nRobust Q2 large deal TCV at $5.2 billion with 62% net new; lays solid foundation for future growth  \nFY 27 revenue guidance revised to 1%-2% and margin guidance retained at 20%-22% "
+     }
+    }
+   ]
+  },
+  "LT": {
+   "name": "Larsen & Toubro",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/PAM_02112026175603_TranscriptSep2026.pdf",
+     "kind": "Call transcript",
+     "title": "Larsen & Toubro Limited has informed the Exchange about Transcript",
+     "filed": "2026-11-02",
+     "count": 1,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/PAM_27102026183653_AnalystPresentationSep2026.pdf",
+     "kind": "Investor presentation",
+     "title": "Larsen & Toubro Limited has informed the Exchange regarding 'Analyst Presentation.- Q2 / H1 FY27'.",
+     "filed": "2026-10-27",
+     "count": 36,
+     "pages": {
+      "1": " \n \n \nLarsen & Toubro Limited \nSecretarial Department \nL&T House, Ballard Estate \nNarottam Morarjee Marg \nMumbai - 400 001, INDIA \nTel: +91 22 6752 5656    \nFax: +91 22 6752 5858   \nwww.Larsentoubro.com \nEmail: igrc@larsentoubro.com \nCIN:L99999MH1946PLC004768 \n \n \n \n \n \n \n \nSEC/2026                               October 27, 2026 \n  \nBSE Limited \nPhiroze Jejeebhoy Towers, \nDalal Street, \nMUMBAI - 400 001 \nSTOCK CODE: 500510 \n \nNational Stock Exchange of India Limited \nExchange Plaza, 5th Floor \nPlot No.C/1, G Block \nBandra-Kurla Complex \nBandra (E), Mumbai - 400 051 \nSTOCK CODE: LT \n       \nDear Sirs, \n  \nSub.:  Analyst Presentation.- Q2 / H1 FY27 \n  \n \nPursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure \nRequirements) Regulations, 2015, we enclose herewith a copy of A nalyst \nPresentation on financials of Q2 / H1 FY27 which will be uploaded to our Investor \nWebsite https://investors.larsentoubro.com. \n \nWe request you to take note of the same. \n \nThanking you, \n      \n       Yours sincerely, \n         for LARSEN & TOUBRO LIMITED \n                                                                                      \n \n \n \n                                        SUBRAMANIAN NARAYAN \n                              COMPANY SECRETARY &  \nCOMPLIANCE OFFICER \n               (ACS 16354) \n \nEncl. As above. \n \ne LARSEN & TOUBRO \nAn ISO 9001:2015 Certified Department ",
+      "5": "EPC PROJECTS  |  MANUFACTURING & PRODUCTS  |  SERVICES\nORDER INFLOW\n₹ 1477 bn\n28% YoY Growth\nNew quarterly record\nORDER BOOK\n₹ 8535 bn\nREVENUE\n₹ 787 bn\nPROFIT AFTER TAX\nNWC% TO REVENUE\n1.7%\nRETURN ON EQUITY\n16.7%*\n₹ 52 bn\n16% YoY Growth\n28% YoY Growth\n33% YoY Growth\n850 bps YoY improvement\nA Record Low\nEPC PROJECTS  |  MANUFACTURING & PRODUCTS  |  SERVICES\n* Includes 100 bps impact of Labour Code \nprovision recognised in Q3 FY26\nA \nRecord \nQuarter amidst \nVolatility\n4"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/PAM_27102026171156_LTSep2026.pdf",
+     "kind": "Results filing",
+     "title": "Outcome of Board Meeting: Larsen & Toubro Limited has submitted to the Exchange, the consolidated and standalone un-audited financial results of the Company for the q",
+     "filed": "2026-10-27",
+     "count": 33,
+     "pages": {
+      "4": "2 \n \nSpaces & Airports, and Power Transmission & Distribution businesses. International orders \nstood at ₹ 92,375 crore, contributing 63% to the total order inflow. \n \nOn a half-yearly basis, orders worth ₹ 255,678 crore were received at the Group level during \nthe half-year ended September 30, 202 6. The Company registered a y -o-y growth of 22% \naided by a strong order inflow momentum in Hydrocarbon - Offshore, Offshore Wind , \nMinerals & Metals, and Residential & Commercial Buildings businesses. International orders \nstood at ₹ 153,077 crore, accounting for 60% of the total order inflow. \n \nThe Group’s consolidated order book as on September 30, 2026, was at ₹ 853,514 crore, \nreflecting a 15% growth over Mar’26. International orders constituted 54% of the overall \norder book. \n \nCommenting on the results, S N Subrahmanyan, Chairman and Managing Director, said: \n \n“The Company has delivered a strong quarter in an everchanging geopolitical \nlandscape. This performance reflects continued customer confidence and our ability to \nsecure large and complex orders across sectors and geographies . We achieved yet \nanother record quarterly order inflow. Focused execution across our Projects, Products \n& Manufacturing businesses supported a higher revenue growth. The highest ever order \nbook at ₹8.5 lakh crore provides multi-year revenue visibility. \n \nOur unwavering focus on delivering technically demanding projects to the customer’s \nsatisfaction continues to strengthen our dominant position. The TRUST reposed in us \nby our customers, partners, and other stakeholders, together with a risk calibrated \napproach to bidding and execution remains central to our continued success. \n \nWe are well positioned to sustain this growth momentum and will continue to invest in \ninnovation, digital capabilities, and technology -led businesses to drive growth and \ncreate long-term value for our stakeholders.” ",
+      "5": "3 \n \n  \nSegment-wise Performance Highlights \n \nThe key parameters of the Group and Segment Performance for the quarter and half-year \nended September 30, 2026, are shown in Annexure 1. \n \nSegment composition is provided in Annexure 2. \n \nInfrastructure & Utilities Segment \n \nThe Infrastructure & Utilities segment secured order inflow of ₹ 35,509 crore during the \nquarter ended September 30, 2026, registering a decline of 13% on y-o-y basis, impacted by \nthe deferment of select targeted orders. International orders constituted 31% of the total \norder inflow of the segment during the quarter. \n \nAs on September 30, 202 6, the segment order book stood at ₹ 361,368 crore, with \ninternational orders contributing 34% to the total. \n \nThe segment recorded customer revenues of ₹ 25,133 crore for the quarter ended              \nSeptember 30, 2026, registering a y -o-y growth of 6%. The growth is largely attributed to \nimproving execution across the domestic private sector and international projects. \nInternational revenues constituted 30% of the total customer revenues of the segment during \nthe quarter. \n \nThe EBITDA margin of the segment for the quarter ended September 30, 2026, was at 5.7% \ncompared to 6.2% in the corresponding quarter of the previous year. The contraction in \nmargin is primarily on account of cost pressures and change in sales mix. \n \nEnergy - Conventional Segment \n \nThe Energy – Conventional segment secured orders valued at ₹ 78,413 crore during the \nquarter ended September 30, 2026, registering growth of more than 10 0% on y -o-y basis. \nThe growth is driven by receipt of multiple high-value orders in the Hydrocarbon – Offshore \n& Onshore and CarbonLite Solutions businesses. International order inflow constituted 73% \nof the total order inflow during the quarter. \n \nThe segment order book stood at ₹ 2 86,888 crore as on September 30, 202 6, with  \ninternational orders representing 65% of the total. \n \nFor the quarter ended September 30, 2026, the segment recorded customer revenues of      \n₹ 17,285 crore, reflecting a y-o-y growth of 29% on the back of improved execution in the \nHydrocarbon and CarbonLite Solutions businesses. International revenues constituted 76% of \nthe segment’s total customer revenues for the quarter. \n \nThe segment recorded an EBITDA margin of 7.4% for the quarter ended September 30, 2026, \ncompared to 8.2% in the corresponding quarter of the previous year. The decline in margin \nis primarily attributable to a higher proportion of orders in early stages of execution within \nthe CarbonLite Solutions business. ",
+      "6": "4 \n \n \nEnergy - Green Segment \n \nThe Energy – Green segment secured orders valued at ₹ 6,558 crore during the quarter ended \nSeptember 30, 2026, registering decline of 45% on y-o-y basis. The decline is on account of \ndeferrals in the Solar business. International order inflow constituted 100% of the total order \ninflow during the quarter. \n \nThe segment order book stood at ₹ 143,597 crore as on September 30, 2026, with the \ninternational order book representing 97% of the total. \n \nThe segment recorded customer revenues of ₹ 11,493 crore for the q uarter ended                \nSeptember 30, 2026, registering a y-o-y growth of 43%, largely due to ramp up of execution \nin Solar jobs and commencement of execution in Offshore Wind projects . International \nrevenues constituted 94% of the segment’s total customer revenues for the quarter. \n \nThe segment recorded an EBITDA margin of 6.0% for the quarter ended September 30, 2026, \nmarginally down when compared to 6.2% in the corresponding quarter of the previous year.  \n \nManufacturing & Products Segment \n \nThe segment reported order inflows of ₹ 5,778 crore during the quarter ended                     \nSeptember 30, 2026, registering a growth of 34% over the corresponding quarter of the \nprevious year, primarily attributable to receipt of export orders in the Precision Engineering \n& Systems business. Export orders accounted for 68% of the total order inflow of the segment \nduring the quarter. \n \nAs on September 30, 2026, the segment order book stood at ₹ 42,881 crore, with export \norders contributing 25% to the total. \n \nFor the quarter ended September 30, 202 6, customer revenues were ₹ 4,480 crore, \nregistering a y-o-y growth of 34%, driven by improved execution progress in the Precision \nEngineering & Systems  business. International revenues constituted 18% of the segment’s \ntotal customer revenues during the quarter. \n \nThe segment recorded an EBITDA margin of 1 5.7% for the quarter ended                     \nSeptember 30, 202 6, compared to 13.5% reported in the corresponding quarte r of the \nprevious year. The margin improvement is reflective of a more favourable execution profile \nof projects within the portfolio. \n \nTechnology, Platforms & Services Segment \n \nThe segment recorded customer revenues of ₹ 14,826 crore for the quarter ended             \nSeptember 30, 2026, registering a y-o-y growth of 11%, driven by continued client spending \nacross the IT&TS sector. International billing contributed 92% of the total customer revenues \nof the segment for the quarter ended September 30, 2026. \n \nThe segment delivered an EBITDA margin of 19. 5% for the quarter ended                    \nSeptember 30, 2026, compared with 20.0% reported in the corresponding quarter of the "
+     }
+    }
+   ]
+  },
+  "SUNPHARMA": {
+   "name": "Sun Pharmaceutical Industries",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/SUNPHARMA456_04112026191520_IntimationSE20261104EarningsCallTranscriptQ2FY27_Signed.pdf",
+     "kind": "Call transcript",
+     "title": "Sun Pharmaceutical Industries Limited has informed the Exchange about Transcript",
+     "filed": "2026-11-04",
+     "count": 19,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/SUNSEC_30102026141321_BMOutcomeFinancialoct26signed.pdf",
+     "kind": "Results filing",
+     "title": "Unaudited Financial Results for the quarter and half year ended 30 September 2026",
+     "filed": "2026-10-30",
+     "count": 34,
+     "pages": {
+      "17": "Sun Pharmaceutical Industries Limited   \nSUN HOUSE, Plot No. 201 B/1,   \nWestern Express Highway,  Goregaon (E),  \nMumbai 400063, India  \nTel.: (91-22)  4324 4324 Fax.: (91-22) 4324 4343 \nWebsite: www.sunpharma.com  \nEmail: secretarial@sunpharma.com  \nCIN: L24230GJ1993PLC019050  \nFOR IMMEDIATE RELEASE \nSun Pharma reports Q2FY27 results \nQ2 Sales at Rs. 161,000 million up 11.8% YoY \nQ2 Adjusted Net profit increased to Rs. 31,620 million \nMumbai, October 30, 2026: Sun Pharmaceutical Industries Limited (Reuters: SUN.BO, Bloomberg: SUNP IN, \nNSE: SUNPHARMA, BSE: 524715) reported financials for the second quarter ending September 30th, 2026. \nHighlights of Q2FY27 consolidated financials* \n• Sales at Rs. 161,000 million, a growth of 11.8%.\n• Global Innovative Medicines sales at US$ 356 million, up 6.9% and account for 21.1% of sales.\n• EBITDA at Rs. 47,439 million, up 4.8%. EBITDA margin at 29.3%.\n• Profit before exceptional items and tax was Rs 44,282 million, up 6.3%.\n• Net profit was Rs. 19,885 million, adjusted net profit was Rs. 31,620 million.  \n• R&D investment was Rs. 7,784 million at 4.8% of sales.\nHighlights of H1FY27 consolidated financials*  \n• Sales at Rs. 312,836 million, a growth of 11.0%.\n• Global Innovative Medicines sales stood at US$ 707 million, up 9.8% and account for 21.5% of sales.  \n• EBITDA was Rs. 91,616 million, up 3.8%. EBITDA margin was 29.1%.\n• Profit before exceptional items and tax was Rs 87,311 million, up 7.0%.\n• Net profit was Rs. 48,833 million, adjusted net profit was Rs. 62,515 million, up 2.2%.\n• R&D investment was Rs. 16,048 million at 5.1% of sales.\n*Growth measured vs same period last financial year\nKirti Ganorkar, Managing Director of the Company, said, “Our performance during the quarter was driven by \nstrong momentum in India, Emerging Markets and Rest of World. Among key developments, Ilumya is now \napproved in the U.S. for the treatment of adults with active psoriatic arthritis. Unloxcyt’s preferred NCCN \nrecommendation reinforces its durable response and good tolerability in aCSCC. Beyond dermatology, we \nstrengthened our cardiovascular portfolio through the licensing of lerodalcibep, a PCSK9 inhibitor, for  markets \noutside US and China. We have started pre-launch activities across EU.” \nOrganon Acquisition Update \nIntegration planning for the Organon acquisition continues to progress across functions and workstreams, in line \nwith plan. Regulatory approvals have now been secured in majority of regions, with the remaining  \njurisdictions tracking on schedule. \nIndia Formulations \nFormulation sales in India were Rs. 55,523 million, up by 17.3% and accounting for 34.5% of total consolidated \nsales for the quarter. For the first half of the year, sales were Rs. 110,272 million, growing by 16.6%. \nSun Pharma continues to be India’s No. 1 Pharma company, with market share increasing to 8.6% from 8.3%, as \nper the Pharmarack MAT Sept-2026 report. As per SMSRC (Jul-Sept 2026) report, Sun Pharma is ranked No. 1 \nby prescriptions in 12 doctor categories. The company launched 14 new products during the quarter and 19 \nproducts year to date. \nRegistered Office: SPARC, Tandalja, Vadodara – 390 012, Gujarat, INDIA \nReaching People. Touching Lives  \nAnnexure-B"
+     }
+    }
+   ]
+  },
+  "ULTRACEMCO": {
+   "name": "UltraTech Cement",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ULTRACEMCO1_27102026142336_SE_Transcript.pdf",
+     "kind": "Call transcript",
+     "title": "UltraTech Cement Limited has informed the Exchange about Transcript",
+     "filed": "2026-10-27",
+     "count": 17,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ULTRACEMCO1_19102026140953_SEinvestorpresentation.pdf",
+     "kind": "Investor presentation",
+     "title": "UltraTech Cement Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-19",
+     "count": 41,
+     "pages": {
+      "1": " \n \nUltraTech Cement Limited \nRegistered Office : Ahura Centre, B – Wing, 2nd Floor, Mahakali Caves Road, Andheri (East), Mumbai 400 093, India \nT: +91 22 6691 7800 / 2926 7800 I F: +91 22 6692 8109 I W: www.ultratechcement.com/www.adityabirla.com I CIN : L26940MH2000PLC128420 \n19th October, 2026 \n \nBSE Limited \nCorporate Relationship Department \nScrip Code: 532538 \nThe National Stock Exchange of India Limited \nListing Department \nScrip Code: ULTRACEMCO \n \nSub:   Investor Presentation for the quarter ended 30th September, 2026 \n \nDear Sirs, \n \nAttached is an investor presentation on the performance of the Company for the quarter ended \n30th September, 2026. \n \nThis is for your information and records, please. \n \nYours faithfully, \nFor UltraTech Cement Limited \n \n \n \nDhiraj Kapoor \nCompany Secretary and Compliance Officer \n \nEncl: a/a \nLuxembourg Stock Exchange \nBP 165 / L – 2011 Luxembourg  \nScrip Code: US90403E1038 and \nUS90403E2028 \nSingapore Exchange  \n2 Shenton Way, #02-02,  \nSGX Centre 1, Singapore 068804 \nISIN Code: US90403YAA73 and USY9048BAA18 \n "
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ULTRACEMCO1_19102026134508_Outcome_of_BM_-_Financial_Results.pdf",
+     "kind": "Results filing",
+     "title": "UltraTech Cement Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-19",
+     "count": 20,
+     "pages": {
+      "19": " \n \nMumbai, 19 October 2026 \nPRESS RELEASE \nUltraTech delivers strong Q2 FY27 performance: Net Sales up \n18.9%, PAT up 21.3%, domestic volumes up 13.8% \nCapacity expansion, a broader Building Solutions portfolio and steady progress on sustainability strengthen \nUltraTech’s position \nFinancial Results: Q2 FY27 \n                                                                       (Rs. in crores) \nParticulars  \nConsolidated \nQ2 FY27 Q2 FY26 \nNet Sales 23,024 19,371 \nPBIDT 3,832 3,268 \nPAT 1,501 1,238 \n \nUltraTech Cement Limited, an Aditya Birla Group company, today announced its financial results for \nthe quarter ended 30 September 2026. \n \nFINANCIALS \nThe results demonstrate the stability of UltraTech’s earnings, with revenue, operating profit and net \nprofit all growing by double digits. Consolidated Net Sales for the quarter rose 1 8.9% year-on-year to \nRs. 23,024 crore, from Rs. 19,371 crore in Q2 FY26. Profit before interest, depreciation and tax (PBIDT) \nincreased 17.3% to Rs. 3,832 crore, from Rs. 3,268 crore. Profit after tax (PAT) grew 21. 3% to Rs. 1,501 \ncrore, from Rs. 1,238 crore. \n \nOPERATIONS \nUltraTech performed well despite headwinds on account of a monsoon -affected quarter  and the \nongoing west Asia crisis . Domestic grey cement sales volumes rose  robust 13.8% to 35.94 million \ntonnes, from 31.58 million tonnes in Q2 FY26, supported by disciplined execution, a wider market \nfootprint, cost optimisation and a sharper focus on premium products. Capacity utilisation jumped to \n71% from 66% over the same period last year. Higher volumes and improved profitability strengthened \nUltraTech’s position in the market. \n \n"
+     }
+    }
+   ]
+  },
+  "BAJFINANCE": {
+   "name": "Bajaj Finance",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/BAJFINANCE_23102026145254_BFL_Investor_Call_outcome_Transcript_for_filing.pdf",
+     "kind": "Call transcript",
+     "title": "Bajaj Finance Limited has informed the Exchange about Transcript",
+     "filed": "2026-10-23",
+     "count": 20,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/BAJFINANCE_19102026172612_SEIntimation_InvestorPPT_19102026.pdf",
+     "kind": "Investor presentation",
+     "title": "Bajaj Finance Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-19",
+     "count": 69,
+     "pages": {
+      "1": " \n \nRegistered  Office: 4th Floor, Bajaj Finserv House, Off Pune-Ahmednagar Road, Viman Nagar, Pune – 411014 \nCorporate  Office Extn.: 3rd Floor, Panchshil Tech Park, Viman Nagar, Pune - 411 014 \nTel: +91 20 7157 6403 | Fax: +91 20 7157 6364  \nCorporate ID No.: L65910MH1987PLC042961 | Email ID: investor.service@bajajﬁnserv.in \n \n \nhttps://www.aboutbajajfinserv.com/finance-about-us \n \n19 October 2026 \n \nDear Sir/Madam,  \n \nSub: Investor Presentation for the quarter ended 30 September 2026 \nPursuant to Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) \nRegulations, 2015, please find enclosed herewith Presentation to be made to \nanalyst/investor for the quarter ended 30 September 2026. \nPlease access the live webcast of conference call scheduled to be held today i.e.,  \n19 October 2026 at 6.00 p.m. IST at Registration| Bajaj Finance Limited Q2 FY2027 Earnings \nConference Call. \nWe request you to kindly take the same on record. \n \nThanking you, \nFor Bajaj Finance Limited \n \n \n \nR. Vijay \nCompany Secretary \nEmail ID: investor.service@bajajfinserv.in  \n \nEncl.: As above \nTo \nThe Manager \nListing Department \nBSE Limited \nPhiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai – 400 001 \nTo \nThe Manager \nListing Department \nNational Stock Exchange of India Limited \nExchange Plaza, C-1. Block G, \nBandra - Kurla Complex, Bandra (East) \nMumbai - 400 051 \nSCRIP CODE: 500034 SCRIP CODE: BAJFINANCE – EQ ",
+      "7": "Operating efficiencies\n11. Net interest income grew by 24% to ₹ 13,335 crore as against ₹ 10,785 crore in Q2 FY26. \n12. Net total income grew by 23% to ₹ 15,974 crore as against ₹ 12,982 crore in Q2 FY26.\n13. Opex to Net total income was 33.0% as against 33.1% in Q2 FY26. The Company expects 25-40 bps improvement in Opex \nto NTI in FY27\n14. Full-time employee count stood at 75,845 as of 30 September 2026. The Company added 2,584 employees in Q2 FY27. \nAdjusted for Gold Loan and MFI, the net addition was 1,058. Employee attrition was 15.1% in Q2 FY27.\n15. The Fixed Term Contract (FTC) resource count stood at 89,484 as of 30 September 2026. \nCredit cost\n16. Loan losses and provisions in Q2 FY27 were ₹ 2,166 crore as against ₹ 2,080 crore in Q2 FY26. Q2 FY27 includes a prudent \nmanagement and macro-economic provision of ₹ 337 crore. Excluding this, loan losses and provisions were ₹ 1,829 crore, \na decline of 12% as against Q2 FY26.\n17. Loan loss to average AUF was 1.56% in Q2 FY27 as against 1.88% in Q2 FY26. Excluding prudent management and macro-\neconomic provision of ₹ 337 crore, it was 1.32% in Q2 FY27.\n18. Stage 2 & 3 assets increased by ₹ 1,601 crore in Q2, including a ₹ 1,047 crore increase in the gold loan business due to \nshort-tenor schemes that are no longer being offered, taking Stage 2 & 3 assets to 2.02% of loans from 1.87% in Q1 \nFY27. The Company does not expect impact on its credit cost from this transitional increase in gold loan stage 2.\n19. Adjusted for transient movement in gold loans, Stage 2 & 3 assets improved to 1.88% of loans from 1.90% in Q1 FY27, \nreflecting improving asset quality trends in portfolio. 6\nLead financial indicators for Q2 FY27 – consolidated (2/4)",
+      "17": "16\nOperating efficiencies\n10. Net interest income grew by 10% to ₹ 1,055 crore as against ₹ 956 crore in Q2 FY26.\n11. Net total income grew by 15% to ₹ 1,254 crore as against ₹ 1,090 crore in Q2 FY26.\n12. Opex to Net total income improved to 19.1% as against 19.7% in Q2 FY26.\n13. Total full time employee headcount stood at 2,053 as of 30 Sep 2026.\nCredit costs\n14. Loan losses and provisions were ₹ 35 crore as against ₹ 43 crore in Q2 FY26. \n15. Annualised loan loss to average AUF was 0.10% in Q2 FY27 vs 0.16% in Q2 FY26.\n16. GNPA & NNPA stood at 0.29% and 0.12% as of 30 Sep 2026 as against 0.26% and 0.12% as of 30 Sep 2025.\nProfitability and capital\n17. Profit before tax (PBT) grew by 18% to ₹ 980 crore in Q2 FY27. \n18. Profit after tax (PAT) grew by 18% to ₹ 757 crore in Q2 FY27. \n19. Annualised ROA was 2.2% in Q2 FY27 as against 2.3% in Q2 FY26.\n20. Annualised ROE was 12.7% in Q2 FY27 as against 12.2% in Q2 FY26.\n21. Capital adequacy ratio stood at 21.24% as of 30 Sep 2026. Tier-1 capital was 20.83%.\nLead financial indicators for Q2 FY27 – BHFL (2/2)"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/BAJFINANCE_19102026172017_BMOutcome_19102026.pdf",
+     "kind": "Results filing",
+     "title": "Bajaj Finance Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-19",
+     "count": 48,
+     "pages": {}
+    }
+   ]
+  },
+  "TATASTEEL": {
+   "name": "Tata Steel",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/NIDHIFADNAVIS_12112026221915_BSENSE_Signed.pdf",
+     "kind": "Call transcript",
+     "title": "Tata Steel Limited has informed the Exchange about Transcript",
+     "filed": "2026-11-12",
+     "count": 14,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/NIDHIFADNAVIS_07112026132213_BSENSEPRANDIR.pdf",
+     "kind": "Investor presentation",
+     "title": "Tata Steel Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-11-07",
+     "count": 34,
+     "pages": {
+      "1": " \n \n \n \nRef.: SEC/1404/2026-27 \nNovember 7, 2026 \n \nThe Secretary, Listing Department \nBSE Limited \nPhiroze Jeejeebhoy Towers \nDalal Street \nMumbai - 400 001. \nMaharashtra, India. \nScrip Code: 500470 \n The Manager, Listing Department \n National Stock Exchange of India Limited  \n Exchange Plaza, 5th Floor, Plot No. C/1 \n G Block, Bandra-Kurla Complex, Bandra \n Mumbai - 400 051. \n Maharashtra, India. \n Symbol: TATASTEEL \n \nDear Madam, Sirs, \n \nSub: Submission of Press Release and Investor Presentation to be made to \nAnalysts/Investors \n  \nPlease find enclosed herewith the press release titled ‘Tata Steel reports Consolidated \nEBITDA of Rs 10,665 crores for the quarter and Rs 20,035 crores for the half year ended \nSeptember 30, 2026 ’ and investor presentation to be made to Analysts/Investors on the \nFinancial Results of Tata Steel Limited for the quarter and half year ended September 30, \n2026.    \n  \nThis disclosure is being made in compliance with Regulation 30 read with Regulation 51 of \nthe Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) \nRegulations, 2015, as amended.  \n  \nThis is for your information and records.  \n \nYours faithfully, \nTata Steel Limited \n \n \nParvatheesam Kanchinadham \nCompany Secretary and Chief Legal Officer \n \nEncl.: As above \n \n ",
+      "20": "16\nFinancial Management to enable returns across cycle\n61 126 219\n0 131 169\n0 43 69\n190 185 166\n52 178 51\n237 41 57\n90 36 90\n153 153 153\n255 161 0\n2QFY27 Results \nPresentation\nNote : 1Total Shareholder Returns sourced from Bloomberg as of 21st October 2026 and considers dividend reinvestment 16\nCash flows\nBalance sheet \nCapital Allocation\nRisk Resilience\n▪ India EBITDA of Rs 10,634 crores\n▪ Working capital management \n▪ Liquidity of Rs 40,076 crores\n▪ Cash & cash eqns. of ~Rs 10,300 crs.\n▪ Capital expenditure of Rs 3,280 crores\n▪ Net debt to EBITDA at 2.4x\n▪ Portfolio optimisation incl. Strategic M&A \n▪ Currency and Commodity hedging\nTotal Shareholder Returns1 (%)\nTata Steel Nifty 50 Sensex\n15\n5 4\n3 years\n19\n10 10\n10 years\n19\n13 14\n25 years"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/NIDHIFADNAVIS_07112026130531_BOARDOUTCOME-NOV7.pdf",
+     "kind": "Results filing",
+     "title": "Tata Steel Limited has submitted to the Exchange, the financial results for the quarter and half year ended September 30, 2026.",
+     "filed": "2026-11-07",
+     "count": 24,
+     "pages": {}
+    }
+   ]
+  },
+  "RELIANCE": {
+   "name": "Reliance Industries",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_01112026230907_SE_01112026.pdf",
+     "kind": "Call transcript",
+     "title": "Analysts/Institutional Investor Meet/Con. Call Updates: Transcript of the discussion on the Unaudited Financial Results (Consolidated and Standalone) of the Company for the quarter and half year e",
+     "filed": "2026-11-01",
+     "count": 29,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_30102026194557_SE_30102026_IP.pdf",
+     "kind": "Investor presentation",
+     "title": "Reliance Industries Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-30",
+     "count": 69,
+     "pages": {
+      "1": " \n \n \nRegd. Office: 3rd Floor, Maker Chambers IV, 222, Nariman Point, Mumbai- 400 021, India \nPhone #: +91-22-3555 5000, Telefax: +91-22-2204 2268. E-mail: investor.relations@ril.com, Website: www.ril.com \nCIN- L17110MH1973PLC019786 \n \n \nOctober 30, 2026 \n \nBSE Limited \nPhiroze Jeejeebhoy Towers, \nDalal Street, \nMumbai 400 001 \n \nNational Stock Exchange of India Limited \nExchange Plaza, Plot No. C/1, \nG Block, Bandra - Kurla Complex,  \nBandra (East), Mumbai 400 051 \n \nScrip Code: 500325  \n \nTrading Symbol: RELIANCE \nDear Sirs, \n \nSub:   Disclosure under Regulation 30 of the Securities and Exchange Board of India \n(Listing Obligations and Disclosure Requirements) Regulations, 2015 - \nPresentation on the Unaudited Financial Results \n \nThe presentation on the Unaudited Financial Results (Consolidated and Standalone) for the \nquarter and half year ended September 30, 2026, to be made today , at the analyst meet, is \nattached and also available on the website of the Company at \nhttps://www.ril.com/investors/financial-reporting. \n \nThis is for information and records.  \n \nThanking you \n \nYours faithfully, \n \nFor Reliance Industries Limited \n \n \n \nSavithri Parekh \nCompany Secretary and \nCompliance Officer \n \nEncl.: as above \n \nCopy to: \n \nLuxembourg Stock Exchange \n35A Boulevard Joseph II, \nL-1840 Luxembourg \nSingapore Exchange Limited  \n2 Shenton Way, #02 -02 SGX Centre 1, \nSingapore 068804 \n \n ",
+      "12": "11\nStrong Balance Sheet: Q2 FY27\n8\n90\n188\n197\n146\n60\n96\n209\n82\n253\n242\n223\n158\n166\n118\n232\n126\n127\n➢ High internal cash-flow generation funded growth-related investments\n➢ Capex of ₹ 38,153 crore directed towards new energy capacity build-out, retail network densification for hyper \nlocal delivery and O2C expansion projects\n➢ Strong liquidity sustain premium credit ratings (A- / Baa1)\nParticulars\nJun-26 Sep-26\n₹ crore ₹ crore $ Bn\nNet Debt 122,914 117,140 12.2\nEBITDA (Annualized) 216,268 249,636 26.0\nNet Debt to EBITDA (x) 0.57 0.47\nRobust balance sheet and healthy cash generation continue to support pace of investment across businesses"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_30102026193952_SE_30102026_Results.pdf",
+     "kind": "Results filing",
+     "title": "Outcome of Board Meeting: In continuation of our letter dated October 27, 2026, we wish to inform you that the Board of Directors of the Company, at its meeting held",
+     "filed": "2026-10-30",
+     "count": 31,
+     "pages": {}
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/kavinavora_30102026193935_SE_30102026_Results.pdf",
+     "kind": "Results filing",
+     "title": "Outcome of Board Meeting: In continuation of our letter dated October 27, 2026, we wish to inform you that the Board of Directors of the Company, at its meeting held",
+     "filed": "2026-10-30",
+     "count": 31,
+     "pages": {}
+    }
+   ]
+  },
+  "MARUTI": {
+   "name": "Maruti Suzuki India",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/MARUTIASHISH_02112026210459_Transcript_27Oct026.pdf",
+     "kind": "Call transcript",
+     "title": "Maruti Suzuki India Limited has informed the Exchange about Transcript",
+     "filed": "2026-11-02",
+     "count": 1,
+     "pages": {
+      "1": "MSIL: COS: NSE&BSE: 2026/11_03 \n2nd November 2026  \nVice President \nNational Stock Exchange of India Limited \n“Exchange Plaza”, Bandra – Kurla Complex \nBandra (E), \nMumbai – 400 051 \nGeneral Manager \nDepartment of Corporate Services \nBSE Limited \nPhiroze Jeejeebhoy Towers \nDalal Street, Mumbai – 400 001 \nSubject: Trans\ncript of investors’ call \nDear Sir(s), \nThe transcript of investors’ call held on 27 th October 2026 on the financial results for the \nquarter ended on 30 th September 2026, has been uploaded on the Company’s website at \nthe below link:  \nhttps://www.marutisuzuki.com/corporate/investors/company-updates \nKindly take the same on record. \nThanking You, \nYours truly, \nFor Maruti Suzuki India Limited \nSanjeev Grover \nExecutive Officer & Company Secretary \n"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/MARUTI_27102026154352_STxIntimation_InvestorPresentation_27Oct2026.pdf",
+     "kind": "Investor presentation",
+     "title": "Maruti Suzuki India Limited has informed the Exchange about Investor Presentation",
+     "filed": "2026-10-27",
+     "count": 17,
+     "pages": {
+      "1": "MSIL: COS: NSE&BSE: 2026/10_13 \n27th October 2026  \nVice President \nNational Stock Exchange of India Limited \n“Exchange Plaza”, Bandra – Kurla Complex \nBandra (E) \nMumbai – 400 051 \nGeneral Manager \nDepartment of Corporate Services \nBSE Limited \nPhiroze Jeejeebhoy Towers \nDalal Street, Mumbai – 400 001 \nSub: Inv\nestor Presentation on the financial results for the quarter ended 30th September 2026 \nDear S\nir(s), \nPurs\nuant to the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015, please \nfind enclosed herewith the investor presentation on financial results for the quarter ended \n30th September 2026.  \nKindl\ny take the same on record.  \nThanking You, \nYours truly, \nFor Maru\nti Suzuki India Limited \nSanj\neev Grover  \nExecutive Officer & Company Secretary \n"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/MARUTIASHISH_10112026115416_STxIntimation_SMCResults_FirstHalfYr_10Nov2026.pdf",
+     "kind": "Results filing",
+     "title": "Maruti Suzuki India Limited has informed the Exchange about Reference to the Financial Results issued by Suzuki Motor Corporation",
+     "filed": "2026-11-10",
+     "count": 5,
+     "pages": {
+      "1": "MSIL: COS: NSE&BSE: 2026111 04\n10th November2026\nVice President\nNational Stock Exchange oflndia Limited\n\"Exchange Plaza\", Bandra- Kurla Complex\nBandra (E)\nMumbai-4O0 051\nMARUTI\\dSsuzurl\nGeneral Manager\nDepartment of Corporate Services\nBSE Limited\nPhiroze Jeejeebhoy Towers,\nDalal Street, Mumbai -400 001\nSub: Reference to the Financial Results issued bv Suzuki Motor Corporation\nDear Sir(s),\nPlease find enclosed herewith a copy of the reference to the Financial Results for first\nsix months of FY 2026 issued by Suzuki Motor Corporation in Japan.\nKindly take the same on record.\nThanking you,\nYours truly,\nFor Maruti Suzuki India Limited\nSanjeev Grover\nExecutive Offrcer & Company Secretary\nMARUTI SUZUKI INDIA LIMITED\nRegistered and Head Ofice:\nMaruti Suanki India Limited,\n1, Nelson Mandela Road, Vasant Kunj,\nNar Delhi - 11fi)70, India\nTel: 011-46781000\nEmall ld : contact@narutl.co.ln, www,marutlsuankl,com\nCIN : L34103DL1981PLC011375"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/MARUTI_27102026152412_QuickResults_27Oct2026_signed.pdf",
+     "kind": "Results filing",
+     "title": "Maruti Suzuki India Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-10-27",
+     "count": 14,
+     "pages": {
+      "1": "MSIL: COS: NSE&BSE: 2026/10_11 \n27th October 2026 \nVice President \nNational Stock Exchange of India Limited \n“Exchange Plaza”, Bandra Kurla Complex \nBandra (E) \nMumbai - 400 051 \nGeneral Manager \nDepartment of Corporate Services \nBSE Limited \nPhiroze Jeejeebhoy Towers  \nDalal Street Mumbai - 400 001  \nSub: 1) Un -Audit ed Financial Results for the quarter ended on 30th September 2026 \n2) Limited Review Report\nDear Sir(s), \nPlease find enclosed the following: \n1) Un-audited f\ninancial results as approved by the board of directors in its meeting held today\nfor the quarter ended 30th September 2026. (Annexure - “A”)\n2) Limited Review Report (Annexure - “B”)\nThe board meeting commenced at 11:50 a.m. and concluded at 3:15 p.m. \nKindly take the same on record. \nThanking You, \nYours truly, \nFor Maruti Suzuki India Limited \nSanjeev Grover \nExecutive Officer & Company Secretary \n"
+     }
+    }
+   ]
+  },
+  "ITC": {
+   "name": "ITC",
+   "documents": [
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ITC_02112026183159_SE_Media_.pdf",
+     "kind": "Investor presentation",
+     "title": "ITC Limited has informed the Exchange about Media Statement and Presentation",
+     "filed": "2026-11-02",
+     "count": 49,
+     "pages": {
+      "1": " \n \nFMCG  PAPERBOARDS & PACKAGING  AGRI-BUSINESS   INFORMATION TECHNOLOGY \nVisit us at www.itcportal.com  Corporate Identity Number : L16005WB1910PLC001985  e-mail : enduringvalue@itc.in \n        \n       2nd November, 2026 \n \n \nThe Manager \nListing Department \nNational Stock Exchange of India Ltd. \nExchange Plaza, Plot No. C-1, G Block \nBandra-Kurla Complex, Bandra (East) \nMumbai 400 051  \nThe General Manager \nDept. of Corporate Services \nBSE Ltd. \nP. J. Towers, Dalal Street \nMumbai 400 001 \n \n \nDear Sirs, \n \nUnaudited Financial Results - Media Statement and Presentation \n \nFurther to our letter dated 2nd November, 2026 forwarding the Unaudited Financial Results of \nthe Company for the Quarter and Six Months ended 30th September, 2026, we now enclose \na copy of the Media Statement issued by the Company and a presentation on the                 \nCompany’s financial performance for the aforesaid period for information of the investors. \n \n \n \nYours faithfully, \nITC Limited \n \n \n \n \n(R. K. Singhi) \nExecutive Vice President & \nCompany Secretary \n \n \n \n \nEncl: as above. \n ",
+      "47": "| 39 |\nITC Infotech\nGeography Vertical Service line\n12\nUS$10 Mn+ clients\nQ2'26: 9\n48.0%\nTop 10 client share\nQ2'26: 46.5%\n13,202\nHeadcount\nQ2'26: 12,291\n86.9%\nUtilisation \n(ex-trainees)\nQ2'26: 88.4%\n13.3%\nVoluntary \nAttrition (LTM)\nQ2'26: 17.1%\nAmericas  24.0%\nEurope  44.7%\nRoW  31.3%\nCPG, Retail & Mfg\n58.3%\nBFSI  15.2%\nTravel & Hosp.  13.3%\nOthers  13.2%\nNext Gen\nEnterprise IT\n61.0%\nIndustry 4.0\n20.6%\nCloud, Data & AI\n18.4%\nIT Services revenue.  \nPlease refer to https://www.itcinfotech.com/investors/ for further details\nBasis Q2FY27"
+     }
+    },
+    {
+     "link": "https://nsearchives.nseindia.com/corporate/ITC_02112026181912_SE_Results_.pdf",
+     "kind": "Results filing",
+     "title": "ITC Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+     "filed": "2026-11-02",
+     "count": 20,
+     "pages": {
+      "1": "The Manager \nListing Department \nNational Stock Exchange of India Ltd. \nExchange Plaza, Plot No. C-1, G Block \nBandra-Kurla Complex, Sandra (East) \nMumbai 400 051 \nDear Sirs, \nITC Limited \nVirginia House \n37 J. L. Nehru Road \nKolkata 700 071. India \nTel.: 9133 2288 9371 \nEnduring Value Fax: 91 33 2288 2258122591 2260 \n2nd November, 2026 \nThe General Manager \nDept. of Corporate Services \nBSE Ltd. \nP. J. Towers, Dalal Street \nMumbai 400 001 \nUnaudited Financial Results of the Company for the \nQuarter and Six Months ended 30th September, 2026 \nFurther to our letter dated 16th October, 2026, we write to advise that the Board of Directors of \nthe Company at the meeting held today has, inter alia, approved / noted the following: \n(i) Approved the Unaudited Financial Results and the Unaudited Segment-wise Revenue,\nResults, Assets and Liabilities of the Company, both Standalone and Consolidated, for the\nQuarter and Six Months ended 30th September, 2026;\n(ii) Approved the Unaudited Balance Sheet, both Standalone and Consolidated, as at\n30th September, 2026;\n(iii) Approved the Unaudited Statement of Cash Flows, both Standalone and Consolidated,\nfor the half year ended 30th September, 2026; and\n(iv) Noted the Limited Review Reports from the Statutory Auditors of the Company,\nS R B C & CO LLP, Chartered Accountants, on the aforesaid Financial Results.\nThe aforesaid documents are enclosed in terms of Regulation 33 of the SEBI (Listing \nObligations and Disclosure Requirements) Regulations, 2015. \nThe Board Meeting commenced at 2.45 p.m. and concluded at .�:.�? ... ��m. \nYours faithfully, \nITC Limited \n�hi) \nExecutive Vice President & \nCompany Secretary \nEncl: as above. \nFMCG • PAPERBOARDS & PACKAGING• AGRI-BUSINESS • INFORMATION TECHNOLOGY\nVisit us at www.itcportal.com • Corporate Identity Number: Ll6005W81910PLC001985 •e-mail: enduringvalue@itc.in "
+     }
+    }
+   ]
+  }
+ }
+}

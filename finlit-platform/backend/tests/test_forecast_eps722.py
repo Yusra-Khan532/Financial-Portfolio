@@ -59,14 +59,14 @@ def test_eps_blank_says_why_without_shares_or_without_a_profit_estimate():
     e = build(with_eps(shares=[1.25] * 5 + [None]))["eps"]["annual"]
     assert not e["available"] and e["points"] == [] and e["reason"] == SV.EPS_NO_SHARES.format(p="FY24")
     e = build(with_eps(eps=[1.0] * 3, shares=[1.0] * 3, rev=[100, 110, 120], prof=[10, 11, 12]))["eps"]["annual"]
-    assert not e["available"] and e["reason"].startswith("No EPS estimate, because there is no net profit estimate: Needs at least 4 years")
+    assert not e["available"] and e["reason"].startswith("No EPS estimate, because there is no net profit estimate: Not enough steady history to forecast this. Needs at least 4 years")
     q = build()["eps"]["quarterly"]
     assert q["available"] is False and q["reason"] == SV.EPS_QUARTERLY
 
 
-def test_eps_before_the_first_accuracy_run_has_no_range_and_says_why():
+def test_eps_before_the_first_accuracy_run_is_not_shown_and_says_why():
     e = build(table={})["eps"]["annual"]
-    assert e["available"] and all(p["lo"] is None and p["rangeReason"] == SV.NO_CALIBRATION for p in e["points"])
+    assert not e["available"] and e["points"] == [] and e["reason"] == SV.EPS_NO_PROFIT.format(why=SV.NO_CALIBRATION)
 
 
 def test_each_tested_method_gives_its_own_estimate_and_the_shown_one_is_made_of_them():
@@ -127,4 +127,4 @@ def test_financial_year_end_month_and_the_words_describe_never_advise():
 
 def test_the_cache_key_moved_to_the_new_answer_shape():
     src = open(SV.__file__.replace("service.py", "router.py")).read()
-    assert 'f"forecast3:{sym}' in src and "forecast2:{sym}" not in src and "forecast1:" not in src
+    assert 'f"forecast4:{sym}' in src and "forecast3:{sym}" not in src and "forecast1:" not in src

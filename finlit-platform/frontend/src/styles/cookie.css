@@ -1,27 +1,29 @@
-/* Task #685: the cookie choice (components/CookieBanner.tsx). A card at the foot of the window, above the page but under menus, dialogs and toasts
-   (the tray layer + 10). Accept and Decline: the same button, the same size, side by side. On a phone it sits above the bottom bar (56 px + its border). */
-.ck-banner { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray, 50) + 10);
+/* Task #685: the cookie choice (components/CookieBanner.tsx). Above the page but under menus, dialogs and toasts (the tray layer + 10).
+   Task #961, fix 15: one line, 54 px tall (44 px buttons, 4 px above and below, the border), centred; on a phone above the bottom bar (56 px + its
+   border). Accept and Decline: the same button, the same size, side by side; Details opens the full text above the line. */
+.ck-banner { position: fixed; left: 8px; right: 8px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: calc(var(--z-tray, 50) + 10);
   display: flex; justify-content: center; pointer-events: none; }
-.ck-in { pointer-events: auto; display: flex; align-items: center; gap: 12px 20px; width: 100%; max-width: 980px; box-sizing: border-box; padding: 14px 16px;
-  background: var(--s1); color: var(--text); border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-card, 12px); box-shadow: var(--lift); }
-.ck-text { margin: 0; flex: 1; min-width: 0; max-width: none; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.ck-in { pointer-events: auto; width: max-content; max-width: min(560px, 100%); box-sizing: border-box; padding: 4px 8px; background: var(--s1); color: var(--text);
+  border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-card, 12px); box-shadow: var(--lift); }
+.ck-row { display: flex; align-items: center; justify-content: center; gap: 4px 8px; }
+.ck-q { font-size: var(--fs-14); font-weight: 600; line-height: 1.3; color: var(--text); white-space: nowrap; }
+.ck-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: none; }
+.ck-btns .ck-btn { min-width: 68px; height: 44px; padding: 0 8px; font-size: var(--fs-14); }
+.ck-more { flex: none; min-height: 44px; padding: 0 2px; border: 0; background: none; font: 500 var(--fs-14)/1.3 var(--sans); color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ck-more:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ck-text { padding: 8px 4px 6px; max-width: none; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
 .ck-text p { display: inline; margin: 0; max-width: none; font: inherit; color: inherit; }
-.ck-text b { color: var(--text); }
 .ck-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-.ck-btns { display: flex; gap: 10px; flex: none; }
-.ck-btns .ck-btn { min-width: 112px; height: 44px; }
+@media (min-width: 761px) { .ck-row { gap: 12px; } .ck-btns .ck-btn { min-width: 96px; } .ck-in { padding: 4px 14px; } }
 @media (max-width: 760px) {
-  .ck-banner { left: 8px; right: 8px; bottom: calc(var(--ui-bar-h, 56px) + 9px + env(safe-area-inset-bottom, 0px)); }
-  /* task #918: the box covered 22.6% of a phone's first screen. The same words and the same two buttons, with the privacy link on the buttons' line
-     in place of a line of its own, and tighter lines and gaps. Where the three do not fit (a narrow phone, larger text), the buttons take the next line */
-  .ck-in { flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px;
-    /* very large text on a small phone: the words scroll inside the box and both buttons stay in view at its foot */
-    max-height: calc(100vh - var(--ui-bar-h, 56px) - 18px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
-  .ck-text { display: contents; font-size: var(--fs-13); line-height: 1.4; }
-  .ck-text p { flex: 1 0 100%; }
-  .ck-text a { display: inline-flex; align-items: center; min-height: 44px; }
-  .ck-btns { flex: 1 1 auto; position: sticky; bottom: 0; background: var(--s1); }
-  .ck-btns .ck-btn { flex: 1 1 0; min-width: max-content; height: auto; min-height: 44px; }
+  .ck-banner { bottom: calc(var(--ui-bar-h, 56px) + 7px + env(safe-area-inset-bottom, 0px)); }
+  /* very large text on a small phone: the line wraps, and the words of Details scroll inside the box with the buttons in view at its foot */
+  .ck-in { max-height: calc(100vh - var(--ui-bar-h, 56px) - 16px - env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
+  .ck-text { overflow-y: auto; overscroll-behavior: contain; }
+  .ck-row { flex: none; flex-wrap: wrap; }
+  @media (max-width: 380px) { .ck-banner { left: 4px; right: 4px; } .ck-in { padding-inline: 4px; } .ck-row { column-gap: 4px; } .ck-btns { column-gap: 4px; } }
+  /* the Tools button sits beside the bottom bar: while the bar is there it moves up, so neither covers the other */
+  html:has(.ck-banner) :is(.ma-fab, .ma-fabp) { translate: 0 -60px; }
 }
 @media print { .ck-banner { display: none; } }
 

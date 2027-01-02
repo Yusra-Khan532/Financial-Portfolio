@@ -40,7 +40,7 @@ describe("the studio reads the site's real forecast answer (GET /api/forecast/{s
       expect(r.epsLo).toBe(ep[i].lo); expect(r.epsHi).toBe(ep[i].hi); expect(r.revLo).toBe(rp[i].lo);
       if (ep[i].lo == null) expect(r.epsWhy).toBe(ep[i].rangeReason);
       expect(r.sh).toBe(tcs.eps!.annual.shares!.value);
-      expect(r.eps!).toBeCloseTo(pp[i].value / tcs.eps!.annual.shares!.value, 1);   // EPS = the profit estimate / the latest diluted shares
+      expect(r.eps!).toBeCloseTo(pp[i].value! / tcs.eps!.annual.shares!.value, 1);   // EPS = the profit estimate / the latest diluted shares
     });
     expect(s.why).toEqual({ rev: null, np: null, eps: null });
   });
@@ -64,7 +64,7 @@ describe("the five methods side by side are the site's own", () => {
     const api = tcs.kinds.revenue.annual.methods!;
     for (const m of s.methods) expect(m.values.rev).toEqual(api.find((x) => x.key === m.key)!.values);
     expect(s.methods.map((m) => m.inEstimate.rev)).toEqual([false, true, true, true]);
-    expect(s.methods.map((m) => m.inEstimate.np)).toEqual([true, false, false, false]);   // this answer is from before known issue "cz": profit held flat
+    expect(s.methods.map((m) => m.inEstimate.np)).toEqual([false, false, false, false]);   // net profit is revenue x margin: none of the four lines on its own
     expect(methodValue(s.methods[1], "eps", 1)).toBe(tcs.eps!.annual.methods![1].values![0]);
   });
   it("the fifth is the FinLit growth model from /api/outlook, its EPS from the same share count", () => {

@@ -255,11 +255,15 @@ async def test_outlook_is_gold_only_and_validates(app, anon):  # noqa: F811
     assert ok.status_code == 200 and ok.headers["cache-control"] == "private, no-store"
     j = ok.json()
     assert j["symbol"] == "RELIANCE" and j["mode"] == "model" and j["horizon"]["key"] == "mid" and len(j["forecast"]["years"]) == 3 and len(j["rate"]["rows"]) == 7
+    # task #961, fix 11: no answer says how much an input counts, nor what it adds (which over its figure is its weight)
+    for answer in (ok, await gold.post("/api/outlook/RELIANCE", json={**body, "values": {"co_1y": 12.5}})):
+        assert "eight" not in answer.text and "contribution" not in answer.text and set(answer.json()["rate"]) == {"ratePct", "rows", "unavailable", "biggest"}
+    assert j["rate"]["biggest"] in [x["label"] for x in j["rate"]["rows"]]
     d = M.default_weights("profit", "mid")
     custom = await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {**d, "co_1y": 20, "co_3y": 15}})
     assert custom.status_code == 200 and custom.json()["mode"] == "custom" and "weights" not in custom.json()
     scaled = await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {k: v * 2 for k, v in d.items()}, "normalise": True})
-    assert scaled.status_code == 200 and scaled.json()["mode"] == "custom"
+    assert scaled.status_code == 200 and scaled.json()["mode"] == "custom" and scaled.json()["rate"]["ratePct"] == j["rate"]["ratePct"]
     assert (await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {**d, "co_1y": 50}})).status_code == 422
     assert (await gold.post("/api/outlook/RELIANCE", json={**body, "weights": {**d, "Q": 0}})).status_code == 422
     own = await gold.post("/api/outlook/RELIANCE", json={**body, "values": {"co_1y": 12.5, "sec_3y": -4}})       # task #146: own growth rates

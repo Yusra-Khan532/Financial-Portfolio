@@ -311,7 +311,7 @@ async def test_idcw_rows_show_the_same_plans_growth_score_and_returns_labelled_a
         assert by[910012]["inherited"]["code"] == 910011 and by[910012]["inherited"]["label"] == "Growth option's score" and by[910012]["status"] is not None
         assert "inherited" not in by[910013] and by[910013]["final"] is None and "same plan" in by[910013]["reason"]   # Regular IDCW: no Regular Growth, never the Direct one
         assert by[910014]["final"] is None and "inherited" not in by[910014]
-        assert body["planNote"] == "Scores compare Direct plans with Direct plans and Regular with Regular."
+        assert body["planNote"] == "Direct and Regular plans are each scored against their own group, so the two scores cannot be compared."
         one = (await c.get("/api/mf/910013/score")).json()
         assert one["final"] is None and not one.get("inherited")                                        # the fund page agrees: same plan only
     async with store.pool.acquire() as c:

@@ -93,7 +93,7 @@ describe("words", () => {
 
 describe("the y-axis and ranges past it", () => {
   // the axis is set by the reported figures and the estimates, never by the band; a range past it is clipped at the plot edge and listed
-  const wide = () => { const d = structuredClone(FC_RELIANCE); const p = d.kinds.revenue.annual.points?.[0]; if (p) p.hi = 5 * p.value; return d; };
+  const wide = () => { const d = structuredClone(FC_RELIANCE); const p = d.kinds.revenue.annual.points?.[0]; if (p) p.hi = 5 * p.value!; return d; };
   const vals = (s: ReturnType<typeof stSeries>) => s.points.map((p) => p.value).filter((v): v is number => v != null);
   it("keeps the axis top within 1.35x of the largest value for every series", () => {
     for (const d of [FC_RELIANCE, FC_UNCALIBRATED, FC_SHORT_QUARTERS, wide()]) for (const k of ["revenue", "profit"] as const) for (const f of ["annual", "quarterly"] as const) {

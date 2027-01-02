@@ -57,7 +57,8 @@ async def forecast(request: Request, symbol: str, statement: Optional[Literal["c
         stamp = await redis.get(calibration.STAMP_KEY)    # a new accuracy run is served at once, not after the 10 minutes
         # forecast3: yearly net profit is revenue estimate x recent net margin (known issue "cz", 15 Dec 2026; forecast2: task #722's eps, methods,
         # check and fyEndMonth), so no answer cached with the old estimate is served
-        key = f"forecast3:{sym}:{st}:{version}:{hashlib.sha1(stamp if isinstance(stamp, bytes) else str(stamp).encode()).hexdigest()[:8]}"  # nosec B324 - cache key
+        # forecast4: task #961, fix 11 (past error, no stand-in, no middle figure without a range)
+        key = f"forecast4:{sym}:{st}:{version}:{hashlib.sha1(stamp if isinstance(stamp, bytes) else str(stamp).encode()).hexdigest()[:8]}"  # nosec B324 - cache key
         payload = await redis.get(key)
     except Exception:
         payload = None

@@ -19,22 +19,23 @@ describe("quick picks and last searched", () => {
   });
 });
 
-const row = (key: string, label: string, c: number | null) => ({ key, label, who: "company" as const, weightPct: 50, effectiveWeightPct: 50, valuePct: c, rawPct: c, capped: false, contributionPts: c, status: c == null ? "unavailable" as const : "ok" as const, method: null, reason: null, detail: null });
+const row = (key: string, label: string, c: number | null) => ({ key, label, who: "company" as const, valuePct: c, rawPct: c, capped: false, status: c == null ? "unavailable" as const : "ok" as const, method: null, reason: null, detail: null });
 const mk = (o: Partial<Outlook> = {}, years = 1, end = 115): Outlook => ({
-  symbol: "X", statement: "consolidated", kind: "profit", mode: "model", name: "X Ltd", isLender: false, asOf: { yearly: "FY26" }, reportGeneratedAt: null, weights: {}, defaultWeights: {}, adjustedYears: [],
+  symbol: "X", statement: "consolidated", kind: "profit", mode: "model", name: "X Ltd", isLender: false, asOf: { yearly: "FY26" }, reportGeneratedAt: null, adjustedYears: [],
   horizon: { key: "short", years, label: "Short-term", span: "1 year" }, history: { unit: "Cr", points: [] },
-  rate: { ratePct: 15, rows: [row("a", "Company growth", 9), row("b", "Sector growth", 4), row("c", "Missing", null)], unavailable: ["Missing"], weightLeftPct: 0 },
+  rate: { ratePct: 15, rows: [row("a", "Company growth", 9), row("b", "Sector growth", 4), row("c", "Missing", null)], unavailable: ["Missing"], biggest: "Company growth" },
   forecast: { available: true, reason: null, base: { period: "FY26", valueCr: 100 }, years: Array.from({ length: years }, (_, i) => ({ period: `FY${27 + i}`, valueCr: i === years - 1 ? end : 100 + i, growthPct: 15, changeCr: 15 })), rule: "" },
   inputCapPct: 100, minPeers: 3, disclaimer: "", ...o,
 });
 describe("key takeaways", () => {
   it("says the change, the rate, the biggest input and what was left out", () => {
-    const t = takeaways(mk(), null);
-    expect(t[0]).toMatch(/grow 15\.0% in FY27/); expect(t[1]).toMatch(/15\.00% a year/); expect(t[2]).toMatch(/Company growth/); expect(t.join(" ")).toMatch(/Left out for this company: Missing/);
-    expect(t.join(" ")).toMatch(/Build your own growth model/);
+    const t = takeaways(mk({ mode: "custom" }), null);
+    expect(t[0]).toMatch(/grow 15\.0% in FY27/); expect(t[1]).toMatch(/15\.00% a year/); expect(t[2]).toBe("The biggest input is “Company growth”."); expect(t.join(" ")).toMatch(/Left out for this company: Missing/);
+    const m = takeaways(mk(), null).join(" ");      // FinLit's own method: the rate, not a figure on its own (it has no range: task #961, fix 11)
+    expect(m).toMatch(/Build your own growth model/); expect(m).not.toMatch(/FY27|₹/);
   });
-  it("a longer horizon says the total change over the years", () => expect(takeaways(mk({}, 3, 150), null)[0]).toMatch(/by FY29, \+50\.0% on .* over 3 years/));
-  it("a falling estimate says fall, never grow", () => expect(takeaways(mk({}, 1, 90), null)[0]).toMatch(/fall 10\.0%/));
+  it("a longer horizon says the total change over the years", () => expect(takeaways(mk({ mode: "custom" }, 3, 150), null)[0]).toMatch(/by FY29, \+50\.0% on .* over 3 years/));
+  it("a falling estimate says fall, never grow", () => expect(takeaways(mk({ mode: "custom" }, 1, 90), null)[0]).toMatch(/fall 10\.0%/));
   it("with your own weights it compares with the FinLit model, higher, lower or the same", () => {
     const mine = mk({ mode: "custom" }, 1, 120);
     expect(takeaways(mine, mk({}, 1, 100)).join(" ")).toMatch(/20\.0% higher than the FinLit model/);

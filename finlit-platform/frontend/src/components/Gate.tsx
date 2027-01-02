@@ -11,7 +11,7 @@ export { shownTier };
 
 /** Locks content the current plan doesn't include. In production the API never sends locked
  *  data; this overlay is what users see in its place. */
-export function Gate({ tier, title, points, children }: { tier: PlanGate; title: string; points: string[]; children: ReactNode }) {
+export function Gate({ tier, title, points, more, children }: { tier: PlanGate; title: string; points: string[]; /** One more line under the card's button. */ more?: ReactNode; children: ReactNode }) {
   const { has } = useUI();
   const open = useContext(OpenAccess);
   const locked = !open && !has(tier);
@@ -20,7 +20,7 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
     <div className={"gate" + (locked ? " is-locked" : "")}>
       <div inert={locked || undefined}>{children}</div>
       <div className="lock" style={{ "--tc": `var(${t.tc})` } as React.CSSProperties}>
-        <PlanLock tier={tier} title={title} points={points} />
+        <PlanLock tier={tier} title={title} points={points} more={more} />
       </div>
     </div>
   );

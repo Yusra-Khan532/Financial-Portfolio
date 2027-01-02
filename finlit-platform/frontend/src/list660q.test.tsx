@@ -7,7 +7,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ADDED, NewTag, tagShows, type Feature } from "./components/NewTag";
 import { COMPANIES_TEXT } from "./lib/companyCount";
-import { unlockPaid, unlockText } from "./components/PlanLock";
+import { shownTier } from "./components/PlanLock";
 import { VIX_NOTE } from "./lib/fdMarket";
 import { folios } from "./lib/mfInsights";
 import { providerWords } from "./lib/prism";
@@ -99,10 +99,9 @@ describe("task #660, 27 Dec 2026", () => {
   });
 
   it("B2: one lock card everywhere, and no button promises a plan that cannot be bought yet", () => {
-    expect(unlockText("silver")).toBe("Tell me when Gold opens");   // the Silver plan is gone: its locks read Gold
-    expect(unlockText("platinum")).toBe("Tell me when Platinum opens");
-    expect(unlockPaid()).toBe("Tell me when paid plans open");
-    for (const f of code.filter((x) => !x.endsWith("PlanLock.tsx"))) {
+    expect((["silver", "equity", "combined", "gold", "platinum"] as const).map(shownTier)).toEqual(["gold", "gold", "gold", "gold", "platinum"]);   // plans that are gone: their locks read Gold
+    expect(src("components/PlanLock.tsx")).toContain("<PlanButton tier={tier}");   // task #961: "Notify me" and its one email, or "Unlock with Gold" once plans are on sale
+    for (const f of code.filter((x) => !/Plan(Lock|Button)\.tsx$/.test(x))) {
       expect(src(f).replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, ""), f).not.toMatch(/Unlock with/);
       expect(src(f), f).not.toMatch(/className="(?:[^"]* )?(?:lock-card|pm-lock|msr-locked|psx-lock|dw-lock)[ "]/);
     }

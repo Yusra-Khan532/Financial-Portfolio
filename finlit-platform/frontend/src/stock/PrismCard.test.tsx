@@ -136,7 +136,7 @@ describe("FinLit Prism card", () => {
     expect(html).toContain("gate is-locked");
     expect(t).toContain("Unlock FinLit Prism");
     for (const p of PRISM_POINTS) expect(t).toContain(p);
-    expect(t).toContain("Example");   // the numbers behind the lock are marked as made up
+    expect(t).toContain("Growth & Profitability"); expect(t).not.toMatch(/Example|68\.4/);   // task #961 fix 5: the four parts by name, no made-up number
   });
 
   it("asks the server on a free example company, for every plan", async () => {

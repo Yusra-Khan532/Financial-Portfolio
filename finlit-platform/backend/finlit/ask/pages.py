@@ -344,7 +344,8 @@ SYNONYMS: List[Tuple[str, ...]] = [
     # Task #254 rework (19 Nov): a bank's, an NBFC's and an insurer's own measures, as their results and decks write them
     ("gnpa", "gross npa", "gross non-performing", "nnpa", "net npa", "net non-performing", "asset quality", "slippage", "slippages", "npa", "npas",
      "provision coverage", "pcr", "credit cost", "credit costs", "stage 3", "gs3", "ns3", "bad loans", "bad loan"),
-    ("nim", "net interest margin", "net interest income", "nii", "core nim", "spread", "spreads", "cost of funds"),
+    ("nim", "net interest margin", "net interest income", "nii", "core nim", "spread", "spreads", "cost of funds",
+     "margin on total assets", "margin on interest-earning assets", "margin on interest earning assets"),
     # Task #559 (the 6 Dec head-to-head, S10): an NBFC's or a bank's staging of its loans and the provisions held against each stage (Ind AS 109)
     ("stage 1", "stage 2", "stage 3", "stage-1", "stage-2", "stage-3", "stage i", "stage ii", "stage iii", "stage one", "stage two", "stage three"),
     ("ecl", "expected credit loss", "expected credit losses", "impairment allowance", "loss allowance", "impairment on financial instruments"),

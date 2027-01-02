@@ -7,6 +7,7 @@ sees more than on the website; tool results are small; an advice-like answer is 
 
 import dataclasses
 import json
+import time
 from types import SimpleNamespace as NS
 from typing import Any, Dict, List
 
@@ -462,6 +463,7 @@ async def test_the_company_card_holds_what_the_page_shows_and_prism_follows_the_
     shown = json.loads((await T.run(silver, "get_finlit_prism", {"symbol": "RELIANCE"}))["text"])["data"]["finlitPrism"]
     assert shown["score"] == 85.4
     app.state.settings = dataclasses.replace(app.state.settings, showcase_symbols=[])        # any other company: Gold only
+    app.state.open_access = (time.monotonic() + 3600, {"prism": [], "sectorTable": False})    # and not one of the five open to everyone (task #961)
     g = await T.run(gold, "get_company_card", {"symbol": "reliance"})
     s = await T.run(silver, "get_company_card", {"symbol": "RELIANCE"})
     assert not g["error"] and not s["error"]

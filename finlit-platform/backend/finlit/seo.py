@@ -39,9 +39,9 @@ ALT_NAMES = [SITE_NAME, "finlitventures"]
 # The share picture and the publisher logo are the 6 Dec 2026 logo pack's (task #553), since search pipeline stage S1 (task #661, 13 Dec 2026): the share
 # picture is made from the pack's lockup by frontend/scripts/make-share-images.py under a new name (the 28 Nov one was og-finlit-1200x630.png), and the
 # publisher logo is the pack's own lockup PNG, 1212 x 367, the same file the e-mails use.
-OG_IMAGE = "/brand/finlit-share-900-1200x630.png"   # task #900: the new logo, under a new name so share previews fetch it afresh
+OG_IMAGE = "/brand/finlit-share-961-1200x630.png"   # task #961 fix 13: the line under the logo changed; a new name so share previews fetch it afresh
 PUBLISHER_LOGO = "/brand/finlit-lockup-light@1x.png"
-OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Follow the numbers, not the noise."
+OG_IMAGE_ALT = "The FinLit Ventures logo, a green prism with a gold arrow, and the line: Research for Indian stocks and mutual funds"
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 DISCLAIMER = "Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice."
 # Task #687 (13 Dec 2026, found while checking the glossary pages Copilot cites for the AI answers panel, P9): DISCLAIMER speaks of "the company", so it
@@ -51,7 +51,7 @@ SITE_NOTE = "FinLit describes companies and funds from their filings and public 
 SECTOR_NOTE = "Describes the group and its companies from their filings and prices; not a recommendation. Information only, not investment advice."
 MF_NOTE = "Describes the fund from AMFI's and the fund house's public data; not a recommendation. Information only, not investment advice."
 IDENTITY = "Indian stock and mutual fund research platform"     # search growth M1: the same words on the site, in JSON-LD and on every outside profile
-ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It explains the financial health of 5,600+ listed companies "
+ABOUT_FIRST = ("FinLit (finlitventures.com) is an Indian stock and mutual fund research platform. It is run by Bodhvest Ventures Private Limited. It explains the financial health of 5,600+ listed companies "
                "and 1,700+ mutual funds from their filings, in plain English, free to start.")
 # Task #686 (the AI answers panel, P9, 13 Dec 2026): Google's AI Overview and Gemini warned readers not to confuse FinLit with similarly named
 # companies, and Gemini's answer about FinLit cited another FinLit's About page. The site says once, the same way in the JSON-LD, the About page and
@@ -81,8 +81,8 @@ class Page:
 
 
 PUBLIC: Dict[str, Page] = {
-    "": Page("FinLit Ventures: Indian Stock Research and Scores | FinLit", "FinLit Ventures: financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 score that shows its working.",
-             "Every listed Indian stock, scored and explained", "FinLit reads company filings and prices and describes each listed Indian company's financial health with a 0 to 100 score that shows its working. Free to start; information only, not investment advice."),
+    "": Page("FinLit Ventures: Indian Stock Research and Scores | FinLit", "FinLit Ventures: financial statements, ratios, peers, ownership and filings for every listed Indian company, with a 0 to 100 score and the reasons behind it.",
+             "Every listed Indian stock, scored and explained", "FinLit reads company filings and prices and describes each listed Indian company's financial health with a 0 to 100 score and the reasons behind it. Free to start; information only, not investment advice."),
     "companies": Page("All Listed Indian Companies, A to Z | FinLit", "Browse every listed Indian company from A to Z with its sector, and open its financial statements, ratios, peers and ownership. Free to start.",
                       "Listed Indian companies, A to Z", "Every listed Indian company in one alphabetical directory. Pick a letter, then open a company to see its statements, ratios, growth, peers and ownership.", "Companies"),
     "research": Page("Stock Research: Company Reports for Indian Stocks | FinLit", "Browse research on listed Indian companies: statements, ratios, peers, ownership and a plain-English reading of each company's financial health.", "Stock research", "Company reports for listed Indian stocks, built from filings and prices.", "Research"),
@@ -428,6 +428,8 @@ def organization(base: str, today: Optional[date] = None) -> List[Dict[str, Any]
                            "description": ABOUT_FIRST + " Information only, not investment advice.",
                            "slogan": IDENTITY, "disambiguatingDescription": DISAMBIGUATION, "areaServed": {"@type": "Country", "name": "India"},
                            "foundingLocation": {"@type": "Place", "name": FOUNDED_IN},
+                           # task #961 fix 6: the CIN and the registered office, from the one place that holds them (seo_pages.COMPANY)
+                           "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": seo_pages.COMPANY["cin"]}, "address": seo_pages.COMPANY["office"],
                            "sameAs": list(PROFILES),
                            "founder": [{"@type": "Person", "name": "Nishant Jain", "jobTitle": "Founder", "sameAs": "https://www.linkedin.com/in/nishant-jain-1464071ab/"}]
                            + [{"@type": "Person", "name": n, "jobTitle": t} for n, t in COFOUNDERS],
@@ -2521,7 +2523,7 @@ def timeline_moved(symbol: str) -> Rendered:
 def render_prism(base: str, symbol: str, name: str) -> Rendered:
     """FinLit Prism for one company (/prism/<symbol>). Noindex, and the head never carries a score: the scores are plan-gated."""
     co = short_name(name)
-    desc = _fit(f"FinLit Prism for {co} ({symbol}): the company's financial health in four parts, each with its working.", "For Gold members.")
+    desc = _fit(f"FinLit Prism for {co} ({symbol}): the company's financial health in four parts, each with its working.", "Gold members see every company.")
     return _kept_out(base, f"prism/{symbol}", f"{co} FinLit Prism | {BRAND}", desc, f"{co} FinLit Prism", [desc], [("FinLit Prism", "/prism"), (co, f"/prism/{symbol}")])
 
 

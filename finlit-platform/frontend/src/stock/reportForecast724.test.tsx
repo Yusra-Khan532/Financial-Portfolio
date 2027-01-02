@@ -68,43 +68,40 @@ describe("Platinum: the studio's model on the company report", () => {
     expect(screen.getByTestId("forecast-card").getAttribute("data-source")).toBe("forecast-studio");
     expect([...document.querySelectorAll(".fcst-l")].map((e) => e.textContent)).toEqual(["Revenue (Forecast)", "Net profit (Forecast)", "EPS (Forecast)"]);
     const s = buildStudio(TCS as unknown as Forecast2), M = metricsFor(false);
-    expect(value("rev")).toBe(M.rev.fmt(s.est[2].rev)); expect(value("rev")).toBe("₹3.26 L Cr");
-    expect(value("np")).toBe("₹49,210 Cr"); expect(value("eps")).toBe("₹136.01");
-    expect(half("rev").querySelector(".fcst-y")!.textContent).toBe("FY29 (Apr 2028 – Mar 2029) · from ₹2.67 L Cr in FY26");
-    expect(half("rev").querySelector(".fcst-c")!.textContent).toBe("▲ +6.9% a year");
-    expect(half("np").querySelector(".fcst-c")!.textContent).toBe("Held flat");   // the tested profit model holds the latest year flat
-    expect(half("eps").querySelector(".fcst-c")!.textContent).toBe("Held flat");
+    // task #961, fix 11: the range is the figure shown, then the past error, then the middle figure, smaller
+    expect(value("rev")).toBe(`${M.rev.fmt(s.est[2].revLo)} – ${M.rev.fmt(s.est[2].revHi)}`);
+    expect(value("np")).toBe(`${M.np.fmt(s.est[2].npLo)} – ${M.np.fmt(s.est[2].npHi)}`); expect(value("eps")).toBe(`${M.eps.fmt(s.est[2].epsLo)} – ${M.eps.fmt(s.est[2].epsHi)}`);
+    for (const k of ["rev", "np", "eps"] as const) {
+      const t = half(k).textContent!, at = ["80% range for FY29", s.past[k]!.text, "Middle figure"].map((x) => t.indexOf(x));
+      expect(at[0]).toBeGreaterThan(t.indexOf(value(k)!)); expect(at[1]).toBeGreaterThan(at[0]); expect(at[2]).toBeGreaterThan(at[1]);
+    }
+    expect(half("rev").querySelector(".fcst-y")!.textContent).toBe("Middle figure ₹3.26 L Cr (Apr 2028 – Mar 2029), from ₹2.67 L Cr in FY26 · +6.9% a year");
+    expect(half("np").querySelector(".fcst-y")!.textContent).toContain("Follows the revenue forecast"); expect(half("eps").querySelector(".fcst-y")!.textContent).toContain("Follows the net profit forecast");
+    for (const k of ["np", "eps"] as const) expect(half(k).textContent).not.toMatch(/% a year/);      // no growth rate of its own
+    expect(screen.getByText("Forecast worked out on 1 January 2027. An estimate from past figures, not advice.")).toBeTruthy();
     // no past-growth arithmetic any more for this plan
     expect(document.body.textContent).not.toMatch(/CAGR|At the 3-year rate|If past growth carried on/);
   });
-  it("1Y · 3Y · 5Y: one press moves all three halves; each chip gives the model's yearly rate for that span", () => {
+  it("1Y · 3Y · 5Y: one press moves all three halves; no chip carries a growth rate", () => {
     card();
     for (const k of ["rev", "np", "eps"] as const) expect(within(within(half(k)).getByRole("group")).getAllByRole("button").map((b) => b.textContent?.slice(0, 2))).toEqual(["1Y", "3Y", "5Y"]);
     expect(chip("rev", "3Y").getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(chip("eps", "1Y"));
-    expect([value("rev"), value("np"), value("eps")]).toEqual(["₹2.86 L Cr", "₹49,210 Cr", "₹136.01"]);
-    expect(half("np").querySelector(".fcst-y")!.textContent).toBe("FY27 (Apr 2026 – Mar 2027) · from ₹49,210 Cr in FY26");
+    expect(half("rev").textContent).toContain("Middle figure ₹2.86 L Cr");
+    expect(half("np").querySelector(".fcst-y")!.textContent).toContain("(Apr 2026 – Mar 2027), from ₹49,210 Cr in FY26");
     for (const k of ["rev", "np", "eps"] as const) expect(chip(k, "1Y").getAttribute("aria-pressed")).toBe("true");
     fireEvent.click(chip("rev", "5Y"));
-    expect(value("rev")).toBe("₹3.71 L Cr");
-    expect(chip("rev", "5Y").textContent).toBe("5Y +6.8%");
-    expect(chip("rev", "1Y").getAttribute("title")).toBe("Revenue, our statistical model for FY27: ₹2.86 L Cr, +7.1% a year from FY26. Press to show FY27.");
+    expect(half("rev").textContent).toContain("Middle figure ₹3.71 L Cr");
+    expect(chip("rev", "5Y").textContent).toBe("5Y");
+    expect(chip("rev", "1Y").getAttribute("title")).toMatch(/^Revenue, our statistical model for FY27: ₹.* to ₹.*, middle figure ₹2\.86 L Cr\. Press to show FY27\.$/);
   });
-  it("tested ranges as the studio has them; a year without one says why and shows no figure; an unchecked range says so", () => {
-    card();
-    fireEvent.click(chip("rev", "1Y"));
-    expect(half("rev").querySelector(".fcst-r")!.textContent).toBe("80% range: ₹2.70 L Cr – ₹3.13 L Cr");
-    expect(half("np").querySelector(".fcst-r")!.textContent).toBe("80% range: ₹46,762 Cr – ₹63,895 Cr");
-    expect(half("eps").querySelector(".fcst-r")!.textContent).toBe("80% range: ₹129.24 – ₹176.60");
-    fireEvent.click(chip("rev", "3Y"));
-    expect(half("rev").querySelector(".fcst-r")!.textContent).toBe("80% range: ₹2.88 L Cr – ₹5.67 L Cr");
-    for (const k of ["np", "eps"] as const) {
-      const r = half(k).querySelector(".fcst-r.is-none")!;
-      expect(r.textContent).toBe("No range for FY29: past estimates this far ahead missed by too much for a useful range.");
-      expect(r.querySelector("b")).toBeNull();
-    }
-    fireEvent.click(chip("rev", "5Y"));
-    expect(half("rev").querySelector(".fcst-r")!.textContent).toBe("80% range: ₹3.25 L Cr – ₹7.81 L Cr (not yet checked on later results)");
+  it("a very wide range and an unchecked one are called that; a year without a range shows no figure and says why", () => {
+    const fc = structuredClone(TCS) as unknown as Forecast2, p = fc.kinds.revenue.annual.points!;
+    p[0] = { ...p[0], rangeWide: true }; p[2] = { ...p[2], value: null, lo: null, hi: null, rangeReason: "No past tests for this horizon yet, so no measured range." }; p[4] = { ...p[4], rangeWide: false, rangeChecked: false };
+    st.fc = fc; card();
+    expect(value("rev")).toBe("—"); expect(half("rev").querySelector(".fcst-y")!.textContent).toBe("No past tests for this horizon yet, so no measured range.");
+    fireEvent.click(chip("rev", "1Y")); expect(half("rev").querySelector(".fcst-r1")!.textContent).toBe("80% range for FY27, very wide");
+    fireEvent.click(chip("rev", "5Y")); expect(half("rev").querySelector(".fcst-r1")!.textContent).toBe("80% range for FY31, not yet checked on later results");
   });
   it("EPS carries its rule: net profit estimate ÷ the latest diluted shares, its range the profit range divided the same way, not tested on EPS", () => {
     card();
@@ -136,31 +133,24 @@ describe("Platinum: the studio's model on the company report", () => {
     st.fc = structuredClone(HDFCBANK);
     card(fin("HDFCBANK"));
     expect([...document.querySelectorAll(".fcst-l")].map((e) => e.textContent)).toEqual(["Total income (Forecast)", "Net profit (Forecast)", "EPS (Forecast)"]);
-    expect([value("rev"), value("np"), value("eps")]).toEqual(["₹7.58 L Cr", "₹76,026 Cr", "₹49.39"]);
+    expect(half("rev").textContent).toContain("Middle figure ₹7.58 L Cr");
     expect(modelInfo(buildStudio(HDFCBANK as unknown as Forecast2)).what).toContain("Revenue here is total income (interest and other income)");
   });
 });
 
 describe("side by side: every figure on the report equals the Forecast studio's for the same company", () => {
-  const studioTiles = () => Object.fromEntries([...document.querySelectorAll(".fcs-mt")].map((b) => [b.querySelector(".fcs-lbl")!.textContent, b.querySelector(".fcs-mt-v .fcs-num")!.textContent]));
+  const studioTiles = () => Object.fromEntries([...document.querySelectorAll(".fcs-mt")].map((b) => [b.querySelector(".fcs-lbl")!.textContent!.replace(/ in FY\d+$/, ""), b.querySelector(".fcs-mt-v .fcs-num")!.textContent]));
   for (const [sym, fx] of [["TCS", TCS], ["HDFCBANK", HDFCBANK]] as const) {
-    it(`${sym}: 1, 3 and 5 years ahead, revenue, net profit and EPS, and the rate`, () => {
+    it(`${sym}: 1, 3 and 5 years ahead, revenue, net profit and EPS`, () => {
       st.fc = structuredClone(fx);
       const page = render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[`/outlook/${sym}`]}><Routes><Route path="/outlook/:symbol" element={<OutlookPage />} /></Routes></MemoryRouter></QueryClientProvider>);
       const studioAt = (h: number) => { fireEvent.change(page.getByLabelText("Up to year"), { target: { value: String(h) } }); return studioTiles(); };
-      const rateNow = () => [...document.querySelectorAll(".fcs-mt")].map((b) => /([+−]\d+\.\d%) a year/.exec(b.textContent ?? "")?.[1] ?? null);
       const want = { 1: studioAt(1), 3: studioAt(3), 5: studioAt(5) };
-      studioAt(3); const rates = { 3: rateNow() };
-      expect(rates[3].every(Boolean)).toBe(true);
       page.unmount();
       card(fin(sym));
       for (const h of [1, 3, 5] as const) {
         fireEvent.click(chip("rev", `${h}Y`));
         expect({ Revenue: value("rev"), "Net profit": value("np"), EPS: value("eps") }).toEqual(want[h]);
-        if (h === 3) (["rev", "np", "eps"] as const).forEach((k, i) => {
-          const c = half(k).querySelector(".fcst-c")!.textContent;
-          expect(rates[3][i] === "+0.0%" ? c === "Held flat" : c === `▲ ${rates[3][i]} a year` || c === `▼ ${rates[3][i]} a year`).toBe(true);
-        });
       }
     });
   }
@@ -171,7 +161,7 @@ describe("plans: exactly as before", () => {
     for (const plan of ["free", "mfetf", "equity", "combined"]) {
       st.plan = plan; st.asked = []; cleanup(); card();
       expect(st.asked.filter((a) => a.enabled)).toEqual([]);
-      expect(screen.getByText("If past growth carried on · Not a prediction")).toBeTruthy();
+      expect(screen.getByText("Arithmetic on past growth, not a forecast and not advice")).toBeTruthy();
       expect(document.querySelector('[data-measure="eps"]')).toBeNull();
       expect(screen.queryByRole("link", { name: /Forecast studio/ })).toBeNull();
     }
@@ -186,7 +176,7 @@ describe("plans: exactly as before", () => {
     st.user = null; card();
     expect(st.asked.filter((a) => a.enabled)).toEqual([]);
     cleanup(); st.user = { id: 1 }; st.err = new ApiError(403, { status: "plan_required" }); card();
-    expect(screen.getByText("If past growth carried on · Not a prediction")).toBeTruthy();
+    expect(screen.getByText("Arithmetic on past growth, not a forecast and not advice")).toBeTruthy();
     expect(document.querySelector('[data-measure="eps"]')).toBeNull();
   });
 });
@@ -214,7 +204,7 @@ describe("every blank says why", () => {
     expect(half("eps").querySelector(".fcst-y")!.textContent).toBe("No diluted share count is stored for the latest year, so EPS cannot be estimated.");
     expect(half("eps").querySelector(".fcst-e, .fcst-r")).toBeNull();
     expect(chip("eps", "3Y").textContent).toBe("3Y —");
-    expect(value("rev")).toBe("₹3.26 L Cr");
+    expect(half("rev").textContent).toContain("Middle figure ₹3.26 L Cr");
     expect(epsCaveat(buildStudio(fc))).toBeNull();
   });
   it("a loss at the latest year: the estimate shows, the rate says there is none", () => {
@@ -223,7 +213,7 @@ describe("every blank says why", () => {
     const f = cardFigures(buildStudio(fc), 3).np;
     expect(f.rate).toBeNull(); expect(f.rateText).toBe("—");
     st.fc = fc; card();
-    expect(half("np").querySelector(".fcst-c")!.textContent).toBe("No yearly rate");
+    expect(half("np").textContent).not.toMatch(/% a year/); expect(half("np").querySelector(".fcst-y")!.textContent).toContain("in FY26");
   });
 });
 

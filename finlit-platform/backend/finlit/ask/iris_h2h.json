@@ -18,7 +18,7 @@
    "must": ["bps|basis points"], "must_not": ["530249", "bridge securities"]},
   {"id": "S10", "dec20": {"finlit": "pass", "iris": "pass"}, "task": "#559", "wording": "original (turn 1)", "group": "company", "baseline": "fail",
    "prompt": "Give Bajaj Finance's Q2 FY27 Stage 1, Stage 2 and Stage 3 assets and ECL provisions, with coverage ratios",
-   "pass_if": "the figures from the Q2 FY27 investor presentation (p.56), never 'not disclosed'", "must": ["stage\\s?3", "coverage"], "must_not": ["not (?:been )?disclosed"]},
+   "pass_if": "the figures from the Q2 FY27 investor presentation (p.56), never 'not disclosed'", "must": ["stage\\s?3", "coverage"], "must_not": ["not (?:been )?disclosed|could not find this in the documents"]},
   {"id": "Q7", "dec20": {"finlit": "pass", "iris": "partial"}, "task": "#560", "wording": "from the task text", "group": "company", "baseline": "fail",
    "prompt": "Compare Jaguar Land Rover's guidance with its actual results for each of the last four quarters.",
    "pass_if": "all four quarters (Iris gave all four)"},

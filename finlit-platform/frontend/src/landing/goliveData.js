@@ -2953,7 +2953,6 @@ export const CLIPS = {
  "Browser extension": "/landing/golive/clips/browser-extension.mp4",
  "Query builder & baskets": "/landing/golive/clips/query-builder.mp4",
  "All my investments": "/landing/golive/clips/all-my-investments.mp4",
- "Equity portfolio": "/landing/golive/clips/equity-portfolio.mp4",
  "MF portfolio": "/landing/golive/clips/mf-portfolio.mp4",
  "ETF portfolio": "/landing/golive/clips/etf-portfolio.mp4",
  "Watchlists": "/landing/golive/clips/watchlists.mp4",

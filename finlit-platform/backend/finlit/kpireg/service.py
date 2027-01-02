@@ -7,7 +7,7 @@ from, or no value with the reason, worked out from what FinLit keeps (never 0.00
 - `no_document`: FinLit keeps no results filing, presentation or call transcript of the company for the quarter;
 - `not_kept`: the KPI is printed in another document (a CASA ratio is in the presentation) and FinLit keeps only the results filing;
 - `not_read`: the document is kept but not read for its KPIs yet;
-- `not_printed`: the documents were read and do not print it (with the registry's reason; for a KPI the regulator's format requires, the reason
+- `not_printed`: the documents were read and FinLit did not find it in them (with the registry's reason; for a KPI the regulator's format requires, the reason
   says FinLit could not read the line, so the blank is FinLit's, never the company's).
 The coverage (cells filled and not, by reason and by KPI) is measured from the same table, so a pull request states it from the live data.
 """
@@ -131,7 +131,8 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
     if kpi.required and d["kind"] == R.RESULTS:
         return {"reason": "not_printed", "why": f"Not read from {said}: its format requires {kpi.name}, so FinLit could not read the line by rules; "
                                                 f"the figure is in the filing.", "document": _doc(d)}
-    return {"reason": "not_printed", "why": f"Not printed in {said}. {kpi.not_filed}", "document": _doc(d)}
+    # task #961, fix 2: FinLit may have misread the page, so it says what it did, never that the document does not print it
+    return {"reason": "not_printed", "why": f"FinLit could not find it in {said}. {kpi.not_filed}", "document": _doc(d)}
 
 
 def derive_cost(values: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -418,6 +419,14 @@ WITHDRAWN_FIGURES: Dict[Tuple[str, str, str, float], str] = {
     # a year on a timeline slide read as a count (27 Dec 2026, live read of 19:51Z)
     ("PVSL", "vol_cv", "2026-09-30", 1997.0): "\"• 1997 : Commenced Tata Motors CV dealership in Kerala\" (p.15 of the presentation of 11 Nov "
                                              "2026): the year the dealership began, not a number of vehicles",
+    # task #961 (1 Jan 2027, found while reproducing fix 2; each page read by eye through the filing page)
+    ("SBIN", "nim", "2026-09-30", 4.2): "the sponsored regional rural banks' margin (p.44 of the presentation of 3 Nov 2026); the bank's own is "
+                                        "2.94% on p.9",
+    ("SBIN", "pcr", "2026-09-30", 87.07): "the sponsored regional rural banks' coverage (p.44 of the presentation of 3 Nov 2026)",
+    ("SBIN", "pcr", "2026-06-30", 87.07): "the sponsored regional rural banks' coverage (p.45 of the presentation of 7 Aug 2026)",
+    ("AXISBANK", "nim", "2026-09-30", 5.0): "the slide number after \"Net Interest Margin\" in a contents list (p.12 of the presentation of 17 Oct "
+                                            "2026); the bank's margin is 3.36% on p.3",
+    ("AXISBANK", "nim", "2026-03-31", 5.0): "the slide number after \"Net Interest Margin\" in a contents list (p.14 of the release of 25 Apr 2026)",
 }
 
 

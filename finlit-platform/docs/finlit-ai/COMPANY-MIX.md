@@ -71,7 +71,7 @@ quarterly segments are by business (TCS, HCLTech, L&T) still gives two full year
   - `due`: the results are not due yet;
   - `no_document`: no results filing is kept for the quarter;
   - `not_read`: the filing is kept but not read yet;
-  - `not_printed`: the filing prints no segment table FinLit could read (a one-segment company prints none);
+  - `not_printed`: FinLit read the filing and found no segment table it could read (a one-segment company prints none);
   - `segment_not_printed`: that quarter's table does not name the segment (added, renamed or merged);
   - `annual_only`: the company's geography comes from its annual report, a full year at a time.
 - A kind with no table at all carries its reason under `missing`. For example, a company that reports its segments by business has

@@ -80,7 +80,7 @@ describe("task #900: no part of the logo is cut by its frame", () => {
     }
   });
 
-  it("the shapes the code draws (loader, splash, opening animation) are the files' shapes, and their frames hold them too", () => {
+  it("the shapes the code draws (loader, opening animation) are the files' shapes, and their frames hold them too", () => {
     for (const t of ["light", "dark"]) {
       const mark = shapes(read(`public/brand/finlit-mark-${t}.svg`)).map((s) => s.raw), lock = shapes(read(`public/brand/finlit-lockup-${t}.svg`)).map((s) => s.raw);
       expect(mark).toEqual([MARK_LEFT, MARK_RIGHT, MARK_BOTTOM, MARK_ARROW]);
@@ -90,8 +90,7 @@ describe("task #900: no part of the logo is cut by its frame", () => {
     }
     expect(LOCKUP_VIEWBOX).toBe(trace.lockupFrame);
     expect(MARK_VIEWBOX).toBe(trace.markFrame);
-    expect(MARK_VIEWBOX).toBe("0 0 433 367");                                 // the mark keeps the pack's frame: loader, splash and icons keep their size
-    expect(read("index.html")).toContain(`<svg class="ll ll-play ll-xl" viewBox="${MARK_VIEWBOX}" aria-hidden="true" focusable="false"><g class="ll-all"><polygon class="ll-f1" points="${MARK_LEFT}">`);
+    expect(MARK_VIEWBOX).toBe("0 0 433 367");                                 // the mark keeps the pack's frame: loader and icons keep their size
     const [ax, ay] = MARK_CORNERS.apex.split(",").map(Number);
     expect(Math.abs(ax - 246) + Math.abs(ay - 9)).toBeLessThan(1.5);           // the new prism sits where the pack's did: the animations keep their positions
   });

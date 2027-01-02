@@ -365,7 +365,7 @@ async def _none() -> None:
     return None
 
 
-async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = None, short: bool = False) -> Optional[Dict[str, Any]]:
+async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = None, short: bool = False, store: Any = None) -> Optional[Dict[str, Any]]:
     """The explainer for one company already found: its three reads run together (the company summary, the quarterly results, the published
     brief), each failing alone; any figure it says is the reads'. None: nothing held to say."""
     import asyncio
@@ -399,7 +399,7 @@ async def _explain(gw: Any, question: str, sym: str, lead_kind: Optional[str] = 
             p["items"] = [{"part": "lead", "text": w[0], "source": SRC, "date": p.get("asOf")}] + \
                 [{"part": "points", "text": x, "source": SRC, "date": p.get("asOf")} for x in w[1]] + p["items"]
     elif lead_kind in ("measure", "reading", "claim", "span", "check"):
-        got = await special_items(gw, question, name, sym, summary, lead_kind, fin, lender)
+        got = await special_items(gw, question, name, sym, summary, lead_kind, fin, lender, store=store)
         if got is None:                                  # a measure asked that FinLit can neither give nor place: the default does not open
             return None
         p["items"] = got + p["items"]
@@ -462,7 +462,7 @@ async def company_card(gw: Any, store: Any, question: str, page_symbol: Optional
     found = C.find(question, names, symbols, limit=2)
     if len(found) != 1:                          # an ambiguous or missing name is the A1 rule's (B3): never a guess here
         return None
-    return finish(question, await _explain(gw, question, found[0]), found[0], None)
+    return finish(question, await _explain(gw, question, found[0], store=store), found[0], None)
 
 
 # ------------------------------------------------------------------ the one-company default (the coordinator's ruling, 25 Dec 2026)
@@ -2408,7 +2408,7 @@ def measure_items(name: str, block: Dict[str, Any], question: str, ask_why: bool
 
 
 async def special_items(gw: Any, question: str, name: str, sym: str, summary: Dict[str, Any], lead_kind: str, fin: Optional[Dict[str, Any]] = None,
-                        lender: bool = False) -> Optional[List[Dict[str, Any]]]:
+                        lender: bool = False, store: Any = None) -> Optional[List[Dict[str, Any]]]:
     """The served reads a measure or a report-reading question needs: the KPI registry's company row (/api/kpi-registry/company/<sym>, never
     the table), or the sector's FinLit Learn pieces on what to read (the sector doc of the company's industry). Empty: nothing held, and the
     answer leads as the quarter. Never raises."""
@@ -2428,6 +2428,8 @@ async def special_items(gw: Any, question: str, name: str, sym: str, summary: Di
         if lead_kind == "measure":
             block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
             block = block if isinstance(block, dict) else {}
+            from . import kpicards as KC                                                       # task #961: a blank measure is searched for once more
+            block = await KC.filled(getattr(store, "pool", None), sym, block, question)
             got = measure_items(name, block, question, bool(_WHY.search(question or "")), lender)
             if not got:                       # B: no measure word matched: the measures the question means, from their definitions
                 meant = match_measures(question, block, name, sym)

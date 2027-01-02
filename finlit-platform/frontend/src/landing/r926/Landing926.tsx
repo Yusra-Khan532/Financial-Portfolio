@@ -10,6 +10,7 @@ import { sendContact } from "../../lib/siteApi";
 import { useDocTitle } from "../../lib/title";
 import { initLanding926, type Article } from "./behaviour";
 import { withFigures } from "./figures";
+import { startLiveScores } from "./liveScores";
 import { siteLink, viewOf } from "./views";
 import PAGE from "./page.html?raw";
 import CONTACT from "./contact.html?raw";
@@ -76,7 +77,8 @@ export default function Landing926({ tour, live, member }: { tour: { src: string
   useEffect(() => {
     const p = initLanding926({ articles: JSON.parse(withFigures(ARTICLES)) as Record<string, Article>, contactHtml: CONTACT, sendContact });
     parts.current = p;
-    return () => { parts.current = null; p.stop(); };
+    const scores = startLiveScores(document);   // task #961 fix 5: the example scores are the newest ones, dated
+    return () => { parts.current = null; scores(); p.stop(); };
   }, []);
 
   const running = useRef(false);   // golive.js is running and opens the page's links itself; until then this does (task #666)

@@ -1,0 +1,14 @@
+/* The open all-sectors table (components/sectors/OpenSectors.tsx, task #961 fix 4). Theme variables only. */
+.osx { margin-bottom: 16px; }
+.osx h2 { margin: 0 0 8px; }
+.osx .osx-d, .osx .osx-n { max-width: none; margin: 0 0 12px; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.osx .osx-n { margin: 12px 0 0; }
+.osx tbody th { color: var(--text); font-size: var(--fs-14); font-weight: 600; white-space: normal; }
+.osx tbody tr:last-child > * { border-bottom: 0; }
+@media (max-width: 700px) {
+  /* four columns fit a phone without sliding; how many stocks were counted is on the wider screen */
+  .osx table { width: 100%; min-width: 0; table-layout: fixed; }
+  .osx thead th, .osx tbody th, .osx tbody td { padding-left: 4px; padding-right: 4px; white-space: normal; overflow-wrap: break-word; }
+  .osx tr > :nth-child(1) { width: 44%; } .osx tr > :nth-child(2) { width: 20%; }
+  .osx tr > :nth-child(5) { display: none; }
+}

@@ -15,9 +15,14 @@ export type FcHistory = { period: string; value: number | null };
 export type FcWindow = { from: string; to: string };
 /** One estimate. No range (lo/hi null) always carries `rangeReason`; a range not yet checked on later results carries it too. */
 export type FcPoint = {
-  period: string; h: number; value: number; lo: number | null; hi: number | null; percentiles: number[] | null;
+  period: string; h: number; value: number | null; lo: number | null; hi: number | null; percentiles: number[] | null;
   rangeMethod: "scaled" | "pooled" | null; rangeChecked: boolean; rangeReason: string | null;
+  /** task #961, fix 11: the range's top is more than three times its bottom (shown, and called very wide) */
+  rangeWide?: boolean;
 };
+/** Task #961, fix 11: this company's own past error. Each past period estimated from the ones before it only, one period ahead; `avgMissPct` is the
+ *  average of the misses in `rows`, `text` says it in one sentence. */
+export type FcPastError = { periods: number; from: string; to: string; avgMissPct: number; text: string; rows: { period: string; estimate: number; reported: number; missPct: number }[] };
 /** Measured accuracy of one horizon, from the row the range used (`reason` explains each null). */
 export type FcAccuracy = {
   h: number; n: number | null; companies: number | null; sizeUsed: string | null; method: "scaled" | "pooled" | null; window: FcWindow | null;
@@ -38,6 +43,9 @@ export type FcSeries = {
   accuracy?: FcAccuracy[]; note?: string | null;
   /** Known issue "cz" (15 Dec 2026): yearly net profit only, why its estimate holds the latest year flat (revenue x margin could not be used); null otherwise. */
   heldFlat?: string | null;
+  /** Task #961, fix 11: the past error that goes with the estimate, how wide the last year's range is ((high - low) / middle), and the figure this one is
+   *  worked out from (net profit from revenue, EPS from net profit), so it has no growth rate of its own. */
+  pastError?: FcPastError | null; rangeWidth?: number | null; follows?: "revenue" | "profit" | null;
 };
 export type Forecast2 = {
   symbol: string; name: string | null; statement: Statement; isLender: boolean; sizeBucket: string | null; sizeNote?: string | null;
@@ -49,6 +57,8 @@ export type Forecast2 = {
   /** Task #722: the month the company's financial year ends in (3 = March); null when not stored. */
   fyEndMonth?: number | null;
   disclaimer: string;
+  /** Task #961, fix 11: the line shown with every estimate. */
+  estimateLine?: string;
 };
 export type FcEpsHistory = FcHistory & { shares: number | null; netProfit: number | null };
 export type FcEpsSeries = Omit<FcSeries, "history"> & {

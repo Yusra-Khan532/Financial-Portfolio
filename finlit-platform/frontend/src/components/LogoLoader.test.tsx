@@ -29,7 +29,6 @@ describe("the FinLit mark and its loader", () => {
     expect(still).not.toContain("ll-play");
     expect(play).toContain("ll-play");
     expect(play).toContain(`viewBox="${MARK_VIEWBOX}"`);
-    expect(renderToStaticMarkup(<PageLoading />)).toContain(MARK_ARROW.slice(0, 40));
     expect(renderToStaticMarkup(<InlineLoading>Calculating…</InlineLoading>)).toContain("Calculating…");
     expect(existsSync(resolve(process.cwd(), "src/components/logoPaths.ts"))).toBe(false);   // the shapes traced from the old artwork are gone
   });
@@ -45,11 +44,11 @@ describe("the FinLit mark and its loader", () => {
     expect(css).toMatch(new RegExp(`\\.ll \\{[^}]*--ll-f1: ${l1}; --ll-f2: ${l2}; --ll-f3: ${l3}; --ll-gold: ${lg};`));
     expect(css).toContain(`html[data-theme="dark"] .ll { --ll-f1: ${d1}; --ll-f2: ${d2}; --ll-f3: ${d3}; --ll-gold: ${dg}; }`);
   });
-  it("the first-load splash in index.html is the same markup as the component (regenerate it when the component changes)", () => {
-    const want = renderToStaticMarkup(<div className="ll-splash"><LogoLoader size="xl" label="Loading FinLit" /></div>);
-    expect(html).toContain(want);
-    expect(html).toContain('href="/src/styles/logo-loader.css"');   // linked as a source file: Vite bundles it with a content hash, so it can never be served stale
-    expect(existsSync(resolve(process.cwd(), "public/logo-loader.css"))).toBe(false);   // a plain file in public/ keeps its name and is cached by browsers
+  it("a page still loading shows a grey outline, never the logo (task #961, fix 15)", () => {
+    const page = renderToStaticMarkup(<PageLoading label="Loading the page" />);
+    expect(page).not.toContain("<svg"); expect(page.match(/<i><\/i>/g)?.length).toBe(6); expect(page).toContain("Loading the page");
+    expect(html).toContain(".po > i:nth-child(n+4)");       // the outline's rules, shared with index.html
+    expect(html).not.toContain('class="ll ');
   });
   it("the animation has its beats (faces one after another, then the arrow), plays only for people who have not asked for less motion, and the still mark is the finished one", () => {
     for (const name of ["ll-life", "ll-face1", "ll-face2", "ll-face3", "ll-sweep"]) expect(css).toContain("@keyframes " + name);

@@ -56,7 +56,7 @@ describe("13-i4: an i on each FinLit Prism component card in the company report,
     expect(on.match(/aria-label="What is [^"]+\?"/g)).toHaveLength(4);
     expect(off).not.toMatch(/What is /);
     expect(src("stock/PrismBox.tsx")).toMatch(/<PartCard [^>]*\binfo\b/);
-    expect(src("stock/PrismCompare.tsx").match(/<FundamentalSection [^>]*\binfos\b/g)).toHaveLength(2);
+    expect(src("stock/PrismCompare.tsx").match(/<FundamentalSection [^>]*\binfos\b/g)).toHaveLength(1);   // task #961 fix 5: the locked card shows the parts by name only
   });
 });
 

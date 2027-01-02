@@ -36,12 +36,11 @@ export function takeaways(d: Outlook, model: Outlook | null): string[] {
   const end = lastYear(d), n = f.years.length, base = f.base.valueCr;
   const out: string[] = [];
   const change = base > 0 ? ((end.valueCr / base) - 1) * 100 : null;
-  out.push(change == null ? `${k} is estimated at ${fmtCr(end.valueCr)} for ${end.period}.`
+  if (d.mode === "custom") out.push(change == null ? `${k} is estimated at ${fmtCr(end.valueCr)} for ${end.period}.`
     : n === 1 ? `${k} is estimated to ${change >= 0 ? "grow" : "fall"} ${signedPct(Math.abs(change), 1).replace("+", "")} in ${end.period}, from ${fmtCr(base)} to ${fmtCr(end.valueCr)}.`
       : `${k} is estimated at ${fmtCr(end.valueCr)} by ${end.period}, ${signedPct(change, 1)} on ${fmtCr(base)} over ${n} years.`);
-  if (d.rate.ratePct != null) out.push(`It rests on a growth rate of ${signedPct(d.rate.ratePct, 2).replace("+", "")} a year.`);
-  const top = d.rate.rows.filter((r) => r.status === "ok" && r.contributionPts != null).sort((a, b) => Math.abs(b.contributionPts as number) - Math.abs(a.contributionPts as number))[0];
-  if (top) out.push(`The biggest input is “${top.label}”, adding ${signedPct(top.contributionPts as number, 2)} points to the rate.`);
+  if (d.rate.ratePct != null) out.push(`This method grows ${k.toLowerCase()} by ${signedPct(d.rate.ratePct, 2).replace("+", "")} a year.`);
+  if (d.rate.biggest) out.push(`The biggest input is “${d.rate.biggest}”.`);
   if (d.mode === "custom") {
     const m = model?.forecast.available ? lastYear(model) : null;
     if (m && m.valueCr > 0) {

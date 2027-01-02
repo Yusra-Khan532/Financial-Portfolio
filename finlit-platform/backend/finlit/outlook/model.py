@@ -339,7 +339,7 @@ def forecast(kind: str, h: Hist, horizon: str, weights: Dict[str, float], sector
     wr = weighted_rate(kind, ordered, weights)
     base = _at(h.revenue if kind == "revenue" else h.profit, 0)
     last = h.fy[-1] if h.fy else None
-    fc: dict = {"available": False, "reason": None, "base": None, "years": [], "rule": "The weighted rate is held constant for every forecast year; each year starts from the one before."}
+    fc: dict = {"available": False, "reason": None, "base": None, "years": [], "rule": "The same rate is held for every forecast year; each year starts from the one before."}
     if wr["ratePct"] is None:
         fc["reason"] = "None of the growth inputs could be worked out for this company, so there is no rate to apply."
     elif base is None:

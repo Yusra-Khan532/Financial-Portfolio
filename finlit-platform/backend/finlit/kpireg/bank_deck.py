@@ -13,6 +13,7 @@ skipped, so the two never clash). Pure functions: no database, no network.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from datetime import date
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -56,6 +57,28 @@ SPECS = tuple(replace(x, lead=LEAD) for x in SPECS)      # every bank label: the
 LABELS = labels(SPECS)
 
 
+# A page about other companies than the one asked: SBI's presentation gives its regional rural banks' margin (4.20%) on page 44 and its own (2.94%)
+# on page 9. A slide's subject is in its first line, so only the start of the page is looked at.
+_OTHERS_PAGE = re.compile(r"\bregional rural banks?\b|\brrbs?\b|\bsubsidiar(?:y|ies)\b|\bjoint ventures?\b|\bassociates?\b|\bgroup (?:financials|companies|entities)\b", re.I)
+
+
+def own_pages(pages: Sequence[Any]) -> List[str]:
+    """The pages, those about other companies emptied (the page numbers stay): the page's own heading says so, in its first 200 characters; a
+    table row there (three or more figures) is a row, not the heading. Pure: tested."""
+    def heading(p: Any) -> str:
+        top = str(p or "").strip()[:200].split("\n")
+        return " ".join(ln for ln in top if len(re.findall(r"\d+(?:\.\d+)?", ln)) < 3)
+
+    return ["" if _OTHERS_PAGE.search(" ".join(heading(p).split())) else str(p or "") for p in pages]
+
+
 def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
-    """A bank's presentation: (values, checks), in deck_results.read_deck's shape. Pure: tested."""
-    return read_deck(pages, filed, SPECS)
+    """A bank's presentation: (values, checks), in deck_results.read_deck's shape. Task #961: a slide about another company (a sponsored regional
+    rural bank, a subsidiary) is not the bank's, and a lone whole number with no "%" beside a ratio's name is a footnote or a slide number ("Net
+    Interest Margin 5"), never the ratio. The reader's version is not raised: presentations already read keep their rows (the wrong ones are in
+    service.WITHDRAWN_FIGURES), the next ones are read this way. Pure: tested."""
+    vals, checks = read_deck(own_pages(pages), filed, SPECS)
+    keep = [v for v in vals if "%" in v["quote"] or float(v["value"]) != int(v["value"]) or len(re.findall(r"\d+(?:\.\d+)?", v["quote"])) > 1]
+    if len(keep) < len(vals):
+        checks = {**checks, "a lone whole number, no %": len(vals) - len(keep)}
+    return keep, checks
