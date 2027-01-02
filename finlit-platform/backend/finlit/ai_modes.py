@@ -46,6 +46,7 @@ FEATURES: Dict[str, Tuple[str, str, str]] = {
     "doc_kpis": ("Industry KPIs from filings (job doc-kpis)", "Claude Haiku", "statement rows only (no reads of filings)"),
     "concall_summary": ("Concall summaries", "FinLit AI's model", "kept summaries served"),
     "swot_wording": ("Portfolio SWOT wording", "FinLit AI's model", "the rule sentences"),
+    "mf_swot": ("Mutual fund pages' SWOT (job write-mf-swot)", "Claude Haiku", "the rule lines from the fund page's own figures"),
     "earnings_calls": ("Earnings-call answers (job earnings-calls)", "Gemini", "no new answers"),
     "company_brief": ("Company brief drafts", "Gemini", "no new draft"),
     "answer_check": ("Answer check grading (admin)", "ChatGPT or Claude", "code checks only"),
