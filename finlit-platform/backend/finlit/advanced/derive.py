@@ -14,6 +14,7 @@ import math
 from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .. import share_classes
 from .catalog import FY_IDS, HIST_KEYS, LENDER_DROP
 from ..normalize.sanity import no_sales_of, total_only_of
 
@@ -194,6 +195,7 @@ class Company:
 
     def __init__(self, sections: Dict[str, dict], today: Optional[date] = None):
         self.today = today or date.today()
+        sections = share_classes.restate_sections(sections, ((sections.get("summary") or {}).get("profile") or {}).get("symbol"))
         fin = (sections.get("financials") or {}).get("yearly") or {}
         self.pl, self.bs, self.cf = _Stmt(fin.get("pl")), _Stmt(fin.get("bs")), _Stmt(fin.get("cf"))
         ratios = sections.get("ratios") or {}
@@ -203,6 +205,7 @@ class Company:
         vh = ratios.get("valuationHistory") or {}
         self.vh = {k: dict(zip(vh.get("periods") or [], v or [])) for k, v in (vh.get("rows") or {}).items()}
         summary = sections.get("summary") or {}
+        self.symbol = (summary.get("profile") or {}).get("symbol")
         self.is_bank = bool((summary.get("dataQuality") or {}).get("isBank"))
         events = sections.get("events") or {}
         self.actions = [a for a in events.get("actions") or [] if isinstance(a, dict) and a.get("date")]
@@ -664,6 +667,8 @@ class Company:
         cfo = vals.get("cfo", (None, "no_data"))
         fcf = vals.get("fcf", (None, "no_data"))
         ev, mcap = _n(sc.get("enterprise_value")), _n(sc.get("market_cap"))
+        if share_classes.covers(self.symbol):          # task #956: both yields are per share of the whole company
+            mcap = share_classes.whole_value(self.symbol, _n(sc.get("price")), mcap)
         vals["ev_cfo"] = (None, "no_value") if ev is None else (None, cfo[1]) if cfo[0] is None else (None, "cfo_le0") if cfo[0] <= 0 else (ev / cfo[0], None)
         vals["fcf_yield"] = _div(fcf, (mcap, "no_value"), 100)
         vals["cfo_yield"] = _div(cfo, (mcap, "no_value"), 100)

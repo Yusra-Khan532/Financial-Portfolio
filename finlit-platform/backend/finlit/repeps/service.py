@@ -205,6 +205,8 @@ async def attach(store: Any, symbol: str, sections: Dict[str, Any], bundle: Opti
         fin["epsReported"] = {"basisAsked": statement, "years": [], "missing": [], "note": A.REPORTED_NOTE,
                               "error": "FinLit's store of reported EPS could not be read for this build; it is added at the next refresh"}
         fin["epsBasis"] = {"provider": basis["text"], "providerKind": basis["kind"], "shareCountsCr": basis["shareCountsCr"], "reported": A.REPORTED_NOTE}
+    from .. import share_classes
+    share_classes.on_financials(fin, symbol)       # task #956: what the EPS of a company with two share classes is per share of
 
 
 async def refresh_section(store: Any, symbol: str) -> int:

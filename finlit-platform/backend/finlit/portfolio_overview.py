@@ -23,7 +23,7 @@ from . import jsonx
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
-from . import livequote, provider_end, settled_shares
+from . import livequote, provider_end, settled_shares, share_classes
 from .portfolio_page import member_cache
 from .auth.entitlements import has, sees_all
 from .auth.routes import SYMBOL, Ctx, fail, secure_ctx
@@ -60,7 +60,7 @@ _SNAP_SQL = (
     "CASE s.section "
     "WHEN 'summary' THEN jsonb_build_object('quote', j #> '{quote}', "
     "'profile', jsonb_build_object('name', j #> '{profile,name}', 'sector', j #> '{profile,sector}', 'industry', j #> '{profile,industry}', "
-    "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}', 'marketCapShares', j #> '{profile,marketCapShares}', 'accountsShares', j #> '{profile,accountsShares}'), "
+    "'subIndustry', j #> '{profile,subIndustry}', 'marketCapCr', j #> '{profile,marketCapCr}', 'marketCapShares', j #> '{profile,marketCapShares}', 'accountsShares', j #> '{profile,accountsShares}', 'shareClasses', j #> '{profile,shareClasses}'), "
     "'isBank', j #> '{dataQuality,isBank}', 'chosen', j #> '{dataQuality,basis,chosen}', 'statement', j #> '{meta,statement}', "
     "'generatedAt', j #> '{meta,generatedAt}', 'providerAsOf', j #> '{meta,providerAsOf}') "
     "WHEN 'ratios' THEN jsonb_build_object('latest', " + _obj(list(RATIO_KEYS), "latest") + ", 'blanks', j #> '{blanks}') "
@@ -190,6 +190,8 @@ def holding(sym: str, parts: Dict[str, Any], prism: Optional[Dict[str, Any]], go
     s, r, f = parts.get("summary") or {}, parts.get("ratios") or {}, parts.get("financials") or {}
     prof, quote = dict(s.get("profile") or {}), dict(s.get("quote") or {})
     r = dict(r)
+    f = dict(f)
+    share_classes.on_parts(prof, r, f, sym)       # task #956
     old_share = settled_shares.on_parts(prof, quote, r, sym)       # task #935: read straight from the table, so the settled count is laid here
     quote = livequote.overlay(quote, latest) or quote
     lender = bool(s.get("isBank"))
