@@ -94,8 +94,13 @@ async def test_the_whole_day(monkeypatch):
         x, b = await s.visit(at(h, m))
         assert x["NIF50"]["close"] == 25309.90 and x["SNSXSENSEX"]["points"] == 702.77 and b["marketOpen"] is False
     assert len(s.fake.asked) == asked
-    x, _ = await s.visit(datetime(2027, 1, 1, 8, 0, tzinfo=IST))       # next morning: not a level of today; FinEdge's row, with its own day
-    assert x["NIF50"]["source"] == "finedge" and len(s.fake.asked) == asked
+    x, b = await s.visit(datetime(2027, 1, 1, 8, 0, tzinfo=IST))       # next morning: never as a level of today; the kept close, with its own day, as FinEdge's row is older (#660, O1)
+    for c in CODES:
+        assert (x[c]["close"], x[c]["date"], x[c]["source"]) == (CLOSE[c], "2026-12-31", "close"), c
+    assert b["live"] is False and len(s.fake.asked) == asked
+    s.file(True)                                                       # FinEdge files the day: its own row answers
+    x, _ = await s.visit()
+    assert {(x[c]["close"], x[c]["source"]) for c in CODES} == {(CLOSE[c], "finedge") for c in CODES}
 
 
 def test_at_1550_the_reading_of_a_minute_ago_stays_with_its_time_but_is_not_handed_out_as_the_close():
