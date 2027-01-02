@@ -82,4 +82,7 @@
 @media (min-width: 701px) {
   :is(#content.pf-pages, #pf-layer) .pn.w .sc .sc-h > .sc-f { flex: none; }
   :is(#content.pf-pages, #pf-layer) .pn.w .sc .sc-h > .pill { flex: 0 1 auto; min-width: 0; height: auto; min-height: 22px; padding-block: 2px !important; white-space: normal; line-height: 1.1 !important; }
+  /* "on 8 of 9" after the value, "cost a year" after the cost: on the next line where the box is too narrow for both, never cut at its edge (#929) */
+  :is(#content.pf-pages, #pf-layer) .pn.w .sc .sc-h:not(:has(.pill)) { flex-wrap: wrap; row-gap: 0; }
+  :is(#content.pf-pages, #pf-layer) .pn.w .sc .sc-h > .sc-u { flex: none; }
 }

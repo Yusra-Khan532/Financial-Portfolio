@@ -170,3 +170,40 @@ async def test_391_f1_f2_a_fund_in_two_accounts_and_an_etf_without_a_quantity(ap
     # A1: each kind's prices; the ETFs' close is the ETF portfolio's own (the same row and date it shows)
     etf_page = (await c.get("/api/me/etf-portfolio")).json()
     assert b["sources"]["etfsTo"] == max(e["priceDate"] for e in etf_page["items"] if e.get("priceDate")) and b["sources"]["sharesAt"] is None and b["sources"]["sharesTo"] is None
+
+
+async def test_929_the_etfs_beta_is_the_figure_the_etf_page_shows(app):  # noqa: F811
+    """Live check, 2 Jan 2027: the same ETFs read 0.01 apart here and on the ETF portfolio, because each page added them up in its own way."""
+    c = await signed_in(app, "r929@example.com", plan="silver")
+    for sym, qty in (("NIFTYBEES", "10"), ("MON100", "7"), ("GOLDBEES", "31")):
+        await etf(c, sym, qty)
+    page = (await c.get(ETF_URL + "/risk")).json()["own"]["list"]["betaOwn"]
+    here = (await c.post(URL, json={"shares": []})).json()["risk"]
+    assert page is not None and here["kinds"]["etfs"]["beta"] == page == here["beta"]
+
+
+def test_929_the_sum_of_the_etfs_is_the_etf_pages_sum_even_where_the_two_ways_differ():
+    import random
+    from finlit.mfportfolio import bench as mfb
+    rnd, days = random.Random(947), list(range(739000, 739800))
+
+    def path(beta, noise):
+        v, out = 100.0, []
+        for m in moves:
+            v *= 1 + beta * m + rnd.gauss(0, noise)
+            out.append(v)
+        return out
+    moves = [rnd.gauss(0, 0.01) for _ in days]
+    bench = dict(zip(days, path(1, 0)))
+    items = [{"symbol": f"E{i}", "category": "x", "assetClass": "equity", "days": days, "closes": path(0.07, 0.004)} for i in range(9)]
+    w = [1 / 9] * 9
+    each = [mfb.r2(mfb.ols(mfb.changes(mfb.weekly(days, x["closes"], mfb.fridays(days[-1]))), mfb.changes(mfb.weekly(days, list(bench.values()), mfb.fridays(days[-1]))))[0]) for x in items]
+    assert mi.etf_page_beta(items, w, bench, days[-1]) == mfb.r2(sum(a * b for a, b in zip(each, w)))
+    assert mi.etf_page_beta(items, w, bench, days[-1]) != mi.beta500_weekly([(x["days"], x["closes"]) for x in items], w, bench, days[-1])["beta"]   # the old way
+
+
+async def test_929_a_share_without_a_report_counts_at_its_listed_price(app):  # noqa: F811
+    c = await signed_in(app, "p929@example.com", plan="silver")
+    await app.state.store.pool.execute("INSERT INTO listing_quotes (symbol, price, change_pct, traded_at) VALUES ('TCS', 50, 1, now()) ON CONFLICT (symbol) DO UPDATE SET price = 50, traded_at = now()")
+    b = (await c.post(URL, json={"shares": [{"symbol": "TCS", "qty": 4}]})).json()
+    assert b["total"] == 200

@@ -256,7 +256,7 @@ def _list_risk(parts: List[Tuple[List[int], List[float], float]], end: int) -> D
 
 async def _quotes(store, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     """Each company's quote from its stored summary (price, changePct, asOf), consolidated first: the price the Equity portfolio shows (portfolio_overview)."""
-    from ..portfolio_overview import _num
+    from ..portfolio_overview import _num, listed_prices
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body::jsonb #> '{quote}' AS q FROM snapshots WHERE symbol = ANY($1::text[]) AND section = 'summary' "
                                 "ORDER BY symbol, (statement = 'consolidated') DESC", symbols)
@@ -265,7 +265,16 @@ async def _quotes(store, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
         q = jsonx.loads(r["q"]) if isinstance(r["q"], (str, bytes)) else (r["q"] or {})
         if isinstance(q, dict) and _num(q.get("price")):
             out[r["symbol"]] = {"price": _num(q.get("price")), "changePct": _num(q.get("changePct")), "asOf": q.get("asOf")}
+    out.update(await listed_prices(store, [s for s in symbols if s not in out]))      # task #929: no report to read, as on the Equity portfolio
     return out
+
+
+def etf_page_beta(etfs: List[Dict[str, Any]], weights: List[float], bench: Dict[int, float], end: int) -> Optional[float]:
+    """Task #929: the ETFs' beta as the ETF portfolio headlines it (etfportfolio.api.own_figures: each ETF's own figure, added up by weight). The two
+    pages added the same ETFs up in two ways, so one list could read 0.01 apart. None where that page has no figure either."""
+    from ..etfportfolio import api as ep
+    rows = [{"symbol": e["symbol"], "w": w, "row": {"category": e.get("category"), "asset_class": e.get("assetClass")}} for e, w in zip(etfs, weights)]
+    return ep.own_figures(rows, [(e["days"], e["closes"], None) for e in etfs], bench, end)["list"]["betaOwn"]
 
 
 async def _bench(app) -> List[dict]:
@@ -458,6 +467,9 @@ async def compute(app, user_id: str, body: Body, gold: bool, *, closes: Optional
     b500 = {k: beta500_weekly([_days_closes(prices.get(x["symbol"])) for x in items] if k == "shares" else [(x["days"], x["closes"]) for x in items],
                               list(split[k]["w"]), bench, end, [x.get("symbol") or x.get("short") or x.get("name") or "" for x in items]) if bench and end and items else None
             for k, items in (("shares", shares), ("funds", funds), ("etfs", etfs))}
+    own = etf_page_beta(etfs, list(split["etfs"]["w"]), bench, end) if b500["etfs"] and all(w > 0 for w in split["etfs"]["w"]) else None
+    if own is not None:
+        b500["etfs"]["beta"] = own
     for i, s in enumerate(shares):
         s["beta"] = b500["shares"]["each"][i] if b500["shares"] else None
     for kind, items in (("funds", funds), ("etfs", etfs)):

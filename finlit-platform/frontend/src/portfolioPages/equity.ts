@@ -7,7 +7,7 @@ import type { Changes } from "../lib/whatChanged";
 import { themeView } from "../portfolio/pack/EqThemes";
 import type { PageResponse } from "../portfolio/types";
 import type { ScoreAnswer } from "../portfolio/useScore";
-import { newsOf, pressOf, NOT_PLACED, SIZE_OF, filings, nr, stateOf, tidy, whole, worst, type Answer, type Names, type Press, type State } from "./shared";
+import { newsOf, pressOf, NOT_PLACED, SIZE_OF, filings, dayOf, nr, stateOf, tidy, whole, worst, type Answer, type Names, type Press, type State } from "./shared";
 import type { Has, Against, Co, Industry, NewsItem, PageData, RiskSide, SpreadSide, Theme } from "./types";
 
 type Mark = { available: boolean; label?: string | null; rank?: number | null; ranked?: number | null; group?: string | null; sector?: string | null; sectorKind?: string | null; rel52?: number | null; direction?: string | null; pending?: string | null };
@@ -97,7 +97,7 @@ export function equityData(x: EqInput): Partial<PageData> {
       if (m.nse?.macro_sector) c.mac = m.nse.macro_sector;
     }
     if (isReady(h)) { if (!m && h.name) c.n = cname(h.name); reported(c, h); if (!c.ind) c.ind = tidy(h.industry); }
-    else if (h) c.prw = h.reason;
+    else if (h) { c.prw = h.reason; c.p = nr(h.price); c.d = nr(h.changePct); }   // no report to show, but the listed price is known
     marked(c, f?.leadership?.rows?.[s]);
     c.th = th.of[s] ?? ""; c.co = nr(page?.avg_with_rest?.[s]);
     c.ri = any([nr(k?.beta), nr(k?.explained, 0), nr(k?.swing, 1), k?.years != null && k.years < 2.95 ? nr(k.years, 1) : null, nr(k?.worstFall, 1), nr(q?.y1 ?? k?.oneYear, 1), nr(q?.below, 1), nr(q?.m1, 1), nr(k?.riskShare, 1), c.pil?.[3] ?? null]);
@@ -112,7 +112,7 @@ export function equityData(x: EqInput): Partial<PageData> {
   const st = (n: string) => stateOf(x.rest, n, err.rest), day = (o?.holdings ?? []).filter(isReady).map((h) => h.priceAsOf ?? "").sort().at(-1) || null;
   const trendSt = kept(r?.trend) ?? (prism ? stateOf(x.first, "overview", err.first) : { s: "lock" as const, title: "This part comes with Gold", why: "The two trends come with FinLit Prism, on Gold." });
   return {
-    db, prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: day, to: R?.to ?? null, finYear: years.length && years.every((y) => y === years[0]) ? years[0] : null,
+    db, prism, prismWhy: prism ? "" : "FinLit Prism scores come with Gold.", priceDate: day && dayOf(day), to: R?.to ?? null, finYear: years.length && years.every((y) => y === years[0]) ? years[0] : null,
     st: {
       all: stateOf(x.first, "overview", err.first), facts: stateOf(x.first, "overview", err.first), changes: st("changes"), risk: st("risk"), spread: st("page"), score: kept(S) ?? st("score"), dividends: st("dividends"),
       trends: trendSt, industries: kept(r?.industries) ?? (r?.industries && !r.industries.rows?.length && r.industries.why ? { s: "fail", why: r.industries.why } : st("industries")),
