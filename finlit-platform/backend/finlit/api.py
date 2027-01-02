@@ -859,7 +859,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     async def ping(request: Request, ready: int = 0):
         """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake.
         `?ready=1` (Caddy's health check and deploy.sh, 11 Dec 2026): 503 until this process has finished its start-up warm-up (ready.py), so visitors
-        reach it only once it is warm, and 503 again once deploy.sh marks it as leaving (ready.draining, 13 Dec 2026). Plain /api/ping answers 200 as soon as
+        reach it only once it is warm (at once when this is the only website container, ready.alone), and 503 again once deploy.sh marks it as leaving (ready.draining, 13 Dec 2026). Plain /api/ping answers 200 as soon as
         the process listens (the container's healthcheck: alive)."""
         if ready:
             request.scope[errortrack.SCOPE_PLANNED] = True   # "not yet" and "leaving" are this check's answers, not errors ("errors today", task #672)

@@ -32,13 +32,16 @@ image_id() { cat "$T/current"; }
 envval() { sed -n "s/^$1=//p" "$T/env" 2>/dev/null | tail -n 1; }   # the env file (.env.aws)
 say() { echo "say $*" >> "$T/calls"; }; info() { echo "info $*" >> "$T/calls"; }
 sleep() { :; }
-IMAGE=finlit-app HEALTH_WAIT_S=0 HEALTH_POLL_S=0 STATE="$T/state"
+IMAGE=finlit-app HEALTH_WAIT_S=0 HEALTH_POLL_S=0 STATE="$T/state" PROJ="$T/proj" ENV_FILE="$T/env"
+# prepare_db runs `timeout N docker compose ... run ...`, which no shell function can answer: a small `docker` on the PATH notes it. $T/prepare-rc: how it ends.
+mkdir -p "$T/bin"; printf '#!/bin/sh\ncase "$*" in *" run --rm "*) echo "prepare $*" >> "%s/calls"; exit "$(cat "%s/prepare-rc" 2>/dev/null || echo 0)" ;; esac\n' "$T" "$T" > "$T/bin/docker"
+chmod +x "$T/bin/docker"; PATH="$T/bin:$PATH"
 eval "$(sed -n '/^ping_in()/,/^ready_in()/p; /^wait_app() {/,/^}/p; /^HANDOFF_SETTLE_S=/,/^caddy_valid()/p' "$HERE/deploy.sh" | grep -v '^caddy_valid()')"
 type handoff_app >/dev/null 2>&1 || { echo "FAIL  handoff_app not found in deploy.sh"; exit 1; }
 
 # set-up: app runs build OLD with settings H1 and answers; nothing else runs
 start() {
-  rm -f "$T"/run-* "$T"/img-* "$T"/hash-* "$T"/ok-* "$T"/new-answers-* "$T/calls"
+  rm -f "$T"/run-* "$T"/img-* "$T"/hash-* "$T"/ok-* "$T"/new-answers-* "$T/calls" "$T/prepare-rc"
   echo OLD > "$T/current"; echo H1 > "$T/want-hash"
   touch "$T/run-app" "$T/ok-app"; echo OLD > "$T/img-app"; echo H1 > "$T/hash-app"
   mkdir -p "$STATE"; echo "id-app H1" > "$STATE/app_settings"        # deploy.sh started this app with settings H1
@@ -154,4 +157,21 @@ start; echo NEW > "$T/current"; touch "$T/warming-app-b"; handoff_app; rc=$?
 ok "a warming app-b is asked again until ready, then the handover goes on" "0:up app-b;up app;stop app-b;rm app-b" "$rc:$(ups)"
 ok "...ready is asked after health, before app is touched" "yes" "$(awk '/exec app-b .*ready/ {r=NR} /^dc up .* app$/ {a=NR} END {print (r && a && r < a) ? "yes" : "no"}' "$T/calls")"
 ok "...and the log says each container is warmed up and ready" "2" "$(grep -c 'warmed up and ready' "$T/calls")"
+
+# 12. (2 Jan 2027, #720) the restart in place made shorter: the database step runs ahead while app still serves, and the lone app says ready at once
+short() { echo NEW > "$T/current"; printf "MemAvailable: $1 kB\nSwapFree: 1843200 kB\n" > "$T/meminfo"; }
+order() { awk '/^prepare .* app-b bash -c .*finlit.worker migrate/ {p=NR} /^dc up .* app$/ {u=NR} /^dc exec app sh -c : > \/tmp\/finlit-alone$/ {a=NR} END {print (p ? "p" : "-") (u ? "u" : "-") (a ? "a" : "-") ((!p || p < u) && (!a || u < a) ? " in order" : " WRONG ORDER")}' "$T/calls"; }
+start; short 307200; handoff_app; rc=$?
+ok "300 MB of RAM: the database step first, then app in place, then app marked as alone" "0:up app:pua in order" "$rc:$(ups):$(order)"
+ok "...the step runs in a container of its own that is removed, with no other service started" "1" "$(grep -c '^prepare .*run --rm --no-deps -T --name finlit-prepare app-b' "$T/calls")"
+start; short 307200; echo 1 > "$T/prepare-rc"; handoff_app; rc=$?
+ok "a database step that fails ahead never stops the deploy: app does it itself" "0:up app:pua in order:1" "$rc:$(ups):$(order):$(grep -c 'could not be run ahead (code 1)' "$T/calls")"
+start; short 184320; handoff_app; rc=$?
+ok "180 MB of RAM (under 200): no step ahead, app in place as before" "0:up app:-ua in order:1" "$rc:$(ups):$(order):$(grep -c 'only 180 MB of RAM is free, under 200 MB' "$T/calls")"
+start; short 614400; handoff_app; rc=$?
+ok "room for app-b: nothing runs ahead and nobody is marked as alone" "0:up app-b;up app;stop app-b;rm app-b:-u- in order" "$rc:$(ups):$(order)"
+start; short 307200; touch "$T/run-app-b" "$T/ok-app-b"; echo OLD > "$T/img-app-b"; handoff_app; rc=$?
+ok "a leftover app-b still serves: app is not marked as alone" "0:pu- in order" "$rc:$(order)"
+start; handoff_app; rc=$?
+ok "nothing to restart: nothing runs ahead" "0:--- in order" "$rc:$(order)"
 exit $fail

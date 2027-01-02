@@ -40,7 +40,7 @@ fail=0; ok() { if [ "$2" = "$3" ]; then echo "PASS  $1"; else echo "FAIL  $1 (wa
 docker image inspect "$BASE_IMAGE" >/dev/null 2>&1 || docker pull -q "$BASE_IMAGE" >/dev/null || { echo "FAIL  cannot pull $BASE_IMAGE"; exit 1; }
 docker image inspect caddy:2 >/dev/null 2>&1 || { docker pull -q "$CADDY_IMAGE" >/dev/null && docker tag "$CADDY_IMAGE" caddy:2; } || { echo "FAIL  cannot pull Caddy"; exit 1; }
 printf 'FROM %s\n' "$BASE_IMAGE" | docker build -q -t finlit-zdt-aux - >/dev/null || { echo "FAIL  cannot build the idle image"; exit 1; }
-mkdir -p "$T/wheels" "$T/bin" "$T/nse" "$T/sectors"
+mkdir -p "$T/wheels" "$T/bin" "$T/nse" "$T/sectors"; chmod 777 "$T/sectors"   # the stand-in database step notes there what it has done (below)
 python3 -m pip download -q --only-binary=:all: --python-version 3.13 --platform manylinux2014_x86_64 --dest "$T/wheels" uvicorn==0.54.0 >/dev/null 2>&1 \
   || { echo "FAIL  cannot download uvicorn"; exit 1; }
 printf '#!/bin/sh\nprintf "Use%%%%\\n 40%%%%\\n"\n' > "$T/bin/df"; chmod +x "$T/bin/df"   # the machine's real disk use never triggers deploy.sh's cleaning here
@@ -50,6 +50,14 @@ export PATH="$T/bin:$PATH"
 W="$T/work"; mkdir -p "$W/fp/deploy/aws" "$W/fp/backend/finlit"
 cp "$HERE/deploy.sh" "$HERE/docker-compose.aws.yml" "$HERE/Caddyfile" "$HERE/backup.sh" "$W/fp/deploy/aws/"
 cp -r "$T/wheels" "$W/fp/wheels"; echo x > "$W/fp/backend/finlit/x.py"
+# the stand-in database step: 5 s for a build it has not seen, at once for one that is done (Store.migrate keeps such a mark per build too)
+mkdir -p "$W/fp/finlit"; : > "$W/fp/finlit/__init__.py"; : > "$W/fp/finlit/api.py"
+cat > "$W/fp/finlit/worker.py" <<'PY'
+import os, pathlib, time
+mark = pathlib.Path("/data/sectors/step-" + os.environ.get("APP_VERSION", "unknown"))
+if not mark.exists():
+    time.sleep(5); mark.touch()
+PY
 cat > "$W/fp/fakeapp.py" <<'PY'
 import asyncio, json, os, time
 VERSION = os.environ.get("APP_VERSION", "unknown")
@@ -71,7 +79,8 @@ async def app(scope, receive, send):
     if scope["path"] == "/api/slow":
         await asyncio.sleep(3)                      # a slow page: in flight when its container is told to stop
     status = 200
-    if scope["path"] == "/api/ping" and b"ready=1" in scope.get("query_string", b"") and (not READY["v"] or os.path.exists("/tmp/finlit-draining")):
+    if scope["path"] == "/api/ping" and b"ready=1" in scope.get("query_string", b"") \
+            and (not (READY["v"] or os.path.exists("/tmp/finlit-alone")) or os.path.exists("/tmp/finlit-draining")):
         status = 503                                # still warming up, or marked as leaving by deploy.sh (finlit/ready.py)
     body = json.dumps({"ok": True, "version": VERSION}).encode()
     await send({"type": "http.response.start", "status": status, "headers": [(b"content-type", b"application/json")]})
@@ -83,10 +92,11 @@ COPY wheels /wheels
 RUN pip install -q --no-index --find-links /wheels uvicorn==0.54.0
 WORKDIR /app
 COPY fakeapp.py marker* ./
+COPY finlit ./finlit
 ARG GIT_COMMIT=unknown
 ENV APP_VERSION=\$GIT_COMMIT
-# a start delay in place of the migrations; a build with the file "marker-broken" never starts listening (a broken release)
-CMD ["sh", "-c", "sleep 5; if [ -e marker-broken ]; then echo broken build; exec sleep infinity; fi; exec python -m uvicorn fakeapp:app --host 0.0.0.0 --port 8000 --no-access-log"]
+# the stand-in database step first, like start.sh; a build with the file "marker-broken" never starts listening (a broken release)
+CMD ["sh", "-c", "python -m finlit.worker migrate; if [ -e marker-broken ]; then echo broken build; exec sleep infinity; fi; exec python -m uvicorn fakeapp:app --host 0.0.0.0 --port 8000 --no-access-log"]
 DOCKER
 echo one > "$W/fp/marker-release"
 git init -q --bare "$T/origin.git"; git -C "$W" init -q -b main
@@ -222,6 +232,16 @@ ok "...not one request failed ($(count) requests; $gaps set apart as Caddy's swi
 ok "...Caddy's switch-over gap stayed small (at most 3 empty replies)" "yes" "$([ "$gaps" -le 3 ] && echo yes || echo no)"
 [ "$gaps" = 0 ] || { echo "NOTE  Caddy's switch-over gap (empty replies at its 'grace period initiated' line):"; reload_gaps "$since7" | sed 's/^/        /'; }
 ok "...no quick request waited (slowest under 2 s; was $(slowest) s)" "yes" "$(quick)"
+
+# 7b. (2 Jan 2027, #720) too little RAM for app-b: app restarts in place. The database step has run ahead while app still served, the lone app takes
+#     visitors as soon as it listens, and Caddy holds their requests for that time: a wait, not an error
+printf 'MemAvailable: 307200 kB\nSwapFree: 1843200 kB\n' > "$T/meminfo"; echo six > "$W/fp/marker-release"; v6="$(commit six-in-place)"
+probes_on; sleep 1; log "deploy $v6 (in place)"; MEMINFO="$T/meminfo" HANDOFF_WAIT_S=0 bash "$D" deploy >> "$T/deploy.log" 2>&1; rc=$?; sleep 2; probes_off
+part="$(sed -n "/^---- deploy $v6/,\$p" "$T/deploy.log")"
+ok "a deploy with too little RAM for a second container succeeds, in place" "0:$v6:1" "$rc:$(live):$(printf '%s' "$part" | grep -c 'restarting app in place')"
+ok "...its database step ran ahead" "1" "$(printf '%s' "$part" | grep -c 'the database step is done after')"
+ok "...and its container is gone" "0" "$(docker ps -aq --filter name=finlit-prepare | wc -l | tr -d ' ')"
+ok "...no GET failed ($(count) requests; the longest wait was $(slowest) s)" "0" "$(awk '$1 != "post" && $2 != 200' "$T/probe" | wc -l | tr -d ' ')"
 
 # 8. no deploy, rollback or restart above stopped the jobs container (no job code changed): the one the first deploy started still runs
 ok "the jobs container was never stopped or replaced" "$jobs_id:true:0" "$(docker inspect -f '{{.Id}}:{{.State.Running}}:{{.RestartCount}}' "$jobs_id" 2>/dev/null)"
