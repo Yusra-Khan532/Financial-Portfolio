@@ -45,10 +45,14 @@ DUE_SQL = """SELECT d.*, g.name, g.detail #>> '{company,website}' AS site, g.lis
         (NOT g.listed AND (g.open_date IS NULL OR g.open_date > current_date - 30)) AS live
     FROM ipo_docs d JOIN ipo_gmp g ON g.ig_id = d.ipo_id
     WHERE (d.next_check <= now() AND d.status NOT IN ('not_public', 'rejected', 'review')
-        OR d.last_checked < $2 AND (d.status = 'ok' AND d.filing_date IS NULL OR d.status = 'review' AND d.reason = $3))
+        OR d.last_checked < $2 AND (d.fails = 0 OR d.next_check <= now()) AND (d.status = 'ok' AND d.filing_date IS NULL OR d.status = 'review' AND d.reason = $3))
     ORDER BY live DESC, (d.status = 'new') DESC, g.open_date DESC NULLS LAST, d.id LIMIT $1"""
 SAVE_SQL = """UPDATE ipo_docs SET doc_type = $2, source_url = $3, source_name = $4, filing_date = $5, status = $6, reason = $7, bytes = $8, ranges = $9,
     pages = $10, first_parts = $11, fails = $12, last_checked = now(), next_check = $13 WHERE id = $1"""
+
+# Written before a document is opened and overwritten by its result: a file that ends the whole job (a crash inside the PDF reader) is then not the first
+# one of the next run too. It waits like a site that did not answer, and is called broken after FAILS_MAX.
+OPENING_SQL = "UPDATE ipo_docs SET fails = fails + 1, next_check = $2 WHERE id = $1"
 
 
 def _j(v: Any) -> Any:
@@ -191,8 +195,14 @@ async def checks(pool, run: Run, limit: int) -> None:
                 if run.left() < 30:
                     return
                 asks = rules.allowed(d["found_url"], d["site"]) and run.refusals.get(rules.host_of(d["found_url"]), 0) < HOST_REFUSALS      # else settled without a request
+                ended = d["fails"] >= FAILS_MAX and d["status"] != "broken"      # only a run that ended while it was open leaves this
+                if asks and not ended:
+                    async with pool.acquire() as conn:
+                        await conn.execute(OPENING_SQL, d["id"], _after(RETRY_H if d["fails"] + 1 < FAILS_MAX else 24 * REST_D))
                 try:
-                    v = await asyncio.wait_for(check(run, d), 90)
+                    v = await asyncio.wait_for(check(run, d), 90) if not ended else (
+                        d["id"], d["doc_type"], d["source_url"] or d["found_url"], d["source_name"], d["filing_date"], "broken",
+                        f"reading it ended the job {d['fails']} times", d["bytes"], d["ranges"], d["pages"], d["first_parts"], d["fails"], _after(24 * REST_D))
                 except asyncio.TimeoutError:
                     f = d["fails"] + 1
                     v = (d["id"], d["doc_type"], d["source_url"] or d["found_url"], d["source_name"], d["filing_date"],

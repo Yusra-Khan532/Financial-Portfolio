@@ -88,6 +88,36 @@ async def test_a_link_that_stops_answering_keeps_its_button_for_three_runs(store
     assert (await rows(store.pool))[(9001, D1)]["status"] == "ok"          # and it comes back on its own
 
 
+async def test_a_file_that_ends_the_job_does_not_end_every_next_run(store, monkeypatch):  # noqa: F811
+    class Crash(BaseException):
+        pass
+
+    async def crash(http, url, site=None):
+        if url == D1:
+            raise Crash
+        return await real(http, url, site)
+    real = job.remote.look
+    await put(store.pool, 9001, "Example Cables", docs={"drhp": D1})
+    await put(store.pool, 9002, "Oswal Cables")
+    monkeypatch.setattr(job.remote, "look", crash)
+    with pytest.raises(Crash):
+        await one_run(store, Sites(sites()))
+    d = (await rows(store.pool))[(9001, D1)]
+    assert d["fails"] == 1 and d["next_check"] > datetime.now(timezone.utc) + timedelta(hours=5)
+    await one_run(store, Sites(sites()))                                     # the next run goes on with the others
+    assert (await rows(store.pool))[(9002, FILING)]["status"] == "ok"
+    for _ in range(job.FAILS_MAX - 1):
+        async with store.pool.acquire() as c:
+            await c.execute("UPDATE ipo_docs SET next_check = now() - interval '1 minute' WHERE ipo_id = 9001")
+        with pytest.raises(Crash):
+            await one_run(store, Sites(sites()))
+    async with store.pool.acquire() as c:
+        await c.execute("UPDATE ipo_docs SET next_check = now() - interval '1 minute' WHERE ipo_id = 9001")
+    await one_run(store, Sites(sites()))                                     # not opened a fifth time: said, and looked at again much later
+    d = (await rows(store.pool))[(9001, D1)]
+    assert d["status"] == "broken" and "4 times" in d["reason"] and d["next_check"] > datetime.now(timezone.utc) + timedelta(days=7)
+
+
 async def test_a_document_read_before_the_cover_reader_learnt_more_is_read_once_again(store, monkeypatch):  # noqa: F811
     await put(store.pool, 9001, "Example Cables", docs={"drhp": D1}, listed=True)
     await put(store.pool, 9002, "Oswal Cables", listed=True)
