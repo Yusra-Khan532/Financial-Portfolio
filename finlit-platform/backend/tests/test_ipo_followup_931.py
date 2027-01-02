@@ -78,7 +78,7 @@ async def test_an_issue_in_the_exchange_file_is_listed_by_its_code_only(app):  #
         day = next((x for x in ("20261216", "20261215", "20261211", "20261210") if f"BSE_CM_0_0_0_{x}" in str(req.url)), None)      # 14 Dec: a holiday, no file
         if day and day != "20261216":
             old = "2026-12-10,545995,INE000000005,OLDCO,Trades Already Limited,300,300,300,300\n" if day == "20261210" else ""     # quiet: traded on one earlier day only
-            return httpx.Response(200, text=HEAD + "2026-12-15,500001,INE000000009,ANY,Any Limited,1,1,1,1\n" + old, headers={"content-type": "text/csv"})
+            return httpx.Response(200, text=HEAD + f"{day[:4]}-{day[4:6]}-{day[6:]},500001,INE000000009,ANY,Any Limited,1,1,1,1\n" + old, headers={"content-type": "text/csv"})
         if day:
             return httpx.Response(200, text=HEAD + "2026-12-16,545995,INE000000005,OLDCO,Trades Already Limited,310,310,310,310\n"
                                   "2026-12-16,545064,INE1NXX01015,SOBO,SOBO Films Holding Limited,79.00,79.00,75.05,75.05\n"
