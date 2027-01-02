@@ -35,11 +35,11 @@ def test_an_ignore_holds_only_for_its_file_and_until_its_date():
     assert AI.flags(SITE_API_REQ, date(2026, 12, 22), SAMPLE) == []                                       # any other file: strict
 
 
-def test_every_ignore_names_its_file_a_date_and_why():
+def test_every_ignore_names_its_file_a_date_within_a_week_and_why():
     for i in AI.IGNORES:
         assert set(i) == {"id", "alias", "file", "until", "why"} and i["why"]
         assert (REPO / i["file"]).is_file()
-        date.fromisoformat(i["until"])
+        assert (date.fromisoformat(i["until"]) - date(2026, 12, 28)).days <= 7   # looked at again on 28 Dec 2026: no fixed release; one week from that day
 
 
 def test_the_script_prints_the_flags_and_says_in_the_log_what_it_ignores(capsys, monkeypatch):
