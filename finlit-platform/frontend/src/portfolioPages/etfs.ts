@@ -60,7 +60,7 @@ export function etfRisk(r: EtfRisk | undefined): FundRisk | null {
   if (!r?.bench) return null;
   const o = r.own?.list;
   return { bk: indexName(r.bench.name) || "Nifty 500", sw: nr(r.list.swing, 1), wf: nr(r.list.worstFall, 1), yrs: whole(r.bench.years ?? yearsOf(r.bench.from, r.bench.to)), bsw: nr(r.bench.swing, 1), bwf: nr(r.bench.worstFall, 1), w10: nr(o?.worst10.list, 1), bw10: nr(o?.worst10.nifty500, 1),
-    beta: nr(o?.betaOwn), b500: nr(o?.beta500 ?? o?.betaOwn), ind: nr(o?.betaIndian), to: r.own?.to ?? r.bench.to ?? null };
+    beta: nr(o?.betaOwn), b500: nr(o?.betaOwn ?? o?.beta500), ind: nr(o?.betaIndian), to: r.own?.to ?? r.bench.to ?? null };
 }
 /** How each ETF moves with each other one: 1 with itself, null while the two share too few weeks. */
 export function linkGrid(r: EtfRisk | undefined, nameOf: (s: string) => string): PageData["eto"] {

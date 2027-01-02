@@ -204,3 +204,34 @@ describe("the date of the prices", () => {
       for (const v of V) expect(show(p, FULL, v, "all", timed).text(), `${p} ${v}`).not.toMatch(/\bNaN\b|Invalid Date|\bundefined\b/);
   });
 });
+
+// The signed-in check of 2 Jan 2027, its other points.
+describe("the live check of 2 January", () => {
+  it("the bar of each Risk box is the figure above it, and its mark is the market, 1.00×", () => {
+    const pages: [PageKey, string, string][] = [["equity", "portfolio", "the Nifty 50"], ["mf", "funds", "their markets"], ["etf", "etfs", "the Nifty 500"]];
+    for (const [p, v, mark] of pages) {
+      const box = [...show(p, FULL, v).root.querySelectorAll(".strip .sc, .sc")].find((b) => b.querySelector(".tt")?.textContent?.startsWith("Risk"))!;
+      const beta = parseFloat(box.querySelector(".sc-f")!.textContent!), bar = parseFloat((box.querySelector(".sc-k i") as HTMLElement).style.width), at = parseFloat((box.querySelector(".sc-k u") as HTMLElement).style.left);
+      expect(bar / at, p).toBeCloseTo(beta, 1); expect(box.innerHTML, p).toContain(`the mark is ${mark}, 1.00×`); expect(box.querySelector(".sc-p")!.textContent, p).toContain("1.00×");
+    }
+  });
+  it("a list that moves far less than the market has a bar that stops far before the mark", () => {
+    const d = show("etf", FULL, "etfs", "all", (m) => { any(m.etf.rest.parts.risk).own.list.betaOwn = 0.12; });
+    const box = [...d.root.querySelectorAll(".sc")].find((b) => b.querySelector(".tt")?.textContent?.startsWith("Risk"))!;
+    expect(box.textContent).toContain("0.12×"); expect(box.textContent).toContain("Less than the market"); expect(parseFloat((box.querySelector(".sc-k i") as HTMLElement).style.width)).toBeLessThan(10);
+  });
+  it("the ETF page says one figure everywhere, its own sum", () => {
+    const r = dataOf("etf", made(FULL), ).etr!; expect(r.b500).toBe(r.beta);
+  });
+  it("the move of the last close is called today only while today's prices come in", () => {
+    const at = (live: boolean) => { last?.engine.destroy(); const m = made({ n: 9 }); last = draw("equity", { ...dataOf("equity", m), live }, { view: "portfolio", step: "shares" }); return last; };
+    const shut = at(false), money = shut.text(); expect(money).toContain("Last close"); expect(money).toContain("On the day"); expect(shut.root.innerHTML).not.toMatch(/\bToday\b|Best today|Worst today|Fell most today/);
+    const open = at(true).text(); expect(open).toContain("Today"); expect(open).not.toContain("Last close");
+  });
+  it("a share without a report still shows its listed price and counts in the value", () => {
+    const held = (price: number | null) => (m: M) => { const o = any(m.equity.first.parts.overview); o.holdings[0] = { symbol: o.holdings[0].symbol, status: "preparing", reason: "Held back.", price, changePct: -1.5, priceAsOf: "2026-12-30T10:00:00Z" }; };
+    const none = made(FULL); held(null)(none); const some = made(FULL); held(50)(some); const s = some.symbols[0];
+    expect(dataOf("equity", none).db[s].p).toBeNull(); expect(dataOf("equity", some).db[s]).toMatchObject({ p: 50, d: -1.5, pr: null, prw: "Held back." });
+    expect(show("equity", FULL, "portfolio", "shares", held(50)).text()).toContain("₹50.00");
+  });
+});

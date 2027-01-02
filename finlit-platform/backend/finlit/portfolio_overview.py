@@ -77,6 +77,24 @@ _PRISM_SQL = ("SELECT DISTINCT ON (symbol) symbol, final, label, status, generat
               "FROM prism_reports WHERE symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC, generated_at DESC")
 
 
+LISTED_DAYS = 7          # a listed price whose last trade is older than this is not shown as the latest one
+_LISTED_SQL = ("SELECT symbol, price::float8 AS price, change_pct::float8 AS change_pct, traded_at FROM listing_quotes "
+               "WHERE symbol = ANY($1::text[]) AND price > 0 AND traded_at > now() - make_interval(days => $2)")
+_HELD_BACK_SQL = "SELECT DISTINCT ON (symbol) symbol, status FROM ingest_runs WHERE symbol = ANY($1::text[]) ORDER BY symbol, started_at DESC"
+HELD_BACK = "Its report did not pass FinLit's accuracy checks, so its figures are held back."
+
+
+async def listed_prices(store: Any, symbols: List[str]) -> Dict[str, Dict[str, Any]]:
+    """Task #929: {symbol: {price, changePct, asOf}} for companies without a stored report: the price the screener and the lists show (the market-wide
+    list, with the shared latest quote over it when newer). A share whose report is held back still has a price, so the member's value counts it."""
+    if not symbols:
+        return {}
+    out = {r["symbol"]: {"price": r["price"], "changePct": r["change_pct"], "asOf": r["traded_at"].isoformat()}
+           for r in await store.pool.fetch(_LISTED_SQL, symbols, LISTED_DAYS)}
+    latest = await livequote.read(store.redis, list(out)) if out else {}
+    return {s: livequote.overlay(q, latest.get(s)) or q for s, q in out.items()}
+
+
 def _num(v: Any) -> Optional[float]:
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) != float("inf") else None
 
@@ -238,13 +256,15 @@ async def _queue(request: Request, missing: List[str]) -> Dict[str, str]:
     """Queue the report build for companies we list but have not stored (same guards as opening a stock page). Returns each one's reason."""
     store, settings = request.app.state.store, request.app.state.settings
     listed = {r["symbol"] for r in await store.pool.fetch("SELECT symbol FROM companies WHERE symbol = ANY($1::text[])", missing)}
+    last = {r["symbol"]: r["status"] for r in await store.pool.fetch(_HELD_BACK_SQL, missing)}
     why: Dict[str, str] = {}
     started = 0
     for sym in missing:
         if sym not in listed:
             why[sym] = ""
             continue
-        why[sym] = "Its report is being prepared. This takes about a minute the first time."
+        # task #929: a report that was built and refused is not "ready in a minute"; it is still tried again below, as before
+        why[sym] = HELD_BACK if last.get(sym) == "rejected" else "Its report is being prepared. This takes about a minute the first time."
         if started >= QUEUE_PER_CALL:
             continue
         try:
@@ -283,13 +303,17 @@ async def overview(request: Request, body: OverviewIn, ctx: Ctx = Depends(member
         missing = [s for s in symbols if s not in ready]
         why = await _queue(request, missing) if missing else {}
 
+        listed = await listed_prices(store, [s for s in missing if why.get(s)])
+
         rows: List[Dict[str, Any]] = []
         latest = await livequote.read(store.redis, ready) if ready else {}
         for s in symbols:
             if s in ready:
                 rows.append(holding(s, parts[s], prism_rows.get(s), gold, latest.get(s)))
             elif why.get(s):
-                rows.append({"symbol": s, "status": "preparing", "reason": why[s]})
+                q = listed.get(s) or {}
+                rows.append({"symbol": s, "status": "preparing", "reason": why[s], "price": _num(q.get("price")), "changePct": _num(q.get("changePct")),
+                             "priceAsOf": q.get("asOf")})
             else:
                 rows.append({"symbol": s, "status": "unknown", "reason": "FinLit does not list a company with this symbol, so there is no report to read."})
         payload = jsonx.dumps({"model": "prism" if gold else "finlit", "plan": "gold" if gold else "silver", "count": len(rows), "holdings": rows,

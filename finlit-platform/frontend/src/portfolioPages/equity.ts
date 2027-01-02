@@ -97,7 +97,7 @@ export function equityData(x: EqInput): Partial<PageData> {
       if (m.nse?.macro_sector) c.mac = m.nse.macro_sector;
     }
     if (isReady(h)) { if (!m && h.name) c.n = cname(h.name); reported(c, h); if (!c.ind) c.ind = tidy(h.industry); }
-    else if (h) c.prw = h.reason;
+    else if (h) { c.prw = h.reason; c.p = nr(h.price); c.d = nr(h.changePct); }   // no report to show, but the listed price is known
     marked(c, f?.leadership?.rows?.[s]);
     c.th = th.of[s] ?? ""; c.co = nr(page?.avg_with_rest?.[s]);
     c.ri = any([nr(k?.beta), nr(k?.explained, 0), nr(k?.swing, 1), k?.years != null && k.years < 2.95 ? nr(k.years, 1) : null, nr(k?.worstFall, 1), nr(q?.y1 ?? k?.oneYear, 1), nr(q?.below, 1), nr(q?.m1, 1), nr(k?.riskShare, 1), c.pil?.[3] ?? null]);
