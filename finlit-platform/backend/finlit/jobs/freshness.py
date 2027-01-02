@@ -649,16 +649,11 @@ async def gather(store: Any, now: datetime) -> Dict[str, Any]:
         behind_rows = await conn.fetch("SELECT symbol FROM (SELECT symbol, min(COALESCE(card->>'technicalBarDate', report #>> '{technicalAssessment,asOf}')) AS bar "
                                        "FROM prism_reports GROUP BY symbol) t WHERE bar IS NULL OR bar < $1", tech_cut.isoformat())
     # A company the price provider has no newer daily bar for (not traded that session, or suspended) was checked by the technicals job, which keeps it until the
-    # next day (prism_technical NONEW marker): there is nothing newer to show, so it is counted apart, never as "behind" (12 Nov 2026: 864 of 2217 "behind").
+    # next session (prism_technical.no_newer): there is nothing newer to show, so it is counted apart, never as "behind" (12 Nov 2026: 864 of 2217 "behind").
     no_newer = 0
     try:
-        from ..prism_technical import NONEW_PREFIX
-        syms = [r["symbol"] for r in behind_rows]
-        for i in range(0, len(syms), 500):
-            async with store.redis.pipeline(transaction=False) as pipe:
-                for s_ in syms[i:i + 500]:
-                    pipe.exists(NONEW_PREFIX + s_)
-                no_newer += sum(1 for x in await pipe.execute() if x)
+        from .. import prism_technical
+        no_newer = len(await prism_technical.no_newer(store.redis, [r["symbol"] for r in behind_rows], tech_cut))
     except Exception:   # nosec B110 - all counted as behind, as before
         no_newer = 0
     f["tech_behind"], f["tech_no_newer"] = len(behind_rows) - no_newer, no_newer

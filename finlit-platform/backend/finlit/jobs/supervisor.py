@@ -18,7 +18,7 @@ from datetime import datetime, timedelta
 from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
-from .due import (HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, close_owed_since, continues_after_hours, degraded_retry_min, effective_retry_at, evaluate,
+from .due import (HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, _day_ok, close_owed_since, continues_after_hours, degraded_retry_min, effective_retry_at, evaluate,
                   retry_delay_min, sla_status, RETRY_STEPS_MIN)
 from .causes import cause_of
 from .reasons import PARTIAL_EXIT, explain, failed_steps
@@ -126,6 +126,9 @@ IDLE_YIELD_S = 600
 # success, or since it was first seen) takes the run-alone turn itself and is not asked to give way to a run-alone or late job until it has
 # run. A deploy's drain still stops it (it is resumable and continues after the move).
 NO_PROMISE_DUE_H = 48.0
+# 2 Jan 2027 (the admin bell: "ingest-day has not run for a day"): a job with its own hours of the day (ingest-day, 09:00 to 15:00 IST) gets one chance a
+# day, and at 48 hours it had lost a whole day before its slice was kept. It is overdue this long after its last success: from that day's first hour
+NO_PROMISE_DAY_DUE_H = 20.0
 MEMBER_LIVE_JOBS = ("quotes", "scores-live")   # for #899 (24 Dec 2026): what members see change through the market day; see Supervisor._member_live
 # 21 Dec 2026 (for #881; D16 and the coordinator): inside market hours (schedule.market_open: weekdays 09:15 to 15:30 IST) what members see live,
 # scores-live first of all, never waits on a long job with no promise. There an overdue job (above) still steps aside for a run-alone job, does not
@@ -671,7 +674,23 @@ class Supervisor:
         if since is None:
             return None
         waited = (now - since).total_seconds() / 3600
-        return waited if waited > NO_PROMISE_DUE_H else None
+        return waited if waited > (NO_PROMISE_DAY_DUE_H if job.active_hours else NO_PROMISE_DUE_H) else None
+
+    @staticmethod
+    def starved_alert_h(job: Job) -> float:
+        """Hours without a run after which a waiting job alerts: a day, and for a no-promise job with its own hours the length of those hours more, so it
+        alerts once a whole day's hours went by without it, not at the first minute of them (its last run ended after that minute). Pure: tested."""
+        if job.active_hours and yields_to_move(job):
+            return STARVED_ALERT_H + (job.active_hours[1] - job.active_hours[0] + 1)
+        return STARVED_ALERT_H
+
+    def still_starved(self, job: Job, st: Optional[JobState], now: datetime) -> bool:
+        """An open "has not run for a day" alert stays open while the job has only been started or stopped again (2 Jan 2027: ingest-day's alert was
+        "resolved" at each start and back at each stop, three notices in 15 minutes). It closes when a run ends by itself. Pure: tested."""
+        if st is None or not (job.name in self.running or st.last_status == "killed") or not _day_ok(job, now):
+            return False
+        since = st.last_success_at or st.first_seen_at
+        return since is not None and (now - since).total_seconds() / 3600 >= self.starved_alert_h(job)
 
     def _first_before(self, verdicts: Dict[str, Verdict], states: Dict[str, JobState], now: datetime,
                       held_by_prereq: Optional[Callable[[Job], bool]] = None) -> List[str]:
@@ -1696,7 +1715,7 @@ class Supervisor:
             if job is None or st is None or v is None or f"overdue:{name}" in overdue_keys:
                 continue
             waits = [w for w in (self.starved_h(job, st, now), self.no_promise_overdue(job, st, now)) if w is not None and w != float("inf")]
-            if waits and max(waits) >= STARVED_ALERT_H:
+            if waits and max(waits) >= self.starved_alert_h(job):
                 problems.append((f"starved:{name}", f"FinLit job has not run for a day: {name}",
                                  f"{name} ({job.what}) has waited {max(waits):.1f} hours for its turn and has not run since. State: {v.state}: {v.reason}. "
                                  f"Last result: {st.last_status}. Open /api/jobs/status for the full picture."))
@@ -1717,6 +1736,7 @@ class Supervisor:
         open_keys = getattr(self.notifier, "open_keys", None)
         if open_keys is not None:       # a problem that is no longer there closes its alert, with a short 'resolved' notice
             live = {k for k, _, _ in problems}
+            live |= {f"starved:{n}" for n, j in self.jobs.items() if plan.verdicts[n].state != "disabled" and self.still_starved(j, plan.states.get(n), now)}
             try:
                 for key in await open_keys():
                     if key not in live:
