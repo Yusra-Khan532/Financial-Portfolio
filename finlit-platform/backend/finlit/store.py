@@ -1097,6 +1097,9 @@ class Store:
                     bool(r.get("consolidated_ind", True))) for r in rows if r.get("symbol")]
         async with self.pool.acquire() as conn:
             records, given = await _with_own_codes(conn, records)
+            from .share_classes import exchange_names
+            dvr = await exchange_names(conn, [r[0] for r in records])      # task #956: a DVR is not named like the company's ordinary share
+            records = [(r[0], dvr.get(r[0], r[1]), *r[2:]) for r in records]
             full = await company_names.full_names(conn, [(s, n, nse, bse) for s, n, nse, bse, _c in records])
             await conn.executemany(
                 """INSERT INTO companies(symbol, name, nse_code, bse_code, has_consolidated, provider_name) VALUES($1, $2, $3, $4, $5, $6)
@@ -1771,6 +1774,12 @@ class Store:
                     hit = settled_shares.guard_body(section, bytes(hit[0]), hit[1], symbol, bytes(summ[0]) if summ else None)
                 except Exception:   # never fail a read over this
                     log.exception("settled share count skipped for %s", _loggable(symbol))
+            from . import share_classes
+            if share_classes.covers(symbol):       # task #956: a company with two share classes
+                try:
+                    hit = share_classes.guard_body(section, bytes(hit[0]), hit[1], symbol)
+                except Exception:   # never fail a read over this
+                    log.exception("share classes skipped for %s", _loggable(symbol))
         return hit
 
     _LENDER_SEEN: Dict[tuple, bool] = {}

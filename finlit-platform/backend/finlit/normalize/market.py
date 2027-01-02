@@ -29,9 +29,12 @@ def profile(payload: Any, symbol_row: Optional[dict] = None) -> dict:
     match = re.search(r"employs\s+([\d,]+)", description)
     if match:
         employees = int(match[1].replace(",", ""))
+    from ..share_classes import is_dvr
+    dvr = is_dvr(s.get("name"))                # task #956: the list has the exchange's name of this share, the provider the company's
     return {
         "symbol": p.get("symbol") or s.get("symbol"),
-        "name": _name(p.get("name"), s.get("name")),
+        "name": s["name"] if dvr else _name(p.get("name"), s.get("name")),
+        **({"legalName": p["name"]} if dvr and p.get("name") else {}),
         "nse": s["symbol"] if own_code else p.get("nse_code") or s.get("nse_code"),
         "bse": (s.get("bse_code") if s.get("provider_codes") else None) or p.get("bse_code") or s.get("bse_code"),
         "sector": p.get("sector"),

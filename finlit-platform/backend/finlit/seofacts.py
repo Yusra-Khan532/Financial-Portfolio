@@ -29,7 +29,7 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
-from . import seo, settled_shares
+from . import seo, settled_shares, share_classes
 
 log = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
@@ -306,13 +306,14 @@ async def company_facts(conn, sym: str, consolidated: bool) -> tuple:
             facts = from_score(row) if row else None
         if facts is None:
             return None, None
-        facts = settled_shares.on_facts(facts, sym)
+        facts = share_classes.on_facts(settled_shares.on_facts(facts, sym), sym)
     else:
         sections = {}
         for r in rows:
             if r["statement"] == statement:
                 body = r["body"] if isinstance(r["body"], (bytes, bytearray)) else str(r["body"]).encode()
                 body, _ = settled_shares.guard_body(r["section"], bytes(body), "", sym)      # task #935: read past store.get_section, so its guard is laid here
+                body, _ = share_classes.guard_body(r["section"], bytes(body), "", sym)                    # and task #956's
                 sections[r["section"]] = redact_section(r["section"], json.loads(body), ANON.plan)
         facts = seo.company_facts(sections)
     try:

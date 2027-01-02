@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import candles, capmove, coverage, settled_shares
+from . import candles, capmove, coverage, settled_shares, share_classes
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -103,6 +103,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     pl = sanity.guard_far_years(pl, bs)[0]   # 23 Dec 2026, rule 5: years in a far unit (Glittek's FY19-FY21, about 100,000 times) in every table
     cf = sanity.guard_far_years(cf, bs)[0]
     pl_q = statements.profit_and_loss(pl_q_rows, "quarterly")
+    for table in (pl, pl_q):                   # task #956: a company with two share classes: EPS on all its shares
+        share_classes.on_table(table, symbol)
 
     # ---------------------------------------------------------------- market
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
@@ -180,14 +182,20 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     elif not settled and cap_source == "quote" and capmove.count_note(live):
         prof["marketCapNote"] = capmove.count_note(live)
     lender = statements.is_bank(pl_rows)
+    two_classes = share_classes.covers(symbol)
+    whole = share_classes.whole_value(symbol, live.get("price"), market_cap)
+    value = whole if two_classes else market_cap      # what the multiples are worked out from (task #956)
+    prof.update({"shareClasses": True} if two_classes else {})
     computed = derived.compute(statements.calc_view(pl), bs, cf, first_pass["latest"], bundle.get("basic"), market_cap, dividend_yield, lender, statements.calc_view(pl_q))
     growth_from_quarter = computed.pop("growth_basis", None) == "quarter"
     # FinEdge's own P/E, P/B, P/S and P/FCF (its daily price-ratio file, as sent) win; ours are only a labelled fallback for a ratio it sent none for.
     provider_val = ratios.price_ratio_latest(bundle.get("daily_price_ratios"))
     provider_asof = parse_date(provider_val.pop("asOf", None))
-    if settled:                       # the provider's own multiples rest on the share count that was set aside: FinLit works them out
+    if two_classes:
+        computed["ev_ebitda"] = None
+    if settled or two_classes:        # the provider's own multiples rest on the share count that was set aside: FinLit works them out
         provider_val = {k: None for k in provider_val}
-    fallback_val, fallback_notes = _fallback_valuation(market_cap, pl, pl_q, bs, cf, {k for k, v in provider_val.items() if v is not None})
+    fallback_val, fallback_notes = _fallback_valuation(value, pl, pl_q, bs, cf, {k for k, v in provider_val.items() if v is not None})
     computed.update({k: v for k, v in fallback_val.items() if v is not None})
     dividends_fy = events.dividends_by_fiscal_year(actions)
     # task #907: "the latest year" is the newest year that is not blanked as a copy of an earlier one (FY26 equal to FY25 -> FY25), so a margin
@@ -219,11 +227,15 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     _fill_profitability(ratio_view, pl, bs, lender)
     payout_history(ratio_view, events.dividends_by_fiscal_year(actions, years=PAYOUT_HISTORY_YEARS), pl)   # #899: one value a year, one definition
     _roe_sign(ratio_view, pl, bs)
-    _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
+    _adjust_for_discontinued(ratio_view, pl, pl_q, bs, value)
     _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
     settled_shares.on_ratios(ratio_view, symbol, live.get("price"), count=accounts_count)     # task #935
+    balance_day = next((e for e, v in zip(reversed(bs.get("periodEnds") or []), reversed((bs.get("rows") or {}).get("total_equity") or [])) if v is not None), None)
+    share_classes.on_ratios(ratio_view, symbol, whole, balance_day)    # task #956
+    if two_classes:
+        computed.update({k: None for k in share_classes.MULTIPLES if k not in ratio_view["latest"]})
     if hold:                          # the provider's own multiples may rest on the old count and the new price: blank as well
         for k in ("market_cap", *settled_shares.MULTIPLES):
             ratio_view["latest"].pop(k, None)
@@ -342,6 +354,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     financials = {"meta": meta, "unit": "Cr", "yearly": {"pl": pl, "bs": bs, "cf": cf}, "quarterly": {"pl": pl_q}}
     settled_shares.on_financials(financials, symbol)
+    share_classes.on_financials(financials, symbol)
     if financials.get("perShareNote"):
         quality["notes"] = [*quality["notes"], financials["perShareNote"]]
 
