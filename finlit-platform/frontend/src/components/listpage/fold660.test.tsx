@@ -54,5 +54,15 @@ describe("SIP Pulse", () => {
     fireEvent.click(h.querySelector('.spl-snav a[data-nav="spl-means"]')!); expect(f()[3].getAttribute("aria-expanded")).toBe("true");
     page.destroy(); h.remove();
   });
+  it("the tour opens the sections it walks through and folds them again when it ends; one the reader opened stays", () => {
+    const states = (h: HTMLElement) => [...h.querySelectorAll(".spl-fo")].map((b) => b.getAttribute("aria-expanded")).join(), press = (h: HTMLElement, q: string) => fireEvent.click(h.querySelector(q)!);
+    phone(true); const { h, page } = mount();
+    page.startTour(); expect(states(h)).toBe("true,true,true,true"); press(h, '[data-tour="skip"]'); expect(states(h)).toBe("false,false,false,false");
+    press(h, '.spl-fo[data-v="spl-moved"]'); page.startTour(); press(h, '[data-tour="skip"]'); expect(states(h)).toBe("false,true,false,false");
+    page.startTour(); for (let i = 0; i < 4; i++) press(h, '[data-tour="next"]');                                  // step 5 stands in SIP health
+    press(h, ".spl-px"); expect(states(h)).toBe("true,true,false,false");
+    page.startTour(); press(h, '.spl-snav a[data-nav="spl-means"]'); press(h, '[data-tour="skip"]'); expect(states(h)).toBe("true,true,false,true");
+    page.destroy(); h.remove();
+  });
   it("a computer shows every section as before", () => { phone(false); const { h, page } = mount(); expect(h.querySelectorAll(".spl-fo, .spl-fb")).toHaveLength(0); page.destroy(); h.remove(); });
 });
