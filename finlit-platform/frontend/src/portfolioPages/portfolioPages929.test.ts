@@ -45,7 +45,7 @@ describe("words for the screen in hand (#660, F8)", () => {
     for (const [w, mouse] of [[390, false], [1440, true]] as const) { wide(w); let seen = "";
       for (const page of PAGES) for (const view of VIEWS[page]) seen += show(page, { n: 12, funds: 4, etfs: 4 }, view).text() + tips();
       expect(M.test(seen), `${w}: ${M.exec(seen)?.[0]}`).toBe(mouse); }
-  });
+  }, 30_000);   // it draws every page in every view at two widths: over five seconds on a busy machine
 });
 
 describe("accounts: rename and remove (kept from the pages before)", () => {

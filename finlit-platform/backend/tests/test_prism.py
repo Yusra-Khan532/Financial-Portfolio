@@ -21,6 +21,8 @@ import hmac
 import json
 import logging
 import secrets
+import time
+import types
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -28,7 +30,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from finlit import prism, prism_technical as pt, prism_view
+from finlit import prism, prism_technical as pt, prism_view, security
 from finlit.prism_listed import FACTORS, SIGNALS, listed, listed_view
 from finlit.prism_public import direction_of, leaks, public_report, reading_of
 from finlit.api import create_app
@@ -1279,6 +1281,10 @@ async def test_220_plan_allows_n_different_reports_a_day_and_says_so_with_429(en
 async def test_220_burst_limit_per_account_and_recalculate_limit(env, monkeypatch):
     app, fake = env
     monkeypatch.setattr(prism, "BURST_USER", (3, 60))
+    # The limiter counts per clock minute (security.RateLimiter: now // 60). On 2 Jan 2027 the four requests straddled a minute change on a loaded runner,
+    # the count began again and the fourth got 200. Its clock is held at one moment, as in test_lab_timemachine.py; what is asserted is unchanged.
+    held = (int(time.time()) // 60) * 60 + 10
+    monkeypatch.setattr(security, "time", types.SimpleNamespace(time=lambda: held))
     gold = await member(app, "gold")
     assert (await generate(gold)).status_code == 200
     for _ in range(2):
