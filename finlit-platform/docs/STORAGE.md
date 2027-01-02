@@ -423,13 +423,13 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | `deep_auto_doc` (migration `322_deep_auto.sql`): one row per version of a deep report the pipeline wrote: its fact file, the writer's prose, the assembled report, the held slots with their reasons, the audit, the shadow scores, a SHA-256 of the report | new table, empty until the writer runs (steps b-d); about 250-400 KB a row; 227 docs with 5 versions each about 450 MB at most; nothing is removed (a newer published version marks the older one `superseded`) | the database | `DROP TABLE deep_auto_doc` (nothing reads it while nothing is published) |
 | feature flag `deep_auto_publish` (same migration) | new row, **off**: nothing the pipeline writes is published (laid over the repo seed by the `learn-docs` run) until it is switched on after the shadow numbers pass | `feature_flags` | switch it off in Console > Features: the next `learn-docs` run writes the repo seed again |
 
-**2 Jan 2027, what each release adds to the disk** (the admin bell: the disk read 78.2% at 10:29 IST and 83.3% at 10:58, and was still there after the release; measured from the published images of ba002a71, e0eced64 and 36f3fd60, packed size):
+**2 Jan 2027, what each release adds to the disk** (the admin bell: the disk read 78.2% at 10:29 IST and 83.3% from 10:58, and 76.0% at 11:17 once the cleaning had run; measured from the published images of ba002a71, e0eced64 and 36f3fd60, packed size):
 
 | What | Before | After | How |
 |---|---|---|---|
 | New layers of each release's image | 437 MB of 730 MB | about 101 MB of about 512 MB | `Dockerfile`: no `chown -R finlit /app` (it stored a second copy of everything under `/app`, 218 MB); each COPY sets its owner; the four models (118 MB) come before the code, so a release that does not change them does not store them again |
 
-Nothing was removed or moved on the server. The old images go with the usual cleaning. An image the jobs container still runs on stays until that container moves to the new code, which can take hours, so the disk holds three images for that long, not for a few minutes; the three now share most of their layers. The first release with this change still stores a whole new set. The files in the image, their owners and permissions are the same (compared file by file, 2,645 entries).
+Nothing was removed or moved on the server. The old images go with the usual cleaning, as before; until it has run the disk holds one image more, and the images now share most of their layers. The first release with this change still stores a whole new set. The files in the image, their owners and permissions are the same (compared file by file, 2,645 entries).
 
 ## Console > Storage (live, administrators only)
 
