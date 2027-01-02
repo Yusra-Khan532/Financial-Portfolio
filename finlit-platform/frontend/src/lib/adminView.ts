@@ -5,7 +5,7 @@
 export type AdminView = "all" | "free" | "mfetf" | "equity" | "combined" | "gold" | "platinum";   // task #410: the new plans
 export const VIEW_AS_HEADER = "X-FinLit-View-As";
 const KEY = "finlit-admin-view";
-const VIEWS = ["all", "free", "mfetf", "equity", "combined", "gold", "platinum"];
+const VIEWS = ["all", "free", "mfetf", "gold", "platinum"];   // task #959: Equity Portfolio and Combined are no longer offered; an old choice of one reads as "all"
 const ok = (v: unknown): v is AdminView => VIEWS.includes(String(v));   // an old "basic" or "silver" choice reads as "all" (it named a plan that is gone)
 let current: AdminView = (() => { try { const v = localStorage.getItem(KEY); return ok(v) ? v : "all"; } catch { return "all"; } })();
 

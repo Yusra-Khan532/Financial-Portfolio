@@ -30,7 +30,7 @@ const BARS = R("a", 2.5, 15, 5, 6.5, 1) + R("m", 9.5, 11, 5, 10.5, 1) + R("g", 1
 /** Plans: a price tag with a second one behind it */
 const TAGS = L("m", "M15 3.6 21.3 9.9a3.2 3.2 0 0 1 0 4.5L16 19.75", 2.2) + P("g", "M2 5.5A2.5 2.5 0 0 1 4.5 3h5.6a2.5 2.5 0 0 1 1.77.73l6.9 6.9a2.5 2.5 0 0 1 0 3.54l-6.1 6.1a2.5 2.5 0 0 1-3.54 0l-6.4-6.4A2.5 2.5 0 0 1 2 12.1z") + C("w", 6.6, 7.6, 1.7);
 /** What each plan is, not one drawing in six colours: Free is where you start; Gold is the crown that marks its tools in every menu; Platinum is the top, and
- *  the only diamond on the site; the three plans for one need show what they are for, with the icons those pages already have. */
+ *  the only diamond on the site; the plan for one need (and the two a member may still have, task #959) shows what it is for, with the icons those pages already have. */
 const PLAN_ICON: Record<string, string> = {
   free: L("m", "M12 20.5V11", 2.2) + P("m", "M12 14.5C6.3 14.5 2.75 11.6 2.5 6c5.9 0 9.5 2.9 9.5 8.5z") + P("g", "M12 11.75c0-5.6 3.5-9 9.75-9.25 0 6-3.6 9.25-9.75 9.25z") + P("a", "M4.5 21.5c.8-2.3 3.8-3.5 7.5-3.5s6.7 1.2 7.5 3.5z"),
   gold: P("k", "M3.5 16.5 2 7.9a.75.75 0 0 1 1.2-.72L7.5 10.4l3.85-6.2a.77.77 0 0 1 1.3 0l3.85 6.2 4.3-3.22a.75.75 0 0 1 1.2.72l-1.5 8.6z") + R("k", 3.5, 18, 17, 3, 1) + C("k", 12, 3.5, 1.6) + C("k", 2.6, 7, 1.5) + C("k", 21.4, 7, 1.5) + C("kd", 12, 12.75, 1.6),

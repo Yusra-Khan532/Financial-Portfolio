@@ -28,7 +28,7 @@ describe("task #701: plan names in words", () => {
   it("a Silver gate reads every paid plan in a sentence and Paid plans on a tag; a Gold gate Gold and Platinum", () => {
     expect(partOf("silver")).toBe("every paid plan");
     expect(partOf("gold")).toBe("the Gold and Platinum plans");
-    expect(partOf("equity")).toBe("the Equity Portfolio, Combined, Gold and Platinum plans");
+    expect(partOf("equity")).toBe("the Gold and Platinum plans");
     expect(partOf("basic")).toBe("the Free plan");
     expect(gateTag("silver")).toBe("Paid plans");
     expect(gateTag("gold")).toBe("Gold");
@@ -37,10 +37,10 @@ describe("task #701: plan names in words", () => {
   });
   it("TIER_PLANS lists the plans on each tier exactly as auth's tierOf (and the server's TIER_OF) places them", () => {
     for (const t of ["basic", "silver", "gold"] as const) expect([...TIER_PLANS[t]], t).toEqual(PLAN_KEYS.filter((k) => tierOf(k) === t));
-    expect(tierPlansText("silver")).toBe("Mutual Fund + ETF, Equity Portfolio and Combined");
+    expect(tierPlansText("silver")).toBe("Mutual Fund + ETF");
   });
   it("the forum's three boards are named with the plans on each", () => {
-    expect(BOARD_PLANS_TEXT).toBe("one for Free members, one for Mutual Fund + ETF, Equity Portfolio and Combined members and one for Gold and Platinum members");
+    expect(BOARD_PLANS_TEXT).toBe("one for Free members, one for Mutual Fund + ETF members and one for Gold and Platinum members");
     expect(BOARD_PLANS_TEXT).toContain(BOARD_NAME.gold);
   });
   it("no file the site ships words a retired plan (Silver or Basic) to a reader", () => {

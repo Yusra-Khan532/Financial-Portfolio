@@ -470,7 +470,7 @@ describe("plans: the avatar and the account menu (Part J)", () => {
     const admin = m.querySelector(".flh-admin")!;
     expect(admin.querySelector(".flh-ak")!.textContent).toBe("Admins only");
     fireEvent.click(screen.getByRole("button", { name: /^View the site as/ }));
-    expect([...admin.querySelectorAll(".flh-va-l button")].map((b) => b.textContent)).toEqual(["Everything", ...(["free", "mfetf", "equity", "combined", "gold", "platinum"] as const).map((k) => planName(k))]);
+    expect([...admin.querySelectorAll(".flh-va-l button")].map((b) => b.textContent)).toEqual(["Everything", ...(["free", "mfetf", "gold", "platinum"] as const).map((k) => planName(k))]);
     expect([...admin.querySelectorAll(".flh-ar")].map((b) => b.textContent)).toContain("Admin console");
   });
 });

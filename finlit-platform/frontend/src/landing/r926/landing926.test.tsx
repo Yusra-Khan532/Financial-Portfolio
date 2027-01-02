@@ -154,7 +154,7 @@ describe("#926: figures are the site's own, never the sample's", () => {
     Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1440 });
     const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
     act(() => { stops.push(initGoLive({ redesign: true, ...noop })); });
-    expect([...container.querySelectorAll(".lq-head .lq-p b")].map((b) => b.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined"]);
+    expect([...container.querySelectorAll(".lq-head .lq-p b")].map((b) => b.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF"]);
     expect(container.querySelector("#business")!.textContent).toContain("Custom pricing");
     expect(container.querySelector("#business")!.textContent).toContain("is not registered with SEBI or AMFI");
   });

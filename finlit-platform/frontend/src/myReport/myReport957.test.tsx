@@ -105,7 +105,8 @@ describe("the scores of a plan without Prism (01_spec, Who sees what)", () => {
   });
   it("the plans page promises what the server gives", () => {
     const t = draw({ st: "lock" }).text();
-    for (const w of ["Mutual Fund Score", "Portfolio score", "Portfolio and Mutual Fund Score", "All of these, Prism Fundamental and price trends"]) expect(t).toContain(w);
+    for (const w of ["Mutual Fund Score", "All of these, Prism Fundamental and price trends"]) expect(t).toContain(w);
+    expect(t).not.toMatch(/Equity Portfolio|Combined/);   // task #959: no longer offered
   });
 });
 
@@ -140,7 +141,7 @@ describe("what a member presses", () => {
 
 describe("no report to draw", () => {
   it.each<[string, ReportData, string]>([
-    ["failed", { st: "fail" }, "Your report could not be loaded"], ["the free plan", { st: "lock" }, "Your report comes with every portfolio plan"],
+    ["failed", { st: "fail" }, "Your report could not be loaded"], ["the free plan", { st: "lock" }, "Your report comes with every paid plan"],
     ["nothing added", { st: "ok", a: { view: "eq", ready: false, held: 0, needs: 5, prism: true, copies: [] } }, "No report yet"],
   ])("%s", (_n, data, words) => { const d = draw(data); expect(d.text()).toContain(words); expect(d.text()).not.toMatch(BROKEN); expect(d.errors).toEqual([]); });
   it("fewer than five holdings: what can already be read, and how many are missing", () => {

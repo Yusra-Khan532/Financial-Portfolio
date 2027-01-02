@@ -189,7 +189,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
       <aside className="lk-askbox" aria-label="Ask FinLit AI">
         <h2>Ask FinLit AI about {doc.title}</h2>
         {doc.ai_on ? <ul>{doc.questions.map((q) => <li key={q}><button type="button" className="lk-chip" onClick={() => askAi(q)}>{q}</button></li>)}</ul>
-          : <p className="lk-sm">FinLit AI comes with paid plans: Combined, Gold and Platinum. <Link to="/plans">See plans</Link></p>}
+          : <p className="lk-sm">FinLit AI comes with Gold and Platinum. <Link to="/plans">See plans</Link></p>}
       </aside>
       {doc.related.length > 0 && <aside className="lk-related" aria-label="Related docs"><h2>Related docs</h2>
         <ul>{doc.related.map((r) => <li key={r.doc_id}><Link to={r.to}>{r.name}</Link><small>{r.why}</small></li>)}</ul></aside>}
