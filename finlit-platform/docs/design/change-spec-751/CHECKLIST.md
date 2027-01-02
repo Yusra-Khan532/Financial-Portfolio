@@ -288,17 +288,22 @@ D-08. E2 needs BSE's own category for every filing, and the feed holds NSE's ann
 pipeline, which the spec avoids elsewhere; the question with three options is posted on the task (18 Dec 2026) and E2 waits for the answer.
 D-09 (1 Jan 2027). E3 and the later task #752 meet on one page. The #752 pack neither draws the tone scale card nor asks to remove it, and #751 was
 reopened after that page went live, so the card is back as the first block under the title (E3.7), in the page's own look and low in height.
+D-10 (2 Jan 2027). A1 asks for a card written by the cheapest fast model, and outside AI is switched off on the site (the owner's decision, 22 Dec).
+  While it is off, FinLit's own rules write the same four blocks from the same inputs, through the same checks (PR 2632, on the owner's word). A card no
+  model wrote is not called an AI summary: its title is "Fund summary - SWOT" and its footer "Written by FinLit's rules from fund data. Information
+  only, not investment advice." A model's card keeps A1.3's title and A1.10's footer word for word. A fund whose figures cannot fill all four blocks
+  (mostly a fund under a year old) has no card (A1.11). Nothing is switched on or off.
 
 ## Live check of 1 Jan 2027 (version dcbfdd5)
 
 | Point | Live result |
 |---|---|
-| A1 | Not met: no fund shows the card (`run:write-mf-swot`: shown 0). Outside AI is switched off, so every write is refused. PR 2632 lets FinLit's own rules write it. |
+| A1 | On 1 Jan no fund showed the card (`run:write-mf-swot`: shown 0): outside AI is switched off, so every write was refused. PR 2632 lets FinLit's own rules write it (D-10); the live check follows its first nightly run. |
 | A2, A3 | Met in all 4 views: the bar is rgb(12, 27, 22) in light mode (hidden on a phone, as before); the questions come after the nine sections. |
 | A4 | Met: the presets arrive folded; the results line starts at 516 px on a 1440 x 900 screen. |
 | B1 | Met: Compare funds in the menu; every row of B1.4 is in the six folded groups (Fund size is the AUM). |
 | C1 | Met on Sharpe and Sortino in all 4 views: empty box, the hint, no "returns read" line until something is typed. |
 | D1 | Met: not on the Learn menu or hub. |
 | E1 | Met: Block and Bulk Deals is in the Markets menu and the page opens; no deals card on News & filings. |
-| E2 | Open: BSE's data service answers our server's honest request with 403, so its live list cannot be read; waits for the owner's decision (D-08). |
+| E2 | On hold, the owner's decision of 1 Jan 2027: BSE's data service answers our server's honest request with 403, so its live list cannot be read (D-08). |
 | E3 | Lost on 18 Dec, built again in P4. |

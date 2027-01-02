@@ -1209,7 +1209,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="Mutual fund pages' AI summary (SWOT) (task #751 A1; finlit/mf_ai_swot.py): each fund written once with the cheapest fast model from the "
                  "figures its page shows (no score: it is Gold), every line checked (no advice or prediction word, no figure that is not in the input), "
                  "and written again only when its data refreshes; largest funds first, within a daily cap (MF_SWOT_PER_DAY, MF_SWOT_USD_PER_DAY); "
-                 "skipped until the Anthropic key is set; resumable"),
+                 "with outside AI off, or no Anthropic key, FinLit's own rules write the card from the same figures at no cost (its footer says so); resumable"),
         Job("backfill-mf", ("backfill-mf",), cls="bulk", priority=60, max_runtime_min=120, weight_mb=200, group="funds", windows=night_morning,
             sla=Sla("hours", 192), resumable=True, gate=FUNDS_GATE, boot=True, what="the full NAV history since April 2006, one fund house at a time (resumable; task #162)"),
         Job("backfill-dii", ("backfill-dii",), cls="bulk", priority=66, max_runtime_min=20, weight_mb=100, windows=(W("NIGHT", 144),), day_rule=_saturday,

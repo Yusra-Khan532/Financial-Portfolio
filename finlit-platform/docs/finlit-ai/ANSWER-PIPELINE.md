@@ -122,7 +122,7 @@ No AI provider or model named in member-facing text. Members' data never leaves 
 weakened, and a grader is never loosened.
 
 ## 7. W1: switching the writer on for answers only (the owner's steps, all in the Console)
-What W1 changed (PR "FinLit AI W1"): migration 345 sets every feature except "FinLit AI answers" to **local**, explicitly. A hand-set "local"
+What W1 changed (PR "FinLit AI W1"): migration 345 sets every feature except "FinLit AI answers" to **local**, explicitly (a feature added later gets its own migration on the same terms: 355 for the fund pages' SWOT, `mf_swot`). A hand-set "local"
 or "off" is kept; "outside" on any other feature is set to local too, the one exception to never overriding an administrator's value. So
 turning the global switch `ai_outside` on lets only the answers reach an outside model. A request that names no feature is refused too
 (`ai_modes.allowed`). The daily budget is now a **hard cap**: when every engine with a key is at its budget, the answers come from FinLit's
