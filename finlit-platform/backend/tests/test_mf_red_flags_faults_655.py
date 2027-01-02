@@ -202,7 +202,7 @@ def test_a_fixed_risk_free_rate_never_flags_an_overnight_fund():
     assert all("R4" not in {x["id"] for x in r["flags"]} for r in res.values())
     assert all("R4" not in {x["id"] for x in r["notEnough"]} for r in res.values())
     gilt = engine.evaluate(universe([fund(f"g{i}", "gilt", "debt", navs(84, 0.002, i)) for i in range(10)]))   # a real loss against 6% still counts elsewhere
-    assert all(flags_of(gilt, f"g{i}")["R4"]["level"] == "red" for i in range(10))
+    assert all(flags_of(gilt, f"g{i}")["R4"]["level"] == "amber" for i in range(10))      # Amber at most since the owner's choice of 2 Jan 2027
 
 
 def test_one_other_scheme_is_not_a_track_record():
@@ -223,20 +223,22 @@ SOFT = {"A1", "A3", "A4", "A5", "A7", "R1", "I4", "I5", "C1", "C5", "C6", "M3", 
 def test_cost_size_and_flow_rules_are_amber_at_most_and_a_row_set_to_0_brings_the_rulebooks_level_back():
     f = lambda **k: fund("f", exit_pct=3.0, exit_days=365, aum_m={ANCHOR: 30.0}, **k)   # noqa: E731
     fl = flags_of(engine.evaluate(universe([*peers(), f()])), "f")
-    assert fl["C6"]["level"] == fl["A1"]["level"] == "amber"
+    assert fl["C6"]["level"] == fl["A1"]["level"] == "watch"                           # Amber at most (27 Dec), then Watch (2 Jan 2027)
     U = universe([*peers(), f()])
+    U.T.v[("C6", "all", "param", "shows_as_watch")] = 0
+    assert flags_of(engine.evaluate(U), "f")["C6"]["level"] == "amber"
     U.T.v[("C6", "all", "param", "red_shows_as_amber")] = 0
     fl = flags_of(engine.evaluate(U), "f")
-    assert fl["C6"]["level"] == "red" and fl["A1"]["level"] == "amber"
+    assert fl["C6"]["level"] == "red" and fl["A1"]["level"] == "watch"
     rows = {(r[0], r[1]) for r in defaults.D if r[3] in ("red_shows_as_amber", "one_level_softer")}
-    assert rows == {(i, "all") for i in SOFT} | {("E4", "sectoral-thematic")}
+    assert rows == {(i, "all") for i in SOFT | {"R4", "R5", "P7"}} | {("E4", "sectoral-thematic")}
 
 
 def test_distributor_commission_shows_one_level_softer():
     def c5(gap):
         r = engine.evaluate(universe([*peers(), fund("f", ter_direct=0.6, ter_regular=0.6 + gap)]))
         return flags_of(r, "f").get("C5", {}).get("level")
-    assert (c5(1.6), c5(1.1), c5(0.5)) == ("amber", None, None)
+    assert (c5(1.6), c5(1.1), c5(0.5)) == ("watch", None, None)                        # Red -> Amber (27 Dec) -> Watch (2 Jan 2027)
 
 
 def test_a_single_stock_weight_is_softer_only_for_sector_funds():
@@ -255,6 +257,31 @@ def test_long_underperformance_stays_red_and_only_reds_shown_count_for_a_fund_of
     fof = fund("fof", "fof-domestic", "other", ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": [["Small Fund", "INF000000001", None, "o", 95.0]]}])
     U = universe([*peers(), small, fof], isin_fkey={"INF000000001": "small"})
     res = engine.evaluate(U)
-    assert flags_of(res, "small")["A1"]["level"] == "amber" and "H8" not in flags_of(res, "fof")
+    assert flags_of(res, "small")["A1"]["level"] == "watch" and "H8" not in flags_of(res, "fof")
     W = universe([*peers(), small, fof], as_written=True, isin_fkey={"INF000000001": "small"})
     assert flags_of(engine.evaluate(W), "fof")["H8"]["level"] == "red"
+
+
+# ---------------------------------------------------------------------------------------------- the owner's Amber round, 2 Jan 2027 (choice 3)
+
+WATCH = SOFT | {"M6", "I8"}
+
+
+def test_the_amber_round_of_2_jan_2027_keeps_every_line_and_red_for_limits_and_long_underperformance():
+    """Choice 3 of the table on workspace task #655: cost, size, outflow, volatility and manager rules, and thin ETF trading, show as Watch; Sharpe,
+    Sortino and rank slide are Amber at most. Estimated on the 2,097 live funds: Red 16.1% -> 9.3%, Amber 60.0% -> 20.8%."""
+    rows = {r[0] for r in defaults.D if r[3] == "shows_as_watch" and r[1] == "all"}
+    assert rows == WATCH
+    # thin ETF trading: a Red trigger shows as Watch, and the line stays in the answer with its sentence and date
+    etf = fund("e", "etf", "other", etf_traded=3.0e5, etf_traded_date=date(2026, 12, 31))
+    i8 = flags_of(engine.evaluate(universe([etf])), "e")["I8"]
+    assert i8["level"] == "watch" and not i8["critical"] and "a day on NSE" in i8["sentence"] and i8["dataDate"] == "2026-12-31"
+    assert flags_of(engine.evaluate(universe([etf], as_written=True)), "e")["I8"]["level"] == "red"
+    # long underperformance stays Red; a poor Sharpe alone is Amber at most
+    lag = flags_of(engine.evaluate(universe([*peers(), fund("lag", by=navs(84, 0.002, 1))])), "lag")
+    assert lag["P1"]["level"] == "red" and lag.get("R4", {}).get("level") in (None, "amber")
+    # a broken limit stays Red and critical: one stock above 9.5% of a diversified fund
+    heavy = fund("heavy", ports=[{"mk": ANCHOR, "as_of": "2026-11-30", "holdings": [[f"S{i}", f"INE{i:09d}", "Banks", "e", w, 1, 1]
+                                                                                    for i, w in enumerate([12.0] + [2.9] * 30)]}])
+    e4 = flags_of(engine.evaluate(universe([*peers(), heavy])), "heavy")["E4"]
+    assert e4["level"] == "red" and e4["critical"]

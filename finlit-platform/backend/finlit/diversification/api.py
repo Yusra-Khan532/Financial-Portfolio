@@ -71,27 +71,25 @@ def unfinished_week(now: datetime) -> str:
     return iso_week_key(now.date())
 
 
+PRICES_AT_ONCE = 50      # companies whose closes are read together: a few MB in memory at a time, however long the list
+
+
 async def _prices(app, symbols: List[str]) -> Dict[str, Any]:
-    store = app.state.store
-    sem = asyncio.Semaphore(16)
-
-    async def one(sym: str):
-        async with sem:
-            for stmt in ("consolidated", "standalone"):
-                hit = await store.get_section(sym, stmt, "price-MAX")
-                if hit:
-                    body = jsonx.loads(hit[0])
-                    series = body.get("series") or {}
-                    pairs = [(t, c) for t, c in zip(series.get("t") or [], series.get("c") or []) if c is not None and c > 0]
-                    if pairs:
-                        return sym, {"t": [p[0] for p in pairs], "c": [p[1] for p in pairs]}
-            return sym, None
-
-    out = {}
-    for sym, series in await asyncio.gather(*(one(s) for s in symbols)):
-        if series:
-            out[sym] = series
-    return out
+    """{symbol: {t, c}} of each share's stored closes, consolidated first. Read PRICES_AT_ONCE companies at a time in one go each (task #929: one read a
+    share meant 102 turns at the website's ten connections, beside everything else the page asked for at the same moment)."""
+    found: Dict[str, Any] = {}
+    for stmt in ("consolidated", "standalone"):
+        left = [s for s in dict.fromkeys(symbols) if s not in found]
+        for i in range(0, len(left), PRICES_AT_ONCE):
+            part = left[i:i + PRICES_AT_ONCE]
+            bodies = await app.state.store.price_sections(part, stmt, "price-MAX")
+            for sym in part:
+                body = bodies.get(sym.upper())
+                series = (jsonx.loads(body).get("series") or {}) if body else {}
+                pairs = [(t, c) for t, c in zip(series.get("t") or [], series.get("c") or []) if c is not None and c > 0]
+                if pairs:
+                    found[sym] = {"t": [p[0] for p in pairs], "c": [p[1] for p in pairs]}
+    return {s: found[s] for s in symbols if s in found}
 
 
 async def _index(app) -> Optional[List[dict]]:
