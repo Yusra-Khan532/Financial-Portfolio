@@ -14,7 +14,7 @@ from . import canary as canary_mod, freshness, probes
 from .alerts import Notifier
 from .pause import PgPause
 from .registry import JobsConfig, build_jobs
-from .resources import DISK_STOP_WRITES_PCT, SystemResources, disk_percent
+from .resources import DISK_STOP_WRITES_PCT, DiskBell, SystemResources, disk_percent
 from .runner import ProcessRunner
 from .signals import CANARY_KEY, RedisSignals, SystemClock, clear_credential
 from .state import PgState
@@ -40,12 +40,16 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
     async def fresh(now):
         return await freshness.check(store, signals, now)
 
+    disk_bell = DiskBell()
+
     async def extra(now):
         out = []
         from .. import storage   # Console > Storage: one reading an hour of the disk, the database and the backups (never raises, never slows a job)
         await storage.record(store.pool)
         disk = disk_percent()
-        if disk is not None and disk >= freshness.DISK_ALERT_PCT:
+        if disk_bell.open is None:
+            disk_bell.open = "disk" in await notifier.open_keys()
+        if disk_bell.over(disk, now):
             out.append(("disk", "FinLit server disk is almost full", f"The server disk is {disk:.0f}% full (alert at {freshness.DISK_ALERT_PCT:.0f}%; at {DISK_STOP_WRITES_PCT:.0f}% the FinEdge capture, its export and the filing history start no new download). On the server run: bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh clean "
                         "(it caps the build cache and removes unused images; the server also does this by itself from 78% full). Then check the backups volume and /var/log: "
                         "docker system df; du -xh / --max-depth=2 | sort -h | tail. The nightly prune job only clears old database rows, not Docker."))

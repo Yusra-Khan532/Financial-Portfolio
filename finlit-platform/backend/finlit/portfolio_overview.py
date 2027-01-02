@@ -69,7 +69,8 @@ _SNAP_SQL = (
     "'quarterly', jsonb_build_object('periods', j #> '{quarterly,pl,periods}', 'ends', j #> '{quarterly,pl,periodEnds}', 'flagged', j #> '{quarterly,pl,flagged}', "
     "'rows', " + _obj(list(PL_ROWS), "quarterly,pl,rows") + ")) END AS part "
     "FROM pick p JOIN snapshots s ON s.symbol = p.symbol AND s.statement = p.statement AND s.section IN ('summary', 'ratios', 'financials') "
-    "CROSS JOIN LATERAL (SELECT s.body::jsonb AS j) x")
+    "CROSS JOIN LATERAL (SELECT s.body::jsonb AS j OFFSET 0) x")     # OFFSET 0: each report is read once. Without it the planner writes the cast into every one of the
+#                                                                     50 figures and reads the whole report again for each (task #929: 102 shares, 1.8 s against 0.1 s)
 
 _PRISM_SQL = ("SELECT DISTINCT ON (symbol) symbol, final, label, status, generated_at, card, "
               "CASE WHEN status = 'NOT RATED' THEN report #> '{rating,notRatedReasons}' END AS reasons "

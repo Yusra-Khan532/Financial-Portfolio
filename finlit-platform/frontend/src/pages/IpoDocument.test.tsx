@@ -73,7 +73,7 @@ describe("the reader (task #927)", () => {
   it("a source that stops sending parts, or never did, is read whole with its progress", async () => {
     fails = [Object.assign(new Error("whole"), { kind: "whole" })]; await show(); expect(opened.map((o) => "url" in o.from)).toEqual([false, true]);
     cleanup(); opened.length = 0; answer = { ...(answer as object), docs: [D(5, "RHP", "RHP", null, { ranges: false })] }; await show();
-    expect("url" in opened[0].from).toBe(true); expect(screen.getByText("Date not printed")).toBeTruthy();
+    expect("url" in opened[0].from).toBe(true); expect(screen.getByText("Date not read")).toBeTruthy();
   });
   it.each([[{ docs: [], notPublic: false }, "DRHP not available yet"], [{ docs: [], notPublic: true }, "DRHP not public yet"]])("no document: %o", async (more, words) => {
     answer = { ...(answer as object), ...more }; await show(); expect(screen.getByText(words)).toBeTruthy(); expect(screen.getByRole("link", { name: "IPO page" }).getAttribute("href")).toBe("/ipo/7"); expect(opened).toHaveLength(0);

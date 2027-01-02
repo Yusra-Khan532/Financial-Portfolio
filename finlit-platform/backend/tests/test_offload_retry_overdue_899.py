@@ -152,7 +152,8 @@ async def test_a_precompute_task_is_built_by_the_dispatching_job_and_the_route_s
     st = oapp.state.store
     async with st.pool.acquire() as conn:
         await conn.execute("DELETE FROM offload_runs")
-    assert tasks.TASKS["analog-stats"].precompute is True and tasks.TASKS["world-betas"].precompute is False
+    # 2 Jan 2027: every task whose export reads the price history (13 to 67 s in the web route) is built ahead, not analog-stats alone
+    assert {n for n, t in tasks.TASKS.items() if t.precompute} >= {"analog-stats", "factor-betas", "world-betas"}
     calls = []
     spec = replace(tasks.TASKS["world-betas"], precompute=True, export=_export_counting(calls))
     monkeypatch.setitem(tasks.TASKS, "world-betas", spec)
@@ -218,6 +219,7 @@ async def test_dispatch_builds_the_export_before_it_sends_the_run(store, monkeyp
     assert order == [("built", "analog-stats", t["runId"]), ("sent", "analog-stats", t["runId"])]
     # a task without the flag is sent as before, nothing built ahead
     order.clear()
+    monkeypatch.setitem(tasks.TASKS, "world-betas", replace(tasks.TASKS["world-betas"], precompute=False))
     res = await dispatch.run(store, now=SAT, env={"OFFLOAD_SECRET": KEY}, only="world-betas", force="dispatch")
     assert "precomputed" not in res["tasks"]["world-betas"] and [o[0] for o in order] == ["sent"]
 

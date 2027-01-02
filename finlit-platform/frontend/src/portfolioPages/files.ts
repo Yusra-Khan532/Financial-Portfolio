@@ -19,7 +19,8 @@ import { fundType } from "./lists";
 export type Info = { s?: string; id?: string; code?: number; n: string; p: number | null; ind?: string; size?: string; cat?: string; type?: string; plan?: string; tr?: string };
 export type Match = { k: Kind; near: boolean; x: Info } | null;
 export type Read = { sheets: Grid[]; t?: undefined } | { t: "lock"; wrong: boolean } | { t: "pdf" | "xls" | "broken" };
-export type Known = { index: SearchIndex | undefined; priceOf: (symbol: string) => { price: number | null; cap: number | null } | undefined };
+export type Known = { index: SearchIndex | undefined; priceOf: (symbol: string) => { price: number | null; cap: number | null } | undefined;
+  /** reads the prices of these companies, so priceOf knows them */ look?: (symbols: string[]) => Promise<void> };
 
 const HEAD = ["Name", "ISIN", "Quantity", "Average buy price", "LTP"];
 const s = (v: number | string | null | undefined) => (v == null ? "" : String(v));
@@ -52,6 +53,12 @@ export async function readFile(file: File, kind: Kind, index: SearchIndex | unde
   }
 }
 
+/** The prices of these companies, if they come in time: a name without a price is still the right company, so a busy server never holds the list back. */
+const LOOK_MS = 6_000;
+const look = async (k: Known, symbols: string[]) => {
+  if (!k.look || !symbols.length) return;
+  await Promise.race([k.look([...new Set(symbols)]).catch(() => undefined), new Promise((z) => setTimeout(z, LOOK_MS))]);
+};
 export const shareInfo = (k: Known, symbol: string, name: string): Info => {
   const i = k.index?.rows.findIndex((r) => r[0] === symbol) ?? -1, q = k.priceOf(symbol), ind = i >= 0 ? k.index?.industries?.[k.index.ind?.[i] ?? -1] : undefined;
   return { s: symbol, n: cname(name), p: q?.price ?? null, ind: ind ?? "", size: capBucket(q?.cap ?? (i >= 0 ? k.index?.mc?.[i] || null : null))?.short ?? "" };
@@ -66,11 +73,14 @@ export async function matchLines(lines: [string, string][], kind: Kind, k: Known
   const shares = async () => {
     const at = open().filter((i) => !ask[i].isin.startsWith("INF")); if (!at.length || !k.index) return;
     const index: SearchRow[] = rowsWithBseIds(k.index), isins = at.flatMap((i) => (ask[i].isin ? [ask[i].isin] : [])), res = isins.length ? await resolveIsins(isins, k.index) : null;
+    const hits: [number, { symbol: string; name: string }, boolean][] = [];
     for (const i of at) {
       const m = matchEntries([{ ...(ask[i].isin ? { isin: ask[i].isin } : {}), name: ask[i].name || ask[i].isin }], index, res?.answers ?? null, true), hit = m.found[0] ?? m.check[0];
       // an old name of a company, or a name that only starts the same way, waits for the member's look
-      if (hit) out[i] = { k: "eq", near: !m.found.length && hit.how !== "exact", x: shareInfo(k, hit.symbol, hit.name) };
+      if (hit) hits.push([i, hit, !m.found.length && hit.how !== "exact"]);
     }
+    await look(k, hits.map(([, h]) => h.symbol));
+    for (const [i, h, near] of hits) out[i] = { k: "eq", near, x: shareInfo(k, h.symbol, h.name) };
   };
   const etfs = async () => {
     const at = open().filter((i) => !ask[i].isin.startsWith("INE")); if (!at.length) return;
@@ -104,7 +114,7 @@ export function findShares(q: string, k: Known, n = 8): Info[] {
   return hits.sort((a, b) => a[0] - b[0] || (I.mc?.[b[1]] ?? 0) - (I.mc?.[a[1]] ?? 0)).slice(0, n).map(([, i]) => shareInfo(k, I.rows[i][0], I.rows[i][1]));
 }
 export async function search(q: string, kind: Kind, k: Known): Promise<Info[]> {
-  if (kind === "eq") return findShares(q, k);
+  if (kind === "eq") { const L = findShares(q, k); await look(k, L.map((x) => x.s!)); return L.map((x) => shareInfo(k, x.s!, x.n)); }
   if (kind === "etf") return (await apiGet<{ items: EtfItem[] }>(`/api/etf?q=${encodeURIComponent(q)}&limit=8`)).items.map((e) => ({ id: e.symbol, n: e.name, p: e.price, tr: e.categoryLabel ?? "" }));
   return (await searchFunds(q)).map(fundInfo);
 }
