@@ -293,7 +293,12 @@ async def test_every_word_of_a_report_describes_and_hides(app):  # noqa: F811
             assert "None" not in t and "nan" not in low and "—" not in t and " ltd" not in low and " limited" not in low, t
 
 
-async def test_the_price_day_waits_for_both_exchanges(app):  # noqa: F811
+async def test_the_price_day_waits_for_both_exchanges(app, monkeypatch):  # noqa: F811
+    class Clock(datetime):                                              # still on TODAY, also when the run passes midnight after this file was read
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(TODAY.year, TODAY.month, TODAY.day, 19, 0, tzinfo=IST)
+    monkeypatch.setattr(build, "datetime", Clock)
     st = app.state.store
     async with st.pool.acquire() as conn:
         await conn.executemany("INSERT INTO daily_candles (symbol, day, close, volume, exch) VALUES ($1,$2,10,1,'NSE') ON CONFLICT DO NOTHING", [(f"FILL{i}", TODAY) for i in range(50)])
