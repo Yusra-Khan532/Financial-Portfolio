@@ -64,16 +64,12 @@ describe("20a: the header's themes", () => {
     expect(within(nav).getByRole("link", { name: "What it says ↓" }).getAttribute("href")).toBe("#dth-card");
     expect(within(nav).getByRole("button", { name: "About Discover themes" })).toBeTruthy();
   });
-  it("a company Discover has not placed: the Not placed line and a link to Discover; task #532 (dev-44c P6): the short card, not no card", () => {
+  it("a company Discover has not placed: the Not placed line and a link to Discover; no second card (25 Dec 2026)", () => {
     mount(<><ThemeChips symbol="TECHM" name="Infosys Ltd" /><BuildCard symbol="TECHM" name="Infosys Ltd" /></>, null);
     expect(screen.getByRole("navigation", { name: "Discover themes" }).textContent)
-      .toBe("Discover themesInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ");
+      .toBe("DiscoverInfosys is not in a Discover theme yet. Discover places a company from the words of its newest investor presentation. Open Discover ");
     expect(document.getElementById("dth-card")).toBeNull();      // the header's "What it says ↓" is not drawn, so nothing links to an id
-    const card = document.querySelector(".dtc-none")!;
-    expect(card.className).toBe("card dth-card dtc dtc-none biz-dsc");
-    expect(card.querySelector("h3")!.textContent).toBe("Not in a theme yet");
-    expect(card.textContent).toBe("From DiscoverNot in a theme yetDiscover places a company in a theme from the words of its newest investor presentation. Infosys is not in one yet.Open Discover");
-    expect(within(card as HTMLElement).getByRole("link", { name: "Open Discover" }).getAttribute("href")).toBe("/discover");
+    expect(document.querySelector(".dtc-none")).toBeNull();       // 25 Dec 2026: said once, in the header; the second card left a half-empty box
   });
 });
 

@@ -90,11 +90,11 @@ describe("Column sets, figures and sorting (02-columns.md)", () => {
   it("each set starts with Company and ends with the bell and Details", () => {
     const heads = (v: Parameters<typeof colsOf>[0]) => colsOf(v).map((c) => c.t);
     expect(heads("price")).toEqual(["Company", "Price · Today", "Since added", "Your target", "1 month", "52-week range", "Trend", ""]);
-    expect(heads("prism")).toEqual(["Company", "Prism", "G&P", "Val.", "Qual.", "Risk", "Short term", "Long term", "Vs its peers", ""]);
+    expect(heads("prism")).toEqual(["Company", "Fundamental", "G&P", "Val.", "Qual.", "Safety", "Short term", "Long term", "Vs its peers", ""]);
     expect(heads("biz")).toEqual(["Company", "Size", "P/E", "P/B", "Div. yield", "ROE", "Revenue", "Net profit", "Results", "Theme", ""]);
     expect(heads("sec")).toEqual(["Company", "Industry", "Reading", "Where it stands", "Rank", "Stock vs index", ""]);
     expect(groupHeads("September 2026").rq[1]).toBe("Return on equity over the last 12 months; revenue and net profit for the quarter to September 2026 against the same quarter a year earlier.");
-    expect(groupHeads(null).fs[0]).toBe("FinLit Prism · Fundamental score");
+    expect(groupHeads(null).fs[0]).toBe("Prism Fundamental");
   });
   it("works out since added, the distance to the target, the 52-week note and the trend phrase as the pack does", () => {
     expect(pc(since(SBIN)!)).toBe("+0.35%");
@@ -157,6 +157,7 @@ describe("Alerts for this list (05-alerts.md) and the page's words", () => {
   });
   it("the list-is-full line uses the plan's real numbers", () => {
     expect(fullText(30, "Equity Portfolio")).toBe("This list is full: 30 stocks on Equity Portfolio");
+    expect(fullText(0, "Free")).toBe("Comes with Gold");   // task #660 (27 Dec 2026, B9): nothing is full when a plan keeps no list
     expect(fullText(1000, "Gold")).toBe("This list is full: 1,000 stocks on Gold");
   });
   it("never advises, never says tag, and uses curly apostrophes and true minus signs", () => {

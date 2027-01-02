@@ -5,13 +5,11 @@
 // Words: the model's own rating and verdict words are never shown; lib/prismTechnical.ts maps them to descriptive trend words (Positive, Neutral...).
 // Colour only decorates: every conclusion is also a word and a shape. Styles: styles/prism-technical.css (pzt-*).
 import { useMemo, useState } from "react";
-import { PzHead, PZ_PROP_SIGNALS } from "./Shell";
-import { NoteDot } from "../../DotNote";
-import { MINUS, nf, trueMinus } from "../../../lib/format";
+import { PzHead, PzProp, PZ_PROP_SIGNALS } from "./Shell";
 import { Icon } from "../../../lib/icons";
 import type { PrismReport } from "../../../lib/prism";
 import {
-  ALIGN_NA, FACTOR_GROUP_WORD, STAGE_WORD, TECH_NOTE, factorGroup, filterTechFactors, fmtScore, parseTechnical, ratingWord, safeText,
+  ALIGN_NA, FACTOR_GROUP_WORD, STAGE_WORD, TECH_NOTE, factorGroup, filterTechFactors, fmtScore, parseTechnical, ratingWord, safeText, techNotes,
   scalePos, scoreBand, trendAlignment, verdictView,
   type FactorGroup, type TechAssessment, type TechFactor, type TechHorizon,
 } from "../../../lib/prismTechnical";
@@ -20,7 +18,9 @@ import { TabGroup } from "../../TabGroup";
 import { TechnicalSection } from "../../../stock/PrismCardView";
 import type { PrismLatest } from "../../../stock/PrismCard";
 import { Info } from "../../Info";
-import { signalCount, signalName, signalTip, withoutRules, type Horizon } from "../../../lib/prismTips";
+import { signalCount, signalName, signalTip, type Horizon } from "../../../lib/prismTips";
+import { unlistedSignals } from "../../../lib/prismPublic";
+import { NotListed } from "./NotListed";
 
 export const TECH_ID = "pzr-technical";
 const FILTERS: (FactorGroup | "all")[] = ["all", "supporting", "adverse", "neutral", "unavailable"];
@@ -50,29 +50,15 @@ export function TechGauge({ score, label }: { score: number | null; label: strin
 }
 
 
-/** Task #726 (change 4): a price in a signal's note is a rupee amount with Indian grouping (Close 1284.70 → Close ₹1,284.70; EMA 9 / 20 / 50:
- *  a / b / c → each in ₹; the 52-week closing high / low too), and a minus sign before a number is the true minus sign (−2.6%). Readings that are not
- *  prices (MACD, RSI, ADX, ATR, percentiles, percentages) keep their plain numbers. */
-const rupee = (x: string) => { const v = Number(x); return Number.isFinite(v) ? "₹" + nf(v, (x.split(".")[1] ?? "").length) : x; };
-const NUM = String.raw`\d+(?:\.\d+)?`;
-export function signalDetail(text: string): string {
-  let out = text;
-  // "Close 1284.70" and "EMA 20 1328.15" (a moving average named with its length, then its value)
-  out = out.replace(new RegExp(String.raw`\b(Close|EMA \d+|SMA \d+) (${NUM})(?=[;,.)\s]|$)`, "g"), (_m, k: string, v: string) => `${k} ${rupee(v)}`);
-  // "EMA 9 / 20 / 50: a / b / c", "EMA 150: a", "Closing high / low over 52 weeks: a / b"
-  out = out.replace(new RegExp(String.raw`\b((?:EMA|SMA) \d+(?: \/ \d+)*|Closing high \/ low over \d+ weeks): (${NUM}(?: \/ ${NUM})*)`, "g"),
-    (_m, k: string, vs: string) => `${k}: ${vs.split(" / ").map(rupee).join(" / ")}`);
-  return trueMinus(out).replace(/(^|[\s(:=\/])-(\d)/g, "$1" + MINUS + "$2");
-}
 /** How many signals a list shows before "Show N more signals" (task #726, change 16); a list of six or fewer shows them all. */
-export const SIGNALS_SHOWN = 5;
+export const SIGNALS_SHOWN = 8;
 
 /** Task #660 part X (14-3): a signal's name in plain words by its key (the report's own label for a key not listed); 14-i1: its i, one plain line. */
 export const signalLabel = (f: Pick<TechFactor, "key" | "label">, h: Horizon) => signalName(f.key, h) ?? safeText(f.label);
 
 function SignalRow({ f, hz }: { f: TechFactor; hz: Horizon }) {
   const g = factorGroup(f) ?? "unavailable";
-  const label = signalLabel(f, hz), detail = signalDetail(withoutRules(safeText(f.detail)));
+  const label = signalLabel(f, hz), detail = safeText(f.detail);
   const word = FACTOR_GROUP_WORD[g];
   return (
     <li className={"pzt-sg " + g}>
@@ -83,13 +69,14 @@ function SignalRow({ f, hz }: { f: TechFactor; hz: Horizon }) {
   );
 }
 
-function SignalList({ title, h, hz, filter }: { title: string; h: TechHorizon; hz: Horizon; filter: FactorGroup | "all" }) {
+function SignalList({ title, h, hz, filter, report }: { title: string; h: TechHorizon; hz: Horizon; filter: FactorGroup | "all"; report: PrismReport }) {
   const rows = filterTechFactors(h.factors, filter);
   // task #726 (change 16): the first five signals, then "Show N more signals" for the rest (a new filter starts folded again)
   const [all, setAll] = useState(false);
   const [seen, setSeen] = useState(filter);
   if (seen !== filter) { setSeen(filter); setAll(false); }
   const fold = rows.length > SIGNALS_SHOWN + 1, more = rows.length - SIGNALS_SHOWN, shown = fold && !all ? rows.slice(0, SIGNALS_SHOWN) : rows;
+  const rest = unlistedSignals(h.unlisted);
   const listId = `pzt-sgl-${title.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   return (
     <section className="pzt-col" aria-label={`${title} signals`}>
@@ -97,11 +84,12 @@ function SignalList({ title, h, hz, filter }: { title: string; h: TechHorizon; h
       {rows.length ? <ul className="pzt-sgl" id={listId}>{shown.map((f) => <SignalRow key={f.key} f={f} hz={hz} />)}</ul>
         : <p className="pzt-none">{h.factors.length ? "No signal here matches the filter." : "No signals were returned for this horizon."}</p>}
       {fold && <button type="button" className="pzt-more pzr-noprint" aria-expanded={all} aria-controls={listId} onClick={() => setAll(!all)}>{all ? "Show fewer" : `Show ${more} more signals`}</button>}
+      {rest && filter === "all" && <NotListed report={report} at={{ horizon: hz === "st" ? "shortTerm" : "longTerm" }} note={rest} />}
     </section>
   );
 }
 
-function Signals({ a }: { a: TechAssessment }) {
+function Signals({ a, report }: { a: TechAssessment; report: PrismReport }) {
   const [filter, setFilter] = useState<FactorGroup | "all">("all");
   const both = useMemo(() => [...a.shortTerm.factors, ...a.longTerm.factors], [a]);
   const count = (f: FactorGroup | "all") => filterTechFactors(both, f).length;
@@ -112,7 +100,7 @@ function Signals({ a }: { a: TechAssessment }) {
           {FILTERS.map((f) => <button key={f} type="button" className={"pzr-chip" + (filter === f ? " on" : "")} aria-pressed={filter === f} onClick={() => setFilter(f)}>{FACTOR_GROUP_WORD[f]} <small>{count(f)}</small></button>)}
         </div>
       </div>
-      <div className="pzt-cols"><SignalList title="Short-term" h={a.shortTerm} hz="st" filter={filter} /><SignalList title="Long-term" h={a.longTerm} hz="lt" filter={filter} /></div>
+      <div className="pzt-cols"><SignalList title="Short-term" h={a.shortTerm} hz="st" filter={filter} report={report} /><SignalList title="Long-term" h={a.longTerm} hz="lt" filter={filter} report={report} /></div>
     </div>
   );
 }
@@ -126,8 +114,8 @@ function Observations({ a }: { a: TechAssessment }) {
   if (o.slope150Pct != null) items.push({ k: "Longer-term average price", v: `The longer-term average price has moved ${pctText(o.slope150Pct)} over recent weeks.` });
   if (o.benchmark) items.push({ k: "Compared with", v: `${o.benchmark}, the index picked by the company's size.${o.benchmarksUsed.length > 1 ? ` Over the comparison window the size group changed, so it also used ${o.benchmarksUsed.filter((n) => n !== o.benchmark).join(", ")}.` : ""}` });
   if (o.beta != null) items.push({ k: "Beta", v: `${o.beta.toFixed(2)}. How strongly the stock has moved with that index.` });
-  if (o.rsRatingST != null) items.push({ k: "Short-term relative strength", v: `${o.rsRatingST.toFixed(1)} out of 100. Its recent gain over the index, allowing for beta, against its own recent record. Higher means it has been doing better than the index.` });
-  if (o.rsRatingLT != null) items.push({ k: "Long-term relative strength", v: `${o.rsRatingLT.toFixed(1)} out of 100. The same comparison over the past year.` });
+  if (o.rsRatingST != null) items.push({ k: "Short-term relative strength", v: `${o.rsRatingST.toFixed(1)} out of 100. Higher means it has been doing better than the index lately.` });
+  if (o.rsRatingLT != null) items.push({ k: "Long-term relative strength", v: `${o.rsRatingLT.toFixed(1)} out of 100. The same over the past year.` });
   if (!items.length) return <p className="pzt-none">No market observations were returned.</p>;
   return <dl className="pzt-obs">{items.map((i) => <div key={i.k}><dt>{i.k}</dt><dd>{i.v}</dd></div>)}</dl>;
 }
@@ -185,8 +173,9 @@ export function Technical({ report, onRecalculate }: { report: PrismReport; onRe
         <TechnicalSection bare alignTip={false} a={a} report={report as unknown as PrismLatest}
           after={al ? <p className="pzt-vd2">{alignmentSentence(a)} It is separate from Prism Fundamental, the 0 to 100 score.</p> : null} />
         {!al && <p className="pzt-vd2">{ALIGN_NA}: a combined trend needs both scores.</p>}
-        {([["Short term", a.shortTerm], ["Long term", a.longTerm]] as const).filter(([, h]) => h.provisional).map(([n, h]) => (
-          <p key={n} className="pzt-vd2 pzt-prov"><Icon name="info" /><span><span className="sr-only">Provisional score: a recent listing. </span><b>{n} is provisional.</b> {h.provisionalNote ?? "The relative-strength rating needs about two years of prices, so this score uses the other signals only."}</span></p>))}
+        {(a.shortTerm.provisional && a.longTerm.provisional && a.shortTerm.provisionalNote === a.longTerm.provisionalNote ? [["The technical view", a.shortTerm] as const]   /* 25 Dec 2026: one note, said once */
+          : ([["Short term", a.shortTerm], ["Long term", a.longTerm]] as const).filter(([, h]) => h.provisional)).map(([n, h]) => (
+          <p key={n} className="pzt-vd2 pzt-prov"><Icon name="info" /><span><span className="sr-only">Provisional score: a recent listing. </span><b>{n} is provisional.</b> {h.provisionalNote ? safeText(h.provisionalNote) : "The relative-strength rating needs about two years of prices, so this score uses the other signals only."}</span></p>))}
         {([["Short term", a.shortTerm], ["Long term", a.longTerm]] as const).filter(([, h]) => h.score == null && h.status === "incomplete").map(([n, h]) => (
           h.historyNote   /* task #247: withheld only because the price history is short: say how long and when it is shown */
             ? <p key={n + "-w"} className="pzt-vd2"><b>{n}: not available yet.</b> {h.historyNote.replace(/^Not available yet: /, "")}</p>
@@ -195,17 +184,17 @@ export function Technical({ report, onRecalculate }: { report: PrismReport; onRe
       <Missing a={a} />
       <TabGroup label="Technical view" sticky views={[
         /* task #660 part X (14-3): the chip counts the signals listed below (a switched-off signal is not listed, so it is not counted) */
-        { key: "signals", label: "Every signal", chip: filterTechFactors([...a.shortTerm.factors, ...a.longTerm.factors], "all").length, content: (
+        { key: "signals", label: "Main signals", chip: filterTechFactors([...a.shortTerm.factors, ...a.longTerm.factors], "all").length, content: (
           <div className="pzt-blk">
             {/* task #726 (change 13): the proprietary note is a grey dot at the end of the line that introduces the signals */}
-            <p className="pzt-sub">Each signal either supports the trend, works against it (adverse) or is neutral. Unavailable means it could not be calculated.<NoteDot label="Notes: the signals"><p>{PZ_PROP_SIGNALS}</p></NoteDot></p>
-            <Signals a={a} /></div>) },
+            <p className="pzt-sub">Each signal either supports the trend, works against it (adverse) or is neutral. Unavailable means it could not be calculated.</p><PzProp lead="Main signals only.">{PZ_PROP_SIGNALS}</PzProp>
+            <Signals a={a} report={report} /></div>) },
         { key: "map", label: "Trend map", content: <div className="pzt-blk pzt-mapblk"><h4>Where the two trends meet</h4>{al ? <TrendMap al={al} /> : <p className="pzt-none">The trend map needs both scores.</p>}</div> },
         { key: "market", label: "What the market shows", content: (
           <div className="pzt-blk"><Observations a={a} />
-            {a.notes.length > 0 && <ul className="pzt-notes" aria-label="Notes">{a.notes.map((n, i) => <li key={i}>{safeText(n)}</li>)}</ul>}</div>) },
+            {techNotes(a.notes).length > 0 && <ul className="pzt-notes" aria-label="Notes">{techNotes(a.notes).map((n) => <li key={n}>{safeText(n)}</li>)}</ul>}</div>) },
       ]} />
-      <p className="pzr-small pzt-line">{TECH_NOTE} It is not an investment recommendation.</p>
+      <p className="pzr-small pzt-line">{TECH_NOTE}</p>
     </section>
   );
 }

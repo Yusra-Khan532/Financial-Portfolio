@@ -1,0 +1,160 @@
+{
+  "about": "What a FinLit Prism report shows its readers. Identical in backend/finlit/prism_listed.json and frontend/src/lib/prismListed.json (tests/test_prism_listed.py compares them). Whatever the calculation sends that is not named here is counted but not shown; never write such a name in this file.",
+  "factors": {
+    "fundamental": [
+      "SALES_GROWTH",
+      "PROFIT_GROWTH",
+      "SALES_CAGR",
+      "PROFIT_CAGR",
+      "MARGIN_CHANGE",
+      "LOAN_GROWTH",
+      "NETWORTH_GROWTH"
+    ],
+    "valuation": [
+      "PE_VS_INDUSTRY",
+      "PE_VS_HISTORY",
+      "PB_VS_INDUSTRY",
+      "PB_VS_HISTORY",
+      "EV_EBITDA_VS_INDUSTRY",
+      "ROE"
+    ],
+    "quality": [
+      "DEBT_TO_EQUITY",
+      "INTEREST_COVER",
+      "ROE",
+      "GROSS_NPA",
+      "NET_NPA",
+      "CAPITAL_ADEQUACY",
+      "SOLVENCY",
+      "FINANCIAL_LEVERAGE"
+    ],
+    "risk": [
+      "BIGGEST_FALL",
+      "TRADING_VALUE",
+      "PLEDGE"
+    ]
+  },
+  "signals": {
+    "shortTerm": [
+      "ema_stack",
+      "price_ema20",
+      "extension",
+      "macd",
+      "rsi",
+      "obv",
+      "rs_rating",
+      "gap"
+    ],
+    "longTerm": [
+      "stage",
+      "price_ema200",
+      "ema50_200",
+      "structure",
+      "weekly_macd",
+      "weekly_rsi",
+      "obv_trend",
+      "rs_rating"
+    ]
+  },
+  "figures": [
+    "price",
+    "eps_ttm",
+    "pe",
+    "pb",
+    "ev_ebitda",
+    "own_5y_median_pe",
+    "own_5y_median_pb",
+    "industry_median_pe",
+    "industry_median_pb",
+    "industry_median_ev_ebitda",
+    "market_cap",
+    "ev",
+    "total_debt",
+    "cash",
+    "net_worth",
+    "shares",
+    "profit_before_tax",
+    "interest_cost",
+    "annual_net_worth",
+    "annual_total_assets",
+    "biggest_fall_pct",
+    "trading_value_cr",
+    "promoter_pledged_pct",
+    "total_assets",
+    "financial_leverage"
+  ],
+  "plain": {
+    "ema_stack": {
+      "supporting": "The shorter averages are above the longer ones.",
+      "adverse": "The shorter averages are below the longer ones.",
+      "neutral": "The averages are not in a clear order."
+    },
+    "price_ema20": {
+      "supporting": "The price is above its short-term average, and that average is rising.",
+      "adverse": "The price is below its short-term average, and that average is not rising.",
+      "neutral": "The price and its short-term average point in different directions."
+    },
+    "macd": {
+      "supporting": "Daily momentum is rising.",
+      "adverse": "Daily momentum is falling.",
+      "neutral": "Daily momentum is mixed."
+    },
+    "rsi": {
+      "supporting": "The recent balance of gains and losses fits an upward trend.",
+      "adverse": "The recent balance of gains and losses fits a downward trend.",
+      "neutral": "The recent balance of gains and losses gives no clear direction."
+    },
+    "obv": {
+      "supporting": "Trading has been heavier on rising days lately.",
+      "adverse": "Trading has been heavier on falling days lately.",
+      "neutral": "Trading has been even on rising and falling days."
+    },
+    "extension": {
+      "supporting": "The price is not stretched above its short-term average.",
+      "adverse": "The price has run far above its short-term average.",
+      "neutral": "The price is somewhat above its short-term average."
+    },
+    "gap": {
+      "supporting": "The latest session opened well above the previous close and kept rising.",
+      "adverse": "The latest session opened with a gap and closed weak.",
+      "neutral": "No clear signal from the latest open."
+    },
+    "ema50_200": {
+      "supporting": "The medium-term average is above the long-term one.",
+      "adverse": "The medium-term average is below the long-term one.",
+      "neutral": "The two averages are level."
+    },
+    "structure": {
+      "supporting": "The price is near its 52-week high and well above its low.",
+      "adverse": "The price is far below its 52-week high.",
+      "neutral": "The price is neither near its 52-week high nor far below it."
+    },
+    "weekly_macd": {
+      "supporting": "Weekly momentum is rising.",
+      "adverse": "Weekly momentum is falling.",
+      "neutral": "Weekly momentum is mixed."
+    },
+    "weekly_rsi": {
+      "supporting": "The weekly balance of gains and losses fits an upward trend.",
+      "adverse": "The weekly balance of gains and losses fits a downward trend.",
+      "neutral": "The weekly balance of gains and losses gives no clear direction."
+    },
+    "obv_trend": {
+      "supporting": "Over several months, trading has been heavier on rising days.",
+      "adverse": "Over several months, trading has been heavier on falling days.",
+      "neutral": "Over several months, trading has been even on rising and falling days."
+    }
+  },
+  "relativeStrength": {
+    "shortTerm": {
+      "supporting": "Against its index, it has been stronger than usual lately.",
+      "adverse": "Against its index, it has been weaker than usual lately.",
+      "neutral": "Against its index, it has been about as usual lately."
+    },
+    "longTerm": {
+      "supporting": "Against its index, it has been stronger than usual over the past year.",
+      "adverse": "Against its index, it has been weaker than usual over the past year.",
+      "neutral": "Against its index, it has been about as usual over the past year."
+    }
+  }
+}

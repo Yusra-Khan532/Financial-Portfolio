@@ -72,6 +72,8 @@ export type InsightSpec = {
   money: (v: number) => string;
   /** "reached X in FY26, up from Y in FY22" style (compares with the first period drawn) instead of the year-on-year form. */
   since?: boolean;
+  /** The values are percentages (ROE and ROCE): a change between two years is in points, never a percentage of a percentage. */
+  points?: boolean;
 };
 
 const lower = (s: string) => (/^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
@@ -80,7 +82,7 @@ const lab = (labels: string[], i: number) => shortPeriod(labels[i] ?? "");
 function flowLine(s: InsightSpec): Line {
   const v = s.series[0]?.values ?? [], ratio = s.kind === "ratio", c = yoyChange(v, s.mode, ratio);
   if (c.how === "none") return { text: NEUTRAL, tone: "none" };
-  const { name } = s, at = lab(s.labels, c.i), was = lab(s.labels, c.r);
+  const { name } = s, is = /^Dividends paid$/.test(s.name) ? "are" : "is", at = lab(s.labels, c.i), was = lab(s.labels, c.r);
   if (ratio && c.how === "points") {
     const word = c.tone === "flat" ? `is unchanged YoY, at ${nf(c.cur, 1)}%` : `is ${nf(c.cur, 1)}%, ${c.tone === "up" ? "up" : "down"} ${nf(Math.abs(c.amount), 1)} points YoY`;
     return { text: `${name} ${word}.`, tone: c.tone };
@@ -92,9 +94,9 @@ function flowLine(s: InsightSpec): Line {
     const f = v.findIndex(ok);
     if (f >= 0 && f < c.i) { const first = v[f] as number, cur = c.cur; return { text: `${name} reached ${s.money(cur)} in ${at}, ${cur > first ? "up from" : cur < first ? "down from" : "level with"} ${s.money(first)} in ${lab(s.labels, f)}.`, tone: cur > first ? "up" : cur < first ? "down" : "flat" }; }
   }
-  if (c.tone === "flat") return { text: `${name} is little changed YoY, at ${s.money(c.cur)}.`, tone: "flat" };
+  if (c.tone === "flat") return { text: `${name} ${is} little changed YoY, at ${s.money(c.cur)}.`, tone: "flat" };
   const up = c.tone === "up", st = steps(v, up ? "up" : "down");
-  return { text: `${name} is ${up ? "up" : "down"} ${nf(Math.abs(c.amount), 1)}% YoY${st ? `, ${up ? "rising" : "falling"} in ${st.k} of the last ${st.m} periods` : ""}.`, tone: c.tone };
+  return { text: `${name} ${is} ${up ? "up" : "down"} ${nf(Math.abs(c.amount), 1)}% YoY${st ? `, ${up ? "rising" : "falling"} in ${st.k} of the last ${st.m} periods` : ""}.`, tone: c.tone };
 }
 
 function pairLine(s: InsightSpec, ratio: boolean): Line {
@@ -126,6 +128,6 @@ function mixLine(s: InsightSpec): Line {
 export function insightLine(s: InsightSpec): Line {
   if (!s.series.length) return { text: NEUTRAL, tone: "none" };
   if (s.kind === "mix") return mixLine(s);
-  if (s.kind === "pair") return pairLine(s, false);
-  return s.series.length > 1 ? pairLine(s, s.kind === "ratio") : flowLine(s);
+  if (s.kind === "pair") return pairLine(s, !!s.points || false);
+  return s.series.length > 1 ? pairLine(s, !!s.points || s.kind === "ratio") : flowLine(s);
 }

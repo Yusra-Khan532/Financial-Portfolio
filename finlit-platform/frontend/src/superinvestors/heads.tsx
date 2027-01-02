@@ -19,7 +19,7 @@ export const SI_TIPS = {
   stake: g("stake", "Stake then → now", "The investor's holding as a % of the company in the earlier and the latest quarterly filing, with the change in points under it."),
   value: g("value", "Value of the change", "The rupee value of the change in the stake, at today's price."),
   combined: g("combined", "Combined stake", "Total % held by all tracked investors together."),
-  prism: g("prism", "FinLit Prism", `${fundSubtitle(4)} ${PRISM_NOTE}`),
+  prism: g("prism", "Prism Fundamental", `${fundSubtitle(4)} ${PRISM_NOTE}`),
   technical: g("technical", "Technical", `${TECH_SUBTITLE} ${TECH_NOTE}`),
   peers: g("peers", "Peers", `${PEERS_I} Leader, In line or Laggard. It describes the past, not the future.`),
   ret: g("ret", "1-year move", "The share price's change over the last 12 months."),

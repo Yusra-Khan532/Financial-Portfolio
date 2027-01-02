@@ -31,7 +31,7 @@ import { RetryButton, Waiting } from "../components/LoadState";   // task #660 (
 import { AccountsButton, DeskOnly, type AccountQty } from "./pack/Round388";
 import { afterDot } from "../lib/dots";
 
-const SHORT_LABEL: Record<string, string> = { fundamental: "G&P", valuation: "Val.", quality: "Qual.", risk: "Risk", growth: "Growth", profitability: "Profit.", balance: "Balance", technical: "Tech." };
+const SHORT_LABEL: Record<string, string> = { fundamental: "G&P", valuation: "Val.", quality: "Qual.", risk: "Safety", growth: "Growth", profitability: "Profit.", balance: "Balance", technical: "Tech." };
 /** Task #183 / #283: the words of the band filter: FinLit Prism's, on a plan with Prism; none on a plan without it (no company score is shown). */
 export const BAND_FILTERS: Record<Model, string[]> = { prism: ["Strong", "Healthy", "Average", "Weak"], finlit: [] };
 export type Level = "macro" | "sector" | "industry";
@@ -91,7 +91,7 @@ const SIZE_ORDER: Record<string, number> = { Large: 0, Mid: 1, Small: 2, Micro: 
 export const TECH_VIEW_TIP = "Kept out of the score: the short-term (weeks) and long-term (months) trend, each from −100 to +100 with its word.";
 export const restTip = (window: string) => `How closely this share moves with your other shares (0 = not at all, 1 = exactly), from ${window}.`;
 export const REST_HOW = "Below 0.2 barely, 0.2 to 0.4 loosely, 0.4 to 0.6 partly, 0.6 and up closely. The same figure as Each share against the rest in Diversification.";
-const PRISM_READ = "Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Risk part means it is safer.";
+const PRISM_READ = "Higher is better on the score and all four parts: a strong Valuation part means the share is cheaper against similar companies; a strong Safety index means it is safer.";
 
 export function SharesTable(p: Props) {
   const { lines, meta, page, colors, model, tab, period } = p;
@@ -289,7 +289,7 @@ export function SharesTable(p: Props) {
   const nParts = cols.filter((c) => c.id.startsWith("p_") || (c.id.startsWith("f_") && c.id !== "f_technical")).length, nTech = cols.filter((c) => c.id.startsWith("t_") || c.id === "f_technical").length;
   const band1 = ov && (<tr className="eq-band" aria-hidden="true">{p.lots ? <><th colSpan={nameCols} /><GroupBand /></> : <th colSpan={lead + cols.filter((c) => c.id === "price" || c.id === "change").length} />}
     {/* task #388 (developer file 38, T4/F4): the Prism group heading carries the same 3px line as its columns (eq-divp), so the line no longer breaks */}
-    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>{foldable && !nParts ? "FinLit Prism" : "FinLit Prism · Fundamental score"}<Info about="FinLit Prism" text="FinLit Prism is the fundamental score, 0 to 100, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and risk. The trends are not part of it." how={PRISM_READ} /></th>
+    {model === "prism" && <><th colSpan={1 + nParts} scope="colgroup" className={"c cg-s eq-gpr" + (p.editSell ? " eq-divp" : "")}>Prism Fundamental<Info about="Prism Fundamental" text="Prism Fundamental is FinLit's 0 to 100 score, from four parts read from the company's own figures: G&P (growth and profitability), valuation, quality and safety index. The trends are not part of it." how={PRISM_READ} /></th>
       <th colSpan={nTech} scope="colgroup" className="eq-div2 cg-s eq-gtv">Technical view<Info about="Technical view" text={TECH_VIEW_TIP} how={bandLegend()} /></th></>}
     {/* #660 03-2: the Actions column is only drawn without editSell, so it only counts then */}
     <th colSpan={(p.peerOf ? 1 : 0) + 1 + (p.editSell ? 0 : 1)} className="eq-div2 cg-s">Against peers</th></tr>);
@@ -333,7 +333,7 @@ export function SharesTable(p: Props) {
   return (
     <section className={"pfx-card pfx-wide" + (full ? " eqs-full" : "")} id="pf-shares" aria-labelledby="pfx-sh" {...(full ? { role: "dialog", "aria-modal": true } : {})} onScroll={full ? () => window.dispatchEvent(new Event("scroll")) : undefined}>
       {full && <button type="button" className="eqs-fullx" onClick={() => setFull(false)}>Close <span aria-hidden="true">×</span></button>}
-      <div className="pfx-h pfx-h-shares"><div><h2 id="pfx-sh">Your shares{p.editSell && <Info about="Your shares" text="Every share in the portfolio you picked: what you paid, what it is worth now, its FinLit Prism and both trends." how="Click a column heading to sort; the filters and Columns menu sit in the row above the table." />}</h2>{p.peerOf && <p className="sp-sub">{p.editSell ? <>{countOf(lines.length, "share")} · Up to {p.limit.toLocaleString("en-IN")} on your plan<DeskOnly> · Click a column heading to sort</DeskOnly></> : <>{plural(lines.length, "share")} · Limit {p.limit}. Click a heading to sort.</>}</p>}</div>
+      <div className="pfx-h pfx-h-shares"><div><h2 id="pfx-sh">Your shares{p.editSell && <Info about="Your shares" text="Every share in the portfolio you picked: what you paid, what it is worth now, its Prism Fundamental and both trends." how="Click a column heading to sort; the filters and Columns menu sit in the row above the table." />}</h2>{p.peerOf && <p className="sp-sub">{p.editSell ? <>{countOf(lines.length, "share")} · Up to {p.limit.toLocaleString("en-IN")} on your plan<DeskOnly> · Click a column heading to sort</DeskOnly></> : <>{plural(lines.length, "share")} · Limit {p.limit}. Click a heading to sort.</>}</p>}</div>
         <div className="pfx-tabs" role="tablist" aria-label="Portfolio views">{TABS.map((t, i) => (
           <button key={t.id} type="button" role="tab" id={`pf-tab-${t.id}`} aria-selected={tab === t.id} aria-controls="pf-panel" tabIndex={tab === t.id ? 0 : -1} className={"pfx-pillbtn" + (tab === t.id ? " on" : "")} onClick={() => p.onTab(t.id)}
             onKeyDown={(e) => { const to = nextTab(TABS[i].id, e.key); if (to) { e.preventDefault(); p.onTab(to); document.getElementById(`pf-tab-${to}`)?.focus(); } }}>{t.label}</button>))}</div></div>

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // The Glossary as the pack draws it (board 02): breadcrumb, header with three links, search (Ctrl K), four tiles, three views, topics on the left,
-// letters, the letter's rows that open, Other letters, the page's questions and the note under them.
+// letters, the letter's rows that open, the page's questions and the note under them.
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { readFileSync } from "node:fs";
@@ -26,7 +26,7 @@ describe("Glossary, as the pack draws it", () => {
     expect(screen.getByPlaceholderText('Search 1,287 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
-    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,287from A to Z", "Topics20pick one on the left", "New this update846including the team's 1,000-term glossary", "Rewritten this update55renamed or rewritten"]);
+    expect([tile("Terms"), tile("Topics"), tile("Added or changed"), tile("FinLit words")]).toEqual(["Terms1,287from A to Z", "Topics20pick one from the list", "Added or changed901in this update", "FinLit words35behind the scores and labels"]);
     expect(screen.getByText("For education only; not investment, tax or legal advice.")).toBeTruthy();
     expect(screen.getByText("Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.")).toBeTruthy();
     expect(screen.getByRole("region", { name: "Questions about this page" })).toBeTruthy();
@@ -51,10 +51,10 @@ describe("Glossary, as the pack draws it", () => {
     expect(atr.getAttribute("aria-expanded")).toBe("false"); expect(within(atr).getByText("Updated")).toBeTruthy();
     fireEvent.click(atr);
     expect(atr.getAttribute("aria-expanded")).toBe("true");
-    expect(screen.getByText(/How much it counts stays inside the model\./)).toBeTruthy();
-    const other = screen.getByText("Other letters").parentElement as HTMLElement;
-    expect(within(other).getByRole("button", { name: "B 71" })).toBeTruthy();
-    fireEvent.click(within(other).getByRole("button", { name: "S 122" }));
+    expect(screen.getByText(/It is in rupees, not percent\./)).toBeTruthy();
+    expect(screen.queryByText("Other letters")).toBeNull();   // task #660 (27 Dec 2026, A6): one letter bar, at the top
+    const bar = document.querySelector(".gp-letters") as HTMLElement;
+    fireEvent.click(within(bar).getByRole("button", { name: /^S\b/ }));
     expect(screen.getByText("122 terms · Select a term to open it")).toBeTruthy();
   });
   it("lists the topics with their counts, and a topic narrows the letters", () => {

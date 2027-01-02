@@ -91,7 +91,7 @@ export function FilterRow({ rows, f, set, plan, lead, sections, sort }: { rows: 
   }, []);
   useEffect(() => { document.documentElement.classList.toggle("mi7-rowup", stuck && !past); return () => document.documentElement.classList.remove("mi7-rowup"); }, [stuck, past]);   // the view bar comes back once the row has stepped away   // the view bar slides up while the row is up
   const shown = filterCompanies(rows, f).length, n = countFilters(f);
-  const modelWord = "FinLit Prism";
+  const modelWord = "Prism Fundamental";
   const find = <input className="mi7-find" type="search" placeholder="Find a company" aria-label="Find a company you own" value={f.q} onChange={(e) => set({ ...f, q: e.target.value })} />;
   return (<>
     <div ref={sentinel} className="mi7-sent" aria-hidden="true" />

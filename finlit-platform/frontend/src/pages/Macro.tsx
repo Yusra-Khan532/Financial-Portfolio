@@ -1,6 +1,7 @@
 // India macro insights (free): the official numbers that move Indian markets (inflation, growth, jobs, interest rates, reserves, the rupee, credit)
 // from MoSPI and the RBI, with the history behind each, a read of where inflation stands against the RBI's mandate, a heat-map of what is getting
 // dearer, and a chart you build yourself. Everything is reproduced or derived as the notes on the page say; nothing is estimated or forecast.
+import { macroFigures } from "../lib/headFigures";
 import { MacroSectorImpact } from "../components/MacroSectorImpact";
 import "../styles/headerscore.css";
 import { PageHeader } from "../components/PageHeader";
@@ -123,10 +124,14 @@ function Chart({ lines, series, months, normalize = false, height = 300 }: { lin
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} role="img" tabIndex={0} aria-label={`Chart of ${lines.map((l) => series[l.key]?.label).join(" and ")}. Use the left and right arrow keys to read values.`}
         onPointerMove={move} onPointerLeave={() => setHover(null)} onKeyDown={key}>
         {ticks.map((v) => <g key={v} className="mc-grid"><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} className={v === 0 ? "zero" : ""} /><text x={L - 8} y={Y(v) + 4} textAnchor="end">{normalize ? v : (v < 0 ? MINUS : "") + nf(v, Math.abs(v) >= 100 ? 0 : v % 1 ? 1 : 0)}</text></g>)}
-        {refs.map(([v, lab]) => <g key={v} className="mc-ref"><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /><text x={L + 6} y={Y(v) - 4}>{lab}</text></g>)}
+        {refs.map(([v]) => <g key={v} className="mc-ref"><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} /></g>)}
         {xt.map((y) => <text key={y} className="mc-xt" x={X(`${y}-01-01`)} y={H - 8} textAnchor="middle">{y}</text>)}
-        {first?.breaks.filter((b) => t(b.d) > t0 && t(b.d) < t1).map((b) => <g key={b.d} className="mc-brk"><line x1={X(b.d)} x2={X(b.d)} y1={T} y2={H - B} /><text x={X(b.d) + (X(b.d) > W * 0.6 ? -5 : 5)} y={T + 10} textAnchor={X(b.d) > W * 0.6 ? "end" : "start"}>{b.label}</text></g>)}
+        {first?.breaks.filter((b) => t(b.d) > t0 && t(b.d) < t1).map((b) => <g key={b.d} className="mc-brk"><line x1={X(b.d)} x2={X(b.d)} y1={T} y2={H - B} /></g>)}
         {lines.map((l, i) => <path key={l.key} d={path(i, l.step)} fill="none" stroke={l.color} strokeWidth={i === 0 ? 2.4 : 2} strokeDasharray={l.dashed ? "6 4" : undefined} strokeLinejoin="round" className="mc-line" />)}
+        {/* task #660 (M5): the words of the guide lines are drawn after the data and with an edge in the card's colour, so a line never runs through them;
+            where the chart is too low for all three, only the target keeps its words (its two dashed neighbours are the 2 to 6% band the note names) */}
+        {refs.filter(([v]) => v === 4 || Math.abs(Y(v) - Y(4)) >= 15).map(([v, lab]) => <g key={"t" + v} className="mc-ref"><text x={L + 6} y={Y(v) - 4}>{lab}</text></g>)}
+        {first?.breaks.filter((b) => t(b.d) > t0 && t(b.d) < t1).map((b) => <g key={"t" + b.d} className="mc-brk"><text x={X(b.d) + (X(b.d) > W * 0.6 ? -5 : 5)} y={T + 10} textAnchor={X(b.d) > W * 0.6 ? "end" : "start"}>{b.label}</text></g>)}
         {anchor && <g className="mc-hv"><line x1={X(anchor)} x2={X(anchor)} y1={T} y2={H - B} />{pick!.map(({ l, i, p }) => <circle key={l.key} cx={X(p[0])} cy={Y(val(i, p[1]))} r="4.5" fill={l.color} />)}</g>}
       </svg>
       {pick && pick.length > 0 && anchor && (
@@ -313,7 +318,7 @@ export function MacroPage() {
     <div className="mc-page">
       <PageHeader wrap plan="free" title="India macro insights" art="macro" links={["/fii-dii", "/ipo"]}
         description="Inflation, growth, jobs, RBI rates, reserves and the rupee, from MoSPI and the RBI, with history."
-        stats={[{ icon: "activity", value: m ? m.cards.length : null, label: "Indicators" }]}
+        figures={macroFigures(q)}
         meta={m ? <span className="mc-asof">Latest CPI: {m.cards.find((c) => c.key === "cpi")?.period} · Reserves: week ended {m.reserves ? dateIN(m.reserves.reservesAsOf) : "n/a"} · Repo rate as on {m.rates ? dateIN(m.rates.seenOn) : "n/a"}</span> : undefined} />
       <div className="wrap mc-wrap">
         {q.isLoading && <div className="mc-skel" aria-busy="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>}

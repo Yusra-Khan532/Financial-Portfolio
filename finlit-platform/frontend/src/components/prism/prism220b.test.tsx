@@ -59,9 +59,9 @@ describe("shared parts (README 1.1, 1.2, 1.4, 1.5, 1.6)", () => {
   it("proprietary note in 01 with the exact text; the disclaimer ends with the proprietary sentence", () => {
     render(<PzProp lead="These are some of the parameters FinLit Prism is based on.">The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.</PzProp>);
     expect(screen.getByRole("note").textContent).toBe("These are some of the parameters FinLit Prism is based on. The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.");
-    // task #726 (change 13): in 01 the same words sit behind a grey dot after the title (they were a boxed line)
-    expect(src("components/prism/pzr/Factors.tsx")).toContain('<NoteDot label="Notes: the parameters"><p>{PZ_PROP_FACTORS}</p></NoteDot>');
-    expect(PZ_PROP_FACTORS).toBe("These are some of the parameters FinLit Prism is based on. The full set of parameters, how each is read, their weights and how the model combines them are proprietary to FinLit Ventures.");
+    // 25 Dec 2026 (founder: "we have to write that we have taken more parameter into account but not showing all"): in 01 the note stands in the open
+    expect(src("components/prism/pzr/Factors.tsx")).toContain("<PzProp lead={PZ_PROP_LEAD}>{PZ_PROP_FACTORS}</PzProp>");
+    expect(PZ_PROP_FACTORS).toMatch(/more parameters/); expect(PZ_PROP_FACTORS).toMatch(/are FinLit Ventures' own work and are not published\.$/);
     expect(PRISM_DISCLAIMER.endsWith("The FinLit Prism model, its parameters and how it combines them are proprietary to FinLit Ventures.")).toBe(true);
   });
   it("an i near the right edge opens to the left (within 340 px)", () => {
@@ -85,11 +85,11 @@ describe("top of the page (README 2.1, 2.2)", () => {
   });
   // task #726 (change 12): the score card is laid out like the company report's Prism card (styles/prism726.css): layout B from 1,000 px as on the
   // company report (styles/report216.css), and from 1,100 px its tightened card; the Prism page's own 220 px ring column and narrow-box rules are gone
-  it("layout B from 1,000 px, the company report's card from 1,100 px", () => {
+  it("layout B and the company report's card from 1,000 px (25 Dec 2026: one step, was 1,100 px for the card)", () => {
     expect(src("styles/prism220.css")).not.toMatch(/pfund/);
     const css = src("styles/prism726.css");
     expect(css).toMatch(/@media \(min-width: 1000px\) \{\s*:root:root \.pzr-rep > \.pzr-cardtop \.pcx-body \{ display: grid; grid-template-columns: minmax\(0, 1\.65fr\) minmax\(300px, 1fr\);/);
-    expect(css).toMatch(/@media \(min-width: 1100px\) \{\s*:root:root \.pzr-rep > \.pzr-cardtop \.pcx-body \{ grid-template-columns: minmax\(0, 1\.32fr\) minmax\(0, 1fr\);/);
+    expect(css).toMatch(/@media \(min-width: 1000px\) \{\s*:root:root \.pzr-rep > \.pzr-cardtop \.pcx-body \{ grid-template-columns: minmax\(0, 1\.32fr\) minmax\(0, 1fr\);/);
   });
   it("\"review notes below\" links to 05 Notes", () => {
     expect(src("components/prism/ReportView.tsx")).toContain('<a className="pzc-link" href="#notes">review notes below</a>');

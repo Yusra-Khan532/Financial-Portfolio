@@ -23,7 +23,7 @@ export const METHOD_GROUPS: MethodGroup[] = [
     { to: "/leadership-label", name: "Leader, In line, Laggard", line: "How a share price is placed against its peer group over the last 12 months and its sector index, refreshed weekly after Friday's close." },
   ] },
   { title: "Sectors", items: [
-    { to: "/learn/sector-signals", name: "How to use Sector Pulse", line: "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Washout onwards." },
+    { to: "/learn/sector-signals", name: "How to use Sector Pulse", line: "What each Sector Pulse reading means for an NSE industry with enough actively traded stocks, from Below trend onwards." },
     { to: "/learn/sector-rotation", name: "How to use Sector Rotation", line: "How every NSE industry is compared with the average group, all industries and sector groups counted equally." },
   ] },
   { title: "Global Desk", items: [
@@ -43,4 +43,4 @@ export const METHOD_GROUPS: MethodGroup[] = [
 ];
 
 // The method behind FinLit Prism is not published (content/pageFaqs.ts, Prism's questions: "The weights, the industry ranges and the rules stay on our side").
-export const PRISM_NOTE = "FinLit Prism, the company score, is not explained here: its report shows every input it used and every result it reached, while its weights, industry ranges and rules are not published.";
+export const PRISM_NOTE = "FinLit Prism, the company score, is not explained here: its report lists the main factors with their figures; the score counts more parameters than are shown, and the full list, its weights, industry ranges and rules are not published.";

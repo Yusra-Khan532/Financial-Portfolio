@@ -57,7 +57,7 @@ describe("Diversification and Risk analytics", () => {
     expect(l.more).toBe("In the market's worst weeks it fell a little more than the index. Three shares, APOLLO, MARINE and AEROFLEX, carry 40% of the ups and downs, though they are only 21% of the list.");
     const c = riskCards([sh("APOLLO", { risk: 32, prism: 44 }), sh("KINGFA", { size: "Small", chg: -12.6, risk: 80 }), sh("MARINE", { size: "Small", chg: -11, risk: 50 }), sh("AEROFLEX", { size: "Small", chg: -10.6, risk: 63 }),
       sh("GLENMARK", { risk: 93 }), sh("RELIANCE", { risk: 86 }), sh("TECHM", { risk: 83 }), sh("TIPSMUSIC", { risk: 83 })], { APOLLO: 14.8 }, { APOLLO: 7.1 }, "Friday");
-    expect(c[0]).toEqual({ kind: "warning", title: "APOLLO is the riskiest share", text: "Prism Risk 32 and a weak business score (44). It is 7% of the list but 15% of the ups and downs." });
+    expect(c[0]).toEqual({ kind: "warning", title: "APOLLO is the riskiest share", text: "Safety index 32 and a weak business score (44). It is 7% of the list but 15% of the ups and downs." });
     expect(c[1].title).toBe("Three smaller-company falls on Friday");
     expect(c[2].title).toBe("Five shares steady the list");
     expect(standsOut(sh("MARINE", { m1: -17.5, chg: -11.0, below52: 19.8 }), true, "Friday")).toBe("Big price swings · Fell 18% last month · −11.0% on Friday");

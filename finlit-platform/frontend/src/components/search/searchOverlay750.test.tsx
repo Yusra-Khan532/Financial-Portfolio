@@ -144,6 +144,13 @@ describe("task #750: the search panel", () => {
     expect(screen.getByTestId("where").textContent).toBe("/xirr-calculator");
   });
 
+  it("task #660 (27 Dec 2026, M): \"sip calculator\" opens with the calculator, so nothing says that funds come first", async () => {
+    const { container } = open();
+    await typeQ(container, "sip calculator");
+    expect(container.querySelector(".gsp-row.act .nm")!.textContent).toBe("SIP calculator");
+    expect(container.querySelector(".gsp-intent")).toBeNull();
+  });
+
   it("keys: arrows move and wrap, Tab moves to the next type, Esc clears and then closes", async () => {
     onClose.mockClear();
     const { container } = open();
@@ -246,7 +253,7 @@ describe("the star asks the member's plan first (task #702)", () => {
 
   it("a Mutual Fund + ETF member hears which plans have watchlists: nothing is added, and the panel makes way", async () => {
     const ui = as("mfetf"), c = await star();
-    expect(ui.upgrade).toHaveBeenCalledWith("equity", "Watchlists are part of the Equity Portfolio, Combined, Gold and Platinum plans.");
+    expect(ui.upgrade).toHaveBeenCalledWith("equity", "Watchlists are part of the Gold and Platinum plans.");
     expect(watch.total()).toBe(0);
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(c.querySelector(".gsp-toast")!.textContent).toBe("");

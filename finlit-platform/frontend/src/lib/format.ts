@@ -92,7 +92,7 @@ export const datesInText = (text: string): string => text.replace(/(^|[^\w-])((?
 /** A text cell for a spreadsheet: one that starts like a formula (= + - @) is stored as plain text so Excel never runs it. Real numbers pass through. */
 export const csvText = (s: string) => (/^[=+\-@\t\r]/.test(s) && Number.isNaN(Number(s)) ? "'" + s : s);
 
-export const num = (n: number | null | undefined, d = 2) => (n == null ? "—" : (n < 0 ? MINUS : "") + nf(n, d));
+export const num = (n: number | null | undefined, d = 2) => (n == null ? "—" : (n < 0 && Math.round(Math.abs(n) * 10 ** d) > 0 ? MINUS : "") + nf(n, d));
 
 /** Task #542 (line 150): the direction of a value as it will be shown at `d` decimals: 1 up, -1 down, 0 when it rounds to zero, so a change that
  *  shows as 0.0% carries no sign ("0.0%", never "+0.0%"). */
@@ -104,13 +104,16 @@ export const signed = (n: number | null | undefined, d = 2, unit = "%") =>
 export const cr = (n: number | null | undefined) =>
   n == null ? "—" : Math.abs(n) >= 100000 ? (n < 0 ? MINUS : "") + nf(n / 100000, 2) + " L" : num(n, 0);
 
+/** 25 Dec 2026: the same amount in rupees with the minus sign before the rupee sign ("−₹2,392", never "₹−2,392"). */
+export const rs = (n: number | null | undefined) => (n == null ? "—" : (n < 0 ? MINUS : "") + "₹" + cr(Math.abs(n)));
+
 export const pct = (n: number | null | undefined, d = 2) => (n == null ? "—" : num(n, d) + "%");
 
 export function fmtUnit(v: number | null | undefined, unit?: string | null): string {
   if (v == null) return "—";
   if (unit === "%") return num(v) + "%";
   if (unit === "x") return num(v) + "×";
-  if (unit === "Cr") return "₹" + cr(v) + " Cr";
+  if (unit === "Cr") return rs(v) + " Cr";
   if (unit === "days") return num(v, 0) + " days";
   return num(v);
 }

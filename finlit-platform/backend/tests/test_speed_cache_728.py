@@ -395,7 +395,7 @@ def _calendar_days_before(decls, entries, lo, hi, today, symbols=None):
         big = sorted(rows, key=lambda r: (-(r["marketCap"] if r["marketCap"] is not None else -1.0), r["symbol"]))[:3]
         fut = day > today
         declared = 0 if fut else sum(1 for r in rows if r["status"] == "declared")
-        out.append({"date": iso, "n": len(rows), "names": [R.day_label(r) for r in big], "due": fut, "quarter": qk,
+        out.append({"date": iso, "n": len(rows), "names": [R.day_label(r) for r in big], "companies": [r.get("name") or R.day_label(r) for r in big], "due": fut, "quarter": qk,
                     "declared": declared, "awaiting": 0 if fut else len(rows) - declared, "dueN": len(rows) if fut else 0})
     return out
 

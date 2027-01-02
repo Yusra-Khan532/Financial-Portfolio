@@ -9,10 +9,10 @@ import { LABEL_WORD, PRISM_LABELS, PRISM_PARTS, type PrismRangeKey } from "../..
 import { Chev, RangeRow } from "./FilterGroup";
 import type { Screener } from "./useScreener";
 
-export const PRISM_TITLE_PLAIN = "FinLit Prism Score";
-export const PRISM_TITLE = <>FinLit <span className="pzf-mint">Prism Score</span></>;
+export const PRISM_TITLE_PLAIN = "Prism Fundamental";
+export const PRISM_TITLE = <>Prism <span className="pzf-mint">Fundamental</span></>;
 export const PRISM_SUB = "Filter stocks using our fundamental and technical scoring model.";
-export const TOTAL_FUND = "Total Fundamental Score";
+export const TOTAL_FUND = "Prism Fundamental";
 export const FUND_TITLE = "Fundamental Score";
 export const TECH_TITLE = "Technical Score";
 /** Prism's own five bands as chips (task #64, 14 Nov N-32: never the IQ's Watch or Mixed on a Prism part), names only (N-31: no cut-off on the page). */
@@ -51,12 +51,12 @@ export function PrismScoreRows({ s }: { s: Screener }) {
   return (<div className="pzf">
     <Sub title={FUND_TITLE} icon="bars" active={fundActive}>
       <p className="fgx-hint">Pick the ratings you want, then set the lowest and highest value (0 to 100) for any of the four parts or their total.</p>
-      <div className="fgx-chips pzf-chips" role="group" aria-label="FinLit Prism">
+      <div className="fgx-chips pzf-chips" role="group" aria-label="Prism Fundamental">
         {PRISM_LABELS.map((l) => <button key={l} type="button" className={"fgx-chip" + (draft.labels.includes(l) ? " is-on" : "")} aria-pressed={draft.labels.includes(l)} onClick={() => s.setLabel(l)}>{draft.labels.includes(l) && <i aria-hidden="true">&#10003;</i>}{l === "NOT RATED" ? "Not rated" : LABEL_WORD[l]}</button>)}
       </div>
       {FUND_ROWS.map((x) => <div key={x.range} title={x.say}><RangeRow label={x.label} group={x.range === "z" ? `${x.label}, exact range` : `${x.label} score, exact range`} min={draft.ranges[x.range].min} max={draft.ranges[x.range].max} maxExcl={!!draft.ranges[x.range].maxExcl}
         chips={<PrismBandChips name={x.label} bands={rangeToPBands(draft.ranges[x.range])} onToggle={(b) => s.setPRangeBand(x.range, b)} />} error={s.problems[x.range]} minPh="Min" maxPh="Max" onChange={(end, v) => s.setRange(x.range, end, v)} /></div>)}
-      <p className="fgx-note">A high Risk score means lower risk.</p>
+      <p className="fgx-note">A high Safety index means lower risk.</p>
     </Sub>
     <Sub title={TECH_TITLE} icon="line" active={draft.tech.st.length + draft.tech.lt.length}>
       {TECH_KEYS.map((k) => (

@@ -87,6 +87,14 @@ export function TabGroup({ views, label, hint = "Tap a tab to switch", numbered 
     return () => { document.removeEventListener("click", click, true); removeEventListener("hashchange", hash); };
   }, [hasPanels, onChange]);
 
+  // 25 Dec 2026: on a narrow screen the tabs slide sideways; the open one is brought into sight ("Next view" could open a tab that stood outside the strip)
+  useEffect(() => {
+    const l = bar.current?.querySelector<HTMLElement>(".ct-list"), a = l?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!l || !a || l.scrollWidth <= l.clientWidth + 1 || typeof l.scrollTo !== "function") return;
+    const lr = l.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    if (ar.left < lr.left + 4 || ar.right > lr.right - 4) l.scrollTo({ left: l.scrollLeft + ar.left - lr.left - Math.max(12, (lr.width - ar.width) / 2) });
+  }, [cur]);
+
   const n = views.length;
   const unseen = views.filter((v) => !seen.has(v.key)), ci = views.findIndex((v) => v.key === cur);
   const nextUnseen = unseen.length ? views[[...Array(n).keys()].map((d) => (ci + 1 + d) % n).find((i) => !seen.has(views[i].key)) ?? 0].key : null;

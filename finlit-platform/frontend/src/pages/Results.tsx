@@ -18,7 +18,7 @@ import { CalendarView } from "../components/results/v710b/CalendarView710";   //
 import { IndustriesView710 } from "../components/results/v710b/IndustriesView710";   // task #710 part B
 import { comparableGroups } from "../components/results/v710b/logic710b";
 import { Companies710 } from "../components/results/v710/Companies";
-import { ResultsHead, Summary, TabBox, useHeaderHeight, type MineInfo, type ResView } from "../components/results/v710/Top";
+import { ResultsFoot, ResultsHead, Summary, TabBox, useHeaderHeight, type MineInfo, type ResView } from "../components/results/v710/Top";
 import { TipProvider } from "../components/results/v710/Tip";
 import { RetryButton, Waiting } from "../components/LoadState";
 import { PHONE_Q, useMedia } from "../components/header/shared";
@@ -103,6 +103,9 @@ export function ResultsPage() {
     industries: kpi?.industries ? n0(comparableGroups(kpi.industries).length) : null,   // the same groups the view lists (send-back point 4)
     companies: kpi?.totals ? n0(kpi.totals.companies) : null,
   };
+  // task #660 (F1): on a phone the calendar or the list comes first, the quarter's summary under it
+  const summary = !kpi?.quarter ? (kpiQ.isError ? null : <Waiting as="div" retry={() => kpiQ.refetch()}><div className="r7-skel sm" role="status" aria-label="Loading the quarter's figures" /></Waiting>)
+        : <Summary kpi={kpi} today={c.today} ahead={c.ahead} dueWeek={c.dueWeek} mine={c.mineInfo} phone={phone} onMine={onMine} />;
   return (
     <DashCardsProvider userId={user?.id ?? null}>
     <TipProvider>
@@ -111,8 +114,7 @@ export function ResultsPage() {
       {staleNote && <div className="rc-stale" role="status">{staleNote}</div>}
       {delayedNote && !staleNote && <div className="rc-stale" role="status" data-testid="results-delayed">{delayedNote}</div>}
       {kpiQ.isError && <p className="formerr" role="alert">The quarter's figures could not be loaded. <RetryButton retry={() => kpiQ.refetch()} /></p>}
-      {!kpi?.quarter ? (kpiQ.isError ? null : <Waiting as="div" retry={() => kpiQ.refetch()}><div className="r7-skel sm" role="status" aria-label="Loading the quarter's figures" /></Waiting>)
-        : <Summary kpi={kpi} today={c.today} ahead={c.ahead} dueWeek={c.dueWeek} mine={c.mineInfo} phone={phone} onMine={onMine} />}
+      {!phone && summary}
       <TabBox view={view} counts={counts} onView={setView} />
       {RESULTS_VIEWS.map((v) => seen.has(v.key) && (
         <div key={v.key} id={`r7-pane-${v.key}`} role="tabpanel" aria-labelledby={`r7-tab-${v.key}`} className="r7-pane mg-pane" hidden={view !== v.key}>
@@ -120,6 +122,7 @@ export function ResultsPage() {
           {v.key === "industries" && <><IndustriesView710 inds={kpi?.industries ?? []} /><p className="sp-disclaimer">{DISCLAIMER}</p></>}
           {v.key === "companies" && <><Companies710 phone={phone} /><p className="sp-disclaimer">{COMPANIES_NOTE}</p></>}
         </div>))}
+      {phone && <>{summary}<ResultsFoot kpi={kpi} /></>}
     </div>
     </TipProvider>
     </DashCardsProvider>

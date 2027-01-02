@@ -5,6 +5,7 @@ import { Fragment, useState } from "react";
 import { FOOT, LINK, TITLE, flash, type Row, type Tool } from "./assume";
 import "../p1.css";
 import "./assume.css";
+import { NewTag } from "../../components/NewTag";
 
 /** `target`: finds the tool's Assumptions section; `before` runs first (to open a folded section). */
 export function AssumePanel({ rows, tool, target, before }: { rows: Row[]; tool: Tool; target: () => Element | null; before?: () => void }) {
@@ -21,7 +22,7 @@ export function AssumePanel({ rows, tool, target, before }: { rows: Row[]; tool:
   };
   return <div className="p1-root" data-p1="assume">
     <details className="p1-as" open={open} onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
-      <summary><span>{TITLE}</span><span className="p1-new">New</span><span className="p1-ash" aria-hidden="true"><span className="p1m-h">Hide ▴</span><span className="p1m-s">Show ▾</span></span></summary>
+      <summary><span>{TITLE}</span><NewTag of="assumptions" className="p1-new" /><span className="p1-ash" aria-hidden="true"><span className="p1m-h">Hide ▴</span><span className="p1m-s">Show ▾</span></span></summary>
       <dl>{rows.map((r) => <Fragment key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></Fragment>)}</dl>
       <div className="p1-asf"><span>{FOOT}</span><button type="button" className="p1-asgo" onClick={go}>{LINK[tool]}</button></div>
     </details>

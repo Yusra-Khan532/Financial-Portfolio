@@ -37,6 +37,15 @@
 .mke .mk-u { display: block; font-size: var(--fs-12); } .mke .mk-nw { white-space: nowrap; }
 .mke .mk-cat { white-space: nowrap; font-weight: 500; }
 .mke .mk-ann td:nth-child(2) { min-width: 120px; }
+/* task #660 (27 Dec 2026, B5): the announcement's text had the narrowest column beside empty space, because the one-line columns took the width they
+   liked. Each column now has its share and the text the widest one. Below 761 px the rows are cards (further down), which this does not touch. */
+@media (min-width: 761px) {
+  .mke .mk-tw table.mk-ann { table-layout: fixed; }
+  .mke .mk-ann th:first-child { width: 100px; } .mke .mk-ann th:nth-child(2) { width: 22%; } .mke .mk-ann th:last-child { width: 96px; }
+  .mke .mk-ann:has(.mk-cat) th:nth-child(3) { width: 17%; }
+  .mke .mk-ann .mk-cat, .mke .mk-ann td.mk-nw, .mke .mk-tw table.mk-ann td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+  .mke .mk-ann .mk-cat { height: auto; min-height: 24px; padding-block: 3px; text-align: center; line-height: 1.3; }
+}
 .mke .mk-none { padding: 26px 16px; text-align: center; color: var(--muted); font: 500 var(--fs-14) var(--sans); }
 .mke .mk-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mke a.pm-kpi-btn { text-decoration: none; }
@@ -87,6 +96,7 @@
   .mke .mk-tw table.mk-ann td[data-l]::before { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .mke .mk-tw table.mk-ann td[data-l="When"] { grid-column: 2; grid-row: 1; text-align: right; color: var(--muted); font-size: var(--fs-13); }
   .mke .mk-tw table.mk-ann td[data-l="Company"] { grid-column: 1; grid-row: 1; }
+  .mke .mk-tw table.mk-ann .mk-cat { max-width: 100%; height: auto; white-space: normal; text-align: left; line-height: 1.3; padding-block: 3px; }
   .mke .mk-tw table.mk-ann td[data-l="Document"] { grid-column: 2; text-align: right; }
   .mke .mk-tw table.mk-stack td a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
   .mke .mk-tools .alx-link { display: inline-flex; align-items: center; min-height: var(--ui-ctl-h, 44px); }

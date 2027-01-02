@@ -41,13 +41,13 @@ const row = (sym: string) => (sym === "RELIANCE" ? document.querySelector(".pc54
 const chips = (sym: string) => [...row(sym).querySelectorAll("b.tc")].map((b) => [b.textContent!.replace(/,.*$/, ""), b.className.replace("tc tc-", "")]);
 
 describe("C4 · Columns, group labels, one grid, the line between the groups", () => {
-  it("logo · Company · Prism · Short term · Long term │ Market value · P/E · ROE · Sales growth · Debt/equity · 1 year · ⌄, under FinLit Prism scores and Screener figures", () => {
+  it("logo · Company · Prism · Short term · Long term │ Market value · P/E · ROE · Sales growth · Debt/equity · 1 year · ⌄, under Prism Fundamental scores and Screener figures", () => {
     ui(DATA);
     const head = [...document.querySelectorAll(".pc54-head.pc54-h2 > span")].map((s) => s.textContent);
-    expect(head).toEqual(["", "Company", "Prism", "Short term", "Long term", "", "Market value", "P/E", "ROE", "Sales growth", "Debt/equity", "1 year", ""]);   // task #725 (change 31): one-line headings
+    expect(head).toEqual(["", "Company", "Fundamental", "Short term", "Long term", "", "Market value", "P/E", "ROE", "Sales growth", "Debt/equity", "1 year", ""]);   // task #725 (change 31): one-line headings
     expect(document.querySelector(".pc54-head .pc54-sep")).toBeTruthy();
     // task #725 (changes 46, 50): the group labels are the box's top row, beside the sort control and the dot that explains the table
-    expect([...document.querySelectorAll(".pc54-grp.pc54-top > :is(.g-sc, .g-fig)")].map((s) => [s.className, s.textContent])).toEqual([["g-sc", "FinLit Prism scores"], ["g-fig", "Screener figures"]]);
+    expect([...document.querySelectorAll(".pc54-grp.pc54-top > :is(.g-sc, .g-fig)")].map((s) => [s.className, s.textContent])).toEqual([["g-sc", "Prism Fundamental scores"], ["g-fig", "Screener figures"]]);
     expect(document.querySelector(".pc54-grp.pc54-top > .pc54-about select")).toBeTruthy();
     for (const r of document.querySelectorAll(".pc54-row")) expect(r.children).toHaveLength(13);       // every row fills the same 13 columns as the header
     for (const r of document.querySelectorAll(".pc54-row")) expect(r.querySelector(".pc54-sep")).toBeTruthy();
@@ -87,7 +87,7 @@ describe("C4 / C5 · Score chips", () => {
     expect(badge("MRPL")).toEqual(["72", "Healthy", "hi"]);
     expect(badge("HINDPETRO")).toEqual(["38", "Weak", "lo"]);        // Weak: red
     expect(badge("CHENNPETRO")).toEqual(["84", "Strong", "hi"]);
-    expect(row("IOC").querySelector(".sbx")!.getAttribute("aria-label")).toBe("FinLit Prism 86 out of 100: Strong");
+    expect(row("IOC").querySelector(".sbx")!.getAttribute("aria-label")).toBe("Prism Fundamental 86 out of 100: Strong");
   });
   it("every chip class is namespaced (tc-…): a bare word such as `side` took the sidebar's rule (sticky, 92 px wide) and overlapped the next chip", () => {
     ui(DATA);
@@ -116,7 +116,7 @@ describe("C4 / C5 · Score chips", () => {
     expect(h.textContent).toBe("–, FinLit Prism has not rated this company yet."); expect(h.title).toBe("FinLit Prism has not rated this company yet.");
     expect((row("MRPL").querySelector("b.tc") as HTMLElement).title).toBe("FinLit Prism could not rate this company: the evidence is too thin.");
     cleanup();
-    ui({ ...DATA, figures: null, prism: null, scoresError: "The peers' figures and FinLit Prism scores could not be read just now. Try again in a moment." });
+    ui({ ...DATA, figures: null, prism: null, scoresError: "The peers' figures and Prism Fundamental scores could not be read just now. Try again in a moment." });
     expect(screen.getByRole("status").textContent).toContain("could not be read just now");
     expect(document.querySelectorAll("b.tc.tc-sk")).toHaveLength(0);
   });
@@ -129,7 +129,7 @@ describe("C4 · The ⌄ button, the row link, the sort menu and the note", () =>
     const x = screen.getByRole("button", { name: "Compare Indian Oil Corporation Ltd with Reliance" });
     const p = document.getElementById(x.getAttribute("aria-controls")!)!;
     expect(x.getAttribute("aria-expanded")).toBe("false"); expect(p.hidden).toBe(true);
-    expect(p.textContent).toMatch(/^Against RelianceIOC is 11% of Reliance's market value/);
+    expect(p.textContent).toMatch(/^Against RelianceIndian Oil Corporation is 11% of Reliance's market value/);
     x.focus(); fireEvent.click(x);                                    // a button's Enter and Space reach React as a click
     expect(x.getAttribute("aria-expanded")).toBe("true"); expect(p.hidden).toBe(false);
     fireEvent.click(x);
@@ -140,7 +140,7 @@ describe("C4 · The ⌄ button, the row link, the sort menu and the note", () =>
     ui(DATA);
     expect([...document.querySelectorAll("a.pc54-go")].map((a) => a.getAttribute("href"))).toEqual(["/stocks/IOC", "/stocks/BPCL", "/stocks/HINDPETRO", "/stocks/MRPL", "/stocks/CHENNPETRO"]);
     const sel = screen.getByRole("combobox", { name: /Sort the peers by/ });
-    expect([...sel.querySelectorAll("option")].map((o) => o.textContent).slice(0, 3)).toEqual(["Prism", "Short term", "Long term"]);
+    expect([...sel.querySelectorAll("option")].map((o) => o.textContent).slice(0, 3)).toEqual(["Prism Fundamental", "Short term", "Long term"]);
     fireEvent.change(sel, { target: { value: "st" } });
     expect([...document.querySelectorAll("a.pc54-go")].map((a) => a.getAttribute("href"))).toEqual(["/stocks/HINDPETRO", "/stocks/BPCL", "/stocks/IOC", "/stocks/MRPL", "/stocks/CHENNPETRO"]);
     fireEvent.change(sel, { target: { value: "prism" } });
@@ -151,7 +151,7 @@ describe("C4 · The ⌄ button, the row link, the sort menu and the note", () =>
     // task #725 (change 29): the source note is behind a grey dot; the dot opens it. Change 50: the dot sits in the table's top row with the sort control
     fireEvent.click(document.querySelector(".pc54-top .dn-dot")!);
     const note = document.querySelector(".pc54-foot")!.textContent! + " " + document.querySelector(".dn-pop")!.textContent!;
-    expect(note).toContain("Prism is the figure on each company's own page (as of 2 Dec 2026, 00:39 IST). Short term and Long term are FinLit's technical views, −100 to +100, as of 30 Nov 2026.");
+    expect(note).toContain("Fundamental is Prism Fundamental, the figure on each company's own page (as of 2 Dec 2026, 00:39 IST). Short term and Long term are FinLit's technical views, −100 to +100, as of 30 Nov 2026.");
     expect(note).toContain("Describes; not a recommendation.");
     expect(note).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);
     expect(istStamp("2026-12-01T19:09:34+00:00")).toBe("2 Dec 2026, 00:39 IST");
@@ -160,7 +160,7 @@ describe("C4 · The ⌄ button, the row link, the sort menu and the note", () =>
 });
 
 describe("D1 · Nothing else is asked for these figures", () => {
-  it("the table never asks for the screener list or the batched Prism scores; the page's peers section reads them from the peers answer", async () => {
+  it("the table never asks for the screener list or the batched Prism Fundamental scores; the page's peers section reads them from the peers answer", async () => {
     ui(DATA);
     await new Promise((r) => setTimeout(r, 400));
     expect(asked.filter((p) => /screener\/universe|prism\/scores/.test(p))).toEqual([]);
@@ -170,7 +170,7 @@ describe("D1 · Nothing else is asked for these figures", () => {
   });
 });
 
-describe("D2 · A Prism score is coloured by its word", () => {
+describe("D2 · A Prism Fundamental score is coloured by its word", () => {
   it("Strong and Healthy green, Average amber, Weak and Poor red, grey without a score; the stored label wins", () => {
     expect([80, 66.7, 65, 64.9, 50, 49.9, 30].map((v) => prismWordBand(v))).toEqual(["hi", "hi", "hi", "mid", "mid", "lo", "lo"]);
     expect(prismWordBand(66.7, "HEALTHY")).toBe("hi"); expect(prismWordBand(71.6, "HEALTHY")).toBe("hi"); expect(prismWordBand(null)).toBe("na");

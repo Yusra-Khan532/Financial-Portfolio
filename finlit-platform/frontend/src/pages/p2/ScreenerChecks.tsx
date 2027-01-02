@@ -8,6 +8,7 @@ import { NOT_USED, TIP, mn } from "../../stock/p2/AccountingChecks";
 import { nf } from "../../lib/format";
 import { Info } from "../../components/Info";
 import "../../styles/p2-checks.css";
+import { NewTag } from "../../components/NewTag";
 
 export const P2_KEYS = ["piotroski_f", "beneish_m", "altman_z"] as const;  // gitleaks:allow
 export type P2Key = (typeof P2_KEYS)[number];
@@ -39,7 +40,7 @@ export function ChecksBar({ on, toggle, n, of, locked }: { on: ChipId[]; toggle:
   return (
     <div className="p2-root" data-p2="checks-screener">
       <div className="p2-fsc" id="p2-fsc" role="group" aria-label="Accounting checks">
-        <span className="p2m-lbl">Accounting checks<span className="p2-new">New</span></span>
+        <span className="p2m-lbl">Accounting checks<NewTag of="accountingChecks" className="p2-new" /></span>
         {CHIPS.map((c) => <button key={c.id} type="button" className="p2-chip" aria-pressed={on.includes(c.id)} title={locked ? "Part of every paid plan" : undefined} onClick={() => toggle(c.id)}>{c.label}</button>)}
         <span className="p2-sp" />
         {on.length > 0 && n != null && of != null && <span className="p2m-count" aria-live="polite"><b>{nf(n, 0)}</b> of {nf(of, 0)}</span>}
@@ -52,7 +53,7 @@ export function ChecksBar({ on, toggle, n, of, locked }: { on: ChipId[]; toggle:
 /** Task #660 T (08-d2): the (i) is the shared Info, so a click or a tap opens the check's explanation (the InfoButton here had it only in its title). */
 const HEAD_NAME: Record<P2Key, string> = { piotroski_f: "Piotroski F-score", beneish_m: "Beneish M-score", altman_z: "Altman Z-score" };
 export function HeadTag({ k }: { k: P2Key }) {
-  return <span className="p2-root" data-p2="checks-th" onClick={(e) => e.stopPropagation()}><span className="p2-new">New</span><Info g={{ key: "p2-" + k, label: HEAD_NAME[k], what: TIP_OF[k] }} /></span>;
+  return <span className="p2-root" data-p2="checks-th" onClick={(e) => e.stopPropagation()}><NewTag of="accountingChecks" className="p2-new" /><Info g={{ key: "p2-" + k, label: HEAD_NAME[k], what: TIP_OF[k] }} /></span>;
 }
 
 /** A check's cell: F as a small badge; M and Z to two decimals; "n/a" for a bank or finance company; "–" when the figures are not there. */

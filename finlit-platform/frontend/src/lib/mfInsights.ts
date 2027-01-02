@@ -31,18 +31,18 @@ export type Insights = InsightsEmpty | InsightsOk;
 const LAKH = 1e5, CRORE = 1e7;
 const sign = (n: number, plus: boolean) => (n < 0 ? MINUS : plus && n > 0 ? "+" : "");
 
-/** Rupees crore as people read industry sums: ₹82.64 L cr from ₹1 lakh crore up, else whole crore (₹41,354 cr). */
+/** Rupees crore as people read industry sums: ₹82.64 L cr from ₹1 lakh crore up, else whole crore (₹41,354 Cr). */
 export function money(cr: number | null | undefined, plus = false): string {
   if (cr == null) return "—";
   const a = Math.abs(cr);
   return sign(cr, plus) + "₹" + (a >= LAKH ? nf(a / LAKH, 2) + " L Cr" : nf(a, 0) + " Cr");   // task #660 L (SW-15): the site's "Cr" and "L Cr"
 }
 
-/** A count of folios (investor accounts): 28.62 cr, 27.13 lakh, or the plain number below a lakh. */
+/** A count of folios (investor accounts): 28.62 Cr, 27.13 lakh, or the plain number below a lakh. */
 export function folios(n: number | null | undefined, plus = false): string {
   if (n == null) return "—";
   const a = Math.abs(n);
-  return sign(n, plus) + (a >= CRORE ? nf(a / CRORE, 2) + " cr" : a >= LAKH ? nf(a / LAKH, 2) + " lakh" : nf(a, 0));
+  return sign(n, plus) + (a >= CRORE ? nf(a / CRORE, 2) + " Cr" : a >= LAKH ? nf(a / LAKH, 2) + " lakh" : nf(a, 0));
 }
 
 export const pctSigned = (n: number | null | undefined, d = 2) => (n == null ? "" : sign(n, true) + nf(Math.abs(n), d) + "%");
@@ -56,7 +56,7 @@ export function monthLabel(iso: string, short = false): string {
   return `${MON[m - 1]} ${short ? y.slice(2) : y}`;
 }
 
-/** "▲ +₹0.45 L cr (+0.52%) vs Aug 2026", or why there is no comparison. */
+/** "▲ +₹0.45 L Cr (+0.52%) vs Aug 2026", or why there is no comparison. */
 export function changeText(k: Kpi, fmt: (n: number, plus?: boolean) => string, prevMonth: string | null): string {
   if (k.change == null || !prevMonth) return "No report for the month before, so no comparison.";
   const pct = k.changePct == null ? "" : ` (${pctSigned(k.changePct)})`;
@@ -71,7 +71,7 @@ export const TRENDS: { key: TrendKey; label: string; kind: "area" | "bars"; text
     caption: "Net assets under management of all mutual fund schemes at each month end (rupees lakh crore)." },
   { key: "netFlow", label: "Net flows", kind: "bars", text: (n) => money(n, true), axis: (n) => (n === 0 ? "0" : sign(n, false) + nf(Math.abs(n) / LAKH, 1) + " L"),
     caption: "Money put in minus money taken out over each month, all schemes (rupees lakh crore). Liquid and other debt funds swing hard at quarter ends." },
-  { key: "folios", label: "Folios", kind: "area", text: (n) => folios(n), axis: (n) => (n === 0 ? "0" : nf(n / CRORE, 0) + " cr"),
+  { key: "folios", label: "Folios", kind: "area", text: (n) => folios(n), axis: (n) => (n === 0 ? "0" : nf(n / CRORE, 0) + " Cr"),
     caption: "Investor accounts (folios) at each month end. One person can hold many folios, so this is not the number of investors." },
 ];
 

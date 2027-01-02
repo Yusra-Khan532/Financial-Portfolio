@@ -340,7 +340,7 @@ function Table({ c, set }: { c: Ctx; set: ColSet }) {
               <td className="l"><CoCell r={r} /></td>
               {COLS[set].map(([k, g], i) => {
                 const cl = cellOf(r, k), cls = (g ? "g-" + g : "g-0") + (startsGroup(set, i) ? " gf" : "") + " " + cl.c + (k === "below52" || k === "ath" ? " pp" : "");
-                if (lockRow && k !== "date" && k !== "mcap") return <td key={k} className={cls}><span className="mut" title="Figures are part of every paid plan">–</span></td>;
+                if (lockRow && k !== "date" && k !== "mcap" && k !== "rev") return <td key={k} className={cls}><span className="mut" title="Figures are part of every paid plan">–</span></td>;
                 return <td key={k} className={cls} title={cl.t || (cl.band ? `Band: ${cl.band}` : undefined)}><div className="r7-v1">{cl.v}</div>
                   {cl.bar != null && <i className="r7-bar5" aria-hidden="true"><em style={{ left: `${cl.bar}%` }} /></i>}
                   {(cl.sub || cl.s) && <div className="r7-v2">{cl.sub && <>{cl.sub.pre}<span className={cl.sub.c}>{cl.sub.v}</span></>}{cl.s}</div>}</td>;
@@ -386,7 +386,7 @@ function Notes({ c }: { c: Ctx }) {
     {c.lockedErr && <div className="r7-err" role="alert">{c.lockedErr} <button type="button" className="r7-lnk" onClick={() => c.need("Filtering and sorting by results figures is part of every paid plan.")}>See paid plans</button>
       <button type="button" className="r7-lnk" onClick={() => c.apply({ ...c.f, growth: DEFAULT_GROWTH, price: { ...DEFAULT_PRICE, w52: NO_SIDE, ath: NO_SIDE }, flagged: false, verdict: "", sort: "date", dir: "desc" })}>Remove those filters</button></div>}
     {c.res.isError && !c.dateErr && !c.lockedErr && <div className="r7-err" role="alert">The results could not be loaded. <RetryButton retry={() => c.res.refetch()} /></div>}
-    {c.d?.locked && <div className="r7-cap"><span><b>The Free plan shows who declared and when.</b> Every paid plan shows every figure, growth against last year and last quarter, margins, the result against its industry, the sales-and-profit flag, all the sorting and filters, and a CSV download.</span>
+    {c.d?.locked && <div className="r7-cap"><span><b>The Free plan shows who declared, when, and the revenue.</b> Every paid plan shows every figure, growth against last year and last quarter, margins, the result against its industry, the sales-and-profit flag, all the sorting and filters, and a CSV download.</span>
       <button type="button" className="btn primary" onClick={() => c.need("Quarter results figures are part of every paid plan.")}>See paid plans</button></div>}
   </>;
 }
@@ -436,7 +436,8 @@ function Card({ r, open, onToggle, c }: { r: Row; open: boolean; onToggle: () =>
       <span className="r7-pc-n"><span className="r7-l1"><span className="r7-nm" title={l.full}>{l.title}</span>{r.cap && <span className="r7-sz">{r.cap}</span>}</span><span className="r7-l2">{l.sub}</span></span>
       <span className={"r7-cv" + (open ? " on" : "")}><Chevron size={16} /></span>
     </button>
-    {k.kind === "none" ? <p className="r7-nofig">{noneLine(r)}</p> : locked ? <p className="r7-nofig">Figures are part of every paid plan. <LockBtn c={c} /></p> : <>
+    {k.kind === "none" ? <p className="r7-nofig">{noneLine(r)}</p> : locked ? <><div className="r7-pc-kv"><div className="r7-k-rev"><span>Revenue, ₹ Cr</span><p><b>{money(r.revenue)}</b></p></div></div>
+      <p className="r7-nofig">The other figures are part of every paid plan. <LockBtn c={c} /></p></> : <>
       <div className="r7-pc-kv">
         <div className="r7-k-rev"><span>Revenue, ₹ Cr</span><p><b>{money(r.revenue)}</b><i className={tone(r.revenueYoY)}>{pct(r.revenueYoY)}</i></p></div>
         <div className="r7-k-np"><span>Net profit, ₹ Cr</span><p><b>{money(r.netProfit)}</b><i className={profitTone(r)}>{profitGrowth(r)}</i></p></div>
@@ -495,8 +496,9 @@ function PhoneCompanies({ c }: { c: Ctx }) {
   const nf = nFilters(c.f);
   const byDay = useMemo(() => new Map((d?.days ?? []).map((x) => [x.date, x.n])), [d?.days]);
   const grouped = c.f.sort === "date";
-  const groups: { date: string | null; rows: Row[] }[] = [];
-  for (const r of rows) { const k = grouped ? r.date : null; const last = groups[groups.length - 1]; if (last && last.date === k) last.rows.push(r); else groups.push({ date: k, rows: [r] }); }
+  const groups: { date: string | null; wait?: boolean; rows: Row[] }[] = [];
+  for (const r of rows) { const k = grouped ? r.date : null; const last = groups[groups.length - 1]; const wait = !!d?.locked && grouped && !r.hasNumbers;   // task #660 (B8): without a paid plan the companies with figures come first, so a day can have two groups
+    if (last && last.date === k && !!last.wait === wait) last.rows.push(r); else groups.push({ date: k, wait, rows: [r] }); }
   return <>
     <div className="r7-prow">
       <label className="r7-psrch"><SearchIcon /><input type="search" placeholder="Find a company" value={q} maxLength={60} aria-label="Find a company or symbol" onChange={(e) => setQ(e.target.value)} /></label>
@@ -509,7 +511,7 @@ function PhoneCompanies({ c }: { c: Ctx }) {
     <div className="r7-pcount"><span>{d ? showingText(c.offset, c.per, total) : c.res.isError ? "–" : "Loading…"}</span><I id="how-p" text="How we judge" label="How we judge a result" tip={TIPS.how} /></div>
     <Notes c={c} />
     {c.res.isLoading && !d ? <Waiting as="div" retry={() => c.res.refetch()}><div className="r7-skel" role="status" aria-label="Loading the companies" /></Waiting> : !rows.length ? (c.dateErr ? null : <Empty c={c} />) : groups.map((g, i) => <Fragment key={(g.date ?? "all") + i}>
-      {g.date && <h3 className="r7-pday">{dLong(g.date)} · {count(byDay.get(g.date) ?? g.rows.length)} {(byDay.get(g.date) ?? g.rows.length) === 1 ? "company" : "companies"}</h3>}
+      {g.date && (d?.locked ? <h3 className="r7-pday">{dLong(g.date)}{g.wait ? " · figures not out yet" : ""}</h3> : <h3 className="r7-pday">{dLong(g.date)} · {count(byDay.get(g.date) ?? g.rows.length)} {(byDay.get(g.date) ?? g.rows.length) === 1 ? "company" : "companies"}</h3>)}
       {g.rows.map((r) => <Fragment key={r.symbol}>{!grouped && <p className="r7-pdate">Declared {dShort(r.date)}</p>}
         <Card r={r} c={c} open={c.openRow === r.symbol} onToggle={() => c.setOpenRow(c.openRow === r.symbol ? null : r.symbol)} /></Fragment>)}
     </Fragment>)}

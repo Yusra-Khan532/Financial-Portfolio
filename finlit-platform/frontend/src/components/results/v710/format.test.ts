@@ -79,7 +79,7 @@ describe("the table cells (04 §3)", () => {
     expect(cellOf(row({ belowAth: null }), "ath")).toMatchObject({ v: "–", s: "No data" });
   });
   it("every company leads with its name (send-back of 17 Dec, point 8, as in #246); the code goes on the small line", () => {
-    expect(coLines(row({ symbol: "543210", name: "Small Co Ltd" }))).toMatchObject({ title: "Small Co", full: "Small Co Ltd", sub: "BSE 543210 · IT - Software" });
+    expect(coLines(row({ symbol: "543210", name: "Small Co Ltd" }))).toMatchObject({ title: "Small Co", full: "Small Co", sub: "BSE 543210 · IT - Software" });
     expect(coLines(row())).toMatchObject({ title: "Tata Consultancy Services", sub: "TCS · IT - Software" });
     expect(coLines(row({ symbol: "CRYSTALCP", name: "Crystal Crop Protection Ltd", industry: "Fertilizers & Agrochemicals" }))).toMatchObject({ title: "Crystal Crop Protection", sub: "CRYSTALCP · Fertilizers & Agrochemicals" });
     expect(coLines(row({ symbol: "MASON", name: "" }))).toMatchObject({ title: "MASON", sub: "IT - Software" });   // no stored name: the code is the title, never twice

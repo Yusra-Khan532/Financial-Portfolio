@@ -34,7 +34,7 @@ function useNarrow(): boolean {
 export function PrismMark({ size = 220 }: { size?: number }) {
   const parts = ["fundamental", "valuation", "quality", "risk"];
   return (
-    <svg className="pzr-mark" width={size} height={size * 0.72} viewBox="0 0 220 158" role="img" aria-label="A beam of light enters a prism and splits into four bands: Growth & Profitability, Valuation, Quality and Risk.">
+    <svg className="pzr-mark" width={size} height={size * 0.72} viewBox="0 0 220 158" role="img" aria-label="A beam of light enters a prism and splits into four bands: Growth & Profitability, Valuation, Quality and Safety index.">
       <defs><linearGradient id="pzr-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#F4E3B0" stopOpacity=".55" /><stop offset="1" stopColor="#B88A2E" stopOpacity=".2" /></linearGradient></defs>
       <line x1="6" y1="86" x2="92" y2="76" className="pzr-mk-in" />
       <polygon points="86,22 138,128 34,128" className="pzr-mk-glass" /><polygon points="86,22 138,128 34,128" fill="url(#pzr-glass)" />
@@ -140,7 +140,7 @@ export function Browse({ statement, open, onOpen }: { statement: Statement; open
   );
 }
 
-const WHAT = ["A score out of 100 and a label from Strong to Poor, or Not rated when the evidence is thin", "Four parts: Growth & Profitability, Valuation, Quality and Risk, each with what supports it and what weighs on it", "Every factor with its value and its reading, from Very strong to Very weak"];
+const WHAT = ["A score out of 100 and a label from Strong to Poor, or Not rated when the evidence is thin", "Four parts: Growth & Profitability, Valuation, Quality and Safety index, each with what supports it and what weighs on it", "The main factors with their values and readings, from Very strong to Very weak"];
 export const PRISM_WHAT = WHAT;
 
 /** Six of the most searched companies, one tap each: straight to that company's Prism page, no typing. */
@@ -189,7 +189,7 @@ export function LandingBody({ statement, setStatement }: { statement: Statement;
         <div className="pzr-what-art"><PrismMark /></div>
         <div className="pzr-what-t">
           <h3>What you get</h3>
-          <p>A company's financial health, split into four parts the way a prism splits light, each read against its own peer group (FinEdge's list of similar companies).</p>
+          <p>A company's financial health, split into four parts the way a prism splits light, each read against its own peer group (the data provider's list of similar companies).</p>
           <ul>{WHAT.map((w) => <li key={w}><Icon name="check" />{w}</li>)}</ul>
         </div>
         <div className="pzr-what-h">

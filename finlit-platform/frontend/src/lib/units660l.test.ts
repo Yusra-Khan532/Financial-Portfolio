@@ -52,16 +52,33 @@ describe("FII & DII reconciliation notes", () => {
   });
 });
 
-describe("company names end in Ltd, as the exchange lists them (SW-15: 'Ltd' vs 'Limited')", () => {
-  it("an IPO filing's or AMFI file's 'Limited' or 'Ltd.' reads Ltd; words inside a name are kept", async () => {
-    const { displayName, ltdName } = await import("./displayName");
+describe("company names have no Ltd or Limited (task #660, M14; the owner, 29 Dec 2026; it replaces SW-15)", () => {
+  it("the one rule: only the ending goes, with a Private before it", async () => {
+    const { withoutLtd } = await import("./companyNames");
+    const { displayName } = await import("./displayName");
     const { titleCase } = await import("./dashboard");
     const ipo = await import("./ipoCalendar");
-    expect(displayName("ATOMBERG TECHNOLOGIES LIMITED")).toBe("Atomberg Technologies Ltd");
-    expect(titleCase("Lalbaba Engineering Limited")).toBe("Lalbaba Engineering Ltd");
-    expect(ipo.titleCase("HGS (India) Limited")).toBe("HGS (India) Ltd");
-    expect(ltdName("Reliance Industries Ltd.")).toBe("Reliance Industries Ltd");
-    expect(ltdName("Limited Brands Inc")).toBe("Limited Brands Inc");
-    expect(ltdName("Reliance Industries Ltd")).toBe("Reliance Industries Ltd");
+    expect(displayName("ATOMBERG TECHNOLOGIES LIMITED")).toBe("Atomberg Technologies");
+    expect(titleCase("Lalbaba Engineering Limited")).toBe("Lalbaba Engineering");
+    expect(ipo.titleCase("HGS (India) Limited")).toBe("HGS (India)");
+    expect(withoutLtd("Reliance Industries Ltd.")).toBe("Reliance Industries");
+    expect(withoutLtd("NSE Data & Analytics Private Limited")).toBe("NSE Data & Analytics");
+    expect(withoutLtd("Vardhan (P) Pvt. Ltd")).toBe("Vardhan (P)");
+    for (const kept of ["Limited Brands Inc", "Reliance Industries", "Unlimited", "Ltd", "Motilal Oswal LLP"]) expect(withoutLtd(kept)).toBe(kept);
+  });
+  it("an answer of the server: every company field, the plain rows of the company list, and nothing else", async () => {
+    const { plainNames } = await import("./companyNames");
+    expect(plainNames({ name: "TCS Ltd", rows: [["TCS", "Tata Consultancy Services Ltd", "532540", 1]], deals: [{ company: "Ujin Pharma Limited", client: "NK SECURITIES PRIVATE LIMITED", clientKey: "NK SECURITIES PVT LTD" }],
+      companies: ["A Ltd", "B"], title: "Reliance Industries Ltd has informed the Exchange about Reliance Retail Ltd", text: "By X Ltd", n: null })).toEqual(
+      { name: "TCS", rows: [["TCS", "Tata Consultancy Services", "532540", 1]], deals: [{ company: "Ujin Pharma", client: "NK SECURITIES PRIVATE LIMITED", clientKey: "NK SECURITIES PVT LTD" }],
+        companies: ["A", "B"], title: "Reliance Industries Ltd has informed the Exchange about Reliance Retail Ltd", text: "By X Ltd", n: null });
+    expect(plainNames(null)).toBe(null); expect(plainNames("X Ltd")).toBe("X Ltd");
+  });
+  it("a search that types the ending still finds the company", async () => {
+    const { rankCompanies } = await import("./companySearch");
+    const { parseQuery } = await import("./searchPanel");
+    const rows = [["RELIANCE", "Reliance Industries", "500325", 1], ["RPOWER", "Reliance Power", "532939", 1]] as const;
+    expect(rankCompanies(rows, "reliance industries ltd")[0].symbol).toBe("RELIANCE");
+    expect(parseQuery("Reliance Industries Limited").toks).toEqual(["reliance", "industries"]);
   });
 });

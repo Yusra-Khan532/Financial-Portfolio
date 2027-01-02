@@ -45,9 +45,9 @@
   :root:root .pzr-rep > .pzr-cardtop .pcx-body > .pcx-sec > .pcx-sh > .pcx-note { grid-column: 1 / -1; }
   :root:root .pzr-rep > .pzr-cardtop .pcx-body .pcx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* from 1,100 px the company report's tightened card (styles/task532b.css 2b): the ring beside the score bar, compact part boxes two by two, both
+/* from 1,000 px the company report's tightened card (styles/task532b.css 2b): the ring beside the score bar, compact part boxes two by two, both
    technical views in one box */
-@media (min-width: 1100px) {
+@media (min-width: 1000px) {
   :root:root .pzr-rep > .pzr-cardtop .pcx-body { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); align-items: stretch; gap: 16px; }
   :root:root .pzr-rep > .pzr-cardtop .pcx-sh { padding: 14px 20px; }
   :root:root .pzr-rep > .pzr-cardtop .pcx-sec.fund { position: relative; display: flex; flex-direction: column; }

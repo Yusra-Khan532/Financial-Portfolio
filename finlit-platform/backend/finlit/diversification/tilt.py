@@ -18,7 +18,7 @@ TILT_PARTS = [  # (field, name, wording when high, wording when low)
     ("prism_fundamental", "Growth & Profitability", "faster-growing, more profitable companies", "slower-growing, less profitable companies"),
     ("prism_valuation", "Valuation", "cheaper stocks", "more expensive stocks"),
     ("prism_quality", "Quality", "higher-quality companies", "lower-quality companies"),
-    ("prism_risk", "Risk", "lower-risk companies", "higher-risk companies"),
+    ("prism_risk", "Safety index", "lower-risk companies", "higher-risk companies"),
     ("prism_st_score", "Short-term technical view", "stocks in short-term uptrends", "stocks in short-term downtrends"),
     ("prism_lt_score", "Long-term technical view", "stocks in long-term uptrends", "stocks in long-term downtrends"),
 ]
@@ -142,7 +142,7 @@ def tilt_sentence(parts: Sequence[Dict[str, Any]]) -> str:
     typical = [p for p in parts if p.get("lean") == "typical"]
     if not leaning and not typical:
         return ""
-    short = {"Growth & Profitability": "growth & profitability", "Valuation": "valuation", "Quality": "quality", "Risk": "risk",
+    short = {"Growth & Profitability": "growth & profitability", "Valuation": "valuation", "Quality": "quality", "Safety index": "the safety index",
              "Short-term technical view": "the short-term trend", "Long-term technical view": "the long-term trend"}
     bits = []
     if leaning:

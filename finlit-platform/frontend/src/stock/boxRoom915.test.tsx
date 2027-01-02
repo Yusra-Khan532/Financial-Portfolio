@@ -33,7 +33,7 @@ describe("task #915: the company box keeps the room of the rows to come", () => 
     await waitFor(() => expect(rooms(c)).toEqual(["lk-eline"]));
     gates[LEARN].ok(DOC);
     await waitFor(() => expect(rooms(c)).toEqual([]));
-    expect(c.textContent).toContain("Open the 2-minute view");
+    expect(c.textContent).toContain("2-minute view");
   });
   it("a company without a basic industry has no doc: no room is kept for the line", () => {
     expect(rooms(show(<ClassPathDoc symbol="TCS" levels={["Industrials", "Capital Goods", "Industrial Manufacturing", ""]} />))).toEqual(["hx-cls"]);

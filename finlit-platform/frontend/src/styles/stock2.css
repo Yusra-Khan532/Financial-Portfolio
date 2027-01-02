@@ -208,7 +208,7 @@ a.tl-b:hover { border-color: var(--info); transform: translateX(3px); } .tl-b .c
 .plan > * { position: relative; }
 .plan-desc { min-height: 66px; }
 .plan li { padding: 8px 10px; margin: 0 -10px; border-radius: var(--r-ctl); transition: background .2s; } .plan li:hover { background: color-mix(in srgb, var(--tc) 9%, transparent); }
-.cmp tbody tr:not(.grp):hover td { background: color-mix(in srgb, var(--gold) 5%, transparent); } .cmp tr.grp td { background: linear-gradient(90deg, var(--gold-soft), transparent); color: var(--gold); letter-spacing: .12em; text-transform: uppercase; font-size: var(--fs-12); font-weight: 700; }
+.cmp tbody tr:not(.grp):hover td { background: color-mix(in srgb, var(--row-tint) 5%, transparent); } .cmp tr.grp td { background: linear-gradient(90deg, var(--gold-soft), transparent); color: var(--gold); letter-spacing: .12em; text-transform: uppercase; font-size: var(--fs-12); font-weight: 700; }
 .cmp th .tier { font-size: var(--fs-12); padding: 6px 14px; }
 @media (prefers-reduced-motion: reduce) { .plan.feat { animation: none; } }
 

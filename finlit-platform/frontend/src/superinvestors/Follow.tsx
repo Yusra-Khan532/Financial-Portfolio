@@ -1,5 +1,6 @@
 // Task #289: following tracked investors, alert choices, the latest alerts, and "Your stocks they hold" (the developer file's screenshots 04 to 06).
 // Data: /api/me/superinvestors/* (Gold, signed in). Styles: styles/superinvestors.css (sx-). Describes, never advises.
+import { FOLD_ROWS } from "../components/listpage/Fold";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -44,8 +45,8 @@ export function FollowButton({ k, name, f }: { k: string; name: string; f: Retur
 export function YourStocks() {
   const { user } = useAuth();
   const q = useQuery<Overlap, ApiError>({ queryKey: ["si-overlap"], queryFn: () => apiGet("/api/me/superinvestors/overlap"), enabled: !!user, staleTime: 120_000, retry: false });
-  const [n, setN] = useState(YOURS_STEP), all = q.data?.rows ?? [];
-  const sort = useSiSort(all, YOURS_SORT), phone = useSiPhone(), shown = sort.sorted.slice(0, n);
+  const phone = useSiPhone(), [extra, setExtra] = useState(0), n = (phone ? FOLD_ROWS : YOURS_STEP) + extra, all = q.data?.rows ?? [];
+  const sort = useSiSort(all, YOURS_SORT), shown = sort.sorted.slice(0, n);
   const co = (r: OverlapRow) => <><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.name.replace(/\s+(Ltd|Limited)\.?$/i, "")}</Link><small>{r.symbol}</small></>;
   const who = (r: OverlapRow) => (r.investors.length ? r.investors.map((i) => <span key={i.key} className="sx-ov"><Link to={`/superinvestors/${i.key}`}>{i.name}</Link> <span className={"sx-mv " + (i.sourceError ? "unchanged" : i.move)}>{i.sourceError ? "No change" : i.moveText}</span></span>)
     : <span className="sx-ts">No tracked investor named</span>);
@@ -57,11 +58,11 @@ export function YourStocks() {
         : q.isError ? <p className="formerr" role="alert">Your stocks could not be checked ({q.error.status || "network"}). Please try again in a moment.</p>
         : q.data.empty ? <p className="si-empty">Add stocks to your <Link to="/holdings">portfolio</Link> or a <Link to="/watchlist">watchlist</Link> to see who else holds them.</p>
         : <>{phone ? <><PhoneSort label="Sort your stocks" ids={[["ret", "1-year move"]]} sort={sort} tips={[SI_TIPS.prism, SI_TIPS.ret]} />
-          <ul className="sx-pl" id="sx-yours" aria-label="Your stocks they hold">{shown.map((r) => <PhoneCard key={r.symbol} title={co(r)} sub={<span className="sx-pc-p"><span className="sr-only">FinLit Prism: </span><PrismTag p={r.prism} /></span>}
+          <ul className="sx-pl" id="sx-yours" aria-label="Your stocks they hold">{shown.map((r) => <PhoneCard key={r.symbol} title={co(r)} sub={<span className="sx-pc-p"><span className="sr-only">Prism Fundamental: </span><PrismTag p={r.prism} /></span>}
             pairs={[["Tracked investors", <span key="w" className="sx-who">{who(r)}</span>, "wide"], ["In your", r.in.join(", ")], ["1-year move", <Ret key="y" v={r.return1y} />]]} />)}</ul></>
         : <div className="si-scroll" tabIndex={0} role="region" aria-label="Your stocks they hold, scrolls sideways">
           <table data-pin-head className="si-t sx-t" id="sx-yours">
-            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><TipTh label="FinLit Prism" tip={SI_TIPS.prism} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
+            <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">In your</th><th scope="col">Tracked investors and their latest move</th><TipTh label="Prism Fundamental" tip={SI_TIPS.prism} /><SortTh id="ret" label="1-year move" className="n" sort={sort} tip={SI_TIPS.ret} /></tr></thead>
             <tbody>{shown.map((r) => (
               <tr key={r.symbol}>
                 <th scope="row" className="fp-l">{co(r)}</th>
@@ -72,7 +73,7 @@ export function YourStocks() {
               </tr>))}</tbody>
           </table>
         </div>}
-        <p className="sx-note">Showing {shown.length} of {all.length}.{n < all.length && <> <button type="button" className="sx-link" aria-controls="sx-yours" onClick={() => setN(n + YOURS_STEP)}>Show {Math.min(YOURS_STEP, all.length - n)} more</button></>}</p></>}
+        <p className="sx-note">Showing {shown.length} of {all.length}.{n < all.length && <> <button type="button" className="sx-link" aria-controls="sx-yours" onClick={() => setExtra(extra + YOURS_STEP)}>Show {Math.min(YOURS_STEP, all.length - n)} more</button></>}</p></>}
     </section>
   );
 }

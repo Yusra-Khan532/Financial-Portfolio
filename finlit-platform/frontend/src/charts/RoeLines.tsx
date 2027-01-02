@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { MINUS } from "../lib/format";
 import { trimZeros } from "../lib/chartUnits";   // task #725 (change 28)
 import { labelEvery } from "../lib/chartAxis";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
@@ -51,9 +52,11 @@ export function RoeLines({ labels, series, fmt, flags, notes, height = 230, aria
   const runs = (s: LineSeries) => { const out: [number, number][][] = []; let cur: [number, number][] = []; s.values.forEach((v, i) => { if (v == null) { if (cur.length) out.push(cur); cur = []; } else cur.push([X(i), Y(v)]); }); if (cur.length) out.push(cur); return out; };
   return (
     <ChartZoom label={"Return on equity by year"}>
+    {/* 25 Dec 2026: the enlarged view leaves the card's title line behind, so it carries its own key */}
+    <ul className="dp-legend cz-only" aria-hidden="true">{series.map((s) => <li key={s.key}><i className={"ln" + (s.dotted ? " dot" : "")} style={s.dotted ? { color: s.color } : { background: s.color }} />{s.label}</li>)}</ul>
     <div className="mb dp-chart" ref={wrap} onMouseLeave={() => setHv(null)}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={ariaLabel}>
-        {ticks.map((t) => <g key={t}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeWidth={t === 0 ? 1.4 : 1} /><text x={pl - 6} y={Y(t) + 3.5} textAnchor="end" fontSize="11" fill="var(--faint)" fontFamily="Inter Variable, Inter, monospace">{trimZeros(fmt(t))}</text></g>)}
+        {ticks.map((t) => <g key={t}><line x1={pl} x2={W - pr} y1={Y(t)} y2={Y(t)} stroke="var(--border)" strokeWidth={t === 0 ? 1.4 : 1} /><text x={pl - 6} y={Y(t) + 3.5} textAnchor="end" fontSize="12" fill="var(--faint)" fontFamily="Inter Variable, Inter, monospace">{trimZeros(fmt(t)).replace(/^-/, MINUS)}</text></g>)}
         {hv != null && <rect x={X(hv) - (W - pl - pr) / n / 2} y={pt} width={(W - pl - pr) / n} height={H - pt - pb} fill="var(--row-hover)" />}
         {series.map((s) => (
           <g key={s.key}>
@@ -64,7 +67,7 @@ export function RoeLines({ labels, series, fmt, flags, notes, height = 230, aria
           </g>
         ))}
         {labels.map((_, i) => notes?.[i] && series.every((s) => s.values[i] == null) ? <text key={"n" + i} x={X(i)} y={Y(Math.max(0, bot)) - 6} textAnchor="middle" fontSize="12" fill="var(--faint)">–</text> : null)}
-        {labels.map((l, i) => ((n - 1 - i) % every === 0) && <text key={"l" + i} x={X(i)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--faint)">{l.replace(/^(\w{3}) (\d{2})(\d{2})$/, "$1 '$3")}</text>)}
+        {labels.map((l, i) => ((n - 1 - i) % every === 0) && <text key={"l" + i} x={X(i)} y={H - 8} textAnchor="middle" fontSize="12" fill="var(--faint)">{l.replace(/^(\w{3}) (\d{2})(\d{2})$/, "$1 '$3")}</text>)}
         {labels.map((l, i) => (
           <rect key={"h" + i} x={X(i) - (W - pl - pr) / n / 2} y={pt} width={(W - pl - pr) / n} height={H - pt - pb} fill="transparent" tabIndex={0} onMouseEnter={() => setHv(i)} onFocus={() => setHv(i)} onBlur={() => setHv(null)} style={{ outline: "none" }}
             aria-label={`${l}: ${series.map((s) => `${s.label} ${s.values[i] == null ? "not available" : fmt(s.values[i] as number)}`).join(", ")}${flags?.[i] ? ", low-quality earnings year" : ""}${notes?.[i] ? `. ${notes[i]}` : ""}`} />

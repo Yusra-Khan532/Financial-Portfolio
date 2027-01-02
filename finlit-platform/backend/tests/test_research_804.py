@@ -22,7 +22,7 @@ def test_the_writing_copies_figures_with_their_periods():
     lines = R.overview(CARD, "2026-12-17T10:00:00")
     assert lines[0] == "**Tata Consultancy Services** (TCS): Information Technology · IT - Software."
     assert "- Price ₹4,124 on 2026-12-17" in lines and "- P/E: 29.4x (TTM)" in lines and "- ROE: 51.2% (FY2026)" in lines
-    assert "- FinLit Prism: 81 of 100 (Strong)" in lines
+    assert "- Prism Fundamental (FinLit Prism): 81 of 100 (Strong)" in lines
     assert R.notes_of(CARD) == (["Return on equity above 20% for five years"], ["Revenue growth slowed"])
     t = R.results_table({"profitAndLoss": {"periods": ["Q1 FY27", "Q2 FY27"], "rows": {"revenue": [63000, 64500.5], "net_profit": [12000, None]}}}, 5)
     assert t[0] == "| Period | Q1 FY27 | Q2 FY27 |" and t[2] == "| Revenue (₹ Cr) | 63,000 | 64,500 |" and t[3] == "| Net profit (₹ Cr) | 12,000 | – |"

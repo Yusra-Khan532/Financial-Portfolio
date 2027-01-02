@@ -154,7 +154,7 @@ def test_free_and_mutual_fund_plans_see_the_sector_part_only_and_are_told_what_o
     assert [s["id"] for s in t["stories"]] == [1] and [x["kind"] for x in t["stories"][0]["links"]] == ["rule"] and t["stories"][0]["how"] == "rule"
     assert t["stories"][0]["cards"][0]["companies"] == [] and t["stories"][0]["cards"][0]["sectors"]
     assert t["facts"] == [] and t["defaults"] == [] and all(d["facts"] == [] and d["notes"] == [] and d["heat"] == [] for d in t["drivers"])
-    assert t["locked"]["company"]["stories"] == 1 and t["locked"]["company"]["facts"] == 1 and "Equity Portfolio" in t["locked"]["company"]["detail"]
+    assert t["locked"]["company"]["stories"] == 1 and t["locked"]["company"]["facts"] == 1 and "the Gold and Platinum plans" in t["locked"]["company"]["detail"]
     assert t["stats"] is None and t["locked"]["gold"]["plans"] == "gold" and t["locked"]["platinum"]["plans"] == "platinum"
 
 

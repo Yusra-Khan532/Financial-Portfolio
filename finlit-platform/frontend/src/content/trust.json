@@ -11,7 +11,7 @@
       "see": [{ "to": "/methodology", "label": "Methodology" }, { "to": "/legal/disclosures", "label": "Research disclosures" }, { "to": "/legal/terms", "label": "Terms of use" }],
       "sections": [
         { "heading": "What FinLit publishes", "lines": [
-          "Company reports, the FinLit Prism score, the weekly Leader, In line and Laggard labels, fund pages with the Mutual Fund Score, sector readings, market pages, calculators, Learn docs, the News Journal and the blog.",
+          "Company reports, the Prism Fundamental score, the weekly Leader, In line and Laggard labels, fund pages with the Mutual Fund Score, sector readings, market pages, calculators, Learn docs, the News Journal and the blog.",
           "Each one describes a company, a fund or a market from its filings, its prices and public data. The sources are listed on the Data sources page."
         ] },
         { "heading": "Describe, never advise", "lines": [
@@ -22,7 +22,7 @@
         { "heading": "How figures, scores and labels are made", "lines": [
           "Figures are taken from company filings, the exchanges, AMFI, the fund houses and official releases, through the sources on the Data sources page.",
           "Scores, labels and readings are worked out by fixed rules in FinLit's software, the same rules for every company or fund. They are not reviewed one by one by an analyst, and they can be wrong or out of date.",
-          "FinLit Prism reads four parts of a company's financial health against its industry group. A company with too few inputs is marked Provisional or Not rated instead of being given a full score. The report shows the inputs it used; the weights and rules are not published.",
+          "FinLit Prism reads four pillars of a company's financial health, and its price trend separately. A company with too few inputs is marked Provisional or Not rated instead of being given a full score. The report shows the main inputs; the full list, the weights and the rules are not published.",
           "The Methodology page links to the pages that explain how the scores, labels and readings are worked out; FinLit Prism's method is the one not published."
         ] },
         { "heading": "How figures are checked", "lines": [

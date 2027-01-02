@@ -11,7 +11,7 @@
 //   titleAside   a small control on the right of the title row (the EPS calculator's "How to use", task #184); it may add a full-width panel under the title.
 //   wrap         draw the page container around the header (for pages that had a full-width .pagehead band).
 //   titleVariant "tool" (the default, Serif 32px) or "read" (40px) for the long reads (learn, methodology): the shared title roles of task #310 (ui-title).
-import { useId, type ReactNode } from "react";
+import { useId, type ReactElement, type ReactNode } from "react";
 import { Link, useInRouterContext, useLocation } from "react-router";
 import { Icon } from "../lib/icons";
 import { usePlanLocked } from "./Gate";
@@ -21,6 +21,7 @@ import { faqForPath } from "../lib/pageFaqs";
 import { realValue, resolveLinks, type PhLink } from "../lib/pageHeader";
 import { PageArt, type PhArtKind } from "./PageHeaderArt";
 import { buttonClass } from "./ui";
+import { HeadFigures, type HeadFigure } from "./HeadFigures";
 import "../styles/page-header.css";
 
 export type PhPlan = "free" | "basic" | "silver" | "gold" | "platinum";
@@ -30,7 +31,8 @@ export type PageHeaderProps = {
   plan?: PhPlan; title: ReactNode; description?: ReactNode; eyebrow?: ReactNode;
   stats?: PhStat[]; links?: PhLink[]; learn?: boolean | PhLearn; art?: PhArtKind;
   back?: ReactNode; meta?: ReactNode; actions?: ReactNode; /** task #345: buttons placed before the quick links (the page's first actions) */ lead?: ReactNode; children?: ReactNode; titleAside?: ReactNode;
-  /** task #726 (Prism report): a box for the empty right side of the header (the company search); the page's own stylesheet places it */ aside?: ReactNode; wrap?: boolean; className?: string; id?: string; titleVariant?: "tool" | "read";
+  /** task #726 (Prism report): a box for the empty right side of the header (the company search); the page's own stylesheet places it */ aside?: ReactNode;
+  /** task #660 (G4): the page's own main figures, on the right of the card at 1280 px and wider (components/HeadFigures.tsx); figuresAction: a button after them */ figures?: HeadFigure[] | ReactElement; figuresAction?: ReactNode; wrap?: boolean; className?: string; id?: string; titleVariant?: "tool" | "read";
 };
 
 const PLAN: Record<string, { n: string; ic: string; cls: string }> = {
@@ -44,7 +46,7 @@ function HLink({ to, className, children }: { to: string; className: string; chi
   return useInRouterContext() ? <Link to={to} className={className}>{children}</Link> : <a href={to} className={className}>{children}</a>;
 }
 
-export function PageHeader({ plan, title, description, eyebrow, stats, links, learn = true, art, back, meta, actions, lead, children, titleAside, aside, wrap, className = "", id, titleVariant = "tool" }: PageHeaderProps) {
+export function PageHeader({ plan, title, description, eyebrow, stats, links, learn = true, art, back, meta, actions, lead, children, titleAside, aside, figures, figuresAction, wrap, className = "", id, titleVariant = "tool" }: PageHeaderProps) {
   const uid = useId(), tid = id ?? "ph-t" + uid.replace(/:/g, "");
   const inRouter = useInRouterContext();   // the header also renders on its own (tests, previews): plain anchors then
   const pathname = inRouter ? useLocation().pathname : (typeof window !== "undefined" ? window.location.pathname : "/");   // eslint-disable-line react-hooks/rules-of-hooks
@@ -94,6 +96,7 @@ export function PageHeader({ plan, title, description, eyebrow, stats, links, le
           {tiles.length > 0 ? <ul className="ph-stats" aria-label="Key figures">{tiles.map((s) => <li className="ph-stat" key={s.label}><span className="ph-si"><Icon name={s.icon} /></span><span className="ph-sv"><b>{s.value}</b><small>{s.label}</small></span></li>)}</ul> : null}
           {art ? <div className="ph-art-box"><PageArt kind={art} /></div> : null}
         </div>) : null}
+      {!figures ? null : Array.isArray(figures) ? <HeadFigures items={figures} action={figuresAction} /> : figures}
       {children ? <div className="ph-sub">{children}</div> : null}
     </section>);
   return wrap ? <div className="wrap ph-wrap">{card}</div> : card;

@@ -9,6 +9,7 @@ import { apiGet } from "../../lib/api";
 import { METRICS, fmt, useUniverse } from "../../lib/screener";
 import { IND_GROUPS, PLAIN, industryNumbers, industryShares, sitAt, sitText, standouts, type IndMeasure } from "../../lib/industryNumbers";
 import { failureText, type GroupRow } from "../../lib/sectors";
+import { plainName } from "../../lib/companyLabel";
 import { dateIN } from "../../lib/format";
 import { ordinal } from "../../lib/standsPack";
 import { Tip } from "../../components/sectors/pack/Common";
@@ -43,45 +44,45 @@ export function useIndustryNumbers(symbol: string, g: G | null) {
 export function sizeReading(shares: ReturnType<typeof industryShares>): { chip: string; line: string } | null {
   if (!shares?.me) return null;
   const pct = shares.me.share >= 10 ? Math.round(shares.me.share) : Math.round(shares.me.share * 10) / 10;
-  return { chip: shares.me.rank === 1 ? `Largest of ${shares.n}` : `${ordinal(shares.me.rank)} largest of ${shares.n}`, line: `${pct}% of the industry's market value${shares.missing > 0 ? ` (${shares.n} with a figure)` : ""}` };
+  return { chip: shares.me.rank === 1 ? `Largest of ${shares.n}` : `${ordinal(shares.me.rank)} largest of ${shares.n}`, line: `${pct}% of the industry's market value${shares.missing > 0 ? ` (${shares.missing} ${shares.missing === 1 ? "company has" : "companies have"} no figure)` : ""}` };
 }
 
 const SHOWN = 4;   // the bar names the four largest; the rest are "the other N"
 export function IndustryNumbers({ symbol, name, g }: { symbol: string; name: string; g: G }) {
   const d = useIndustryNumbers(symbol, g), ind = g.name;
   if (d.status === "error") return <p className="sp-note" role="status">The industry's figures could not be loaded: {failureText(d.error)} <button type="button" className="mf-linkbtn" onClick={d.retry}>Try again</button></p>;
-  if (d.status === "loading") return <p className="sp-note" aria-busy="true">Loading the {ind} companies' figures…</p>;
-  if (d.status === "few") return <p className="sp-note">Too few {ind} companies have screener figures for a comparison{d.res ? ` (${d.res.n})` : ""}.</p>;
-  if (d.status === "none") return <p className="sp-note">{name} has no screener figures yet, so it cannot be placed among the {d.res!.n} {ind} companies.</p>;
+  if (d.status === "loading") return <p className="sp-note" aria-busy="true">Loading the figures of the companies in {ind}…</p>;
+  if (d.status === "few") return <p className="sp-note">Too few companies in {ind} have screener figures for a comparison{d.res ? ` (${d.res.n})` : ""}.</p>;
+  if (d.status === "none") return <p className="sp-note">{name} has no screener figures yet, so it cannot be placed among the {d.res!.n} companies in {ind}.</p>;
   const res = d.res!, sh = d.shares, stand = standouts(name, res.measures), hl = new Set(stand.map((s) => s.key));
   const top = sh ? sh.list.slice(0, SHOWN) : [], rest = sh ? sh.list.slice(SHOWN) : [], restShare = rest.reduce((a, x) => a + x.share, 0);
   const pc = (x: number) => (x >= 10 ? `${Math.round(x)}%` : `${(Math.round(x * 10) / 10).toFixed(1)}%`);
   const second = sh ? sh.list.filter((x) => x.symbol !== symbol).slice(0, 2) : [];
   return (<div className="in-sec">
     {sh && sh.me && <div className="sp-sec in-part">
-      <h3 className="ws-h3">Who makes up the industry<Tip text={`Each of the ${sh.n} ${ind} companies' share of their total market value (what the stock market values each company at), from FinLit's screener figures.`} label="About who makes up the industry" /></h3>
-      <p className="in-txt"><b>{name} is {sh.me.rank === 1 ? "the largest" : `the ${ordinal(sh.me.rank)} largest`} of the {sh.n} {ind} companies{sh.missing > 0 ? " with a market value figure" : ""}</b>, with {pc(sh.me.share)} of the industry's market value{second.length === 2 ? `; the next largest, ${second[0].symbol} and ${second[1].symbol}, have ${pc(second[0].share)} and ${pc(second[1].share)}` : ""}.</p>
+      <h3 className="ws-h3">Who makes up the industry<Tip text={`The share each of the ${sh.n} companies in ${ind} has of their total market value (what the stock market values each company at), from FinLit's screener figures.`} label="About who makes up the industry" /></h3>
+      <p className="in-txt"><b>{name} is {sh.me.rank === 1 ? "the largest" : `the ${ordinal(sh.me.rank)} largest`} of the {sh.n} companies in {ind}{sh.missing > 0 ? " with a market value figure" : ""}</b>, with {pc(sh.me.share)} of the industry's market value{second.length === 2 ? `; ${sh.me.rank === 1 ? "the next largest, " : ""}${plainName(second[0])} and ${plainName(second[1])}${sh.me.rank === 1 ? "," : ""} have ${pc(second[0].share)} and ${pc(second[1].share)}` : ""}.</p>
       <div className="in-bar" role="img" aria-label={`Share of the industry's market value: ${top.map((x) => `${x.symbol} ${pc(x.share)}`).join(", ")}${rest.length ? `, the other ${rest.length} ${pc(restShare)}` : ""}`}>
-        {top.map((x) => <i key={x.symbol} className={x.symbol === symbol ? "me" : ""} style={{ flexGrow: x.share }} title={`${x.symbol} ${pc(x.share)}`} />)}
+        {top.map((x) => <i key={x.symbol} className={x.symbol === symbol ? "me" : ""} style={{ flexGrow: x.share }} title={`${plainName(x)} ${pc(x.share)}`} />)}
         {rest.length > 0 && <i className="rest" style={{ flexGrow: restShare }} title={`The other ${rest.length} ${pc(restShare)}`} />}
       </div>
       {sh.missing > 0 && <p className="sp-note in-miss">{sh.missing} of the {sh.n + sh.missing} companies {sh.missing === 1 ? "has" : "have"} no market value figure and {sh.missing === 1 ? "is" : "are"} not in the bar.</p>}
-      <ul className="in-bar-key">{top.map((x) => <li key={x.symbol} className={x.symbol === symbol ? "me" : ""}><i />{x.symbol === symbol ? name : x.symbol} <b>{pc(x.share)}</b></li>)}{rest.length > 0 && <li className="rest"><i />The other {rest.length} <b>{pc(restShare)}</b></li>}</ul>
+      <ul className="in-bar-key">{top.map((x) => <li key={x.symbol} className={x.symbol === symbol ? "me" : ""}><i />{x.symbol === symbol ? name : plainName(x)} <b>{pc(x.share)}</b></li>)}{rest.length > 0 && <li className="rest"><i />The other {rest.length} <b>{pc(restShare)}</b></li>}</ul>
     </div>}
     <div className="sp-sec in-part">
-      <h3 className="ws-h3">How {name} compares with a typical {ind} company<Tip text={`The typical company is the middle one when the ${res.n} ${ind} companies are lined up on a measure, each counted once, whatever its size. Figures are FinLit's screener figures, the same as on the Screener.`} label="About the typical company" /></h3>
+      <h3 className="ws-h3">How {name} compares with the typical company in {ind}<Tip text={`The typical company is the middle one when the ${res.n} companies in ${ind} are lined up on a measure, each counted once, whatever its size. Figures are FinLit's screener figures, the same as on the Screener.`} label="About the typical company" /></h3>
       <p className="in-txt">The typical company is the middle one when the {res.n} companies are lined up on each measure, each counted once{sh?.me?.rank === 1 ? `: mostly companies far smaller than ${name}` : ""}.</p>
       {stand.length > 0 && <div className="in-stand"><p className="in-gt">What stands out</p><ul>{stand.map((s) => <li key={s.key}>{s.text}</li>)}</ul></div>}
-      <div className="in-tab" role="table" aria-label={`${name} against a typical ${ind} company`}>
+      <div className="in-tab" role="table" aria-label={`${name} against the typical company in ${ind}`}>
         <div className="in-row in-hd" role="row"><span role="columnheader">What it measures</span><span role="columnheader">{name}</span><span role="columnheader">Typical company</span><span role="columnheader">Where {name} sits <small>lowest → highest</small></span></div>
-        {IND_GROUPS.map(([title, keys]) => (
+        {IND_GROUPS.map(([title, keys0]) => [title, keys0.filter((k) => res.measures.find((m) => m.key === k)?.me != null)] as const).filter(([, keys]) => keys.length > 0).map(([title, keys]) => (
           <div key={title} role="rowgroup" className="in-grp">
             <div className="in-gt" role="row"><span role="rowheader">{title}</span></div>
             {keys.map((k) => <MeasureRow key={k} x={res.measures.find((m) => m.key === k)!} name={name} hl={hl.has(k)} />)}
           </div>))}
       </div>
-      {/* Task #725 (change 29): the source note is behind the grey dot; the disclaimer stays in view */}
-      <p className="sp-note in-foot">Describes; not a recommendation.<NoteDot title="Source">FinLit's screener figures{d.asOf ? ` of ${dateIN(d.asOf)}` : ""} for the {res.n} NSE-listed {ind} companies. A company without a figure is left out of that measure (a loss-making company has no price for its profit).</NoteDot></p>
+      {/* Task #725 (change 29): the source note is behind the grey dot; the disclaimer stays in view. 25 Dec 2026: a measure this company does not report is named here, not drawn as a row of dashes */}
+      <p className="sp-note in-foot">{(() => { const off = IND_GROUPS.flatMap(([, ks]) => ks).filter((k) => res.measures.find((m) => m.key === k)?.me == null).map((k) => (PLAIN[k]!.term === "Yearly average" ? PLAIN[k]!.what : PLAIN[k]!.term)); return off.length ? `Not reported for ${name}: ${off.join(", ")}. ` : ""; })()}Describes; not a recommendation.<NoteDot title="Source">FinLit's screener figures{d.asOf ? ` of ${dateIN(d.asOf)}` : ""} for the {res.n} NSE-listed {ind} companies. A company without a figure is left out of that measure (a loss-making company has no price for its profit).</NoteDot></p>
     </div>
   </div>);
 }

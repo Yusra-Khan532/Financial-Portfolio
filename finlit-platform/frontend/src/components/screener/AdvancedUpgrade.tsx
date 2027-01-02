@@ -13,8 +13,8 @@ import { PrismBadge } from "../ScoreBadge";
 import { scoreBand } from "../../lib/scoreBands";
 
 const POINTS = [
-  "The FinLit Prism score with its rating word for every listed company",
-  "Four financial-health parts, each 0 to 100: Growth & Profitability, Valuation, Quality, Risk",
+  "The Prism Fundamental score with its rating word for every listed company",
+  "Four financial-health parts, each 0 to 100: Growth & Profitability, Valuation, Quality, Safety index",
   "Short-term and long-term technical views, from " + MINUS + "100 to +100",
   "Filters, quick views, compare and watchlist",
 ];
@@ -44,7 +44,7 @@ export function AdvancedUpgrade() {
               <div className="scr-tw"><table className="scr-t ss-t sxe-t">
                 <caption className="sr">Example of the advanced stock screener with invented companies</caption>
                 <colgroup><col className="sxe-co" /><col className="sxe-pz" />{SAMPLE[0].p.map((_, i) => <col key={i} className="sxe-pt" />)}<col className="sxe-tc" /><col className="sxe-tc" /></colgroup>
-                <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Prism</th><th scope="col">{FUND_PART_NAME}</th><th scope="col">Valuation</th><th scope="col">Quality</th><th scope="col">Risk</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
+                <thead><tr><th scope="col" className="fp-l">Company</th><th scope="col">Prism</th><th scope="col">{FUND_PART_NAME}</th><th scope="col">Valuation</th><th scope="col">Quality</th><th scope="col">Safety index</th><th scope="col">Short-term technical</th><th scope="col">Long-term technical</th></tr></thead>
                 <tbody>{SAMPLE.map((r) => (
                   <tr key={r.n}>
                     <td className="stick fp-l"><span className="co"><span><b>{r.n}</b><small>{r.sector}</small></span></span></td>

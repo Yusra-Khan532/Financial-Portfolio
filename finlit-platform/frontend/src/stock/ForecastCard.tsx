@@ -28,10 +28,10 @@ const lower1 = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 /** The foot line of the model card: what the figures are (the studio's words), and the way to every year and method. */
 export const MODEL_FOOT = "Our statistical model · Estimates, not predictions or advice";
 
-const INFO = {
+export const PAST_INFO = {
   key: INFO_ID, label: "Forecast",
-  what: "For the year you choose, the figure the company would reach if it kept growing at its own past compound yearly rate. 1Y uses last year's growth and shows next year; 3Y uses the growth of the past 3 years and shows the 3rd year from now; 5Y the same over 5 years.",
-  read: "Worked out as latest year × (1 + rate) for each year ahead, from the company's filed accounts shown in this section. Past growth does not say what will happen; it is not a prediction or a recommendation. "
+  what: "For the year you choose, the figure the company would reach if it kept growing at its own past compound yearly rate. Next year uses last year's growth; In 3 years uses the growth of the past 3 years and shows the 3rd year from now; In 5 years the same over 5 years.",
+  read: "Worked out as latest year × (1 + rate) for each year ahead, from the company's filed accounts in 05. Past growth does not say what will happen; it is not a prediction or a recommendation. "
     + ACCURACY,
 };
 
@@ -57,7 +57,7 @@ function Half({ label, ps, span, pick }: { label: string; ps: Projection[]; span
 
 /** Forecasting is a Platinum tool (task #410): the server answers GET /api/forecast only for Platinum (outlook/router.py gold_ctx, is_platinum), so the
  *  card asks only then (signed in, not the demo). Outside the providers (a test rendering the card alone) it is false. */
-function useModelPlan() {
+export function useModelPlan() {
   const ui = useUIMaybe(), auth = useAuthMaybe();
   return !!ui?.has("platinum") && !!auth?.user && !DEMO;
 }
@@ -67,7 +67,7 @@ export function ForecastCard({ f }: { f: Financials }) {
 }
 
 /** The card before task #724, for every plan without forecasting: past growth carried on, from the accounts the section shows. */
-function Card({ f }: { f: Financials }) {
+export function Card({ f }: { f: Financials }) {
   const pl = f.yearly.pl;
   const rev = useMemo(() => SPANS.map((s) => project(pl, "revenue", s)), [pl]);
   const np = useMemo(() => SPANS.map((s) => project(pl, "net_profit", s)), [pl]);
@@ -76,7 +76,7 @@ function Card({ f }: { f: Financials }) {
   const span = chosen ?? firstSpan([...rev, ...np]);
   return (
     <div className="fcst" data-testid="forecast-card">
-      <p className="fcst-t"><Icon name="bars" />Forecast<Info g={INFO} /></p>
+      <p className="fcst-t"><Icon name="bars" />Forecast<Info g={PAST_INFO} /></p>
       <div className="fcst-g">
         <Half label="Revenue" ps={rev} span={span} pick={setChosen} />
         <Half label="Profit" ps={np} span={span} pick={setChosen} />
@@ -86,7 +86,7 @@ function Card({ f }: { f: Financials }) {
 }
 
 // ---------------------------------------------------------------------------------------------------------- task #724: the studio's model
-const studioLink = (sym: string) => `/outlook/${encodeURIComponent(sym.toUpperCase())}?model=stat`;   // ?model=stat opens "Our statistical model"
+export const studioLink = (sym: string) => `/outlook/${encodeURIComponent(sym.toUpperCase())}?model=stat`;   // ?model=stat opens "Our statistical model"
 
 function Foot({ sym }: { sym?: string }) {
   return <p className="fcst-n">{MODEL_FOOT}{sym && <> · <Link className="fcst-k" to={studioLink(sym)}>Open in Forecast studio <span aria-hidden="true">→</span></Link></>}</p>;

@@ -1,6 +1,7 @@
 /** DuPont analysis and the margin story, worked out from the company's own statements (no new data needed).
  *  ROE = net margin x asset turnover x equity multiplier. Every figure uses the same year-end balance sheet, so the three factors
  *  multiply back to exactly net profit over equity. The five-factor version splits net margin into tax burden, interest burden and EBIT margin. */
+import { num } from "./format";
 import type { Table } from "./api";
 
 export type DupontYear = {
@@ -50,7 +51,7 @@ export function dupont(pl: Table | undefined, bs: Table | undefined, lender: boo
     const positive = [a, b].every((y) => (y.netMargin as number) > 0 && (y.roe as number) > 0);
     const total = positive ? Math.log((b.roe as number) / (a.roe as number)) : null;
     for (const [k, label] of keys) {
-      const f = a[k] as number, l = b[k] as number, rel = f ? (l / f - 1) * 100 : null;
+      const f = a[k] as number, l = b[k] as number, rel = f ? ((l - f) / Math.abs(f)) * 100 : null   /* over the size of the first figure: from −1.6% to 5.6% is a rise */;
       factors.push({ key: k, label, first: f, last: l, changePct: r2(rel, 1), verdict: rel == null || Math.abs(rel) < 3 ? "flat" : rel > 0 ? "up" : "down",
         shareOfMove: shareDefined(a.roe as number, b.roe as number, total) && f > 0 && l > 0 ? r2((Math.log(l / f) / total) * 100, 0) : null });
     }
@@ -89,6 +90,6 @@ export function dupontSummary(d: Dupont): string {
   const v = (k: Factor["key"]) => d.factors.find((f) => f.key === k)?.verdict ?? "flat";
   const w = (k: Factor["key"], name: string) => (v(k) === "flat" ? `${name} was about the same` : `${name} ${v(k) === "up" ? "rose" : "fell"}`);
   const move = d.roeLast - d.roeFirst;
-  const roe = Math.abs(move) < 1 ? `ROE was broadly stable, from ${d.roeFirst.toFixed(2)}% to ${d.roeLast.toFixed(2)}%` : `ROE ${move > 0 ? "rose" : "fell"} from ${d.roeFirst.toFixed(2)}% to ${d.roeLast.toFixed(2)}%`;
+  const roe = Math.abs(move) < 1 ? `ROE was broadly stable, from ${num(d.roeFirst, 2)}% to ${num(d.roeLast, 2)}%` : `ROE ${move > 0 ? "rose" : "fell"} from ${num(d.roeFirst, 2)}% to ${num(d.roeLast, 2)}%`;
   return `From ${d.from} to ${d.to}, ${roe}. ${w("netMargin", "Net profit margin")}, ${w("turnover", "asset turnover")} and ${w("multiplier", "the equity multiplier")}.`;
 }

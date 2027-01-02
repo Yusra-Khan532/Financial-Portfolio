@@ -122,7 +122,7 @@ describe("RSI heatmap, the tab", () => {
     point(screen.getByLabelText("HDFCBANK 15 minutes: 65.0, strong"));
     const t = screen.getByRole("tooltip");
     expect(within(t).getByText("HDFCBANK")).toBeTruthy();
-    expect(within(t).getByText(/HDFCBANK Ltd · Banks/)).toBeTruthy();
+    expect(within(t).getByText(/HDFCBANK · Banks/)).toBeTruthy();
     expect(within(t).getByText("₹100.00")).toBeTruthy();
     for (const n of ["5 minutes", "15 minutes", "1 hour", "1 day"]) expect(within(t).getByText(n)).toBeTruthy();
     expect(t.textContent).toMatch(/65\.0 strong · Before 63\.0 \(\+2\.0\)/);

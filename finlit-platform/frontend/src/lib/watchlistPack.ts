@@ -159,11 +159,11 @@ export const COLS: Col[] = [
   { k: "m1", t: "1 month", c: "r", s: "m1", v: "price" },
   { k: "rng", t: "52-week range", v: "price", i: RANGE_I },
   { k: "tr", t: "Trend", c: "wl-tr", v: "price", i: TREND_I },
-  { k: "prism", t: "Prism", l: "FinLit Prism", c: "wl-dv", s: "prism", v: "prism", g: "fs" },
+  { k: "prism", t: "Fundamental", l: "Prism Fundamental", c: "wl-dv", s: "prism", v: "prism", g: "fs" },
   { k: "gp", t: "G&P", l: "Growth and profitability (G&P)", s: "gp", v: "prism", g: "fs" },
   { k: "val", t: "Val.", l: "Valuation (strong = cheaper)", s: "val", v: "prism", g: "fs" },
   { k: "qual", t: "Qual.", l: "Quality", s: "qual", v: "prism", g: "fs" },
-  { k: "risk", t: "Risk", l: "Risk (strong = safer)", s: "risk", v: "prism", g: "fs" },
+  { k: "risk", t: "Safety", l: "Safety index (strong = safer)", s: "risk", v: "prism", g: "fs" },
   { k: "st", t: "Short term", c: "wl-dv", s: "stS", v: "prism", g: "tv" },
   { k: "lt", t: "Long term", s: "ltS", v: "prism", g: "tv" },
   { k: "peer", t: "Vs its peers", c: "wl-dv", s: "peerRank", v: "prism", g: "ap", i: PEERS_I },
@@ -187,7 +187,7 @@ export const COLS: Col[] = [
 export function groupHeads(quarter: string | null): Record<string, [string, string]> {
   return {
     // task #660 (06-d3): the legend of Val. and Risk lives in this i, not in their headers (as task #542 did for the portfolio table)
-    fs: ["FinLit Prism · Fundamental score", "The overall score and its four parts, from the company’s results, balance sheet and price. Valuation: strong = cheaper. Risk: strong = safer."],
+    fs: ["Prism Fundamental", "The overall score and its four parts, from the company’s results, balance sheet and price. Valuation: strong = cheaper. Safety index: strong = safer."],
     tv: ["Technical view", "FinLit Prism’s short-term and long-term trend scores, from −100 to +100, with the word for each."],
     ap: ["Against peers", ""],
     vl: ["Valuation", "What the market pays: price to earnings, price to book value, and the last 12 months’ dividends against the price."],
@@ -327,4 +327,8 @@ export function alertsLine(a: ListAlerts): string {
 // ------------------------------------------------------------------------------------------------ the list is full (06, plan limits)
 /** The add box's placeholder when the plan's limit is reached: "This list is full: 1,000 stocks on Gold". The limit is the server's (entitlements.LIMITS,
  *  stocks across every list); `plan` is the plan's name as a member reads it (lib/planNames.ts). */
-export const fullText = (limit: number, plan: string) => `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;
+/** A plan that keeps no watchlist (Free) has nothing "full": the box says which plan brings them (task #660, 27 Dec 2026, B9). */
+export const NO_LISTS_TEXT = "Watchlists come with Gold";
+/** The empty list's line: a plan without watchlists is told which plan brings them, not to type in a box it cannot use (task #660, B9). */
+export const emptyText = (limit: number) => limit <= 0 ? `This list is empty. ${NO_LISTS_TEXT}.` : EMPTY_LIST;
+export const fullText = (limit: number, plan: string) => limit <= 0 ? "Comes with Gold" /* the box of a 320 px phone holds 30 letters */ : `This list is full: ${limit.toLocaleString("en-IN")} stocks on ${plan}`;

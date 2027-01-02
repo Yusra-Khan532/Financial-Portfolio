@@ -2,6 +2,7 @@
 // Task #621, pack 03 (Seasonality and cycles): the page behind the p1_season switch (off: "page not found" and no link on Markets today), the
 // three tabs from the three answers of backend/finlit/seasonality.py, the picker (search, groups, "since <year>"), Compare with (cleared when it
 // is the same index), the top and bottom six with Show all, the first 12 cycles with Show all, the top five green and bottom five red, the note.
+import { tagShows } from "../../components/NewTag";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -85,7 +86,7 @@ describe("the switch", () => {
     draw(<SeasonLink />);
     const a = screen.getByRole("link", { name: /Seasonality and cycles/ });
     expect(a.getAttribute("href")).toBe("/markets/seasonality");
-    expect(a.textContent).toContain("New");
+    if (tagShows("seasonality")) expect(a.textContent).toContain("New"); else expect(a.textContent).not.toContain("New");   // task #660 (27 Dec 2026, C10): the tag goes by itself after 14 days
   });
 });
 

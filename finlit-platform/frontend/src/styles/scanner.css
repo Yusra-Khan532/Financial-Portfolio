@@ -11,7 +11,7 @@
 .lsc-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(12, auto); gap: 2px 24px; }
 .lsc-bar { display: grid; grid-template-columns: 22px minmax(0, 1.25fr) minmax(60px, 1fr) 40px; align-items: center; gap: 8px; width: 100%; padding: 5px 8px;
   border: 1px solid transparent; border-radius: var(--r-ctl); background: none; color: var(--text); font: inherit; font-size: var(--fs-13); text-align: left; cursor: pointer; }
-.lsc-bar:hover { border-color: var(--border); background: color-mix(in srgb, var(--gold) 6%, transparent); }
+.lsc-bar:hover { border-color: var(--border); background: color-mix(in srgb, var(--row-tint) 6%, transparent); }
 .lsc-bar[aria-pressed="true"] { background: var(--ui-on-bg); color: var(--ui-on-fg); }
 .lsc-bar[aria-pressed="true"] .muted { color: inherit; }
 .lsc-bar-i { font-size: var(--fs-12); text-align: right; font-variant-numeric: tabular-nums; }

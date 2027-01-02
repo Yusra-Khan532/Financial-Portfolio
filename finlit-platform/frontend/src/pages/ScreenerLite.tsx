@@ -3,7 +3,8 @@ import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { SplitDivider, useSideWidth } from "../components/SplitDivider";
 import { HScroll } from "../components/HScroll";
 import { TableZoom } from "../components/TableZoom";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useCloseOutside } from "../lib/closeOutside";
 import { useNavigate } from "react-router";
 import { Icon } from "../lib/icons";
 import { Plain } from "../components/Plain";
@@ -41,6 +42,7 @@ export function ScreenerLite() {
   const [q, setQ] = useState("");
   const [cols, setCols] = useState<NumKey[]>(DEFAULT_COLS);
   const [colMenu, setColMenu] = useState(false);
+  const colBox = useRef<HTMLDivElement>(null); useCloseOutside(colMenu, colBox, () => setColMenu(false));
   const [sort, setSort] = useState<{ key: NumKey | "name"; dir: 1 | -1 }>({ key: "market_cap", dir: -1 });
   const [shown, setShown] = useState(40);
   const saved = useSavedScreens();
@@ -148,9 +150,9 @@ export function ScreenerLite() {
               <div><b className="scr-count">{isLoading ? "…" : nf(result.length, 0)}</b> <span className="muted">of {nf(rows.length, 0)} stocks · Sorted by {sort.key === "name" ? "name" : METRICS[sort.key].label.toLowerCase()}</span></div>
               <div className="scr-tools">
                 <label className="scr-find sm"><Icon name="table" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search stocks" aria-label="Search stocks in results" /></label>
-                <div className="scr-cm"><button className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}>Columns</button>
+                <div className="scr-cm" ref={colBox}><button className="btn" aria-expanded={colMenu} onClick={() => setColMenu(!colMenu)}>Columns</button>
                   {colMenu && <div className="scr-colmenu" role="menu">{COLS.map((g) => (<div key={g.id}><div className="label">{g.label}</div>{g.keys.map((k) => <label key={k}><input type="checkbox" checked={cols.includes(k)} onChange={() => setCols((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]))} />{METRICS[k].label}</label>)}</div>))}
-</div>}</div>
+                    <div className="scr-cm-f"><button type="button" className="btn primary" onClick={() => setColMenu(false)}>Done</button></div></div>}</div>
                 <button className="btn" onClick={download}><Icon name="table" />Download</button>
               </div>
             </div>

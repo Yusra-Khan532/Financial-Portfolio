@@ -1,4 +1,5 @@
 /** Large illustrated panels for page headers, and generated blog covers. Decorative SVG, animated with CSS, themed by variables. */
+import { COMPANIES_TEXT } from "../lib/companyCount";
 const Defs = ({ k }: { k: string }) => (
   <defs>
     <linearGradient id={`pg${k}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--gold-2)" /><stop offset="1" stopColor="var(--gold-deep)" /></linearGradient>
@@ -34,7 +35,7 @@ const scenes: Record<string, (k: string) => React.ReactNode> = {
   why: (k) => (<>
     <defs><linearGradient id={`fn${k}`} x1="0" x2="1"><stop offset="0" stopColor="var(--c2)" /><stop offset="1" stopColor="var(--gold)" /></linearGradient></defs>
     <Rings k={k} />
-    {[[60, 330, 0, "144 cr"], [92, 270, 1, "39 cr"], [124, 214, 2, "12.5 cr"], [156, 160, 3, "38.5 cr"]].map(([y, w, i, t]) => <g key={t as string} className="pa-rise" style={{ animationDelay: `${(i as number) * 130}ms` }}><rect x={240 - (w as number) / 2} y={(y as number) - 20 + 20} width={w as number} height="26" rx="13" fill={`url(#fn${k})`} opacity={0.32 + (i as number) * 0.18} /><text x="240" y={(y as number) + 38} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--text)" fontFamily="Inter Variable, Inter, monospace">{t as string}</text></g>)}
+    {[[60, 330, 0, "144 Cr"], [92, 270, 1, "39 Cr"], [124, 214, 2, "12.5 Cr"], [156, 160, 3, "38.5 Cr"]].map(([y, w, i, t]) => <g key={t as string} className="pa-rise" style={{ animationDelay: `${(i as number) * 130}ms` }}><rect x={240 - (w as number) / 2} y={(y as number) - 20 + 20} width={w as number} height="26" rx="13" fill={`url(#fn${k})`} opacity={0.32 + (i as number) * 0.18} /><text x="240" y={(y as number) + 38} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--text)" fontFamily="Inter Variable, Inter, monospace">{t as string}</text></g>)}
     <path d="M240 232V268" stroke="var(--gold)" strokeWidth="2" strokeDasharray="3 4" /><circle cx="240" cy="276" r="10" fill="var(--gold)" className="pa-pulse" />
     {chip(30, 44, "India's population", "var(--c2)")}{chip(310, 296, "Addressable", "var(--gold)", 700)}
   </>),
@@ -65,7 +66,7 @@ const scenes: Record<string, (k: string) => React.ReactNode> = {
       <text y="8" textAnchor="middle" fontSize="40" fontFamily="Newsreader Variable, Newsreader, Georgia, serif" fontWeight="300" fill="var(--text)">51</text>
       <text y="28" textAnchor="middle" fontSize="11" letterSpacing="1.6" fill="var(--faint)" fontFamily="Inter Variable, Inter, system-ui, sans-serif">FINLIT PRISM</text>
     </g>
-    {chip(30, 60, "5,700+ stocks", "var(--c3)")}{chip(300, 40, "Updated daily", "var(--gold)", 500)}{chip(318, 292, "4 parts", "var(--c1)", 900)}
+    {chip(30, 60, `${COMPANIES_TEXT} stocks`, "var(--c3)")}{chip(300, 40, "Updated daily", "var(--gold)", 500)}{chip(318, 292, "4 parts", "var(--c1)", 900)}
   </>),
 };
 

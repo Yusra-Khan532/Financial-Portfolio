@@ -95,7 +95,7 @@
     "p"
    ],
    [
-    "Shows its pillars and weights",
+    "Shows its pillars and the reasons",
     "y",
     "n",
     "n",
@@ -460,7 +460,7 @@
     "y"
    ],
    [
-    "Pillars and weights shown",
+    "Pillars and reasons shown",
     "y",
     "n"
    ],
@@ -632,7 +632,7 @@
     "y"
    ],
    [
-    "Pillars and weights shown",
+    "Pillars and reasons shown",
     "y",
     "n"
    ],

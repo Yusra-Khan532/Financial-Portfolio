@@ -150,7 +150,7 @@ D: List[Row] = [
     ("E8", "all", "red", "overlap_special_above", 50, "the SEBI cap for those pairs"),
     ("E12", "all", "amber", "share_above", 10, "% of AUM in loss-making companies"),
     ("E12", "all", "red", "share_above", 20, ""),
-    ("E14", "all", "param", "score_below", 40, "FinLit Prism score under which a company counts"),
+    ("E14", "all", "param", "score_below", 40, "Prism Fundamental under which a company counts"),
     ("E14", "all", "amber", "share_above", 20, ""),
     ("E14", "all", "red", "share_above", 35, ""),
     ("E15", "all", "amber", "churn_above", 30, "sum of absolute weight changes / 2, month on month"),

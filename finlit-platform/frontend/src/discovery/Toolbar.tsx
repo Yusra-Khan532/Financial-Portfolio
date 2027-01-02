@@ -168,17 +168,17 @@ export function pickIndustry(v: string, rows: Nse[]): Partial<TState> {
   const r = rows.find((x) => x.ind === v);
   return { ind: v, sct: r?.sct ?? "", mac: r?.mac ?? "", page: 0 };
 }
-const SIZE_LONG: Record<CompanySize, string> = { large: "Large · Above ₹75,000 cr", mid: "Mid · ₹25,000–75,000 cr", small: "Small · ₹10,000–25,000 cr", micro: "Micro · Below ₹10,000 cr" };
+const SIZE_LONG: Record<CompanySize, string> = { large: "Large · Above ₹75,000 Cr", mid: "Mid · ₹25,000–75,000 Cr", small: "Small · ₹10,000–25,000 Cr", micro: "Micro · Below ₹10,000 Cr" };
 export const sizeItems = (S: Pick<TState, "size">, cnt: (p: Partial<TState>) => number): Opt[] =>
   [{ v: "", t: "Any size", c: cnt({ size: "" }), sel: !S.size }, ...(Object.keys(SIZE_LONG) as CompanySize[]).map((k) => ({ v: k, t: SIZE_LONG[k], c: cnt({ size: k }), sel: S.size === k }))];
 export const stageItems = (S: Pick<TState, "stage">, cnt: (p: Partial<TState>) => number): Opt[] =>
   [{ v: "", t: "Any stage", c: cnt({ stage: "" }), sel: !S.stage }, ...STAGES.map((s) => ({ v: s, t: s, c: cnt({ stage: s }), sel: S.stage === s }))];
 
-/** More filters' "About the company": long-term trend, FinLit Prism (both Gold) and the Sector Rotation box. */
+/** More filters' "About the company": long-term trend, Prism Fundamental (both Gold) and the Sector Rotation box. */
 export function AboutCompany({ S, set, cnt, prismOpen }: { S: TState; set: (p: Partial<TState>) => void; cnt: (p: Partial<TState>) => number; prismOpen: boolean }) {
   return <>
     <FSel label="Long-term trend" value={S.lt} any="Any trend" locked={!prismOpen} opts={[...TRENDS.map((t) => [t, t] as [string, string]), ["none", "Not rated"]]} count={(v) => cnt({ lt: v })} onChange={(v) => set({ lt: v, page: 0 })} />
-    <FSel label="FinLit Prism" value={S.pr} any="Any rating" locked={!prismOpen} opts={BANDS.map((t) => [t, t] as [string, string])} count={(v) => cnt({ pr: v })} onChange={(v) => set({ pr: v, page: 0 })} />
+    <FSel label="Prism Fundamental" value={S.pr} any="Any rating" locked={!prismOpen} opts={BANDS.map((t) => [t, t] as [string, string])} count={(v) => cnt({ pr: v })} onChange={(v) => set({ pr: v, page: 0 })} />
     <FSel label="Sector Rotation" value={S.cn} any="Any box" opts={(Object.keys(CORNERS) as (keyof typeof CORNERS)[]).map((k) => [k, `${ARROW[k]} ${CORNERS[k]}`] as [string, string])} count={(v) => cnt({ cn: v })} onChange={(v) => set({ cn: v, page: 0 })} />
   </>;
 }

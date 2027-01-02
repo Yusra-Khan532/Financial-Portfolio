@@ -2,6 +2,7 @@
 // src/components/Toolbar.jsx draws them. The site's header already has the site search, the theme switch and Sign in, so they are not drawn again.
 // "Add IPO dates to Google Calendar" is the site's own calendar feed (components/CalendarSync, task #297): a visitor is sent to sign in; a member
 // opens the same panel as before (Add to Google Calendar, other calendar apps, copy or replace the address).
+import { HeadFigures, type HeadFigure } from "../components/HeadFigures";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { useAuthMaybe } from "../lib/auth";
@@ -20,7 +21,7 @@ const Select = ({ label, value, onChange, options, id }: { label: string; value:
 );
 
 /** "Add IPO dates to Google Calendar": sign in first as a visitor; a member gets the calendar panel. */
-function CalendarLink() {
+export function CalendarLink() {
   const auth = useAuthMaybe();
   const loc = useLocation();
   const [open, setOpen] = useState(false);
@@ -45,16 +46,17 @@ function CalendarLink() {
   );
 }
 
-export function PageHead({ filters, set, tab, typeCounts, exchCounts, updatedLabel, showFilters, crumb }: {
+export function PageHead({ filters, set, tab, typeCounts, exchCounts, updatedLabel, showFilters, crumb, figures }: {
   filters: Filters; set: (p: Partial<Filters>) => void; tab: TabKey; typeCounts: Record<"all" | "mainboard" | "sme", number>; exchCounts: Record<"NSE" | "BSE", number>;
-  updatedLabel: string | null; showFilters: boolean; crumb?: ReactNode;
+  updatedLabel: string | null; showFilters: boolean; crumb?: ReactNode; figures?: HeadFigure[];
 }) {
   // below 761px the site makes every field 16px (no zoom on a phone): a shorter placeholder fits whole there
   const phone = useNarrow(760);
   return (
-    <section className="ipd-head">
+    <section className={"ipd-head" + (figures ? " ipd-head--figs" : "")}>
       <nav aria-label="Breadcrumb" className="ipd-crumbs"><Link className="ipd-lnk" to="/">Home</Link><span aria-hidden="true">›</span>{crumb ?? <span>IPO</span>}</nav>
       <h1 className="ui-title ipd-h1">IPO dashboard</h1>
+      {figures && <div className="ipd-figs"><HeadFigures items={figures} /></div>}
       {showFilters && (
         <div className="ipd-flt">
           <label className="ipd-flt__q">

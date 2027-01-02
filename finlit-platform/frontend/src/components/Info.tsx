@@ -60,11 +60,19 @@ export function InfoProvider({ children }: { children: ReactNode }) {
           {state.g.lines && <ul className="pop-lines">{state.g.lines.map((l, i) => <li key={i}>{typeof l === "string" ? l : <><strong className="pop-k">{l.k}</strong> {l.t}</>}</li>)}</ul>}
           {state.g.read && <div className="hr">{state.g.read}</div>}
           {state.g.formula && <div className="fx">{state.g.formula}</div>}
-          {state.g.note && <div className="hr">{state.g.note}</div>}
+          {state.g.note && !saidAlready(state.g.note, state.g.formula) && <div className="hr">{state.g.note}</div>}
         </>)}
       </div>
     </Ctx.Provider>
   );
+}
+
+/** 25 Dec 2026: for P/E, ROE, ROCE, ROA, asset turnover and debt to equity the site's own note repeats the formula line word for word ("FinLit shows the ROE
+ *  from the company's filings …" under "Return on equity from the company's filings …"). A note whose words are nearly all above it is not said twice. */
+export function saidAlready(note: string, formula?: string | null): boolean {
+  if (!formula) return false;
+  const w = (t: string) => new Set(t.toLowerCase().match(/[a-z]{4,}/g) ?? []), a = w(note), b = w(formula);
+  return a.size > 0 && [...a].filter((x) => b.has(x)).length / a.size >= 0.66;
 }
 
 /** Task #234: an i button's heading starts with a capital letter ("The Sensitivity tab"). A label may be written to read inside a sentence, as the

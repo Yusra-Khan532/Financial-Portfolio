@@ -23,7 +23,7 @@ export function usePlanPrism(symbols: readonly string[], model: ScoreModel | nul
 export type ScoreView = { model: ScoreModel; name: string; score: number | null; word: string | null; band: ScoreBand; why: string | null; pending: boolean; failed?: boolean };
 /** Task #621 (rework): the words of a score that could not be read, in the chip and in its tooltip. */
 export const COULD_NOT_LOAD = "could not load";
-export const COULD_NOT_LOAD_WHY = "The Prism score could not be loaded. Try again in a moment.";
+export const COULD_NOT_LOAD_WHY = "The Prism Fundamental score could not be loaded. Try again in a moment.";
 
 export function prismWord(p: PrismScore): string | null {
   return p.label ? (LABEL_WORD[p.label as PrismLabel] ?? p.label.charAt(0) + p.label.slice(1).toLowerCase()) : null;
@@ -73,7 +73,7 @@ export function prismParts(p: PrismScore | null | "error" | undefined): PartView
  *  company's score is shown in a line. */
 export function ScoreChip({ v, className = "" }: { v: ScoreView; className?: string }) {
   if (v.pending) return null;
-  if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`FinLit Prism ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
+  if (v.score != null) return <PrismBadge score={v.score} label={v.word} size="sm" className={className || undefined} title={`Prism Fundamental ${v.score} out of 100${v.word ? `: ${v.word}` : ""}. Higher is better.`} />;
   return <span className={`plan-chip b-${v.band}${v.failed ? " plan-chip-failed" : ""}${className ? " " + className : ""}`} title={v.why ?? undefined}>{v.name}: {v.failed ? COULD_NOT_LOAD : v.word ? v.word.toLowerCase() : "not rated yet"}</span>;
 }
 

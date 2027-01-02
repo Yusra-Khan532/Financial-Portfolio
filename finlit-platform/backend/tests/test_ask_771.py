@@ -83,7 +83,7 @@ def test_a_card_becomes_sourced_lines_with_finlits_own_figures_only():
     joined = "\n".join(lines)
     assert lines[0].startswith("**Tata Consultancy Services** (TCS), Information Technology · IT - Software")
     assert "₹4,124" in joined and "-0.42% on the day" in joined and "as of 2026-12-17" in joined
-    assert "P/E 29.4x (TTM)" in joined and "ROE 51.2% (FY2026)" in joined and "1Y +8.3%" in joined and "FinLit Prism: 81 of 100 (Strong)" in joined
+    assert "P/E 29.4x (TTM)" in joined and "ROE 51.2% (FY2026)" in joined and "1Y +8.3%" in joined and "Prism Fundamental (FinLit Prism): 81 of 100 (Strong)" in joined
     assert lines[-1] == "Source: FinLit's TCS company page (finlitventures.com/stocks/TCS), as of 2026-12-17."
     assert ladder.card_lines({"symbol": "X"}) == []                           # nothing to say: no lines, never an empty card
 

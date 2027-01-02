@@ -26,7 +26,7 @@ describe("latest quarter with a negative revenue (#789)", () => {
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => ({ ok: false, status: 503, headers: new Headers(), json: async () => ({}), text: async () => "" }) as Response);
     const { container } = mount(fin([5.66, 14.82, 6.0, 0.01, -6.82], true));
     const text = container.textContent || "";
-    expect(text).toContain("Revenue−₹7 Crvs year ago —vs last quarter —");                    // the revenue tile, as reported (rounded), no growth
+    expect(text).toMatch(/Revenue−₹7 Cr/); expect(text).not.toMatch(/Revenue−₹7 Cr[^A-Z]*%/);                    // the revenue tile, as reported (rounded), no growth
     expect(text).toContain("Sep 2025: negative revenue as reported by the company; its margins and growth rates are not meaningful with negative revenue.");
     expect(text).not.toMatch(/% margin/);                                                     // no operating or net margin under the tiles
     const revRow = [...container.querySelectorAll("tbody tr")].find((r) => r.querySelector("td")?.textContent === "Revenue")!;

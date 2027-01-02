@@ -1,6 +1,8 @@
 // Renders the Prism page and report with the real-engine fixtures (no browser): sections present, no advice words, NOT RATED hides scores.
 import { renderToStaticMarkup } from "react-dom/server";
-import { MemoryRouter, Route, Routes, StaticRouter } from "react-router";
+import { MemoryRouter as Memory, Route, Routes, StaticRouter as Static } from "react-router";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
 import report from "../lib/__fixtures__/prismReport.json";
 import variants from "../lib/__fixtures__/prismVariants.json";
@@ -29,6 +31,10 @@ vi.mock("../lib/ui", () => ({ useUI: () => ({ has: () => state.gold, upgrade: ()
 import { PrismPage } from "./Prism";
 import { PrismReportView } from "../components/prism/ReportView";
 
+// 25 Dec 2026: an administrator's report asks for the administrators' own answer, so the page stands inside a query client, as in the app
+const Q = ({ children }: { children: React.ReactNode }) => <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider>;
+const MemoryRouter = (p: ComponentProps<typeof Memory>) => <Q><Memory {...p} /></Q>;
+const StaticRouter = (p: ComponentProps<typeof Static>) => <Q><Static {...p} /></Q>;
 const page = (path: string) => renderToStaticMarkup(<StaticRouter location={path}><Routes><Route path="/prism" element={<PrismPage />} /><Route path="/prism/:symbol" element={<PrismPage />} /></Routes></StaticRouter>);
 // &amp; is decoded last, so "&amp;quot;" reads as "&quot;" (text), never as a quote mark (no double unescaping)
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
@@ -48,17 +54,17 @@ describe("Prism report", () => {
     expect(t).not.toContain("inputs available");          // task #311: nothing at 100%
     expect(t).not.toContain("Some figures are missing");
     expect(t).not.toContain("Model 3.");
-    for (const name of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(t).toContain(name);
+    for (const name of ["Growth & Profitability", "Valuation", "Quality", "Safety index"]) expect(t).toContain(name);
     expect(t).not.toContain("% of the overall score");
     expect(t).not.toContain("Technical indicators assess price trend and momentum separately");   // task #311: the grey note is gone
     expect(t).toContain("Price trend and momentum, shown separately from the score.");
     expect(t).not.toContain("Data completeness and freshness");
-    for (const k of ["Growth & Profitability", "Valuation", "Quality", "Risk"]) expect(html).toContain(`aria-label="${k.replaceAll("&", "&amp;")} factors"`);
+    for (const k of ["Growth & Profitability", "Valuation", "Quality", "Safety index"]) expect(html).toContain(`aria-label="${k.replaceAll("&", "&amp;")} factors"`);
     for (const w of ["Strengths", "Concerns", "Estimated or missing", "Reading", "Strongest first"]) expect(t).toContain(w);
     expect(t).not.toContain("What moved the score");
-    expect(t).toContain("Period used: 2021 to 2026.");
-    expect(t).toContain("Company P/E: 48.01x. Industry peer median: 38.00x. Source: the data provider. Uses 41 positive multiples; 46 of 52 peer records available.");
-    for (const w of ["Quarterly results", "Annual results", "Key financial ratios", "Valuation multiple", "Per share and size", "Balance sheet and profit", "Risk and trading", "Notes", "How to read this report"]) expect(t).toContain(w);
+    expect(t).toContain("Period used: FY21 to FY26.");
+    expect(t).toContain("Company P/E: 48.01×. Industry peer median: 38.00×. Source: the data provider. Uses 41 positive multiples; 46 of 52 peer records available.");
+    for (const w of ["Quarterly results", "Yearly results", "Key financial ratios", "Valuation multiple", "Per share and size", "Balance sheet and profit", "Risk and trading", "Notes", "How to read this report"]) expect(t).toContain(w);
     expect(t).toContain("Valuation against the benchmark");
     expect(t).toContain("Industry P/E median 38.00×");
     expect(t).toContain("Describes the company's financial health from its filings and prices; not a recommendation. Information only, not investment advice.");
@@ -67,11 +73,11 @@ describe("Prism report", () => {
     expect(t).toContain("Show as table");
   });
   it("gives every chart a conclusion as its aria-label", () => {
-    expect(html).toContain('aria-label="Sales rose from ₹2,400 Cr in 2021 to ₹4,295 Cr in 2026."');
+    expect(html).toContain('aria-label="Sales rose from ₹2,400 Cr in FY21 to ₹4,295 Cr in FY26."');
     expect(html).not.toContain("is the sum of");
     expect(html).toContain("Growth &amp; Profitability 69 of 100: Healthy.");
     expect(html).not.toContain("Counts for");
-    expect(html).toMatch(/aria-label="FinLit Prism: Average, 54\.5 out of 100, rated\."/);
+    expect(html).toMatch(/aria-label="Prism Fundamental: Average, 54\.5 out of 100, rated\."/);
   });
   it("does not leak internals", () => {
     for (const w of ["calculationTrace", "inputHash", "snapshotReceipt", R.id]) expect(html).not.toContain(w);
@@ -167,7 +173,7 @@ describe("Prism page", () => {
     state.gold = false;
     const html = page("/prism/TCS"), t = text(html);
     expect(t).toContain("FinLit Prism is part of Gold");
-    expect(t).toContain("Unlock with Gold");
+    expect(t).toContain("Tell me when Gold opens");
     expect(t).toContain("a fictional company, not TCS");
     expect(t).not.toMatch(/\b(buy|sell|avoid)\b/i);
   });
@@ -232,7 +238,7 @@ describe("Prism report top: the card pair (fundamental analysis and technical an
     expect(t).not.toContain("Technical analysis is not included in the financial-health score");   // task #311
     expect(t).toContain("Price trend and momentum, shown separately from the score.");
     expect(t).toContain(ratingWord(th.shortTerm.rating, th.shortTerm.score).word);
-    expect(html).toContain(`aria-label="FinLit Prism: Average, ${score1(R.rating.final)} out of 100`);
+    expect(html).toContain(`aria-label="Prism Fundamental: Average, ${score1(R.rating.final)} out of 100`);
   });
   it("provisional keeps the number and says it is provisional", () => {
     const { t } = top({ ...withTech, rating: { ...R.rating, status: "PROVISIONAL" } });
@@ -264,7 +270,7 @@ describe("Prism report: the technical score tables sit below the Risk table (tas
   it("lists every signal by direction only: no score tables, weights or points (task #37)", () => {
     expect(html).not.toContain("how the score is built");
     for (const col of ["Reading now", "Signal", "Weight", "Points"]) expect(html).not.toContain(`>${col}</th>`);
-    expect(html).toContain("Every signal");
+    expect(html).toContain("Main signals");
   });
   it("uses descriptive trend words only, never the model's Buy, Hold, Reduce or Sell verdicts", () => {
     const plain = html.replace(/<[^>]+>/g, " ");
@@ -275,11 +281,11 @@ describe("Prism report: the technical score tables sit below the Risk table (tas
 describe("Prism page header names the basis the report really uses (model 3.6.16+)", () => {
   it("says Standalone when the report switched to the standalone statements, Consolidated otherwise", () => {
     state.latest = { ...R, statementType: "standalone" };
-    expect(text(page("/prism/NESTLEIND"))).toContain("NESTLEIND · Standalone statements.");
+    expect(text(page("/prism/NESTLEIND"))).toContain("Standalone statements.");
     state.latest = { ...R, statementType: "consolidated" };
-    expect(text(page("/prism/NESTLEIND"))).toContain("NESTLEIND · Consolidated statements.");
+    expect(text(page("/prism/NESTLEIND"))).toContain("Consolidated statements.");
     state.latest = null;
-    expect(text(page("/prism/NESTLEIND"))).toContain("NESTLEIND · Consolidated statements.");
+    expect(text(page("/prism/NESTLEIND"))).toContain("Consolidated statements.");
   });
 });
 

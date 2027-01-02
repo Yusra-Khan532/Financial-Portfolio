@@ -36,7 +36,7 @@ describe("the answer in Company overview", () => {
     const { container } = draw(<CompanyAnswer symbol="exind" />);
     await waitFor(() => expect(container.querySelector(".ca-card")).not.toBeNull());
     expect(container.querySelector(".ca-h")!.textContent).toBe("How healthy is Example Industries financially?");
-    expect(container.querySelector(".ca-p")!.textContent).toBe(EXIND.answer.join(" "));
+    expect(container.querySelector(".ca-p")!.textContent).toBe(EXIND.answer.join(" ").replace("an operating margin of", "an operating margin (after depreciation) of"));   // 25 Dec 2026: named as in Profitability
     expect(asked).toEqual(["/api/stocks/EXIND/answers"]);
   });
   it("shows nothing while the figures are not in, or for a company we do not list", async () => {

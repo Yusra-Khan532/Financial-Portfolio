@@ -51,9 +51,9 @@ def test_empty_a_plan_without_it_and_a_failed_read_are_each_said_so():
         assert ladder.my_lines("portfolio", {"holdings": []}, plan=plan) == [ladder.MY_PLAN_LINE]
         assert ladder.my_lines("watchlist", {"lists": []}, plan=plan) == [ladder.MY_PLAN_LINE]
     assert ladder.my_lines("portfolio", {"holdings": []}, plan="free", admin=True)[0].startswith("- Your Equity portfolio on FinLit holds no")
-    assert ladder.MY_PLAN_LINE.startswith("- Your Equity portfolio and watchlists on FinLit are part of the Equity Portfolio, combined, Gold and "
+    assert ladder.MY_PLAN_LINE.startswith("- Your Equity portfolio and watchlists on FinLit are part of the Gold and "
                                           "Platinum plans")          # the gate's own words (auth.routes.need_area)
-    assert ladder.my_lines("portfolio", None, "This is part of the Equity Portfolio, combined, Gold and Platinum plans. It is not included in this "
+    assert ladder.my_lines("portfolio", None, "This is part of the Gold and Platinum plans. It is not included in this "
                            "member's plan.") == [ladder.MY_PLAN_LINE]
     assert ladder.my_lines("watchlist", None, "Your saved lists could not be loaded right now.")[0].startswith("- FinLit could not read your watchlists")
     assert ladder.my_lines("watchlist", {"lists": []})[0].startswith("- Your watchlists on FinLit hold no companies yet")

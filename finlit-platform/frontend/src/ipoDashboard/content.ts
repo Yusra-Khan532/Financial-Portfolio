@@ -38,5 +38,5 @@ export const FAQ: [string, string][] = [
   ["Can I apply for an IPO here?", "No. FinLit shows information only. Applications go through a broker or bank (ASBA/UPI)."],
 ];
 
-export const DISCLAIMER = "Source: exchange data and the offer documents; issue facts via FinEdge. GMP is as InvestorGain recorded it: informal and unofficial, not an exchange or company figure. Describes; not a forecast or advice. Information only, not investment advice.";
+export const DISCLAIMER = "Source: exchange data and the offer documents; issue facts from the data provider. GMP is as InvestorGain recorded it: informal and unofficial, not an exchange or company figure. Describes; not a forecast or advice. Information only, not investment advice.";
 export const GMP_SOURCE_URL = "https://www.investorgain.com/";

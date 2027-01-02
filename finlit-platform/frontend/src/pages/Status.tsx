@@ -8,9 +8,10 @@ import { adminMonitoring } from "../lib/account";
 import { useAuthMaybe } from "../lib/auth";
 import { useDocTitle } from "../lib/title";
 import { Chip } from "../components/ui";
+import { HeadFigures, type HeadFigure } from "../components/HeadFigures";
 import { GOOD_PCT, healthTone, healthWord, isDegraded, recordLine, when } from "../lib/monitorText";
 
-type Check = { name: string; up: boolean | null; goodPct: number | null; checks: number; checkedAt: string | null };
+type Check = { name: string; up: boolean | null; goodPct: number | null; checks: number; spanMin?: number | null; checkedAt: string | null };
 export type PublicStatus = { checks: Check[]; allUp: boolean; note: string | null; asOf: string };
 
 function CheckList({ checks }: { checks: Check[] }) {
@@ -20,7 +21,7 @@ function CheckList({ checks }: { checks: Check[] }) {
         <li key={c.name} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 12px", justifyContent: "space-between", borderTop: "1px solid var(--border)", paddingTop: 10 }}>
           <b>{c.name}</b>
           <span style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <span className="muted">{recordLine(c.goodPct, c.checks)} · Last checked {when(c.checkedAt)}</span>
+            <span className="muted">{recordLine(c.goodPct, c.checks, c.spanMin)} · Last checked {when(c.checkedAt)}</span>
             <Chip tone={healthTone(c.up, c.goodPct, c.checks)}>{healthWord(c.up, c.goodPct, c.checks)}</Chip>
           </span>
         </li>))}
@@ -48,16 +49,23 @@ export function headline(s: PublicStatus): string {
   return s.checks.some((c) => isDegraded(c.up, c.goodPct, c.checks)) ? "Some services are degraded" : "Everything is up";
 }
 
+/** Task #660 (G4): how many services answer, and when they were last checked. */
+export function statusFigures(s: PublicStatus | undefined, failed: boolean): HeadFigure[] {
+  if (!s) return [{ label: "Services working", value: failed ? null : undefined }, { label: "Last check", value: failed ? null : undefined }];
+  const known = s.checks.filter((c) => c.up != null), last = s.checks.map((c) => c.checkedAt ?? "").sort().at(-1);
+  return [{ label: "Services working", value: known.length ? `${known.filter((c) => c.up).length} of ${s.checks.length}` : null }, { label: "Last check", value: last ? when(last) : null }];
+}
+
 export function StatusPage() {
   const auth = useAuthMaybe();
   const isAdmin = auth?.isAdmin === true && auth.seesAll;   // an admin previewing a plan sees the page as that plan's members do
-  useDocTitle("FinLit status", "Whether FinLit's website and its main data pages are answering right now, checked every minute.");
+  useDocTitle("FinLit status", "Whether FinLit's website and its main data pages are answering right now, checked every few minutes.");
   const q = useQuery({ queryKey: ["status-public"], queryFn: () => apiGet<PublicStatus>("/api/status/public"), refetchInterval: 60_000, retry: 1 });
   const s = q.data;
   return (
     <div className="wrap">
       <header className="dash-h"><div><div className="eyebrow">FinLit</div><h1 className="ui-title">Status</h1>
-        <p className="muted">The website and its main data pages, checked every minute from the server. This page refreshes by itself.</p></div></header>
+        <p className="muted">The website and its main data pages, checked from the server every one to five minutes. This page refreshes by itself.</p></div><HeadFigures items={statusFigures(s, q.isError)} /></header>
       {q.isError && <div className="formerr" role="alert">The status could not be read just now. If the site itself is slow, it may be under repair; try again in a minute.</div>}
       {!s && !q.isError && <div className="skeleton" style={{ height: 160 }} role="status" aria-label="Loading the status" />}
       {s && (

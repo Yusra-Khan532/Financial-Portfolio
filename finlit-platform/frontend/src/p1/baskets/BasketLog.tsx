@@ -12,6 +12,7 @@ import { ApiError, apiGet, apiSend } from "../../lib/api";
 import type { Basket } from "../../lib/query";
 import "../p1.css";
 import "./baskets.css";
+import { NewTag } from "../../components/NewTag";
 
 export type LastRun = { d: string; kind: "start" | "run" | "rules" | "locked" | "invalid"; count: number | null; joined: number; left: number; chip: string | null };
 export type LogBasket = Basket & { lastRun?: LastRun | null; unseen_changes?: number; alertOn?: boolean };
@@ -170,7 +171,7 @@ export function BasketLog({ b, onRun }: { b: LogBasket; onRun: (b: Basket) => vo
     <div className="p1-root" data-p1="baskets" ref={box}>
       <div className="p1-bkh">
         <p className="p1-meta">{metaText(b)}</p>
-        <span className="p1-chg">{chipText(b)}<span className="p1-new">New</span></span>
+        <span className="p1-chg">{chipText(b)}<NewTag of="basketLog" className="p1-new" /></span>
         <button type="button" className="p1-btn" aria-expanded={open} aria-controls={`${id}-b`} onClick={() => setOpen((v) => !v)}>
           {open ? "Hide changes and alerts" : "Changes and alerts"}{!open && unseen > 0 ? ` · ${n0(unseen)} new` : ""}{b.alertOn ? " · alert on" : ""}<span aria-hidden="true">{open ? " ▴" : " ▾"}</span>
         </button>
@@ -180,7 +181,7 @@ export function BasketLog({ b, onRun }: { b: LogBasket; onRun: (b: Basket) => vo
           <div className="p1-tabs" role="tablist" aria-label={`${b.name}: companies, changes and alerts`}>
             {tabs.map(([k, label, isNew]) => (
               <button key={k} type="button" role="tab" id={`${id}-${k}`} aria-selected={tab === k} aria-controls={`${id}-p`} onClick={() => setTab(k)}>
-                {label}{isNew && <span className="p1-new">New</span>}
+                {label}{isNew && <NewTag of="basketLog" className="p1-new" />}
               </button>
             ))}
           </div>

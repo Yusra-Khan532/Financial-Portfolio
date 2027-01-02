@@ -34,8 +34,8 @@ describe("year ends shown beside a non-March year", () => {
     render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <MemoryRouter><FinancialsSection f={renamed(stand as unknown as Financials)} /></MemoryRouter></QueryClientProvider>);
     expect(screen.getAllByRole("columnheader").map((h) => h.textContent)).toContain("FY25");
-    expect(screen.getByText("year to Dec 2025")).toBeTruthy();
-    expect(screen.getByText("year to Dec 2018")).toBeTruthy();
+    expect(screen.getAllByText("year to Dec 2025").length).toBeGreaterThan(0);   // on each of the three statements
+    expect(screen.getAllByText("year to Dec 2018").length).toBeGreaterThan(0);
     expect(screen.getByText("This company's financial year ends in December, not March: each year is named by the year it ends in (FY25 is the year to Dec 2025).")).toBeTruthy();
   });
 

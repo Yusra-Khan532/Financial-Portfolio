@@ -135,7 +135,7 @@ export const chg = (v: number | null | undefined, d = 1) => (v == null ? "—" :
 export const pctOf = (v: number | null | undefined, d = 1) => (v == null ? "—" : (v < 0 ? MINUS : "") + nf(Math.abs(v), d) + "%");
 export const betaTxt = (v: number | null | undefined) => (v == null ? "—" : nf(v, 2));
 /** The one company score's name (task #283). */
-export const SCORE_NAME = "FinLit Prism";
+export const SCORE_NAME = "Prism Fundamental";
 export const toneOf = (label: string | null | undefined) => (label === "Strong" || label === "Healthy" ? "pos" : label === "Average" || label === "Mixed" ? "mid" : label ? "neg" : "none");
 
 /** How the split was decided, said wherever a split appears (pack: "Without quantities, every split says each kind counts the same and that the split is not

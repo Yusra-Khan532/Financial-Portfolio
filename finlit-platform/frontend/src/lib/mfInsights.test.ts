@@ -11,7 +11,7 @@ describe("Indian units", () => {
     expect(money(null)).toBe("—");
   });
   it("folios read as crore, lakh or the plain count", () => {
-    expect(folios(286231680)).toBe("28.62 cr");
+    expect(folios(286231680)).toBe("28.62 Cr");
     expect(folios(2712595, true)).toBe("+27.13 lakh");
     expect(folios(-768)).toBe("−768");
     expect(folios(undefined)).toBe("—");
@@ -48,7 +48,7 @@ describe("trend series", () => {
     expect(aum.axis(8000000)).toBe("80 L");
     expect(aum.axis(250000)).toBe("2.5 L");
     expect(net.axis(-200000)).toBe("−2.0 L");
-    expect(fol.axis(250000000)).toBe("25 cr");
+    expect(fol.axis(250000000)).toBe("25 Cr");
     expect(net.kind).toBe("bars");
   });
 });

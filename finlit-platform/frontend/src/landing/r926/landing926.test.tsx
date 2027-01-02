@@ -58,6 +58,15 @@ describe("#926: taken over from the approved page as it is", () => {
   it("the four generated files are what the pack gives (node scripts/port-landing-926.mjs writes them)", () => {
     expect(() => execFileSync(process.execPath, ["scripts/port-landing-926.mjs", "--check"], { cwd: FE, stdio: "pipe" })).not.toThrow();
   });
+  it("task #930: the score is Prism Fundamental and its fourth part the Safety index; Risk stays the Mutual Fund Score's own part; nothing says that weights are shown", () => {
+    const words = PAGE.replace(/<[^>]*>/g, "\n");
+    expect(PAGE).not.toMatch(/Prism score(?!s)/);
+    expect(PAGE).not.toMatch(/Prism Fundamental 58[^"]*\bRisk\b/);
+    expect(words).toMatch(/\nPrism Fundamental\n/);
+    expect(words.match(/\nSafety index ?\n/g)).toHaveLength(3);
+    expect(words.match(/\nRisk\n/g)).toHaveLength(2);   // the Mutual Fund Score's tile and its row
+    for (const t of [words, PAGE.match(/data-tip="[^"]*"/g)!.join("\n"), ARTICLES]) expect(t).not.toMatch(/\bweights?\b[^\n]*\bshown\b|\bshows?\b[^\n]*\bweights?\b/i);
+  });
   it("no competitor and no AI chatbot is named, on the page, in the articles or in the form", () => {
     for (const t of [PAGE, CONTACT, ARTICLES]) expect(t).not.toMatch(/\b(chatgpt|openai|claude|anthropic|gemini|copilot|perplexity|grok|deepseek|screener\.in|tickertape|trendlyne|moneycontrol|zerodha|groww|upstox|morningstar|multibagg)\b/i);
   });
@@ -145,7 +154,7 @@ describe("#926: figures are the site's own, never the sample's", () => {
     Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: 1440 });
     const { container } = render(<main><LandingMarkup tour={TOUR} /></main>);
     act(() => { stops.push(initGoLive({ redesign: true, ...noop })); });
-    expect([...container.querySelectorAll(".lq-head .lq-p b")].map((b) => b.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined"]);
+    expect([...container.querySelectorAll(".lq-head .lq-p b")].map((b) => b.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF"]);
     expect(container.querySelector("#business")!.textContent).toContain("Custom pricing");
     expect(container.querySelector("#business")!.textContent).toContain("is not registered with SEBI or AMFI");
   });
@@ -166,7 +175,7 @@ describe("#926: the three views and their addresses", () => {
   });
   it("dark is the default there only, and a saved choice always wins; the first paint follows the same rule", () => {
     expect([defaultThemeFor("/"), defaultThemeFor("/plans"), defaultThemeFor("/login")]).toEqual(["dark", "light", "light"]);
-    expect(read("public/theme-init.js")).toContain('t = location.pathname === "/" ? "dark" : "light";');
+    expect(read("public/theme-init.js")).toContain('t = location.pathname === "/" || night ? "dark" : "light";');   // night: a phone in dark mode (task #660, P1)
     let ui!: ReturnType<typeof useUI>, go!: ReturnType<typeof useNavigate>;
     const Probe = () => { ui = useUI(); go = useNavigate(); return null; };
     render(<MemoryRouter initialEntries={["/"]}><UIProvider><Probe /></UIProvider></MemoryRouter>);

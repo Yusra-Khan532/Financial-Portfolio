@@ -117,7 +117,7 @@ export function FlowBars({ flows }: { flows?: ScreenFacets["flows"] }) {
         {rows.map((r) => (
           <li key={r.key}>
             <span className="mfs-fl-n">{r.label}</span>
-            <span className="mfs-fl-track" role="img" aria-label={`${r.label}: ${r.total >= 0 ? "net inflow" : "net outflow"} of ₹${nf(Math.abs(r.total), 0)} crore in ${monthText(r.month)}${r.cut ? "; bar cut, drawn to the edge" : ""}`}>
+            <span className="mfs-fl-track" role="img" aria-label={`${r.label}: ${r.total >= 0 ? "net inflow" : "net outflow"} of ₹${nf(Math.abs(r.total), 0)} Cr in ${monthText(r.month)}${r.cut ? "; bar cut, drawn to the edge" : ""}`}>
               <i className={r.total >= 0 ? "up" : "down"} style={{ width: `${r.width * 50}%` }} />
               {r.cut && <em className={r.total >= 0 ? "up" : "down"}>bar cut</em>}
             </span>
