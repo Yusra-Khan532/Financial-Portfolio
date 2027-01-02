@@ -270,7 +270,7 @@ def test_private_memory_grows_under_15_mb_after_50_questions():
 
 
 def test_the_image_builds_the_model_and_index_fail_soft_and_ships_them():
-    text = (ROOT.parent / "Dockerfile").read_text()
+    text = (ROOT.parent / "Dockerfile").read_text().replace("--chown=finlit:root ", "")     # each COPY sets its owner (2 Jan 2027)
     export = text.index("RUN mkdir -p /models/meaning && (python /tmp/export_meaning_model.py /models/embed /models/meaning")
     index = text.index("python /tmp/build_meaning_index.py /tmp/fl/finlit /models/meaning")
     assert export < text.index("COPY backend/finlit/learn/data") < index           # a Learn page change rebuilds only the index, never the weights

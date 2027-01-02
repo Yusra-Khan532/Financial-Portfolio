@@ -35,14 +35,16 @@
 /* fault 26: sort arrows in the normal grey */
 .sx-root table.psx3-t th .psx3-ar{opacity:1!important;color:var(--muted)!important}
 /* fault 23: the trend pills one width, on one line */
-.sx-root table.psx3-t td.fl-trc :is(.psx3-tp,.tchip,span:first-child){white-space:nowrap}
-.sx-root table.psx3-t td.fl-trc > *{min-width:118px;justify-content:center}
+.sx-root table.psx3-t td.fl-trc :is(.psx3-tp,.tchip,.fl-tl,span:first-child){white-space:nowrap}
+.sx-root table.psx3-t td.fl-trc > *{min-width:138px;justify-content:center}
 /* fault 21: headings two lines at most, the same height */
 .sx-root table.psx3-t tr.psx3-c th{vertical-align:bottom}
 .sx-root table.psx3-t tr.psx3-c th :is(button,.psx3-hl){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;max-width:128px}
 /* fault 22, 70, N15: Since added is the gain and a small date, two lines at most */
 .sx-root .psx3-since,.sx-root .fl-lefton,.sx-root .fl-lowbase{display:block;font:500 var(--fs-12)/1.3 var(--sans);color:var(--muted);white-space:nowrap}
 .sx-root .fl-lefton{color:var(--gold)}
+.sx-root .fl-unchk{font:500 var(--fs-13) var(--sans);color:var(--muted);white-space:nowrap}
+.sx-root .fl-unchk-p{margin:8px 0 0;font:400 var(--fs-13)/1.45 var(--sans);color:var(--muted)}
 .sx-root .fl-today{font:600 var(--fs-13) var(--sans);color:var(--gain);white-space:nowrap}
 
 /* faults 18, 19: the page scrolls, not the table box; a sideways hint and a fade while more columns are to the right */
@@ -63,8 +65,6 @@
 
 /* fault 36, 69, N12: the disclaimer and the questions box as wide as the list, with the page's margins */
 .sx-root .psx-screen :is(.disclaimer,.psx-disc,.p1-faq,.sx-disc){max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
-#main:has(.sx-root) :is(.disc-wrap,.site-disc,.faq-wrap,.pfq){max-width:var(--wrap,1240px);margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px;box-sizing:border-box}
-
 /* fault 47, N12: Track record words beside its chart; One company with no empty half */
 .p1-root .p1-trrow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}
 .p1-root .p1-trrow .p1tr-chart{margin:0}
@@ -144,8 +144,11 @@
 [data-theme="dark"] .sx-root .fl-lr i{background:var(--s3)}
 
 /* fault 49: the theme cards fill their last row */
-.sx-root .psx-themes{display:flex!important;flex-wrap:wrap;gap:10px}
-.sx-root .psx-themes>.psx-th{flex:1 1 260px;min-width:0}
+.sx-root .psx-themes{display:grid!important;grid-template-columns:repeat(var(--fl-cols,3),minmax(0,1fr));gap:10px}
+.sx-root .psx-themes>.psx-th{min-width:0}
+.sx-root .fl-thn{margin:0 0 8px}
+@media (max-width:1100px){.sx-root .psx-themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.sx-root .psx-themes{grid-template-columns:minmax(0,1fr)}}
 /* fault 38: the full table's search and filters */
 .psx3-x .fl-xtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--border);background:var(--s1)}
 
@@ -159,5 +162,26 @@ body:has(.sx-root) :is(.pgd593-in,.pfq-in){width:auto!important;margin-left:0!im
   body:has(.sx-root):has(.nv-shell.is-side) :is(section.pgd593,section.pfq){padding-left:20px!important;padding-right:36px!important}
 }
 @media (max-width:760px){body:has(.sx-root) :is(section.pgd593,section.pfq){padding-left:14px!important;padding-right:14px!important}}
+/* fault 46: under the top menu the same width as the list: centred, 1,640 px at most, and the 36 px kept clear for the Feedback tab */
+@media (min-width:861px){body:has(.sx-root):has(.nv-shell.is-top) :is(section.pgd593,section.pfq){max-width:1640px!important;margin-left:auto!important;margin-right:auto!important;padding-right:36px!important}}
 /* fault 35: the page's own small labels in sentence case on the screener too */
 body:has(.sx-root) :is(.sp-eyebrow,.mfs-disc-k,.pfq-k){text-transform:none!important;letter-spacing:0!important}
+
+/* ---- the check of 29 Dec 2026 ---- */
+/* fault 34: the New tag on the picked view takes the button's own text colour (it was gold on cream, 1.6 to 1) */
+.sx-root .p1-views button[aria-pressed="true"] .p1-new{background:transparent;color:inherit;border-color:currentColor}
+/* fault 39: "Prism Fundamental" in full in the full table, and its badge on one line */
+.sx-root table.psx3-t th.fl-pf{min-width:124px}
+.sx-root table.psx3-t thead tr.psx3-c th button.psx3-hw.psx3-hw.psx3-hw{min-width:94px;max-width:128px}
+/* #660 G6: the gold rank numbers in dark ink (white on this gold was 3.1 to 1), the same in both themes */
+.sx-root .psx-gold{color:var(--ui-on-prism)}
+/* #660 M15: the date list scrolls inside */
+.psx3-dl{max-height:min(420px,60vh);overflow-y:auto;overscroll-behavior:contain}
+/* fault 48: Changes: short lines, and the four figures only as tall as they are */
+.p1-root .p1ch-top{align-items:start}
+.p1-root .p1-jl ul{padding-left:0;list-style:none;gap:8px}
+.p1-root .p1-jl li small{color:var(--muted);font-size:var(--fs-12)}
+.p1-root .p1-jl .p1-jlw{display:block;color:var(--muted);font-size:var(--fs-13);line-height:1.4}
+/* a full name in the "In and out most often" chip wraps on a phone; the card's Rank score stays on one line */
+.p1-root .p1ch-io .p1-chip{max-width:100%;height:auto;white-space:normal;text-align:left}
+.sx-root .fl-arc-k .fl-rk{grid-column:1/-1;display:flex;align-items:baseline;gap:6px}

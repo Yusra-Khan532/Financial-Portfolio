@@ -56,7 +56,7 @@ import { barFromParams, pageFromParams, sortFromParams, stateParams, type Histor
 import { useSearchParams } from "react-router";
 import "../../../styles/adv659.css";
 import "../../../styles/screener659p7.css";
-import { LOW_BASE_WORDS, lowBase, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
+import { HELD_WHY, HELD_WORD, heldNote, industryOf, LOW_BASE_WORDS, lowBase, lowBaseLast, oneTerm, p1, prismWord1, sectorName, shownName, signed1, unitOf, withUnit, type Unit } from "../../../lib/screener659p7";   // task #659, phase 7 (the 18 Dec pack, reference/fixes_18dec.css)
 import { NewTag } from "../../NewTag";
 // Task #542 (item 67): the Sector reading chips take Sector Pulse's colour map (lib/pulsePack COLOUR), the one map every page uses; the screener had its own,
 // with Below trend red and Losing steam amber, the reverse of Sector Pulse's legend. The rotation box is named from its code (lib/rotation CORNER_WORD), so a
@@ -120,9 +120,22 @@ export function TechPill({ v }: { v: number }) {
 
 const alignOf = (c: PresetColumn) => c.align ?? (c.format === "text" || c.format === "label" || c.format === "badge" ? "left" : "right");
 
+/** The very-low-base growths go last only in a list that shows them and has no top ten of its own (the server's rule, presets/api.low_base_last): anywhere else
+ *  a company would sit at the end with no reason in sight. */
+const basesLast = (d: PresetDetail | undefined): boolean => !!d && !!d.columns?.some((c) => c.key === "q_profit_yoy") && !d.rows?.some((r) => r.top === true);
+
+/** Task #659 (fault 49): how many boxes a row, so the last row is full or nearly so: 5 as one row, 6 as 3 + 3, 7 as 4 + 3. */
+export function themeCols(n: number): number {
+  if (n <= 5) return Math.max(1, n);
+  return [5, 4, 3].reduce((k, c) => ((c - (n % c)) % c < (k - (n % k)) % k ? c : k), 5);
+}
+/** "5 in play · 1 emerging": the list counts the industries in play, and the others say what they are. */
+export const themeCounts = (themes: Pick<Theme, "state">[]): string =>
+  Object.keys(STATE_WORD).map((s) => [themes.filter((t) => t.state === s).length, (STATE_WORD[s as Theme["state"]] ?? s).toLowerCase()] as const).filter(([n]) => n > 0).map(([n, w]) => `${nf(n, 0)} ${w}`).join(" · ");
 function ThemeCards({ themes, on, onPick }: { themes: Theme[]; on: string | null; onPick: (industry: string) => void }) {
   return (
-    <div className="psx-themes" role="group" aria-label="Themes. Choose one to show only its leaders.">
+    <><p className="psx-meta fl-thn">{themeCounts(themes)}</p>
+    <div className="psx-themes" role="group" aria-label="Themes. Choose one to show only its leaders." style={{ "--fl-cols": themeCols(themes.length) } as CSSProperties}>
       {themes.map((t) => {
         const breadth = asPct(t.breadth), market = asPct(t.marketBreadth ?? null), pressed = on === t.industry;
         return (
@@ -136,7 +149,7 @@ function ThemeCards({ themes, on, onPick }: { themes: Theme[]; on: string | null
             {t.reason && <span className="psx-thr">{t.reason}</span>}
           </button>);
       })}
-    </div>);
+    </div></>);
 }
 
 // ---------- the table (pack P5) ----------
@@ -202,7 +215,7 @@ export function ownFigure(c: PresetColumn, r: PresetRow): [string, ReactNode] | 
   if (PRISM_KEYS.has(c.key)) { const b = prismBadgeOf(r); return b ? ["Prism Fundamental", b] : null; }
   return r[c.key] != null ? [c.label, <CellValue key="f" v={r[c.key]} f={c.format} k={c.key} />] : null;
 }
-const SHORT_HEAD: Record<string, string> = { prism_fundamental: "Growth" };   // S19, as in the main table (S7): the full name in title and aria-label
+const SHORT_HEAD: Record<string, string> = { prism_fundamental: "Growth", market_cap: "Mkt cap (₹ Cr)" };   // S19, as in the main table (S7): the full name in title and aria-label
 
 /** Task #555 (A8): the three columns the page works out from each row's fields: Prism change, Sector and Also on. */
 export const OWN_COLS: Record<"fl_pchg" | "fl_sec" | "fl_also", PresetColumn> = {
@@ -377,7 +390,7 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
     return l ? cloneElement(td as ReactElement<{ className?: string }>, { className: ((td as ReactElement<{ className?: string }>).props.className ?? "") + l }) : td; };
   const cell0 = (r: PresetRow, c: PresetColumn): ReactNode => {
     const v = r[c.key], hatch = empty.has(c.key) ? " psx3-hatch" : "";
-    if (c.key === "price") return <td key={c.key} className={"psx-a-right" + hatch}><b>{typeof r.price === "number" ? nf(r.price, 2) : MINUS}</b>{typeof r.ret_1d === "number" && <small className={"psx-chg " + (r.ret_1d >= 0 ? "up" : "dn")}>{signed(r.ret_1d)}%</small>}{typeof r.ret_1d !== "number" && <small className="psx-chg" title={typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY} aria-label={`Day change not shown: ${typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY}`}>{MINUS}</small>}</td>;
+    if (c.key === "price") return <td key={c.key} className={"psx-a-right" + hatch}><b>{typeof r.price === "number" ? nf(r.price, 2) : MINUS}</b>{typeof r.ret_1d === "number" && <small className={"psx-chg " + (r.ret_1d >= 0.05 ? "up" : r.ret_1d <= -0.05 ? "dn" : "flat")}>{signed(r.ret_1d)}%</small>}{typeof r.ret_1d !== "number" && <small className="psx-chg" title={typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY} aria-label={`Day change not shown: ${typeof r.ret_1d_note === "string" ? r.ret_1d_note : NO_DAY}`}>{MINUS}</small>}</td>;
     // task #555 (A6): a trend shows its label only; the reading is in the tooltip, and after the label with Columns › Trend readings
     if (TECH_KEYS.test(c.key)) return <td key={c.key} className={"psx-a-left fl-trc" + hatch} title={trendTitle(c.label, typeof v === "number" ? v : null)}><TrendChip v={typeof v === "number" ? v : null} num={trnum} /></td>;
     // task #659: the two trend labels as a list's own columns ("Uptrend on both views"), the All-rounders cells and the gainers' dates
@@ -401,9 +414,10 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
       // task #659 (faults 22, 70): the gain and the day it was added; NIFTY 500 over the same days is in the title; a company added at this close reads "Added today"
       const today = c.key === "since_added_pct" && typeof r.added_on === "string" && r.added_on === (d.list?.date ?? null) && r.added_baseline !== true;
       const idx = typeof bench === "number" ? `NIFTY 500 ${signed(bench)}% over the same days.` : "";
+      const held = heldNote(c.key === "since_added_pct" ? r.since_added_note : c.key === "since_then_pct" ? r.since_then_note : null);      // task #659, point 3
       const left = c.key === "since" ? leftOn(r) : null;      // fault 13: a Top gainer that has left its list is marked beside its gain
-      return <td key={c.key} className={"psx-a-right" + hatch + (left ? " fl-leftrow" : "")} title={[lead, sum, idx, left ? `${left}: the gain runs to the close of that day.` : ""].filter(Boolean).join(" ") || undefined}>
-        {today ? <span className="fl-today">Added today</span> : typeof v === "number" ? <span className={"psx3-ret " + (v > 0.05 ? "up" : v < -0.05 ? "dn" : "flat")}>{signed(v)}%</span> : <CellValue v={v} f={c.format} />}
+      return <td key={c.key} className={"psx-a-right" + hatch + (left ? " fl-leftrow" : "")} title={[lead, held, held ? "" : sum, held ? "" : idx, left ? `${left}: the gain runs to the close of that day.` : ""].filter(Boolean).join(" ") || undefined}>
+        {today ? <span className="fl-today">Added today</span> : typeof v === "number" ? <span className={"psx3-ret " + (v > 0.05 ? "up" : v < -0.05 ? "dn" : "flat")}>{signed(v)}%</span> : held ? <span className="fl-unchk">{HELD_WORD}</span> : <CellValue v={v} f={c.format} />}
         {inside && !today && <small className="psx3-since">{day(inside)}</small>}
         {left && <small className="fl-lefton">{left}</small>}
         {c.key === "q_profit_yoy" && lowBase(v) && <small className="fl-lowbase">{LOW_BASE_WORDS}</small>}</td>;
@@ -481,6 +495,10 @@ function Table({ d, cols: given, rows, sort, setSort, latest, picked, setPicked,
 /** Task #504 (S15): the table's scroll box, with the depth cues, the long headings marked and the frozen width for the group names (screenTable.ts). */
 /** Task #659: the page scrolls, not the table's own box (fault 18: all 25 rows show); one Expand button, the toolbar's (fault 29: no floating enlarge icon);
  *  a table wider than its box says "Scroll sideways for more columns →" and fades at its right edge (fault 19). */
+/** Task #659, point 3: why a move reads "Being checked", under the table and the phone's cards (a title alone is not seen on a touch screen). */
+export function HeldLine({ rows }: { rows: PresetRow[] }) {
+  return rows.some((r) => heldNote(r.since_added_note) || heldNote(r.since_then_note)) ? <p className="fl-unchk-p">{HELD_WORD}: {HELD_WHY}</p> : null;
+}
 export const SIDE_HINT = "Scroll sideways for more columns";
 function TableBox({ children }: { children: ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
@@ -592,7 +610,9 @@ export function ListCards({ rows, first, listDay }: { rows: PresetRow[]; first: 
             <span className="fl-arc-h"><span className="fl-arc-n">{typeof r.rank === "number" ? r.rank : first + i + 1}</span><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}><b title={codeNote(r)}>{shownName(r)}</b></Link>{prismBadgeOf(r)}</span>
             <small className="fl-arc-s">{[codeText(r), cap, ind].filter(Boolean).join(" · ")}</small>
             <span className="fl-arc-k"><span><small>Close</small>{typeof r.price === "number" ? `₹${nf(r.price, 2)}` : MINUS}</span><span><small>Day</small>{pct(r.ret_1d)}</span>
-              <span><small>Since added</small>{today ? "Added today" : pct(since)}{left && <small className="fl-lefton">{left}</small>}</span></span>
+              <span><small>Since added</small>{today ? "Added today" : since == null && heldNote(r.since_added_note) ? <span className="fl-unchk">{HELD_WORD}</span> : pct(since)}{left && <small className="fl-lefton">{left}</small>}</span>
+              {/* #660 P6: a list in the order of its Rank score shows that score on every card, or it looks unsorted beside the Prism scores */}
+              {typeof r.rank_score === "number" && <span className="fl-rk"><small>Rank score</small>{p1(r.rank_score)}</span>}</span>
             {(st || lt) && <small className="fl-arc-l">Short term: {st ?? MINUS} · Long term: {lt ?? MINUS}</small>}
           </li>);
       })}</ol>
@@ -664,6 +684,13 @@ export function AboutNote({ a }: { a: ScreenAbout }) {
       <span role="list">{a.use.map((u) => <span role="listitem" key={u}>{u}</span>)}</span>
     </span>);
 }
+/** Task #659 (fault 50): "12 pass · new list" while it is new; after that "0 pass · saved since 11 Dec", the day its record began. */
+export function arListText(d: Pick<PresetDetail, "listText" | "count" | "list">, sessions: Pick<HistorySession, "date" | "saved">[]): string {
+  const n = `${nf(d.count, 0)} pass`, saved = sessions.filter((s) => s.saved !== false).map((s) => s.date).sort(), first = d.list?.first ?? saved[0];
+  if (/new list/.test(d.listText ?? "")) return saved.length > NEW_LISTS && first ? `${n} · saved since ${day(first)}` : (d.listText as string);
+  return first ? `${n} · saved since ${day(first)}` : n;
+}
+const NEW_LISTS = 10;      // two weeks of closes
 const Disclaimer = ({ text }: { text?: string }) => <p className="psx-disc" role="note">{text || DISCLAIMER}</p>;
 
 /** Task #555 (A8): the Columns panel of a list: what the table shows, then one check box per column the list can show, by the group it joins. */
@@ -741,9 +768,9 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const d = q.data, err = q.error;
   // task #659 (C17): a sort covers the whole list, not only the 25 shown: the list is read whole (one call, as Expand does) and paged here
   const longList = !!d && (d.available ?? d.count) > (d.pageSize ?? PAGE_SIZE);
-  // task #659 (fault 14): Strong results places the very-low-base profit growths after the normal figures, over the whole list. N6: Charts pages the whole list
-  const lowBaseList = !!d && d.columns?.some((c) => c.key === "q_profit_yoy") && (d.rows ?? []).some((r) => lowBase(r.q_profit_yoy));
-  const sortAll = (!!sort || !!lowBaseList || (view === "charts" && !p1)) && longList;
+  // N6: Charts pages the whole list. 29 Dec 2026: the very-low-base order is the server's (every page, one numbering); page 1 alone was read whole and put
+  // its seven last, so the table began at number 8 and no page showed the seven
+  const sortAll = (!!sort || (view === "charts" && !p1)) && longList;
   const groupName = route.groups.find((g) => g.id === groupId)?.name ?? null, allRounder = isAllRounder(id) || groupName === AR_GROUP;
   // P10: every row that passes the filters, every column, on one page
   const fullQ = useQuery<PresetDetail, ApiError>({ queryKey: ["preset-full", id, [...chips].sort().join(","), asOn, JSON.stringify(bar), figs.join(",")], enabled: (expand || sortAll || (allRounder && longList)) && !!id, staleTime: 300_000,
@@ -766,7 +793,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const shown = useMemo(() => (banded ? listColumns(defCols, scx, { past, latest: latestOn, own: ownSector }) : gainersColumns(allCols.filter((c) => !HIDDEN.has(c.key) && c.key !== "market_cap"))), [defCols, allCols, scx, past, latestOn, ownSector, banded]);
   const whole = sortAll && fullQ.data ? fullQ.data.rows : null;
   const sorted = useMemo(() => { const xs = sortPresetRows(rowsForTheme(withOwnFields(whole ?? d?.rows ?? [], d?.id ?? null), activeTheme), sort);
-    return sort ? xs : [...xs.filter((r) => !lowBase(r.q_profit_yoy)), ...xs.filter((r) => lowBase(r.q_profit_yoy))]; }, [d, whole, activeTheme, sort]);
+    return sort || !basesLast(d) ? xs : lowBaseLast(xs); }, [d, whole, activeTheme, sort]);
   // SPEC-all-rounders 4: under 640 px the cards show the first ten, then "Show all NN" opens the whole list (read once, like the summary strip)
   const cardRows = useMemo(() => (!allRounder || !fullQ.data ? null : whole ? sorted : sortPresetRows(withOwnFields(fullQ.data.rows, d?.id ?? null), sort)), [allRounder, whole, sorted, fullQ.data, d, sort]);
   const rows = useMemo(() => (whole ? sorted.slice(offset, offset + (d?.pageSize ?? PAGE_SIZE)) : sorted), [whole, sorted, offset, d]);
@@ -779,7 +806,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
   const ownCol = allCols.find((c) => c.band === "This screen" && c.format !== "text") ?? null;      // a figure, not a word (Emerging tech's sub-theme would squeeze the list)      // the screen's own first figure, on the list and the cards
   useEffect(() => { setCardPage(0); }, [pageKey, bar, sort]);
   const name = d?.name ?? preset?.name ?? "";                   // L13: never the raw screen id while loading
-  const openRow = useCallback((r: PresetRow): PanelRow => ({ symbol: r.symbol, name: r.name, sector: r.sector as string | undefined, price: r.price as number | undefined, facts: r.facts as PanelRow["facts"], draw: r.draw as PanelRow["draw"], screen: d?.id,
+  const openRow = useCallback((r: PresetRow): PanelRow => ({ symbol: r.symbol, name: r.name, sector: industryOf(r) || undefined, price: r.price as number | undefined, facts: r.facts as PanelRow["facts"], draw: r.draw as PanelRow["draw"], screen: d?.id,
     // task #394 (file 37): the list's day, the row's official close of it (price_on) and the day of its figures (factsAsOf, when the server sends it)
     listDay: d?.asOf ? String(d.asOf).slice(0, 10) : null, priceOn: typeof r.price_on === "number" ? r.price_on : null,
     factsAsOf: typeof r.factsAsOf === "string" ? r.factsAsOf : d?.factsAsOf ?? null,
@@ -839,7 +866,7 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
         <button key={v} type="button" aria-pressed={!p1On && view === v} onClick={() => setView(v)}>{l}</button>)}
         {track && !gainers && preset?.kind !== "themes" && ([["track", "Track record"], ["changes", "Changes"]] as const).map(([v, l]) =>
           <button key={v} type="button" aria-pressed={p1On === v} onClick={() => setP1(v)}><span className="p1-root" data-p1="track">{l} <NewTag of="trackRecord" className="p1-new" /></span></button>)}</span> : undefined}>
-      {allRounder && d && <p className="psx-meta fl-armeta"><b>{d.listText || `${nf(d.count, 0)} pass · new list`}</b><PsxInfo label="New list" text={AR_LIST_INFO} /></p>}
+      {allRounder && d && <p className="psx-meta fl-armeta"><b>{arListText(d, sessions)}</b><PsxInfo label="this list" text={AR_LIST_INFO} /></p>}
       {arStrip && d && d.count > 0 && <p className="fl-arsum" role="note"><b>{nf(arStrip.sound, 0)}</b> rated Healthy or Strong · <b>{nf(arStrip.leaders, 0)}</b> lead their peers · <b>{nf(arStrip.industries, 0)}</b> {arStrip.industries === 1 ? "industry" : "industries"}</p>}
       {d?.waiting && d.count > 0 && <p className="fl-wait" role="status">{d.waiting}</p>}{/* SPEC-all-rounders 7: the last list stays, with why it is not today's */}
       {!dated && !allRounder && (d || preset) && (      /* no saved list to pick from yet: the screen's own count and date */
@@ -899,21 +926,22 @@ export function ScreenView({ route, track = false }: { route: PresetRoute; track
               : view === "list" && banded ? <ListChart rows={rows} pick={pick} onPick={setPick} toPanel={openRow} listDay={d.asOf ? String(d.asOf).slice(0, 10) : null} first={d.offset ?? 0} count={d.count} topCount={d.topCount}
                   figure={key ? { label: key.header, about: key.about, show: key.value, line2: key.line2 } : null} />
               : <><TableBox><Table {...tableProps} cols={shown} rows={rows} first={d.offset ?? 0} spark={banded && sc.on.includes("spark") ? prices.data ?? {} : undefined} slim /></TableBox>
-                {allRounder ? <ArCards rows={cardRows ?? rows} id={d.id} first={cardRows ? 0 : d.offset ?? 0} /> : narrow ? <ListCards rows={rows} first={d.offset ?? 0} listDay={d.list?.date ?? null} /> : null}</>}
+                {allRounder ? <ArCards rows={cardRows ?? rows} id={d.id} first={cardRows ? 0 : d.offset ?? 0} /> : narrow ? <ListCards rows={rows} first={d.offset ?? 0} listDay={d.list?.date ?? null} /> : null}
+                <HeldLine rows={rows} /></>}
             <SelectionBar n={picked.length} maxCompare={maxCompare} onCompare={() => nav(`/compare?c=${picked.join(",")}`)} onWatch={addPicked} onClear={() => setPicked([])} />
             {paged && range && view !== "charts" && <Pager d={d} range={range} busy={q.isFetching} goTo={goTo} />}
           </>}
       </div>}
       {!p1On && !gainers && preset?.kind !== "themes" && leftQ.data && <LeftDrop rows={leftQ.data.left ?? []} counts={leftQ.data.counts} asOn={asOn} latest={d?.list?.latest ?? null} first={leftQ.data.first} mode={leftMode} setMode={setLeftMode} />}
       {!p1On && d?.rankScoreNote && !!d.rows.length && <p className="psx-notes" role="note">{d.rankScoreNote}</p>}
-      {allRounder && <p className="psx-notes fl-arfoot" role="note">{AR_FOOTER}</p>}
+      {allRounder && !!d?.count && <p className="psx-notes fl-arfoot" role="note">{AR_FOOTER}</p>}
       <Disclaimer text={d?.disclaimer} />
       {expand && d && (
         <ExpandLayer title={name} onClose={() => setExpand(false)} every={banded ? { on: every, set: setEvery } : undefined}
           tools={<><input className="psx3-q" type="search" value={bar.q} onChange={(e) => setBar({ ...bar, q: e.target.value })} placeholder="Search company or sector" aria-label="Search the full table" /><FilterMenus d={d} f={{ bar, set: setBar }} onAddRule={route.clear} /></>}
           line={`${past ? onDay : `Latest · ${capFirst(onDay)}`} · ${capFirst(nf(fullQ.data?.available ?? d.available ?? d.count, 0))} companies${every || !banded ? " · Every column" : ""}${nOn ? ` · ${capFirst(nOn)} ${nOn === 1 ? "filter" : "filters"} on` : ""}`}>
           {!fullQ.data ? <div className="skeleton" style={{ height: 300 }} role="status" aria-label="Loading the full table" />
-            : <Table {...tableProps} cols={fullCols} rows={sortPresetRows(withOwnFields(fullQ.data.rows, d.id), sort)} first={0} />}
+            : <Table {...tableProps} cols={fullCols} rows={sort ? sortPresetRows(withOwnFields(fullQ.data.rows, d.id), sort) : basesLast(d) ? lowBaseLast(withOwnFields(fullQ.data.rows, d.id)) : withOwnFields(fullQ.data.rows, d.id)} first={0} />}
         </ExpandLayer>)}
       {chart && <ChartPanel key={chart.symbol} row={chart} onClose={() => setChart(null)} onStep={step} />}
     </Frame>);

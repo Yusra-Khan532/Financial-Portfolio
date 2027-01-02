@@ -7,7 +7,7 @@ import { gateName, planName } from "./planNames";
 import { applyPalette } from "./palettes";
 import { usePrefs } from "./prefs";
 import { SectorAccess } from "./sectorAccess";
-import { defaultThemeFor, readStoredTheme, THEME_STORAGE_KEY, type Theme } from "./theme";
+import { defaultThemeFor, readStoredTheme, tellPhone, THEME_STORAGE_KEY, type Theme } from "./theme";
 
 export type { Plan };
 /** Task #410: what a gate can ask for. An access tier (basic, silver, gold), or what a tier cannot say: a Platinum-only tool ("platinum"), the shares
@@ -65,7 +65,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
 
   const prefs = usePrefs();
   // before the paint (task #926): leaving the dark landing page never shows the next page dark for a moment
-  useLayoutEffect(() => { root.dataset.theme = theme; applyPalette(prefs.palette, theme, root); }, [theme, prefs.palette, root]);
+  useLayoutEffect(() => { root.dataset.theme = theme; applyPalette(prefs.palette, theme, root); tellPhone(theme, getComputedStyle(root).getPropertyValue("--bg").trim()); }, [theme, prefs.palette, root]);
   useEffect(() => { if (prefs.density === "compact") root.dataset.density = "compact"; else delete root.dataset.density; write("finlit-density", prefs.density); }, [prefs.density, root]);
   useEffect(() => { root.dataset.plan = plan; if (DEMO) write("finlit-plan", plan); }, [plan, root]);
 

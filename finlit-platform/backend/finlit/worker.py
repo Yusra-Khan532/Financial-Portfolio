@@ -1671,6 +1671,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_probe.add_argument("symbol", nargs="?", default="RELIANCE")
     p_alerts = sub.add_parser("check-alerts", help="evaluate members' alerts and watchlist targets; notify in the app and by email")
     p_alerts.add_argument("--kind", choices=["live", "daily", "all"], default="all", help="live: price metrics (market hours); daily: the rest (evenings)")
+    p_copy = sub.add_parser("copy-alerts", help="task #958: copy today's alerts to the new Alerts page's table; prints read, copied and skipped with the reasons")
+    p_copy.add_argument("--dry-run", action="store_true", help="count only, change nothing")
+    p_al2 = sub.add_parser("alerts2", help="task #958: one run of the new Alerts: market, evening, hourly, news or send (docs/ALERTS-V2.md); ends at once while the feature is off")
+    p_al2.add_argument("run", choices=("market", "evening", "hourly", "news", "send", "trial"), help="trial: what would have fired on the last trading days; nothing is kept")
+    p_al2.add_argument("--days", type=int, default=30, help="trial: how many trading days")
+    p_al2.add_argument("--max-minutes", type=float, default=4.0, help="news: no new file is read after this many minutes; send: no new message is sent")
+    p_al2.add_argument("--sample", action="store_true", help="trial: every member with a list, with the same four alerts on all their stocks")
     sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
@@ -2319,6 +2326,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 from .digest import send_digests
                 print(await send_digests(store.pool, mailer, settings.public_site_url), "digests sent")
             return 0
+        if args.cmd == "copy-alerts":
+            from .alerts2 import copyold
+            async with store.pool.acquire() as conn:
+                print(await copyold.copy(conn, dry=args.dry_run))
+            return 0
+        if args.cmd == "alerts2":
+            from .alerts2 import jobs as alerts2_jobs
+            return await alerts2_jobs.run(store, settings, args.run, args.days, args.sample, args.max_minutes)
         if args.cmd == "send-whatsapp":
             from . import whatsapp as wa
             if not wa.enabled():

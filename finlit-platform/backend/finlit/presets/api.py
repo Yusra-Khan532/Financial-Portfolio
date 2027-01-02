@@ -19,7 +19,7 @@ from datetime import date as _date, datetime, timezone
 from zoneinfo import ZoneInfo
 
 from ..screener.data import get_table
-from . import engine, history, savedlists, service
+from . import engine, footing, history, savedlists, service
 from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, MERGED_INTO, WORDS, Preset, render_card
 from .registry import chip_by_id as registry_chip
 from .sectorread import CORNER_NAMES
@@ -54,7 +54,7 @@ def _chips(p: Preset) -> List[dict]:
     return [{"id": c.id, "label": c.label, "default": c.default, "description": c.description, **({"sub": True} if (c.effect or {}).get("sub") else {})} for c in p.chips]
 
 
-def _list_text(p: Preset, cached: dict | None) -> str | None:
+def _list_text(p: Preset, cached: dict | None, today: Optional[_date] = None) -> str | None:
     """What the card says about its list: "40 pass · the top 10 first" (the Top 10 screens: the ten strongest first, then every other company that passes, as
     the list shows them and as the screen's own list text says; QA 23 Nov: "Top 10 of 33 that pass" read as if only ten were listed), nothing for the others."""
     if not cached:
@@ -63,7 +63,8 @@ def _list_text(p: Preset, cached: dict | None) -> str | None:
         return cached.get("listText")
     n = cached["count"]
     if getattr(p, "group", None) == AR_GROUP:
-        return WORDS["listText"].replace("{count}", str(n))       # task #659: "NN pass · new list" (its record starts on launch day)
+        # task #659: "NN pass · new list" while it is new; 29 Dec 2026 (fault 50): after that the count alone, and the page adds since when it is saved
+        return WORDS["listText"].replace("{count}", str(n)) if _is_new(p, today) else f"{n} pass"
     return f"{n} pass · The top {p.limit} first" if p.top10 else None      # the other screens page through everything that passes: the count says it all
 
 
@@ -173,7 +174,7 @@ def _history_columns(cols: List[dict], p: Preset, then: bool) -> List[dict]:
     return cols[:at] + extra + cols[at:]
 
 
-SAVED_KEYS = ("added_on", "lists_on", "added_baseline", "since_added_pct", "price_added", "price_on", "bench_since_added_pct", "since_then_pct", "price_latest", "bench_since_then_pct")
+SAVED_KEYS = ("added_on", "lists_on", "added_baseline", "since_added_pct", "price_added", "price_on", "bench_since_added_pct", "since_then_pct", "price_latest", "bench_since_then_pct", "since_added_note", "since_then_note")
 
 
 async def _saved_figures(store, p: Preset, active: List[str], rows: List[dict], day: _date) -> Optional[dict]:
@@ -190,13 +191,21 @@ async def _saved_figures(store, p: Preset, active: List[str], rows: List[dict], 
             t = await get_table(store)
         except Exception:
             t = None
+    now: Dict[str, Optional[float]] = {}
     for r in rows:
         sym = r.get("symbol")
-        lp = sl.on(latest).get(sym)
-        if lp is None and t is not None and sym in t.pos and "price" in t.cols:      # no longer on the latest list: the latest close
+        now[sym] = sl.on(latest).get(sym)
+        if now[sym] is None and t is not None and sym in t.pos and "price" in t.cols:      # no longer on the latest list: the latest close
             v = t.cols["price"][t.pos[sym]]
-            lp = v if v == v else None
-        r.update(savedlists.row_figures(sl, sym, day, lp, bench))
+            now[sym] = v if v == v else None
+    off = [s for s, v in now.items() if v is not None and sl.on(latest).get(s) is None]
+    if off:      # task #659: a company that left before its bonus or split, its latest close beside the one saved with the list
+        async with store.pool.acquire() as conn:
+            _, late = await footing.read(conn, [(s, day, sl.on(day).get(s)) for s in off] + [(s, latest, now[s]) for s in off])
+        for s, ds in late.items():
+            sl.breaks[s] = sorted(set(sl.breaks.get(s, [])) | set(ds))
+    for r in rows:
+        r.update(savedlists.row_figures(sl, r.get("symbol"), day, now[r.get("symbol")], bench))
     j, l, prev = savedlists.joined_left(sl, day)
     return {"date": day.isoformat(), "latest": latest.isoformat(), "count": sl.counts.get(day, len(sl.on(day))), "joined": len(j) if prev else None,
             "left": len(l) if prev else None, "prev": prev.isoformat() if prev else None, "first": sl.days[0].isoformat(), "rulesUpdated": bool(sl.rules_changed.get(day))}
@@ -450,7 +459,7 @@ async def listing(request: Request):
 
 async def _build_menu(store, tab: str, gold: bool) -> dict:
     by_group = {g: [] for g, _ in GROUPS}
-    as_of = None
+    as_of = trend = None
     found = []
     for p in ALL:
         if p.tab != tab or p.status == "blocked":      # task #243 (pack L12): a screen that cannot run yet is not listed; its card comes back once it runs
@@ -466,6 +475,9 @@ async def _build_menu(store, tab: str, gold: bool) -> dict:
         elif gold and p.status == "live" and p.kind != "quickview":
             cached = await service.read_cached(store, p.id, engine.chip_key([c.id for c in p.chips if c.default]))
             as_of = max(filter(None, [as_of, (cached or {}).get("asOf")]), default=as_of)
+            # task #659, fault 8 (29 Dec 2026): the day of the trend scores, from the newest list; the header names it when it is behind the prices
+            if cached and cached.get("asOf") == as_of and (cached.get("dataDates") or {}).get("trend"):
+                trend = str(cached["dataDates"]["trend"])[:10]
         card = _card(p, gold, cached)
         found.append((p, card, cached))
         by_group[p.group].append(card)
@@ -502,7 +514,7 @@ async def _build_menu(store, tab: str, gold: bool) -> dict:
                 else:
                     card["joined"] = j
     market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
-    return {"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+    return {"tab": tab, "asOf": as_of, "trendAsOf": trend, "market": market if isinstance(market, dict) else None,
             "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
                         "isNew": _new_since(GROUP_ADDED.get(g))}
                        for g, n in GROUPS if by_group[g]]}
@@ -929,12 +941,27 @@ def _summary(rows: List[dict], table=None, all_rounders: bool = False) -> dict:
     return out
 
 
+LOW_BASE_PCT = 500      # the page's own line (lib/screener659p7.ts): a profit growth this large comes from a year-ago profit close to zero
+
+
+def low_base_last(rows: list, columns: list) -> list:
+    """Task #659 (fault 14, and point 5 of 29 Dec 2026): in a list that shows profit growth, the growths from a very low base come after the normal figures
+    and the whole list is numbered in that order, so every page, the full table and the filters agree. A list with its own top ten keeps its order. The
+    stored rows are not changed."""
+    def low(r):
+        v = r.get("q_profit_yoy")
+        return isinstance(v, (int, float)) and v >= LOW_BASE_PCT
+    if not any(c.get("key") == "q_profit_yoy" for c in columns or []) or any(r.get("top") for r in rows) or not any(low(r) for r in rows):
+        return rows
+    return [{**r, "rank": n} for n, r in enumerate([r for r in rows if not low(r)] + [r for r in rows if low(r)], 1)]
+
+
 def _page(request: Request, body: dict, table=None) -> dict:
     """A screen that is not a Top-10 list and not a theme view pages: `offset` (default 0) and `limit` (default 25, at most EXPORT_MAX) pick rows of the ranked list.
     The answer carries `offset`, `limit`, `available` (rows that can be paged to) and `hasMore`; `count` stays the number of companies that pass."""
     if "pageSize" not in body:
         return body
-    avail = body.get("exportRows") or body["rows"]
+    avail = low_base_last(body.get("exportRows") or body["rows"], body.get("columns"))
     lst = body.get("list") or {}
     new_day = lst.get("date") if lst.get("prev") else None          # the first saved list has no "new": nothing to compare with
     tests = _tests(_bar(request), new_day)
@@ -988,7 +1015,7 @@ async def followed(request: Request):
                 "options": [c.label for c in (registry_chip(p, cid) for cid in chips) if c and not c.default], "locked": not gold}
         if gold:
             bench = bench if bench is not None else await history._bench(store, _date.today())
-            sessions = [x for x in savedlists.sessions_view(await savedlists.load(store, p.id, key), bench) if x["saved"]]
+            sessions = [x for x in savedlists.sessions_view(await savedlists.load(store, p.id, key, prices=False), bench) if x["saved"]]
             last = sessions[0] if sessions else None
             item.update({"date": last and last["date"], "count": last and last["count"], "joined": last and last["joined"], "left": last and last["left"],
                          "prev": last and last["prev"]})
@@ -1110,7 +1137,7 @@ async def history_route(request: Request, pid: str):
         return _json({"id": p.id, "sessions": await history.gainer_sessions(request.app.state.store, p.tab, p.id.rsplit("-", 1)[-1])})
     store = request.app.state.store      # task #243 (pack P3, L7): every saved list with joined / left, and the trading days with no saved list
     hid, key = _stored_as(pid, p, active)
-    sl = await savedlists.load(store, hid, key)
+    sl = await savedlists.load(store, hid, key, prices=False)
     return _json({"id": p.id, "sessions": savedlists.sessions_view(sl, await history._bench(store, _date.today()))})
 
 
@@ -1234,7 +1261,7 @@ async def export(request: Request, pid: str):
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["Symbol"] + [c["label"] for c in cols])
-    for r in body.get("exportRows", []):
+    for r in low_base_last(body.get("exportRows") or [], cols):      # the file is in the page's order and numbering
         w.writerow([r["symbol"]] + ["" if r.get(c["key"]) is None else r[c["key"]] for c in cols])
     w.writerow([])
     w.writerow([DISCLAIMER + f" {p.name}, as of {body['asOf']}."])

@@ -6,11 +6,11 @@
 // Every figure comes from the list's own rows; a missing one is a dash with its reason, never a made-up number.
 import type { ReactNode } from "react";
 import { MINUS, nf } from "../../../lib/format";
-import { p1, prismWord1, soundPrism } from "../../../lib/screener659p7";
+import { signed1, p1, prismWord1, soundPrism } from "../../../lib/screener659p7";
 import type { PresetColumn, PresetDetail, PresetRow, Preset } from "../../../lib/presets";
 import { TrendChip, trendTitle } from "../TrendChip";
 
-const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
+const signed = (v: number, d = 1) => signed1(v, d);      // task #659, point 13: never "+0.0%"
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
 /** C31: the shorter header for a long column label (the full label stays in the header's title and the sort button's name). */
@@ -63,7 +63,7 @@ export const PTS_KEYS = new Set(["inst", "inst_chg_both", "own_fii_chg_1q", "own
 // ---------- All-rounders ----------
 export const AR_GROUP = "combined";
 export const AR_NUMBER: Record<string, number> = { "combined-quality-momentum": 1, "combined-growth-fair-price": 2, "combined-low-risk-leaders": 3, "combined-strong-results-setup": 4 };
-export const AR_FOOTER = "On how many shows how many of the four All-rounders screens a company is on, and which. A screen narrows a list. It is not a recommendation.";
+export const AR_FOOTER = "On how many shows how many of the four All-rounders screens a company is on, and which.";
 export const AR_LIST_INFO = "Refreshed after every close. Its record starts on launch day.";
 export const AR_ON_FULL = "How many of the four All-rounders screens it is on today, and which";
 export const isAllRounder = (id: string | null | undefined): boolean => !!id && id.startsWith("combined-");
