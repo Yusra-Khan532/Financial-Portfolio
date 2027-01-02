@@ -661,6 +661,8 @@ def render_static(base: str, path: str, listed: str = "") -> Rendered:
     if own is None:
         return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras + [SITE_NOTE], NAV, p), "index", pg.title)   # the note: task #687
     lead, used = seo_pages.lead_html(own)
+    if not p:   # task #666: the home page says first who runs it, in the words of the About page, the JSON-LD and llms.txt; assistants that run no scripts quote this
+        lead = f"<h2>What is {SITE_NAME}?</h2><p>{_e(ABOUT_FIRST)}</p><p>{_e(DISAMBIGUATION)}</p>" + lead
     return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + listed + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
 
 
