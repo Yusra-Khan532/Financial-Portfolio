@@ -389,18 +389,21 @@ type Grp = { k: string; sym: string | null; co: string; items: Fx[] };
 type DayRow = { d: number; info: DayInfo; it: Fx[]; groups: Grp[]; cap: number; rtnHid: number; keyN: number; allRead: boolean };
 function byDayLeft(byDay: Fx[][], upTo: number) { let n = 0; for (let d = upTo; d < byDay.length; d++) n += byDay[d].length; return n; }
 
-/** Decode the filing (pack QUIZ, E-9): the pack's questions, each asked on the newest filing of its kind in the period (one filing per question). */
-export type QuizQ = { co: string; h: string; opts: string[]; right: number; why: string; id: number };
+/** Decode the filing (pack QUIZ, E-9): the pack's six questions, each asked on the newest filing of its kind in the period (one filing per question);
+ *  a kind with no filing in the period is asked on the pack's own filing of that kind, with its date (`on`), so there are always six (02 §9).
+ *  The period's own filings come first. */
+export type QuizQ = { co: string; h: string; opts: string[]; right: number; why: string; id: number; on?: string };
 export function quizOf(pool: number[], byId: ReadonlyMap<number, Fx>, words: ReadonlyMap<number, Words>): QuizQ[] {
   const used = new Set<number>(), out: QuizQ[] = [];
   for (const b of QUIZ_BANK) {
     const id = pool.find((x) => { const f = byId.get(x), w = words.get(x); return !used.has(x) && !!f && !!w && b.fits(f.cat, w.orig); });
-    if (id == null) continue;
+    if (id == null) { out.push({ co: b.ex.co, h: b.ex.h, opts: b.opts, right: b.right, why: b.why, id: -1, on: b.ex.on }); continue; }
     used.add(id);
     const f = byId.get(id)!, w = words.get(id)!;
     out.push({ co: f.co || w.co || symLabel(f.sym), h: w.orig, opts: b.opts, right: b.right, why: b.why, id });
   }
-  return out;
+  // the period's own filings first, the pack's examples after them (a stable sort keeps the pack's order within each)
+  return out.sort((a, b) => Number(!!a.on) - Number(!!b.on));
 }
 
 // ================================================================================================ the parts (markup.html, in order)
@@ -728,7 +731,7 @@ function Quiz({ v }: { v: View }) {
       {!quiz && <div className="nfskel" role="status" aria-label="Loading the quiz"><i /><i /><i /></div>}
       {quiz && !Q && <p {...sx({ margin: 0, fontSize: "var(--ui-fs-nf-12)", color: "var(--tx3)" })}>No filing of the quiz’s kinds in these days yet.</p>}
       {Q && !ui.qdone && <>
-        <div {...sx({ display: "flex", flexDirection: "column", gap: 6 })}><span className="lbl">Exchange headline · <span className="num">{ui.qi + 1} of {N}</span></span><p {...sx({ margin: 0, padding: "10px 12px", "--r-ctl": "8px", borderRadius: "var(--r-ctl)", background: "var(--raise)", fontSize: "var(--ui-fs-nf-12)", lineHeight: 1.5, color: "var(--tx)" })}>“{Q.h}”</p><span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>Filed {v.range === 7 ? "this week" : `in the last ${v.range} days`} by {Q.co}. What does it mean?</span></div>
+        <div {...sx({ display: "flex", flexDirection: "column", gap: 6 })}><span className="lbl">Exchange headline · <span className="num">{ui.qi + 1} of {N}</span></span><p {...sx({ margin: 0, padding: "10px 12px", "--r-ctl": "8px", borderRadius: "var(--r-ctl)", background: "var(--raise)", fontSize: "var(--ui-fs-nf-12)", lineHeight: 1.5, color: "var(--tx)" })}>“{Q.h}”</p><span {...sx({ fontSize: "var(--ui-fs-nf-11)", color: "var(--tx3)" })}>{Q.on ? `An example: filed by ${Q.co} on ${Q.on}.` : `Filed ${v.range === 7 ? "this week" : `in the last ${v.range} days`} by ${Q.co}.`} What does it mean?</span></div>
         <div role="group" aria-label="Pick a meaning" {...sx({ display: "flex", flexDirection: "column", gap: 6 })}>{Q.opts.map((o, i) => (
           <button type="button" key={o} className={"qo " + (!ans ? "" : i === Q.right ? "ok" : i === ui.qp ? "bad" : "dim")} disabled={ans} onClick={() => v.answer(i)}>{o}</button>))}</div>
         {ans && <div aria-live="polite" {...sx({ display: "flex", flexDirection: "column", gap: 8, animation: "nf752-rise .25s ease" })}>

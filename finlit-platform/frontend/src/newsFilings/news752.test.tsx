@@ -114,6 +114,23 @@ describe("task #752: News & filings on the one list of facets", () => {
     expect(await screen.findByText(FOOT)).toBeTruthy();
     expect(FOOT).toMatch(/not investment advice/);
   });
+
+  it("Decode the filing always has its six questions (02 §9): the week's own filings first, then the pack's own filing of each missing kind, with its date", async () => {
+    await page();
+    await screen.findAllByText(/secures repeat order worth INR 128 crore/i);
+    const card = within((await screen.findByRole("heading", { name: "Decode the filing" })).closest(".card") as HTMLElement);
+    // the week's own ESOP allotment comes first, as "filed this week"
+    expect(await card.findByText("1 of 6")).toBeTruthy();
+    expect(card.getByText(/Allotment of 24000 securities pursuant to ESOP/)).toBeTruthy();
+    expect(card.getByText(/Filed this week by Acme\. What does it mean\?/)).toBeTruthy();
+    fireEvent.click(card.getByRole("button", { name: "Employees got shares from their stock options" }));
+    fireEvent.click(card.getByRole("button", { name: "Next filing →" }));
+    // no Regulation 29 filing this week: the pack's own (Kratikal Tech, 9 Dec 2026), never called "this week"
+    expect(await card.findByText("2 of 6")).toBeTruthy();
+    expect(card.getByText(/Disclosure under Regulation 29\(2\)/)).toBeTruthy();
+    expect(card.getByText(/An example: filed by Kratikal Tech on 9 Dec 2026\. What does it mean\?/)).toBeTruthy();
+    expect(card.queryByText(/this week by Kratikal/)).toBeNull();
+  });
 });
 
 // The pack's own test cases (03 §13), on the live-like list above in place of the sample: two High filings today (Jupiter Wagons' order, Pricol's

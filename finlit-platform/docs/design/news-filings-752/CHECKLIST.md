@@ -118,3 +118,35 @@ with how it is done and its evidence. A point without evidence is not done.
 | More, Play digest, bottom cards, pulse drill-down | the same browser, 1440 light and 390 dark | worked; 0 overflow; no errors |
 | Text: doubled words, plurals, glued counts | the same browser, page text | none (the one "Medium Medium" is the impact chip plus its tooltip, two elements) |
 | Live | `/api/health` version, then /news, /timeline/TCS (301), /news?desk=deals, as a visitor | after the deploy (the pull request and the workspace note) |
+
+## H. The live check of 2 Jan 2027 (taken over by Claude; #1761 had been merged on 18 Dec with no live check)
+
+Every point of sections A to E was checked again on https://finlitventures.com/news as a visitor, at 1440, 1270, 1200, 1090, 890, 710, 470 and 390 px,
+light and dark, and with reduced motion. As well as each point, every declaration inside the pack's `max-width` blocks was compared with what the
+browser applies just inside its breakpoint. Passed as built: the title (Source Serif 4 800, 42 px, the bar), the feed grid `124px 124px 1fr 88px 44px
+66px` with gap 10, More closed on load, every count from the one list (High: the tone chips count again), 30D and 90D on real filings (9,882 and 32,142),
+the 400 px sticky reader, Save with its toast, the impact hover, the pulse drill-down, the old addresses, reduced motion, the disclaimer, no page
+errors and no sideways scroll. Found and fixed (the pack's own small-screen rules lose to later rules of the same pack stylesheet, which stays as it
+is, so each is put back in `news-filings-752-site.css` with the pack's value):
+
+- [x] **H-1** 02 §2 and §11 "title 24 px" at 720 px and below: it stayed 42 px (`.top .h1` comes later than the phone `.h1`). Now 24 px.
+- [x] **H-2** 02 §11 "heat-map labels 96 px, week column hidden" and §14 "heat-map labels wrap": on a phone the week cells were hidden but their
+  grid track was not (`.botc .hm` and a later `.hm` kept 9 tracks), so every cell moved one place along its row and the labels were cut in a 30 px
+  track. Now the pack's phone grid, `96px repeat(7,minmax(0,1fr))`, and 11 px labels.
+- [x] **H-3** 02 §8 "below 1280 px under the feed, full width, not sticky": it was, but still capped at about 711 px with its own scrollbar. Now full length.
+- [x] **H-4** 02 §11 "day bars not sticky" at 720 px and below: they kept `position: sticky`. Now static. The boxed header's row takes its height from
+  its content there (the pack's `height: auto`).
+- [x] **H-5** 02 §9 "6 questions": Decode the filing dropped a kind with no filing that week (4 of 6 on 2 Jan). A kind with no filing in the period is
+  now asked on the pack's own filing of that kind (a real exchange filing of 9 to 11 Dec 2026, from the pack's QUIZ), labelled "An example: filed by
+  {company} on {date}", never "this week". Upgrade: the period's own filings come first, the examples after them.
+- Not changed, as recorded in F-13: from 768 px up the six-column grid and its column header stay (the pack hides the header and reflows the rows at
+  1100 px; the grid fits there).
+
+| What | How | Result |
+|---|---|---|
+| H-1 to H-4, the rules | `desk752.test.ts` "the pack's small-screen rules hold on the live page" | fails on main, passes |
+| H-5 | `news752.test.tsx` "Decode the filing always has its six questions" | fails on main, passes |
+| All page tests | `npx vitest run` | 1,277 files, 11,365 passed (1 skipped, as before) |
+| Types, lint, UI check, build | `tsc --noEmit`, `npm run lint`, `scripts/check-ui.mjs`, `npm run build` | 0 errors; 54 warnings (cap 60); OK; built |
+| The built page on the live API, 1440 and 390, light and dark | headless Chromium; the same breakpoint scan | title 42 / 24 px; heat map 9 / 8 tracks; reader static, full length below 1280; day bars static on a phone; quiz 1 of 6; 0 overflow; no errors |
+
