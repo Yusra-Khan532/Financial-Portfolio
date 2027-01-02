@@ -459,8 +459,9 @@ def test_the_session_close_comes_from_the_rows_the_dashboard_shows():
     d28, eve, morn = date(2026, 12, 28), datetime(2026, 12, 28, 21, 0, tzinfo=IST), datetime(2026, 12, 29, 7, 0, tzinfo=IST)
     row = {"code": "NIF50", "name": "Nifty 50", "exchange": "NSE", "date": "2026-12-24", "close": 25280.4, "points": 10.0, "changePct": 0.1}
     feed = {"items": [row], "key": ["NIF50"]}
-    dh = {"t": "2026-12-28T15:35:00+05:30", "q": {"NIF50": {"close": 25390.65, "points": 110.25, "changePct": 0.44, "open": 1, "high": 1, "low": 1, "date": "2026-12-28", "time": "2026-12-28T15:30:00+05:30"}}}
+    dh = {"t": "2026-12-28T15:52:00+05:30", "q": {"NIF50": {"close": 25390.65, "points": 110.25, "changePct": 0.44, "open": 1, "high": 1, "low": 1, "date": "2026-12-28", "time": "2026-12-28T15:30:00+05:30"}}}
     assert close_of(feed, dh, "NIF50", d28, eve) == 25390.65             # Dhan's final reading, the level the Dashboard shows
+    assert close_of(feed, {**dh, "t": "2026-12-28T15:35:00+05:30"}, "NIF50", d28, eve) is None      # read before the closing auction's result (task #960)
     assert close_of(feed, None, "NIF50", d28, eve) is None                # only 24 Dec's is held: no close, never an older one
     assert close_of({"items": [{**row, "date": "2026-12-28", "close": 25390.65}]}, None, "NIF50", d28, morn) == 25390.65
     assert close_of(feed, dh, "NIF50", d28, datetime(2026, 12, 28, 12, 0, tzinfo=IST)) is None and close_of(None, None, "NIF50", d28, eve) is None

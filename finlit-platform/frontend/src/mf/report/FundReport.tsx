@@ -79,7 +79,7 @@ export function FundReportPage() {
   const d = q.data;
   const loc = useLocation();
   const kept = useKeptText(q, "this scheme");   // task #922: the server's own text until the data is in
-  useDocTitle(d ? displayName(d.name) : kept.title ?? "Mutual fund", d ? `${displayName(d.name)}: NAV, returns, risk, cost, holdings and the Mutual Fund Score, from AMFI and the fund house's disclosure. Information only.` : undefined);
+  useDocTitle(d ? displayName(d.name) : kept.title ?? "Mutual fund", d ? `${displayName(d.name)}: NAV, returns, risk, cost, holdings and the Mutual Fund Score, from AMFI and the fund house's disclosure. Information only.` : undefined, d?.pageTitle);
   useEffect(() => { if (d?.code && !d.etfSymbol) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (d?.etfSymbol) return <Navigate replace to={etfAddress(d.etfSymbol, loc.search, loc.hash)} />;   // task #542 (item 14): an ETF has one page
@@ -88,6 +88,23 @@ export function FundReportPage() {
   if (q.error && !d) return <div className="msr"><div className="msr-state" role="alert"><h2>This scheme is unavailable right now</h2><p className="msr-muted">Please try again in a moment.</p><p className="msr-mt16"><button type="button" className="msr-btn" onClick={() => q.refetch()}>Try again</button></p></div></div>;
   if (q.isLoading || !r) return <div className="msr" aria-busy="true"><div className="msr-skel" style={{ height: 320 }} /><div className="msr-skel msr-mt16" style={{ height: 92 }} /><div className="msr-skel msr-mt16" style={{ height: 420 }} /></div>;
   return <Report r={r} key={r.d.code} />;
+}
+
+/** Task #922: every other live plan of the fund, each a link, under the fund's own lines (the server's page has the same list). The Growth options come first and the
+ *  discontinued ones last; the first four show, the rest open. */
+const PLANS_SHOWN = 4;
+export function OtherPlans({ family }: { family: Report["d"]["family"] }) {
+  const rank = (x: Report["d"]["family"][number]) => (/discontinued/i.test(x.option) ? 2 : x.optionClass === "Growth" ? 0 : 1);
+  const live = family.filter((x) => x.active).sort((a, b) => rank(a) - rank(b)), words = live.map((x) => x.words || "");
+  if (!live.length) return null;
+  const said = live.map((x, i) => (words[i] ? words[i] + (words.filter((w) => w === words[i]).length > 1 ? ` (${x.code})` : "") : x.words === undefined ? `${x.plan} ${x.option}` : `Scheme code ${x.code}`));
+  const link = (i: number) => <li key={live[i].code}><Link to={`/funds/${live[i].code}`}>{said[i]}</Link></li>;
+  const rest = live.slice(PLANS_SHOWN).map((_, i) => link(i + PLANS_SHOWN));
+  return (
+    <nav className="msr-plans" aria-label="Other plans of this fund">
+      <span>Other plans of this fund:</span><ul>{live.slice(0, PLANS_SHOWN).map((_, i) => link(i))}</ul>
+      {rest.length > 0 && <details><summary>Show {rest.length} more</summary><ul>{rest}</ul></details>}
+    </nav>);
 }
 
 function Report({ r }: { r: Report }) {
@@ -209,7 +226,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
       <div className="msr-htop">
         <div className="msr-hid">
           <div className="msr-who"><AmcMark amc={d.amc} /><span><Link to={`/funds?amc=${encodeURIComponent(d.amc)}`}>{d.amc}</Link><small>{d.categoryGroup}, {categoryShort(d.category)}</small></span></div>
-          <h1 className="ui-title">{displayName(d.name)}<AumAlert code={d.code} /></h1>{/* task #636: a flagged fund's blinking red dot and its alert pop-up */}
+          <h1 className="ui-title">{d.heading ?? displayName(d.name)}<AumAlert code={d.code} /></h1>{/* task #636: a flagged fund's blinking red dot and its alert pop-up */}
           <ul className="msr-chips" aria-label="About this scheme" style={{ listStyle: "none" }}>
             <li><span className="msr-chip">{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : `${d.plan} plan`}</span></li>
             <li><span className="msr-chip on">{d.option}</span></li>
@@ -234,6 +251,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
             }}><Icon name="star" />{wish.has(d.code) ? "In your wishlist" : "Add to wishlist"}</button>
             {v2 && <AddAlertButton kind="fund" code={String(d.code)} name={displayName(d.name)} className="msr-btn" />}{/* task #958 */}
           </div>
+          <OtherPlans family={d.family} />
           <p className="msr-codes">{d.isin && <span>ISIN {d.isin}</span>}{d.isinReinvest && <span>Reinvestment ISIN {d.isinReinvest}</span>}<span>AMFI code {d.code}</span></p>
         </div>
         <figure className="msr-hchart">

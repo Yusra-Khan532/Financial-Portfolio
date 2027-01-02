@@ -107,6 +107,11 @@
 .msr .msr-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; align-items: flex-start; }
 .msr .msr-actions .mfu-alert { position: relative; margin-top: 0; }
 .msr .msr-actions .mfu-alert > .btn { min-height: 36px; padding: 0 16px; border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 500; background: transparent; color: var(--msr-t1); }
+.msr .msr-plans { font-size: var(--fs-13); color: var(--msr-t3); margin-top: 12px; display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; }   /* task #922 */
+.msr .msr-plans ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0 12px; flex-wrap: wrap; }
+.msr .msr-plans a, .msr .msr-plans summary { display: inline-flex; align-items: center; min-height: 32px; cursor: pointer; }
+.msr .msr-plans summary { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.msr .msr-plans details[open] { flex: 1 0 100%; }
 .msr .msr-codes { font-size: var(--fs-12); color: var(--msr-t3); margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap; }
 .msr .msr-hchart { background: var(--msr-side); border-left: 1px solid var(--msr-bd); padding: 24px 24px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
 .msr .msr-hchart figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--fs-12); color: var(--msr-t2); }

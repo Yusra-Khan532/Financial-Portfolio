@@ -146,6 +146,8 @@ def judge(symbol: str, price: Any, market_cap: Any, held: Optional[Dict[str, Any
     p, m = _f(price), _f(market_cap)
     if not p or p <= 0 or not m or m <= 0 or not held:
         return None
+    from . import share_classes
+    held = share_classes.own_count(symbol, held)      # task #956: the accounts of a company with two share classes are on both, its market value on one
     implied = m / p
     gap = implied / held["cr"] - 1
     if abs(gap) <= TOL:

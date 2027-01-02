@@ -106,6 +106,20 @@ describe("task #546: the mutual fund report", () => {
     expect(screen.getAllByText("Very High").length).toBeGreaterThan(0);
   });
 
+  it("task #922: the heading and the tab title are the server's, and every other live plan is a link under them", () => {
+    const plan = (code: number, words: string, active = true) => ({ code, name: DETAIL.name, plan: "Direct", optionClass: "IDCW", option: words, nav: 1, navDate: "2026-12-04", active, words });
+    set({ detail: { ...DETAIL, heading: "Parag Parikh Flexi Cap Fund Direct Growth", pageTitle: "Parag Parikh Flexi Cap Fund Direct Growth NAV | FinLit",
+      family: [...Array.from({ length: 7 }, (_, i) => plan(900 + i, `Direct ${i} IDCW`)), plan(910, "Regular IDCW"), plan(911, "Regular IDCW"), plan(912, ""), plan(913, "Direct Bonus", false)] } });
+    draw();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Parag Parikh Flexi Cap Fund Direct Growth");
+    expect(document.title).toBe("Parag Parikh Flexi Cap Fund Direct Growth NAV | FinLit");
+    const nav = screen.getByRole("navigation", { name: "Other plans of this fund" });
+    const links = Array.from(nav.querySelectorAll("a"));
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([900, 901, 902, 903, 904, 905, 906, 910, 911, 912].map((c) => `/funds/${c}`));
+    expect(links.slice(6).map((a) => a.textContent)).toEqual(["Direct 6 IDCW", "Regular IDCW (910)", "Regular IDCW (911)", "Scheme code 912"]);
+    expect(nav.querySelector("summary")!.textContent).toBe("Show 6 more");
+  });
+
   it("below Gold the score is the Gold lock, never an estimate; the closed sections still show their key figure", () => {
     set({ score: LOCKED });
     const { container } = draw();

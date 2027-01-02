@@ -18,21 +18,24 @@ import re
 from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
+from .exchange_shares import NO_STATEMENTS
+
 log = logging.getLogger(__name__)
 
 KEY = "seo:company-days:v1"
 KEEP_S = 30 * 86400
 WEB_TRY_S = 4.0
 
-LISTED = "SELECT c.symbol FROM companies c WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol"
+LISTED = ("SELECT c.symbol FROM companies c WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') "   # nosec B608 - constants only
+          "AND NOT " + NO_STATEMENTS + " ORDER BY c.symbol")
 
 # `changed`: the last time the company's own figures were seen to change (seo_facts.changed_at, never a new price); `results`: else the latest results
 # day (FinLit's results calendar) on or before its figures were last built, the day those figures changed. Neither known: no date.
-COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, max(i.item_date) AS results "
+COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, max(i.item_date) AS results "   # nosec B608 - constants only
                  "FROM companies c "
                  "LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f ON f.symbol = c.symbol "
                  "LEFT JOIN feed_items i ON i.kind = 'result' AND i.symbol = c.symbol AND i.item_date <= COALESCE(f.built::date, current_date) "
-                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') "
+                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') AND NOT " + NO_STATEMENTS + " "
                  "GROUP BY c.symbol, f.changed ORDER BY c.symbol")
 
 

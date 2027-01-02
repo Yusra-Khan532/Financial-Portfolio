@@ -17,7 +17,7 @@ function servedWords(): { title: string | null; description: string | null } {
 function plain(p: string): string { try { return decodeURIComponent(p); } catch { return p; } }
 
 /** The page's own name for itself while the tab shows the server's title (null: the tab shows the page's own). */
-let ownTitle: string | null = null;
+let ownTitle: string | null = null, shownTitle: string | null = null;
 
 /** The title the server sent, when this address is the one it was sent for. */
 export function servedTitle(): string | null {
@@ -27,7 +27,7 @@ export function servedTitle(): string | null {
 /** The page's name for the visit figures (lib/analytics.ts): always the page's own short title, as before, whichever title the tab shows. */
 export function pageTitle(): string {
   const t = document.title || "";
-  return ownTitle !== null && t === served?.title ? ownTitle : t;
+  return ownTitle !== null && t === shownTitle ? ownTitle : t;
 }
 
 /** A page's one address: no double or trailing slash, a company's or an ETF's symbol in capitals, a company list's letter small (as seo.py writes them). */
@@ -38,13 +38,17 @@ export function oneAddress(pathname: string): string {
   return "/" + [head, ...one, ...rest].join("/");
 }
 
-export function useDocTitle(title: string, description?: string) {
+/** `whole`: the page's full tab title when the server writes it with the page's data (a fund's page, task #922), so the tab reads the same whether the
+ *  visit starts there or comes from another page. `title` stays the page's name in the visit figures. */
+export function useDocTitle(title: string, description?: string, whole?: string) {
   useEffect(() => {
     // The page a visit starts on keeps the title and description the server sent. Google draws the page before it reads them, so replacing them here
     // put "Tata Consultancy Services Ltd research" and the home page's slogan in search in place of the words written for it (25 Dec 2026).
     const kept = servedTitle();
-    ownTitle = kept ? `${title} · FinLit` : null;
-    document.title = kept ?? `${title} · FinLit`;
+    const shown = kept ?? whole;
+    ownTitle = shown ? `${title} · FinLit` : null;
+    shownTitle = shown ?? null;
+    document.title = shown ?? `${title} · FinLit`;
     let m = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (siteDescription === null) siteDescription = m?.content ?? "";
     const text = (kept && served?.description) || description || siteDescription;
@@ -54,5 +58,5 @@ export function useDocTitle(title: string, description?: string) {
     // the address in the bar, so a search engine that draws the page read two); after an in-app navigation, the new page's one address on the same host.
     const c = canonicalLink(), page = oneAddress(location.pathname);
     if (c) c.href = served?.href && page === served.page ? served.href : new URL(page, c.href).href;
-  }, [title, description]);
+  }, [title, description, whole]);
 }

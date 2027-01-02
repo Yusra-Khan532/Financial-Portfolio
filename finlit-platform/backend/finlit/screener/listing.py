@@ -174,7 +174,7 @@ def settle_counts(records: List[dict], lists: Dict[str, dict], held: Dict[str, d
     row's own of the last run, by the same rules as a company's page: an older stored list never brings an older count back, a company the list has
     no market value for (BSE only, after the provider ends) keeps its last count, and over a bonus or split the value is held back. `actions` (_actions): the announced record
     dates, so a small bonus is held too, and the day's change over such a day is left out. Pure."""
-    from .. import capmove, settled_shares
+    from .. import capmove, settled_shares, share_classes
     out = {"heldCount": 0, "heldBack": 0}
     for r in records:
         sym, src, h = r["symbol"], _quote(lists.get(r["symbol"])), _quote(held.get(r["symbol"]))
@@ -185,6 +185,9 @@ def settle_counts(records: List[dict], lists: Dict[str, dict], held: Dict[str, d
             if not settled_shares.high_fits(sym, r.get("high52"), r["price"]):
                 r["high52"] = None
             _day_change(r, days)
+            continue
+        if share_classes.counted(sym):                # task #955: only NSE gives this share's count
+            r["market_cap"] = share_classes.own_value(sym, r["price"])
             continue
         if not r["price"]:
             continue
@@ -314,6 +317,8 @@ async def refresh_listing(client, store, force: bool = False, dhan_client=None) 
             actions = {}
     from ..store import mixed_shares
     mixed = await mixed_shares(store)
+    have = {r["symbol"] for r in records}      # task #955: a share the provider's list lacks; its figures are the exchange's and its own report's
+    records += [{"symbol": s, **dict.fromkeys(("price", "change_pct", "market_cap", "high52", "low52", "volume", "traded_at"))} for s in sorted(mixed - have) if s in universe]
     reports = await own_reports(store, mixed)
     hold_mixed(records, held, mixed, reports)      # task #936, first: nothing after it sees the list's figures for these shares
     lists = {r["symbol"]: {k: r[k] for k in ("price", "market_cap", "traded_at")} for r in records}
