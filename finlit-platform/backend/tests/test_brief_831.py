@@ -83,14 +83,16 @@ async def test_each_member_gets_their_own_brief_once(app, anon):  # noqa: F811
             await c.execute("INSERT INTO feed_items (kind, title, symbol, company, source, link, item_date, category, auto, dedupe, created_at) "
                             "VALUES ($1, $2, $3, $3 || ' Ltd', $4, $5, $6, $7, true, $8, now() - interval '2 hours')",
                             kind, title, sym, FILING_SOURCE, f"https://nsearchives.nseindia.com/corporate/{sym}_{i}.pdf", today, cat, f"brief831-{i}")
-        quarters = ["2024-06", "2024-09", "2024-12", "2025-03", "2025-06", "2025-09", "2025-12", "2026-03", "2026-06", "2026-09"]
+        # the ten quarters ended before today, the oldest first: a result's figure is shown for a quarter that ended at most 120 days before it
+        ends = [date(y, mth, 30 if mth in (6, 9) else 31) for y in range(today.year - 3, today.year + 1) for mth in (3, 6, 9, 12)]
+        quarters = [f"{e:%Y-%m}" for e in ends if e < today][-10:]
         opm = [15.0, 15.5, 16.0, 15.2, 15.8, 16.2, 15.4, 15.9, 15.6, 11.0]
         for q, v in zip(quarters, opm):
             y, mth = int(q[:4]), int(q[5:])
             end = date(y, mth, 30 if mth in (6, 9) else 31)
             await c.execute("INSERT INTO quarter_light (symbol, quarter, statement, filled, period_end, revenue, net_profit, sales_yoy, profit_yoy, opm, "
                             "checked_at) VALUES ('BRA', $1, 'consolidated', true, $2, 1234.4, 120, 12.34, -4.0, $3, $4)",
-                            q, end, v, now - timedelta(hours=1) if q == "2026-09" else now - timedelta(days=200))
+                            q, end, v, now - timedelta(hours=1) if q == quarters[-1] else now - timedelta(days=200))
 
     out = await job.run(st, now=now)
     assert out["briefs"] >= 1 and out["off"] >= 1

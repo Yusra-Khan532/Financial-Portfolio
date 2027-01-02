@@ -3,7 +3,7 @@ has none. On 13 Dec 2026, 9,014 of the live sitemap's 11,027 addresses said "cha
 import json
 import re
 import warnings
-from datetime import date
+from datetime import date, timedelta
 
 import pytest
 
@@ -132,7 +132,7 @@ async def test_a_company_is_dated_by_its_own_change_else_its_latest_results_befo
                                "('ZZDRES', 'consolidated', $1::jsonb, '2026-12-10', 'h', NULL)", facts)
             await conn.executemany("INSERT INTO feed_items (kind, title, symbol, item_date) VALUES ('result', $1, $2, $3)",
                                    [("ZZD old", "ZZDCHG", date(2026, 11, 2)), ("ZZD q2", "ZZDRES", date(2026, 11, 7)),
-                                    ("ZZD after build", "ZZDRES", date(2026, 12, 11)), ("ZZD only", "ZZDNONE", date(2027, 2, 1))])
+                                    ("ZZD after build", "ZZDRES", date(2026, 12, 11)), ("ZZD only", "ZZDNONE", date.today() + timedelta(days=30))])
             rows = {r["symbol"]: (r["changed"], r["results"]) for r in await conn.fetch(COMPANY_DATES) if r["symbol"] in syms}
         finally:
             await clean()

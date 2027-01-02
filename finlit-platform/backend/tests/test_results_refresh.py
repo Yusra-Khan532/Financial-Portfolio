@@ -7,6 +7,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from finlit import calendars
 from finlit import results as R
 from finlit import results_light as L
 from finlit.calendars import SOURCE_RESULTS, refresh_calendars, today_ist, why
@@ -45,7 +46,8 @@ async def test_calendar_that_sends_only_upcoming_dates_keeps_the_past_ones(store
     assert syms == {"OLD", "NEW"} and rep["newestSent"] == (t + timedelta(days=3)).isoformat() and rep["errors"] == {}
 
 
-async def test_calendar_failures_and_empty_answers_are_reported_with_their_reason(store):  # noqa: F811
+async def test_calendar_failures_and_empty_answers_are_reported_with_their_reason(store, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(calendars, "source_ended", lambda: False)       # while the provider's feed runs; after it: test_calendars_source_ended_899.py
     rep: dict = {}
     assert await refresh_calendars(Fake({}, fail=FinEdgeError("/results-calendar", 502, "Bad Gateway")), store, report=rep) == {"results": 0, "ipos": 0}
     assert "HTTP 502" in rep["errors"]["results"]

@@ -275,7 +275,8 @@ def test_after_the_close_the_table_says_close_and_no_live_price_is_put_over_it()
 
 # ---------------------------------------------------------------------------------------------------------------- F9
 @pytest.mark.integration
-async def test_left_the_list_reads_real_closes_from_joining_to_leaving(store):  # noqa: F811
+async def test_left_the_list_reads_real_closes_from_joining_to_leaving(store, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(history, "SHOW_DAYS", history.SHOW_DAYS + max(0, (date.today() - LIST_DAY).days))      # the page's two months, from LIST_DAY
     p = BY_ID["pattern-daily_base"]
     ckey = engine.chip_key([engine.NO_CHIPS])
     async with store.pool.acquire() as conn:
