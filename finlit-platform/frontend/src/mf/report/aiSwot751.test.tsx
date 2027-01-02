@@ -34,10 +34,11 @@ describe("task #751 A1: the AI summary (SWOT) card", () => {
     expect(container.querySelector("section")!.className).toBe("block cb msw751");   // the company brief's card, used as it is
   });
 
-  it("shows the server's footer, so a card written by FinLit's rules says so", async () => {
-    S.answer = { ...FULL, footer: "Written by FinLit's rules from fund data. Information only, not investment advice." };
+  it("shows the server's title and footer, so a card written by FinLit's rules says so and is not called an AI summary", async () => {
+    S.answer = { ...FULL, title: "Fund summary - SWOT", footer: "Written by FinLit's rules from fund data. Information only, not investment advice." };
     const { container } = draw();
-    await screen.findByRole("heading", { name: AI_SWOT_TITLE });
+    await screen.findByRole("heading", { name: "Fund summary - SWOT" });
+    expect(container.textContent).not.toMatch(/\bAI\b/);
     expect(container.querySelector(".msw751-foot")!.textContent).toBe("Written by FinLit's rules from fund data. Information only, not investment advice.");
   });
 
