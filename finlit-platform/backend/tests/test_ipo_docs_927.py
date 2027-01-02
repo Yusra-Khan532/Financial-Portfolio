@@ -1,4 +1,6 @@
 """Task #927: whose document it is, which one it is, which sites may be asked, and the careful fetch. No database, no network."""
+import asyncio
+import time
 from datetime import date
 
 import httpx
@@ -124,6 +126,27 @@ async def test_a_first_page_is_read_from_a_few_parts_of_a_large_file():
         x = await remote.look(h, SEBI)
     assert x.ranges and x.pages == 2 and x.bytes > 6_000_000 and "Example Cables Limited" in x.text[0]
     assert 0 in x.first_parts and max(x.first_parts) == (x.bytes - 1) // remote.PART and len(s.asked) <= 3        # never the whole file
+
+
+async def test_pdfium_reads_one_document_at_a_time_and_never_waits_for_a_site(monkeypatch):
+    """PDFium may not be used from two threads: the job's four sites at a time ended it with SIGSEGV on 2 Jan 2027."""
+    inside, seen, real = [], [], remote._read_first
+
+    def watched(f):
+        inside.append(1)
+        seen.append(len(inside))
+        time.sleep(0.02)
+        try:
+            return real(f)
+        finally:
+            inside.pop()
+    monkeypatch.setattr(remote, "_read_first", watched)
+    urls = [SEBI.replace(".pdf", f"-{i}.pdf") for i in range(6)]
+    s = Sites({u: cover(pad=3_000_000) for u in urls})
+    async with s.client() as h:
+        got = await asyncio.gather(*(remote.look(h, u) for u in urls))
+    assert [x.pages for x in got] == [2] * 6 and all("Example Cables Limited" in x.text[0] for x in got)
+    assert len(seen) >= 12 and max(seen) == 1                  # each was read again once its missing part had come, and never two at once
 
 
 async def test_a_source_without_parts_is_read_whole():

@@ -9,9 +9,10 @@ from __future__ import annotations
 import asyncio
 import io
 import re
+import threading
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Callable, Any, AsyncIterator, Dict, List, Optional
+from typing import Any, AsyncIterator, Dict, List, Optional
 from urllib.parse import urljoin
 
 import httpx
@@ -117,12 +118,13 @@ class Looked:
 
 
 class _Parts(io.RawIOBase):
-    """A file PDFium reads from a worker thread: each part is fetched from the source only when it is needed, and kept in memory for this one look."""
+    """The parts of a file held so far, as a file PDFium reads. A part that is not held ends this read and is named in `missing`: look() fetches it and
+    reads again, so PDFium never waits for a site."""
 
-    def __init__(self, size: int, held: Dict[int, bytes], fetch: Callable[[int], Dict[int, bytes]]):
-        self.size, self.held, self.fetch, self.pos = size, held, fetch, 0
+    def __init__(self, size: int, held: Dict[int, bytes]):
+        self.size, self.held, self.pos = size, held, 0
         self.used: List[int] = []
-        self.trouble: Optional[BaseException] = None
+        self.missing: Optional[int] = None
 
     def seekable(self) -> bool:
         return True
@@ -139,43 +141,53 @@ class _Parts(io.RawIOBase):
 
     def readinto(self, buf: Any) -> int:
         n = 0
-        try:
-            while n < len(buf) and self.pos < self.size:
-                i = self.pos // PART
-                if i not in self.held:
-                    self.held.update(self.fetch(i))
-                if i not in self.used:
-                    self.used.append(i)
-                at = self.pos - i * PART
-                got = self.held[i][at:at + len(buf) - n]
-                if not got:
-                    break
-                buf[n:n + len(got)] = got
-                n += len(got)
-                self.pos += len(got)
-        except BaseException as e:          # PDFium swallows what its reader raises: kept here, so a slow site is never taken for a bad file
-            self.trouble = e
-            return 0
-        return n
+        while self.missing is None and n < len(buf) and self.pos < self.size:
+            i = self.pos // PART
+            if i not in self.held:
+                self.missing = i
+                return 0
+            if i not in self.used:
+                self.used.append(i)
+            at = self.pos - i * PART
+            got = self.held[i][at:at + len(buf) - n]
+            if not got:
+                break
+            buf[n:n + len(got)] = got
+            n += len(got)
+            self.pos += len(got)
+        return 0 if self.missing is not None else n
 
 
 ASKS_MAX = 40                       # a first page never needs more; a file that does is not read further
+# PDFium is not safe to use from two threads, whatever documents they read: with the job's four sites at a time it killed the whole job (SIGSEGV on
+# 2 Jan 2027, 16:23 IST; four threads crash within seconds on a test machine, one never does). Every call into it is made under this lock.
+_PDFIUM = threading.Lock()
 
 
 def _first_page(f: _Parts) -> tuple:
-    """(pages, text of the first pages, parts used for opening and drawing page one). Runs in a worker thread."""
+    """(pages, text of the first pages, parts used for opening and drawing page one). Runs in a worker thread, one at a time (_PDFIUM)."""
+    with _PDFIUM:
+        return _read_first(f)
+
+
+def _read_first(f: _Parts) -> tuple:
     import pypdfium2 as pdfium
     doc = pdfium.PdfDocument(f)
     try:
         n = len(doc)
         text: List[str] = []
+        used: List[int] = []
         for i in range(min(4, n)):
             pg = doc[i]
-            text.append(pg.get_textpage().get_text_bounded())
+            words = pg.get_textpage()
+            text.append(words.get_text_bounded())
+            words.close()
             if i == 0:
                 pg.render(scale=0.25)       # the pictures of page one (the QR code, the logo) are part of what the reader's first view needs
                 used = list(f.used)
             pg.close()
+            if f.missing is not None:       # the rest would be read from a file with a hole in it: fetched first, then read again
+                break
             cover = rules.read_cover(text[-1])
             if cover.not_full or cover.doc_type and cover.dated and rules.names_on(text[-1]):
                 break
@@ -197,8 +209,6 @@ async def look(http: httpx.AsyncClient, url: str, company_site: Optional[str] = 
     size = size if ranges and size else len(head)
     if size > MAX_BYTES:
         raise NotThere(f"the file is larger than {MAX_BYTES // 1024 // 1024} MB")
-    loop = asyncio.get_running_loop()
-    asked = 0
 
     def split(at: int, data: bytes) -> Dict[int, bytes]:
         return {at + k: data[k * PART:(k + 1) * PART] for k in range((len(data) + PART - 1) // PART)}
@@ -213,22 +223,20 @@ async def look(http: httpx.AsyncClient, url: str, company_site: Optional[str] = 
             raise NoAnswer("the site sent less than it was asked for")
         return split(at, got)
 
-    def fetch(i: int) -> Dict[int, bytes]:
-        nonlocal asked
-        asked += 1
-        if asked > ASKS_MAX:
-            raise NotThere("its first page is spread over too much of the file to read")
-        return asyncio.run_coroutine_threadsafe(group(i), loop).result(60)
-
     held = split(0, head)
-    f = _Parts(size, held, fetch)
-    try:
-        pages, text, used = await asyncio.to_thread(_first_page, f)
-    except Exception as e:
-        t = f.trouble
-        if isinstance(t, (Refused, NotThere, NoAnswer)):
-            raise t from e
-        if t is not None:
-            raise NoAnswer(f"the file could not be read to its first page ({type(t).__name__})") from e
-        raise NotThere(f"the file is not a PDF that can be opened ({type(e).__name__})") from e
+    for _ in range(ASKS_MAX + 1):
+        f, trouble = _Parts(size, held), None
+        try:
+            pages, text, used = await asyncio.to_thread(_first_page, f)
+        except Exception as e:
+            trouble = e
+        if f.missing is None:
+            break
+        if not ranges:
+            raise NotThere("the file is shorter than the site says")
+        held.update(await group(f.missing))
+    else:
+        raise NotThere("its first page is spread over too much of the file to read")
+    if trouble is not None:
+        raise NotThere(f"the file is not a PDF that can be opened ({type(trouble).__name__})") from trouble
     return Looked(size, ranges, pages, sorted(used), text)

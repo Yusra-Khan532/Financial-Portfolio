@@ -73,3 +73,5 @@ opened) → Listed → the as-of line.
 * **Speed.** The job notes which 64 KB parts hold page one, so the browser asks for them at once. Our copy of PDF.js leaves out one step (reading the last page before the first: 2 to 3 seconds more);
   the build stops if a new version of PDF.js moves it (`vite.config.ts`).
 * A new lead manager's site: add its domain and name to `rules.LEAD_MANAGERS`, after seeing it in an IPO record. Tests: `test_ipo_docs_927.py`, `test_ipo_docs_store_927.py`, `pages/IpoDocument.test.tsx`.
+
+**One PDF is read at a time (2 Jan 2027).** The reader (PDFium) may not be used from two threads: reading four sites' files at once ended the whole `ipo-docs` job with SIGSEGV. Every call into it is under one lock (`ipodocs/remote.py` `_PDFIUM`), and no site is asked while it is held: a missing part is fetched, then the page is read again. A file that still ends the job waits 6 hours and is called broken after the fourth time (`job.py` `OPENING_SQL`), so it cannot stop every next run.
