@@ -71,14 +71,10 @@ export function ResultsHead({ kpi, onQuarter, phone, failed = false }: { kpi: QR
   const sel = <select className="r7-qs" aria-label="Quarter" value={q?.key ?? ""} onChange={(e) => onQuarter(e.target.value)} disabled={!qs.length}>
     {!qs.length && <option value="">{failed ? "–" : "Loading…"}</option>}
     {qs.map((x) => <option key={x.key} value={x.key}>{phone ? x.fiscal : quarterOption(x)}</option>)}</select>;
-  const up = updatedText(kpi?.updatedAt);
   if (phone) return (
     <section className="r7-hd is-phone" aria-label="Results">
       <div className="r7-hd-t"><h1 className="ui-title r7-h1">{title}</h1><div className="r7-hd-r">{sel}</div></div>
       <p className="r7-hd-d">{phoneLine(q)}</p>
-      <p className="r7-hd-u">{up ? `Updated ${up} · ` : ""}₹ crore</p>
-      <div className="r7-hd-lr"><nav className="r7-links" aria-label="Related pages"><Link to="/news">News &amp; filings →</Link><Link to="/documents">Reports →</Link><Link to="/ipo">IPO →</Link></nav>
-        <AddToCalendar compact /></div>
     </section>);
   return (
     <section className="r7-hd" aria-label="Results">
@@ -88,6 +84,17 @@ export function ResultsHead({ kpi, onQuarter, phone, failed = false }: { kpi: QR
         <p className="r7-hd-d">{headLine(q, kpi?.updatedAt)}</p>
       </div>
       <div className="r7-hd-r"><label className="r7-qsel"><span>Quarter</span>{sel}</label><AddToCalendar /></div>
+    </section>);
+}
+
+/** Task #660 (F1): what stood in the phone's header card above the first result now closes the page: when the figures were read, the pages beside it, the calendar. */
+export function ResultsFoot({ kpi }: { kpi: QResp | undefined }) {
+  const up = updatedText(kpi?.updatedAt);
+  return (
+    <section className="r7-hd is-phone" aria-label="About these results">
+      <p className="r7-hd-u">{up ? `Updated ${up} · ` : ""}₹ crore</p>
+      <div className="r7-hd-lr"><nav className="r7-links" aria-label="Related pages"><Link to="/news">News &amp; filings →</Link><Link to="/documents">Reports →</Link><Link to="/ipo">IPO →</Link></nav>
+        <AddToCalendar compact /></div>
     </section>);
 }
 

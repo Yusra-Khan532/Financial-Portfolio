@@ -1,3 +1,4 @@
+import { PageIcon } from "./nav/pageIcons";
 import { useEffect, useState } from "react";
 import { Icon } from "../lib/icons";
 import { fmtDateTime } from "../lib/format";
@@ -27,7 +28,7 @@ export function SystemControl({ inline = false, rowClass = "" }: { inline?: bool
   };
   return (
     <div className={inline ? "sys-dd sys-dd-in" : "dd sys-dd"} onKeyDown={(e) => { if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); } }}>
-      {inline ? <button type="button" className={rowClass} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>System controls</button>
+      {inline ? <button type="button" className={rowClass} aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}><PageIcon to="/advanced-score-screener" />System controls</button>
         : <button className="icon-btn" aria-haspopup="true" aria-expanded={open} aria-label="System controls" onClick={() => setOpen(!open)}><Icon name="lock" /></button>}
       <div className={(inline ? "sys-inline" : "ddm right") + " sys-pop" + (open ? " open" : "")} role="dialog" aria-label="System controls">
         <b>System</b>

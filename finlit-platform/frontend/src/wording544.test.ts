@@ -51,7 +51,7 @@ describe("task #544: Mutual funds, never plain Funds", () => {
   it("the header menus, the side menu, the rail word, the phone app's chips and the footer column", () => {
     // task #553's header (header-menus.json) names the fund menu "MF & ETF": never plain "Funds"
     expect(HEADER_MENUS.find((t) => t.id === "funds")!.label).toBe("MF & ETF");
-    expect(RAIL.find((s) => s.id === "funds")!.short).toBe("Mutual funds");
+    expect([RAIL.find((s) => s.id === "funds")!.title, RAIL.find((s) => s.id === "funds")!.short]).toEqual(["Mutual funds & ETFs", "MF & ETF"]);   // 26 Dec 2026: the folded menu (84 px) uses the top bar's short form
     expect(HUBS.folio.find((c) => c.to === "/mf-portfolio")!.label).toBe("Mutual funds");
     const labels = words([MENU, HEADER_MENUS, HEADER_ITEMS, RAIL.map((s) => [s.title, s.short]), HUBS, MOST_USED, TOOLS, TOOL_GROUPS]);
     expect(labels.filter((w) => /^Funds\b/.test(w))).toEqual([]);

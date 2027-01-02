@@ -4,7 +4,7 @@ import { HScroll } from "../components/HScroll";
 import { ChartHelp } from "../components/ChartHelp";
 import { Icon } from "../lib/icons";
 import { useSection, type Financials } from "../lib/api";
-import { MINUS, nf } from "../lib/format";
+import { MINUS, nf, num } from "../lib/format";
 import { fyLabel, profitReality, type ProfitReality as PrModel } from "../lib/profitReality";
 import { EarningsIntel } from "./EarningsIntel";
 import "../styles/profitreality.css";
@@ -62,13 +62,13 @@ export function PrBars({ ys }: { ys: PrModel["years"] }) {
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} aria-hidden="true" style={{ display: "block", overflow: "visible" }}>
         {ticks.map((v) => { const y = Y(v); return (<g key={v} className={v === 0 ? "pr-zero" : "pr-grid"}>
           <line x1={ml} x2={W - mr} y1={y} y2={y} stroke={v === 0 ? "var(--border-strong)" : "var(--border)"} strokeWidth={v === 0 ? 1.4 : 1} />
-          <text x={ml - 8} y={y + 4} textAnchor="end" fontSize={11} fill="var(--faint)">{prIN(v)}</text></g>); })}
-        <text className="pr-unit" x={0} y={mt - 12} fontSize={11} fill="var(--faint)">₹ Cr</text>
+          <text x={ml - 8} y={y + 4} textAnchor="end" fontSize={12} fill="var(--faint)">{prIN(v)}</text></g>); })}
+        <text className="pr-unit" x={0} y={mt - 12} fontSize={12} fill="var(--faint)">₹ Cr</text>
         {rows.map((x, i) => { const cx = ml + gw * (i + 0.5); const hi = Math.max(x.r ?? 0, x.v ?? 0, 0); return (<g key={x.y}>
           {([[x.r, "rep", cx - bw - 2, "Reported"], [x.v, "nrm", cx + 2, "Normalized"]] as const).map(([v, cls, bx, lab]) => v == null ? null : (
             <rect key={cls} className={"pr-r " + cls} x={bx} y={Y(Math.max(v, 0))} width={bw} height={Math.max(1, Y(Math.min(v, 0)) - Y(Math.max(v, 0)))} rx={3}><title>{`${fyLabel(x.y)} · ${lab} ₹${prIN(v)} Cr`}</title></rect>))}
-          {x.v != null && (showV || i === rows.length - 1) && <text className="pr-val" x={cx} y={Y(hi) - 7} textAnchor="middle" fontSize={11} fontWeight={600} stroke="var(--s1)" strokeWidth={4} paintOrder="stroke">{prIN(x.v)}</text>}
-          {(gw >= 40 || (rows.length - 1 - i) % 2 === 0) && <text className="pr-yr" x={cx} y={H - 8} textAnchor="middle" fontSize={gw >= 40 ? 12 : 11} fill="var(--muted)">{fyLabel(x.y)}</text>}
+          {x.v != null && (showV || i === rows.length - 1) && <text className="pr-val" x={cx} y={Y(hi) - 7} textAnchor="middle" fontSize={12} fontWeight={600} stroke="var(--s1)" strokeWidth={4} paintOrder="stroke">{prIN(x.v)}</text>}
+          {(gw >= 40 || (rows.length - 1 - i) % 2 === 0) && <text className="pr-yr" x={cx} y={H - 8} textAnchor="middle" fontSize={12} fill="var(--muted)">{fyLabel(x.y)}</text>}
         </g>); })}
       </svg>
     </div>);
@@ -82,12 +82,13 @@ export function FoldRows({ children }: { children: React.ReactNode }) {
   const rows = Children.toArray(children).filter(isEl);
   const groups: { par: El; kids: El[] }[] = [];
   rows.forEach((r) => { if (hasCls(r, "sub") && groups.length) groups[groups.length - 1].kids.push(r); else groups.push({ par: r, kids: [] }); });
-  return <>{groups.map((g, i) => <FoldGroup key={i} par={g.par} kids={g.kids} />)}</>;
+  const folds = groups.some((g) => g.kids.length);   // a row without a fold button lines its name up with those that have one
+  return <>{groups.map((g, i) => <FoldGroup key={i} par={g.par} kids={g.kids} flat={folds} />)}</>;
 }
-function FoldGroup({ par, kids }: { par: El; kids: El[] }) {
+function FoldGroup({ par, kids, flat }: { par: El; kids: El[]; flat?: boolean }) {
   const warn = kids.some((k) => Children.toArray(k.props.children).some((c) => isEl(c) && hasCls(c, "warn")));
   const [open, setOpen] = useState(warn);
-  if (!kids.length) return par;
+  if (!kids.length) return flat ? cloneElement(par, { className: ((par.props.className ?? "") + " pr-flat").trim() }) : par;
   const cells = Children.toArray(par.props.children).filter(isEl);
   const lab = String(Children.toArray(cells[0]?.props.children).filter((c) => typeof c === "string").join("")).trim();
   const say = (open ? "Hide " : "Show ") + kids.length + " row" + (kids.length > 1 ? "s" : "") + " under " + lab;
@@ -119,15 +120,15 @@ export function PrChart({ r, lender }: View) { const { ys, hasOneOff, hasOi } = 
       </div>
       <p className="pr-legend"><i className="rep" />Reported<i className="nrm" />Normalized</p>
       </ChartZoom>
-      <PeriodCut periods={ys.length}><HScroll className="" label="reported and normalized profit">
-        <table className="pr-t pr-box"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
+      <PeriodCut periods={ys.length}><HScroll head={<h4 className="pr-h">Year by year, ₹ crore</h4>} className="" zoomClass="cz-in" label="reported and normalized profit">
+        <table className="pr-t pr-box pr-plain"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
           <tbody><FoldRows>
             <tr><td className="fp-l">Reported net profit</td>{ys.map((y) => <td key={y.period}>{sn(y.netProfit)}</td>)}</tr>
             {hasOneOff && <tr className="sub"><td className="fp-l">less discontinued operations</td>{ys.map((y) => <td key={y.period}>{y.discontinued ? sn(y.discontinued) : NA}</td>)}</tr>}
             {hasOneOff && <tr className="sub"><td className="fp-l">less exceptional items (after tax)</td>{ys.map((y) => <td key={y.period}>{y.exceptionalAfterTax ? sn(y.exceptionalAfterTax) : NA}</td>)}</tr>}
             {hasOi && <tr className="sub"><td className="fp-l">less other income above threshold (after tax)</td>{ys.map((y) => <td key={y.period}>{y.otherIncomeAdjustment ? sn(y.otherIncomeAdjustment) : NA}</td>)}</tr>}
             <tr className="tot"><td className="fp-l">Normalized profit</td>{ys.map((y) => <td key={y.period}>{sn(y.normalized)}</td>)}</tr>
-            {hasOi && <tr className="sub"><td className="fp-l">Other income share of pre-tax profit</td>{ys.map((y) => <td key={y.period} className={y.otherIncomeAdjustment ? "warn" : ""}>{y.otherIncomeShare == null ? NA : nf(y.otherIncomeShare, 0) + "%"}</td>)}</tr>}
+            {hasOi && <tr className="sub"><td className="fp-l">Other income share of pre-tax profit</td>{ys.map((y) => <td key={y.period} className={y.otherIncomeAdjustment ? "warn" : ""}>{y.otherIncomeShare == null ? NA : num(y.otherIncomeShare, 0) + "%"}</td>)}</tr>}
           </FoldRows></tbody></table>
       </HScroll></PeriodCut>
 
@@ -135,8 +136,7 @@ export function PrChart({ r, lender }: View) { const { ys, hasOneOff, hasOi } = 
   </>); }
 export function PrCash({ r, lender }: View) { const { ys, hasCash } = dv(r, lender); return (<>
       {lender ? null : hasCash ? (<>
-        <h4 className="pr-h">Cash conversion</h4>
-        <PeriodCut periods={ys.length}><HScroll className="" label="cash conversion">
+                <PeriodCut periods={ys.length}><HScroll head={<h4 className="pr-h">Cash conversion</h4>} className="" zoomClass="cz-in" label="cash conversion">
           <table className="pr-t pr-box"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
             <tbody>
               <tr><td className="fp-l">Net profit</td>{ys.map((y) => <td key={y.period}>{sn(y.netProfit)}</td>)}</tr>
@@ -146,22 +146,22 @@ export function PrCash({ r, lender }: View) { const { ys, hasCash } = dv(r, lend
             </tbody></table>
         </HScroll></PeriodCut>
         <div className="pr-tiles" role="list">
-          {r.cumulative && <div className={"pr-tile " + (r.cumulative.ratio != null && r.cumulative.ratio < 0.8 ? "warn" : "")} role="listitem"><span className="k">{r.cumulative.years}-year total</span><b>{sn(r.cumulative.cfo)} cash vs {sn(r.cumulative.profit)} profit</b><small>{r.cumulative.ratio == null ? "Profit total is not positive" : r.cumulative.ratio < 0 ? `Operating cash flow was negative over the ${r.cumulative.years} years (${sn(r.cumulative.ratio * 100, 0, "%")} of profit)` : `Cash is ${nf(r.cumulative.ratio * 100, 0)}% of profit`}</small></div>}
+          {r.cumulative && <div className={"pr-tile " + (r.cumulative.ratio != null && r.cumulative.ratio < 0.8 ? "warn" : "")} role="listitem"><span className="k">{r.cumulative.years}-year total</span><b>{rsCr(r.cumulative.cfo)} cash against {rsCr(r.cumulative.profit)} profit</b><small>{r.cumulative.ratio == null ? "Profit total is not positive" : r.cumulative.ratio < 0 ? `Operating cash flow was negative over the ${r.cumulative.years} years (${sn(r.cumulative.ratio * 100, 0, "%")} of profit)` : `Cash is ${num(r.cumulative.ratio * 100, 0)}% of profit`}</small></div>}
           <div className={"pr-tile " + (r.gapYears >= 2 ? "warn" : "")} role="listitem"><span className="k">Years below 80% cash conversion</span><b>{r.gapYears} of {r.gapEvaluated}</b><small>{r.gapYears >= 2 ? "The gap repeats" : "Not a repeated pattern"}</small></div>
         </div>
       </>) : <p className="faint pr-note">Operating cash flow was not reported for these years, so cash conversion cannot be shown.</p>}
 
   </>); }
+const rsCr = (x: number | null) => (x == null ? "—" : `${x < 0 ? MINUS : ""}₹${num(Math.abs(x), 0)} Cr`);
 export function PrOneOff({ r, lender }: View) { const { ys, hasOneOff } = dv(r, lender); void lender; return (<>
       {hasOneOff && (<>
-        <h4 className="pr-h">One-off gains and losses</h4>
-        <PeriodCut periods={ys.length}><HScroll className="" label="one-off items">
+                <PeriodCut periods={ys.length}><HScroll head={<h4 className="pr-h">One-off gains and losses</h4>} className="" zoomClass="cz-in" label="one-off items">
           <table className="pr-t pr-box"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
             <tbody><FoldRows>
               <tr><td className="fp-l">Exceptional items (before tax)</td>{ys.map((y) => <td key={y.period}>{y.exceptional == null ? NA : sn(y.exceptional)}</td>)}</tr>
-              <tr className="sub"><td className="fp-l">… % of pre-tax profit</td>{ys.map((y) => <td key={y.period}>{y.exceptionalPctPretax == null ? NA : nf(y.exceptionalPctPretax, 0) + "%"}</td>)}</tr>
+              <tr className="sub"><td className="fp-l">… % of pre-tax profit</td>{ys.map((y) => <td key={y.period}>{y.exceptionalPctPretax == null ? NA : num(y.exceptionalPctPretax, 0) + "%"}</td>)}</tr>
               <tr><td className="fp-l">Discontinued operations (after tax)</td>{ys.map((y) => <td key={y.period}>{y.discontinued == null ? NA : sn(y.discontinued)}</td>)}</tr>
-              <tr className="sub"><td className="fp-l">… % of net profit</td>{ys.map((y) => <td key={y.period}>{y.discontinuedPctNet == null ? NA : nf(y.discontinuedPctNet, 0) + "%"}</td>)}</tr>
+              <tr className="sub"><td className="fp-l">… % of net profit</td>{ys.map((y) => <td key={y.period}>{y.discontinuedPctNet == null ? NA : num(y.discontinuedPctNet, 0) + "%"}</td>)}</tr>
               <tr className="tot"><td className="fp-l">15% or more of profit?</td>{ys.map((y) => <td key={y.period} className={y.oneOffFlag ? "warn" : ""}>{y.oneOffFlag ? "⚑ Yes" : "No"}</td>)}</tr>
             </FoldRows></tbody></table>
         </HScroll></PeriodCut>
@@ -170,9 +170,8 @@ export function PrOneOff({ r, lender }: View) { const { ys, hasOneOff } = dv(r, 
   </>); }
 export function PrWorking({ r, lender }: View) { const { ys, hasWc } = dv(r, lender); return (<>
       {lender ? null : hasWc ? (<>
-        <h4 className="pr-h">Receivables and inventory against sales</h4>
-        <PeriodCut periods={ys.length}><HScroll className="" label="working capital growth">
-          <table className="pr-t pr-box"><thead><tr><th className="fp-l">Yearly growth</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
+                <PeriodCut periods={ys.length}><HScroll head={<h4 className="pr-h">Receivables and inventory against sales</h4>} className="" zoomClass="cz-in" label="working capital growth">
+          <table className="pr-t pr-box pr-plain"><thead><tr><th className="fp-l">Yearly growth</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
             <tbody>
               <tr><td className="fp-l">Revenue</td>{ys.map((y) => <td key={y.period}>{sg(y.revenueGrowth)}</td>)}</tr>
               <tr><td className="fp-l">Receivables</td>{ys.map((y) => <td key={y.period} className={y.receivablesFlag ? "warn" : ""}>{sg(y.receivablesGrowth)}{y.receivablesFlag && <sup className="pr-flag" title="10 or more points faster than revenue">⚑</sup>}</td>)}</tr>

@@ -349,8 +349,8 @@
    "fix": "Pick another ratio, or open the plan that includes it."
   },
   "plan_score": {
-   "rule": "Queries use the FinLit Prism score and its parts.",
-   "fix": "Use the Prism score or one of its parts (Growth & Profitability, Valuation, Quality, Risk, the short-term and long-term technical views)."
+   "rule": "Queries use the Prism Fundamental score and its parts.",
+   "fix": "Use the Prism Fundamental score or one of its parts (Growth & Profitability, Valuation, Quality, Safety index, the short-term and long-term technical views)."
   },
   "unexpected": {
    "rule": "After a condition comes a new line, AND, OR or the end of the query. A comma is not a joiner.",

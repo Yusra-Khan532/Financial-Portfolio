@@ -41,6 +41,8 @@ export function LandingMarkup({ tour, member = null }: { tour: { src: string; po
     if (!a || !doors) return;
     a.href = member === null ? "/login?mode=signup" : "/dashboard";
     a.firstElementChild!.textContent = member === null ? "Start free" : "Go to dashboard";
+    // task #660 (27 Dec 2026, A4): on a phone a member has one way in, "Continue to your dashboard"; the start button is for visitors there (css: data-member)
+    page.current!.toggleAttribute("data-member", member !== null);
     if (member === null) return;
     const others = [...page.current!.querySelectorAll<HTMLAnchorElement>('a[href="/login?mode=signup"]')];   // "Build my research setup"
     for (const o of others) o.href = "/dashboard";

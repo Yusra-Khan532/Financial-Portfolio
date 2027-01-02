@@ -3,11 +3,16 @@
   try { t = localStorage.getItem("finlit-theme"); p = localStorage.getItem("finlit-plan"); pv = localStorage.getItem("finlit-palette-vars"); d = localStorage.getItem("finlit-density"); } catch (e) {}
   if (t !== "dark" && t !== "light") {
     // a first visit opens in the light theme, and the landing page in the dark one (task #926, lib/theme.ts defaultThemeFor); the visitor's own choice
-    // is saved after that and wins everywhere
-    t = location.pathname === "/" ? "dark" : "light";
+    // is saved after that and wins everywhere. Task #660 (P1): on a phone that is itself in dark mode a first visit opens FinLit's own dark theme
+    var night = false;
+    try { night = window.matchMedia("(prefers-color-scheme: dark) and (max-width: 760px)").matches; } catch (e) {}
+    t = location.pathname === "/" || night ? "dark" : "light";
   }
   if (["basic", "bronze", "gold"].indexOf(p) < 0) p = "gold";
   root.setAttribute("data-theme", t);
+  try { var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute("content", t === "dark" ? "dark" : "light only");
+    // the phone's address bar takes the page's own colour (--bg of the two themes: luxe.css and site-green.css; lib/theme.ts keeps it right after that)
+    var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", t === "dark" ? "#173125" : "#F5F0E4"); } catch (e) {}
   root.setAttribute("data-plan", p);
   if (d === "compact") root.setAttribute("data-density", d);
   // The opening logo animation plays once per browser session: a visitor who has already seen it this session goes straight in.

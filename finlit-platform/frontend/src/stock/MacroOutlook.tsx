@@ -125,9 +125,9 @@ function Interpretation({ c }: { c: CompanyMacro }) {
       <div className="mo-h"><h3><Icon name="notes" />Sector interpretation</h3></div>
       {e.headline && <p className="mo-lead">{e.headline}</p>}
       <div className="mo-cols">
-        <List title="Supporting" icon="growth" tone="pos" items={e.supporting ?? []} empty="None at present" />
-        <List title="Weighing" icon="alert" tone="neg" items={e.adverse ?? []} empty="None at present" />
-        <List title="Monitor" icon="search" tone="mon" items={e.monitor ?? []} empty="Nothing flagged" />
+        {/* 25 Dec 2026: an empty third box squeezed the other two until "Copper" broke into "Cop-per"; a list with nothing in it is not drawn */}
+        {(() => { const L = [["Supporting", "growth", "pos", e.supporting ?? [], "None at present"], ["Weighing", "alert", "neg", e.adverse ?? [], "None at present"], ["Monitor", "search", "mon", e.monitor ?? [], "Nothing flagged"]] as const, some = L.some((x) => x[3].length);
+          return L.filter((x) => !some || x[3].length).map(([title, icon, tone, items, empty]) => <List key={title} title={title} icon={icon} tone={tone} items={[...items]} empty={empty} />); })()}
       </div>
     </div>);
 }
@@ -235,7 +235,7 @@ function HistoryPanel({ c }: { c: CompanyMacro }) {
       {c.mapping?.basis !== "primary" ? <p className="faint">History is shown per outlook group; this company is weighted across several outlook groups.</p>
         : !win.length ? <p className="faint">{q.isLoading ? "Loading…" : "No history yet."}</p> : <>
           {sum && <div className="mo-sum">
-            <p><b className="mo-big">{sum.score}</b><small>/100</small> <Chip label={sum.label} tone={c.tone ?? "flat"} />{win.length > 1 && <span className={"mo-chg " + (sum.change > 0 ? "pos" : sum.change < 0 ? "neg" : "")}>{sum.change > 0 ? "▲" : sum.change < 0 ? "▼" : "•"} {Math.abs(sum.change)} pts since {short(sum.since)}</span>}</p>
+            <p><b className="mo-big">{sum.score}</b><small>/100</small> <Chip label={sum.label} tone={c.tone ?? "flat"} />{win.length > 1 && <span className={"mo-chg " + (sum.change > 0 ? "pos" : sum.change < 0 ? "neg" : "")}>{sum.change ? <>{sum.change > 0 ? "▲" : "▼"} {Math.abs(sum.change)} pts since {short(sum.since)}</> : <>No change since {short(sum.since)}</>}</span>}</p>
             {win.length > 1 && <p className="mo-was">was {sum.first} ({sum.firstLabel}) · {capFirst(sum.label)} for the last {sum.streak} reading{sum.streak === 1 ? "" : "s"}</p>}
           </div>}
           <ChartZoom label={"Macro score history"} className="cz-r"><Chart points={win} extra={extra.px} /></ChartZoom>

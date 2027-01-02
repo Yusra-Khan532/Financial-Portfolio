@@ -81,7 +81,7 @@ def _need_equity(ctx: Ctx) -> None:
     if not ctx.user_id:
         raise fail(401, "sign_in", "Sign in to link a broker.")
     if not in_area(ctx, "eq"):
-        raise fail(403, "plan_required", "The Equity portfolio is part of the Equity Portfolio, combined, Gold and Platinum plans.", plan="equity")
+        raise fail(403, "plan_required", "The Equity portfolio is part of the Gold and Platinum plans.", plan="equity")
 
 
 def parse_holdings(payload: Any) -> Tuple[List[Dict[str, Any]], int]:

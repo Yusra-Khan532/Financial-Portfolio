@@ -109,8 +109,8 @@ describe("task #546: the mutual fund report", () => {
   it("below Gold the score is the Gold lock, never an estimate; the closed sections still show their key figure", () => {
     set({ score: LOCKED });
     const { container } = draw();
-    expect(screen.getByText("The Mutual Fund Score is part of the Gold plan.")).toBeTruthy();
-    expect(screen.getAllByRole("button", { name: "Unlock with Gold" })).toHaveLength(2);   // the score (01) and its history (02)
+    expect(screen.getAllByText("It is never estimated: below Gold no score, part or rank is shown here.")[0]).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: "Tell me when Gold opens" })).toHaveLength(2);   // the score (01) and its history (02)
     expect(container.textContent).not.toMatch(/58\.9/);
     expect(container.querySelector("#s-cost .msr-peek")!.textContent).toBe("0.68% a year, exit load 2% then 1%");
     expect(container.querySelector("#s-risk .msr-peek")!.textContent).toMatch(/^Volatility 10\.03% a year$/);

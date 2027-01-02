@@ -1,3 +1,4 @@
+import { providerWords } from "../lib/prism";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router";
@@ -16,7 +17,7 @@ import { useWatchlist } from "../lib/watchlist";
 import { useAuth } from "../lib/auth";
 import { useExpand } from "../components/dashboard/dx";
 import { MkDd, MkSeg, type MkOption } from "../components/MkDd";
-import { MK_TABS, MOVED, ROUTINE, catLabel, companyOf, dShort, hhmm, ipoCounts, isBseCode, nameByCode, nice, split, todayIST, type MkTab } from "../lib/marketEvents";
+import { MK_TABS, MOVED, ROUTINE, catLabel, companyOf, dShort, hhmm, ipoCounts, isBseCode, nameByCode, nice, split, todayIST, usefulRows, type MkTab } from "../lib/marketEvents";
 import { CommodityIndices, IndexDetail, IndexPrices } from "./marketsIndex";
 import { McxCommodities } from "./marketsMcx";   // task #460: every MCX commodity above the wholesale indices
 import "../styles/market-events.css";
@@ -63,7 +64,8 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
   const mine = useMine();
   const idx = useSearchIndex(true);
   const names = useMemo(() => nameByCode(idx.data?.rows), [idx.data]);   // task #542 (M24): names for BSE-only codes
-  const all = data?.items || [];
+  // task #660 (P18): rows with nothing to say, and the same event listed again, are left out; the line under the table says how many
+  const got = data?.items || [], all = useMemo(() => (ann ? usefulRows(got) : got), [data, ann]);   // eslint-disable-line react-hooks/exhaustive-deps
   const t = q.trim().toLowerCase();
   const cats = useMemo(() => { const m = new Map<string, number>(); for (const r of all) m.set(String(r.category ?? ""), (m.get(String(r.category ?? "")) ?? 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); }, [all]);
   const nMine = all.filter((r) => mine.has(String(r.symbol))).length, nRout = all.filter((r) => ROUTINE.test(String(r.category ?? ""))).length;
@@ -99,7 +101,7 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
             <tr key={i}>
               <td className="mk-nw" data-l="When">{when(r.date)}</td>
               <td className="fp-l" data-l="Company">{bse ? <><b>{co || `BSE ${r.symbol}`}</b><small className="faint mk-u">{co ? `BSE ${r.symbol}` : "BSE code; the company is not in our list yet"}</small></>
-                : <><b>{txt(r.symbol)}</b>{co ? <small className="faint mk-u">{co}</small> : null}</>}</td>
+                : <><b>{co || txt(r.symbol)}</b>{co ? <small className="faint mk-u">{txt(r.symbol)}</small> : null}</>}</td>
               {ann && <td data-l="Category"><span className="chip mk-cat">{catLabel(r.category) || MINUS}</span></td>}
               <td className="wrapc mk-what fp-l" data-l={ann ? "Announcement" : "Call or meeting"}>{s.what || <span className="faint">No detail given; see the document</span>}</td>
               <td className="mk-nw" data-l="Document">{(() => { const du = safeUrl(r.document_url); return du ? <a href={du} target="_blank" rel="noopener noreferrer">Open<ExtMark /></a> : MINUS; })()}</td>
@@ -107,8 +109,8 @@ function EventFeed({ kind, big }: { kind: "announcements" | "transcripts"; big: 
             {!shown.length && <tr><td colSpan={ann ? 5 : 4} className="mk-none">{who === "mine" && !mine.size ? "Add companies to a watchlist or your portfolio to see their filings here." : "Nothing matches. Clear the filter to see every row."}</td></tr>}</tbody>
         </table></div>
         <Pager total={rows.length} page={page} setPage={setPage} size={size} word={ann ? "announcements" : "filings"} />
-        <p className="pm-meta">{ann ? "Routine notices are meeting schedules, newspaper copies, trading-window and certificate filings; choosing a category shows them. " : "Analyst-meet and call filings: schedules, recordings and transcripts. "}
-          {applied.from || applied.to ? "Up to 7 days at a time. " : "The last 7 days. "}Updated {data?.fetchedAt ? dateFormat({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(data.fetchedAt)) : "just now"} · Source: {data?.provider || "FinEdge"}{isFetching ? " · Refreshing…" : ""}</p>
+        <p className="pm-meta">{ann ? "Routine notices are meeting schedules, newspaper copies, trading-window and certificate filings; choosing a category shows them. " + (got.length > all.length ? `${got.length - all.length} rows that say nothing or repeat an event are left out. ` : "") : "Analyst-meet and call filings: schedules, recordings and transcripts. "}
+          {applied.from || applied.to ? "Up to 7 days at a time. " : "The last 7 days. "}Updated {data?.fetchedAt ? dateFormat({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(data.fetchedAt)) : "just now"} · Source: {providerWords(data?.provider || "the data provider")}{isFetching ? " · Refreshing…" : ""}</p>
       </>}
     </section>
   );

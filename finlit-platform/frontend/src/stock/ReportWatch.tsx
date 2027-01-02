@@ -4,6 +4,7 @@
 // - Alert: "Set alert" opens the composer as before; once the member has alerts on this share it reads "Alert set · N" and leads to them on /alerts.
 import { useId, useRef, useState } from "react";
 import { Link } from "react-router";
+import { AddAlertButton, useAlertsV2 } from "../alerts2/AddAlert";   // task #958
 import { AlertButton } from "../components/AlertComposer";
 import { Icon } from "../lib/icons";
 import { useAlerts } from "../lib/alerts";
@@ -50,7 +51,8 @@ export function ReportWatch({ symbol, watch, toggleWatch, canAdd, addTo, locked,
 
 /** "Set alert", or "Alert set · N" with a link to this share's alerts once the member has some. */
 export function ReportAlert({ symbol, className, label }: { symbol: string; className: string; label: string }) {
-  const { user } = useAuth();
+  const { user } = useAuth(), v2 = useAlertsV2();
+  if (v2) return <AddAlertButton kind="stock" code={symbol} className={className} />;   // task #958
   if (!user) return <AlertButton symbol={symbol} className={className} label={label} />;
   return <AlertCount symbol={symbol} className={className} label={label} />;
 }

@@ -412,7 +412,10 @@ def test_all_rounders_words_are_the_packs_and_describe_only():
 def test_the_group_card_carries_its_settings():
     g = papi.GROUP_EXTRA[AR_GROUP]
     assert g["columnsButton"] is False and g["top10"] is False and g["summaryStrip"] == WORDS["summaryStrip"] and g["waitingForIndex"] == WORDS["waitingForIndex"]
-    assert papi._list_text(BY_ID[S1], {"count": 7}) == WORDS["listText"].replace("{count}", "7")
+    # fault 50 (29 Dec 2026): "new list" only while it is new (the NEW tag's days), then the count alone
+    launch = date.fromisoformat(BY_ID[S1].added)
+    assert papi._list_text(BY_ID[S1], {"count": 7}, launch) == WORDS["listText"].replace("{count}", "7") == "7 pass · new list"
+    assert papi._list_text(BY_ID[S1], {"count": 0}, launch + timedelta(days=papi.NEW_DAYS + 1)) == "0 pass"
 
 
 def test_summary_strip_counts_only_on_all_rounders():

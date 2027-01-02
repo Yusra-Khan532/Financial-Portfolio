@@ -2,12 +2,13 @@
 // the sample: "charts vagerah first"): the Nifty 50 line with its return over 1M, 3M, 6M and 1Y, then the other indices with their day range, the
 // market mood from Sector Pulse, FII and DII money, IPOs and results this week and the world's markets. Every figure is FinLit's live data with
 // its date; a block whose data is not there says why instead of showing a number. Class prefix mt- is taken (old tab bar), so this page uses mkt-.
+import { VIX_NOTE } from "../lib/fdMarket";
 import { RowSkeleton } from "../components/ui";
 import { useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, type Glossary } from "../lib/api";
-import { useIndices } from "../lib/indices";
+import { olderDate, useIndices } from "../lib/indices";
 import { useLevels } from "../lib/markets";
 import { useFlows } from "../lib/flows";
 import { srcText } from "../lib/flowsMath";
@@ -41,7 +42,7 @@ const crore = (v: number | null | undefined) => (v == null ? "—" : (v > 0 ? "+
 const ixName = (n: string) => n.replace(/^NIFTY /, "Nifty ").replace("BSE SENSEX", "Sensex").replace("INDIA VIX", "India VIX").replace(/\bMIDCAP\b/, "Midcap").replace(/\bSMALLCAP\b/, "Smallcap");
 /** Task #660 part R (20-i1 to 20-i3): the site's one i (components/Info.tsx) with the pack's short texts. Describes, never advises. */
 const TIP = {
-  vix: { key: "mkt-vix", label: "India VIX", what: "India's fear gauge: expected Nifty swing over the next 30 days." },
+  vix: { key: "mkt-vix", label: "India VIX", what: VIX_NOTE },
   flows: { key: "mkt-flows", label: "FII & DII", what: "Foreign and Indian institutional buying/selling in the cash market." },
   range: { key: "mkt-range", label: "the index tile range bar", what: "Where the index sits between its low and high for the period shown." },
 };
@@ -93,7 +94,7 @@ function IndexChips() {
     <p className="mkt-ixh">Day range under each index<Info g={TIP.range} /></p>
     <div className="mkt-hs" role="list" aria-label="Indices">
       {rows.map((x) => { const p = x.high != null && x.low != null && x.close != null && x.high > x.low ? ((x.close - x.low) / (x.high - x.low)) * 100 : 50;
-        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
+        return <div role="listitem" key={x.code} className="mkt-ix"><small>{ixName(x.name)}{x.code === "INDVIX" && <Info g={TIP.vix} />}{olderDate(ix.data, x) && ` · ${dm(olderDate(ix.data, x)!)}`}</small><b className="num">{x.close != null ? nf(x.close, 2) : "—"}</b>
           <span className={"mkt-pill sm" + tone(x.changePct)}>{sgn(x.changePct)}</span>
           {x.high != null && x.low != null && <><span className="mkt-rng" aria-hidden="true"><i style={{ left: `${Math.max(0, Math.min(100, p)).toFixed(0)}%` }} /></span>
             <span className="mkt-rngl num" aria-label={`Day range ${nf(x.low, 0)} to ${nf(x.high, 0)}`}><span>{nf(x.low, 0)}</span><span>{nf(x.high, 0)}</span></span></>}</div>; })}
@@ -177,7 +178,8 @@ function ResultsWeek() {
     <div className="mkt-list">
       {days.map((d) => <Link key={d.date} to={`/results?day=${d.date}`} className="mkt-row">
         <span className="mkt-rm"><b>{dateFormat({ weekday: "short", day: "numeric", month: "short" }).format(new Date(d.date + "T00:00:00"))}</b>
-          <small>{d.names.slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
+          {/* task #660 (P18): company names, never codes alone */}
+          <small>{(d.companies ?? d.names).slice(0, 3).map((n) => n.replace(/\s+(Limited|Ltd\.?)$/i, "")).join(", ")}{d.n > 3 ? ` and ${d.n - 3} more` : ""}</small></span>
         <span className="mkt-rv"><b className="num">{d.n}</b><small>{d.n === 1 ? "company" : "companies"}</small></span></Link>)}
     </div>
   );

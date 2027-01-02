@@ -7,7 +7,9 @@ import { readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { ICONS, Icon, iconHtml, snapSize } from "./icons";
-import { NAV_ICON, SectionIcon, Svg } from "../components/nav/parts";
+import { PAGE_ICON, PageIcon, SECTION_PIC, SectionPic } from "../components/nav/pageIcons";
+import { HEADER_ITEMS } from "./nav";
+import { RAIL } from "./navMenu";
 import { HIcon } from "../components/header/icons";
 
 afterEach(cleanup);
@@ -76,29 +78,24 @@ describe("task #626: icons v2", () => {
       }
     }
   });
-  it("side menu: each section its own icon, 20 px in the rail and 16 in the open menu; Company and Sectors no longer share a bar chart", () => {
-    expect(NAV_ICON).toEqual({ dash: "navDash", mine: "navPortfolio", find: "navFind", company: "navCompany", sectors: "navSectors", compare: "navCompare",
-      calc: "navCalc", markets: "navMarkets", news: "navNews", funds: "navFunds", learn: "navLearn", apps: "navApps", help: "navHelp" });
-    expect(new Set(Object.values(NAV_ICON).map((n) => ICONS[n])).size).toBe(13);
-    const { container } = render(<a aria-current="page"><span><SectionIcon id="company" /></span></a>);
-    const svg = container.querySelector("svg")!;
-    expect(svg.getAttribute("width")).toBe("20"); expect(svg.innerHTML).toBe(dom(ICONS.navCompany));
-    const nav = src("components/nav/SideNav.tsx");
-    expect(nav.match(/<SectionIcon id=[^>]*size=\{20\} \/>/g)).toHaveLength(2);
-    expect(nav.match(/<SectionIcon id=[^>]*size=\{16\} \/>/g)).toHaveLength(2);
-    expect(nav).toMatch(/<Icon name="navPanel" size=\{16\} \/>/);
-    expect(nav).not.toMatch(/size=\{1[4579]\}/);
-    const { container: c2 } = render(<Svg d="M3 3h18" size={17} sw={1.7} />);
-    expect(c2.querySelector("svg")!.getAttribute("class")).toBe("flic flic-16");
+  // 26 Dec 2026: the menus draw their own solid family (components/nav/pageIcons.tsx) at 24 px; the shared stroke set stays for arrows, the search and the pages
+  it("menus: every section and every page has its own solid icon, 24 px everywhere, its colours from the token file; no two sections share a drawing", () => {
+    for (const s of [{ id: "dash" }, ...RAIL]) expect(SECTION_PIC[s.id], s.id).toBeTruthy();
+    expect(new Set([{ id: "dash" }, ...RAIL].map((s) => SECTION_PIC[s.id])).size).toBe(RAIL.length + 1);
+    for (const it of HEADER_ITEMS) expect(PAGE_ICON[it.to], it.to).toBeTruthy();
+    const { container } = render(<><SectionPic id="company" /><PageIcon to="/screener" /></>);
+    for (const svg of container.querySelectorAll("svg")) { expect([svg.getAttribute("width"), svg.getAttribute("viewBox"), svg.getAttribute("aria-hidden")]).toEqual(["24", "0 0 24 24", "true"]); }
+    expect(src("components/nav/pageIcons.tsx")).not.toMatch(/fill="|stroke="#|linearGradient|url\(#/);   // classes only: light and dark are the tokens' work
   });
-  it("header: chevrons, search and AI at 16; Word of the Day, Alerts and theme at 20; the header's names draw the set's icons", () => {
+  it("header: chevrons, search and AI at 16; Word of the Day, Alerts and theme in the menus' own family; the header's names draw the set's icons", () => {
     const head = src("components/header/SiteHeader.tsx");
     expect(head).toMatch(/<HIcon name="chevron" size=\{16\} className="flh-chev" \/>/);
     expect(head).toMatch(/<HIcon name="lens" size=\{16\} \/>/);
-    expect(head).toMatch(/<HIcon name="spark4" size=\{phone \? 20 : 16\} \/>/);
-    expect(head).toMatch(/<HIcon name=\{theme === "dark" \? "sun" : "moon"\} size=\{20\} \/>/);
-    expect(src("components/WordOfDay.tsx")).toMatch(/<Icon name="book" size=\{20\} \/>/);
-    expect(src("components/Notifications.tsx")).toMatch(/<Icon name="bell" size=\{20\} \/>/);
+    expect(head).toMatch(/\{phone \? <PageIcon to="#spark" \/> : <HIcon name="spark4" size=\{16\} \/>\}/);
+    // the tray's buttons are the menus' own drawings (24 px)
+    expect(head).toMatch(/<PageIcon to=\{theme === "dark" \? "#sun" : "#moon"\} \/>/);
+    expect(src("components/WordOfDay.tsx")).toMatch(/<PageIcon to="#word" \/>/);
+    expect(src("components/Notifications.tsx")).toMatch(/<PageIcon to="\/alerts" \/>/);
     for (const f of ["components/header/SiteHeader.tsx", "components/header/PhoneMenu.tsx", "components/header/BottomBar.tsx"]) expect(src(f), f).not.toMatch(/\bsw=\{/);
     for (const [name, set] of [["lens", "search"], ["spark4", "sparkle"], ["chevron", "chevronDown"], ["burger", "menu"], ["bell", "bell"]]) {
       const { container } = render(<HIcon name={name} size={12} />);

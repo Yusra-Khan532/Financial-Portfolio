@@ -9,6 +9,7 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import { useFocusTrap } from "../../lib/focusTrap";
 import { useThemeKey } from "../../lib/ui";
 import { CoLogo } from "../CoLogo";
+import { cname } from "../../lib/screener659p7";
 import { ScoreChip, prismParts, scoreView, usePlanModel, usePlanPrism } from "../../lib/planScore";
 import "../../styles/chartpanel.css";
 import { BAR_SERIES, CANDLE_SERIES, volumeColour } from "../../charts/candleColours";
@@ -471,7 +472,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
     <aside className={"cp" + (inline ? " cp-inline" : "") + (term ? " p1lc-cp" : "")} ref={box} role="complementary" aria-label={`${row.name || row.symbol} chart`}>
       <header className="cp-h">
         <CoLogo symbol={row.symbol} name={row.name} size={32} />
-        <div className="cp-t"><b>{row.name || row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${capFirst(row.sector)}` : ""}</small></div>
+        <div className="cp-t"><b>{row.name ? cname(row.name) : row.symbol}</b><small>{row.symbol}{row.sector ? ` · ${capFirst(row.sector)}` : ""}</small></div>
         {onStep && <span className="cp-nav" role="group" aria-label="Move between companies"><button type="button" onClick={() => onStep(-1)} aria-label="Previous company (up arrow)" title="Previous company (↑)">↑</button><button type="button" onClick={() => onStep(1)} aria-label="Next company (down arrow)" title="Next company (↓)">↓</button></span>}
         {!inline && <button type="button" className="cp-x" onClick={onClose} aria-label="Close chart">×</button>}
       </header>
@@ -504,7 +505,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
       : <><div className="cp-leg" aria-live="off">{legend.length ? legend.map((l, i) => <div key={i}>{l}</div>) : " "}</div>
       {hostEl}</>}
       {keyOn.length > 0 && <div className="cp-key" aria-label="Marks on the chart">{keyOn.map(([k, w]) => <span key={k}><i>{k}</i>{w}</span>)}</div>}
-      {model === "prism" && prismParts(prismMap[row.symbol]).length > 0 && <ul className="cp-score cp-pz" aria-label="FinLit Prism scores">{prismParts(prismMap[row.symbol]).map((p) => <li key={p.key} className={"pb-" + p.band}><small>{p.label}</small><b>{p.text}</b><em>{p.word ?? (p.value == null ? "Not available" : p.key === "risk" ? "Higher means lower risk" : "Higher is better")}</em></li>)}</ul>}
+      {model === "prism" && prismParts(prismMap[row.symbol]).length > 0 && <ul className="cp-score cp-pz" aria-label="Prism Fundamental scores">{prismParts(prismMap[row.symbol]).map((p) => <li key={p.key} className={"pb-" + p.band}><small>{p.label}</small><b>{p.text}</b><em>{p.word ?? (p.value == null ? "Not available" : p.key === "risk" ? "Higher means lower risk" : "Higher is better")}</em></li>)}</ul>}
       {extra}
       {row.disc && <DiscBlock d={row.disc} name={row.name || row.symbol} />}
       <p className="cp-f">Charts help you study a company; they are not advice to buy or sell. Charts by <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer">TradingView Lightweight Charts™</a>, Copyright (c) 2025 TradingView, Inc.</p>

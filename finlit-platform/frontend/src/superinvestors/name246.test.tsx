@@ -27,7 +27,7 @@ describe("task #246: name first on /superinvestors", () => {
     wrap(<Cards d={TAB} />);
     const chips = [...document.querySelectorAll(".si-chip")];
     expect(chips.map((c) => c.textContent)).toEqual(["Asm Technologies 12%", "TIPSMUSIC 5%", "National Stock Exchan… 98%"]);
-    expect(chips.map((c) => c.getAttribute("title"))).toEqual(["Asm Technologies Ltd · BSE 526433", "Tips Music Ltd", "National Stock Exchange of India Ltd · BSE 544937"]);
+    expect(chips.map((c) => c.getAttribute("title"))).toEqual(["Asm Technologies · BSE 526433", "Tips Music Ltd", "National Stock Exchange of India · BSE 544937"]);
   });
 
   it("Latest moves: the small line under a BSE-only company reads 'BSE 526433 · Filing Sep 2026'; an NSE company keeps its symbol", () => {

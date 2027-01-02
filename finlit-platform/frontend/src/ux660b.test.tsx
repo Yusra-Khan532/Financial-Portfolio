@@ -52,7 +52,7 @@ describe("N-13: headings", () => {
   });
   it("Seasonality's New badge sits beside the h1, not inside it", () => {
     const t = src("./p1/season/Seasonality.tsx");
-    expect(t).toContain('<div className="p1-h1row"><h1 className="p1-h1">Seasonality and cycles</h1><span className="p1-new">New</span></div>');
+    expect(t).toContain('<div className="p1-h1row"><h1 className="p1-h1">Seasonality and cycles</h1><NewTag of="seasonality" className="p1-new" /></div>');
   });
   it("a name typed all in lower case is shown capitalised; a name with capitals is left as typed", () => {
     expect(personName("pranjal jain")).toBe("Pranjal Jain");

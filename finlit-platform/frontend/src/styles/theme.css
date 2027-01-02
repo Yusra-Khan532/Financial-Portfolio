@@ -85,7 +85,7 @@
 
 /* charts: quiet grid, readable axis text */
 :root:not([data-theme="light"]) svg .grid, :root:not([data-theme="light"]) svg .gl { stroke: var(--border); }
-:root:not([data-theme="light"]) svg text { fill: var(--muted); }
+:root:not([data-theme="light"]) svg text:where(:not(.co-report svg text[fill])) { fill: var(--muted); }   /* 25 Dec 2026: on the company report a label keeps the colour its chart gives it (a line's end label in the line's colour, dark ink on the gold price tag); every other page as before */
 
 /* ---------- Skeletons: static (no shimmer), one soft one-time fade in ---------- */
 .skeleton { animation: none !important; background: linear-gradient(180deg, var(--s2), var(--s1)); border: 1px solid var(--border); border-radius: var(--r-ctl); }

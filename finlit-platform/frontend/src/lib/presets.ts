@@ -34,7 +34,7 @@ export const DISC_EVENTS: [DiscEvent, string][] = [["order", "Order win"], ["cap
 export type DiscLatest = { d: string; e?: string; el: string; t: string; l?: string };
 export type BoardChip = { slug: string | null; name: string; n: number; corner: string | null; rotation: string | null; pulse: string | null; pulseCode: string | null };
 /** Which date each kind of data on an Advanced screen is from (prices and scores, the Setups and Chart patterns lists, Sector Pulse, Sector Rotation). */
-export type DataDates = { prices: string | null; setups: string | null; sectors: string | null; rotation: string | null; /** task #659: the newest Prism score and the Nifty 500 close the list reads */ prism?: string | null; nifty500?: string | null };
+export type DataDates = { prices: string | null; setups: string | null; sectors: string | null; rotation: string | null; /** task #659: the newest Prism Fundamental score and the Nifty 500 close the list reads */ prism?: string | null; nifty500?: string | null };
 /** The ready-made screens are built on FinLit Prism (task #283: the Basic tab, built on the retired score, is gone with the Basic stock screener). */
 export type PresetTab = "advanced";
 export const PLAN_OF: Record<PresetTab, Plan> = { advanced: PLAN_FOR_PRISM };
@@ -43,7 +43,7 @@ export type PresetGroup = { id: string; name: string; presets: Preset[]; /** Tas
 /** Task #555 (advanced-screener v6, B2): the broad market line above the Sectors and Momentum cards: the median 63-session return (%) of the counted stocks
  *  (NSE, Rs 1.5 Cr a day, price Rs 30 or more, 260+ sessions); strong above `line` (+5.0). Null until the nightly job has worked it out. */
 export type MarketLine = { median63: number; line: number; strong?: boolean; asOf?: string | null; counted?: number };
-export type PresetList = { asOf: string | null; groups: PresetGroup[]; tab?: PresetTab; market?: MarketLine | null };
+export type PresetList = { asOf: string | null; /** task #659 (fault 8): the day of the trend scores the lists read */ trendAsOf?: string | null; groups: PresetGroup[]; tab?: PresetTab; market?: MarketLine | null };
 
 export type ColFormat = "text" | "num0" | "num1" | "num2" | "pct" | "pctu" | "pct_down" | "times" | "score" | "cr" | "label" | "badge" | "date" | "since";   // num0, pctu, times: task #325 (pattern figures as numbers)
 export type PresetColumn = { key: string; label: string; format: ColFormat; align?: "left" | "right" | "center"; band?: string };
@@ -147,7 +147,7 @@ export function usePresetList(enabled = true, tab: PresetTab = "advanced") {
       const d = await apiGet<PresetList>("/api/screener/presets");
       const m = d.market && typeof d.market.median63 === "number" && typeof d.market.line === "number" ? d.market : null;      // task #555 (B1.2)
       const groups = Array.isArray(d.groups) ? d.groups.map((g) => ({ ...g, presets: Array.isArray(g.presets) ? g.presets.map(liftMeta) : [] })) : [];
-      return { asOf: d.asOf ?? null, tab, groups, market: m };
+      return { asOf: d.asOf ?? null, trendAsOf: d.trendAsOf ?? null, tab, groups, market: m };
     },
   });
 }
@@ -249,7 +249,7 @@ export function usePresetHistory(id: string | null, chips: string[], enabled: bo
   return useQuery<{ sessions: HistorySession[] }, ApiError>({ queryKey: ["preset-history", id, [...chips].sort().join(",")], enabled: enabled && !!id, staleTime: 600_000, retry: false,
     queryFn: () => apiGet(`/api/screener/presets/${encodeURIComponent(id!)}/history` + (chips.length ? "?" + chips.map((c) => "chip=" + encodeURIComponent(c)).join("&") : "")) });
 }
-export type LeftRow = { symbol: string; added_on: string | null; left_on: string; sessions: number | null; lists_on?: number; change_pct: number | null; reason: string | null };
+export type LeftRow = { symbol: string; added_on: string | null; left_on: string; sessions: number | null; lists_on?: number; change_pct: number | null; change_note?: string; reason: string | null };
 export type LeftMode = "on" | "upto" | "after";
 /** Left the list (task #243, pack P8): follows the date picked; built only from saved lists. */
 export function usePresetLeft(id: string | null, chips: string[], enabled: boolean, asOn: string | null = null, mode: LeftMode = "on") {

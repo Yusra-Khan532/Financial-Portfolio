@@ -60,27 +60,35 @@ export const TOPIC_MEANS: Record<TopicKey, string> = {
   compliance: "A disclosure the rules require.", other: "An update that does not fit a topic. The headline often has no detail; open the original filing.",
 };
 
-/** "Decode the filing" (pack QUIZ): the pack's six questions, each asked about a real filing of the same kind from the filings loaded this week (the
- *  newest one that matches). [which filings it fits, the options, the right one, why]. A kind with no such filing this week is left out. */
-export const QUIZ_BANK: { fits: (cat: string, orig: string) => boolean; opts: string[]; right: number; why: string }[] = [
+/** "Decode the filing" (pack QUIZ): the pack's six questions (02 §9: "6 questions"), each asked about a real filing of the same kind from the filings
+ *  loaded for the period (the newest one that matches). [which filings it fits, the options, the right one, why, the pack's own filing of that kind].
+ *  A kind with no such filing in the period is asked on the pack's own filing (a real exchange filing of the pack's week, 7-13 Dec 2026), shown with
+ *  its date, so the quiz always has its six questions. */
+export const QUIZ_BANK: { fits: (cat: string, orig: string) => boolean; opts: string[]; right: number; why: string; ex: { co: string; h: string; on: string } }[] = [
   { fits: (c, o) => /^insider trading \/ sast$/i.test(c) || /regulation 29\s*\(\s*[12]\s*\)|substantial acquisition of shares/i.test(o),
     opts: ["The company won a new order", "A big shareholder’s stake changed", "The board approved a buyback"], right: 1,
-    why: "Regulation 29(2) filings are sent when a large holder crosses or changes a holding level. Routine, though the names can be worth a glance." },
+    why: "Regulation 29(2) filings are sent when a large holder crosses or changes a holding level. Routine, though the names can be worth a glance.",
+    ex: { co: "Kratikal Tech", h: "Disclosure under Regulation 29(2) of SEBI (Substantial Acquisition of Shares and Takeovers)", on: "9 Dec 2026" } },
   { fits: (c, o) => /^esop\/esos\/esps$/i.test(c) || (/allot/i.test(o) && /\besop|\besos|\besps|stock option/i.test(o)),
     opts: ["Employees got shares from their stock options", "New shares were sold to the public", "Every shareholder got bonus shares"], right: 0,
-    why: "ESOP allotments give shares to employees who used their options. They add only a small number of shares." },
+    why: "ESOP allotments give shares to employees who used their options. They add only a small number of shares.",
+    ex: { co: "Fedbank Financial Services", h: "Allotment of 106400 Shares (ESOP/ESOS/ESPS)", on: "10 Dec 2026" } },
   { fits: (c) => /^clarification\W{0,3}financial results?$/i.test(c),
     opts: ["Results were worse than expected", "The company changed its auditor", "The exchange asked the company to fix or explain its results filing"], right: 2,
-    why: "The exchange spotted something to check, often a format or a missing page. Usually fixed with a fresh filing." },
+    why: "The exchange spotted something to check, often a format or a missing page. Usually fixed with a fresh filing.",
+    ex: { co: "Baheti Recycling Industries", h: "Clarification - Financial Results: The Exchange has sought clarification", on: "11 Dec 2026" } },
   { fits: (c, o) => /^trading plan under pit$/i.test(c) || /trading plan/i.test(o),
     opts: ["An insider set dates in advance to trade shares", "The company was charged with insider trading", "The shares will be split"], right: 0,
-    why: "A trading plan lets an insider trade on dates fixed in advance, so the trade cannot be timed on secret news." },
+    why: "A trading plan lets an insider trade on dates fixed in advance, so the trade cannot be timed on secret news.",
+    ex: { co: "Sundrex Oil Company", h: "Trading Plan pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015", on: "11 Dec 2026" } },
   { fits: (c) => /^price movement$/i.test(c),
     opts: ["The company raised its product prices", "The exchange asked whether news is behind a sharp price move", "Trading in the shares was stopped"], right: 1,
-    why: "When a share moves sharply, the exchange asks the company if there is news behind it. The company usually replies in a day or two." },
+    why: "When a share moves sharply, the exchange asks the company if there is news behind it. The company usually replies in a day or two.",
+    ex: { co: "Nelcast", h: "Price movement: Significant movement in price has been observed", on: "10 Dec 2026" } },
   { fits: (c, o) => /record date/i.test(c + " " + o) && /\bbonus\b/i.test(o),
     opts: ["The last day to apply for the bonus", "The day the bonus shares start trading", "The date that decides who gets the bonus shares"], right: 2,
-    why: "Shareholders on the company’s books on the record date get the bonus shares." },
+    why: "Shareholders on the company’s books on the record date get the bonus shares.",
+    ex: { co: "Utssav CZ Gold Jewels", h: "Record date for the purpose of Bonus is 16-Dec-2026", on: "9 Dec 2026" } },
 ];
 
 /** The deals desk's two cards (pack DealsDesk sum tips). */

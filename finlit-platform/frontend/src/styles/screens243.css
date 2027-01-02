@@ -94,7 +94,7 @@
 .psx3-hatch { background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--text) 7%, transparent) 6px 8px); }
 /* rows: banded, a gold tint on hover and a stronger gold when selected; the top 10 crowned with a gold rule */
 .psx3-t tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--text) 2.4%, var(--s1)); }
-.psx3-t tbody tr:hover td { background: color-mix(in srgb, var(--gold) 8%, var(--s1)); }
+.psx3-t tbody tr:hover td { background: color-mix(in srgb, var(--row-tint) 8%, var(--s1)); }
 .psx3-t tbody tr.is-picked td { background: color-mix(in srgb, var(--gold) 16%, var(--s1)); }
 .psx3-t tbody tr.is-top td.psx3-co { box-shadow: inset 3px 0 0 var(--gold), 6px 0 8px -8px rgba(0, 0, 0, .35); }
 .psx3-cl { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }

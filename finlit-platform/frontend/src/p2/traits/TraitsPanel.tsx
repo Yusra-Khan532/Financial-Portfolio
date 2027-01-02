@@ -8,6 +8,7 @@ import { InfoButton } from "../../components/InfoButton";
 import { useTraits, type TraitKey, type TraitRow, type Traits } from "./api";
 import { COUNT_WORD, cr, day, pct, times } from "./format";
 import "./traits.css";
+import { NewTag as DatedTag } from "../../components/NewTag";
 
 const INFO_HOLD = "The middle of the range across their named holdings that have this figure.";
 const INFO_FILTER = "A little wider than their holdings, so similar companies are not missed. Change any of them in Stock screener.";
@@ -19,7 +20,7 @@ function Info({ text }: { text: string }) {
 }
 
 export function NewTag() {
-  return <span className="p2t-new">New</span>;
+  return <DatedTag of="traits" className="p2t-new" />;
 }
 
 /** The grid's state: which investor's panel is open (one at a time) and how many cards sit in a row (read from the grid's own columns). */

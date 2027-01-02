@@ -16,6 +16,10 @@ button.ld-chip { cursor: pointer; } button.ld-chip:hover { filter: brightness(.9
 .ld-chip.leader { background: #DCEBFB; color: #0B4A86; border-color: #A9CBEF; }
 .ld-chip.in_line { background: #E9E6DC; color: #3F3B30; border-color: #CFCABB; }
 .ld-chip.laggard { background: #FBE6D1; color: #7A3800; border-color: #EDBF94; }
+/* the dark theme had the light theme's cream and pale-blue chips, the brightest thing on the page */
+:root[data-theme="dark"] .ld-chip.leader { background: var(--ui-ld-lead-bg); color: var(--ui-ld-lead); border-color: var(--ui-ld-lead-bd); }
+:root[data-theme="dark"] .ld-chip.in_line { background: var(--ui-ld-in-bg); color: var(--ui-ld-in); border-color: var(--ui-ld-in-bd); }
+:root[data-theme="dark"] .ld-chip.laggard { background: var(--ui-ld-lag-bg); color: var(--ui-ld-lag); border-color: var(--ui-ld-lag-bd); }
 .ld-chip.laggard .ld-dot { border-radius: var(--ui-r-mark); transform: rotate(45deg); } .ld-chip.in_line .ld-dot { border-radius: var(--ui-r-mark); }
 .ld-fig { all: unset; cursor: pointer; color: var(--muted); border-bottom: 1px dotted var(--border-strong); } .ld-fig:hover, .ld-fig:focus-visible { color: var(--text); border-bottom-color: var(--text); } .ld-fig:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
 .pt { font-variant-numeric: tabular-nums; font-weight: 700; } .pt.up { color: var(--gain); } .pt.down { color: var(--loss); } .pt.flat { color: var(--muted); } .pt small { font-weight: 500; }

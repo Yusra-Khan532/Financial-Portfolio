@@ -12,6 +12,7 @@ import { useFitBelow } from "../../../lib/fitBelow";
 import { Link } from "react-router";
 import { nf, MINUS } from "../../../lib/format";
 import { NO_BAR, type BarFilter, type BoardChip, type HistorySession, type LeftMode, type LeftRow, type PresetDetail, type Rating } from "../../../lib/presets";
+import { signed1, HELD_WORD, heldNote } from "../../../lib/screener659p7";
 import { INFO_BOARD, PsxInfo } from "./PsxInfo";
 import { AdvScreenMenus, advChips } from "./AdvScreenFilters";
 import { pulseWord } from "../../../lib/pulseWords";
@@ -27,7 +28,7 @@ import { CAP_BUCKETS } from "../../../lib/capBuckets";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "16 Nov" from "2026-11-16". */
 export const day = (iso: string | null | undefined) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? ""); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : iso ?? ""; };
-const signed = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(Math.abs(v), d);
+const signed = (v: number, d = 1) => signed1(v, d);      // task #659, point 13: never "+0.0%"
 
 /** The status line of one option of the date menu (pack P3). */
 export function statusLine(s: HistorySession): string {
@@ -141,7 +142,7 @@ export function FilterMenus({ d, f, onAddRule }: { d: PresetDetail; f: FilterSet
       <Dropdown label={bar.sizes.length ? `Market cap · ${capFirst(bar.sizes.length === 1 ? bar.sizes[0] : bar.sizes.length)}` : "Market cap"} on={bar.sizes.length > 0}>
         {sizes.map((z) => <Opt key={z} checked={bar.sizes.includes(z)} onChange={() => set({ ...bar, sizes: flip(bar.sizes, z) })} label={`${z} cap`} n={fc.sizes[z] ?? 0} desc={CAP_BUCKETS.find((b) => b.short === z)?.range} />)}
       </Dropdown>)}
-    <AdvScreenMenus d={d} bar={bar} set={set} />{/* task #258 (SPEC §2): Macro sector · Sector · Industry · Prism score */}
+    <AdvScreenMenus d={d} bar={bar} set={set} />{/* task #258 (SPEC §2): Macro sector · Sector · Industry · Prism Fundamental score */}
     <Dropdown label={nMore ? `More filters · ${capFirst(nMore)}` : "More filters"} on={nMore > 0} wide>
       <Opt checked={bar.fresh} onChange={() => set({ ...bar, fresh: !bar.fresh })} label="New on this list" n={fc.new} desc="Joined since the previous saved list." />
       <Opt checked={bar.ahead} onChange={() => set({ ...bar, ahead: !bar.ahead })} label="Ahead of NIFTY 500 since added" n={fc.ahead} desc="Since added is above NIFTY 500 over the same days." />
@@ -284,7 +285,7 @@ export function LeftDrop({ rows, counts, asOn, latest, first, mode, setMode }: {
           <tbody>{shown.map((r) => <tr key={r.symbol + r.left_on}>
             <td><Link to={`/stocks/${encodeURIComponent(r.symbol)}`}>{r.symbol}</Link></td><td>{day(r.added_on) || MINUS}</td><td>{day(r.left_on) || MINUS}</td>
             <td className="num">{r.lists_on ?? r.sessions ?? MINUS}</td>
-            <td className="num">{r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
+            <td className="num">{r.change_pct == null && heldNote(r.change_note) ? <span className="fl-unchk" title={r.change_note}>{HELD_WORD}</span> : r.change_pct == null ? <span title="No saved price for one of the two days">{MINUS}</span> : <span className={r.change_pct >= 0 ? "up" : "dn"}>{signed(r.change_pct)}%</span>}</td>
             <td>{r.reason || <span className="psx3-muted">Not stated</span>}</td></tr>)}</tbody>
         </table></div></>)}
     </details>);

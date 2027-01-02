@@ -1,12 +1,14 @@
+import { plainName } from "../lib/companyLabel";
+import { plainWords, tidyClass } from "../lib/changeWords";
 import { tradeTime } from "../lib/liveQuote";
 import { ReportAlert, ReportWatch } from "./ReportWatch";   // task #660 (06-ab2, 07-ab7)
 import { DropChev } from "../components/DropChev";
 import { LEVELS, LEVEL_LABEL } from "../lib/taxonomy";
 import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } from "../lib/scoreBands";
-import { priceBand, useTrading } from "../lib/trading";
+import { leverageText, priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
-import { MINUS, fmtDate, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
+import { MINUS, fmtDate, fmtDateTime, fmtUnit, nf, num, signed } from "../lib/format";
 import { useUI } from "../lib/ui";
 import { ThemeChips } from "./DiscoverThemes";
 import { Spark } from "../charts/Small";
@@ -15,7 +17,7 @@ import { ScoreMovesCard } from "./ScoreMoves";
 import { Info } from "../components/Info";
 import { TIP_CAP, TIP_CLASS } from "./reportTips";
 import { LeadLine } from "./Leadership";
-import { type Ratios, type Summary } from "../lib/api";
+import { type Glossary, type Ratios, type Summary } from "../lib/api";
 import { metric } from "./derive";
 import { TradingFacts } from "./TradingFacts";
 import { NameDots, PrismLock } from "./HeaderScore";
@@ -25,6 +27,7 @@ import { OwnModelMark } from "../components/OwnModelMark";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
 import { useReportHeader } from "./useReportHeader";
 import { useClassification } from "../lib/taxonomy";
+import { PRISM_BASIS } from "./PrismCard";
 import { fmtScore, ratingWord } from "../lib/prismTechnical";
 import { CoLogo } from "../components/CoLogo";
 import { Fragment, useRef, type ReactNode } from "react";
@@ -32,6 +35,8 @@ import { useReportLayout, type ReportLayout } from "../lib/reportLayout";
 import { PrismBox } from "./PrismBox";
 import { afterDot, capFirst } from "../lib/dots";
 
+/** 25 Dec 2026: the period under a key figure in plain words and one line long; the whole basis stays on hover and behind the i. */
+export const perWord = (p?: string | null): string => (!p ? "" : p === "latest" ? "Latest" : /TTM|last (4|four) quarters/i.test(p) ? "Last 12 months" : p);
 const KPI_SPEC: [key: string, label: string, icon: string, color: string][] = [
   ["market_cap", "Market cap", "cap", "--p-growth"], ["pe", "P/E", "tag", "--p-quality"], ["pb", "P/B", "id", "--p-quality"], ["ev_ebitda", "EV/EBITDA", "gauge", "--p-quality"],
   ["dividend_yield", "Div. yield", "coins", "--gold"], ["roe", "ROE", "percent", "--p-quality"], ["roce", "ROCE", "growth", "--p-profit"], ["debt_to_equity", "Debt/Equity", "balance", "--p-balance"],
@@ -67,7 +72,7 @@ export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onP
       <span className="lay-k">Layout</span>
       <button type="button" data-layout-pick="full" aria-pressed={value === "full"} title="The company box, then the full FinLit Prism card and the score history" onClick={() => onPick("full")}>
         <Icon name="table" size={16} />Full view</button>
-      <button type="button" data-layout-pick="side" aria-pressed={value === "side"} title="The company box and the FinLit Prism scores side by side; the full card opens on request" onClick={() => onPick("side")}>
+      <button type="button" data-layout-pick="side" aria-pressed={value === "side"} title="The company box and the Prism Fundamental scores side by side; the full card opens on request" onClick={() => onPick("side")}>
         <Icon name="compare" size={16} />Side by side</button>
     </div>
   );
@@ -91,41 +96,30 @@ function PriceBlock({ s }: { s: Summary }) {
 }
 
 // task #542 (copy, item 145): the date and time in the house style, as "Last trade" writes them ("4 Dec, 3:59 pm IST", not "4 Dec, 03:59 pm IST")
-const tradingLabel = (asOf: Date | null) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `NSE · ${capFirst(fmtDateTime(asOf, { year: false }))}` : "NSE"}`;
-
-/** Task #532 B2: the industry path on one line, "Energy › Oil, Gas & Consumable Fuels › …", each level's name ("Macro sector", "Sector", …) on hover. */
-export function PathLine({ symbol, fallback }: { symbol: string; fallback?: string | null }) {
-  const c = useClassification(symbol).data;
-  if (c === undefined) return <p className="tbs-path" aria-busy="true" />;
-  if (!c || !c.source) return <p className="tbs-path"><span title="Industry">{fallback?.trim() || "Not classified"}</span></p>;
-  return (
-    <p className="tbs-path" aria-label={"NSE classification: " + LEVELS.map((l) => `${LEVEL_LABEL[l]} ${c[l] ?? "not shown"}`).join(", ")}>
-      <Info g={TIP_CLASS} />
-      {LEVELS.map((l, i) => <span key={l} className="tbs-lv">{i > 0 && <i aria-hidden="true">›</i>}<span title={c[l] ? LEVEL_LABEL[l] : `${LEVEL_LABEL[l]}: ${c.note ?? "not shown"}`}>{c[l] ?? "Not shown"}</span></span>)}
-    </p>
-  );
-}
+// 25 Dec 2026: a share listed on BSE alone (Tanfac) said "NSE" here, in "Listed as" and in side by side
+const tradingLabel = (asOf: Date | null, ex: string) => `Trading details · ${asOf && !Number.isNaN(+asOf) ? `${ex} · ${capFirst(fmtDateTime(asOf, { year: false }))}` : ex}`;
+const exchangeOf = (p: Summary["profile"]) => (p.nse || !p.bse ? "NSE" : "BSE");
 
 /** Task #532 B2: the company box shaped for the left column of side by side (class "hx hx-d tbs": the company box's own look). `acts` is the company
  *  box's own row of four buttons (Set alert, Watchlist, Value (DCF), Share). */
 function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => void; acts: React.ReactNode }) {
   const p = s.profile, asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
-  const cap = p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : p.marketCapNote ? "Market cap not available" : "Market cap not reported";
   return (
     <div className="hx hx-d tbs">
       <div className="tbs-top">
         <span className="hx-logo"><span className="badge"><CoLogo symbol={p.symbol} name={p.name} size={46} /></span></span>
         <div className="tbs-n"><h1 className="hx-name ui-title">{p.name}</h1>
-          <p className="tbs-m"><span>{[p.nse || p.symbol, "NSE", p.bse ? `BSE ${p.bse}` : null, s.meta.formerly?.length ? `Formerly ${s.meta.formerly.join(", ")}` : null].filter(Boolean).map(afterDot).join(" · ")}</span><span title={marketCapText(p.marketCapCr) ?? undefined}>{cap}</span></p></div>
+          <p className="tbs-m"><span>{[p.nse || (p.bse ? null : p.symbol), exchangeOf(p) === "NSE" ? "NSE" : null, p.bse ? `BSE ${p.bse}` : null, s.meta.formerly?.length ? `Formerly ${s.meta.formerly.join(", ")}` : null].filter(Boolean).map(afterDot).join(" · ")}</span></p></div>
         <PriceBlock s={s} />
       </div>
       <div className="tbs-row">{acts}</div>
-      <div className="tbs-foot">
-        <PathLine symbol={p.symbol} fallback={p.industry} />
+      {/* 25 Dec 2026 (founder's screenshot of this view): the same strip and rows as Full view, the four levels two by two; the path broke onto a second line for most companies,
+          the industry's state was missing here and the trading facts were behind a drop-down */}
+      <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]}>
         <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />
-        <TradingFacts s={s} part="warn" />
-        <details className="hxd-more xdd tbs-more"><summary>{tradingLabel(asOf)}<DropChev /></summary><TradingList s={s} /></details>
-      </div>
+        <TradeLine s={s} asOf={asOf} />
+      </ClassPathDoc>
+      <TradingFacts s={s} part="warn" />
     </div>
   );
 }
@@ -152,7 +146,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
   return (
     <section className="band hero" id="hero" aria-label={`${p.name} research report`} ref={top}>
       <div className="wrap">
-        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)" }}>{p.nse || p.symbol}</span>
+        <div className="crumbs"><Link to="/research">Research</Link><span>›</span>{macro && <><span title="Macro sector (NSE)">{macro}</span><span>›</span></>}<span style={{ color: "var(--text)" }}>{plainName({ symbol: p.symbol, name: p.name })}</span>
           <LayoutPick value={lay.layout} onPick={lay.setLayout} hidden={!lay.wide} /></div>
         {/* Task #216 (README 2.1, header option D): four rows. 1: logo, name, the dots, price with the day's change, four buttons with a label under each
             icon (no Download). 2: Rating · Against peers · Market cap · Listed as. 3: NSE's four levels, Macro sector › Sector › Industry › Basic industry.
@@ -165,15 +159,17 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
             {acts}
           </div>
           <div className="hxd-strip">
-            <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
-            <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
+            <div className="hx-rate"><span className="hx-k">Prism Fundamental<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
+            <div className="hxpeer"><span className="hx-k">Against peers, 12 months</span><LeadLine symbol={p.symbol} jump={jump} /></div>
             <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><CapValue p={p} /></div>
-            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}{!!s.meta.formerly?.length && <span className="tag">Formerly {s.meta.formerly.join(", ")}</span>}</div></div>
+            <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags">{exchangeOf(p) === "NSE" && <><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span></>}{p.bse && <span className="tag mono">BSE {p.bse}</span>}{!!s.meta.formerly?.length && <span className="tag">Formerly {s.meta.formerly.join(", ")}</span>}</div></div>
           </div>
-          <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
-          <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}
+          <ClassPathDoc symbol={p.symbol} fallback={p.industry} levels={[p.macroSector, p.sector, p.industry, p.subIndustry]}>{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
+            <ThemeChips symbol={p.symbol} name={p.name} jump={jump} />{/* task #271 (report pack 20 Nov, change 20a): Discover's themes for this company */}
+            <TradeLine s={s} asOf={asOf} />
+          </ClassPathDoc>
           <TradingFacts s={s} part="warn" />
-          <details className="hxd-more xdd"><summary>{tradingLabel(asOf)}<DropChev /></summary>
+          <details className="hxd-more xdd hxd-phone"><summary>{tradingLabel(asOf, exchangeOf(p))}<DropChev /></summary>
             <TradingList s={s} /></details>
         </div>
 
@@ -183,30 +179,31 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
         {side && <CompanyColumn s={s} jump={jump} acts={acts} />}
         {side && <div className="sbp"><p className="sbp-pk"><b>Against peers</b><span>12 months</span></p><LeadLine symbol={p.symbol} jump={jump} /></div>}
 
-        {side && <PrismBox symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} />}
+        {side && <PrismBox symbol={s.profile.symbol} name={p.name} statement={PRISM_BASIS} open={lay.cardOpen} onToggle={() => lay.setCardOpen(!lay.cardOpen)} />}
 
         {/* Task #283: FinLit Prism is FinLit's only company score. Every plan sees the Prism card full width: the rating on a plan with Prism (and on the
             open example company), a locked Prism teaser on others. */}
         <div className="pz-pair dk-pair">
-        <PrismCompare symbol={s.profile.symbol} name={p.name} statement={s.meta.statement} />
+        <PrismCompare symbol={s.profile.symbol} name={p.name} statement={PRISM_BASIS} />
         </div>
         {/* task #216: "How the scores have moved" sits under the Prism card (it was in live section 17, which is removed) */}
-        <ScoreMovesCard symbol={s.meta.symbol} statement={s.meta.statement} />
+        <ScoreMovesCard symbol={s.meta.symbol} statement={PRISM_BASIS} />
 
         {/* task #502 (dev-44 R14): the market value was here a second time (₹18.08 L Cr, beside the header's ₹18,07,541 Cr); it is shown once, in the
             header's Market cap with its size word, so this row keeps the seven other figures */}
-        <div className="kpis kpis-7">
-          {KPI_SPEC.filter(([key]) => key !== "market_cap").map(([key, label, icon, color]) => {
-            const m = metric(s, key), e = ratios?.latest[key], val = key === "market_cap" ? (s.profile.marketCapCr ?? m?.value ?? e?.value) : (m?.value ?? e?.value), unit = m?.unit ?? e?.unit, period = m?.period ?? e?.period;
-            const why = val == null ? blankWhy(key, label, s.dataQuality.isBank, ratios?.blanks) : null;   // task #197: a blank tile says why
+        {/* side by side: the market value is a tile here (it is not in the company box of this view), so the tiles are four full rows of two */}
+        <div className={"kpis " + (side ? "kpis-8" : "kpis-7")}>
+          {KPI_SPEC.filter(([key]) => side || key !== "market_cap").map(([key, label, icon, color]) => {
+            const m = metric(s, key), e = ratios?.latest[key], noCap = key === "market_cap" && s.profile.marketCapCr == null ? s.profile.marketCapNote : undefined, val = noCap ? null : key === "market_cap" ? (s.profile.marketCapCr ?? m?.value ?? e?.value) : (m?.value ?? e?.value), unit = m?.unit ?? e?.unit, period = m?.period ?? e?.period;
+            const why = noCap ? { short: "Not available", long: noCap } : val == null ? blankWhy(key, label, s.dataQuality.isBank, ratios?.blanks) : null;   // task #197: a blank tile says why
             // task #874: a P/E says its basis (consolidated or standalone, last four quarters, profit attributable to shareholders) in place of the bare period
             const basis = val != null ? m?.basis : undefined, basisLong = basis ? e?.note : undefined;
             return (
-              <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={why?.long ?? basisLong}>
-                <div className="kl"><Icon name={icon} /><KpiLabel label={label} i={<Info g={ratios?.glossary[key]} />} /></div>
+              <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={(why ? plainWords(why.long) : undefined) ?? basisLong ?? (key === "roe" && val != null ? "Reported profit of the last 12 months over the equity at the year end" : undefined)}>
+                <div className="kl"><Icon name={icon} /><KpiLabel label={label} i={<Info g={tileInfo(ratios?.glossary[key], key, period, ratios?.history)} />} /></div>
                 <div className="v">{key === "market_cap" && val != null ? <>₹{val >= 100000 ? nf(val / 100000) : nf(val, 0)}<span className="unit">{val >= 100000 ? "L Cr" : "Cr"}</span></> : fmtUnit(val, unit)}</div>
-                {why ? <div className="s kpi-why">{why.short}<span className="sr-only">. {why.long}</span></div>
-                  : <div className="s">{basis ?? (period === "latest" ? "Latest" : period || "")}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
+                {why ? <div className="s kpi-why">{why.short}<span className="sr-only">. {plainWords(why.long)}</span></div>
+                  : <div className="s">{perWord(basis ?? period)}</div>}
               </div>
             );
           })}
@@ -216,6 +213,14 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
   );
 }
 
+/** 25 Dec 2026: these tiles use the profit of the last 12 months, while 09's history and 10 DuPont use whole years, so ROE reads 8.69% here and 8.93% there.
+ *  The tile's own (i) says so, with the year's figure. */
+export function tileInfo(g: Glossary | undefined, key: string, period: string | null | undefined, h?: Ratios["history"]): Glossary | undefined {
+  if (!g || !/ttm/i.test(period ?? "") || (key !== "roe" && key !== "roce")) return g;
+  const v = h?.rows?.[key], fy = v?.length ? v[v.length - 1] : null, yr = h?.periods?.[h.periods.length - 1];
+  return { ...g, note: `This box uses the profit of the last 12 months. The yearly tables below use whole years${fy != null && yr ? ` (${yr}: ${fy.toFixed(2)}%)` : ""}, so the two can differ.` };
+}
+
 /** Row 2's first box, "FinLit Prism" (task #542, items 52, 54, 55): the one score badge with "/100" for a plan with Prism ("58 /100 Average", a whole
  *  number, as everywhere); for any other plan, and on the open example company whose score the server keeps back, the locked teaser (FinLit Prism · Gold,
  *  the five rating words, "See what it says"). While the score loads, a short line; never a bare "—". */
@@ -223,7 +228,7 @@ export function RatingCell({ s, effPlan, seesAll, prismIn }: { s: Summary; effPl
   const v = badgeView(effPlan, seesAll, prismIn);
   if (v.kind === "locked") return <PrismLock />;
   if (v.kind === "none") return <span className="hx-lock" aria-busy={prismIn.kind === "loading"}>{prismIn.kind === "loading" ? "Reading the score…" : "The score could not be read just now."}</span>;
-  if (v.kind === "prism-none") return <span className="hx-lock">FinLit Prism: not rated yet · <Link to={`/prism/${encodeURIComponent(s.profile.symbol)}`}>About Prism</Link></span>;
+  if (v.kind === "prism-none") return <span className="hx-lock">Prism Fundamental: not rated yet · <Link to={`/prism/${encodeURIComponent(s.profile.symbol)}`}>About Prism</Link></span>;
   return <PrismBadge score={v.score} label={v.word} provisional={v.provisional} of100 one size="lg" />;
 }
 
@@ -242,10 +247,10 @@ export function TechRows({ effPlan, seesAll, prismIn }: { effPlan: Plan; seesAll
   if (!rows.length) return null;
   return (
     <div className="hx-tech"><span className="hx-k">Technical</span>
-      <div className="hxt-l" role="list" aria-label="Technical scores">{rows.map(({ k, span, t, w }) => {
+      <div className="hxt-l" role="group" aria-label="Technical scores">{rows.map(({ k, span, t, w }) => {
         const tone = TECH_ROW_TONE[w!.tone] ?? "mid", score = fmtScore(t!.score);
-        return <a key={k} role="listitem" className={"hxt " + tone} href="#prism" aria-label={`Technical ${k.toLowerCase()} ${score}, ${w!.word}`}
-          title={`Technical ${k.toLowerCase()}, ${span}. Shown separately; not part of the FinLit Prism score.`}>
+        return <a key={k} className={"hxt " + tone} href="#prism" aria-label={`Technical ${k.toLowerCase()} ${score}, ${w!.word}`}
+          title={`Technical ${k.toLowerCase()}, ${span}. Shown separately; not part of Prism Fundamental.`}>
           <b>{score}</b><span className="hxt-k">{k}</span><span className="hxt-w" style={{ "--tc": TECH_ROW_INK[tone] } as React.CSSProperties}><i aria-hidden="true">{TECH_ROW_SHAPE[w!.tone]}</i>{w!.word}</span></a>;
       })}</div>
     </div>
@@ -255,9 +260,27 @@ export function TechRows({ effPlan, seesAll, prismIn }: { effPlan: Plan; seesAll
 /** Row 3: NSE's four levels as chips with arrows; the basic industry is filled. A blank level says why; a company not placed yet shows the industry only. */
 /** Task #640 (E1): the classification line with the company's Learn doc: the basic industry links the doc with a "Doc" tag, and one line under it
  *  gives the doc's Pulse state, latest change and "Open the 2-minute view". Nothing changes while there is no published doc. */
-export function ClassPathDoc({ symbol, fallback, levels }: { symbol: string; fallback?: string | null; levels?: Levels }) {
+/** 25 Dec 2026 (founder: "there is so much white space here"): the four levels are one strip as wide as the card, and what followed it in four loose lines
+ *  (industry, Discover, trading details) is one box of rows: the label, what it says, and its link at the right end. `children` are the rows after the first. */
+export function ClassPathDoc({ symbol, fallback, levels, children }: { symbol: string; fallback?: string | null; levels?: Levels; children?: ReactNode }) {
   const { doc, waiting } = useCompanyDoc(symbol);
-  return <><ClassPath symbol={symbol} fallback={fallback} doc={doc?.doc.to} levels={levels} />{doc ? <DocLine e={doc} /> : waiting && levels?.[3]?.trim() ? <DocLineRoom /> : null}</>;
+  const line = doc ? <DocLine e={doc} /> : waiting && levels?.[3]?.trim() ? <DocLineRoom /> : null;
+  return <><ClassPath symbol={symbol} fallback={fallback} doc={doc?.doc.to} levels={levels} />{children ? <div className="hx-rows">{line}{children}</div> : line}</>;
+}
+
+/** The trading facts in one row, open: the day's price band, futures and options, margin trading. A phone keeps the drop-down, where the row would take three lines. */
+function TradeLine({ s, asOf }: { s: Summary; asOf: Date | null }) {
+  const t = useTrading(s.profile.symbol).data, band = priceBand(s.quote), ex = exchangeOf(s.profile), when = asOf && !Number.isNaN(+asOf) ? `${ex}, ${fmtDateTime(asOf, { year: false })}` : ex;
+  return (
+    <div className="hx-trade"><span className="hxr-k">Trading</span>
+      <span className="hxr-v">
+        {band && <span title="The lowest and highest prices the exchange allows in the trading session, from the same live quote as the price above.">Day's price band <b>₹{num(band.lower)} to ₹{num(band.upper)}</b>{band.at ? `, now at the ${band.at} limit` : ""}</span>}
+        {t?.fno && <span>Futures and options <b>{t.fno.lotSize ? `yes, lot of ${num(t.fno.lotSize, 0)} shares` : "yes"}</b></span>}
+        {t?.mtf && <span title="As listed by the broker Dhan; each broker sets its own list and terms.">Margin trading <b>up to {leverageText(t.mtf.leverage)}</b></span>}
+        {!band && t && !t.fno && !t.mtf && <span>No price band, F&amp;O or margin-trading facts on file for this company.</span>}
+      </span>
+      <span className="hxr-e">{when}</span></div>
+  );
 }
 
 /** The four levels as the report's own first answer names them: what the row is about to say, near enough to keep its height. */
@@ -272,7 +295,6 @@ function ClassPathRoom({ levels }: { levels: Levels }) {
   return (
     <div className="hx-cls hx-room" aria-busy="true" aria-hidden="true">
       {known ? <>
-        <span className="hc-i"><span className="info" /></span>
         {LEVELS.map((l, i) => (
           <span key={l} className="hc-w">{i > 0 && <i className="hc-a" data-room="›" />}
             <span className={"hc-s s" + (i + 1)}><span data-room={LEVEL_LABEL[l]} /><b data-room={words[i]} /></span></span>))}
@@ -287,12 +309,11 @@ export function ClassPath({ symbol, fallback, doc, levels }: { symbol: string; f
   if (c === undefined) return levels && !q.isError ? <ClassPathRoom levels={levels} /> : <div className="hx-cls" aria-busy="true" />;
   if (!c || !c.source) return <div className="hx-cls"><span className="hc-s s3"><span>Industry</span><b>{fallback?.trim() || "Not classified"}</b></span>{c?.note && <span className="hc-why">{c.note.replace(/^Not classified: /, "")}</span>}</div>;
   return (
-    <nav className="hx-cls" aria-label="NSE classification">
-      <span className="hc-i"><Info g={TIP_CLASS} /></span>
+    <nav className="hx-cls hc-on" aria-label="NSE classification">
       {LEVELS.map((l, i) => (
         <span key={l} className="hc-w">{i > 0 && <i className="hc-a" aria-hidden="true">›</i>}
-          <span className={"hc-s s" + (i + 1)} title={c[l] ? undefined : c.note ?? undefined}><span>{LEVEL_LABEL[l]}</span>{doc && c[l] && i === LEVELS.length - 1
-            ? <Link to={doc} className="hc-doc"><b>{c[l]}</b><span className="lk-etag">Doc</span></Link> : <b>{c[l] ?? "Not shown"}</b>}</span></span>))}
+          <span className={"hc-s s" + (i + 1)} title={c[l] ? undefined : c.note ?? undefined}><span>{LEVEL_LABEL[l]}{i === 0 && <Info g={TIP_CLASS} />}</span>{doc && c[l] && i === LEVELS.length - 1
+            ? <Link to={doc} className="hc-doc" title="Open its Learn page"><b>{tidyClass(c[l] ?? "")}</b></Link> : <b>{c[l] ? tidyClass(c[l]!) : "Not shown"}</b>}</span></span>))}
       {c.note && LEVELS.some((l) => !c[l]) && <span className="hc-why">{c.note}</span>}
     </nav>
   );

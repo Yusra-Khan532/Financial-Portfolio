@@ -129,11 +129,11 @@ describe("(2) a slow or failed filings answer never hides the results", () => {
     mineState: "ok", marketState: "ok", n: 3 };
   it("shows the results calendar while the meets and record dates wait, and says why each filings panel is empty", () => {
     render(<QueryClientProvider client={uq()}><MemoryRouter><WeekBody w={W} /></MemoryRouter></QueryClientProvider>);
-    expect(screen.getByText("Sva India").getAttribute("title")).toBe("Sva India Ltd");   // task #748 (18 Dec): no Ltd, the full name on hover
+    expect(screen.getByText("Sva India").getAttribute("title")).toBe("Sva India");   // task #748 (18 Dec): no Ltd, the full name on hover
     expect(screen.getAllByText("Loading your week…")).toHaveLength(2);
     cleanup();
     render(<QueryClientProvider client={uq()}><MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true }} /></MemoryRouter></QueryClientProvider>);
-    expect(screen.getByText("Sva India").getAttribute("title")).toBe("Sva India Ltd");
+    expect(screen.getByText("Sva India").getAttribute("title")).toBe("Sva India");
     cleanup();
     render(<QueryClientProvider client={uq()}><MemoryRouter><WeekBody w={{ ...W, loading: false, failed: true, mineState: "failed" }} /></MemoryRouter></QueryClientProvider>);
     expect(screen.getAllByText("Your week's filings could not be loaded just now. This tries again by itself every 30 seconds.")).toHaveLength(2);

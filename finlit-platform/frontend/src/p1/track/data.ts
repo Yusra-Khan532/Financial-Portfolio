@@ -13,10 +13,10 @@ export type RecSummary = {
   list_pct: number | null; bench_pct: number | null; gap: number | null; to: string | null; list_to: string | null; list_pct_latest: number | null; sessions: number;
   compared: number; beat: number; dip_list: number | null; dip_bench: number | null; joins: number; leaves: number; per_close: number | null; rule_changes: number; whole_pct?: number | null;
 };
-export type LeftLine = { symbol: string; added_on: string | null; lists_on: number; change_pct: number | null; reason: string | null };
+export type LeftLine = { symbol: string; added_on: string | null; lists_on: number; change_pct: number | null; change_note?: string; reason: string | null };
 export type RecDay = { date: string; count: number | null; joined: string[]; left: LeftLine[]; rulesUpdated: boolean; first: boolean; saved: boolean };
 export type RecMember = {
-  symbol: string; name: string | null; position: number | null; added_on: string | null; lists_on: number; first: boolean; since_added_pct: number | null;
+  symbol: string; name: string | null; position: number | null; added_on: string | null; lists_on: number; first: boolean; since_added_pct: number | null; since_added_note?: string;
   bench_since_added_pct: number | null; bench_to: string | null; prism_final?: number; prism_label?: string; prism_status?: string; prism_fundamental?: number;
   prism_valuation?: number; prism_quality?: number; prism_risk?: number; prism_st_score?: number; prism_lt_score?: number;
 };
@@ -72,7 +72,7 @@ export const dd = (iso: string | null | undefined): string => { const m = /^(\d{
 export const ddn = (iso: string | null | undefined): string => dd(iso).replace(" ", "\u00a0");
 /** Task #659 (N11): near-same reasons read as one (the old "rating" wording and "its Prism score weakened"). */
 const RATING_WORDS = new RegExp("\\bPrism " + "rating\\b", "gi");     // the old word, read from saved lists
-export const sameReason = (r: string): string => r.replace(RATING_WORDS, "Prism score");
+export const sameReason = (r: string): string => r.replace(RATING_WORDS, "Prism Fundamental");
 /** Task #659 (fault 46): a gap worked out from the figures as shown (one decimal), so "+1.5% vs +0.9%" reads "+0.6 pts". */
 export const shownGap = (a: number | null | undefined, b: number | null | undefined): number | null => (a == null || b == null ? null : Math.round(a * 10) / 10 - Math.round(b * 10) / 10);
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");

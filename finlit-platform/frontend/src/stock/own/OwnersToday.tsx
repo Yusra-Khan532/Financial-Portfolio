@@ -7,12 +7,12 @@ import { ChartZoom } from "../../components/ChartZoom";
 export function OwnersToday({ slices, when, isLatest }: { slices: Slice[]; when: string; isLatest: boolean }) {
   const [hover, setHover] = useState<GroupKey | null>(null);
   if (!slices.length) return null;
-  const arcs = donutArcs(slices), cur = slices.find((s) => s.key === hover) ?? slices[0];
+  const arcs = donutArcs(slices), cur = slices.find((s) => s.key === hover) ?? slices.reduce((a, s) => (s.value > a.value ? s : a));   // the biggest owner, never an owner with nothing
   const label = `Owners in ${when}: ${slices.map((s) => `${s.name} ${pc(s.value)}`).join(", ")}`;
   return (
     <section className="ow-card" aria-labelledby="ow-owners">
       <ChartZoom label="Owners of the company" className="cz-r">
-      <div className="ow-sec-h"><h3 id="ow-owners" className="ow-h2">Owners {isLatest ? "today" : `in ${when}`}<ChartHelp id="own-donut" /></h3><span className="ow-small ow-muted">{when} · Hover a slice</span></div>
+      <div className="ow-sec-h"><h3 id="ow-owners" className="ow-h2">Owners {isLatest ? "today" : `in ${when}`}<ChartHelp id="own-donut" /></h3><span className="ow-small ow-muted">{when} · Point at or tap a slice</span></div>
       <div className="ow-donut-wrap" onMouseLeave={() => setHover(null)}>
         <div className="ow-donut">
           <svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label={label}>
@@ -22,7 +22,7 @@ export function OwnersToday({ slices, when, isLatest }: { slices: Slice[]; when:
                 strokeDasharray={a.dash} strokeDashoffset={a.offset} data-slice={a.key} onMouseEnter={() => setHover(a.key)} onClick={() => setHover(a.key)} />
             ))}
           </svg>
-          <div className="ow-center" aria-hidden="true"><span className="ow-cl">{cur.name.toUpperCase()}</span><span className="ow-cv">{pc(cur.value)}</span><span className="ow-small ow-muted">of all shares</span></div>
+          <div className="ow-center" aria-hidden="true"><span className="ow-cl">{cur.name}</span><span className="ow-cv">{pc(cur.value)}</span><span className="ow-small ow-muted">of all shares</span></div>
         </div>
         <ul className="ow-legend">
           {slices.map((s) => (

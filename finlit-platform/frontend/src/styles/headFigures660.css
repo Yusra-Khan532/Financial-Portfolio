@@ -1,0 +1,19 @@
+/* Task #660 (G4): the main figures on the right side of a title card, drawn at 1280 px and wider only (components/HeadFigures.tsx). Class prefix hf660. */
+.hf660 { display: flex; align-items: center; gap: 18px; justify-self: end; align-self: center; flex: none; }
+.hf660 dl { display: flex; margin: 0; }
+.hf660 dl > div { padding: 2px 22px; }
+.hf660 dl > div + div { border-left: 1px solid var(--border-strong); }
+.hf660 dl > div:last-child { padding-right: 6px; }
+.hf660 dt { margin: 0; font: 500 var(--fs-13)/1.4 var(--sans); color: var(--muted); white-space: nowrap; }
+.hf660 dd { margin: 0; font: 600 var(--fs-24)/1.3 var(--sans); font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
+.hf660 dd.up { color: var(--gain); } .hf660 dd.down { color: var(--loss); }
+.hf660-wait { visibility: hidden; }
+@media (min-width: 1280px) {
+  :root section.ph:has(> .hf660) { grid-template-columns: minmax(0, 1fr) auto; }
+  /* the heads the pages draw themselves: the words on the left, the figures beside them, what sits under them across the card */
+  :root :is(.xsh.sp-head, .cdw .cdw-intro):has(> .hf660) { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; justify-items: start; }
+  :root :is(.xsh.sp-head, .cdw-intro) > .hf660 { grid-column: 2; grid-row: 1 / span 3; }
+  :root :is(.xsh.sp-head, .cdw-intro):has(> .hf660) > :not(.hf660) { grid-column: 1; }
+  :root .xsh.sp-head:has(> .hf660) > :is(.xsh-nav, .xsh-bar) { grid-column: 1 / -1; justify-self: stretch; }
+}
+.dash-h:has(> .hf660), .fn-root .fn-intro:has(> .hf660) { flex-wrap: nowrap; }

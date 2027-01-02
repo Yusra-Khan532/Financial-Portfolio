@@ -7,13 +7,14 @@ with the rules they missed (spec p16, "Empty result").
 """
 from __future__ import annotations
 
+import re
 from bisect import bisect_left, bisect_right
 from datetime import date
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from ..screener.ql import analyze, canonical
 from ..screener.qeval import Evaluator
-from . import derive, expr, listday, themes
+from . import derive, expr, listday, modellists, themes
 from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, PICK_STD, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, SIZE_IDS, render_card
 from .seed import THEME
 
@@ -40,6 +41,28 @@ NOT_WEAK = ("AVERAGE", "HEALTHY", "STRONG")
 FINANCIAL = "Financial Services"        # NSE's sector whose debt to equity the Low-risk leaders screen does not read
 # the daily-candle readings of presets/modellists.py under the names the All-rounders rules and the rows use
 CANDLE_ALIAS = {"closes_n": "sh_sessions", "tv20_cr": "sh_tv20_cr", "sma50": "sh_sma50", "sma200": "sh_sma200", "adr20": "sh_adr20", "close_c": "sh_close"}
+
+
+# task #659 (28 Dec 2026): the names a rule, a ranking or a column reads from a year of daily candles (presets/modellists.py)
+YEAR_NAMES = frozenset(CANDLE_ALIAS) | frozenset(modellists.FIELDS) | {"range4_adr", "adr20_median"}
+
+
+def reads_year(preset: Preset) -> bool:
+    """The list has a rule, a chip, a ranking or a column of its own that is worked out from a year of daily candles, so without them its companies
+    would fail rules nobody could check."""
+    if preset.group == AR_GROUP:
+        return True
+    text = " ".join([preset.ql, *(r for r, _ in preset.derived), *(str(k) for k, _ in preset.rank), *(str(k) for k, _ in preset.rank_score),
+                     *(c.key for c in preset.columns), *(str(dict(c.effect)) for c in preset.chips)])
+    return bool(YEAR_NAMES & set(re.findall(r"[a-z_][a-z0-9_]*", text)))
+
+
+def prices_missing(fr: "Frame", preset: Preset) -> Optional[str]:
+    """Why this list cannot be built from this frame (its daily prices were not read), or None. Such a list is never saved: on 28 Dec 2026 five lists
+    were saved with 0 companies because no company's averages could be read, and every company was written down as having left."""
+    if fr.prices_failed:
+        return fr.prices_failed
+    return fr.year_failed if fr.year_failed and reads_year(preset) else None
 
 
 class Blocked(Exception):
@@ -79,6 +102,9 @@ class Frame:
         self.not_traded_off: set = set()             # the companies F8 left off a list in this frame (for the job's result)
         self.market_line: Optional[dict] = None      # task #555: the broad market line (presets/modellists.py; set by build_frame)
         self.trend_day: Optional[str] = None         # task #659 (fault 8): the day of the trend scores (set by build_frame)
+        # task #659 (28 Dec 2026): why the daily prices could not be read, for every list, or only for those reading a year of them (set by build_frame)
+        self.prices_failed: Optional[str] = None
+        self.year_failed: Optional[str] = None
         self.nifty500_late = False                   # task #659 (fault 8): the Nifty 500 return is to the session before the list's day
         self.fresh_note: dict = {}                   # task #659 (faults 1, 2): how many companies have price figures of the list's day (set by build_frame)
         # task #659: the Nifty 500's 6-month return on the list's day and the day of the close it is worked out to (None: no close of that day yet),
@@ -320,8 +346,8 @@ def _n(v: Any) -> str:
 
 
 PRISM_PARAMS = {  # filter -> (field, plain words)
-    "zmin": ("prism_final", "Prism score {n} or more"), "zfmin": ("prism_fundamental", "Prism Growth & Profitability {n} or more"), "zvmin": ("prism_valuation", "Prism Valuation {n} or more"),
-    "zqmin": ("prism_quality_fit", "Prism Quality {n} or more (a bank or finance company against other lenders)"), "zrmin": ("prism_risk", "Prism Risk {n} or more"),
+    "zmin": ("prism_final", "Prism Fundamental {n} or more"), "zfmin": ("prism_fundamental", "Prism Growth & Profitability {n} or more"), "zvmin": ("prism_valuation", "Prism Valuation {n} or more"),
+    "zqmin": ("prism_quality_fit", "Prism Quality {n} or more (a bank or finance company against other lenders)"), "zrmin": ("prism_risk", "Safety index {n} or more"),
     "st": ("prism_st_score", "Short-term technical view {n} or more"), "lt": ("prism_lt_score", "Long-term technical view {n} or more"),
 }
 
@@ -335,7 +361,7 @@ def prism_rules(fr: Frame, pf: Dict[str, Any]) -> List[Rule]:
         out.append(Rule("Rated by Prism", [fr.has_prism(i) for i in range(n)]))
     if pf.get("status"):
         want = pf["status"]
-        out.append(Rule(f"Prism score status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
+        out.append(Rule(f"Prism Fundamental status is {want.title()}", [fr.pz[i].get("prism_status") == want and fr.pz[i].get("prism_final") is not None for i in range(n)]))
     if pf.get("cap"):
         from ..sizes import RANGE
         out.append(Rule(f"{pf['cap']} cap (market value {RANGE[pf['cap']]})", [fr.t.cap[i] == pf["cap"] for i in range(n)]))   # task #262: the ₹ rule, not ranks
@@ -454,7 +480,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by rank score, FinLit's screen score: the Prism score with the long-term and short-term views."
+        return "Ordered by rank score, FinLit's screen score: the Prism Fundamental score with the long-term and short-term views."
     return None
 
 
@@ -559,7 +585,7 @@ def risk_why(fr: "Frame", i: int) -> Optional[str]:
     """Task #660 (09-s10): why a company is on the Higher-risk list, in the words of its three rules (the page's key column reads the same: listKey.riskWhy)."""
     risk, p, hi, lt = (fr.get(i, k) for k in ("prism_risk", "prism_final", "pct_from_high", "prism_lt_score"))
     num = lambda v: isinstance(v, (int, float)) and v == v      # noqa: E731
-    out = (["Low Risk score"] if num(risk) and risk < 40 else []) + (["Low Prism score"] if num(p) and p < 35 else [])
+    out = (["Low Safety index"] if num(risk) and risk < 40 else []) + (["Low Prism Fundamental score"] if num(p) and p < 35 else [])
     if num(hi) and num(lt) and hi >= 40 and lt <= -50:
         out.append(f"{hi:.0f}% below its high, long-term downtrend")
     return " · ".join(out) or None
@@ -755,6 +781,11 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.id == "rating-upgrades":
         notes = notes + [f"The Prism history on file covers {fr.history_days} day{'' if fr.history_days == 1 else 's'}, so changes are measured over that span, up to 30 days." if fr.history_days < 30
                          else "Changes are measured over the last 30 days."]
+        both = sum(1 for z in fr.pz if z.get("prism_rise_30d") is not None)
+        moved = sum(1 for z in fr.pz if z.get("prism_rise_30d"))
+        notes = notes + ["No company has an earlier score of the same scoring version to compare with yet." if not both else
+                         f"{both:,} {'company has' if both == 1 else 'companies have'} an earlier score of the same scoring version to compare with; "
+                         f"{moved:,} of them {'has' if moved == 1 else 'have'} a different score now."]
     if notes:
         out["notes"] = notes
     if preset.top10:

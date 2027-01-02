@@ -11,7 +11,7 @@ import logging
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import engine
+from . import engine, footing
 
 log = logging.getLogger("finlit.history")
 WINDOWS = {"day": 1, "week": 5, "month": 21}
@@ -24,14 +24,22 @@ SPLIT_DOWN, SPLIT_UP = -40.0, 60.0     # a one-session move beyond this is not t
 # the reason a company left a screen, in the screen's own words; never a number. The first rule (in the screen's order) the company no longer meets decides.
 REASONS: Tuple[Tuple[str, str], ...] = (
     ("market cap", "its market cap fell below the screen's size"), ("full year", "it no longer has a full year of prices"), ("1-year return", "its one-year run went past the screen's limit"),
-    ("prism score", "its Prism score weakened"), ("technical", "its trend weakened"), ("trend", "its trend weakened"),
+    ("prism fundamental", "its Prism Fundamental score weakened"), ("technical", "its trend weakened"), ("trend", "its trend weakened"),
     ("quality", "its Quality score weakened"), ("growth", "its Growth score weakened"), ("profitab", "its Profitability score weakened"), ("balance", "its Balance sheet score weakened"),
-    ("risk", "its Risk score weakened"), ("valuation", "its Valuation score moved out of range"), ("52-week high", "it fell further below its 52-week high"),
+    ("safety index", "its Safety index weakened"), ("valuation", "its Valuation score moved out of range"), ("52-week high", "it fell further below its 52-week high"),
     ("below the high", "it fell further below its 52-week high"), ("breakout", "its close above the range is no longer recent"), ("above its range", "its close above the range is no longer recent"), ("range top", "it moved away from the range top it closed above"), ("since then", "it moved away from its highest close since then"), ("9-day", "it moved away from its 9-day average"),
     ("20-day", "it moved away from its 20-day average"), ("rsi", "its momentum moved out of range"), ("uptrend", "its uptrend ended"), ("rating", "its rating changed"),
 )
 RULES_UPDATED = "screen rules updated"
 GENERIC = "it no longer meets the screen's rules"
+
+
+# Task #930: reasons stored before the two names changed (the page reaches back two months), read with today's names.
+OLD_REASONS = {"its Prism score weakened": "its Prism Fundamental score weakened", "its Risk score weakened": "its Safety index weakened"}
+
+
+def reason_now(stored: Optional[str]) -> Optional[str]:
+    return OLD_REASONS.get(stored, stored) if stored else stored
 
 
 def reason_words(label: str) -> str:
@@ -171,6 +179,57 @@ async def repair_closes(store) -> dict:
     return {"closesRepaired": fixed}
 
 
+async def undo_session(conn, preset_id: str, chips: str, session: date) -> None:
+    """Task #659, point 1: a list built again for a close it was already saved for starts from where it stood before that close. Without this, the companies the
+    first run wrote down as having left stayed "left", and came back as if they had joined that same day (28 Dec 2026: five lists saved with 0 companies, then
+    built again). Same transaction as the new list: what is undone here is written again from it."""
+    if not await conn.fetchval("SELECT EXISTS(SELECT 1 FROM screen_runs WHERE preset_id=$1 AND chips=$2 AND session=$3)", preset_id, chips, session):
+        return
+    if await conn.fetchval("SELECT EXISTS(SELECT 1 FROM screen_runs WHERE preset_id=$1 AND chips=$2 AND session>$3)", preset_id, chips, session):
+        return      # an older close than the newest saved one: later lists already stand on it
+    await conn.execute("DELETE FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND added_on=$3", preset_id, chips, session)
+    await conn.execute("UPDATE screen_spells SET left_on=NULL, left_reason=NULL, close_left=NULL, sessions_on=NULL, registry_left=NULL WHERE preset_id=$1 AND chips=$2 AND left_on=$3",
+                       preset_id, chips, session)
+
+
+JOINED_COPY = "spells_joined"      # preset_meta: the rows join_split_spells changed or took out, as they were
+
+
+async def join_split_spells(store) -> dict:
+    """Task #659, point 1: the repair of what undo_session now prevents. A company written down as having left a list and joined it again on one and the same
+    close never left it: the two entries become one, with the first day it joined. The rows as they were are kept in preset_meta before anything is changed, and
+    nothing is changed unless that copy reads back whole. Runs in the nightly job; with nothing to join it is one query."""
+    async with store.pool.acquire() as conn:
+        async with conn.transaction():
+            pairs = await conn.fetch(
+                "SELECT a.id AS a_id, b.id AS b_id FROM screen_spells a JOIN screen_spells b ON b.preset_id=a.preset_id AND b.chips=a.chips AND b.symbol=a.symbol "
+                "AND b.added_on=a.left_on AND b.id<>a.id AND a.added_on<a.left_on "
+                "WHERE EXISTS (SELECT 1 FROM screen_snapshots s WHERE s.preset_id=a.preset_id AND s.chips=a.chips AND s.session=a.left_on AND s.symbol=a.symbol) "
+                "ORDER BY b.added_on DESC, a.id FOR UPDATE OF a, b")
+            if not pairs:
+                return {"spellsJoined": 0}
+            ids = sorted({x for p in pairs for x in (p["a_id"], p["b_id"])})
+            rows = [json.loads(x["r"]) for x in await conn.fetch("SELECT to_jsonb(s)::text AS r FROM screen_spells s WHERE id = ANY($1::bigint[]) ORDER BY id", ids)]
+            await conn.execute("INSERT INTO preset_meta (key, value) VALUES ($1, $2::jsonb) ON CONFLICT (key) DO UPDATE SET value = preset_meta.value || $2::jsonb, updated_at = now()",
+                               JOINED_COPY, json.dumps([{"at": date.today().isoformat(), "rows": rows}]))
+            kept = await conn.fetchval("SELECT value->-1->'rows' FROM preset_meta WHERE key = $1", JOINED_COPY)
+            if (json.loads(kept) if isinstance(kept, str) else kept) != rows:
+                raise RuntimeError("the copy of the entries to join did not read back whole; nothing was changed")
+            used, n = set(), 0
+            for p in pairs:          # the newest pair first, so a chain of several closes folds into its first entry
+                if p["a_id"] in used or p["b_id"] in used:
+                    continue
+                used.add(p["b_id"])
+                await conn.execute(
+                    "UPDATE screen_spells a SET left_on=b.left_on, left_reason=b.left_reason, close_left=b.close_left, registry_left=b.registry_left, sessions_on=CASE WHEN b.left_on IS NULL THEN NULL "
+                    "ELSE (SELECT count(*) FROM screen_runs r WHERE r.preset_id=a.preset_id AND r.chips=a.chips AND r.session>=a.added_on AND r.session<b.left_on) END "
+                    "FROM screen_spells b WHERE a.id=$1 AND b.id=$2", p["a_id"], p["b_id"])
+                await conn.execute("DELETE FROM screen_spells WHERE id=$1", p["b_id"])
+                n += 1
+    log.warning("saved lists: %d companies written down as having left and joined again on one close are one entry again (the rows as they were: preset_meta %s)", n, JOINED_COPY)
+    return {"spellsJoined": n}
+
+
 def off_session_days(market: Any, saved: Sequence[date]) -> List[date]:
     """Task #394 (QA of 26 Nov 2026): the saved-list days that were not market sessions. A list was saved for 24 Nov 2026 (an NSE holiday) by
     the run before the lists were dated from the candles, and as the newest saved list it showed as "Latest · 24 Nov" beside a 23 Nov header.
@@ -242,6 +301,7 @@ async def record(store, fr, results: Sequence[Tuple[Any, List[str], dict]]) -> d
         async with store.pool.acquire() as conn:
             async with conn.transaction():
                 prev = await conn.fetchrow("SELECT session, registry FROM screen_runs WHERE preset_id=$1 AND chips=$2 AND session < $3 ORDER BY session DESC LIMIT 1", preset.id, ckey, session)
+                await undo_session(conn, preset.id, ckey, session)
                 await conn.execute("DELETE FROM screen_snapshots WHERE preset_id=$1 AND chips=$2 AND session=$3", preset.id, ckey, session)
                 await conn.execute("DELETE FROM screen_runs WHERE preset_id=$1 AND chips=$2 AND session=$3", preset.id, ckey, session)
                 await conn.execute("INSERT INTO screen_runs (preset_id, chips, session, registry, n, list_hash) VALUES ($1,$2,$3,$4,$5,$6)", preset.id, ckey, session, body.get("version") or 0, len(rows), list_hash(syms))
@@ -341,6 +401,10 @@ async def gainers(store, fr, bench: Dict[str, float]) -> dict:
                     elif names.get(sp["preset_id"]) not in [names.get(first[sym]["sp"]["preset_id"])] + first[sym]["other"]:
                         first[sym]["other"].append(names.get(sp["preset_id"]))
                 rows = []
+                seen = await conn.fetch("SELECT symbol, session, max(close) AS close FROM screen_snapshots WHERE symbol = ANY($1::text[]) AND session >= $2 AND session <= $3 AND close > 0 "
+                                        "GROUP BY symbol, session", list(first), min(take), session) if first else []
+                fixed, breaks = await footing.read(conn, [(x["symbol"], x["session"], x["close"]) for x in seen] + [(s, d["sp"]["added_on"], d["sp"]["close_added"]) for s, d in first.items()]
+                                                   + [(s, session, price.get(s)) for s in first])
                 for sym, d in first.items():
                     sp = d["sp"]
                     on = await conn.fetchval("SELECT count(*) FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND symbol=$3 AND left_on IS NULL", sp["preset_id"], sp["chips"], sym)
@@ -350,12 +414,16 @@ async def gainers(store, fr, bench: Dict[str, float]) -> dict:
                     # Task #659 (the owner's decision of 18 Dec 2026): a company that has left its list counts only up to the close of the day it left, marked with
                     # that date; it no longer runs on with the price after it left. A company back on the list runs on as before.
                     stop = left if (not on and left is not None and left <= session) else None
-                    c0 = sp["close_added"]
+                    c0 = fixed.get((sym, sp["added_on"]), sp["close_added"])          # task #659, points 3 and 4: every price on today's footing
                     c1 = (float(gone["close_left"]) if gone["close_left"] is not None else None) if stop else price.get(sym)
+                    if stop and c1:
+                        c1 = (await footing.read(conn, [(sym, stop, c1)]))[0].get((sym, stop), c1)
+                    if footing.crossed(breaks, sym, sp["added_on"], stop or session):
+                        continue        # an unchecked one-day fall lies between: no gain is worked out across it
                     since = _pct(c0, c1)
                     if since is None or since < MIN_RISE or since > SPLIT_UP * 10:
                         continue
-                    best = await conn.fetchval("SELECT max(close) FROM screen_snapshots WHERE symbol=$1 AND session > $2 AND session <= $3", sym, sp["added_on"], stop or session)
+                    best = max((fixed.get((sym, x["session"]), x["close"]) for x in seen if x["symbol"] == sym and sp["added_on"] < x["session"] <= (stop or session)), default=None)
                     i = fr.t.pos.get(sym)
                     b0, b1 = _bench_at(bench, sp["added_on"].isoformat()), _bench_at(bench, (stop or session).isoformat())
                     rows.append({"symbol": sym, "name": fr.t.name[i] if i is not None else sym, "joined": sp["added_on"].isoformat(), "screen": names.get(sp["preset_id"]), "screenId": sp["preset_id"],
@@ -431,7 +499,7 @@ async def snapshot(store, preset_id: str, chips: str, as_on: date) -> Optional[d
 async def left_list(store, preset_id: str, chips: str) -> List[dict]:
     async with store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT symbol, added_on, left_on, left_reason, close_added, close_left, sessions_on FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND left_on IS NOT NULL AND left_on >= CURRENT_DATE - $3::int ORDER BY left_on DESC, symbol", preset_id, chips, SHOW_DAYS)
-    return [{"symbol": r["symbol"], "added_on": _iso(r["added_on"]), "left_on": _iso(r["left_on"]), "sessions": r["sessions_on"], "change_pct": _pct(r["close_added"], r["close_left"]), "reason": r["left_reason"]} for r in rows]
+    return [{"symbol": r["symbol"], "added_on": _iso(r["added_on"]), "left_on": _iso(r["left_on"]), "sessions": r["sessions_on"], "change_pct": _pct(r["close_added"], r["close_left"]), "reason": reason_now(r["left_reason"])} for r in rows]
 
 
 async def gainers_for(store, page: str, win: str, as_on: Optional[date]) -> Optional[dict]:
@@ -440,6 +508,29 @@ async def gainers_for(store, page: str, win: str, as_on: Optional[date]) -> Opti
         if day is None:
             return None
         rows = await conn.fetch("SELECT rank, row FROM gainers WHERE page=$1 AND win=$2 AND session=$3 ORDER BY rank", page, win, day)
+        out = [dict(json.loads(r["row"]) if isinstance(r["row"], str) else r["row"], rank=r["rank"]) for r in rows]
+        await highest_now(conn, out, day)
     if not rows and as_on is not None:
         return None
-    return {"session": _iso(day), "rows": [dict(json.loads(r["row"]) if isinstance(r["row"], str) else r["row"], rank=r["rank"]) for r in rows]}
+    return {"session": _iso(day), "rows": out}
+
+
+async def highest_now(conn, rows: List[dict], day: date) -> None:
+    """Task #659, point 4: Top gainers saved before a bonus or split was known held a "Highest since" from the old share (Sobhagya, 28 Dec 2026: +1,054.9%). For a
+    company whose saved closes are not on today's footing the figure is worked out again from them, in place; every other row is as saved."""
+    joined = {r["symbol"]: date.fromisoformat(r["joined"]) for r in rows if r.get("symbol") and r.get("joined")}
+    if not joined:
+        return
+    seen = [(x["symbol"], x["session"], x["close"]) for x in await conn.fetch(
+        "SELECT symbol, session, max(close) AS close FROM screen_snapshots WHERE symbol = ANY($1::text[]) AND session >= $2 AND session <= $3 AND close > 0 GROUP BY symbol, session",
+        list(joined), min(joined.values()), day)]
+    fixed, _ = await footing.read(conn, seen + [(r["symbol"], joined[r["symbol"]], r.get("closeJoined")) for r in rows if r.get("symbol") in joined])
+    for r in rows:
+        sym = r.get("symbol")
+        if sym not in joined or not any(k[0] == sym for k in fixed):
+            continue
+        to = date.fromisoformat(r["gainTo"]) if r.get("gainTo") else day
+        c0 = fixed.get((sym, joined[sym]), r.get("closeJoined"))
+        best = max((fixed.get((s, d), c) for s, d, c in seen if s == sym and joined[sym] < d <= to), default=None)
+        high = _pct(c0, best)
+        r["highest"] = None if high is None else max(high, r["since"]) if isinstance(r.get("since"), (int, float)) else high

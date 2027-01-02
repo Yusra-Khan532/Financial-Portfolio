@@ -102,3 +102,33 @@ describe("the days, the Filing pulse, the catch-up and the suggestions", () => {
     expect(busy(ALL, new Set(["AAA"]))).toEqual([{ sym: "BBB", co: "Bbb" }]);   // the site's short name: no "Ltd" or "Limited"
   });
 });
+
+// The live check of 2 Jan 2027: some of the pack's own small-screen rules lose to later rules of the same pack stylesheet (kept as it is), so the
+// page missed 02 §2 and §11 there; news-filings-752-site.css puts them back. jsdom applies no media queries, so the rules are read from the file.
+describe("the pack's small-screen rules hold on the live page (02 §2, §11)", () => {
+  it("below 1280 px the reader is full length; at 720 px and below the title is 24 px, day bars do not stick, the heat map has no week track", async () => {
+    const postcss = (await import("postcss")).default;
+    const site = postcss.parse(readFileSync(resolve(__dirname, "news-filings-752-site.css"), "utf8"));
+    const at = (w: number) => {
+      const got: Record<string, Record<string, string>> = {};
+      site.walkAtRules("media", (a) => {
+        if (a.params.replace(/\s/g, "") !== `(max-width:${w}px)`) return;
+        a.walkRules((r) => r.walkDecls((d) => { for (const s of r.selectors) (got[s.replace(/:is\(#content\.nf752\)\s*/, "")] ??= {})[d.prop] = d.value + (d.important ? " !important" : ""); }));
+      });
+      return got;
+    };
+    expect(at(1280)[".rpane"]).toMatchObject({ "max-height": "none" });
+    const p = at(720);
+    expect(p[".nftop .h1"]).toMatchObject({ "font-size": "var(--ui-fs-nf-24) !important" });
+    expect(p[".mid .dayh"]).toMatchObject({ position: "static" });
+    expect(p[".mast .mrow"]).toMatchObject({ height: "auto" });
+    // the pack's phone grid: labels 96 px and the seven days, and no track for the hidden week column (else every cell moves one place)
+    for (const s of [".botc .hm", ".hm"]) expect(p[s]).toMatchObject({ "grid-template-columns": "96px repeat(7,minmax(0,1fr))" });
+    for (const s of [".botc .hm .hl", ".hm .hl"]) expect(p[s]).toMatchObject({ "font-size": "var(--ui-fs-nf-11) !important" });
+    // the pack's own values, and the variables exist in the generated file
+    const pack = readFileSync(resolve(__dirname, "news-filings-752.css"), "utf8");
+    expect(pack).toMatch(/--ui-fs-nf-24: 24px;/);
+    expect(pack).toMatch(/--ui-fs-nf-11: 11px;/);
+    expect(pack).toMatch(/\.hm \{\n  grid-template-columns: 96px repeat\(7,minmax\(0,1fr\)\);/);
+  });
+});

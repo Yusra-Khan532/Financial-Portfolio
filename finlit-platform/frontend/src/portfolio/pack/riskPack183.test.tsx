@@ -142,15 +142,15 @@ describe("each size, the risk split, a 10% fall (E79–E81)", () => {
 });
 
 describe("each share's risk (E82–E84)", () => {
-  it("groups by size, folds, says Under a year, and shows Prism Risk on Gold only", () => {
+  it("groups by size, folds, says Under a year, and shows Safety index on Gold only", () => {
     const { rerender } = view(<EachShareRisk r={R} split={split} shares={[]} gold />);
     const groups = () => Array.from(document.querySelectorAll(".eqr-g button")).map((b) => b.textContent);
     expect(groups()[0]).toBe("▸Large companies1 shareagainst Nifty 50on average 0.95× its index, similar4% of the riskShow");
     fireEvent.click(screen.getByRole("button", { name: "Open all" }));
     expect(screen.getByText("Under a year")).toBeTruthy();
     const heads = () => Array.from(document.querySelectorAll(".eqr-each thead tr:last-child th button.eqs-sort")).map((t) => t.textContent);
-    expect(heads()).toEqual(["Share▲", "Moves with its index", "Explained by its index", "Swing a year", "Worst fall", "1 year", "Below 1-yr high", "1 month", "Share of risk", "Prism Risk", "What stands out"]);
+    expect(heads()).toEqual(["Share▲", "Moves with its index", "Explained by its index", "Swing a year", "Worst fall", "1 year", "Below 1-yr high", "1 month", "Share of risk", "Safety index", "What stands out"]);
     rerender(<MemoryRouter><EachShareRisk r={R} split={split} shares={[]} gold={false} /></MemoryRouter>);
-    expect(heads()).not.toContain("Prism Risk");
+    expect(heads()).not.toContain("Safety index");
   });
 });

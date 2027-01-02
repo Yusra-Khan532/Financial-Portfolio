@@ -37,16 +37,17 @@ const M: Methodology = {
     whatChanged: "It now says 0.2%, the RBI reference rate", concernsKind: "story", concernsName: "Story", concernsRef: "story 4411", concernsUrl: "/world/stories/4411",
     byName: "FinLit desk" }],
 };
-const data = vi.hoisted(() => ({ m: null as Methodology | null, fail: false }));
+const data = vi.hoisted(() => ({ m: null as Methodology | null, fail: false, desk: true }));
 vi.mock("../lib/api", async (orig) => {
   const real = await orig<typeof import("../lib/api")>();
   return { ...real, apiGet: async (url: string) => {
+    if (url === "/api/world/status") return { desk: data.desk };
     if (data.fail) throw new real.ApiError(503, { status: "updating" } as never);
     if (url === "/api/world/methodology") return data.m ?? M;
     throw new Error(url);
   } };
 });
-afterEach(() => { cleanup(); data.m = null; data.fail = false; });
+afterEach(() => { cleanup(); data.m = null; data.fail = false; data.desk = true; });
 const show = () => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
     <MemoryRouter initialEntries={["/world/methodology"]}><Routes><Route path="/world/methodology" element={<WorldMethodologyPage />} /></Routes></MemoryRouter>
@@ -59,7 +60,13 @@ describe("Methodology and corrections page (task #637)", () => {
     const how = (await screen.findByRole("heading", { level: 2, name: "How the desk works" })).closest("section")!;
     for (const h of ["A story", "Its driver labels", "Its link to India"]) expect(within(how).getByRole("heading", { level: 3, name: h })).toBeTruthy();
     expect(within(how).getByText(/No AI decides a label/)).toBeTruthy();
-    expect(within(how).getByRole("link", { name: "driver library" }).getAttribute("href")).toBe("/world/drivers");
+    expect((await within(how).findByRole("link", { name: "driver library" })).getAttribute("href")).toBe("/world/drivers");
+  });
+  it("task #660 (P14): while the Global Desk is closed the driver library is named, not linked", async () => {
+    data.desk = false; show();
+    const how = (await screen.findByRole("heading", { level: 2, name: "How the desk works" })).closest("section")!;
+    expect(how.textContent).toContain("driver library");
+    expect(within(how).queryByRole("link", { name: "driver library" })).toBeNull();
   });
 
   it("lists every lane with its promise, limits, state and last good read, and when the states were checked", async () => {

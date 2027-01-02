@@ -38,7 +38,7 @@ describe("the can / cannot card", () => {
     expect([...card.querySelectorAll("li")].map((l) => l.textContent)).toEqual([...CAN, ...CANNOT]);
     expect(card.textContent).toContain("FinLit AI can");
     expect(card.textContent).toContain("It does not");
-    expect(card.querySelector(".p1-new")!.textContent).toBe("New");
+    expect(card.querySelector(".p1-new")).toBeNull();   // task #660 (C10): its 14 days are over
     const hi = document.querySelector(".aif-hi")!, ask = screen.getByLabelText("Ask FinLit AI anything");
     expect(hi.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();        // after the greeting
     expect(card.compareDocumentPosition(ask) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();       // before the ask box

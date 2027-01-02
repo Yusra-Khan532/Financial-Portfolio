@@ -5,7 +5,8 @@
 import { NoteDot } from "../components/DotNote";
 import { useContext } from "react";
 import { TabGroup } from "../components/TabGroup";
-import { Gate, LockTier, OpenAccess } from "../components/Gate";
+import { Gate, OpenAccess } from "../components/Gate";
+import { useOpenMark } from "../lib/openMark";
 import { AccountingChecks, NewBadge, useAccChecks } from "./p2/AccountingChecks";
 import { Icon } from "../lib/icons";
 import { fyLabel, type ProfitReality as PrModel } from "../lib/profitReality";
@@ -66,7 +67,7 @@ export function useEarningsFindings(symbol: string, lender: boolean, sector?: st
 export function splitTitle(t: string): { title: string; text: string } {
   const m = t.match(/^(.+?[.?!])(\s+|$)([\s\S]*)$/);
   const title = (m ? m[1] : t).replace(/\.$/, "").trim(), rest = (m ? m[3] : "").trim();
-  return { title, text: rest || `Section ${sectionNo("earnings")} looks at this in step 3, \u201cIs the profit clean?\u201d.` };
+  return { title, text: rest || `Section ${sectionNo("earnings")} looks at this under \u201cIs the profit clean?\u201d.` };
 }
 export type EarnItem = { key: string; title: string; text: string; to: string; tag?: string };
 /** Section 11's own findings as list items for section 03 (the 7 Nov merge rule, README 3.3): the red flag, the watch items, then the items to investigate. */
@@ -90,10 +91,10 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
   const locked = !open && !has("gold");
   const pr = useProfitReality(symbol, lender), rc = useRevenueCashModel(symbol, lender, labels);
   const acc = useAccChecks(symbol, !locked);   // Phase 2 pack 05 (switch p2_checks): null while off, and the section is today's
-  const head = <div className="ec-h"><LockTier tier="gold" /></div>;
+  const mark = useOpenMark<HTMLDivElement>();
   if (locked) {
     return (
-      <div className="card ec" id="earnings-body">{head}
+      <div className="card ec ec-lock" id="earnings-body">
         <Gate tier="gold" title="Earnings & cash quality" points={["Profit against cash, five years", "Receivables and inventory against sales", "One-off items taken out of the profit"]}>
           <div className="rcx-skel" aria-hidden="true"><i /><i /><i /><i /></div>
         </Gate>
@@ -108,16 +109,16 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
       <ul className="ec-legend" aria-label="What the colours mean">{COLOUR_KEY.map((c) => <li key={c.t} className={c.t}><Mk t={c.t} /><b>{c.word}</b> {c.says}</li>)}</ul>
       <div className="ec-tiles" role="list">
         {/* task #502 (dev-44 R15): "Healthy" and "Mixed" were big coloured words with a small icon; they are status pills with their icon now, as in Six checks */}
-        <div className={"ec-tile " + verdictTone(pr.verdict)} role="listitem"><span className="k">Earnings quality</span><b>{pr.verdict ? <Pill tone={PILL_TONE[verdictTone(pr.verdict)]}>{pr.verdict}</Pill> : "Not enough data"}</b><small>{pr.findings.length ? `${pr.findings.length} point${pr.findings.length === 1 ? "" : "s"} to look at` : "Nothing flagged"}</small></div>
-        <div className={"ec-tile " + verdictTone(intel?.pill.tone)} role="listitem"><span className="k">Cash backing</span><b>{intel ? <Pill tone={intel.pill.tone}>{intel.pill.label}</Pill> : "Not enough data"}</b><small>{lender ? "Cash flow is not comparable for lenders" : "Operating cash flow against profit"}</small></div>
-        <div className={"ec-tile " + verdictTone(ok?.status)} role="listitem"><span className="k">Cash conversion health</span><b>{ok?.status ? <Pill tone={PILL_TONE[verdictTone(ok.status)]}>{ok.status}</Pill> : (m?.state === "lender" ? "Not comparable" : "Not enough data")}</b><small>{L?.ocfMargin != null ? `Operating cash flow ${fmtPct(L.ocfMargin)} of revenue (${L.period})` : "Operating cash flow against revenue"}</small></div>
+        <div className={"ec-tile " + verdictTone(pr.verdict)} role="listitem"><span className="k">Earnings quality</span><b>{pr.verdict ? <Pill tone={PILL_TONE[verdictTone(pr.verdict)]}>{pr.verdict}</Pill> : <Pill tone="na">Not enough data</Pill>}</b><small>{pr.findings.length ? `${pr.findings.length} point${pr.findings.length === 1 ? "" : "s"} to look at` : "Nothing flagged"}</small></div>
+        <div className={"ec-tile " + verdictTone(intel?.pill.tone)} role="listitem"><span className="k">Cash backing</span><b>{intel ? <Pill tone={intel.pill.tone}>{intel.pill.label}</Pill> : <Pill tone="na">Not enough data</Pill>}</b><small>{lender ? "Cash flow is not comparable for lenders" : "Operating cash flow against profit"}</small></div>
+        <div className={"ec-tile " + verdictTone(ok?.status)} role="listitem"><span className="k">Cash conversion health</span><b>{ok?.status ? <Pill tone={PILL_TONE[verdictTone(ok.status)]}>{ok.status}</Pill> : <Pill tone="na">{m?.state === "lender" ? "Not comparable" : "Not enough data"}</Pill>}</b><small>{L?.ocfMargin != null ? `Operating cash flow ${fmtPct(L.ocfMargin)} of revenue (${L.period})` : "Operating cash flow against revenue"}</small></div>
       </div>
 
       {/* green, orange and red only (task #129): the read takes the colour of the earnings verdict; a red flag is red; watch and investigate are orange */}
       {intel && <div className={"ins ec-c v " + verdictTone(pr.verdict)}><span className="ins-tag"><Mk t={verdictTone(pr.verdict)} />The read</span><b>{intel.happening}</b></div>}
       {/* task #216 (README 3.11): each red flag, watch and investigate item is a drop-down; an item without a title takes its first sentence as the title */}
       {/* Task #725 (change 51): the flags sit two to a row on a computer, still closed until opened */}
-      <div className={"ec-flags" + ((flag ? 1 : 0) + watch.length + investigate.length > 1 ? " ec-flags2" : "")}>
+      <div className={"ec-flags" + ((flag ? 1 : 0) + watch.length + investigate.length > 1 ? " ec-flags2" : "")} ref={mark}>
         {flag && <details className="ins ec-c f xdd"><summary><span className="ins-tag"><Mk t="f" />Red flag</span><b>{flag.title}</b><DropChev /></summary><p>{flag.text}</p></details>}
         {watch.map((w) => <details className="ins ec-c w xdd" key={w.id}><summary><span className="ins-tag"><Mk t="w" />Watch</span><b>{w.text}</b><DropChev /></summary><p>{w.why}</p></details>)}
         {investigate.map((t, i) => { const x = splitTitle(t); return <details className="ins ec-c w xdd" key={i}><summary><span className="ins-tag"><Mk t="w" />Investigate</span><b>{x.title}</b><DropChev /></summary><p>{x.text}</p></details>; })}
@@ -125,18 +126,18 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
 
       {/* Task #216 (README 3.11): steps 1 to 3 are one tab group (Profit against cash · Collections and stock · Is the profit clean?); step 4, the six
           checks, stays outside the tabs, under them. A lender has only step 3, so no tab group. */}
-      {lender ? <section className="ec-sec" aria-labelledby="ec-3"><h3 id="ec-3"><span className="ec-n">{lender ? 1 : 3}</span>Is the profit clean?</h3>
+      {lender ? <section className="ec-sec" aria-labelledby="ec-3"><h3 id="ec-3">Is the profit clean? Reported against normalized</h3>
         <PrChart r={pr} lender={lender} /><PrOneOff r={pr} lender={lender} /></section> : <TabGroup label="Earnings and cash quality" views={[
-        { key: "cash", label: "Profit against cash", content: <section className="ec-sec" aria-labelledby="ec-1"><h3 id="ec-1"><span className="ec-n">1</span>Profit against cash</h3>
+        { key: "cash", label: "Profit against cash", content: <section className="ec-sec" aria-labelledby="ec-1"><h3 id="ec-1" className="sr-only">Profit against cash</h3>
         <PrCash r={pr} lender={lender} />
-        {ok && <><h4 className="ec-k">Revenue growth and operating cash flow margin</h4><Trend years={ok.years} /></>}</section> },
-        { key: "stock", label: "Collections and stock", content: <section className="ec-sec" aria-labelledby="ec-2"><h3 id="ec-2"><span className="ec-n">2</span>Collections and stock</h3>
+        {ok && <Trend years={ok.years} title="Revenue growth and operating cash flow margin" />}</section> },
+        { key: "stock", label: "Collections and stock", content: <section className="ec-sec" aria-labelledby="ec-2"><h3 id="ec-2" className="sr-only">Collections and stock</h3>
         {L && <div className="rcx-ind">
           <Tile label="Receivables growth" v={L.receivablesGrowth} tone={L.receivablesGap != null && L.receivablesGap > 0 ? "warn" : ""} sub={gapLine(L.receivablesGap)} tip="Receivables on the balance sheet, this year against last year." basis={L.receivablesBasis} />
           <Tile label="Inventory growth" v={L.inventoryGrowth} tone={L.inventoryGap != null && L.inventoryGap > 0 ? "warn" : ""} sub={gapLine(L.inventoryGap)} tip="Inventory on the balance sheet, this year against last year." basis={L.inventoryBasis} />
         </div>}
         <PrWorking r={pr} lender={lender} /></section> },
-        { key: "clean", label: "Is the profit clean?", content: <section className="ec-sec" aria-labelledby="ec-3"><h3 id="ec-3"><span className="ec-n">{lender ? 1 : 3}</span>Is the profit clean?</h3>
+        { key: "clean", label: "Is the profit clean?", content: <section className="ec-sec" aria-labelledby="ec-3"><h3 id="ec-3" className="sr-only">Is the profit clean?</h3>
         <PrChart r={pr} lender={lender} /><PrOneOff r={pr} lender={lender} /></section> },
         // Phase 2 pack 05: the fourth view, only while the switch is on (Next view then counts 1 of 4); "Profit against cash" stays the first view
         ...(acc ? [{ key: "p2-checks", label: "Accounting checks", badge: <NewBadge />, content: <AccountingChecks c={acc} /> }] : []),
@@ -144,7 +145,7 @@ export function EarningsCash({ symbol, lender, sector, industry, labels }: { sym
       {/* a lender has no view switch: the card follows its one step, as the last part of the section's views */}
       {lender && acc && <AccountingChecks c={acc} alone />}
 
-      {intel && intel.modules.length > 0 && (<section className="ec-sec" aria-labelledby="ec-4"><h3 id="ec-4"><span className="ec-n">{lender ? 2 : 4}</span>{intel.modules.length === 6 ? "Six checks" : "The checks"}</h3>
+      {intel && intel.modules.length > 0 && (<section className="ec-sec" aria-labelledby="ec-4"><h3 id="ec-4">{intel.modules.length === 6 ? "Six checks" : "The checks"}</h3>
         <ul className="ei-mods ec-checks ec-six">{intel.modules.map((mo) => (
           <li key={mo.key}><details><summary><span className="ci"><Icon name={mo.icon} /></span><span className="nm">{mo.name}</span><Pill tone={mo.tone}>{mo.badge}</Pill></summary>
             <ul className="ei-facts">{mo.facts.map((t, i) => <li key={i}>{t}</li>)}</ul></details></li>))}</ul></section>)}

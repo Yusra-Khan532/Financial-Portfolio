@@ -94,7 +94,17 @@ endpoints:
     url: "${PUBLIC_SITE_URL}/api/jobs/status"
     conditions:
       - "[STATUS] == 200"
-      - "[BODY].healthy == true"
+      - "[BODY].jobsHealthy == true"   # the supervisor, the database, overdue jobs, credentials, the canary and the stored reports
+
+  # Task #660 S3: on its own, so that data waiting for a file by hand does not keep the jobs' check red (Gatus mails once, when a check goes down)
+  - name: Data freshness
+    group: jobs                   # admins only, like Background jobs
+    <<: *defaults
+    interval: 5m
+    url: "${PUBLIC_SITE_URL}/api/jobs/status"
+    conditions:
+      - "[STATUS] == 200"
+      - "[BODY].dataFresh == true"
 
   - name: Scores export link locked
     group: security

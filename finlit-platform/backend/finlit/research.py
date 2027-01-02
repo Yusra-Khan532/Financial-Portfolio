@@ -156,7 +156,7 @@ def overview(card: Dict[str, Any], as_of: Optional[str]) -> List[str]:
     prism = card.get("finlitPrism") if isinstance(card.get("finlitPrism"), dict) else {}
     score = _num(prism.get("score") if prism.get("score") is not None else prism.get("final"))
     if score is not None and prism.get("label"):
-        out.append(f"- FinLit Prism: {fmt(score)} of 100 ({prism['label']})")
+        out.append(f"- Prism Fundamental (FinLit Prism): {fmt(score)} of 100 ({prism['label']})")
     return out
 
 

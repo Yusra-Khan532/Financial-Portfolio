@@ -40,7 +40,17 @@ export function BankKpis({ symbol }: { symbol: string }) {
   }
   const d = q.data;
   if (!d?.industry || !d.company || !d.kpis?.length || !d.quarters?.length) return null;    // a company outside the registry's industries: no card
-  const qs = d.quarters, n = counts(d), empty = blanks(d);
+  // 25 Dec 2026: a quarter or a measure with no figure at all is named in the note, not drawn as a column or row of dashes
+  const at = (id: string, quarter: string) => d.company!.kpis[id]?.find((c) => c.quarter === quarter)?.value ?? null;
+  const qs0 = d.quarters.filter((x) => d.kpis!.some((k) => at(k.id, x.quarter) != null)), qs = qs0.length ? qs0 : d.quarters;
+  const kp0 = d.kpis.filter((k) => qs.some((x) => at(k.id, x.quarter) != null)), kpis = kp0.length ? kp0 : d.kpis;
+  const n = counts(d), empty = blanks(d), late = d.quarters.filter((x) => !qs.includes(x)).map((x) => x.quarter), left = d.kpis.filter((k) => !kpis.includes(k)).map((k) => k.name);
+  // not one figure read yet: one line that says so, not a table of dashes
+  if (!n.filled) return (
+    <div className="bkk card acc" id="bank-kpis">
+      <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Lending figures from its filings</h3></div>
+      <p className="bkk-sub faint">{d.kpis.slice(0, 3).map((k) => k.name).join(", ")} and {d.kpis.length - 3} other figures have not been read from this company's filings yet. They appear here, each with its document and page, once they are.</p>
+    </div>);
   return (
     <div className="bkk card acc" id="bank-kpis">
       <div className="card-h"><h3><span className="ci"><Icon name="table" /></span>Bank KPIs from its filings</h3>
@@ -51,7 +61,7 @@ export function BankKpis({ symbol }: { symbol: string }) {
         <table className="tbl bkk-t">
           <thead><tr><th scope="col">KPI</th>{qs.map((x) => <th scope="col" key={x.quarter}>{x.quarter}</th>)}</tr></thead>
           <tbody>
-            {d.kpis.map((k) => (
+            {kpis.map((k) => (
               <tr key={k.id}>
                 <th scope="row" title={`${k.definition} ${k.howRead}`}>{k.name}</th>
                 {qs.map((x) => <Cell key={x.quarter} c={d.company!.kpis[k.id]?.find((c) => c.quarter === x.quarter)} />)}
@@ -60,6 +70,7 @@ export function BankKpis({ symbol }: { symbol: string }) {
           </tbody>
         </table>
       </HScroll>
+      {(late.length > 0 || left.length > 0) && <p className="bkk-foot faint">{late.length > 0 && `No figure read yet for ${late.join(", ")}. `}{left.length > 0 && `Not given in its filings: ${left.join(", ")}.`}</p>}
       {empty.length > 0 && (
         <details className="bkk-why">
           <summary>Why some cells are blank ({qs[0].quarter})</summary>

@@ -36,6 +36,7 @@ import "../../styles/mfaudit624c.css";   // task #624 part 3 (MF-19, MF-20): the
 import "../../styles/mfreport660s.css";   // task #660 part S: the figures' i, the selected chip black, pinned first columns and one-row chips on a phone
 import "../../styles/mfreport751.css";   // task #751: the section bar dark in light mode (A2), the questions block at the foot (A3)
 import { Info } from "../../components/Info";
+import { AddAlertButton, useAlertsV2 } from "../../alerts2/AddAlert";   // task #958
 import { MF_TIP } from "../../lib/mfTips";
 import type { Glossary } from "../../lib/api";
 
@@ -180,6 +181,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
   const { d, score: s } = r;
   const f = figures(r);
   const { toast, upgrade } = useUI();
+  const v2 = useAlertsV2();   // task #958
   const auth = useAuthMaybe();
   const wish = useFundWishlist();
   const bench = fact(r.facts, "benchmark");
@@ -230,6 +232,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
               const res = wish.toggle(d.code);
               toast(res === "added" ? "In your wishlist: see it under Mutual funds, Wishlist." : res === "removed" ? "Out of your wishlist." : res === "full" ? `Your wishlist keeps up to ${WISH_MAX} schemes. Remove one to add another.` : auth?.user ? "Could not change the wishlist right now." : "Sign in to keep a wishlist: it is free, and it follows you to every device.");
             }}><Icon name="star" />{wish.has(d.code) ? "In your wishlist" : "Add to wishlist"}</button>
+            {v2 && <AddAlertButton kind="fund" code={String(d.code)} name={displayName(d.name)} className="msr-btn" />}{/* task #958 */}
           </div>
           <p className="msr-codes">{d.isin && <span>ISIN {d.isin}</span>}{d.isinReinvest && <span>Reinvestment ISIN {d.isinReinvest}</span>}<span>AMFI code {d.code}</span></p>
         </div>

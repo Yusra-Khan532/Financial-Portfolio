@@ -207,4 +207,4 @@ async def test_endpoint_validation_and_plan_gate(app, seeded):  # noqa: F811
         r = await anon.get(f"/api/results/quarter?quarter={q}&qoqMetric=netProfit&qoqOp=%3E%3D&qoqValue=1")
         assert r.status_code == 403 and r.json()["detail"]["plan"] == "silver"
         plain = (await anon.get(f"/api/results/quarter?quarter={q}")).json()
-        assert plain["growth"] is None and plain["distribution"]["total"] == plain["total"] and all(x[k] is None for x in plain["rows"] for k in R.FIGURES)
+        assert plain["growth"] is None and plain["distribution"]["total"] == plain["total"] and all(x[k] is None for x in plain["rows"] for k in R.FIGURES if k not in R.OPEN_FIGURES)   # revenue is open to everyone since task #660 (B8)

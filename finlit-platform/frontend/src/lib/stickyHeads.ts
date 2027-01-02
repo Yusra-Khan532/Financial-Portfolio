@@ -52,6 +52,7 @@ export function installStickyHeads(root: HTMLElement, selector = "section.block 
     const plan: [HTMLTableElement, number][] = [];
     for (const t of root.querySelectorAll<HTMLTableElement>(selector)) {
       const body = t.tBodies[0], head = t.tHead;
+      if (t.closest(".cz-modal")) { if (moved.has(t)) plan.push([t, 0]); continue; }   // 25 Dec 2026: in the enlarged view the page's bars are not above it: moved down, its header hid the first row
       if (!head || !body || body.rows.length < MIN_ROWS) { if (moved.has(t)) plan.push([t, 0]); continue; }
       const r = t.getBoundingClientRect(), hh = head.getBoundingClientRect().height;
       if (!r.height || !hh || r.bottom < top || r.top > vh) { if (moved.has(t)) plan.push([t, 0]); continue; }

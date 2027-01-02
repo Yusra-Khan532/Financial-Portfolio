@@ -113,7 +113,7 @@ describe("S19 on an open screen", () => {
     const table = await screen.findByRole("table");
     fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
     fireEvent.click(screen.getByRole("checkbox", { name: /Market cap/ }));
-    expect(heads(table).some((t) => /Market cap/.test(t))).toBe(true);
+    expect(heads(table).some((t) => /Mkt cap \(₹ Cr\)/.test(t))).toBe(true);
     fireEvent.click(screen.getByRole("checkbox", { name: /3-month chart/ }));
     expect([...table.querySelectorAll("thead tr.psx3-c th")].some((th) => /3 months/.test(th.textContent!))).toBe(true);
   });

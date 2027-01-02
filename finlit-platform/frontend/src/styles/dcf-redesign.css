@@ -430,3 +430,10 @@
 /* task #660 T (19-3): one button standard on the calculators: buttons are 44 px tall with the control corner (they were 28 to 32 px) */
 .dcx .dcx-acts .dcx-btn, .dcx .dcx-ih .dcx-reset { min-height: var(--ui-ctl-h); }
 .dcx-mini button { min-height: var(--ui-ctl-h); }
+
+/* task #660 (P9): no value before there is a company; on a phone the strip is one thin line, and it makes way while a box is in use */
+.dcx-wait{display:grid;gap:10px;justify-items:start}.dcx-wait p{margin:0;font:var(--fs-14)/1.55 var(--sans);color:var(--muted)}
+@media (max-width:760px){.dcx-mini{gap:10px;padding:2px 4px 2px 12px;font-size:var(--fs-13);white-space:nowrap}.dcx:has(:is(input:not([type="range"]),select,textarea):focus) .dcx-mini.show{transform:translate(-50%,160%);pointer-events:none}}
+/* Task #660 (P9): pushed below the screen's edge the strip still showed 12 px of itself on a phone, with the example's value, before the reader had begun */
+.dcx-mini:not(.show){visibility:hidden}
+@media (max-width:760px){.dcx:has(:is(input:not([type="range"]),select,textarea):focus) .dcx-mini{visibility:hidden}}

@@ -46,19 +46,20 @@ describe("task #411 bug 1: no Silver badge on the company report", () => {
     const t = container.querySelector(".lock-card .tier")!;
     expect(t.className).toBe("tier gold");
     expect(t.textContent).toBe("Gold plan");
-    expect(container.querySelector(".lock-card button")!.textContent).toBe("Unlock with Gold ");
+    expect(container.querySelector(".lock-card button")!.textContent).toBe("Tell me when Gold opens ");
     expect((container.querySelector(".lock") as HTMLElement).style.getPropertyValue("--tc")).toBe("var(--t-gold)");
     expect(container.textContent).not.toMatch(/silver/i);
     expect(shownTier("silver")).toBe("gold");
-    for (const k of ["basic", "gold", "platinum", "equity", "mfetf", "combined"] as const) expect(shownTier(k)).toBe(k);
+    for (const k of ["basic", "gold", "platinum", "mfetf"] as const) expect(shownTier(k)).toBe(k);
+    for (const k of ["equity", "combined"] as const) expect(shownTier(k)).toBe("gold");   // task #959: those plans are no longer offered
   });
 });
 
-describe("task #542 follow-up: Unlock with Gold is the green main button in dark too", () => {
+describe("task #542 follow-up: Tell me when Gold opens is the green main button in dark too", () => {
   it("the lock card's action is a primary button", () => {
     const { container } = render(<MemoryRouter><Gate tier="gold" title="Sector Pulse" points={["One"]}><p>x</p></Gate></MemoryRouter>);
     const b = container.querySelector(".lock-card button")!;
-    expect(b.textContent).toMatch(/^Unlock with Gold/);
+    expect(b.textContent).toMatch(/^Tell me when Gold opens/);
     expect(b.className).toBe("btn primary");   // a plain .btn took the dark theme's .btn:not(.primary) fill, the card's own colour (rgb 20,36,29)
   });
   it("in dark the card keeps the site's green main-button colours, even where a page sets its own (the company report's gold)", () => {

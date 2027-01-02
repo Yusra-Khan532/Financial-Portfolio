@@ -7,7 +7,7 @@
  *  so the shares are left blank there and the waterfall falls back to step-by-step substitution. */
 import type { Table } from "./api";
 import { shareDefined } from "./dupont";
-import { MINUS, nf } from "./format";
+import { MINUS, nf, num as sn } from "./format";
 import { DRIVER_NAME, DUPONT_LIMITS as L, INSIGHT_RULES, MEASURE_FORMAT, QUALITY_SCORE, type InsightRule, type Measure } from "./dupontRules";
 import { capFirst } from "./dots";
 
@@ -38,7 +38,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const crore = (v: number) => (v < 0 ? MINUS : "") + nf(v, 0);
 
 /** "FY23" is the year to March 2023, as everywhere else on the stock page. */
-export const periodLabel = (p: string) => (/^FY\d{2}$/.test(p) ? `Mar 20${p.slice(2)}` : p);
+export const periodLabel = (p: string) => p;   // 25 Dec 2026: "FY26", as every other section of the report writes the year
 
 // ------------------------------------------------------------------------------------------------ the year table
 
@@ -82,7 +82,7 @@ export function deepYears(pl: Table | undefined, bs: Table | undefined, lender: 
       ? { short: "equity data not available", long: `The balance sheet for this year has no total equity figure from the data provider${hasParts ? " (share capital or reserves are reported, but not their total)" : ""}, so the equity multiplier and ROE cannot be worked out.` }
       : baseEquity == null
         ? { short: (baseEquityRaw as number) < 0 ? "negative equity" : "zero equity", long: `${canAverage ? "Average equity" : "Total equity"} is ${(baseEquityRaw as number) < 0 ? "negative" : "zero"} (₹${crore(baseEquityRaw as number)} crore), so the equity multiplier and ROE are not meaningful.` }
-        : notMeaningful ? { short: "ROE not meaningful", long: `Equity (₹${crore(baseEquity)} crore) is under ${nf(L.nearZeroEquityShare * 100, 0)}% of total assets, so the equity multiplier is above ${nf(1 / L.nearZeroEquityShare, 0)}× and ROE is not meaningful.` }
+        : notMeaningful ? { short: "ROE not meaningful", long: `Equity (₹${crore(baseEquity)} crore) is under ${sn(L.nearZeroEquityShare * 100, 0)}% of total assets, so the equity multiplier is above ${sn(1 / L.nearZeroEquityShare, 0)}× and ROE is not meaningful.` }
           : null;
     const roeWhy: Why | null = roe != null ? null : pat == null ? noProfit : equityWhy ? (equityWhy.short === "equity data not available" ? equityWhy : { short: "ROE not meaningful", long: equityWhy.long }) : noProfit;
     const why = {
@@ -138,14 +138,14 @@ export function anomalies(years: DeepYear[]): Anomaly[] {
   const out: Anomaly[] = [];
   years.forEach((y, i) => {
     const push = (kind: Anomaly["kind"], text: string) => out.push({ period: y.period, label: y.label, kind, text, target: "financials" });
-    if (y.netMargin != null && y.netMargin > L.implausibleMarginPct) push("margin-high", `Net margin of ${nf(y.netMargin, 1)}% is above ${L.implausibleMarginPct}%: likely a tiny revenue base or a data issue. Check the revenue and profit lines.`);
-    if (y.oneOffShare != null && y.oneOffShare > L.implausibleOneOffShare) push("oneoff-implausible", `One-off items work out to ${nf(y.oneOffShare * 100, 0)}% of pre-tax profit: an implausible ratio, likely a tiny pre-tax profit or a data issue. Read it as a caution, not a measurement.`);
+    if (y.netMargin != null && y.netMargin > L.implausibleMarginPct) push("margin-high", `Net margin of ${sn(y.netMargin, 1)}% is above ${L.implausibleMarginPct}%: likely a tiny revenue base or a data issue. Check the revenue and profit lines.`);
+    if (y.oneOffShare != null && y.oneOffShare > L.implausibleOneOffShare) push("oneoff-implausible", `One-off items work out to ${sn(y.oneOffShare * 100, 0)}% of pre-tax profit: an implausible ratio, likely a tiny pre-tax profit or a data issue. Read it as a caution, not a measurement.`);
     const p = i > 0 ? years[i - 1] : null;
     if (p) {
       const step = (a: number | null, b: number | null) => (a != null && b != null && a > 0 && b > 0 ? b / a - 1 : null);
       const em = step(p.multiplier, y.multiplier), nm = step(p.netMargin, y.netMargin);
-      if (em != null && Math.abs(em) > L.stepChange) push("step-multiplier", `The equity multiplier went from ${nf(p.multiplier as number, 2)}× to ${nf(y.multiplier as number, 2)}× in one year (${em > 0 ? "+" : MINUS}${nf(Math.abs(em) * 100, 0)}%). ${L.stepPrompt}`);
-      if (nm != null && Math.abs(nm) > L.stepChange) push("step-margin", `Net margin went from ${nf(p.netMargin as number, 1)}% to ${nf(y.netMargin as number, 1)}% in one year (${nm > 0 ? "+" : MINUS}${nf(Math.abs(nm) * 100, 0)}%). ${L.stepPrompt}`);
+      if (em != null && Math.abs(em) > L.stepChange) push("step-multiplier", `The equity multiplier went from ${sn(p.multiplier as number, 2)}× to ${sn(y.multiplier as number, 2)}× in one year (${em > 0 ? "+" : MINUS}${nf(Math.abs(em) * 100, 0)}%). ${L.stepPrompt}`);
+      if (nm != null && Math.abs(nm) > L.stepChange) push("step-margin", `Net margin went from ${sn(p.netMargin as number, 1)}% to ${sn(y.netMargin as number, 1)}% in one year (${nm > 0 ? "+" : MINUS}${nf(Math.abs(nm) * 100, 0)}%). ${L.stepPrompt}`);
     }
   });
   return out;
@@ -192,7 +192,7 @@ export function driverRows(m: Move | null): DriverRow[] {
   }).sort((a, b) => b.size - a.size);
   return rows.map(({ size: _s, ...x }, i) => {
     const top = i === 0 && x.dir !== 0;
-    const effect = x.dir === 0 ? "• no change" : `${x.dir > 0 ? "▲ pushed ROE up" : "▼ pulled ROE down"}${top ? " most" : ""}${x.share != null ? (x.share < 0 ? ` · Offset ${nf(-x.share, 0)}% of the move` : ` · ${capFirst(nf(x.share, 0))}% of the move`) : ""}`;
+    const effect = x.dir === 0 ? "• no change" : `${x.dir > 0 ? "▲ pushed ROE up" : "▼ pulled ROE down"}${top ? " most" : ""}${x.share != null ? (x.share < 0 ? ` · Offset ${sn(-x.share, 0)}% of the move` : ` · ${capFirst(sn(x.share, 0))}% of the move`) : ""}`;
     return { ...x, top, effect };
   });
 }
@@ -250,9 +250,9 @@ export function qualityScore(years: DeepYear[], lender: boolean): Score {
   const shares = win.map((y) => y.oneOffShare).filter((v): v is number => v != null), avgShare = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : null;
   const [p0, p1, p2] = S.parts;
   const parts: ScorePart[] = [
-    { ...p0, points: avgShare == null ? null : r(p0.max * clamp(1 - avgShare / S.oneOffNone, 0, 1), 1), detail: avgShare == null ? "one-off share not available" : `one-offs averaged ${nf(avgShare * 100, 0)}% of pre-tax profit over ${shares.length} years` },
+    { ...p0, points: avgShare == null ? null : r(p0.max * clamp(1 - avgShare / S.oneOffNone, 0, 1), 1), detail: avgShare == null ? "one-off share not available" : `one-offs averaged ${sn(avgShare * 100, 0)}% of pre-tax profit over ${shares.length} years` },
     { ...p1, points: ctx.marginCv == null ? null : r(p1.max * clamp(1 - ctx.marginCv / S.cvNone, 0, 1), 1), detail: ctx.marginCv == null ? `needs ${L.cvMinYears} years of positive net margin` : (ctx.marginCv < 0.15 ? "net margin steady" : "net margin varied") + " from year to year" },
-    { ...p2, points: lender ? null : ctx.emLatest == null ? null : r(p2.max * clamp((S.leverageNone - ctx.emLatest) / (S.leverageNone - S.leverageFull), 0, 1), 1), detail: lender ? "not scored for banks and lenders" : ctx.emLatest == null ? "equity multiplier not available" : `equity multiplier ${nf(ctx.emLatest, 2)}×` },
+    { ...p2, points: lender ? null : ctx.emLatest == null ? null : r(p2.max * clamp((S.leverageNone - ctx.emLatest) / (S.leverageNone - S.leverageFull), 0, 1), 1), detail: lender ? "not scored for banks and lenders" : ctx.emLatest == null ? "equity multiplier not available" : `equity multiplier ${sn(ctx.emLatest, 2)}×` },
   ];
   const need = parts.filter((p) => !(lender && p.key === "leverage"));
   if (need.some((p) => p.points == null)) return { total: null, parts, scaled: false, reason: "Not scored: " + need.filter((p) => p.points == null).map((p) => `${p.label.toLowerCase()} (${p.detail})`).join("; ") + "." };
@@ -341,18 +341,18 @@ export function explain(y: DeepYear, basis: Basis, lender: boolean): ExplainLine
   const L1 = (label: string, formula: string, working: string | null, value: string | null, why: Why | null): ExplainLine => ({ label, formula, working: working ?? (why ? why.long : "not available"), result: value ?? (why ? why.short : MINUS) });
   const m = y.netMargin != null && y.sales != null && y.pat != null;
   const lines: ExplainLine[] = [
-    L1("Net margin", `net profit ÷ ${rev}`, m ? `${crore(y.pat as number)} ÷ ${crore(y.sales as number)}` : null, y.netMargin == null ? null : nf(y.netMargin, 2) + "%", y.why.netMargin),
-    L1("Asset turnover", `${rev} ÷ ${bal} total assets`, y.turnover != null ? `${crore(y.sales as number)} ÷ ${crore(a as number)}` : null, y.turnover == null ? null : nf(y.turnover, 2) + "×", y.why.turnover),
-    L1("Equity multiplier", `${bal} total assets ÷ ${bal} equity`, y.multiplier != null ? `${crore(a as number)} ÷ ${crore(e as number)}` : null, y.multiplier == null ? null : nf(y.multiplier, 2) + "×", y.why.multiplier),
-    L1("ROE", "net margin × turnover × multiplier = net profit ÷ equity", y.roe != null ? `${nf(y.netMargin as number, 2)}% × ${nf(y.turnover as number, 2)} × ${nf(y.multiplier as number, 2)}, or ${crore(y.pat as number)} ÷ ${crore(e as number)}` : null, y.roe == null ? null : nf(y.roe, 2) + "%", y.why.roe),
-    L1("ROA", "net margin × turnover = net profit ÷ total assets", y.roa != null ? `${crore(y.pat as number)} ÷ ${crore(a as number)}` : null, y.roa == null ? null : nf(y.roa, 2) + "%", y.why.turnover ?? y.why.netMargin),
+    L1("Net margin", `net profit ÷ ${rev}`, m ? `${crore(y.pat as number)} ÷ ${crore(y.sales as number)}` : null, y.netMargin == null ? null : sn(y.netMargin, 2) + "%", y.why.netMargin),
+    L1("Asset turnover", `${rev} ÷ ${bal} total assets`, y.turnover != null ? `${crore(y.sales as number)} ÷ ${crore(a as number)}` : null, y.turnover == null ? null : sn(y.turnover, 2) + "×", y.why.turnover),
+    L1("Equity multiplier", `${bal} total assets ÷ ${bal} equity`, y.multiplier != null ? `${crore(a as number)} ÷ ${crore(e as number)}` : null, y.multiplier == null ? null : sn(y.multiplier, 2) + "×", y.why.multiplier),
+    L1("ROE", "net margin × turnover × multiplier = net profit ÷ equity", y.roe != null ? `${sn(y.netMargin as number, 2)}% × ${sn(y.turnover as number, 2)} × ${sn(y.multiplier as number, 2)}, or ${crore(y.pat as number)} ÷ ${crore(e as number)}` : null, y.roe == null ? null : sn(y.roe, 2) + "%", y.why.roe),
+    L1("ROA", "net margin × turnover = net profit ÷ total assets", y.roa != null ? `${crore(y.pat as number)} ÷ ${crore(a as number)}` : null, y.roa == null ? null : sn(y.roa, 2) + "%", y.why.turnover ?? y.why.netMargin),
   ];
-  const rate = `${nf(y.taxRate * 100, 1)}%`;
+  const rate = `${sn(y.taxRate * 100, 1)}%`;
   lines.push({ label: "Tax rate on one-offs", formula: "tax ÷ pre-tax profit, kept between 0% and 40%",
-    working: y.taxRateFallback ? `tax or pre-tax profit is not usable this year, so the ${nf(L.fallbackTaxRate * 100, 0)}% fallback rate is used` : `${crore(y.tax as number)} ÷ ${crore(y.pbt as number)}${y.taxRateClamped ? ", outside the 0% to 40% band so it is cut to the band" : ""}`, result: rate });
+    working: y.taxRateFallback ? `tax or pre-tax profit is not usable this year, so the ${sn(L.fallbackTaxRate * 100, 0)}% fallback rate is used` : `${crore(y.tax as number)} ÷ ${crore(y.pbt as number)}${y.taxRateClamped ? ", outside the 0% to 40% band so it is cut to the band" : ""}`, result: rate });
   const e0 = y.exceptional ?? 0, d0 = y.discontinued ?? 0;
   lines.push({ label: "Normalized net profit", formula: "net profit − exceptional items × (1 − tax rate) − discontinued-operations profit",
-    working: y.normPat == null ? (y.why.netMargin?.long ?? "net profit not available") : `${crore(y.pat as number)} − ${crore(e0)} × (1 − ${nf(y.taxRate, 3)}) − ${crore(d0)}`, result: y.normPat == null ? MINUS : crore(y.normPat) });
+    working: y.normPat == null ? (y.why.netMargin?.long ?? "net profit not available") : `${crore(y.pat as number)} − ${crore(e0)} × (1 − ${sn(y.taxRate, 3)}) − ${crore(d0)}`, result: y.normPat == null ? MINUS : crore(y.normPat) });
   lines.push({ label: "Normalized ROE", formula: "normalized net profit ÷ equity", working: y.normRoe != null ? `${crore(y.normPat as number)} ÷ ${crore(e as number)}` : (y.why.roe?.long ?? "not available"), result: y.normRoe == null ? (y.why.roe?.short ?? MINUS) : nf(y.normRoe, 2) + "%" });
   lines.push({ label: "One-off share", formula: "(|exceptional items| + |discontinued profit|) ÷ |pre-tax profit|", working: y.oneOffShare != null ? `(${crore(Math.abs(e0))} + ${crore(Math.abs(d0))}) ÷ ${crore(Math.abs(y.pbt as number))}` : (y.why.oneOff?.long ?? "not available"),
     result: y.oneOffShare == null ? (y.why.oneOff?.short ?? MINUS) : nf(y.oneOffShare * 100, 0) + "%" + (y.lowQuality ? " (low-quality earnings)" : "") });
@@ -362,11 +362,11 @@ export function explain(y: DeepYear, basis: Basis, lender: boolean): ExplainLine
 
 export function thresholdNotes(): string[] {
   return [
-    `Low-quality earnings: one-off items above ${nf(L.lowQualityShare * 100, 0)}% of pre-tax profit. The year is left out of the 3-year and 5-year averages.`,
-    `Implausible ratio: one-off items above ${nf(L.implausibleOneOffShare * 100, 0)}% of pre-tax profit, or a net margin above ${L.implausibleMarginPct}%.`,
-    `Step change: the equity multiplier or net margin moves by more than ${nf(L.stepChange * 100, 0)}% in a year.`,
-    `ROE not meaningful: equity is zero or negative, or under ${nf(L.nearZeroEquityShare * 100, 0)}% of total assets.`,
-    `Tax rate for one-offs: tax ÷ pre-tax profit, kept between 0% and ${nf(L.taxRateMax * 100, 0)}%; ${nf(L.fallbackTaxRate * 100, 0)}% only when that cannot be worked out.`,
+    `Low-quality earnings: one-off items above ${sn(L.lowQualityShare * 100, 0)}% of pre-tax profit. The year is left out of the 3-year and 5-year averages.`,
+    `Implausible ratio: one-off items above ${sn(L.implausibleOneOffShare * 100, 0)}% of pre-tax profit, or a net margin above ${L.implausibleMarginPct}%.`,
+    `Step change: the equity multiplier or net margin moves by more than ${sn(L.stepChange * 100, 0)}% in a year.`,
+    `ROE not meaningful: equity is zero or negative, or under ${sn(L.nearZeroEquityShare * 100, 0)}% of total assets.`,
+    `Tax rate for one-offs: tax ÷ pre-tax profit, kept between 0% and ${sn(L.taxRateMax * 100, 0)}%; ${sn(L.fallbackTaxRate * 100, 0)}% only when that cannot be worked out.`,
   ];
 }
 

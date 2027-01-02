@@ -30,12 +30,12 @@ describe("the section's numbers equal the stored insights (RELIANCE fixture)", (
   it("1-year bought/sold equals change_1y for every group", () => {
     const mv = movesFor(S, last, 4, ins.facts, last);
     for (const r of mv.rows) expect(r.delta!).toBeCloseTo(row(r.key).change_1y!, 2);
-    expect(mv.rows.map((r) => r.badge)).toEqual(["▲ Raised 0.4 pts", "▼ Cut 2.0 pts", "▲ Raised 1.4 pts", "▲ Raised 0.2 pts"]);
+    expect(mv.rows.map((r) => r.badge)).toEqual(["▲ Up 0.4 pts", "▼ Down 2.0 pts", "▲ Up 1.4 pts", "▲ Up 0.2 pts"]);
     expect(mv.from).toBe("Sep 2025"); expect(mv.to).toBe("Sep 2026");
   });
   it("the facts cards equal facts (shareholders, pledge, share count, lock-in) and the holders are listed", () => {
     expect(factItems(ins.facts, null).map((f) => [f.label, f.value, f.note])).toEqual([
-      ["Shareholders", "50.7 lakh", "+15% in a year"], ["Promoter shares pledged", "0.0%", "None pledged"], ["Shares outstanding", "1,353 crore", "Unchanged in a year"], ["Shares under lock-in", "0.0%", "No lock-in"]]);
+      ["Shareholders", "50.7 lakh", "+15% in a year"], ["Promoter shares pledged", "0.0%", "None pledged"], ["Shares outstanding", "1,353 crore", "Unchanged in a year"], ["Shares under lock-in", "0.0%", "None locked in"]]);
     expect(ins.facts!.top_holders!.map((h) => [h.name, h.year_ago, h.now])[0]).toEqual(["Life Insurance Corporation of India", 6.94, 7.11]);
   });
 });
@@ -57,9 +57,9 @@ describe("rounding and wording helpers", () => {
 
 describe("who bought and who sold: the 0.5% share-count rule", () => {
   const facts = (by: Record<string, number>, y?: number) => ({ share_count_by_period: by, share_count_change_1y_pct: y });
-  it("unchanged share count: Raised / Cut (task #725 change 14) and the plain note", () => {
+  it("unchanged share count: Up / Down (25 Dec 2026: a holding can change without a trade; was Raised / Cut) (task #725 change 14) and the plain note", () => {
     const m = movesFor(S, last, 4, facts({ "Sep 2025": 1000, "Sep 2026": 1003 }), last);
-    expect(m.mode).toBe("trade"); expect(m.rows[0].badge).toBe("▲ Raised 0.4 pts"); expect(m.rows[1].badge).toBe("▼ Cut 2.0 pts");
+    expect(m.mode).toBe("trade"); expect(m.rows[0].badge).toBe("▲ Up 0.4 pts"); expect(m.rows[1].badge).toBe("▼ Down 2.0 pts");
     expect(m.note).toBe("No new shares were issued in this period, so a rise means the group added shares and a fall means it reduced them.");
   });
   it("0.5% or more: Up / Down and a note that the share count changed", () => {
@@ -75,7 +75,7 @@ describe("who bought and who sold: the 0.5% share-count rule", () => {
   });
   it("a missing share count for a filing says so, with Up / Down", () => {
     const m = movesFor(S, last, 20, ins.facts, last);                      // Sep 2021 is not among the 13 counts
-    expect(m.mode).toBe("unknown"); expect(m.rows[2].badge).toBe("▲ Up 10.8 pts"); expect(m.rows[0].badge).toBe("▼ Down 0.2 pts"); expect(m.note).toBe("The share count for Sep 2021 is not in the data, so a change may include new shares issued; the badges say Up or Down.");
+    expect(m.mode).toBe("unknown"); expect(m.rows[2].badge).toBe("▲ Up 10.8 pts"); expect(m.rows[0].badge).toBe("▼ Down 0.2 pts"); expect(m.note).toBe("The share count for Sep 2021 is not in the data, so a change may include new shares issued; the badges say Up or Down, not who bought or sold.");
   });
   it("the 1-year figure in the facts stands in when the per-filing counts are missing", () => {
     expect(shareCountChange({ share_count_change_1y_pct: 3.4 }, "Sep 2025", "Sep 2026", true)).toBe(3.4);
@@ -111,12 +111,12 @@ describe("the line charts: scale rule, axis steps, windows", () => {
     const s = yScale([16.67, 27.68]);
     expect(s.hi - s.lo).toBeCloseTo(11.01 * 1.16, 5);
   });
-  it("labels every 1, 2, 5 or 10: the first step that gives at most four", () => {
+  it("labels every 1, 2, 5, 10 or 20: the first step that gives at most four", () => {
     expect(yScale([50, 50.66]).ticks).toEqual([50, 52]);                       // 4.64 tall: 2
     expect(yScale([10, 12]).step).toBe(2);                                      // never 1: a chart is at least 4.64 tall, which is 5 labels at a step of 1
     expect(yScale([10, 25]).step).toBe(5);                                      // 17.4 tall: 5
-    expect(yScale([10, 60]).step).toBe(10);                                     // 58 tall: even 10 gives six labels, 10 is the last step
-    expect(yScale([0, 100]).step).toBe(10);
+    expect(yScale([10, 60]).step).toBe(20);                                     // 58 tall: 10 gives six labels, so 20
+    expect(yScale([0, 100]).step).toBe(20);
   });
   it("Foreign and Domestic 5Y labels match the team's screenshots", () => {
     expect(chartFor(S, "fii", 20)!.ticks.map((t) => t.value)).toEqual([20, 25]);

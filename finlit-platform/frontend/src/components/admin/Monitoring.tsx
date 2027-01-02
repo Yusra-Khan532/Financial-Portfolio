@@ -29,7 +29,7 @@ export function Monitoring() {
           <div key={c.key} style={row}>
             <span><b>{c.name}</b> <span className="muted">· {c.group || "Site"}</span>{c.errors.length > 0 && <><br /><small className="muted">{c.errors.map(afterDot).join(" · ")}</small></>}</span>
             <span style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-              <span className="muted">{c.latencyMs != null ? `${c.latencyMs} ms` : "—"} · {recordLine(c.goodPct, c.checks)} · {when(c.checkedAt)}</span>
+              <span className="muted">{c.latencyMs != null ? `${c.latencyMs} ms` : "—"} · {recordLine(c.goodPct, c.checks, c.spanMin)} · {when(c.checkedAt)}</span>
               <Chip tone={stateTone(c.up)}>{stateWord(c.up)}</Chip>
             </span>
           </div>))}

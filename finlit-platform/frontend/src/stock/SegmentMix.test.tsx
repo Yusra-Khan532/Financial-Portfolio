@@ -105,10 +105,10 @@ describe("segment card with no segments (23 Dec 2026, for #899: 59 of the top 60
   it("says the data provider has none, never that the company does not report segments", () => {
     const empty: Segments = { meta: REAL.meta, unit: "Cr", periods: [], latest: [], segments: {} };
     const html = card(empty);
-    expect(html).toContain("Our data provider has no revenue-by-segment figures for this company.");
+    expect(html).toContain("Our data provider has no revenue by business segment for this company.");
     expect(html).not.toContain("does not report revenue by segment");
     const none = card(undefined);
-    expect(none).toContain("Revenue by segment is not available for this company yet.");
+    expect(none).toContain("No split by segment.");
     expect(none).not.toContain("does not report revenue by segment");
   });
 });

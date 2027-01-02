@@ -4,7 +4,7 @@ import { codeNote, exchangeOf, exchangeTag, isBseCode, isBseOnly, subOf, titleOf
 describe("company label", () => {
   it("a BSE-only company is titled by its name, and the name is not repeated underneath", () => {
     const r = { symbol: "526775", name: "Valiant Communications Ltd" };
-    expect(isBseCode(r.symbol)).toBe(true); expect(titleOf(r)).toBe("Valiant Communications Ltd"); expect(subOf(r)).toBeNull(); expect(codeNote(r)).toBeUndefined();
+    expect(isBseCode(r.symbol)).toBe(true); expect(titleOf(r)).toBe("Valiant Communications"); expect(subOf(r)).toBeNull(); expect(codeNote(r)).toBeUndefined();
   });
   it("with no name on file the code stays, with its reason", () => {
     const r = { symbol: "530001", name: null };
@@ -12,7 +12,7 @@ describe("company label", () => {
   });
   it("an NSE symbol is unchanged, with its name underneath", () => {
     const r = { symbol: "NETWEB", name: "Netweb Technologies India Ltd" };
-    expect(isBseCode(r.symbol)).toBe(false); expect(titleOf(r)).toBe("NETWEB"); expect(subOf(r)).toBe("Netweb Technologies India Ltd"); expect(codeNote(r)).toBeUndefined();
+    expect(isBseCode(r.symbol)).toBe(false); expect(titleOf(r)).toBe("NETWEB"); expect(subOf(r)).toBe("Netweb Technologies India"); expect(codeNote(r)).toBeUndefined();
     expect(isBseCode("M&M")).toBe(false); expect(isBseCode("BAJAJ-AUTO")).toBe(false); expect(isBseCode("3MINDIA")).toBe(false);
   });
   it("the exchange comes from the row, else a numeric symbol means BSE; a BSE-only company is tagged with its code", () => {

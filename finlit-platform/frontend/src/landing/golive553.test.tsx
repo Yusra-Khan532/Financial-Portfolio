@@ -61,7 +61,7 @@ function plansPage(width = 1440) {
   setWidth(width);
   const { container } = render(<main><GoLiveCompare /></main>);
   let stop = () => {};
-  act(() => { stop = initGoLive({ ...noop, combinedCard: true }); });
+  act(() => { stop = initGoLive({ ...noop, plainTable: true }); });
   return { container, stop: once(() => stop()) };
 }
 /** a pointer event as a browser sends it (jsdom has no PointerEvent) */
@@ -93,7 +93,7 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
   it("off, the landing table: each paid price cell is the pack's pill, exactly; Free keeps ₹0; the lead line", () => {
     const { container, stop } = landing();
     const ps = [...container.querySelectorAll(".lq-head .lq-p")];
-    expect(ps.map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined"]);
+    expect(ps.map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF"]);
     expect(ps[0].querySelector(".lq-pr")!.textContent).toBe("₹0");
     for (const p of ps.slice(1)) expect(p.querySelector(".lq-pr")!.outerHTML).toBe('<div class="lq-pr lq-pr-soon"><em>Launching soon</em></div>');
     expect(container.querySelector(".lq-ls")!.textContent).toBe("Prices are announced when paid plans launch.");
@@ -103,7 +103,7 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
 
   it("off, the three plan notes use the pack's no-price wording, word for word", () => {
     const { container, stop } = landing();
-    expect(container.querySelector(".lq-foot")!.textContent).toBe("A one-area plan is added to your Free account, so its column shows everything you get, Free included. The combined plan has both one-area plans for less than the two bought apart, plus All my investments, the full dashboard, watchlists, the forum and FinLit AI. Gold includes everything in it, and more.");
+    expect(container.querySelector(".lq-foot")!.textContent).toBe("The Mutual Fund + ETF plan is added to your Free account, so its column shows everything you get, Free included. Gold includes everything in it, and more.");
     expect(container.querySelector(".lq-room")!.textContent).toBe("Do-it-yourself add-ons. A tool marked Add-on is not in that plan, but you can buy just that tool and add it to your plan. Any plan can also add more room: 25 more watchlist stocks, 25 more holdings, 25 more alerts a week, or 10 more baskets. If your add-ons would cost more than the next plan, we offer you the plan instead.");
     expect(container.querySelector(".lq-n2")!.textContent).toBe("Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly. Until then, start on Free; the team confirms by email when a plan opens. Features and limits can change. FinLit gives readings, not tips: it never tells you to buy or sell. FinLit Ventures is a technology company and is not registered with SEBI or AMFI as an adviser or research analyst.");
     stop();
@@ -112,8 +112,8 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
   it("off, the phone plan card shows the same pill (right-aligned by the CSS) for every paid plan, ₹0 for Free", () => {
     const { container, stop } = landing(390);
     const tabs = () => [...container.querySelectorAll<HTMLElement>(".lp-pp-b")];
-    expect(tabs().map((t) => t.textContent)).toEqual(["Free", "Gold", "Platinum", "MF + ETF", "Equity", "Combined"]);
-    for (let i = 0; i < 6; i++) {
+    expect(tabs().map((t) => t.textContent)).toEqual(["Free", "Gold", "Platinum", "MF + ETF"]);
+    for (let i = 0; i < 4; i++) {
       act(() => { tabs()[i].click(); });
       const pr = container.querySelector(".lq-pv .lq-pr")!;
       if (i === 0) expect(pr.textContent).toBe("₹0");
@@ -148,14 +148,12 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
     stop();
   });
 
-  it("off, /plans: no price in its combined card, its description, its title or its fine print; the account page's plan list reads Launching soon", () => {
+  it("off, /plans: no price in its description, its title or its fine print; the account page's plan list reads Launching soon", () => {
     const { container, stop } = plansPage();
-    expect(container.querySelector(".lq-bun-p .lq-pr")!.outerHTML).toBe('<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>');
-    expect(container.querySelector(".lq-bun-save")!.textContent).toBe("Both plans in one");
-    expect(container.querySelector(".lq-bun-up")!.textContent).toBe(`Need Discover, the chart builder, DCF or Results? Gold has ${PLANS.cnt[3]} of ${PLANS.n} tools.`);
+    expect(container.querySelector(".lq-bun")).toBeNull();   // task #959: the combined plan's card is gone
     stop();
     expect(plansDescription()).not.toContain("₹");
-    expect(plansDescription()).toBe("FinLit plans: Free to start. Mutual Fund + ETF, Equity Portfolio, Equity Portfolio + Mutual Fund + ETF, Gold, Platinum are launching soon; their prices are announced when paid plans launch. Information only, not investment advice.");
+    expect(plansDescription()).toBe("FinLit plans: Free to start. Mutual Fund + ETF, Gold, Platinum are launching soon; their prices are announced when paid plans launch. Information only, not investment advice.");
     const pl = read("src/pages/Plans.tsx");
     expect(pl).toContain('useDocTitle(SHOW_PRICES ? "Plans and prices" : "Plans", plansDescription());');
     expect(pl).toContain('"Plans will be yearly; their prices are announced when paid plans launch."');
@@ -167,8 +165,8 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
     flag.on = true;
     const before = JSON.parse(read("src/landing/__fixtures__/prices553-before.json")) as Record<string, string>;
     const now = priceText(initGoLive as never, LandingMarkup, GoLiveCompare);
-    expect(Object.keys(before).length).toBeGreaterThan(30);
-    delete before["landing persona 2 price"];   // task #926: three persona cards; Equity Portfolio's price stays in the table
+    expect(Object.keys(before).length).toBeGreaterThan(25);
+    delete before["landing persona 2 price"];   // task #926: three persona cards
     expect(now).toEqual(before);
     // and the pages' own lines
     expect(plansDescription()).toBe(`FinLit plans: Free to start. ${planOffers().filter((o) => o.yearly).map((o) => `${o.name} ${rupees(o.yearly)} a year`).join(", ")}. Prices before GST. Payments are not live yet. Information only, not investment advice.`);
@@ -188,7 +186,6 @@ describe("task #553 points 51-55, 75: one price switch, SHOW_PRICES", () => {
 // Tool counts are never pinned here: main added SIP Pulse (task #550) beside News Journal, and the totals are whatever the lists give (45 when this merged).
 const ALL = AREAS.flatMap((a) => a.tools.map((t) => t[1]));
 const ROWS = PLANS.G.flatMap((g) => g.rows);
-const CMB_N = ROWS.filter((r) => inPlan(r.v[5])).length;
 describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 with task #550's SIP Pulse)", () => {
   const market = AREAS.find((a) => a.name === "Follow the market")!;
   const nj = market.tools.find((t) => t[1] === "News Journal")!;
@@ -210,7 +207,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     expect(read("src/landing/goliveData.js")).not.toMatch(/"cnt": \[\d|"n": [1-9]/);   // no typed-in counts any more
     const { container, stop } = landing();
     const n = PLANS.n, c = PLANS.cnt;
-    expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1], c[2], CMB_N].map((x) => `${x} of ${n} tools`));
+    expect([...container.querySelectorAll(".lq-head .lq-p small")].map((s) => s.textContent)).toEqual([c[0], c[3], c[4], c[1]].map((x) => `${x} of ${n} tools`));
     expect(container.querySelector("#xt-title")!.textContent).toBe(`Six areas. ${roundedCount(n)} tools. One scoring model underneath.`);   // task #596: 40+
     expect(container.querySelector(".lq-band-l")!.textContent).toBe(`Compare plans${n} tools in 6 areas`);
     act(() => { (container.querySelector('.lp-ex-a [data-area="4"]') as HTMLElement).click(); });
@@ -233,7 +230,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
       stop(); cleanup();
     }
   });
-  it("the plans table's row under Market: News Journal · Written by the FinLit team · Every source dated, ticked in all six plans", () => {
+  it("the plans table's row under Market: News Journal · Written by the FinLit team · Every source dated, ticked in all four plans", () => {
     const g = PLANS.G.find((x) => x.id === "market")!;
     const r = g.rows.find((x) => x.n === "News Journal")!;
     expect([r.k, r.v]).toEqual(["Written by the FinLit team · Every source dated", ["Y", "Y", "Y", "Y", "Y", "Y"]]);
@@ -243,7 +240,7 @@ describe("task #553 points 43-45: News Journal is a tool (44 in the pack; 45 wit
     // task #660 (37-i): the row says what the tool does (`line`); the parts line (`k`) is its title
     expect(row.querySelector(".lq-n small")!.textContent).toBe(r.line);
     expect(row.querySelector(".lq-n small")!.getAttribute("title")).toBe("Written by the FinLit team · Every source dated");
-    expect(row.querySelectorAll(".lq-y")).toHaveLength(6);
+    expect(row.querySelectorAll(".lq-y")).toHaveLength(4);   // task #959: four plans
     stop();
   });
   it("task #596: the platform heading says 40+ tools (the count rounded down to the ten); the plans table keeps the exact counts", () => {
@@ -518,21 +515,21 @@ describe("task #553 points 47-49, 76: Where to begin", () => {
 });
 
 describe("task #553 points 56-59, 77: the plans table's layout", () => {
-  it("the landing table gets the 16px gap column after Platinum and the .lq-gut element; the one-need band starts after it; /plans keeps five columns", () => {
+  it("the landing table gets the 16px gap column after Platinum and the .lq-gut element; the one-need band starts after it; /plans has no gap", () => {
     const { container, stop } = landing();
     const t = container.querySelector(".lq-t")!;
     expect(t.firstElementChild!.outerHTML).toBe('<i class="lq-gut" aria-hidden="true"></i>');
     const tpl = (t.querySelector(".lq-head") as HTMLElement).style.gridTemplateColumns;
-    expect(tpl).toBe("minmax(360px,3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 16px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)");
+    expect(tpl).toBe("minmax(360px,3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 16px minmax(0,1fr)");
     for (const r of t.querySelectorAll<HTMLElement>(".lq-r")) expect(r.style.gridTemplateColumns, r.className).toBe(tpl);
     expect((t.querySelector(".lq-band-a") as HTMLElement).style.gridColumn.replace(/\s/g, "")).toBe("2/5");
-    expect((t.querySelector(".lq-band-b") as HTMLElement).style.gridColumn.replace(/\s/g, "")).toBe("6/9");
+    expect((t.querySelector(".lq-band-b") as HTMLElement).style.gridColumn.replace(/\s/g, "")).toBe("6/7");
     stop(); cleanup();
     setWidth(900);
     const mid = landing(900);
-    expect((mid.container.querySelector(".lq-head") as HTMLElement).style.gridTemplateColumns).toBe("minmax(220px,2.2fr) minmax(78px,1fr) minmax(78px,1fr) minmax(78px,1fr) 16px minmax(78px,1fr) minmax(78px,1fr) minmax(78px,1fr)");
-    // the narrower minimums fit the table from 761px: 220 + 16 + 6 x 78 = 704px, under the 721px it has at 761 (240 + 16 + 6 x 90 = 796 did not)
-    expect(read("src/landing/landing-overrides.css")).toContain("@media (max-width:1099px){.lq-gut{left:max(calc((100% - 16px) * 5.2 / 8.2),calc(110px + (100% - 16px) / 2))}}");
+    expect((mid.container.querySelector(".lq-head") as HTMLElement).style.gridTemplateColumns).toBe("minmax(220px,2.2fr) minmax(78px,1fr) minmax(78px,1fr) minmax(78px,1fr) 16px minmax(78px,1fr)");
+    // the narrower minimums fit the table from 761px: 220 + 16 + 4 x 78 = 548px, under the 721px it has at 761
+    expect(read("src/landing/landing-overrides.css")).toContain("@media (max-width:1099px){.lq-gut{left:max(calc((100% - 16px) * 5.2 / 6.2),calc(55px + (100% - 16px) * 3 / 4))}}");
     mid.stop(); cleanup();
     const pl = plansPage();
     expect(pl.container.querySelector(".lq-gut")).toBeNull();
@@ -546,7 +543,7 @@ describe("task #553 points 56-59, 77: the plans table's layout", () => {
       ".lq-head .lq-p>small{margin-top:auto;",
       ".lq-head .lq-p.k5 .lq-sub{position:static!important;transform:none!important;margin:8px 0 0!important}",
       ".lq-t:has(>.lq-gut) .lq-r>.k1{grid-column-start:6}",
-      ".lq-gut{position:absolute;z-index:3;top:-1px;bottom:-1px;width:16px;left:max(calc((100% - 16px) * 2 / 3),calc(180px + (100% - 16px) / 2));box-sizing:border-box;background:var(--bg);border-left:1px solid var(--border-strong);border-right:1px solid var(--border-strong);pointer-events:none}",
+      ".lq-gut{position:absolute;z-index:3;top:-1px;bottom:-1px;width:16px;left:max(calc((100% - 16px) * 6 / 7),calc(90px + (100% - 16px) * 3 / 4));box-sizing:border-box;background:var(--bg);border-left:1px solid var(--border-strong);border-right:1px solid var(--border-strong);pointer-events:none}",
       "background:color-mix(in srgb,var(--text) 30%,transparent)}",
       "@media (min-width:761px) and (max-width:1099px){.lq-head .lq-pr .lq-pm{flex-direction:column;align-items:center;gap:3px}",
       // the pill wraps in a column that is narrower than it (it ran over the column lines at 900px)

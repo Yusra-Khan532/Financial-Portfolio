@@ -49,19 +49,20 @@ describe("task #532 P3: the order, Scores unnumbered above the bar, then 01 Comp
     ["quarter", "04", "Quarter", "Latest quarterly results"],
     ["financials", "05", "Financials", "Profit & loss, balance sheet and cash flow"],
     ["trends", "06", "Trends", "Sales, profit and cash over the years"],
-    ["segments", "07", "Segments", "Revenue by business segment"],
-    ["ratios", "08", "Ratios", "Financial ratios and history"],
-    ["dupont", "09", "DuPont analysis", "DuPont analysis"],
-    ["earnings", "10", "Earnings & cash", "Earnings quality and cash conversion"],
-    ["dividends", "11", "Dividends", "Dividends and history"],
-    ["ownership", "12", "Shareholding", "Shareholding pattern"],
-    ["peers", "13", "Peers", "Comparison with peers"],
-    ["sector", "14", "Industry", "Industry analysis"],
-    ["macro", "15", "Macro", "Macro impact on the sector"],
-    ["news", "16", "News & filings", "Exchange filings and news"],
-    ["community", "17", "Discussions", "Community discussions"],
+    ["forecast", "07", "Forecast", "Forecast of sales, profit and EPS"],
+    ["segments", "08", "Segments", "Revenue by business segment"],
+    ["ratios", "09", "Ratios", "Financial ratios and history"],
+    ["dupont", "10", "DuPont analysis", "DuPont analysis"],
+    ["earnings", "11", "Earnings & cash", "Earnings quality and cash conversion"],
+    ["dividends", "12", "Dividends", "Dividends and history"],
+    ["ownership", "13", "Shareholding", "Shareholding pattern"],
+    ["peers", "14", "Peers", "Comparison with peers"],
+    ["sector", "15", "Industry", "Industry analysis"],
+    ["macro", "16", "Macro", "Macro impact on the sector"],
+    ["news", "17", "News & filings", "News and filings"],
+    ["community", "18", "Discussions", "Community discussions"],
   ] as const;
-  it("the bar: Scores first and unnumbered, then 01 to 17 with no gaps", () => {
+  it("the bar: Scores first and unnumbered, then 01 to 18 with no gaps", () => {
     expect(NAV[0][0]).toBe("prism");
     expect(sectionNo("prism")).toBeFalsy();
     expect(NAV.slice(1).map(([id]) => [id, sectionNo(id)])).toEqual(want.map(([id, no]) => [id, no]));
@@ -75,7 +76,7 @@ describe("task #532 P3: the order, Scores unnumbered above the bar, then 01 Comp
     const at = (id: string) => page.indexOf(`foldOf("${id}")`);
     const drawn = want.map(([id]) => id).filter((id) => at(id) >= 0);   // DuPont and Earnings sit inside the Ratios fold
     expect(drawn.map(at)).toEqual([...drawn.map(at)].sort((a, b) => a - b));
-    expect(drawn).toEqual(["business", "notes", "price", "quarter", "financials", "trends", "segments", "ratios", "dividends", "ownership", "peers", "sector", "macro", "news", "community"]);
+    expect(drawn).toEqual(["business", "notes", "price", "quarter", "financials", "trends", "forecast", "segments", "ratios", "dividends", "ownership", "peers", "sector", "macro", "news", "community"]);
   });
   it("Financials is an ordinary section again (R3's closed-by-default Financials is undone)", () => {
     expect(page).not.toMatch(/finOpen|fin502/);

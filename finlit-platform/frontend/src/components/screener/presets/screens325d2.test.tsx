@@ -14,7 +14,7 @@ const SUBS: PresetChip[] = [
   { id: "defence", label: "Defence, aerospace and shipbuilding", default: false, description: "Only companies in Defence.", sub: true },
   { id: "ev", label: "EV and batteries", default: false, description: "Only companies in EV.", sub: true },
 ];
-const ALL: PresetChip = { id: "show-all-theme", label: "Show all theme members", default: false, description: "Drops the Growth & Profitability and Risk gates." };
+const ALL: PresetChip = { id: "show-all-theme", label: "Show all theme members", default: false, description: "Drops the Growth & Profitability and Safety index gates." };
 
 describe("options in one line (row 5)", () => {
   it("Emerging tech: the sub-themes as one group, largest first, with counts and one i; the other option has its own i; no description printed", () => {

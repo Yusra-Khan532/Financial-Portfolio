@@ -30,6 +30,7 @@ import { INFO_BAND_SECTOR } from "./PsxInfo";
 import { ddn, sameReason, shownGap } from "../../../p1/track/data";
 import { NO_BAR, sortPresetRows, type Preset, type PresetGroup, type PresetDetail } from "../../../lib/presets";
 import { LOADING_LIST } from "./LoadingRows";
+import { withTrendDate } from "./PresetPage";
 import { MINUS } from "../../../lib/format";
 import { resetScreenColsCache } from "../../../lib/screenCols";
 import { p1, prismWord1, signed1, cname, unitOf, withUnit, lowBase, oneTerm, sectorName, industryOf, LOW_BASE_WORDS } from "../../../lib/screener659p7";
@@ -304,7 +305,7 @@ describe("faults 42, 44, N5, N9, 61: names and words", () => {
 describe("faults 45, 46, 48, N2, N11: Track record and Changes", () => {
   it("the gap from the shown figures; one reason; no lone month", () => {
     expect(shownGap(1.46, 0.94)).toBeCloseTo(0.6, 5);
-    expect(sameReason("its Prism rating weakened")).toBe("its Prism score weakened");
+    expect(sameReason("its Prism rating weakened")).toBe("its Prism Fundamental weakened");
     expect(ddn("2026-11-16")).toBe("16\u00a0Nov");
     expect(readFileSync(join(process.cwd(), "src/p1/track/TrackViews.tsx"), "utf8")).toMatch(/rec\.points\.filter\(\(p\) => p\.date <= s\.to!\)/);
     expect(readFileSync(join(process.cwd(), "src/p1/track/TrackViews.tsx"), "utf8")).not.toMatch(/more left/);
@@ -355,10 +356,23 @@ describe("faults 23, 26, 35, 36, 63, 66, 67, 09-4: the screener's CSS", () => {
     const c = css("screener659p7.css");
     expect(c).toMatch(/text-transform:none!important;letter-spacing:0!important/);
     expect(c).toMatch(/th \.psx3-ar\{opacity:1!important;color:var\(--muted\)!important\}/);
-    expect(c).toMatch(/td\.fl-trc > \*\{min-width:118px/);
+    expect(c).toMatch(/td\.fl-trc > \*\{min-width:138px/);
     expect(c).toMatch(/width:40px;height:40px/);
     expect(c).toMatch(/\.fl-perrow\{display:none!important\}/);
     expect(c).toMatch(/\.psx3-seg2\{flex:1 1 auto!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto/);
-    expect(c).toMatch(/\.sx-root \.psx-themes\{display:flex!important;flex-wrap:wrap/);
+    expect(c).toMatch(/\.sx-root \.psx-themes\{display:grid!important;grid-template-columns:repeat\(var\(--fl-cols,3\)/);
+  });
+});
+
+describe("29 Dec, fault 8: the trend scores' day beside the price day when it is behind", () => {
+  it("names it when older, and adds nothing when it is the same day or not known", async () => {
+    const line = "Prism scores 28 Dec 2026 · Prices of the 28 Dec close";
+    expect(withTrendDate(line, "2026-12-23", "2026-12-28")).toBe(line + " · Trend scores 23 Dec 2026");
+    expect(withTrendDate(line, "2026-12-28", "2026-12-28")).toBe(line);
+    expect(withTrendDate(line, null, "2026-12-28")).toBe(line);
+    expect(withTrendDate(null, "2026-12-23", "2026-12-28")).toBe("Trend scores 23 Dec 2026");
+    LIST = { ...LIST, trendAsOf: "2026-12-11" };
+    await table();
+    await waitFor(() => expect(document.querySelector(".xsh-date")?.textContent).toContain("Trend scores 11 Dec 2026"));
   });
 });

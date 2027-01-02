@@ -8,7 +8,7 @@ import { useLocation } from "react-router";
 import { usePrefs } from "../lib/prefs";
 import { istDate, markWordSeen } from "../lib/wordOfDay";
 import "../styles/word-of-day.css";
-import { Icon } from "../lib/icons";   // task #626: the set's book, 20 px
+import { PageIcon } from "./nav/pageIcons";
 
 const Panel = lazy(() => import("./WordOfDayPanel"));
 export const OPEN_WOD = "finlit:open-wod";
@@ -39,7 +39,7 @@ export function WordOfDayButton({ phone = false }: { phone?: boolean }) {
     <>
       <button ref={btn} type="button" className={"flh-b flh-tile flh-wod" + (phone ? " is-phone" : "")} aria-label={label} title="Word of the Day"
         aria-haspopup="dialog" aria-expanded={open} onClick={() => { if (open) { close(); return; } markWordSeen(); setOpen(true); }}>
-        <Icon name="book" size={20} />
+        <PageIcon to="#word" />
         {fresh && <i className="flh-dotu" aria-hidden="true" data-testid="wod-dot" />}
       </button>
       {open && <Suspense fallback={null}><Panel anchor={btn} onClose={close} /></Suspense>}

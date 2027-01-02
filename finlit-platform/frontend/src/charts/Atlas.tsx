@@ -1,3 +1,4 @@
+import { niceTicks } from "../lib/chartAxis";
 // The chart lab's drawing kit: hand-built SVG/HTML charts that read the theme tokens, so they follow the light/dark theme and
 // the member's colour palette. Each takes plain arrays; none fetches anything.
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
@@ -7,7 +8,7 @@ import { CANDLE, candleColour, volumeColour } from "./candleColours";
 
 type N = number | null;
 const GRID = "var(--border)", AX = "var(--faint)";
-const W = 720;
+const FULL = 720;
 const sgn = (v: number, d = 1) => (v > 0 ? "+" : v < 0 ? MINUS : "") + nf(v, d);
 const day = (iso: string) => dateFormat({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T00:00:00"));
 
@@ -64,18 +65,31 @@ export function Candles({ t, o, h, l, c, v, ema50, ema200, w: W = 1000 }: { t: s
 
 /* developer file 47: the drawdown and volatility line moved to charts/RiskLine.tsx (drawn at its real width, round ticks, marked points) */
 
+/** 25 Dec 2026: on a phone these charts were 680 px wide inside a 330 px box, so the histogram showed only the days that fell and the boxes only the first three
+ *  years, with nothing to say there was more. A narrow box now gets a chart drawn at its own width; a wide one is as before. */
+export function useChartWidth<T extends HTMLElement>(full: number): [(el: T | null) => void, number] {
+  const [el, setEl] = useState<T | null>(null), [cw, setCw] = useState(0);   // the box may come later than the first draw (a chart that waits for its figures)
+  useEffect(() => {
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setCw(Math.floor(el.clientWidth)));
+    ro.observe(el); setCw(Math.floor(el.clientWidth));
+    return () => ro.disconnect();
+  }, [el]);
+  return [setEl, cw > 0 && cw < 560 ? cw : full];
+}
+
 /* ---------- histogram of daily moves ---------- */
 export function Histo({ counts, from, binWidth }: { counts: number[]; from: number; binWidth: number }) {
-  const [hv, setHv] = useState<number | null>(null);
-  const H = 210, pl = 40, pr = 8, pt = 12, pb = 26, n = counts.length, max = Math.max(...counts, 1);
+  const [hv, setHv] = useState<number | null>(null), [box, W] = useChartWidth<HTMLDivElement>(FULL);
+  const H = 210, pl = 40, pr = 8, pt = 12, pb = 26, n = counts.length, yt = niceTicks(0, Math.max(...counts, 1), 4), max = yt[yt.length - 1];   // round steps (0, 50, 100): the axis read 0, 79, 158
   const bw = (W - pl - pr) / n, X = (i: number) => pl + i * bw, Y = (x: number) => pt + (1 - x / max) * (H - pt - pb);
   const total = counts.reduce((a, b) => a + b, 0) || 1;
   const label = (i: number) => { const a = from + i * binWidth; return `${i === 0 ? "≤ " : i === n - 1 ? "≥ " : ""}${sgn(i === n - 1 ? a : i === 0 ? a + binWidth : a, 2)}%`; };
   return (
-    <div className="mb">
+    <div className="mb" ref={box}>
       <Readout>{hv == null ? <span>Each bar is how many sessions ended in that range.</span> : <><b>{label(hv)}</b> <span>{counts[hv]} sessions · {capFirst(nf((counts[hv] / total) * 100, 1))}%</span></>}</Readout>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Distribution of daily price moves" onMouseLeave={() => setHv(null)}>
-        {[0, 0.5, 1].map((k) => <g key={k}><line x1={pl} x2={W - pr} y1={Y(max * k)} y2={Y(max * k)} stroke={GRID} /><text x={pl - 6} y={Y(max * k) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{Math.round(max * k)}</text></g>)}
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Distribution of daily price moves" style={W < FULL ? { minWidth: 0 } : undefined} onMouseLeave={() => setHv(null)}>
+        {yt.map((k) => <g key={k}><line x1={pl} x2={W - pr} y1={Y(k)} y2={Y(k)} stroke={GRID} /><text x={pl - 6} y={Y(k) + 3.5} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{k}</text></g>)}
         {counts.map((x, i) => { const mid = from + (i + 0.5) * binWidth; return <rect key={i} x={X(i) + 0.5} y={Y(x)} width={Math.max(1, bw - 1)} height={H - pb - Y(x)} fill={mid < 0 ? "var(--loss)" : "var(--gain)"} opacity={hv == null || hv === i ? 0.9 : 0.45} onMouseEnter={() => setHv(i)} />; })}
         {[-4, -2, 0, 2, 4].map((x) => <g key={x}><line x1={pl + ((x - from) / binWidth) * bw} x2={pl + ((x - from) / binWidth) * bw} y1={H - pb} y2={H - pb + 4} stroke={AX} /><text x={pl + ((x - from) / binWidth) * bw} y={H - 8} textAnchor="middle" fontSize="11" fill={AX}>{x > 0 ? "+" : x < 0 ? MINUS : ""}{Math.abs(x)}%</text></g>)}
       </svg>
@@ -89,25 +103,25 @@ export const boxTickY = (y: number, zeroY: number | null): number => (zeroY == n
 /* ---------- box plot per year ---------- */
 export type BoxRow = { year: number; q1: number; median: number; q3: number; low: number; high: number; outliers: number[] };
 export function Box({ years }: { years: BoxRow[] }) {
-  const [hv, setHv] = useState<number | null>(null);
+  const [hv, setHv] = useState<number | null>(null), [box, W] = useChartWidth<HTMLDivElement>(FULL);
   const H = 250, pl = 46, pr = 8, pt = 12, pb = 24, n = years.length;
   if (!n) return null;
   const all = years.flatMap((y) => [y.low, y.high, ...y.outliers]);
-  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
+  const nt = niceTicks(Math.min(...all, 0), Math.max(...all, 0), 5), lo = nt[0], hi = nt[nt.length - 1];   // round steps (+10%, 0%, −10%): the axis read +13%, 0%, −1%, −14%
   const step = (W - pl - pr) / n, X = (i: number) => pl + (i + 0.5) * step, Y = (x: number) => pt + (1 - (x - lo) / (hi - lo)) * (H - pt - pb), bw = Math.min(46, step * 0.5);
-  const ticks = [lo, (lo + hi) / 2, 0, hi].filter((x, i, a) => a.indexOf(x) === i);
+  const ticks = nt;
   const y = hv == null ? null : years[hv];
   return (
-    <div className="mb">
+    <div className="mb" ref={box}>
       <Readout>{y ? <><b>{y.year}</b> <span>middle half {sgn(y.q1, 2)}% to {sgn(y.q3, 2)}%</span> <span>median {sgn(y.median, 2)}%</span> <span>range {sgn(y.low, 1)}% to {sgn(y.high, 1)}%</span></> : <span>Box: the middle half of the year's daily moves. Line: median. Dots: unusual days.</span>}</Readout>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Daily moves by year" onMouseLeave={() => setHv(null)}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Daily moves by year" style={W < FULL ? { minWidth: 0 } : undefined} onMouseLeave={() => setHv(null)}>
         {ticks.map((x) => <g key={x}><line x1={pl} x2={W - pr} y1={Y(x)} y2={Y(x)} stroke={x === 0 ? "var(--border-strong)" : GRID} strokeDasharray={x === 0 ? "" : "3 5"} /><text x={pl - 6} y={boxTickY(Y(x), x === 0 ? null : Y(0))} textAnchor="end" fontSize="11" fill={AX} fontFamily="var(--mono)">{sgn(x, 0)}%</text></g>)}
         {years.map((b, i) => <g key={b.year} opacity={hv == null || hv === i ? 1 : 0.5} onMouseEnter={() => setHv(i)}>
           <line x1={X(i)} x2={X(i)} y1={Y(b.high)} y2={Y(b.low)} stroke="var(--faint)" />
           <rect x={X(i) - bw / 2} y={Y(b.q3)} width={bw} height={Math.max(2, Y(b.q1) - Y(b.q3))} rx="3" fill="color-mix(in srgb, var(--k1) 18%, var(--s1))" stroke="var(--k1)" />
           <line x1={X(i) - bw / 2} x2={X(i) + bw / 2} y1={Y(b.median)} y2={Y(b.median)} stroke="var(--k1)" strokeWidth="2.2" />
           {b.outliers.map((o, k) => <circle key={k} cx={X(i)} cy={Y(o)} r="2.6" fill={o < 0 ? "var(--loss)" : "var(--gain)"} opacity=".8" />)}
-          <text x={X(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={AX}>{b.year}</text>
+          <text x={X(i)} y={H - 6} textAnchor="middle" fontSize="11" fill={AX}>{step < 40 ? `'${String(b.year).slice(2)}` : b.year}</text>
           <rect x={X(i) - step / 2} y={pt} width={step} height={H - pt} fill="transparent" /></g>)}
       </svg>
     </div>
@@ -132,6 +146,12 @@ export const bridgeMeaning = (name: string, neg: boolean): string =>
   : /invest/i.test(name) ? (neg ? "Net spent on investments" : "Net received from investments")
   : /financ/i.test(name) ? (neg ? "Net paid to lenders and shareholders" : "Net raised from lenders and shareholders")
   : /change/i.test(name) ? (neg ? "Cash used in the year" : "Cash added in the year") : "";
+/** A meaning in one line, or in two of about the same length. */
+const meaningLines = (t: string, room: number): string[] => {
+  if (labelPx(t) <= room) return [t];
+  const w = t.split(" "); let k = 1; while (k < w.length - 1 && w.slice(0, k + 1).join(" ").length <= t.length * 0.56) k += 1;
+  return [w.slice(0, k).join(" "), w.slice(k).join(" ")];
+};
 /** `bridge` (task #725, change 26, the cash bridge in 05): wider bars with dashed links between them, every amount with ₹ and Cr and its sign
  *  ("+₹1.92 L Cr", "−₹51,549 Cr"; `fmt` gives the number), and a short line on what each bar means where the slot is wide enough. */
 export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit, bridge = false }: { steps: Step[]; fmt: (x: number) => string; height?: number; w?: number; fit?: boolean; bridge?: boolean }) {
@@ -146,7 +166,7 @@ export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit, bridge 
   }, [fit]);
   const W = fit && cw && cw / steps.length >= 64 ? cw : W0;
   const svg = useRef<SVGSVGElement>(null), k = usePxPerUnit(svg, W), kk = Math.min(1, k);   // the type stays 11 px when the chart is drawn smaller (a phone)
-  const H = height, pl = 12, pr = 12, pt = 24, n = steps.length, wideStep = (W - pl - pr) / n, pb = (bridge && wideStep >= 150 ? 58 : 44) / kk;
+  const H = height, pl = 12, pr = 12, pt = 24, n = steps.length, wideStep = (W - pl - pr) / n, pb = (bridge && wideStep >= 150 ? (wideStep >= 236 ? 58 : 71) : 44) / kk;   // 25 Dec 2026: below 236 px a slot the meaning takes two lines (three of them ran into each other at 768 px)
   const bars = useMemo(() => { let run = 0; return steps.map((s) => { if (s.total) { run = s.value; return { from: 0, to: s.value, end: s.value }; } const from = run; run += s.value; return { from, to: run, end: run }; }); }, [steps]);
   const all = bars.flatMap((b) => [b.from, b.to, 0]);
   const lo = Math.min(...all), hi = Math.max(...all), span = hi - lo || 1;
@@ -163,8 +183,8 @@ export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit, bridge 
             <rect x={X(i) - bw / 2} y={top} width={bw} height={Math.max(2, bot - top)} rx={bridge ? 4 : 3} fill={col} />
             <text x={X(i)} y={top - 6} textAnchor="middle" fontSize={wide ? 12 : 11} fontWeight={bridge ? 700 : 600} fill="var(--text)" fontFamily="var(--mono)">{amount(s.value, s.total)}</text>
             {wide
-              ? <><text x={X(i)} y={H - 38} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--muted)">{s.label}</text>
-                <text className="wf-mean" x={X(i)} y={H - 23} textAnchor="middle" fontSize="11" fill={AX}>{bridgeMeaning(s.label, s.value < 0)}</text></>
+              ? <><text x={X(i)} y={H - pb + 20} textAnchor="middle" fontSize="12" fontWeight="600" fill="var(--muted)">{s.label}</text>
+                {meaningLines(bridgeMeaning(s.label, s.value < 0), step - 14).map((ln, j) => <text key={j} className="wf-mean" x={X(i)} y={H - pb + 35 + j * 13} textAnchor="middle" fontSize="11" fill={AX}>{ln}</text>)}</>
               : labelLines(s.label, step * k - 8).map((ln, j) => <text key={j} x={X(i)} y={H - (24 - j * 13) / kk} textAnchor="middle" fontSize="11" fontWeight={bridge ? 600 : undefined} fill={bridge ? "var(--muted)" : AX}>{ln}</text>)}
             <rect x={X(i) - step / 2} y={pt} width={step} height={H - pt} fill="transparent" /></g>; })}
       </svg>
@@ -173,12 +193,12 @@ export function Waterfall({ steps, fmt, height = 280, w: W0 = 1000, fit, bridge 
 }
 
 /* ---------- heat grid (monthly returns, growth by line) ---------- */
-export function HeatGrid({ cols, rows, fmt, cap, label }: { cols: string[]; rows: { label: string; values: N[] }[]; fmt: (x: number) => string; cap: number; label: string }) {
+export function HeatGrid({ cols, rows, fmt, cap, label }: { cols: string[]; rows: { label: string; values: N[]; /** 25 Dec 2026: a cost line, drawn in grey (a rise is neither good nor bad by itself) */ cost?: boolean; /** a word instead of the percentage, where a loss is involved */ words?: (string | null)[] }[]; fmt: (x: number) => string; cap: number; label: string }) {
   return (
     <div className="hg" data-chart role="table" aria-label={label} style={{ "--cols": cols.length } as CSSProperties}>
       <div className="hg-r hg-h" role="row"><span role="columnheader" />{cols.map((c) => <span key={c} role="columnheader">{c}</span>)}</div>
       {rows.map((r) => <div className="hg-r" role="row" key={r.label}><b role="rowheader">{r.label}</b>{cols.map((c, i) => { const v = r.values[i]; const k = v == null ? 0 : Math.min(1, Math.abs(v) / cap);
-        return <span role="cell" key={c} className={"hc2 " + (v == null ? "na" : v >= 0 ? "pos" : "neg")} style={{ "--k": k } as CSSProperties} title={v == null ? "" : `${r.label} ${c}: ${fmt(v)}`}>{v == null ? "" : fmt(v)}</span>; })}</div>)}
+        return <span role="cell" key={c} className={"hc2 " + (v == null ? "na" : r.cost ? "cost" : v >= 0 ? "pos" : "neg") + (r.words?.[i] ? " wd" : "")} style={{ "--k": k } as CSSProperties} title={v == null ? "" : `${r.label} ${c}: ${r.words?.[i] ?? fmt(v)}`}>{v == null ? "" : r.words?.[i] ?? fmt(v)}</span>; })}</div>)}
     </div>
   );
 }
@@ -303,19 +323,19 @@ export function Timeline({ events, w: W = 1000 }: { events: { date: string; labe
   const ev = [...events].sort((a, b) => a.date.localeCompare(b.date));
   if (ev.length < 1) return null;
   const t0 = new Date(ev[0].date).getTime(), t1 = new Date(ev[ev.length - 1].date).getTime(), span = t1 - t0 || 1;
-  const H = 150, pl = 24, pr = 24, X = (d: string) => pl + ((new Date(d).getTime() - t0) / span) * (W - pl - pr);
+  const H = 96, pl = 24, pr = 24, X = (d: string) => pl + ((new Date(d).getTime() - t0) / span) * (W - pl - pr);
   // developer file 45: the kinds of corporate action are categories, so the palette (green and red mean only up and down); "other" is grey
   const color: Record<string, string> = { dividend: "var(--c1)", bonus: "var(--c2)", split: "var(--c3)", rights: "var(--c4)", other: "var(--cmp)" };
   const years = [...new Set(ev.map((e) => e.date.slice(0, 4)))];
   const cur = hv == null ? null : ev[hv];
   return (
     <div className="mb">
-      <Readout>{cur ? <><b>{day(cur.date)}</b> <span>{cur.label}</span></> : <span>Hover a marker to read the event.</span>}</Readout>
+      <Readout>{cur ? <><b>{day(cur.date)}</b> <span>{cur.label}</span></> : <span>Dots on the line are cash dividends; larger dots above it are bonus issues, splits or rights offers. Point at one to read it.</span>}</Readout>
       <svg ref={svg} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Corporate action timeline" onMouseLeave={() => setHv(null)}>
-        <line x1={pl} x2={W - pr} y1={90} y2={90} stroke="var(--border-strong)" strokeWidth="2" />
-        {years.map((y) => <line key={y} x1={X(`${y}-01-01`)} x2={X(`${y}-01-01`)} y1={84} y2={96} stroke={AX} />)}
-        {yearLabels(years, (y) => Math.max(pl, X(`${y}-01-01`)), k).map(([y, x]) => <text key={y} x={x} y={118} fontSize="11" fill={AX} textAnchor="middle">{y}</text>)}
-        {ev.map((e, i) => <circle key={i} cx={X(e.date)} cy={e.kind === "dividend" ? 90 : 66} r={e.kind === "dividend" ? 5 : 7} fill={color[e.kind] || color.other} stroke="var(--s1)" strokeWidth="2" opacity={hv == null || hv === i ? 1 : 0.5} onMouseEnter={() => setHv(i)} />)}
+        <line x1={pl} x2={W - pr} y1={48} y2={48} stroke="var(--border-strong)" strokeWidth="2" />
+        {years.map((y) => <line key={y} x1={X(`${y}-01-01`)} x2={X(`${y}-01-01`)} y1={42} y2={54} stroke={AX} />)}
+        {yearLabels(years, (y) => Math.max(pl, X(`${y}-01-01`)), k).map(([y, x]) => <text key={y} x={x} y={76} fontSize="11" fill={AX} textAnchor="middle">{y}</text>)}
+        {ev.map((e, i) => <circle key={i} cx={X(e.date)} cy={e.kind === "dividend" ? 48 : 24} r={e.kind === "dividend" ? 5 : 7} fill={color[e.kind] || color.other} stroke="var(--s1)" strokeWidth="2" opacity={hv == null || hv === i ? 1 : 0.5} onMouseEnter={() => setHv(i)} />)}
       </svg>
       <div className="clg">{[["dividend", "Dividend"], ["bonus", "Bonus"], ["split", "Split"], ["rights", "Rights"]].filter(([k]) => ev.some((e) => e.kind === k)).map(([k, l]) => <span key={k}><i style={{ background: color[k] }} />{l}</span>)}</div>
     </div>

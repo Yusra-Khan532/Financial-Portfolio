@@ -3,9 +3,11 @@
 // a source that failed shows "Could not load. Try again." in its own cells only. Describes, never advises.
 import { Fragment, useState, type ReactNode } from "react";
 import { Link } from "react-router";
+import { AddAlertButton, useAlertsV2 } from "../alerts2/AddAlert";   // task #958
 import { AlertButton } from "../components/AlertComposer";
 import { Tip } from "../components/sectors/pack/Common";
 import { Logo } from "../components/search/parts";
+import { displayName } from "../lib/displayName";
 import { titleOf } from "../lib/companyLabel";
 import { plansFromText } from "../lib/planNames";
 import type { WatchData } from "../lib/watchlistData";
@@ -85,10 +87,10 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
       return <td className="c-co fp-l"><div className="wp-co">
         <label className="wl-cb"><input type="checkbox" data-cmp={s.s} aria-label={`Select ${s.s} to compare`} checked={p.cmp.has(s.s)} onChange={(e) => p.onCmp(s.s, e.target.checked)} /></label>
         <span className="wl-mono"><Logo src={lg?.logo} name={s.name} kind="stock" size={28} /></span>
-        <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b>{titleOf({ symbol: s.s, name: s.name })}</b></Link>
+        <div className="wl-cn"><span className="wl-sym"><Link to={`/stocks/${encodeURIComponent(s.s)}`}><b><CoText s={s} main /></b></Link>
           {s.scr.length > 0 && <button type="button" className="wl-scb" data-scr={s.s} title={`In ${s.scr.length} Advanced screener screens: ${s.scr.map((x) => x.name).join(", ")}`} aria-label={`${s.s} is in ${s.scr.length} Advanced screener screen${s.scr.length === 1 ? "" : "s"}`} onClick={() => p.onScreens(s.s)}>{s.scr.length} screen{s.scr.length === 1 ? "" : "s"}</button>}
           {s.note && <button type="button" className="wl-ntb" data-note={s.s} title={s.note} aria-label={`Your note on ${s.s}: ${s.note}`} onClick={() => p.onNote(s.s)}>{noteI}</button>}
-        </span><small title={s.name}>{s.name}</small></div></div></td>;
+        </span><small title={s.name}><CoText s={s} /></small></div></div></td>;
     }
     case "px": return <td className="c-px r wp-px" {...L}>{eq ? <Retry fn={eq} /> : s.px == null ? <><b title="No quote yet for this company.">—</b><span>—</span></> : <><b>{rs(s.px)}</b>{s.chgp == null ? <span title="No change for the day yet.">—</span> : <span className={tone(s.chgp)}>{pc(s.chgp)}</span>}</>}</td>;
     case "since": { const v = since(s); return <td className="r" {...L}><div>{v == null ? <b className="wl-b" title={s.addedPrice ? "No quote yet for this company." : "The price on the day you added it is being filled in from the stored closes."}>—</b> : <b className={"wl-b " + tone(v)}>{pc(v)}</b>}<span className="wl-s">{s.added ? `from ${dMon(istDay(s.added))}` : ""}</span></div></td>; }
@@ -109,7 +111,7 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "gp": return <td {...L}><Part v={s.gp} why={prismWhy} /></td>;
     case "val": return <td data-l="Val. (strong = cheaper)"><Part v={s.val} why={prismWhy} /></td>;
     case "qual": return <td {...L}><Part v={s.qual} why={prismWhy} /></td>;
-    case "risk": return <td data-l="Risk (strong = safer)"><Part v={s.risk} why={prismWhy} /></td>;
+    case "risk": return <td data-l="Safety index (strong = safer)"><Part v={s.risk} why={prismWhy} /></td>;
     case "st": return <td className="wl-dv" {...L}><Tech sc={s.stS} w={s.stW} why={prismWhy} /></td>;
     case "lt": return <td {...L}><Tech sc={s.ltS} w={s.ltW} why={prismWhy} /></td>;
     case "peer": return <td className="wl-dv wl-pr" {...L}>{el ? <Retry fn={el} /> : s.peer ? <div><b title={s.pending && s.rawLabel ? pendingNote(s.rawLabel) : undefined}>{LABEL_WORD[s.peer]}{s.pending && s.rawLabel && s.rawLabel !== s.peer ? "*" : ""}</b><small>{s.peerRank} of {s.peerOf} peers</small></div>
@@ -132,10 +134,22 @@ function Cell({ s, c, p }: { s: WStock; c: Col; p: TableProps }) {
     case "vsix": return <td className="r wl-dv c-stk" {...L} title={s.vixName ? `Against ${s.vixName}` : undefined}>{el ? <Retry fn={el} /> : s.vix52 == null ? <Dash why="Not compared with its sector index yet." /> : <div><b className={"wl-b " + tone(s.vix52, 1)}>{pts(s.vix52)}</b><span className="wl-s">3 months {s.vix13 == null ? "—" : <span className={tone(s.vix13, 1)}>{sgn1(s.vix13)}</span>}</span></div>}</td>;
     case "ac": { const o = p.open.has(s.s), name = p.lists.find((l) => l.id === p.listId)?.name ?? "this list";
       // task #542 (item 71): Remove on the row, between the bell and Details (the same onRemove as Details' Remove link; the page offers Undo)
-      return <td className="wl-ac" data-l=""><AlertButton symbol={s.s} className="wp-ib" />
+      return <td className="wl-ac" data-l=""><RowAlert symbol={s.s} name={s.name} />
         <button type="button" className="fp-wl-rm" data-rm={s.s} aria-label={`Remove ${s.s} from ${name}`} title="Remove from this list" onClick={() => p.onRemove(s.s)}><Icon name="trash" /></button><button className="wl-xb" type="button" data-x={s.s} aria-expanded={o} aria-controls={`wlx-${s.s}`} aria-label={`Details for ${s.s}`} onClick={() => p.onToggle(s.s)}>{chev}<span className="wl-xl">Details</span></button></td>; }
     default: return <td />;
   }
+}
+
+/** The bell of a row: the new Add alert form while that feature is open to the member, else today's composer. */
+function RowAlert({ symbol, name }: { symbol: string; name: string }) {
+  return useAlertsV2() ? <AddAlertButton kind="stock" code={symbol} name={name} className="wp-ib" small /> : <AlertButton symbol={symbol} className="wp-ib" />;
+}
+
+/** Task #660 (P13): on a phone the company's name comes first and its code under it; a computer keeps the code first, in its narrow column. */
+function CoText({ s, main = false }: { s: WStock; main?: boolean }) {
+  const phone = useMedia("(max-width: 760px)");
+  if (!s.name) return <>{main ? s.s : null}</>;
+  return <>{!phone ? (main ? titleOf({ symbol: s.s, name: s.name }) : s.name) : main ? displayName(s.name) : s.s}</>;
 }
 
 function Spark({ h, of }: { h: number[]; of: number }) {
@@ -183,7 +197,7 @@ function Details({ s, p, span }: { s: WStock; p: TableProps; span: number }) {
         <li key={f.d + f.t}><span className="wl-fd">{dMon(f.d)}</span>{f.l ? <a href={f.l} rel="noopener noreferrer" target="_blank">{f.t}<ExtMark /></a> : <span>{f.t}</span>}</li>)}</ul> : <p className="wl-none2">No filings stored yet.</p>}
         {!ee && <p className="wl-foot2">Last results: {s.resD ? `${dMon(s.resD)}${s.resQ ? ` (${s.resQ})` : ""}` : "none among its latest filings"}</p>}</section>
       <section className="wl-xc d-peers"><h3>Prism and peers</h3>{d.err.lead(s.s) ? <Retry fn={d.err.lead(s.s)!} /> : <dl className="wl-kv">
-        {kv("FinLit Prism", s.prism != null ? <PrismBox s={s} why={NO_SCORE} /> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
+        {kv("Prism Fundamental", s.prism != null ? <PrismBox s={s} why={NO_SCORE} /> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
         {kv("Technical view", s.stS != null || s.ltS != null ? <><span className="wl-tv"><Tech sc={s.stS} w={s.stW} why={NO_SCORE} /><small className="wl-mut">short</small></span><span className="wl-tv"><Tech sc={s.ltS} w={s.ltW} why={NO_SCORE} /><small className="wl-mut">long</small></span></> : <span className="wl-mut">{d.prismLocked ? PRISM_GOLD : NO_SCORE}</span>)}
         {kv("Vs its peers", s.peer ? <><span className={"wp-chip " + LABEL_TONE[s.peer]}>{LABEL_WORD[s.peer]}</span> {s.peerRank} of {s.peerOf} {s.peerGroup}</> : s.noLabelYet ? NO_LABEL_DETAIL : s.peerWhy ?? "Not in the last weekly check.")}
         {s.peer && kv("Label since", s.labelSince ? `${LABEL_WORD[s.peer]} since ${dMon(s.labelSince)}` : "—")}

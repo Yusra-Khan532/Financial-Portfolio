@@ -14,7 +14,7 @@ import { capFirst } from "../lib/dots";
 const plural = (n: number, one: string, many = one + "s") => `${n.toLocaleString("en-IN")} ${n === 1 ? one : many}`;
 const shortName = (name: string) => name.replace(/\s+(Ltd|Limited)\.?$/i, "");
 
-/** The three discussions members valued most (upvotes, then comments): a quick way into the best ones. */
+/** The three discussions members valued most (upvotes, then comments): a quick way into the best ones. 25 Dec 2026: only when the list above does not already show every discussion. */
 function Trending({ symbol, onOpen }: { symbol: string; onOpen: (id: number) => void }) {
   const { data: me } = useForumMe();
   const q = useQuery<Page<{ threads: Post[] }>>({ queryKey: ["forum", "trending", symbol], enabled: !!me?.signedIn, staleTime: 60_000, retry: false,
@@ -77,7 +77,7 @@ export function CommunitySection({ symbol, name }: { symbol: string; name: strin
               {open == null && n != null && n > 5 && <p className="fo-rep-more"><Link to={`/forum/c/${encodeURIComponent(symbol)}`}>See all {count} in Discussion forums →</Link></p>}
             </div>
             {open == null && <div className="fo-side">
-              {n != null && n > 1 && <Trending symbol={symbol} onOpen={show} />}
+              {n != null && n > 5 && <Trending symbol={symbol} onOpen={show} />}
               <div className="fo-notes">
                 {me?.board && <p className="fo-board fo-board-sm" role="note"><b>{BOARD_NAME[me.board]} board</b>{count ? ` · ${capFirst(count)}` : ""} · Seen by {BOARD_NAME[me.board]} members only</p>}
                 <Disclaimer compact />

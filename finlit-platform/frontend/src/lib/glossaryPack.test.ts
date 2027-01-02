@@ -10,7 +10,7 @@ const T = (name: string) => TERMS.find((t) => t.term === name)!;
 describe("the pack's figures", () => {
   it("task #381: 1,287 terms, 20 topics, 846 new and 55 updated (the team's 1,000-term glossary added 812 and updated 20; task #843 added 12 the question bank asks for; FinLit AI added 2 and 20, 22 Dec 2026, and Target price, 23 Dec 2026; 11 for beginners' pairs, 26 Dec 2026), 35 FinLit words", () => {
     expect(C).toEqual({ terms: 1287, topics: 20, added: 846, updated: 55, finlit: 35 });
-    expect(tiles(C)).toEqual([{ k: "Terms", v: 1287, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one on the left" }, { k: "New this update", v: 846, s: "including the team's 1,000-term glossary" }, { k: "Rewritten this update", v: 55, s: "renamed or rewritten" }]);
+    expect(tiles(C)).toEqual([{ k: "Terms", v: 1287, s: "from A to Z" }, { k: "Topics", v: 20, s: "pick one from the list" }, { k: "Added or changed", v: 901, s: "in this update" }, { k: "FinLit words", v: 35, s: "behind the scores and labels" }]);
     expect(tabs(C).map((t) => [t.title, t.sub])).toEqual([["Browse A to Z", "All 1,287 terms, by letter or topic"], ["FinLit words", "35 terms behind the scores and labels"], ["New and updated", "901 terms added or changed"]]);
     expect(DESC(1287)).toBe("1,287 investing terms in plain words: what each means, why it matters, how to use it, and its formula.");   // one line (founder, 22 Nov 2026)
     expect(SEARCH_HINT(1275)).toBe('Search 1,275 terms, for example "P/E", "Below trend" or "Company size"');
@@ -38,9 +38,9 @@ describe("board 03: the change list is applied", () => {
     const size = T("Company size (Large, Mid, Small, Micro)"), prism = T("FinLit Prism"), lead = T("Leader label (Leader, In line, Laggard)");
     expect(size.meaning).toBe("FinLit sorts every listed company into four sizes by its market value: Large above ₹75,000 crore, Mid from ₹25,000 crore to ₹75,000 crore, Small from ₹10,000 crore to ₹25,000 crore, and Micro below ₹10,000 crore.");
     expect(size.finlit).toBe("The same four sizes are used on every FinLit page: the screener, Markets pages, portfolios, watchlists and company reports. Until 20 Nov 2026 there were three; what was Small then (below ₹10,000 crore) is now Micro. FinLit does not use mega or nano labels.");
-    expect(prism.meaning).toBe("FinLit's advanced financial-health rating of a listed company, part of the Gold plan. It scores four parts from the company's filings and prices (Growth & Profitability, Valuation, Quality and Risk) and combines them into a score out of 100 with a label: Strong, Healthy, Average, Weak or Poor.");
+    expect(prism.meaning).toBe("FinLit's own reading of a listed company, part of the Gold plan, in three scores. Prism Fundamental, out of 100, brings together four pillars from the company's filings and prices (Growth & Profitability, Valuation, Quality and Safety index) with a label: Strong, Healthy, Average, Weak or Poor. The two technical scores, short term and long term, read the price trend and are kept separate.");
     expect(prism.formula).toBe("");
-    expect(prism.finlit).toBe("Each part is weighed by industry group, with rules for losses and weak businesses; the weights stay inside the model. Every Prism report can be saved as a PDF.");
+    expect(prism.finlit).toBe("How the pillars are worked out and combined is FinLit's own work and is not published.");
     expect(lead.how).toBe("The label describes the past, not what comes next. Leaders can fall as hard as everyone else in a market-wide sell-off.");
     expect(lead.finlit).toBe("FinLit compares the share's return with its closest peers and with their sector index. \"Gaining\" or \"weakening\" shows the recent direction. Labels refresh weekly after Friday's close.");
   });

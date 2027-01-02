@@ -2,6 +2,7 @@
 // matching happen on the server (backend/finlit/screener/ql.py, qeval.py); this page helps a person write the query without mistakes:
 // autocomplete, live checking with one-click fixes, an "Add a condition" helper, examples and a list of every ratio.
 // Founder, 25 Nov 2026: My baskets is part of this page (a drop-down between the rules and the examples); /baskets opens it here.
+import { unlockPaid, unlockText } from "../components/PlanLock";
 import { viewAsHeader } from "../lib/adminView";
 import { titleOf, subOf, codeNote } from "../lib/companyLabel";
 import { PageHeader } from "../components/PageHeader";
@@ -113,13 +114,13 @@ export function ConditionHelper({ ratios, hasText, onAdd, onClose }: { ratios: R
 }
 
 const GUIDE = "finlit-qb-guide";
-const guideShown = () => { try { return localStorage.getItem(GUIDE) !== "hidden"; } catch { return true; } };   // first visit: shown; after that, the last choice
+const guideShown = () => { try { return localStorage.getItem(GUIDE) === "shown"; } catch { return false; } };   // task #660 (P12): closed until someone opens it, then the last choice
 const GUIDE_EXAMPLE = "Market cap > 500 Cr AND P/E < 15 AND ROCE > 22%";
 const STEPS: [string, string, string][] = [
   ["spark", "Start with an example", "Start with an example or type a financial ratio."],
   ["list", "Add conditions", "Add conditions such as Market Cap > 500 Cr, P/E < 15 or ROCE > 22%."],
   ["layers", "Combine them", "Combine conditions using AND / OR."],
-  ["play", "Run the query", "Click Run this query to see matching companies."],
+  ["play", "Run the query", "Press Run this query to see matching companies."],
   ["star", "Save it", "Save your query as a basket to revisit it later."],
 ];
 
@@ -171,7 +172,7 @@ function RatioDrawer({ ratios, open, onClose, seed, onAdd, onInsert, ask }: { ra
               {r.definition && <p>{r.definition}</p>}
               <small className="qb-names">You can also write: {r.names.slice(1, 6).join(", ") || r.label}</small>
               <div className="qb-allx"><code>{r.example}</code>
-                {r.locked ? <button className="btn" onClick={() => ask(r.tier, `${r.label} is part of the ${TIER[r.tier].n} plan.`)}>Unlock with {TIER[r.tier].n}</button>
+                {r.locked ? <button className="btn" onClick={() => ask(r.tier, `${r.label} is part of the ${TIER[r.tier].n} plan.`)}>{unlockText(r.tier)}</button>
                   : <><button className="btn" onClick={() => { onAdd(r); onClose(); }}>Add this example</button><button className="btn" onClick={() => { onInsert(r); onClose(); }}>Insert the name</button></>}</div>
             </li>))}
           {!list.length && <li className="faint qb-none">No ratio matches “{q}”. We only offer ratios we can calculate, so a name that is not here cannot be used.</li>}
@@ -564,7 +565,7 @@ export function QueryBuilder() {
             <ResultsTable res={res} byKey={byKey} running={running} onSort={onSort} onOpen={openCompany} />
             {res.capped ? (
               <div className="pl-cap"><Icon name="lock" /><span><b>Showing the first {res.limit} of {nf(total, 0)} matches.</b> Every paid plan shows every match and lets you download them.</span>
-                <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")}>Unlock with a paid plan</button></div>
+                <button className="btn primary" onClick={() => ask(PLAN_FOR_SCREENER, "See every match on a paid plan.")}>{unlockPaid()}</button></div>
             ) : total > PAGE && (
               <div className="pm-pager"><span>{page * PAGE + 1}–{Math.min(total, page * PAGE + PAGE)} of {nf(total, 0)}</span>
                 <button className="btn" disabled={page === 0 || running} onClick={() => run((page - 1) * PAGE)}>Previous</button><button className="btn" disabled={(page + 1) * PAGE >= total || running} onClick={() => run((page + 1) * PAGE)}>Next</button></div>)}

@@ -8,8 +8,9 @@
 // the site header while the page scrolls. Under 768 px the bar is a "Filters (n)" button that opens a bottom sheet; the quick screens stay a row that
 // scrolls sideways. The page keeps its filters in its address (each page's own query), so a screen can be shared or bookmarked.
 // Describes and filters; never advice.
-import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { ListBar, SheetTabs, type SheetTab } from "../listpage/ListPage";
 import "../../styles/filterbar656.css";
 
 export type FbPill = { key: string; label: string; onRemove: () => void };
@@ -34,7 +35,7 @@ const KEY = (id: string) => `finlit-fbar-${id}`;
 function readHidden(id: string): boolean { try { return localStorage.getItem(KEY(id)) === "hidden"; } catch { return false; } }
 function writeHidden(id: string, h: boolean) { try { localStorage.setItem(KEY(id), h ? "hidden" : "open"); } catch { /* a private window: not remembered */ } }
 
-export function FilterBar({ id, label = "Filters", quick, search, row, more, moreOn = 0, pills, count, onReset, canReset, noun = "filters" }: {
+export function FilterBar({ id, label = "Filters", quick, search, row, more, moreOn = 0, pills, count, onReset, canReset, noun = "filters", list, nOn }: {
   /** the page, for the remembered Hide choice (finlit-fbar-<id>) */ id: string; label?: string;
   /** the quick screen chips row */ quick?: ReactNode;
   /** the wide search box */ search?: ReactNode;
@@ -42,12 +43,15 @@ export function FilterBar({ id, label = "Filters", quick, search, row, more, mor
   /** the More filters panel's contents (a grid) */ more?: ReactNode; /** how many of the More filters are set */ moreOn?: number;
   pills: FbPill[]; /** the live match count, e.g. "142 schemes match" */ count?: ReactNode;
   onReset: () => void; canReset: boolean; noun?: string;
+  /** task #660 (F1): on a phone this list's Sort and Columns are tabs of the same sheet, opened from the one bar that stays on screen; `show` is the
+   *  words of the sheet's button ("Show 373 ETFs") */ list?: { sort: ReactNode; columns?: ReactNode; show: string }; /** how many filters are on, where the page shows no pills for them */ nOn?: number;
 }) {
   const phone = usePhone();
   const [hidden, setHiddenRaw] = useState(() => readHidden(id));
   const setHidden = (h: boolean) => { setHiddenRaw(h); writeHidden(id, h); };
   const [moreOpen, setMoreOpen] = useState(moreOn > 0);
-  const [sheet, setSheet] = useState(false);
+  const [sheet, setSheet] = useState(false), [tab, setTab] = useState<SheetTab>("filters");
+  const closeSheet = useCallback(() => setSheet(false), []);
   const uid = useId().replace(/:/g, ""), moreId = `fb-more-${uid}`, sheetId = `fb-sheet-${uid}`;
   const n = pills.length;
   const applied = (n > 0 || count) && (
@@ -58,6 +62,26 @@ export function FilterBar({ id, label = "Filters", quick, search, row, more, mor
       {count && <p className="fb-count" role="status" aria-live="polite">{count}</p>}
     </div>);
   const reset = <button type="button" className="btn sm fb-reset" disabled={!canReset} title={canReset ? `Clear every ${noun.replace(/s$/, "")} and the search` : `No ${noun.replace(/s$/, "")} is set`} onClick={onReset}>Reset</button>;
+
+  if (phone && list) {
+    const tabs: SheetTab[] = list.columns ? ["filters", "sort", "columns"] : ["filters", "sort"];
+    return (
+      <>
+        <ListBar tabs={tabs} on={nOn ?? n} open={sheet ? tab : null} controls={sheetId} onOpen={(t) => { setTab(t); setSheet(true); }} />
+        {n > 0 && <section className="fbar fb-only" aria-label={label}><ul className="fb-pills" aria-label={`${label} in use`}>
+          {pills.map((p) => <li key={p.key}><button type="button" className="fb-pill" onClick={p.onRemove} aria-label={`Remove ${p.label}`}>{p.label}<span aria-hidden="true">✕</span></button></li>)}
+        </ul></section>}
+        {sheet && <Sheet id={sheetId} label="Filters, sort and columns" onClose={closeSheet} reset={tab === "filters" ? reset : null} done={list.show}
+          head={<SheetTabs tabs={tabs} tab={tab} onTab={setTab} onClose={closeSheet} />}>
+          {tab === "sort" ? list.sort : tab === "columns" ? list.columns : <>
+            {search && <div className="fb-search">{search}</div>}
+            {quick && <div className="fb-quick">{quick}</div>}
+            {row && <div className="fb-srow">{row}</div>}
+            {more && <div className="fb-smore"><h3 className="fb-sh">More filters</h3>{more}</div>}
+          </>}
+        </Sheet>}
+      </>);
+  }
 
   if (phone) return (
     <section className="fbar fb-phone" aria-label={label} id={`fbar-${id}`}>
@@ -106,7 +130,8 @@ function FunnelIcon() {
 }
 
 /** The phone's bottom sheet: every filter in one scrolling sheet, Reset and Done at its foot. Escape or the scrim closes it. */
-export function Sheet({ id, label, onClose, reset, count, children }: { id: string; label: string; onClose: () => void; reset: ReactNode; count?: ReactNode; children: ReactNode }) {
+export function Sheet({ id, label, onClose, reset, count, children, head, done = "Done" }: { id: string; label: string; onClose: () => void; reset: ReactNode; count?: ReactNode; children: ReactNode;
+  /** in place of the title line: the tabs of a list's sheet */ head?: ReactNode; done?: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -120,9 +145,9 @@ export function Sheet({ id, label, onClose, reset, count, children }: { id: stri
     <InSheet.Provider value={true}>
       <div className="fb-scrim" aria-hidden="true" onClick={onClose} />
       <div ref={box} className="fb-sheet" id={id} role="dialog" aria-modal="true" aria-label={label}>
-        <div className="fb-shead"><b>{label}</b><button type="button" className="fb-x" aria-label={`Close ${label.toLowerCase()}`} onClick={onClose}>×</button></div>
+        {head ?? <div className="fb-shead"><b>{label}</b><button type="button" className="fb-x" aria-label={`Close ${label.toLowerCase()}`} onClick={onClose}>×</button></div>}
         <div className="fb-sbody">{children}</div>
-        <div className="fb-sfoot">{reset}{count && <span className="fb-count">{count}</span>}<button type="button" className="btn primary sm fb-done" onClick={onClose}>Done</button></div>
+        <div className="fb-sfoot">{reset}{count && <span className="fb-count">{count}</span>}<button type="button" className="btn primary sm fb-done" onClick={onClose}>{done}</button></div>
       </div>
     </InSheet.Provider>, document.body);
 }

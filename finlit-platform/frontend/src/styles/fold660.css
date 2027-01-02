@@ -1,0 +1,17 @@
+/* Task #660 (F3): long pages on a phone (components/listpage/Fold.tsx). Every rule that hides something is inside the phone's width. */
+.fold660-more, .fsec660-h { display: none; }
+.fsec660, .fsec660-b { display: contents; }
+@media (max-width: 720px) {
+  .fold660 > :nth-child(n + 9) { display: none; }
+  .fold660-more { display: block; width: 100%; min-height: 44px; margin: 8px 0 0; font: 600 var(--fs-14)/1.2 var(--sans); color: var(--text); background: transparent; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); cursor: pointer; }
+  .fsec660 { display: block; }
+  .fsec660-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 10px 14px; text-align: left; font-family: var(--sans); color: var(--text); background: var(--s1); border: 1px solid var(--border); border-radius: var(--r-card); cursor: pointer; }
+  .fsec660-h b { display: block; font-size: var(--fs-16); line-height: 1.35; }
+  .fsec660-h small { display: block; font-size: var(--fs-14); line-height: 1.4; color: var(--muted); }
+  .fsec660-h::after, .spl-fo::after { content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 4px 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .fsec660.is-open > .fsec660-h::after, .spl-fo[aria-expanded="true"]::after { margin-bottom: -4px; transform: rotate(-135deg); }
+  .fsec660-b { display: none; }
+  .fsec660.is-open > .fsec660-b { display: grid; gap: 12px; margin-top: 12px; min-width: 0; }
+  .fsec660.is-open > .fsec660-b > * { min-width: 0; }
+}
+@media print { .fold660 > :nth-child(n) { display: revert; } .fsec660-b { display: block; } .fold660-more, .fsec660-h { display: none; } }

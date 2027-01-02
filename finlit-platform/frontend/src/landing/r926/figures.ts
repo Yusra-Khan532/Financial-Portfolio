@@ -1,5 +1,6 @@
 // Task #926: the figures the redesigned page states about FinLit, each from one place, with where it comes from. The approved design carried sample
 // figures that were out of date (45 tools, 8,500+ funds scored, 60,000+ documents, 44 functions); the page shows these instead.
+import { COMPANIES_FLOOR, COMPANIES_TEXT } from "../../lib/companyCount";
 import { FIGURE, STATS } from "../../lib/platformTools";
 import { AREA_COUNT, PLANS, TOOL_COUNT, countWord, roundedCount } from "../goliveData";
 
@@ -17,6 +18,9 @@ const num = (n: number) => n.toLocaleString("en-IN");
 const scored = FIGURE["fund-health-score"][0];   // "1,200+", as on the Mutual Fund Score's own card
 
 export const TOKENS: Record<string, string> = {
+  COMPANIES: COMPANIES_TEXT,
+  COMPANIES_T: num(COMPANIES_FLOOR),
+  COMPANIES_N: String(COMPANIES_FLOOR),
   FUNDS: stat("Mutual funds"),
   FUNDS_SCORED: scored,
   FUNDS_SCORED_T: scored.replace("+", ""),

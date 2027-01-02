@@ -15,14 +15,14 @@ import { Icon } from "../lib/icons";
 import { dateIN, nf, MINUS, dateFormat } from "../lib/format";
 import { downloadCsv, usePremium } from "../lib/premium";
 import { LineChart } from "../charts/LineChart";
-import { useIndexHistory, useIndices, type IndexRow, type Stat } from "../lib/indices";
+import { olderDate, useIndexHistory, useIndices, type IndexRow, type Stat } from "../lib/indices";
 import { useLevels, useMembers } from "../lib/markets";
 import { useUniverse } from "../lib/screener";
 import { ChartZoom } from "../components/ChartZoom";
 import { ChartHelp } from "../components/ChartHelp";
 import { RowSkeleton } from "../components/ui";
 import { MkDd, MkSeg, type MkOption } from "../components/MkDd";
-import { nice } from "../lib/marketEvents";
+import { dShort, nice } from "../lib/marketEvents";
 import { subOf, titleOf } from "../lib/companyLabel";
 import { capFirst } from "../lib/dots";
 
@@ -98,7 +98,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
   const size = big ? PAGE_BIG : PAGE, shown = rows.slice(page * size, page * size + size);
   const key = data.key.map((c) => items.find((r) => r.code === c)).filter(Boolean) as IndexRow[];
   const withHist = cnt.low + cnt.usual + cnt.high;
-  const name = (r: IndexRow) => <td data-l="Index"><b>{nice(r.name)}</b><small className="faint mk-u">{r.exchange} · {r.group}</small></td>;
+  const name = (r: IndexRow) => <td data-l="Index"><b>{nice(r.name)}</b><small className="faint mk-u">{r.exchange} · {r.group}{olderDate(data, r) && ` · close of ${dShort(olderDate(data, r))}`}</small></td>;
   const lead = (r: IndexRow) => <>{name(r)}<td className="n" data-l="Close">{r.close == null ? MINUS : nf(r.close)}</td><td className="n" data-l="Today"><Chg v={r.changePct} /></td></>;
   const last = (r: IndexRow) => <td className="mk-nw" data-l="Detail">{r.code !== "INDVIX" ? <button className="alx-link" type="button" onClick={() => open(r.code)}>Open</button> : null}</td>;
   const sortTh = (label: string, k: string, cls = "", tip?: Glossary) => <th scope="col" className={cls}><button className="pm-sort" type="button" onClick={() => setSort((s) => (s === `${k}:asc` ? `${k}:desc` : `${k}:asc`) as SortKey)}>{label}{sort === `${k}:asc` ? " ▲" : sort === `${k}:desc` ? " ▼" : ""}</button>{tip && <Info g={tip} />}</th>;
@@ -111,7 +111,7 @@ export function IndexPrices({ open, big }: { open: (code: string) => void; big: 
         const c = r.changePct;
         return <button key={r.code} type="button" className="pm-tile" onClick={() => r.code !== "INDVIX" && open(r.code)} title={r.code === "INDVIX" ? nice(r.name) : `Open ${nice(r.name)} in detail`}
           style={{ "--tc": c == null ? "var(--faint)" : (r.code === "INDVIX" ? -c : c) >= 0 ? "var(--gain)" : "var(--loss)", "--ti": c == null ? 0 : 6 + Math.min(Math.abs(c), 3) * 7 } as React.CSSProperties}>
-          <small>{nice(r.name)}</small><b>{r.close == null ? MINUS : nf(r.close)}</b><span>{c == null ? MINUS : (c > 0 ? "▲ +" : c < 0 ? "▼ " + MINUS : "") + nf(Math.abs(c)) + "%"}{r.points != null ? ` (${ptsTxt(r.points)})` : ""}</span>
+          <small>{nice(r.name)}{olderDate(data, r) && ` · ${dShort(olderDate(data, r))}`}</small><b>{r.close == null ? MINUS : nf(r.close)}</b><span>{c == null ? MINUS : (c > 0 ? "▲ +" : c < 0 ? "▼ " + MINUS : "") + nf(Math.abs(c)) + "%"}{r.points != null ? ` (${ptsTxt(r.points)})` : ""}</span>
           {r.pe != null && <em>P/E {nf(r.pe, 1)}</em>}</button>;
       })}</div>
       <div className="mk-vsum">

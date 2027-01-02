@@ -13,6 +13,7 @@ vi.mock("../lib/auth", () => ({ useAuth: () => ({ user: null, plan: null, ready:
 import { FeedbackTab, PageFeedbackHost } from "./PageFeedback";
 import { ToolsButton } from "./mobile/MobileApp";
 import { panel } from "../lib/pageFeedback";
+import { HELP } from "../lib/navMenu";
 
 const SRC = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(SRC, p), "utf8");
@@ -108,6 +109,6 @@ describe("task #608: not on the footer", () => {
     expect(layout).toContain("{!bare && <FeedbackTab />}");
     expect(strip(read("styles/ai-top.css"))).not.toContain("foot-help");
     expect(read("components/header/PhoneMenu.tsx")).toMatch(/<HelpActions className="flh-b flh-pm-row"/);
-    expect(read("lib/navMenu.ts")).toMatch(/label: "Raise a Query"[\s\S]*label: "Share feedback"/);
+    expect(HELP.pages.map((p) => p.label)).toEqual(expect.arrayContaining(["Raise a Query", "Share feedback"]));
   });
 });

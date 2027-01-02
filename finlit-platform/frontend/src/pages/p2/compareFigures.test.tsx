@@ -26,7 +26,7 @@ const NEW = ([["sales_fy", "Sales FY", "Cr"], ["sales_fy1", "Sales FY-1", "Cr"],
 const st = vi.hoisted(() => ({ on: true, runs: [] as { query: string }[] }));
 const ratiosData = () => ({ ratios: st.on ? [...TODAY, ...NEW] : TODAY, aliases: st.on ? 1600 : 1526, examples: [], limits: { chars: 2000, export: false, conditions: 30, rows: null }, recentResults: { available: false },
   operators: [], plan: "silver", total: 5813, withReport: 5000, defaultColumns: ["market_cap", "price"], ...(st.on ? { p2Compare: true } : {}) });
-vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: { id: "u1" } }) }));
+vi.mock("../../lib/auth", () => ({ useAuth: () => ({ user: { id: "u1" } }), useAuthMaybe: () => null }));
 vi.mock("../../lib/demo", () => ({ DEMO: false }));
 vi.mock("../../lib/ui", () => ({ useUI: () => ({ toast: vi.fn(), upgrade: vi.fn() }), TIER: { basic: { n: "Free", ic: "sprout" }, silver: { n: "Silver", ic: "medal" }, gold: { n: "Gold", ic: "crown" } } }));
 vi.mock("../../lib/query", async (orig) => ({
@@ -62,7 +62,7 @@ describe("the Compare two figures row", () => {
   it("title, NEW, ⓘ and the line under it; two grouped menus, a comparison, a times box and Add line", () => {
     mount();
     expect(row().querySelector(".p2-cmpt")!.textContent).toBe("Compare two figures");
-    expect(row().querySelector(".p2-new")!.textContent).toBe("New");
+    expect(row().querySelector(".p2-new")).toBeNull();   // task #660 (C10): its 14 days are over
     const i = within(row()).getByRole("button", { name: "About Compare two figures" });   // #660 10-if: a short name; the text opens in the site's popover
     expect(i.className).toBe("info p2-i");
     expect(i.getAttribute("title")).toBeNull();
@@ -177,7 +177,7 @@ describe("in Query builder", () => {
     fireEvent.click(within(drawer).getByRole("button", { name: "New fields" }));
     const items = drawer.querySelectorAll(".qb-all > li");
     expect(items).toHaveLength(11);
-    for (const li of items) expect(li.querySelector('[data-p2="compare-new"] .p2-new')!.textContent).toBe("New");
+    for (const li of items) expect(li.querySelector('[data-p2="compare-new"]')).toBeNull();
     fireEvent.click(within(drawer).getByRole("button", { name: "Close the list of ratios" }));
     fireEvent.click(screen.getByRole("button", { name: /Add condition/ }));
     fireEvent.change(screen.getByRole("combobox", { name: "Category" }), { target: { value: "all" } });
@@ -188,7 +188,7 @@ describe("in Query builder", () => {
   it("Questions about this page gets a Compare two figures group of four", () => {
     page();
     const faq = document.getElementById("faq")!;
-    expect(faq.querySelector('[data-p2="faq-group"] h3')!.textContent).toBe("Compare two figuresNew");
+    expect(faq.querySelector('[data-p2="faq-group"] h3')!.textContent).toBe("Compare two figures");
     const qs = [...faq.querySelectorAll("button.pfq-q")].map((b) => b.textContent);
     expect(qs.slice(-4)).toEqual(COMPARE_FAQ.items.map((x) => x.q));
     const n = qs.length;

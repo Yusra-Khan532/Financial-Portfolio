@@ -232,11 +232,11 @@ describe("Superinvestors", () => {
     expect(order()).toEqual(["Z", "X", "Y"]);
     fireEvent.click(within(moves).getByRole("button", { name: /^Stake then → now/ }));
     expect(order()).toEqual(["Y", "Z", "X"]);
-    for (const n of ["What is Stake then → now?", "What is Value of the change?", "What is FinLit Prism?"]) expect(within(moves).getByRole("button", { name: n })).toBeTruthy();
+    for (const n of ["What is Stake then → now?", "What is Value of the change?", "What is Prism Fundamental?"]) expect(within(moves).getByRole("button", { name: n })).toBeTruthy();
     const agree = screen.getByRole("region", { name: "Stocks they agree on, scrolls sideways" });
     fireEvent.click(within(agree).getByRole("button", { name: /^Combined stake/ }));
     expect([...agree.querySelectorAll("tbody th")].map((t) => t.textContent!.slice(0, 1))).toEqual(["Q", "R", "P"]);
-    for (const n of ["What is Combined stake?", "What is FinLit Prism?", "What is Technical?", "What is Peers?"]) expect(within(agree).getByRole("button", { name: n })).toBeTruthy();
+    for (const n of ["What is Combined stake?", "What is Prism Fundamental?", "What is Technical?", "What is Peers?"]) expect(within(agree).getByRole("button", { name: n })).toBeTruthy();
     expect(SI_TIPS.combined.what).toBe("Total % held by all tracked investors together.");
     expect(SI_TIPS.tabs.what).toBe("Tracked: 26 well-known investors we follow. All named holders: every person or fund named in filings with 1% or more.");
     expect(SI_TIPS.technical.what).toMatch(/^Price trend and momentum, shown separately from the score\. .*not a recommendation\.$/);
@@ -250,14 +250,14 @@ describe("Superinvestors", () => {
     // compact: two pairs a row, the investors' list takes the whole row; the size moved into the title's small line
     expect(screen.getByRole("list", { name: "Stocks they agree on" }).querySelector(".sx-pc dl > div.w dt")!.textContent).toBe("Held by");
     expect([...screen.getByRole("list", { name: "Latest moves" }).querySelectorAll(".sx-pc:first-child dt")].map((x) => x.textContent)).toEqual(["Investor", "Move", "Stake then → now", "Value of the change"]);
-    expect(screen.getByRole("list", { name: "Latest moves" }).querySelector(".sx-pc:first-child .sx-pc-h .sx-pc-p")!.textContent).toMatch(/^FinLit Prism: /);   // the Prism tag sits in the title line
+    expect(screen.getByRole("list", { name: "Latest moves" }).querySelector(".sx-pc:first-child .sx-pc-h .sx-pc-p")!.textContent).toMatch(/^Prism Fundamental: /);   // the Prism tag sits in the title line
     expect(css("styles/superinvestors.css")).toMatch(/\.sx-pc-kv\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
     // Stocks they agree on: short figures, three pairs a row (12-4: the cards were 231 to 282 px tall)
     expect(screen.getByRole("list", { name: "Stocks they agree on" }).classList.contains("sx-pl3")).toBe(true);
     expect(css("styles/superinvestors.css")).toMatch(/\.sx-pl3 \.sx-pc-kv\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
     // 12-i2..i4 on a phone: the columns' i's sit in one line above each card list
     for (const n of ["Stake then → now", "Value of the change", "Combined stake", "Technical", "Peers", "1-year move"]) expect(screen.getByRole("button", { name: `What is ${n}?` })).toBeTruthy();
-    expect(screen.getAllByRole("button", { name: "What is FinLit Prism?" })).toHaveLength(2);
+    expect(screen.getAllByRole("button", { name: "What is Prism Fundamental?" })).toHaveLength(2);
   });
   it("12-ab2 / 12-ph1: Follow is 40 px tall (44 on a phone); the table and card links get a 44 px tap area on a phone", () => {
     const s = css("styles/superinvestors.css");

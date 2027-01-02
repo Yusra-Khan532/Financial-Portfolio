@@ -130,6 +130,6 @@ describe("task #656: the MF Score screener's bar", () => {
     expect(p).toMatch(/<FundTools chip=\{scoreChip\(runDate, dataChip\(filt\.data\)\)\} \/>/);
     for (const gone of ["sx-side", "KpiStrip", "<Toolbar", "ScorePanel", "Apply filters"]) expect(p, gone).not.toContain(gone);
     expect(p).toContain('className="mfu-main card scr-main scr-full"');
-    expect(p).toMatch(/<div className="sx-bulk">\s*\{\/\*[^]*?\*\/\}\s*<SortMenu /);               // "Sort dropdown on the left"
+    expect(p).toMatch(/<div className="sx-bulk">\s*\{\/\*[^]*?\*\/\}\s*\{!phone && <SortMenu /);               // "Sort dropdown on the left"
   });
 });

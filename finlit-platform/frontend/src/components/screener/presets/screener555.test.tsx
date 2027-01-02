@@ -176,7 +176,7 @@ describe("A3-A5: the list's table header", () => {
     await openList();
     const prism = within(table().tHead!.rows[0]).getByRole("button", { name: "About FinLit Prism" });
     fireEvent.click(prism);
-    expect(tips()).toEqual(["FinLit Prism reads a company two ways. Prism Fundamental rates its financial health from its filings, 0 to 100 (Strong, Healthy, Average, Weak, Poor). It is built from the 4 pillars beside it: Growth, Valuation, Quality and Risk; a higher Risk score means lower risk. Short term and Long term show which way the price has been moving."]);
+    expect(tips()).toEqual(["FinLit Prism reads a company two ways. Prism Fundamental rates its financial health from its filings, 0 to 100 (Strong, Healthy, Average, Weak, Poor). It is built from the 4 pillars beside it: Growth, Valuation, Quality and Safety index; a higher Safety index means lower risk. Short term and Long term show which way the price has been moving."]);
     fireEvent.click(within(table().tHead!.rows[0]).getByRole("button", { name: "About Price" }));
     expect(tips()).toEqual(["The last close, and that day's change."]);
     fireEvent.keyDown(document, { key: "Escape" });
@@ -266,7 +266,7 @@ describe("A8: Columns, one column at a time", () => {
     expect(heads()).toContain("Industry"); expect(heads()).not.toContain("Rotation");
     tick("Market cap"); tick("Prism change"); tick("Sector"); tick("Also on"); tick("Rank score"); tick("3-month return");
     expect(within(panel()).getByText("6 added")).toBeTruthy();   // Rank score is the table's own column, not an added one
-    expect(heads().slice(2)).toEqual(["Close (₹)", "Market cap", "Prism Fundamental", "Short term", "Long term", "Prism change",
+    expect(heads().slice(2)).toEqual(["Close (₹)", "Mkt cap (₹ Cr)", "Prism Fundamental", "Short term", "Long term", "Prism change",
       "3 months", "Sector", "Industry", "Since added", "Also on", "Rank score"]);
     expect(groupsOf()).toEqual([["Company", 2], ["Price", 2], ["FinLit Prism", 4], ["Returns", 1], ["Sector reading", 2], ["On this list", 2], ["This screen", 1]]);
     expect(JSON.parse(localStorage.getItem("fl.screenCols.v2")!).byScreen.hr.on).toEqual(["ind", "mcap", "pchg", "sec", "also", "r3"]);
@@ -278,7 +278,7 @@ describe("A8: Columns, one column at a time", () => {
     expect(heads()).not.toContain("Industry");          // another screen keeps its own columns
     cleanup(); resetScreenColsCache();
     await openList("?preset=hr");
-    expect(heads()).toEqual(expect.arrayContaining(["Industry", "Prism change", "Sector", "Also on", "Rank score", "Market cap"]));
+    expect(heads()).toEqual(expect.arrayContaining(["Industry", "Prism change", "Sector", "Also on", "Rank score", "Mkt cap (₹ Cr)"]));
     fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
     fireEvent.click(within(panel()).getByRole("button", { name: "Reset to this screen’s columns" }));
     expect(heads()).not.toContain("Industry");

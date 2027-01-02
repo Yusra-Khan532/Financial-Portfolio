@@ -22,14 +22,14 @@ const LINKS: Record<string, { href: string; text: string }> = {
   "earnings-cash": { href: "#earnings", text: "See earnings and cash quality" },
 };
 
-export function ReadingCell({ reading }: { reading?: Reading }) {
+export function ReadingCell({ reading, plain = false }: { reading?: Reading; /** one or two years of data: only what the latest figure means */ plain?: boolean }) {
   if (!reading) return null;
   const link = reading.link ? LINKS[reading.link] : null;
   return (
     <div className="rr-cell">
-      <span className={`rr-chip rr-${reading.tone}`}>{reading.label}</span>
-      <b className="rr-l1">{reading.l1}</b>
-      <span className="rr-l2">{reading.l2}{link && <> <a href={link.href}>{link.text} ↓</a></>}</span>
+      {!plain && <><span className={`rr-chip rr-${reading.tone}`}>{reading.label}</span>
+      <b className="rr-l1">{reading.l1}</b></>}
+      <span className="rr-l2">{plain ? reading.l2.replace(/^FY\d\d: /, "") : reading.l2}{link && <> <a href={link.href}>{link.text} ↓</a></>}</span>
     </div>);
 }
 
@@ -46,7 +46,7 @@ export function ReadingFilter({ readings, value, onChange }: { readings: Record<
 }
 
 /** Under each ratio on phones (the column itself is hidden below 820px by the CSS). */
-export const ReadingMobileRow = ({ reading, colSpan }: { reading?: Reading; colSpan: number }) =>
-  reading ? <tr className="rr-mobile-row"><td colSpan={colSpan} className="fp-l"><ReadingCell reading={reading} /></td></tr> : null;
+export const ReadingMobileRow = ({ reading, colSpan, plain }: { reading?: Reading; colSpan: number; plain?: boolean }) =>
+  reading ? <tr className="rr-mobile-row"><td colSpan={colSpan} className="fp-l"><ReadingCell reading={reading} plain={plain} /></td></tr> : null;
 
 export { Fragment };

@@ -3,6 +3,7 @@
 // group on six measures, then one box a peer with the same six figures and one line on how it differs from the company. Every figure is FinLit's screener
 // figure (lib/screener METRICS, the Screener's and 14's "In numbers" definitions), the peer list's own figures standing in until it has loaded.
 // Describes; never better, worse or advice.
+import { own } from "./changeWords";
 import { METRICS, fmt, type NumKey, type Row } from "./screener";
 import { ordinal } from "./standsPack";
 
@@ -65,8 +66,8 @@ export function othersRange(cos: PeerCo[], k: PeerKey, symbol: string): string |
   const lo = Math.min(...vals), hi = Math.max(...vals);
   if (lo === hi) return `others ${fmtPeer(k, lo)}`;
   // Task #725 (change 15): one unit in each range: when the top is in lakh crore, the bottom is too ("₹0.18 L Cr to ₹2.07 L Cr", not "₹17,506 Cr to ₹2.07 L Cr")
-  const loText = k === "market_cap" && /L Cr/.test(fmtPeer(k, hi)) && !/L Cr/.test(fmtPeer(k, lo)) ? `₹${(lo / 1e5).toFixed(2)} L Cr` : fmtPeer(k, lo);
-  return `others ${loText} to ${fmtPeer(k, hi)}`;
+  const loText = k === "market_cap" && /L Cr/.test(fmtPeer(k, hi)) && !/L Cr/.test(fmtPeer(k, lo)) && lo >= 1000 ? `₹${(lo / 1e5).toFixed(2)} L Cr` : fmtPeer(k, lo);
+  return `others ${loText.replace(/ /g, "\u00a0")} to ${fmtPeer(k, hi).replace(/ /g, "\u00a0")}`;   // an amount never breaks between its figure and its unit
 }
 
 const SAY: Record<Exclude<PeerKey, "market_cap" | "return_1y">, [string, string]> = {
@@ -77,14 +78,14 @@ const SAY: Record<Exclude<PeerKey, "market_cap" | "return_1y">, [string, string]
 };
 /** A one-year return in words, the peer against the company. */
 function yearWords(p: number, me: number): string {
-  if (p > me) return p >= 0 ? (me >= 0 ? "its share price rose more over the year" : "its share price rose over the year") : "its share price fell less over the year";
-  return p < 0 ? (me < 0 ? "its share price fell more over the year" : "its share price fell over the year") : "its share price rose less over the year";
+  if (p > me) return p >= 0 ? (me >= 0 ? "saw its share price rise more over the year" : "saw its share price rise over the year") : "saw its share price fall less over the year";
+  return p < 0 ? (me < 0 ? "saw its share price fall more over the year" : "saw its share price fall over the year") : "saw its share price rise less over the year";
 }
 /** The size of a peer against the company: "11% of Reliance's market value" / "1.4 times Reliance's market value". */
 export function sizeWords(peerCap: number | null, meCap: number | null, meName: string): string | null {
   if (peerCap == null || meCap == null || meCap <= 0) return null;
   const r = peerCap / meCap;
-  return r < 1 ? `${r >= 0.1 ? Math.round(r * 100) : Math.max(1, Math.round(r * 1000) / 10)}% of ${meName}'s market value` : `${r < 10 ? r.toFixed(1) : Math.round(r)} times ${meName}'s market value`;
+  return r < 1 ? `${r >= 0.1 ? Math.round(r * 100) : Math.max(1, Math.round(r * 1000) / 10)}% of ${own(meName)} market value` : `${r < 10 ? r.toFixed(1) : Math.round(r)} times ${own(meName)} market value`;
 }
 
 /** How a peer differs from the company, in one line: its size, then the two measures where they sit furthest apart among the group (at most), each with

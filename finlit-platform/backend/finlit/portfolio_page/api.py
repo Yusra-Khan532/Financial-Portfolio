@@ -81,7 +81,7 @@ class RiskIn(PageIn):
 
 async def member_ctx(request: Request, ctx: Ctx = Depends(secure_ctx)) -> Ctx:
     if not in_area(ctx, "eq"):          # task #410: Equity Portfolio, the combined plan, Gold and Platinum
-        raise fail(403, "plan_required", "Equity portfolio is part of the Equity Portfolio, combined, Gold and Platinum plans.", plan="equity")
+        raise fail(403, "plan_required", "Equity portfolio is part of the Gold and Platinum plans.", plan="equity")
     return ctx
 
 
