@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { AREAS, COMBINED, PLANS } from "./goliveData.js";
+import { AREAS, PLANS } from "./goliveData.js";
 import limits from "./planLimits.json";
 
 const NAMES = /\b(Claude|Anthropic|OpenAI|ChatGPT|GPT-?\d|Perplexity|Gemini|Llama|Mistral|Groq|Grok|Copilot)\b/i;
@@ -13,8 +13,8 @@ const src = (p: string) => readFileSync(resolve(__dirname, p), "utf8");
 const code = (p: string) => src(p).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
 
 describe("plan and FinLit AI copy names no model or provider", () => {
-  it("the plans table, the tool cards, the combined plan and the plan figures", () => {
-    for (const [what, data] of [["PLANS", PLANS], ["AREAS", AREAS], ["COMBINED", COMBINED], ["planLimits", limits]] as const) {
+  it("the plans table, the tool cards and the plan figures", () => {
+    for (const [what, data] of [["PLANS", PLANS], ["AREAS", AREAS], ["planLimits", limits]] as const) {
       const hit = JSON.stringify(data).match(NAMES);
       expect(hit, `${what}: ${hit?.[0]}`).toBeNull();
     }

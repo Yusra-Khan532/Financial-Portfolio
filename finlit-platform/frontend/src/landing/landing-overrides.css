@@ -41,16 +41,16 @@ main .hh>#platform,main .hh>#compare{scroll-margin-top:0}
 .lp-lap-b .lp-wa{background:var(--lpg-30);color:var(--lpg-25);border-color:transparent}
 
 /* 4. The plans table: header cells aligned across the columns, and a 16px gap that splits the two plan groups into two panels. The gap rules hold
-      only for the landing page's table, the one with a .lq-gut (/plans keeps its five columns): golive.js adds the 16px column to the grid
-      (minmax(360px,3fr) repeat(3,1fr) 16px repeat(3,1fr) on computers) and every row's first one-need cell (.k1) starts after it. */
+      only for the landing page's table, the one with a .lq-gut (/plans has its own, without it): golive.js adds the 16px column to the grid
+      (minmax(360px,3fr) repeat(3,1fr) 16px 1fr on computers; task #959: one plan after the gap) and every row's first one-need cell (.k1) starts after it. */
 .lq-t:has(>.lq-gut){position:relative;overflow:visible}
 /* with overflow visible the table no longer clips its last row, so the button row rounds its own corners (the table's radius, on the token) */
 .lq-t:has(>.lq-gut)>.lq-cta{border-bottom-left-radius:var(--r-card);border-bottom-right-radius:var(--r-card)}
 .lq-t:has(>.lq-gut) .lq-r>.k1{grid-column-start:6}
 .lq-t:has(.lq-band) :is(.lq-p,.lq-s,.lq-c).k1{border-left:0!important}
-.lq-gut{position:absolute;z-index:3;top:-1px;bottom:-1px;width:16px;left:max(calc((100% - 16px) * 2 / 3),calc(180px + (100% - 16px) / 2));box-sizing:border-box;background:var(--bg);border-left:1px solid var(--border-strong);border-right:1px solid var(--border-strong);pointer-events:none}
+.lq-gut{position:absolute;z-index:3;top:-1px;bottom:-1px;width:16px;left:max(calc((100% - 16px) * 6 / 7),calc(90px + (100% - 16px) * 3 / 4));box-sizing:border-box;background:var(--bg);border-left:1px solid var(--border-strong);border-right:1px solid var(--border-strong);pointer-events:none}
 /* 761-1099px: the same gap on the narrower grid (minmax(220px,2.2fr) and minmax(78px,1fr) columns, golive.js cqTable) */
-@media (max-width:1099px){.lq-gut{left:max(calc((100% - 16px) * 5.2 / 8.2),calc(110px + (100% - 16px) / 2))}}
+@media (max-width:1099px){.lq-gut{left:max(calc((100% - 16px) * 5.2 / 6.2),calc(55px + (100% - 16px) * 3 / 4))}}
 .lq-gut{--gr:calc(var(--r-card) - 4px);--gl:var(--border-strong);--gut-bg:var(--bg)}
 /* task #600 (Chinmay, 7 Dec 2026: "normal background here between these two boxes"): the gap shows the page itself. In dark the page is the
    site green with its glow (site-green.css paints the body with --page-fill, whatever palette is saved), so the gap paints the same fill, fixed

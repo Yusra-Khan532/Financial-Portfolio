@@ -8,7 +8,6 @@ import type { ComponentType, ReactNode } from "react";
 type Init = (opts: Record<string, unknown>) => () => void;
 const noop = { navigate: () => {}, searchIndex: async () => ({ rows: [] }), quote: async () => null };
 const setWidth = (w: number) => Object.defineProperty(window, "innerWidth", { configurable: true, writable: true, value: w });
-const counts = (s: string) => s.replace(/\d+ of \d+/g, "N of M");
 
 function draw(init: Init, node: ReactNode, opts: Record<string, unknown>, width: number) {
   setWidth(width);
@@ -52,12 +51,9 @@ export function priceText(init: Init, Markup: ComponentType<{ tour: { src: strin
     out[`phone ${pv.querySelector(".lq-pv-t b")!.textContent!.trim()} price`] = pv.querySelector(".lq-pr")!.outerHTML;
   }
   d.stop();
-  // /plans (five columns and the combined plan's card)
-  d = draw(init, <Compare />, { ...extra, combinedCard: true }, 1440);
+  // /plans (its own table, four columns since task #959)
+  d = draw(init, <Compare />, { ...extra, plainTable: true }, 1440);
   head(d.container, "plans");
-  out["plans combined save"] = d.container.querySelector(".lq-bun-save")?.textContent ?? "";
-  out["plans combined price"] = d.container.querySelector(".lq-bun-p .lq-pr")?.outerHTML ?? "";
-  out["plans combined up"] = counts(d.container.querySelector(".lq-bun-up")?.textContent ?? "");
   notes(d.container, "plans");
   d.stop();
   return out;

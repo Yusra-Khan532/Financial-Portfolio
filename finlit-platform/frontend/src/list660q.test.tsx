@@ -67,7 +67,7 @@ describe("task #660, 27 Dec 2026", () => {
     expect(screen.getByText("The data provider")).toBeTruthy();
   });
   it("B9: a plan without watchlists reads which plan brings them, in the box and in the empty list", () => {
-    expect(emptyText(0)).toBe("This list is empty. Watchlists come with Equity Portfolio.");
+    expect(emptyText(0)).toBe("This list is empty. Watchlists come with Gold.");
     expect(emptyText(15)).toBe(EMPTY_LIST);
     expect(src("styles/watchlist-pack.css")).toContain(".wp-add input { width: 320px;");   // the sentence fits the box
   });

@@ -197,7 +197,7 @@ export const HEADER_MENUS: HeaderMenu[] = [
   { id: "more", label: "More", line: "Learn, apps and add-ons, and about FinLit", width: 912, left: -540, cols: [[hg("learn")], [HELP_APPS], [ABOUT]], arrow: true },
 ];
 /** The plans page: the Plans menu's own address (task #553: "Pricing" is called "Plans" everywhere). */
-export const PLANS_PAGE: NavItem = i("/plans", "Plans", "Free, Mutual Fund + ETF, Equity Portfolio, Gold and Platinum", "crown");
+export const PLANS_PAGE: NavItem = i("/plans", "Plans", "Free, Mutual Fund + ETF, Gold and Platinum", "crown");
 /** The Plans menu's FAQs row. */
 export const FAQS: NavItem = i("/faq", "FAQs", "Prices, GST, billing and switching plans", "notes");
 /** Every page the header lists, once each, in menu order (Plans' rows all open /plans, and FAQs /faq). */

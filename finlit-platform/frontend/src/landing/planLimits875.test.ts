@@ -1,8 +1,8 @@
 // Task #875 (22 Dec 2026, the coordinator's decisions): one source for the plan figures members see. The backend's enforced limits are exported
 // to planLimits.json (backend/scripts/export_plan_limits.py; backend/tests/test_plan_limits_875.py keeps the file equal to the backend), and the
-// plans table's Watchlists and FinLit AI rows, the Watchlists tool card and the combined plan's extras must say exactly those figures.
+// plans table's Watchlists and FinLit AI rows, and the Watchlists tool card must say exactly those figures.
 import { describe, expect, it } from "vitest";
-import { AREAS, COMBINED, PLANS } from "./goliveData.js";
+import { AREAS, PLANS } from "./goliveData.js";
 import limits from "./planLimits.json";
 
 type Row = { n: string; v: string[]; subs?: Row[] };
@@ -25,13 +25,9 @@ describe("the plans table says the limits the backend enforces", () => {
     expect([L.free.aiQuestions, L.mfetf.aiQuestions, L.equity.aiQuestions]).toEqual([0, 0, 0]);
   });
 
-  it("the Watchlists tool card and the combined plan's extras say the same", () => {
+  it("the Watchlists and FinLit AI tool cards say the same", () => {
     const card = AREAS.flatMap((a: { tools: unknown[][] }) => a.tools).find((t: unknown[]) => t[0] === "wl")!;
-    expect(card[5]).toBe(`${L.equity.watchlists} lists and ${n(L.equity.watchlistStocks)} stocks on Equity Portfolio and Combined · `
-      + `${L.gold.watchlists} lists and ${n(L.gold.watchlistStocks)} stocks on Gold and Platinum`);
-    const extras = Object.fromEntries(COMBINED.extras as [string, string][]);
-    expect(extras["Watchlists"]).toBe(`${L.combined.watchlists} lists, ${n(L.combined.watchlistStocks)} stocks in all`);
-    expect(extras["FinLit AI"]).toBe(`${n(L.combined.aiQuestions)} questions a month`);
+    expect(card[5]).toBe(`${L.gold.watchlists} lists and ${n(L.gold.watchlistStocks)} stocks on Gold and Platinum`);
     const ai = AREAS.flatMap((a: { tools: unknown[][] }) => a.tools).find((t: unknown[]) => t[0] === "ai")! as unknown[];
     expect((ai[9] as string[][]).find((f) => f[2] === "clock")).toEqual([`${n(L.gold.aiQuestions)} a month`, `${n(L.platinum.aiQuestions)} on Platinum`, "clock"]);
   });

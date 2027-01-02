@@ -28,7 +28,7 @@ const CARD = { card: { kind: "define", text: "Return on equity (ROE): Profit aft
   pages: [{ to: "/glossary#return-on-equity-roe", label: "Glossary: Return on equity (ROE)" }], label: "Answer card: FinLit's documents and data, no AI model",
   disclaimer: "General information from FinLit's data and published sources; not a recommendation. Information only, not investment advice." },
   used: 1, limit: 3, left: 2, per: "day" };
-const NONE = { card: null, used: 0, limit: 3, left: 3, per: "day", code: "no_card", note: "Written answers to your own questions are part of the combined plan, Gold and Platinum.",
+const NONE = { card: null, used: 0, limit: 3, left: 3, per: "day", code: "no_card", note: "Written answers to your own questions are part of Gold and Platinum.",
   pages: [{ to: "/learn/sectors/financial-services/banks#risk", label: "Learn: Banks" }] };
 const open = () => { render(<MemoryRouter initialEntries={["/"]}><Assistant /></MemoryRouter>); act(() => { dispatchEvent(new Event(OPEN_AI)); }); };
 const ask = async (text: string) => {
@@ -64,7 +64,7 @@ describe("answer cards for visitors and the Free plan", () => {
     ai.reply = NONE;
     open();
     await ask("What are the risks for banks?");
-    expect(screen.getByText(/Written answers to your own questions are part of the combined plan, Gold and Platinum/)).toBeTruthy();
+    expect(screen.getByText(/Written answers to your own questions are part of Gold and Platinum/)).toBeTruthy();
     expect(screen.getByRole("link", { name: /Learn: Banks/ }).getAttribute("href")).toBe("/learn/sectors/financial-services/banks#risk");
   });
   it("the cards cannot be reached: the listed questions answer as before", async () => {

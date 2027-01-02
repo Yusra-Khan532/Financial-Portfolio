@@ -253,7 +253,7 @@ describe("the star asks the member's plan first (task #702)", () => {
 
   it("a Mutual Fund + ETF member hears which plans have watchlists: nothing is added, and the panel makes way", async () => {
     const ui = as("mfetf"), c = await star();
-    expect(ui.upgrade).toHaveBeenCalledWith("equity", "Watchlists are part of the Equity Portfolio, Combined, Gold and Platinum plans.");
+    expect(ui.upgrade).toHaveBeenCalledWith("equity", "Watchlists are part of the Gold and Platinum plans.");
     expect(watch.total()).toBe(0);
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(c.querySelector(".gsp-toast")!.textContent).toBe("");

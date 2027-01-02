@@ -6,7 +6,7 @@ import * as acct from "../lib/account";
 import { keyOf, tierOf, useAuth, type PlanKey } from "../lib/auth";
 import { offerPriceText, planIncludes, planOffers } from "../lib/planOffer";
 import { SHOW_PRICES } from "../lib/config";
-import { planName, plansFromText } from "../lib/planNames";
+import { isOffered, planName, plansFromText } from "../lib/planNames";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
 import { aiQuestionsShown, watchlistsShown } from "../lib/planLimits";
 import { useUI } from "../lib/ui";
@@ -236,6 +236,7 @@ function PlanTab() {
   return (
     <section className="card acct-c">
       <h2>Your plan: {planName(planKey)}</h2>
+      {!isOffered(planKey) && <p role="note"><b>{planName(planKey)} is no longer offered.</b> Your account keeps it, with everything it opens today.</p>}{/* task #959 */}
       <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>
       <ul className="lim"><li>Watchlists <b>{watchlistsShown(planKey, limits).lists}</b></li><li>Stocks across your watchlists <b>{watchlistsShown(planKey, limits).stocks}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li>{aiQuestionsShown(planKey) !== null && <li>FinLit AI questions a month <b>{aiQuestionsShown(planKey)}</b></li>}</ul>
       {/* task #660 (27 Dec 2026, B2): a lock's "Tell me when Gold opens" lands here; this is the press that asks for it */}
@@ -257,8 +258,8 @@ function PlanTab() {
 }
 
 /** Task #410: the plan a "?want=" link asks for. Old links name a tier or a gate ("silver", "gold", "platinum", "equity", "mfetf"): each reads as the
- *  smallest plan that opens it. Exported for tests. */
+ *  smallest plan on offer that opens it (task #959: "equity" and "combined" read as Gold). Exported for tests. */
 export function wantedPlan(want: string | null): PlanKey | null {
   const w = String(want ?? "").toLowerCase();
-  return w === "silver" || w === "gold" ? "gold" : w === "platinum" ? "platinum" : w === "equity" ? "equity" : w === "mfetf" ? "mfetf" : w === "combined" ? "combined" : null;
+  return w === "silver" || w === "gold" || w === "equity" || w === "combined" ? "gold" : w === "platinum" ? "platinum" : w === "mfetf" ? "mfetf" : null;
 }

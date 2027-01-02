@@ -68,7 +68,7 @@ describe("task #542 item 65: the home plan table follows the same prices as /pla
     expect(homeSrc()).not.toMatch(/pricesLive\s*:/);   // no page has its own price switch any more
     const { container, stop } = home(false);
     const head = container.querySelector(".lq-head")!;
-    expect([...head.querySelectorAll(".lq-pr")].map((p) => p.textContent)).toEqual(["₹0", "Launching soon", "Launching soon", "Launching soon", "Launching soon", "Launching soon"]);
+    expect([...head.querySelectorAll(".lq-pr")].map((p) => p.textContent)).toEqual(["₹0", "Launching soon", "Launching soon", "Launching soon"]);
     expect(container.querySelector(".lq-soon")).toBeNull();
     const t = container.querySelector("#lp-cq")!.textContent!;
     expect(t).not.toContain("Prices are coming soon");

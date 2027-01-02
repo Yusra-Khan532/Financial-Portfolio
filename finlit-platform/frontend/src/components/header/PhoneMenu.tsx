@@ -1,5 +1,5 @@
 // Task #553 (HEADER-SPEC "Phone", 07-design-source/PhoneMenu.dc.html, screenshot 05): the full-screen phone menu, opened from the bottom bar's Menu. Every
-// header menu as an expandable section (one open at a time), Plans with its own list (Standard plans, Plans for one need, Choose a plan), the search,
+// header menu as an expandable section (one open at a time), Plans with its own list (Standard plans, Plan for one need, Choose a plan), the search,
 // Ask FinLit AI and Word of the Day, Sign in / Start free or the account, and the theme switch. Kept from the phone menu it replaces, because nothing else
 // reaches them on a phone: Help (Raise a Query, Share feedback), the Tools button switch, Desktop site, Sign out, and the admins' two controls.
 // The computer's menu button (1120 px and narrower) opens the side menu's own list instead: nav/SideNav.tsx, MenuDrawer.
@@ -62,7 +62,7 @@ function PlansList({ here, onPick, replace }: { here: string | null; onPick: () 
     <PlanIcon plan={key} /><span>{name}</span>{myPlan === key && <span className="nv-tags"><em className="nv-t is-new">Your plan</em></span>}</Link>;
   return <div className="flh-pms-b">
     <div className="flh-pmg"><p className="flh-gt">Full plans</p>{info ? info.standard.map((r) => plan(r.key, r.name)) : <span className="flh-wait">Loading the plans…</span>}</div>
-    <div className="flh-pmg"><p className="flh-gt">Plans for one need</p>{info ? info.oneNeed.map((r) => plan(r.key, r.name)) : null}</div>
+    <div className="flh-pmg"><p className="flh-gt">Plan for one need</p>{info ? info.oneNeed.map((r) => plan(r.key, r.name)) : null}</div>
     <div className="flh-pmg"><p className="flh-gt">Choose a plan</p>{chooseRows(info).map((c) => <Row key={c.label} it={c} here={here === "/plans" && c.label !== "Compare all plans" ? null : here} onPick={onPick} replace={replace} />)}</div>
   </div>;
 }
