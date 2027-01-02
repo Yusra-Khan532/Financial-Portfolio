@@ -34,13 +34,18 @@ HUNT_EVERY_D = 30
 ISSUES_SQL = """SELECT ig_id, name, nse, bse, board, listed, open_date, close_date, listing_date, detail -> 'documents' AS documents,
     detail #>> '{company,website}' AS site, detail #> '{people,leadManagers}' AS managers, coalesce((detail #>> '{issue,withdrawn}')::boolean, false) AS withdrawn
     FROM ipo_gmp"""
+# The day the cover reader learnt dates in figures and titles that stand late in the page's text: a document looked at before it that has no date, or
+# whose type could not be read, is looked at once more (its own re-check is 45 days away, and one on the review list is never asked again).
+READER_SINCE = datetime(2027, 1, 3, tzinfo=timezone.utc)
+NO_TYPE = "its first pages do not say which document it is"
 # A new link of an issue, or nothing when it is already held (a rejected one stays rejected).
 ADD_SQL = """INSERT INTO ipo_docs (ipo_id, doc_type, found_url, source_url, source_name, found_by) VALUES ($1, $2, $3, $3, $4, $5)
     ON CONFLICT (ipo_id, found_url) DO NOTHING"""
 DUE_SQL = """SELECT d.*, g.name, g.detail #>> '{company,website}' AS site, g.listed, g.open_date,
         (NOT g.listed AND (g.open_date IS NULL OR g.open_date > current_date - 30)) AS live
     FROM ipo_docs d JOIN ipo_gmp g ON g.ig_id = d.ipo_id
-    WHERE d.next_check <= now() AND d.status NOT IN ('not_public', 'rejected', 'review')
+    WHERE (d.next_check <= now() AND d.status NOT IN ('not_public', 'rejected', 'review')
+        OR d.last_checked < $2 AND (d.status = 'ok' AND d.filing_date IS NULL OR d.status = 'review' AND d.reason = $3))
     ORDER BY live DESC, (d.status = 'new') DESC, g.open_date DESC NULLS LAST, d.id LIMIT $1"""
 SAVE_SQL = """UPDATE ipo_docs SET doc_type = $2, source_url = $3, source_name = $4, filing_date = $5, status = $6, reason = $7, bytes = $8, ranges = $9,
     pages = $10, first_parts = $11, fails = $12, last_checked = now(), next_check = $13 WHERE id = $1"""
@@ -164,7 +169,7 @@ async def check(run: Run, d: Dict[str, Any]) -> Tuple[Any, ...]:
         by_name = rules.title_type(pdf.split("?")[0].rsplit("/", 1)[-1])
         cover = cover._replace(doc_type=listed_as or (by_name if by_name == d["doc_type"] else None))
     if not cover.doc_type:
-        return keep("review", "its first pages do not say which document it is", 24 * FAR_D, looked)
+        return keep("review", NO_TYPE, 24 * FAR_D, looked)
     kind, dated = cover.doc_type, cover.dated or dated
     if not ours:
         return keep("review", "its first pages do not name this company" + (f" (it reads {seen})" if seen else ""), 24 * FAR_D, looked)
@@ -173,7 +178,7 @@ async def check(run: Run, d: Dict[str, Any]) -> Tuple[Any, ...]:
 
 async def checks(pool, run: Run, limit: int) -> None:
     async with pool.acquire() as conn:
-        due = [dict(r) for r in await conn.fetch(DUE_SQL, limit)]
+        due = [dict(r) for r in await conn.fetch(DUE_SQL, limit, READER_SINCE, NO_TYPE)]
         run.proven |= {rules.host_of(r["found_url"]) for r in await conn.fetch("SELECT DISTINCT ON (split_part(found_url, '/', 3)) found_url FROM ipo_docs WHERE status = 'ok'")}
     lanes: Dict[str, List[Dict[str, Any]]] = {}
     for d in due:
