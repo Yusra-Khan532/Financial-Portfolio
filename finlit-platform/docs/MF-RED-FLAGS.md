@@ -65,6 +65,14 @@ figure; they never show a threshold and never say buy, sell, hold, switch or exi
   the level first; two settings in the table then soften what is shown. `red_shows_as_amber` (A1, A3, A4, A5, A7, R1, I4, I5, C1, C6, M3, M5): Amber at
   most. `one_level_softer` (C5; E4 for sector / thematic funds): Red shows as Amber, Amber is not shown. Set a row to 0 to go back. Estimate on 866 live
   funds: Red about 14% (55% before, 51% with the faults alone fixed), Amber about 62%, so the Amber triggers still need their own round.
+  Measured on the first run with it (2 Jan 2027, 2,114 funds): Red 16.2%, Amber 60.0%.
+* The Amber round (owner, 2 Jan 2027, choice 3 of the table on workspace task #655): a third setting, `shows_as_watch`, shows what is left of a Red or
+  Amber as Watch: the line stays in the fund's answer, with its sentence and date, at the lowest level. It is set for the cost, size, outflow, volatility
+  and manager rules (A1, A3, A4, A5, A7, R1, I4, I5, C1, C5, C6, M3, M5, M6) and for I8 while only NSE's traded value is read. R4, R5 and P7 get
+  `red_shows_as_amber`. Red then stays for broken limits (E1, E4, E8, H1, H2 and the others marked Critical) and the 3-year bottom tenth (P1) and
+  long excess-return gaps. Order in `engine.shown`: `one_level_softer`, `red_shows_as_amber`, `shows_as_watch`; a row set to 0 goes back one step.
+  Estimate on the 2,097 live funds of 2 Jan 2027: Red 16.1% -> 9.3%, Amber 60.0% -> 20.8% (the other choices: as Watch without I8 16.1% / 24.3%;
+  with I8 11.7% / 18.5%; choice 3 with R4 R5 P7 and E4's Amber also as Watch 9.3% / 13.1%).
 * M5 needs 3 other active schemes with a 3-year rank (`min_others`, FinLit's own setting, in the table): one other scheme is always 0% or 100%.
 * Sortino counts months below 0 as downside. The risk-free rate is the configured 6% (row `RF`); the T-bill series is not stored.
 * Equity and hybrid excess return against the benchmark TRI is not worked out (no TRI series); debt is measured against the category median, as the

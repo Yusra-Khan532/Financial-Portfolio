@@ -316,7 +316,8 @@ def levels_at(U: Universe, f: Fund, a: int) -> Dict[str, Tuple[str, float, str]]
 
 def shown(U: Universe, f: Fund, hits: List[Hit]) -> List[Hit]:
     """The levels as FinLit shows them (owner, 27 Dec 2026: Red is for serious problems only). The rulebook's triggers decide the level first; then, by the
-    table's settings, a rule with `red_shows_as_amber` is Amber at most, and one with `one_level_softer` shows its Red as Amber and its Amber not at all."""
+    table's settings, a rule with `red_shows_as_amber` is Amber at most, and one with `one_level_softer` shows its Red as Amber and its Amber not at all.
+    Then (owner, 2 Jan 2027) a rule with `shows_as_watch` shows what is left of its Red or Amber as Watch: the line stays in the answer, at the lowest level."""
     cl, out = f.classes(), []
     for h in hits:
         softer = U.T.get(h.id, "param", "one_level_softer", cl)
@@ -324,6 +325,8 @@ def shown(U: Universe, f: Fund, hits: List[Hit]) -> List[Hit]:
             continue
         if h.level == "red" and (softer or U.T.get(h.id, "param", "red_shows_as_amber", cl)):
             h.level = "amber"
+        if h.level in ("red", "amber") and U.T.get(h.id, "param", "shows_as_watch", cl):
+            h.level = "watch"
         out.append(h)
     return out
 
