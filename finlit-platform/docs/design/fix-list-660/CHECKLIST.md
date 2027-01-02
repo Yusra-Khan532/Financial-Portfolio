@@ -29,13 +29,13 @@ Not in this group: W2 (task #942), W10 and X7 (task #751), X5 (task #752), X4 (p
 
 | Point | Cause | Change | Proof |
 |---|---|---|---|
-| P1, P2 | The page never told the phone's browser that light mode is meant, so its own dark mode recoloured it; a first visit ignored a dark phone | `light only` on the page, the address-bar colour follows the theme, a first visit on a dark phone opens dark | theme.test; browser: dark and light phone, dark desktop |
+| P1, P2 | The page never told the phone's browser that light mode is meant, so its own dark mode recoloured it; a first visit ignored a dark phone | `light only` on the page, the address-bar colour follows the theme (built on 2 Jan 2027: the live check found it missing), a first visit on a dark phone opens dark | theme.test; browser: dark and light phone, dark desktop |
 | P3 | Each page styled its own date box | One shared rule | Browser: XIRR boxes 44 px, inside the card |
 | P4 | Text under 16 px in the sector search box; the list opened over it | 16 px, the list opens below | list660p.test |
 | P5 | The Columns list had no way to close | Done button; a tap outside or Esc closes it | list660p.test, browser |
 | P7 | Name, code, size and date shared one line of the card | The name has its own line | list660p.test |
 | P8 | Chips and controls overlapped on Compare | Chips under the box, one Prism number | Browser |
-| P9 | The DCF showed the example's numbers as if they were the reader's | "No value yet" until the reader starts; a thin strip that hides while typing | Dcf732, DcfFields |
+| P9 | The DCF showed the example's numbers as if they were the reader's | "No value yet" until the reader starts; a thin strip that hides while typing, and is not drawn at all while it is away (2 Jan 2027: 12 px of it still showed on a phone) | Dcf732, DcfFields |
 | P10 | The AI summary stood last in the call window | It comes first | list660p.test |
 | P12 | The guide was open on every first visit | Closed first; the box is on the first screen | queryBuilder501, browser |
 | P13 | A bin beside the bell on every row; codes before names | On a phone the bin is inside Details; the name comes first | Watchlist.test; a signed-in phone after the merge |
