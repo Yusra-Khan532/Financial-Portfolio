@@ -328,6 +328,32 @@ retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) 
   dcb rm -f app-b >/dev/null 2>&1 || true
 }
 
+# 2 Jan 2027 (#720): the restart in place made shorter. With too little RAM for app-b (MemAvailable was under 400 MB in all of 60 readings on the evening
+# of 2 Jan 2027) app restarts in place and visitors wait for everything the new container does before Caddy may use it. Two parts of that wait are not needed:
+#   prepare_db  the database migrations and the once-per-release data syncs (Store.migrate) run BEFORE app is touched, in a container of their own that
+#               serves nobody and is removed at once; the new app then finds them done. It also reads the new build's Python files from the disk once.
+#               Never with less than PREPARE_RAM_MB (200) of RAM free and never longer than PREPARE_MAX_S (240); if it cannot run or fails, app does the
+#               same work at its start, as before. It is the first thing the kernel takes when memory runs out (oom_score_adj 1000), before any job.
+#   alone       app is told that no other website serves, so it reports ready as soon as it answers, not after its warm-up (finlit/ready.py).
+PREPARE_NAME=finlit-prepare
+prepare_db() {
+  local ram min max start rc=0
+  ram="$(ram_mb)"; min="${PREPARE_RAM_MB:-200}"; max="${PREPARE_MAX_S:-240}"
+  if [ -n "$ram" ] && [ "$ram" -lt "$min" ]; then
+    info "only ${ram} MB of RAM is free, under ${min} MB: the database step is not run ahead, app does it at its start"; return 0
+  fi
+  info "the database step of the new build runs ahead, app still serves every visitor (at most $((max / 60)) minutes)"
+  docker rm -f "$PREPARE_NAME" >/dev/null 2>&1 || true     # one left by a deploy that was cut off
+  start="$(date +%s)"
+  timeout "$max" docker compose -p finlit -f "$PROJ/deploy/aws/docker-compose.aws.yml" ${EXTRA_COMPOSE_FILE:+-f "$EXTRA_COMPOSE_FILE"} --env-file "$ENV_FILE" --profile handoff \
+    run --rm --no-deps -T --name "$PREPARE_NAME" app-b bash -c 'echo 1000 > /proc/self/oom_score_adj 2>/dev/null; python -m finlit.worker migrate && python -c "import finlit.api"' >/dev/null 2>&1 </dev/null || rc=$?
+  docker rm -f "$PREPARE_NAME" >/dev/null 2>&1 || true     # timeout ends the command above, not the container
+  if [ "$rc" = 0 ]; then info "the database step is done after $(( $(date +%s) - start )) s"
+  else info "the database step could not be run ahead (code $rc): app does it at its start"; fi
+  return 0
+}
+mark_alone() { dcb exec -T app sh -c ': > /tmp/finlit-alone' >/dev/null 2>&1 </dev/null || info "app could not be marked as the only website: it answers visitors after its warm-up"; }
+
 handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the current settings, and visitors never met a closed door on the way
   local want free need ROOM_WHY=""
   want="$(image_id "$IMAGE:current")"
@@ -353,7 +379,9 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
   if room_short && ! { [ "${HANDOFF_WAIT_ROOM:-0}" = 1 ] && [ -z "$(svc_cid app-b)" ] && wait_room; }; then
     info "WARNING: ${ROOM_WHY}:"
     info "         no app-b; restarting app in place, so visitors wait (Caddy holds their requests) until it answers"
+    prepare_db
     dc up -d --no-deps --no-build --force-recreate app || return 1
+    svc_up app-b || mark_alone
     wait_app app || return 1
     record_settings
     # an app-b left by an earlier handover cut off at step 2 (18 Dec 2026: it stayed up for hours next to app, on a server already short of RAM) goes

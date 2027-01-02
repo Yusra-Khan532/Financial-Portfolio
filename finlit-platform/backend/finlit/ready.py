@@ -65,6 +65,18 @@ def draining(now: Optional[float] = None, path: Optional[str] = None, max_s: Opt
     return (time.time() if now is None else now) - began < (DRAIN_MAX_S if max_s is None else max_s)
 
 
+# Alone (2 Jan 2027, #720). With too little memory for a second website container deploy.sh restarts the one container in place. Nothing else serves
+# then, so waiting for the warm-up protected nobody: Caddy held or refused every visitor for up to READY_MAX_S more seconds although this process could
+# already answer. deploy.sh writes ALONE_FILE into such a container right after it starts it (its own /tmp: the next container starts without it), and
+# it reports ready as soon as it listens; the warm-up runs on behind it. A container that another one covers for never has the mark and still waits.
+ALONE_FILE = os.environ.get("FINLIT_ALONE_FILE", "/tmp/finlit-alone")  # nosec B108 - the container's own /tmp, the same fixed path deploy.sh alone writes
+
+
+def alone(path: Optional[str] = None) -> bool:
+    """True when deploy.sh marked this container as the only website there is."""
+    return os.path.exists(ALONE_FILE if path is None else path)
+
+
 class Readiness:
     def __init__(self, max_s: Optional[float] = None, now: Optional[float] = None):
         self.started = time.monotonic() if now is None else now
@@ -78,7 +90,7 @@ class Readiness:
 
     def ready(self, now: Optional[float] = None) -> bool:
         t = time.monotonic() if now is None else now
-        return self.done_at is not None or t - self.started >= self.max_s
+        return self.done_at is not None or t - self.started >= self.max_s or alone()
 
 
 def warm_host(allowed_hosts: Iterable[str]) -> str:
