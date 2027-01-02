@@ -19,3 +19,10 @@ export const defaultThemeFor = (pathname: string): Theme => (pathname === "/" ||
 export const DARK_PHONE = "(prefers-color-scheme: dark) and (max-width: 760px)";
 let phone: boolean | null = null;
 const darkPhone = () => (phone ??= typeof matchMedia === "function" && !!matchMedia(DARK_PHONE)?.matches);
+
+/** Task #660 (P1): what the phone is told about the theme: whether it may darken the page by itself, and its address bar's colour, which is the page's
+ *  own (--bg, with the member's palette). Called when the theme or the palette is set; public/theme-init.js does the same for the first paint. */
+export function tellPhone(theme: Theme, page: string) {
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", theme === "dark" ? "dark" : "light only");
+  if (page) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", page);
+}

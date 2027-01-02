@@ -42,6 +42,7 @@ describe("task #732, DCF", () => {
     fireEvent.change(g, { target: { value: "11" } }); expect(headline()).not.toBe("₹57.98");
     fireEvent.change(g, { target: { value: "10" } }); expect(headline()).toBe("₹57.98");
     expect(css).toMatch(/\.dcx:has\(:is\(input:not\(\[type="range"\]\),select,textarea\):focus\) \.dcx-mini\.show\{transform:translate\(-50%,160%\)/);   // the strip never lies over the box in use
+    expect(css).toMatch(/\.dcx-mini:not\(\.show\)\{visibility:hidden\}/);   // nor shows an edge of itself while it is away (task #660, seen live on 2 Jan 2027)
   });
 
   it("Q13: a huge value is compact, the gap reads > 99.9%, and the starting FCF has the P/E calculator's ±₹10,00,000 crore limit", () => {
