@@ -1066,7 +1066,7 @@ def company_facts(sections: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     meta, prof, quote_ = s.get("meta") or {}, s.get("profile") or {}, s.get("quote") or {}
     dq = s.get("dataQuality") or {}
-    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
+    out: Dict[str, Any] = {**({"capNote": prof["marketCapNote"]} if prof.get("marketCapNote") else {}), "legal": prof.get("legalName") or prof.get("name"), "nse": prof.get("nse"), "bse": prof.get("bse"), "isin": meta.get("isin"), "industry": prof.get("industry"),
                            "basic": prof.get("subIndustry") or prof.get("sector"), "macro": prof.get("macroSector"), "website": prof.get("website"),
                            "statement": meta.get("statement") or dq.get("statement"), "built": str(meta.get("generatedAt") or "")[:10] or None,
                            "priceAsOf": dq.get("priceAsOf"), "fundamentalsAsOf": dq.get("fundamentalsAsOf"), "isBank": bool(dq.get("isBank"))}
