@@ -93,13 +93,17 @@ def build_universe(data: dict, T: config.Thresholds, run: date) -> engine.Univer
         ports = [{"mk": SC.month_key(p["as_of"]), "as_of": p["as_of"].isoformat(), "holdings": p["holdings"] or []} for p in data["ports"].get(fk, [])][:PORTS_KEPT]
         bench = data["bench"].get(fk) or next((p["benchmark"] for p in data["ports"].get(fk, []) if p.get("benchmark")), None)
         isins = tuple(sorted({c[k] for c in fam_codes[fk] for k in ("isin", "isin_reinvest") if c.get(k)}))
-        traded = next((data["etf"][i] for i in isins if data["etf"].get(i) is not None), None)
+        traded_isin = next((i for i in isins if data["etf"].get(i) is not None), None)
+        traded = data["etf"][traded_isin] if traded_isin else None
+        dates = data.get("dates") or {}                  # the as-of date of each figure read, so every flag carries its data date
         funds[fk] = engine.Fund(
             fkey=fk, code=s["code"], name=s["name"], amc=s["amc"] or "", ckey=ckey, tab=tab, scheme_type=scheme_kind(s.get("scheme_type")),
             launch=data["launch"].get(s["code"]), by_month=by, nav=s["nav"], prev_nav=s["prev_nav"], nav_date=s["nav_date"],
             ter_direct=dirr, ter_regular=reg, ter_date=tday, exit_pct=ex_pct, exit_days=ex_days, aum_m=aum_m,
             aum_now=now_lakh / 100.0 if now_lakh else None, aum_now_mk=SC.month_key(now_day) if now_day else None,
-            ports=ports, benchmark=bench, managers=list(data["managers"].get(fk) or []), etf_traded=traded, isins=isins)
+            ports=ports, benchmark=bench, managers=list(data["managers"].get(fk) or []), etf_traded=traded, isins=isins,
+            etf_traded_date=(dates.get("etf") or {}).get(traded_isin), managers_date=(dates.get("managers") or {}).get(fk),
+            exit_date=(dates.get("exitload") or {}).get(fk))
     a = anchor_month(list(funds.values()), run)
     return engine.Universe(funds=funds, T=T, run=run, anchor=a if a is not None else SC.month_key(run) - 1, cap_lists=data["cap_lists"],
                            loss=data["loss"], prism=data["prism"], isin_fkey=isin_fkey, history=data["history"])
@@ -233,8 +237,12 @@ async def _load(conn) -> dict:
     exits: Dict[str, Optional[str]] = {}
     bench: Dict[str, str] = {}
     managers: Dict[str, List[str]] = {}
-    for r in await conn.fetch("SELECT fkey, kind, value FROM disclosure_facts WHERE kind IN ('exitload', 'benchmark', 'managers')"):
+    dates: Dict[str, Dict[str, date]] = {"etf": {}, "managers": {}, "exitload": {}}
+    for r in await conn.fetch("SELECT fkey, kind, value, COALESCE(as_of, updated_at::date) AS day FROM disclosure_facts "
+                              "WHERE kind IN ('exitload', 'benchmark', 'managers')"):
         v = _j(r["value"]) or {}
+        if r["kind"] in dates and r["day"]:
+            dates[r["kind"]][r["fkey"]] = r["day"]
         if r["kind"] == "exitload":
             exits[r["fkey"]] = v.get("text")
         elif r["kind"] == "benchmark" and v.get("name"):
@@ -250,7 +258,11 @@ async def _load(conn) -> dict:
                                    "row_number() OVER (PARTITION BY fkey ORDER BY as_of DESC) AS n FROM disclosure_portfolios) x WHERE n <= $1 "
                                    "ORDER BY fkey, as_of DESC", PORTS_KEPT, prefetch=50):
             ports[r["fkey"]].append({"as_of": r["as_of"], "benchmark": r["benchmark"], "holdings": _j(r["holdings"]) or []})
-    etf = {r["isin"]: r["avg_turnover"] for r in await conn.fetch("SELECT isin, avg_turnover FROM etf_funds WHERE isin IS NOT NULL")}
+    etf: Dict[str, float] = {}
+    for r in await conn.fetch("SELECT isin, avg_turnover, price_date FROM etf_funds WHERE isin IS NOT NULL"):
+        etf[r["isin"]] = r["avg_turnover"]
+        if r["price_date"]:
+            dates["etf"][r["isin"]] = r["price_date"]
     caps = await conn.fetch(
         "SELECT c.isin, (s.metrics->>'ttm_net_profit')::float8 AS ttm FROM company_classification c "
         "JOIN LATERAL (SELECT metrics FROM scores WHERE symbol = c.symbol ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true "
@@ -263,7 +275,7 @@ async def _load(conn) -> dict:
     history: Dict[str, Dict[str, List[Tuple[date, Any]]]] = defaultdict(lambda: defaultdict(list))
     for r in await conn.fetch("SELECT fkey, kind, day, value FROM mf_flag_history ORDER BY fkey, kind, day"):
         history[r["fkey"]][r["kind"]].append((r["day"], _j(r["value"])))
-    return {"schemes": schemes, "monthly": monthly, "launch": launch, "ters": ters, "exits": exits, "bench": bench, "managers": managers,
+    return {"schemes": schemes, "monthly": monthly, "launch": launch, "ters": ters, "exits": exits, "bench": bench, "managers": managers, "dates": dates,
             "aum_m": dict(aum_m), "ports": dict(ports), "etf": etf, "cap_lists": cap_lists, "loss": loss, "prism": prism,
             "history": {k: dict(v) for k, v in history.items()}}
 

@@ -55,6 +55,19 @@ def test_the_cover_says_which_document_it_is(text, kind, dated):
     assert (c.doc_type, c.dated, c.not_full) == (kind, dated, None)
 
 
+LATE = "EXAMPLE CABLES LIMITED\n" + "\n".join(f"Box {i} of the cover" for i in range(60)) + "\ncertificate dated December 1, 2026.\n"
+
+
+@pytest.mark.parametrize("text,kind,dated", [
+    ("Prospectus\nDated: 16.10.2026\nPlease read Section 26 & 32", "PROSPECTUS", date(2026, 10, 16)), ("PROSPECTUS\nDated 01/09/2026", "PROSPECTUS", date(2026, 9, 1)),
+    ("PROSPECTUS\nDated: 16.13.2026", "PROSPECTUS", None),                                          # no such month: no date, never a guess
+    ("PROSPECTUS\nIssue opens 12.10.2026", "PROSPECTUS", None),                                     # figures that do not follow "Dated" are something else
+    (LATE + "PROSPECTUS \nDated: November 30, 2026\n100% Book Built", "PROSPECTUS", date(2026, 11, 30)), (LATE + "RED HERRING PROSPECTUS\nDated December 9, 2026", "RHP", date(2026, 12, 9)),
+    (LATE + "as stated in the Prospectus\ndated November 30, 2026", None, None), (LATE + "PROSPECTUS\nA copy is filed", None, None)])
+def test_a_date_in_figures_and_a_title_that_stands_late_in_the_text_are_read(text, kind, dated):
+    assert rules.read_cover(text)[:2] == (kind, dated)
+
+
 def test_an_addendum_or_an_abridged_one_is_not_the_document():
     assert rules.read_cover("ADDENDUM TO THE DRAFT RED HERRING PROSPECTUS DATED JUNE 27, 2026").not_full == "addendum"
     assert rules.read_cover("ABRIDGED PROSPECTUS\nDated June 27, 2026").not_full == "abridged prospectus"

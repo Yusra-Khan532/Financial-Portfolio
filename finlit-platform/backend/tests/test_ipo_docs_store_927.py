@@ -1,6 +1,6 @@
 """Task #927 against a real Postgres: the daily job (new links, SEBI's lists, the checks, the other websites) and the addresses the pages ask."""
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 import httpx
 import pytest
@@ -86,6 +86,21 @@ async def test_a_link_that_stops_answering_keeps_its_button_for_three_runs(store
         await c.execute("UPDATE ipo_docs SET next_check = now() - interval '1 minute'")
     await one_run(store, Sites(sites()))
     assert (await rows(store.pool))[(9001, D1)]["status"] == "ok"          # and it comes back on its own
+
+
+async def test_a_document_read_before_the_cover_reader_learnt_more_is_read_once_again(store, monkeypatch):  # noqa: F811
+    await put(store.pool, 9001, "Example Cables", docs={"drhp": D1}, listed=True)
+    await put(store.pool, 9002, "Oswal Cables", listed=True)
+    await one_run(store, Sites(sites()))
+    async with store.pool.acquire() as c:          # as the first reader left them: one without its date, one whose type it could not read; months to their own re-check
+        await c.execute("UPDATE ipo_docs SET next_check = now() + interval '45 days', last_checked = now() - interval '1 day'")
+        await c.execute("UPDATE ipo_docs SET filing_date = NULL WHERE ipo_id = 9001")
+        await c.execute("UPDATE ipo_docs SET status = 'review', reason = $1 WHERE ipo_id = 9002", job.NO_TYPE)
+    monkeypatch.setattr(job, "READER_SINCE", datetime.now(timezone.utc) - timedelta(hours=1))
+    assert (await one_run(store, Sites(sites())))["checked"] == {"ok": 2}
+    got = await rows(store.pool)
+    assert got[(9001, D1)]["filing_date"] == date(2026, 6, 27) and got[(9002, FILING)]["status"] == "ok"
+    assert (await one_run(store, Sites(sites())))["checked"] == {}                       # once, not every run
 
 
 async def test_the_companys_website_then_the_lead_managers(store):  # noqa: F811
