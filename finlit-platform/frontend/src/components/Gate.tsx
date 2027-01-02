@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { Icon } from "../lib/icons";
-import { planName } from "../lib/planNames";
+import { gateName } from "../lib/planNames";
 import { PlanLock, shownTier } from "./PlanLock";
 import { TIER, useUI, type Gate as PlanGate } from "../lib/ui";
 
@@ -15,7 +15,7 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
   const { has } = useUI();
   const open = useContext(OpenAccess);
   const locked = !open && !has(tier);
-  const look = shownTier(tier), t = TIER[look] ?? { n: planName(tier), ic: "crown", tc: "--t-gold" };   // task #410: a gate a mocked or older table does not name reads its plan name
+  const look = shownTier(tier), t = TIER[look] ?? { n: gateName(tier), ic: "crown", tc: "--t-gold" };   // task #410: a gate a mocked or older table does not name reads its plan name
   return (
     <div className={"gate" + (locked ? " is-locked" : "")}>
       <div inert={locked || undefined}>{children}</div>
@@ -27,7 +27,7 @@ export function Gate({ tier, title, points, children }: { tier: PlanGate; title:
 }
 
 export function TierChip({ tier }: { tier: PlanGate }) {
-  return <span className={"tier " + shownTier(tier)}>{TIER[tier]?.n ?? planName(tier)}</span>;
+  return <span className={"tier " + shownTier(tier)}>{TIER[tier]?.n ?? gateName(tier)}</span>;
 }
 
 /** Task #542 item 16: true when what a plan tag labels is locked for this reader (the rule of Gate and LockTier: not the free example company, and a
@@ -44,5 +44,5 @@ export function usePlanLocked(tier: PlanGate | null | undefined): boolean {
  *  locked for this reader, with the same rule as Gate (not the free example company, and a plan the reader does not have). Who sees what is unchanged. */
 export function LockTier({ tier }: { tier: PlanGate }) {
   // task #542 item 16: the tag carries a lock, since it is only ever drawn on something locked
-  return usePlanLocked(tier) ? <span className={"tier " + shownTier(tier)}><Icon name="lock" />{TIER[tier]?.n ?? planName(tier)}</span> : null;
+  return usePlanLocked(tier) ? <span className={"tier " + shownTier(tier)}><Icon name="lock" />{TIER[tier]?.n ?? gateName(tier)}</span> : null;
 }

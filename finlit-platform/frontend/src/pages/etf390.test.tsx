@@ -408,7 +408,7 @@ describe("Words and faults (F1, F4)", () => {
     expect(ETF_PORTFOLIO_FAQ.plan).toBe(planName(PLAN_FOR_FUND_PORTFOLIO));   // task #410: the fund plans open it
     expect(ETF_PORTFOLIO_FAQ.plan).not.toMatch(/Silver|Platinum/);
     setEtfLimit(null);                                                  // a visitor, or a plan without the page: never "your plan" (fault 1)
-    expect(etfLimitLine()).toBe("Mutual Fund + ETF, Combined, Gold and Platinum hold up to 15 ETFs.");
+    expect(etfLimitLine()).toBe("Mutual Fund + ETF, Gold and Platinum hold up to 15 ETFs.");
     expect(JSON.stringify(ETF_PORTFOLIO_FAQ)).not.toMatch(/Your plan holds up to/);
     // task #390 (developer file 39 v4, C1c): once the member's list has loaded, their own limit from /api/me/etf-portfolio, and no plan name
     setEtfLimit(15);

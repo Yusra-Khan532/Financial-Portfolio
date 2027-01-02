@@ -78,7 +78,7 @@ function PlansCols({ here, myPlan, onPick }: { here: string | null; myPlan: Plan
   </div></div>;
   return <>
     {col("Full plans", "flh-g-std", info?.standard ?? [])}
-    {col("Plans for one need", "flh-g-one", info?.oneNeed ?? [])}
+    {col("Plan for one need", "flh-g-one", info?.oneNeed ?? [])}
     <div className="flh-col"><div className="flh-grp" role="group" aria-labelledby="flh-g-choose"><span role="none" id="flh-g-choose" className="flh-gt">Choose a plan</span>
       {chooseRows(info).map((c) => <Row key={c.label} it={c} big role="menuitem" pin={false} current={(c.label === "Compare all plans" && here === "/plans") || (c.label === "FAQs" && here === "/faq")} onPick={onPick} />)}
     </div></div>

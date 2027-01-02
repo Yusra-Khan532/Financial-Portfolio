@@ -551,7 +551,7 @@ export function MoneyBody({ d, tab, onTab, compact, full = false, pick, onKinds,
   return (
     <div className="fd-m">
       <SumBar d={d} pickName={pickName} />
-      {d.sharesOnly && d.counts.eq > 0 && <p className="fd-note">These totals are your shares. Mutual fund and ETF portfolios are part of the Mutual Fund + ETF, combined, Gold and Platinum plans. <Link to="/plans">See plans</Link></p>}
+      {d.sharesOnly && d.counts.eq > 0 && <p className="fd-note">These totals are your shares. Mutual fund and ETF portfolios are part of the Mutual Fund + ETF, Gold and Platinum plans. <Link to="/plans">See plans</Link></p>}
       <TabRow d={d} tab={tab} onTab={onTab} pick={pick} onKinds={onKinds} />
       <div id="fd-m-panel" role="tabpanel" aria-labelledby={"fd-mt-" + tab}>
         {tab === "all" && <AllTab d={d} onTab={onTab} picked={sel !== "all"} />}

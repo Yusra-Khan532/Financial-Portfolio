@@ -60,14 +60,13 @@ describe("task #436 (11): prices hidden until payments open (task #553: SHOW_PRI
     expect(readFileSync(join(__dirname, "../lib/config.ts"), "utf8")).toContain("export const SHOW_PRICES: boolean = false;");
     expect(src("golive.js")).toContain("var LIVE=SHOW_PRICES;");
   });
-  it("laptop table: paid plans read Launching soon (task #553, was Coming soon / Yearly plan), Free keeps ₹0, the Combined tag and the lead line", () => {
+  it("laptop table: paid plans read Launching soon (task #553, was Coming soon / Yearly plan), Free keeps ₹0 and the lead line", () => {
     const { container, stop } = landing();
     const plans = [...container.querySelector(".lq-head")!.children].slice(1);
-    expect(plans.map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined"]);
+    expect(plans.map((p) => p.querySelector("b")!.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF"]);
     expect(plans[0].querySelector(".lq-pr")!.textContent).toBe("₹0");
     for (const p of plans.slice(1)) expect(p.querySelector(".lq-pr.lq-pr-soon")!.textContent).toBe("Launching soon");
     expect(container.querySelector(".lq-soon")).toBeNull();
-    expect(plans[5].querySelector(".lq-sub em")!.textContent).toBe("Both plans in one");
     expect(container.querySelector(".lq-lead2 .lq-ls")!.textContent).toBe("Prices are announced when paid plans launch.");
     stop();
   });
@@ -82,9 +81,9 @@ describe("task #436 (11): prices hidden until payments open (task #553: SHOW_PRI
   it("'About these plans' names no ₹ figure and says prices will be shown when paid plans launch (task #553's wording)", () => {
     const { container, stop } = landing();
     const n = container.querySelector(".lq-notes")!;
-    expect(n.querySelector("summary small")!.textContent).toBe("One-area plans, do-it-yourself add-ons and when plans open");
+    expect(n.querySelector("summary small")!.textContent).toBe("Do-it-yourself add-ons and when plans open");
     expect(n.textContent).not.toContain("₹");
-    expect(n.textContent).toContain("The combined plan has both one-area plans for less than the two bought apart, plus");
+    expect(n.textContent).toContain("The Mutual Fund + ETF plan is added to your Free account");
     expect(n.textContent).toContain("Any plan can also add more room:");
     expect(n.textContent).toContain("Paid plans are launching soon, and their prices will be shown here when they do. Plans will be yearly.");
     stop();
@@ -103,7 +102,7 @@ describe("task #436 (11): prices hidden until payments open (task #553: SHOW_PRI
   });
   it("phone: the plan view reads Launching soon (task #553, was Coming soon)", () => {
     const { container, stop } = landing(390);
-    act(() => { ([...container.querySelectorAll(".lp-pp-b")][5] as HTMLElement).click(); });
+    act(() => { ([...container.querySelectorAll(".lp-pp-b")][3] as HTMLElement).click(); });
     const pv = container.querySelector(".lq-pv")!;
     expect(pv.querySelector(".lq-pr")!.textContent).toBe("Launching soon");
     expect(pv.textContent).not.toContain("₹");

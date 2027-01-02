@@ -2376,7 +2376,7 @@ MY_SHOWN = 15
 # the plans that open "the shares you own" (auth.entitlements.AREAS "eq": the Equity portfolio and watchlists), in the gate's own words
 # (auth.routes.need_area)
 MY_PLANS = frozenset({"equity", "combined", "gold", "platinum"})
-MY_PLAN_LINE = ("- Your Equity portfolio and watchlists on FinLit are part of the Equity Portfolio, combined, Gold and Platinum plans, so they "
+MY_PLAN_LINE = ("- Your Equity portfolio and watchlists on FinLit are part of the Gold and Platinum plans, so they "
                 "are not read for this account (finlitventures.com/pricing).")
 
 
@@ -2417,7 +2417,7 @@ def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: s
     """The member's own list, described: each holding with its saved quantity, price, day's move (with its date) and share of the value when
     quantities are saved; each watchlist with its companies by name. Empty, a plan without it (`plan`: the member's plan key, as /api/auth/me
     gives it), or a read that failed: each said so. Pure: tested."""
-    if (plan and plan not in MY_PLANS and not admin) or "plan_required" in (error or "") or "part of the Equity Portfolio" in (error or "") \
+    if (plan and plan not in MY_PLANS and not admin) or "plan_required" in (error or "") or "part of the Gold and Platinum plans" in (error or "") \
             or "not included in this member's plan" in (error or ""):
         return [MY_PLAN_LINE]
     if data is None:

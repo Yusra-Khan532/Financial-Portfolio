@@ -132,7 +132,7 @@ async def lookup(app, ctx, question: str, history: List[Any]) -> Optional[Dict[s
     t = await tabs_for(app, ctx)
     k = kind_for(question, t["tabs"])
     if k is None:
-        return {"text": "The portfolio summary is part of the plans with a portfolio (Mutual Fund + ETF, Equity Portfolio, combined, Gold and Platinum).",
+        return {"text": "The portfolio summary is part of the plans with a portfolio (Mutual Fund + ETF, Gold and Platinum).",
                 "pages": [{"to": "/plans", "label": "Plans"}], "figures": None, "disclaimer": w.DISCLAIMER}
     if k != "combined" and not t["counts"].get(k) and t["counts"].get("eq" if k == "mf" else "mf") and ("eq" if k == "mf" else "mf") in t["tabs"]:
         k = "eq" if k == "mf" else "mf"

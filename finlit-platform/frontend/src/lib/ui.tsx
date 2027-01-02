@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { useLocation, useNavigate } from "react-router";
 import { useAuth, type Plan, type PlanKey } from "./auth";
 import { DEMO } from "./demo";
-import { planName } from "./planNames";
+import { gateName, planName } from "./planNames";
 import { applyPalette } from "./palettes";
 import { usePrefs } from "./prefs";
 import { SectorAccess } from "./sectorAccess";
@@ -20,9 +20,9 @@ export const TIER: Record<Gate, { n: string; ic: string; tc: string }> = {
   silver: { n: planName("silver"), ic: "medal", tc: "--t-silver" },
   gold: { n: planName("gold"), ic: "crown", tc: "--t-gold" },
   platinum: { n: planName("platinum"), ic: "crown", tc: "--t-gold" },
-  equity: { n: planName("equity"), ic: "wallet", tc: "--t-silver" },
+  equity: { n: gateName("equity"), ic: "crown", tc: "--t-gold" },
   mfetf: { n: planName("mfetf"), ic: "pie", tc: "--t-silver" },
-  combined: { n: planName("combined"), ic: "layers", tc: "--t-silver" },
+  combined: { n: gateName("combined"), ic: "crown", tc: "--t-gold" },
 };
 const AREA: Record<string, readonly string[]> = { equity: ["equity", "combined", "gold", "platinum"], mfetf: ["mfetf", "combined", "gold", "platinum"], combined: ["combined", "gold", "platinum"] };
 /** A tier read as the plan that kept every gate it opened before task #410 (the demo preview, or an account answer without a plan key): basic is Free,
@@ -73,7 +73,7 @@ export function UIProvider({ children }: { children: ReactNode }) {
     setMsg(m); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setMsg(null), 3400);
   }, []);
   const upgrade = useCallback((tier: Gate, why?: string) => {
-    if (DEMO) { setPreview(tier === "platinum" ? "gold" : tier === "equity" || tier === "mfetf" || tier === "combined" ? "silver" : tier); toast(`Previewing the ${TIER[tier].n} plan.`); return; }
+    if (DEMO) { setPreview(tier === "platinum" || tier === "equity" || tier === "combined" ? "gold" : tier === "mfetf" ? "silver" : tier); toast(`Previewing the ${TIER[tier].n} plan.`); return; }
     const next = encodeURIComponent(loc.pathname + loc.search);
     if (!auth.user) { toast(why ? `${why} Sign in or create a free account first.` : "Create a free account to continue."); nav(`/login?next=${next}&plan=${tier}`); return; }
     nav(`/account/plan?want=${tier}&from=${next}`);

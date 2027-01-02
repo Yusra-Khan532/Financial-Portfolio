@@ -288,9 +288,9 @@ describe("Plans (points 18 to 21, 61)", () => {
     const p = await plansRows(), g = info.standard.find((r) => r.key === "gold")!;
     expect(about(p, "Gold")).toBe(`Launching soon · ${g.tools} of ${PLANS.n} tools`);
     expect(about(p, "Free")).toMatch(/^Free for good · /);
-    expect([...p.querySelectorAll(".flh-gt")].map((t) => t.textContent)).toEqual(["Full plans", "Plans for one need", "Choose a plan"]);
-    expect([...p.querySelectorAll(".nv-row-t")].map((t) => t.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Equity Portfolio", "Combined", "Compare all plans", "Add-ons", "FAQs"]);
-    expect(new Set([...p.querySelectorAll(".nv-ic svg")].map((s) => s.innerHTML)).size).toBe(9);
+    expect([...p.querySelectorAll(".flh-gt")].map((t) => t.textContent)).toEqual(["Full plans", "Plan for one need", "Choose a plan"]);
+    expect([...p.querySelectorAll(".nv-row-t")].map((t) => t.textContent)).toEqual(["Free", "Gold", "Platinum", "Mutual Fund + ETF", "Compare all plans", "Add-ons", "FAQs"]);
+    expect(new Set([...p.querySelectorAll(".nv-ic svg")].map((s) => s.innerHTML)).size).toBe(7);
     expect(p.textContent).not.toMatch(/₹/);
   });
   it("prices shown (SHOW_PRICES true): the monthly price at the right, the yearly price + GST behind the (i)", async () => {

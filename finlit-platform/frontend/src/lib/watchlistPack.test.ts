@@ -157,7 +157,7 @@ describe("Alerts for this list (05-alerts.md) and the page's words", () => {
   });
   it("the list-is-full line uses the plan's real numbers", () => {
     expect(fullText(30, "Equity Portfolio")).toBe("This list is full: 30 stocks on Equity Portfolio");
-    expect(fullText(0, "Free")).toBe("Comes with Equity Portfolio");   // task #660 (27 Dec 2026, B9): nothing is full when a plan keeps no list
+    expect(fullText(0, "Free")).toBe("Comes with Gold");   // task #660 (27 Dec 2026, B9): nothing is full when a plan keeps no list
     expect(fullText(1000, "Gold")).toBe("This list is full: 1,000 stocks on Gold");
   });
   it("never advises, never says tag, and uses curly apostrophes and true minus signs", () => {

@@ -13,16 +13,13 @@ export type PlansInfo = { total: number; standard: PlanRow[]; oneNeed: PlanRow[]
 /** goliveData's plans in its own order (PLANS.P: Free, Mutual Fund + ETF, Equity Portfolio, Gold, Platinum), each with its plan key. */
 const ORDER: PlanKey[] = ["free", "mfetf", "equity", "gold", "platinum"];
 
-/** The plan rows from the plan data: tool counts from PLANS.cnt; the combined plan's count as the landing page's table counts it (golive.js: every row
- *  its sixth value opens, "N" and "A" not), its name and price from COMBINED. */
-export function plansFrom({ PLANS, COMBINED }: Pick<GoLive, "PLANS" | "COMBINED">): PlansInfo {
+/** The plan rows from the plan data: tool counts from PLANS.cnt. Task #959: the plan for one need is Mutual Fund + ETF alone. */
+export function plansFrom({ PLANS }: Pick<GoLive, "PLANS">): PlansInfo {
   const row = (i: number): PlanRow => ({ key: ORDER[i], name: PLANS.P[i][0], tools: PLANS.cnt[i], yearly: PLANS.P[i][4]?.y ?? 0 });
-  let combined = 0;
-  PLANS.G.forEach((g) => g.rows.forEach((r) => { if (r.v[5] !== "N" && r.v[5] !== "A") combined++; }));
   return {
     total: PLANS.n,
     standard: [row(0), row(3), row(4)],
-    oneNeed: [row(1), row(2), { key: "combined", name: COMBINED.head[0], tools: combined, yearly: COMBINED.y }],
+    oneNeed: [row(1)],
   };
 }
 
@@ -44,10 +41,6 @@ const toolsText = (r: PlanRow, total: number) => (r.tools >= total ? `all ${tota
 export function planLine(r: PlanRow, info: PlansInfo, prices: boolean = SHOW_PRICES): string {
   const tools = toolsText(r, info.total);
   if (r.key === "free") return `Free for good · ${capFirst(tools)}`;
-  if (r.key === "combined") {
-    const apart = info.oneNeed.filter((x) => x.key !== "combined").reduce((n, x) => n + x.yearly, 0);
-    return (prices ? `${inr(r.yearly)} + GST billed yearly, ${inr(apart - r.yearly)} less than the two apart` : "Launching soon; both one-area plans for less") + ` · ${capFirst(tools)}`;
-  }
   return (prices ? `${inr(r.yearly)} + GST billed yearly` : "Launching soon") + ` · ${capFirst(tools)}`;
 }
 /** The price at the row's right edge with prices on ("₹458/mo", Free "₹0"); nothing while prices are hidden. */

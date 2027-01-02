@@ -36,10 +36,10 @@ router = APIRouter(prefix="/api/me")
 Page = Literal["all", "equity", "mf", "etf"]
 PF = r"^(all|[a-z0-9]{1,16})$"
 NO_STORE = {"Cache-Control": "private, no-store", "Vary": "Cookie"}
-NEED = {"all": (("mf", "eq"), "All my investments is part of the combined, Gold and Platinum plans.", "combined"),
-        "equity": (("eq",), "Equity portfolio is part of the Equity Portfolio, combined, Gold and Platinum plans.", "equity"),
-        "mf": (("mf",), "My mutual funds is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf"),
-        "etf": (("mf",), "ETF portfolio is part of the Mutual Fund + ETF, combined, Gold and Platinum plans.", "mfetf")}
+NEED = {"all": (("mf", "eq"), "All my investments is part of the Gold and Platinum plans.", "combined"),
+        "equity": (("eq",), "Equity portfolio is part of the Gold and Platinum plans.", "equity"),
+        "mf": (("mf",), "My mutual funds is part of the Mutual Fund + ETF, Gold and Platinum plans.", "mfetf"),
+        "etf": (("mf",), "ETF portfolio is part of the Mutual Fund + ETF, Gold and Platinum plans.", "mfetf")}
 SECTORS_LOCKED = {"locked": True, "why": "Your industries come from Sector Pulse, part of the Gold and Platinum plans.", "plan": "gold"}
 LEADERS_MAX = 30         # laggards compared with their group's first share in one answer
 WHY = "This part could not be loaded just now."
